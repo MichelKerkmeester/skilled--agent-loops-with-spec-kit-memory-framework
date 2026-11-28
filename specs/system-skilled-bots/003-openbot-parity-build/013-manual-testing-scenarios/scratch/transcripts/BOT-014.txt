@@ -1,0 +1,15 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.VJr8knZ1fB
+[executor-audit] child stdout 128 bytes, not echoed
+bots: pb-ask run 20261128T190305Z-798765fb is waiting on a decision: item 20261128T190305Z-798765fb. See bots inbox.
+exit=5
+open	20261128T190305Z-798765fb	pb-ask	post	kind	-	created 2026-11-28T19:03:05.283Z	expires 2026-12-05T19:03:05.283Z
+	Ship the release notes now or wait for review?
+	- ship now
+	- wait for review
+exit=0
+bots: pb-ask refused before dispatch (awaiting-decision-hold): answer it first: bots inbox lists item 20261128T190305Z-798765fb
+exit=4
+20261128T190305Z-798765fb | pb-ask | awaiting-decision | operator | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+20261128T190306Z-0a292be5 | pb-ask | blockedStop | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+       1
+block exit=0

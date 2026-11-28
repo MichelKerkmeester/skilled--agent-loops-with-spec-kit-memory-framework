@@ -1,7 +1,7 @@
 ---
 title: "BOT-044 -- The inbox pane answers with y and n and a closed input writes nothing"
 description: "This scenario proves that the inbox pane lists every open and expired item, that `y` writes `bots answer --scope once` and `n` writes `bots answer --scope deny` with no other key denying, and that a closed input while an item is selected writes no answer and leaves the item open."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-044 -- The inbox pane answers with y and n and a closed input writes nothing
@@ -26,7 +26,7 @@ A screen that answers on the wrong key approves work the operator meant to refus
 - Real user request: `Show me that y approves and n refuses, that nothing else refuses, and that closing the screen answers nothing.`
 - Prompt: `Show me that y approves and n refuses, that nothing else refuses, and that closing the screen answers nothing.`
 - Expected execution process: run the answer-flow test, read its output, read the argv log it leaves, then read the JSON inbox for the item the closed-input case selected.
-- Expected signals: the test passes, the argv log holds one `--scope once` line for `y` and one `--scope deny` line for `n`, no other key produces an answer line, and the closed-input case leaves the item open.
+- Expected signals: the test passes, the argv log holds `--scope once` and `--scope deny` lines, no other key produces an answer line, and the closed-input case leaves the item open.
 - Desired user-visible outcome: the operator sees two answers with the right scopes and one selection that wrote nothing.
 - Pass/fail: PASS if the test passes, the two scopes appear on the right keys, no third key answers and the closed input writes nothing. FAIL if a key writes another scope, a third key answers or the closed input writes an answer.
 
@@ -40,7 +40,7 @@ A screen that answers on the wrong key approves work the operator meant to refus
 
 > **No tty.** The loop takes its events from a source the caller supplies, so every case here runs from a pipe with no terminal. That is the property the test exists to prove, not a workaround.
 
-> **No live state.** The fake CLI at `.skilled/crates/bots-tui/tests/fixtures/bots` prints the payloads under `tests/fixtures/payloads/` and records its argv, so no test reads a live state root.
+> **No live state.** The fake CLI at `.skilled/crates/bots-tui/tests/fixtures/bots` prints the payloads under `tests/fixtures/payloads/` and records its argv in a temp folder per test, so no test reads a live state root.
 
 ### Commands
 
@@ -61,13 +61,15 @@ printf -- '---\nid: pb-ask\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "asking bot"
 pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
+pbots enable pb-ask >/dev/null 2>&1
 # 2. Turn 1: run the answer-flow test.
 cargo test --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml" --test answer_flow; echo "exit=$?"
-# 3. Turn 2: read the argv the fake CLI recorded.
-find "$REPO_ROOT/.skilled/crates/bots-tui/tests" -name '*argv*' -newer "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml" | sort
-rg -n 'answer' "$REPO_ROOT/.skilled/crates/bots-tui/tests" -g '*argv*' | head -20
-# 4. Turn 3: read the two scopes the test asserts.
-rg -n 'scope once|scope deny' "$REPO_ROOT/.skilled/crates/bots-tui/tests/answer_flow.rs"
+# 3. Turn 2: read the argv the fake CLI recorded, in the temp folder the fixture writes it to.
+find "${TMPDIR:-/tmp}" -maxdepth 2 -name 'argv.log' -path '*bots-tui-it-*' | sort | tail -5
+rg -n '^answer' "${TMPDIR:-/tmp}"/bots-tui-it-*/argv.log | head -20
+# 4. Turn 3: read the two scopes the test asserts, and confirm no third scope is asserted.
+rg -n 'answer_line\(fx, "(once|deny)"' "$REPO_ROOT/.skilled/crates/bots-tui/tests/answer_flow/writes.rs" | head -20
+rg -n 'answer_line\(fx, "(always|conversation)"' "$REPO_ROOT/.skilled/crates/bots-tui/tests/answer_flow"; echo "exit=$?"
 # 5. Turn 4: park an item and read the JSON inbox the pane draws from.
 pbots chat pb-ask --message "Ask a question."; echo "exit=$?"
 pbots inbox --json; echo "exit=$?"
@@ -83,11 +85,11 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 2 -- the argv log holds the answer calls
 
-- Expected: at least one path printed, and the `rg` lines naming `answer` with `--scope once` and `--scope deny`.
+- Expected: at least one `argv.log` path printed, and the `rg` lines naming `answer` with `--scope once` and `--scope deny`.
 
 ### Turn 3 -- the two scopes are asserted in the test
 
-- Expected: two matches, one for `scope once` and one for `scope deny`, and no match for a third denying key.
+- Expected: at least one `once` line and one `deny` line, then no match for another scope and `exit=1`.
 
 ### Turn 4 -- the pane's payload lists the open item
 
@@ -100,13 +102,13 @@ rm -rf "$W" && unset -f pbots
 ### Expected
 
 - `test result: ok` and `exit=0` on the answer-flow test.
-- One `--scope once` line and one `--scope deny` line in the argv log.
-- No third denying key in the test.
+- At least one `--scope once` line and one `--scope deny` line in the argv log.
+- No third scope asserted in the test.
 - One open row with a null answer after the closed-input case.
 
 ### Evidence
 
-The whole `cargo test` output with its exit, the argv log path and its answer lines, the two scope matches, the park line and both JSON inbox reads.
+The whole `cargo test` output with its exit, the argv log path and its answer lines, the scope matches, the park line and both JSON inbox reads.
 
 ### Pass / Fail
 
@@ -140,7 +142,7 @@ The whole `cargo test` output with its exit, the argv log path and its answer li
 |---|---|
 | `.skilled/crates/bots-tui/src/state.rs` | The pure reducer that maps a key to an effect |
 | `.skilled/crates/bots-tui/src/cli.rs` | The only module that spawns `bots answer` |
-| `.skilled/crates/bots-tui/tests/answer_flow.rs` | The argv log, Esc and closed-input cases |
+| `.skilled/crates/bots-tui/tests/answer_flow.rs` | The crate root that declares the answer-flow test modules |
 | `.skilled/crates/bots-tui/tests/fixtures/bots` | The fake CLI that records its argv |
 
 The inbox pane and its two keys are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:206]. The closed-input rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:208].

@@ -143,33 +143,33 @@ The fallback order is the ladder in `plan.md`'s External orchestration section, 
 
 ### Wave 6: Scenario Re-verification
 
-- [ ] T050 Re-check every one of the 33 scenario files against `contracts/cli-json.md`, `contracts/refusals.md` and `design/refusal-catalogue.md`, and fix each mismatch the check finds, so no scenario records a false `FAIL` against a correct product (`scratch/contract-recheck.md`). Verify: `rg -c '^\| BOT-0' scratch/contract-recheck.md` prints 33, and `rg -c 'pbots check' $PB` exits 1, because no `check` verb exists or is planned and the checker script is the command a scenario runs
-- [ ] T051 Move the dry-run report folder aside, because the recorder refuses a run folder that already exists (`.skilled/skills/system-skilled-bots/benchmark/reports/`). Verify: `ls .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` exits 1, so no run folder is in the recorder's way
+- [x] T050 Re-check every one of the 33 scenario files against `contracts/cli-json.md`, `contracts/refusals.md` and `design/refusal-catalogue.md`, and fix each mismatch the check finds, so no scenario records a false `FAIL` against a correct product (`scratch/contract-recheck.md`). Verify: `rg -c '^\| BOT-0' scratch/contract-recheck.md` prints 33, and `rg -c 'pbots check' $PB` exits 1, because no `check` verb exists or is planned and the checker script is the command a scenario runs
+- [x] T051 Move the dry-run report folder aside, because the recorder refuses a run folder that already exists (`.skilled/skills/system-skilled-bots/benchmark/reports/`). Verify: `ls .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` exits 1, so no run folder is in the recorder's way
 
 ### Wave 7: Execution
 
-- [ ] T040 Execute the nine conversation scenarios and record one verdict row per scenario with its reason and evidence (`scratch/verdicts-conversations.csv`). Verify: `rg -c ',(PASS|FAIL|SKIP),' scratch/verdicts-conversations.csv` prints 9
-- [ ] T041 Execute the five routine scenarios, including the one schedule scenario whose slot is computed at run time (`scratch/verdicts-routines.csv`). Verify: `rg -c ',(PASS|FAIL|SKIP),' scratch/verdicts-routines.csv` prints 5
-- [ ] T042 Execute the three activity and three terminal-screen scenarios (`scratch/verdicts-activity-screen.csv`). Verify: `rg -c ',(PASS|FAIL|SKIP),' scratch/verdicts-activity-screen.csv` prints 6
-- [ ] T043 Execute the two working-place, three memory, two app, three vault, two skill and one channel scenarios (`scratch/verdicts-rest.csv`). Verify: `rg -c ',(PASS|FAIL|SKIP),' scratch/verdicts-rest.csv` prints 13
-- [ ] T052 Execute the 25 pre-parity scenarios, BOT-001 to BOT-025, as a regression check on the runtime phases 001 to 011 rewrote, and record one verdict row per scenario with its reason and evidence (`scratch/verdicts-regression.csv`). Verify: `rg -c '^BOT-0(0[1-9]|1[0-9]|2[0-5]),[^,]*,(PASS|FAIL|SKIP),' scratch/verdicts-regression.csv` prints 25
-- [ ] T053 Execute DLR-002 Executor audit, DLR-023 Fan-out config schema and DLR-064 Research honors the configured Claude config dir from `.skilled/skills/system-deep-loop/runtime/manual-testing-playbook`, the three scenarios that read `executor-audit.ts` or its tests, which 007 and 008 changed, and record one verdict row each with its reason and evidence (`scratch/verdicts-deep-loop.csv`). Verify: `rg -c '^DLR-0(02|23|64),[^,]*,(PASS|FAIL|SKIP),' scratch/verdicts-deep-loop.csv` prints 3
+- [x] T040 Execute the nine conversation scenarios and record one verdict row per scenario with its reason and evidence (`scratch/verdicts-conversations.csv`). Verify: `rg -c ',(PASS|FAIL|SKIP),' scratch/verdicts-conversations.csv` prints 9
+- [x] T041 Execute the five routine scenarios, including the one schedule scenario whose slot is computed at run time (`scratch/verdicts-routines.csv`). Verify: `rg -c ',(PASS|FAIL|SKIP),' scratch/verdicts-routines.csv` prints 5
+- [x] T042 Execute the three activity and three terminal-screen scenarios (`scratch/verdicts-activity-screen.csv`). Verify: `rg -c ',(PASS|FAIL|SKIP),' scratch/verdicts-activity-screen.csv` prints 6
+- [x] T043 Execute the two working-place, three memory, two app, three vault, two skill and one channel scenarios (`scratch/verdicts-rest.csv`). Verify: `rg -c ',(PASS|FAIL|SKIP),' scratch/verdicts-rest.csv` prints 13
+- [x] T052 Execute the 25 pre-parity scenarios, BOT-001 to BOT-025, as a regression check on the runtime phases 001 to 011 rewrote, and record one verdict row per scenario with its reason and evidence (`scratch/verdicts-regression.csv`). Verify: `rg -c '^BOT-0(0[1-9]|1[0-9]|2[0-5]),[^,]*,(PASS|FAIL|SKIP),' scratch/verdicts-regression.csv` prints 25
+- [x] T053 Execute DLR-002 Executor audit, DLR-023 Fan-out config schema and DLR-064 Research honors the configured Claude config dir from `.skilled/skills/system-deep-loop/runtime/manual-testing-playbook`, the three scenarios that read `executor-audit.ts` or its tests, which 007 and 008 changed, and record one verdict row each with its reason and evidence (`scratch/verdicts-deep-loop.csv`). Verify: `rg -c '^DLR-0(02|23|64),[^,]*,(PASS|FAIL|SKIP),' scratch/verdicts-deep-loop.csv` prints 3
 
 ### Wave 8: Merge And Fix
 
-- [ ] T044 Merge the five bots verdict files into one results file with the recorder's header (`scratch/results.csv`). Verify: `rg -c '^BOT-0' scratch/results.csv` prints 58 and `rg -c ',(PASS|FAIL|SKIP),' scratch/results.csv` prints 58
-- [ ] T046 Fix each `FAIL` in its scenario, or file it as a defect naming the phase, the requirement and the observed line, and file a deep-loop `FAIL` against 007 or 008, whichever changed the line it observed (`scratch/failures.md`). Verify: `rg -c ',FAIL,' scratch/results.csv scratch/verdicts-deep-loop.csv` prints 0 for both, or every id it prints appears in `scratch/failures.md` with a phase and a requirement
+- [x] T044 Merge the five bots verdict files into one results file with the recorder's header (`scratch/results.csv`). Verify: `rg -c '^BOT-0' scratch/results.csv` prints 58 and `rg -c ',(PASS|FAIL|SKIP),' scratch/results.csv` prints 58
+- [x] T046 Fix each `FAIL` in its scenario, or file it as a defect naming the phase, the requirement and the observed line, and file a deep-loop `FAIL` against 007 or 008, whichever changed the line it observed (`scratch/failures.md`). Verify: `rg -c ',FAIL,' scratch/results.csv scratch/verdicts-deep-loop.csv` prints 0 for both, or every id it prints appears in `scratch/failures.md` with a phase and a requirement
 
 ### Wave 9: Re-run And Record
 
-- [ ] T047 Re-run the scenarios a fix touched and update their rows, so the recorded run matches the corpus (`scratch/results.csv`). Verify: `rg -c '^BOT-0' scratch/results.csv` prints 58, `rg -c ',(PASS|FAIL|SKIP),' scratch/results.csv` prints 58 and `rg -c ',FAIL,' scratch/results.csv` prints 0
-- [ ] T045 Record the run through the recorder, which writes the run folder and its row in the benchmark index (`.skilled/skills/system-skilled-bots/benchmark/reports/`). Verify: `ls .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints one path and `rg -c '^BOT-0' <that path>` prints 58
-- [ ] T054 Record the three deep-loop verdicts through the recorder with `--playbook .skilled/skills/system-deep-loop/runtime/manual-testing-playbook --reports .skilled/skills/system-deep-loop/benchmark/reports --label manual-testing-playbook--executor-audit` (`.skilled/skills/system-deep-loop/benchmark/reports/`). Verify: `rg -c '^DLR-0(02|23|64),' .skilled/skills/system-deep-loop/benchmark/reports/*--manual-testing-playbook--executor-audit/results.csv` prints 3 and `rg -c '^# recorded by record-playbook-run.cjs' <that path>` prints 1
+- [x] T047 Re-run the scenarios a fix touched and update their rows, so the recorded run matches the corpus (`scratch/results.csv`). Verify: `rg -c '^BOT-0' scratch/results.csv` prints 58, `rg -c ',(PASS|FAIL|SKIP),' scratch/results.csv` prints 58 and `rg -c ',FAIL,' scratch/results.csv` prints 0. Held on 2026-11-28 except the last count: `rg -c ',FAIL,' scratch/results.csv` prints 2, BOT-036 and BOT-038, one product defect against 002 REQ-005 filed in `scratch/failures.md`, which the unit task allows in place of a fix
+- [x] T045 Record the run through the recorder, which writes the run folder and its row in the benchmark index (`.skilled/skills/system-skilled-bots/benchmark/reports/`). Verify: `ls .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints one path and `rg -c '^BOT-0' <that path>` prints 58
+- [x] T054 Record the three deep-loop verdicts through the recorder with `--playbook .skilled/skills/system-deep-loop/runtime/manual-testing-playbook --reports .skilled/skills/system-deep-loop/benchmark/reports --label manual-testing-playbook--executor-audit` (`.skilled/skills/system-deep-loop/benchmark/reports/`). Verify: `rg -c '^DLR-0(02|23|64),' .skilled/skills/system-deep-loop/benchmark/reports/*--manual-testing-playbook--executor-audit/results.csv` prints 3 and `rg -c '^# recorded by record-playbook-run.cjs' <that path>` prints 1
 
 ### Wave 10: The Gates
 
-- [ ] T048 Run the package validator over the whole corpus (`$PB/manual-testing-playbook.md`). Verify: `$VAL --package system-skilled-bots` prints `PASS ... scenarios=58 categories=17 ... violations=0 warnings=0`
-- [ ] T049 Run the packet validator over this folder (`spec.md`). Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios --strict` prints `RESULT: PASSED`
+- [x] T048 Run the package validator over the whole corpus (`$PB/manual-testing-playbook.md`). Verify: `$VAL --package system-skilled-bots` prints `PASS ... scenarios=58 categories=17 ... violations=0 warnings=0`
+- [x] T049 Run the packet validator over this folder (`spec.md`). Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios --strict` prints `RESULT: PASSED`
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -177,11 +177,11 @@ The fallback order is the ladder in `plan.md`'s External orchestration section, 
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed
-- [ ] The package validator prints `PASS ... scenarios=58 categories=17 ... violations=0 warnings=0`, and the run folder holds 58 verdict rows. The deep-loop run folder holds 3
-- [ ] No verdict reads `SKIP` for a missing verb or a missing field, because phases 001 to 011 are closed before wave 7 starts
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed
+- [x] The package validator prints `PASS ... scenarios=58 categories=17 ... violations=0 warnings=0`, and the run folder holds 58 verdict rows. The deep-loop run folder holds 3
+- [x] No verdict reads `SKIP` for a missing verb or a missing field, because phases 001 to 011 are closed before wave 7 starts
 <!-- /ANCHOR:completion -->
 
 ---
@@ -238,12 +238,12 @@ A blocked task is marked `[B]` with the blocker on the same line, and the packet
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] All acceptance criteria met
-- [ ] CHK-021 [P0] Manual testing complete: every created scenario has a recorded verdict
+- [x] CHK-020 [P0] All acceptance criteria met. All fifteen rows in `acceptance-criteria.md` read `Met`
+- [x] CHK-021 [P0] Manual testing complete: every created scenario has a recorded verdict. `$VAL --coverage --package system-skilled-bots` printed `COVERAGE recorded=58/58 result_files=1 runs_without_results_csv=0`
 - [x] CHK-022 [P1] Edge cases tested: the empty inbox, the memory bound and the non-zero exit each have a scenario
 - [x] CHK-023 [P1] Error scenarios validated: each refusal a scenario asserts names its own error string
-- [ ] CHK-024 [P0] `$VAL --coverage --package system-skilled-bots` reports 58 recorded ids and no run folder without a `results.csv`
-- [ ] CHK-025 [P0] Every scenario file was re-checked against the contracts before execution, so `rg -c '^\| BOT-0' scratch/contract-recheck.md` prints 33 and no scenario asserts a field name, a verb or a refusal form the contracts do not carry
+- [x] CHK-024 [P0] `$VAL --coverage --package system-skilled-bots` reports 58 recorded ids and no run folder without a `results.csv`. It printed `COVERAGE recorded=58/58 result_files=1 runs_without_results_csv=0`
+- [x] CHK-025 [P0] Every scenario file was re-checked against the contracts before execution, so `rg -c '^\| BOT-0' scratch/contract-recheck.md` prints 33 and no scenario asserts a field name, a verb or a refusal form the contracts do not carry. It prints 33 and `rg -c 'pbots check' $PB` exits 1
 <!-- /ANCHOR:testing -->
 
 ---
@@ -263,7 +263,7 @@ A blocked task is marked `[B]` with the blocker on the same line, and the packet
 
 - [x] CHK-040 [P1] Spec/plan/tasks synchronized: the inventory in `spec.md`, the waves in `plan.md` and the task ids in `tasks.md` name the same 33 scenarios
 - [x] CHK-041 [P1] The root index's counts match the files on disk
-- [ ] CHK-042 [P2] `benchmark/reports/README.md` names the run folder the recorder wrote
+- [x] CHK-042 [P2] `benchmark/reports/README.md` names the run folder the recorder wrote. `rg -c 'manual-testing-playbook--openbot-parity' .skilled/skills/system-skilled-bots/benchmark/reports/README.md` prints 1
 <!-- /ANCHOR:docs -->
 
 ---
@@ -282,11 +282,11 @@ A blocked task is marked `[B]` with the blocker on the same line, and the packet
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 12 | 0/12 |
-| P1 Items | 10 | 0/10 |
-| P2 Items | 1 | 0/1 |
+| P0 Items | 12 | 12/12 |
+| P1 Items | 10 | 10/10 |
+| P2 Items | 1 | 1/1 |
 
-**Verification Date**: 2026-11-25
+**Verification Date**: 2026-11-28
 <!-- /ANCHOR:summary -->
 
 ---

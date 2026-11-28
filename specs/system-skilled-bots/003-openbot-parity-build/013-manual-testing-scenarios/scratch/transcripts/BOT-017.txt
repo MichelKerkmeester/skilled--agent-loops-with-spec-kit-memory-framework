@@ -1,0 +1,9 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.jUht9VT1nL
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-notice run 20261128T190319Z-bb0e29c0 completed
+exit=0
+20261128T190319Z-bb0e29c0 | pb-notice | converged | null | [{"channel":"desktop","target":"desktop","state":"attempted","evidence":"osascript exit 0"}] | null | null
+index built 2026-11-28T19:03:20.811Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.jUht9VT1nL/state/index/status.sqlite)
+ok	local/bots-playbook	pb-notice	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.jUht9VT1nL/checkout	last 20261128T190319Z-bb0e29c0 converged	delivery desktop:attempted	branch main
+exit=0
+block exit=0

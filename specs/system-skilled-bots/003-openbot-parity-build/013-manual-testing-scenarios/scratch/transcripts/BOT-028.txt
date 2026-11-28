@@ -1,45 +1,59 @@
-BOT-028 -- A parked chat run is answered with scope once and the resume replies
-phase 010-conversations, REQ-005
-
-$ node .skilled/bin/bots.cjs chat
-bots: unknown verb: chat
-usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]
-
-verbs:
-  run <id> [--schedule-index <n>]
-                 run one bot now, in the shared checkout or, for a worktree
-                 bot, in its own worktree; only the installed schedule passes
-                 --schedule-index, so the run records the slot it fired for
-  disable <id>   stop every run of a bot until enabled, and its installed schedule
-  enable <id>    lift a disable; for an installed schedule, recheck it and let it fire
-  pause <id>     hold a bot's runs after the lease until resumed
-  resume <id>    lift a pause (not the resume of a parked run)
-  inbox          list open and expired needs-you items
-  enqueue <id> --source <name> (--event-id <id> | --key <key>)
-                 [--prompt <text>] [--origin <text>] [--fired-slot <slot>]
-                 queue one run request; an event sent twice is a duplicate
-  enqueue --git-commit <sha>
-                 queue one request per bot with a git-hook trigger, when
-                 bots/config.json sets gitHookTrigger (the post-commit hook)
-  drain [--scheduled]
-                 claim every queued request once, run it, and route the outcome;
-                 --scheduled backs off after a setup fault (the drain job uses it)
-  schedule install <id>
-                 install a cron bot's schedule, held disabled until bots enable;
-                 the id drain installs this repository's queue-drain job
-  schedule uninstall <id>
-                 remove a schedule and sweep this repository's orphaned ones
-  answer <item-id> <text>
-                 answer a needs-you item and queue the run that continues it
-  status [--json] [--rebuild] [--all] [--unregister <owner/name>]
-                 show every installed bot, its last run and delivery, and open
-                 needs-you items, from the status index; --rebuild rebuilds the
-                 index from run records, --unregister hides an identity's rows
-                 and deletes nothing, --all shows hidden identities too
-
-exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision
-exit=2
-
-Blocker: the chat verb is absent from the CLI verb table, so the block cannot park a run.
-
-The scenario block was not run past its first turn, because the verb or the field it needs is absent. The verdict is SKIP with the blocker above, per the corpus rule that a scenario which cannot run records SKIP rather than a silent pass.
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.aRlYzHiMf3
+· pb-ask · working…
+[executor-audit] child stdout 62 bytes, not echoed
+pb-ask › needs you: Keep the parked edit? (item 20261128T190259Z-2cc52ce2)
+bots: answer it with: bots answer 20261128T190259Z-2cc52ce2 <text>
+exit=5
+open	20261128T190259Z-2cc52ce2	pb-ask	other	bot	-	created 2026-11-28T19:02:59.922Z	expires 2026-12-05T19:02:59.922Z
+	Keep the parked edit?
+exit=0
+20261128T190259Z-2cc52ce2 | pb-ask | decision | null | {"kind":"other","action":"Keep the parked edit?","rung":"bot","scope":null,"grantedBy":null,"grantedAt":null} | pb-ask
+bots: item 20261128T190259Z-2cc52ce2 answered; resume request rq-a6c6736ea517ee04c3cc77fce1ee918f enqueued
+exit=0
+20261128T190259Z-2cc52ce2 | pb-ask | decision | {"text":"keep it","answeredAt":"2026-11-28T19:03:00.573Z","by":"michelkerkmeester","scope":"once"} | {"kind":"other","action":"Keep the parked edit?","rung":"bot","scope":"once","grantedBy":"michelkerkmeester","grantedAt":"2026-11-28T19:03:00.573Z"} | pb-ask
+[executor-audit] child stdout 36 bytes, not echoed
+rq-a6c6736ea517ee04c3cc77fce1ee918f ran
+exit=0
+{
+  "version": 1,
+  "conversationId": "pb-ask",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261128T190259Z-c8cc70c0",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "human",
+      "text": "Prepare the release notes.",
+      "at": "2026-11-28T19:02:59.720Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261128T190259Z-2cc52ce2",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "bot",
+      "text": "needs you: Keep the parked edit? (item 20261128T190259Z-2cc52ce2)",
+      "at": "2026-11-28T19:03:00.267Z",
+      "runId": "20261128T190259Z-2cc52ce2",
+      "by": "bot"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261128T190300Z-14b0d096",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "bot",
+      "text": "continued parked-note.txt\nstub done",
+      "at": "2026-11-28T19:03:01.284Z",
+      "runId": "20261128T190300Z-14b0d096",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+20261128T190259Z-2cc52ce2 | pb-ask | awaiting-decision | operator | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+20261128T190300Z-14b0d096 | pb-ask | converged | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+block exit=0

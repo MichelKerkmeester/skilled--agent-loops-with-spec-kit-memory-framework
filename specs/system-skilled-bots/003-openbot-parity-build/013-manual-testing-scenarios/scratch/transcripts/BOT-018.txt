@@ -1,0 +1,19 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RwFYCYIXf5
+bots: warning: no installed schedule found for pb-queue; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: pb-queue no longer disabled
+exit=0
+bots: enqueued rq-45556dbe1bae870f9c7c70327aa37bca
+exit=0
+bots: duplicate rq-45556dbe1bae870f9c7c70327aa37bca
+exit=0
+rq-45556dbe1bae870f9c7c70327aa37bca.json
+[executor-audit] child stdout 10 bytes, not echoed
+rq-45556dbe1bae870f9c7c70327aa37bca ran
+exit=0
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RwFYCYIXf5/state/local%2Fbots-playbook/requests/done:
+rq-45556dbe1bae870f9c7c70327aa37bca.json
+
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RwFYCYIXf5/state/local%2Fbots-playbook/requests/inbox:
+20261128T190249Z-4d10edf2 | pb-queue | converged | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+       1
+block exit=0

@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Open with a hook: what changed and why it matters. One paragraph, impact first."
+description: "Records the 58-scenario run and the three deep-loop verdicts, the scenario fixes the run needed and the one product defect it filed."
 trigger_phrases:
   - "manual testing scenarios implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios"
-    last_updated_at: "2026-11-25T19:32:29Z"
-    last_updated_by: "template-author"
-    recent_action: "Initialized Level 2 template"
-    next_safe_action: "Replace continuity placeholders"
+    last_updated_at: "2026-11-28T21:30:00Z"
+    last_updated_by: "unit-013-orchestrator"
+    recent_action: "Recorded the run and its verdicts"
+    next_safe_action: "Hand the filed product defect to the deep-review phase"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-012-manual-testing-scenarios"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -32,12 +32,11 @@ _memory:
 
 <!-- ANCHOR:metadata -->
 ## Metadata
-<!-- FILL: Fill the folder name, the completion date and the level. Use the real date. GOOD: `004-rotate-logs-keep`. Completed 2026-10-24. Level 1. WEAK: Folder: TBD. -->
 
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 013-manual-testing-scenarios |
-| **Completed** | 2026-11-26 |
+| **Completed** | 2026-11-28 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -45,98 +44,97 @@ _memory:
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-<!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
 
-An operator can now drive every verb and record phases 001 to 011 deliver from a plain terminal, because the playbook gained 33 scenarios in ten new category folders. The corpus stands at 58 scenarios in 17 categories. The authoring half is done and the execution half is not: a dry run was taken before those phases landed, its 33 rows all read `SKIP`, and the real run is recorded after they close.
+An operator can run all 58 scenarios from a plain terminal, and the run is recorded in one folder the recorder wrote. Every row in that folder is a `PASS` or a `FAIL` about behavior the run observed, and the two `FAIL` rows stand as one product defect filed against phase 002.
 
 ### Phase 13: manual-testing-scenarios
 
-The nine conversation scenarios come first, because chat is the surface an operator meets before any other. Each is one bash block whose turns are numbered, so a reader follows the exchange in order rather than reading a runner's JSON. The remaining 24 scenarios cover routines, activity, the terminal screen, the working place, memory, apps, the vault, skills and channels.
+The corpus holds 58 scenarios in 17 categories. The 33 new files sit in ten category folders, the nine conversation scenarios first, and each one builds a throwaway world under `mktemp -d`, drives `.skilled/bin/bots.cjs` in it and removes the world in its last turn. No scenario reads a terminal, so the screen's refusal, its lib-level key handling and the `bots answer` write are each proved by a command an automated run can repeat.
 
-Every scenario builds a throwaway world under `mktemp -d`, drives `.skilled/bin/bots.cjs` in it and removes the world in its last turn. No scenario reads a terminal, so the screen's refusal, its key handling and the `bots answer` write are each proved by a command an automated run can repeat. Every timing scenario computes its slot from the current clock, so no scenario names a future day that goes stale.
+The run is `.skilled/skills/system-skilled-bots/benchmark/reports/2026-11-28--manual-testing-playbook--openbot-parity`, written by `record-playbook-run.cjs` with a tally of 56 PASS and 2 FAIL. The three deep-loop scenarios are recorded in their own folder, `.skilled/skills/system-deep-loop/benchmark/reports/2026-11-28--manual-testing-playbook--executor-audit`, at 2 PASS and 1 FAIL.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/` | Created | Nine conversation scenarios, BOT-026 to BOT-034 |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/routines/` | Created | Five routine scenarios, BOT-035 to BOT-039 |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/activity/` | Created | Three activity scenarios, BOT-040 to BOT-042 |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/` | Created | Three screen scenarios, BOT-043 to BOT-045 |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/working-place/` | Created | Two working-place scenarios, BOT-046 and BOT-047 |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/memory/` | Created | Three memory scenarios, BOT-048 to BOT-050 |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/apps/` | Created | Two apps scenarios, BOT-051 and BOT-052 |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/vault/` | Created | Three vault scenarios, BOT-053 to BOT-055 |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/skills/` | Created | Two skills scenarios, BOT-056 and BOT-057 |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/channels/` | Created | One channel scenario, BOT-058 |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md` | Modified | Ten category sections, the renumbered cross-references and 33 catalog rows |
-| `.skilled/skills/system-skilled-bots/benchmark/reports/2026-11-26--manual-testing-playbook--openbot-parity/` | Created | The recorded run, written by the recorder |
-| `.skilled/skills/system-skilled-bots/benchmark/reports/README.md` | Modified | The run's row in the benchmark index |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/{conversations,routines,activity,terminal-screen,working-place,memory,apps,vault,skills,channels}/` | Modified | The 33 new scenario files, re-checked against the contracts and fixed where a turn asserted a line the product does not print |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/answer-resumes-parked-run.md` | Modified | BOT-015, whose parked run record was expected to read `blockedStop` rather than `awaiting-decision` |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/schedule-lifecycle/schedule-install-held-and-removed.md` | Modified | BOT-021, which needed the checkout's `bots.cjs` link and the world's own run tree |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/status-stale-and-rebuild.md` | Modified | BOT-022, whose stale trigger never fired because the refresh always completed |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/status-json-open-item.md` | Modified | BOT-023, whose status row reads `needs-you` where the file expected `open` |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md` | Modified | The root index synced to the run: the counts, the wave plan and the 58-row scenario table |
+| `.skilled/skills/system-skilled-bots/benchmark/reports/2026-11-28--manual-testing-playbook--openbot-parity/` | Created | The recorded run, written by the recorder |
+| `.skilled/skills/system-skilled-bots/benchmark/reports/README.md` | Modified | The run's row in the benchmark index, replacing the dry-run row |
+| `.skilled/skills/system-deep-loop/benchmark/reports/2026-11-28--manual-testing-playbook--executor-audit/` | Created | The three deep-loop verdicts, written by the recorder |
+| `.skilled/skills/system-deep-loop/benchmark/reports/README.md` | Modified | The deep-loop run's row in its benchmark index |
+| `specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/dry-run-2026-11-26/` | Moved | The 2026-11-26 dry run, moved out of the benchmark index so the recorder could write the real run |
+| `specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/contract-recheck.md` | Created | 33 rows, one per new file, plus a 25-line path sweep of BOT-001 to BOT-025 |
+| `specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md` | Created | The one product defect, the DLR-023 test gap and the ten scenario defects the run found |
+| `specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-*.csv` | Created | Six verdict files, one per execution batch |
+| `specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/transcripts/` | Created | 61 transcripts, one per executed scenario |
 | `design/` | Created | Six design notes: the scenario contract, the state machines, the sequences, the refusal catalogue, the fixtures and the mockups |
-| `scratch/` | Created | The baseline, the verb and record map, the inventory, the four verdict files, the results file, the failure list and 33 transcripts |
+| `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json` | Modified | Refreshed: the moved dry-run folder dropped, the new `.skilled/crates` directories added and the derived count moved from 884 to 890 |
 <!-- /ANCHOR:what-built -->
 
 ---
 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
-<!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-The package validator ran first and last, so the corpus was measured before the first file and after the last. It printed `scenarios=25 categories=7` at the start and `scenarios=58 categories=17 operator=52 routing_gold_excluded=6 violations=0 warnings=0` at the end.
+Wave 6 re-checked the 33 new files against `contracts/cli-json.md`, `contracts/refusals.md` and `design/refusal-catalogue.md` with 10 Vibe workers, one path-sweep worker and one move worker, then one merge worker and one root-index sync worker. The re-check fixed many mismatches before the run, the largest being a missing definition approval in every chat world.
 
-A dry run of the 33 scenarios was then taken as far as the tree allows. Nine verbs and two fields the corpus drives belong to phases 001 to 011, which are built in parallel, so each scenario recorded `SKIP` with its blocker rather than a verdict about behavior it never observed. That run is a dry run and not this phase's evidence: T051 moves its folder aside because the recorder refuses an existing one, and the real run is recorded after wave 7 executes the corpus against a tree where those phases are closed.
+Wave 7 executed the 58 scenarios and the three deep-loop scenarios with six parallel Vibe workers and one serial worker for the 12 launchd and secret-store scenarios. The first pass recorded 13 `FAIL` among the 58 and one among the three. Ten were scenario defects, fixed and re-run to `PASS`. They are BOT-015, BOT-021, BOT-022, BOT-023, BOT-039, BOT-054, BOT-055 and BOT-057, plus the world and cleanup halves of BOT-036 and BOT-038.
 
-The packet validator ran with `--strict` and printed `RESULT: PASSED`.
+Wave 8 sent nine fix workers, a fold worker and a merge worker. Wave 9 re-ran the 10 fixed scenarios in four re-run workers, with one more cleanup fix. Every worker ran on `cli-mistral-vibe` at `deepseek-flash`, every run finished and no `cli-pi` fallback was used. The recorder runs and the gates were run by the orchestrator.
+
+Every bots command in a scenario ran under `env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY`, because a Vibe worker carries the bot-child marker. No child-write-refused line and no recursion-guard line appeared in any transcript.
 <!-- /ANCHOR:how-delivered -->
 
 ---
 
 <!-- ANCHOR:decisions -->
 ## Key Decisions
-<!-- FILL: Write one decision per row. Give the reason, not the label. GOOD: Option over environment variable: one run can pick a different count without editing config. WEAK: Used the best approach. -->
 
 | Decision | Why |
 |----------|-----|
-| One scenario per requirement cluster, not per requirement | 33 scenarios cover 58 requirements, because a cluster shares one world and one block, and a scenario per requirement would rebuild the same world three times to assert three lines |
-| The nine conversation scenarios come first | Chat is the surface an operator meets before any other, and a reader who learns the block shape on a conversation reads the rest faster |
-| Every timing scenario computes its slot at run time | A scenario that names a future day goes stale, and a stale scenario records a false `FAIL` against a phase that works |
-| A scenario that cannot run records `SKIP` with its blocker | A `FAIL` is a claim about behavior the run observed, and a missing verb is not a wrong answer |
-| The recorder is the one writer of the run folder | A hand-edited `results.csv` is a record with no provenance, and the recorder also writes the run's page and its index row |
-| The channel scenarios run on the fake transport | A real account is an optional operator prerequisite, so a scenario that needs one records `SKIP` with the missing account rather than blocking the corpus |
+| Every bots command ran with the bot-child marker unset | A Vibe worker carries `AI_SESSION_CHILD`, and the product refuses a write inside a bot run, so each block ran under `env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY` and no refusal line appeared |
+| Every chat world carries a definition approval | The product refuses a chat turn whose bot definition is unapproved, so the largest re-check fix was adding that approval to every chat world |
+| The schedule scenarios name the world's own run tree and put the stub executor first on PATH | The corpus runs from a linked worktree, which the product refuses as a scheduled run tree on purpose, and a fired job runs the executor pinned at install |
+| The floor refusal is read strictly | The install prints `bots: checker-failed: FAIL: routine-floor-15-minutes: ...` where the contract names `bots: routine-floor-15-minutes`, so BOT-036 and BOT-038 record `FAIL` and the defect is filed rather than the scenario loosened |
+| DLR-023 is filed outside the build | The suite passes 112 of 112 and holds no case for the expanded-label collision check at `lib/deep-loop/executor-config.ts:1346`, and no commit since 79519553b62 touched that file or its test, so it is not a defect against 007 or 008 |
 <!-- /ANCHOR:decisions -->
 
 ---
 
 <!-- ANCHOR:verification -->
 ## Verification
-<!-- FILL: Write one check per row with the exact output. GOOD: `ls logs/archive | wc -l` after `--keep 3`: 3. After a plain run: 10. Suite: PASSED. WEAK: All tests pass. -->
 
-| Check | Result |
-|-------|--------|
-| Package validator | `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=58 categories=17 operator=52 routing_gold_excluded=6 violations=0 warnings=0` |
-| Section count per file | `rg -c '^## [1-5]\. '` prints 58 lines each holding `5` |
-| Conversation turns | `rg -c '^### Turn [0-9]'` prints nine lines, the smallest holding `4` |
-| Root index headings | `rg -c '^### BOT-0'` prints 58, and the scoped catalog count prints 58 |
-| No tty | `rg -n 'isTTY|/dev/tty'` over the ten folders exits 1 |
-| Temp world per file | `rg -c 'mktemp -d'` over the ten folders prints 33 lines each holding `1` or more |
-| Contract re-check | Pending. T050 writes `scratch/contract-recheck.md` with one row per file before any scenario runs |
-| Recorded run | Pending. The dry run's 33 `SKIP` rows are not this phase's evidence, and T051 moves that folder aside before the recorder writes the real one |
-| Coverage | Pending, for the same reason |
-| Packet validator | `validate.sh --strict` prints `RESULT: PASSED` |
+| Gate | Command | Observed result |
+|------|---------|-----------------|
+| Package validator | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` | `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=58 categories=17 operator=52 routing_gold_excluded=6 violations=0 warnings=0` |
+| Coverage | the same command with `--coverage` | `COVERAGE recorded=58/58 result_files=1 runs_without_results_csv=0` |
+| One recorded run | `ls .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` | one path, `.skilled/skills/system-skilled-bots/benchmark/reports/2026-11-28--manual-testing-playbook--openbot-parity/results.csv` |
+| Row count | `rg -c '^BOT-0' RUN/results.csv` and `rg -c ',(PASS\|FAIL\|SKIP),' RUN/results.csv` | `58` and `58` |
+| Recorder provenance | `rg -c '^# recorded by record-playbook-run.cjs' RUN/results.csv` | `1` |
+| No `SKIP` row | `rg -c ',SKIP,' RUN/results.csv` | prints nothing and exits 1 |
+| Regression rows | `rg -c '^BOT-0(0[1-9]\|1[0-9]\|2[0-5]),' RUN/results.csv` | `25`, and the search for a `FAIL` among them exits 1 |
+| Filed `FAIL` rows | `rg -c ',FAIL,' RUN/results.csv` | `2`, BOT-036 and BOT-038, both in `scratch/failures.md` under Product defects with phase 002 and requirement 002 REQ-005 |
+| Benchmark index row | `rg -n '^\| Executed \| Folder \|' .skilled/skills/system-skilled-bots/benchmark/reports/README.md` and `rg -c 'manual-testing-playbook--openbot-parity'` on that file | line 24 and `1` |
+| Deep-loop rows | `rg -c '^DLR-0(02\|23\|64),'` on the deep-loop `results.csv` and the provenance count on that file | `3` and `1`, at 2 PASS and 1 FAIL |
+| Contract re-check | `rg -c '^\| BOT-0' scratch/contract-recheck.md` and the 25-line path sweep | `33` and `25` |
+| No stale verb | `rg -c 'pbots check'` over the playbook | exits 1 |
+| Packet validator | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios --strict` | `RESULT: PASSED` with `Errors: 0  Warnings: 0`, after `repair-derived.cjs --apply` re-derived this folder's `graph-metadata.json` |
 <!-- /ANCHOR:verification -->
 
 ---
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-<!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **The corpus is authored and not yet executed.** Phases 001 to 011 are built in parallel, so the nine verbs and the two fields the corpus drives are absent from the tree the dry run was taken on. Run the corpus once those phases land, and each row becomes a `PASS` or a `FAIL` about behavior rather than a blocker. AC-013 then refuses a `SKIP` whose reason is a missing verb or field.
-2. **The scenario files were authored before the contracts were reconciled.** T050 re-checks all 33 files against `contracts/cli-json.md`, `contracts/refusals.md` and `design/refusal-catalogue.md` before execution, because a file that asserts a field name, a verb or a refusal form the contracts do not carry records a false `FAIL` against a correct product.
-3. **BOT-058 reads its port from the transport source.** The Signal transport names no port in a frozen contract, so the scenario greps the port from `channel-signal.ts` at run time and records `SKIP` when the source names none. A frozen port constant would remove the guess.
-4. **The feature catalog has no entry for the ten new categories.** The 33 new catalog rows carry a dash in the last column rather than a link to a near neighbour, so the catalog needs its own pass before those rows can point anywhere.
+1. **The install refuses a sub-floor cron under the wrong name.** BOT-036 and BOT-038 record `FAIL` because `bots schedule install` prints `bots: checker-failed: FAIL: routine-floor-15-minutes: ...` where `contracts/refusals.md` section 3 names `bots: routine-floor-15-minutes`. The installer runs the checker in its preflight and surfaces the checker's line under `checker-failed`, so an operator never sees the floor refusal by its own name. Filed against 002 REQ-005 in `scratch/failures.md` for the deep-review phase.
+2. **DLR-023 has no test for the expanded-label collision.** The suite passes 112 of 112 and holds no case for the check at `lib/deep-loop/executor-config.ts:1346`. No commit since 79519553b62 touched that file or its test, so the gap predates this build and is filed under Outside this build rather than against 007 or 008.
+3. **Three launchd override entries outlive their jobs.** `launchctl print-disabled` holds `=> enabled` entries for `com.skilled.bots.local_2fbots-playbook.pb-weekday.0`, `pb-slot.0` and `pb-fifteen.0`, and none of the three holds a job. macOS keeps the entry after `launchctl enable` and only root can remove it. `launchctl list` and `~/Library/LaunchAgents` hold only `com.skilled.deem-update` and `com.skilled.orphan-sweep`, no `skilled-bots` keychain item exists and no `~/stub-receipts` folder exists.
+4. **The transcripts quote the operator's own user name and temp paths.** The 61 files under `scratch/transcripts/` carry the absolute paths the run used, including the operator's home directory and `/var/folders` temp roots. They are evidence of one machine's run, so a reader on another machine sees paths that do not exist there.
 <!-- /ANCHOR:limitations -->
 
 ---
-
-

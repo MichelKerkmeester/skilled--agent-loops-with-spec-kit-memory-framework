@@ -1,7 +1,7 @@
 ---
 title: "BOT-037 -- An until check sets completed only when it exits zero"
 description: "This scenario proves that a completed run runs `until_check`, that a non-zero check records `met: false` and leaves the bot enabled, that a zero check records `untilMetAt` and sets the `completed` switch, that a later run is refused `routine-completed`, and that the three malformed until blocks are refused by name."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-037 -- An until check sets completed only when it exits zero
@@ -26,7 +26,7 @@ An outcome that never completes is a routine that runs forever, and an outcome t
 - Real user request: `My bot should stop once its summary exists. Run it until that happens, then show me it refuses to run again.`
 - Prompt: `My bot should stop once its summary exists. Run it until that happens, then show me it refuses to run again.`
 - Expected execution process: build the world with a bot carrying an until and a check, run a short loop that creates the file before the second run, read the records and the routine row, run once more, then add the three malformed bots and run each.
-- Expected signals: the first record carries `until.met` false, the second carries true with `untilMetAt` stamped, the routine row reads `completed`, the next run exits 4 with `routine-completed`, and the three malformed bots exit 4 with their own names.
+- Expected signals: the first record carries `until.met` false, the second carries true with `untilMetAt` stamped, the routine row reads `completed`, the next run exits 4 with `routine-completed` and the three malformed bots exit 4 with `definition-malformed` naming their own reason.
 - Desired user-visible outcome: the operator sees the bot stop exactly when its outcome is met and sees each malformed block rejected with a name.
 - Pass/fail: PASS if the check decides the switch, the completed refusal follows and all three malformed blocks are refused. FAIL if the switch is set on a failed check, the refusal is missing or a malformed block runs.
 
@@ -53,7 +53,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
-mkdir -p "$W/checkout/bots/pb-until" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
+mkdir -p "$W/checkout/bots/pb-until" "$W/checkout/notes" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
 printf '{"identity": "local/bots-playbook", "stateRoot": "%s"}\n' "$W/state" > "$W/checkout/bots/config.json"
@@ -77,7 +77,7 @@ pbots run pb-until; echo "exit=$?"
 mkdir -p "$W/checkout/bots/pb-prose"
 printf -- '---\nid: pb-prose\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nroutine:\n  what: Prose only.\n  starts:\n    - kind: manual\n  does: act\n  until: The operator is happy.\n---\nProse only.\n' > "$W/checkout/bots/pb-prose/BOT.md"
 pbots run pb-prose; echo "exit=$?"
-pbots routines --json | grep -o '"botId":"pb-prose"[^}]*'
+pbots routines --json | grep -o '"botId": "pb-prose"'
 # 7. Turn 5: a check with no until is refused.
 mkdir -p "$W/checkout/bots/pb-check"
 printf -- '---\nid: pb-check\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nroutine:\n  what: Check only.\n  starts:\n    - kind: manual\n  does: act\n  until_check: test -s notes/summary.md\n---\nCheck only.\n' > "$W/checkout/bots/pb-check/BOT.md"
@@ -104,7 +104,7 @@ rm -rf "$W" && unset -f pbots records
 
 ### Turn 3 -- a completed routine refuses to run
 
-- Expected: `bots: routine-completed` and `exit=4`.
+- Expected: `bots: pb-until refused before dispatch (routine-completed)` and `exit=4`.
 
 ### Turn 4 -- prose with no check never completes
 
@@ -112,11 +112,11 @@ rm -rf "$W" && unset -f pbots records
 
 ### Turn 5 -- a check with no until is refused
 
-- Expected: `bots: routine-until-check-without-outcome` and `exit=4`.
+- Expected: `bots: pb-check refused before dispatch (definition-malformed): routine-until-check-without-outcome` and `exit=4`.
 
 ### Turn 6 -- a metacharacter in the until is refused
 
-- Expected: `bots: routine-until-shell-metacharacters` and `exit=4`.
+- Expected: `bots: pb-meta refused before dispatch (definition-malformed): routine-until-shell-metacharacters` and `exit=4`.
 
 ### Turn 7 -- only the completed bot stopped
 
@@ -126,9 +126,9 @@ rm -rf "$W" && unset -f pbots records
 
 - `{"met":false}` then `{"met":true}` on the first two records.
 - `switch` reading `completed` with `untilMetAt` stamped.
-- `bots: routine-completed` and `exit=4` on the fourth run.
-- `bots: routine-until-check-without-outcome` and `exit=4` on turn 5.
-- `bots: routine-until-shell-metacharacters` and `exit=4` on turn 6.
+- `bots: pb-until refused before dispatch (routine-completed)` and `exit=4` on the fourth run.
+- `bots: pb-check refused before dispatch (definition-malformed): routine-until-check-without-outcome` and `exit=4` on turn 5.
+- `bots: pb-meta refused before dispatch (definition-malformed): routine-until-shell-metacharacters` and `exit=4` on turn 6.
 - `pb-prose` still `enabled` with a null `untilMetAt`.
 
 ### Evidence
@@ -143,9 +143,9 @@ The three loop lines with their exits, the three record lines, both routine JSON
 
 ### Failure Triage
 
-1. The first record carries no `until` object: the check did not run. Read the completed-run branch in `runner.ts` and confirm it calls the precheck helper.
+1. The first record carries no `until` object: the check did not run. Read the completed-run branch in `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` and confirm it calls the precheck helper.
 2. The first record reads `{"met":true}`: the check's exit status is inverted. Read the outcome mapping.
-3. The switch reads `enabled` after a zero check: the switch write is missing. Read the three writes in `specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/design/state-machines.md` section 2.
+3. The switch reads `enabled` after a zero check: the switch write is missing. Read the three writes in `specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/design/state-machines.md` section 5.
 4. The fourth run exits 0: the completed check is missing beside the disabled check. Read the refusal order in `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md`.
 5. `pb-prose` completes: an until with no check must never set the switch. Read the guard.
 6. `pb-meta` runs: the metacharacter scan is missing. Read the until validator.
@@ -170,7 +170,7 @@ The three loop lines with their exits, the three record lines, both routine JSON
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Owns the switch, `untilMetAt` and the three refusals |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
-The check and the record shape are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:168]. The three until rules are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:180].
+The check and the record shape are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:174]. The three until rules are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:186].
 
 ---
 

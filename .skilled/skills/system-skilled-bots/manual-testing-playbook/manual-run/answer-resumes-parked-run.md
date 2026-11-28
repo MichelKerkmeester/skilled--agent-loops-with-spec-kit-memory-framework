@@ -1,7 +1,7 @@
 ---
 title: "BOT-015 -- Answering a needs-you item resumes the parked run"
 description: "This scenario validates the answer path for `BOT-015`. It focuses on `bots answer` queueing one resume request, a repeated answer staying a duplicate and the drain running the resumed bot to completion."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-015 -- Answering a needs-you item resumes the parked run
@@ -87,7 +87,7 @@ rm -rf "$W" && unset -f pbots records
 - Drain: one line `<request id> ran` and `exit=0`.
 - Both files exist in the checkout.
 - Inbox: `bots: no open or expired needs-you items`.
-- `records` prints two `pb-park` lines: the parked run with `blockedStop` and the resumed run with `converged`.
+- `records` prints two `pb-park` lines: the parked run with `awaiting-decision` and the resumed run with `converged`.
 
 ### Evidence
 

@@ -1,0 +1,6 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4xN9wjdyvn
+[executor-audit] child stdout 0 bytes, not echoed
+bots: pb-slow run 20261128T190259Z-9ec26dd0 failed: timeout (class environment)
+exit=1 seconds=5
+20261128T190259Z-9ec26dd0 | pb-slow | timeout | environment | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+block exit=0

@@ -1,45 +1,43 @@
-BOT-033 -- A terminal chat links with a one-time code and answers a prompt by number
-phase 011-messaging-channels, REQ-015
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.dh86kxupEo
+bots: channel-unlinked: telegram:terminal-x
+exit=4
+bots: channel-roster-missing: add an owner first
+exit=4
+exit=0
+bots: telegram link code 798501, valid for 5 minutes
+exit=0
+telegram | 798501 | michelkerkmeester | 2026-11-28T19:08:29.734Z
+[executor-audit] child stdout 128 bytes, not echoed
+pb-ask › needs you: Ship the release notes now or wait for review? (item 20261128T190329Z-42560969)
+Skilled bot pb-ask
+Run 20261128T190329Z-42560969: needs your decision
+Reason: awaiting-decision
+Needs-you item 20261128T190329Z-42560969: Ship the release notes now or wait for review?
+Record: <bots state>/local%2Fbots-playbook/records/20261128T190329Z-42560969.json
 
-$ node .skilled/bin/bots.cjs channel
-bots: unknown verb: channel
-usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]
+Reply with a number:
+1  ship now
+2  wait for review
+exit=0
+Skilled bot pb-ask
+Run 20261128T190329Z-42560969: needs your decision
+Reason: awaiting-decision
+Needs-you item 20261128T190329Z-42560969: Ship the release notes now or wait for review?
+Record: <bots state>/local%2Fbots-playbook/records/20261128T190329Z-42560969.json
 
-verbs:
-  run <id> [--schedule-index <n>]
-                 run one bot now, in the shared checkout or, for a worktree
-                 bot, in its own worktree; only the installed schedule passes
-                 --schedule-index, so the run records the slot it fired for
-  disable <id>   stop every run of a bot until enabled, and its installed schedule
-  enable <id>    lift a disable; for an installed schedule, recheck it and let it fire
-  pause <id>     hold a bot's runs after the lease until resumed
-  resume <id>    lift a pause (not the resume of a parked run)
-  inbox          list open and expired needs-you items
-  enqueue <id> --source <name> (--event-id <id> | --key <key>)
-                 [--prompt <text>] [--origin <text>] [--fired-slot <slot>]
-                 queue one run request; an event sent twice is a duplicate
-  enqueue --git-commit <sha>
-                 queue one request per bot with a git-hook trigger, when
-                 bots/config.json sets gitHookTrigger (the post-commit hook)
-  drain [--scheduled]
-                 claim every queued request once, run it, and route the outcome;
-                 --scheduled backs off after a setup fault (the drain job uses it)
-  schedule install <id>
-                 install a cron bot's schedule, held disabled until bots enable;
-                 the id drain installs this repository's queue-drain job
-  schedule uninstall <id>
-                 remove a schedule and sweep this repository's orphaned ones
-  answer <item-id> <text>
-                 answer a needs-you item and queue the run that continues it
-  status [--json] [--rebuild] [--all] [--unregister <owner/name>]
-                 show every installed bot, its last run and delivery, and open
-                 needs-you items, from the status index; --rebuild rebuilds the
-                 index from run records, --unregister hides an identity's rows
-                 and deletes nothing, --all shows hidden identities too
-
-exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision
-exit=2
-
-Blocker: the channel verb is absent from the CLI verb table, so the block cannot link a chat.
-
-The scenario block was not run past its first turn, because the verb or the field it needs is absent. The verdict is SKIP with the blocker above, per the corpus rule that a scenario which cannot run records SKIP rather than a silent pass.
+Reply with a number:
+1  ship now
+2  wait for review
+Answer 1 recorded for item 20261128T190329Z-42560969 by michelkerkmeester. The run resumes.
+exit=0
+20261128T190329Z-42560969 | decision | answered | {"text":"ship now","answeredAt":"2026-11-28T19:03:30.618Z","by":"michelkerkmeester","scope":"once"} | {"kind":"post","action":"Ship the release notes now or wait for review?","rung":"kind","scope":"once","grantedBy":"michelkerkmeester","grantedAt":"2026-11-28T19:03:30.618Z"}
+answered	20261128T190329Z-42560969	pb-ask	post	kind	once	created 2026-11-28T19:03:30.111Z	expires 2026-12-05T19:03:30.111Z
+	Ship the release notes now or wait for review?
+	- ship now
+	- wait for review
+	answered 2026-11-28T19:03:30.618Z by michelkerkmeester scope once
+exit=0
+[executor-audit] child stdout 128 bytes, not echoed
+rq-3b5bcdfa5f0f089626621398d8e8b518 ran
+exit=0
+block exit=0

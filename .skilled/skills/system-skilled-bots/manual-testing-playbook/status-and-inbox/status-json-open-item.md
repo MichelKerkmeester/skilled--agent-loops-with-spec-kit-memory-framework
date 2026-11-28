@@ -1,7 +1,7 @@
 ---
 title: "BOT-023 -- Status and the inbox agree on an open needs-you item"
 description: "This scenario validates status and the inbox for `BOT-023`. It focuses on a parked run's item showing in text status, in `--json` status and in the inbox under the same item id."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-023 -- Status and the inbox agree on an open needs-you item
@@ -28,7 +28,7 @@ Operators run the exact prompt and command sequence for `BOT-023` and confirm th
 - Real user request: `What do my bots need from me right now? Give it to me as JSON too.`
 - Prompt: `What do my bots need from me right now? Give it to me as JSON too.`
 - Expected execution process: build the world with an asking bot, run it until it parks, read text status, JSON status and the inbox, then remove the world.
-- Expected signals: the run exits 5 and names an item id. Text status prints an `open` line with that item id ending `see bots inbox`. The JSON parses and holds the item id. The inbox lists the same id as `open`.
+- Expected signals: the run exits 5 and names an item id. Text status prints a `needs-you` line with that item id ending `see bots inbox`. The JSON parses and holds the item id. The inbox lists the same id as `open`.
 - Desired user-visible outcome: the operator sees one open question, the same in every view.
 - Pass/fail: PASS if all three views carry the run's item id and the JSON parses. FAIL if any view misses the item, the ids differ or the JSON does not parse.
 
@@ -79,7 +79,7 @@ rm -rf "$W" && unset -f pbots records
 ### Expected
 
 - `bots: pb-query run <run id> is waiting on a decision: item <item id>. See bots inbox.` and `exit=5`, then `item: <item id>`.
-- Text status: a line `open<TAB>local/bots-playbook<TAB>pb-query<TAB>item <item id><TAB>run <run id><TAB>expires ...<TAB>see bots inbox` and `exit=0`.
+- Text status: a line `needs-you<TAB>local/bots-playbook<TAB>pb-query<TAB>item <item id><TAB>run <run id><TAB>expires ...<TAB>see bots inbox` and `exit=0`. The status item row's state is `needs-you` or `expired`, while `open` is the inbox item's state.
 - JSON status: `exit=0`, then `json ok, item present: true`.
 - Inbox: `open<TAB><item id><TAB>pb-query...`, the question `Publish the notes today?` and `exit=0`.
 

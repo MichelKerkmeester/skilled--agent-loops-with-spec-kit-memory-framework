@@ -1,0 +1,7 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.JWkylzoP0S
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-tree run 20261128T190318Z-aba41aa9 completed
+exit=0
+20261128T190318Z-aba41aa9 | pb-tree | converged | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.JWkylzoP0S/wt/001-bot-pb-tree | {"postureSource":"definition","baseCommit":"845466c47324526fb09a1c385b2e38bb60d88d47","links":[],"createdDirs":[],"setupMs":236,"disposition":"removed","keptReason":null,"detail":"base from env"}
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.JWkylzoP0S/checkout  845466c [main]
+block exit=0

@@ -1,45 +1,47 @@
-BOT-057 -- Both byte caps refuse before the prompt is built
-phase 009-skills, REQ-003
-
-$ node .skilled/bin/bots.cjs skill
-bots: unknown verb: skill
-usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]
-
-verbs:
-  run <id> [--schedule-index <n>]
-                 run one bot now, in the shared checkout or, for a worktree
-                 bot, in its own worktree; only the installed schedule passes
-                 --schedule-index, so the run records the slot it fired for
-  disable <id>   stop every run of a bot until enabled, and its installed schedule
-  enable <id>    lift a disable; for an installed schedule, recheck it and let it fire
-  pause <id>     hold a bot's runs after the lease until resumed
-  resume <id>    lift a pause (not the resume of a parked run)
-  inbox          list open and expired needs-you items
-  enqueue <id> --source <name> (--event-id <id> | --key <key>)
-                 [--prompt <text>] [--origin <text>] [--fired-slot <slot>]
-                 queue one run request; an event sent twice is a duplicate
-  enqueue --git-commit <sha>
-                 queue one request per bot with a git-hook trigger, when
-                 bots/config.json sets gitHookTrigger (the post-commit hook)
-  drain [--scheduled]
-                 claim every queued request once, run it, and route the outcome;
-                 --scheduled backs off after a setup fault (the drain job uses it)
-  schedule install <id>
-                 install a cron bot's schedule, held disabled until bots enable;
-                 the id drain installs this repository's queue-drain job
-  schedule uninstall <id>
-                 remove a schedule and sweep this repository's orphaned ones
-  answer <item-id> <text>
-                 answer a needs-you item and queue the run that continues it
-  status [--json] [--rebuild] [--all] [--unregister <owner/name>]
-                 show every installed bot, its last run and delivery, and open
-                 needs-you items, from the status index; --rebuild rebuilds the
-                 index from run records, --unregister hides an identity's rows
-                 and deletes nothing, --all shows hidden identities too
-
-exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision
-exit=2
-
-Blocker: the skill verb is absent from the CLI verb table, so the block cannot reach either byte cap.
-
-The scenario block was not run past its first turn, because the verb or the field it needs is absent. The verdict is SKIP with the blocker above, per the corpus rule that a scenario which cannot run records SKIP rather than a silent pass.
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.awnXBmIIqB
+pb-exact 16384
+pb-over 16385
+pb-sum-a 10240
+pb-sum-b 10241
+pb-sum-c 10240
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-exact run 20261128T194759Z-6b34aa6d completed
+exit=0
+bots: pb-over refused before dispatch (skill-too-large): pb-over is 16385 bytes, over 16384
+exit=4
+1
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-sum-exact run 20261128T194800Z-ec767b23 completed
+exit=0
+bots: pb-sum refused before dispatch (skills-over-budget): pb-sum-b takes the list to 20481 bytes, over 20480
+exit=4
+1
+bots: pb-dup refused before dispatch (definition-malformed): skills-duplicate
+exit=4
+bots: pb-badname refused before dispatch (definition-malformed): skills-name-invalid
+exit=4
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/tool (from config)
+PASS: definition: bots/nightly-digest/BOT.md parses as nightly-digest
+PASS: executor-bounds: bots/nightly-digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/nightly-digest/BOT.md: shared
+PASS: posture: bots/nightly-digest/BOT.md: cli-codex honors sandbox workspace-write
+FAIL: skills-too-large: nightly-digest: sk-git is 32668 bytes, over 16384
+PASS: schedule: bots/nightly-digest/BOT.md: "0 9 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/nightly-digest/BOT.md: "0 9 * * *" fires at most every 15 minutes
+PASS: label: bots/nightly-digest/BOT.md: com.skilled.bots.local_2ftool.nightly-digest.0
+exit=1
+1
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/tool (from config)
+PASS: definition: bots/nightly-digest/BOT.md parses as nightly-digest
+PASS: executor-bounds: bots/nightly-digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/nightly-digest/BOT.md: shared
+PASS: posture: bots/nightly-digest/BOT.md: cli-codex honors sandbox workspace-write
+FAIL: skills-over-budget: nightly-digest: sk-doc takes the list to 27074 bytes, over 20480
+PASS: schedule: bots/nightly-digest/BOT.md: "0 9 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/nightly-digest/BOT.md: "0 9 * * *" fires at most every 15 minutes
+PASS: label: bots/nightly-digest/BOT.md: com.skilled.bots.local_2ftool.nightly-digest.0
+exit=1
+1
+block exit=0

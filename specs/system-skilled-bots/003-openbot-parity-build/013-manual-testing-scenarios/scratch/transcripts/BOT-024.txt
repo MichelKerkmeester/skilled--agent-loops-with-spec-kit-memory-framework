@@ -1,0 +1,27 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.l8Tn4G2z6G
+bots: warning: no installed schedule found for pb-drift; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: pb-drift no longer disabled
+exit=0
+bots: enqueued rq-1a4d04574f85b4649c31438d2bc9bfd1
+exit=0
+rq-1a4d04574f85b4649c31438d2bc9bfd1 quarantined: definition-drifted
+exit=0
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.l8Tn4G2z6G/state/local%2Fbots-playbook/requests/inbox:
+
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.l8Tn4G2z6G/state/local%2Fbots-playbook/requests/quarantine:
+rq-1a4d04574f85b4649c31438d2bc9bfd1.json
+rq-1a4d04574f85b4649c31438d2bc9bfd1.json.reason.json
+definition-drifted | bots/pb-drift/BOT.md changed since the enable approval at 2026-11-28T19:03:21.640Z; review the change, then run bots enable pb-drift or run it by hand to approve it
+ls: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.l8Tn4G2z6G/acct/stub-receipts: No such file or directory
+bots: warning: no installed schedule found for pb-drift; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: pb-drift no longer disabled
+exit=0
+bots: enqueued rq-cc3435679cc4751575ef19825c872f31
+exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+rq-cc3435679cc4751575ef19825c872f31 ran
+exit=0
+       1
+20261128T190322Z-1e74a39c | pb-drift | definition-drifted | operator | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+20261128T190322Z-57b7a7e8 | pb-drift | converged | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+block exit=0

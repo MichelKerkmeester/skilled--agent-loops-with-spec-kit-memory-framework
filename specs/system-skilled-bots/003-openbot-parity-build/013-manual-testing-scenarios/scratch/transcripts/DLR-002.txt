@@ -1,0 +1,520 @@
+DLR-002 -- Executor audit
+TRANSCRIPT OF ONE EXECUTION
+
+Scenario file: .skilled/skills/system-deep-loop/runtime/manual-testing-playbook/executor/executor-audit.md
+Feature catalog entry: .skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md
+Recorded at: 2026-11-28T19:03:00Z
+Repository root: /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios
+Operator: dispatched worker, persona @code
+
+Scenario section 3 prerequisites, checked:
+- Working directory is repository root. The scenario's own test command changes into
+  .skilled/skills/system-deep-loop/runtime, which is the directory the brief names.
+- runtime/ source tree is present.
+- Feature catalog entry exists at feature-catalog/executor/executor-audit.md. Read below.
+
+================================================================================
+STEP 0 -- READ THE FEATURE CATALOG ENTRY (brief requirement)
+================================================================================
+
+COMMAND
+  read .skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md
+
+OUTPUT (65 lines, read in full)
+  Frontmatter: title "Executor audit", version 1.4.2.0, trigger phrases
+  "executor audit", "executor-audit.ts", "audit executor", "recursion guard",
+  "dispatch-failure emission".
+  Section 2 HOW IT WORKS names these functions, types and identifiers:
+    - the recursion guard, exit 3, reason `recursion-guard-<layer>`
+    - the five layers: lineage, stack, ancestry, env, lockfile
+    - `SPECKIT_CLI_DISPATCH_STACK`
+    - `SPECKIT_ALLOW_HOST_SESSION_EXECUTOR`, exact value `1`
+    - `CLAUDE_CODE_SESSION_ID`
+    - `recursionGuardRelaxed`
+    - `stdoutLogPath`, `onStdout`, `completionCheck`, `maxBuffer`
+    - `iterations/iteration-NNN.out`
+  Section 3 names lib/deep-loop/executor-audit.ts as the implementation and
+  tests/unit/executor-audit.vitest.ts as the primary regression coverage.
+
+EXIT STATUS
+  0 (file read succeeded)
+
+================================================================================
+STEP 1 -- SCENARIO COMMAND 1: INSPECT lib/deep-loop/executor-audit.ts
+================================================================================
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios/.skilled/skills/system-deep-loop/runtime && rg -n 'export function validateExecutorDispatchAllowed|export function buildExecutorAuditRecord|export function emitDispatchFailure|export function runAuditedExecutorCommand|export function runAuditedExecutorCommandAsync|export function writeFirstRecordExecutor|export function appendExecutorAuditToLastRecord|export function formatRecursionGuardRefusal|export function buildExecutorDispatchEnv|export function classifyExecutorUnavailable|export type RecursionGuardLayer|export type RecursionGuardFailureReason|export type DispatchFailureReason|export const RECURSION_GUARD_EXIT_CODE|export const HOST_SESSION_EXECUTOR_ENV' lib/deep-loop/executor-audit.ts
+
+OUTPUT
+42:export const HOST_SESSION_EXECUTOR_ENV = 'SPECKIT_ALLOW_HOST_SESSION_EXECUTOR' as const;
+47:export const RECURSION_GUARD_EXIT_CODE = 3;
+49:export type DispatchFailureReason =
+59:export type RecursionGuardLayer = 'lineage' | 'stack' | 'ancestry' | 'env' | 'lockfile';
+60:export type RecursionGuardFailureReason =
+1027:export function validateExecutorDispatchAllowed(
+1129:export function formatRecursionGuardRefusal(
+1150:export function buildExecutorDispatchEnv(
+1184:export function buildExecutorAuditRecord(
+1334:export function writeFirstRecordExecutor(
+1404:export function emitDispatchFailure(
+1447:export function classifyExecutorUnavailable(stdout: string, stderr: string): string | null {
+1589:export function runAuditedExecutorCommand(requested: RunAuditedExecutorCommandInput): number {
+1929:export function appendExecutorAuditToLastRecord(stateLogPath: string, executor: ExecutorConfig, sessionId?: string): void {
+
+EXIT STATUS
+  0
+
+NOTE
+  `runAuditedExecutorCommandAsync` did not match this pattern because it is declared
+  `export async function`. It is present at line 1777, confirmed in the full export
+  listing captured in STEP 1b.
+
+--------------------------------------------------------------------------------
+STEP 1b -- FULL EXPORT SURFACE OF lib/deep-loop/executor-audit.ts
+--------------------------------------------------------------------------------
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios/.skilled/skills/system-deep-loop/runtime && rg -n '^(export )?(async )?function |^export (type|interface|const|class) ' lib/deep-loop/executor-audit.ts
+
+OUTPUT
+37:export const CLI_DISPATCH_STACK_ENV = 'SPECKIT_CLI_DISPATCH_STACK' as const;
+38:export const FANOUT_LINEAGE_ENV = 'SPECKIT_FANOUT_LINEAGE_ID' as const;
+42:export const HOST_SESSION_EXECUTOR_ENV = 'SPECKIT_ALLOW_HOST_SESSION_EXECUTOR' as const;
+47:export const RECURSION_GUARD_EXIT_CODE = 3;
+49:export type DispatchFailureReason =
+59:export type RecursionGuardLayer = 'lineage' | 'stack' | 'ancestry' | 'env' | 'lockfile';
+60:export type RecursionGuardFailureReason =
+67:export type ExecutorDispatchAllowedResult =
+236:export function readMistralVibeSignInKey(): string | null {
+310:function getExecutorKind(config: ExecutorConfig): ExecutorKind {
+314:function isAllowedExecutorEnvKey(key: string, kind: ExecutorKind): boolean {
+327:function recursionReasonForLayer(layer: RecursionGuardLayer): RecursionGuardFailureReason {
+333:function applyHostSessionRelaxation(
+348:function splitDispatchStack(stack: string | undefined): string[] {
+355:function commandLineContainsBinary(commandLine: string, binary: string): boolean {
+368:function readProcAncestorFrame(pid: number): AncestorFrame | null {
+393:function readPsAncestorFrame(pid: number): AncestorFrame | null {
+434:export function readAncestorCmdlines(startPid: number = process.ppid): string[] {
+461:function getDefaultStatePaths(kind: ExecutorKind, env: Record<string, string | undefined>): string[] {
+479:function candidateLockfileNames(kind: ExecutorKind): string[] {
+491:function pathIsReadableDirectory(path: string): boolean {
+499:function findLastNonEmptyLineIndex(lines: string[]): number {
+509:function isObjectRecord(value: unknown): value is Record<string, unknown> {
+513:function readJsonlFile(stateLogPath: string): {
+526:function readJsonlFileAfterTailRepair(stateLogPath: string): ReturnType<typeof readJsonlFile> {
+531:function rewriteJsonlFile(stateLogPath: string, lines: string[], hasTrailingNewline: boolean): void {
+536:function parseJsonlObjectLine(line: string): Record<string, unknown> | null {
+545:function findLatestIterationRecordIndex(lines: string[], iteration: number): number {
+565:function findLatestIterationEvent(lines: string[], iteration: number): Record<string, unknown> | null {
+585:function killProcessGroup(pid: number | undefined, signal: NodeJS.Signals): void {
+601:function normalizeModelId(model: string): string {
+619:export function extractActualModel(stdout: string, kind: ExecutorKind): string | null {
+653:function readEventModelId(event: Record<string, unknown>): string | null {
+674:function pickString(value: unknown): string | null {
+712:function getRunMasterSecret(): string {
+725:export function deriveReceiptKeyForDispatch(dispatchId: string): string {
+733:export function __setRunMasterSecretForTesting(secret: string | undefined): void {
+741:export function __getRunMasterSecretForTesting(): string {
+754:function generateDispatchId(input: RunAuditedExecutorCommandInput): string {
+760:function receiptPaths(receiptDir: string, dispatchId: string): { intentPath: string; completionPath: string } {
+776:function writeReceiptAtomic(receiptPath: string, record: object): void {
+784:function buildReceiptFacts(input: RunAuditedExecutorCommandInput): Record<string, unknown> {
+794:function buildReceiptRecord(
+811:function emitReceiptWriteFailure(
+834:function tryWriteReceipt(
+855:function archivePriorAttempt(receiptDir: string, dispatchId: string): void {
+878:function beginReceipt(input: RunAuditedExecutorCommandInput): ReceiptContext | null {
+902:function completeReceipt(
+929:export function detectSameKindFromStack(stack: string | undefined, kind: ExecutorKind): boolean {
+946:export function detectFromAncestry(kind: ExecutorKind, ancestryCmdlines: string[] = readAncestorCmdlines()): boolean {
+963:export function detectFromRuntimeEnv(
+981:export function detectFromFanoutLineage(
+995:export function detectFromLockfile(kind: ExecutorKind, statePaths: string[] = getDefaultStatePaths(kind, process.env)): boolean {
+1027:export function validateExecutorDispatchAllowed(
+1129:export function formatRecursionGuardRefusal(
+1150:export function buildExecutorDispatchEnv(
+1184:export function buildExecutorAuditRecord(
+1227:export function ledgerModeFor(stateLogPath: string): 'review' | 'research' | null {
+1240:function iterationNamesExecutor(lines: string[], iteration: number): boolean {
+1255:export function gatewayRunDirectory(stateLogPath: string): string {
+1259:function appendThroughGateway(mode: 'review' | 'research', stateLogPath: string, record: Record<string, unknown>): void {
+1284:function canonicalJson(value: unknown): string | undefined {
+1304:export function appendFailureRow(stateLogPath: string, row: Record<string, unknown>, sessionId: string | undefined): void {
+1334:export function writeFirstRecordExecutor(
+1404:export function emitDispatchFailure(
+1447:export function classifyExecutorUnavailable(stdout: string, stderr: string): string | null {
+1519:function assertDispatchEnvAllowed(input: RunAuditedExecutorCommandInput): void {
+1542:function readStdoutTail(filePath: string, size: number): string {
+1563:function echoStdoutFile(filePath: string): void {
+1589:export function runAuditedExecutorCommand(requested: RunAuditedExecutorCommandInput): number {
+1777:export async function runAuditedExecutorCommandAsync(requested: RunAuditedExecutorCommandInput): Promise<number> {
+1929:export function appendExecutorAuditToLastRecord(stateLogPath: string, executor: ExecutorConfig, sessionId?: string): void {
+
+EXIT STATUS
+  0
+
+--------------------------------------------------------------------------------
+STEP 1c -- CATALOG-NAMED IDENTIFIERS INSIDE executor-audit.ts
+--------------------------------------------------------------------------------
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios/.skilled/skills/system-deep-loop/runtime && rg -n 'recursionGuardRelaxed|stdoutLogPath|onStdout|completionCheck|maxBuffer|iterations/iteration-' lib/deep-loop/executor-audit.ts
+
+OUTPUT
+282:  // a child is spawned. Only the synchronous runner reads this field and completionCheck.
+293:  completionCheck?: (exitCode: number, stdout: string, stderr: string) => string | null;
+296:  onStdout?: (stdout: string) => void;
+303:  stdoutLogPath?: string;
+345:  return { ...input, executor: { ...input.executor, recursionGuardRelaxed: verdict.relaxedLayers } as ExecutorConfig };
+1189:    recursionGuardRelaxed?: RecursionGuardLayer[];
+1208:    ...(executor.recursionGuardRelaxed !== undefined ? { recursionGuardRelaxed: executor.recursionGuardRelaxed } : {}),
+1616:  const tempStdoutDir = input.stdoutLogPath === undefined ? mkdtempSync(join(tmpdir(), 'executor-stdout-')) : null;
+1617:  const stdoutLogPath = input.stdoutLogPath ?? join(tempStdoutDir as string, 'stdout.log');
+1621:    mkdirSync(dirname(stdoutLogPath), { recursive: true });
+1622:    const stdoutFd = openSync(stdoutLogPath, 'w');
+1630:        maxBuffer: 10 * 1024 * 1024,
+1637:    const stdoutBytes = statSync(stdoutLogPath).size;
+1638:    stdout = readStdoutTail(stdoutLogPath, stdoutBytes);
+1645:      echoStdoutFile(stdoutLogPath);
+1670:  input.onStdout?.(stdout);
+1719:  if (input.completionCheck && result.status === 0) {
+1720:    const completionFailure = input.completionCheck(result.status, stdout, stderr);
+
+EXIT STATUS
+  0
+
+NOTE
+  `iterations/iteration-` is absent from executor-audit.ts by design. The catalog places
+  that path in dispatch-iteration.cjs, which points `stdoutLogPath` at it. The catalog
+  sentence reads "dispatch-iteration.cjs points the file at iterations/iteration-NNN.out".
+  The executor-audit.ts side of that contract is the `stdoutLogPath` field at line 303,
+  which exists.
+
+--------------------------------------------------------------------------------
+STEP 1d -- SOURCE READ: THE RECURSION GUARD BODY
+--------------------------------------------------------------------------------
+
+COMMAND
+  read lib/deep-loop/executor-audit.ts lines 1027 to 1156
+
+OUTPUT (verbatim, the guard's layer order and the relaxation switch)
+  export function validateExecutorDispatchAllowed(
+    config: ExecutorConfig,
+    context: ExecutorDispatchGuardContext = {},
+  ): ExecutorDispatchAllowedResult {
+    const kind = getExecutorKind(config);
+    if (kind === 'native') {
+      return { allowed: true };
+    }
+
+    const env = context.env ?? process.env;
+
+    // A fan-out lineage IS the executor for its own iteration: it was spawned to do the
+    // work, not to delegate it again. Any further CLI dispatch from inside one is a route
+    // violation regardless of kind, so this layer is checked before the same-kind layers.
+    if (detectFromFanoutLineage(env)) {
+      return {
+        allowed: false,
+        layer: 'lineage',
+        reason: recursionReasonForLayer('lineage'),
+        detail: `${FANOUT_LINEAGE_ENV} is set, so this process is already a fan-out CLI lineage`,
+      };
+    }
+
+    const stack = env[CLI_DISPATCH_STACK_ENV];
+    if (detectSameKindFromStack(stack, kind)) {
+      return {
+        allowed: false,
+        layer: 'stack',
+        reason: recursionReasonForLayer('stack'),
+        detail: `${kind} already appears in ${CLI_DISPATCH_STACK_ENV}`,
+      };
+    }
+
+    const selfPresenceExempt = SELF_PRESENCE_EXEMPT_KINDS.has(kind);
+    const hostSessionAllowed = env[HOST_SESSION_EXECUTOR_ENV] === '1';
+    const relaxedLayers: RecursionGuardLayer[] = [];
+
+    if (!selfPresenceExempt && detectFromAncestry(kind, context.ancestryCmdlines)) {
+      if (hostSessionAllowed) {
+        relaxedLayers.push('ancestry');
+      } else {
+        return {
+          allowed: false,
+          layer: 'ancestry',
+          reason: recursionReasonForLayer('ancestry'),
+          detail: `${kind} executor binary appears in process ancestry`,
+        };
+      }
+    }
+
+    if (detectFromRuntimeEnv(kind, env)) {
+      if (hostSessionAllowed) {
+        relaxedLayers.push('env');
+      } else {
+        const envName = EXECUTOR_SESSION_ENV_BY_KIND[kind] ?? 'runtime session env';
+        return {
+          allowed: false,
+          layer: 'env',
+          reason: recursionReasonForLayer('env'),
+          detail: `${envName} is set for ${kind}`,
+        };
+      }
+    }
+
+    // The switch does not reach this check: an inherited harness state env points a leaf at
+    // the operator's harness state, which is a lineage hazard, not a sign of the host session.
+    if (
+      kind === 'cli-deepseek-harness'
+      && (EXECUTOR_STATE_ENV_BY_KIND[kind] ?? [])
+        .some((name) => {
+          const value = env[name];
+          return typeof value === 'string' && value.trim() !== '';
+        })
+    ) {
+      return {
+        allowed: false,
+        layer: 'env',
+        reason: recursionReasonForLayer('env'),
+        detail: 'dsh state environment is set for cli-deepseek-harness',
+      };
+    }
+
+    const statePaths = context.statePaths ?? getDefaultStatePaths(kind, env);
+    if (!selfPresenceExempt && detectFromLockfile(kind, statePaths)) {
+      return {
+        allowed: false,
+        layer: 'lockfile',
+        reason: recursionReasonForLayer('lockfile'),
+        detail: `${kind} dispatch lockfile exists in runtime state path`,
+      };
+    }
+
+    return relaxedLayers.length > 0 ? { allowed: true, relaxedLayers } : { allowed: true };
+  }
+
+EXIT STATUS
+  0
+
+CONFIRMED AGAINST THE CATALOG
+  - Five layers checked in the catalog's order: lineage, stack, ancestry, env, lockfile.
+  - The switch is read as `env[HOST_SESSION_EXECUTOR_ENV] === '1'`, the exact value `1`.
+  - The switch relaxes only ancestry and env, pushing them into `relaxedLayers`.
+  - The cli-deepseek-harness state-variable check sits outside the switch and still refuses.
+  - The lineage, stack and lockfile layers still refuse with the switch on.
+
+--------------------------------------------------------------------------------
+STEP 1e -- SOURCE READ: buildExecutorAuditRecord
+--------------------------------------------------------------------------------
+
+COMMAND
+  read lib/deep-loop/executor-audit.ts lines 1184 to 1211
+
+OUTPUT (verbatim)
+  executor: ExecutorConfig & {
+    sandboxNarrowedFrom?: string;
+    sandboxWidenedFrom?: string;
+    sandboxEnforcement?: string;
+    recursionGuardRelaxed?: RecursionGuardLayer[];
+  },
+  lineageId?: string,
+): Record<string, unknown> {
+  return {
+    kind: getExecutorKind(executor),
+    model: executor.model,
+    reasoningEffort: executor.reasoningEffort,
+    serviceTier: executor.serviceTier,
+    sandboxMode: executor.sandboxMode,
+    ...(executor.sandboxNarrowedFrom !== undefined ? { sandboxNarrowedFrom: executor.sandboxNarrowedFrom } : {}),
+    ...(executor.sandboxWidenedFrom !== undefined ? { sandboxWidenedFrom: executor.sandboxWidenedFrom } : {}),
+    ...(executor.sandboxEnforcement !== undefined ? { sandboxEnforcement: executor.sandboxEnforcement } : {}),
+    timeoutSeconds: executor.timeoutSeconds,
+    webSearch: executor.liveTools?.webSearch ?? null,
+    configDir: executor.configDir,
+    governor: executor.governor,
+    executable: executor.kind,
+    ...(lineageId !== undefined ? { lineageId } : {}),
+    ...(executor.recursionGuardRelaxed !== undefined ? { recursionGuardRelaxed: executor.recursionGuardRelaxed } : {}),
+  };
+}
+
+EXIT STATUS
+  0
+
+CONFIRMED AGAINST THE CATALOG
+  - `recursionGuardRelaxed` is carried on the audit record only when defined, line 1208.
+  - `configDir` is carried on the audit record, which DLR-064 depends on.
+
+================================================================================
+STEP 2 -- SCENARIO COMMAND 2: INSPECT tests/unit/executor-audit.vitest.ts
+================================================================================
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios/.skilled/skills/system-deep-loop/runtime && rg -n "^describe\(" tests/unit/executor-audit.vitest.ts
+
+OUTPUT
+82:describe('executor-audit', () => {
+840:describe('executor-audit recursion guard: nested cli-codex dispatch', () => {
+961:describe('executor-audit recursion guard: pi self-presence exemption', () => {
+1118:describe('executor-audit: cli-pi environment filter', () => {
+1195:describe('executor-audit: cli-deepseek-harness environment filter', () => {
+1236:describe('executor-audit: cli-mistral-vibe environment filter', () => {
+1312:describe('executor-audit recursion guard: operator host-session switch', () => {
+1439:describe('dispatch receipt write failure detail', () => {
+
+EXIT STATUS
+  0
+
+--------------------------------------------------------------------------------
+STEP 2b -- TEST CASE COUNT AND PARAMETERISED CASES
+--------------------------------------------------------------------------------
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios/.skilled/skills/system-deep-loop/runtime && rg -c "it\(" tests/unit/executor-audit.vitest.ts
+
+OUTPUT
+83
+
+EXIT STATUS
+  0
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios/.skilled/skills/system-deep-loop/runtime && rg -n "it\.each|it\.skip|it\.todo" tests/unit/executor-audit.vitest.ts
+
+OUTPUT
+83:  it.each([
+99:  it.each([
+715:  it.each([
+1014:  it.each(OTHER_KINDS)('still refuses %s on the ancestry layer', (kind, commandLine) => {
+1028:  it.each(OTHER_KINDS)('still refuses %s on the lockfile layer', (kind) => {
+1050:  it.each(['SPECKIT_DEEPSEEK_HARNESS_STATE_DIR', 'DSH_HOME'])('refuses a cli-deepseek-harness dispatch when %s is set', (key) => {
+1371:  it.each([
+
+EXIT STATUS
+  0
+
+NOTE
+  Seven `it.each` blocks expand the 83 declared cases into the 99 tests vitest reports.
+  No `it.skip` and no `it.todo` appear, so nothing in this file is silently skipped.
+
+--------------------------------------------------------------------------------
+STEP 2c -- ASSERTIONS THAT CARRY THE AUDIT-RECORD SIGNAL
+--------------------------------------------------------------------------------
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios/.skilled/skills/system-deep-loop/runtime && rg -n "buildExecutorAuditRecord returns all audit fields|recursionGuardRelaxed|lineageId" tests/unit/executor-audit.vitest.ts
+
+OUTPUT
+150:  it('buildExecutorAuditRecord returns all audit fields for a CLI executor', () => {
+1422:      expect(intent.facts.executor.recursionGuardRelaxed).toEqual(['ancestry', 'env']);
+
+EXIT STATUS
+  0
+
+================================================================================
+STEP 3 -- SCENARIO COMMAND 3: RUN THE MATCHING TEST SUITE
+================================================================================
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios/.skilled/skills/system-deep-loop/runtime && npx vitest run tests/unit/executor-audit.vitest.ts
+
+OUTPUT (verbatim, complete)
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios/.skilled/skills/system-deep-loop/runtime
+
+nested cli-claude-code dispatch refused [recursion-guard-stack]: cli-claude-code already appears in SPECKIT_CLI_DISPATCH_STACK — run the iteration in-process instead of dispatching cli-claude-code again
+[executor-audit] child stdout 18 bytes, not echoed
+[executor-audit] child stdout 18 bytes, not echoed
+resource_exhausted[executor-audit] child stdout 12583239 bytes, not echoed
+[executor-audit] child stdout 25166423 bytes, not echoed
+nested cli-codex dispatch refused [recursion-guard-env]: CODEX_SESSION_ID is set for cli-codex — run the iteration in-process instead of dispatching cli-codex again
+nested cli-codex dispatch refused [recursion-guard-stack]: cli-codex already appears in SPECKIT_CLI_DISPATCH_STACK — run the iteration in-process instead of dispatching cli-codex again
+nested cli-codex dispatch refused [recursion-guard-lineage]: SPECKIT_FANOUT_LINEAGE_ID is set, so this process is already a fan-out CLI lineage — run the iteration in-process instead of dispatching cli-codex again
+nested cli-codex dispatch refused [recursion-guard-ancestry]: cli-codex executor binary appears in process ancestry — run the iteration in-process instead of dispatching cli-codex again
+
+ Test Files  1 passed (1)
+      Tests  99 passed (99)
+   Start at  20:02:54
+   Duration  601ms (transform 52ms, setup 11ms, import 107ms, tests 418ms, environment 0ms)
+
+EXIT STATUS
+  0
+
+READ OF THE SUMMARY LINES
+  "Test Files  1 passed (1)" -- the one file the scenario names ran and passed.
+  "Tests  99 passed (99)" -- no failed test, no skipped test, no todo.
+  "EXIT=0" -- the shell reported success.
+
+================================================================================
+STEP 4 -- SCENARIO COMMAND 4: EVIDENCE THAT PROVES THE EXPECTED SIGNALS
+================================================================================
+
+Expected signal, from the scenario contract: "Runtime behavior matches the source
+contract and primary regression test."
+
+Signal 1 -- the recursion guard exists and refuses with the documented reason shape.
+  Evidence: STEP 1d, `validateExecutorDispatchAllowed` at line 1027, returning
+  `reason: recursionReasonForLayer(layer)` for each of the five layers. The test run
+  printed four real refusals naming `recursion-guard-stack`, `recursion-guard-env`,
+  `recursion-guard-lineage` and `recursion-guard-ancestry`, which is the
+  `recursion-guard-<layer>` shape the catalog documents.
+
+Signal 2 -- the guard exits 3, not 0 and not 64.
+  Evidence: STEP 1, `RECURSION_GUARD_EXIT_CODE = 3` at line 47.
+
+Signal 3 -- executor audit record writing exists and carries the documented fields.
+  Evidence: STEP 1e, `buildExecutorAuditRecord` at line 1184, with `configDir`,
+  `recursionGuardRelaxed` and the conditional `lineageId` spread. Test at line 150,
+  "buildExecutorAuditRecord returns all audit fields for a CLI executor", passed.
+
+Signal 4 -- dispatch-failure emission exists.
+  Evidence: STEP 1, `emitDispatchFailure` at line 1404. The describe block at line 82
+  holds four `emitDispatchFailure` cases, all passed.
+
+Signal 5 -- audited command spawning exists, sync and async.
+  Evidence: STEP 1b, `runAuditedExecutorCommand` at line 1589 and
+  `runAuditedExecutorCommandAsync` at line 1777.
+
+Signal 6 -- the operator host-session switch relaxes only ancestry and env.
+  Evidence: STEP 1d, the two `relaxedLayers.push` calls sit only under the ancestry and
+  env branches. The describe block at line 1312, "operator host-session switch", holds
+  five cases including "still refuses a stack, lineage or lockfile verdict with the
+  switch on", all passed. The receipt assertion at line 1422 expects
+  `['ancestry', 'env']`.
+
+Signal 7 -- the stdout file path replaces the memory buffer, so a long stream cannot
+hit ENOBUFS.
+  Evidence: STEP 1c, `stdoutLogPath` at line 303 and the `maxBuffer: 10 * 1024 * 1024`
+  at line 1630 bounding stderr only. The run printed "child stdout 25166423 bytes, not
+  echoed", a 25 MB stream, and the case passed.
+
+Signal 8 -- every function and type the feature catalog names still exists.
+  Evidence: STEP 1, STEP 1b and STEP 1c. Every named anchor resolved with `rg -n` and
+  every one exited 0. No anchor is missing.
+
+================================================================================
+STEP 5 -- SCENARIO COMMAND 5: VERDICT
+================================================================================
+
+VERDICT: PASS
+
+REASON
+  The suite exits 0 with 99 passed and no failed test, and every function and type the
+  feature catalog names still exists in lib/deep-loop/executor-audit.ts at the line
+  recorded above.
+
+PASS RULE APPLIED, QUOTED FROM THE BRIEF
+  "PASS when the suite exits 0 with no failed test and every named anchor exists."
+
+BOTH CONDITIONS
+  Suite exits 0 with no failed test: MET. "Tests  99 passed (99)", EXIT=0.
+  Every named anchor exists: MET. Fifteen export anchors, six catalog identifiers and
+  the two runner functions all resolved.
+
+NO FAIL CONDITION TRIGGERED
+  No missing anchor. No failing test.
+
+================================================================================
+END OF TRANSCRIPT
+================================================================================

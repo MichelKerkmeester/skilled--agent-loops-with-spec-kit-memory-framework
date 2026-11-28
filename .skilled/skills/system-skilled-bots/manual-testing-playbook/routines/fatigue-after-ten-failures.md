@@ -1,7 +1,7 @@
 ---
 title: "BOT-039 -- Ten consecutive failures fatigue a bot and one enable brings it back"
 description: "This scenario proves that ten consecutive failed runs set the `disabled` switch, record `fatiguedAt` and raise one needs-you item under the bot's own id, that a later run is refused `routine-fatigued`, and that `bots enable` answers the item, clears the record and restarts the count."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-039 -- Ten consecutive failures fatigue a bot and one enable brings it back
@@ -46,7 +46,7 @@ A bot that fails every minute forever is a bot that fills the state root with re
 
 ### Commands
 
-Run from the repository root in a POSIX shell. One block, eight turns.
+Run from the repository root in a POSIX shell. One block, seven turns.
 
 ```bash
 # 1. Build a throwaway world with one bot and a failing executor.
@@ -79,6 +79,7 @@ pbots run pb-fail; echo "exit=$?"
 # 7. Turn 5: enable the bot, which answers the item and clears the record.
 pbots enable pb-fail; echo "exit=$?"
 pbots inbox; echo "exit=$?"
+pbots inbox --all; echo "exit=$?"
 # 8. Turn 6: the row returns to enabled with a zero streak.
 pbots routines --json; echo "exit=$?"
 # 9. Turn 7: the next run dispatches again.
@@ -99,17 +100,19 @@ rm -rf "$W" && unset -f pbots records
 
 ### Turn 3 -- one item under the bot's own id
 
-- Expected: one inbox line naming `pb-fail` rather than a sentinel, carrying the fatigue notice and the tenth run's id.
+- Expected: one inbox entry whose first line reads `open` and names `pb-fail` rather than a sentinel, and whose second line carries the fatigue notice.
 - Expected: the item's id equals the tenth run's id.
 
 ### Turn 4 -- a fatigued bot is refused by name
 
-- Expected: `bots: routine-fatigued` and `exit=4`, with no eleventh record written.
+- Expected: `bots: pb-fail refused before dispatch (routine-fatigued)` and `exit=4`.
+- Expected: an eleventh record whose `exit.reason` reads `routine-fatigued`, because a run refused before dispatch writes a record and starts no child.
 
 ### Turn 5 -- the enable answers the item
 
-- Expected: `bots: pb-fail enabled` and `exit=0`.
-- Expected: the inbox now lists the item as answered rather than open, and no resume request is queued.
+- Expected: `bots: pb-fail no longer disabled` and `exit=0`.
+- Expected: `bots: no open or expired needs-you items` and `exit=0`, because the plain inbox hides an answered item.
+- Expected: the item's line under `--all` reads `answered`, and no resume request is queued.
 
 ### Turn 6 -- the row returns to enabled
 
@@ -117,25 +120,25 @@ rm -rf "$W" && unset -f pbots records
 
 ### Turn 7 -- the next run dispatches
 
-- Expected: a run line with `exit=1`, because the executor still fails, and an eleventh record whose `exit.refusal` reads `null`, which proves the run was dispatched rather than refused.
+- Expected: a run line with `exit=1`, because the executor still fails, and a twelfth record whose `exit.refusal` reads `null`, which proves the run was dispatched rather than refused.
 
 ### Expected
 
 - Ten failures, then `switch` reading `fatigued` with a streak of `10`.
 - One item under `pb-fail` whose id is the tenth run's id.
-- `bots: routine-fatigued` and `exit=4` on turn 4.
-- `bots: pb-fail enabled` and `exit=0` on turn 5, with the item answered.
+- `bots: pb-fail refused before dispatch (routine-fatigued)` and `exit=4` on turn 4, with an eleventh record whose `exit.reason` reads `routine-fatigued`.
+- `bots: pb-fail no longer disabled` and `exit=0` on turn 5, with the item answered.
 - `switch` reading `enabled` with a zero streak on turn 6.
-- An eleventh dispatched record on turn 7.
+- A twelfth record on turn 7, dispatched rather than refused.
 
 ### Evidence
 
-The ten loop lines, the ten record lines, both routine JSON outputs, the inbox before and after the enable, the fatigue refusal with its exit and the eleventh record line. The item id must equal the tenth run's id.
+The ten loop lines, the ten record lines, both routine JSON outputs, the inbox before the enable and both inbox forms after it, the fatigue refusal with its exit, the eleventh record line and the twelfth record line. The item id must equal the tenth run's id.
 
 ### Pass / Fail
 
-- **Pass**: the switch trips at ten, the item is raised under the bot's id, the refusal follows and the enable clears the switch, the record and the count.
-- **Fail**: the switch trips early or late, no item is raised, the item sits under a sentinel, the refusal is missing or the enable leaves the record behind.
+- **Pass**: the switch trips at ten, the item is raised under the bot's id, the refusal follows and leaves its own record, and the enable clears the switch, the fatigue record and the count.
+- **Fail**: the switch trips early or late, no item is raised, the item sits under a sentinel, the refusal is missing or leaves no record, or the enable leaves the fatigue record behind.
 - **Skip**: only when `node` or `git` is unavailable, or when the `enable` verb is missing from the CLI's verb table, naming the missing verb and phase 002 as the blocker.
 
 ### Failure Triage
@@ -168,7 +171,7 @@ The ten loop lines, the ten record lines, both routine JSON outputs, the inbox b
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Writes the fatigue item |
 | `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` | Answers the item with the no-resume option |
 
-The ten-failure rule, the item and the enable are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:170].
+The ten-failure rule, the item and the enable are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176].
 
 ---
 

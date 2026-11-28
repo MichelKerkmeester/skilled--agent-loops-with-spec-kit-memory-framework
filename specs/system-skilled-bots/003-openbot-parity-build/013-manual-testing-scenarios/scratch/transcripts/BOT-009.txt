@@ -1,0 +1,13 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QBaiLTmn89
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+FAIL: definition.id-invalid: bots/pb-digest/BOT.md: id-invalid
+exit=1
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+PASS: definition: bots/pb-digest/BOT.md parses as pb-digest
+PASS: executor-bounds: bots/pb-digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-digest/BOT.md: shared
+PASS: posture: bots/pb-digest/BOT.md: cli-codex honors sandbox workspace-write
+exit=0
+block exit=0

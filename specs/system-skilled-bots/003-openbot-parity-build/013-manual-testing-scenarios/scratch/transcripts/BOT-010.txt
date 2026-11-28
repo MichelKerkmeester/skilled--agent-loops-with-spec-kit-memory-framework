@@ -1,0 +1,32 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.fYWWr5HdBB
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+PASS: definition: bots/pb-folder/BOT.md parses as pb-other
+FAIL: folder-id-mismatch: bots/pb-folder/BOT.md: folder pb-folder differs from id pb-other
+PASS: executor-bounds: bots/pb-folder/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-folder/BOT.md: shared
+PASS: posture: bots/pb-folder/BOT.md: cli-codex honors sandbox workspace-write
+PASS: definition: bots/pb-long/BOT.md parses as pb-long
+FAIL: budget.timeoutSeconds-out-of-bounds: bots/pb-long/BOT.md: budget.timeoutSeconds-out-of-bounds (Too big: expected number to be <=3600)
+PASS: isolation: bots/pb-long/BOT.md: shared
+PASS: definition: bots/pb-noiso/BOT.md parses as pb-noiso
+PASS: executor-bounds: bots/pb-noiso/BOT.md: runtime cli-codex within the executor's bounds
+FAIL: isolation-undeclared: bots/pb-noiso/BOT.md: declare isolation in BOT.md or defaultIsolation in bots/config.json
+exit=1
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+PASS: definition: bots/pb-folder/BOT.md parses as pb-other
+FAIL: folder-id-mismatch: bots/pb-folder/BOT.md: folder pb-folder differs from id pb-other
+PASS: executor-bounds: bots/pb-folder/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-folder/BOT.md: shared
+PASS: posture: bots/pb-folder/BOT.md: cli-codex honors sandbox workspace-write
+exit=1
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+PASS: definition: bots/pb-folder/BOT.md parses as pb-other
+FAIL: folder-id-mismatch: bots/pb-folder/BOT.md: folder pb-folder differs from id pb-other
+PASS: executor-bounds: bots/pb-folder/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-folder/BOT.md: shared
+PASS: posture: bots/pb-folder/BOT.md: cli-codex honors sandbox workspace-write
+exit=1
+block exit=0

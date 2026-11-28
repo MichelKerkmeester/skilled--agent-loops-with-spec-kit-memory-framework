@@ -23,4 +23,4 @@ Each row below is one run folder. A run whose result changes gets a new folder. 
 
 | Executed | Folder | Runtime | Result | Verdict | Source |
 |---|---|---|---|---|---|
-| 2026-11-26 | [`2026-11-26--manual-testing-playbook--openbot-parity/`](./2026-11-26--manual-testing-playbook--openbot-parity/README.md) | Mistral Vibe on macOS, node 22, no tty | 33 SKIP | **SKIP** | `source.md` in the run folder |
+| 2026-11-28 | [`2026-11-28--manual-testing-playbook--openbot-parity/`](./2026-11-28--manual-testing-playbook--openbot-parity/README.md) | Mistral Vibe deepseek-flash workers on macOS, node 26, no tty | 56 PASS, 2 FAIL | **FAIL** | `source.md` in the run folder |
