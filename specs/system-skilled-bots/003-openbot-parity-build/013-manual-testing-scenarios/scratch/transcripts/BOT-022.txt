@@ -1,0 +1,19 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.CO8efOX97o
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-status run 20261128T194749Z-f8fa2246 completed
+exit=0
+index built 2026-11-28T19:47:49.747Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.CO8efOX97o/state/index/status.sqlite)
+ok	local/bots-playbook	pb-status	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.CO8efOX97o/checkout	last 20261128T194749Z-f8fa2246 converged	delivery local-only:not-attempted	branch main
+exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-status run 20261128T194749Z-ee675013 completed
+exit=0
+index built 2026-11-28T19:47:49.747Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.CO8efOX97o/state/index/status.sqlite)
+stale: newer runs or items exist for local/bots-playbook since 2026-11-28T19:47:49.747Z; run bots status --rebuild
+ok	local/bots-playbook	pb-status	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.CO8efOX97o/checkout	last 20261128T194749Z-f8fa2246 converged	delivery local-only:not-attempted	branch main
+exit=0
+bots: rebuilt /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.CO8efOX97o/state/index/status.sqlite: 2 run row(s), 0 item row(s)
+index built 2026-11-28T19:47:50.668Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.CO8efOX97o/state/index/status.sqlite)
+ok	local/bots-playbook	pb-status	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.CO8efOX97o/checkout	last 20261128T194749Z-ee675013 converged	delivery local-only:not-attempted	branch main
+exit=0
+block exit=0

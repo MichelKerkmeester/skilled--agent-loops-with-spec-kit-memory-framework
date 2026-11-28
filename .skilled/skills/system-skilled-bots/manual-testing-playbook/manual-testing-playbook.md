@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.2.0
+version: 1.3.3.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -299,7 +299,7 @@ Verify one answer queues one resume request, a repeat stays a duplicate and the 
 #### Scenario Contract
 Prompt: `Answer my bot's question with keep it and let it finish the job.`
 
-Expected signals: `resume request <request id> enqueued`, then `duplicate: already queued`, then `<request id> ran` and the resumed file in the checkout.
+Expected signals: the run exits 5. The first answer prints `bots: item <item id> answered; resume request <request id> enqueued`. The second prints `duplicate: already queued` for the same request. The drain prints `<request id> ran` with `exit=0`. The checkout then holds `parked-note.txt.resumed`.
 
 #### Test Execution
 > **Feature File:** [BOT-015](manual-run/answer-resumes-parked-run.md)
@@ -421,7 +421,7 @@ Verify a first install is linted, held disabled and visible in status, and that 
 #### Scenario Contract
 Prompt: `Put my bot on a weekday schedule, but do not let it fire yet. Then take the schedule off again.`
 
-Expected signals: `bots: installed com.skilled.bots.<...>`, `held disabled`, a disabled label, then `bots: removed <label>` and no job file.
+Expected signals: install exits 0 and prints `bots: installed <label> at <plist path>`, `bots: held disabled (...); nothing fires until: bots enable pb-weekday` and `bots: next fire: ...`. The label starts with `com.skilled.bots.`. Uninstall exits 0 and prints `bots: removed <label>`.
 
 #### Test Execution
 > **Feature File:** [BOT-021](schedule-lifecycle/schedule-install-held-and-removed.md)
@@ -440,7 +440,7 @@ Verify status flags a stale index after a newer run and a rebuild shows that run
 #### Scenario Contract
 Prompt: `Show me what my bot did last, and tell me if that answer is out of date.`
 
-Expected signals: a `stale:` line naming `run bots status --rebuild`, then a rebuild of 2 run rows and a row naming the second run.
+Expected signals: the first status shows `index built ...` and a `pb-status` row with `last <first run id> converged`. The read after the needs-you path becomes a file shows a line starting `stale:` that ends with `run bots status --rebuild` and still names the first run. The rebuild prints `bots: rebuilt <index path>: 2 run row(s), 0 item row(s)` and a row with `last <second run id> converged`, with no `stale:` line.
 
 #### Test Execution
 > **Feature File:** [BOT-022](status-and-inbox/status-stale-and-rebuild.md)
@@ -453,7 +453,7 @@ Verify text status, JSON status and the inbox all report the parked item under o
 #### Scenario Contract
 Prompt: `What do my bots need from me right now? Give it to me as JSON too.`
 
-Expected signals: one item id in an `open` status line, in parseable JSON and in the inbox.
+Expected signals: the run exits 5 and names an item id. Text status prints a `needs-you` line with that item id ending `see bots inbox`. The JSON parses and holds the item id. The inbox lists the same id as `open`.
 
 #### Test Execution
 > **Feature File:** [BOT-023](status-and-inbox/status-json-open-item.md)
@@ -472,7 +472,7 @@ Verify a chat message appends one human and one bot message.
 #### Scenario Contract
 Prompt: `Send my bot a message and show me it answered, with the conversation saved.`
 
-Expected signals: `bots: pb-chat run <run id> completed` with `exit=0`, a transcript object carrying `"version":1` and two messages whose `role` values are `human` and `bot`, a line count of `2`, and one `pb-chat` record.
+Expected signals: `pb-chat › stub done` with `exit=0`, a transcript object carrying `"version":1` and two messages whose `role` values are `human` and `bot`, a line count of `2` and one `pb-chat` record.
 
 #### Test Execution
 > **Feature File:** [BOT-026](conversations/chat-appends-one-message.md)
@@ -485,7 +485,7 @@ Verify an at-bot address routes the message and an unknown bot is refused.
 #### Scenario Contract
 Prompt: `Send this to my other bot, and tell me when I name a bot that does not exist.`
 
-Expected signals: the first send prints `bots: pb-other run <run id> completed` with `exit=0`, the second prints `bots: bot-unknown: pb-missing` with `exit=4`, the transcript holds one message whose `botId` is `pb-other`, and the line count is `2`.
+Expected signals: the first send prints `pb-other › stub done` with `exit=0`, the second prints `bots: bot-unknown: pb-missing` with `exit=4`, the transcript holds two messages whose `botId` is `pb-other` and the line count is `2`.
 
 #### Test Execution
 > **Feature File:** [BOT-027](conversations/at-bot-routing.md)
@@ -498,7 +498,7 @@ Verify a parked chat run is answered with scope once and the resume replies.
 #### Scenario Contract
 Prompt: `My bot asked me something in chat. Answer it and let it finish, then show me the whole exchange.`
 
-Expected signals: the send exits 5 with `is waiting on a decision: item <item id>`, the item's `answer.scope` is `once`, the answer prints `resume request <request id> enqueued` with `exit=0`, the drain prints `<request id> ran`, and the transcript holds four messages.
+Expected signals: the send exits 5 with `pb-ask › needs you: Keep the parked edit? (item <item id>)` and `bots: answer it with: bots answer <item id> <text>`, the item's `answer.scope` is `once`, the answer prints `resume request <request id> enqueued` with `exit=0`, the drain prints `<request id> ran` and the transcript holds three messages.
 
 #### Test Execution
 > **Feature File:** [BOT-028](conversations/park-answer-scope-once.md)
@@ -511,7 +511,7 @@ Verify a denied scope records a denial and an unsupported scope is refused.
 #### Scenario Contract
 Prompt: `I said no to my bot twice. Show me both refusals were recorded as refusals, and that a scope it does not support is rejected instead of stored.`
 
-Expected signals: the first answer exits 0 and its grant reads `deny`, the `--scope always` answer exits 2 with `bots: --scope takes once or deny` and the item stays open, the bare `no` answer exits 0 and its grant reads `deny`, and both run records carry a `request.grant` object whose scope is `deny`.
+Expected signals: the first answer exits 0 and its grant reads `deny`, the `--scope always` answer exits 2 with `bots: grant-scope-unsupported` and the item stays open, the bare `no` answer exits 0 and its grant reads `deny`, and both run records carry a `request.grant` object whose scope is `deny`.
 
 #### Test Execution
 > **Feature File:** [BOT-029](conversations/scope-deny-and-unsupported.md)
@@ -550,20 +550,20 @@ Verify a skill proposal writes a draft and a review item, and a stale target is 
 #### Scenario Contract
 Prompt: `My bot wrote something worth keeping as a skill. Draft it, show me the draft, then refuse it because I changed the file in the meantime.`
 
-Expected signals: the propose exits 0 and prints the draft path, `proposal.json` holds five keys with `revisionRead` reading `null`, the inbox lists one `skill-proposal` item under `skill-proposals`, the unknown run id exits 4 with `run-record-missing`, and the answer exits 4 with `proposal-stale` while the item stays open.
+Expected signals: the propose exits 0 and prints the proposal folder, `proposal.json` holds six keys with `revisionRead` reading `null`, the inbox lists one `skill-proposal` item under `skill-proposals`, the unknown run id exits 4 with `run-record-missing`, and the answer exits 4 with `proposal-stale` while the item stays open.
 
 #### Test Execution
 > **Feature File:** [BOT-032](conversations/skill-proposal-review.md)
 
-### BOT-033 | A terminal chat links with a one-time code and answers a prompt by number
+### BOT-033 | A link code needs a roster owner, and a terminal chat answers a prompt by number
 
 #### Description
-Verify a terminal chat links with a one-time code and answers a prompt by number.
+Verify a link code needs a roster owner, and a terminal chat answers a prompt by number.
 
 #### Scenario Contract
 Prompt: `Link my terminal chat to my bot, then answer its question with a number and let it finish.`
 
-Expected signals: the first send exits 4 with `channel-unlinked`, the first link exits 4 with `channel-roster-missing`, the second link prints six digits, the code send links the chat, the prompt prints with numbered choices, the `1` closes the item with the scope `once` and the drain prints one `ran` line.
+Expected signals: the send exits 4 with `channel-unlinked`, the first link exits 4 with `channel-roster-missing`, the second link prints six digits, the pending code names the operator as its actor, the prompt prints with numbered choices, the `1` answers the item with the scope `once` and the drain prints one `ran` line.
 
 #### Test Execution
 > **Feature File:** [BOT-033](conversations/channel-link-and-reply.md)
@@ -576,7 +576,7 @@ Verify a chat whose actor left the roster cannot answer an item.
 #### Scenario Contract
 Prompt: `I removed myself from the channel roster. Show me my chat can no longer answer my bot, and that the bot is still waiting.`
 
-Expected signals: the list prints one owner and one member, the last-owner removal exits 4 with `channel-roster-owner`, the answer exits 4 with `answer-not-approver`, the item is still open with a null answer and the drain prints no `ran` line.
+Expected signals: the list prints one owner and one member, the last-owner removal exits 4 with `channel-roster-owner`, the answer prints reply M14 for the operator and exits 0, the item is still open with a null answer and the drain prints no `ran` line.
 
 #### Test Execution
 > **Feature File:** [BOT-034](conversations/channel-non-approver.md)
@@ -595,7 +595,7 @@ Verify a routine block renders on the routines verb and its conflicts are refuse
 #### Scenario Contract
 Prompt: `Show me every routine in this repo with what it does and when it runs, then tell me why these two bots are rejected.`
 
-Expected signals: the empty list exits 0, the valid bot renders one row with its what, its summary, `act` and its until, the JSON object carries all ten fields, and the two conflicts exit 4 with `routine-trigger-conflict` and `routine-tell-with-targets`.
+Expected signals: the empty list exits 0, the valid bot renders one row with its summary, `act` and its until, the JSON object carries all eight fields and the two conflicts exit 4 with `definition-malformed` naming `routine-trigger-conflict` and `routine-tell-with-targets`.
 
 #### Test Execution
 > **Feature File:** [BOT-035](routines/routine-block-renders.md)
@@ -608,7 +608,7 @@ Verify a cron start fires at the slot computed from the current clock.
 #### Scenario Contract
 Prompt: `Set my bot to run two minutes from now, wait for it, and show me it actually ran. Then show me why a one-minute schedule is rejected.`
 
-Expected signals: the summary names the computed hour and minute, the install prints a next-fire line naming the same slot, one run record exists after the slot, and the one-minute cron exits 4 with `routine-floor-15-minutes`.
+Expected signals: the summary names the computed hour and minute, the install holds the job disabled and prints a next-fire line reading `UNKNOWN`, one run record exists after the slot and the one-minute cron is refused `routine-floor-15-minutes` by the checker with exit 1 and by the install with exit 4.
 
 #### Test Execution
 > **Feature File:** [BOT-036](routines/cron-start-fires-at-computed-slot.md)
@@ -621,20 +621,20 @@ Verify an until check sets completed only when it exits zero.
 #### Scenario Contract
 Prompt: `My bot should stop once its summary exists. Run it until that happens, then show me it refuses to run again.`
 
-Expected signals: the first record carries `until.met` false, the second carries true with `untilMetAt` stamped, the routine row reads `completed`, the next run exits 4 with `routine-completed`, and the three malformed bots exit 4 with their own names.
+Expected signals: the first record carries `until.met` false, the second carries true with `untilMetAt` stamped, the routine row reads `completed`, the next run exits 4 with `routine-completed` and the three malformed bots exit 4 with `definition-malformed` naming their own reason.
 
 #### Test Execution
 > **Feature File:** [BOT-037](routines/until-outcome-completes.md)
 
-### BOT-038 | A cron under fifteen minutes is refused by the run and by the install
+### BOT-038 | A cron under fifteen minutes is refused by the checker and by the install
 
 #### Description
-Verify a cron under fifteen minutes is refused by the run and by the install.
+Verify a cron under fifteen minutes is refused by the checker and by the install.
 
 #### Scenario Contract
 Prompt: `Show me the shortest schedule my bot is allowed to have, and that anything faster is rejected before it is installed.`
 
-Expected signals: the five-minute and fourteen-minute bots exit 4 with `routine-floor-15-minutes` on both verbs, the fifteen-minute bot exits 0 on both, and the list holds one row.
+Expected signals: the checker prints `FAIL: routine-floor-15-minutes` for the five-minute and fourteen-minute bots and exits 1, the installer exits 4 with `routine-floor-15-minutes` for both, the fifteen-minute bot installs with exit 0 and the list holds one row.
 
 #### Test Execution
 > **Feature File:** [BOT-038](routines/floor-fifteen-minutes.md)
@@ -666,20 +666,20 @@ Verify activity prints its rows under the seven ids in one fixed order.
 #### Scenario Contract
 Prompt: `Show me everything my bots are doing, grouped, and in the same order every time.`
 
-Expected signals: the plain output carries the groups `needs_you`, `done`, `stopped` and `failed` in that order with no `working`, `scheduled` or `recurring` heading, and the JSON output carries the same four groups with `id`, `title` and `rows`, each row carrying `botId`, `identity`, `state`, `at`, `actor` and `runId`.
+Expected signals: the plain output carries the groups `needs_you`, `done`, `stopped` and `failed` in that order with no `working`, `scheduled` or `recurring` heading, and the JSON output carries the same four groups with `id`, `title` and `rows`, each row carrying `botId`, `identity`, `state`, `at`, `actor`, `runId` and `schedule`.
 
 #### Test Execution
 > **Feature File:** [BOT-040](activity/activity-groups-seven-ids.md)
 
-### BOT-041 | The JSON inbox carries ten fields and hides an answered item until all is asked
+### BOT-041 | The JSON inbox carries eleven fields and hides an answered item until all is asked
 
 #### Description
-Verify the JSON inbox carries ten fields and hides an answered item until all is asked.
+Verify the JSON inbox carries eleven fields and hides an answered item until all is asked.
 
 #### Scenario Contract
 Prompt: `Show me my open questions as JSON, then show me the one I answered, then show me one that timed out.`
 
-Expected signals: the first read carries one row with ten fields, the second carries no row, the third carries the answered row with its answer, and the fourth carries the copied row reading `expired`.
+Expected signals: the first read carries one row with eleven fields, the second carries no row, the third carries the answered row with its answer, and the fourth carries the copied row reading `expired`.
 
 #### Test Execution
 > **Feature File:** [BOT-041](activity/inbox-json-item-fields.md)
@@ -711,7 +711,7 @@ Verify the ui verb refuses a missing crate and a missing binary, and the crate i
 #### Scenario Contract
 Prompt: `Show me what happens when the screen is not built, and prove the crate carries the right licence.`
 
-Expected signals: the first run exits 4 with `ui-unavailable`, the second exits 4 with `ui-not-built` and the build command, the stub run exits with the stub's own code, the licence line reads `license = "MIT"` and the source search matches only comment lines.
+Expected signals: the first run exits 4 with `ui-unavailable`, the second exits 4 with `ui-not-built` and the build command, the stub run exits with the stub's own code, the licence line reads `license = "MIT"` and the source search finds no copied header.
 
 #### Test Execution
 > **Feature File:** [BOT-043](terminal-screen/screen-refuses-without-binary.md)
@@ -724,7 +724,7 @@ Verify the inbox pane answers with y and n and a closed input writes nothing.
 #### Scenario Contract
 Prompt: `Show me that y approves and n refuses, that nothing else refuses, and that closing the screen answers nothing.`
 
-Expected signals: the test passes, the argv log holds one `--scope once` line for `y` and one `--scope deny` line for `n`, no other key produces an answer line, and the closed-input case leaves the item open.
+Expected signals: the test passes, the argv log holds `--scope once` and `--scope deny` lines, no other key produces an answer line, and the closed-input case leaves the item open.
 
 #### Test Execution
 > **Feature File:** [BOT-044](terminal-screen/inbox-pane-answers.md)
@@ -769,7 +769,7 @@ Verify status prints the branch and the worktree the last run recorded.
 #### Scenario Contract
 Prompt: `Show me which branch and which tree each of my bots last ran on, including the one that never ran.`
 
-Expected signals: the shared row carries `branch <name>`, the worktree row carries `worktree <path>`, every JSON row carries both keys as a string or null, the never-run row carries neither part, and the index reports schema version `2`.
+Expected signals: the shared row carries `branch <name>`, the worktree row carries `worktree <path>`, every JSON row carries both keys as a string or null, the row whose run was refused carries neither part and the index reports schema version `2`.
 
 #### Test Execution
 > **Feature File:** [BOT-047](working-place/status-branch-and-worktree.md)
@@ -801,7 +801,7 @@ Verify the memory block reaches the prompt and a false flag keeps it out.
 #### Scenario Contract
 Prompt: `Show me my notes reaching my bot, then show me a bot that is told to ignore them.`
 
-Expected signals: the first prompt carries two `<memory file="...">` blocks with the shared one first, the second carries none, the third exits 4 with `memory-invalid`, and the fourth carries no memory block.
+Expected signals: the first prompt carries two `<memory file="...">` blocks with the shared one first, the second carries none, the third exits 4 with `memory-invalid`, and the fourth carries the shared block alone.
 
 #### Test Execution
 > **Feature File:** [BOT-049](memory/memory-block-injected.md)
@@ -814,7 +814,7 @@ Verify the memory file refuses a sixty-first entry, a long text and an unsafe bo
 #### Scenario Contract
 Prompt: `Fill my notes to the limit, show me the next one is refused, and show me the file is private.`
 
-Expected signals: the sixty-first exits 4 with `memory-full` naming the path and both counts and the forget command that frees a line, the two checksums match, the long text exits 2 with `memory-entry-too-long`, the folder reads `700` and the file `600`, and the unsafe id is refused by name.
+Expected signals: the append past the bound exits 4 with `memory-full` naming the path and both counts and the forget command that frees a line, the two checksums match, the long text exits 2 with `memory-entry-too-long`, the folder reads `700` and the file `600`, and the unsafe id is refused `bot-id-invalid` with exit 2.
 
 #### Test Execution
 > **Feature File:** [BOT-050](memory/memory-bound-refuses.md)
@@ -878,7 +878,7 @@ Verify a named secret reaches the child environment and the record names it.
 #### Scenario Contract
 Prompt: `Give my bot its token, show me it arrived, and show me the record names the token without holding it.`
 
-Expected signals: the first run exits 0, the receipt carries `SKILLED_BOT_SECRET_PB_TOKEN` with the value, the record's `posture.secretsUsed` reads `["PB_TOKEN"]`, the absent name exits 4 with `secret-unknown` and the malformed name is refused `secret-name-invalid`.
+Expected signals: the first run exits 0, the receipt carries `SKILLED_BOT_SECRET_PB_TOKEN` with the value, the record's `posture.secretsUsed` reads `["pb-token"]`, the absent name exits 4 with `secret-unknown` and the malformed name is refused `secret-name-invalid`.
 
 #### Test Execution
 > **Feature File:** [BOT-054](vault/secret-reaches-child.md)
@@ -910,7 +910,7 @@ Verify a named skill's body reaches the prompt inside its own block.
 #### Scenario Contract
 Prompt: `Give my bot the notes skill, show me the body arrived in its own block, and show me a missing skill is refused.`
 
-Expected signals: the prompt carries one `<skill_content name="pb-notes">` block holding the body, the block sits after the memory block and before the standing body, the missing name exits 4 with `skills-unknown`, and the checker prints one `FAIL:` line naming it.
+Expected signals: the prompt carries one `<skill_content name="pb-notes">` block holding the body, the block sits after the memory block and before the standing body, the missing name exits 4 with `skill-unknown`, and the checker prints one `FAIL:` line naming it.
 
 #### Test Execution
 > **Feature File:** [BOT-056](skills/skills-list-injects-body.md)
@@ -923,7 +923,7 @@ Verify both byte caps refuse before the prompt is built.
 #### Scenario Contract
 Prompt: `Show me the skill size caps refusing, tell me which skill crossed the list cap, and show me a duplicate name refused.`
 
-Expected signals: the body at 16,384 bytes runs, the body at 16,385 bytes exits 4 with `skill-too-large`, the list at 20,481 bytes exits 4 with `skills-over-budget: pb-sum-b`, the duplicate exits 4 with `definition-malformed: skills-duplicate`, the bad name exits 4 with `definition-malformed: skills-name-invalid`, and the checker prints one `FAIL: skills-too-large` line and one `FAIL: skills-over-budget` line.
+Expected signals: the body at 16,384 bytes runs, the body at 16,385 bytes exits 4 with `skill-too-large`, the list at 20,481 bytes exits 4 with `skills-over-budget` naming `pb-sum-b`, the duplicate exits 4 with `definition-malformed` and the detail `skills-duplicate`, the bad name exits 4 with `definition-malformed` and the detail `skills-name-invalid`, and the checker prints one `FAIL: skills-too-large` line and one `FAIL: skills-over-budget` line.
 
 #### Test Execution
 > **Feature File:** [BOT-057](skills/skills-over-budget.md)

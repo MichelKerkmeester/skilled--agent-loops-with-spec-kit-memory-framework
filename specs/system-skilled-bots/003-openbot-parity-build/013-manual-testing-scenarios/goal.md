@@ -11,17 +11,17 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios"
-    last_updated_at: "2026-11-25T20:02:42Z"
-    last_updated_by: "create-goal"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Execute against the completion criteria"
+    last_updated_at: "2026-11-28T21:30:00Z"
+    last_updated_by: "unit-013-orchestrator"
+    recent_action: "Recorded the run and closed the criteria"
+    next_safe_action: "Hand the filed product defect to the deep-review phase"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "w3-012-manual-testing-scenarios"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -62,11 +62,11 @@ Frozen choices. Changing one is an amendment.
 
 - [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=58 categories=17 operator=52 routing_gold_excluded=6 violations=0 warnings=0`, and `rg -c '^## [1-5]\. ' .skilled/skills/system-skilled-bots/manual-testing-playbook/*/*.md` prints 58 lines each holding `5`.
 - [x] `find .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations -name '*.md' | wc -l` prints 9, and `rg -c '^### Turn [0-9]' .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/*.md` prints nine lines each holding `2` or more.
-- [ ] `ls .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints one path, `rg -c '^BOT-0' .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints 58, `rg -c ',(PASS|FAIL|SKIP),' .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints 58, `rg -c '^DLR-0(02|23|64),' .skilled/skills/system-deep-loop/benchmark/reports/*--manual-testing-playbook--executor-audit/results.csv` prints 3, `rg -c '^# recorded by record-playbook-run.cjs' .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints 1, `rg -c 'manual-testing-playbook--openbot-parity' .skilled/skills/system-skilled-bots/benchmark/reports/README.md` prints 1, and every id `rg -c ',FAIL,'` prints appears in `scratch/failures.md` with a phase and a requirement. Also `rg -c ',SKIP,' .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints 0, or every `SKIP` row's reason names a prerequisite the build does not own rather than a missing verb or a missing field, because phases 001 to 011 are closed before the corpus runs.
+- [x] `ls .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints one path, `rg -c '^BOT-0' .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints 58, `rg -c ',(PASS|FAIL|SKIP),' .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints 58, `rg -c '^DLR-0(02|23|64),' .skilled/skills/system-deep-loop/benchmark/reports/*--manual-testing-playbook--executor-audit/results.csv` prints 3, `rg -c '^# recorded by record-playbook-run.cjs' .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints 1, `rg -c 'manual-testing-playbook--openbot-parity' .skilled/skills/system-skilled-bots/benchmark/reports/README.md` prints 1, and every id `rg -c ',FAIL,'` prints appears in `scratch/failures.md` with a phase and a requirement. Also `rg -c ',SKIP,' .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints 0, or every `SKIP` row's reason names a prerequisite the build does not own rather than a missing verb or a missing field, because phases 001 to 011 are closed before the corpus runs.
 - [x] `rg -c '^### BOT-0' .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md` prints 58, and `awk '/^## 15\./,0' .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md | rg -c '^\| BOT-0'` prints 58.
 - [x] `rg -n 'date -v\+2M|date -d' .skilled/skills/system-skilled-bots/manual-testing-playbook/routines/cron-start-fires-at-computed-slot.md` prints the slot computation, and `rg -n 'seq 1 10' .skilled/skills/system-skilled-bots/manual-testing-playbook/routines/fatigue-after-ten-failures.md` prints the loop.
 - [x] `rg -n 'isTTY|/dev/tty' .skilled/skills/system-skilled-bots/manual-testing-playbook/*/*.md` exits 1, and `rg -c 'mktemp -d' .skilled/skills/system-skilled-bots/manual-testing-playbook/{conversations,routines,activity,terminal-screen,working-place,memory,apps,vault,skills,channels}` prints 33 lines each holding `1` or more.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios --strict` prints `RESULT: PASSED`.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -87,8 +87,9 @@ and findings belong here.
 | Corpus baseline | Done | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=25 categories=7 operator=19 routing_gold_excluded=6 violations=0 warnings=0` |
 | Scenario authoring | Done | `find .skilled/skills/system-skilled-bots/manual-testing-playbook -mindepth 2 -name '*.md' \| wc -l` prints 58, and `find .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations -name '*.md' \| wc -l` prints 9 |
 | Dry run | Recorded, not this phase's evidence | A run folder `2026-11-26--manual-testing-playbook--openbot-parity` was written early, before phases 001 to 011 landed, and its 33 rows all read `SKIP`. T051 moves it aside because the recorder refuses an existing folder, and the real run is recorded after wave 7 |
-| Recorded run | Pending | `ls .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` exits 1 once T051 has moved the dry-run folder aside, so no run folder exists yet |
-| Acceptance criteria | Partly met | Ten rows in `acceptance-criteria.md` read `Met` and three read `Unmet`: AC-005, AC-006 and AC-010 rest on execution, and AC-013 is the row that keeps a `SKIP` from standing in for a pass |
+| Recorded run | Done | `ls .skilled/skills/system-skilled-bots/benchmark/reports/*/results.csv` prints one path, `.skilled/skills/system-skilled-bots/benchmark/reports/2026-11-28--manual-testing-playbook--openbot-parity/results.csv`, written by `record-playbook-run.cjs` with a tally of 56 PASS and 2 FAIL. `rg -c '^BOT-0'` prints 58, `rg -c ',(PASS\|FAIL\|SKIP),'` prints 58 and `rg -c '^# recorded by record-playbook-run.cjs'` prints 1. The deep-loop run `.skilled/skills/system-deep-loop/benchmark/reports/2026-11-28--manual-testing-playbook--executor-audit` holds 3 rows, 2 PASS and 1 FAIL, and `rg -c '^DLR-0(02\|23\|64),'` prints 3 |
+| Execution | Done | 58 bots verdicts 56 PASS 2 FAIL, 3 deep-loop verdicts 2 PASS 1 FAIL, every FAIL filed in `scratch/failures.md` |
+| Acceptance criteria | Done | All fifteen rows in `acceptance-criteria.md` read `Met` |
 
 ### Deviations and findings
 
@@ -105,4 +106,12 @@ and findings belong here.
 | Scaffold tokens outside this goal's write scope | `implementation-summary.md` still carries 11 unfilled value tokens, which the implementation run fills when it writes that file. `validate.sh --strict` reports them as one warning on a Draft packet, not as an error. |
 | The run widened to 58 plus 3 | The operator decided on 2026-11-28 that this phase executes all 58 scenarios, BOT-001 to BOT-025 as a regression check, and the system-deep-loop scenarios DLR-002, DLR-023 and DLR-064 that cover the executor audit. D8, criterion 3, REQ-005, REQ-014, AC-005, AC-014, AC-015 and the new tasks T052 to T054 carry it. The done tasks T001 to T039 are unchanged. |
 | Parent metadata fingerprint | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build --strict` reports `GENERATED_METADATA_INTEGRITY: graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH` on the parent, because the child goals are among its source docs. The fix is `node .skilled/skills/system-spec-kit/runtime/cli/spec/repair-derived.cjs --folder specs/system-skilled-bots/003-openbot-parity-build --apply`, which writes outside this phase's folder and belongs to the run that closes the parent. |
+| Harness rule for every bots command | Every bots command in a scenario ran under `env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY`, because a Vibe worker carries the bot-child marker. No child-write-refused line and no recursion-guard line appeared in any transcript. |
+| Definition approval added to every queued-run world | The re-check before the run fixed many mismatches in the 33 files, the largest being a missing definition approval in every chat world. |
+| Schedule scenarios name the world's own run tree | The corpus runs from a linked worktree, which the product refuses as a scheduled run tree on purpose, and a fired job runs the executor pinned at install. The schedule scenarios now name the world's own run tree and put the stub executor first on PATH. |
+| Product defect against 002 REQ-005 | BOT-036 and BOT-038 record FAIL because the install refuses the sub-floor cron as `bots: checker-failed: FAIL: routine-floor-15-minutes: ...` where the contract names `bots: routine-floor-15-minutes`. Both rows sit in `scratch/failures.md` under Product defects with phase 002 and requirement 002 REQ-005. |
+| DLR-023 filed outside the build | The suite passes 112 of 112 but holds no case for the expanded-label collision check at `lib/deep-loop/executor-config.ts:1346`, and no commit since 79519553b62 touched that file or its test. It is filed in `scratch/failures.md` under Outside this build rather than against 007 or 008. |
+| Three launchd override entries remain | `launchctl print-disabled` gained three `=> enabled` entries (labels `com.skilled.bots.local_2fbots-playbook.pb-weekday.0`, `pb-slot.0` and `pb-fifteen.0`) that hold no job, because macOS keeps the entry after `launchctl enable` and only root can remove it. `launchctl list` and `~/Library/LaunchAgents` hold only `com.skilled.deem-update` and `com.skilled.orphan-sweep`, no skilled-bots keychain item exists and no `~/stub-receipts` folder exists. |
+| Durable-directory manifest refresh | This commit carries the refresh of `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json`. |
+| T047 holds except its FAIL count | T047's last count reads 2 rather than 0 because two filed product defects remain, BOT-036 and BOT-038. The unit task allows a filed defect in place of a fix, so the task stays `[x]` and the count is recorded on its line. |
 <!-- /ANCHOR:log -->

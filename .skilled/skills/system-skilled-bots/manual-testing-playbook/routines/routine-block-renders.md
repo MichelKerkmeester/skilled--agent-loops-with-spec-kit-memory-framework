@@ -1,7 +1,7 @@
 ---
 title: "BOT-035 -- A routine block renders on the routines verb and its conflicts are refused"
 description: "This scenario proves that `bots routines` and `bots routines --json` list every bot carrying a routine block with its what, its parsed start, its does, its until and its switch, and that a routine beside a trigger and a tell beside a delivery target are each refused by name."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-035 -- A routine block renders on the routines verb and its conflicts are refused
@@ -26,7 +26,7 @@ A routine is the one place a bot says when it runs and what done means, so a sec
 - Real user request: `Show me every routine in this repo with what it does and when it runs, then tell me why these two bots are rejected.`
 - Prompt: `Show me every routine in this repo with what it does and when it runs, then tell me why these two bots are rejected.`
 - Expected execution process: ask for routines in an empty checkout, add a valid routine bot, read the plain and JSON output, add the two conflicting bots, run each, then read the list again.
-- Expected signals: the empty list exits 0, the valid bot renders one row with its what, its summary, `act` and its until, the JSON object carries all ten fields, and the two conflicts exit 4 with `routine-trigger-conflict` and `routine-tell-with-targets`.
+- Expected signals: the empty list exits 0, the valid bot renders one row with its summary, `act` and its until, the JSON object carries all eight fields and the two conflicts exit 4 with `definition-malformed` naming `routine-trigger-conflict` and `routine-tell-with-targets`.
 - Desired user-visible outcome: the operator sees one routine listed with everything they need to read it, and two bots rejected with a name they can act on.
 - Pass/fail: PASS if the list renders every field and both conflicts are refused by name with exit 4. FAIL if a field is missing, a conflict exits 0 or a refused bot joins the list.
 
@@ -76,12 +76,12 @@ printf -- '---\nid: pb-both\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}
 pbots run pb-both; echo "exit=$?"
 # 7. Turn 5: add a tell routine beside a delivery target.
 mkdir -p "$W/checkout/bots/pb-tell"
-printf -- '---\nid: pb-tell\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: {kind: file, path: out/tell.md}\nroutine:\n  what: Tell the operator.\n  starts:\n    - kind: manual\n  does: tell\n---\nTell the operator.\n' > "$W/checkout/bots/pb-tell/BOT.md"
+printf -- '---\nid: pb-tell\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: {targets: [desktop]}\nroutine:\n  what: Tell the operator.\n  starts:\n    - kind: manual\n  does: tell\n---\nTell the operator.\n' > "$W/checkout/bots/pb-tell/BOT.md"
 pbots run pb-tell; echo "exit=$?"
 # 8. Turn 6: the list still holds only the valid bot.
 pbots routines --json; echo "exit=$?"
 # 9. Turn 7: read the routine state file the list reads.
-find "$W/state" -name 'routine*.json' -o -name 'routines*.json' | sort
+find "$W/state" -path '*/routines/*.json' | sort
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots
 ```
@@ -92,7 +92,7 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 2 -- the valid routine renders one row
 
-- Expected: one row naming `pb-digest`, its what, a summary phrase such as `weekdays 09:00`, `act` and its until text.
+- Expected: one tab-separated row naming `pb-digest`, a summary phrase such as `weekdays 09:00`, `act`, its until text, `-` for `untilMetAt`, `enabled` and `streak 0`.
 - Expected: `exit=0`.
 
 ### Turn 3 -- the JSON row carries every field
@@ -102,11 +102,11 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 4 -- a routine beside a trigger is refused
 
-- Expected: `bots: routine-trigger-conflict` and `exit=4`, with no run record written.
+- Expected: `bots: pb-both refused before dispatch (definition-malformed): routine-trigger-conflict` and `exit=4`, with a run record whose `exit.refusal.cause` reads `definition-malformed`.
 
 ### Turn 5 -- a tell beside a delivery target is refused
 
-- Expected: `bots: routine-tell-with-targets` and `exit=4`, with no run record written.
+- Expected: `bots: pb-tell refused before dispatch (definition-malformed): routine-tell-with-targets` and `exit=4`, with a run record whose `exit.refusal.cause` reads `definition-malformed`.
 
 ### Turn 6 -- neither refused bot joins the list
 
@@ -114,15 +114,15 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 7 -- the state file is where the list reads
 
-- Expected: at most one path printed, and when it prints, its content carries the bot id and a `failureStreak` of `0`.
+- Expected: no path printed, because no run has recorded an outcome for `pb-digest`, and the list reads a missing file as every field null.
 
 ### Expected
 
 - `exit=0` on both verbs in an empty checkout.
-- One row with the what, the summary, `act` and the until.
+- One row with the summary, `act` and the until.
 - Eight fields on the JSON row, with `untilMetAt` null and `failureStreak` zero.
-- `bots: routine-trigger-conflict` and `exit=4` on turn 4.
-- `bots: routine-tell-with-targets` and `exit=4` on turn 5.
+- `bots: pb-both refused before dispatch (definition-malformed): routine-trigger-conflict` and `exit=4` on turn 4.
+- `bots: pb-tell refused before dispatch (definition-malformed): routine-tell-with-targets` and `exit=4` on turn 5.
 - One row on turn 6, unchanged.
 
 ### Evidence
@@ -164,7 +164,7 @@ Both empty-list outputs with their exits, the plain row, the whole JSON object, 
 | `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` | Refuses the two conflicts by name |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
-The routine block and its five parts are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:165]. The routines verb and its fields are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176]. The two conflicts are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:166] and [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:167].
+The routine block and its five parts are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:171]. The routines verb and its fields are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:182]. The two conflicts are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:172] and [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:173].
 
 ---
 

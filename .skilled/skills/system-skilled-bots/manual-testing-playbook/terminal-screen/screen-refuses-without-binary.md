@@ -1,7 +1,7 @@
 ---
 title: "BOT-043 -- The ui verb refuses a missing crate and a missing binary, and the crate is MIT"
 description: "This scenario proves that `bots ui` refuses `ui-unavailable` with exit 4 when the skilled tree holds no crate, refuses `ui-not-built` with exit 4 and the build command when the crate is present and the binary is absent, passes a stub binary's exit code through, and that the crate declares the MIT licence with no GPL header."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-043 -- The ui verb refuses a missing crate and a missing binary, and the crate is MIT
@@ -26,7 +26,7 @@ A screen that starts and then fails leaves the terminal in a raw state the opera
 - Real user request: `Show me what happens when the screen is not built, and prove the crate carries the right licence.`
 - Prompt: `Show me what happens when the screen is not built, and prove the crate carries the right licence.`
 - Expected execution process: run the ui verb against an empty temp tree, create the crate folder and run it again, run it with a stub binary named in the environment, then read the licence line and search the source.
-- Expected signals: the first run exits 4 with `ui-unavailable`, the second exits 4 with `ui-not-built` and the build command, the stub run exits with the stub's own code, the licence line reads `license = "MIT"` and the source search matches only comment lines.
+- Expected signals: the first run exits 4 with `ui-unavailable`, the second exits 4 with `ui-not-built` and the build command, the stub run exits with the stub's own code, the licence line reads `license = "MIT"` and the source search finds no copied header.
 - Desired user-visible outcome: the operator sees two named refusals, one passthrough and a clean licence.
 - Pass/fail: PASS if both refusals exit 4 with their names, the stub's code passes through and the licence line reads MIT. FAIL if a refusal exits 0, the build command is missing, the exit code is swallowed or a GPL header appears.
 
@@ -47,13 +47,13 @@ A screen that starts and then fails leaves the terminal in a raw state the opera
 Run from the repository root in a POSIX shell. One block, five turns.
 
 ```bash
-# 1. Build a throwaway skilled tree with no crate and a stub binary.
+# 1. Build a throwaway skilled tree with no crate and a stub binary that speaks the payload contract.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
 mkdir -p "$W/tree" "$W/bin"
-printf '#!/bin/sh\necho "stub argv: $*"\nexit 7\n' > "$W/bin/bots-tui"
+printf '#!/bin/sh\nif [ "$1" = "--version" ]; then echo "bots-ui 0.0.0 contract 1"; exit 0; fi\necho "stub argv: $*"\nexit 7\n' > "$W/bin/bots-tui"
 chmod +x "$W/bin/bots-tui"
 # 2. Turn 1: the tree holds no crate.
 "$NODE" "$BOTS_CLI" ui --repo "$REPO_ROOT" --skilled-tree "$W/tree"; echo "exit=$?"
@@ -89,7 +89,7 @@ rm -rf "$W"
 
 ### Turn 5 -- the source carries no copied header
 
-- Expected: the `openhuman` search matches only comment lines, each naming the design reference.
+- Expected: the `openhuman` search prints no match and exits 1, so no copied header is present. A comment line naming the design reference is allowed and the crate carries none.
 - Expected: the GPL search prints no match and exits 1.
 
 ### Expected
@@ -98,7 +98,7 @@ rm -rf "$W"
 - `bots: ui-not-built` and `exit=4` with the build command on turn 2.
 - `exit=7` on turn 3, matching the stub.
 - `license = "MIT"` on turn 4.
-- Only comment lines for `openhuman` and no GPL match on turn 5.
+- No `openhuman` match and no GPL match on turn 5.
 
 ### Evidence
 
@@ -116,7 +116,7 @@ Both refusal lines with their exits, the build command line, the stub's argv lin
 2. Turn 1 exits 0: the crate check is missing. Read the binary resolution branch.
 3. Turn 2 exits 0: the binary check is missing. Read the same branch and confirm it tests the binary path after the crate path.
 4. The build command is absent: the refusal prints the name only. Read the message and add the command.
-5. Turn 3 exits 4: the verb ignores `BOTS_UI_BIN`. Read the resolution order and put the environment variable first.
+5. Turn 3 exits 4: the verb ignores `BOTS_UI_BIN`, or the stub's `--version` line does not end with `contract 1`. Read the resolution order and the contract check.
 6. Turn 3 exits 0: the verb swallows the child's code. Read the exec branch and return the child's status.
 7. The licence line reads another value: read `Cargo.toml` and set `license = "MIT"`.
 

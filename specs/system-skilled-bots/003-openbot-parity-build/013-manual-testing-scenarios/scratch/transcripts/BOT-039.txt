@@ -1,45 +1,93 @@
-BOT-039 -- Ten consecutive failures fatigue a bot and one enable brings it back
-phase 002-routine-layer, REQ-007
-
-$ node .skilled/bin/bots.cjs routines
-bots: unknown verb: routines
-usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]
-
-verbs:
-  run <id> [--schedule-index <n>]
-                 run one bot now, in the shared checkout or, for a worktree
-                 bot, in its own worktree; only the installed schedule passes
-                 --schedule-index, so the run records the slot it fired for
-  disable <id>   stop every run of a bot until enabled, and its installed schedule
-  enable <id>    lift a disable; for an installed schedule, recheck it and let it fire
-  pause <id>     hold a bot's runs after the lease until resumed
-  resume <id>    lift a pause (not the resume of a parked run)
-  inbox          list open and expired needs-you items
-  enqueue <id> --source <name> (--event-id <id> | --key <key>)
-                 [--prompt <text>] [--origin <text>] [--fired-slot <slot>]
-                 queue one run request; an event sent twice is a duplicate
-  enqueue --git-commit <sha>
-                 queue one request per bot with a git-hook trigger, when
-                 bots/config.json sets gitHookTrigger (the post-commit hook)
-  drain [--scheduled]
-                 claim every queued request once, run it, and route the outcome;
-                 --scheduled backs off after a setup fault (the drain job uses it)
-  schedule install <id>
-                 install a cron bot's schedule, held disabled until bots enable;
-                 the id drain installs this repository's queue-drain job
-  schedule uninstall <id>
-                 remove a schedule and sweep this repository's orphaned ones
-  answer <item-id> <text>
-                 answer a needs-you item and queue the run that continues it
-  status [--json] [--rebuild] [--all] [--unregister <owner/name>]
-                 show every installed bot, its last run and delivery, and open
-                 needs-you items, from the status index; --rebuild rebuilds the
-                 index from run records, --unregister hides an identity's rows
-                 and deletes nothing, --all shows hidden identities too
-
-exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision
-exit=2
-
-Blocker: the routines verb is absent from the CLI verb table, so the block cannot read the fatigue switch.
-
-The scenario block was not run past its first turn, because the verb or the field it needs is absent. The verdict is SKIP with the blocker above, per the corpus rule that a scenario which cannot run records SKIP rather than a silent pass.
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.3EE0vjoy8o
+run 1 exit=1
+run 2 exit=1
+run 3 exit=1
+run 4 exit=1
+run 5 exit=1
+run 6 exit=1
+run 7 exit=1
+run 8 exit=1
+run 9 exit=1
+run 10 exit=1
+20261128T195637Z-12b3f873 | pb-fail | crash | environment | null
+20261128T195637Z-47549f7e | pb-fail | crash | environment | null
+20261128T195638Z-abb7a334 | pb-fail | crash | environment | null
+20261128T195639Z-93dc12c1 | pb-fail | crash | environment | null
+20261128T195639Z-a8bc28a7 | pb-fail | crash | environment | null
+20261128T195640Z-93a8e082 | pb-fail | crash | environment | null
+20261128T195641Z-110e67bd | pb-fail | crash | environment | null
+20261128T195641Z-b28eb468 | pb-fail | crash | environment | null
+20261128T195642Z-358664be | pb-fail | crash | environment | null
+20261128T195643Z-122f7d18 | pb-fail | crash | environment | null
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-fail",
+      "what": "Fail every time.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": null,
+      "untilMetAt": null,
+      "failureStreak": 10,
+      "switch": "fatigued"
+    }
+  ]
+}
+exit=0
+open	20261128T195643Z-122f7d18	pb-fail	other	bot	-	created 2026-11-28T19:56:43.693Z	expires 2026-12-05T19:56:43.693Z
+	This bot failed 10 runs in a row. Enable it again?
+exit=0
+bots: pb-fail refused before dispatch (routine-fatigued)
+exit=4
+bots: warning: no installed schedule found for pb-fail; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: pb-fail no longer disabled
+exit=0
+bots: no open or expired needs-you items
+exit=0
+answered	20261128T195643Z-122f7d18	pb-fail	other	bot	once	created 2026-11-28T19:56:43.693Z	expires 2026-12-05T19:56:43.693Z
+	This bot failed 10 runs in a row. Enable it again?
+	answered 2026-11-28T19:56:44.344Z by michelkerkmeester scope once
+exit=0
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-fail",
+      "what": "Fail every time.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": null,
+      "untilMetAt": null,
+      "failureStreak": 0,
+      "switch": "enabled"
+    }
+  ]
+}
+exit=0
+[executor-audit] child stdout 0 bytes, not echoed
+bots: pb-fail run 20261128T195644Z-b940d137 failed: crash (class environment)
+exit=1
+20261128T195637Z-12b3f873 | pb-fail | crash | environment | null
+20261128T195637Z-47549f7e | pb-fail | crash | environment | null
+20261128T195638Z-abb7a334 | pb-fail | crash | environment | null
+20261128T195639Z-93dc12c1 | pb-fail | crash | environment | null
+20261128T195639Z-a8bc28a7 | pb-fail | crash | environment | null
+20261128T195640Z-93a8e082 | pb-fail | crash | environment | null
+20261128T195641Z-110e67bd | pb-fail | crash | environment | null
+20261128T195641Z-b28eb468 | pb-fail | crash | environment | null
+20261128T195642Z-358664be | pb-fail | crash | environment | null
+20261128T195643Z-122f7d18 | pb-fail | crash | environment | null
+20261128T195644Z-1913ed57 | pb-fail | routine-fatigued | null | [object Object]
+20261128T195644Z-b940d137 | pb-fail | crash | environment | null
+block exit=0

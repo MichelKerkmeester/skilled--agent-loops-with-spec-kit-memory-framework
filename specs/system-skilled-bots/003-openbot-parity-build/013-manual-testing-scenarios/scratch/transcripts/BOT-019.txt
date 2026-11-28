@@ -1,0 +1,20 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ePcVjj0JvU
+bots: warning: no installed schedule found for pb-hold; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: pb-hold no longer disabled
+exit=0
+bots: pb-hold paused
+exit=0
+bots: enqueued rq-beb54b8e89ceba9f2c4a7e76a7aa4c81
+exit=0
+rq-beb54b8e89ceba9f2c4a7e76a7aa4c81 quarantined: paused
+exit=0
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ePcVjj0JvU/state/local%2Fbots-playbook/requests/inbox:
+
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ePcVjj0JvU/state/local%2Fbots-playbook/requests/quarantine:
+rq-beb54b8e89ceba9f2c4a7e76a7aa4c81.json
+rq-beb54b8e89ceba9f2c4a7e76a7aa4c81.json.reason.json
+ls: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ePcVjj0JvU/acct/stub-receipts: No such file or directory
+bots: pb-hold no longer paused
+exit=0
+exit=0
+block exit=0

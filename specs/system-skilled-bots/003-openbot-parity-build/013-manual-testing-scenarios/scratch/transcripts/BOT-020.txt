@@ -1,0 +1,20 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.08mwc654Jg
+bots: pb-switch paused
+exit=0
+bots: pb-switch refused before dispatch (paused)
+exit=4
+bots: pb-switch no longer paused
+exit=0
+bots: pb-switch disabled
+bots: warning: no installed schedule found for pb-switch; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+exit=0
+bots: pb-switch refused before dispatch (disabled)
+exit=4
+bots: warning: no installed schedule found for pb-switch; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: pb-switch no longer disabled
+exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-switch run 20261128T190304Z-e9398781 completed
+exit=0
+       1
+block exit=0

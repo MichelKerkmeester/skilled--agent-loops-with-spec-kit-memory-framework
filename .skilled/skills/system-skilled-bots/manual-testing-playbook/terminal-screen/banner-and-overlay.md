@@ -1,7 +1,7 @@
 ---
 title: "BOT-045 -- Every bound key is drawn in the frame that binds it"
 description: "This scenario proves that the footer names `Alt+1..4`, `[` `]`, `Ctrl+P` and `Ctrl+D`, that the inbox footer names `Enter open`, that the decision overlay names `t`, `n`, `y` and `Esc` with `n deny` drawn before any approve key, that the choice overlay names `1-9`, `n` and `Esc`, and that the tab bar holds the four tabs."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-045 -- Every bound key is drawn in the frame that binds it
@@ -54,15 +54,16 @@ cargo test --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml" --te
 # 2. Turn 2: run the panes test, which asserts the four tabs.
 cargo test --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml" --test panes; echo "exit=$?"
 # 3. Turn 3: compare the footer labels against the fixed list.
-printf '%s\n' 'Alt+1' 'Alt+2' 'Alt+3' 'Alt+4' 'Ctrl+P' 'Ctrl+D' | sort > "$W/footer.txt"
-rg -o 'Alt\+[1-4]|Ctrl\+[PD]' "$REPO_ROOT/.skilled/crates/bots-tui/src" | cut -d: -f2- | sort -u > "$W/footer-seen.txt"
+printf '%s\n' 'Alt+1..4' '[ ] cycle' 'Ctrl+P' 'Ctrl+D' | sort > "$W/footer.txt"
+rg -o 'Alt\+1\.\.4|\[ \] cycle|Ctrl\+[PD]' "$REPO_ROOT/.skilled/crates/bots-tui/src" | cut -d: -f2- | sort -u > "$W/footer-seen.txt"
 diff "$W/footer.txt" "$W/footer-seen.txt"; echo "exit=$?"
-# 4. Turn 4: compare the inbox footer and the two overlays against the fixed list.
-printf '%s\n' 'Enter open' 'n deny' '1-9' | sort > "$W/overlay.txt"
-rg -o 'Enter open|n deny|1-9' "$REPO_ROOT/.skilled/crates/bots-tui/src" | cut -d: -f2- | sort -u > "$W/overlay-seen.txt"
+# 4. Turn 4: compare the inbox footer and the two overlays against the fixed list, then read the order the overlay draws its keys in.
+printf '%s\n' 'Enter open' 't type' 'n deny' 'y approve once' '1-9 pick' 'Esc close' | sort > "$W/overlay.txt"
+rg -o 'Enter open|t type|n deny|y approve once|1-9 pick|Esc close' "$REPO_ROOT/.skilled/crates/bots-tui/src" | cut -d: -f2- | sort -u > "$W/overlay-seen.txt"
 diff "$W/overlay.txt" "$W/overlay-seen.txt"; echo "exit=$?"
+rg -n 'label: "n deny"|label: "y approve once"' "$REPO_ROOT/.skilled/crates/bots-tui/src/keys.rs"; echo "exit=$?"
 # 5. Turn 5: read the tab labels in the tab bar.
-rg -n 'activity|inbox|routines|chat' "$REPO_ROOT/.skilled/crates/bots-tui/src/tabs.rs" 2>/dev/null || rg -n 'Alt\+1 activity|Alt\+2 inbox|Alt\+3 routines|Alt\+4 chat' "$REPO_ROOT/.skilled/crates/bots-tui/src"; echo "exit=$?"
+rg -n '\(Tab::(Activity|Inbox|Routines|Chat), "' "$REPO_ROOT/.skilled/crates/bots-tui/src/view/tabs.rs"; echo "exit=$?"
 # Last. Remove the throwaway world.
 rm -rf "$W"
 ```
@@ -73,16 +74,16 @@ rm -rf "$W"
 
 ### Turn 2 -- the four tabs are drawn
 
-- Expected: `test result: ok` for `panes` and `exit=0`.
+- Expected: `test result: ok` for `panes` and `exit=0`, with the shell frames carrying the tab bar at both sizes.
 
-### Turn 3 -- the footer names the six navigation keys
+### Turn 3 -- the footer names the four navigation labels
 
-- Expected: `diff` prints nothing and `exit=0`, so the source holds exactly `Alt+1` to `Alt+4`, `Ctrl+P` and `Ctrl+D` and no other label in that shape.
+- Expected: `diff` prints nothing and `exit=0`, so the source holds exactly `Alt+1..4`, `[ ] cycle`, `Ctrl+P` and `Ctrl+D` and no other label in that shape.
 
 ### Turn 4 -- the inbox footer and both overlays name their keys
 
-- Expected: `diff` prints nothing and `exit=0`, so the source holds exactly `Enter open`, `n deny` and `1-9`.
-- Expected: the `n deny` match sits before any approve label in the same string, so the refusal is drawn first.
+- Expected: `diff` prints nothing and `exit=0`, so the source holds exactly `Enter open`, `t type`, `n deny`, `y approve once`, `1-9 pick` and `Esc close`.
+- Expected: the `n deny` row sits above the `y approve once` row in the key table, so the refusal is drawn first.
 
 ### Turn 5 -- the tab bar names the four tabs
 
@@ -92,12 +93,12 @@ rm -rf "$W"
 
 - `test result: ok` on both tests.
 - Both `diff` runs printing nothing with `exit=0`.
-- `Enter open`, `n deny` and `1-9` each present.
+- `Enter open`, `t type`, `n deny`, `y approve once`, `1-9 pick` and `Esc close` each present, with `n deny` listed above `y approve once`.
 - Four tab labels in the documented order.
 
 ### Evidence
 
-Both `cargo test` outputs with their exits, both `diff` exits with their empty output and the four tab matches.
+Both `cargo test` outputs with their exits, both `diff` exits with their empty output, the two overlay rows in table order and the four tab matches.
 
 ### Pass / Fail
 

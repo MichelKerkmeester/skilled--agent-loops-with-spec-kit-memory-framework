@@ -1,0 +1,3 @@
+{"hubId":"system-skilled-bots","action":"route","selectionKind":"single","targets":[{"backendKind":"template-scaffold","packetId":"bots-author","packetKind":"workflow","skillId":"system-skilled-bots","workflowMode":"author"}],"effectivePolicyHash":"eb20b533424db88cae622ebe8e134057fda5b078ee4de17244b39d280e27c155","generation":1}
+exit=0
+block exit=0

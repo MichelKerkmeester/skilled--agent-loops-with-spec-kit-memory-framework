@@ -1,0 +1,465 @@
+DLR-064 -- Research honors the configured Claude config dir
+TRANSCRIPT OF ONE EXECUTION
+
+Scenario file: .skilled/skills/system-deep-loop/runtime/manual-testing-playbook/executor/research-claude-config-dir.md
+Recorded at: 2026-11-28T19:03:00Z
+Repository root: /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios
+Operator: dispatched worker, persona @code
+
+Scenario section 3 prerequisites, checked:
+- Working directory is the repository root. Commands 1 and 2 change into
+  .skilled/skills/system-deep-loop/runtime. Commands 3 and 4 run from the repository root
+  and name root-relative paths.
+- The runtime/ vitest suites are installed under .skilled/skills/system-deep-loop/runtime.
+  Confirmed by both suites resolving and running.
+
+================================================================================
+STEP 0 -- THE ANCESTRY GUARD, ESTABLISHED BEFORE THE RUN
+================================================================================
+
+The scenario's Expected section says that inside a Claude session two dispatch cases skip
+under the Claude ancestry guard. The brief states this process ancestry includes a Claude
+session. That is checked here rather than assumed.
+
+COMMAND
+  cd .skilled/skills/system-deep-loop/runtime && npx tsx -e "import { detectFromAncestry } from './lib/deep-loop/executor-audit.ts'; console.log('detectFromAncestry(cli-claude-code) =', detectFromAncestry('cli-claude-code'));"
+
+OUTPUT
+  detectFromAncestry(cli-claude-code) = true
+
+EXIT STATUS
+  0
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios && env | cut -d= -f1 | rg -x 'CLAUDE_CODE_SESSION_ID|CLAUDECODE|CLAUDE_CODE_ENTRYPOINT|ANTHROPIC_MODEL'
+
+OUTPUT
+  CLAUDECODE
+  CLAUDE_CODE_ENTRYPOINT
+  CLAUDE_CODE_SESSION_ID
+
+EXIT STATUS
+  0
+
+NOTE
+  Only the variable names are printed. No value of any variable is read, printed or
+  written. The three names are enough to establish that this is a Claude session.
+
+CONCLUSION
+  This run is inside a Claude session. The ancestry guard is live. The scenario predicts
+  exactly two dispatch cases will skip, and STEP 1 confirms which two.
+
+================================================================================
+STEP 1 -- SCENARIO COMMAND 1: THE DISPATCH SUITE
+================================================================================
+
+COMMAND
+  cd .skilled/skills/system-deep-loop/runtime && npx vitest run dispatch-iteration.vitest
+
+OUTPUT (verbatim, complete)
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios/.skilled/skills/system-deep-loop/runtime
+
+
+ Test Files  1 passed (1)
+      Tests  47 passed | 2 skipped (49)
+   Start at  20:04:46
+   Duration  13.96s (transform 36ms, setup 9ms, import 243ms, tests 13.65s, environment 0ms)
+
+EXIT STATUS
+  0
+
+READ OF THE SUMMARY LINES
+  "Test Files  1 passed (1)" -- the suite ran and passed.
+  "Tests  47 passed | 2 skipped (49)" -- 47 passed, 2 skipped, 0 failed.
+  "EXIT=0" -- the shell reported success.
+
+--------------------------------------------------------------------------------
+STEP 1b -- WHICH TWO CASES SKIPPED, AND WHY
+--------------------------------------------------------------------------------
+
+COMMAND
+  cd .skilled/skills/system-deep-loop/runtime && npx vitest run dispatch-iteration.vitest --reporter=verbose 2>&1 | rg -i "skip|claude-config-dir|empty --claude"
+
+OUTPUT
+ ✓ |parallel| tests/unit/dispatch-iteration.vitest.ts > dispatch-iteration --claude-config-dir > requires --claude-config-dir for a cli-claude-code review dispatch 108ms
+ ↓ |parallel| tests/unit/dispatch-iteration.vitest.ts > dispatch-iteration --claude-config-dir > accepts --claude-config-dir on a cli-claude-code research dispatch and runs Claude under it
+ ↓ |parallel| tests/unit/dispatch-iteration.vitest.ts > dispatch-iteration --claude-config-dir > treats an empty --claude-config-dir on research as absent
+ ✓ |parallel| tests/unit/dispatch-iteration.vitest.ts > dispatch-iteration --claude-config-dir > fails a research dispatch with a config dir outside the allowed roots before reading the prompt 118ms
+ ✓ |parallel| tests/unit/dispatch-iteration.vitest.ts > dispatch-iteration --claude-config-dir > still rejects --claude-config-dir for a non-claude executor on research 111ms
+      Tests  47 passed | 2 skipped (49)
+
+EXIT STATUS
+  0
+
+THE TWO SKIPS ARE EXACTLY THE TWO THE SCENARIO NAMES
+  Scenario: "Inside a Claude session, two dispatch cases skip under the Claude ancestry
+  guard: `accepts --claude-config-dir on a cli-claude-code research dispatch and runs
+  Claude under it` and `treats an empty --claude-config-dir on research as absent`."
+  Observed: those two, marked with the down arrow, and no others.
+
+THE OTHER THREE `--claude-config-dir` CASES RAN AND PASSED
+  requires --claude-config-dir for a cli-claude-code review dispatch
+  fails a research dispatch with a config dir outside the allowed roots before reading the prompt
+  still rejects --claude-config-dir for a non-claude executor on research
+
+--------------------------------------------------------------------------------
+STEP 1c -- THE SKIP MECHANISM IN SOURCE
+--------------------------------------------------------------------------------
+
+COMMAND
+  cd .skilled/skills/system-deep-loop/runtime && rg -n "underClaudeAncestry" tests/unit/dispatch-iteration.vitest.ts
+
+OUTPUT
+151:  const underClaudeAncestry = detectFromAncestry('cli-claude-code');
+266:  it.skipIf(underClaudeAncestry)('accepts --claude-config-dir on a cli-claude-code research dispatch and runs Claude under it', () => {
+278:  it.skipIf(underClaudeAncestry)('treats an empty --claude-config-dir on research as absent', () => {
+
+EXIT STATUS
+  0
+
+CONFIRMED
+  `underClaudeAncestry` is `detectFromAncestry('cli-claude-code')`, the Claude ancestry
+  guard from lib/deep-loop/executor-audit.ts. Only lines 266 and 278 use it. The skip is
+  the guard, not a missing dependency and not a broken test.
+
+--------------------------------------------------------------------------------
+STEP 1d -- THE TWO SKIPPED CASE BODIES, READ FROM THE CURRENT FILE
+--------------------------------------------------------------------------------
+
+COMMAND
+  cd .skilled/skills/system-deep-loop/runtime && sed -n '260,295p' tests/unit/dispatch-iteration.vitest.ts
+
+OUTPUT (verbatim)
+    const result = runDispatch(fixture, baseFlags(fixture, 'review'));
+
+    expect(result.status).toBe(64);
+    expect(result.stderr).toContain("missing required flag '--claude-config-dir'");
+  });
+
+  it.skipIf(underClaudeAncestry)('accepts --claude-config-dir on a cli-claude-code research dispatch and runs Claude under it', () => {
+    const fixture = createFixture();
+    const result = runDispatch(fixture, [
+      ...baseFlags(fixture, 'research'),
+      '--claude-config-dir', fixture.configuredDir,
+    ]);
+
+    expect(result.status).not.toBe(64);
+    expect(result.stderr).not.toContain('only valid with');
+    expect(recordedConfigDir(fixture.recordPath)).toBe(realpathSync(fixture.configuredDir));
+  });
+
+  it.skipIf(underClaudeAncestry)('treats an empty --claude-config-dir on research as absent', () => {
+    const fixture = createFixture();
+    const result = runDispatch(fixture, [
+      ...baseFlags(fixture, 'research'),
+      '--claude-config-dir', '',
+    ]);
+
+    expect(result.status).not.toBe(64);
+    expect(recordedConfigDir(fixture.recordPath)).toBe(realpathSync(fixture.inheritedDir));
+  });
+
+  it('fails a research dispatch with a config dir outside the allowed roots before reading the prompt', () => {
+    const fixture = createFixture();
+    const result = runDispatch(fixture, [
+      ...baseFlags(fixture, 'research', join(fixture.root, 'no-such-prompt.md')),
+      '--claude-config-dir', join(fixture.root, 'does-not-exist'),
+    ]);
+
+EXIT STATUS
+  0
+
+WHAT THE SKIPPED CASES WOULD ASSERT
+  Case at line 266: a research dispatch with `--claude-config-dir <configuredDir>` is not
+  refused as a usage error, and the recorded config dir equals the configured dir.
+  Case at line 278: a research dispatch with an empty `--claude-config-dir` is not refused,
+  and the recorded config dir falls back to the inherited dir.
+  Both are skipped because each spawns a real Claude child, which the ancestry guard
+  refuses inside a Claude session. The scenario's own Pass rule allows this.
+
+================================================================================
+STEP 2 -- SCENARIO COMMAND 2: THE AUDIT RECEIPT SUITE
+================================================================================
+
+COMMAND
+  cd .skilled/skills/system-deep-loop/runtime && npx vitest run executor-audit-cli-branch-receipts.test
+
+OUTPUT (verbatim, complete)
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios/.skilled/skills/system-deep-loop/runtime
+
+plugin repo-guards did not activate
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  20:05:03
+   Duration  346ms (transform 28ms, setup 9ms, import 30ms, tests 247ms, environment 0ms)
+
+EXIT STATUS
+  0
+
+READ OF THE SUMMARY LINES
+  "Test Files  1 passed (1)" -- the suite ran and passed.
+  "Tests  9 passed (9)" -- 9 passed, 0 skipped, 0 failed.
+  "EXIT=0" -- the shell reported success.
+
+NOTE ON THE PLUGIN LINE
+  "plugin repo-guards did not activate" is a vitest plugin notice. It did not fail the
+  suite and it did not skip a case. The suite reports 9 passed of 9.
+
+--------------------------------------------------------------------------------
+STEP 2b -- THE RESEARCH CASE THE SCENARIO NAMES, CONFIRMED RUNNING AND PASSING
+--------------------------------------------------------------------------------
+
+COMMAND
+  cd .skilled/skills/system-deep-loop/runtime && npx vitest run executor-audit-cli-branch-receipts.test --reporter=verbose 2>&1 | rg -i "research|config dir|configDir"
+
+OUTPUT
+ ✓ |parallel| tests/executor-audit-cli-branch-receipts.test.ts > deep_*_auto.yaml CLI branches route through the audited wrapper > claude-code research branch: the audit record and the child both carry the configured config dir 23ms
+
+EXIT STATUS
+  0
+
+CONFIRMED AGAINST THE SCENARIO
+  Scenario: "Inside a Claude session, the audit suite's research case `claude-code
+  research branch: the audit record and the child both carry the configured config dir`
+  still shows the dir reaching the audit record and the child."
+  Observed: that case ran, was not skipped, and passed. The check mark is the pass marker.
+
+================================================================================
+STEP 3 -- SCENARIO COMMAND 3: THE FLAG AND ITS VALIDATION IN SOURCE
+================================================================================
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios && rg -n "claude-config-dir" .skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs
+
+OUTPUT
+44:    + ' --timeout-seconds <n> [--claude-config-dir <dir>] [--spec-folder <dir>]';
+136:  'claude-config-dir',
+222:    throw new UsageError("missing required flag '--claude-config-dir'");
+226:      "flag '--claude-config-dir' is only valid with --executor cli-claude-code",
+
+EXIT STATUS
+  0
+
+READ OF THE FOUR LINES
+  44   the usage string, where the flag is optional: `[--claude-config-dir <dir>]`.
+  136  the flag is declared in the option table, so the parser accepts it.
+  222  review on cli-claude-code requires it, refused with a usage error when absent.
+  226  any executor other than cli-claude-code is refused when it is present.
+
+--------------------------------------------------------------------------------
+STEP 3b -- THE VALIDATION ORDER, READ FROM SOURCE
+--------------------------------------------------------------------------------
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios && sed -n '215,235p' .skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs
+
+OUTPUT (verbatim)
+  if (values.loopType !== 'research' && values.loopType !== 'review') {
+    throw new UsageError(`unknown loop type '${values.loopType}'. Supported: research, review`);
+  }
+  // Review always names a config dir; research may, and an empty value means none.
+  const claude = values.executor === 'cli-claude-code';
+  const claudeReview = claude && values.loopType === 'review';
+  if (claudeReview && !hasFlag(values, 'claudeConfigDir')) {
+    throw new UsageError("missing required flag '--claude-config-dir'");
+  }
+  if (!claude && hasFlag(values, 'claudeConfigDir')) {
+    throw new UsageError(
+      "flag '--claude-config-dir' is only valid with --executor cli-claude-code",
+    );
+  }
+  const harness = values.executor === 'cli-deepseek-harness';
+  if (harness && !hasFlag(values, 'specFolder')) {
+    throw new UsageError("missing required flag '--spec-folder'");
+  }
+  if (!harness && hasFlag(values, 'specFolder')) {
+    throw new UsageError("flag '--spec-folder' is only valid with --executor cli-deepseek-harness");
+  }
+
+EXIT STATUS
+  0
+
+CONFIRMED AGAINST THE EXPECTED SIGNAL
+  "A research dispatch accepts the flag and runs Claude under the dir. An empty value
+  means no dir. A dir outside the allowed roots is refused before the prompt is read."
+  The comment at line 219 states the contract: "Review always names a config dir; research
+  may, and an empty value means none." The research path is not refused for carrying the
+  flag, and it is not required to carry it.
+
+--------------------------------------------------------------------------------
+STEP 3c -- THE DIR REACHES CLAUDE_CONFIG_DIR AND THE AUDIT RECORD
+--------------------------------------------------------------------------------
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios && rg -n "CLAUDE_CONFIG_DIR|claudeConfigDir|configDir" .skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs
+
+OUTPUT
+221:  if (claudeReview && !hasFlag(values, 'claudeConfigDir')) {
+224:  if (!claude && hasFlag(values, 'claudeConfigDir')) {
+272:    claudeConfigDir: hasFlag(values, 'claudeConfigDir') ? values.claudeConfigDir : '',
+294:  { reasoningEffort = context.reasoningEffort, serviceTier = null, configDir = null } = {},
+304:      configDir,
+431:  const configDir = context.claudeConfigDir
+432:    ? validateClaudeConfigDir(context.claudeConfigDir)
+436:    { configDir: configDir || null },
+438:  // CLAUDE_CONFIG_DIR rides through guardContext.env; the CLAUDE_ prefix is on the
+441:  if (configDir) {
+442:    parentEnv.CLAUDE_CONFIG_DIR = configDir;
+
+EXIT STATUS
+  0
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios && sed -n '425,450p' .skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs
+
+OUTPUT (verbatim)
+// ───────────────────────────────────────────────────────────────────
+
+// The dispatch for one Claude iteration. Both loops validate the config dir before the
+// prompt is read, so an unusable config directory fails before any prompt or persona file
+// is touched.
+function buildClaudeDispatch(context) {
+  const configDir = context.claudeConfigDir
+    ? validateClaudeConfigDir(context.claudeConfigDir)
+    : '';
+  const { lineage, executor, sandboxMode, resolvedPermission } = singleIterationLineage(
+    context,
+    { configDir: configDir || null },
+  );
+  // CLAUDE_CONFIG_DIR rides through guardContext.env; the CLAUDE_ prefix is on the
+  // cli-claude-code env allowlist so buildExecutorDispatchEnv admits it.
+  const parentEnv = { ...process.env };
+  if (configDir) {
+    parentEnv.CLAUDE_CONFIG_DIR = configDir;
+  }
+  const { command, args, effectiveConfig } = buildLineageCommand(
+    lineage,
+    readPrompt(context),
+    sandboxMode,
+    resolvedPermission,
+    { env: parentEnv, cwd: context.repoRoot },
+  );
+
+EXIT STATUS
+  0
+
+CONFIRMED AGAINST THE EXPECTED SIGNAL
+  "The audit record and the child both carry the configured dir."
+  Line 431 to 433: `validateClaudeConfigDir` runs first, before `readPrompt(context)` at
+  line 447. A dir outside the allowed roots throws before the prompt is read.
+  Line 436: `configDir` is set on the executor object, which is what
+  `buildExecutorAuditRecord` reads into the audit record at executor-audit.ts line 1201.
+  Line 441 to 443: `CLAUDE_CONFIG_DIR` is exported into the child's parent env, so the
+  child runs under the configured dir.
+  Both halves of the signal are present in the current source.
+
+================================================================================
+STEP 4 -- SCENARIO COMMAND 4: THE RESEARCH WORKFLOW SLOT
+================================================================================
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios && rg -n "optional_claude_config_dir_flag" .skilled/commands/deep/assets/deep-research.yaml
+
+OUTPUT
+1625:            node .skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs --executor cli-claude-code {cli_dispatch_args}{optional_claude_config_dir_flag}  # adds --claude-config-dir "<dir>" only when config.executor.configDir is set
+1630:            optional_claude_config_dir_flag: |
+
+EXIT STATUS
+  0
+
+--------------------------------------------------------------------------------
+STEP 4b -- THE SLOT BODY, READ FROM SOURCE
+--------------------------------------------------------------------------------
+
+COMMAND
+  cd /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios && sed -n '1620,1640p' .skilled/commands/deep/assets/deep-research.yaml
+
+OUTPUT (verbatim)
+          wait_for_completion: true
+          notes:
+            - "Fails closed before any dispatch receipt is written; the pre_dispatch_audit provenance row for the attempted executor remains"
+        if_cli_claude_code:
+          command: |
+            node .skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs --executor cli-claude-code {cli_dispatch_args}{optional_claude_config_dir_flag}  # adds --claude-config-dir "<dir>" only when config.executor.configDir is set
+          working_directory: "{repo_root}"
+          timeout_seconds: "{config.executor.timeoutSeconds}"
+          wait_for_completion: true
+          render_hint:
+            optional_claude_config_dir_flag: |
+              If config.executor.configDir is set and non-null, expand a leading ~ to HOME and render ` --claude-config-dir "<that path>"` with its leading space.
+              Otherwise render nothing, so an unset config dir passes no flag and the research dispatch runs as before.
+          notes:
+            - "sandboxMode maps to permission-mode: read-only -> plan, workspace-write -> acceptEdits, danger-full-access -> bypassPermissions"
+            - "claude-code has no serviceTier flag"
+            - "claude-code supports --effort for reasoning depth"
+            - "CLAUDE_CONFIG_DIR is forwarded through guardContext.env (CLAUDE_ prefix is allowlisted) so a configured Claude account is used for research as it is for review"
+            - "Builds through buildLineageCommand: --output-format stream-json --verbose, kept off the terminal; the session cost is written to {artifact_dir}/iterations/iteration-{NNN}.cost.json (providerCostUsd, null when the stream reports none); an unset model resolves to the builder's CLAUDE_DEFAULT_MODEL"
+
+EXIT STATUS
+  0
+
+CONFIRMED AGAINST THE EXPECTED SIGNAL
+  "Command 4 prints the research workflow slot that renders the flag only when a dir is
+  configured."
+  Line 1625 is the research cli-claude-code command, and it interpolates
+  `{optional_claude_config_dir_flag}`.
+  Line 1630 is the slot. Its render hint says: render ` --claude-config-dir "<that path>"`
+  when `config.executor.configDir` is set and non-null, otherwise render nothing.
+  The slot is conditional on a configured dir, exactly as the scenario describes.
+
+================================================================================
+STEP 5 -- SCENARIO COMMAND 5: VERDICT
+================================================================================
+
+VERDICT: PASS
+
+REASON
+  Both suites exit 0. Command 1 reports 47 passed and 2 skipped, and the 2 skips are
+  exactly the two dispatch cases the scenario names, skipped under the Claude ancestry
+  guard because this run is inside a Claude session. Command 2 reports 9 passed and 0
+  skipped, including the research case that shows the dir reaching the audit record and
+  the child. Commands 3 and 4 show the flag defined, validated before the prompt is read,
+  exported as CLAUDE_CONFIG_DIR and rendered into the research workflow slot only when a
+  dir is configured.
+
+PASS RULE APPLIED, QUOTED FROM THE SCENARIO
+  "**Pass**: Commands 1 and 2 exit 0, every dispatch case that is not skipped passes, and
+  commands 3 and 4 show the flag reaching the research branch. Outside a Claude session no
+  case skips."
+
+CONDITION BY CONDITION
+  Command 1 exits 0: MET. EXIT=0.
+  Command 2 exits 0: MET. EXIT=0.
+  Every dispatch case that is not skipped passes: MET. 47 passed, 0 failed.
+  Commands 3 and 4 show the flag reaching the research branch: MET. STEP 3, STEP 3c and
+  STEP 4b.
+  Outside a Claude session no case skips: NOT APPLICABLE. This run is inside a Claude
+  session, established in STEP 0. The scenario's Expected section allows the two skips in
+  that case, and the brief confirms it.
+
+PASS AND SKIP COUNTS
+  Command 1, dispatch-iteration.vitest: 47 passed, 2 skipped, 0 failed, 49 total.
+  Command 2, executor-audit-cli-branch-receipts.test: 9 passed, 0 skipped, 0 failed, 9 total.
+  Across both suites: 56 passed, 2 skipped, 0 failed, 58 total.
+
+THE TWO SKIPS, NAMED
+  1. accepts --claude-config-dir on a cli-claude-code research dispatch and runs Claude under it
+  2. treats an empty --claude-config-dir on research as absent
+  Both are `it.skipIf(underClaudeAncestry)` at tests/unit/dispatch-iteration.vitest.ts
+  lines 266 and 278, where `underClaudeAncestry` is `detectFromAncestry('cli-claude-code')`
+  at line 151. The blocker is the Claude ancestry guard, which refuses a nested Claude
+  dispatch. It is not a missing verb, a missing field or a broken test.
+
+NO FAIL CONDITION TRIGGERED
+  The child does not run without the configured dir: STEP 3c line 441 to 443 exports it.
+  The audit record does not omit it: STEP 3c line 436 sets it on the executor object.
+  A dir outside the allowed roots is not accepted: STEP 3c line 431 to 433 validates it
+  before `readPrompt` at line 447, and the case "fails a research dispatch with a config
+  dir outside the allowed roots before reading the prompt" ran and passed.
+
+================================================================================
+END OF TRANSCRIPT
+================================================================================

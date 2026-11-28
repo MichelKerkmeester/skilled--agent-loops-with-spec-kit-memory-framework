@@ -1,45 +1,74 @@
-BOT-038 -- A cron under fifteen minutes is refused by the run and by the install
-phase 002-routine-layer, REQ-006
-
-$ node .skilled/bin/bots.cjs routines
-bots: unknown verb: routines
-usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]
-
-verbs:
-  run <id> [--schedule-index <n>]
-                 run one bot now, in the shared checkout or, for a worktree
-                 bot, in its own worktree; only the installed schedule passes
-                 --schedule-index, so the run records the slot it fired for
-  disable <id>   stop every run of a bot until enabled, and its installed schedule
-  enable <id>    lift a disable; for an installed schedule, recheck it and let it fire
-  pause <id>     hold a bot's runs after the lease until resumed
-  resume <id>    lift a pause (not the resume of a parked run)
-  inbox          list open and expired needs-you items
-  enqueue <id> --source <name> (--event-id <id> | --key <key>)
-                 [--prompt <text>] [--origin <text>] [--fired-slot <slot>]
-                 queue one run request; an event sent twice is a duplicate
-  enqueue --git-commit <sha>
-                 queue one request per bot with a git-hook trigger, when
-                 bots/config.json sets gitHookTrigger (the post-commit hook)
-  drain [--scheduled]
-                 claim every queued request once, run it, and route the outcome;
-                 --scheduled backs off after a setup fault (the drain job uses it)
-  schedule install <id>
-                 install a cron bot's schedule, held disabled until bots enable;
-                 the id drain installs this repository's queue-drain job
-  schedule uninstall <id>
-                 remove a schedule and sweep this repository's orphaned ones
-  answer <item-id> <text>
-                 answer a needs-you item and queue the run that continues it
-  status [--json] [--rebuild] [--all] [--unregister <owner/name>]
-                 show every installed bot, its last run and delivery, and open
-                 needs-you items, from the status index; --rebuild rebuilds the
-                 index from run records, --unregister hides an identity's rows
-                 and deletes nothing, --all shows hidden identities too
-
-exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision
-exit=2
-
-Blocker: the routines verb is absent from the CLI verb table, so the block cannot reach the floor refusal.
-
-The scenario block was not run past its first turn, because the verb or the field it needs is absent. The verdict is SKIP with the blocker above, per the corpus rule that a scenario which cannot run records SKIP rather than a silent pass.
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Cnsffd8sx9
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+PASS: definition: bots/pb-fifteen/BOT.md parses as pb-fifteen
+PASS: executor-bounds: bots/pb-fifteen/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-fifteen/BOT.md: shared
+PASS: posture: bots/pb-fifteen/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/pb-fifteen/BOT.md: "*/15 * * * *" translates to 4 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/pb-fifteen/BOT.md: "*/15 * * * *" fires at most every 15 minutes
+PASS: label: bots/pb-fifteen/BOT.md: com.skilled.bots.local_2fbots-playbook.pb-fifteen.0
+PASS: definition: bots/pb-five/BOT.md parses as pb-five
+PASS: executor-bounds: bots/pb-five/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-five/BOT.md: shared
+PASS: posture: bots/pb-five/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/pb-five/BOT.md: "*/5 * * * *" translates to 12 calendar dictionaries
+FAIL: routine-floor-15-minutes: bots/pb-five/BOT.md: "*/5 * * * *" is under the 900-second floor
+PASS: label: bots/pb-five/BOT.md: com.skilled.bots.local_2fbots-playbook.pb-five.0
+PASS: definition: bots/pb-fourteen/BOT.md parses as pb-fourteen
+PASS: executor-bounds: bots/pb-fourteen/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-fourteen/BOT.md: shared
+PASS: posture: bots/pb-fourteen/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/pb-fourteen/BOT.md: "*/14 * * * *" translates to 5 calendar dictionaries
+FAIL: routine-floor-15-minutes: bots/pb-fourteen/BOT.md: "*/14 * * * *" is under the 900-second floor
+PASS: label: bots/pb-fourteen/BOT.md: com.skilled.bots.local_2fbots-playbook.pb-fourteen.0
+exit=1
+bots: checker-failed: FAIL: routine-floor-15-minutes: bots/pb-five/BOT.md: "*/5 * * * *" is under the 900-second floor; FAIL: routine-floor-15-minutes: bots/pb-fourteen/BOT.md: "*/14 * * * *" is under the 900-second floor
+exit=4
+bots: checker-failed: FAIL: routine-floor-15-minutes: bots/pb-five/BOT.md: "*/5 * * * *" is under the 900-second floor; FAIL: routine-floor-15-minutes: bots/pb-fourteen/BOT.md: "*/14 * * * *" is under the 900-second floor
+exit=4
+  render	0
+  lint	0
+  disable	0	first-install
+  bootout	-	not loaded; nothing to boot out
+  move	0	/Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-fifteen.0.plist
+  bootstrap	5	held (first-install): Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+  print	1	not loaded: held disabled
+  read-back	0
+bots: installed com.skilled.bots.local_2fbots-playbook.pb-fifteen.0 at /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-fifteen.0.plist
+bots: held disabled (first-install); nothing fires until: bots enable pb-fifteen
+bots: next fire: UNKNOWN
+bots: check: ok
+exit=0
+label: com.skilled.bots.local_2fbots-playbook.pb-fifteen.0
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-fifteen",
+      "what": "Run on a */15 minute cron.",
+      "starts": [
+        {
+          "kind": "cron",
+          "expression": "*/15 * * * *",
+          "summary": "every 15m"
+        }
+      ],
+      "does": "act",
+      "until": null,
+      "untilMetAt": null,
+      "failureStreak": 0,
+      "switch": "enabled"
+    }
+  ]
+}
+exit=0
+  delete	0	com.skilled.bots.local_2fbots-playbook.pb-fifteen.0
+bots: removed com.skilled.bots.local_2fbots-playbook.pb-fifteen.0
+bots: com.skilled.bots.local_2fbots-playbook.pb-fifteen.0 stays in the scheduler's disabled list (harmless with no job file)
+bots: run folders and run records were left in place
+exit=0
+ls: /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-fifteen.0.plist: No such file or directory
+0
+block exit=0

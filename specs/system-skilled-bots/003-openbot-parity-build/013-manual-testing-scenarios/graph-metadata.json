@@ -39,7 +39,7 @@
       "tasks"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -48,19 +48,19 @@
       "goal.md",
       "implementation-summary.md",
       ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/answer-resumes-parked-run.md",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/schedule-lifecycle/schedule-install-held-and-removed.md",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/status-stale-and-rebuild.md",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/status-json-open-item.md",
       ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
       ".skilled/skills/system-skilled-bots/benchmark/reports/README.md",
-      "design/refusal-catalogue.md",
-      "benchmark/reports/README.md",
       ".skilled/skills/system-deep-loop/benchmark/reports/README.md",
-      ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
-      "scratch/results.csv",
-      "scratch/failures.md",
-      "scratch/verb-and-record-map.md",
-      "scratch/playbook-contract.md",
-      "scratch/baseline-corpus.md",
-      "scratch/baseline-verbs.txt",
-      "scratch/scenario-inventory.md"
+      "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/contract-recheck.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
+      ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
+      "design/refusal-catalogue.md",
+      ".skilled/skills/system-skilled-bots/benchmark/reports/2026-11-28--manual-testing-playbook--openbot-parity/results.csv",
+      "scratch/failures.md"
     ],
     "entities": [
       {
@@ -106,6 +106,30 @@
         "source": "derived"
       },
       {
+        "name": "answer-resumes-parked-run.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/answer-resumes-parked-run.md",
+        "source": "derived"
+      },
+      {
+        "name": "schedule-install-held-and-removed.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/schedule-lifecycle/schedule-install-held-and-removed.md",
+        "source": "derived"
+      },
+      {
+        "name": "status-stale-and-rebuild.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/status-stale-and-rebuild.md",
+        "source": "derived"
+      },
+      {
+        "name": "status-json-open-item.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/status-json-open-item.md",
+        "source": "derived"
+      },
+      {
         "name": "manual-testing-playbook.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
@@ -118,57 +142,33 @@
         "source": "derived"
       },
       {
+        "name": "contract-recheck.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/contract-recheck.md",
+        "source": "derived"
+      },
+      {
+        "name": "failures.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
+        "source": "derived"
+      },
+      {
+        "name": "durable-directory-manifest.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
+        "source": "derived"
+      },
+      {
         "name": "refusal-catalogue.md",
         "kind": "doc",
         "path": "design/refusal-catalogue.md",
         "source": "derived"
       },
       {
-        "name": "bot-check.cjs",
-        "kind": "file",
-        "path": ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
-        "source": "derived"
-      },
-      {
         "name": "results.csv",
         "kind": "file",
-        "path": "scratch/results.csv",
-        "source": "derived"
-      },
-      {
-        "name": "failures.md",
-        "kind": "doc",
-        "path": "scratch/failures.md",
-        "source": "derived"
-      },
-      {
-        "name": "verb-and-record-map.md",
-        "kind": "doc",
-        "path": "scratch/verb-and-record-map.md",
-        "source": "derived"
-      },
-      {
-        "name": "playbook-contract.md",
-        "kind": "doc",
-        "path": "scratch/playbook-contract.md",
-        "source": "derived"
-      },
-      {
-        "name": "baseline-corpus.md",
-        "kind": "doc",
-        "path": "scratch/baseline-corpus.md",
-        "source": "derived"
-      },
-      {
-        "name": "baseline-verbs.txt",
-        "kind": "file",
-        "path": "scratch/baseline-verbs.txt",
-        "source": "derived"
-      },
-      {
-        "name": "scenario-inventory.md",
-        "kind": "doc",
-        "path": "scratch/scenario-inventory.md",
+        "path": ".skilled/skills/system-skilled-bots/benchmark/reports/2026-11-28--manual-testing-playbook--openbot-parity/results.csv",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Every parity slice closes on an automated suite that calls its modules directly",
     "created_at": "2026-11-25T19:32:28Z",
-    "last_save_at": "2026-11-28T11:58:07.216Z",
+    "last_save_at": "2026-11-28T20:23:10.785Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3815385a353aa9ce6bf3242376eb6f2ea98b9b21dfdedd13147ed28e0e5d1ade",
+    "source_fingerprint": "sha256:948c1d1663ca33d561bca3154fcc321b4c764def3ec5e138ea039ab1f7789d44",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d06eb98518258db5dd725bda3f0b8197937fb659be3645504bf0f2382cf0151e",
+      "spec.md": "1f8fcafb8976f8479bc3f333b56627e11a77a7dbe27b11859bf448629c9e97c3",
       "plan.md": "41fc84c1a351602947db0f5b59766e393dc5569a2e343d5c9e45da92f655f909",
-      "tasks.md": "925c933214c64ee08902ab4f08dd25402f8097ae1fbfc788117cef312506190a",
-      "implementation-summary.md": "f6b3d7fd8ef6c66ea6263dd47f70d59b468ab4e5db63785e849d8547e63bc81a"
+      "tasks.md": "09fb655850d7233d0b3d52d15d0e40eca21fdee93976c2882473d1b1967d21d6",
+      "implementation-summary.md": "3477ea23e574726eb7f45919d575f82ff572bd24999da0d4dd3c1b2f63088184"
     },
     "last_active_at": null
   }

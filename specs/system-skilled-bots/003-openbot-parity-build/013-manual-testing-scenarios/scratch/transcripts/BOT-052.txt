@@ -1,45 +1,31 @@
-BOT-052 -- An unknown app name is refused by name and the checker fails on it
-phase 007-per-bot-apps, REQ-002
-
-$ node .skilled/bin/bots.cjs apps
-bots: unknown verb: apps
-usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]
-
-verbs:
-  run <id> [--schedule-index <n>]
-                 run one bot now, in the shared checkout or, for a worktree
-                 bot, in its own worktree; only the installed schedule passes
-                 --schedule-index, so the run records the slot it fired for
-  disable <id>   stop every run of a bot until enabled, and its installed schedule
-  enable <id>    lift a disable; for an installed schedule, recheck it and let it fire
-  pause <id>     hold a bot's runs after the lease until resumed
-  resume <id>    lift a pause (not the resume of a parked run)
-  inbox          list open and expired needs-you items
-  enqueue <id> --source <name> (--event-id <id> | --key <key>)
-                 [--prompt <text>] [--origin <text>] [--fired-slot <slot>]
-                 queue one run request; an event sent twice is a duplicate
-  enqueue --git-commit <sha>
-                 queue one request per bot with a git-hook trigger, when
-                 bots/config.json sets gitHookTrigger (the post-commit hook)
-  drain [--scheduled]
-                 claim every queued request once, run it, and route the outcome;
-                 --scheduled backs off after a setup fault (the drain job uses it)
-  schedule install <id>
-                 install a cron bot's schedule, held disabled until bots enable;
-                 the id drain installs this repository's queue-drain job
-  schedule uninstall <id>
-                 remove a schedule and sweep this repository's orphaned ones
-  answer <item-id> <text>
-                 answer a needs-you item and queue the run that continues it
-  status [--json] [--rebuild] [--all] [--unregister <owner/name>]
-                 show every installed bot, its last run and delivery, and open
-                 needs-you items, from the status index; --rebuild rebuilds the
-                 index from run records, --unregister hides an identity's rows
-                 and deletes nothing, --all shows hidden identities too
-
-exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision
-exit=2
-
-Blocker: the apps verb is absent from the CLI verb table, so the block cannot reach the unknown-server refusal.
-
-The scenario block was not run past its first turn, because the verb or the field it needs is absent. The verdict is SKIP with the blocker above, per the corpus rule that a scenario which cannot run records SKIP rather than a silent pass.
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.h910Ht76tr
+bots: pb-typo refused before dispatch (apps-refused): apps-unknown-server: notse, serach
+exit=4
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+FAIL: definition.apps-invalid: bots/pb-blank/BOT.md: apps-invalid (apps: entry 1 is not a non-empty string)
+FAIL: definition.apps-invalid: bots/pb-scalar/BOT.md: apps-invalid (apps: expected a list of server names)
+PASS: definition: bots/pb-shared/BOT.md parses as pb-shared
+PASS: executor-bounds: bots/pb-shared/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-shared/BOT.md: shared
+PASS: posture: bots/pb-shared/BOT.md: cli-codex honors sandbox workspace-write
+PASS: definition: bots/pb-typo/BOT.md parses as pb-typo
+PASS: executor-bounds: bots/pb-typo/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-typo/BOT.md: worktree
+PASS: posture: bots/pb-typo/BOT.md: cli-codex honors sandbox workspace-write
+PASS: worktree-shared-paths: bots/pb-typo/BOT.md: links 6 shared paths from launcher
+FAIL: apps-unknown-server: bots/pb-typo/BOT.md: notse, serach
+exit=1
+1
+bots: pb-scalar refused before dispatch (definition-malformed): apps-invalid
+exit=4
+bots: pb-blank refused before dispatch (definition-malformed): apps-invalid
+exit=4
+bots: pb-shared refused before dispatch (apps-unenforceable): apps is declared and isolation is shared, so a filtered config needs a worktree
+exit=4
+pb-typo | apps-refused | apps-refused
+pb-blank | definition-malformed | definition-malformed
+pb-shared | apps-unenforceable | apps-unenforceable
+pb-scalar | definition-malformed | definition-malformed
+ls: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.h910Ht76tr/acct/stub-receipts: No such file or directory
+block exit=0
