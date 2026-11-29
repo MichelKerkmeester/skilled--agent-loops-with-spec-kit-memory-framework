@@ -53,14 +53,14 @@
       ".github/workflows/bots-runtime.yml",
       "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
       "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/scratch/rebuttals.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/scratch/build-review-store.jsonl",
       "design/refusals.md",
       ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
       ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
       "runtime/lib/README.md",
       "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/implementation-summary.md",
       "design/state-machines.md",
-      "design/mockups.md"
+      "design/mockups.md",
+      ".skilled/commands/deep/review.md"
     ],
     "entities": [
       {
@@ -136,12 +136,6 @@
         "source": "derived"
       },
       {
-        "name": "build-review-store.jsonl",
-        "kind": "file",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/scratch/build-review-store.jsonl",
-        "source": "derived"
-      },
-      {
         "name": "refusals.md",
         "kind": "doc",
         "path": "design/refusals.md",
@@ -178,6 +172,12 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": ".skilled/commands/deep/review.md",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Fourteen phases each wrote their own code, their own docs and their own acceptance criteria, and each was validated alone",
     "created_at": "2026-11-25T19:32:30Z",
-    "last_save_at": "2026-11-29T07:22:50.574Z",
+    "last_save_at": "2026-11-29T07:44:29.392Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:971894e143bf87ee57377b78641ee9b68a5acac21d2638bc61517419820ab728",
+    "source_fingerprint": "sha256:4f9b03e163084a62d23ea549d2d9e2820990cb316dd5224a1c0228486097715c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3960331f9da56a6f35504221a3cf94f58b47332e1cd65fbae82557555e67efe0",
-      "plan.md": "9e77752957839be40a76e5ae7ba0ad17bcb2263d8603494f06075348e41f0ab3",
-      "tasks.md": "b68ceb705edbefbc2d026c491fade288dd8a39b48b7e18ea06deeec2f9748fd9",
+      "spec.md": "3516177304b4f47ca66189f79704313c6e5f1e2256804f119b97becd9514975f",
+      "plan.md": "d89c04f69e2637d05f9257fb04f5b16c7d27cd05d6f0f89a7d771da574ae4fa1",
+      "tasks.md": "332cefaa7d87a5e48628ae94adfbf447b675df8b9e508ea24c28ef53685598e5",
       "implementation-summary.md": "aa4b4e88d08274abe26de799b62bf898f6f4e3a9a1d4232966dbf847bae76bf1"
     },
     "last_active_at": null

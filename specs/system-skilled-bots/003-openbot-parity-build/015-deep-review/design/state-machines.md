@@ -45,7 +45,7 @@ stateDiagram-v2
 | State | Entered when | The evidence it leaves | The refusal if it cannot be entered |
 |-------|--------------|------------------------|-------------------------------------|
 | `Preflight` | the run starts | the five probes, the 014 validator line, the suite baseline | `review-no-executor`, `review-scope-empty` |
-| `Seeded` | the four review inputs were read | `seeded-findings.json` | `review-seed-unreadable` |
+| `Seeded` | the three handoff paths were read | `seeded-findings.json` | `review-seed-unreadable` |
 | `FanOut` | the dry run halted at `step_fanout_spawn` | `review/lineages/<label>/` for each lineage | `review-lineage-orphaned` |
 | `Merged` | the merge wrote `orchestration-summary.json` | the merged registry and the summary | `review-merge-incomplete` |
 | `Synthesized` | the report was written | `review-report.md` | `review-report-incomplete`, `review-verdict-missing` |
@@ -220,7 +220,7 @@ sequenceDiagram
   participant Va as validate.sh
   participant Su as runtime suite
   participant Bi as five binaries
-  participant Hf as the four review inputs
+  participant Hf as the three handoff paths
   participant Pk as review/
   Or->>Va: validate 014 with --strict
   Va-->>Or: RESULT: PASSED, or the run stops

@@ -41,7 +41,7 @@ Run one `/deep:review:auto` with `--depth-mode=expansive` over everything phases
 - [ ] Phases 001 to 014 are committed and `git status --porcelain` prints nothing, and the commit `HEAD` names is recorded in `review/preflight.json` as `baseCommit`. The fix pass diffs against that recorded commit, so an uncommitted edit cannot enter the reviewed surface and the diff has a fixed point
 - [ ] The resolved review scope holds at least one module phases 001 to 011 add, such as `runtime/lib/memory.ts`. A scope that reaches only the pre-packet modules refuses `review-scope-stale`, because a review of the modules that already existed answers a question nobody asked
 - [ ] `command -v vibe pi opencode devin codex` prints at least one path, and each present binary's version probe exits 0. `review/preflight.json` records which are present, with the shape `design/records.md` section 11 fixes. An absent binary, or one outside the pin its mode names, is replaced in the fallback order in §8.3, so the fan-out keeps five lineages
-- [ ] The four review inputs were read, and `review/seeded-findings.json` records each row or each absent path with its reason
+- [ ] The three review inputs were read, and `review/seeded-findings.json` records each row or each absent path with its reason
 
 ### Definition of Done
 - [ ] `node -e "const r=require('./specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json'); console.log(r.openFindings.filter(f=>f.status==='active'&&(f.severity==='P0'||f.severity==='P1')).length)"` prints `0`
@@ -69,7 +69,7 @@ Fan-out review, then serialized fix waves. The review is one loop with five inde
 - **The gates**: `npm test` for the runtime, `validate.sh --strict` for the packet and `git status --porcelain` for the diff boundary.
 
 ### Data Flow
-`/deep:review:auto` resolves setup, probes the five binaries and writes `preflight.json`, reads the four review inputs and writes `seeded-findings.json`, discovers the review scope once at the fan-out root, seeds the depth-1 frontier, then spawns five lineages. Each lineage runs the full loop in its own packet and reviews the canonical four dimensions. The merge consolidates the registries and applies strongest-restriction to the verdict. Synthesis writes `review-report.md`. The orchestrator takes the registry, assigns the `F` ids and hands every P0 and P1 to the Fable verifier, which writes `review/fable-verification.json`: a `refuted` finding moves to `resolvedFindings` with its evidence and a `downgraded` one takes its new severity. The orchestrator then writes `fix-ledger.md`, one row per finding, groups the confirmed P0 and P1 findings by file, and dispatches one fix worker per file group. Each fix re-runs its own suite, and the Fable reviewer reads each fix commit before its row reads `pass`. After the last wave the orchestrator re-runs every 013 scenario whose owning phase a fix touched and writes `scenario-rerun.json`, then runs the whole suite and the validator, then rewrites the report so its verdict describes the final state.
+`/deep:review:auto` resolves setup, probes the five binaries and writes `preflight.json`, reads the three review inputs and writes `seeded-findings.json`, discovers the review scope once at the fan-out root, seeds the depth-1 frontier, then spawns five lineages. Each lineage runs the full loop in its own packet and reviews the canonical four dimensions. The merge consolidates the registries and applies strongest-restriction to the verdict. Synthesis writes `review-report.md`. The orchestrator takes the registry, assigns the `F` ids and hands every P0 and P1 to the Fable verifier, which writes `review/fable-verification.json`: a `refuted` finding moves to `resolvedFindings` with its evidence and a `downgraded` one takes its new severity. The orchestrator then writes `fix-ledger.md`, one row per finding, groups the confirmed P0 and P1 findings by file, and dispatches one fix worker per file group. Each fix re-runs its own suite, and the Fable reviewer reads each fix commit before its row reads `pass`. After the last wave the orchestrator re-runs every 013 scenario whose owning phase a fix touched and writes `scenario-rerun.json`, then runs the whole suite and the validator, then rewrites the report so its verdict describes the final state.
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -106,7 +106,7 @@ Required inventories:
 
 Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Verification phase checkboxes, the task state and the wave grouping.
 
-Setup reads phase 014's validator line, the runtime suite baseline and the five executor probes, writes `preflight.json` with which are present, reads the four review inputs and writes `seeded-findings.json`, and previews the fan-out with `--dry-run`. Implementation runs the five-lineage review, synthesizes the report, has the Fable verifier read every P0 and P1, writes the ledger and fixes every confirmed P0 and P1 one worker per file, with a Fable review of each fix commit. Verification re-runs the affected suites, re-runs every 013 scenario whose owning phase a fix touched, runs the whole runtime suite and `validate.sh --strict`, and confirms the diff stayed inside the surfaces the review named.
+Setup reads phase 014's validator line, the runtime suite baseline and the five executor probes, writes `preflight.json` with which are present, reads the three review inputs and writes `seeded-findings.json`, and previews the fan-out with `--dry-run`. Implementation runs the five-lineage review, synthesizes the report, has the Fable verifier read every P0 and P1, writes the ledger and fixes every confirmed P0 and P1 one worker per file, with a Fable review of each fix commit. Verification re-runs the affected suites, re-runs every 013 scenario whose owning phase a fix touched, runs the whole runtime suite and `validate.sh --strict`, and confirms the diff stayed inside the surfaces the review named.
 <!-- /ANCHOR:phases -->
 
 ---
@@ -268,7 +268,7 @@ Setup ──► Seeded intake ──► Review fan-out ──► Synthesis ─�
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
 | Setup | Phase 014 clean, at least one of the five binaries on PATH | Seeded intake |
-| Seeded intake | Setup, the four review inputs readable | Review fan-out |
+| Seeded intake | Setup, the three handoff inputs readable | Review fan-out |
 | Review fan-out | Seeded intake | Synthesis |
 | Synthesis | Review fan-out | Fable verify |
 | Fable verify | Synthesis, the registry's `F` ids | P0 fixes |
@@ -278,8 +278,6 @@ Setup ──► Seeded intake ──► Review fan-out ──► Synthesis ─�
 | Scenario re-run | Verification, the fix ledger's touched phases | Packet close |
 
 Seeded intake runs before the fan-out because a seeded finding is a finding the lineages must not re-derive from scratch: the intake writes `review/seeded-findings.json` and the fan-out prompt names it. Scenario re-run runs after Verification because it re-runs only the scenarios whose owning phase a fix touched, so it needs the finished ledger. A fix pass that touches no phase owning a scenario records an empty `review/scenario-rerun.json` with `rerunCount: 0` and still closes, because the requirement is to record the result, not to manufacture one.
-
-The fourth input is `scratch/build-review-store.jsonl`, the committed copy of the build review store's rows that route to this phase and are not fixed. It is a copy because the store itself lives outside the repository and is gitignored. The 013 leads BOT-033 and BOT-047 are not added as a source: the seeded intake reads them from 014's `rebuttals.md` or `evidence/` when a row there names them, and otherwise leaves them. Today neither names them, because they sit only in 014's `scratch/review-intake.md` as leads for this phase.
 <!-- /ANCHOR:phase-deps -->
 
 ---
