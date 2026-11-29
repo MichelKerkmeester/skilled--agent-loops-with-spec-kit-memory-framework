@@ -1,0 +1,1 @@
+Polling as a fallback beside the webhook: which provider APIs a poller would call, what state it must keep between polls, and whether the existing cron trigger plus a precheck already covers the case without a new mechanism.

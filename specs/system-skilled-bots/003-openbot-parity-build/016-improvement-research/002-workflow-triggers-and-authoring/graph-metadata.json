@@ -34,7 +34,7 @@
       "phases"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -42,10 +42,20 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      "research/research.md",
+      "research/orchestration-summary.json",
+      "research/findings-registry.json",
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
       ".skilled/skills/system-skilled-bots/mode-registry.json",
-      ".vibe/config.toml"
+      "research/fanout-attribution.md",
+      ".vibe/config.toml",
+      ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
+      ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
+      ".skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md",
+      ".skilled/commands/bots/author.md",
+      ".skilled/commands/bots/assets/bots-author-auto.yaml",
+      ".skilled/skills/system-skilled-bots/bots-author/SKILL.md"
     ],
     "entities": [
       {
@@ -85,6 +95,24 @@
         "source": "derived"
       },
       {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "orchestration-summary.json",
+        "kind": "config",
+        "path": "research/orchestration-summary.json",
+        "source": "derived"
+      },
+      {
+        "name": "findings-registry.json",
+        "kind": "config",
+        "path": "research/findings-registry.json",
+        "source": "derived"
+      },
+      {
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
@@ -103,9 +131,51 @@
         "source": "derived"
       },
       {
+        "name": "fanout-attribution.md",
+        "kind": "doc",
+        "path": "research/fanout-attribution.md",
+        "source": "derived"
+      },
+      {
         "name": "config.toml",
         "kind": "file",
         "path": ".vibe/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "dispatch.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
+        "source": "derived"
+      },
+      {
+        "name": "feature-catalog.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "bot-definition.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md",
+        "source": "derived"
+      },
+      {
+        "name": "author.md",
+        "kind": "doc",
+        "path": ".skilled/commands/bots/author.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots-author-auto.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/bots/assets/bots-author-auto.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/bots-author/SKILL.md",
         "source": "derived"
       },
       {
@@ -131,72 +201,12 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Overview This",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Pattern Two",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Claude Code",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but the runtime has no external-event trigger, no multi-bot workflow file and no create-workflow command, so a loop such as a ClickUp code review status loop needs hand-written glue",
     "created_at": "2026-11-29T14:31:25Z",
-    "last_save_at": "2026-11-29T16:09:28.861Z",
-    "save_lineage": "graph_only",
+    "last_save_at": "2026-11-29T16:54:53.390Z",
+    "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
@@ -204,15 +214,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "research/research.md"
     ],
-    "source_fingerprint": "sha256:9c90706a1e028e454a07fdd5062cb4b60941da0ffcac812b03fdfb5da1f5336a",
+    "source_fingerprint": "sha256:3918181c7edce4c94c94b4f0bfc3bf97a53b27825a170b40c8666b1388721564",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "1d9089434a8b0f355f4bf85624fad20258b47ee85cc4fdd82fb5b53b2be36b6e",
+      "spec.md": "6c76ea94c8656ecab7223187ffbcd6bdde768afb6efce82c2cb1ee6f96331f70",
       "plan.md": "6f85192915b46556cd61105dbac575a384b7acf8727fbe6730e4eb5a55ea9c38",
-      "tasks.md": "3426290305bc7483475a5647ac2753398893427d400df3c769a968dc46dd4ddb",
-      "implementation-summary.md": "43e8c404147ba172e89202bbebe0280b057eaa2f523258e4cd3ebc3bf5965145"
+      "tasks.md": "11ee1f911f11d7a61d7773baf4375be4334f1e5314d7c2ebd01d7dcd9babdbd6",
+      "implementation-summary.md": "034f2c2f81c767aea34d15126fe5fc5d63f3e2e0ff28c4d15733fc6548004f37",
+      "research/research.md": "c2e1135ec262931549ec9622271020c392908710aa9226d63b776f6369fd5f69"
     },
     "last_active_at": null
   }

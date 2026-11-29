@@ -1,0 +1,8 @@
+[
+ "How should an external event become a queued run in skilled bots: which intake path feeds the request queue and drain, how does polling serve as a fallback beside the cron, queue, git-hook and manual trigger kinds, and what record does the run keep of the event that started it?",
+ "Should skilled bots gain a create-workflow command or extend /bots:author, and what guided prompts, defaults and templates would let a repo user author a code review loop without hand-written glue?",
+ "How should the system-skilled-bots hub, its modes and the skill advisor route a make-a-workflow request, and what should /doctor:bots check for an authored workflow?",
+ "How should an external event become a queued run in skilled bots: which intake path feeds the request queue and drain, how does polling serve as a fallback beside the cron, queue, git-hook and manual trigger kinds, and what record does the run keep of the event that started it?",
+ "Should skilled bots gain a create-workflow command or extend /bots:author, and what guided prompts, defaults and templates would let a repo user author a code review loop without hand-written glue?",
+ "How should the system-skilled-bots hub, its modes and the skill advisor route a make-a-workflow request, and what should /doctor:bots check for an authored workflow?"
+]
