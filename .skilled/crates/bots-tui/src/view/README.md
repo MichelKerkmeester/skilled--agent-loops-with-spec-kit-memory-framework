@@ -29,7 +29,7 @@ The folder is flat. Each module owns one region of the screen. A region module c
 row 0            header    the title on the left, the stale or failed flag on the right
 row 1            tabs      the tab labels, the active one bracketed
 row 2            rule      one horizontal rule across the width
-rows 3 .. h-4    body      the active tab's pane, then the overlay, then the palette
+rows 3 .. h-5    body      the active tab's pane, then the overlay, then the palette
 row h-4          banner    the count of items waiting on an answer
 row h-3          status    the first stderr line of the newest failure
 rows h-2, h-1    footer    the key lines
@@ -65,7 +65,7 @@ Below `MIN_COLS` of 24 or `MIN_ROWS` of 8 the shell draws `TOO_SMALL` on a singl
 | Writes | The ratatui `Frame`. Nothing here writes a file, a socket or a child process. |
 | Side effects | None. No module in this folder spawns a process, opens a file, reads an environment variable or starts a thread. |
 | Imports | `crate::state`, `crate::model`, `crate::keys`, `crate::theme` and `crate::Options`, plus `ratatui` and `unicode_width`. |
-| Shared labels | `overlay.rs` and `panes.rs` call `header::age_label`, `header::stale_label` and `banner::inbox_key`, so a label is never typed twice. |
+| Shared labels | `panes.rs` calls `header::age_label`, `header::stale_label` and `banner::inbox_key`, and `overlay.rs` calls `header::age_label` and `panes::clip`, so a label and a cut are written once and used in both places. |
 | Sanitizing | Every runtime string passes through `theme::printable` before it reaches a cell, so a control character cannot move the cursor. |
 | Clipping | `panes::clip` and `clip_spans` cut to a display width and mark the cut, so a wide cell is never split across two cells. |
 

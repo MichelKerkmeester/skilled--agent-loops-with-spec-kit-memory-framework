@@ -43,7 +43,8 @@ test body
   -> flow(name, scenario, body)        support.rs
   -> fixture(name, scenario)           ../common/fixture.rs
   -> Program { program: bash, leading: [../fixtures/bots, --fixture-log, --fixture-scenario] }
-  -> App::handle(Msg::Key)             src/state.rs
+  -> App::handle(Msg::Key)             src/app.rs
+  -> state::update                     src/state.rs
   -> Program::answer_argv              src/cli.rs
   -> bash ../fixtures/bots answer --scope once --repo <dir> -- <id> <text>
   -> <dir>/argv.log                    one line per call

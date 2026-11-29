@@ -98,7 +98,7 @@ src/
 | Key table | Only `keys.rs` defines a `Row`. `state.rs` resolves a press through `keys::resolve`, and `view/footer.rs` and `view/banner.rs` read the same table for their labels. |
 | Payload shapes | Only `model.rs` derives `Deserialize` for a payload struct. `state.rs` derives it on the `ItemId` and `BotId` newtypes those payloads carry. |
 | Drawing | Only `view/` renders a widget. `app.rs` owns the `Terminal` and calls `view::draw` once per frame. |
-| Threads | `app.rs` starts the input thread. `data.rs` starts the read worker and the chat worker. |
+| Threads | `app.rs` starts the input thread. `data.rs` starts the read worker and the chat worker. `cli.rs` starts a stderr reader thread per answer child, so the call returns while the child still runs and the child's first stderr line is kept. |
 
 The loop thread never starts a process and never blocks on one. A read, the one write and a chat send each leave through a worker, and a reply comes back as a `Msg` on the same channel the input thread uses.
 

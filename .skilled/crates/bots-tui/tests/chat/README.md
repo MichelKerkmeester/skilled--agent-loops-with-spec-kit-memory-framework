@@ -50,7 +50,7 @@ tests/chat.rs
 | `../fixtures/payloads/status.json` | `status_fixture()` | The status payload `base` lands, so the header draws an index age. |
 | `../fixtures/payloads/inbox.json` | `inbox_items()` | The inbox payload `base` lands, so the tab bar draws its count. |
 | `../fixtures/payloads/chat-empty.json` | `land_chat` | A conversation with no messages. |
-| `../fixtures/payloads/chat-transcript.json` | `land_chat` | The loaded conversation the flow tests start from, ending on a human line. |
+| `../fixtures/payloads/chat-transcript.json` | `land_chat` | The loaded conversation the flow tests start from, two human lines each answered by a bot reply, so it ends on a bot reply. |
 | `../fixtures/payloads/chat-sending.json` | `land_chat` | The same conversation with a human line still unanswered. |
 | `../fixtures/payloads/chat-reply.json` | `land_chat` | The conversation with the reply to that line appended. |
 | `../fixtures/payloads/chat-parked.json` | `land_chat` | The conversation whose reply parked as a needs-you item. |

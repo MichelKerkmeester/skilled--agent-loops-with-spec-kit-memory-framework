@@ -13,9 +13,9 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-`tests/` holds the crate's integration test targets. Each top-level `.rs` file is one cargo test target and a crate root, so it declares its own modules and cargo builds it as its own binary. `answer_flow.rs`, `chat.rs` and `panes.rs` load the modules in the subfolder of the same name through `#[path = "..."]` lines. The targets that declare `mod common` are `answer_flow.rs`, `chat.rs`, `cli_client.rs`, `end_to_end.rs` and `panes.rs`. `pty_smoke.rs` and `render_keys.rs` stand alone.
+`tests/` holds the crate's integration test targets. Each top-level `.rs` file is one cargo test target and a crate root, so it declares its own modules and cargo builds it as its own binary. `answer_flow.rs`, `chat.rs` and `panes.rs` load the modules in the subfolder of the same name through `#[path = "..."]` lines. The targets that declare `mod common` are `answer_flow.rs`, `chat.rs`, `cli_client.rs`, `end_to_end.rs` and `panes.rs`. `end_to_end.rs` also loads `panes/support.rs` through a `#[path]` line, for the fixed clock `support::now` and the expected frames `support::expected_frame` reads. `pty_smoke.rs` and `render_keys.rs` stand alone.
 
-Every target runs the fake bots CLI at `fixtures/bots` instead of the real one. `common::fixture::fixture` builds a temp folder per test, points the program at the fake CLI and passes that folder as `--repo`, so a test reads canned payloads and never a live state root. The frames a test compares against come from the crate's `design/` documents through `common::frames::load_frame`.
+The `answer_flow`, `chat`, `cli_client`, `end_to_end` and `pty_smoke` targets run the fake bots CLI at `fixtures/bots` instead of the real one, and `panes` and `render_keys` draw from states the tests build, so they start no CLI at all. `common::fixture::fixture` builds a temp folder per test, points the program at the fake CLI and passes that folder as `--repo`, so a test reads canned payloads and never a live state root. The frames a test compares against come from the crate's `design/` documents through `common::frames::load_frame`.
 
 ---
 
@@ -34,7 +34,7 @@ tests/
 ├── chat/               # The modules `chat.rs` loads: flow, snapshot, support
 ├── common/             # `common/fixture.rs` builds a fake CLI, `common/frames.rs` loads a design frame
 ├── fixtures/           # The fake bots CLI and the payloads it prints
-└── panes/              # The modules `panes.rs` loads: activity, budget, chat, clip, inbox, markers, reorder, routines, sanitize, snapshot, states, support, wide
+└── panes/              # The modules `panes.rs` loads: activity, budget, chat, clip, inbox, markers, reorder, routines, sanitize, snapshot, states, support, wide, and `end_to_end.rs` loads its support module
 ```
 
 ---

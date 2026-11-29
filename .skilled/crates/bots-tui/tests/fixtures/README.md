@@ -1,6 +1,6 @@
 ---
 title: "bots-tui tests/fixtures: the fake bots CLI and its payloads"
-description: "The bash stand-in every bots-tui integration test runs in place of the real bots CLI, and the canned JSON payloads it prints."
+description: "The bash stand-in the answer flow, chat, cli client, end-to-end and pty smoke tests run in place of the real bots CLI, and the canned JSON payloads it prints."
 trigger_phrases:
   - "bots-tui fake bots CLI"
   - "bots-tui test payloads"
@@ -13,7 +13,7 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-`fixtures/` holds the one program the crate's integration tests run in place of the real bots CLI, and the JSON payloads that program prints. `bots` is a bash script. It reads no index, opens no state folder and starts no schedule, so a test drives the screen through every read and every answer with no runtime behind it.
+`fixtures/` holds the program the `answer_flow`, `chat`, `cli_client`, `end_to_end` and `pty_smoke` targets run in place of the real bots CLI, and the JSON payloads that program prints. The `panes` and `render_keys` targets draw from built states and never run it. `bots` is a bash script. It reads no index, opens no state folder and starts no schedule, so a test drives the screen through every read and every answer with no runtime behind it.
 
 The folder sits under `tests/`, beside `common/`. `common/fixture.rs` names the script in its `FIXTURE` constant and builds a `Program` that runs it through `bash`. `pty_smoke.rs` names the same path in a constant of its own. The payloads are read directly as well, through `include_str!` in `panes/support.rs` and by path in `chat/support.rs`, so a frame test parses the same bytes the fake CLI prints.
 
@@ -23,7 +23,7 @@ The folder sits under `tests/`, beside `common/`. `common/fixture.rs` names the 
 
 ```text
 fixtures/
-├── bots                       # the fake bots CLI, a bash script every integration test runs
+├── bots                       # the fake bots CLI, a bash script the CLI-driven targets run
 └── payloads/                  # the canned JSON payloads the script prints and the frame tests parse
 ```
 
@@ -67,7 +67,7 @@ A `chat --message` send also appends to `chat-appended.jsonl`, in the folder tha
 | `ok` | Answers normally. This is the default. |
 | `slow` | Sleeps two seconds, then answers normally. |
 | `hold-answer` | On `answer`, logs how its stdout and stderr are open, sleeps two seconds, then answers. |
-| `slow-hold-answer` | Sleeps two seconds first, then answers as `hold-answer` does. |
+| `slow-hold-answer` | The `answer` verb holds as in `hold-answer`, with no first sleep. Every other verb sleeps two seconds, then answers as `ok`. |
 | `fail-VERB` | Exits 1 with `bots: index locked` for that one verb. |
 | `refuse-REASON` | Exits 4 with `bots: REASON` when the verb is `answer`. |
 | `empty` | The read verbs print empty payloads. |
@@ -86,7 +86,7 @@ A `chat --message` send also appends to `chat-appended.jsonl`, in the folder tha
 
 ## 5. VERBS
 
-`ok_answer` is the last function the script reaches, and it is the only place a read verb is answered.
+`ok_answer` is the last function the script reaches, and it is the only place a read verb is answered from a payload file under `ok`. The `empty` and `warn` scenarios answer reads before it.
 
 | Verb | What it gives |
 |---|---|
@@ -96,7 +96,7 @@ A `chat --message` send also appends to `chat-appended.jsonl`, in the folder tha
 | `routines` | `payloads/routines.json` |
 | `answer` | `bots: answered` on stdout, exit 0 |
 | `chat --transcript` | `payloads/chat-empty.json` under `empty` or `chat-empty`, else `payloads/chat-transcript.json` with the appended lines spliced in |
-| `chat --message` | Reads one line from stdin, appends the human message and the reply to `chat-appended.jsonl`, then exits with the scenario's code |
+| `chat --message` | Reads one line from stdin. `chat-refuse-*` exits 4 and `chat-usage` exits 2 before anything is appended. Every other scenario appends the human message and the reply to `chat-appended.jsonl`, then exits with the scenario's code |
 | anything else | `bots: unknown verb: <verb>` on stderr, exit 2 |
 
 The `empty` scenario answers the read verbs before `ok_answer` runs, from a payload written inline rather than read from a file. The `warn` scenario answers `inbox` from `payloads/inbox.json` plus one stderr line.
