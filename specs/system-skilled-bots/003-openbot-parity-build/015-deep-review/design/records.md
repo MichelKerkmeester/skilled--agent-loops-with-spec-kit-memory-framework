@@ -138,7 +138,7 @@ The reducer writes this file while the loop runs. [SOURCE: .skilled/skills/syste
 
 | Key | Type | Null | Value | Written by |
 |-----|------|------|-------|------------|
-| `findingId` | string | no | `F001`, `F002` and so on, in ledger order | this phase |
+| `findingId` | string | no | `F001`, `F002` and so on, assigned at T020 in registry order before the Fable verify, so a refuted finding keeps its id and has no ledger row | this phase |
 | `title` | string | no | one line naming the defect | the lineage, then this phase |
 | `severity` | string | no | `P0`, `P1` or `P2` | the lineage, then this phase on a regrade |
 | `status` | string | no | `active`, `fixed` or `deferred` | this phase |
