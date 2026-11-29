@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/002-runtime-lane-health-degrade",
+  "spec_folder": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/002-runtime-lane-health-degrade",
+  "parent_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "advisor runtime lane health degrade",
+      "C5 lane elision livetotal",
+      "C5a degraded lane flag",
+      "advisor liveTotal skew baseline",
+      "skill advisor graceful degrade fusion",
+      "advisor lane health degrade plan",
+      "C5 liveTotal elision sequencing",
+      "advisor confidence baseline first",
+      "degrade to remaining advisor plan",
+      "advisor lane health degrade tasks",
+      "C5 liveTotal elision tasks",
+      "advisor baseline first tasks"
+    ],
+    "key_topics": [
+      "advisor",
+      "runtime",
+      "lane",
+      "health",
+      "degrade",
+      "elision",
+      "livetotal",
+      "c5a",
+      "degraded",
+      "flag",
+      "skew",
+      "baseline"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Advisor Runtime Lane",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Graceful Lane",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Advisor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The Skill Advisor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview This",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Runtime Lane",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built This",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The Skill Advisor fuses five lanes (`explicitauthor 0.42 / lexical 0.28 / graphcausal 0.13 / derivedgenerated 0.12 / semanticshadow 0.05`, `lane-registry.ts:8-19`) and normalizes confidence against a `liveTotal` denominator built from registry-static live weights filtered only by the config `disabled` set, never by runtime emptiness (`fusion.ts:343-345`, `liveNormalized = score / liveTotal` at `fusion.ts:388`) [CONFIRMED: research.md Internal Baseline, iter-003 F5/F7]",
+    "created_at": "2026-06-19T05:52:29.584Z",
+    "last_save_at": "2026-11-29T20:03:59.810Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f2e5484cd9a914c24b684eb27380c40d6013bc8e42be4b8acec0ba8af60ebf0d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "533d0333a34a93983eace5d2058afe747357409ba223865a494a157ce720be62",
+      "plan.md": "cd6f06cb46330426194c23d4c40d9a21c2c2b88e3cadc4ef41203d59c173b497",
+      "tasks.md": "1e2ef65955e0c188437ae050e130cfc7ca39ea9353fb5cbee7ed921680a7998f",
+      "implementation-summary.md": "cfea58793a7d6056f37e13ac260ada1859b705b54093263e269ae46c9504c6d4"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

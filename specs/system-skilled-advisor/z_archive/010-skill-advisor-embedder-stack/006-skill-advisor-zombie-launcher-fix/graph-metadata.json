@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/010-skill-advisor-embedder-stack/006-skill-advisor-zombie-launcher-fix",
+  "spec_folder": "system-skilled-advisor/z_archive/010-skill-advisor-embedder-stack/006-skill-advisor-zombie-launcher-fix",
+  "parent_id": "system-skilled-advisor/z_archive/010-skill-advisor-embedder-stack",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "skill-advisor zombie launcher",
+      "mk-skill-advisor-launcher duplicates",
+      "007 zombie launcher fix",
+      "daemon sqlite launcher race",
+      "007 zombie launcher plan",
+      "skill-advisor launcher fix plan",
+      "spawn-three launcher verification",
+      "007 zombie launcher tasks",
+      "skill-advisor launcher tasks",
+      "007 zombie launcher summary",
+      "skill-advisor zombie root cause",
+      "spawn-three launcher fix"
+    ],
+    "key_topics": [
+      "skill-advisor",
+      "zombie",
+      "launcher",
+      "mk-skill-advisor-launcher",
+      "duplicates",
+      "daemon",
+      "sqlite",
+      "race",
+      "plan",
+      "spawn-three",
+      "verification",
+      "tasks"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Advisor Zombie Launcher Fix",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completed Phase",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement After Phase",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Close",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implemented Phase",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Launcher",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Confirm Gate",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cutting Invariants",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "evidence",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built Phase",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Root Cause The",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "After Phase 006 shipped, a live process audit at 2026-05-18T16:47Z still observed three `mk-skill-advisor-launcher` processes while `mk-code-index-launcher` and `mk-spec-memory-launcher` each held at one",
+    "created_at": "2026-05-18T16:55:50.377Z",
+    "last_save_at": "2026-11-29T20:03:56.819Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:1bcad42fca0703fbcfc9f3599f50628a63ac208c24a3a04dfb339c701ecb9147",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "878fe561a99b180d9f206798e17e0974ffc8db1ff2bc45601151d0e9dc93c4cd",
+      "plan.md": "8e573a81d80bb592ec3979804dadb1d6b40e983232a82f800e7214b046263527",
+      "tasks.md": "cd38b5d8d0d005e1ae951f6620267d16d440d9c71e9cae86541b9e670feb47b3",
+      "implementation-summary.md": "161d2b663ff5df36a052cef611e003c4b64f406f99b1f068b47615b47c57ec06"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

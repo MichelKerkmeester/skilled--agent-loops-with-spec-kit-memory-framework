@@ -1,0 +1,28 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/z_archive/004-skill-graph/007-cross-skill-enhancement-edge-propagation",
+  "description": "When a new skill ships, system-skill-advisor's daemon + indexer correctly auto-discover the new skill's own outbound edges",
+  "keywords": [
+    "new",
+    "skill",
+    "ships",
+    "system-skill-advisor",
+    "daemon",
+    "indexer",
+    "correctly",
+    "auto-discover",
+    "own",
+    "outbound",
+    "edges"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.775Z",
+  "specId": "007",
+  "folderSlug": "cross-skill-enhancement-edge-propagation",
+  "parentChain": [
+    "system-skilled-advisor",
+    "z_archive",
+    "004-skill-graph"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

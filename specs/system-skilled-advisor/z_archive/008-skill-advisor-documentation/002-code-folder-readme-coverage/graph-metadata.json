@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/008-skill-advisor-documentation/002-code-folder-readme-coverage",
+  "spec_folder": "system-skilled-advisor/z_archive/008-skill-advisor-documentation/002-code-folder-readme-coverage",
+  "parent_id": "system-skilled-advisor/z_archive/008-skill-advisor-documentation",
+  "children_ids": [],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "024 spec",
+      "system-skill-advisor code-folder readmes",
+      "Phase B code readme scoped",
+      "024 plan",
+      "phase B plan",
+      "024 tasks",
+      "024 implementation",
+      "phase B summary",
+      "024 resource map"
+    ],
+    "key_topics": [
+      "spec",
+      "system-skill-advisor",
+      "code-folder",
+      "readmes",
+      "phase",
+      "code",
+      "readme",
+      "scoped",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "important",
+    "status": "planned",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "resource-map.md",
+      "research/bundle-verification.md",
+      "research/context-bundles/tests-fixtures-lifecycle.json",
+      "research/context-bundles/tests-scorer-fixtures.json",
+      "lib/context/README.md",
+      ".opencode/skills/sk-doc/scripts/validate_document.py",
+      ".opencode/skills/sk-doc/scripts/audit_readmes.py"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "resource-map.md",
+        "kind": "doc",
+        "path": "resource-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "bundle-verification.md",
+        "kind": "doc",
+        "path": "research/bundle-verification.md",
+        "source": "derived"
+      },
+      {
+        "name": "tests-fixtures-lifecycle.json",
+        "kind": "config",
+        "path": "research/context-bundles/tests-fixtures-lifecycle.json",
+        "source": "derived"
+      },
+      {
+        "name": "tests-scorer-fixtures.json",
+        "kind": "config",
+        "path": "research/context-bundles/tests-scorer-fixtures.json",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "lib/context/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "validate_document.py",
+        "kind": "file",
+        "path": ".opencode/skills/sk-doc/scripts/validate_document.py",
+        "source": "derived"
+      },
+      {
+        "name": "audit_readmes.py",
+        "kind": "file",
+        "path": ".opencode/skills/sk-doc/scripts/audit_readmes.py",
+        "source": "derived"
+      },
+      {
+        "name": "Scaffolded Phase",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Target Level",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Discovery",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Close",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Dispatch Pass",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Phase",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Two",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Test Type",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Compose Pass",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Close the gap in two parallel tracks:",
+    "created_at": "2026-05-15T11:55:00Z",
+    "last_save_at": "2026-11-29T20:03:52.187Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "resource-map.md"
+    ],
+    "source_fingerprint": "sha256:d96da0c8a2dad91fa07669db96324b4332d612c6397b07bb925d20065553d9f6",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "42be69051ee3f1effb4da2970e24f4b2300cd078f6acd6de6ca1ff9fd2400890",
+      "plan.md": "80d3c86f17e8593d1db29467eb527c03791c7a955688a4c0223ee36134e9c6db",
+      "tasks.md": "6fc57ba1a93ec7d79bd3916db1aaf5fd68b6849f29902b019ba9356e36da118c",
+      "implementation-summary.md": "1d53f1715204fbe0844cc24b00a507011edb1eecabdffebcdc1cfb244ee0d9a8",
+      "resource-map.md": "1bda9024bbab6e9afdba250b50198ba61831fd5038f3ed246182552f28aa4ffa"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

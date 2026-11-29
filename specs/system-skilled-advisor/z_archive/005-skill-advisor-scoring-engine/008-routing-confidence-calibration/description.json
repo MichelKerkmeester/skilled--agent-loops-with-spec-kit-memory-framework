@@ -1,0 +1,31 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/z_archive/005-skill-advisor-scoring-engine/008-routing-confidence-calibration",
+  "description": "Phase 015 sub-packets 001-008 proved the cosine lane cannot flip routings on either tested corpus (24-prompt + 22-harder) at any semantic weight from",
+  "keywords": [
+    "phase",
+    "sub-packets",
+    "proved",
+    "cosine",
+    "lane",
+    "cannot",
+    "flip",
+    "routings",
+    "tested",
+    "corpus",
+    "24-prompt",
+    "22-harder",
+    "semantic",
+    "weight"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.800Z",
+  "specId": "008",
+  "folderSlug": "routing-confidence-calibration",
+  "parentChain": [
+    "system-skilled-advisor",
+    "z_archive",
+    "005-skill-advisor-scoring-engine"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

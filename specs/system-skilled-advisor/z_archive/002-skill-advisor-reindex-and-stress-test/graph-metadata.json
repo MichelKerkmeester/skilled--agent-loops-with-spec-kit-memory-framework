@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/002-skill-advisor-reindex-and-stress-test",
+  "spec_folder": "system-skilled-advisor/z_archive/002-skill-advisor-reindex-and-stress-test",
+  "parent_id": null,
+  "children_ids": [
+    "system-skilled-advisor/z_archive/002-skill-advisor-reindex-and-stress-test/001-baseline-reindex-and-stress-results",
+    "system-skilled-advisor/z_archive/002-skill-advisor-reindex-and-stress-test/002-memory-save-negative-trigger-calibration",
+    "system-skilled-advisor/z_archive/002-skill-advisor-reindex-and-stress-test/003-create-testing-playbook-routing",
+    "system-skilled-advisor/z_archive/002-skill-advisor-reindex-and-stress-test/004-skill-router-alias-canonicalization",
+    "system-skilled-advisor/z_archive/002-skill-advisor-reindex-and-stress-test/005-ambiguous-debug-review-routing"
+  ],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "065 skill advisor",
+      "skill router stress test",
+      "skill reindex",
+      "memory save calibration",
+      "testing playbook routing",
+      "065 plan",
+      "skill advisor routing quality plan",
+      "065 tasks",
+      "skill advisor routing quality tasks",
+      "065 resource map",
+      "skill advisor routing resources"
+    ],
+    "key_topics": [
+      "skill",
+      "advisor",
+      "router",
+      "stress",
+      "test",
+      "reindex",
+      "memory",
+      "save",
+      "calibration",
+      "testing",
+      "playbook",
+      "routing"
+    ],
+    "importance_tier": "high",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "resource-map.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "resource-map.md",
+        "kind": "doc",
+        "path": "resource-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Parent",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "no",
+        "kind": "key_phrase",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Level",
+        "kind": "key_phrase",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. METADATA",
+        "kind": "heading",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "2. ROOT PURPOSE",
+        "kind": "heading",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "3. SUB-PHASE CONTROL",
+        "kind": "heading",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. SUMMARY",
+        "kind": "heading",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "2. QUALITY GATES",
+        "kind": "heading",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "3. ARCHITECTURE",
+        "kind": "heading",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "4. IMPLEMENTATION PHASES",
+        "kind": "heading",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "5. TESTING STRATEGY",
+        "kind": "heading",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "6. DEPENDENCIES",
+        "kind": "heading",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "final PASS",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "documented",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. TASK NOTATION",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "2. PHASE 1: STRUCTURE",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "T-002: [x] Create follow-on phases 002-005 inside 065",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Resource Map",
+        "kind": "proper_noun",
+        "path": "resource-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "Summary",
+        "kind": "heading",
+        "path": "resource-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "6. Specs",
+        "kind": "heading",
+        "path": "resource-map.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Phase parent for completed skill-advisor reindex/stress-test baseline plus follow-on router calibration phases discovered by that campaign.",
+    "created_at": "2026-05-18T07:49:27.122Z",
+    "last_save_at": "2026-11-29T20:03:39.119Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "resource-map.md"
+    ],
+    "source_fingerprint": "sha256:267782d7f6991539df66166971acb89c666f5af93baa71d3c3a12fafb35f103b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "8f6fa4397eb10a06467e712d631ddb57eff9dca8fece0d5a52a35bd137b28cc8",
+      "plan.md": "fd3224463a9c7ee24db1b0833be23fed445b555cbe63e4a7a70199b6d512cd0d",
+      "tasks.md": "421d0f644af623553d3b565896b2239b1a392d267c4907611818041d2fa3a99b",
+      "resource-map.md": "7dd3b0ca01e7a94a5f8984da4daff2ca11a86b1826d06e1127dfa69b07cb641b"
+    },
+    "last_active_child_id": "system-skilled-advisor/z_archive/002-skill-advisor-reindex-and-stress-test/005-ambiguous-debug-review-routing",
+    "last_active_at": null
+  }
+}

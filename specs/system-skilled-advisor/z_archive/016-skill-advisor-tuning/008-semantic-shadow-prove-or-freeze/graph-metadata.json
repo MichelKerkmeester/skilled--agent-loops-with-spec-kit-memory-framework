@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/008-semantic-shadow-prove-or-freeze",
+  "spec_folder": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/008-semantic-shadow-prove-or-freeze",
+  "parent_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning",
+  "children_ids": [],
+  "migrated": false,
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": [
+      {
+        "packet_id": "system-skilled-advisor/016-skill-advisor-tuning/007-eval-hardening",
+        "reason": "Imported from legacy graph-metadata.json",
+        "source": "legacy"
+      }
+    ]
+  },
+  "derived": {
+    "trigger_phrases": [
+      "semantic shadow freeze",
+      "semantic lane prove or freeze",
+      "semantic shadow ablation",
+      "semantic lane fail-on-skip",
+      "semantic shadow degradation detector",
+      "semantic shadow freeze plan",
+      "semantic ablation harness plan",
+      "fail-on-skip guard architecture",
+      "semantic shadow freeze tasks",
+      "semantic ablation task breakdown",
+      "semantic shadow freeze summary",
+      "semantic ablation implementation summary"
+    ],
+    "key_topics": [
+      "semantic",
+      "shadow",
+      "freeze",
+      "lane",
+      "prove",
+      "ablation",
+      "fail-on-skip",
+      "degradation",
+      "detector",
+      "plan",
+      "harness",
+      "guard"
+    ],
+    "importance_tier": "high",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Semantic Shadow Prove",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Run",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "RRF",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "zero",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "no",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Breakdown",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Milestone Reference",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Executive Summary The",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The `semanticshadow` lane weight (0.05) had never been confirmed on the full 193-row corpus with real embeddings",
+    "created_at": "2026-07-07T09:00:00.000Z",
+    "last_save_at": "2026-11-29T20:04:01.155Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:3224904abb5a50f19285120f3a56d697afbea87fff3165c618949b7a30e223aa",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "058a339be5ef94778545468d8fcd8751b116b096c212c1ea7d934453af1a9d31",
+      "plan.md": "5dc157c575d7ee107aeefc0bfe96a19f134d240b0ffc37b9c851688d762629da",
+      "tasks.md": "0e6c5cc75b22121286303bde58fb4c59d1c6f57591dbdfff69c6ee95eeb4da51",
+      "implementation-summary.md": "c1e4c288db276737f882fab7347e63b3e0c7d13c600438b281e8d8f19ed31c36"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

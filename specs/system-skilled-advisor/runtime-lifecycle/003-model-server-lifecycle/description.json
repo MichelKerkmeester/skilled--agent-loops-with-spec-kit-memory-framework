@@ -1,0 +1,32 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/runtime-lifecycle/003-model-server-lifecycle",
+  "description": "After the memory decommission, the default advisor setup no longer started the shared HF model server, leaving the local Hugging Face fallback without",
+  "keywords": [
+    "memory",
+    "decommission",
+    "default",
+    "advisor",
+    "setup",
+    "longer",
+    "started",
+    "shared",
+    "model",
+    "server",
+    "leaving",
+    "local",
+    "hugging",
+    "face",
+    "fallback",
+    "without"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.459Z",
+  "specId": "003",
+  "folderSlug": "model-server-lifecycle",
+  "parentChain": [
+    "system-skilled-advisor",
+    "runtime-lifecycle"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

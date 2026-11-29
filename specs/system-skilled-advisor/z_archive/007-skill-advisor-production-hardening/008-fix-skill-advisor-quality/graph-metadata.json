@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/007-skill-advisor-production-hardening/008-fix-skill-advisor-quality",
+  "spec_folder": "system-skilled-advisor/z_archive/007-skill-advisor-production-hardening/008-fix-skill-advisor-quality",
+  "parent_id": "system-skilled-advisor/z_archive/007-skill-advisor-production-hardening",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "F-006-B1",
+      "F-012-C2",
+      "F-013-C3",
+      "advisor quality",
+      "renderAdvisorBrief alignment",
+      "graph-causal conflict signal",
+      "projection trigger keyword duplication",
+      "task-intent confidence floor",
+      "ambiguity tie cluster",
+      "review and update disambiguation",
+      "F-006-B1 plan",
+      "F-012-C2 plan"
+    ],
+    "key_topics": [
+      "f-006-b1",
+      "f-012-c2",
+      "f-013-c3",
+      "advisor",
+      "quality",
+      "renderadvisorbrief",
+      "alignment",
+      "graph-causal",
+      "conflict",
+      "signal",
+      "projection",
+      "trigger"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Advisor Quality",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Eight",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Codex",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Aligns Codex",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Test Type",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "grep",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Begin Phase",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Route Codex",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "five",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built The",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Python",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Eight advisor-quality findings sit across the skill-advisor surface",
+    "created_at": "2026-05-01T05:18:47Z",
+    "last_save_at": "2026-11-29T20:03:50.943Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:44d8fbafd7cb3d4b291b7f1df77d9b134f6a264db72180816f163e46a40c0399",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "64c64c557abe07270542c6a9a27413c64d40748c2191f2cddfe2ec7489ffea91",
+      "plan.md": "6b2d3b9f214116d6dafc574f4ec94b620172e40bccbecafe6b063b157919278b",
+      "tasks.md": "964e407fa4ba7cd06f198d4358b27b3b75ee00baa6a39d76daaa704ebb318d80",
+      "implementation-summary.md": "a38b970491fdb19c1d2edfc1d1d679e2941dc749a8c6eeff9a5a85ebe64afaaf"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

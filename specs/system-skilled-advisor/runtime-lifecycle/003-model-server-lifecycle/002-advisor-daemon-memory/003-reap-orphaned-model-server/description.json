@@ -1,0 +1,31 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/runtime-lifecycle/003-model-server-lifecycle/002-advisor-daemon-memory/003-reap-orphaned-model-server",
+  "description": "When the launcher dies by SIGKILL or an uncaught exception, its model server keeps running: the launcher's `uncaughtException` handler clears only the",
+  "keywords": [
+    "launcher",
+    "dies",
+    "sigkill",
+    "uncaught",
+    "exception",
+    "model",
+    "server",
+    "keeps",
+    "running",
+    "uncaughtexception",
+    "handler",
+    "clears",
+    "only"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.456Z",
+  "specId": "003",
+  "folderSlug": "reap-orphaned-model-server",
+  "parentChain": [
+    "system-skilled-advisor",
+    "runtime-lifecycle",
+    "003-model-server-lifecycle",
+    "002-advisor-daemon-memory"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

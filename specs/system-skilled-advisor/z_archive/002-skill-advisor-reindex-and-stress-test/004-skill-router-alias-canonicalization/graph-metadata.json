@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/002-skill-advisor-reindex-and-stress-test/004-skill-router-alias-canonicalization",
+  "spec_folder": "system-skilled-advisor/z_archive/002-skill-advisor-reindex-and-stress-test/004-skill-router-alias-canonicalization",
+  "parent_id": "system-skilled-advisor/z_archive/002-skill-advisor-reindex-and-stress-test",
+  "children_ids": [],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [
+      {
+        "packet_id": "system-skilled-advisor/002-skill-advisor-reindex-and-stress-test/001-baseline-reindex-and-stress-results",
+        "reason": "Imported from legacy graph-metadata.json",
+        "source": "legacy"
+      }
+    ],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "065/004 alias canonicalization",
+      "skill router aliases",
+      "deep review alias",
+      "065/004 plan",
+      "alias canonicalization plan",
+      "065/004 tasks",
+      "alias canonicalization tasks",
+      "065/004 implementation summary",
+      "065/004 resource map",
+      "alias canonicalization resources"
+    ],
+    "key_topics": [
+      "alias",
+      "canonicalization",
+      "skill",
+      "router",
+      "aliases",
+      "deep",
+      "review",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "resource"
+    ],
+    "importance_tier": "high",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "resource-map.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "resource-map.md",
+        "kind": "doc",
+        "path": "resource-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. METADATA",
+        "kind": "heading",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "2. PROBLEM & PURPOSE",
+        "kind": "heading",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "3. SCOPE",
+        "kind": "heading",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "4. REQUIREMENTS",
+        "kind": "heading",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "5. SUCCESS CRITERIA",
+        "kind": "heading",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "6. RISKS & DEPENDENCIES",
+        "kind": "heading",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "alias-aware",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. SUMMARY",
+        "kind": "heading",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "2. QUALITY GATES",
+        "kind": "heading",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "3. ARCHITECTURE",
+        "kind": "heading",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "4. IMPLEMENTATION PHASES",
+        "kind": "heading",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "5. TESTING STRATEGY",
+        "kind": "heading",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. TASK NOTATION",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "2. PHASE 1: SETUP",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "T-001: [x] Inventory command/skill id pairs",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "T-002: [x] Reproduce CP-103 WARN",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "3. PHASE 2: IMPLEMENTATION",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "T-003: [x] Define alias groups",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Plan phase to normalize accepted aliases between command ids and skill ids in router scenarios and advisor outputs.",
+    "created_at": "2026-05-18T07:49:27.134Z",
+    "last_save_at": "2026-11-29T20:03:40.911Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "resource-map.md"
+    ],
+    "source_fingerprint": "sha256:e87067081395ba44f69436b02faa512426560058111da8ea3e74d9804d22e22f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "9121f6161c9a27733e47afe42bf576451dbb24e47d86c1e0b9a0ded5fa82681f",
+      "plan.md": "a4536410429f549fa957e5926bdba06933596a31a96845a3b27bac6b8f0c89ff",
+      "tasks.md": "9cc6f786f6cfab34f2a14f5c41e5645943cc1ac18eebe1ec21f099a87356c912",
+      "implementation-summary.md": "1b47f9aba5e48693ea2847a094f631e639448e7e6fb3557d7be6d96813a65ac1",
+      "resource-map.md": "be22a4fc649b3eee50fe3186d4810cbef35806ae6b946a5a78a1568f9afe854b"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

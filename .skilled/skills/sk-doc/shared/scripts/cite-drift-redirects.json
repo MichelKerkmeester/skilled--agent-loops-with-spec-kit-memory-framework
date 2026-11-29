@@ -4809,6 +4809,12 @@
       "agreement": 1
     },
     {
+      "from": "specs/system-skill-advisor/",
+      "to": "specs/system-skilled-advisor/",
+      "records": 14838,
+      "agreement": 1
+    },
+    {
       "from": "specs/system-skill-advisor/023-routing-perfection-research/",
       "to": "specs/system-skill-advisor/routing-and-scoring/002-routing-perfection-research/",
       "records": 61,

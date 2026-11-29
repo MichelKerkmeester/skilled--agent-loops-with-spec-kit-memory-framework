@@ -1,0 +1,26 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/006-gate-2-binding-and-runtime-pointers",
+  "description": "The advisor now attaches a command to a recommendation, but nothing in `AGENTS.md` says what a model does with it",
+  "keywords": [
+    "advisor",
+    "now",
+    "attaches",
+    "command",
+    "recommendation",
+    "nothing",
+    "agents",
+    "says",
+    "model"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.933Z",
+  "specId": "006",
+  "folderSlug": "gate-2-binding-and-runtime-pointers",
+  "parentChain": [
+    "system-skilled-advisor",
+    "routing-and-scoring",
+    "008-command-surfacing-build"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

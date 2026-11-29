@@ -1,0 +1,26 @@
+{
+  "level": "3",
+  "specFolder": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/004-c4-shadow-seam-beta-posterior",
+  "description": "The Skill Advisor's shadow learning pipeline is structurally half-built and disconnected",
+  "keywords": [
+    "skill",
+    "advisor",
+    "shadow",
+    "learning",
+    "pipeline",
+    "structurally",
+    "half-built",
+    "disconnected"
+  ],
+  "lastUpdated": "2026-11-13T13:19:05.678Z",
+  "specId": "004",
+  "folderSlug": "c4-shadow-seam-beta-posterior",
+  "parentChain": [
+    "system-skilled-advisor",
+    "z_archive",
+    "016-skill-advisor-tuning",
+    "002-skill-advisor-runtime"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

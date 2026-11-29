@@ -1,0 +1,27 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement/002-hook-deadline-and-diagnostics",
+  "description": "The system-spec-kit Claude shim spawns the advisor hook with `CHILDTIMEOUTMS = 2500` and returns `{}` when it kills the child",
+  "keywords": [
+    "system-spec-kit",
+    "claude",
+    "shim",
+    "spawns",
+    "advisor",
+    "hook",
+    "childtimeoutms",
+    "returns",
+    "kills",
+    "child"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.300Z",
+  "specId": "002",
+  "folderSlug": "hook-deadline-and-diagnostics",
+  "parentChain": [
+    "system-skilled-advisor",
+    "host-integrations",
+    "003-pi-skill-orchestrator-based-research-refinement"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

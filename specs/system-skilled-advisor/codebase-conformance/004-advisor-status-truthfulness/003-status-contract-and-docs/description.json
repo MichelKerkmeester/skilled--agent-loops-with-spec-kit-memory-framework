@@ -1,0 +1,26 @@
+{
+  "level": "3",
+  "specFolder": "system-skilled-advisor/codebase-conformance/004-advisor-status-truthfulness/003-status-contract-and-docs",
+  "description": "Five gaps were recorded by the doctor command audit and re-verified at planning time",
+  "keywords": [
+    "five",
+    "gaps",
+    "recorded",
+    "doctor",
+    "command",
+    "audit",
+    "re-verified",
+    "planning",
+    "time"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.232Z",
+  "specId": "003",
+  "folderSlug": "status-contract-and-docs",
+  "parentChain": [
+    "system-skilled-advisor",
+    "codebase-conformance",
+    "004-advisor-status-truthfulness"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

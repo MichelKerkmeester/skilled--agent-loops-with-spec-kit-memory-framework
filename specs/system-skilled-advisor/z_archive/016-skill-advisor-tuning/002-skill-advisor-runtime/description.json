@@ -1,0 +1,34 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime",
+  "description": "The Skill Advisor research surfaced candidate work across deterministic fusion, lane health, embedding freshness, query routing, drift metrics and",
+  "keywords": [
+    "skill",
+    "advisor",
+    "research",
+    "surfaced",
+    "candidate",
+    "work",
+    "across",
+    "deterministic",
+    "fusion",
+    "lane",
+    "health",
+    "embedding",
+    "freshness",
+    "query",
+    "routing",
+    "drift",
+    "metrics"
+  ],
+  "lastUpdated": "2026-11-13T10:05:03.217Z",
+  "specId": "002",
+  "folderSlug": "skill-advisor-runtime",
+  "parentChain": [
+    "system-skilled-advisor",
+    "z_archive",
+    "016-skill-advisor-tuning"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/001-skill-folder-move-and-identity",
+  "spec_folder": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/001-skill-folder-move-and-identity",
+  "parent_id": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "skill folder move and identity",
+      "phase 1 skill folder move and identity",
+      "skill folder move and identity plan",
+      "skill folder move and identity tasks",
+      "skill folder move and identity acceptance criteria",
+      "skill folder move and identity implementation summary"
+    ],
+    "key_topics": [
+      "skill",
+      "folder",
+      "move",
+      "identity",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "implementation",
+      "summary",
+      "name"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".skilled/bin/system-skilled-advisor-launcher.cjs",
+      ".opencode/plugins/system-skilled-advisor.js",
+      ".skilled/bin/lib/legacy-advisor-env.cjs",
+      ".skilled/bin/legacy-advisor-env.vitest.ts",
+      "scratch/kept-lines.txt",
+      "scratch/baseline.txt",
+      "runtime/package.json",
+      "scratch/scope-symlinks.txt",
+      "scratch/scope-files.txt",
+      "scratch/daemon-stop.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "system-skilled-advisor-launcher.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/system-skilled-advisor-launcher.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "system-skilled-advisor.js",
+        "kind": "code",
+        "path": ".opencode/plugins/system-skilled-advisor.js",
+        "source": "derived"
+      },
+      {
+        "name": "legacy-advisor-env.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/lib/legacy-advisor-env.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "legacy-advisor-env.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/bin/legacy-advisor-env.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "kept-lines.txt",
+        "kind": "file",
+        "path": "scratch/kept-lines.txt",
+        "source": "derived"
+      },
+      {
+        "name": "baseline.txt",
+        "kind": "file",
+        "path": "scratch/baseline.txt",
+        "source": "derived"
+      },
+      {
+        "name": "package.json",
+        "kind": "config",
+        "path": "runtime/package.json",
+        "source": "derived"
+      },
+      {
+        "name": "scope-symlinks.txt",
+        "kind": "file",
+        "path": "scratch/scope-symlinks.txt",
+        "source": "derived"
+      },
+      {
+        "name": "scope-files.txt",
+        "kind": "file",
+        "path": "scratch/scope-files.txt",
+        "source": "derived"
+      },
+      {
+        "name": "daemon-stop.txt",
+        "kind": "file",
+        "path": "scratch/daemon-stop.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Three",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The folder name, the `SKILL.md` `name` and the graph-metadata `skillid` must match, and sk-doc's `validatenamematchesfolder` rejects a mismatch",
+    "created_at": "2026-11-29T11:38:16Z",
+    "last_save_at": "2026-11-29T20:03:10.409Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:fd1d567f1f1c7a3a8d0cffa558d62b17c84374940abd5d607dcd114803e58cdf",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "8d4ebb49c3a538361867d1430b28eb2b83e680b936c1e88bc665ea5aaf1fa650",
+      "plan.md": "24bcf484230442a788bc3a4ab7e9cd726aef19f8d32a71b616471cdd016fde84",
+      "tasks.md": "243c3fb4be6c88542bfd94e60ae67398e631a0a9dec48f4c5c1782f597308fc3",
+      "implementation-summary.md": "b8b68d0676c9de8c146ffc6b932ed2fa416636d2c3e671ef03f88c435da2f839"
+    },
+    "last_active_at": null
+  }
+}

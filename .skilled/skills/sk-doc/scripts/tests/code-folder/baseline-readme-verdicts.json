@@ -12476,7 +12476,7 @@
         }
       ],
       "document_type": "readme",
-      "file": "specs/system-skill-advisor/host-integrations/001-mcp-decommission-cli-front-door/008-verification-and-closeout/playbook-runs/README.md",
+      "file": "specs/system-skilled-advisor/host-integrations/001-mcp-decommission-cli-front-door/008-verification-and-closeout/playbook-runs/README.md",
       "return_code": 1,
       "total_issues": 2,
       "valid": false,
@@ -12502,7 +12502,7 @@
         }
       ],
       "document_type": "readme",
-      "file": "specs/system-skill-advisor/routing-and-scoring/002-routing-perfection-research/research/lineages/luna/containment-reverted/README.md",
+      "file": "specs/system-skilled-advisor/routing-and-scoring/002-routing-perfection-research/research/lineages/luna/containment-reverted/README.md",
       "return_code": 1,
       "total_issues": 2,
       "valid": false,
@@ -12528,7 +12528,7 @@
         }
       ],
       "document_type": "readme",
-      "file": "specs/system-skill-advisor/z_archive/004-skill-graph/002-skill-graph-daemon-native-advisor-tools/research/prompts/README.md",
+      "file": "specs/system-skilled-advisor/z_archive/004-skill-graph/002-skill-graph-daemon-native-advisor-tools/research/prompts/README.md",
       "return_code": 1,
       "total_issues": 2,
       "valid": false,
@@ -12554,7 +12554,7 @@
         }
       ],
       "document_type": "readme",
-      "file": "specs/system-skill-advisor/z_archive/004-skill-graph/README.md",
+      "file": "specs/system-skilled-advisor/z_archive/004-skill-graph/README.md",
       "return_code": 1,
       "total_issues": 2,
       "valid": false,
@@ -12580,7 +12580,7 @@
         }
       ],
       "document_type": "readme",
-      "file": "specs/system-skill-advisor/z_archive/005-skill-advisor-scoring-engine/README.md",
+      "file": "specs/system-skilled-advisor/z_archive/005-skill-advisor-scoring-engine/README.md",
       "return_code": 1,
       "total_issues": 2,
       "valid": false,
@@ -12606,7 +12606,7 @@
         }
       ],
       "document_type": "readme",
-      "file": "specs/system-skill-advisor/z_archive/006-skill-advisor-routing-engine/README.md",
+      "file": "specs/system-skilled-advisor/z_archive/006-skill-advisor-routing-engine/README.md",
       "return_code": 1,
       "total_issues": 2,
       "valid": false,
@@ -12632,7 +12632,7 @@
         }
       ],
       "document_type": "readme",
-      "file": "specs/system-skill-advisor/z_archive/007-skill-advisor-production-hardening/README.md",
+      "file": "specs/system-skilled-advisor/z_archive/007-skill-advisor-production-hardening/README.md",
       "return_code": 1,
       "total_issues": 2,
       "valid": false,
@@ -12658,7 +12658,7 @@
         }
       ],
       "document_type": "readme",
-      "file": "specs/system-skill-advisor/z_archive/008-skill-advisor-documentation/README.md",
+      "file": "specs/system-skilled-advisor/z_archive/008-skill-advisor-documentation/README.md",
       "return_code": 1,
       "total_issues": 2,
       "valid": false,

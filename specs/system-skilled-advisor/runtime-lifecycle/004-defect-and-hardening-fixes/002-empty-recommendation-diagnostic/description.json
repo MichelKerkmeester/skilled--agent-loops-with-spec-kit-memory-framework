@@ -1,0 +1,23 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/runtime-lifecycle/004-defect-and-hardening-fixes/002-empty-recommendation-diagnostic",
+  "description": "The advisor hook reports one of three outcomes",
+  "keywords": [
+    "advisor",
+    "hook",
+    "reports",
+    "one",
+    "three",
+    "outcomes"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.472Z",
+  "specId": "002",
+  "folderSlug": "empty-recommendation-diagnostic",
+  "parentChain": [
+    "system-skilled-advisor",
+    "runtime-lifecycle",
+    "004-defect-and-hardening-fixes"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

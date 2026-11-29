@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/008-skill-advisor-documentation/003-fix-documentation-config-drift",
+  "spec_folder": "system-skilled-advisor/z_archive/008-skill-advisor-documentation/003-fix-documentation-config-drift",
+  "parent_id": "system-skilled-advisor/z_archive/008-skill-advisor-documentation",
+  "children_ids": [],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "skill-advisor build failure",
+      "ignoreDeprecations TS5103",
+      "skill-advisor doc drift",
+      "advisor tool count",
+      "opencode.json registration comment",
+      "skill-advisor drift fix plan",
+      "ignoreDeprecations 5.0 plan",
+      "advisor tool count reconciliation plan",
+      "skill-advisor drift fix tasks",
+      "skill-advisor drift fix summary",
+      "025 implementation summary"
+    ],
+    "key_topics": [
+      "skill-advisor",
+      "failure",
+      "ignoredeprecations",
+      "ts5103",
+      "doc",
+      "drift",
+      "advisor",
+      "tool",
+      "count",
+      "opencode",
+      "json",
+      "registration"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "opencode.json",
+      ".opencode/skills/system-spec-kit/node_modules/typescript/package.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "opencode.json",
+        "kind": "config",
+        "path": "opencode.json",
+        "source": "derived"
+      },
+      {
+        "name": "package.json",
+        "kind": "config",
+        "path": ".opencode/skills/system-spec-kit/node_modules/typescript/package.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scaffold Level",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Restore",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Execute Phase",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Three",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Documentation",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Begin Phase",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Files Changed",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "internal",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A maintenance pass on `system-skill-advisor` surfaced three drift issues that the package's own ARCHITECTURE.md already flags or implies: (1) `npm run build` fails immediately with `TS5103: Invalid value for '--ignoreDeprecations'` because `mcpserver/tsconfig.json` sets `\"6.0\"` while installed TS is 5.9.3 (only `\"5.0\"` is valid); (2) SKILL.md and ARCHITECTURE.md disagree on whether the server exposes 8 or 9 public tools; (3) the root `opencode.json` registration comment still says \"four tools\" — flagged stale in ARCHITECTURE.md §6 but never fixed",
+    "created_at": "2026-05-16T00:00:00Z",
+    "last_save_at": "2026-11-29T20:03:52.104Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:613481a6f817f41784bc9e60f7c6493d8bd144c671d5a9827f24423fae919a12",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "af6c1d2988b7b1ea1281b9e679641186d8f39a28c30e9bb578dbf717c6f32da0",
+      "plan.md": "e490bc09ffc0213bcd62b4e7dedd8923afc898f5f0e41e03bdf6dec6ac1de849",
+      "tasks.md": "bafbd7fb433087e85c3dd1cad321c007b226875faf25f77987735c23a3b76d13",
+      "implementation-summary.md": "81791a0f7eaf3172084321da128a275fde7befd1b8afef6db10cf322cbfb77d1"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

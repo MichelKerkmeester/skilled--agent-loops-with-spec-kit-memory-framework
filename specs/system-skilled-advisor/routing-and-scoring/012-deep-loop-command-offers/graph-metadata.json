@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/routing-and-scoring/012-deep-loop-command-offers",
+  "spec_folder": "system-skilled-advisor/routing-and-scoring/012-deep-loop-command-offers",
+  "parent_id": "system-skilled-advisor/routing-and-scoring",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "deep loop command offers",
+      "offer the right deep loop command and flags",
+      "deep loop command offers plan",
+      "deep loop command offers tasks",
+      "deep loop command offers acceptance criteria",
+      "deep loop command offers decision record",
+      "deep loop command offers implementation summary"
+    ],
+    "key_topics": [
+      "deep",
+      "loop",
+      "command",
+      "offers",
+      "offer",
+      "right",
+      "flags",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "decision"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/commands/deep/research.md",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-deep-loop/manifest.json",
+      ".skilled/changelog/skilled/v4.2.0.0.md",
+      "scratch/routing-analysis.md",
+      "scratch/decisions.md",
+      "scratch/probes/review-fix-r4.json",
+      "scratch/probes/results-after.json",
+      "scratch/probes/results-ac017-ood.json",
+      "scratch/probes/results-final-958fa81-worktree.json",
+      "scratch/probes/fresh-review-hook.txt",
+      "scratch/probes/results-fresh-review.json",
+      "scratch/probes/review-fix-cases.json",
+      "review/review-report.md",
+      "scratch/citations/evidence-tails.py"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "manifest.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-deep-loop/manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "v4.2.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/changelog/skilled/v4.2.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "routing-analysis.md",
+        "kind": "doc",
+        "path": "scratch/routing-analysis.md",
+        "source": "derived"
+      },
+      {
+        "name": "decisions.md",
+        "kind": "doc",
+        "path": "scratch/decisions.md",
+        "source": "derived"
+      },
+      {
+        "name": "review-fix-r4.json",
+        "kind": "config",
+        "path": "scratch/probes/review-fix-r4.json",
+        "source": "derived"
+      },
+      {
+        "name": "results-after.json",
+        "kind": "config",
+        "path": "scratch/probes/results-after.json",
+        "source": "derived"
+      },
+      {
+        "name": "results-ac017-ood.json",
+        "kind": "config",
+        "path": "scratch/probes/results-ac017-ood.json",
+        "source": "derived"
+      },
+      {
+        "name": "results-final-958fa81-worktree.json",
+        "kind": "config",
+        "path": "scratch/probes/results-final-958fa81-worktree.json",
+        "source": "derived"
+      },
+      {
+        "name": "fresh-review-hook.txt",
+        "kind": "file",
+        "path": "scratch/probes/fresh-review-hook.txt",
+        "source": "derived"
+      },
+      {
+        "name": "results-fresh-review.json",
+        "kind": "config",
+        "path": "scratch/probes/results-fresh-review.json",
+        "source": "derived"
+      },
+      {
+        "name": "review-fix-cases.json",
+        "kind": "config",
+        "path": "scratch/probes/review-fix-cases.json",
+        "source": "derived"
+      },
+      {
+        "name": "review-report.md",
+        "kind": "doc",
+        "path": "review/review-report.md",
+        "source": "derived"
+      },
+      {
+        "name": "evidence-tails.py",
+        "kind": "file",
+        "path": "scratch/citations/evidence-tails.py",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior Run",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Offer From",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The advisor attaches `/deep:research` or `/deep:review` only when a prompt carries depth wording, so a request that asks for the loop in plain words gets no command row",
+    "created_at": "2026-11-22T11:08:37Z",
+    "last_save_at": "2026-11-29T20:03:46.926Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:95d99667e53dc9e10cf4b121bca82db4f2adf687ac62ce4f6b0cf0df50461ee0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "8efc0ebeff58aece860f768df2e0ad3382d709d28fb654fb114ad536673d61ff",
+      "plan.md": "5a7198e12814c1af10049669e7f0b63fa5f9dcc16d905525b9c34abddf7ea45c",
+      "tasks.md": "4f6fafb430032e577ba7bbee3a1bb7a40aa26ff2f083cb65538b3d7c03db77ba",
+      "decision-record.md": "9726fd913c60242db096bafa2b3ec609a3b6db79b3d6583007d0134dce9b3814",
+      "implementation-summary.md": "058535e262376dc642de07f9748d79738927f8e9c4d7268bdfbbcececfc87bfe"
+    },
+    "last_active_at": null
+  }
+}

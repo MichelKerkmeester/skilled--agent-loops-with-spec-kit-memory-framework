@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/010-skill-advisor-embedder-stack/009-embedder-onnx-hardening-round2",
+  "spec_folder": "system-skilled-advisor/z_archive/010-skill-advisor-embedder-stack/009-embedder-onnx-hardening-round2",
+  "parent_id": "system-skilled-advisor/z_archive/010-skill-advisor-embedder-stack",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "009 embedder onnx hardening round 2",
+      "hf-model-server shutdown failsafe race",
+      "skill-advisor MEMORY_DB_PATH env var collision",
+      "setActiveEmbedder 3-arg provider clear",
+      "009 embedder onnx hardening plan",
+      "hf-model-server dynamic shutdown failsafe",
+      "skill-advisor dedicated db path env var plan",
+      "009 embedder onnx hardening tasks",
+      "009 embedder onnx hardening round 2 summary",
+      "hf-model-server tiered shutdown failsafe implemented",
+      "skill-advisor MK_SKILL_ADVISOR_MEMORY_DB_PATH"
+    ],
+    "key_topics": [
+      "embedder",
+      "onnx",
+      "hardening",
+      "round",
+      "hf-model-server",
+      "shutdown",
+      "failsafe",
+      "race",
+      "skill-advisor",
+      "env",
+      "var",
+      "collision"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Review Remediation",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement An",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Plan",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Each",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Boundary",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Confirm Gate",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "evidence",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "reason",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built All",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Files Changed",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "An independent adversarial code review of packet 005's Round 2 shipped diff (provider persistence, cross-server DB-path leak fix, onnx shutdown-crash mitigation — see `../005-shared-embedder-logic-with-spec-memory/implementation-summary.md`) found 4 gaps that Round 2's own verification never exercised: (1) `hf-model-server.cjs`'s graceful-shutdown failsafe timer can SIGKILL the process before a legitimately in-flight embed finishes draining; (2) the cross-server DB-leak fix reuses `MEMORYDBPATH`, an env var whose repo-wide established meaning is mk-spec-memory's database, creating a latent",
+    "created_at": "2026-07-08T08:41:59.423Z",
+    "last_save_at": "2026-11-29T20:03:56.958Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:74aa42d557a69af7514af868baf018c50f1a06ce64b5889f267f2ca8c86ffc5b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "13699438ec8e8dba8ac04bc26f315aa7852bb6cc6849a975da78eef131088109",
+      "plan.md": "f04a50353a937567cf14edb500ab15ff652e7f0a5d10f1a5f2ed9c220745a51c",
+      "tasks.md": "848219b38e6695f85f2dcfdf33d3112baddf9a05ed69585e2a8cd86308bfcb32",
+      "implementation-summary.md": "f72e1889b1b7c353ab105813dbdaca86e298a8cebb8660cecd76f887d5dceb7f"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/host-integrations",
+  "spec_folder": "system-skilled-advisor/host-integrations",
+  "parent_id": "system-skilled-advisor",
+  "children_ids": [
+    "system-skilled-advisor/host-integrations/001-mcp-decommission-cli-front-door",
+    "system-skilled-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [],
+    "key_topics": [
+      "system-skilled-advisor/host-integrations"
+    ],
+    "causal_summary": "Container folder for system-skill-advisor/host-integrations."
+  }
+}
