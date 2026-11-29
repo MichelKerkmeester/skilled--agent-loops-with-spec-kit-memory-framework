@@ -66,7 +66,7 @@ Two-stage guided setup
 - **`$RT/lib/first-run-setup.ts`**: The setup steps and their record (D2, D12).
 - **`$RT/tests/setup-bootstrap.vitest.ts`**: The FS-02 dependency and consent checks.
 - **`$RT/tests/first-run-setup.vitest.ts`**: The FS-03 to FS-08 and FS-10 checks.
-- **`$RT/tests/cli-setup.vitest.ts`**: The FS-01 no-tty and FS-09 check document.
+- **`$RT/tests/cli-setup.vitest.ts`**: The FS-01 no-tty and FS-09 check document, and the FS-11 install step and check leg.
 - **`$B`**: The verb and the `ui` build offer (D1, D10).
 - **`$RT/lib/host-tools.ts`**: The tool table, which gains a `cargo` row (D10).
 - **`$RT/lib/setup-steps.ts`**: The step engine and the record, which gains the `first-run` scope (D12).
@@ -144,7 +144,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 Every row test is a vitest test in `$RT/tests/` whose top-level `describe` starts with the row id, except REQ-013, which is a Rust test named `fs_09_...` in `$CR/tests`.
 
 ### Per requirement
-- **REQ-001** (FS-01): the `$B` bar loop over four shapes, `bash -c 'for v in setup "setup --check" "setup --remove" "setup --bogus"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
+- **REQ-001** (FS-01): the `$B` bar loop over four shapes, `bash -c 'for v in setup "setup --check" "setup --remove" "setup --bogus"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
 - **REQ-002** (FS-01): `$RT/tests/cli-setup.vitest.ts`, `describe('FS-01 no tty ...')`.
 - **REQ-003** (FS-02): `$RT/tests/setup-bootstrap.vitest.ts`, `describe('FS-02 ...')`.
 - **REQ-004** (FS-02): `$RT/tests/setup-bootstrap.vitest.ts`, `describe('FS-02 consent ...')`.
@@ -158,7 +158,7 @@ Every row test is a vitest test in `$RT/tests/` whose top-level `describe` start
 - **REQ-012** (FS-09): `$RT/tests/cli-setup.vitest.ts`, `describe('FS-09 ...')`.
 - **REQ-013** (FS-09): a Rust test in `$CR/tests` named `fs_09_...`, which `ct fs_09_` runs.
 - **REQ-014** (FS-10): `$RT/tests/first-run-setup.vitest.ts`, `describe('FS-10 ...')`.
-- **REQ-015** (FS-11): `rg -c -F '6) /doctor:bots --root <dir>' .skilled/commands/doctor/assets/doctor-install-presentation.txt` prints `1`, and `node --test .skilled/commands/doctor/scripts/tests/doctor-install-contract.test.cjs` exits 0.
+- **REQ-015** (FS-11): `rg -c -F '6) /doctor:bots --root <dir>' .skilled/commands/doctor/assets/doctor-install-presentation.txt` prints `1`, and `node --test .skilled/commands/doctor/scripts/tests/doctor-install-contract.test.cjs` exits 0, and `vt cli-setup.vitest.ts FS-11` prints `1`.
 - **REQ-016** (FS-11): `rg -c -F 'bots.cjs setup --check --json' .skilled/commands/doctor/_routes.yaml` prints `1`, and `rg -c -F 'node .skilled/bin/bots.cjs setup' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1`.
 - **REQ-017** (FS-09): `rg -c -F 'bots setup --check --json' $P/contracts/cli-json.md` and `rg -c 'first-run' $P/contracts/records.md` each print at least `1`.
 
@@ -169,7 +169,7 @@ Every row test is a vitest test in `$RT/tests/` whose top-level `describe` start
 - **S4** with `setup` and `"setup --remove"` added to the loop, which prints `4` and prints `2` today.
 - **S5**: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
 - **S6**: the review holds at least one `| fable | medium | pass |` row and no `| fail |` row.
-- **S7**: `validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`.
+- **S7**: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`.
 - **REQ-015 and REQ-016's checks** join the playbook criterion, because a child goal holds three to seven criteria and S1 to S7 already make seven.
 <!-- /ANCHOR:testing -->
 
@@ -294,7 +294,7 @@ W1 T001 ──► W2 T002-T004 ──► W3 T005-T007 ──► W4 T008-T010, Z1
 |-----------|-------------|------------------|--------|
 | M1 | Setup done | `Base: <sha>` is written in `implementation-summary.md` and W1's surface rows are in `$F/scratch/surface.md` | W1 |
 | M2 | The last build wave verified | W4's REQ-015 to REQ-017 checks each print at least `1` | W4 |
-| M3 | The tail done | S7: `validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W8 |
+| M3 | The tail done | S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W8 |
 <!-- /ANCHOR:milestones -->
 
 ---

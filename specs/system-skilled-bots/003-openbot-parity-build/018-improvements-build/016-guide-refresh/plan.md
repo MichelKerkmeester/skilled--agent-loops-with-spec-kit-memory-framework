@@ -107,7 +107,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
 | W1 | 3 | T001 (orchestrator) REQ-001 and `Base:`. T002 `scratch/surface.md`: the merged `bots --help`, every refusal name, the crate key table, and `scratch/delta.md` from the section map. T003 the inventory (IO-36) | REQ-011, and `rg -c '^exit codes: ' $F/scratch/surface.md` prints `1` |
-| W2 | 1 | T004 run every block serially, the intake and tunnel probes included | `ls $F/evidence/transcripts/*.txt \| rg -c .` prints at least `49` |
+| W2 | 1 | T004 run every block serially, the intake and tunnel probes included | T004's verify prints at least `49` |
 | W3 | 2 | T005 the install guide, sequential section briefs. T006 the user guide, sequential section briefs | REQ-002, REQ-003, REQ-005, REQ-010 |
 | W4 | 1 | T007 `evidence/example-runs.md`. T008 the Fable medium pass per guide. T010 the Fable medium pass over the architecture map against the merged code | REQ-007, REQ-012 |
 | W5 | 2 | T009 fixes, one worker per guide, rerunning any changed block | REQ-004, REQ-006, REQ-008, REQ-009 |
@@ -126,7 +126,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | REQ-003 | Guides | `$SK/USER-GUIDE.md` | `validate_document.py --type readme` exits 0, and the H2 count prints `12` | `python3`, `rg` |
 | REQ-004 | Guides | `$SK/INSTALL-GUIDE.md`, `$SK/USER-GUIDE.md` and `$F/evidence/voice.md` | `hvr_scan.py` exits 0, and the publish count prints `2` | `python3`, `rg` |
 | REQ-005 | Guides | Both guides | The eight-surface loop prints nothing | `bash`, `rg` |
-| REQ-006 | Guides | Both guides and the merged code | 017's V-005 command, copied unchanged, prints a third number of `0` | `bash`, `rg` |
+| REQ-006 | Guides | Both guides and the merged code | 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'` added to its code list, prints a third number of `0` | `bash`, `rg` |
 | REQ-007 | Guides | `$F/evidence/example-runs.md` | 017's V-007 command with `E` set to this folder's `evidence/` prints `0 true true` | `node` |
 | REQ-008 | Guides | `$F/evidence/claim-review.md` | The two Fable medium rows print `2` | `rg` |
 | REQ-009 | WF-20 | `$F/evidence/transcripts/tunnel-up.txt` and `tunnel-down.txt` | Each prints its one `exit=` line, and the user guide names `/healthz` | `rg` |
@@ -144,7 +144,7 @@ The whole-gate checks the goal names:
 | Goal 4 | The example-runs one-liner prints `0 true true` |
 | Goal 5 | `evidence/claim-review.md` prints `2` |
 | Goal 6 | The inventory one-liner prints `0` |
-| Goal 7 | `validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` |
+| Goal 7 | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` |
 <!-- /ANCHOR:testing -->
 
 ---

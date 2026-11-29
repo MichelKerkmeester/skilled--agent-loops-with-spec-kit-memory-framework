@@ -132,8 +132,8 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | REQ-003 | `$CR/tests/answer_flow.rs` | `io_16_f105` | `ct io_16_f105` |
 | REQ-004 | `$CR/tests/answer_flow.rs` | `io_16_f030`, `io_16_f109` and `io_16_f108` | `ct io_16_f030`, `ct io_16_f109`, `ct io_16_f108` |
 | REQ-005 | `$CR/tests/panes.rs` | `io_32_f114` and `io_32_f113` | `ct io_32_f114`, `ct io_32_f113` |
-| REQ-006 | `$CR/README.md` | No test. The flags table is read by a count | `rg -c` prints `5` |
-| REQ-007 | `$RT/lib/channel-whatsapp.ts` | No test. The comment is read by a count | `rg -c` prints nothing |
+| REQ-006 | `$CR/README.md` | No test. The flags table is read by a count | V-006 in `acceptance-criteria.md` prints `5` |
+| REQ-007 | `$RT/lib/channel-whatsapp.ts` | No test. The comment is read by a count | `rg -c 'This build sends nothing' $RT/lib/channel-whatsapp.ts` prints nothing |
 
 The whole-gate checks the goal names, run from the repository root:
 

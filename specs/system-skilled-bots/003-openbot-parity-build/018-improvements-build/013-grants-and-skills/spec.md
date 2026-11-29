@@ -46,7 +46,7 @@ An approved skill proposal does not land as a skill, and the operator has no bou
 | **Phase** | 13 of 19 |
 | **Predecessor** | `012-channel-messages` |
 | **Successor** | `014-trigger-extensions` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -169,7 +169,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-004 | IO-31 | A one-hour `send` grant for one bot stops that bot's next `send` item from asking, and the one after expiry asks | `vt approval-ladder.vitest.ts IO-31` prints `1` |
 | REQ-005 | IO-31 | No grant exists without an expiry: `--scope always` with no `--expires` is refused `grant-expiry-required`, and `--expires 25` is refused `grant-expiry-over-cap` | `vt answer.vitest.ts "IO-31 expiry"` prints `1` |
 | REQ-006 | IO-31 | `bots grants list` prints each live grant with its bot, kind and expiry, and after `bots grants revoke <grant-id>` the next item asks again | `vt approval-ladder.vitest.ts "IO-31 revoke"` prints `1` |
-| REQ-007 | IO-31 | Both grant verbs and the grant answer are refused inside a bot run before their own argument checks, malformed shapes included | `bash -c 'for v in "grants list" "grants revoke x" "grants revoke" "answer x yes --scope always"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 \| head -1; done' \| rg -c '^bots: child-write-refused'` prints `4` |
+| REQ-007 | IO-31 | Both grant verbs and the grant answer are refused inside a bot run before their own argument checks, malformed shapes included | V-007 in `acceptance-criteria.md` prints `4` |
 | REQ-008 | IO-31 | The numbered approval prompt offers the grant as one option that names the kind, the bot and the expiry, as the parity interaction spec lays out | `ct io_31_` prints at least `1` |
 
 ### P1 - Required (complete OR user-approved deferral)
@@ -211,7 +211,7 @@ None. Every requirement above is P0.
 | Risk | Additive JSON without a contract bump | Med | 018 D6 rests on `rg deny_unknown_fields $CR/src` printing nothing, which it does today. Re-run it |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each. A held runtime unit holds every later one |
-| Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
+| Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |
 <!-- /ANCHOR:risks -->
 
 ---
@@ -259,7 +259,7 @@ None. Every requirement above is P0.
 | R-002 | Additive JSON without a contract bump | M | L | 018 D6 rests on `rg deny_unknown_fields $CR/src` printing nothing, which it does today. Re-run it |
 | R-003 | A Vibe worker invents a line or flag | H | M | Z2 and each child's row tests. Briefs name the exact REQ text |
 | R-004 | `bots.cjs` has twelve owners across W21 to W33 | H | M | One wave each. A held runtime unit holds every later one |
-| R-005 | CLI usage checks run before the child bar | M | L | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
+| R-005 | CLI usage checks run before the child bar | M | L | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |
 
 ---
 

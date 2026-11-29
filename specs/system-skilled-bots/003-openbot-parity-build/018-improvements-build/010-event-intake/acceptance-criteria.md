@@ -68,9 +68,9 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-002 | REQ-002 | Given a correctly signed Linear fixture stamped ten minutes ago, When it is posted, Then it is refused `intake-timestamp-stale` | `vt event-intake.vitest.ts "WF-09 linear"` prints `1` | Unmet | - |
 | AC-003 | REQ-003 | Given a GitHub fixture, When it is posted, Then it verifies over raw bytes, and an oversized body is refused | `vt event-intake.vitest.ts "WF-09 github"` prints `1` | Unmet | - |
 | AC-004 | REQ-004 | Given an event for a paused bot, When it is posted, Then it is answered 2xx and starts nothing | `vt event-intake.vitest.ts "WF-09 paused"` prints `1` | Unmet | - |
-| AC-005 | REQ-005 | Given a bot run marker, When the intake verb runs inside it, Then it is refused `child-write-refused` | `bash -c 'for v in "intake listen clickup" "intake listen" "intake listen --bogus"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 \| head -1; done' \| rg -c '^bots: child-write-refused'` prints `3` | Unmet | - |
+| AC-005 | REQ-005 | Given a bot run marker, When the intake verb runs inside it, Then it is refused `child-write-refused` | V-005 below prints `3` | Unmet | - |
 | AC-006 | REQ-006 | Given a prune, When it has run, Then a ClickUp event older than the retention age is still a duplicate, and a Linear marker older than it is gone | `vt request-queue.vitest.ts WF-18` prints `1` | Unmet | - |
-| AC-007 | REQ-007 | Given the worked-case recipe, When the recipe gate runs, Then it passes | `vt recipe-gate.vitest.ts WF-13` prints `1`, `ls -d $SK/assets/recipes/clickup-code-review` exits 0, and `ls -d $SK/assets/recipes/*/ \| rg -c .` prints `6` | Unmet | - |
+| AC-007 | REQ-007 | Given the worked-case recipe, When the recipe gate runs, Then it passes | `vt recipe-gate.vitest.ts WF-13` prints `1`, `ls -d $SK/assets/recipes/clickup-code-review` exits 0, and V-007 below prints `6` | Unmet | - |
 | AC-008 | Gate | Given the intake module, When it is searched, Then it binds loopback and never every interface | `rg -c "127\.0\.0\.1" $RT/lib/event-intake.ts` prints at least `1`, and `rg -c "0\.0\.0\.0" $RT/lib/event-intake.ts` prints nothing | Unmet | - |
 | AC-009 | Gate | Given the rows of this phase, When their tests run, Then each row has a named test and every one passes | V-S1 below prints `1` and no `no test for` line | Unmet | - |
 | AC-010 | Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
@@ -82,10 +82,16 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
-**V-005.** Checks that the intake verb is refused inside a bot run, and prints `bots: child-write-refused`.
+**V-005.** Checks that the intake verb is refused inside a bot run before its own argument checks, in three shapes, and prints `3`.
 
 ```bash
-SKILLED_BOT_RUN_ID=x node $B intake listen clickup 2>&1 | head -1
+bash -c 'for v in "intake listen clickup" "intake listen" "intake listen --bogus"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'
+```
+
+**V-007.** Checks that the gallery holds six recipe folders once the worked case is added, and prints `6`.
+
+```bash
+ls -d $SK/assets/recipes/*/ | rg -c .
 ```
 
 **V-S1.** Checks that every row of this phase has a named test and that the filtered run passes, and prints `1` with no `no test for` line.

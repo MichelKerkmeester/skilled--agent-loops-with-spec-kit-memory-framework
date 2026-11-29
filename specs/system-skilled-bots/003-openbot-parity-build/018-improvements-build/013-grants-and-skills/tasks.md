@@ -158,6 +158,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
 
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
+
 A failed verify gets one retry on the same task, files and verify. A second failure marks the task `[B]` BLOCKED with its output, holds the unit and stops the wave.
 <!-- /ANCHOR:protocol -->
 
@@ -209,9 +211,9 @@ A failed verify gets one retry on the same task, files and verify. A second fail
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-015 [P0] The child-write bar refuses both grant verbs: S4's check prints `4`
+- [ ] CHK-015 [P0] The child-write bar refuses both grant verbs and the grant answer: S4's check prints `6`
 - [ ] CHK-016 [P0] No grant exists without an expiry under the 24-hour cap (D3): `vt answer.vitest.ts "IO-31 expiry"` prints `1`
-- [ ] CHK-017 [P1] The grant store holds no credential: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $RT/lib/state-root.ts` prints nothing
+- [ ] CHK-017 [P1] The grant store holds no credential: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $RT/lib/state-root.ts` prints nothing. This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:security -->
 
 ---
@@ -241,7 +243,7 @@ A failed verify gets one retry on the same task, files and verify. A second fail
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 12 | 0 of 12 done |
+| Tasks | 13 | 0 of 13 done |
 | REQ rows | 8 | 0 of 8 done |
 | Acceptance rows | 15 | 0 of 15 done |
 
@@ -280,8 +282,8 @@ A failed verify gets one retry on the same task, files and verify. A second fail
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-030 [P1] The phase adds no dependency: `git diff --name-only $(sed -n 's/^Base: //p' $F/implementation-summary.md)..HEAD -- $RT/package.json` prints nothing
-- [ ] CHK-031 [P1] No license file changes: `git diff --name-only $(sed -n 's/^Base: //p' $F/implementation-summary.md)..HEAD -- 'LICENSE*'` prints nothing
+- [ ] CHK-030 [P1] The phase adds no dependency: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- $RT/package.json` prints nothing
+- [ ] CHK-031 [P1] No license file changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- 'LICENSE*'` prints nothing
 <!-- /ANCHOR:compliance-verify -->
 
 ---

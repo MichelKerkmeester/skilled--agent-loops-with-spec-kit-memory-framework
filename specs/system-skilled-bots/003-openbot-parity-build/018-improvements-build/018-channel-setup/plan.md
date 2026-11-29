@@ -121,7 +121,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 1 | T001 read 007's job functions and the provider docs; record one row per channel with its URLs in `decision-record.md` | `rg -c '^\| (telegram\|slack\|signal\|whatsapp) \|' $F/decision-record.md` prints `4` |
+| W1 | 1 | T001 read 007's job functions and the provider docs; record one row per channel with its URLs in `decision-record.md` | T001's verify prints `4` |
 | W2 | 4 | T002 `setup-steps.ts`, `state-root.ts` and tests. T003 `host-tools.ts`. T004 the six asset files. T005 `installer.ts` and `plist-render.ts` service jobs with tests | REQ-005, REQ-007, REQ-011 |
 | W3 | 2 | T006 `channel-setup.ts`, four sequential briefs, one per channel. T007 fixtures and `channel-setup.vitest.ts` | REQ-004, REQ-006, REQ-008 to REQ-010, REQ-013, REQ-014 |
 | W4 | 2 | T008 `bots.cjs`: the bar, parsing, the verb, `confirmChange`, usage. T009 `cli-channel-setup.vitest.ts` | REQ-001 to REQ-003, REQ-012 |
@@ -137,7 +137,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 Every row test is a vitest test in `$RT/tests/` whose top-level `describe` starts with the row id. No Rust test is needed, because the crate is not in this child's Files list.
 
 ### Per requirement
-- **REQ-001** (CS-01): the `$B` bar loop over four shapes, `bash -c 'for v in "channel setup telegram" "channel setup telegram --remove" "channel setup --bogus" "channel setup"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
+- **REQ-001** (CS-01): the `$B` bar loop over five shapes, `--check` included, `bash -c 'for v in "channel setup telegram" "channel setup telegram --check" "channel setup telegram --remove" "channel setup --bogus" "channel setup"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`.
 - **REQ-002** (CS-01): `$RT/tests/cli-channel-setup.vitest.ts`, `describe('CS-01 bar ...')`.
 - **REQ-003** (CS-01): `$RT/tests/cli-channel-setup.vitest.ts`, `describe('CS-01 no tty ...')`.
 - **REQ-004** (CS-02): `$RT/tests/channel-setup.vitest.ts`, `describe('CS-02 resume ...')`.
@@ -159,7 +159,7 @@ Every row test is a vitest test in `$RT/tests/` whose top-level `describe` start
 - **S4** with `"channel setup telegram"` and `"channel setup telegram --remove"` added to the loop, which prints `4` and prints `2` today.
 - **S5**: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
 - **S6**: the review holds at least one `| fable | medium | pass |` row and no `| fail |` row.
-- **S7**: `validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`.
+- **S7**: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`.
 - **REQ-007's `rg`** prints `4`, and `rg -c '0\.0\.0\.0' $RT/lib/channel-setup.ts $RT/lib/setup-steps.ts` prints nothing.
 <!-- /ANCHOR:testing -->
 
@@ -282,7 +282,7 @@ W1 T001 ──► W2 T002-T005 ──► W3 T006-T007 ──► W4 T008-T009 ─
 |-----------|-------------|------------------|--------|
 | M1 | Setup done | `Base: <sha>` is written in `implementation-summary.md` and W1's four channel rows are in `decision-record.md` | W1 |
 | M2 | The last build wave verified | W5's REQ-015 contract checks each print at least `1` | W5 |
-| M3 | The tail done | S7: `validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W8 |
+| M3 | The tail done | S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W8 |
 <!-- /ANCHOR:milestones -->
 
 ---

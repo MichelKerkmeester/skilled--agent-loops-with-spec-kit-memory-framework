@@ -91,7 +91,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` | Owns `TRIGGER_KINDS`, which gains `event` | update | REQ-004: `vt definition.vitest.ts WF-07` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` and `request-record.ts` | Own the event start and its fields, fed by the queue | update | REQ-004: `vt routine.vitest.ts WF-07` prints `1` |
 | `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` | Owns the `workflow.*` invariant family, seven hard ids and two advisory ids | update | REQ-005: `vt bot-check.vitest.ts WF-08` prints `1` |
-| `.skilled/skills/system-skilled-bots/scripts/fixtures/workflow-*` | Own one defect fixture per hard id | update | REQ-006: `ls -d $SK/scripts/fixtures/workflow-*/ \| rg -c .` prints at least `7` |
+| `.skilled/skills/system-skilled-bots/scripts/fixtures/workflow-*` | Own one defect fixture per hard id | update | REQ-006: V-006 in `acceptance-criteria.md` prints at least `7` |
 | `.skilled/bin/bots.cjs` | Reads the checker through `bots workflow check`, a pure read | update | REQ-001 and REQ-008: the verb exits 0 on a valid file and stays open inside a bot run |
 | `.skilled/commands/doctor/assets/doctor-bots-presentation.txt` | Reads the findings and prints them beside the bot findings | update | REQ-007: `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Reads the event start fields | update | REQ-004 |
@@ -133,9 +133,9 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | REQ-003 | `.skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts` | `describe('WF-05 precheck gate ...')` | Running the second bot with a failing precheck records `precheck-failed` and starts no run |
 | REQ-004 | `.skilled/skills/system-skilled-bots/runtime/tests/definition.vitest.ts` and `.skilled/skills/system-skilled-bots/runtime/tests/routine.vitest.ts` | `describe('WF-07 ...')` in both | A ClickUp `taskStatusUpdated` event start on `history_items.0.after.status` parses, and an unknown source is refused by name |
 | REQ-005 | `.skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts` | `describe('WF-08 ...')` | A step naming a missing bot prints a `FAIL` line with `workflow.step-bot-unknown` and exits 1 |
-| REQ-006 | `.skilled/skills/system-skilled-bots/scripts/fixtures/workflow-*` | No test: `ls -d $SK/scripts/fixtures/workflow-*/ \| rg -c .` prints at least `7` | Seven hard ids each have a fixture |
+| REQ-006 | `.skilled/skills/system-skilled-bots/scripts/fixtures/workflow-*` | No test: V-006 in `acceptance-criteria.md` prints at least `7` | Seven hard ids each have a fixture |
 | REQ-007 | `.skilled/commands/doctor/assets/doctor-bots-presentation.txt` | No test: `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` | The doctor presentation has a workflow section |
-| REQ-008 | `.skilled/bin/bots.cjs` | No test: `SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 \| rg -c 'child-write-refused'` prints nothing | The read verb stays open inside a bot run |
+| REQ-008 | `.skilled/bin/bots.cjs` | No test: V-008 in `acceptance-criteria.md` prints nothing | The read verb stays open inside a bot run |
 
 Whole-gate checks the goal names:
 
@@ -157,7 +157,7 @@ Whole-gate checks the goal names:
 | 018.017 | Internal | Yellow | This child cannot start, because 018.017 is the architecture map, which builds first and shows every connection this child adds |
 | 018.001 | Internal | Yellow | This child cannot start, because 018.001 supplies the roster gate and the untrusted-event label, so a `workflow.*` finding names an actor the roster knows. W22 starts only after it has merged |
 | 018.002 | Internal | Yellow | This child cannot start, because 018.002 supplies the `--json` error object and the named refusals, so a single failed invariant leads the refusal line. W22 starts only after it has merged |
-| 018.005 | Internal | Yellow | This child cannot start, because 018.005 supplies the command, mode and packet folder already named `create`, so `$SK/bots-create/references/bot-definition.md` is the path this child edits |
+| 018.005 | Internal | Yellow | This child cannot start, because 018.005 supplies the recipe gallery, and `bots-create/references/bot-definition.md` in file order |
 | `npm` in `.skilled/skills/system-skilled-bots/runtime` | Internal | Green | The runtime tests and the type check cannot run |
 | `node` for `.skilled/bin/bots.cjs` | Internal | Green | The CLI checks cannot run |
 
@@ -260,7 +260,7 @@ Z4 gates
 | Milestone | Description | Success Criteria | Target |
 |-----------|-------------|------------------|--------|
 | M1 | Setup done | `Base: <sha>` is written in `implementation-summary.md` | W1 |
-| M2 | The last build wave verified | REQ-001 to REQ-003, REQ-007 and REQ-008: `vt workflow.vitest.ts WF-03`, `vt workflow.vitest.ts WF-05` and `vt workflow.vitest.ts "WF-05 precheck gate"` each print `1`, `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` and `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs workflow check 2>&1 \| rg -c 'child-write-refused'` prints nothing | W3 |
+| M2 | The last build wave verified | REQ-001 to REQ-003, REQ-007 and REQ-008: `vt workflow.vitest.ts WF-03`, `vt workflow.vitest.ts WF-05` and `vt workflow.vitest.ts "WF-05 precheck gate"` each print `1`, `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` and V-008 in `acceptance-criteria.md` prints nothing | W3 |
 | M3 | The tail done | S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W7 |
 <!-- /ANCHOR:milestones -->
 

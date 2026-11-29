@@ -31,7 +31,7 @@ last_updated_by: "018-plan-writer"
 | **Phase** | 3 of 19 |
 | **Predecessor** | `002-cli-clarity` |
 | **Successor** | `004-routine-clock` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -147,7 +147,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-003 | IO-16 | F105: a timed-out answer draws the exact `bots answer` command to re-run | `ct io_16_f105` prints at least `1` |
 | REQ-004 | IO-16 | F030, F109, F108 | `ct io_16_f030` prints at least `1`, `ct io_16_f109` prints at least `1`, `ct io_16_f108` prints at least `1` |
 | REQ-005 | IO-32 | F114 and F113: every byte under `--ascii` is below 0x80, and no frame part hides between 24 by 8 and 80 by 24 | `ct io_32_f114` prints at least `1`, `ct io_32_f113` prints at least `1` |
-| REQ-006 | IO-32 | F041: the README flags table lists all five flags | `rg -c '^\| `--(repo\|skilled-tree\|mono\|ascii\|version)' $CR/README.md` prints `5` (it prints `2` today) |
+| REQ-006 | IO-32 | F041: the README flags table lists all five flags | V-006 in `acceptance-criteria.md` prints `5` (it prints `2` today) |
 | REQ-007 | IO-32 | The stale comment is gone | `rg -c 'This build sends nothing' $RT/lib/channel-whatsapp.ts` prints nothing (it prints `1` today) |
 
 ### P1 - Required (complete OR user-approved deferral)

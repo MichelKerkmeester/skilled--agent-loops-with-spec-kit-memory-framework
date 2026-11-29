@@ -50,6 +50,8 @@ Frozen choices. Changing one is an amendment.
 | D7 | Prompt text goes through `renderEventFields` and the untrusted label. |
 | D8 | `GET /healthz` answers 200. `bots schedule install intake` reuses 007's kept-alive job. |
 | D9 | A prune removes only markers of sources that sign a timestamp, older than `retention.seenMarkerDays`. |
+| D10 | The verb is `bots intake listen <provider> [--port <n>] [--secret <name>]`. `<provider>` is `clickup`, `github` or `linear`. |
+| D11 | The signing secret is a vault name, read through the vault when the listener starts. Its value never appears in argv, in the `intake` job plist or in a log line. |
 
 <!-- /ANCHOR:directive -->
 

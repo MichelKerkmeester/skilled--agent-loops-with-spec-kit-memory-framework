@@ -95,7 +95,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Two stages, with `setup-bootstrap.cjs` first and no dependency | Stage one checks the Node range from the runtime's `engines`, `npm` on `PATH` and `tsx` resolvable from both runtime roots, and stage two loads the runtime and runs on 018's engine |
 | `npm ci --prefix` on the deep-loop runtime, then the bots runtime, in the tree's real path | The consent text names that path, says so when it is outside the repo and says npm runs package install scripts |
 | `ensureIdentityState` creates the state root at 0700 with no question | It is the tool's own owner-only state |
-| Setup shows the exact JSON and asks | It writes `defaultIsolation: "worktree"`, `skilledTree` only when the tree is linked or the checkout is a linked worktree and `identity` per OD-8, and an existing key is kept and reported |
+| Setup shows the exact JSON and asks | It writes `defaultIsolation: "worktree"`, `skilledTree` only when the tree is linked or the checkout is a linked worktree and `identity` only when no remote resolves (OD-8), and an existing key is kept and reported |
 | A first bot only when no `bots/*/BOT.md` exists | It lists 005's recipes, defaults to `nightly-report`, asks each parameter and shows the file list before the yes, and with no gallery it copies `bot-template.txt` |
 | `bot-check.cjs` runs through the installer's checker seam | `FAIL` lines print as written, and a failed check stops before any job |
 | One yes covers `bots schedule install drain` and `bots enable drain` | A first install is held disabled (`installer.ts:1051`) |

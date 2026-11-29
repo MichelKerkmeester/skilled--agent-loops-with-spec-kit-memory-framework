@@ -83,7 +83,7 @@ F=$N/015-create-mode-rename
 
 - [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -110,9 +110,9 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] **C2** REQ-001 joined with REQ-003 and REQ-004: `node -e "console.log(require('./.skilled/skills/system-skilled-bots/mode-registry.json').modes.length)"` prints `4`, `ls .skilled/commands/bots/create.md .skilled/commands/bots/assets/bots-create-auto.yaml .skilled/commands/bots/assets/bots-create-confirm.yaml .skilled/commands/bots/assets/bots-create-presentation.txt` exits 0, `node -e "console.log(require('./.skilled/skills/system-skilled-bots/mode-registry.json').modes.map(m=>m.workflowMode).join(' '))"` prints `create run schedule status`, and `ls $SK/bots-create/SKILL.md` exits 0.
 - [ ] **C3** REQ-006: `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "create a bot that posts a daily digest" | rg -c '"workflowMode":"create"'` prints `1`.
 - [ ] **C4** REQ-007 joined with REQ-008: `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `3`, `node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` exits 0, `(cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts)` exits 0, and `node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK | rg -c '^OK: parent-skill-check'` prints `1`.
-- [ ] **C5** The mirror check prints nothing: `for s in codex/sync-prompts pi/sync-prompts-pi dsh/sync-prompts-dsh vibe/sync-prompts-vibe runtime-mirrors/sync-runtime-mirrors; do node .skilled/skills/system-spec-kit/runtime/cli/$s.cjs --check >/dev/null 2>&1 || echo "drift $s"; done; node .skilled/bin/compiled-route-sync.cjs --check >/dev/null 2>&1 || echo 'drift compiled-routes'` prints nothing.
+- [ ] **C5** The mirror check prints nothing: `for s in codex/sync-prompts pi/sync-prompts-pi dsh/sync-prompts-dsh vibe/sync-prompts-vibe runtime-mirrors/sync-runtime-mirrors; do node .skilled/skills/system-spec-kit/runtime/cli/$s.cjs --check >/dev/null 2>&1 || echo "drift $s"; done; node .skilled/bin/compiled-route-sync.cjs --check >/dev/null 2>&1 || echo 'drift compiled-routes'` prints nothing. This is a regression guard that passes today and must still pass.
 - [ ] **C6** S5 joined with REQ-010: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`, and `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide && python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0.
-- [ ] **C7** S6 joined with S7: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing, `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] **C7** S6 joined with S7: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -141,6 +141,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
 
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
+
 - [ ] CHK-001 [P0] No task line reads `[B]` when the phase closes: `rg -c '^- \[ \] T[0-9]{3} \[B\]' $F/tasks.md` prints nothing
 - [ ] CHK-002 [P1] A P1 item left undone names its approval in `$F/implementation-summary.md`
 <!-- /ANCHOR:protocol -->
@@ -161,8 +163,8 @@ The criteria in goal.md decide done. In helper form they are:
 ## Code Quality
 
 - [ ] CHK-006 [P0] D3's moves left no old file name: `rg --files .skilled .claude .opencode .codex .cursor .pi .devin .dsh .vibe --glob '!**/node_modules/**' --glob '!**/changelog/**' | rg 'bots-author'` prints nothing
-- [ ] CHK-007 [P0] D5's generated files came from their generators, never a hand edit: `node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` exits 0
-- [ ] CHK-008 [P0] REQ-008 passes: `node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK | rg -c '^OK: parent-skill-check'` prints `1`
+- [ ] CHK-007 [P0] D5's generated files came from their generators, never a hand edit: `node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` exits 0. This is a regression guard that passes today and must still pass.
+- [ ] CHK-008 [P0] REQ-008 passes: `node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK | rg -c '^OK: parent-skill-check'` prints `1`. This is a regression guard that passes today and must still pass.
 - [ ] CHK-009 [P1] REQ-007's routing slice holds after the baseline is recaptured: `(cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts)` exits 0
 <!-- /ANCHOR:code-quality -->
 
@@ -171,7 +173,7 @@ The criteria in goal.md decide done. In helper form they are:
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-010 [P0] REQ-001 passes: `node -e "console.log(require('./.skilled/skills/system-skilled-bots/mode-registry.json').modes.length)"` prints `4`
+- [ ] CHK-010 [P0] REQ-001 passes: `node -e "console.log(require('./.skilled/skills/system-skilled-bots/mode-registry.json').modes.length)"` prints `4`. This is a regression guard that passes today and must still pass.
 - [ ] CHK-011 [P0] REQ-004 passes: `node -e "console.log(require('./.skilled/skills/system-skilled-bots/mode-registry.json').modes.map(m=>m.workflowMode).join(' '))"` prints `create run schedule status`, and `ls $SK/bots-create/SKILL.md` exits 0
 - [ ] CHK-012 [P0] REQ-006 passes: `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "create a bot that posts a daily digest" | rg -c '"workflowMode":"create"'` prints `1`
 - [ ] CHK-013 [P0] Every acceptance row reads `Met` or `Waived`: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing
@@ -195,7 +197,7 @@ The criteria in goal.md decide done. In helper form they are:
 
 - [ ] CHK-018 [P0] The child-write bar refuses every write verb inside a bot run (S4): `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`
 - [ ] CHK-019 [P0] D8 leaves the `'author'` failure class in place, because it means the bot's author: `rg -l "'author'" $RT/lib/runner.ts $RT/lib/dispatch.ts $RT/lib/run-record.ts` lists all three files
-- [ ] CHK-020 [P1] D8 leaves `bots.cjs` untouched, because it names no mode: `rg -c 'bots:create' $B` prints nothing
+- [ ] CHK-020 [P1] D8 leaves `bots.cjs` untouched, because it names no mode: `rg -c 'bots:create' $B` prints nothing. This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:security -->
 
 ---
@@ -226,7 +228,7 @@ The criteria in goal.md decide done. In helper form they are:
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 7 | 0 of 7 done |
+| Tasks | 10 | 0 of 10 done |
 | REQ rows | 10 | 0 of 10 done |
 | Acceptance rows | 13 | 0 of 13 done |
 

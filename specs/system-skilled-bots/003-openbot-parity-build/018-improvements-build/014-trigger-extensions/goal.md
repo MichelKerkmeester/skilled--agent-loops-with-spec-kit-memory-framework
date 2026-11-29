@@ -43,7 +43,7 @@ Frozen choices. Changing one is an amendment.
 |----|----------|
 | D1 | A cron bot with `cursor: true` gets `SKILLED_BOT_CURSOR`, and its last `[CURSOR] <value>` line is stored only on a completed run. The polling bot queues nothing. |
 | D2 | T001 settles the shared key before any poller: which ClickUp field identifies one entry into a status, and whether the poll can rebuild 010's key. |
-| D3 | The poller runs inside the operator-side intake, never in a precheck and never in a bot. |
+| D3 | The poller runs inside the operator-side intake, never in a precheck and never in a bot. Its ClickUp API credential is a vault name, never a value in a file, argv or plist. |
 | D4 | The one-start rule lifts for cron beside cron and for one cron beside one event start. Calendar entries merge into one job, and the 15-minute floor is measured over the merged slots. |
 
 <!-- /ANCHOR:directive -->

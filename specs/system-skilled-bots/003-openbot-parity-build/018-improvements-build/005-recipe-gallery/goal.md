@@ -61,7 +61,7 @@ Frozen choices. Changing one is an amendment.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/evidence/review.md` prints nothing.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/acceptance-criteria.md` prints nothing.
-- [ ] `B=$(sed -n 's/^Base: //p' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/implementation-summary.md); test -n "$B" && git diff --name-only "$B" HEAD -- .skilled/skills/system-skilled-bots/runtime/lib .skilled/bin/bots.cjs | rg -c --include-zero .` prints `0`.
+- [ ] `BASE=$(sed -n 's/^Base: //p' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE" HEAD -- .skilled/skills/system-skilled-bots/runtime/lib .skilled/bin/bots.cjs | rg -c --include-zero .` prints `0`.
 <!-- /ANCHOR:completion -->
 
 ---

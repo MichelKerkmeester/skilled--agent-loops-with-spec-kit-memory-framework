@@ -43,7 +43,7 @@ _memory:
 | **Phase** | 18 of 18 |
 | **Predecessor** | `017-user-and-install-guides` |
 | **Successor** | None |
-| **Handoff Criteria** | All nineteen children close with every acceptance row `Met`, or `Waived` against a decision record, each merges into `system-skilled-bots` in wave order and `validate.sh --recursive --strict` prints `RESULT: PASSED` for this folder and every child. |
+| **Handoff Criteria** | All nineteen children close with every acceptance row `Met`, or `Waived` against a decision record, each merges into `system-skilled-bots` in wave order and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive --strict` prints `RESULT: PASSED` for this folder and every child. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -92,7 +92,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 | `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts`, `channel-setup.ts`, `host-tools.ts` and `first-run-setup.ts` | Create | 018, 019 | The setup engine, the channel steps, the host tools and the first-run steps |
 | `.skilled/skills/system-skilled-bots/assets/channels/` and `scripts/setup-bootstrap.cjs` | Create | 018, 019 | The shipped app configs and step sheets, and the dependency-free first stage |
 | `.skilled/commands/doctor/bots.md`, `install.md`, `_routes.yaml`, their `assets/` and `scripts/tests/doctor-install-contract.test.cjs` | Modify | 019 | Step 6 of `/doctor:install` and the check leg of `/doctor:bots` |
-| `.skilled/skills/system-skilled-bots/runtime/lib/` and `runtime/tests/` | Create/Modify | 001, 002, 004, 006 to 014 | The modules and their row-named tests |
+| `.skilled/skills/system-skilled-bots/runtime/lib/` and `runtime/tests/` | Create/Modify | 001, 002, 004, 006 to 014, 018 and 019 | The modules and their row-named tests |
 | `.skilled/crates/bots-tui/` | Modify | 001, 003, 004, 007, 009, 013, 019 | The screen changes, one crate unit per wave |
 | `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` and `scripts/fixtures/` | Modify | 006, 011, 014 | The `workflow.*` checks and their defect fixtures |
 | `.skilled/skills/system-skilled-bots/assets/recipes/` | Create | 005, 010, 019 | The recipe gallery and the worked ClickUp case |
@@ -132,10 +132,10 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 
 ### Phase Transition Rules
 
-- Each phase MUST pass `validate.sh` independently before the next phase begins
+- Each phase MUST pass `.skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh` independently before the next phase begins
 - Parent spec tracks aggregate progress via this map
 - Use `/speckit:resume [parent-folder]/[NNN-phase]/` to resume a specific phase
-- Run `validate.sh --recursive` on parent to validate all phases as integrated unit
+- Run `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive` on parent to validate all phases as integrated unit
 - Children build in the wave order below, not in number order. 017 builds first, alone in W19, because every later child keeps its map current. 015 builds next, in W20, because every later child writes `bots-create/` paths
 - The screen children 001, 003, 009 and 013 start only once the parity key map of `016-improvement-research/004-claude-code-ui-parity` reads `| **Approved** | Met |`, and build to its interaction spec
 - 017 starts only once `016-improvement-research/004-claude-code-ui-parity` has merged its `design/interaction-spec.md` and `design/key-map.md`, because its writer reads both. So W19 waits for 016.004, which merges on its own after its research and review.

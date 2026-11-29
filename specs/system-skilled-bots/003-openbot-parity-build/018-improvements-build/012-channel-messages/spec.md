@@ -42,7 +42,7 @@ An operator cannot see the WhatsApp customer service window per linked chat, an 
 | **Phase** | 12 of 19 |
 | **Predecessor** | `011-declared-chain` |
 | **Successor** | `013-grants-and-skills` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -198,7 +198,7 @@ None. Every requirement above is P0.
 | Dependency | `018.011` (`011-declared-chain`), which needs 018.006, 018.008 and 018.010 | High: this child cannot start until it merges | Held until 018.011 merges, in the wave order the 018 plan sets |
 | Risk | A Vibe worker invents a line or flag | Med | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | `bots.cjs` has twelve owners across W21 to W33 | Med | One wave each. A held runtime unit holds every later one |
-| Risk | CLI usage checks run before the child bar | Low | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
+| Risk | CLI usage checks run before the child bar | Low | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |
 <!-- /ANCHOR:risks -->
 
 ---
@@ -244,7 +244,7 @@ None. Every requirement above is P0.
 |---------|-------------|--------|------------|------------|
 | R-001 | A Vibe worker invents a line or flag | M | M | Z2 and each child's row tests. Briefs name the exact REQ text |
 | R-002 | `bots.cjs` has twelve owners across W21 to W33 | M | M | One wave each. A held runtime unit holds every later one |
-| R-003 | CLI usage checks run before the child bar | L | L | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
+| R-003 | CLI usage checks run before the child bar | L | L | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |
 
 ---
 

@@ -63,7 +63,7 @@ Loopback listener with adapter table
 ### Key Components
 - **`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts`**: the loopback listener, whose `GET /healthz` answers 200 (D1, D8).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts`**: one adapter row per provider, with event name, event id, signature header, signed timestamp with tolerance and body limit (D3).
-- **`.skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts` and its fixtures**: the WF-09 tests, REQ-001 to REQ-004.
+- **`.skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts` and its fixtures**: the WF-09 tests, REQ-001 to REQ-004 and REQ-008.
 - **`.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts`**: the event key and the seen marker (D5).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts`**: a prune removes only markers of sources that sign a timestamp (D9).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts`**: `retention.seenMarkerDays` (D9).
@@ -98,9 +98,9 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Producer: owns `retention.seenMarkerDays` | update | REQ-006: `vt request-queue.vitest.ts WF-18` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts` | Producer: owns where the seen markers live | update | REQ-006: `vt request-queue.vitest.ts WF-18` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Producer: owns the kept-alive job for `bots schedule install intake` | update | D8: no REQ row covers the job, it reuses 007's kept-alive job |
-| `.skilled/bin/bots.cjs` | Producer: owns `intake` in `CHILD_REFUSED_VERBS` | update | REQ-005: `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs intake listen clickup 2>&1 \| head -1` prints `bots: child-write-refused` |
-| `.skilled/skills/system-skilled-bots/assets/recipes/clickup-code-review/` | Producer: the worked-case recipe | update | REQ-007: `vt recipe-gate.vitest.ts WF-13` prints `1` with six recipes present |
-| `.skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts` and its fixtures | Consumer: observe the listener answers | update | REQ-001 to REQ-004 |
+| `.skilled/bin/bots.cjs` | Producer: owns `intake` in `CHILD_REFUSED_VERBS` | update | REQ-005: V-005 in `acceptance-criteria.md` prints `3` |
+| `.skilled/skills/system-skilled-bots/assets/recipes/clickup-code-review/` | Producer: the worked-case recipe | update | REQ-007: `vt recipe-gate.vitest.ts WF-13` prints `1`, `ls -d $SK/assets/recipes/clickup-code-review` exits 0 and V-007 in `acceptance-criteria.md` prints `6` |
+| `.skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts` and its fixtures | Consumer: observe the listener answers | update | REQ-001 to REQ-004, REQ-008 |
 | `.skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts` | Consumer: observes the prune | update | REQ-006 |
 | `.skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts` | Consumer: observes the `retention.seenMarkerDays` key | update | REQ-006 |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Consumer: documents the event key and the seen marker | update | REQ-001 and REQ-006 |
@@ -111,7 +111,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 Required inventories:
 - Same-class producers: `rg -n 'CHILD_REFUSED_VERBS|seenMarker|eventKey|renderEventFields|127\.0\.0\.1' .skilled/skills/system-skilled-bots/runtime/lib .skilled/bin/bots.cjs`.
 - Consumers of changed symbols: `rg -n 'seenMarkerDays|eventKey|intake-timestamp-stale|renderEventFields' .skilled/skills/system-skilled-bots/runtime/tests specs/system-skilled-bots/003-openbot-parity-build/contracts --glob '*.ts' --glob '*.md'`.
-- Matrix axes: the provider (ClickUp, GitHub and Linear), the signature (right, wrong), the signed timestamp (fresh, ten minutes old), the body (within the limit, oversized), the bot state (running, paused or disabled) and the marker source (signs a timestamp, signs none). The required rows are REQ-001 to REQ-007.
+- Matrix axes: the provider (ClickUp, GitHub and Linear), the signature (right, wrong), the signed timestamp (fresh, ten minutes old), the body (within the limit, oversized), the bot state (running, paused or disabled) and the marker source (signs a timestamp, signs none). The required rows are REQ-001 to REQ-008.
 - Algorithm invariant: the listener binds 127.0.0.1 only (D1), the signature is checked over raw bytes (D3) and a prune removes only markers of sources that sign a timestamp (D9). The adversarial cases are a replayed ClickUp event, a Linear event stamped ten minutes ago, an oversized body and a public bind.
 <!-- /ANCHOR:affected-surfaces -->
 
@@ -124,8 +124,8 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 1 | T001 read the three signing docs and GitHub's redelivery doc, and record the adapter table in `decision-record.md` | `rg -c '^\| (clickup\|github\|linear) \|' $F/decision-record.md` prints `3` |
-| W2 | 4 | T002 `event-adapters.ts`. T003 `event-intake.ts`. T004 fixtures and tests. T005 `request-queue.ts` prune and `repo-config.ts` key | REQ-001 to REQ-004, REQ-006 |
+| W1 | 1 | T001 read the three signing docs and GitHub's redelivery doc, and record the adapter table in `decision-record.md` | T001's verify prints `3` |
+| W2 | 4 | T002 `event-adapters.ts`. T003 `event-intake.ts`. T004 fixtures and tests. T005 `request-queue.ts` prune and `repo-config.ts` key | REQ-001 to REQ-004, REQ-006, REQ-008 |
 | W3 | 3 | T006 `bots.cjs` verb and the `intake` job. T007 the recipe. T008 contracts and `lib/README.md` | REQ-005, REQ-007 |
 | W4 to W7 | 1 | Z1, Z5, Z2, Z3, Z4 | Tail verifies |
 <!-- /ANCHOR:phases -->
@@ -141,9 +141,9 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | REQ-002 | `.skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts` | A top-level `describe('WF-09 linear ...')` | `vt event-intake.vitest.ts "WF-09 linear"` prints `1` |
 | REQ-003 | `.skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts` | A top-level `describe('WF-09 github ...')` | `vt event-intake.vitest.ts "WF-09 github"` prints `1` |
 | REQ-004 | `.skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts` | A top-level `describe('WF-09 paused ...')` | `vt event-intake.vitest.ts "WF-09 paused"` prints `1` |
-| REQ-005 | No test file: the check is the CLI refusal | No test name | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs intake listen clickup 2>&1 \| head -1` prints `bots: child-write-refused` |
+| REQ-005 | No test file: the check is the CLI refusal | No test name | V-005 in `acceptance-criteria.md` prints `3` |
 | REQ-006 | `.skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts` | A top-level `describe('WF-18 ...')` | `vt request-queue.vitest.ts WF-18` prints `1` |
-| REQ-007 | `.skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts` | A top-level `describe('WF-13 ...')` | `vt recipe-gate.vitest.ts WF-13` prints `1` with six recipes present |
+| REQ-007 | `.skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts` | A top-level `describe('WF-13 ...')` | `vt recipe-gate.vitest.ts WF-13` prints `1`, `ls -d $SK/assets/recipes/clickup-code-review` exits 0 and V-007 in `acceptance-criteria.md` prints `6` |
 
 Whole-gate checks the goal names:
 
@@ -259,7 +259,7 @@ Each unit merges into `system-skilled-bots` before W27, in file order.
 | Milestone | Description | Success Criteria | Target |
 |-----------|-------------|------------------|--------|
 | M1 | Setup done | `Base: <sha>` is written in `implementation-summary.md` | W1 |
-| M2 | The last build wave verified | REQ-005 and REQ-007: `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs intake listen clickup 2>&1 \| head -1` prints `bots: child-write-refused` and `vt recipe-gate.vitest.ts WF-13` prints `1` with six recipes present | W3 |
+| M2 | The last build wave verified | REQ-005 and REQ-007: V-005 in `acceptance-criteria.md` prints `3`, `vt recipe-gate.vitest.ts WF-13` prints `1`, `ls -d $SK/assets/recipes/clickup-code-review` exits 0 and V-007 there prints `6` | W3 |
 | M3 | The tail done | S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W7 |
 <!-- /ANCHOR:milestones -->
 

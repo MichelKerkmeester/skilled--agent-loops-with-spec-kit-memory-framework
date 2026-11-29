@@ -85,7 +85,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 
 | Surface | Current Role | Action | Verification |
 |---------|--------------|--------|--------------|
-| `.skilled/skills/system-skilled-bots/assets/recipes/<name>/BOT.md` and `recipe.json` | Owns the five recipe definitions, their parameters and their origin comment | update | REQ-001: `ls $SK/assets/recipes/*/recipe.json \| rg -c .` prints `5` |
+| `.skilled/skills/system-skilled-bots/assets/recipes/<name>/BOT.md` and `recipe.json` | Owns the five recipe definitions, their parameters and their origin comment | update | REQ-001: V-001 in `acceptance-criteria.md` prints `5` |
 | `.skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs` | Owns instantiating every shipped recipe for the gate | update | REQ-002: `vt recipe-gate.vitest.ts WF-13` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts` | Observes the gate: every recipe passes the checker and an unknown key fails naming the recipe | update | REQ-002 and REQ-003: `vt recipe-gate.vitest.ts WF-13` and `vt recipe-gate.vitest.ts "WF-13 unknown key"` each print `1` |
 | `.skilled/commands/bots/create.md` and its three assets | Own the create route's recipe input and its printing step | update | REQ-004: `rg -c 'recipe' .skilled/commands/bots/assets/bots-create-auto.yaml` prints at least `3` |
@@ -95,7 +95,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `.skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md` | Reads the gallery and indexes it | update | REQ-001: the five recipe folders it indexes exist |
 | `.skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md` | Reads the `recipe.json` parameter shape | update | REQ-004: the create route names the recipe input |
 | Runtime mirrors of the create command | Read the create command and carry the recipe input | update | REQ-004: the mirrors carry the recipe input |
-| `.skilled/skills/system-skilled-bots/runtime/lib` and `.skilled/bin/bots.cjs` | Do not read the recipe gallery | unchanged | The last goal criterion: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE" HEAD -- $RT/lib $B \| rg -c --include-zero .` prints `0` |
+| `.skilled/skills/system-skilled-bots/runtime/lib` and `.skilled/bin/bots.cjs` | Do not read the recipe gallery | unchanged | V-RT in `acceptance-criteria.md` prints `0`, as the last goal criterion does |
 | `.skilled/crates/bots-tui` | Does not read the recipe gallery | unchanged | No crate file is in this child's Files list |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/` | Reads the CLI JSON and refusal shapes, which this child does not change | unchanged | No contract page is in this child's Files list |
 
@@ -128,12 +128,12 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 | REQ | Test file | Test name | Proves |
 |-----|-----------|-----------|--------|
-| REQ-001 | No test: the check is a file count | `ls $SK/assets/recipes/*/recipe.json \| rg -c .` prints `5` | Five recipe folders exist, each with both files |
+| REQ-001 | No test: the check is a file count | V-001 in `acceptance-criteria.md` prints `5` | Five recipe folders exist, each with both files |
 | REQ-002 | `.skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts` | `describe('WF-13 ...')` | Each recipe, filled with its sample parameters, passes `bot-check.cjs` |
 | REQ-003 | `.skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts` | `describe('WF-13 unknown key ...')` | A recipe with an unknown frontmatter key fails the gate and the failure names the recipe |
 | REQ-004 | No test: the check reads the command assets | `rg -c 'recipe' .skilled/commands/bots/assets/bots-create-auto.yaml` prints at least `3`, and `rg -c -e '--recipe' $SK/command-metadata.json` prints `1` | The create route names the recipe input and a step that prints commands |
 | REQ-005 | No test: the check reads the recorded run | `rg -c -e '^exit=0$' -e 'bots secret set' -e 'bots schedule install' $F/evidence/author-recipe-run.txt` prints at least `3` | One recorded authoring run from `commit-reviewer` writes a `BOT.md` the checker passes and prints the operator commands |
-| REQ-006 | No test: the check runs the compiled route | `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make a workflow that reviews code when a ClickUp task moves to code review" \| rg -c '"workflowMode":"create"'` prints `1` | The WF-12 prompt routes to create |
+| REQ-006 | No test: the check runs the compiled route | V-006 in `acceptance-criteria.md` prints `1` | The WF-12 prompt routes to create |
 | REQ-007 | `.skilled/skills/system-skill-advisor/runtime/tests/command-routing-slice.vitest.ts` | The whole file: `npx vitest run tests/command-routing-slice.vitest.ts` exits 0 | The advisor corpus holds the new plain row and its baseline is recaptured |
 
 Whole-gate checks the goal names:
@@ -144,7 +144,7 @@ Whole-gate checks the goal names:
 - `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/evidence/review.md` prints nothing.
 - `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/acceptance-criteria.md` prints nothing.
-- `B=$(sed -n 's/^Base: //p' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/implementation-summary.md); test -n "$B" && git diff --name-only "$B" HEAD -- .skilled/skills/system-skilled-bots/runtime/lib .skilled/bin/bots.cjs | rg -c --include-zero .` prints `0`.
+- `BASE=$(sed -n 's/^Base: //p' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE" HEAD -- .skilled/skills/system-skilled-bots/runtime/lib .skilled/bin/bots.cjs | rg -c --include-zero .` prints `0`.
 <!-- /ANCHOR:testing -->
 
 ---

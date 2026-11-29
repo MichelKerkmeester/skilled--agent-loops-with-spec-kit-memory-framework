@@ -91,7 +91,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] T005 [W2] [P] `installer.ts` and `plist-render.ts` service jobs with tests, in `$RT/lib/installer.ts`, `$RT/lib/plist-render.ts` and `$RT/tests/installer.vitest.ts`. Verify: REQ-011 `vt installer.vitest.ts CS-08` prints `1`.
 - [ ] T006 [W3] [P] `channel-setup.ts`, four sequential briefs, one per channel, in `$RT/lib/channel-setup.ts`. Verify: REQ-004 `vt channel-setup.vitest.ts "CS-02 resume"` prints `1`, REQ-006 `vt channel-setup.vitest.ts CS-03` prints `1`, REQ-008 `vt channel-setup.vitest.ts CS-05` prints `1`, REQ-009 `vt channel-setup.vitest.ts CS-06` prints `1`, REQ-010 `vt channel-setup.vitest.ts CS-07` prints `1`, REQ-013 `vt channel-setup.vitest.ts CS-10` prints `1` and REQ-014 `vt channel-setup.vitest.ts CS-11` prints `1`.
 - [ ] T007 [W3] [P] Fixtures and `channel-setup.vitest.ts`, in `$RT/tests/fixtures/channel-setup/` and `$RT/tests/channel-setup.vitest.ts`. Verify: REQ-004, REQ-006, REQ-008 to REQ-010, REQ-013 and REQ-014 each print `1` through the tests T007 writes: `vt channel-setup.vitest.ts "CS-02 resume"`, `vt channel-setup.vitest.ts CS-03`, `vt channel-setup.vitest.ts CS-05`, `vt channel-setup.vitest.ts CS-06`, `vt channel-setup.vitest.ts CS-07`, `vt channel-setup.vitest.ts CS-10` and `vt channel-setup.vitest.ts CS-11`.
-- [ ] T008 [W4] [P] `bots.cjs`: the bar, parsing, the verb, `confirmChange`, usage, in `$B`. Verify: REQ-001 `bash -c 'for v in "channel setup telegram" "channel setup telegram --remove" "channel setup --bogus" "channel setup"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`, REQ-002 `vt cli-channel-setup.vitest.ts "CS-01 bar"` prints `1`, REQ-003 `vt cli-channel-setup.vitest.ts "CS-01 no tty"` prints `1` and REQ-012 `vt cli-channel-setup.vitest.ts CS-09` prints `1`.
+- [ ] T008 [W4] [P] `bots.cjs`: the bar, parsing, the verb, `confirmChange`, usage, in `$B`. Verify: REQ-001 `bash -c 'for v in "channel setup telegram" "channel setup telegram --check" "channel setup telegram --remove" "channel setup --bogus" "channel setup"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`, REQ-002 `vt cli-channel-setup.vitest.ts "CS-01 bar"` prints `1`, REQ-003 `vt cli-channel-setup.vitest.ts "CS-01 no tty"` prints `1` and REQ-012 `vt cli-channel-setup.vitest.ts CS-09` prints `1`.
 - [ ] T009 [W4] [P] `cli-channel-setup.vitest.ts`, in `$RT/tests/cli-channel-setup.vitest.ts`. Verify: REQ-002, REQ-003 and REQ-012 each print `1` through the tests T009 writes: `vt cli-channel-setup.vitest.ts "CS-01 bar"`, `vt cli-channel-setup.vitest.ts "CS-01 no tty"` and `vt cli-channel-setup.vitest.ts CS-09`.
 - [ ] T010 [W5] [P] Contracts and `lib/README.md`, in `$P/contracts/refusals.md`, `$P/contracts/cli-json.md`, `$P/contracts/records.md` and `$RT/lib/README.md`. Verify: REQ-015 `rg -c 'setup-needs-tty' $P/contracts/refusals.md`, `rg -c -F 'bots channel setup <channel> --check --json' $P/contracts/cli-json.md` and `rg -c 'setup\.json' $P/contracts/records.md` each print at least `1`.
 <!-- /ANCHOR:phase-2 -->
@@ -105,7 +105,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] Z5 [W5] Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: channel-setup]` to `[built: channel-setup]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: channel-setup]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 - [ ] Z2 [W6 to W8] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: channel-setup]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 [W6 to W8] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 [W6 to W8] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z4 [W6 to W8] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -114,7 +114,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 1 | T001 read 007's job functions and the provider docs; record one row per channel with its URLs in `decision-record.md` | `rg -c '^\| (telegram\|slack\|signal\|whatsapp) \|' $F/decision-record.md` prints `4` |
+| W1 | 1 | T001 read 007's job functions and the provider docs; record one row per channel with its URLs in `decision-record.md` | T001's verify prints `4` |
 | W2 | 4 | T002 `setup-steps.ts`, `state-root.ts` and tests. T003 `host-tools.ts`. T004 the six asset files. T005 `installer.ts` and `plist-render.ts` service jobs with tests | REQ-005, REQ-007, REQ-011 |
 | W3 | 2 | T006 `channel-setup.ts`, four sequential briefs, one per channel. T007 fixtures and `channel-setup.vitest.ts` | REQ-004, REQ-006, REQ-008 to REQ-010, REQ-013, REQ-014 |
 | W4 | 2 | T008 `bots.cjs`: the bar, parsing, the verb, `confirmChange`, usage. T009 `cli-channel-setup.vitest.ts` | REQ-001 to REQ-003, REQ-012 |
@@ -156,7 +156,7 @@ The criteria in goal.md decide done. In helper form they are:
 - **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-022, the closure gate.
 - **Goal**: `goal.md` holds the durable directive and the seven completion criteria.
 - **Phase parent**: `../spec.md` holds the nineteen children, the build waves and the phase handoff criteria.
-- **Parent packet**: `../../spec.md` holds the seventeen phases of the OpenBot parity build.
+- **Parent packet**: `../../spec.md` holds the eighteen phases of the OpenBot parity build.
 <!-- /ANCHOR:cross-refs -->
 
 ---
@@ -171,6 +171,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P0]** | HARD BLOCKER | Cannot claim done until complete |
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
+
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
 
 A failed verify gets one retry on the same task, files and verify, then the task is marked `[B]` BLOCKED with its output and the wave stops.
 
@@ -248,7 +250,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-026 [P1] The three modules, the six assets, `bots.cjs`, the four runtime files, the four tests, the fixtures and the three contracts are the only files this child changes, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other path
+- [ ] CHK-026 [P1] The three modules, the six assets, `bots.cjs`, the four runtime files, the four tests, the fixtures and the three contracts are the only files this child changes, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other path
 - [ ] CHK-027 [P1] `$F/scratch/` holds only working notes and is cleaned before completion
 <!-- /ANCHOR:file-org -->
 
@@ -300,7 +302,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 ## L3+: Compliance Verification
 
 - [ ] CHK-035 [P1] `PAYLOAD_CONTRACT` stays 1 and `schemaVersion` stays `'2'`, so the record's `schemaVersion:1` is a new file and no existing payload changes (018 D6, D2)
-- [ ] CHK-036 [P1] No dependency changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no `package.json` and no `Cargo.toml`
+- [ ] CHK-036 [P1] No dependency changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no `package.json` and no `Cargo.toml`
 <!-- /ANCHOR:compliance-verify -->
 
 ---

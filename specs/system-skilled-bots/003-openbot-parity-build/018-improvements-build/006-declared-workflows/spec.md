@@ -42,7 +42,7 @@ An operator cannot declare a workflow today, because there is no workflow file f
 | **Phase** | 6 of 19 |
 | **Predecessor** | `005-recipe-gallery` |
 | **Successor** | `007-channel-health` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -58,7 +58,7 @@ This is **Phase 6** of the 018 improvements build, a phase parent with nineteen 
 - `018.017`: the architecture map, which builds first and shows every connection this child adds.
 - `018.001`: the roster gate and the untrusted-event label, so a `workflow.*` finding names an actor the roster knows.
 - `018.002`: the `--json` error object and the named refusals, so a single failed invariant leads the refusal line.
-- `018.005`: the recipe gallery and the command, mode and packet folder already named `create`, so `bot-definition.md` is edited at `$SK/bots-create/references/`.
+- `018.005`: the recipe gallery, and `bots-create/references/bot-definition.md` in file order.
 
 **Deliverables**:
 - New `$RT/lib/workflow.ts` and `$RT/tests/workflow.vitest.ts`, the workflow file reader and its tests.
@@ -179,9 +179,9 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-003 | WF-05 | Running the second bot with a failing precheck records `precheck-failed` and starts no run | `vt workflow.vitest.ts "WF-05 precheck gate"` prints `1` |
 | REQ-004 | WF-07 | A ClickUp `taskStatusUpdated` event start on `history_items.0.after.status` parses, and an unknown source is refused by name | `vt definition.vitest.ts WF-07` prints `1` and `vt routine.vitest.ts WF-07` prints `1` |
 | REQ-005 | WF-08 | A step naming a missing bot prints a `FAIL` line with `workflow.step-bot-unknown` and exits 1 | `vt bot-check.vitest.ts WF-08` prints `1` |
-| REQ-006 | WF-08 | Seven hard ids each have a fixture | `ls -d $SK/scripts/fixtures/workflow-*/ \| rg -c .` prints at least `7` |
+| REQ-006 | WF-08 | Seven hard ids each have a fixture | V-006 in `acceptance-criteria.md` prints at least `7` |
 | REQ-007 | WF-19 | The doctor presentation has a workflow section | `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` |
-| REQ-008 | WF-03 | The read verb stays open inside a bot run | `SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 \| rg -c 'child-write-refused'` prints nothing, and its first line is not `bots: unknown verb: workflow` |
+| REQ-008 | WF-03 | The read verb stays open inside a bot run | V-008 in `acceptance-criteria.md` prints nothing |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -215,7 +215,7 @@ None. Every requirement above is P0.
 | Dependency | `018.017` | This phase cannot start until the architecture map is merged, because it builds first and shows every connection this child adds | The phase waits for 018.017 to merge before its first wave starts |
 | Dependency | `018.001` | This phase cannot start until 018.001 merges, which supplies the roster gate and the untrusted-event label, so a `workflow.*` finding names an actor the roster knows | The phase waits for 018.001 to merge before its first wave starts |
 | Dependency | `018.002` | This phase cannot start until 018.002 merges, which supplies the `--json` error object and the named refusals, so a single failed invariant leads the refusal line | The phase waits for 018.002 to merge before its first wave starts |
-| Dependency | `018.005` | This phase cannot start until 018.005 merges, which supplies the recipe gallery and the command, mode and packet folder already named `create`, so `bot-definition.md` is edited at `$SK/bots-create/references/` | The phase waits for 018.005 to merge before its first wave starts |
+| Dependency | `018.005` | This phase cannot start until 018.005 merges, which supplies the recipe gallery, and `bots-create/references/bot-definition.md` in file order | The phase waits for 018.005 to merge before its first wave starts |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | CLI usage checks run before the child bar | Low | A new write verb checks the bar first. This phase adds a read verb only, so REQ-008 checks it stays open inside a bot run |
 <!-- /ANCHOR:risks -->

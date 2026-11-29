@@ -67,8 +67,8 @@ F=$N/017-architecture-map
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z2 Fable 5.2 medium, one pass. Read the link lines in `$SK/README.md` and `$SK/SKILL.md` and every plan-conflict edit T006 made, against D1 to D8, 018's D1 to D6 and the child-write bar. Write `evidence/link-review.md` with rows `| Commit | Finding | Model | Effort | Verdict |`. Verify: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/link-review.md` prints at least `1`.
-- [ ] Z4 Orchestrator: run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z2 Fable 5.2 medium, one pass. Read the link lines in `$SK/README.md` and `$SK/SKILL.md` and every plan-conflict edit T006 made, against D1 to D8, the build goal's D1 to D6, 018's D1 to D9 and the child-write bar. Write `evidence/link-review.md` with rows `| Commit | Finding | Model | Effort | Verdict |`. Verify: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/link-review.md` prints at least `1`.
+- [ ] Z4 Orchestrator: run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -78,7 +78,7 @@ F=$N/017-architecture-map
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
 | W1 | 1 | T001 (orchestrator) confirm `017-user-and-install-guides` has merged, write `Base:` | `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha |
-| W2 | 0 | T002 `HANDOFF ARCHITECTURE`: the top orchestrator dispatches Fable 5.2 high to read the code and write `ARCHITECTURE.md`, the HTML map through `/design:diagram` and `evidence/plan-conflicts.md`. T003 a fresh Opus high agent checks every claimed connection and writes `evidence/review.md`. T004 on `REVISE`, one Fable high revision pass and one Opus high re-check | REQ-001 to REQ-008 |
+| W2 | 0 | T002 `HANDOFF ARCHITECTURE`: the top orchestrator dispatches Fable 5.2 high to read the code and write `ARCHITECTURE.md`, the HTML map through `/design:diagram` and `evidence/plan-conflicts.md`. T003 a fresh Opus high agent checks every claimed connection and writes `evidence/review.md`. T004 on `REVISE`, one Fable high revision pass and one Opus high re-check | REQ-001 to REQ-008, REQ-011 |
 | W3 | 2 | T005 the link lines in `README.md` and `SKILL.md`, one worker each. T006 one Vibe brief per spec file `plan-conflicts.md` names, each marking its row `\| fixed \|` | REQ-009, REQ-010 |
 | W4 | 1 | Z2, then Z4 | S7 |
 
@@ -97,7 +97,7 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] REQ-005 joined with REQ-006: `for f in $RT/lib/*.ts; do rg -q -F "$(basename "$f")" $SK/ARCHITECTURE.md || echo "missing $f"; done` prints nothing, and `for v in $(node $B --help 2>&1 | sed -n 's/^  \([a-z][a-z-]*\).*/\1/p' | sort -u); do rg -q -F "bots $v" $SK/ARCHITECTURE.md || echo "missing $v"; done` prints nothing.
 - [ ] REQ-007: `rg -c '^Final verdict: PASS$' $F/evidence/review.md` prints `1`.
 - [ ] REQ-009 joined with REQ-010: `rg -c -e 'ARCHITECTURE\.md' -e 'architecture-map\.html' $SK/README.md $SK/SKILL.md` prints at least `1` for each file, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, `node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK | rg -c '^OK: parent-skill-check'` prints `1`, `ls $F/evidence/plan-conflicts.md` exits 0, and `rg -c '\| open \|$' $F/evidence/plan-conflicts.md` prints nothing.
-- [ ] S7: `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -105,9 +105,9 @@ The criteria in goal.md decide done. In helper form they are:
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
 
-- **Specification**: `spec.md` holds the rows MAP-01 and MAP-02, the decisions D1 to D9, the requirements REQ-001 to REQ-010 and the measured behavior.
+- **Specification**: `spec.md` holds the rows MAP-01 and MAP-02, the decisions D1 to D8, the requirements REQ-001 to REQ-011 and the measured behavior.
 - **Plan**: `plan.md` holds the implementation phases, the testing strategy and the rollback plan.
-- **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-011 and the labelled command fences V-004, V-005, V-006, V-008 and V-009.
+- **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-013, the labelled command fences V-004, V-005, V-006, V-007, V-008, V-009, V-009a and V-009b, and the tags check.
 - **Goal**: `goal.md` holds the objective, the decisions and the completion criteria that decide done.
 - **Parent phase spec**: `../spec.md` holds the phase documentation map, the phase transition rules, the build order W19 to W34 and the phase handoff criteria.
 - **Parent packet spec**: `../../spec.md` holds the 003 openbot parity build that 018 belongs to.
@@ -125,6 +125,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P0]** | HARD BLOCKER | Cannot claim done until complete |
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
+
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
 
 A task that fails its verify twice is marked `[B]` BLOCKED with its output, and the wave stops until the orchestrator clears it.
 
@@ -191,7 +193,7 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 ## Documentation
 
 - [ ] CHK-050 [P0] `README.md` and `SKILL.md` link both files (REQ-009): `rg -c -e 'ARCHITECTURE\.md' -e 'architecture-map\.html' $SK/README.md $SK/SKILL.md` prints at least `1` for each file
-- [ ] CHK-051 [P0] The routing files are unchanged (D8, REQ-009): `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, and `node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK | rg -c '^OK: parent-skill-check'` prints `1`
+- [ ] CHK-051 [P0] The routing files are unchanged (D8, REQ-009): `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, and `node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK | rg -c '^OK: parent-skill-check'` prints `1`. This is a regression guard that passes today and must still pass.
 - [ ] CHK-052 [P1] This child carries no Z1 because it changes no runtime surface, and its surface sync is the two link lines T005 writes: `rg -c -e 'ARCHITECTURE\.md' -e 'architecture-map\.html' $SK/README.md $SK/SKILL.md` prints at least `1` for each file
 - [ ] CHK-053 [P1] `ARCHITECTURE.md` follows the eight fixed sections of `sk-create-readme/assets/architecture-template.md` (D1): `rg -c '^## ' $SK/ARCHITECTURE.md` prints `8`
 <!-- /ANCHOR:docs -->
@@ -201,7 +203,7 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-060 [P1] The child writes only the two product files, the two link lines and its own folder: `git diff --name-only "$(sed -n 's/^Base: //p' $F/implementation-summary.md)" HEAD` lists no other path
+- [ ] CHK-060 [P1] The child writes only the two product files, the two link lines and its own folder: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE" HEAD` lists no other path
 - [ ] CHK-061 [P1] The review record and the conflict list live in `$F/evidence/`: `ls $F/evidence/` lists `review.md` and `plan-conflicts.md`
 - [ ] CHK-062 [P1] The HTML map sits beside the skill root in `$SK/assets/`: `ls $SK/assets/architecture-map.html` exits 0
 <!-- /ANCHOR:file-org -->
@@ -213,9 +215,9 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 7 | 0 of 7 done |
-| REQ rows | 10 | 0 of 10 done |
-| Acceptance rows | 11 | 0 of 11 done |
+| Tasks | 9 | 0 of 9 done |
+| REQ rows | 11 | 0 of 11 done |
+| Acceptance rows | 13 | 0 of 13 done |
 
 **Verification Date**: 2026-11-29
 <!-- /ANCHOR:summary -->

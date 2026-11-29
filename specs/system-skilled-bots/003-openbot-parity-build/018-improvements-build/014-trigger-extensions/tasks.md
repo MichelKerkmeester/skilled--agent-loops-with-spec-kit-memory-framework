@@ -102,7 +102,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: trigger-extensions]` to `[built: trigger-extensions]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: trigger-extensions]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 - [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: trigger-extensions]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -134,7 +134,7 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] **S4** `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
 - [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] **S7** `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 - [ ] **REQ-002** `rg -c -i '^\| \*\*Shared key\*\* \|' $F/decision-record.md` prints `1`.
 <!-- /ANCHOR:completion -->
 
@@ -147,7 +147,7 @@ The criteria in goal.md decide done. In helper form they are:
 - **Plan**: `plan.md` holds the technical context, the three build waves and the executor.
 - **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-011, the closure gate.
 - **Goal**: `goal.md` holds the durable directive and the criteria that decide done.
-- **Parent spec**: `../spec.md` holds the 018 build goal, its decisions D1 to D9 and the nineteen phases.
+- **Parent spec**: `../spec.md` holds the nineteen phases, and `../goal.md` holds the 018 build goal and its decisions D1 to D9.
 - **Parent packet**: `../../spec.md` holds the 003 openbot parity build this phase belongs to.
 <!-- /ANCHOR:cross-refs -->
 
@@ -163,6 +163,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P0]** | HARD BLOCKER | Cannot claim done until complete |
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
+
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
 
 A task whose verify fails twice is marked `[B]` with its output, and the wave stops.
 <!-- /ANCHOR:protocol -->
@@ -208,7 +210,7 @@ A task whose verify fails twice is marked `[B]` with its output, and the wave st
 - [ ] CHK-FIX-001 [P0] Every finding in `$F/evidence/review.md` names one commit and one regression test
 - [ ] CHK-FIX-002 [P0] Each fix commit carries a test that fails when the fix is reverted: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing
 - [ ] CHK-FIX-003 [P1] Fable medium re-read each fix commit and added its row: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`
-- [ ] CHK-FIX-004 [P1] The review covers the REQ rows, D1 to D6 and the child-write bar
+- [ ] CHK-FIX-004 [P1] The review covers the REQ rows, the build goal's D1 to D6, D1 to D4 of this child and the child-write bar
 - [ ] CHK-033 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: trigger-extensions]' $SK/ARCHITECTURE.md` prints nothing
 <!-- /ANCHOR:fix-completeness -->
 
@@ -288,7 +290,7 @@ A task whose verify fails twice is marked `[B]` with its output, and the wave st
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-130 [P1] The phase adds no dependency: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --stat "$BASE"..HEAD -- $RT/package.json` prints nothing
+- [ ] CHK-130 [P1] The phase adds no dependency: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --stat "$BASE"..HEAD -- $RT/package.json` prints nothing
 - [ ] CHK-131 [P1] No license changes, because the phase adds no package
 <!-- /ANCHOR:compliance-verify -->
 

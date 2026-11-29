@@ -200,7 +200,7 @@
     ],
     "causal_summary": "An operator has no recipe gallery of BOT.md recipes that run on today's runtime, each a folder with its definitions, a metadata file and an origin comment, indexed from the feature catalog",
     "created_at": "2026-11-29T18:41:00Z",
-    "last_save_at": "2026-11-29T22:13:06.468Z",
+    "last_save_at": "2026-11-29T23:22:34.705Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,12 +211,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:78fdfe60ecbb85c525da513214c9e99cc76f93364e53e3fc76b0dfaaa8cc99b9",
+    "source_fingerprint": "sha256:f3e82f42e157ef2062da9bd2a40f09e01020ff6c9677efe5e8b0e44dcfa00d34",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "db020f0c2bbcf298ba2c79bbe18452503a7389a76bbcb33e2460c4a1a6eb17a8",
-      "plan.md": "d1c4e01b837c7a2f447b4f750c6b56eb7617453aaf6026a6581503e9ad4d3d8a",
-      "tasks.md": "d01f5a9a1e3f35d6ec737a1e7d3898ace85ed23cb56d0eb270128e026ddd54fa",
+      "spec.md": "b1ea0547aad2567169be87e4749557efd2ee878f240b59b203baca42eda682af",
+      "plan.md": "b5f191916aa3c614437656856f6c29f62a956d053acd4c93e023ab1e8a77c6fc",
+      "tasks.md": "27abff8b8aa1e2231e0e139b8a4b3f3c16668c14e315f3e35d9ae451eb61a1b8",
       "implementation-summary.md": "a3e1346d940549d13fdfb13f41f8fb5a7dee655de6422ca73b3a5831181678a9"
     },
     "last_active_at": null

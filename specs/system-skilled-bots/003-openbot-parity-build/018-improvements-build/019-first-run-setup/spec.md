@@ -57,7 +57,7 @@ An operator who wants skilled bots working in a repo has no single command to ru
 | **Phase** | 19 of 19 |
 | **Predecessor** | `018-channel-setup` |
 | **Successor** | None |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -198,7 +198,7 @@ ls: .skilled/skills/system-skilled-bots/scripts/setup-bootstrap.cjs: No such fil
 | `.skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts` | Create | The setup steps and their record (D2, D12) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/setup-bootstrap.vitest.ts` | Create | The FS-02 dependency and consent checks |
 | `.skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts` | Create | The FS-03 to FS-08 and FS-10 checks |
-| `.skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts` | Create | The FS-01 no-tty and FS-09 check document |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts` | Create | The FS-01 no-tty and FS-09 check document, and the FS-11 install step and check leg |
 | `.skilled/bin/bots.cjs` | Modify | The verb and the `ui` build offer (D1, D10) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts` | Modify | A `cargo` row (D10) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` | Modify | The `first-run` scope (D12) |
@@ -221,6 +221,7 @@ ls: .skilled/skills/system-skilled-bots/scripts/setup-bootstrap.cjs: No such fil
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md` | Modify | The `setup` refusals (REQ-017) |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` | Modify | `bots setup --check --json` (REQ-017) |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Modify | The `first-run` scope (REQ-017) |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when Z5 finds a connection this child changed |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -234,21 +235,21 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | FS-01 | Four shapes are refused inside a bot run before any argument check | `bash -c 'for v in setup "setup --check" "setup --remove" "setup --bogus"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 \| head -1; done' \| rg -c '^bots: child-write-refused'` prints `4` (prints nothing today) |
+| REQ-001 | FS-01 | Four shapes are refused inside a bot run before any argument check | V-001 in `acceptance-criteria.md` prints `4` (prints nothing today) |
 | REQ-002 | FS-01 | With no tty every pending command prints, the exit is 4, and the repo and state root are unchanged | `vt cli-setup.vitest.ts "FS-01 no tty"` prints `1` |
 | REQ-003 | FS-02 | With `tsx` unresolvable, `setup --check` reports `missing deps` with both `npm ci` commands and never prints `Cannot find module` | `vt setup-bootstrap.vitest.ts FS-02` prints `1` |
 | REQ-004 | FS-02 | A yes runs exactly the two `npm ci --prefix` calls in order, and anything else runs none | `vt setup-bootstrap.vitest.ts "FS-02 consent"` prints `1` |
 | REQ-005 | FS-03 | A fresh repo gets a config that `parseRepoConfig` accepts. An existing key is kept. A linked worktree gains `skilledTree`. A repo whose origin resolves gets no `identity` key, a repo with no remote gets one, and any answer but `yes` writes no config | `vt first-run-setup.vitest.ts FS-03` prints `1` |
 | REQ-006 | FS-03 | State folders are 0700 and `setup.json` is 0600. A rerun after the config step writes nothing twice | `vt first-run-setup.vitest.ts "FS-03 modes"` prints `1` and `vt first-run-setup.vitest.ts "FS-03 resume"` prints `1` |
 | REQ-007 | FS-04 | With no bot, the chosen recipe lands and the checker passes. With a bot, the step reads `done` by `found` and nothing is written. Any answer but `yes` writes no bot | `vt first-run-setup.vitest.ts FS-04` prints `1` |
-| REQ-008 | FS-05 | A yes sends install then enable to the launchd fake. A no sends nothing | `vt first-run-setup.vitest.ts FS-05` prints `1` |
-| REQ-009 | FS-06 | The offer appears only with a `git-hook` bot, and no test ever sees a hook installer spawn | `vt first-run-setup.vitest.ts FS-06` prints `1` |
+| REQ-008 | FS-05 | A yes sends install then enable to the launchd fake. A no sends nothing. No bot run starts and no bot's schedule is enabled (D14) | `vt first-run-setup.vitest.ts FS-05` prints `1` |
+| REQ-009 | FS-06 | The offer appears only with a `git-hook` bot, and no test ever sees a hook installer spawn. After a yes the key is set and `/doctor:git setup` is printed (OD-6) | `vt first-run-setup.vitest.ts FS-06` prints `1` |
 | REQ-010 | FS-07 | A yes spawns one cargo build with `--release --locked`. A vendored tree reads `unavailable`. `bots ui` offers the build at a tty. Any answer but `yes` spawns no build. Inside a bot run `bots ui` offers nothing and exits 4 with `ui-not-built` | `vt first-run-setup.vitest.ts FS-07` prints `1` and `vt cli-ui.vitest.ts FS-07` prints `1` |
 | REQ-011 | FS-08 | A yes for telegram calls `setupChannel` once. A no records `skipped` | `vt first-run-setup.vitest.ts FS-08` prints `1` |
 | REQ-012 | FS-09 | `--check --json` parses, lists every step and gives one `next`. A full fake setup exits 0 with `next` null | `vt cli-setup.vitest.ts FS-09` prints `1` |
 | REQ-013 | FS-09 | The screen's first-run page names `bots setup` | `ct fs_09_` prints at least `1` |
 | REQ-014 | FS-10 | Remove uninstalls the drain job, deletes unchanged files, keeps an edited `BOT.md` and says so, and leaves the state root. A brew tool setup installed is removed only after its own yes, and any answer but `yes` changes nothing | `vt first-run-setup.vitest.ts FS-10` prints `1` |
-| REQ-015 | FS-11 | The install checklist has step 6 and its contract test passes | `rg -c -F '6) /doctor:bots --root <dir>' .skilled/commands/doctor/assets/doctor-install-presentation.txt` prints `1` (prints nothing today), and `node --test .skilled/commands/doctor/scripts/tests/doctor-install-contract.test.cjs` exits 0 |
+| REQ-015 | FS-11 | The install checklist has step 6 and its contract test passes | `rg -c -F '6) /doctor:bots --root <dir>' .skilled/commands/doctor/assets/doctor-install-presentation.txt` prints `1` (prints nothing today), and `node --test .skilled/commands/doctor/scripts/tests/doctor-install-contract.test.cjs` exits 0, and `vt cli-setup.vitest.ts FS-11` prints `1` |
 | REQ-016 | FS-11 | The bots route runs the check leg and names the command | `rg -c -F 'bots.cjs setup --check --json' .skilled/commands/doctor/_routes.yaml` prints `1` (prints nothing today), and `rg -c -F 'node .skilled/bin/bots.cjs setup' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` |
 | REQ-017 | FS-09 | The contracts hold the verb and the scope | `rg -c -F 'bots setup --check --json' $P/contracts/cli-json.md` prints at least `1` and `rg -c 'first-run' $P/contracts/records.md` prints at least `1` |
 
@@ -291,7 +292,7 @@ None. Every requirement above is P0.
 | Risk | The CI design guard | Med | `.github/workflows/bots-runtime.yml:180-189` diffs the crate fixtures against their packet copies, so both copies change in one commit |
 | Risk | Runtime mirrors and compiled routes | Med | Run the four prompt-mirror `--check` scripts, `node .skilled/bin/compiled-route-sync.cjs --check` and `derive-command-bridges.cjs --check` after each |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
-| Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
+| Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |
 <!-- /ANCHOR:risks -->
 
 ---
@@ -338,7 +339,7 @@ None. Every requirement above is P0.
 | R-001 | The CI design guard | M | M | `.github/workflows/bots-runtime.yml:180-189` diffs the crate fixtures against their packet copies, so both copies change in one commit |
 | R-002 | Runtime mirrors and compiled routes | M | M | Run the four prompt-mirror `--check` scripts, `node .skilled/bin/compiled-route-sync.cjs --check` and `derive-command-bridges.cjs --check` after each |
 | R-003 | A Vibe worker invents a line or flag | H | M | Z2 and each child's row tests. Briefs name the exact REQ text |
-| R-004 | CLI usage checks run before the child bar | M | L | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
+| R-004 | CLI usage checks run before the child bar | M | L | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |
 
 ---
 

@@ -93,7 +93,7 @@ ls -d $SK/scripts/fixtures/workflow-*/ | rg -c .
 SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 | rg -c 'child-write-refused'; SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 | head -1 | rg -c '^bots: unknown verb: workflow'
 ```
 
-**V-S1.** Checks that each of the five rows has a named test and that the filtered suite passes, and prints `1` with no `no test for` line.
+**V-S1.** Checks that each of the four rows has a named test and that the filtered suite passes, and prints `1` with no `no test for` line.
 
 ```bash
 rows_tested WF-05 WF-07 WF-03 WF-08; (cd $RT && NO_COLOR=1 npx vitest run -t "^(WF-05|WF-07|WF-03|WF-08) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')

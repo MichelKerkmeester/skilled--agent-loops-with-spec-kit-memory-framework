@@ -106,7 +106,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `contracts/records.md` sections 2, 4 and 7 | Consumer: documents the answer object, the run record additions and the memory entry line | update | REQ-001, REQ-006 and REQ-004 |
 | `contracts/cli-json.md` | Consumer: documents the `runs` verb and the new fields | update | REQ-002 |
 | `runtime/lib/README.md` | Consumer: quotes the new fields and the verb | update | REQ-002 |
-| `.skilled/crates/bots-tui` | Consumer: deserialises the run record and the status row | unchanged | REQ-006, because 018 D6 keeps the fields additive and `rg deny_unknown_fields .skilled/crates/bots-tui/src` prints nothing |
+| `.skilled/crates/bots-tui` | Consumer: deserialises the run record and the status row | unchanged | REQ-006, because 018 D6 keeps the fields additive and `rg deny_unknown_fields .skilled/crates/bots-tui/src` prints nothing. This is a regression guard that passes today and must still pass. |
 
 Required inventories:
 - Same-class producers: `rg -n 'surface|runId|durationMinutes|eventKey|quarantin' .skilled/skills/system-skilled-bots/runtime/lib .skilled/bin/bots.cjs`. Today `rg -c surface` over `runtime/lib/needs-you.ts` exits 1 and `rg -c quarantin` over `runtime/lib/status.ts` exits 1, so the two producers this child changes hold no hit yet.
@@ -127,7 +127,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 |---|---|---|---|
 | W1 | 4 | T001 `needs-you.ts`, `answer.ts`, `channel-approval.ts`. T002 `run-record.ts`, `status-index.ts`, `runner.ts`. T003 `memory.ts`. T004 `run-history.ts` and `request-queue.ts` | REQ-001, REQ-004, REQ-006 |
 | W2 | 2 | T005 `status.ts`. T006 `bots.cjs`, five briefs | REQ-002, REQ-003, REQ-005, REQ-007, REQ-008 |
-| W3 | 2 | T007 contracts and `lib/README.md`. Z1 | `rg -c 'surface' $P/contracts/records.md` prints at least `1` |
+| W3 | 2 | T007 contracts and `lib/README.md`. Z1 | `rg -c -F 'channel:<name>' $P/contracts/records.md` prints at least `1` |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 <!-- /ANCHOR:phases -->
 
@@ -145,14 +145,14 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | REQ-005 | IO-23 | `tests/status.vitest.ts`, a top-level `describe('IO-23 ...')` | `vt status.vitest.ts IO-23` |
 | REQ-006 | WF-14 | `tests/run-record.vitest.ts`, a top-level `describe('WF-14 ...')` | `vt run-record.vitest.ts WF-14` |
 | REQ-007 | IO-34 | `tests/status-index.vitest.ts`, a top-level `describe('IO-34 ...')` | `vt status-index.vitest.ts IO-34` |
-| REQ-008 | IO-15 | No test file. The check runs the CLI inside a bot run marker | `SKILLED_BOT_RUN_ID=x node $B runs 2>&1 \| head -1 \| rg -c -e 'unknown verb' -e 'child-write-refused'` prints nothing |
+| REQ-008 | IO-15 | No test file. The check runs the CLI inside a bot run marker | V-008 in `acceptance-criteria.md` prints nothing |
 
 Whole-gate checks the goal names:
 - The runtime suite and the type check: `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
 - The child-write bar: the loop over `"run x"` and `drain` prints `2` lines starting `bots: child-write-refused`.
 - The playbook validator: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - The review: `evidence/review.md` holds at least one `fable` `medium` `pass` row and no `fail` row.
-- Strict validation: `validate.sh` prints `RESULT: PASSED` and no acceptance row reads `Unmet`.
+- Strict validation: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`.
 - The `runs` bar: `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs runs 2>&1 | head -1 | rg -c -e 'unknown verb' -e 'child-write-refused'` prints nothing.
 <!-- /ANCHOR:testing -->
 
@@ -260,8 +260,8 @@ Each unit merges into `system-skilled-bots` before W25, in file order.
 | Milestone | Description | Success Criteria | Target |
 |-----------|-------------|------------------|--------|
 | M1 | Setup done | `Base: <sha>` is written in `implementation-summary.md` | W1 |
-| M2 | The last build wave verified | REQ-002, REQ-003, REQ-005, REQ-007 and REQ-008 pass and `rg -c 'surface' $P/contracts/records.md` prints at least `1` | W3 |
-| M3 | The tail done | S7: `validate.sh` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W6 |
+| M2 | The last build wave verified | REQ-002, REQ-003, REQ-005, REQ-007 and REQ-008 pass and `rg -c -F 'channel:<name>' $P/contracts/records.md` prints at least `1` | W3 |
+| M3 | The tail done | S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W6 |
 <!-- /ANCHOR:milestones -->
 
 ---

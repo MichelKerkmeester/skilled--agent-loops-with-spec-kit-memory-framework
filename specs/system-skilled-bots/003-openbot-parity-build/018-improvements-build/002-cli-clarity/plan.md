@@ -64,7 +64,7 @@ CLI over shared runtime
 - **`.skilled/bin/bots.cjs`**: the CLI entry point. It prints `bots: <invariant>` for a named checker refusal, `bots: read failed: <what>` for a failed read, one teaching line per empty state, one JSON error object to stderr under `--json` and the four reads in the `bots ui` refusals (D1, D4, D5, D6, D7).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`**: names the one invariant a checker failure broke and resolves the skilled tree from the flag, then the key, then today's resolution, with `skilled-tree-refused` and `runner-unresolved` details naming the path tried and the fix (D1, D2, D3).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts`**: accepts `skilledTree` as an optional string in `bots/config.json` and refuses a non-string (D2).
-- **`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts`**: exports the refusal taxonomy the `--json` error class comes from (D6).
+- **`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts`**: already exports the refusal taxonomy `REFUSAL_CAUSES` (`runner.ts:144`) the `--json` error class comes from, and changes only if IO-26 needs a cause it lacks (D6).
 - **The runtime tests `installer`, `repo-config`, `cli-run`, `cli-channel`, `cli-ui` and the new `cli-json-error.vitest.ts`**: one named test per row, so each of REQ-001 to REQ-008 has a test whose top-level describe starts with its row id.
 - **`specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` and `refusals.md`**: hold the error object and the refusal details that name the path tried and the fix (REQ-009, D3).
 
@@ -106,7 +106,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 2 | T001 `installer.ts` (IO-04, IO-05) and `repo-config.ts`, with tests. T002 `runner.ts` taxonomy export | REQ-001, REQ-003, REQ-004 |
+| W1 | 2 | T001 `installer.ts` (IO-04, IO-05) and `repo-config.ts`, with tests. T002 `runner.ts` taxonomy check | REQ-001, REQ-003, REQ-004 |
 | W2 | 3 | T003 `bots.cjs`, six sequential briefs. T004 `cli-run` and `cli-ui` tests. T005 `cli-channel` and `cli-json-error` tests | REQ-002, REQ-005 to REQ-008 |
 | W3 | 2 | T006 `cli-json.md` and `refusals.md`. Z1 | REQ-009 |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
@@ -207,7 +207,7 @@ Z4 gates
 
 | Component | Depends On | Produces | Blocks |
 |-----------|------------|----------|--------|
-| Wave 1: `installer.ts` and `repo-config.ts` | 018.017 and 017 merged | The named checker refusal, the `skilledTree` key and the `runner.ts` taxonomy export | Wave 2 |
+| Wave 1: `installer.ts` and `repo-config.ts` | 018.017 and 017 merged | The named checker refusal, the `skilledTree` key and the `runner.ts` taxonomy check | Wave 2 |
 | Wave 2: `bots.cjs` and the CLI tests | Wave 1 | The printed reason, the failed-read line, the teaching lines, the `--json` error object and the `bots ui` fallback line | Wave 3 |
 | Wave 3: the contracts and Z1 | Wave 2 | The `cli-json.md` and `refusals.md` pages, plus the surface sync | Z2 |
 | Z2: the Fable review | Wave 3 | `evidence/review.md` | Z3 |

@@ -151,7 +151,7 @@ The whole-gate checks the goal names:
 | S4 | The child-write bar prints `2` |
 | S5 | The playbook validator prints `PASS` with `scenarios=58` and `violations=0` |
 | S6 | The Fable medium review row prints at least `1` and no `fail` row |
-| S7 | `validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` |
+| S7 | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` |
 | REQ-002 | `rg -c -i '^\| \*\*Shared key\*\* \|' $F/decision-record.md` prints `1` |
 <!-- /ANCHOR:testing -->
 

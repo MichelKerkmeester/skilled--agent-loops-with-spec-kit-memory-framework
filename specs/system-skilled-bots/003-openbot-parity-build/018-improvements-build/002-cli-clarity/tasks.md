@@ -83,7 +83,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 ## Phase 2: Implementation
 
 - [ ] T001 [W1] [P] `installer.ts` (IO-04, IO-05) and `repo-config.ts`, with tests (`$RT/lib/installer.ts`, `$RT/lib/repo-config.ts`, `$RT/tests/installer.vitest.ts`, `$RT/tests/repo-config.vitest.ts`). Verify: REQ-001 `vt installer.vitest.ts IO-04` prints `1`, REQ-003 `vt repo-config.vitest.ts IO-05` prints `1`, REQ-004 `vt installer.vitest.ts IO-05` prints `1`.
-- [ ] T002 [W1] [P] `runner.ts` taxonomy export (`$RT/lib/runner.ts`). Verify: REQ-001 `vt installer.vitest.ts IO-04` prints `1`, REQ-003 `vt repo-config.vitest.ts IO-05` prints `1`, REQ-004 `vt installer.vitest.ts IO-05` prints `1`.
+- [ ] T002 [W1] [P] `runner.ts` taxonomy: map each `--json` error class onto the `REFUSAL_CAUSES` export that `runner.ts:144` already holds, and add only a cause IO-26 needs that it lacks (`$RT/lib/runner.ts`). Verify: REQ-001 `vt installer.vitest.ts IO-04` prints `1`, REQ-003 `vt repo-config.vitest.ts IO-05` prints `1`, REQ-004 `vt installer.vitest.ts IO-05` prints `1`.
 - [ ] T003 [W2] [P] `bots.cjs`, six sequential briefs (`$B`). Verify: REQ-002 `vt cli-run.vitest.ts IO-04` prints `1`, REQ-005 `vt cli-run.vitest.ts IO-17` prints `1`, REQ-006 `vt cli-run.vitest.ts IO-09` and `vt cli-channel.vitest.ts IO-09` each print `1`, REQ-007 `vt cli-json-error.vitest.ts IO-26` prints `1`, REQ-008 `vt cli-ui.vitest.ts IO-07` prints `1`.
 - [ ] T004 [W2] [P] `cli-run` and `cli-ui` tests (`$RT/tests/cli-run.vitest.ts`, `$RT/tests/cli-ui.vitest.ts`). Verify: REQ-002 `vt cli-run.vitest.ts IO-04` prints `1`, REQ-005 `vt cli-run.vitest.ts IO-17` prints `1`, REQ-006 `vt cli-run.vitest.ts IO-09` and `vt cli-channel.vitest.ts IO-09` each print `1`, REQ-007 `vt cli-json-error.vitest.ts IO-26` prints `1`, REQ-008 `vt cli-ui.vitest.ts IO-07` prints `1`.
 - [ ] T005 [W2] [P] `cli-channel` and `cli-json-error` tests (`$RT/tests/cli-channel.vitest.ts`, `$RT/tests/cli-json-error.vitest.ts`). Verify: REQ-002 `vt cli-run.vitest.ts IO-04` prints `1`, REQ-005 `vt cli-run.vitest.ts IO-17` prints `1`, REQ-006 `vt cli-run.vitest.ts IO-09` and `vt cli-channel.vitest.ts IO-09` each print `1`, REQ-007 `vt cli-json-error.vitest.ts IO-26` prints `1`, REQ-008 `vt cli-ui.vitest.ts IO-07` prints `1`.
@@ -99,7 +99,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: cli-clarity]` to `[built: cli-clarity]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: cli-clarity]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 - [ ] Z2 [W4 to W6] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: cli-clarity]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 [W4 to W6] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 [W4 to W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z4 [W4 to W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -108,7 +108,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 2 | T001 `installer.ts` (IO-04, IO-05) and `repo-config.ts`, with tests. T002 `runner.ts` taxonomy export | REQ-001, REQ-003, REQ-004 |
+| W1 | 2 | T001 `installer.ts` (IO-04, IO-05) and `repo-config.ts`, with tests. T002 `runner.ts` taxonomy check | REQ-001, REQ-003, REQ-004 |
 | W2 | 3 | T003 `bots.cjs`, six sequential briefs. T004 `cli-run` and `cli-ui` tests. T005 `cli-channel` and `cli-json-error` tests | REQ-002, REQ-005 to REQ-008 |
 | W3 | 2 | T006 `cli-json.md` and `refusals.md`. Z1 runs after T006 | REQ-009 |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
@@ -127,7 +127,7 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] **S4** `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
 - [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] **S7** `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 - [ ] `rg -c "'skilledTree'" $RT/lib/repo-config.ts` prints at least `1`.
 <!-- /ANCHOR:completion -->
 
@@ -157,6 +157,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
 
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
+
 A task that fails its verify twice is marked `[B]` BLOCKED with its output, and the wave stops until the orchestrator clears it.
 
 - [ ] CHK-001 [P0] No task is left `[B]` at close: `rg -c '^- \[B\]' $F/tasks.md` prints nothing.
@@ -180,7 +182,7 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 
 - [ ] CHK-006 [P0] S2: `cd $RT && npm test && npm run typecheck` exits 0.
 - [ ] CHK-007 [P0] D2: `rg -c "'skilledTree'" $RT/lib/repo-config.ts` prints at least `1`.
-- [ ] CHK-008 [P1] D6: the taxonomy the `--json` class comes from is exported: `rg -c 'REFUSAL_CAUSES' $RT/lib/runner.ts` prints at least `1`.
+- [ ] CHK-008 [P1] D6: the taxonomy the `--json` class comes from is exported: `rg -c 'REFUSAL_CAUSES' $RT/lib/runner.ts` prints at least `1`. This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -202,7 +204,7 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 - [ ] CHK-013 [P0] Z2 wrote one row per finding: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1`.
 - [ ] CHK-035 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: cli-clarity]' $SK/ARCHITECTURE.md` prints nothing
 - [ ] CHK-014 [P0] Z3 gave every finding one commit with a test that fails when the fix is reverted: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] CHK-015 [P1] D1 keeps the floor case named, so the same-class inventory covers it: `rg -c 'routine-floor-15-minutes' $RT/lib/installer.ts` prints at least `1`.
+- [ ] CHK-015 [P1] D1 keeps the floor case named, so the same-class inventory covers it: `rg -c 'routine-floor-15-minutes' $RT/lib/installer.ts` prints at least `1`. This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:fix-completeness -->
 
 ---
@@ -229,7 +231,7 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-021 [P1] Only the twelve paths of `spec.md`'s Files to Change table changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `git diff --name-only $(sed -n 's/^Base: //p' $F/implementation-summary.md)..HEAD` lists no other path.
+- [ ] CHK-021 [P1] Only the twelve paths of `spec.md`'s Files to Change table changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other path.
 - [ ] CHK-022 [P1] The new test sits with the others: `ls $RT/tests/cli-json-error.vitest.ts` exits 0.
 <!-- /ANCHOR:file-org -->
 
@@ -279,8 +281,8 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-029 [P1] No dependency is added, so no license changes: `git diff --stat $(sed -n 's/^Base: //p' $F/implementation-summary.md)..HEAD -- '*/package.json' '*/package-lock.json'` prints nothing.
-- [ ] CHK-030 [P1] 018 D6 holds: the error object is additive, so `PAYLOAD_CONTRACT` stays `1`: `rg -c 'PAYLOAD_CONTRACT = 1' $RT/lib/contract.ts` prints `1`.
+- [ ] CHK-029 [P1] No dependency is added, so no license changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --stat "$BASE"..HEAD -- '*/package.json' '*/package-lock.json'` prints nothing.
+- [ ] CHK-030 [P1] 018 D6 holds: the error object is additive, so `PAYLOAD_CONTRACT` stays `1`: `rg -c 'PAYLOAD_CONTRACT = 1' $RT/lib/contract.ts` prints `1`. This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:compliance-verify -->
 
 ---

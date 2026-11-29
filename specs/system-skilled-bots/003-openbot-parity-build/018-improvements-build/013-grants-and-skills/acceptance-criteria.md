@@ -70,7 +70,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-004 | REQ-004 | Given a one-hour `send` grant for one bot, When that bot's next `send` item arrives, Then it does not ask, and the item after expiry asks | `vt approval-ladder.vitest.ts IO-31` prints `1` | Unmet | - |
 | AC-005 | REQ-005 | Given `--scope always`, When it runs with no `--expires`, Then it is refused `grant-expiry-required`, and `--expires 25` is refused `grant-expiry-over-cap` | `vt answer.vitest.ts "IO-31 expiry"` prints `1` | Unmet | - |
 | AC-006 | REQ-006 | Given a live grant, When `bots grants list` runs, Then it prints the grant with its bot, kind and expiry, and after `bots grants revoke <grant-id>` the next item asks again | `vt approval-ladder.vitest.ts "IO-31 revoke"` prints `1` | Unmet | - |
-| AC-007 | REQ-007 | Given a bot run marker, When `bots grants list` or `bots grants revoke` runs inside it, Then each is refused | `bash -c 'for v in "grants list" "grants revoke x" "grants revoke" "answer x yes --scope always"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 \| head -1; done' \| rg -c '^bots: child-write-refused'` prints `4` | Unmet | - |
+| AC-007 | REQ-007 | Given a bot run marker, When `bots grants list` or `bots grants revoke` runs inside it, Then each is refused | V-007 below prints `4` | Unmet | - |
 | AC-008 | REQ-008 | Given the numbered approval prompt, When the numbered grant option is chosen, Then it names the kind, the bot and the expiry before it grants, as the parity interaction spec lays out | `ct io_31_` prints at least `1` | Unmet | - |
 | AC-009 | REQ: Gate | Given the rows of this phase, When their tests run, Then each row has a named test and every one passes | V-S1 below prints `1` and no `no test for` line | Unmet | - |
 | AC-010 | REQ: Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
@@ -82,10 +82,10 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
-**V-007.** It checks that both grant verbs are refused inside a bot run, and it prints `2`.
+**V-007.** It checks that both grant verbs and the grant answer are refused inside a bot run before their own argument checks, malformed shapes included, and it prints `4`.
 
 ```bash
-bash -c 'for v in "grants list" "grants revoke x"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'
+bash -c 'for v in "grants list" "grants revoke x" "grants revoke" "answer x yes --scope always"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'
 ```
 
 **V-S1.** It checks that each row of this phase has a named test and that every one passes, and it prints `1` with no `no test for` line.

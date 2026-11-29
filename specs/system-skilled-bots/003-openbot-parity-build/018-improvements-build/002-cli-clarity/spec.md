@@ -42,7 +42,7 @@ An operator whose bot fails the checker gets `checker-failed`, which names no in
 | **Phase** | 2 of 19 |
 | **Predecessor** | `001-trust-gates` |
 | **Successor** | `003-screen-fixes` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -149,7 +149,7 @@ $ sed -n '590,604p' $RT/lib/installer.ts
 | `.skilled/bin/bots.cjs` | Modify | The CLI line starts `bots: apps-unknown-server` and the exit code is unchanged (REQ-002) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Modify | One invariant id is the refusal reason (D1) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Modify | The config accepts `skilledTree` and refuses a non-string (REQ-003) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Modify | Class comes from the runner's taxonomy (D6) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Modify | Class comes from the runner's taxonomy (D6). `REFUSAL_CAUSES` is already exported at `runner.ts:144`, so the file changes only if IO-26 needs a cause it lacks |
 | `.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts` | Modify | `vt installer.vitest.ts IO-04` prints `1` (REQ-001) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts` | Modify | `vt repo-config.vitest.ts IO-05` prints `1` (REQ-003) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts` | Modify | `vt cli-run.vitest.ts IO-17` prints `1` (REQ-005) |

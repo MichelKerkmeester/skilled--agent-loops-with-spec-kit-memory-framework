@@ -103,7 +103,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: channel-health]` to `[built: channel-health]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: channel-health]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 - [ ] Z2 [W4 to W6] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: channel-health]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 [W4 to W6] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 [W4 to W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z4 [W4 to W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -151,7 +151,7 @@ The criteria in goal.md decide done. In helper form they are:
 - **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-014, the closure gate.
 - **Goal**: `goal.md` holds the durable directive and the seven completion criteria.
 - **Phase parent**: `../spec.md` holds the nineteen children, the build waves and the phase handoff criteria.
-- **Parent packet**: `../../spec.md` holds the seventeen phases of the OpenBot parity build.
+- **Parent packet**: `../../spec.md` holds the eighteen phases of the OpenBot parity build.
 <!-- /ANCHOR:cross-refs -->
 
 ---
@@ -166,6 +166,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P0]** | HARD BLOCKER | Cannot claim done until complete |
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
+
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
 
 A failed verify gets one retry on the same task, files and verify, then the task is marked `[B]` BLOCKED with its output and the wave stops.
 
@@ -190,7 +192,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 
 - [ ] CHK-006 [P0] `cd $RT && npm run typecheck` exits 0
 - [ ] CHK-007 [P0] `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0
-- [ ] CHK-008 [P1] `rg deny_unknown_fields $CR/src` prints nothing, so the additive fields keep `PAYLOAD_CONTRACT` at 1 and `schemaVersion` at `'2'` (D5, 018 D6)
+- [ ] CHK-008 [P1] `rg deny_unknown_fields $CR/src` prints nothing, so the additive fields keep `PAYLOAD_CONTRACT` at 1 and `schemaVersion` at `'2'` (D5, 018 D6). This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -251,7 +253,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 13 | 0 of 13 done |
+| Tasks | 14 | 0 of 14 done |
 | REQ rows | 7 | 0 of 7 done |
 | Acceptance rows | 14 | 0 of 14 done |
 
@@ -291,7 +293,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 ## L3+: Compliance Verification
 
 - [ ] CHK-030 [P1] `PAYLOAD_CONTRACT` stays 1 and `schemaVersion` stays `'2'`, so `held` and `notApprover` are additive (018 D6)
-- [ ] CHK-031 [P1] `rg deny_unknown_fields $CR/src` prints nothing, so no reader rejects the new fields (018 D6)
+- [ ] CHK-031 [P1] `rg deny_unknown_fields $CR/src` prints nothing, so no reader rejects the new fields (018 D6). This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:compliance-verify -->
 
 ---

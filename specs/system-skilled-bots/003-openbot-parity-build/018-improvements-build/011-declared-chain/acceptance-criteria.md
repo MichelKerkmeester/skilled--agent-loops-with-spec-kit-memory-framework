@@ -83,7 +83,7 @@ The row checks fail today, because each names code, a test or an evidence file t
 **V-005.** It checks that `bots workflow approve` is refused inside a bot run before its own argument checks, with and without an id, and prints `2`.
 
 ```bash
-bash -c 'for v in "workflow approve x" "workflow approve"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'
+bash -c 'for v in "workflow approve x" "workflow approve"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'
 ```
 
 **V-S1.** It checks that every row of this phase has a named test and that the WF-10 tests pass, and prints `1` with no `no test for` line.

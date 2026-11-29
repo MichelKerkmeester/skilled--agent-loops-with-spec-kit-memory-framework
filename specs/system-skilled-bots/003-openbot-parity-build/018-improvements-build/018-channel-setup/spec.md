@@ -57,7 +57,7 @@ An operator has no one command that takes a channel from nothing to a linked cha
 | **Phase** | 18 of 19 |
 | **Predecessor** | `017-architecture-map` |
 | **Successor** | `019-first-run-setup` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -245,6 +245,7 @@ The bracketed numbers in the decisions and the per-channel table cite these page
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md` | Modify | The `setup-needs-tty` refusal (REQ-015) |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` | Modify | The `bots channel setup <channel> --check --json` document (REQ-015) |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Modify | A new section for `setup.json` (D2, REQ-015) |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when Z5 finds a connection this child changed |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -258,7 +259,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | CS-01 | Four shapes of the verb are refused inside a bot run before any argument check | `bash -c 'for v in "channel setup telegram" "channel setup telegram --remove" "channel setup --bogus" "channel setup"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 \| head -1; done' \| rg -c '^bots: child-write-refused'` prints `4` (prints nothing today) |
+| REQ-001 | CS-01 | Five shapes of the verb, `--check` included, are refused inside a bot run before any argument check | V-001 in `acceptance-criteria.md` prints `5` (prints nothing today) |
 | REQ-002 | CS-01 | `AI_SESSION_CHILD=1` is refused the same way, through `runChannelVerb` too | `vt cli-channel-setup.vitest.ts "CS-01 bar"` prints `1` |
 | REQ-003 | CS-01 | With no tty the plan prints, the exit is 4 and the state root is byte-identical | `vt cli-channel-setup.vitest.ts "CS-01 no tty"` prints `1` |
 | REQ-004 | CS-02 | A setup stopped after the secrets step asks for no stored secret on rerun and resumes at the probe | `vt channel-setup.vitest.ts "CS-02 resume"` prints `1` |
@@ -268,7 +269,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-008 | CS-05 | Each secret reaches `setSecret` from the echo-off prompt, and the generated verify token is stored under `-verify-token` | `vt channel-setup.vitest.ts CS-05` prints `1` |
 | REQ-009 | CS-06 | A rejected token and an unreachable daemon each print one line naming what to fix | `vt channel-setup.vitest.ts CS-06` prints `1` |
 | REQ-010 | CS-07 | The code line prints, a fake pairing ends the wait as linked, and expiry exits 5 | `vt channel-setup.vitest.ts CS-07` prints `1` |
-| REQ-011 | CS-08 | After a yes the launchd fake installs `listen:telegram`. The Signal plist holds `127.0.0.1:8080` and no `-a`. The tunnel plist holds `http://127.0.0.1:8787` and no `--token`. `--tunnel quick` and `--tunnel own` each print the warning line, and any answer but `yes` installs no job | `vt installer.vitest.ts CS-08` prints `1` |
+| REQ-011 | CS-08 | After a yes the launchd fake installs `listen:telegram` and `daemon:signal`. The Signal plist holds `127.0.0.1:8080` and no `-a`. The tunnel plist holds `http://127.0.0.1:8787` and no `--token`. `--tunnel quick` and `--tunnel own` each print the warning line, and any answer but `yes` installs no job | `vt installer.vitest.ts CS-08` prints `1` |
 | REQ-012 | CS-09 | `--check` prints one line per step, exits 1 with a step missing, makes zero fetch calls, and `--json` parses | `vt cli-channel-setup.vitest.ts CS-09` prints `1` |
 | REQ-013 | CS-10 | After a full fake setup, `--remove` uninstalls the jobs, unlinks, forgets what setup stored and keeps a secret that was there before. A brew tool setup installed is removed only after its own yes, and any answer but `yes` changes nothing | `vt channel-setup.vitest.ts CS-10` prints `1` |
 | REQ-014 | CS-11 | Planted values appear in no file outside `secrets/`, no plist, no spawn argv and no captured line but the one verify-token line. A global `fetch` that throws leaves the suite green | `vt channel-setup.vitest.ts CS-11` prints `1` |
@@ -314,7 +315,7 @@ None. Every requirement above is P0.
 | Dependency | `018.014` `014-trigger-extensions`, wave W31 | W32 cannot start | W32 waits for W31 to merge |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each. A held runtime unit holds every later one |
-| Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
+| Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |
 <!-- /ANCHOR:risks -->
 
 ---
@@ -360,7 +361,7 @@ None. Every requirement above is P0.
 |---------|-------------|--------|------------|------------|
 | R-001 | A Vibe worker invents a line or flag | H | M | Z2 and each child's row tests. Briefs name the exact REQ text |
 | R-002 | `bots.cjs` has twelve owners across W21 to W33 | H | M | One wave each. A held runtime unit holds every later one |
-| R-003 | CLI usage checks run before the child bar | M | L | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
+| R-003 | CLI usage checks run before the child bar | M | L | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |
 
 ---
 

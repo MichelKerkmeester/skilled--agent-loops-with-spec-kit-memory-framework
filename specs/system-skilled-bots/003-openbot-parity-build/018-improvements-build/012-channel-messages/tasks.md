@@ -101,7 +101,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: channel-messages]` to `[built: channel-messages]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: channel-messages]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 - [ ] Z2 [W4 to W6] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: channel-messages]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 [W4 to W6] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 [W4 to W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z4 [W4 to W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -111,7 +111,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
 | W1 | 1 | T001 `channel.ts` and `channel-queue.ts` shared shapes for all three rows | `npm run typecheck` exits 0 |
-| W2 | 3 | T002 `channel-whatsapp.ts`. T003 `channel-slack.ts`, two briefs. T004 `channel-telegram.ts` and `channel-approval.ts` | REQ-001, REQ-003, REQ-004 |
+| W2 | 3 | T002 `channel-whatsapp.ts`. T003 `channel-slack.ts`, two briefs. T004 `channel-telegram.ts` and `channel-approval.ts` | REQ-001, REQ-003, REQ-004, REQ-005 |
 | W3 | 2 | T005 `bots.cjs` and the `cli-channel` test. T006 contracts and Z1 runs after T006 | REQ-002 |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 
@@ -143,12 +143,12 @@ The criteria in goal.md decide done. In helper form they are:
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
 
-- **Specification**: `spec.md` holds the three rows, D1 to D3 and REQ-001 to REQ-004.
+- **Specification**: `spec.md` holds the three rows, D1 to D3 and REQ-001 to REQ-005.
 - **Plan**: `plan.md` holds the implementation phases, the testing strategy, ADR-001 and the rollback plan.
-- **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-010, the closure gate.
+- **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-011, the closure gate.
 - **Goal**: `goal.md` holds the durable directive and the six completion criteria.
 - **Phase parent**: `../spec.md` holds the nineteen children, the build waves and the phase handoff criteria.
-- **Parent packet**: `../../spec.md` holds the seventeen phases of the OpenBot parity build.
+- **Parent packet**: `../../spec.md` holds the eighteen phases of the OpenBot parity build.
 <!-- /ANCHOR:cross-refs -->
 
 ---
@@ -163,6 +163,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P0]** | HARD BLOCKER | Cannot claim done until complete |
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
+
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
 
 A failed verify gets one retry on the same task, files and verify, then the task is marked `[B]` BLOCKED with its output and the wave stops.
 
@@ -197,7 +199,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 
 - [ ] CHK-009 [P0] `rows_tested IO-28 IO-27 IO-38` prints nothing
 - [ ] CHK-010 [P0] `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-28|IO-27|IO-38) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`
-- [ ] CHK-011 [P0] `vt channel-transports.vitest.ts IO-28`, `vt channel-transports.vitest.ts IO-27` and `vt channel-transports.vitest.ts IO-38` each print `1` (REQ-001, REQ-003, REQ-004)
+- [ ] CHK-011 [P0] `vt channel-transports.vitest.ts IO-28`, `vt channel-transports.vitest.ts IO-27`, `vt channel-transports.vitest.ts IO-38` and `vt channel-transports.vitest.ts "IO-27 telegram"` each print `1` (REQ-001, REQ-003, REQ-004, REQ-005)
 - [ ] CHK-012 [P0] `vt cli-channel.vitest.ts IO-28` prints `1` (REQ-002)
 - [ ] CHK-013 [P1] Every row in `acceptance-criteria.md` reads `Met` or `Waived`
 <!-- /ANCHOR:testing -->
@@ -238,7 +240,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-023 [P1] The six runtime modules, the three tests, `bots.cjs` and the two contract files are the only files this child changes, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other path
+- [ ] CHK-023 [P1] The six runtime modules, the three tests, `bots.cjs` and the two contract files are the only files this child changes, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other path
 - [ ] CHK-024 [P1] `$F/scratch/` holds only working notes and is cleaned before completion
 <!-- /ANCHOR:file-org -->
 
@@ -249,9 +251,9 @@ A failed verify gets one retry on the same task, files and verify, then the task
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 11 | 0 of 11 done |
-| REQ rows | 4 | 0 of 4 done |
-| Acceptance rows | 10 | 0 of 10 done |
+| Tasks | 12 | 0 of 12 done |
+| REQ rows | 5 | 0 of 5 done |
+| Acceptance rows | 11 | 0 of 11 done |
 
 **Verification Date**: 2026-11-29
 <!-- /ANCHOR:summary -->
@@ -289,7 +291,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 ## L3+: Compliance Verification
 
 - [ ] CHK-031 [P1] `PAYLOAD_CONTRACT` stays 1 and `schemaVersion` stays `'2'`, so the closed-window value is additive (018 D6)
-- [ ] CHK-032 [P1] No dependency changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no `package.json` and no `Cargo.toml`
+- [ ] CHK-032 [P1] No dependency changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no `package.json` and no `Cargo.toml`
 <!-- /ANCHOR:compliance-verify -->
 
 ---
@@ -297,8 +299,8 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:docs-verify -->
 ## L3+: Documentation Verification
 
-- [ ] CHK-033 [P1] `spec.md`, `plan.md` and `tasks.md` agree on the three rows and REQ-001 to REQ-004
-- [ ] CHK-034 [P1] `acceptance-criteria.md` holds AC-001 to AC-010 and each verification cell matches its REQ row
+- [ ] CHK-033 [P1] `spec.md`, `plan.md` and `tasks.md` agree on the three rows and REQ-001 to REQ-005
+- [ ] CHK-034 [P1] `acceptance-criteria.md` holds AC-001 to AC-011 and each verification cell matches its REQ row
 <!-- /ANCHOR:docs-verify -->
 
 ---

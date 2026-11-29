@@ -59,7 +59,7 @@ This phase makes a checker refusal name its invariant, turns a `--json` failure 
 | `.skilled/bin/bots.cjs` | Planned | Refusal lines, empty states and the JSON error |
 | `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Planned | Refusal reason and tree resolution |
 | `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Planned | The `skilledTree` key |
-| `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Planned | Taxonomy export for the error class |
+| `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Planned | The error class reads the existing `REFUSAL_CAUSES` export |
 | `.skilled/skills/system-skilled-bots/runtime/tests/` | Planned | Row tests, including new `cli-json-error.vitest.ts` |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` | Planned | The error object section |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md` | Planned | The new refusal details |

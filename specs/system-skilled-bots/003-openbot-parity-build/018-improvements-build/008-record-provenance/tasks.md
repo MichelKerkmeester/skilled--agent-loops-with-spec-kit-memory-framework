@@ -100,7 +100,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: record-provenance]` to `[built: record-provenance]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: record-provenance]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 - [ ] Z2 [W4 to W6] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: record-provenance]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 [W4 to W6] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 [W4 to W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z4 [W4 to W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -128,7 +128,7 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] **S4** `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
 - [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] **S7** `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 - [ ] **REQ-008** `SKILLED_BOT_RUN_ID=x node $B runs 2>&1 | head -1 | rg -c -e 'unknown verb' -e 'child-write-refused'` prints nothing.
 <!-- /ANCHOR:completion -->
 
@@ -158,6 +158,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
 
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
+
 A task that fails its verify twice is marked `[B]` BLOCKED with its output, and the wave stops until the orchestrator clears it.
 
 - [ ] CHK-001 [P0] No task is left `[B]` at close: `rg -c '^- \[B\]' $F/tasks.md` prints nothing.
@@ -181,7 +183,7 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 
 - [ ] CHK-006 [P0] S2: `cd $RT && npm test && npm run typecheck` exits 0.
 - [ ] CHK-007 [P0] D2: `bots runs` is a pure read over `run-history.ts`: `rg -c 'run-history' $B` prints at least `1`.
-- [ ] CHK-008 [P1] D6 keeps the new fields additive, so the crate still deserialises the run record: `rg deny_unknown_fields $CR/src` prints nothing.
+- [ ] CHK-008 [P1] D6 keeps the new fields additive, so the crate still deserialises the run record: `rg deny_unknown_fields $CR/src` prints nothing. This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -222,7 +224,7 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 ## Documentation
 
 - [ ] CHK-019 [P0] Z1: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] CHK-020 [P0] T007's contracts check: `rg -c 'surface' $P/contracts/records.md` prints at least `1`.
+- [ ] CHK-020 [P0] T007's contracts check: `rg -c -F 'channel:<name>' $P/contracts/records.md` prints at least `1`.
 - [ ] CHK-021 [P1] `cli-json.md` names the `runs` verb: `rg -c 'runs' $P/contracts/cli-json.md` prints at least `1`.
 <!-- /ANCHOR:docs -->
 
@@ -231,7 +233,7 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-022 [P1] Only the paths of `spec.md`'s Files to Change table changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `git diff --name-only $(sed -n 's/^Base: //p' $F/implementation-summary.md)..HEAD` lists no other path.
+- [ ] CHK-022 [P1] Only the paths of `spec.md`'s Files to Change table changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other path.
 - [ ] CHK-023 [P1] The new read and its test sit where the Files list puts them: `ls $RT/lib/run-history.ts $RT/tests/run-history.vitest.ts` exits 0.
 <!-- /ANCHOR:file-org -->
 
@@ -242,7 +244,7 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 12 | 0 of 12 done |
+| Tasks | 13 | 0 of 13 done |
 | REQ rows | 8 | 0 of 8 done |
 | Acceptance rows | 14 | 0 of 14 done |
 
@@ -273,7 +275,7 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 ## L3+: Deployment Readiness
 
 - [ ] CHK-028 [P0] The rollback plan names the revert and why it is safe: `rg -c '^## 7. ROLLBACK PLAN' $F/plan.md` prints `1`.
-- [ ] CHK-029 [P1] D6 keeps the new fields additive, so a revert needs no contract bump: `rg -c 'PAYLOAD_CONTRACT = 1' $RT/lib/contract.ts` prints `1`.
+- [ ] CHK-029 [P1] D6 keeps the new fields additive, so a revert needs no contract bump: `rg -c 'PAYLOAD_CONTRACT = 1' $RT/lib/contract.ts` prints `1`. This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:deploy-ready -->
 
 ---
@@ -281,8 +283,8 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-030 [P1] No dependency is added, so no license changes: `git diff --stat $(sed -n 's/^Base: //p' $F/implementation-summary.md)..HEAD -- '*/package.json' '*/package-lock.json'` prints nothing.
-- [ ] CHK-031 [P1] The crate still deserialises the run record, because 018 D6 keeps the fields additive: `rg deny_unknown_fields $CR/src` prints nothing.
+- [ ] CHK-030 [P1] No dependency is added, so no license changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --stat "$BASE"..HEAD -- '*/package.json' '*/package-lock.json'` prints nothing.
+- [ ] CHK-031 [P1] The crate still deserialises the run record, because 018 D6 keeps the fields additive: `rg deny_unknown_fields $CR/src` prints nothing. This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:compliance-verify -->
 
 ---
@@ -291,7 +293,7 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 ## L3+: Documentation Verification
 
 - [ ] CHK-032 [P1] `spec.md` and `tasks.md` agree on the seven rows: `rg -c '^\| (IO|WF)-[0-9]{2} \|' $F/spec.md` prints `7` and the same search over `$F/tasks.md` prints nothing.
-- [ ] CHK-033 [P1] Both contracts hold the shapes the REQ rows name: `rg -c 'surface' $P/contracts/records.md` prints at least `1` and `rg -c 'runs' $P/contracts/cli-json.md` prints at least `1`.
+- [ ] CHK-033 [P1] Both contracts hold the shapes the REQ rows name: `rg -c -F 'channel:<name>' $P/contracts/records.md` prints at least `1` and `rg -c 'runs' $P/contracts/cli-json.md` prints at least `1`.
 <!-- /ANCHOR:docs-verify -->
 
 ---

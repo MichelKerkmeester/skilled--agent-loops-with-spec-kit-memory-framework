@@ -52,7 +52,7 @@ _memory:
 | **Parent Packet** | system-skilled-bots/003-openbot-parity-build |
 | **Predecessor** | `002-openbot-parity-research` |
 | **Successor** | None |
-| **Handoff Criteria** | Each child passes `validate.sh --strict` before any child that depends on it starts, in the waves of BUILD ORCHESTRATION. 015-deep-review closes the review, 016-improvement-research follows it, 017-user-and-install-guides documents the reviewed surface and 018-improvements-build closes the program |
+| **Handoff Criteria** | Each child passes `.skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh --strict` before any child that depends on it starts, in the waves of BUILD ORCHESTRATION. 015-deep-review closes the review, 016-improvement-research follows it, 017-user-and-install-guides documents the reviewed surface and 018-improvements-build closes the program |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -436,6 +436,7 @@ The wave order is the owner order. A unit holds every shared file it writes from
 | `INSTALL-GUIDE.md` and `USER-GUIDE.md` | 017 (W18) > 018.015 (W20) > 018.016 (W34) | 018.015 makes only the mechanical rename |
 | `.skilled/commands/doctor/bots.md` and `doctor-bots-presentation.txt` | 018.015 (W20) > 018.006 (W22) > 018.019 (W33) | The other doctor files 018.019 changes have no other owner |
 | `.skilled/crates/bots-tui/src/` and `tests/` | 018.001 (W20) > 018.003 (W21) > 018.004 (W23) > 018.007 (W24) > 018.009 (W26) > 018.013 (W30) > 018.019 (W33) | One crate unit per wave |
+| `.skilled/crates/bots-tui/README.md` | 018.003 (W21) > 018.009 (W26) | None |
 | The crate payload fixtures and their copies in `003-terminal-screen/002-architecture-and-contracts/design/payloads/` | 018.004 (`routines.json`) > 018.007 (`status.json`) | Both copies change in one commit, because CI diffs them |
 | The crate `design/` mockups and their copies in 003 and 010 | 018.003 > 018.004 > 018.007 > 018.009 > 018.019 | Only when a frame changes, and both copies together |
 | `contracts/cli-json.md` | 018.002 > 018.006 > 018.004 > 018.007 > 018.008 > 018.009 > 018.010 > 018.018 > 018.019 | None |
@@ -499,7 +500,7 @@ Every unit's primary is `cli-mistral-vibe` at `deepseek-flash`. The mode's `SKIL
 | Rounds | 48, one per unit | 34 waves |
 | Units at once | 1 | 3 by the table, in W1, W2, W6 and W21 |
 | Workers at once | 5, in 003.002, 011.002 or 015 | 10, in W6 |
-| Critical path | 48 units | 34 waves. The edges alone would allow 14, and a late 003.001 approval makes it 23. The sixteen waves W19 to W34 follow from thirteen owners of bots.cjs |
+| Critical path | 48 units | 34 waves. The edges alone would allow 14, and a late 003.001 approval makes it 23. The sixteen waves W19 to W34 follow from twelve owners of bots.cjs |
 
 The four waves between 14 and 18 are the price of the file rule, not of the schedule. Only a change to the phase plans could buy them back, for example by moving each phase's `bots.cjs` verb entry and `runner.ts` hook into one integration unit per file. That is a plan amendment for the operator, and nothing in this section assumes it.
 <!-- /ANCHOR:build-orchestration -->

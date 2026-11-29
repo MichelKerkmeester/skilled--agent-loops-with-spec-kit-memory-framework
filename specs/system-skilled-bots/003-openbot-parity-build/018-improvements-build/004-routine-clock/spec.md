@@ -42,7 +42,7 @@ An operator cannot see when a routine will fire or what its last run did, becaus
 | **Phase** | 4 of 19 |
 | **Predecessor** | `003-screen-fixes` |
 | **Successor** | `005-recipe-gallery` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---

@@ -42,7 +42,7 @@ A channel listener dies with the machine it runs on, and nothing says whether it
 | **Phase** | 7 of 19 |
 | **Predecessor** | `006-declared-workflows` |
 | **Successor** | `008-record-provenance` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -58,7 +58,7 @@ This is **Phase 7** of the 018 improvements build, a phase parent with nineteen 
 - `018.017`: the architecture map, which builds first and shows every connection this child adds.
 - `018.001`: the roster gate in `channel-link.ts` and the transports, in file order.
 - `018.002`: the `--json` error object and `installer.ts`, in file order.
-- `018.004`: 018.002, 018.003 and 018.006 (file order).
+- `018.004`: `status.ts`, the crate and `bots.cjs` in file order.
 
 **Deliverables**:
 - `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `plist-render.ts`, `channel.ts`, `channel-link.ts`, the four chat transports, `status.ts` and `.skilled/bin/bots.cjs`.

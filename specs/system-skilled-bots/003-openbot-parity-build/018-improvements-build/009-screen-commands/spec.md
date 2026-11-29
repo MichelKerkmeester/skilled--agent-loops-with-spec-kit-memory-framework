@@ -42,7 +42,7 @@ An operator watching the screen can read state but cannot act on it, because the
 | **Phase** | 9 of 19 |
 | **Predecessor** | `008-record-provenance` |
 | **Successor** | `010-event-intake` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -178,7 +178,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-004 | IO-33 | After two named conversations exist, `--list --json` prints both names with their last message time | `vt cli-chat.vitest.ts IO-33` prints `1` |
 | REQ-005 | IO-33 | The chat tab picks a conversation | `ct io_33_` prints at least `1` |
 | REQ-006 | IO-25 | The parity key map of `016.004` is approved, and 009's delta is superseded by it (Q042) | `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` |
-| REQ-007 | IO-33 | `bots chat <id> --list` is a read and stays open inside a bot run (D4) | `SKILLED_BOT_RUN_ID=x node $B chat x --list 2>&1 \| head -1 \| rg -c -e 'unknown' -e 'child-write-refused'` prints nothing |
+| REQ-007 | IO-33 | `bots chat <id> --list` is a read and stays open inside a bot run (D4) | V-012 in `acceptance-criteria.md` prints nothing (it prints `1` today) |
 
 ### P1 - Required (complete OR user-approved deferral)
 

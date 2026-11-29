@@ -84,12 +84,12 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] `workflow.ts` reader and tests (`$RT/lib/workflow.ts`, `$RT/tests/workflow.vitest.ts`). Verify: REQ-002 `vt workflow.vitest.ts WF-05` prints `1`, and REQ-003 `vt workflow.vitest.ts "WF-05 precheck gate"` prints `1`.
+- [ ] T001 [W1] [P] `workflow.ts` reader and tests (`$RT/lib/workflow.ts`, `$RT/tests/workflow.vitest.ts`). Verify: `ls $RT/lib/workflow.ts $RT/tests/workflow.vitest.ts` exits 0, and `(cd $RT && npm run typecheck)` exits 0.
 - [ ] T002 [W1] [P] `definition.ts`, `routine.ts`, `request-record.ts` event start and tests (`$RT/lib/definition.ts`, `$RT/lib/routine.ts`, `$RT/lib/request-record.ts`, `$RT/tests/definition.vitest.ts`, `$RT/tests/routine.vitest.ts`). Verify: REQ-004 `vt definition.vitest.ts WF-07` prints `1` and `vt routine.vitest.ts WF-07` prints `1`.
 - [ ] T003 [W1] [P] `bot-template.txt` and `bot-definition.md` (`$SK/assets/bot-template.txt`, `$SK/bots-create/references/bot-definition.md`). Verify: `rg -c -i 'workflow' $SK/assets/bot-template.txt` prints at least `1`, and `rg -c -i 'workflow' $SK/bots-create/references/bot-definition.md` prints at least `1`.
 - [ ] T004 [W2] [P] `bot-check.cjs`, three briefs: workflow scan, step and needs checks, event checks (`$SK/scripts/bot-check.cjs`). Verify: REQ-005 `vt bot-check.vitest.ts WF-08` prints `1`.
 - [ ] T005 [W2] [P] Fixtures and `bot-check` tests (`$SK/scripts/fixtures/workflow-*`, `$RT/tests/bot-check.vitest.ts`). Verify: REQ-006 `ls -d $SK/scripts/fixtures/workflow-*/ | rg -c .` prints at least `7`.
-- [ ] T006 [W3] [P] `bots.cjs` verb (`$B`). Verify: REQ-001 `vt workflow.vitest.ts WF-03` prints `1`, and REQ-008 `SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 | rg -c 'child-write-refused'` prints nothing while its first line is not `bots: unknown verb: workflow`.
+- [ ] T006 [W3] [P] `bots.cjs` verb (`$B`). Verify: REQ-001 `vt workflow.vitest.ts WF-03` prints `1`, REQ-002 `vt workflow.vitest.ts WF-05` prints `1`, REQ-003 `vt workflow.vitest.ts "WF-05 precheck gate"` prints `1`, and REQ-008 `SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 | rg -c 'child-write-refused'` prints nothing while its first line is not `bots: unknown verb: workflow`.
 - [ ] T007 [W3] [P] Doctor presentation and router line (`.skilled/commands/doctor/bots.md`, `.skilled/commands/doctor/assets/doctor-bots-presentation.txt`). Verify: REQ-007 `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1`.
 - [ ] T008 [W3] [P] Contracts and `lib/README.md` (`$P/contracts/records.md`, `$P/contracts/cli-json.md`, `$P/contracts/refusals.md`, `$RT/lib/README.md`). Verify: `rg -c 'routine-event-source-unknown' $P/contracts/refusals.md` prints at least `1`, and `rg -c 'workflow check' $P/contracts/cli-json.md` prints at least `1`.
 <!-- /ANCHOR:phase-2 -->
@@ -103,7 +103,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: declared-workflows]` to `[built: declared-workflows]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: declared-workflows]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 - [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: declared-workflows]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -131,7 +131,7 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] **S4** `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
 - [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] **S7** `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 - [ ] **REQ-006** `ls -d $SK/scripts/fixtures/workflow-*/ | rg -c .` prints at least `7`.
 <!-- /ANCHOR:completion -->
 
@@ -144,7 +144,7 @@ The criteria in goal.md decide done. In helper form they are:
 - **Plan**: `plan.md` holds the file list, the waves and the sizing.
 - **Acceptance**: `acceptance-criteria.md` holds the fourteen acceptance rows that decide closure.
 - **Goal**: `goal.md` holds the completion criteria that decide done.
-- **Parent spec**: `../spec.md` holds the 018 improvements build, its nineteen children and the D1 to D9 decisions.
+- **Parent spec**: `../spec.md` holds the 018 improvements build and its nineteen children, and `../goal.md` holds the D1 to D9 decisions.
 - **Parent packet spec**: `../../spec.md` holds the 003 openbot parity build, the packet this phase sits under.
 <!-- /ANCHOR:cross-refs -->
 
@@ -160,6 +160,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P0]** | HARD BLOCKER | Cannot claim done until complete |
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
+
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
 
 A blocked task gets one retry on the same task, files and verify, then marks `[B]` with its output and holds the wave.
 <!-- /ANCHOR:protocol -->
@@ -194,7 +196,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 - [ ] CHK-009 [P0] Every row in `acceptance-criteria.md` reads `Met` or `Waived`: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing
 - [ ] CHK-010 [P0] S1: `rows_tested WF-05 WF-07 WF-03 WF-08` prints nothing and the vitest filter prints `1`
 - [ ] CHK-011 [P0] REQ-006: `ls -d $SK/scripts/fixtures/workflow-*/ | rg -c .` prints at least `7`
-- [ ] CHK-012 [P1] REQ-008: `SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 | rg -c 'child-write-refused'` prints nothing
+- [ ] CHK-012 [P1] REQ-008: V-008 in `acceptance-criteria.md` prints nothing, so the verb exists and is not refused
 <!-- /ANCHOR:testing -->
 
 ---
@@ -245,7 +247,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 9 | 0 of 9 done |
+| Tasks | 14 | 0 of 14 done |
 | REQ rows | 8 | 0 of 8 done |
 | Acceptance rows | 14 | 0 of 14 done |
 
@@ -285,8 +287,8 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-032 [P1] No dependency is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/package.json` prints nothing
-- [ ] CHK-033 [P2] No license or notice file changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'licen[cs]e'` prints nothing
+- [ ] CHK-032 [P1] No dependency is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/package.json` prints nothing
+- [ ] CHK-033 [P2] No license or notice file changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'licen[cs]e'` prints nothing
 <!-- /ANCHOR:compliance-verify -->
 
 ---

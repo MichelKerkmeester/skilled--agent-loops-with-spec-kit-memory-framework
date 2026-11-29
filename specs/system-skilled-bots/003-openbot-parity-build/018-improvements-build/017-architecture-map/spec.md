@@ -31,7 +31,7 @@ last_updated_by: "018-plan-writer"
 | **Phase** | 17 of 19 |
 | **Predecessor** | `016-guide-refresh` |
 | **Successor** | `018-channel-setup` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -178,11 +178,11 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-004 | MAP-01 | Product voice: no spec id, `specs/` path, phase talk or "packet" | The product-voice check below exits 1 |
 | REQ-005 | MAP-01 | Every module in `runtime/lib/*.ts` is named | The module check below prints nothing |
 | REQ-006 | MAP-01 | Every top-level verb in `bots --help` is named | The verb check below prints nothing |
-| REQ-007 | MAP-01 | A fresh Opus high review passed every claimed connection, with one row for each of the twelve parts | `rg -c '^Final verdict: PASS$' $F/evidence/review.md` prints `1`, and `for p in P01 P02 P03 P04 P05 P06 P07 P08 P09 P10 P11 P12; do rg -q "^\| $p \|" $F/evidence/review.md \|\| echo "no review row for $p"; done` prints nothing |
-| REQ-008 | MAP-02 | The HTML map is a standalone document with an SVG | `head -1 $SK/assets/architecture-map.html \| rg -c -i '^<!doctype html>'` prints `1`, and `rg -c '<svg' $SK/assets/architecture-map.html` prints at least `1` |
-| REQ-009 | MAP-01 | `README.md` and `SKILL.md` link both files, and the routing files are unchanged | `rg -l 'ARCHITECTURE\.md' $SK/README.md $SK/SKILL.md \| rg -c .` prints `2`, and `rg -l 'architecture-map\.html' $SK/README.md $SK/SKILL.md \| rg -c .` prints `2`, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, and `node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK \| rg -c '^OK: parent-skill-check'` prints `1` |
+| REQ-007 | MAP-01 | A fresh Opus high review passed every claimed connection, with one row for each of the twelve parts | `rg -c '^Final verdict: PASS$' $F/evidence/review.md` prints `1`, and V-007 in `acceptance-criteria.md` prints nothing |
+| REQ-008 | MAP-02 | The HTML map is a standalone document with an SVG | V-008 in `acceptance-criteria.md` prints `1`, and `rg -c '<svg' $SK/assets/architecture-map.html` prints at least `1` |
+| REQ-009 | MAP-01 | `README.md` and `SKILL.md` link both files, and the routing files are unchanged | V-009a and V-009b in `acceptance-criteria.md` each print `2`, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, and V-009 there prints `1` |
 | REQ-010 | MAP-01 | Every plan conflict the writer found is fixed in its child's spec docs | `ls $F/evidence/plan-conflicts.md` exits 0, and `rg -c '\| open \|$' $F/evidence/plan-conflicts.md` prints nothing |
-| REQ-011 | MAP-01 | Each of the seven planned connections carries its tag | `for t in event-intake declared-chain declared-workflows grants-and-skills record-provenance channel-health create-mode-rename; do rg -q -F "[planned: $t]" $SK/ARCHITECTURE.md \|\| echo "no tag $t"; done` prints nothing |
+| REQ-011 | MAP-01 | Each of the seven planned connections carries its tag | The tags check in `acceptance-criteria.md` prints nothing |
 
 ### P1 - Required (complete OR user-approved deferral)
 

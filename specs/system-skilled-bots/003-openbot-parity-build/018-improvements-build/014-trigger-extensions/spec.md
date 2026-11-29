@@ -42,7 +42,7 @@ A polling bot has no cursor on the cron trigger, the intake has no polling recon
 | **Phase** | 14 of 19 |
 | **Predecessor** | `013-grants-and-skills` |
 | **Successor** | `015-create-mode-rename` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -88,18 +88,8 @@ A polling bot resumes from its cursor, the intake reconciles by poll under one k
 Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
 
 ```text
-$ sed -n 90,100p $RT/lib/routine.ts
-      return { ok: false, reason: 'routine-field-invalid', detail: `starts[${index}]: ${parsed.reason}` };
-    }
-    starts.push(parsed.value);
-  }
-
-  if (starts.length > 1) {
-    const detail = `routine.starts holds ${starts.length} entries; one start is supported`;
-    const cronCount = starts.filter((start) => start.kind === 'cron').length;
-    if (cronCount >= 2) return { ok: false, reason: 'routine-starts-multiple-cron', detail };
-    if (cronCount === 1 && starts[0]?.kind !== 'cron') {
-      return { ok: false, reason: 'routine-starts-cron-not-first', detail };
+$ rg -c 'routine-starts-multiple-cron' $RT/lib/routine.ts
+1
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -210,7 +200,7 @@ None. Every requirement above is P0.
 | Dependency | `018.013` `013-grants-and-skills`, in wave W30 | W31 waits until the unit is merged | W31 runs after W30, so the unit is merged first |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | `bots.cjs` has twelve owners across W21 to W33 | Med | One wave each. A held runtime unit holds every later one |
-| Risk | CLI usage checks run before the child bar | Low | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
+| Risk | CLI usage checks run before the child bar | Low | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |
 | Risk | The ClickUp shared key may not be rebuildable from a poll | High | 014 T001 decides before any poller. If it cannot be rebuilt, 014 adds a second marker and 010's key stays |
 <!-- /ANCHOR:risks -->
 
@@ -257,7 +247,7 @@ None. Every requirement above is P0.
 |---------|-------------|--------|------------|------------|
 | R-001 | A Vibe worker invents a line or flag | H | M | Z2 and each child's row tests. Briefs name the exact REQ text |
 | R-002 | `bots.cjs` has twelve owners across W21 to W33 | M | M | One wave each. A held runtime unit holds every later one |
-| R-003 | CLI usage checks run before the child bar | L | L | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
+| R-003 | CLI usage checks run before the child bar | L | L | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |
 | R-004 | The ClickUp shared key may not be rebuildable from a poll | H | M | 014 T001 decides before any poller. If it cannot be rebuilt, 014 adds a second marker and 010's key stays |
 
 ---

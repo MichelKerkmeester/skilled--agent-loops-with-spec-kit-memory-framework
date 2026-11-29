@@ -49,7 +49,7 @@ A stored answer does not say whether it came from the terminal or a chat, a memo
 | **Phase** | 8 of 19 |
 | **Predecessor** | `007-channel-health` |
 | **Successor** | `009-screen-commands` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -189,7 +189,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-005 | IO-23 | A finished run row prints its duration | `vt status.vitest.ts IO-23` prints `1` |
 | REQ-006 | WF-14 | A run drained from `enqueue --event-id` shows the event key. A `bots run` run shows null for both | `vt run-record.vitest.ts WF-14` prints `1` |
 | REQ-007 | IO-34 | Unregistering an identity with two rows prints two | `vt status-index.vitest.ts IO-34` prints `1` |
-| REQ-008 | IO-15 | `runs` is not refused inside a bot run | `SKILLED_BOT_RUN_ID=x node $B runs 2>&1 \| head -1 \| rg -c -e 'unknown verb' -e 'child-write-refused'` prints nothing |
+| REQ-008 | IO-15 | `runs` is not refused inside a bot run | V-008 in `acceptance-criteria.md` prints nothing |
 
 ### P1 - Required (complete OR user-approved deferral)
 

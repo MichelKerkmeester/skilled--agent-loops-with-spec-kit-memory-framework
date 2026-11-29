@@ -83,7 +83,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 
 | Surface | Current Role | Action | Verification |
 |---------|--------------|--------|--------------|
-| `$SK/ARCHITECTURE.md` | Owns the map: every part as built and as planned, each connection tagged, every current-state claim citing `path:line` (D1, D5) | update | REQ-001 to REQ-006 |
+| `$SK/ARCHITECTURE.md` | Owns the map: every part as built and as planned, each connection tagged, every current-state claim citing `path:line` (D1, D5) | update | REQ-001 to REQ-006, REQ-011 |
 | `$SK/assets/architecture-map.html` | Owns the standalone HTML map, opening with `<!doctype html>` and drawing inline SVG (D2) | update | REQ-008 |
 | `$SK/README.md` and `$SK/SKILL.md` | Own the two link lines to both files (D4, D8) | update | REQ-009 |
 | `$F/evidence/review.md` | Owns the Opus high record, whose last line reads `Final verdict: PASS` (D3) | update | REQ-007 |
@@ -99,7 +99,7 @@ Required inventories:
 - Same-class producers: `rg -n '\[planned: |\[built: ' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html`.
 - Consumers of changed symbols: `rg -n 'ARCHITECTURE\.md|architecture-map\.html' $SK/README.md $SK/SKILL.md`.
 - Matrix axes: the axes are the two product files and the two tag states, `[planned: <child slug>]` and `[built: <child slug>]`. The required rows are REQ-005 and REQ-006, the 51 modules and the 19 verbs.
-- Algorithm invariant: the invariant is that every current-state claim cites `path:line` and every planned connection carries a child slug (D5). The adversarial cases are a `Waived` row, which shows no connection (D5) and a failure class, which is written in backticks and never in double quotes (D9).
+- Algorithm invariant: the invariant is that every current-state claim cites `path:line` and every planned connection carries a child slug (D5). The adversarial case is a `Waived` row, which shows no connection (D5).
 <!-- /ANCHOR:affected-surfaces -->
 
 
@@ -113,7 +113,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
 | W1 | 1 | T001 (orchestrator) confirm `017-user-and-install-guides` has merged, write `Base:` | `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha |
-| W2 | 0 | T002 `HANDOFF ARCHITECTURE`: the top orchestrator dispatches Fable 5.2 high to read the code and write `ARCHITECTURE.md`, the HTML map through `/design:diagram` and `evidence/plan-conflicts.md`, which also covers `018-channel-setup` and `019-first-run-setup` and reads the parity interaction spec and key map of `016.004`. T003 a fresh Opus high agent checks every claimed connection and writes `evidence/review.md`. T004 on `REVISE`, one Fable high revision pass and one Opus high re-check | REQ-001 to REQ-008 |
+| W2 | 0 | T002 `HANDOFF ARCHITECTURE`: the top orchestrator dispatches Fable 5.2 high to read the code and write `ARCHITECTURE.md`, the HTML map through `/design:diagram` and `evidence/plan-conflicts.md`, which also covers `018-channel-setup` and `019-first-run-setup` and reads the parity interaction spec and key map of `016.004`. T003 a fresh Opus high agent checks every claimed connection and writes `evidence/review.md`. T004 on `REVISE`, one Fable high revision pass and one Opus high re-check | REQ-001 to REQ-008, REQ-011 |
 | W3 | 2 | T005 the link lines in `README.md` and `SKILL.md`, one worker each. T006 one Vibe brief per spec file `plan-conflicts.md` names, each marking its row `\| fixed \|` | REQ-009, REQ-010 |
 | W4 | 1 | Z2, then Z4 | S7 |
 <!-- /ANCHOR:phases -->
@@ -148,7 +148,7 @@ The whole-gate checks the goal names:
 | Goal 4 | The module and verb loops print nothing |
 | Goal 5 | `evidence/review.md` prints `1` for `Final verdict: PASS` |
 | Goal 6 | Both link lines print at least `1`, the leaf manifest check exits 0 and no plan conflict is left open |
-| Goal 7 | `validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` |
+| Goal 7 | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` |
 <!-- /ANCHOR:testing -->
 
 ---
@@ -193,7 +193,7 @@ The whole-gate checks the goal names:
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
 | `017` `017-user-and-install-guides` | None, it merges before W19 | `018.017` |
-| `016.004` `004-claude-code-ui-parity` | Its research, review and operator approval | `018.017` |
+| `016.004` `004-claude-code-ui-parity` | Its research and review, merged with both design files. Operator approval gates only the screen children | `018.017` |
 | `018.017` `017-architecture-map` | `017` merged, and `016.004` merged with its `design/interaction-spec.md` and `design/key-map.md` | `018.001` to `018.016`, `018.018` and `018.019` |
 
 The table lists the edges that reach this child. The 018 plan holds the full map.

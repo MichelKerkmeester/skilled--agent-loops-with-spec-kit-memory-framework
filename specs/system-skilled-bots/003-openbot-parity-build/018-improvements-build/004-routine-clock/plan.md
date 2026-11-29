@@ -153,7 +153,7 @@ Whole-gate checks the goal names:
 - The child-write bar: the loop over `"run x"`, `drain` and `"schedule preview x"` prints `3` lines starting `bots: child-write-refused`.
 - The playbook validator: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - The review: `evidence/review.md` holds at least one `fable` `medium` `pass` row and no `fail` row.
-- Strict validation: `validate.sh` prints `RESULT: PASSED` and no acceptance row reads `Unmet`.
+- Strict validation: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`.
 <!-- /ANCHOR:testing -->
 
 ---
@@ -269,7 +269,7 @@ Each unit merges into `system-skilled-bots` before W23, in file order.
 |-----------|-------------|------------------|--------|
 | M1 | Setup done | `Base: <sha>` is written in `implementation-summary.md` | W1 |
 | M2 | The last build wave verified | REQ-004 passes and the `diff` of the two `routines.json` copies prints nothing | W4 |
-| M3 | The tail done | S7: `validate.sh` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W7 |
+| M3 | The tail done | S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W7 |
 <!-- /ANCHOR:milestones -->
 
 ---

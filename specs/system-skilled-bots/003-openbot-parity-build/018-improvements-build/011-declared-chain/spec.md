@@ -42,7 +42,7 @@ An operator has no declared chain for the drain to follow, nothing stores an app
 | **Phase** | 11 of 19 |
 | **Predecessor** | `010-event-intake` |
 | **Successor** | `012-channel-messages` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -156,7 +156,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-002 | WF-10 | A chain file edited after approval makes the drain enqueue nothing | `vt chain.vitest.ts "WF-10 drift"` prints `1` |
 | REQ-003 | WF-10 | A failed step enqueues nothing, a ninth step is refused and no step runs twice | `vt chain.vitest.ts "WF-10 bounds"` prints `1` |
 | REQ-004 | WF-10 | `bots enqueue` under the run marker still exits 2 with `child-write-refused` | `vt chain.vitest.ts "WF-10 bar"` prints `1` |
-| REQ-005 | WF-10 | Approve is refused inside a bot run before its own argument checks, with and without an id | `bash -c 'for v in "workflow approve x" "workflow approve"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 \| head -1; done' \| rg -c '^bots: child-write-refused'` prints `2` |
+| REQ-005 | WF-10 | Approve is refused inside a bot run before its own argument checks, with and without an id | V-005 in `acceptance-criteria.md` prints `2` |
 | REQ-006 | WF-10 | A chain-queued run records its workflow and step | `vt chain.vitest.ts "WF-10 record"` prints `1` |
 
 Each `vt` check prints `1`.
@@ -196,7 +196,7 @@ None. Every requirement above is P0.
 | Dependency | `018.010` | The phase order breaks, because the phase before this one must be merged first | The phase waits for 018.010 to merge before its first wave starts |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each. A held runtime unit holds every later one |
-| Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
+| Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |
 <!-- /ANCHOR:risks -->
 
 ---
@@ -242,7 +242,7 @@ None. Every requirement above is P0.
 |---------|-------------|--------|------------|------------|
 | R-001 | A Vibe worker invents a line or flag | H | M | Z2 and each child's row tests. Briefs name the exact REQ text |
 | R-002 | `bots.cjs` has twelve owners across W21 to W33 | H | M | One wave each. A held runtime unit holds every later one |
-| R-003 | CLI usage checks run before the child bar | M | M | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
+| R-003 | CLI usage checks run before the child bar | M | M | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |
 
 ---
 

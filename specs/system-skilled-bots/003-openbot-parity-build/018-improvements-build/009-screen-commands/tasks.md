@@ -85,12 +85,12 @@ BLOCKED with its output, holds the unit and stops the wave.
 ## Phase 2: Implementation
 
 - [ ] T001 [W1] [P] The delta was written in the plan unit (`$F/design/key-map-delta.md`) and is superseded by the parity key map (Q042). Verify: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` (REQ-006). The check fails until the operator approves the parity key map. T001 waits for that, and the crate wave waits for T001.
-- [ ] T002 [W1] [P] `conversation.ts`, `bots.cjs` and tests (IO-33) (`$RT/lib/conversation.ts`, `$B`, `$RT/tests/cli-chat.vitest.ts`, `$RT/tests/conversation.vitest.ts`). Verify: `vt cli-chat.vitest.ts IO-33` prints `1` (REQ-004). REQ-006 fails until the operator approves the parity key map.
+- [ ] T002 [W1] [P] `conversation.ts`, `bots.cjs` and tests (IO-33) (`$RT/lib/conversation.ts`, `$B`, `$RT/tests/cli-chat.vitest.ts`, `$RT/tests/conversation.vitest.ts`). Verify: `vt cli-chat.vitest.ts IO-33` prints `1` (REQ-004), and REQ-007 V-012 in `acceptance-criteria.md` prints nothing. REQ-006 fails until the operator approves the parity key map.
 - [ ] T003 [W2] IO-12: Turn the palette into a command surface with operator verbs: run now, pause, resume, enable, disable, open item, go to bot (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/cli.rs`, `$CR/tests/render_keys.rs`). It follows the approved parity key map and interaction spec of `016.004`. Verify: `ct io_12_` prints at least `1` (REQ-001).
 - [ ] T004 [W2] IO-25: List ergonomics on every tab: `/` filter, `Enter` drill-in from Activity and Routines, `r` refresh, `j` and `k`, and `?` as a help view (`$CR/src/view/panes.rs`, `$CR/src/view/footer.rs`, `$CR/tests/panes.rs`). It follows the approved parity key map and interaction spec of `016.004`. Verify: `ct io_25_` prints at least `1` (REQ-002).
 - [ ] T005 [W2] IO-30: Add a first-run check page to the screen that names what is installed and what is missing (`$CR/src/view/mod.rs` and `$CR/tests/panes.rs`). Verify: `ct io_30_` prints at least `1` (REQ-003).
 - [ ] T006 [W2] IO-33 picker: List a bot's conversations and pick one on the chat tab (`$CR/src/data.rs`, `$CR/tests/chat.rs`). Verify: `ct io_33_` prints at least `1` (REQ-005).
-- [ ] T007 [W3] [P] `$CR/README.md` and contracts (`$CR/README.md`, `$P/contracts/cli-json.md`). Verify: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE" -- $CR/README.md | rg -c '^\+| '` prints at least `6`, one added key-table row for each new key.
+- [ ] T007 [W3] [P] `$CR/README.md` and contracts (`$CR/README.md`, `$P/contracts/cli-json.md`). Verify: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE" -- $CR/README.md | rg -c '^\+\| '` prints at least `6`, one added key-table row for each new key.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -111,7 +111,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 1 | T001 waits for the parity key map of `016.004` to be approved. 009's delta was written in the plan unit and is superseded by that map (Q042). T002 `conversation.ts`, `bots.cjs` and tests (IO-33) | REQ-004. REQ-006 fails until the parity key map is approved |
+| W1 | 1 | T001 waits for the parity key map of `016.004` to be approved. 009's delta was written in the plan unit and is superseded by that map (Q042). T002 `conversation.ts`, `bots.cjs` and tests (IO-33) | REQ-004, REQ-007. REQ-006 fails until the parity key map is approved |
 | W2 | 1 | T003 to T006, one crate worker in sequence: IO-12, IO-25, IO-30, IO-33 picker | REQ-001, REQ-002, REQ-003, REQ-005 |
 | W3 | 2 | T007 `$CR/README.md` and contracts. Z1 runs after T007 | The README key table lists each new key |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
@@ -142,9 +142,9 @@ The criteria in goal.md decide done. In helper form they are:
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
 
-- **Specification**: `spec.md` holds the four rows, the six REQ rows, the four D rows and the Measured Behavior capture.
+- **Specification**: `spec.md` holds the four rows, the seven REQ rows, the four D rows and the Measured Behavior capture.
 - **Plan**: `plan.md` holds the six waves, the affected surfaces, the rollback plan and ADR-001.
-- **Acceptance**: `acceptance-criteria.md` holds the eleven AC rows that decide closure.
+- **Acceptance**: `acceptance-criteria.md` holds the twelve AC rows that decide closure.
 - **Goal**: `goal.md` holds the durable directive and the seven criteria that decide done.
 - **Parent spec**: `../spec.md` holds the 018 improvements-build phase parent and its nineteen children.
 - **Build packet**: `../../spec.md` holds the 003-openbot-parity-build packet this phase belongs to.
@@ -163,6 +163,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
 
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
+
 A failed verify gets one retry on the same task, files and verify. Then the task is marked `[B]` BLOCKED with its output, the unit is held and the wave stops.
 
 - [ ] CHK-001 [P0] Every task marked `[x]` carries its verify command, its full output and its exit status in the worker's report.
@@ -177,7 +179,7 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 - [ ] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
 - [ ] CHK-004 [P0] 018.017, 018.007 and 018.008 have merged into `system-skilled-bots`, and each Measured Behavior check of `spec.md` still shows the gap.
 - [ ] CHK-005 [P0] The parity key map is approved, and 009's delta is superseded by it (Q042): `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` (REQ-006).
-- [ ] CHK-006 [P1] `spec.md` scope is unchanged since the plan unit wrote it, so the four rows and the six REQ rows still read as planned.
+- [ ] CHK-006 [P1] `spec.md` scope is unchanged since the plan unit wrote it, so the four rows and the seven REQ rows still read as planned.
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -220,8 +222,8 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 ## Security
 
 - [ ] CHK-020 [P0] The child-write bar still prints its count (S4): `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
-- [ ] CHK-021 [P0] `bots chat <id> --list [--json]` is a read and stays open inside a bot run (D4): `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs chat x --list` prints the list and no `child-write-refused` line.
-- [ ] CHK-022 [P1] NFR-S01 holds: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/src $RT/lib/conversation.ts $B` adds no credential and no network call.
+- [ ] CHK-021 [P0] `bots chat <id> --list [--json]` is a read and stays open inside a bot run (D4): V-012 in `acceptance-criteria.md` prints nothing. It prints `1` today.
+- [ ] CHK-022 [P1] NFR-S01 holds: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/src $RT/lib/conversation.ts $B` adds no credential and no network call.
 <!-- /ANCHOR:security -->
 
 ---
@@ -240,7 +242,7 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-027 [P1] `$CR/design/chat-mockups.md` and its 010 packet copy change in one commit when a frame changes (R-001): `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` names both or neither.
+- [ ] CHK-027 [P1] `$CR/design/chat-mockups.md` and its 010 packet copy change in one commit when a frame changes (R-001): `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` names both or neither.
 - [ ] CHK-028 [P1] `design/key-map-delta.md` sits under `$F/design/`, and no file outside the Files list is added.
 - [ ] CHK-029 [P2] `$F/scratch/` holds only working notes, and no doc links into it.
 <!-- /ANCHOR:file-org -->
@@ -252,9 +254,9 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 
 | Item | Count | Done |
 |------|-------|------|
-| Tasks | 8 | 0 of 8 done |
-| REQ rows | 6 | 0 of 6 done |
-| Acceptance rows | 11 | 0 of 11 done |
+| Tasks | 13 | 0 of 13 done |
+| REQ rows | 7 | 0 of 7 done |
+| Acceptance rows | 12 | 0 of 12 done |
 
 **Verification Date**: 2026-11-29
 <!-- /ANCHOR:summary -->
@@ -294,7 +296,7 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-039 [P1] No dependency is added, so no licence changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` names no `Cargo.toml`, `Cargo.lock` or `package.json`.
+- [ ] CHK-039 [P1] No dependency is added, so no licence changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` names no `Cargo.toml`, `Cargo.lock` or `package.json`.
 - [ ] CHK-040 [P1] NFR-S01 holds: the change adds no credential and no network surface.
 - [ ] CHK-041 [P2] No data handling changes: the change writes no file under the bots state root.
 <!-- /ANCHOR:compliance-verify -->
@@ -305,7 +307,7 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 ## L3+: Documentation Verification
 
 - [ ] CHK-042 [P1] `spec.md`, `plan.md` and `tasks.md` agree on the six waves and the four rows.
-- [ ] CHK-043 [P1] `acceptance-criteria.md` and `tasks.md` name the same six REQ checks.
+- [ ] CHK-043 [P1] `acceptance-criteria.md` and `tasks.md` name the same seven REQ checks.
 - [ ] CHK-044 [P2] `implementation-summary.md` keeps the `Base:` line T000 wrote.
 <!-- /ANCHOR:docs-verify -->
 

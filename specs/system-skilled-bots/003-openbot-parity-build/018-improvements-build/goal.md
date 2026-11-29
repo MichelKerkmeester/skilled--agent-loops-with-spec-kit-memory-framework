@@ -119,7 +119,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `check-goal.cjs` on this folder prints `RESULT: PASSED (5/5 checks)` and `goal.cjs packet` reports `packet_budget=ok` |
-| Nineteen children planned | Done | Each child holds spec, plan, tasks, acceptance criteria, goal and implementation summary, and `validate.sh --recursive --strict` passes |
+| Nineteen children planned | Done | Each child holds spec, plan, tasks, acceptance criteria, goal and implementation summary, and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive --strict` passes |
 | Build | Pending | Nothing is built at `d90d0bcfd1f`. Criterion 2 prints `19`, then the count of children still holding `Unmet` rows, then `57`. Criterion 4 prints `2`, because `intake`, `workflow` and `setup` are unknown verbs today |
 
 ### Deviations and findings

@@ -31,7 +31,7 @@ last_updated_by: "018-plan-writer"
 | **Phase** | 15 of 19 |
 | **Predecessor** | `014-trigger-extensions` |
 | **Successor** | `016-guide-refresh` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -159,14 +159,14 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | WF-06 | No fifth hub mode is built, so the registry keeps four modes. The row closes `Waived` against Q040 | `node -e "console.log(require('./.skilled/skills/system-skilled-bots/mode-registry.json').modes.length)"` prints `4` |
+| REQ-001 | WF-06 | No fifth hub mode is built, so the registry keeps four modes. The row closes `Waived` against Q040 | `node -e "console.log(require('./.skilled/skills/system-skilled-bots/mode-registry.json').modes.length)"` prints `4`. This is a regression guard that passes today and must still pass. |
 | REQ-002 | Rename | T001 lists every file that names the mode on the merged code | `rg -c . $F/scratch/rename-inventory.txt` prints at least `46` |
 | REQ-003 | Rename | The command is `/bots:create` with its three assets | `ls .skilled/commands/bots/create.md .skilled/commands/bots/assets/bots-create-auto.yaml .skilled/commands/bots/assets/bots-create-confirm.yaml .skilled/commands/bots/assets/bots-create-presentation.txt` exits 0 |
 | REQ-004 | Rename | The mode id is `create` and the packet folder is `bots-create/` | `node -e "console.log(require('./.skilled/skills/system-skilled-bots/mode-registry.json').modes.map(m=>m.workflowMode).join(' '))"` prints `create run schedule status`, and `ls $SK/bots-create/SKILL.md` exits 0 |
 | REQ-005 | Rename | No file outside a changelog names the old mode, and no file name holds `bots-author` | The clean-rename check, V-005 of `acceptance-criteria.md`, prints nothing |
-| REQ-006 | Rename | A plain create request routes to the mode | `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "create a bot that posts a daily digest" \| rg -c '"workflowMode":"create"'` prints `1` |
+| REQ-006 | Rename | A plain create request routes to the mode | V-006 in `acceptance-criteria.md` prints `1` |
 | REQ-007 | Rename | The advisor corpus names `/bots:create`, the bridges match the commands and the routing slice holds after the baseline is recaptured | `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `3`, `node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` exits 0, and `cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts` exits 0 |
-| REQ-008 | Rename | The hub passes its own check | `node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK \| rg -c '^OK: parent-skill-check'` prints `1` |
+| REQ-008 | Rename | The hub passes its own check | V-008 in `acceptance-criteria.md` prints `1` |
 | REQ-009 | Rename | The runtime mirrors and the compiled routes carry the new name with no drift | The mirror check, V-009 of `acceptance-criteria.md`, prints nothing, and `/doctor:runtime-mirrors` reports every surface in sync |
 | REQ-010 | Rename | Both guides still pass their classes after the name change | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` and `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` each exit 0 |
 

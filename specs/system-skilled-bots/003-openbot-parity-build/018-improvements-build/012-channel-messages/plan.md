@@ -67,7 +67,7 @@ Channel adapters with shared shapes
 - **`$RT/lib/channel-approval.ts`**: Rewrites the prompt in place on a terminal answer (D2)
 - **`$RT/lib/channel-queue.ts`**: Ends a send outside 24 hours `failed` before any network call (D1)
 - **`$B`**: Shows the closed window through `channel list` (REQ-002)
-- **`$RT/tests/channel-transports.vitest.ts`**: Holds the `IO-28`, `IO-27` and `IO-38` tests (REQ-001, REQ-003, REQ-004)
+- **`$RT/tests/channel-transports.vitest.ts`**: Holds the `IO-28`, `IO-27`, `IO-38` and `IO-27 telegram` tests (REQ-001, REQ-003, REQ-004, REQ-005)
 - **`$RT/tests/channel-conformance.vitest.ts`**: Holds the transports' agreement on the edit and thread shapes (D2, D3)
 - **`$RT/tests/cli-channel.vitest.ts`**: Holds the `IO-28` test for `channel list` (REQ-002)
 - **`$P/contracts/records.md` section 14**: Records the closed-window failure (D1)
@@ -100,7 +100,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 Required inventories:
 - Same-class producers: `rg -n 'edit: false' $RT/lib/*.ts` names every transport declaration that gains `edit: true` (D2), and `rg -n 'whatsapp-window-closed' $RT/lib` names every place the refusal is raised (D1).
 - Consumers of changed symbols: `rg -n -e thread_ts -e "chat\.update" $RT/lib` names every reader of the thread and edit shapes (D2, D3), and `rg -n 'channel list' $B $P/contracts/records.md $P/contracts/refusals.md` names every page that quotes the closed window (REQ-002).
-- Matrix axes: the transport (WhatsApp, Slack, Telegram), the answer (an open answer, a terminal answer), the window (inside 24 hours, outside 24 hours) and the post (the first post of a run, a later post). The required rows are REQ-001 to REQ-004.
+- Matrix axes: the transport (WhatsApp, Slack, Telegram), the answer (an open answer, a terminal answer), the window (inside 24 hours, outside 24 hours) and the post (the first post of a run, a later post). The required rows are REQ-001 to REQ-005.
 - Algorithm invariant: a send outside 24 hours ends `failed` with `whatsapp-window-closed` before any network call. A prompt is rewritten on any answer, a terminal answer included. The first Slack `ts` is carried as `thread_ts` on later messages of the run. The adversarial cases are the last inbound 25 hours ago, a terminal answer and a run whose first post is its only post.
 <!-- /ANCHOR:affected-surfaces -->
 
@@ -115,7 +115,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
 | W1 | 1 | T001 `channel.ts` and `channel-queue.ts` shared shapes for all three rows | `npm run typecheck` exits 0 |
-| W2 | 3 | T002 `channel-whatsapp.ts`. T003 `channel-slack.ts`, two briefs. T004 `channel-telegram.ts` and `channel-approval.ts` | REQ-001, REQ-003, REQ-004 |
+| W2 | 3 | T002 `channel-whatsapp.ts`. T003 `channel-slack.ts`, two briefs. T004 `channel-telegram.ts` and `channel-approval.ts` | REQ-001, REQ-003, REQ-004, REQ-005 |
 | W3 | 2 | T005 `bots.cjs` and the `cli-channel` test. T006 contracts and Z1 | REQ-002 |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 <!-- /ANCHOR:phases -->
@@ -131,6 +131,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | REQ-002 | `$RT/tests/cli-channel.vitest.ts` | `describe('IO-28 ...')` | `vt cli-channel.vitest.ts IO-28` |
 | REQ-003 | `$RT/tests/channel-transports.vitest.ts` | `describe('IO-27 ...')` | `vt channel-transports.vitest.ts IO-27` |
 | REQ-004 | `$RT/tests/channel-transports.vitest.ts` | `describe('IO-38 ...')` | `vt channel-transports.vitest.ts IO-38` |
+| REQ-005 | `$RT/tests/channel-transports.vitest.ts` | `describe('IO-27 telegram ...')` | `vt channel-transports.vitest.ts "IO-27 telegram"` |
 
 The whole-gate checks the goal names, run from the repository root:
 
@@ -248,7 +249,7 @@ Z4 gates
 | Milestone | Description | Success Criteria | Target |
 |-----------|-------------|------------------|--------|
 | M1 | Setup done | `Base: <sha>` is written in `implementation-summary.md` | W1 |
-| M2 | The last build wave verified | REQ-001 to REQ-004: `vt channel-transports.vitest.ts IO-28`, `vt channel-transports.vitest.ts IO-27`, `vt channel-transports.vitest.ts IO-38` and `vt cli-channel.vitest.ts IO-28` each print `1` | W3 |
+| M2 | The last build wave verified | REQ-001 to REQ-005: `vt channel-transports.vitest.ts IO-28`, `vt channel-transports.vitest.ts IO-27`, `vt channel-transports.vitest.ts IO-38`, `vt channel-transports.vitest.ts "IO-27 telegram"` and `vt cli-channel.vitest.ts IO-28` each print `1` | W3 |
 | M3 | The tail done | S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/012-channel-messages --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W6 |
 <!-- /ANCHOR:milestones -->
 

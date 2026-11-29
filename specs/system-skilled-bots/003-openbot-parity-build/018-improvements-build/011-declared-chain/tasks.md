@@ -102,7 +102,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: declared-chain]` to `[built: declared-chain]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: declared-chain]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 - [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: declared-chain]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -130,7 +130,7 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] **S4** `bash -c 'for v in "run x" drain "workflow approve x" "workflow approve" "enqueue x --source t --key k"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`.
 - [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] **S7** `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 - [ ] **SC-007** `ls $RT/lib/chain.ts` exits 0, `rg -c 'enqueue' $RT/lib/chain.ts` prints nothing, and `rg -c 'enqueue' $RT/lib/request-drain.ts` prints at least `1`, so only the drain holds the enqueue call.
 <!-- /ANCHOR:completion -->
 
@@ -143,7 +143,7 @@ The criteria in goal.md decide done. In helper form they are:
 - **Plan**: `plan.md` holds the file list, the waves and the sizing.
 - **Acceptance**: `acceptance-criteria.md` holds the thirteen acceptance rows that decide closure.
 - **Goal**: `goal.md` holds the completion criteria that decide done.
-- **Parent spec**: `../spec.md` holds the 018 improvements build, its nineteen children and the D1 to D9 decisions.
+- **Parent spec**: `../spec.md` holds the 018 improvements build and its nineteen children, and `../goal.md` holds the D1 to D9 decisions.
 - **Parent packet spec**: `../../spec.md` holds the 003 openbot parity build, the packet this phase sits under.
 <!-- /ANCHOR:cross-refs -->
 
@@ -160,10 +160,12 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
 
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
+
 A blocked task gets one retry on the same task, files and verify, then marks `[B]` with its output and holds the wave.
 
 - [ ] CHK-001 [P0] A failed verify gets one retry on the same task, files and verify, then marks `[B]` with its output and holds the wave: `rg -c '^- \[B\]' $F/tasks.md` prints nothing when the phase closes
-- [ ] CHK-002 [P1] No task is marked `[x]` before its verify passed: `rg -c '^- \[x\] T[0-9]{3}' $F/tasks.md` prints `0` until the first verify passes
+- [ ] CHK-002 [P1] No task is marked `[x]` before its verify passed: `rg -c '^- \[x\] T[0-9]{3}' $F/tasks.md` prints nothing until the first verify passes
 <!-- /ANCHOR:protocol -->
 
 ---
@@ -219,7 +221,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 - [ ] CHK-019 [P0] S4, the child-write bar: `bash -c 'for v in "run x" drain "workflow approve x" "workflow approve" "enqueue x --source t --key k"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`
 - [ ] CHK-020 [P0] D2 and NFR-S01: approve is refused inside a bot run: `SKILLED_BOT_RUN_ID=x node $B workflow approve x 2>&1 | head -1 | rg -c '^bots: child-write-refused'` prints `1`
 - [ ] CHK-021 [P0] D2: the refusal text is recorded: `rg -c 'workflow runs no write inside a bot run' $P/contracts/refusals.md` prints at least `1`
-- [ ] CHK-022 [P1] D5: `drain` and `enqueue` stay in `CHILD_REFUSED_VERBS`: `rg -c "'enqueue'" $B` prints at least `1` and `rg -c "'drain'" $B` prints at least `1`
+- [ ] CHK-022 [P1] D5: `drain` and `enqueue` stay in `CHILD_REFUSED_VERBS`: `rg -c "'enqueue'" $B` prints at least `1` and `rg -c "'drain'" $B` prints at least `1`. This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:security -->
 
 ---
@@ -228,7 +230,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 ## Documentation
 
 - [ ] CHK-023 [P0] Z1's surface sync ran: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`
-- [ ] CHK-024 [P1] `$P/contracts/records.md` names the run record's `workflow` group: `rg -c 'workflow' $P/contracts/records.md` prints at least `1`
+- [ ] CHK-024 [P1] `$P/contracts/records.md` names the chain's step cap beside the run record's `workflow` group: `rg -c 'CHAIN_STEP_CAP' $P/contracts/records.md` prints at least `1`
 - [ ] CHK-025 [P1] `$P/contracts/refusals.md` and `$RT/lib/README.md` quote the new refusal and the chain: `rg -c 'workflow runs no write inside a bot run' $P/contracts/refusals.md` prints at least `1`, and `rg -c -F 'chain.ts' $RT/lib/README.md` prints at least `1`
 <!-- /ANCHOR:docs -->
 
@@ -248,7 +250,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 8 | 0 of 8 done |
+| Tasks | 13 | 0 of 13 done |
 | REQ rows | 6 | 0 of 6 done |
 | Acceptance rows | 13 | 0 of 13 done |
 
@@ -263,7 +265,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 - [ ] CHK-028 [P0] D1: the actor is the drain, so `chain.ts` holds no enqueue call: `ls $RT/lib/chain.ts` exits 0, `rg -c 'enqueue' $RT/lib/chain.ts` prints nothing, and `rg -c 'enqueue' $RT/lib/request-drain.ts` prints at least `1`
 - [ ] CHK-029 [P0] D2: the approved sha256 is stored by the installer: `rg -c 'sha256' $RT/lib/installer.ts` prints at least `1`
 - [ ] CHK-030 [P1] D2: the approved hash lives under the state root: `rg -c 'sha256' $RT/lib/state-root.ts` prints at least `1`
-- [ ] CHK-031 [P1] D6: the drain hook sets the run record's `workflow` group: `rg -c 'workflow' $RT/lib/run-record.ts` prints at least `1`
+- [ ] CHK-031 [P1] D6: the drain hook sets the run record's `workflow` group: `vt chain.vitest.ts "WF-10 record"` prints `1`
 <!-- /ANCHOR:arch-verify -->
 
 ---
@@ -272,7 +274,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 ## L3+: Performance Verification
 
 - [ ] CHK-032 [P1] NFR-P01: the cap is 8, so a ninth step is refused: `vt chain.vitest.ts "WF-10 bounds"` prints `1`
-- [ ] CHK-033 [P2] No benchmark file is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'bench'` prints nothing
+- [ ] CHK-033 [P2] No benchmark file is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'bench'` prints nothing
 <!-- /ANCHOR:perf-verify -->
 
 ---
@@ -280,8 +282,8 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:deploy-ready -->
 ## L3+: Deployment Readiness
 
-- [ ] CHK-034 [P0] No new launchd job or schedule is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/lib/plist-render.ts` prints nothing
-- [ ] CHK-035 [P1] No new config key is added, because the approved hash lives under the state root: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/lib/repo-config.ts` prints nothing
+- [ ] CHK-034 [P0] No new launchd job or schedule is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/lib/plist-render.ts` prints nothing
+- [ ] CHK-035 [P1] No new config key is added, because the approved hash lives under the state root: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/lib/repo-config.ts` prints nothing
 - [ ] CHK-036 [P2] The rollback is one revert of the phase commit: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git log --oneline "$BASE"..HEAD` lists the commits it covers
 <!-- /ANCHOR:deploy-ready -->
 
@@ -290,8 +292,8 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-037 [P1] No dependency is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/package.json` prints nothing
-- [ ] CHK-038 [P2] No license or notice file changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'licen[cs]e'` prints nothing
+- [ ] CHK-037 [P1] No dependency is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/package.json` prints nothing
+- [ ] CHK-038 [P2] No license or notice file changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'licen[cs]e'` prints nothing
 <!-- /ANCHOR:compliance-verify -->
 
 ---

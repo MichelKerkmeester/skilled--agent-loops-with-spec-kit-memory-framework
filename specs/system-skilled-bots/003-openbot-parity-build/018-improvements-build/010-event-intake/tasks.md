@@ -87,10 +87,10 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] T001 [W1] Read the three signing docs and GitHub's redelivery doc, and record the adapter table in `decision-record.md` (`$F/decision-record.md`). Verify: `rg -c '^\| (clickup|github|linear) \|' $F/decision-record.md` prints `3`.
 - [ ] T002 [W2] [P] `event-adapters.ts` (`$RT/lib/event-adapters.ts`). Verify: REQ-002 `vt event-intake.vitest.ts "WF-09 linear"` prints `1`, and REQ-003 `vt event-intake.vitest.ts "WF-09 github"` prints `1`.
 - [ ] T003 [W2] [P] `event-intake.ts` (`$RT/lib/event-intake.ts`). Verify: REQ-001 `vt event-intake.vitest.ts "WF-09 clickup"` prints `1`.
-- [ ] T004 [W2] [P] Fixtures and tests (`$RT/tests/event-intake.vitest.ts` and its fixtures). Verify: REQ-004 `vt event-intake.vitest.ts "WF-09 paused"` prints `1`.
-- [ ] T005 [W2] [P] `request-queue.ts` prune and `repo-config.ts` key (`$RT/lib/request-queue.ts`, `$RT/lib/repo-config.ts`, `$RT/tests/request-queue.vitest.ts`, `$RT/tests/repo-config.vitest.ts`). Verify: REQ-006 `vt request-queue.vitest.ts WF-18` prints `1`.
-- [ ] T006 [W3] [P] `bots.cjs` verb and the `intake` job (`$B`, `$RT/lib/plist-render.ts`). Verify: REQ-005 `SKILLED_BOT_RUN_ID=x node $B intake listen clickup 2>&1 | head -1` prints `bots: child-write-refused`.
-- [ ] T007 [W3] [P] The recipe (`$SK/assets/recipes/clickup-code-review/`). Verify: REQ-007 `vt recipe-gate.vitest.ts WF-13` prints `1` with six recipes present.
+- [ ] T004 [W2] [P] Fixtures and tests (`$RT/tests/event-intake.vitest.ts` and its fixtures). Verify: REQ-004 `vt event-intake.vitest.ts "WF-09 paused"` prints `1`, and REQ-008 `vt event-intake.vitest.ts "WF-09 secret"` prints `1`.
+- [ ] T005 [W2] [P] `request-queue.ts` prune, `repo-config.ts` key, the event key and seen marker in `request-record.ts` and the marker folder in `state-root.ts` (`$RT/lib/request-queue.ts`, `$RT/lib/repo-config.ts`, `$RT/lib/request-record.ts`, `$RT/lib/state-root.ts`, `$RT/tests/request-queue.vitest.ts`, `$RT/tests/repo-config.vitest.ts`). Verify: REQ-006 `vt request-queue.vitest.ts WF-18` prints `1`.
+- [ ] T006 [W3] [P] `bots.cjs` verb `bots intake listen <provider> [--port <n>] [--secret <name>]`, whose secret is a vault name, and the `intake` job (`$B`, `$RT/lib/plist-render.ts`). Verify: REQ-005 V-005 in `acceptance-criteria.md` prints `3`.
+- [ ] T007 [W3] [P] The recipe (`$SK/assets/recipes/clickup-code-review/`). Verify: REQ-007 `vt recipe-gate.vitest.ts WF-13` prints `1`, `ls -d $SK/assets/recipes/clickup-code-review` exits 0, and `ls -d $SK/assets/recipes/*/ | rg -c .` prints `6`.
 - [ ] T008 [W3] [P] Contracts and `lib/README.md` (`$P/contracts/records.md`, `$P/contracts/cli-json.md`, `$P/contracts/refusals.md`, `$RT/lib/README.md`). Verify: `rg -c 'intake-timestamp-stale' $P/contracts/refusals.md` prints at least `1`, and `rg -c 'intake' $P/contracts/cli-json.md` prints at least `1`.
 <!-- /ANCHOR:phase-2 -->
 
@@ -103,7 +103,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: event-intake]` to `[built: event-intake]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: event-intake]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 - [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: event-intake]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -112,8 +112,8 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 1 | T001 read the three signing docs and GitHub's redelivery doc, and record the adapter table in `decision-record.md` | `rg -c '^\| (clickup\|github\|linear) \|' $F/decision-record.md` prints `3` |
-| W2 | 4 | T002 `event-adapters.ts`. T003 `event-intake.ts`. T004 fixtures and tests. T005 `request-queue.ts` prune and `repo-config.ts` key | REQ-001 to REQ-004, REQ-006 |
+| W1 | 1 | T001 read the three signing docs and GitHub's redelivery doc, and record the adapter table in `decision-record.md` | T001's verify prints `3` |
+| W2 | 4 | T002 `event-adapters.ts`. T003 `event-intake.ts`. T004 fixtures and tests. T005 `request-queue.ts` prune and `repo-config.ts` key | REQ-001 to REQ-004, REQ-006, REQ-008 |
 | W3 | 3 | T006 `bots.cjs` verb and the `intake` job. T007 the recipe. T008 contracts and `lib/README.md` | REQ-005, REQ-007 |
 | W4 to W7 | 1 | Z1, Z5, Z2, Z3, Z4 | Tail verifies |
 
@@ -131,7 +131,7 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] **S4** `bash -c 'for v in "run x" drain "intake listen clickup" "intake listen" "intake listen --bogus"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`.
 - [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] **S7** `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 - [ ] **D1** `rg -c "127\.0\.0\.1" $RT/lib/event-intake.ts` prints at least `1`, and `rg -c "0\.0\.0\.0" $RT/lib/event-intake.ts` prints nothing.
 <!-- /ANCHOR:completion -->
 
@@ -140,11 +140,11 @@ The criteria in goal.md decide done. In helper form they are:
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
 
-- **Specification**: `spec.md` holds the problem, the two rows, the nine decisions and the seven REQ rows.
+- **Specification**: `spec.md` holds the problem, the two rows, the eleven decisions and the eight REQ rows.
 - **Plan**: `plan.md` holds the file list, the waves and the sizing.
-- **Acceptance**: `acceptance-criteria.md` holds the fourteen acceptance rows that decide closure.
+- **Acceptance**: `acceptance-criteria.md` holds the fifteen acceptance rows that decide closure.
 - **Goal**: `goal.md` holds the completion criteria that decide done.
-- **Parent spec**: `../spec.md` holds the 018 improvements build, its nineteen children and the D1 to D9 decisions.
+- **Parent spec**: `../spec.md` holds the 018 improvements build and its nineteen children, and `../goal.md` holds the D1 to D9 decisions.
 - **Parent packet spec**: `../../spec.md` holds the 003 openbot parity build, the packet this phase sits under.
 <!-- /ANCHOR:cross-refs -->
 
@@ -161,10 +161,12 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
 
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
+
 A blocked task gets one retry on the same task, files and verify, then marks `[B]` with its output and holds the wave.
 
 - [ ] CHK-001 [P0] A failed verify gets one retry on the same task, files and verify, then marks `[B]` with its output and holds the wave: `rg -c '^- \[B\]' $F/tasks.md` prints nothing when the phase closes
-- [ ] CHK-002 [P1] No task is marked `[x]` before its verify passed: `rg -c '^- \[x\] T[0-9]{3}' $F/tasks.md` prints `0` until the first verify passes
+- [ ] CHK-002 [P1] No task is marked `[x]` before its verify passed: `rg -c '^- \[x\] T[0-9]{3}' $F/tasks.md` prints nothing until the first verify passes
 <!-- /ANCHOR:protocol -->
 
 ---
@@ -173,7 +175,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 ## Pre-Implementation
 
 - [ ] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
-- [ ] CHK-004 [P0] The Measured Behavior gap still shows on the merged code: `rg -c "WHATSAPP_LISTEN_HOST = '127.0.0.1'" $RT/lib/channel-whatsapp.ts` prints at least `1`
+- [ ] CHK-004 [P0] The Measured Behavior gap still shows on the merged code: `SKILLED_BOT_RUN_ID=x node $B intake listen clickup 2>&1 | head -1` prints `bots: unknown verb: intake`
 - [ ] CHK-005 [P0] `018.017`, `018.001`, `018.006`, `018.007`, `018.008` and `018.009` have merged into `system-skilled-bots` before W1 starts
 - [ ] CHK-006 [P1] The three signing docs and GitHub's redelivery doc are read before the adapter table is fixed (D5): `rg -c '^\| (clickup|github|linear) \|' $F/decision-record.md` prints `3`
 <!-- /ANCHOR:pre-impl -->
@@ -249,9 +251,9 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 9 | 0 of 9 done |
-| REQ rows | 7 | 0 of 7 done |
-| Acceptance rows | 14 | 0 of 14 done |
+| Tasks | 14 | 0 of 14 done |
+| REQ rows | 8 | 0 of 8 done |
+| Acceptance rows | 15 | 0 of 15 done |
 
 **Verification Date**: 2026-11-29
 <!-- /ANCHOR:summary -->
@@ -273,7 +275,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 ## L3+: Performance Verification
 
 - [ ] CHK-032 [P1] NFR-P01: each adapter row carries a body limit, so an oversized body is refused: `rg -c '^\| (clickup|github|linear) \|' $F/decision-record.md` prints `3`
-- [ ] CHK-033 [P2] No benchmark file is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'bench'` prints nothing
+- [ ] CHK-033 [P2] No benchmark file is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'bench'` prints nothing
 <!-- /ANCHOR:perf-verify -->
 
 ---
@@ -291,8 +293,8 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-037 [P1] No dependency is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/package.json` prints nothing
-- [ ] CHK-038 [P2] No license or notice file changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'licen[cs]e'` prints nothing
+- [ ] CHK-037 [P1] No dependency is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/package.json` prints nothing
+- [ ] CHK-038 [P2] No license or notice file changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'licen[cs]e'` prints nothing
 <!-- /ANCHOR:compliance-verify -->
 
 ---
@@ -300,7 +302,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:docs-verify -->
 ## L3+: Documentation Verification
 
-- [ ] CHK-039 [P1] `spec.md` and `tasks.md` agree on the seven REQ ids: `rg -c '^\| REQ-00[1-7] \|' $F/spec.md` prints `7`
+- [ ] CHK-039 [P1] `spec.md` and `tasks.md` agree on the eight REQ ids: `rg -c '^\| REQ-00[1-8] \|' $F/spec.md` prints `8`
 - [ ] CHK-040 [P1] `plan.md` and `tasks.md` agree on the three build waves: `rg -c '^\| W[1-3] \|' $F/tasks.md` prints `3`
 - [ ] CHK-041 [P2] `implementation-summary.md` keeps T000's `Base:` line and records the deviations
 <!-- /ANCHOR:docs-verify -->

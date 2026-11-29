@@ -96,7 +96,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Every `bash` block of both guides is run again on the merged code in a `mktemp -d` world, using a copy of 017's `scratch/world.sh` | `evidence/example-runs.md` holds one row per block as the guides now stand, so a block that no longer runs is caught |
 | A provider-bound step reads `Documented, not run here` | The intake is run for real against loopback with signed fixture posts, so the intake is proven and a provider-bound step is not |
 | A feature appears only if its verb or key is in the merged code, and a `Waived` row is not documented | A verb or key that is not in the merged code is not a built surface |
-| The tunnel subsection sits under `## 8. LOOPS AND WORKFLOWS`, with the precheck `curl -fsS -o /dev/null "$BOTS_INTAKE_URL/healthz" \|\| exit 1` | REQ-009 reads the precheck's exit code both ways, and the user guide must name `/healthz` |
+| The tunnel subsection sits under `## 8. LOOPS AND WORKFLOWS`, with the D7 precheck in `spec.md` | REQ-009 reads the precheck's exit code both ways, and the user guide must name `/healthz` |
 | Recipes 6 and 7 are added as `### Recipe 6: A review that starts when a task changes status` and `### Recipe 7: A chain the drain follows` | REQ-010 counts seven `### Recipe N: ` headings in the user guide |
 | One Fable medium pass per guide checks every claim against the code and the voice | REQ-008 reads one `fable \| medium` row per guide with zero wrong claims |
 | The inventory's Verdict column is copied from `results.csv` | REQ-011 compares every `BOT-NNN` row's verdict against its results row and prints `0` |

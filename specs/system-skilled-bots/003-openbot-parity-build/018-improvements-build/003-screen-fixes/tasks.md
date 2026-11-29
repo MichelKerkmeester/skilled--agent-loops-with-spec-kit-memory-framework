@@ -69,7 +69,7 @@ F=$N/003-screen-fixes
 - [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: screen-fixes]` to `[built: screen-fixes]`. It starts only after 018.002 has merged, because 018.002's Z1 and Z5 write the same pages in W21. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: screen-fixes]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 - [ ] Z2 (Fable 5.2 medium, one pass) Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: screen-fixes]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 (Vibe, one worker per file group) One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 (Orchestrator) Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z4 (Orchestrator) Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -95,7 +95,7 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 - [ ] ``rg -c '^\| `--(repo|skilled-tree|mono|ascii|version)' $CR/README.md`` prints `5`.
 <!-- /ANCHOR:completion -->
 
@@ -125,6 +125,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
 
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
+
 A P0 item blocks closure. A P1 item needs a recorded reason before it may defer. A P2 item may defer with its reason written in `implementation-summary.md`.
 
 - [ ] CHK-001 [P0] Every P0 item below is checked before Z4 runs the gates.
@@ -137,7 +139,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 ## Pre-Implementation
 
 - [ ] CHK-003 [P0] T000 wrote a sha: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
-- [ ] CHK-004 [P0] 018.017 and 018.001 have merged, so `view/overlay.rs`, `keys.rs` and `channel-whatsapp.ts` are in file order, and 016.004 is approved, the Claude Code parity key map and interaction spec this child's screen work follows: `git log --oneline -1 -- $CR/src/view/overlay.rs $CR/src/keys.rs $RT/lib/channel-whatsapp.ts` exits 0.
+- [ ] CHK-004 [P0] 018.017 and 018.001 have merged, so `view/overlay.rs`, `keys.rs` and `channel-whatsapp.ts` are in file order, and 016.004 is approved, the Claude Code parity key map and interaction spec this child's screen work follows: `rg -c 'mayStartFromChat' $RT/lib/channel-whatsapp.ts` prints at least `1`, `test -f $SK/ARCHITECTURE.md` exits 0, and `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`.
 - [ ] CHK-005 [P0] The Measured Behavior check still shows the gap: `rg -n -e F030 -e F041 -e F105 -e F106 -e F107 -e F108 -e F109 -e F110 -e F112 -e F113 -e F114 $P/015-deep-review/review/fix-ledger.md | rg -c deferred` prints `11`.
 - [ ] CHK-006 [P1] The five decisions are read before the first edit: `rg -c '^\| D[1-5] \|' $F/spec.md` prints `5`.
 <!-- /ANCHOR:pre-impl -->
@@ -150,7 +152,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 - [ ] CHK-007 [P0] `cargo fmt --check --manifest-path $CR/Cargo.toml` exits 0.
 - [ ] CHK-008 [P0] `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0.
 - [ ] CHK-009 [P0] `cd $RT && npm run typecheck` exits 0.
-- [ ] CHK-010 [P1] D5 holds, so only the three crate test files changed: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- $CR/tests` prints only `chat.rs`, `answer_flow.rs` and `panes.rs`.
+- [ ] CHK-010 [P1] D5 holds, so only the three crate test files changed: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- $CR/tests` prints only `chat.rs`, `answer_flow.rs` and `panes.rs`.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -183,7 +185,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 ## Security
 
 - [ ] CHK-020 [P0] The child-write bar holds: `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
-- [ ] CHK-021 [P0] No new write verb is added, so the S4 loop keeps its two verbs: `rg -c 'child-write-refused' .skilled/bin/bots.cjs` prints at least `1`.
+- [ ] CHK-021 [P0] No new write verb is added, so the S4 loop keeps its two verbs: `rg -c 'child-write-refused' .skilled/bin/bots.cjs` prints at least `1`. This is a regression guard that passes today and must still pass.
 - [ ] CHK-022 [P0] D3 holds, so a payload without its envelope key is an error, never an empty list: `ct io_16_` prints at least `1`.
 - [ ] CHK-023 [P1] No D row touches trust, signatures or loopback, so this child adds no signature or loopback check: `rg -c -e 'trust' -e 'signature' -e 'loopback' $F/spec.md` prints nothing.
 <!-- /ANCHOR:security -->
@@ -204,7 +206,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-028 [P1] Only the thirteen files the Files list names changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other file.
+- [ ] CHK-028 [P1] Only the thirteen files the Files list names changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other file.
 - [ ] CHK-029 [P1] The three crate tests sit in `$CR/tests/chat.rs`, `answer_flow.rs` and `panes.rs`, the paths the Files list names.
 - [ ] CHK-030 [P2] `scratch/` holds only working notes and no doc links into it.
 <!-- /ANCHOR:file-org -->
@@ -216,7 +218,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 5 | 0 of 5 done |
+| Tasks | 10 | 0 of 10 done |
 | REQ rows | 7 | 0 of 7 done |
 | Acceptance rows | 12 | 0 of 12 done |
 

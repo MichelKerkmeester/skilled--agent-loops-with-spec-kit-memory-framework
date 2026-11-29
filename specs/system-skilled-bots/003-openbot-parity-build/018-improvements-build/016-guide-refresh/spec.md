@@ -31,7 +31,7 @@ last_updated_by: "018-plan-writer"
 | **Phase** | 16 of 19 |
 | **Predecessor** | `015-create-mode-rename` |
 | **Successor** | `017-architecture-map` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `validate.sh --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -116,10 +116,16 @@ $ node -e "const f=require('fs'),D='specs/system-skilled-bots/003-openbot-parity
 | D4 | Every `bash` block of both guides is run again on the merged code in a `mktemp -d` world, using a copy of 017's `scratch/world.sh`. This folder's `evidence/example-runs.md` holds one row per block as the guides now stand |
 | D5 | A provider-bound step reads `Documented, not run here`. The intake is run for real against loopback with signed fixture posts. `setup --check` blocks run for real in the `mktemp -d` world. An interactive setup is run under the test pty with every answer `no`. Provider steps stay `Documented, not run here`. |
 | D6 | A feature appears only if its verb or key is in the merged code. A `Waived` row is not documented |
-| D7 | The tunnel subsection sits under `## 8. LOOPS AND WORKFLOWS`. Its precheck is `curl -fsS -o /dev/null "$BOTS_INTAKE_URL/healthz" \|\| exit 1` |
+| D7 | The tunnel subsection sits under `## 8. LOOPS AND WORKFLOWS`. Its precheck is the D7 precheck below the table |
 | D8 | Recipes 6 and 7 are added as `### Recipe 6: A review that starts when a task changes status` and `### Recipe 7: A chain the drain follows` |
 | D9 | One Fable medium pass per guide checks every claim against the code and the voice |
 | D10 | The inventory's Verdict column is copied from `results.csv` |
+
+**D7 precheck.** The tunnel's precheck exits 1 when the intake health check does not answer.
+
+```bash
+curl -fsS -o /dev/null "$BOTS_INTAKE_URL/healthz" || exit 1
+```
 
 ### Section map
 
@@ -184,11 +190,11 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | Gate | Every earlier child is closed | `rg -l '\| Unmet \|' $N/0{01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,17,18,19}-*/acceptance-criteria.md \| rg -c --include-zero .` prints `0` |
-| REQ-002 | Guides | The install guide passes its class and the contract test | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0 and prints `Total issues: 0`, `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0, and `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10` |
-| REQ-003 | Guides | The user guide passes its class and keeps twelve sections | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0, and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12` |
+| REQ-001 | Gate | Every earlier child is closed | V-001 in `acceptance-criteria.md` prints `0` |
+| REQ-002 | Guides | The install guide passes its class and the contract test | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0 and prints `Total issues: 0`, `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0, and `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10` (a regression gate: it passes today and must still pass after the refresh) |
+| REQ-003 | Guides | The user guide passes its class and keeps twelve sections | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0, and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12` (a regression gate: it passes today and must still pass after the refresh) |
 | REQ-004 | Guides | Neither guide holds a hard voice blocker | `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2` |
-| REQ-005 | Guides | Every built surface is named | `bash -c 'for s in "bots runs" "bots workflow check" "bots intake listen" "bots schedule preview" "bots grants list" "bots setup" "bots channel setup" "setup --check" "setup --remove" "listen:" "skilledTree" "fatigueThreshold"; do rg -q -F -- "$s" '$SK'/USER-GUIDE.md '$SK'/INSTALL-GUIDE.md \|\| echo "missing $s"; done'` prints nothing |
+| REQ-005 | Guides | Every built surface is named | V-005 in `acceptance-criteria.md` prints nothing |
 | REQ-006 | Guides | Every refusal name and flag in the guides exists in the code | 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'` added to its code list, prints a third number of `0`. An outside-tool flag the setup sections document may join the exclusion list `x`, each with one recorded reason in `evidence/flag-exclusions.md` |
 | REQ-007 | Guides | Every `bash` block has a row here, and each row outside MESSAGING CLIENTS reads `ran` with an exit code and a transcript | 017's V-007 command with `E` set to this folder's `evidence/` prints `0 true true` |
 | REQ-008 | Guides | A Fable medium pass records zero wrong claims | `rg -c -e '^\| INSTALL-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' -e '^\| USER-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `2` |

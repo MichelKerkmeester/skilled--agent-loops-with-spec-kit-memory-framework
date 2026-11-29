@@ -62,7 +62,7 @@ F=$N/016-guide-refresh
   node -e "const f=require('fs'),D='specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/',r=new Map(f.readFileSync(D+'results.csv','utf8').split('\n').slice(1).filter(Boolean).map(l=>{const c=l.split(',');return [c[0],c[2]]})),bad=f.readFileSync(D+'scenario-inventory.md','utf8').split('\n').filter(l=>/^\| BOT-\d{3} \|/.test(l)).filter(l=>{const c=l.split('|').map(s=>s.trim());return r.has(c[1])&&c[c.length-2]!==r.get(c[1])});console.log(bad.length)"
   ```
 - [ ] T004 [W2] Run every block serially, the intake and tunnel probes included (`$F/evidence/transcripts/`). Verify: `ls $F/evidence/transcripts/*.txt | rg -c .` prints at least `49`.
-- [ ] T005 [W3] [P] The install guide, sequential section briefs (`$SK/INSTALL-GUIDE.md`) and the setup additions in spec.md. Verify: REQ-002, `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0 and prints `Total issues: 0`, `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0, and `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10`.
+- [ ] T005 [W3] [P] The install guide, sequential section briefs (`$SK/INSTALL-GUIDE.md`) and the setup additions in spec.md. Verify: REQ-002, `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0 and prints `Total issues: 0`, `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0, and `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10`. This is a regression guard that passes today and must still pass.
 - [ ] T006 [W3] [P] The user guide, sequential section briefs (`$SK/USER-GUIDE.md`) and the setup additions in spec.md. Verify: REQ-003, `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0, and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12`. REQ-005, `bash -c 'for s in "bots runs" "bots workflow check" "bots intake listen" "bots schedule preview" "bots grants list" "bots setup" "bots channel setup" "setup --check" "setup --remove" "listen:" "skilledTree" "fatigueThreshold"; do rg -q -F -- "$s" '$SK'/USER-GUIDE.md '$SK'/INSTALL-GUIDE.md || echo "missing $s"; done'` prints nothing. REQ-010, `rg -c '^### Recipe [1-7]: ' $SK/USER-GUIDE.md` prints `7`, and 017's V-008 command over this folder's transcripts prints `clean`.
 - [ ] T007 [W4] [P] `evidence/example-runs.md` (`$F/evidence/example-runs.md`). Verify: REQ-007, the command below prints `0 true true`.
 
@@ -70,7 +70,7 @@ F=$N/016-guide-refresh
   node -e "const f=require('fs'),S='.skilled/skills/system-skilled-bots/',E='specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh/evidence/',t=f.readFileSync(E+'example-runs.md','utf8');let bad=0,ran=0,skip=0;for(const [p,n] of [['I','INSTALL-GUIDE.md'],['U','USER-GUIDE.md']]){const k=(f.readFileSync(S+n,'utf8').match(/^\x60\x60\x60bash$/gm)||[]).length;for(let i=1;i<=k;i++){const id=p+'-'+String(i).padStart(2,'0'),m=t.match(new RegExp('^\\\\| '+id+' \\\\| ([^|]+) \\\\| (ran|not-run) \\\\| ([^|]+) \\\\| ([^|]+) \\\\|','m'));if(!m){bad++;continue}if(m[2]==='ran'){ran++;if(m[3].trim()==='-'||!f.existsSync(E+m[4].trim()))bad++}else{skip++;if(m[1].trim()!=='MESSAGING CLIENTS')bad++}}}console.log(bad,ran>=30,skip<=12)"
   ```
 - [ ] T008 [W4] [P] The Fable medium pass per guide (`$F/evidence/claim-review.md`, `$F/evidence/voice.md`). Verify: REQ-008, `rg -c -e '^\| INSTALL-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' -e '^\| USER-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `2`.
-- [ ] T009 [W5] Fixes, one worker per guide, rerunning any changed block (`$SK/INSTALL-GUIDE.md`, `$SK/USER-GUIDE.md`). Verify: REQ-004, `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2`. REQ-006, 017's V-005 command, copied unchanged, prints a third number of `0`. REQ-009, `rg -c '^exit=0$' $F/evidence/transcripts/tunnel-up.txt` and `rg -c '^exit=1$' $F/evidence/transcripts/tunnel-down.txt` each print `1`, and `rg -c -F '/healthz' $SK/USER-GUIDE.md` prints at least `1`.
+- [ ] T009 [W5] Fixes, one worker per guide, rerunning any changed block (`$SK/INSTALL-GUIDE.md`, `$SK/USER-GUIDE.md`). Verify: REQ-004, `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2`. REQ-006, 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'` added to its code list, prints a third number of `0`. REQ-009, `rg -c '^exit=0$' $F/evidence/transcripts/tunnel-up.txt` and `rg -c '^exit=1$' $F/evidence/transcripts/tunnel-down.txt` each print `1`, and `rg -c -F '/healthz' $SK/USER-GUIDE.md` prints at least `1`.
 - [ ] T010 [W4] [P] The Fable medium pass over the architecture map against the merged code (`$F/evidence/claim-review.md`), with a row for `ARCHITECTURE.md`. Verify: REQ-012, V-012 prints nothing.
 <!-- /ANCHOR:phase-2 -->
 
@@ -79,7 +79,7 @@ F=$N/016-guide-refresh
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z4 Orchestrator: run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] Z4 Orchestrator: run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -89,7 +89,7 @@ F=$N/016-guide-refresh
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
 | W1 | 3 | T001 (orchestrator) REQ-001 and `Base:`. T002 `scratch/surface.md`: the merged `bots --help`, every refusal name, the crate key table, and `scratch/delta.md` from the section map. T003 the inventory (IO-36) | REQ-011, and `rg -c '^exit codes: ' $F/scratch/surface.md` prints `1` |
-| W2 | 1 | T004 run every block serially, the intake and tunnel probes included | `ls $F/evidence/transcripts/*.txt \| rg -c .` prints at least `49` |
+| W2 | 1 | T004 run every block serially, the intake and tunnel probes included | T004's verify prints at least `49` |
 | W3 | 2 | T005 the install guide, sequential section briefs. T006 the user guide, sequential section briefs | REQ-002, REQ-003, REQ-005, REQ-010 |
 | W4 | 1 | T007 `evidence/example-runs.md`. T008 the Fable medium pass per guide. T010 the Fable medium pass over the architecture map | REQ-007 |
 | W5 | 2 | T009 fixes, one worker per guide, rerunning any changed block | REQ-004, REQ-006, REQ-008, REQ-009 |
@@ -104,7 +104,7 @@ The executor is Vibe `deepseek-flash` at max. A failed worker re-runs once on Vi
 
 The criteria in goal.md decide done. In helper form they are:
 
-- [ ] REQ-002 and REQ-003 as one criterion: `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0 and prints `Total issues: 0`, `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0, `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0, `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10` and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12`.
+- [ ] REQ-002 and REQ-003 as one criterion: `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0 and prints `Total issues: 0`, `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0, `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0, `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10` and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12`. This is a regression guard: the guides pass it today and must still pass after the refresh.
 - [ ] REQ-004: `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2`.
 - [ ] REQ-005: `bash -c 'for s in "bots runs" "bots workflow check" "bots intake listen" "bots schedule preview" "bots grants list" "bots setup" "bots channel setup" "setup --check" "setup --remove" "listen:" "skilledTree" "fatigueThreshold"; do rg -q -F -- "$s" '$SK'/USER-GUIDE.md '$SK'/INSTALL-GUIDE.md || echo "missing $s"; done'` prints nothing.
 - [ ] REQ-007: the command below prints `0 true true`.
@@ -118,7 +118,7 @@ The criteria in goal.md decide done. In helper form they are:
   ```bash
   node -e "const f=require('fs'),D='specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/',r=new Map(f.readFileSync(D+'results.csv','utf8').split('\n').slice(1).filter(Boolean).map(l=>{const c=l.split(',');return [c[0],c[2]]})),bad=f.readFileSync(D+'scenario-inventory.md','utf8').split('\n').filter(l=>/^\| BOT-\d{3} \|/.test(l)).filter(l=>{const c=l.split('|').map(s=>s.trim());return r.has(c[1])&&c[c.length-2]!==r.get(c[1])});console.log(bad.length)"
   ```
-- [ ] S7: `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -128,9 +128,9 @@ The criteria in goal.md decide done. In helper form they are:
 
 - **Specification**: `spec.md` holds the rows, the decisions D1 to D10, the requirements REQ-001 to REQ-012 and the measured behavior.
 - **Plan**: `plan.md` holds the implementation phases, the testing strategy and the rollback plan.
-- **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-012 and the labelled command fences.
+- **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-013 and the labelled command fences.
 - **Goal**: `goal.md` holds the objective, the decisions and the completion criteria that decide done.
-- **Parent phase spec**: `../spec.md` holds the 018 build's decisions D1 to D9, its nineteen phases and its build waves.
+- **Parent phase spec**: `../spec.md` holds the 018 build's nineteen phases and its build waves, and `../goal.md` holds its decisions D1 to D9.
 - **Parent packet spec**: `../../spec.md` holds the 003 openbot parity build that 018 belongs to.
 <!-- /ANCHOR:cross-refs -->
 
@@ -146,6 +146,8 @@ The criteria in goal.md decide done. In helper form they are:
 | **[P0]** | HARD BLOCKER | Cannot claim done until complete |
 | **[P1]** | Required | Must complete OR get user approval |
 | **[P2]** | Optional | Can defer with documented reason |
+
+Some checks below pass before the build by design. A doc guard reads this folder's own `spec.md`, `plan.md`, `tasks.md` or `acceptance-criteria.md` and checks that the plan docs agree. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
 
 A blocked task stays `[B]` and its REQ row stays `Unmet`. No P0 item closes on a partial run.
 <!-- /ANCHOR:protocol -->
@@ -168,8 +170,8 @@ A blocked task stays `[B]` and its REQ row stays `Unmet`. No P0 item closes on a
 
 - [ ] CHK-010 [P0] Neither guide holds a spec id, a `specs/` path or phase talk (D3): `rg -c --include-zero -e 'specs/' -e '\bREQ-[0-9]{3}\b' -e '\bAC-[0-9]{3}\b' -e '\bCHK-[0-9]{3}\b' -e 'this phase' $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` prints `0` for each file
 - [ ] CHK-011 [P0] Every refusal name and `--flag` in the guides exists in the code: REQ-006's check prints a third number of `0`
-- [ ] CHK-012 [P1] The install guide keeps its ten H2 sections and the user guide its twelve (D2): `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10` and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12`
-- [ ] CHK-013 [P1] A `Waived` row is not documented (D6): `rg -c -F 'Waived' $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` prints nothing
+- [ ] CHK-012 [P1] The install guide keeps its ten H2 sections and the user guide its twelve (D2): `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10` and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12`. This is a regression guard: the guides pass it today and must still pass after the refresh.
+- [ ] CHK-013 [P1] A `Waived` row is not documented (D6): `rg -c -F 'Waived' $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` prints nothing. This is a regression guard: the guides pass it today and must still pass after the refresh.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -201,7 +203,7 @@ A blocked task stays `[B]` and its REQ row stays `Unmet`. No P0 item closes on a
 
 - [ ] CHK-040 [P0] The child-write bar refuses every write verb: `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`
 - [ ] CHK-041 [P0] The intake is run for real against loopback with signed fixture posts (D5): `ls $F/evidence/transcripts/ | rg -c 'intake'` prints at least `1`
-- [ ] CHK-042 [P1] A provider-bound step reads `Documented, not run here` (D5): `rg -c -F 'Documented, not run here' $SK/USER-GUIDE.md` prints at least `1`
+- [ ] CHK-042 [P1] A provider-bound step reads `Documented, not run here` (D5): `rg -c -F 'Documented, not run here' $SK/USER-GUIDE.md` prints at least `1`. This is a regression guard: the guides pass it today and must still pass after the refresh.
 - [ ] CHK-043 [P1] No guide or evidence file holds a key or a token: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md $F/evidence` prints nothing
 <!-- /ANCHOR:security -->
 
@@ -210,9 +212,9 @@ A blocked task stays `[B]` and its REQ row stays `Unmet`. No P0 item closes on a
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-050 [P0] The install guide passes its class and the contract test (REQ-002): `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0 and prints `Total issues: 0`, and `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0
-- [ ] CHK-051 [P0] The user guide passes its class (REQ-003): `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0
-- [ ] CHK-052 [P0] Neither guide holds a hard voice blocker (REQ-004): `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0
+- [ ] CHK-050 [P0] The install guide passes its class and the contract test (REQ-002): `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0 and prints `Total issues: 0`, and `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0. This is a regression guard: the guides pass it today and must still pass after the refresh.
+- [ ] CHK-051 [P0] The user guide passes its class (REQ-003): `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0. This is a regression guard: the guides pass it today and must still pass after the refresh.
+- [ ] CHK-052 [P0] Neither guide holds a hard voice blocker (REQ-004): `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0. This is a regression guard: the guides pass it today and must still pass after the refresh.
 - [ ] CHK-053 [P1] The surface sync Z1 owes is this child's own work, so every built surface is named (REQ-005): `bash -c 'for s in "bots runs" "bots workflow check" "bots intake listen" "bots schedule preview" "bots grants list" "bots setup" "bots channel setup" "setup --check" "setup --remove" "listen:" "skilledTree" "fatigueThreshold"; do rg -q -F -- "$s" '$SK'/USER-GUIDE.md '$SK'/INSTALL-GUIDE.md || echo "missing $s"; done'` prints nothing
 - [ ] CHK-054 [P1] The inventory's Verdict column is copied from `results.csv` (D10, REQ-011): REQ-011's check prints `0`
 <!-- /ANCHOR:docs -->
@@ -222,7 +224,7 @@ A blocked task stays `[B]` and its REQ row stays `Unmet`. No P0 item closes on a
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-060 [P1] The child writes only the two guides, the inventory file and its own folder (D1): `git diff --name-only "$(sed -n 's/^Base: //p' $F/implementation-summary.md)" HEAD` lists no other path
+- [ ] CHK-060 [P1] The child writes only the two guides, the inventory file and its own folder (D1): `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE" HEAD` lists no other path
 - [ ] CHK-061 [P1] The `mktemp -d` world and the surface and delta notes live in `$F/scratch/`: `ls $F/scratch/` lists `world.sh`, `surface.md` and `delta.md`
 - [ ] CHK-062 [P1] The transcripts, the example runs, the voice scan and the claim review live in `$F/evidence/`: `ls $F/evidence/` lists `example-runs.md`, `voice.md`, `claim-review.md` and `transcripts/`
 <!-- /ANCHOR:file-org -->
@@ -234,9 +236,9 @@ A blocked task stays `[B]` and its REQ row stays `Unmet`. No P0 item closes on a
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 10 | 0 of 10 done |
-| REQ rows | 11 | 0 of 11 done |
-| Acceptance rows | 12 | 0 of 12 done |
+| Tasks | 12 | 0 of 12 done |
+| REQ rows | 12 | 0 of 12 done |
+| Acceptance rows | 13 | 0 of 13 done |
 
 **Verification Date**: 2026-11-29
 <!-- /ANCHOR:summary -->

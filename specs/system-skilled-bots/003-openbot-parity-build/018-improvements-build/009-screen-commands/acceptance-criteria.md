@@ -75,9 +75,15 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-009 | REQ: Gate | Given the manual testing playbook, When its validator runs, Then it passes with 58 scenarios and no violation | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
 | AC-010 | REQ: Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-011 | REQ: Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
-| AC-012 | REQ-007 | Given a bot run marker, When `bots chat x --list` runs inside it, Then it is not refused, because listing is a read | `SKILLED_BOT_RUN_ID=x node $B chat x --list 2>&1 \| head -1 \| rg -c -e 'unknown' -e 'child-write-refused'` prints nothing | Unmet | - |
+| AC-012 | REQ-007 | Given a bot run marker, When `bots chat x --list` runs inside it, Then it is not refused, because listing is a read | V-012 below prints nothing (it prints `1` today) | Unmet | - |
 
 The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
+
+**V-012.** It checks that `bots chat <id> --list` is a read that stays open inside a bot run, and prints nothing. Today it prints `1`, because `chat` takes no `--list` yet.
+
+```bash
+SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs chat x --list 2>&1 | head -1 | rg -c -e 'takes no --list' -e 'child-write-refused'
+```
 
 ### Status values
 
