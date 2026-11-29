@@ -221,7 +221,7 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 
 - [ ] CHK-020 [P0] The child-write bar still prints its count (S4): `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
 - [ ] CHK-021 [P0] `bots chat <id> --list [--json]` is a read and stays open inside a bot run (D4): `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs chat x --list` prints the list and no `child-write-refused` line.
-- [ ] CHK-022 [P1] NFR-S01 holds: `git diff <Base>..HEAD -- $CR/src $RT/lib/conversation.ts $B` adds no credential and no network call.
+- [ ] CHK-022 [P1] NFR-S01 holds: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/src $RT/lib/conversation.ts $B` adds no credential and no network call.
 <!-- /ANCHOR:security -->
 
 ---
@@ -240,7 +240,7 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-027 [P1] `$CR/design/chat-mockups.md` and its 010 packet copy change in one commit when a frame changes (R-001): `git diff --name-only <Base>..HEAD` names both or neither.
+- [ ] CHK-027 [P1] `$CR/design/chat-mockups.md` and its 010 packet copy change in one commit when a frame changes (R-001): `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` names both or neither.
 - [ ] CHK-028 [P1] `design/key-map-delta.md` sits under `$F/design/`, and no file outside the Files list is added.
 - [ ] CHK-029 [P2] `$F/scratch/` holds only working notes, and no doc links into it.
 <!-- /ANCHOR:file-org -->
@@ -294,7 +294,7 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-039 [P1] No dependency is added, so no licence changes: `git diff --name-only <Base>..HEAD` names no `Cargo.toml`, `Cargo.lock` or `package.json`.
+- [ ] CHK-039 [P1] No dependency is added, so no licence changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` names no `Cargo.toml`, `Cargo.lock` or `package.json`.
 - [ ] CHK-040 [P1] NFR-S01 holds: the change adds no credential and no network surface.
 - [ ] CHK-041 [P2] No data handling changes: the change writes no file under the bots state root.
 <!-- /ANCHOR:compliance-verify -->

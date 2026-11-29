@@ -248,7 +248,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-026 [P1] The three modules, the six assets, `bots.cjs`, the four runtime files, the four tests, the fixtures and the three contracts are the only files this child changes, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `git diff --name-only <Base>..HEAD` lists no other path
+- [ ] CHK-026 [P1] The three modules, the six assets, `bots.cjs`, the four runtime files, the four tests, the fixtures and the three contracts are the only files this child changes, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other path
 - [ ] CHK-027 [P1] `$F/scratch/` holds only working notes and is cleaned before completion
 <!-- /ANCHOR:file-org -->
 
@@ -300,7 +300,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 ## L3+: Compliance Verification
 
 - [ ] CHK-035 [P1] `PAYLOAD_CONTRACT` stays 1 and `schemaVersion` stays `'2'`, so the record's `schemaVersion:1` is a new file and no existing payload changes (018 D6, D2)
-- [ ] CHK-036 [P1] No dependency changes: `git diff --name-only <Base>..HEAD` lists no `package.json` and no `Cargo.toml`
+- [ ] CHK-036 [P1] No dependency changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no `package.json` and no `Cargo.toml`
 <!-- /ANCHOR:compliance-verify -->
 
 ---

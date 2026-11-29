@@ -273,7 +273,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 ## L3+: Performance Verification
 
 - [ ] CHK-032 [P1] NFR-P01: each adapter row carries a body limit, so an oversized body is refused: `rg -c '^\| (clickup|github|linear) \|' $F/decision-record.md` prints `3`
-- [ ] CHK-033 [P2] No benchmark file is added: `git diff --name-only <Base>..HEAD | rg -c -i 'bench'` prints nothing
+- [ ] CHK-033 [P2] No benchmark file is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'bench'` prints nothing
 <!-- /ANCHOR:perf-verify -->
 
 ---
@@ -283,7 +283,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 
 - [ ] CHK-034 [P0] D8: `bots schedule install intake` reuses 007's kept-alive job: `rg -c 'intake' $RT/lib/plist-render.ts` prints at least `1`
 - [ ] CHK-035 [P1] The `intake` job id is new, and 007's kept-alive job renderer renders it, so no second renderer is added: `rg -c "'intake'" $RT/lib/plist-render.ts $RT/lib/installer.ts` prints at least `1`
-- [ ] CHK-036 [P2] The rollback is one revert of the phase commit: `git log --oneline <Base>..HEAD` lists the commits it covers
+- [ ] CHK-036 [P2] The rollback is one revert of the phase commit: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git log --oneline "$BASE"..HEAD` lists the commits it covers
 <!-- /ANCHOR:deploy-ready -->
 
 ---
@@ -291,8 +291,8 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-037 [P1] No dependency is added: `git diff <Base>..HEAD -- $RT/package.json` prints nothing
-- [ ] CHK-038 [P2] No license or notice file changes: `git diff --name-only <Base>..HEAD | rg -c -i 'licen[cs]e'` prints nothing
+- [ ] CHK-037 [P1] No dependency is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/package.json` prints nothing
+- [ ] CHK-038 [P2] No license or notice file changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'licen[cs]e'` prints nothing
 <!-- /ANCHOR:compliance-verify -->
 
 ---

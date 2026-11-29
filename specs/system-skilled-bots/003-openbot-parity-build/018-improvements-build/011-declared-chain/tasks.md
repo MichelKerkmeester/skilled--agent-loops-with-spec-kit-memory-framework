@@ -272,7 +272,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 ## L3+: Performance Verification
 
 - [ ] CHK-032 [P1] NFR-P01: the cap is 8, so a ninth step is refused: `vt chain.vitest.ts "WF-10 bounds"` prints `1`
-- [ ] CHK-033 [P2] No benchmark file is added: `git diff --name-only <Base>..HEAD | rg -c -i 'bench'` prints nothing
+- [ ] CHK-033 [P2] No benchmark file is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'bench'` prints nothing
 <!-- /ANCHOR:perf-verify -->
 
 ---
@@ -280,9 +280,9 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:deploy-ready -->
 ## L3+: Deployment Readiness
 
-- [ ] CHK-034 [P0] No new launchd job or schedule is added: `git diff <Base>..HEAD -- $RT/lib/plist-render.ts` prints nothing
-- [ ] CHK-035 [P1] No new config key is added, because the approved hash lives under the state root: `git diff <Base>..HEAD -- $RT/lib/repo-config.ts` prints nothing
-- [ ] CHK-036 [P2] The rollback is one revert of the phase commit: `git log --oneline <Base>..HEAD` lists the commits it covers
+- [ ] CHK-034 [P0] No new launchd job or schedule is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/lib/plist-render.ts` prints nothing
+- [ ] CHK-035 [P1] No new config key is added, because the approved hash lives under the state root: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/lib/repo-config.ts` prints nothing
+- [ ] CHK-036 [P2] The rollback is one revert of the phase commit: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git log --oneline "$BASE"..HEAD` lists the commits it covers
 <!-- /ANCHOR:deploy-ready -->
 
 ---
@@ -290,8 +290,8 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-037 [P1] No dependency is added: `git diff <Base>..HEAD -- $RT/package.json` prints nothing
-- [ ] CHK-038 [P2] No license or notice file changes: `git diff --name-only <Base>..HEAD | rg -c -i 'licen[cs]e'` prints nothing
+- [ ] CHK-037 [P1] No dependency is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/package.json` prints nothing
+- [ ] CHK-038 [P2] No license or notice file changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'licen[cs]e'` prints nothing
 <!-- /ANCHOR:compliance-verify -->
 
 ---

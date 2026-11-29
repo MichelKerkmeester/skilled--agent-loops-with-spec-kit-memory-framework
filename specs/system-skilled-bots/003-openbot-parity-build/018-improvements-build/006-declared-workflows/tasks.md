@@ -285,8 +285,8 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-032 [P1] No dependency is added: `git diff <Base>..HEAD -- $RT/package.json` prints nothing
-- [ ] CHK-033 [P2] No license or notice file changes: `git diff --name-only <Base>..HEAD | rg -c -i 'licen[cs]e'` prints nothing
+- [ ] CHK-032 [P1] No dependency is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/package.json` prints nothing
+- [ ] CHK-033 [P2] No license or notice file changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'licen[cs]e'` prints nothing
 <!-- /ANCHOR:compliance-verify -->
 
 ---

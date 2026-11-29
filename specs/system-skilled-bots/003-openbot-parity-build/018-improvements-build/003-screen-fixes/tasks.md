@@ -150,7 +150,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 - [ ] CHK-007 [P0] `cargo fmt --check --manifest-path $CR/Cargo.toml` exits 0.
 - [ ] CHK-008 [P0] `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0.
 - [ ] CHK-009 [P0] `cd $RT && npm run typecheck` exits 0.
-- [ ] CHK-010 [P1] D5 holds, so only the three crate test files changed: `git diff --name-only <Base>..HEAD -- $CR/tests` prints only `chat.rs`, `answer_flow.rs` and `panes.rs`.
+- [ ] CHK-010 [P1] D5 holds, so only the three crate test files changed: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- $CR/tests` prints only `chat.rs`, `answer_flow.rs` and `panes.rs`.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -204,7 +204,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-028 [P1] Only the thirteen files the Files list names changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `git diff --name-only <Base>..HEAD` lists no other file.
+- [ ] CHK-028 [P1] Only the thirteen files the Files list names changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other file.
 - [ ] CHK-029 [P1] The three crate tests sit in `$CR/tests/chat.rs`, `answer_flow.rs` and `panes.rs`, the paths the Files list names.
 - [ ] CHK-030 [P2] `scratch/` holds only working notes and no doc links into it.
 <!-- /ANCHOR:file-org -->

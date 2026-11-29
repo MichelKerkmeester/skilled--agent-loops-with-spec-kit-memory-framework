@@ -288,7 +288,7 @@ A task whose verify fails twice is marked `[B]` with its output, and the wave st
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-130 [P1] The phase adds no dependency: `git diff --stat <Base>..HEAD -- $RT/package.json` prints nothing
+- [ ] CHK-130 [P1] The phase adds no dependency: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --stat "$BASE"..HEAD -- $RT/package.json` prints nothing
 - [ ] CHK-131 [P1] No license changes, because the phase adds no package
 <!-- /ANCHOR:compliance-verify -->
 
