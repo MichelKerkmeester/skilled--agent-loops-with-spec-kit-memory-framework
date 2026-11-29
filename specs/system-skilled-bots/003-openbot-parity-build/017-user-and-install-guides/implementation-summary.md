@@ -89,6 +89,7 @@ The build added these to the planning unit's six below.
 | 14 | T018 ran as two briefs. The round 1 fixes ran as one install brief and four user-guide section briefs | Same |
 | 15 | The recipes keep their `### Recipe N:` titles in place of 8.2 to 8.6 numbering, the sentence `Documented, not run here.` stays, and the worktree reaper is named without its flag. AC-009, AC-010 and V-005 require each | `evidence/claim-review.md` round 2 |
 | 16 | The commit gate re-minted two compiled-routing activation manifests. The plan said no generated refresh was needed | AC-013 prints `2` |
+| 17 | The commit gate re-derived the parent `graph-metadata.json` in the second commit, from the 017 row change in the parent `spec.md`. Only derived `key_files` and entity rows changed | `git show 8f7cd06bfe8 -- specs/system-skilled-bots/003-openbot-parity-build/graph-metadata.json` |
 
 The planning unit wrote these docs from the Fable plan and recorded six deviations from it, each with its evidence.
 
@@ -127,7 +128,7 @@ The planning unit wrote these docs from the Fable plan and recorded six deviatio
 | V-005, V-007, V-008 | `33 33 0`, `0 true true`, `clean` |
 | Playbook validator | `PASS ... scenarios=58 ... violations=0 warnings=0` |
 | `generate-leaf-manifest.cjs --check` and `parent-skill-check.cjs` | `leaf-manifest.json OK` and `OK: parent-skill-check` |
-| Runtime `npm test` | Recorded in the unit report. Baseline 57 files, 829 passed, and no code changed |
+| Runtime `npm test` | 57 of 57 files and 829 of 829 tests passed, exit 0, against a baseline of 57 files and 829 passed: delta 0 |
 | `cargo test --locked` | Every target green in `screen-cargo-test.txt`, the same counts as the ledger |
 <!-- /ANCHOR:verification -->
 
