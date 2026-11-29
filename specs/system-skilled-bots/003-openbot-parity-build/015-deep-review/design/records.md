@@ -36,7 +36,7 @@ The loop writes nine files under `review/` and an expansive run adds two more. [
 | `review/review-report.md` | synthesis | mutable | written once at synthesis and once more after the last fix wave. Section 9 |
 | `review/orchestration-summary.json` | `fanout-run.cjs` | written once | read only. Section 5 |
 | `review/seeded-findings.json` | this phase | written once | created at setup, before any lineage spawns. Section 7 |
-| `review/fable-verification.json` | this phase | append only | created after synthesis and before any fix worker is dispatched, one row per P0 and P1. A finding added later, such as a scenario re-run `FAIL`, appends its row before its fix. Section 13 |
+| `review/fable-verification.json` | this phase | append only | created after synthesis and before any fix worker is dispatched, one row per P0 and P1. A finding added later, such as a row the Q027 bridge adds at T009 or a scenario re-run `FAIL`, appends its row before its fix. Section 13 |
 | `review/preflight.json` | this phase | written once | created at setup, before the seeded intake. Section 11 |
 | `review/fix-ledger.md` | this phase | mutable | one row per finding, updated after each wave. Section 6 |
 | `review/scenario-rerun.json` | this phase | written once | created after the last fix wave. Section 8 |
@@ -120,8 +120,8 @@ The reducer writes this file while the loop runs. [SOURCE: .skilled/skills/syste
 | `lineageMode` | string | no | `new` | the reducer |
 | `mergedFrom` | array of string | no | the five lineage labels, sorted | the merge [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs:1309] |
 | `mergedVerdict` | string | no | `PASS`, `CONDITIONAL` or `FAIL` | the merge, strongest restriction |
-| `openFindings` | array | no | one entry per finding the fix pass owns, in ledger order. Section 4.2 | the merge, then this phase |
-| `resolvedFindings` | array | no | findings closed during synthesis, each with `status` `resolved` | the merge |
+| `openFindings` | array | no | one entry per finding the fix pass owns, in registry order. Section 4.2 | the merge, then this phase |
+| `resolvedFindings` | array | no | findings closed during synthesis, and findings the Fable verifier refutes at T020, each with `status` `resolved` and a `closedReason`. A refuted finding's `closedReason` is the verifier's evidence | the merge, then this phase at T020 |
 | `findingsBySeverity` | object | no | `{"P0": 0, "P1": 0, "P2": 0}` at close | derived, section 4.3 |
 | `openFindingsCount` | integer | no | `openFindings.length` | the merge |
 | `resolvedFindingsCount` | integer | no | `resolvedFindings.length` | the merge |
@@ -463,7 +463,7 @@ A later run whose `tests` count is below `suiteBaseline.tests` refuses `review-s
 
 ## 13. `fable-verification.json`
 
-The verdict record the Fable medium verifier writes. It is written after synthesis and before any fix worker is dispatched, and a finding added later, such as a scenario re-run `FAIL`, gets its row before its own fix. The verifier is a Claude `review` agent on model `fable` at effort `medium`, read-only and single-pass, per `plan.md` §8.7. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md, Q034]
+The verdict record the Fable medium verifier writes. It is written after synthesis and before any fix worker is dispatched, and a finding added later, such as a row the Q027 bridge adds at T009 or a scenario re-run `FAIL`, gets its row before its own fix. The verifier is a Claude `review` agent on model `fable` at effort `medium`, read-only and single-pass, per `plan.md` §8.7. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md, Q034]
 
 ### 13.1 The document
 

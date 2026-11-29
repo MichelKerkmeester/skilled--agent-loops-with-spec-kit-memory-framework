@@ -214,7 +214,7 @@ The verdict is strongest restriction over the lineages, then narrowed by the fix
 | `CONDITIONAL` | no active P0, and a P1 is deferred, or a filed product failure from 013 is not fixed, or a scenario re-run reads `SKIP` for a missing verb or a missing field, or a frontier node closed short, or a `blocked_stop` event is in the state log | closes the packet and names what blocks a PASS in the report's Deferred Items section |
 | `PASS` | none of the above. A deferred P2 is allowed and sets `hasAdvisories` true | closes the packet |
 
-The verdict cannot read `PASS` while a filed product failure from `013-manual-testing-scenarios/scratch/failures.md` is open. That is D4: the failure does not block 013's close once it is filed, and it does block this phase's PASS. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/decisions.md, D4]
+The verdict cannot read `PASS` while a filed product failure from `013-manual-testing-scenarios/scratch/failures.md` is open. A seeded 013 failure that the Fable verifier refutes reads `resolved`, not `fixed`, so the verdict stays `CONDITIONAL`. No criterion needs `PASS`. That is D4: the failure does not block 013's close once it is filed, and it does block this phase's PASS. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/decisions.md, D4]
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.

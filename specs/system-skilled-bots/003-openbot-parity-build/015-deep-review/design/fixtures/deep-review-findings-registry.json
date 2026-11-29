@@ -101,7 +101,7 @@
       "verifyCommand": null,
       "deferReason": null,
       "_lineages": ["opencode"],
-      "closedReason": "Withdrawn at triage. The contract row settles the exit code and the phase line is the one WO-04 corrects, so the finding names a document already scheduled for repair rather than a defect."
+      "closedReason": "Refuted by the Fable medium verifier at T020: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:153 names no exit code for a non-confirm text, and contracts/refusals.md already fixes exit 4 for every answer refusal."
     }
   ],
   "findingsBySeverity": { "P0": 0, "P1": 0, "P2": 0 },

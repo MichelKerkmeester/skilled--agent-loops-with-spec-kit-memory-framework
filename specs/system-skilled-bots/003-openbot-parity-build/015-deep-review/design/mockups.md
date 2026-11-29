@@ -182,19 +182,19 @@ The ledger is read by an operator who wants to know what changed and how it was 
 ```text
 Fix ledger
 
-  Finding     File                              Fix                          Verify                Status
-  F001 (P0)   runtime/lib/answer.ts             derive the scope before      answer.vitest.ts      pass
-                                                the write, so a reject
-                                                stores deny
-  F002 (P1)   .skilled/bin/bots.cjs             print the object envelope    chat --transcript     pass
-                                                with version and messages
-  F003 (P1)   runtime/lib/needs-you.ts          filter on the item id        needs-you.vitest.ts   pass
-                                                shape as well as the suffix
-  F004 (P2)   runtime/lib/README.md             deferred: a documentation    rg -c 'module'        deferred
-                                                surface no phase owns
+  Finding     File                      Fix                          Verify               Revert proof            Fable review   Status
+  F001 (P0)   runtime/lib/answer.ts     derive the scope before      answer.vitest.ts     FAIL a reject           clean          pass
+                                        the write, so a reject                            stores deny
+                                        stores deny
+  F002 (P1)   .skilled/bin/bots.cjs     print the object envelope    chat --transcript    FAIL transcript prints  clean          pass
+                                        with version and messages                         the object envelope
+  F003 (P1)   runtime/lib/needs-you.ts  filter on the item id        needs-you.vitest.ts  FAIL lists only         clean          pass
+                                        shape as well as the suffix                       item files
+  F004 (P2)   runtime/lib/README.md     deferred: a documentation    rg -c 'module'       -                       -              deferred
+                                        surface no phase owns
 ```
 
-The `Status` column is the last cell of every row, so a reader can count the rows that read `pass` or `deferred` without parsing the middle. The `Verify` cell carries no pipe, because a pipe would split the cell.
+The `Revert proof` column shows the line the regression test printed with the fix reverted, and the `Fable review` column shows the Fable medium reviewer's read of the fix commit. The `Status` column is the last cell of every row, so a reader can count the rows that read `pass` or `deferred` without parsing the middle. The `Verify` cell carries no pipe, because a pipe would split the cell.
 
 ---
 

@@ -99,7 +99,7 @@ Every `Probed` outcome is written to `review/preflight.json` before the first sp
 
 ## 3. THE FINDING
 
-A finding is seeded or found, then triaged, then fixed or deferred, then verified.
+A finding is seeded or found, then read once by the Fable verifier when it is a P0 or a P1, then triaged, then fixed or deferred, then verified.
 
 ```mermaid
 stateDiagram-v2
@@ -109,10 +109,13 @@ stateDiagram-v2
     Found --> Active
     Active --> Duplicate: another finding names the same file and the same defect
     Duplicate --> Resolved: the merge keeps one and closes the other
-    Active --> Triaged: the orchestrator assigns a class and a wave
+    Active --> FableRead: a P0 or a P1, read once by the Fable medium verifier
+    FableRead --> Resolved: refuted, closed as a false positive with the verifier's evidence
+    FableRead --> Triaged: confirmed, or downgraded to its new severity, and the orchestrator assigns a class and a wave
+    Active --> Triaged: a P2, which needs no Fable read, and the orchestrator assigns a class and a wave
     Triaged --> Fixed: the fix landed and its verify command printed what the row says
     Triaged --> Deferred: the fix needs a surface the review did not name, or no route can fix it
-    Fixed --> Verified: the module's suite passed and the regression test fails without the fix
+    Fixed --> Verified: the module's suite passed, the regression test fails without the fix and the Fable review of the fix commit reads clean
     Verified --> Closed
     Deferred --> Closed: the reason is recorded and the verdict reads CONDITIONAL
     Resolved --> Closed
@@ -122,11 +125,14 @@ stateDiagram-v2
 | State | `status` in the registry | Counted in `findingsBySeverity` | Blocks a PASS |
 |-------|--------------------------|--------------------------------|---------------|
 | `Active` | `active` | yes | yes for P0 and P1 |
+| `FableRead` | `active` | yes | yes for P0 and P1 |
 | `Triaged` | `active` | yes | yes for P0 and P1 |
 | `Fixed` | `fixed` | no | no |
 | `Verified` | `fixed` | no | no |
 | `Deferred` | `deferred` | no | yes for P1, no for P2 |
 | `Resolved` | `resolved`, in `resolvedFindings` | no | no |
+
+A P0 downgraded to P1 is triaged as a P1, and a finding downgraded to P2 is triaged into `Deferred` as an advisory, per `design/records.md` section 13.3. A row the Q027 bridge adds at T009 enters `Active` and takes the same Fable read before it is triaged.
 
 A `Deferred` P1 blocks a PASS and does not block the close. The packet closes on `CONDITIONAL` and the report's Deferred Items section names the finding and its reason. That is the one case where the close and the verdict disagree, and it is deliberate.
 
@@ -143,7 +149,7 @@ stateDiagram-v2
     [*] --> Partitioned: the findings are grouped by file
     Partitioned --> Dispatched: one worker per disjoint group, capped by the wave's worker limit
     Dispatched --> Landed: every worker returned
-    Landed --> Proved: each fix's own suite ran and its regression test failed without the fix
+    Landed --> Proved: each fix's own suite ran, its regression test failed without the fix and the Fable review of its commit read clean
     Proved --> NextWave: a finding still reads active
     Proved --> LastWave: no finding reads active
     Landed --> Reverted: a fix changed behavior a phase's acceptance criteria already proved
@@ -157,9 +163,10 @@ stateDiagram-v2
 |------|----------|---------|----------------|
 | 0 | T001 to T004, T017 | 0 | the preconditions, the seeded intake and the preview |
 | 1 | T005 to T007 | 5 lineages | the review ran and merged |
-| 2 | T008, T009 | 0 | the report and the ledger exist |
-| 3 | T010, T012 | at most 3 | every P0 is fixed and proved |
-| 4 | T011, T012 | at most 4 | every P1 is fixed or deferred with a reason |
+| 2 | T008 | 0 | the report exists |
+| 2b | T020, then T009 | 1 Fable `review` agent | every P0 and P1 has a Fable verdict, the Q027 bridge rows included, and the ledger exists |
+| 3 | T010, T012, T021 | at most 3 | every P0 is fixed, proved and its fix commit Fable reviewed |
+| 4 | T011, T012, T021 | at most 4 | every P1 is fixed or deferred with a reason, and each fix commit is Fable reviewed |
 | 5 | T013 to T016, T018 | 0 | the suite, the validator, the scoped diff and the scenario re-run |
 
 A wave's worker count is the number of disjoint file groups its findings fall into, capped by the wave's limit. A finding that needs a file another worker owns waits for the next wave. The seven file groups are in `tasks.md`.
@@ -199,7 +206,7 @@ The rule, in the order it is applied:
 | 6 | a `blocked_stop` event is in the state log | `CONDITIONAL` | step 7 |
 | 7 | every test above is false | `PASS` | not reached |
 
-Step 3 is D4. A filed product failure does not block 013's close and it does block this phase's PASS, so a run that leaves one open reads `CONDITIONAL` and names it in Deferred Items.
+Step 3 is D4. A filed product failure does not block 013's close and it does block this phase's PASS, so a run that leaves one open reads `CONDITIONAL` and names it in Deferred Items. A seeded 013 failure that the Fable verifier refutes reads `resolved`, not `fixed`, so step 3 still holds and the verdict stays `CONDITIONAL`. No criterion needs `PASS`, so that close is the expected one.
 
 Step 4 is the scenario re-run rule. A `SKIP` whose reason names a prerequisite the build does not own, such as a channel account or a host without a tty, is a recorded outcome and does not reach this step. A `SKIP` whose reason names a missing verb or a missing field is a defect, because phases 001 to 011 are closed before the corpus runs, so the run reads `CONDITIONAL` and names the row in Deferred Items.
 
@@ -277,6 +284,8 @@ sequenceDiagram
 sequenceDiagram
   autonumber
   participant Sy as synthesis
+  participant Or as Orchestrator
+  participant Fv as Fable verifier
   participant Rg as the merged registry
   participant Sd as seeded-findings.json
   participant Rp as review-report.md
@@ -284,9 +293,15 @@ sequenceDiagram
   Sy->>Rg: read every active finding
   Sy->>Sd: read the seeded rows
   Sy->>Sy: dedupe a seeded row against a found one by file and defect
-  Sy->>Rg: assign F ids in ledger order and set seededFindings
   Sy->>Rp: write the nine sections and one verdict line
-  Sy->>Lg: write one row per finding, status active
+  Or->>Rg: assign F ids at T020 in registry order and set seededFindings
+  Or->>Fv: hand over every P0 and P1 once
+  Fv-->>Or: confirmed, downgraded or refuted, each with file:line evidence, into fable-verification.json
+  Or->>Rg: move each refuted finding to resolvedFindings and set each downgraded one to its new severity
+  Or->>Rg: add the Q027 bridge rows at T009
+  Or->>Fv: hand over each bridged P0 and P1 in a second pass
+  Fv-->>Or: one more verdict row per bridged finding
+  Or->>Lg: write one row per open finding, status active, after both verify passes
   Note over Sy,Lg: the ledger row count equals openFindings.length from here on
 ```
 
@@ -300,6 +315,7 @@ sequenceDiagram
   participant Su as the module's suite
   participant Rg as the registry
   participant Lg as fix-ledger.md
+  participant Fr as Fable reviewer
   Or->>Or: partition the active findings by file
   Or->>Wk: dispatch one worker per disjoint group
   Wk->>Wk: read the finding, the file and the contract it must agree with
@@ -307,9 +323,13 @@ sequenceDiagram
   Wk-->>Or: the change and the command that proves it
   Or->>Su: run the suite covering the changed file
   Su-->>Or: pass or fail
-  alt the suite passed and the regression test fails without the fix
+  Or->>Fr: hand over the fix commit
+  Fr-->>Or: clean, or the finding it raised on the fix
+  alt the suite passed, the regression test fails without the fix and the Fable review reads clean
     Or->>Rg: set the finding to fixed with its wave and verify command
-    Or->>Lg: set the row to pass
+    Or->>Lg: set the row to pass with its revert proof and its Fable review cell
+  else the Fable review raised a P0 or a P1 on the fix
+    Or->>Wk: send the fix back to its Vibe worker, and the row stays out of pass
   else the suite failed, or the fix needs a new surface
     Or->>Rg: set the finding to deferred with its reason
     Or->>Lg: set the row to deferred
