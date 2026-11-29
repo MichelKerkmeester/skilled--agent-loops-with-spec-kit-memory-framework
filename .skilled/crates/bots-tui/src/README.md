@@ -1,0 +1,125 @@
+---
+title: "bots-tui src: the modules of the bots-ui binary"
+description: "The modules of the bots-ui binary: the argument parser, the loop, the screen state, the key table, the payload shapes, the child process calls and the frame drawing."
+trigger_phrases:
+  - "bots-ui source modules"
+  - "bots-tui src architecture"
+version: 1.0.0.0
+---
+
+# bots-tui src: the modules of the bots-ui binary
+
+---
+
+## 1. OVERVIEW
+
+`src/` holds every module of the `bots-ui` binary. `lib.rs` parses argv and opens the terminal, `app.rs` runs the loop that draws a frame and reduces the next message and `state.rs` owns the screen state and the reducer that turns a message into an effect. The folder reads the bots CLI's JSON verbs and writes one answer, so it opens no state file of its own.
+
+The modules split along one axis: what a module is allowed to touch. `cli.rs` is the only module that starts a child process, `terminal.rs` is the only one that changes a terminal mode, `keys.rs` is the only one that defines a key row and `view/` is the only one that renders a widget. Every other module passes data between those edges.
+
+---
+
+## 2. ARCHITECTURE
+
+```text
+                     main.rs
+                        |  argv
+                        v
+                     lib.rs  parse_args, run
+                        |  Args, Options
+                        v
+   event.rs  ------->  app.rs  app::run  ------->  view/  draw
+   TerminalEvents       |                             |
+   Msg                  |  Msg                        v
+                        v                        theme.rs  Theme
+                     state.rs  update
+                        |  Effect
+                        v
+                     data.rs  Worker, ChatWorker
+                        |  Job
+                        v
+                     cli.rs  read, answer, chat_send
+                        |  stdout
+                        v
+                     model.rs  payload types
+```
+
+Dependency direction: `main.rs` → `lib.rs` → `app.rs` → `state.rs` → `data.rs` → `cli.rs` → `model.rs`. `app.rs` also calls `view::draw` once per frame, and `state.rs` calls `keys::resolve` for every key press. `event.rs` sends its messages to `app.rs` and reads the pending signal through `terminal::take_signal`.
+
+---
+
+## 3. DIRECTORY TREE
+
+```text
+src/
+├── app.rs          # the loop that draws a frame and reads the next message
+├── cli.rs          # runs the bots verbs as child processes
+├── data.rs         # the read worker, the chat worker and the thread guard
+├── event.rs        # crossterm events, the clock and the signal message
+├── keys.rs         # the key table, its contexts and the footer labels
+├── lib.rs          # the argument parser, the version line and the run entry
+├── main.rs         # passes argv in and the exit code out
+├── model.rs        # the payload shapes and the chat transcript
+├── state.rs        # the screen state, the message set and the reducer
+├── terminal.rs     # the terminal guard and the signal handler
+├── theme.rs        # the two palettes and the glyph table
+└── view/           # the frame drawing modules
+```
+
+---
+
+## 4. KEY FILES
+
+| File | Role | Key types and functions |
+|---|---|---|
+| `main.rs` | Passes argv in and the exit code out. | `main` |
+| `lib.rs` | The argument parser, the version line and the run entry. | `CONTRACT`, `Args`, `Options`, `version_line`, `parse_args`, `run`, `main_with` |
+| `app.rs` | The loop that draws a frame and reads the next message. | `App`, `App::new`, `App::sender`, `App::handle`, `App::settle`, `App::draw`, `run` |
+| `state.rs` | The screen state, the message set and the reducer. | `State`, `Msg`, `Effect`, `Payload`, `Remote`, `PaneView`, `Tab`, `Surface`, `PaneState`, `Overlay`, `Palette`, `ChatView`, `ChatMode`, `FailKind`, `Scope`, `update`, `on_key`, `apply`, `refresh`, `on_fetched`, `on_answered`, `context_stack`, `cond` |
+| `keys.rs` | The key table, its contexts and the label each row draws. | `Context`, `Key`, `KeyMatch`, `When`, `FooterLine`, `Row`, `Action`, `Cond`, `SHELL_ROWS`, `LIST_ROWS`, `OVERLAY_ROWS`, `CHAT_ROWS`, `PALETTE_LINES`, `rows`, `resolve`, `row_holds`, `palette_filtered`, `palette_action` |
+| `theme.rs` | The System and Mono palettes and the glyph table. | `Theme`, `Colors`, `SYSTEM`, `MONO`, `Glyph`, `GLYPHS`, `marker`, `state_color`, `printable` |
+| `model.rs` | The payload shapes and the chat transcript. | `StatusPayload`, `StatusRow`, `ActivityPayload`, `ActivityGroup`, `ActivityRow`, `InboxPayload`, `InboxItem`, `Grant`, `RoutinesPayload`, `Routine`, `Start`, `Transcript`, `Message`, `Role`, `RunState`, `ItemState`, `parse_utc` |
+| `cli.rs` | Runs the bots verbs as child processes, the chat calls included. | `Program`, `verb`, `read`, `chat_transcript`, `answer`, `answer_detached`, `chat_send`, `parse_payload`, `parse_transcript`, `first_line`, `refusal_name` |
+| `data.rs` | The worker thread that runs every read and the one write, and the chat worker that runs each send. | `Job`, `Worker`, `ChatJob`, `ChatWorker`, `ThreadGuard` |
+| `event.rs` | The terminal events and the clock. | `EventSource`, `Clock`, `SystemClock`, `TerminalEvents`, `ScriptedEvents`, `map_key`, `map_event`, `signal_message` |
+| `terminal.rs` | The terminal guard and the signal handling. | `Mode`, `Modes`, `CrosstermModes`, `Guard`, `install_signal_handler`, `take_signal` |
+
+`view/` holds the frame drawing modules: `mod.rs` splits the frame into bands and draws the shell, `banner.rs` counts the items waiting on an answer, `header.rs` draws the title and its age, `tabs.rs` draws the tab bar, `panes.rs` draws the four pane bodies, `footer.rs` draws the key line and the status row and `overlay.rs` draws the decision and choice panel.
+
+---
+
+## 5. BOUNDARIES
+
+| Boundary | Rule |
+|---|---|
+| Child processes | Only `cli.rs` builds a `Command` and spawns a child. `data.rs` asks it for a call and never starts one itself. |
+| Terminal modes | Only `terminal.rs` turns raw mode, the alternate screen, bracketed paste and the hidden cursor on and off, and only it installs the signal handler. |
+| Terminal events | Only `event.rs` polls and reads crossterm events and reads the terminal size. |
+| Key table | Only `keys.rs` defines a `Row`. `state.rs` resolves a press through `keys::resolve`, and `view/footer.rs` and `view/banner.rs` read the same table for their labels. |
+| Payload shapes | Only `model.rs` derives `Deserialize` for a payload struct. `state.rs` derives it on the `ItemId` and `BotId` newtypes those payloads carry. |
+| Drawing | Only `view/` renders a widget. `app.rs` owns the `Terminal` and calls `view::draw` once per frame. |
+| Threads | `app.rs` starts the input thread. `data.rs` starts the read worker and the chat worker. |
+
+The loop thread never starts a process and never blocks on one. A read, the one write and a chat send each leave through a worker, and a reply comes back as a `Msg` on the same channel the input thread uses.
+
+---
+
+## 6. VALIDATION
+
+Run from the repository root.
+
+```bash
+cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml
+cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings
+cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib
+```
+
+The last command runs the unit tests inside `src/`. Expected result: the run prints a `test result: ok` line and cargo exits 0.
+
+---
+
+## 7. RELATED
+
+- [`../README.md`](../README.md) the crate: build, run, keys and exit codes
+- [`view/README.md`](view/README.md) the frame drawing modules
+- [`../tests/README.md`](../tests/README.md) the integration tests

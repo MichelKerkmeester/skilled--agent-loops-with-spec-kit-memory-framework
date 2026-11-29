@@ -56,6 +56,18 @@ bots-tui/
         `-- payloads/        # sample JSON payloads. CI diffs status, activity, inbox and routines against the payload contract samples, and the chat and grant samples feed the chat and answer tests
 ```
 
+Each code folder carries its own README:
+
+- [`src/README.md`](src/README.md): the binary's modules
+- [`src/view/README.md`](src/view/README.md): the frame drawing modules
+- [`tests/README.md`](tests/README.md): the integration test targets
+- [`tests/answer_flow/README.md`](tests/answer_flow/README.md): the answer flow test modules
+- [`tests/chat/README.md`](tests/chat/README.md): the chat tab test modules
+- [`tests/panes/README.md`](tests/panes/README.md): the pane test modules
+- [`tests/common/README.md`](tests/common/README.md): the shared test helpers
+- [`tests/fixtures/README.md`](tests/fixtures/README.md): the fake bots CLI
+- [`tests/fixtures/payloads/README.md`](tests/fixtures/payloads/README.md): the sample JSON payloads
+
 ---
 
 ## 4. BUILD
