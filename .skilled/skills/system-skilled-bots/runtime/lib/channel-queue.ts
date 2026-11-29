@@ -709,6 +709,7 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
       if (onDisk !== null && onDisk.state === 'failed' && onDisk.error?.kind === 'platform-failed') {
         // The platform's own report is the outcome, so the send's result never overwrites it.
         report.lines.push({ key: onDisk.idempotencyKey, channel: onDisk.channel, state: 'failed', note: onDisk.error?.message ?? null });
+        report.failed += 1;
         continue;
       }
 

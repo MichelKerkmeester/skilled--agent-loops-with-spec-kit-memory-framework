@@ -219,6 +219,7 @@ describe('bots channel queue', () => {
     expect(entry.error?.kind).toBe('platform-failed');
     expect(entry.error?.message).toBe('the platform reported the chunk failed');
     expect(report.lines.map((line) => line.state)).toEqual(['failed']);
+    expect(report.failed).toBe(1);
   });
 
   it('sends one entry once when two drains run at the same time', async () => {
