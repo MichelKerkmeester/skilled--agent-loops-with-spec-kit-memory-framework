@@ -21,7 +21,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "016-am1-parent"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | `../spec.md` |
@@ -96,9 +96,9 @@ Every write lands under the three children's own folders. Each child's `spec.md`
 
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
-| 1 | 001-app-and-logic-improvements/ | Fifteen iterations on app UI, UX and bot logic improvements, ids `IO-01` upward | Draft |
-| 2 | 002-workflow-triggers-and-authoring/ | Twenty iterations on event triggers, workflow authoring and multi-bot composition, ids `WF-01` upward | Draft |
-| 3 | 003-synthesis-and-peer-review/ | The Fable high synthesis across both runs, the Opus high review and at most one revision pass | Draft |
+| 1 | 001-app-and-logic-improvements/ | Fifteen iterations on app UI, UX and bot logic improvements, ids `IO-01` upward | Complete |
+| 2 | 002-workflow-triggers-and-authoring/ | Twenty iterations on event triggers, workflow authoring and multi-bot composition, ids `WF-01` upward | Complete |
+| 3 | 003-synthesis-and-peer-review/ | The Fable high synthesis across both runs, the Opus high review and at most one revision pass | Complete |
 
 ### Phase Transition Rules
 
