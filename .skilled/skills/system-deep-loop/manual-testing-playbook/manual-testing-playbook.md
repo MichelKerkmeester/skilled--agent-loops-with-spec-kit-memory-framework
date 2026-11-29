@@ -1,7 +1,7 @@
 ---
 title: "system-deep-loop: Manual Testing Playbook"
 description: "Operator-facing reference for manually validating system-deep-loop hub routing, advisor integration, backend discrimination, state discipline, and per-mode artifact ownership against the live skill registry."
-version: "1.2.9.0"
+version: "1.2.10.0"
 ---
 
 # system-deep-loop: Manual Testing Playbook
@@ -63,7 +63,7 @@ Coverage note: the playbook covers the hub's registry-driven routing at version 
 2. The hub skill is present at `.skilled/skills/system-deep-loop/`.
 3. `.skilled/skills/system-deep-loop/SKILL.md` states that `mode-registry.json` is the single source of truth and that the hub holds no per-mode convergence, state, or synthesis logic.
 4. `.skilled/skills/system-deep-loop/mode-registry.json` contains exactly 2 active modes in its `modes` array.
-5. The skill advisor at `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py` is callable when advisor scenarios are executed.
+5. The skill advisor at `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py` is callable when advisor scenarios are executed.
 6. The orchestrator runtime can invoke `Skill(system-deep-loop)` and can run `/deep:*` command prompts, or the operator can capture equivalent dry-run routing transcripts.
 7. Operator evidence is written under `/tmp/dlw-<SCENARIO-ID>/` and never into project source paths unless a scenario explicitly states the mode's real artifact-root contract.
 8. Multi-scenario waves cap at 5 parallel advisor probes. State-discipline checks that may create artifacts run serially.
@@ -85,7 +85,7 @@ Coverage note: the playbook covers the hub's registry-driven routing at version 
 
 ## 4. DETERMINISTIC COMMAND NOTATION
 
-- Skill advisor probe: `python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "<prompt>" --threshold 0.8`.
+- Skill advisor probe: `python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "<prompt>" --threshold 0.8`.
 - Skill hub invocation: `Skill(system-deep-loop, "<prompt>")`.
 - Command-surface invocation: enter the exact `/deep:*` command and prompt into the orchestrator runtime.
 - Registry check: read `.skilled/skills/system-deep-loop/mode-registry.json` and compare the selected mode to the matching `modes[]` entry.

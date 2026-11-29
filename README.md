@@ -51,8 +51,8 @@ cd skilled-agent-harness_spec-driven-loops
 npm --prefix .skilled/skills/system-spec-kit install
 npm --prefix .skilled/skills/system-spec-kit run build
 
-npm --prefix .skilled/skills/system-skill-advisor/runtime install
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime install
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 node .skilled/bin/skill-advisor.cjs list-tools --format json
 ```
 
@@ -200,7 +200,7 @@ Four more rules run after the work. The agent checks the final state, proves com
 
 The skill advisor scores each prompt and puts a one-line routing brief in front of the agent. An emitted skill recommendation at a confidence of 0.8 or more must be loaded. The task-intent confidence floor is 0.82, but the prompt hook can withhold a confidence-floored route for a weak follow-up when it differs from the session's stored route, so the brief can say `Advisor: prompt skipped.` The scorer strips a recognized earlier reply pasted ahead of the task before scoring.
 
-The advisor is a resident daemon behind one command-line front door. When the daemon is down, a local scorer answers instead and marks its answer stale. A setup or health prompt with no match gets a pointer to `/doctor:setup`. The [Skill Advisor README](.skilled/skills/system-skill-advisor/README.md) has the scoring and the CLI.
+The advisor is a resident daemon behind one command-line front door. When the daemon is down, a local scorer answers instead and marks its answer stale. A setup or health prompt with no match gets a pointer to `/doctor:setup`. The [Skill Advisor README](.skilled/skills/system-skilled-advisor/README.md) has the scoring and the CLI.
 
 ### Spec Folders
 
@@ -302,7 +302,7 @@ Fifteen skills ship with Skilled. Gate 2 loads one when the advisor matches it t
 
 **[system-spec-kit](.skilled/skills/system-spec-kit/README.md)** owns spec folders, documentation levels, the validator, continuity and lexical search. Every file change goes through it.
 
-**[system-skill-advisor](.skilled/skills/system-skill-advisor/README.md)** routes each prompt to the skill that fits, through a daemon-backed CLI.
+**[system-skilled-advisor](.skilled/skills/system-skilled-advisor/README.md)** routes each prompt to the skill that fits, through a daemon-backed CLI.
 
 **[system-skilled-doctor](.skilled/skills/system-skilled-doctor/README.md)** gets Skilled into your own project and keeps it working there. It owns all seventeen doctor commands: eleven for installing, linking, updating and checking a project, including the overlays that carry a copied project's own changes through each update, and six that check one skill's own setup.
 
@@ -767,7 +767,7 @@ It runs as a resident daemon behind one command-line front door, so every runtim
 **Core systems**
 
 - **[Spec Kit README](.skilled/skills/system-spec-kit/README.md)** - spec folders, templates, the validator and continuity
-- **[Skill Advisor README](.skilled/skills/system-skill-advisor/README.md)** - the daemon-backed CLI and how routing scores a prompt
+- **[Skill Advisor README](.skilled/skills/system-skilled-advisor/README.md)** - the daemon-backed CLI and how routing scores a prompt
 - **[Deep Loop README](.skilled/skills/system-deep-loop/README.md)** - deep research, deep review and the shared runtime
 - **[Doctor README](.skilled/skills/system-skilled-doctor/README.md)** - the setup commands and overlays for a vendored copy
 - **[Code Mode README](.skilled/skills/mcp-code-mode/README.md)** - external tools through one TypeScript interface

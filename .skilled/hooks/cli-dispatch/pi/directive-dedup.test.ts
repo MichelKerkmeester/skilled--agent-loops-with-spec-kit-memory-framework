@@ -13,7 +13,7 @@ import promptAdvisor, {
   isPiDirectiveDedupEnabled,
   resetPiDirectiveDedupForSession,
   resetPiDirectiveDedupState,
-} from '../../../skills/system-skill-advisor/hooks/pi/prompt-advisor';
+} from '../../../skills/system-skilled-advisor/hooks/pi/prompt-advisor';
 
 import type { ExtensionAPI } from '@earendil-works/pi-coding-agent';
 

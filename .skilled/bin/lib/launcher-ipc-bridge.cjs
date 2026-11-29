@@ -15,13 +15,26 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 const { StringDecoder } = require('string_decoder');
+const { applyLegacyAdvisorEnvAliases } = require('./legacy-advisor-env.cjs');
+
+// Older shells and checkouts still export the pre-rename advisor names. Alias them
+// before the first read so a legacy-only export still configures this process.
+applyLegacyAdvisorEnvAliases(process.env);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
 // ─────────────────────────────────────────────────────────────────────────────
 
 const SOCKET_FILE_NAME = 'daemon-ipc.sock';
-const DEFAULT_SKILL_ADVISOR_SOCKET_DIR = '/tmp/system-skill-advisor';
+const SKILL_ADVISOR_SERVICE_ID = 'system-skilled-advisor';
+const LEGACY_SKILL_ADVISOR_SERVICE_ID = 'system-skill-advisor';
+const DEFAULT_SKILL_ADVISOR_SOCKET_DIR = '/tmp/system-skilled-advisor';
+// An older daemon bound its socket here and keeps serving until it exits, so a client
+// that only knew the new directory would start a second daemon beside it.
+const LEGACY_SKILL_ADVISOR_SOCKET_DIR = '/tmp/system-skill-advisor';
+// The lease the pre-rename launcher wrote beside its database. It names the pid that
+// owns the old socket, which is the only evidence that the socket still has a server.
+const LEGACY_LAUNCHER_LEASE_FILE_NAME = '.system-skill-advisor-launcher.json';
 // A unix domain socket address is bounded by sockaddr_un.sun_path: 104 bytes on
 // macOS, 108 on Linux. Take the smaller so one machine's socket path is every
 // machine's socket path. A service whose socket sits beside its database inherits
@@ -87,23 +100,38 @@ function repoRoot() {
   return path.resolve(__dirname, '..', '..', '..');
 }
 
+function isSkillAdvisorService(serviceName) {
+  return serviceName === SKILL_ADVISOR_SERVICE_ID || serviceName === LEGACY_SKILL_ADVISOR_SERVICE_ID;
+}
+
 function defaultDbDirForService(serviceName) {
   const root = repoRoot();
-  if (serviceName === 'system-skill-advisor') {
-    const advisorOverride = process.env.SYSTEM_SKILL_ADVISOR_DB_DIR;
+  if (isSkillAdvisorService(serviceName)) {
+    const advisorOverride = process.env.SYSTEM_SKILLED_ADVISOR_DB_DIR;
     return advisorOverride
       ? path.resolve(advisorOverride)
-      : path.join(root, '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'database');
+      : path.join(root, '.skilled', 'skills', 'system-skilled-advisor', 'runtime', 'database');
   }
   throw new Error(`Unknown MCP service name: ${serviceName}`);
 }
 
+/**
+ * The database directory the pre-rename advisor used by default.
+ *
+ * A daemon started before the rename scoped its socket by this directory, so a probe
+ * for its socket has to hash the same path the old daemon hashed.
+ */
+function legacyDefaultDbDir() {
+  return path.join(repoRoot(), '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'database');
+}
+
 function shouldScopeIpcSocket(serviceName, socketDir = process.env.SPECKIT_IPC_SOCKET_DIR, env = process.env) {
-  if (serviceName !== 'system-skill-advisor') return false;
+  if (!isSkillAdvisorService(serviceName)) return false;
   if (String(socketDir ?? '').startsWith('tcp://')) return false;
   if (env.SPECKIT_IPC_SOCKET_SCOPE === 'database') return true;
-  return path.resolve(socketDir ?? DEFAULT_SKILL_ADVISOR_SOCKET_DIR)
-    === path.resolve(DEFAULT_SKILL_ADVISOR_SOCKET_DIR);
+  const resolved = path.resolve(socketDir ?? DEFAULT_SKILL_ADVISOR_SOCKET_DIR);
+  return resolved === path.resolve(DEFAULT_SKILL_ADVISOR_SOCKET_DIR)
+    || resolved === path.resolve(LEGACY_SKILL_ADVISOR_SOCKET_DIR);
 }
 
 function withinSunPathLimit(socketPath) {
@@ -161,8 +189,56 @@ function getIpcSocketPath(serviceName, options = {}) {
   if (process.env.SPECKIT_IPC_SOCKET_DIR?.startsWith('tcp://')) {
     return process.env.SPECKIT_IPC_SOCKET_DIR;
   }
-  const socketDir = resolveIpcSocketDir(serviceName, options);
-  return path.join(socketDir, SOCKET_FILE_NAME);
+  const socketPath = path.join(resolveIpcSocketDir(serviceName, options), SOCKET_FILE_NAME);
+  if (options.preferExisting !== true) return socketPath;
+  return preferExistingSocketPath(serviceName, socketPath, options);
+}
+
+/**
+ * Prefer a socket an older daemon already bound under the pre-rename directory.
+ *
+ * A daemon started before the rename keeps serving on its old address until it exits,
+ * so a client that only looked at the new directory would start a second daemon beside
+ * it. The old daemon scoped its socket by the old default database directory, so the
+ * probe is scoped by that directory rather than the one the new path used. Only an
+ * unconfigured or default socket directory is redirected: an operator who named a
+ * directory gets exactly that one. The old socket is preferred only while the old
+ * launcher's lease names a live process, so a socket file a dead daemon left behind
+ * never wins over the new daemon.
+ */
+function preferExistingSocketPath(serviceName, socketPath, options) {
+  const env = options.env ?? process.env;
+  const defaultSocketDir = options.defaultSocketDir ?? DEFAULT_SKILL_ADVISOR_SOCKET_DIR;
+  const legacySocketDir = options.legacySocketDir ?? LEGACY_SKILL_ADVISOR_SOCKET_DIR;
+  const exists = options.socketExists ?? fs.existsSync;
+  const ownerAlive = options.legacyOwnerAlive ?? legacyOwnerAlive;
+  const configuredDir = String(env.SPECKIT_IPC_SOCKET_DIR ?? '').trim();
+  if (configuredDir !== '' && path.resolve(configuredDir) !== path.resolve(defaultSocketDir)) {
+    return socketPath;
+  }
+  if (exists(socketPath)) return socketPath;
+  // An operator-chosen database directory is one an old daemon would also have used, so
+  // the probe keeps it. The default directory moved with the rename, so a probe scoped by
+  // it would hash a path no old daemon ever hashed; fall back to the old default instead.
+  const operatorDbDir = options.dbDir != null
+    && canonicalSocketScopePath(options.dbDir)
+      !== canonicalSocketScopePath(defaultDbDirForService(SKILL_ADVISOR_SERVICE_ID));
+  const legacyDbDir = operatorDbDir || process.env.SYSTEM_SKILLED_ADVISOR_DB_DIR !== undefined
+    ? options.dbDir ?? defaultDbDirForService(SKILL_ADVISOR_SERVICE_ID)
+    : legacyDefaultDbDir();
+  // Drop the configured directory so the legacy base is the one that resolves.
+  const legacyEnv = { ...env };
+  delete legacyEnv.SPECKIT_IPC_SOCKET_DIR;
+  const legacySocketPath = path.join(
+    resolveIpcSocketDir(serviceName, {
+      ...options,
+      dbDir: legacyDbDir,
+      env: legacyEnv,
+      socketDir: legacySocketDir,
+    }),
+    SOCKET_FILE_NAME,
+  );
+  return exists(legacySocketPath) && ownerAlive(legacyDbDir) ? legacySocketPath : socketPath;
 }
 
 function toConnectionOptions(socketPath) {
@@ -215,6 +291,7 @@ function checkIpcSocketOwnership(socketPath) {
   const trustedParentDirs = new Set([
     configuredSocketDir,
     path.resolve(DEFAULT_SKILL_ADVISOR_SOCKET_DIR),
+    path.resolve(LEGACY_SKILL_ADVISOR_SOCKET_DIR),
   ]);
   const folders = trustedParentDirs.has(parentDir) ? [parentDir, socketDir] : [socketDir];
 
@@ -276,6 +353,32 @@ function bridgeStdioToSocket(socketPath, options = {}) {
 // ─────────────────────────────────────────────────────────────────────────────
 // 6. LIVENESS PROBES
 // ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Whether the pre-rename launcher's lease still names a live process.
+ *
+ * A socket file outlives the daemon that bound it, so its presence alone cannot say the
+ * old daemon is still serving. The lease the old launcher wrote beside its database names
+ * the pid, and a signal-0 probe answers whether that pid still exists. A missing or
+ * unreadable lease, a pid that is not a positive integer, and any probe failure other
+ * than EPERM all mean no live owner.
+ */
+function legacyOwnerAlive(legacyDbDir) {
+  let lease;
+  try {
+    lease = JSON.parse(fs.readFileSync(path.join(legacyDbDir, LEGACY_LAUNCHER_LEASE_FILE_NAME), 'utf8'));
+  } catch {
+    return false;
+  }
+  const pid = lease?.pid;
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return error.code === 'EPERM';
+  }
+}
 
 function probeDaemon(socketPath, options = {}) {
   const timeoutMs = resolveProbeTimeoutMs(options);
@@ -522,6 +625,9 @@ module.exports = {
   bridgeStdioToSocket,
   checkIpcSocketOwnership,
   getIpcSocketPath,
+  legacyDefaultDbDir,
+  legacyOwnerAlive,
+  LEGACY_SKILL_ADVISOR_SOCKET_DIR,
   resolveIpcSocketDir,
   maybeBridgeLeaseHolder,
   normalizeExistingServiceProbeResult,

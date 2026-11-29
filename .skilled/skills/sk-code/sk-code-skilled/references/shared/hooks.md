@@ -8,7 +8,7 @@ trigger_phrases:
   - "claude cursor opencode copilot hooks"
 importance_tier: normal
 contextType: implementation
-version: 1.0.5.0
+version: 1.0.7.0
 ---
 
 # Runtime Hooks - Entrypoint Authoring, Wiring, and Maintenance
@@ -44,7 +44,7 @@ This reference documents the runtime-hook entrypoint pattern for OpenCode-family
 | Claude settings | `.claude/settings.json` | Live checked-in Claude hook wiring |
 | Cursor hooks | `.cursor/hooks.json` | Live checked-in Cursor CLI/editor hook wiring |
 | Cursor hook contract | `.skilled/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md` | Cursor-specific hook schema, discovery order, and event-delivery caveats |
-| OpenCode skill-advisor plugin | `.opencode/plugins/system-skill-advisor.js` | OpenCode prompt-time advisor plugin using `experimental.chat.system.transform` |
+| OpenCode skill-advisor plugin | `.opencode/plugins/system-skilled-advisor.js` | OpenCode prompt-time advisor plugin using `experimental.chat.system.transform` |
 | Advisor CLI front door | `.skilled/bin/skill-advisor.cjs` | The nine-command CLI the plugin spawns for every advisor call |
 
 ---
@@ -185,10 +185,10 @@ The removed `system-spec-kit/runtime/hooks/opencode/` suite is not present in th
 
 | Component | Path | Runtime surface |
 |---|---|---|
-| Skill advisor plugin | `.opencode/plugins/system-skill-advisor.js` | Exposes `experimental.chat.system.transform`, an `event` handler, and `spec_kit_skill_advisor_status`. |
+| Skill advisor plugin | `.opencode/plugins/system-skilled-advisor.js` | Exposes `experimental.chat.system.transform`, an `event` handler, and `spec_kit_skill_advisor_status`. |
 | Advisor CLI front door | `.skilled/bin/skill-advisor.cjs` | The CLI the plugin spawns per call; JSON in, a single JSON response out. |
 
-`system-spec-kit/runtime/hooks/README.md` is explicit: OpenCode prompt-time advice is delivered by the OpenCode plugin, not by a subfolder in that directory. `hook-system.md` also describes OpenCode plugin-based transport through `.opencode/plugins/system-skill-advisor.js` and `.opencode/plugins/opencode-goal.js`.
+`system-spec-kit/runtime/hooks/README.md` is explicit: OpenCode prompt-time advice is delivered by the OpenCode plugin, not by a subfolder in that directory. `hook-system.md` also describes OpenCode plugin-based transport through `.opencode/plugins/system-skilled-advisor.js` and `.opencode/plugins/opencode-goal.js`.
 
 Deprecated/stale references to `system-spec-kit/runtime/hooks/opencode/*` should be treated as legacy documentation until the authoritative hook contract names a new migration path. The plugin now spawns `.skilled/bin/skill-advisor.cjs` directly; the bridge module it used to call was deleted.
 
@@ -209,7 +209,7 @@ Do not copy the Claude nested hook block into GitHub/Copilot-facing files. `hook
 ```
 □ Read the source file before editing
 □ Verify the registered command, plugin bridge, or wrapper path still resolves
-□ Run the per-runtime smoke test from `.skilled/skills/system-skill-advisor/hooks/skill-advisor-hook.md §4`
+□ Run the per-runtime smoke test from `.skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook.md §7`
 □ Confirm fail-open behavior: errors must return `{}` or empty `additionalContext`, never throw to the runtime
 □ If TypeScript sources feed compiled runtime entrypoints, rebuild the owning package so dist-freshness checks do not report stale output
 ```
@@ -254,12 +254,12 @@ Hooks are RUNTIME-SPECIFIC. Adding `compact-inject` to Claude does NOT auto-add 
 - Current helper inventory: `system-spec-kit/runtime/hooks/README.md`
 - Current hook contract: `system-spec-kit/references/config/hook-system.md`
 - Live Claude wiring: `.claude/settings.json`
-- OpenCode advisor plugin: `.opencode/plugins/system-skill-advisor.js` -> `.skilled/bin/skill-advisor.cjs`
+- OpenCode advisor plugin: `.opencode/plugins/system-skilled-advisor.js` -> `.skilled/bin/skill-advisor.cjs`
 
 ### Runtime-Specific Deep-Dives (do not duplicate)
 
-- Skill Advisor hook contract + smoke tests: `.skilled/skills/system-skill-advisor/hooks/skill-advisor-hook.md`
-- Skill Advisor hook validation procedures: `.skilled/skills/system-skill-advisor/hooks/skill-advisor-hook-validation.md`
+- Skill Advisor hook contract + smoke tests: `.skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook.md`
+- Skill Advisor hook validation procedures: `.skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook-validation.md`
 - Runtime hook system internals: `system-spec-kit/references/config/hook-system.md`
 
 ### Settings Files (wiring source-of-truth)

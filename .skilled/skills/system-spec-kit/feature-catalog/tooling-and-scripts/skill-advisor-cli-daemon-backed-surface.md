@@ -1,12 +1,12 @@
 ---
 title: "Daemon-backed skill-advisor CLI surface"
-description: "Dual-stack CLI front door over the system-skill-advisor daemon, with manifest-backed commands, warm-only fallback, and trusted mutation gating."
+description: "Dual-stack CLI front door over the system-skilled-advisor daemon, with manifest-backed commands, warm-only fallback, and trusted mutation gating."
 trigger_phrases:
   - "daemon-backed skill-advisor CLI surface"
   - "skill-advisor cli"
   - "advisor_recommend warm-only cli"
   - "trusted mutation gate"
-version: 1.6.1.0
+version: 1.6.2.0
 ---
 
 # Daemon-backed skill-advisor CLI surface
@@ -34,18 +34,18 @@ Hook and plugin integrations use `--warm-only` so no prompt-time cold spawn occu
 | File | Layer | Role |
 |---|---|---|
 | `.skilled/bin/skill-advisor.cjs` | Script | Stable executable shim for the skill-advisor CLI |
-| `.skilled/skills/system-skill-advisor/runtime/skill-advisor-cli.ts` | CLI entrypoint | IPC command execution, output rendering, and warm-only behavior |
-| `.skilled/skills/system-skill-advisor/runtime/skill-advisor-cli-manifest.ts` | CLI manifest | Command definitions and trusted-mutation classification |
-| `.opencode/plugins/system-skill-advisor.js` | Plugin bridge | OpenCode bridge using warm CLI fallback |
+| `.skilled/skills/system-skilled-advisor/runtime/skill-advisor-cli.ts` | CLI entrypoint | IPC command execution, output rendering, and warm-only behavior |
+| `.skilled/skills/system-skilled-advisor/runtime/skill-advisor-cli-manifest.ts` | CLI manifest | Command definitions and trusted-mutation classification |
+| `.opencode/plugins/system-skilled-advisor.js` | Plugin bridge | OpenCode bridge using warm CLI fallback |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/skill-advisor-cli-parity.vitest.ts` | Automated test | CLI/MCP parity coverage |
-| `.skilled/skills/system-skill-advisor/runtime/tests/skill-advisor-cli-job-semantics.vitest.ts` | Automated test | Job and trusted mutation semantics |
-| `.skilled/skills/system-skill-advisor/runtime/tests/skill-advisor-cli-dual-client.vitest.ts` | Automated test | MCP and CLI concurrent client coverage |
-| `.skilled/skills/system-skill-advisor/feature-catalog/cli-surface/skill-advisor-cli.md` | Reference | Owning system-skill-advisor feature entry |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/skill-advisor-cli-parity.vitest.ts` | Automated test | CLI/MCP parity coverage |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/skill-advisor-cli-job-semantics.vitest.ts` | Automated test | Job and trusted mutation semantics |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/skill-advisor-cli-dual-client.vitest.ts` | Automated test | MCP and CLI concurrent client coverage |
+| `.skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/skill-advisor-cli.md` | Reference | Owning system-skilled-advisor feature entry |
 
 ---
 

@@ -7,7 +7,8 @@
     "system-skill-advisor/codebase-conformance/001-advisor-audit-and-state-containment",
     "system-skill-advisor/codebase-conformance/002-advisor-test-drift",
     "system-skill-advisor/codebase-conformance/003-align-runtime-code-with-sk-code-skilled",
-    "system-skill-advisor/codebase-conformance/004-advisor-status-truthfulness"
+    "system-skill-advisor/codebase-conformance/004-advisor-status-truthfulness",
+    "system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor"
   ],
   "manual": {
     "depends_on": [],

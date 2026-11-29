@@ -27,21 +27,21 @@ const RULE_MARKER = /local-|createPrivateSkillLinkCheck|create_private_skill_lin
 
 // include: the local advisor reads a trusted local-* link. exclude: skipped by name before any probe.
 const RULED = {
-  '.skilled/skills/system-skill-advisor/runtime/lib/skill-graph/skill-graph-db.ts': 'include',
-  '.skilled/skills/system-skill-advisor/runtime/lib/freshness.ts': 'include',
-  '.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py': 'include',
-  '.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_runtime.py': 'include',
-  '.skilled/skills/system-skill-advisor/runtime/lib/daemon/watcher.ts': 'include',
-  '.skilled/skills/system-skill-advisor/runtime/lib/scorer/projection.ts': 'include',
-  '.skilled/skills/system-skill-advisor/runtime/handlers/advisor-status.ts': 'include',
+  '.skilled/skills/system-skilled-advisor/runtime/lib/skill-graph/skill-graph-db.ts': 'include',
+  '.skilled/skills/system-skilled-advisor/runtime/lib/freshness.ts': 'include',
+  '.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py': 'include',
+  '.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor_runtime.py': 'include',
+  '.skilled/skills/system-skilled-advisor/runtime/lib/daemon/watcher.ts': 'include',
+  '.skilled/skills/system-skilled-advisor/runtime/lib/scorer/projection.ts': 'include',
+  '.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-status.ts': 'include',
   '.skilled/skills/sk-code/sk-code-skilled/assets/scripts/router-replay-lib.cjs': 'include',
-  '.skilled/skills/system-skill-advisor/runtime/scripts/skill_graph_compiler.py': 'exclude',
+  '.skilled/skills/system-skilled-advisor/runtime/scripts/skill_graph_compiler.py': 'exclude',
   '.skilled/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs': 'exclude',
   '.skilled/commands/doctor/scripts/skill-graph-freshness.cjs': 'exclude',
-  '.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs': 'exclude',
+  '.skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs': 'exclude',
   '.skilled/skills/sk-doc/sk-create-skill/scripts/regenerate-skill-derived.cjs': 'exclude',
   '.skilled/skills/sk-doc/sk-create-skill/scripts/generate-router-intent-signals.cjs': 'exclude',
-  '.skilled/skills/system-skill-advisor/runtime/lib/cross-skill-edges/metadata-loader.ts': 'exclude',
+  '.skilled/skills/system-skilled-advisor/runtime/lib/cross-skill-edges/metadata-loader.ts': 'exclude',
   '.skilled/skills/sk-doc/sk-create-skill/scripts/ci-skill-derived-freshness.cjs': 'exclude',
   '.skilled/commands/doctor/scripts/audit_descriptions.py': 'exclude',
   '.skilled/commands/doctor/scripts/command-catalog-mirror-check.cjs': 'exclude',
@@ -49,7 +49,7 @@ const RULED = {
 
 // Readers reviewed and left without a name rule, each with the reason that makes it safe.
 const SCREENED = {
-  '.skilled/skills/system-skill-advisor/runtime/scripts/check-skill-doc-frontmatter.mjs':
+  '.skilled/skills/system-skilled-advisor/runtime/scripts/check-skill-doc-frontmatter.mjs':
     'reads through Dirent.isDirectory(), which is false for a link, and writes no tracked file',
   '.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs':
     'reads through Dirent.isDirectory(), which is false for a link, and writes no tracked file',
@@ -63,7 +63,7 @@ const SCREENED = {
     'reads through Dirent.isDirectory(), drops links, skips the private prefix through sk-skill-surface.cjs isReservedSkillName and writes nothing',
   // The plugin's sk-code surface reader applies the trusted-root rule itself; this reason
   // covers only its cache-signature reader.
-  '.opencode/plugins/system-skill-advisor.js':
+  '.opencode/plugins/system-skilled-advisor.js':
     'its cache-signature reader lists skills through Dirent.isDirectory(), which is false for a link, into a local signature that is never tracked',
 };
 
@@ -123,8 +123,8 @@ function testNoUnruledReader() {
 function testDetectorStillSeesKnownReaders() {
   const found = detectedReaders();
   for (const rel of [
-    '.skilled/skills/system-skill-advisor/runtime/lib/freshness.ts',
-    '.skilled/skills/system-skill-advisor/runtime/scripts/skill_graph_compiler.py',
+    '.skilled/skills/system-skilled-advisor/runtime/lib/freshness.ts',
+    '.skilled/skills/system-skilled-advisor/runtime/scripts/skill_graph_compiler.py',
     '.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs',
   ]) {
     assert.ok(found.has(rel), `the detector no longer sees ${rel}; the listing pattern has drifted`);

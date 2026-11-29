@@ -1,7 +1,7 @@
 ---
 title: "sk-doc: Manual Testing Playbook"
 description: "Operator-facing index for sk-doc smart-router validation: intent detection, resource loading, unknown-fallback, cross-CLI dispatch, and token-cost baselines."
-version: 2.1.5.0
+version: 2.1.6.0
 ---
 
 # sk-doc: Manual Testing Playbook
@@ -103,7 +103,7 @@ All 10 carry `stage: holdout`: excluded from the fitted routing aggregate, score
 
 1. `.skilled/skills/sk-doc/SKILL.md` is at HEAD-of-main and contains the §2 Smart Routing block, `.skilled/skills/sk-doc/ROUTER.md` contains the §5 MACHINE ROUTER block (`UNKNOWN_FALLBACK_CHECKLIST`), and both `mode-registry.json` and `hub-router.json` resolve on disk.
 2. Every resource path the scenario under test names in `expected_resources` resolves on disk under `.skilled/skills/sk-doc/`, and so do the packet subtrees those paths open — `shared/` and each `sk-create-*/references/`, `sk-create-*/assets/` the scenario cites. The hub root carries no `references/` or `assets/` directory of its own, so a path is always packet-qualified.
-3. Skill advisor binary callable: `python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --help` exits 0.
+3. Skill advisor binary callable: `python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --help` exits 0.
 4. Each of the 2 CLI runtimes (cli-opencode, cli-claude-code) is installed and authenticated.
 5. Token-cost baselines (SD-013 → SD-014 → SD-015) MUST run in order on the same CLI to keep the floor/median/ceiling comparable.
 6. **Section 6 (Agent Dispatch) scenarios EXECUTE real work** — unlike sections 1–5, 7, and 8, which are routing-trace probes (`DO NOT execute the work below`, or the equivalent `stage: holdout` / `stage: routing` framing for §§07–08). SD-018 and SD-020 actually dispatch `@markdown` to scaffold a changelog (SD-019 has no separate on-disk scenario — see the §06 note). They MUST run sequentially (not in parallel) per the CLI-dispatch reliability constraint, and they MUST forbid installation of the stub skill into the `.skilled/skills/` tree.

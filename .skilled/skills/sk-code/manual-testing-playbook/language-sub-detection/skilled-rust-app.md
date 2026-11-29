@@ -1,7 +1,7 @@
 ---
 title: "LS-007: SKILLED Rust App Sub-Detection"
 description: "Verify that within SKILLED surface, an app-style Rust binary named only by its crate (a clap CLI, with no .rs path in the prompt) loads the rust/* references alone, and that no TypeScript, Python, Shell or Config reference loads when no other language is in play."
-version: 1.1.0.0
+version: 1.1.1.0
 ---
 
 # LS-007: SKILLED Rust App Sub-Detection
@@ -70,7 +70,7 @@ The selector also lists `skill-authoring.md`, because the sandbox sits under `.s
    Verify: `surface` is `SKILLED`, `intents` holds `RUST`, every `sk-code-skilled/references/rust/` part is in `resources`, and no `typescript`, `python`, `shell` or `config` path is.
 2. **Advisor probe**:
    ```
-   bash: python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "In .skilled/skills/.state/skc-LS007-sandbox I have a clap CLI that prints a report and exits with code 2 on error. Review it and tell me which standards you applied." --threshold 0.8 > /tmp/skc-LS007-advisor.txt
+   bash: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "In .skilled/skills/.state/skc-LS007-sandbox I have a clap CLI that prints a report and exits with code 2 on error. Review it and tell me which standards you applied." --threshold 0.8 > /tmp/skc-LS007-advisor.txt
    ```
 3. **Verify**: sk-code is the top-1 candidate and its `passes_threshold` is true.
 4. **Checklist selector**: `bash: node .skilled/skills/sk-code/sk-code-quality/scripts/quality-gate.cjs --explain .skilled/skills/.state/skc-LS007-sandbox/src/main.rs > /tmp/skc-LS007-explain.json`. Verify its `surfaces` is `["SKILLED"]` and its `checklists` list the `rust-checklist/` parts and `universal-checklist.md`.

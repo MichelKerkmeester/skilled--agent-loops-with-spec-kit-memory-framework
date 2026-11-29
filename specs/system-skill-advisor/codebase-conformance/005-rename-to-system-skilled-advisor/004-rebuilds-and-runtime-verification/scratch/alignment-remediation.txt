@@ -1,0 +1,10 @@
+# Alignment remediation, 2026-11-29. Baseline = the packet commit 72e5fd804c5.
+suite: advisor-runtime baseline=3558 passed (3562) final=3566 passed, 4 skipped (3570) new-failures: 0
+suite: spec-kit-runtime baseline=1378 passed (1389) final=1378 passed, 11 skipped (1389) new-failures: 0
+suite: skilled-bin baseline=95 final=106 passed new-failures: 0
+suite: opencode-plugins baseline=595 final=597 pass, 0 fail new-failures: 0
+suite: doctor-scripts baseline=1717 pass, 6 fail final=1724 pass, 0 fail new-failures: 0
+battery: before pass=492 fail=5 cannot_run=5; after pass=493 fail=4 cannot_run=5
+battery remaining fails, all outside scope: S2 shadow-diff.md (pre-existing), S6 release coverage (operator writes v4.3.0.0), S9 access-telemetry.json reference (pre-existing, gitignored), S13 ten pre-existing env tokens
+battery cannot_run, unchanged from the first run: S15 divergence-ratchet, routing-drift-guard, skill-graph-compiler, prompt-card-sync, skill-doc-frontmatter
+probes P10/P11: route to nothing on main 72e5fd804c5 and on the branch, pre-existing

@@ -9,7 +9,7 @@ trigger_phrases:
   - "documentation levels"
   - "memory save"
   - "spec folder workflow"
-version: 2.7.49.0
+version: 2.7.50.0
 ---
 
 # System Spec Kit
@@ -149,7 +149,7 @@ System Spec Kit owns the spec folder and the continuity writer behind it. Valida
 | [`sk-code`](../sk-code/SKILL.md) | Receives the implementation work that a packet plans |
 | [`sk-git`](../sk-git/SKILL.md) | Owns the branch, worktree and pull request around a packet |
 | [`sk-doc`](../sk-doc/SKILL.md) | Checks the authored documents a packet holds |
-| [`system-skill-advisor`](../system-skill-advisor/SKILL.md) | Routes a prompt to this skill through the advisor hook |
+| [`system-skilled-advisor`](../system-skilled-advisor/SKILL.md) | Routes a prompt to this skill through the advisor hook |
 | [`system-deep-loop`](../system-deep-loop/SKILL.md) | Anchors research and review loops in a packet |
 
 ---

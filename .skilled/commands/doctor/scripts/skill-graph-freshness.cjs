@@ -25,7 +25,7 @@
 //   SKILL_GRAPH_FRESHNESS_ROOT   repository root to read (default: the root
 //                                resolved from this script's own tree by the
 //                                shared workspace sentinel resolver)
-//   SYSTEM_SKILL_ADVISOR_DB_DIR  directory holding skill-graph.sqlite (default:
+//   SYSTEM_SKILLED_ADVISOR_DB_DIR  directory holding skill-graph.sqlite (default:
 //                                the advisor runtime's database/ directory)
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -45,8 +45,8 @@ const { findRepoRoot } = require(
 // 2. CONSTANTS AND ROOT RESOLUTION
 // ─────────────────────────────────────────────────────────────────────────────
 
-const SKILL_GRAPH_JSON = '.skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json';
-const DB_DEFAULT = '.skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite';
+const SKILL_GRAPH_JSON = '.skilled/skills/system-skilled-advisor/runtime/scripts/skill-graph.json';
+const DB_DEFAULT = '.skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite';
 const SKILLS_DIR = '.skilled/skills';
 const FOOTER = '  (report-only — the canonical reindex is operator-gated; nothing was written)';
 
@@ -106,7 +106,7 @@ function fromCompiledJson() {
 
 // id -> family from the SQLite graph (read-only; node:sqlite is stdlib, no dependency).
 function fromSqlite() {
-  const dbDir = process.env.SYSTEM_SKILL_ADVISOR_DB_DIR;
+  const dbDir = process.env.SYSTEM_SKILLED_ADVISOR_DB_DIR ?? process.env.SYSTEM_SKILL_ADVISOR_DB_DIR;
   const dbPath = dbDir ? path.join(dbDir, 'skill-graph.sqlite') : rel(DB_DEFAULT);
   if (!fs.existsSync(dbPath)) return { map: null, status: 'absent', dbPath };
   let db = null;
@@ -190,7 +190,7 @@ function staleCompiledLine(compiled, disk) {
     return newest.ms > compiledMs
       ? `  STALE COMPILED: skill-graph.json generated_at ${generatedAt} is older than `
         + `the newest source stamp ${newest.value} (${newest.skillId}); `
-        + 'regenerate it with: python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_graph_compiler.py --export-json'
+        + 'regenerate it with: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_graph_compiler.py --export-json'
       : `  STALE COMPILED: none (generated_at ${generatedAt}, `
         + `newest source stamp ${newest.value})`;
   }

@@ -8,7 +8,7 @@ trigger_phrases:
   - "what does spec kit do"
   - "spec kit capability inventory"
 last_updated: "2026-11-15"
-version: 2.1.45.0
+version: 2.1.46.0
 ---
 
 # Spec Kit: Feature Catalog
@@ -555,7 +555,7 @@ See [`tooling-and-scripts/sk-git-worktree-convention.md`](tooling-and-scripts/sk
 
 #### Description
 
-Dual-stack CLI front door over the `system-skill-advisor` daemon, with manifest-backed commands, warm-only fallback and trusted mutation gating.
+Dual-stack CLI front door over the `system-skilled-advisor` daemon, with manifest-backed commands, warm-only fallback and trusted mutation gating.
 
 #### Current Reality
 
@@ -1193,7 +1193,7 @@ Lifecycle-scoped advisor policy delivery with transcript high-water tracking, tr
 
 #### Current Reality
 
-The contract is owned by `system-skill-advisor`, which survives the memory decommission and still powers Gate 2.
+The contract is owned by `system-skilled-advisor`, which survives the memory decommission and still powers Gate 2.
 
 #### Source Files
 

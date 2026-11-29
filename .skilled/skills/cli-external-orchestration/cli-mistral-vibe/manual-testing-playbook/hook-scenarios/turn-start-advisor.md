@@ -1,7 +1,7 @@
 ---
 title: "VIB-HK-003 -- Turn-start advisor adds the skill advisor brief once"
 description: "This scenario validates that the Vibe turn-start pre_agent hook injects the skill advisor brief on the first turn and delivers nothing for an identical repeat message, judged from the session journal."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # VIB-HK-003 -- Turn-start advisor adds the skill advisor brief once
@@ -124,7 +124,7 @@ Capture `matrix.md`, `checkpoints.tsv`, each turn's `screen.txt` and `check.txt`
 | File | Role |
 |---|---|
 | `.skilled/hooks/session-lifecycle/vibe/turn-start.mjs` | The hook under test |
-| `.skilled/skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs` | The advisor part and its head receipt || `.vibe/hooks.toml` | The hook binding |
+| `.skilled/skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs` | The advisor part and its head receipt || `.vibe/hooks.toml` | The hook binding |
 | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs` | The runner and its `vibe` adapter |
 
 ---

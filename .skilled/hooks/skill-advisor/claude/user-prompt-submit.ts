@@ -1,1 +1,1 @@
-../../../skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts
+../../../skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts

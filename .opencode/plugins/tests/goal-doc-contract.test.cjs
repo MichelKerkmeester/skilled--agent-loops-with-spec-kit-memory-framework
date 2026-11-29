@@ -24,7 +24,7 @@ test('every repository path a goal document cites still exists', () => {
   const DOCS = [
     '.skilled/hooks/goal/README.md',
     '.skilled/hooks/goal/goal-plugin.md',
-    '.skilled/skills/system-skill-advisor/manual-testing-playbook/cli-hooks-and-plugin/goal-opencode-plugin.md',
+    '.skilled/skills/system-skilled-advisor/manual-testing-playbook/cli-hooks-and-plugin/goal-opencode-plugin.md',
     '.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md',
     '.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md',
     '.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/goal-hook/goal-hook.md',

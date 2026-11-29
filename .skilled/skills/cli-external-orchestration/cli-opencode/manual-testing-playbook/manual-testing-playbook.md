@@ -1,7 +1,7 @@
 ---
 title: "cli-opencode: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, integrated review/orchestration guidance, execution expectations, and per-feature validation files for the cli-opencode CLI orchestrator skill."
-version: 1.4.32.0
+version: 1.4.34.0
 ---
 
 # cli-opencode: Manual Testing Playbook
@@ -74,7 +74,7 @@ Coverage note: Every scenario targets OpenCode 2 (2.3.2). Effort rides on `-m` a
 4. The default model resolves: `opencode models --standalone` must list the `llmgateway/` prefix for `llmgateway/deepseek-v4.1-flash-1017`. The `opencode-go/` route stays selectable but needs its own login first (`opencode auth login opencode-go`). Multi-provider scenarios additionally need: direct Kimi For Coding credentials when exercising `kimi-for-coding/k2p7`.
 5. The active runtime for use case 1 and 3 scenarios is NOT OpenCode itself. Confirm by checking no `OPENCODE_*` env vars other than `OPENCODE_API_KEY` are set: `env | grep -v '^OPENCODE_API_KEY=' | grep -q '^OPENCODE_' && echo IN-OPENCODE || echo OK`. Use case 2 scenarios (CO-026, CO-027, CO-028) explicitly include the parallel-session keywords required to permit the dispatch from inside OpenCode.
 6. The skill's reference and asset files exist at `.skilled/skills/cli-external-orchestration/cli-opencode/{references,assets}/` so prompt-quality, template and routing scenarios resolve.
-7. The project's MCP servers (Skill Advisor, Code Graph Code) are registered in `opencode.json` so use case 1 (CO-006) can call `advisor_status` and Code Graph search. Use case 3 (CO-021) additionally needs `.skilled/skills/system-spec-kit/runtime/cli/retrieval/lookup-trigger-index.mjs` present on disk.
+7. The `code_mode` MCP server is registered in `opencode.json` and the `system-skilled-advisor` plugin is loaded, so use case 1 (CO-006) can call `spec_kit_skill_advisor_status` and reach Code Mode's manuals. Use case 3 (CO-021) additionally needs `.skilled/skills/system-spec-kit/runtime/cli/retrieval/lookup-trigger-index.mjs` present on disk.
 8. The operator's repo root resolves via `REPO_ROOT="$(pwd)"` (run from the project root). `run` has no directory flag, so it starts in the directory instead (`cd <path> && opencode run ...`). The `<repo-root>` placeholders in prose refer to the same value. Adapt to a different absolute path only if a scenario explicitly requires a non-default repo (e.g., CO-029 cross-repo dispatch derives a sibling path via `dirname "$(pwd)"`).
 9. Destructive scenarios (CO-026, CO-027, CO-028) MUST follow strict sandboxing and recovery rules. `run` has no port or directory flag, so each starts in a sandbox directory instead ([install reference](../references/install-and-versions.md)). Each MUST run with its working directory set to `/tmp/co-share-sandbox-NNN/` (where NNN is the scenario ID). Each MUST NOT run inside the operator project tree. No scenario passes `--share`, which is not a `run` flag, so these scenarios publish nothing. Recovery is mandatory after every run (pass or fail): remove the sandbox tmpdir via `rm -rf /tmp/co-share-sandbox-NNN/` and confirm the capture files are outside the project tree.
 
@@ -286,13 +286,13 @@ This category covers 3 scenario summaries while the linked feature files remain 
 
 #### Description
 
-Verify a Claude Code-led dispatch via cli-opencode reaches a fresh OpenCode session that loads the project's full plugin / skill / MCP runtime, with the dispatched session demonstrating access to a project-specific MCP tool (advisor_status) it could not call without the runtime.
+Verify a Claude Code-led dispatch via cli-opencode reaches a fresh OpenCode session that loads the project's full plugin / skill / MCP runtime, with the dispatched session demonstrating access to a project-specific plugin tool (spec_kit_skill_advisor_status) it could not call without the runtime.
 
 #### Scenario Contract
 
-Prompt summary: You are Claude Code dispatching from a fresh shell into a new OpenCode session via cli-opencode use case 1. Goal: have OpenCode call the advisor_status MCP tool and return the daemon status. Context: spec folder `<repo-root>/<spec-folder>` (pre-approved, skip Gate 3). Plugin runtime required (Skill Advisor MCP). Constraints: must load system-spec-kit skill. Must call advisor_status and return its result. Success criteria: dispatched session emits a `tool_use` event for advisor_status, returns the daemon status. The final `text` event includes the status summary. Memory Epilogue is NOT required for this test.
+Prompt summary: You are Claude Code dispatching from a fresh shell into a new OpenCode session via cli-opencode use case 1. Goal: have OpenCode call the spec_kit_skill_advisor_status plugin tool and return the daemon status. Context: spec folder `<repo-root>/<spec-folder>` (pre-approved, skip Gate 3). Plugin runtime required (the `system-skilled-advisor` plugin). Constraints: must load system-spec-kit skill. Must call spec_kit_skill_advisor_status and return its result. Success criteria: dispatched session emits a `tool_use` event for spec_kit_skill_advisor_status, returns the daemon status. The final `text` event includes the status summary. Memory Epilogue is NOT required for this test.
 
-Expected signals: Dispatch exits 0. `tool_use` event for advisor_status appears. The final `text` event references the daemon status.
+Expected signals: Dispatch exits 0. `tool_use` event for spec_kit_skill_advisor_status appears. The final `text` event references the daemon status.
 
 #### Test Execution
 
@@ -924,7 +924,7 @@ Validator support: the shared `validate_document.py` validates this root playboo
 - CO-051: [System completion sentinel](../manual-testing-playbook/plugin-utilization/system-completion-sentinel.md)
 - CO-052: [System deep-loop guard](../manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md)
 - CO-053: [System dist freshness guard](../manual-testing-playbook/plugin-utilization/system-dist-freshness-guard.md)
-- CO-054: [System skill advisor](../manual-testing-playbook/plugin-utilization/system-skill-advisor.md)
+- CO-054: [System skill advisor](../manual-testing-playbook/plugin-utilization/system-skilled-advisor.md)
 - CO-055: [System spec gate](../manual-testing-playbook/plugin-utilization/system-spec-gate.md)
 - CO-056: [System speckit completion](../manual-testing-playbook/plugin-utilization/system-speckit-completion.md)
 
@@ -1006,6 +1006,6 @@ Run results live in the skill's `benchmark/reports/` folder; the first run is `2
 - `CO-051`: [System completion sentinel](plugin-utilization/system-completion-sentinel.md)
 - `CO-052`: [System deep-loop guard](plugin-utilization/system-deep-loop-guard.md)
 - `CO-053`: [System dist freshness guard](plugin-utilization/system-dist-freshness-guard.md)
-- `CO-054`: [System skill advisor](plugin-utilization/system-skill-advisor.md)
+- `CO-054`: [System skill advisor](plugin-utilization/system-skilled-advisor.md)
 - `CO-055`: [System spec gate](plugin-utilization/system-spec-gate.md)
 - `CO-056`: [System speckit completion](plugin-utilization/system-speckit-completion.md)

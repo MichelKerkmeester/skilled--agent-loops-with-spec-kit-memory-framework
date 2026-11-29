@@ -61,12 +61,12 @@ const PROCESS_TABLE = [
   psRow({
     pid: 1009,
     rssKb: 9216,
-    command: 'node /missing/checkout/.skilled/bin/system-skill-advisor-launcher.cjs',
+    command: 'node /missing/checkout/.skilled/bin/system-skilled-advisor-launcher.cjs',
   }),
   psRow({
     pid: 1010,
     rssKb: 1024,
-    command: 'node /existing/advisor-checkout/.skilled/bin/system-skill-advisor-launcher.cjs',
+    command: 'node /existing/advisor-checkout/.skilled/bin/system-skilled-advisor-launcher.cjs',
   }),
   psRow({
     pid: 1013,
@@ -92,15 +92,15 @@ const PROCESS_TABLE = [
   psRow({ pid: 1026, command: 'grep --recursive needle /private/tmp' }),
   psRow({
     pid: 1027,
-    command: 'node /missing/advisor checkout/.skilled/bin/system-skill-advisor-launcher.cjs',
+    command: 'node /missing/advisor checkout/.skilled/bin/system-skilled-advisor-launcher.cjs',
   }),
   psRow({
     pid: 1028,
-    command: 'node /existing/advisor checkout/.skilled/bin/system-skill-advisor-launcher.cjs',
+    command: 'node /existing/advisor checkout/.skilled/bin/system-skilled-advisor-launcher.cjs',
   }),
   psRow({
     pid: 1029,
-    command: 'node relative advisor checkout/.skilled/bin/system-skill-advisor-launcher.cjs',
+    command: 'node relative advisor checkout/.skilled/bin/system-skilled-advisor-launcher.cjs',
   }),
   psRow({
     pid: 1030,
@@ -184,7 +184,7 @@ test('selectOrphans reports stale and unsupervised helpers while filtering unrel
 test('classify keeps live advisor and live-follow daemons unlisted', () => {
   assert.equal(
     classify(
-      'node /existing/advisor-checkout/.skilled/bin/system-skill-advisor-launcher.cjs',
+      'node /existing/advisor-checkout/.skilled/bin/system-skilled-advisor-launcher.cjs',
       pathExists,
     ),
     null,
@@ -192,6 +192,13 @@ test('classify keeps live advisor and live-follow daemons unlisted', () => {
   assert.equal(
     classify('bash /existing/live-repo/.skilled/bin/git-live-follow.sh --live main', pathExists),
     null,
+  );
+});
+
+test('classifies a pre-rename launcher from a removed checkout as stale', () => {
+  assert.equal(
+    classify('node /missing/checkout/.skilled/bin/system-skill-advisor-launcher.cjs', pathExists),
+    'stale-advisor-launcher',
   );
 });
 

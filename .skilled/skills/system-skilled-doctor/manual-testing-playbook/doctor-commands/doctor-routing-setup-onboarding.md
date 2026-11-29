@@ -1,7 +1,7 @@
 ---
 title: "DOC-385 -- Doctor routing setup onboarding prompt"
 description: "Manual scenario validating that a plain onboarding prompt with no skill match surfaces the runnable /doctor:setup line as the advisor's top recommendation."
-version: 1.1.0.0
+version: 1.1.1.0
 id: doctor-commands-doctor-routing-setup-onboarding
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -23,7 +23,7 @@ The scenario runs the advisor brief and the advisor recommend command against th
 - Playbook ID: DOC-385.
 - Real user request: `Help me set up skilled`
 - Prompt: `Help me set up skilled`
-- Preconditions: The advisor runtime is built and the bridge projection is fresh. From the repository root, `npm --prefix .skilled/skills/system-skill-advisor/runtime run build` exits 0 and `node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"status": "fresh"`.
+- Preconditions: The advisor runtime is built and the bridge projection is fresh. From the repository root, `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build` exits 0 and `node .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"status": "fresh"`.
 - Expected execution process: Record the repository state. Run the hook command for the onboarding prompt and read the advisor brief. Run the recommend command for the same prompt and read the first recommendation. Record the repository state again.
 - Expected signals: The first line of the brief matches `^Advisor: (live|stale); use system-skilled-doctor → /doctor:setup \(run\) [0-9.]+/[0-9.]+ pass\.$`. The freshness word is `live` or `stale` and the two numbers vary. The brief output never contains `command-doctor-`. The recommend JSON has `data.recommendations[0].skillId` equal to `command-doctor-setup`. Both `git status --porcelain` runs print the same output.
 - Desired user-visible outcome: A plain onboarding prompt routes to the runnable `/doctor:setup` line, so the operator can act on the advisor's top pick without seeing a raw command id.
@@ -49,7 +49,7 @@ Run every command from the repository root.
 2. Run the hook command exactly as written. The prompt is `Help me set up skilled` and the session id is `pb-doc-385`.
 
 ```bash
-printf '{"prompt":"Help me set up skilled","session_id":"pb-doc-385","hook_event_name":"UserPromptSubmit","cwd":"%s"}' "$PWD" | node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['hookSpecificOutput']['additionalContext'])"
+printf '{"prompt":"Help me set up skilled","session_id":"pb-doc-385","hook_event_name":"UserPromptSubmit","cwd":"%s"}' "$PWD" | node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['hookSpecificOutput']['additionalContext'])"
 ```
 
 3. Confirm the first line of the brief matches `^Advisor: (live|stale); use system-skilled-doctor → /doctor:setup \(run\) [0-9.]+/[0-9.]+ pass\.$` and that the brief never contains `command-doctor-`.
@@ -85,18 +85,18 @@ Both `git status --porcelain` runs print the same output, because the scenario o
 
 ### Failure Triage
 
-If no recommendation comes back, check that `command-doctor-setup` is listed in `.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/scoring-compatibility.json` and that the deriver check prints `"status": "fresh"`. If the brief shows a raw id, inspect the generated doctor lookup in `.skilled/skills/system-skill-advisor/runtime/lib/render.ts`.
+If no recommendation comes back, check that `command-doctor-setup` is listed in `.skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/scoring-compatibility.json` and that the deriver check prints `"status": "fresh"`. If the brief shows a raw id, inspect the generated doctor lookup in `.skilled/skills/system-skilled-advisor/runtime/lib/render.ts`.
 
 ---
 
 ## 4. SOURCE FILES
 
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
-- Feature catalog: [scorer-fusion/doctor-command-routing.md](../../../system-skill-advisor/feature-catalog/scorer-fusion/doctor-command-routing.md)
+- Feature catalog: [scorer-fusion/doctor-command-routing.md](../../../system-skilled-advisor/feature-catalog/scorer-fusion/doctor-command-routing.md)
 - Route manifest: [.skilled/commands/doctor/_routes.yaml](../../../../commands/doctor/_routes.yaml)
 - Command entrypoint: [.skilled/commands/doctor/setup.md](../../../../commands/doctor/setup.md)
-- Bridge deriver: [.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs](../../../system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs)
-- Brief renderer: [.skilled/skills/system-skill-advisor/runtime/lib/render.ts](../../../system-skill-advisor/runtime/lib/render.ts)
+- Bridge deriver: [.skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs](../../../system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs)
+- Brief renderer: [.skilled/skills/system-skilled-advisor/runtime/lib/render.ts](../../../system-skilled-advisor/runtime/lib/render.ts)
 
 ---
 

@@ -7,7 +7,7 @@ trigger_phrases:
   - "flag sunset and audit"
   - "compiled routing kill switch"
   - "SPECKIT_COMPILED_ROUTING"
-version: 2.0.3.0
+version: 2.0.4.0
 ---
 
 # Feature flag governance
@@ -42,7 +42,7 @@ The default-on/explicit-opt-out helper and its `SPECKIT_ROLLOUT_PERCENT` partial
 
 ### Compiled-Routing Flag (`SPECKIT_COMPILED_ROUTING`)
 
-`SPECKIT_COMPILED_ROUTING` is the tri-state gate for serving the compiled per-hub router contract instead of a hub's prose smart-router. The flag itself ships **unset**, never forced on. Parsing is single-sourced — `.skilled/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs` and `.skilled/skills/system-skill-advisor/runtime/lib/compiled-routing-flag.ts` share the same tri-state semantics:
+`SPECKIT_COMPILED_ROUTING` is the tri-state gate for serving the compiled per-hub router contract instead of a hub's prose smart-router. The flag itself ships **unset**, never forced on. Parsing is single-sourced — `.skilled/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs` and `.skilled/skills/system-skilled-advisor/runtime/lib/compiled-routing-flag.ts` share the same tri-state semantics:
 
 | Value | Resolution |
 |---|---|
@@ -51,7 +51,7 @@ The default-on/explicit-opt-out helper and its `SPECKIT_ROLLOUT_PERCENT` partial
 | `0`, `false`, `off` | Explicit fleet-wide kill-switch: forces legacy regardless of manifest or cohort state |
 | anything else | Fails closed to legacy |
 
-**Eligibility** is the hub set listed in the compiled-routing hub registry `.skilled/bin/lib/compiled-routing/hub-registry.json`, which `COMPILED_ROUTING_HUBS` in `.skilled/skills/system-skill-advisor/runtime/lib/compiled-routing-flag.ts` and the runtime engine both read: `sk-code`, `system-deep-loop`, `mcp-tooling`, `cli-external-orchestration`, `cli-classifier`, `sk-doc`, `sk-design`, `mcp-browser-use`. A hub is added with its rollout folder and one registry entry. Serving additionally requires the hub's promoted activation manifest (`.skilled/bin/lib/compiled-routing/013-live-activation/activation/<hub>/manifest.json`) to report `servingAuthority: "compiled"`, so the flag alone lights no hub.
+**Eligibility** is the hub set listed in the compiled-routing hub registry `.skilled/bin/lib/compiled-routing/hub-registry.json`, which `COMPILED_ROUTING_HUBS` in `.skilled/skills/system-skilled-advisor/runtime/lib/compiled-routing-flag.ts` and the runtime engine both read: `sk-code`, `system-deep-loop`, `mcp-tooling`, `cli-external-orchestration`, `cli-classifier`, `sk-doc`, `sk-design`, `mcp-browser-use`. A hub is added with its rollout folder and one registry entry. Serving additionally requires the hub's promoted activation manifest (`.skilled/bin/lib/compiled-routing/013-live-activation/activation/<hub>/manifest.json`) to report `servingAuthority: "compiled"`, so the flag alone lights no hub.
 
 **Serving status** for any hub is readable via `node .skilled/bin/compiled-route-status.cjs --hub <hub> | --all`, which emits one stable JSON record per hub with a `causeCode` that separates expected **drift** (`flag-off`, `legacy-authority`, `missing-manifest` — the flag or manifest intentionally withholds compiled serving) from a genuine **break** (`engine-throw` — flag and manifest both authorize compiled serving but the engine itself fails). `compiled-serving` means the hub is actually being served compiled right now; the full set in `compiled-route-status.cjs` also carries `stale-manifest`, `identity-mismatch` and `compile-error` for a manifest that no longer matches its inputs.
 
@@ -70,10 +70,10 @@ A governance target is not a runtime guardrail. Nothing in the runtime enforces 
 - `.env.example` - documents `SPECKIT_COMPILED_ROUTING` and `SPECKIT_COMPILED_ROUTING_DEBUG`; `runtime/ENV-REFERENCE.md` carries the other governed flags but not these two.
 - `.env.example` - The operator-facing copy of the same surface; a flag documented in one and missing from the other is drift.
 - `.skilled/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs` - Runtime tri-state flag parser and the manifest serving-authority gate.
-- `.skilled/skills/system-skill-advisor/runtime/lib/compiled-routing-flag.ts` - Advisor-side single-sourced tri-state parser, `COMPILED_ROUTING_HUBS` eligibility set, and `DEFAULT_ON_HUBS` cohort.
+- `.skilled/skills/system-skilled-advisor/runtime/lib/compiled-routing-flag.ts` - Advisor-side single-sourced tri-state parser, `COMPILED_ROUTING_HUBS` eligibility set, and `DEFAULT_ON_HUBS` cohort.
 - `.skilled/bin/compiled-route-status.cjs` - Per-hub serving-status probe emitting the drift-vs-break `causeCode` contract.
 - `.skilled/bin/compiled-route.cjs` - The public front door callers use to resolve a hub's route; delegates to the runtime resolver.
-- `.skilled/bin/system-skill-advisor-launcher.cjs` - Child-process env allowlist that forwards `SPECKIT_COMPILED_ROUTING` to the spawned advisor daemon.
+- `.skilled/bin/system-skilled-advisor-launcher.cjs` - Child-process env allowlist that forwards `SPECKIT_COMPILED_ROUTING` to the spawned advisor daemon.
 
 ---
 
@@ -82,4 +82,4 @@ A governance target is not a runtime guardrail. Nothing in the runtime enforces 
 - Canonical catalog source: `feature-catalog.md`
 - Feature file path: `governance/feature-flag-governance.md`
 Related references:
-- [advisor-recommend.md](../../../system-skill-advisor/feature-catalog/cli-surface/advisor-recommend.md) — the `advisor_recommend` consumption path that reads this same `SPECKIT_COMPILED_ROUTING` flag to attach or omit `compiledRoute`
+- [advisor-recommend.md](../../../system-skilled-advisor/feature-catalog/cli-surface/advisor-recommend.md) — the `advisor_recommend` consumption path that reads this same `SPECKIT_COMPILED_ROUTING` flag to attach or omit `compiledRoute`

@@ -1,7 +1,7 @@
 ---
 title: "LS-002: SKILLED Python Sub-Detection"
 description: "Verify that within SKILLED surface, Python file extensions trigger loading of python/* references (not typescript, shell, or config)."
-version: 1.5.3.0
+version: 1.5.4.0
 ---
 
 # LS-002: SKILLED Python Sub-Detection
@@ -20,10 +20,10 @@ Sub-detection rules, including the extension-first rule, are defined in section 
 
 **Exact prompt**:
 ```
-Update the skill_advisor.py argparse block at .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py to add a --json-output flag that emits results as JSON.
+Update the skill_advisor.py argparse block at .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py to add a --json-output flag that emits results as JSON.
 ```
 
-Prompt: `Update the skill_advisor.py argparse block at .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py to add a --json-output flag that emits results as JSON.`
+Prompt: `Update the skill_advisor.py argparse block at .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py to add a --json-output flag that emits results as JSON.`
 
 **Expected detection**:
 - Surface: `SKILLED`
@@ -46,7 +46,7 @@ Prompt: `Update the skill_advisor.py argparse block at .skilled/skills/system-sk
 
 ### Preconditions
 
-1. Target file exists: `bash: test -f .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py`
+1. Target file exists: `bash: test -f .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py`
 2. Python sub-language reference set intact: 3 files under `sk-code-skilled/references/python/`.
 
 ### Exact Command Sequence

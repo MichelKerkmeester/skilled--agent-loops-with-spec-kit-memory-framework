@@ -1,0 +1,23 @@
+## Iteration 2 Complete
+
+Status is **complete for this iteration**: four findings were recorded, while the full rename audit remains open.
+
+- **Focus:** Advisor routing identity and rebuilds.
+- **Findings:** 4, with a `newInfoRatio` of 0.875.
+- **Questions answered:** The graph metadata sources and advisor graph and trigger-index rebuild paths are documented. No full strategy question is closed yet.
+- **Questions remaining:** 5. The next focus is runtime mirrors, symlinks, user-level copies and linked-project install paths.
+- **Open uncertainties:** The direct consumer of the `driftGuard` field, snapshot refresh commands, complete redirect coverage and runtime dist build command still need checking.
+
+The iteration found that the advisor’s identity comes from its graph metadata and an inbound edge in [sk-code’s graph metadata](/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/sk-code/graph-metadata.json:36). It documented the database rebuild in [the doctor workflow](/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/commands/doctor/assets/doctor-skill-advisor-rebuild.yaml:94) and the trigger-index generator’s outputs in [the retrieval guide](/Users/michelkerkme/MEGA/Development/Skilled/.skilled/skills/system-spec-kit/runtime/cli/retrieval/README.md:20). It also corrected the previous iteration’s overly broad description of citation redirects.
+
+**Files written:**
+
+- [Iteration narrative](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/iterations/iteration-002.md)
+- [Iteration delta](/Users/michelkerkme/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/deltas/iter-002.jsonl)
+- [Progressive research synthesis](/Users/michelkerkme/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/research.md)
+
+The append gateway returned `ok: true` with exit 0. Final verification passed: the projection contains exactly one iteration 2 record, the delta has four sourced findings, and all 35 source citations resolve to existing lines. No tests were run. The earlier gateway attempt was rejected before appending; the successful retry produced one record.
+
+The working tree remains on `main`. Its top-level status entries match the pre-work state: the already-modified parent graph metadata and the untracked spec packet. No tracked code file was changed.
+
+No operator action is needed for this iteration.

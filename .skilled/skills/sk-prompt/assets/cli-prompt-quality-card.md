@@ -9,7 +9,7 @@ trigger_phrases:
   - "escalate to prompt improver"
 importance_tier: important
 contextType: general
-version: 0.8.9.0
+version: 0.8.10.0
 ---
 
 # CLI Prompt Quality Card
@@ -197,7 +197,7 @@ All eight cli-* cards (`cli-claude-code`, `cli-codex`, `cli-opencode`, `cli-curs
 A duplication guard enforces this contract:
 
 ```
-.skilled/skills/system-skill-advisor/runtime/scripts/check-prompt-quality-card-sync.sh
+.skilled/skills/system-skilled-advisor/runtime/scripts/check-prompt-quality-card-sync.sh
 ```
 
 The script asserts that no cli-* card re-inlines the framework selection table or the CLEAR 5-question table from this file. If the guard fails, remove the inlined content from the offending cli-* card and replace it with a link back to this file.

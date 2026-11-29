@@ -17,7 +17,7 @@ expected_leaf_resources:
     leaf_resource_id: references/protocol/completion-criteria.md
   - workflow_mode: review
     leaf_resource_id: references/convergence/convergence.md
-version: "1.2.0.0"
+version: "1.2.1.0"
 ---
 
 # MO-002: Review Mode Routing
@@ -67,7 +67,7 @@ Run a deep review of the current routing changes, iterate until findings converg
 
 1. **Advisor probe**:
    ```bash
-   python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "Run a deep review of the current routing changes, iterate until findings converge, and report P0/P1/P2 issues with a verdict." --threshold 0.8 > /tmp/dlw-MO-002/advisor.txt
+   python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "Run a deep review of the current routing changes, iterate until findings converge, and report P0/P1/P2 issues with a verdict." --threshold 0.8 > /tmp/dlw-MO-002/advisor.txt
    ```
 2. **Invoke hub**: `Skill(system-deep-loop, "Run a deep review of the current routing changes, iterate until findings converge, and report P0/P1/P2 issues with a verdict.")`.
 3. **Capture route**: save the AI response to `/tmp/dlw-MO-002/response.txt`.

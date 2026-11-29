@@ -1,0 +1,6 @@
+# How the worktree's advisor daemon was stopped (2026-11-29)
+skill-advisor.cjs has no stop command. The worktree's launcher (pid 78656) and its advisor-server child (pid 78657)
+were identified by their absolute worktree path with: pgrep -fl "/Users/michelkerkmeester/worktrees/public/592-rename-system-skilled-advisor"
+and stopped with: kill -TERM 78656 78657
+Afterwards: pgrep -f "/Users/michelkerkmeester/worktrees/public/592-rename-system-skilled-advisor/.skilled/bin/system-skill" printed nothing (exit 1).
+The primary checkout's launcher (pid 92906) and server (pid 93078) were left running untouched.

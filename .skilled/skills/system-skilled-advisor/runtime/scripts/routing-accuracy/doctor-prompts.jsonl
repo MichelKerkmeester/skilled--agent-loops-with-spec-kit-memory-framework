@@ -1,0 +1,78 @@
+{"id":"doctor-a-01","prompt":"Help me set up skilled","expected_top":"command-doctor-setup","expected_second":null,"wave":"A"}
+{"id":"doctor-a-02","prompt":"set up skilled in a new repo","expected_top":"command-doctor-setup","expected_second":null,"wave":"A"}
+{"id":"doctor-a-03","prompt":"is my skilled install healthy","expected_top":"command-doctor-setup","expected_second":null,"wave":"A"}
+{"id":"doctor-a-04","prompt":"/doctor:setup","expected_top":"command-doctor-setup","expected_second":null,"wave":"A"}
+{"id":"doctor-a-05","prompt":"check my environment variables","expected_top":"command-doctor-env","expected_second":null,"wave":"A"}
+{"id":"doctor-a-06","prompt":"which environment variable switches are set","expected_top":"command-doctor-env","expected_second":null,"wave":"A"}
+{"id":"doctor-a-07","prompt":"/doctor:env list","expected_top":"command-doctor-env","expected_second":null,"wave":"A"}
+{"id":"doctor-a-08","prompt":"disable comment hygiene gate","expected_top":"command-doctor-git-hooks","expected_second":null,"wave":"A"}
+{"id":"doctor-a-09","prompt":"pre-commit gate keeps blocking","expected_top":"sk-git","expected_second":"command-doctor-git-hooks","wave":"A"}
+{"id":"doctor-a-10","prompt":"runtime mirror drift","expected_top":"command-doctor-runtime-mirrors","expected_second":null,"wave":"A"}
+{"id":"doctor-a-11","prompt":"skill budget audit","expected_top":"command-doctor-skill-advisor-skill-budget","expected_second":null,"wave":"A"}
+{"id":"doctor-a-12","prompt":"description budget check","expected_top":"sk-doc","expected_second":"command-doctor-skill-advisor-skill-budget","wave":"A"}
+{"id":"doctor-a-13","prompt":"please run /doctor:setup for me","expected_top":"command-doctor-setup","expected_second":null,"wave":"A"}
+{"id":"doctor-a-14","prompt":"run /doctor:setup","expected_top":"command-doctor-setup","expected_second":null,"wave":"A"}
+{"id":"doctor-b-git-01","prompt":"check my git hooks setup","expected_top":"sk-git","expected_second":"command-doctor-git-setup","wave":"B-git"}
+{"id":"doctor-b-git-02","prompt":"is my sk-git setup working","expected_top":"sk-git","expected_second":"command-doctor-git-setup","wave":"B-git"}
+{"id":"doctor-b-git-03","prompt":"/doctor:git setup","expected_top":"command-doctor-git-setup","expected_second":null,"wave":"B-git"}
+{"id":"doctor-b-git-04","prompt":"change commit message rules","expected_top":"sk-git","expected_second":"command-doctor-git-standards","wave":"B-git"}
+{"id":"doctor-b-git-05","prompt":"allow longer commit subjects","expected_top":"sk-git","expected_second":"command-doctor-git-standards","wave":"B-git"}
+{"id":"doctor-b-git-06","prompt":"run /doctor:git setup","expected_top":"command-doctor-git-setup","expected_second":null,"wave":"B-git"}
+{"id":"doctor-b-git-07","prompt":"see the output of `/doctor:git setup`","expected_top":"sk-git","expected_second":"command-doctor-git-setup","wave":"B-git"}
+{"id":"doctor-b-git-08","prompt":"fix the git hook that /doctor:git setup lists","expected_top":"sk-git","expected_second":"command-doctor-git-setup","wave":"B-git"}
+{"id":"doctor-b-skcode-01","prompt":"sk-code setup check","expected_top":"sk-code","expected_second":"command-doctor-sk-code-setup","wave":"B-sk-code"}
+{"id":"doctor-b-skcode-02","prompt":"does my sk-code surface route","expected_top":"sk-code","expected_second":"command-doctor-sk-code-setup","wave":"B-sk-code"}
+{"id":"doctor-b-skcode-03","prompt":"/doctor:sk-code setup","expected_top":"command-doctor-sk-code-setup","expected_second":null,"wave":"B-sk-code"}
+{"id":"doctor-b-advisor-01","prompt":"skill advisor rebuild","expected_top":"system-skilled-advisor","expected_second":"command-doctor-skill-advisor-rebuild","wave":"B-skill-advisor"}
+{"id":"doctor-b-advisor-02","prompt":"skill advisor recommends the wrong skill","expected_top":"system-skilled-advisor","expected_second":"command-doctor-skill-advisor-tune","wave":"B-skill-advisor"}
+{"id":"doctor-b-advisor-03","prompt":"skill graph freshness","expected_top":"system-skilled-advisor","expected_second":"command-doctor-skill-advisor-skill-graph-freshness","wave":"B-skill-advisor"}
+{"id":"doctor-b-advisor-04","prompt":"parent skill structure audit","expected_top":"sk-doc","expected_second":"command-doctor-skill-advisor-parent-skill","wave":"B-skill-advisor"}
+{"id":"doctor-b-advisor-05","prompt":"router reach check","expected_top":"command-doctor-skill-advisor-router-reach","expected_second":null,"wave":"B-skill-advisor"}
+{"id":"doctor-b-update-01","prompt":"trigger index drift","expected_top":"system-spec-kit","expected_second":"command-doctor-speckit","wave":"B-speckit-update"}
+{"id":"doctor-b-update-02","prompt":"update skilled to the latest release","expected_top":"command-doctor-update","expected_second":null,"wave":"B-speckit-update","note":"sk-code matched only the word release, so the update command it names ranks first"}
+{"id":"doctor-b-update-03","prompt":"check for skilled updates","expected_top":"command-doctor-update","expected_second":null,"wave":"B-speckit-update"}
+{"id":"doctor-control-01","prompt":"create a git worktree for my feature","expected_top":"sk-git","expected_second":null,"wave":"control"}
+{"id":"doctor-control-02","prompt":"implement the login form in typescript","expected_top":"sk-code","expected_second":null,"wave":"control"}
+{"id":"doctor-control-03","prompt":"write a readme for this skill","expected_top":"sk-doc","expected_second":null,"wave":"control"}
+{"id":"doctor-control-04","prompt":"review this pull request for bugs","expected_top":"sk-git","expected_second":null,"wave":"control"}
+{"id":"doctor-control-05","prompt":"improve the system prompt for my support bot","expected_top":"sk-prompt","expected_second":null,"wave":"control"}
+{"id":"doctor-control-06","prompt":"plan a new spec folder for auth","expected_top":"system-spec-kit","expected_second":null,"wave":"control"}
+{"id":"doctor-control-07","prompt":"commit my staged changes with a conventional message","expected_top":"sk-git","expected_second":null,"wave":"control"}
+{"id":"doctor-control-08","prompt":"debug the failing vitest test in the scorer","expected_top":"sk-code","expected_second":null,"wave":"control"}
+{"id":"doctor-control-09","prompt":"run a deep research loop on caching strategies","expected_top":"system-deep-loop","expected_second":null,"wave":"control"}
+{"id":"doctor-control-10","prompt":"fix the broken css layout on mobile","expected_top":"sk-code","expected_second":null,"wave":"control"}
+{"id":"doctor-none-01","prompt":"what is the capital of France","expected_top":null,"expected_second":null,"wave":"control"}
+{"id":"doctor-none-02","prompt":"tell me a joke about cats","expected_top":null,"expected_second":null,"wave":"control"}
+{"id":"doctor-none-03","prompt":"what time is it in Tokyo","expected_top":null,"expected_second":null,"wave":"control"}
+{"id":"doctor-control-11","prompt":"git hooks","expected_top":"sk-git","expected_second":null,"wave":"control"}
+{"id":"doctor-control-12","prompt":"git standards","expected_top":"sk-git","expected_second":null,"wave":"control"}
+{"id":"doctor-control-13","prompt":"git setup","expected_top":"sk-git","expected_second":null,"wave":"control"}
+{"id":"doctor-control-14","prompt":"git rules","expected_top":"sk-git","expected_second":null,"wave":"control"}
+{"id":"doctor-control-15","prompt":"speckit doctor","expected_top":"system-spec-kit","expected_second":null,"wave":"control"}
+{"id":"doctor-none-04","prompt":"my doctor update came in","expected_top":null,"expected_second":null,"wave":"control","note":"A medical-sense prompt that shares only the word 'doctor' with system-skilled-doctor. One shared word no longer names a skill, so it routes nowhere; 'run the doctor update check' still reaches the doctor skill"}
+{"id":"doctor-b-deeploop-01","prompt":"deep-research convergence drift","expected_top":"system-deep-loop","expected_second":"command-doctor-deep-loop","wave":"B-deep-loop"}
+{"id":"doctor-b-deeploop-02","prompt":"deep-review iteration graph","expected_top":"system-deep-loop","expected_second":"command-doctor-deep-loop","wave":"B-deep-loop"}
+{"id":"doctor-b-deeploop-03","prompt":"/doctor:deep-loop","expected_top":"command-doctor-deep-loop","expected_second":null,"wave":"B-deep-loop"}
+{"id":"doctor-b-mcp-01","prompt":"Code Mode broken","expected_top":"mcp-code-mode","expected_second":"command-doctor-mcp-debug","wave":"B-mcp"}
+{"id":"doctor-b-mcp-02","prompt":"reinstall Code Mode MCP","expected_top":"mcp-code-mode","expected_second":"command-doctor-mcp-install","wave":"B-mcp"}
+{"id":"doctor-b-mcp-03","prompt":"/doctor:mcp install","expected_top":"command-doctor-mcp-install","expected_second":null,"wave":"B-mcp"}
+{"id":"doctor-b-helper-01","prompt":"/doctor:helper","expected_top":"command-doctor-helper","expected_second":null,"wave":"B-helper"}
+{"id":"doctor-b-helper-02","prompt":"which doctor command should I run","expected_top":"sk-doc","expected_second":"command-doctor-helper","wave":"B-helper"}
+{"id":"doctor-b-helper-03","prompt":"find the right doctor command","expected_top":"command-doctor-helper","expected_second":null,"wave":"B-helper"}
+{"id":"doctor-b-helper-04","prompt":"what doctor command fixes this","expected_top":"command-doctor-helper","expected_second":null,"wave":"B-helper"}
+{"id":"doctor-b-agents-md-check-01","prompt":"/doctor:agents-md check","expected_top":"command-doctor-agents-md-check","expected_second":null,"wave":"B-agents-md-check"}
+{"id":"doctor-b-agents-md-check-02","prompt":"check the shipped agents instruction file","expected_top":"sk-doc","expected_second":"command-doctor-agents-md-check","wave":"B-agents-md-check"}
+{"id":"doctor-b-agents-md-check-03","prompt":"which agents md sections are stale","expected_top":"command-doctor-agents-md-check","expected_second":null,"wave":"B-agents-md-check"}
+{"id":"doctor-b-agents-md-embed-01","prompt":"/doctor:agents-md embed","expected_top":"command-doctor-agents-md-embed","expected_second":null,"wave":"B-agents-md-embed"}
+{"id":"doctor-b-agents-md-embed-02","prompt":"fold claude md into agents md","expected_top":"sk-doc","expected_second":"command-doctor-agents-md-embed","wave":"B-agents-md-embed"}
+{"id":"doctor-b-agents-md-embed-03","prompt":"embed the shipped instructions into agents md","expected_top":"command-doctor-agents-md-embed","expected_second":null,"wave":"B-agents-md-embed"}
+{"id":"doctor-b-agents-md-restore-01","prompt":"/doctor:agents-md restore","expected_top":"command-doctor-agents-md-restore","expected_second":null,"wave":"B-agents-md-restore"}
+{"id":"doctor-b-agents-md-restore-02","prompt":"undo an agents md embed run","expected_top":"sk-doc","expected_second":"command-doctor-agents-md-restore","wave":"B-agents-md-restore"}
+{"id":"doctor-b-agents-md-restore-03","prompt":"restore agents md from the backup","expected_top":"command-doctor-agents-md-restore","expected_second":null,"wave":"B-agents-md-restore"}
+{"id":"doctor-b-install-01","prompt":"set up skilled in my other repository","expected_top":"command-doctor-install","expected_second":null,"wave":"B-install"}
+{"id":"doctor-b-install-02","prompt":"set up skilled","expected_top":"command-doctor-setup","expected_second":null,"wave":"B-install"}
+{"id":"doctor-b-symlink-check-01","prompt":"the skilled links in my project are broken","expected_top":"command-doctor-symlink-check","expected_second":null,"wave":"B-symlink-check"}
+{"id":"doctor-b-helper-handoff-01","prompt":"my AGENTS.md is out of date with the template","expected_top":"command-doctor-agents-md-check","expected_second":null,"wave":"B-helper-handoff"}
+{"id":"doctor-b-helper-handoff-02","prompt":"my deep research run never converges","expected_top":"system-deep-loop","expected_second":"command-doctor-deep-loop","wave":"B-helper-handoff"}
+{"id":"doctor-b-helper-handoff-03","prompt":"Use the deep-research workflow, not a manual loop, to investigate routing drift.","expected_top":"system-deep-loop","expected_second":null,"wave":"B-helper-handoff"}
+{"id":"doctor-b-helper-handoff-04","prompt":"which doctor checks are failing in my setup","expected_top":"command-doctor-setup","expected_second":null,"wave":"B-helper-handoff"}

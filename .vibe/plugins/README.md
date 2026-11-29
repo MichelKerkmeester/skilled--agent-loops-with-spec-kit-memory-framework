@@ -116,7 +116,7 @@ One row per plugin in `.opencode/plugins/`, which holds 20. The Vibe entry colum
 | `.opencode/plugins/classifier-injection-screen.js` | `classifier-injection-screen` | `post_tool` | `repo-guards/classifier-injection-screen.mjs` |
 | `.opencode/plugins/opencode-goal.js` | `session-start`, which injects the bound packet's goal slice | `session_start` | `.skilled/hooks/session-lifecycle/vibe/session-start.mjs` |
 | `.opencode/plugins/session-cleanup.js` | `session-start` for the startup guards, `session-cleanup-end` for the cleanup | `session_start`, `session_end` | `.skilled/hooks/session-lifecycle/vibe/session-start.mjs`, `repo-guards/session-cleanup.mjs` |
-| `.opencode/plugins/system-skill-advisor.js` | `turn-start` | `pre_agent` | `.skilled/hooks/session-lifecycle/vibe/turn-start.mjs` |
+| `.opencode/plugins/system-skilled-advisor.js` | `turn-start` | `pre_agent` | `.skilled/hooks/session-lifecycle/vibe/turn-start.mjs` |
 | `.opencode/plugins/system-completion-sentinel.js` | `turn-end` records the gap, `turn-start` delivers it once | `post_agent`, `pre_agent` | `.skilled/hooks/session-lifecycle/vibe/turn-end.mjs`, `.skilled/hooks/session-lifecycle/vibe/turn-start.mjs` |
 | `.opencode/plugins/ask-surface-guard.js` | `turn-end`, which sends a prose option menu back once | `post_agent` | `.skilled/hooks/session-lifecycle/vibe/turn-end.mjs` |
 | `.opencode/plugins/decision-capture.js` | `decision-capture-ask`, plus the save nudge in `turn-start` | `post_tool`, `pre_agent` | `.skilled/hooks/decision-capture/vibe/decision-capture-post-tool.mjs` |

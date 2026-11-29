@@ -50,6 +50,8 @@ _memory:
 | Q014 | Update the shipped manual testing playbook in the same pass, so its memory, vault and skills scenarios match the amended plan. | | The scenarios describe unbuilt features, and left alone they would test the old plan. | None | .skilled/skills/system-skilled-bots/manual-testing-playbook |
 | Q015 | A Slack approval with an option label over 75 characters goes out in numbered text form, and a typed number answers it. | | Otherwise that prompt could not be answered from Slack at all. | The rule that a typed Slack line is always chat | 011-messaging-channels |
 | Q016 | Every phase is dispatched to cli-mistral-vibe with deepseek-flash at its fixed max thinking, and cli-pi becomes the first fallback. No build starts. | The operator chose DeepSeek Flash at max through Vibe for the build. | The cli-pi primary rows of the executor table | spec.md EXTERNAL ORCHESTRATION and BUILD ORCHESTRATION |
+| Q017 | Keep the 16-wave build schedule rather than early starts or split integration units. | The operator chose the planned schedule over a plan rewrite. | None | spec.md BUILD ORCHESTRATION |
+| Q018 | No cap on live Vibe workers: each unit runs as many as its tasks on disjoint files allow, and no two workers write one file. | The operator wants as many Vibe workers at once as the plan allows. | The 10-worker global cap in BUILD ORCHESTRATION | spec.md BUILD ORCHESTRATION Orchestrator loop |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -371,6 +373,46 @@ Only start the build with Vibe
 Answer:
 ```text
 Make Vibe primary in plan (Recommended)
+```
+
+### Q017
+<!-- source: claude:288e5251-49b6-487c-934d-a3aa36385901:toolu_01ACxPZ9uTcZUCByNuqenL6R:0 -->
+
+Question:
+```text
+How should the build get more Vibe workers running at once? Today the shared files bots.cjs (11 writers) and runner.ts (9 writers) force the runtime units into one per wave.
+```
+
+Options:
+```text
+Early start on own files (Recommended)
+Split out integration units
+Keep the schedule
+```
+
+Answer:
+```text
+Keep the schedule
+```
+
+### Q018
+<!-- source: claude:288e5251-49b6-487c-934d-a3aa36385901:toolu_01ACxPZ9uTcZUCByNuqenL6R:1 -->
+
+Question:
+```text
+What is the most Vibe workers to run at once? Vibe's rate limit above the planned 10 is unknown. A 429 or budget refusal drops that wave to cli-pi as the plan says.
+```
+
+Options:
+```text
+20 (Recommended)
+30
+As many as possible
+```
+
+Answer:
+```text
+As many as possible
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

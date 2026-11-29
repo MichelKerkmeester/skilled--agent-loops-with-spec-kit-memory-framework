@@ -5,7 +5,7 @@ trigger_phrases:
   - "smart router telemetry"
   - "router compliance records"
   - "compliance jsonl"
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # Smart Router Telemetry
@@ -20,7 +20,7 @@ The Smart Router telemetry implementation in [`smart-router-telemetry.ts`](../..
 
 No `.opencode/plugins/*.js` entrypoint directly owns this folder. A repository search for `.state/smart-router-telemetry` under `.opencode/plugins/*.js` returns no matches. The System Spec Kit observability scripts own its read and write behavior.
 
-The related [`system-skill-advisor.js`](../../../../.opencode/plugins/system-skill-advisor.js) plugin performs a different part of the routing lifecycle. It sends each OpenCode prompt to the standalone Skill Advisor bridge, receives an advisor brief and adds that brief to model system context through `experimental.chat.system.transform`. It does not import the telemetry writer or append `compliance.jsonl`.
+The related [`system-skilled-advisor.js`](../../../../.opencode/plugins/system-skilled-advisor.js) plugin performs a different part of the routing lifecycle. It sends each OpenCode prompt to the standalone Skill Advisor bridge, receives an advisor brief and adds that brief to model system context through `experimental.chat.system.transform`. It does not import the telemetry writer or append `compliance.jsonl`.
 
 The raw runtime data in this folder is git-ignored. Only this `README.md` is tracked, so external users can see the folder and understand its purpose without receiving machine-specific telemetry.
 
@@ -78,16 +78,16 @@ The full-path override takes precedence over the directory override. Without eit
 
 ## 4. RELATED SKILL LOGIC
 
-[`system-skill-advisor`](../../system-skill-advisor/SKILL.md) provides Gate 2 routing for non-trivial requests. Its runtime flow separates skill selection from skill-local resource loading:
+[`system-skilled-advisor`](../../system-skilled-advisor/SKILL.md) provides Gate 2 routing for non-trivial requests. Its runtime flow separates skill selection from skill-local resource loading:
 
-1. The standalone `system_skill_advisor` MCP scores the prompt and returns recommendations with confidence and uncertainty values.
+1. The `.skilled/bin/skill-advisor.cjs` CLI over the `runtime/` daemon scores the prompt and returns recommendations with confidence and uncertainty values.
 2. Prompt-time hooks or the OpenCode plugin render recommendations that pass their thresholds as a compact advisor brief.
 3. The agent invokes the selected skill. That skill's own Smart Router logic determines which local documentation resources are always required, conditionally relevant or available on demand.
 5. Finalization writes one compliance record for the prompt. Analysis tools later aggregate those records by selected skill.
 
 **Current wiring status.** The records in `compliance.jsonl` today come from the static measurement path. The live-capture wrapper is defined but NOT wired into any plugin, hook or CLI entry point, so nothing invokes it during real sessions. Its read matcher also resolves the skill root as `.skilled/skill` rather than `.skilled/skills`, so it cannot match real skill reads even when called. As a result `observedSkill` and `actualReads` stay effectively unpopulated by live capture, and the measurement reports keep live routing readiness blocked until the wrapper is wired and its path matcher is corrected.
 
-The Skill Advisor recommends the skill. It does not decide the selected skill's internal resource route. For `system-skill-advisor` itself, the Smart Router in its `SKILL.md` always loads the runtime tool-id and standalone-MCP references, scores intent domains such as scoring, graph, runtime, config and hooks and then loads matching markdown resources. If no intent reaches its minimum score, it returns an `UNKNOWN_FALLBACK` result with a disambiguation checklist.
+The Skill Advisor recommends the skill. It does not decide the selected skill's internal resource route. For `system-skilled-advisor` itself, the Smart Router in its `SKILL.md` always loads the runtime tool-id and standalone-MCP references, scores intent domains such as scoring, graph, runtime, config and hooks and then loads matching markdown resources. If no intent reaches its minimum score, it returns an `UNKNOWN_FALLBACK` result with a disambiguation checklist.
 
 When a caller invokes it, the live wrapper can accept a route supplied by that caller. Otherwise it calls `predictSmartRouterRoute` to derive `predictedRoute` and `allowedResources` from the selected skill and prompt. It observes only calls named `Read`. Reads outside the workspace skill root, reads without an active prompt and other tool calls do not enter this stream.
 
@@ -130,8 +130,8 @@ The analyzer parses valid records, counts malformed lines as parse errors and co
 
 | Resource | Purpose |
 |---|---|
-| [`system-skill-advisor/SKILL.md`](../../system-skill-advisor/SKILL.md) | Defines Gate 2 skill selection and the related skill's intent-domain Smart Router. |
-| [`system-skill-advisor.js`](../../../../.opencode/plugins/system-skill-advisor.js) | Injects prompt-time Skill Advisor briefs into OpenCode context without writing this telemetry stream. |
+| [`system-skilled-advisor/SKILL.md`](../../system-skilled-advisor/SKILL.md) | Defines Gate 2 skill selection and the related skill's intent-domain Smart Router. |
+| [`system-skilled-advisor.js`](../../../../.opencode/plugins/system-skilled-advisor.js) | Injects prompt-time Skill Advisor briefs into OpenCode context without writing this telemetry stream. |
 | [`smart-router-telemetry.ts`](../../system-spec-kit/runtime/cli/observability/smart-router-telemetry.ts) | Builds, writes, rotates, parses and reads compliance records. |
 | [`smart-router-measurement.ts`](../../system-spec-kit/runtime/cli/observability/smart-router-measurement.ts) | Predicts resource routes, writes optional static telemetry and reads the live stream for readiness reporting. |
 | [`smart-router-analyze.ts`](../../system-spec-kit/runtime/cli/observability/smart-router-analyze.ts) | Aggregates the JSON Lines stream into overall and per-skill compliance reports. |

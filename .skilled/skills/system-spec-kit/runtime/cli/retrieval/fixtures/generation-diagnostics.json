@@ -1,11 +1,11 @@
 {
   "counts": {
     "duplicate-phrase": 49,
-    "missing-frontmatter": 7459,
-    "ok": 21020,
+    "missing-frontmatter": 7460,
+    "ok": 21049,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 30109,
+  "documentsScanned": 30139,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "b6789ba472678fecf5ed6ae1caaf963536a19b6e912030c0b5a7467dc144f3cd",
+  "manifestHash": "e120f62c854b5afe11721f47fd94e62bdb94be11dd53d16a0bd8688cfac0803c",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 47198,
+      "ok": 47236,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -7022,7 +7022,7 @@
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-skill-advisor.md",
+      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-skilled-advisor.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
@@ -33251,132 +33251,132 @@
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/INSTALL-GUIDE.md",
+      "path": ".skilled/skills/system-skilled-advisor/INSTALL-GUIDE.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "duplicate-phrase",
       "line": 6,
-      "path": ".skilled/skills/system-skill-advisor/feature-catalog/cli-surface/advisor-rebuild.md",
+      "path": ".skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/advisor-rebuild.md",
       "rawKey": "trigger_phrases",
       "reason": "duplicate normalized phrase \"advisor rebuild\""
     },
     {
       "category": "duplicate-phrase",
       "line": 6,
-      "path": ".skilled/skills/system-skill-advisor/feature-catalog/cli-surface/skill-graph-query.md",
+      "path": ".skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/skill-graph-query.md",
       "rawKey": "trigger_phrases",
       "reason": "duplicate normalized phrase \"skill graph query\""
     },
     {
       "category": "duplicate-phrase",
       "line": 6,
-      "path": ".skilled/skills/system-skill-advisor/feature-catalog/cli-surface/skill-graph-scan.md",
+      "path": ".skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/skill-graph-scan.md",
       "rawKey": "trigger_phrases",
       "reason": "duplicate normalized phrase \"skill graph scan\""
     },
     {
       "category": "duplicate-phrase",
       "line": 6,
-      "path": ".skilled/skills/system-skill-advisor/feature-catalog/cli-surface/skill-graph-status.md",
+      "path": ".skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/skill-graph-status.md",
       "rawKey": "trigger_phrases",
       "reason": "duplicate normalized phrase \"skill graph status\""
     },
     {
       "category": "duplicate-phrase",
       "line": 6,
-      "path": ".skilled/skills/system-skill-advisor/feature-catalog/cli-surface/skill-graph-validate.md",
+      "path": ".skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/skill-graph-validate.md",
       "rawKey": "trigger_phrases",
       "reason": "duplicate normalized phrase \"skill graph validate\""
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/hooks/lib/README.md",
+      "path": ".skilled/skills/system-skilled-advisor/hooks/lib/README.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/manual-testing-playbook/cli-hooks-and-plugin/brief-command-policy-word.md",
+      "path": ".skilled/skills/system-skilled-advisor/manual-testing-playbook/cli-hooks-and-plugin/brief-command-policy-word.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/manual-testing-playbook/cli-hooks-and-plugin/goal-opencode-plugin-conversation.md",
+      "path": ".skilled/skills/system-skilled-advisor/manual-testing-playbook/cli-hooks-and-plugin/goal-opencode-plugin-conversation.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/manual-testing-playbook/cli-hooks-and-plugin/skill-advisor-cli-fallback.md",
+      "path": ".skilled/skills/system-skilled-advisor/manual-testing-playbook/cli-hooks-and-plugin/skill-advisor-cli-fallback.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/manual-testing-playbook/cli-hooks-and-plugin/vibe-command-documents.md",
+      "path": ".skilled/skills/system-skilled-advisor/manual-testing-playbook/cli-hooks-and-plugin/vibe-command-documents.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/manual-testing-playbook/manual-testing-playbook.md",
+      "path": ".skilled/skills/system-skilled-advisor/manual-testing-playbook/manual-testing-playbook.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/manual-testing-playbook/native-cli-tools/command-offer-fit-gates.md",
+      "path": ".skilled/skills/system-skilled-advisor/manual-testing-playbook/native-cli-tools/command-offer-fit-gates.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/manual-testing-playbook/native-cli-tools/hub-command-attachment.md",
+      "path": ".skilled/skills/system-skilled-advisor/manual-testing-playbook/native-cli-tools/hub-command-attachment.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/manual-testing-playbook/native-cli-tools/skill-graph-query.md",
+      "path": ".skilled/skills/system-skilled-advisor/manual-testing-playbook/native-cli-tools/skill-graph-query.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/manual-testing-playbook/native-cli-tools/skill-graph-status.md",
+      "path": ".skilled/skills/system-skilled-advisor/manual-testing-playbook/native-cli-tools/skill-graph-status.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/manual-testing-playbook/native-cli-tools/skill-graph-validate.md",
+      "path": ".skilled/skills/system-skilled-advisor/manual-testing-playbook/native-cli-tools/skill-graph-validate.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "missing-frontmatter",
       "line": 1,
-      "path": ".skilled/skills/system-skill-advisor/runtime/config/README.md",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/config/README.md",
       "reason": "no opening frontmatter delimiter"
     },
     {
       "category": "missing-frontmatter",
       "line": 1,
-      "path": ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/shadow-diff.md",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/shadow-diff.md",
       "reason": "no opening frontmatter delimiter"
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/runtime/tests/helpers/README.md",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/tests/helpers/README.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/system-skill-advisor/scripts/README.md",
+      "path": ".skilled/skills/system-skilled-advisor/scripts/README.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
@@ -42408,6 +42408,12 @@
       "path": "specs/system-skill-advisor/codebase-conformance/001-advisor-audit-and-state-containment/002-advisor-surface-audit/disposition-table.md",
       "rawKey": "trigger_phrases",
       "reason": "declared empty trigger list"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/research.md",
+      "reason": "no opening frontmatter delimiter"
     },
     {
       "category": "missing-frontmatter",
@@ -56724,7 +56730,7 @@
       "reason": "symlink not followed"
     },
     {
-      "path": ".skilled/hooks/skill-advisor/opencode/system-skill-advisor.js",
+      "path": ".skilled/hooks/skill-advisor/opencode/system-skilled-advisor.js",
       "reason": "symlink not followed"
     },
     {
@@ -56964,23 +56970,23 @@
       "reason": "excluded directory"
     },
     {
-      "path": ".skilled/skills/system-skill-advisor/runtime/scripts/fixtures",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/scripts/fixtures",
       "reason": "excluded directory"
     },
     {
-      "path": ".skilled/skills/system-skill-advisor/runtime/tests/fixtures",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/tests/fixtures",
       "reason": "excluded directory"
     },
     {
-      "path": ".skilled/skills/system-skill-advisor/runtime/tests/legacy/advisor-fixtures",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/tests/legacy/advisor-fixtures",
       "reason": "excluded directory"
     },
     {
-      "path": ".skilled/skills/system-skill-advisor/runtime/tests/parity/fixtures",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/tests/parity/fixtures",
       "reason": "excluded directory"
     },
     {
-      "path": ".skilled/skills/system-skill-advisor/runtime/tests/scorer/fixtures",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/tests/scorer/fixtures",
       "reason": "excluded directory"
     },
     {
@@ -64721,6 +64727,58 @@
     },
     {
       "path": "specs/system-skill-advisor/codebase-conformance/004-advisor-status-truthfulness/003-status-contract-and-docs/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/001-skill-folder-move-and-identity/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/002-outside-path-consumers/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/003-prose-path-citations/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/004-rebuilds-and-runtime-verification/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/005-barter-overlay-and-cite-redirect/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/deep-research-audit-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/deep-research-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/deltas",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/dispatch-receipts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/iterations",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/locks-and-fencing-v1",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/prompts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/scratch",
       "reason": "excluded directory"
     },
     {

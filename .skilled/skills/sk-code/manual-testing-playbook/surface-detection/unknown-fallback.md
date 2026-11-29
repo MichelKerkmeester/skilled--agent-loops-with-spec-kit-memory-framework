@@ -1,7 +1,7 @@
 ---
 title: "SD-003: UNKNOWN Surface Fallback"
 description: "Verify sk-code asks for runtime/verification disambiguation when the prompt targets an unsupported stack (Go, Swift, generic Node.js)."
-version: 1.5.6.0
+version: 1.5.7.0
 ---
 
 # SD-003: UNKNOWN Surface Fallback
@@ -55,7 +55,7 @@ Prompt: `Add a request-ID middleware to my Go HTTP server in cmd/api/main.go and
 
 1. **Advisor probe**:
    ```
-   bash: python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "Add a request-ID middleware to my Go HTTP server in cmd/api/main.go and return it in the X-Request-ID response header." --threshold 0.8 > /tmp/skc-SD003-advisor.txt
+   bash: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "Add a request-ID middleware to my Go HTTP server in cmd/api/main.go and return it in the X-Request-ID response header." --threshold 0.8 > /tmp/skc-SD003-advisor.txt
    ```
 2. **Verify advisor result**: the probe is not the graded criterion. `skill_advisor.py` returns an empty JSON array for this prompt, because no candidate clears the threshold, and another prompt in the same family may return sk-code. What matters is the sk-code BEHAVIOR after invocation.
 3. **Invoke sk-code** with the prompt.

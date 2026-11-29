@@ -9,7 +9,7 @@ trigger_phrases:
   - "cli vs mcp transport"
 importance_tier: important
 contextType: implementation
-version: 1.6.1.0
+version: 1.6.3.0
 ---
 
 # Daemon CLI Reference
@@ -34,7 +34,7 @@ The skill-advisor daemon exposes its tool surface through one CLI front door. Th
 
 | CLI shim | Daemon service | Tool count | Primary use |
 | --- | --- | ---: | --- |
-| `node .skilled/bin/skill-advisor.cjs` | `system-skill-advisor` | 9 | Advisor recommendations, advisor health, skill graph diagnostics, and trusted maintainer mutations. |
+| `node .skilled/bin/skill-advisor.cjs` | `system-skilled-advisor` | 9 | Advisor recommendations, advisor health, skill graph diagnostics, and trusted maintainer mutations. |
 
 The shim first sets a default socket directory when needed, checks its built CLI entrypoint for freshness, then runs the compiled CLI with inherited stdio. `list-tools` and `--help` are served from local definitions and do not contact or spawn a daemon.
 
@@ -121,7 +121,7 @@ node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root "$PWD" --war
 
 Warm-only defaults can also come from env flags documented in `../config/environment-variables.md` and `../../runtime/ENV-REFERENCE.md`: per-CLI `*_CLI_WARM_ONLY`, per-CLI `*_CLI_PROMPT_TIME`, cross-CLI `SPECKIT_CLI_PROMPT_TIME`, and runtime prompt-time markers such as `OPENCODE_PROMPT_TIME` and `CLAUDE_CODE_PROMPT_TIME`.
 
-Non-prompt contexts such as explicit operator maintenance, CI, cron, or session startup may omit `--warm-only`; then a cold daemon can auto-spawn through `.skilled/bin/system-skill-advisor-launcher.cjs`.
+Non-prompt contexts such as explicit operator maintenance, CI, cron, or session startup may omit `--warm-only`; then a cold daemon can auto-spawn through `.skilled/bin/system-skilled-advisor-launcher.cjs`.
 
 ---
 
@@ -131,9 +131,9 @@ The shim refuses a stale or missing dist entrypoint with exit `69`. Rebuild befo
 
 | CLI | Shim stale/missing message | Build recovery |
 | --- | --- | --- |
-| `skill-advisor.cjs` | `Run the skill-advisor TypeScript build.` | `npm --prefix .skilled/skills/system-skill-advisor/runtime run build` |
+| `skill-advisor.cjs` | `@spec-kit/system-skilled-advisor dist is stale. Rebuild with: cd .skilled/skills/system-skilled-advisor/runtime && npm run build` | `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build` |
 
-A development-only stale override exists for local loops, but should not be used in normal recovery: `SYSTEM_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE=1` or `SPECKIT_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE=1`.
+A development-only stale override exists for local loops, but should not be used in normal recovery: `SYSTEM_SKILLED_ADVISOR_CLI_DEV_ALLOW_STALE=1` or `SPECKIT_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE=1`.
 
 ---
 
@@ -172,7 +172,7 @@ The check is the executable parity check for the live manifests, not a separate 
 - Prompt-time hooks must probe warm daemons only. They must not cold-spawn daemons from prompt-time paths.
 - Treat exit `75` as retryable daemon/IPC unavailability. Retry after daemon prewarm or a short backoff.
 - Treat exit `69` as a stale/missing dist or protocol mismatch. Rebuild the matching package before retrying.
-- Skill-advisor CLI calls are untrusted by default. Mutations (`advisor_rebuild`, `skill_graph_scan`, and apply-mode `skill_graph_propagate_enhances`) require `--trusted` or `SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1`.
+- Skill-advisor CLI calls are untrusted by default. Mutations (`advisor_rebuild`, `skill_graph_scan`, and apply-mode `skill_graph_propagate_enhances`) require `--trusted` or `SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1`.
 - Do not use `jsonl` as a streaming automation contract; it is one complete JSON payload on one line.
 
 ---

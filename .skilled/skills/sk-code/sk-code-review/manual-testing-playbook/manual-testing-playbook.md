@@ -1,7 +1,7 @@
 ---
 title: "review: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, integrated review and orchestration guidance, execution expectations, and per-feature validation files for the review skill."
-version: 1.6.4.0
+version: 1.6.5.0
 ---
 
 # review: Manual Testing Playbook
@@ -1066,7 +1066,7 @@ The package has two automated gates and no dedicated unit test module of its own
 
 | Test Module | Coverage | Playbook Overlap |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/python/test_skill_advisor.py` | Skill-advisor routing cases for `review`, `deep-review`, and review/write disambiguation | CR-016, CR-017, CR-018 |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/python/test_skill_advisor.py` | Skill-advisor routing cases for `review`, `deep-review`, and review/write disambiguation | CR-016, CR-017, CR-018 |
 | `.skilled/skills/sk-code/shared/scripts/tests/check-rule-overrides.test.cjs` | The override linter: row grammar, the hard floor, repeated ids and the floor-id agreement with the contract JSON | CR-031, CR-035, CR-036 |
 | `.skilled/skills/sk-code/shared/scripts/tests/review-lens-overrides.test.cjs` | Every review floor and lens id against the shared contract | CR-029, CR-030, CR-031, CR-035, CR-036 |
 | `.skilled/skills/sk-code/sk-code-review/scripts/tests/check-rule-copies.test.sh` | The report checkers, including the `Rule sources:` line shape, and the canary pins on the resolver step and the four floor ids | CR-024, CR-029, CR-030, CR-031, CR-032, CR-033, CR-034, CR-035, CR-036, CR-037 |

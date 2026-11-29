@@ -41,7 +41,7 @@ function reportImportFailure(pi: ExtensionAPI, error: unknown): void {
 export default async function piEntry(pi: ExtensionAPI): Promise<void> {
   let adapter: { default: (api: ExtensionAPI) => unknown };
   try {
-    adapter = await import('../../.skilled/skills/system-skill-advisor/hooks/pi/prompt-advisor.ts');
+    adapter = await import('../../.skilled/skills/system-skilled-advisor/hooks/pi/prompt-advisor.ts');
   } catch (error) {
     reportImportFailure(pi, error);
     return;

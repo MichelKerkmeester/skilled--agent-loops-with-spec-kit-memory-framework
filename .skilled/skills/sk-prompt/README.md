@@ -7,7 +7,7 @@ trigger_phrases:
   - "framework"
   - "CLEAR scoring"
   - "/prompt:improve"
-version: 4.0.5.0
+version: 4.0.6.0
 ---
 
 # sk-prompt
@@ -187,7 +187,7 @@ Reach for `sk-prompt` when a prompt you are about to send feels vague, when you 
 | `sk-code` | Takes the code work when a request is really about writing or debugging code |
 | `sk-doc` | Takes the documentation output when the result is a spec doc or a README |
 | `sk-design-md-generator` | Owns the measured design-reference extraction a design brief starts from |
-| `system-skill-advisor` | Routes prompt-engineering requests here at Gate 2 |
+| `system-skilled-advisor` | Routes prompt-engineering requests here at Gate 2 |
 | `cli-*` skills | Read the [CLI prompt quality card](assets/cli-prompt-quality-card.md) before dispatch and escalate here when a task crosses the fast-path threshold |
 
 ---

@@ -1,0 +1,13 @@
+# Generated 2026-11-29 from a git ls-files -s mode-120000 scan with readlink.
+# Format: link -> current target
+.dsh/plugins/repo-guards/adapters/prompt-advisor.mjs -> ../../../../.skilled/skills/system-skill-advisor/hooks/dsh/prompt-advisor.mjs
+.dsh/skills/system-skill-advisor -> ../../.skilled/skills/system-skill-advisor
+.skilled/changelog/system-skill-advisor -> ../skills/system-skill-advisor/changelog
+.skilled/hooks/directive-lifecycle/claude/directive-lifecycle-boundary.ts -> ../../../skills/system-skill-advisor/hooks/claude/directive-lifecycle-boundary.ts
+.skilled/hooks/skill-advisor/README.md -> ../../skills/system-skill-advisor/hooks/skill-advisor-hook.md
+.skilled/hooks/skill-advisor/claude/user-prompt-submit.ts -> ../../../skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts
+.skilled/hooks/skill-advisor/dsh/prompt-advisor.mjs -> ../../../skills/system-skill-advisor/hooks/dsh/prompt-advisor.mjs
+.skilled/hooks/skill-advisor/opencode/system-skill-advisor.js -> ../../../../.opencode/plugins/system-skill-advisor.js
+.skilled/hooks/skill-advisor/pi/prompt-advisor.ts -> ../../../skills/system-skill-advisor/hooks/pi/prompt-advisor.ts
+.skilled/hooks/skill-advisor/vibe/prompt-advisor.mjs -> ../../../skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs
+.vibe/skills/system-skill-advisor -> ../../.skilled/skills/system-skill-advisor

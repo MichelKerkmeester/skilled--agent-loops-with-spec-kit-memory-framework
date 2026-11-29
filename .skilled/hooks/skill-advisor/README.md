@@ -1,1 +1,1 @@
-../../skills/system-skill-advisor/hooks/skill-advisor-hook.md
+../../skills/system-skilled-advisor/hooks/skill-advisor-hook.md

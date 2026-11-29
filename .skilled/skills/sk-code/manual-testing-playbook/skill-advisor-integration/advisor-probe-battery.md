@@ -1,7 +1,7 @@
 ---
 title: "SA-001: Skill Advisor Probe Battery"
 description: "Run a labeled probe set (12 positives + >=5 negatives) through the skill advisor and verify sk-code routing accuracy meets threshold."
-version: 1.5.3.0
+version: 1.5.4.0
 ---
 
 # SA-001: Skill Advisor Probe Battery
@@ -68,7 +68,7 @@ Prompt: this scenario runs the surviving P1-P11 and P15 / N1-N5 probe battery li
 
 1. **For each of the 17 prompts in the battery** (P1-P11, P15, N1-N5) write one parsed record. The advisor prints a pretty-printed JSON array, so a raw append would concatenate arrays into a file that is not JSONL; parse each run and print one object per prompt instead:
    ```
-   bash: python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "<prompt>" --threshold 0.8 | python3 -c 'import json,sys; rows=json.load(sys.stdin); top=rows[0] if rows else {}; print(json.dumps({"prompt": sys.argv[1], "top": top.get("skill"), "confidence": top.get("confidence"), "score": top.get("score"), "passes_threshold": top.get("passes_threshold"), "candidates": [r["skill"] for r in rows]}))' "<prompt>" >> /tmp/skc-SA001-advisor-results.jsonl
+   bash: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "<prompt>" --threshold 0.8 | python3 -c 'import json,sys; rows=json.load(sys.stdin); top=rows[0] if rows else {}; print(json.dumps({"prompt": sys.argv[1], "top": top.get("skill"), "confidence": top.get("confidence"), "score": top.get("score"), "passes_threshold": top.get("passes_threshold"), "candidates": [r["skill"] for r in rows]}))' "<prompt>" >> /tmp/skc-SA001-advisor-results.jsonl
    ```
    An empty array is a valid advisor answer, so that prompt's record carries `"top": null` instead of failing the step.
 2. **Parse aggregate** (a small Python script over the 17 records): count positive wins, negative false-positives, compute accuracy.
@@ -120,9 +120,9 @@ If negative FPR > 0:
 ## 4. SOURCE FILES
 
 - `../manual-testing-playbook.md` — Root directory page and scenario summary.
-- `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py` — advisor binary.
-- `.skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json` — sk-code signals + adjacency.
-- `.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/labeled-prompts.jsonl` — golden set source (used for P2-P10).
+- `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py` — advisor binary.
+- `.skilled/skills/system-skilled-advisor/runtime/scripts/skill-graph.json` — sk-code signals + adjacency.
+- `.skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy/labeled-prompts.jsonl` — golden set source (used for P2-P10).
 - `.skilled/skills/system-spec-kit/runtime/cli/observability/smart-router-measurement-results.jsonl` — baseline accuracy reference (4 of 17 sk-code-labelled prompts correct, in that file's own recorded measurement).
 
 Catalog: `feature-catalog/two-axis-registry-driven-routing/two-axis-registry-driven-routing.md`, the entry that states the skill advisor routes every code-related prompt to the single identity `sk-code`.

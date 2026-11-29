@@ -1,7 +1,7 @@
 ---
 title: "487 -- Orphan Sweep Temp-Path Class"
 description: "Manual check for the temp-path orphan kill class, the Darwin session-tree pgrep fix and the advisor preserve rules, combining the automated class matrix with a live dry run inside a working session."
-version: 1.0.0.0
+version: 1.0.1.0
 id: tooling-and-scripts-orphan-sweep-temp-path-class
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -55,7 +55,7 @@ The fixture in command 4 carries the absolute temp path in its command line, bec
 ### Expected
 
 - Command 1 passes every test in one file. The matrix covers the old parentless temp-path process, the young one, the zombie, the AppTranslocation exclusion, the TCP listener exception, the `pgrep -a` flag on Darwin, the absent flag on Linux, and the advisor parentage rules.
-- Command 2 prints `action=start` with `dry_run=true` and ends with an `action=summary` line. Any line matching `class=mcp-code-mode` or `class=mcp-code-mode-launcher` that belongs to the calling session carries `reason=live-session-tree`. Every `class=system-skill-advisor-launcher` line carries `reason=advisor-self-idle-timeout`, and its `class=skill-advisor-server` child carries `reason=advisor-launcher-child`. No `action=kill` line names a pid that appeared in a preserve line.
+- Command 2 prints `action=start` with `dry_run=true` and ends with an `action=summary` line. Any line matching `class=mcp-code-mode` or `class=mcp-code-mode-launcher` that belongs to the calling session carries `reason=live-session-tree`. Every `class=system-skilled-advisor-launcher` line carries `reason=advisor-self-idle-timeout`, and its `class=skill-advisor-server` child carries `reason=advisor-launcher-child`. No `action=kill` line names a pid that appeared in a preserve line.
 - Command 5 shows parent pid `1` and a command line that contains the temp directory, which is the shape the class requires.
 - Command 6 prints `0`. The expected boundary is stated rather than waited for: the same fixture becomes a candidate only after its elapsed time reaches `ORPHAN_TEMP_PROCESS_AGE_HOURS`, which defaults to 6. The script rejects a value below 1 and falls back to 6, so the shortest honest wait is one hour.
 - Command 7 empties the process table of the fixture, and command 8 removes the fixture folder and the review log.
@@ -80,7 +80,7 @@ Command 2, excerpt of the preserve decisions (session helpers and advisor daemon
 
 ```text
 2026-10-29T11:05:14+0100 action=start dry_run=true verbose=true age_min_sec=300 tmp_age_hours=24
-2026-10-29T11:05:15+0100 action=preserve reason=advisor-self-idle-timeout pid=80911 class=system-skill-advisor-launcher rss_kb=15632 age_sec=14904
+2026-10-29T11:05:15+0100 action=preserve reason=advisor-self-idle-timeout pid=80911 class=system-skilled-advisor-launcher rss_kb=15632 age_sec=14904
 2026-10-29T11:05:15+0100 action=preserve reason=advisor-launcher-child pid=80912 class=skill-advisor-server rss_kb=76832 age_sec=14904
 2026-10-29T11:05:16+0100 action=preserve reason=live-session-tree pid=86748 class=mcp-code-mode-launcher rss_kb=42448 age_sec=7924
 2026-10-29T11:05:16+0100 action=preserve reason=live-session-tree pid=87190 class=mcp-code-mode rss_kb=64624 age_sec=7923

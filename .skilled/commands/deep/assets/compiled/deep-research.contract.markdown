@@ -27,7 +27,7 @@
     },
     {
       "path": ".skilled/skills/system-deep-loop/mode-registry.json",
-      "sha256": "b2004bc0194059f7fb200feb8b56a50e928bfa22bac8fab0ab998a021a8053d6",
+      "sha256": "9ba55b347026d38b8f5a5ad099618adcedf5ab55c730b93ef9cdaaf083a2eefa",
       "section": "full"
     },
     {

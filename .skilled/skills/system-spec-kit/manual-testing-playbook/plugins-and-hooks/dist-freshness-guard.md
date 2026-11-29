@@ -6,7 +6,7 @@ trigger_phrases:
   - "dist freshness guard"
   - "session.created stale dist warning"
   - "stale compiled dist"
-version: 1.0.4.0
+version: 1.0.6.0
 id: plugins-and-hooks-dist-freshness-guard
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -22,9 +22,10 @@ expected_leaf_resources: []
 `dist/` output is stale relative to its source, so a Bash dispatch or a new session never
 silently trusts an out-of-date build. It reuses the shared `checkAllFreshness()` /
 `checkPackageFreshness()` helpers from `.skilled/skills/system-spec-kit/runtime/cli/lib/dist-freshness.cjs`
-against a fixed registry of six watched packages (`system-spec-kit/shared`,
-`system-spec-kit/runtime/cli`, `system-spec-kit/runtime`, `mcp-code-mode/mcp-server`,
-`system-skill-advisor/runtime`, `sk-design-md-generator/backend`).
+against a fixed registry of seven watched packages (`system-spec-kit/shared`,
+`system-spec-kit/runtime/cli`, `system-spec-kit/runtime`, `session-handover/history`,
+`mcp-code-mode/mcp-server`, `system-skilled-advisor/runtime`,
+`sk-design-md-generator/backend`).
 
 The guard fires diagnostics on three triggers: OpenCode's `session.created` event (once per
 session, deduplicated by session ID up to `MAX_SESSION_IDS = 1000`), a risky Bash command

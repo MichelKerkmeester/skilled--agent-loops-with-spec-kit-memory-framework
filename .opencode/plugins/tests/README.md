@@ -48,12 +48,12 @@ Tests are CJS (`*.test.cjs`) so they can `require()` Node builtins and the share
 | `system-completion-sentinel.test.cjs` | `system-completion-sentinel.js` | Completion-sentinel lifecycle behavior, including `session.idle` resolution via stubbed `ctx.client`. |
 | `system-deep-loop-guard.test.cjs` | `system-deep-loop-guard.js` | Deep-loop guard identity, repeat detection, and fail-open paths. |
 | `system-dist-freshness-guard.test.cjs` | `system-dist-freshness-guard.js` | Freshness detection and terminal-output guarantees. |
-| `system-skill-advisor.test.cjs` | `system-skill-advisor.js` | Advisor caching, lifecycle, and bridge behavior, with the bridge imported via `pathToFileURL`. |
+| `system-skilled-advisor.test.cjs` | `system-skilled-advisor.js` | Advisor caching, lifecycle, and bridge behavior, with the bridge imported via `pathToFileURL`. |
 | `system-spec-gate.test.cjs` | `system-spec-gate.js` | Mutation-gate kill-switch ordering (disabled checked before `output` read), hook behavior when enabled. |
 | `system-speckit-completion.test.cjs` | `system-speckit-completion.js` | Completion-tool kill-switch behavior. |
 | `plugin-inventory.test.cjs` | Every `.js` file in the plugin folder | Every file is bridged or listed as self-registered in `plugin-inventory.json`, every bridged plugin maps all its hooks, and every event name a bridged plugin compares against is mapped, aliased or listed. |
 | `v2-bridge.test.cjs` | `../lib/v2-bridge.js` + `../lib/tool-identity.js` | Event aliases and mappings, the v1 client adapters, hook registration and cleanup, tool result conversion and the `tool` identity contract. |
-| `v2-hard-plugins.test.cjs` | `system-completion-sentinel.js`, `system-spec-gate.js`, `system-skill-advisor.js`, `opencode-goal.js` | Selected hard cases, not the plugin list (that comes from `helpers/plugin-inventory.cjs`). Registration plus behavior cases on a stub v2 context: completion advisory logging, a denied write through `execute.before`, goal continuation queued through `session.prompt`, goal evidence and token usage from session events, plus advisor transform dedup cleared after compaction. |
+| `v2-hard-plugins.test.cjs` | `system-completion-sentinel.js`, `system-spec-gate.js`, `system-skilled-advisor.js`, `opencode-goal.js` | Selected hard cases, not the plugin list (that comes from `helpers/plugin-inventory.cjs`). Registration plus behavior cases on a stub v2 context: completion advisory logging, a denied write through `execute.before`, goal continuation queued through `session.prompt`, goal evidence and token usage from session events, plus advisor transform dedup cleared after compaction. |
 | `v2-registration.test.cjs` | Every plugin whose source contains `definePlugin('<file stem>'`, read from the folder by `helpers/plugin-inventory.cjs` | The default export shape (a plain object with a string id and a `setup` function, no `server` entry, and the hook factory as a non-enumerable `factory`) and the setup contract: at least one v2 hook registered and a cleanup function returned. |
 | `helpers/` | n/a | Shared fixture utilities (see `helpers/README.md`). |
 
@@ -89,7 +89,7 @@ tests/
 +-- system-completion-sentinel.test.cjs
 +-- system-deep-loop-guard.test.cjs
 +-- system-dist-freshness-guard.test.cjs
-+-- system-skill-advisor.test.cjs
++-- system-skilled-advisor.test.cjs
 +-- system-spec-gate.test.cjs
 +-- system-speckit-completion.test.cjs
 +-- v2-bridge.test.cjs
@@ -108,7 +108,7 @@ tests/
 | File | Responsibility |
 |---|---|
 | `system-spec-gate.test.cjs` | Pins the kill-switch ordering contract: `SYSTEM_SPEC_GATE_DISABLED=1` must be checked before `experimental.chat.system.transform` reads or mutates `output` at all. Also pins normal hook behavior (normalize + inject) when enabled. |
-| `system-skill-advisor.test.cjs` | Pins advisor caching, lifecycle, and bridge behavior. Imports the bridge via `pathToFileURL(BRIDGE_PATH)` and exercises the TTL+LRU cache, in-flight dedup, and fail-open paths. |
+| `system-skilled-advisor.test.cjs` | Pins advisor caching, lifecycle, and bridge behavior. Imports the bridge via `pathToFileURL(BRIDGE_PATH)` and exercises the TTL+LRU cache, in-flight dedup, and fail-open paths. |
 | `opencode-goal-*.test.cjs` (9 files) | The goal plugin's split test surface: capabilities, continuation, export contract, hand-over, lifecycle, render parity, state, supervisor, tool-path. Uses `helpers/continuation-log.cjs` for continuation-log fixtures. |
 | `sk-code-post-edit-quality.test.cjs` | Pins the `tool.execute.before`/`after` callID-to-filePath correlation and the post-edit router drain on the next transform. |
 

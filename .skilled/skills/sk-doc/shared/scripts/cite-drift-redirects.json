@@ -3885,6 +3885,12 @@
       "agreement": 1
     },
     {
+      "from": ".skilled/skills/system-skill-advisor/",
+      "to": ".skilled/skills/system-skilled-advisor/",
+      "records": 703,
+      "agreement": 0.9804
+    },
+    {
       "from": "packages/",
       "to": ".opencode/skills/sk-communication/",
       "records": 207,

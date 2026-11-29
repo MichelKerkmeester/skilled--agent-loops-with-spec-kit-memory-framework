@@ -53,6 +53,19 @@ test("legacy aliases still disable their concern", () => {
   assert.equal(isHookEnabled("dispatch", { OPENCODE_GOAL_PLUGIN_DISABLED: "1" }), true);
 });
 
+test("the renamed skill's spellings still disable the skill-advisor concern", () => {
+  // Daemons started from older checkouts keep exporting the pre-rename names,
+  // so every spelling of the new name has to reach the same concern.
+  for (const name of [
+    "SYSTEM_SKILLED_ADVISOR_DISABLED",
+    "SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED",
+    "SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED",
+  ]) {
+    assert.equal(isHookEnabled("skill-advisor", { [name]: "1" }), false, name);
+    assert.equal(isHookEnabled("dispatch", { [name]: "1" }), true, `${name} is scoped to its own concern`);
+  }
+});
+
 test("the preflight guard has its own switch, so silencing the audit log leaves it on", () => {
   // The two halves share a surface but not a concern: an operator who turns off the
   // audit log must not lose the pre-execution refusal by accident.

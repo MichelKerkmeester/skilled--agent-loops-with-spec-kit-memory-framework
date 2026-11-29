@@ -216,7 +216,7 @@ function classify(command, pathExists = () => false) {
   const isShellExecutable = SHELL_EXECUTABLES.has(executableName);
   const advisorKind = isNodeExecutable ? staleCheckoutKind(
     command,
-    ['/.skilled/bin/system-skill-advisor-launcher.cjs'],
+    ['/.skilled/bin/system-skilled-advisor-launcher.cjs', '/.skilled/bin/system-skill-advisor-launcher.cjs'],
     'stale-advisor-launcher',
     pathExists,
   ) : null;

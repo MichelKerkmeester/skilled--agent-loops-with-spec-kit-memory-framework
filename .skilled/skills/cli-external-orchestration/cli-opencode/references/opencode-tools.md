@@ -9,7 +9,7 @@ trigger_phrases:
   - "opencode vs sibling cli skills"
 importance_tier: normal
 contextType: general
-version: 1.4.16.0
+version: 1.4.18.0
 ---
 
 # OpenCode CLI - Unique Capabilities
@@ -53,8 +53,8 @@ The cli-opencode skill exists because no sibling provides this. It is the bridge
 When `opencode run` starts a session, the runtime loads every plugin, skill, and MCP server the project configures. The dispatched agent has access to:
 
 - All `Skill` invocations the calling AI has access to (system-spec-kit, sk-doc, `sk-code` surface routing, etc.)
-- All MCP tools (the Skill Advisor's routing tools, and Code Mode's manuals for ClickUp / Figma / GitHub / Notion / Obsidian and the other external services)
-- Every project-local plugin
+- All MCP tools (Code Mode's manuals for ClickUp / Figma / GitHub / Notion / Obsidian and the other external services)
+- Every project-local plugin, including the `system-skilled-advisor` plugin's `spec_kit_skill_advisor_status` tool
 - The repo's CLAUDE.md / AGENTS.md instruction set as the system prompt
 
 Whether OpenCode 2 loads the same runtime is unverified on OpenCode 2.0.32.
@@ -71,12 +71,12 @@ A Claude Code CLI dispatch via `claude -p "<prompt>"` runs raw Claude with no pl
 cd "$REPO_ROOT" && opencode run --standalone \
   -m llmgateway/deepseek-v4.1-flash-1017#max \
   --format json \
-  "Analyze the skill-advisor daemon health using advisor_status, then propose three improvements with concrete file:line citations." </dev/null
+  "Analyze the skill-advisor daemon health using spec_kit_skill_advisor_status, then propose three improvements with concrete file:line citations." </dev/null
 ```
 
 The effort level rides the model id as a `#<level>` suffix and the working directory moves into a `cd`. OpenCode 2.0.32 listed no `opencode-go` provider on this machine (2.3.2 listed `opencode-go/` ids on 2026-11-19), so confirm that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m`, before the first dispatch (a 2.0.32 run used `llmgateway/deepseek-v4.1-flash-1017#max`). On OpenCode 2.0.32, `--agent <slug>` runs the session as that agent, but these examples omit it and use the default agent.
 
-Whether the dispatched session loads the `system-skill-advisor` skill, calls `advisor_status` (an MCP tool), inspects the daemon state, and writes the proposal back through the normal `/speckit:save` continuity pipeline is unverified on OpenCode 2.0.32.
+Whether the dispatched session loads the `system-skilled-advisor` skill, calls `spec_kit_skill_advisor_status` (a plugin tool), inspects the daemon state, and writes the proposal back through the normal `/speckit:save` continuity pipeline is unverified on OpenCode 2.0.32.
 
 ---
 

@@ -1,0 +1,17 @@
+## Iteration 7 Complete
+
+**Focus:** Cite-drift redirects, the linked Barter overlay manifest, and the deep-loop routing drift guard.
+
+**Findings:** 4 findings; 3 new and 1 refinement. `newInfoRatio`: **0.875**. The redirect catalog has 43 matching rows: 30 under `.opencode/specs/`, 9 under `specs/`, and 4 under `.opencode/skills/`. None redirects the current skill root to the renamed root. The relocation ledger has one historical Pi bridge move. Barter’s active overlay manifest has 23 old-root reference lines. Two drift-guard tests also hardcode the old root; preserve the `deep-research` and `deep-review` routing IDs.
+
+**Questions answered:** None of the five broad questions was fully answered; this pass completes the redirect and relocation inventory and adds overlay and drift-guard evidence.
+
+**Edge cases:** An initial JSON filter and gateway process-substitution attempt failed; both were corrected. The gateway then returned an exit-0 receipt.
+
+**Recommended next focus:** Trace the doctor overlay and update readers against the active Barter manifest, then verify which paths the next repin consumes.
+
+**Files written:** [iteration-007.md](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/iterations/iteration-007.md), [iter-007.jsonl](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/deltas/iter-007.jsonl), and [research.md](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/research.md). The gateway refreshed `deep-research-state.jsonl`.
+
+**Verification:** The narrative lists all 43 redirect rows. Citation and artifact checks passed; the projection has exactly one iteration 7 record and seven iteration records total. Reducer-owned files were untouched. Git status shows the same pre-existing graph-metadata modification and untracked packet as at the start.
+
+**Status:** `complete`. Nothing is blocked on you.

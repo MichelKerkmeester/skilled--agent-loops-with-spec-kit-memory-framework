@@ -46,7 +46,7 @@ const { checkPackageFreshness } = require(path.join(__dirname, '../../../skills/
 
 const REPO_ROOT = path.resolve(__dirname, '../../../..');
 const ROUTES = path.join(REPO_ROOT, '.skilled', 'commands', 'doctor', '_routes.yaml');
-const RUNTIME = path.join(REPO_ROOT, '.skilled', 'skills', 'system-skill-advisor', 'runtime');
+const RUNTIME = path.join(REPO_ROOT, '.skilled', 'skills', 'system-skilled-advisor', 'runtime');
 const COMPAT = path.join(RUNTIME, 'scripts', 'command-bridges', 'scoring-compatibility.json');
 const BASELINE = path.join(RUNTIME, 'scripts', 'routing-accuracy', 'scorer-eval-baseline.json');
 const DIST = path.join(RUNTIME, 'dist', 'runtime');
@@ -164,7 +164,7 @@ let tempDbDir = null;
 // overrides are cleared so the top-1 decision is deterministic.
 function freezeRegime(instant) {
   tempDbDir = fs.mkdtempSync(path.join(os.tmpdir(), 'doctor-phrase-reach-'));
-  process.env.SYSTEM_SKILL_ADVISOR_DB_DIR = tempDbDir;
+  process.env.SYSTEM_SKILLED_ADVISOR_DB_DIR = tempDbDir;
   process.env.SPECKIT_SKILL_ADVISOR_FORCE_LOCAL = '1';
   delete process.env.SPECKIT_ADVISOR_LANE_WEIGHTS_JSON;
   delete process.env.SPECKIT_ADVISOR_LANE_SHADOW_WEIGHTS_JSON;
@@ -299,14 +299,14 @@ if (options === null) {
 // so the run must not print a reach result either way.
 if (!fs.existsSync(BUILT_SCORER)) {
   process.stderr.write('doctor-phrase-reach: advisor runtime is not built\n');
-  process.stderr.write('Next: npm --prefix .skilled/skills/system-skill-advisor/runtime run build\n');
+  process.stderr.write('Next: npm --prefix .skilled/skills/system-skilled-advisor/runtime run build\n');
   process.exit(2);
 }
 
 // A build older than its source scores code that no longer exists, so its
 // verdict could pass a phrase the current source would miss. Refuse it too,
 // and likewise a build whose freshness cannot be assessed.
-const freshness = checkPackageFreshness('system-skill-advisor/runtime', { workspaceRoot: REPO_ROOT });
+const freshness = checkPackageFreshness('system-skilled-advisor/runtime', { workspaceRoot: REPO_ROOT });
 if (freshness.status !== 'fresh') {
   process.stderr.write(`doctor-phrase-reach: ${freshness.message}\n`);
   process.exit(2);

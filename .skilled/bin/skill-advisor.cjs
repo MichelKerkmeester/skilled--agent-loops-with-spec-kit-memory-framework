@@ -2,7 +2,7 @@
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║ COMPONENT: Skill Advisor CLI Shim                                        ║
 // ╠══════════════════════════════════════════════════════════════════════════╣
-// ║ PURPOSE: Runs the built daemon-backed system-skill-advisor CLI.              ║
+// ║ PURPOSE: Runs the built daemon-backed system-skilled-advisor CLI.            ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 'use strict';
 
@@ -13,18 +13,23 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { applyLegacyAdvisorEnvAliases } = require('./lib/legacy-advisor-env.cjs');
+
+// Older shells and checkouts still export the pre-rename advisor names. Alias them
+// before the first read so a legacy-only export still configures this process.
+applyLegacyAdvisorEnvAliases(process.env);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
 // ─────────────────────────────────────────────────────────────────────────────
 
 const opencodeDir = path.resolve(__dirname, '..');
-const mcpServerDir = path.join(opencodeDir, 'skills', 'system-skill-advisor', 'runtime');
+const mcpServerDir = path.join(opencodeDir, 'skills', 'system-skilled-advisor', 'runtime');
 const cliDist = path.join(mcpServerDir, 'dist', 'runtime', 'skill-advisor-cli.js');
 const { checkPackageFreshness } = require(path.join(opencodeDir, 'skills', 'system-spec-kit', 'runtime', 'cli', 'lib', 'dist-freshness.cjs'));
-const defaultSocketDir = '/tmp/system-skill-advisor';
+const defaultSocketDir = '/tmp/system-skilled-advisor';
 const socketFileName = 'daemon-ipc.sock';
-const allowStale = process.env.SYSTEM_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE === '1'
+const allowStale = process.env.SYSTEM_SKILLED_ADVISOR_CLI_DEV_ALLOW_STALE === '1'
   || process.env.SPECKIT_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE === '1';
 const EXIT_PROTOCOL = 69;
 const EXIT_RETRYABLE = 75;
@@ -70,7 +75,7 @@ function fail(message, exitCode = EXIT_PROTOCOL, fields = {}) {
 }
 
 function ensureFreshDist() {
-  const result = checkPackageFreshness('system-skill-advisor/runtime', {
+  const result = checkPackageFreshness('system-skilled-advisor/runtime', {
     workspaceRoot: path.dirname(opencodeDir),
     entry: 'skill-advisor-cli',
     allowStale,
@@ -116,7 +121,7 @@ function advisorNode(recordPath = nodeRecordPath, sessionAbi = process.versions.
   if (fs.existsSync(record.execPath)) return { execPath: record.execPath, warning: null };
   return {
     execPath: process.execPath,
-    warning: `skill-advisor: the native module was built for Node ABI ${record.modules} at ${record.execPath}, which is gone, and this session runs ABI ${sessionAbi}. Reinstall .skilled/skills/system-skill-advisor/runtime under this Node.`,
+    warning: `skill-advisor: the native module was built for Node ABI ${record.modules} at ${record.execPath}, which is gone, and this session runs ABI ${sessionAbi}. Reinstall .skilled/skills/system-skilled-advisor/runtime under this Node.`,
   };
 }
 

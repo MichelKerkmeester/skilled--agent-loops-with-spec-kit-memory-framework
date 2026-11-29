@@ -1,1 +1,1 @@
-../../../skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs
+../../../skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs

@@ -8,7 +8,7 @@ trigger_phrases:
   - "tsconfig quick reference"
 importance_tier: normal
 contextType: implementation
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Imports/Exports, Errors, TSDoc, tsconfig & One-Liners
@@ -257,7 +257,7 @@ module settings where their package boundary requires ESM.
 
 ### Build & Rebuild Commands
 
-**Package-aware build rule**: The spec-kit root uses `tsc --build`. Satellite packages with their own package boundary, such as `system-skill-advisor/runtime`, use `tsc -p tsconfig.build.json`; their typecheck script may add `--noEmit --composite false` over that same overlay.
+**Package-aware build rule**: The spec-kit root uses `tsc --build`. Satellite packages with their own package boundary, such as `system-skilled-advisor/runtime`, use `tsc -p tsconfig.build.json`; their typecheck script may add `--noEmit --composite false` over that same overlay.
 
 ```bash
 # Standard build (type check + emit dist/)

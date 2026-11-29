@@ -33,7 +33,7 @@
     "conflicts_with": [],
     "prerequisite_for": [
       {
-        "target": "system-skill-advisor",
+        "target": "system-skilled-advisor",
         "weight": 0.7,
         "context": "skill advisor routes code work to sk-code surfaces"
       },

@@ -73,10 +73,11 @@ That line counts leftover helper processes that were reparented to init.
 These lines are informational and never change the status.
 It writes nothing in the repository and never starts the advisor daemon.
 The only write outside the repository is the advisor CLI creating its socket directory when that directory is absent.
-The default socket directory is `/tmp/system-skill-advisor`.
+The default socket directory is `/tmp/system-skilled-advisor`.
+The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted. The kill switch SYSTEM_SKILL_ADVISOR_DISABLED stays the canonical name, and SYSTEM_SKILLED_ADVISOR_DISABLED, SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED and SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED work as aliases.
 The advisor leg reports PASS when exit 0 has `data.freshness` set to `live`.
 It reports DEGRADED when exit 0 has any other freshness value and names `/doctor:skill-advisor rebuild`.
-It reports FAIL when exit 75 includes `staleDistWarning` in stderr JSON and names `npm --prefix .skilled/skills/system-skill-advisor/runtime run build`.
+It reports FAIL when exit 75 includes `staleDistWarning` in stderr JSON and names `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build`.
 It reports SKIP when exit 75 lacks that field because the daemon is stopped.
 It reports FAIL for any other exit with `/doctor:skill-advisor rebuild`.
 When the daemon holds no hook health records, the leg prints hook health not recorded, because no prompt hook has written a record for this checkout yet: OpenCode has no prompt hook that writes one and an unapproved Codex hook never runs.

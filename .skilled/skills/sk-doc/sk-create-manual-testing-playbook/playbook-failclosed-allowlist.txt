@@ -49,6 +49,6 @@
 .skilled/skills/system-deep-loop/deep-review/manual-testing-playbook
 .skilled/skills/system-deep-loop/manual-testing-playbook
 .skilled/skills/system-deep-loop/runtime/manual-testing-playbook
-.skilled/skills/system-skill-advisor/manual-testing-playbook
+.skilled/skills/system-skilled-advisor/manual-testing-playbook
 .skilled/skills/system-skilled-doctor/manual-testing-playbook
 .skilled/skills/system-spec-kit/manual-testing-playbook

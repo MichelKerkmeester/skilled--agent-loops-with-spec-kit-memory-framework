@@ -1,0 +1,5 @@
+# Refresh commands for the two sk-doc code-folder snapshots (2026-11-29)
+durable-directory-manifest.json: python3 .skilled/skills/sk-doc/scripts/tests/test_readme_manifest.py --write   (test_readme_manifest.py:21, :58)
+baseline-readme-verdicts.json:   python3 .skilled/skills/sk-doc/scripts/tests/test_readme_verdict_parity.py --write   (test_readme_verdict_parity.py:4, :87)
+Both rebuild from the tracked tree, so their old-id rows are live projections, not history. They are regenerated in
+phase 004 after phase 003 changes the READMEs, not hand-edited here.

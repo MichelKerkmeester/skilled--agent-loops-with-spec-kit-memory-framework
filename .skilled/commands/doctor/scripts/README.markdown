@@ -251,7 +251,7 @@ Run every doctor test from the repository root. CI runs the same command in the 
 bash .skilled/commands/doctor/scripts/tests/run-all.sh
 ```
 
-The runner needs `node`, `python3` with PyYAML, and the advisor runtime's dependencies (`npm --prefix .skilled/skills/system-skill-advisor/runtime ci`). It exits `0` when every suite passes, `1` when one fails and `2` when a required tool is missing. `tests/README.markdown` lists the suites.
+The runner needs `node`, `python3` with PyYAML, and the advisor runtime's dependencies (`npm --prefix .skilled/skills/system-skilled-advisor/runtime ci`). It exits `0` when every suite passes, `1` when one fails and `2` when a required tool is missing. `tests/README.markdown` lists the suites.
 
 Each script can be pointed at a fixture tree, which is how the tests run without touching the repository:
 
@@ -265,7 +265,7 @@ Each script can be pointed at a fixture tree, which is how the tests run without
 | `overlay-engine.cjs` | `--root <tree>`. `OVERLAY_DOCS_VALIDATOR_TIMEOUT_MS` sets the milliseconds `status --audit` waits for sk-doc's README validator, 30000 by default, and is set by tests |
 | `symlink-engine.cjs` | `--root <dir>` |
 | `parent-skill-check.cjs` | `PARENT_HUB_CHECK_COMMANDS_DIR` for the commands tree. `PARENT_HUB_CHECK_STRICT=0` reports advisory findings as warnings, and hard invariants still fail |
-| `skill-graph-freshness.cjs` | `SKILL_GRAPH_FRESHNESS_ROOT`, `SYSTEM_SKILL_ADVISOR_DB_DIR` |
+| `skill-graph-freshness.cjs` | `SKILL_GRAPH_FRESHNESS_ROOT`, `SYSTEM_SKILLED_ADVISOR_DB_DIR` |
 
 ---
 

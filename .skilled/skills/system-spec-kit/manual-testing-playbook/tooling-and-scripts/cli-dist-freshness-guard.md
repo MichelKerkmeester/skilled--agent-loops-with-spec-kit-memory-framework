@@ -1,7 +1,7 @@
 ---
 title: "429 -- CLI Dist-Freshness Guard Trip"
 description: "Manual check that a CLI shim refuses a stale dist entrypoint with exit 69 and a rebuild instruction, that the per-system dev-override env restores pass-through, and that the trip is fully reversible via content restore."
-version: 2.0.0.0
+version: 2.0.2.0
 id: tooling-and-scripts-cli-dist-freshness-guard
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -14,7 +14,7 @@ expected_leaf_resources: []
 
 A SHA256 content hash over the watched source files is written lazily into a small cache file next to the dist entry (e.g. `dist/.dist-freshness-<package>-<suffix>.json`) purely as a same-session performance short-circuit: if a later check finds the same content hash already cached, it reports fresh without re-checking mtime at all. This cache is not pre-warmed by any build script -- it is written only by the runtime check itself, and only on a fresh pass -- so a clean checkout or the first check against a given source state always falls through to the authoritative mtime comparison. One consequence worth knowing (directly verified): a bare `touch` (mtime bump, no content change) does NOT re-trip the guard once a matching cache entry already exists for that exact content, but the identical `touch` DOES trip the guard when no matching cache entry exists yet, because mtime alone decides staleness in that case.
 
-The test trips the guard reversibly: it backs up the source file, appends a content change so it is genuinely newer than the dist entry, observes the refusal and the override, then restores the exact original content — no rebuild needed and no lasting host impact. If the restored run still refuses (no matching cache entry for the original content on this host), `touch` the dist entry to clear it without rebuilding. The development override `SYSTEM_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE=1` turns the refusal into pass-through. The `spec-memory` and `code-index` shims that once shared this guard were removed with their servers, so `skill-advisor.cjs` is the only CLI consumer left.
+The test trips the guard reversibly: it backs up the source file, appends a content change so it is genuinely newer than the dist entry, observes the refusal and the override, then restores the exact original content — no rebuild needed and no lasting host impact. If the restored run still refuses (no matching cache entry for the original content on this host), `touch` the dist entry to clear it without rebuilding. The development override `SYSTEM_SKILLED_ADVISOR_CLI_DEV_ALLOW_STALE=1` turns the refusal into pass-through. The `spec-memory` and `code-index` shims that once shared this guard were removed with their servers, so `skill-advisor.cjs` is the only CLI consumer left.
 
 ---
 
@@ -41,12 +41,12 @@ Trip the skill-advisor dist-freshness guard reversibly, confirm exit 69 plus the
 ### Commands
 
 ```bash
-SRC=.skilled/skills/system-skill-advisor/runtime/skill-advisor-cli.ts
+SRC=.skilled/skills/system-skilled-advisor/runtime/skill-advisor-cli.ts
 BAK=$(mktemp); cp "$SRC" "$BAK"                                  # exact content backup
 printf '\n// freshness probe: content change to trip the hash gate (reverted below)\n' >> "$SRC"
 
 node .skilled/bin/skill-advisor.cjs list-tools --format json >/dev/null; echo "tripped exit=$?"
-SYSTEM_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE=1 node .skilled/bin/skill-advisor.cjs list-tools --format json >/dev/null; echo "override exit=$?"
+SYSTEM_SKILLED_ADVISOR_CLI_DEV_ALLOW_STALE=1 node .skilled/bin/skill-advisor.cjs list-tools --format json >/dev/null; echo "override exit=$?"
 
 cp "$BAK" "$SRC"; rm -f "$BAK"                                   # restore exact content (hash matches again)
 node .skilled/bin/skill-advisor.cjs list-tools --format json >/dev/null; echo "restored exit=$?"
@@ -76,7 +76,7 @@ Capture, for every step in the Commands sequence above:
 
 ### Failure Triage
 
-A restored run that still exits 69 means the restore was not byte-exact — confirm `git diff` on the source file is empty — or another tracked source in the advisor's watched set genuinely changed and is newer than the compiled dist output; rebuild instead of restoring. If the diff is clean but the restored run still refuses, the on-disk hash cache next to the dist entry has no matching entry for the restored content yet; `touch` the dist entry (e.g. `dist/skill-advisor-cli.js`) so its mtime is newer than the restored source and re-run — no rebuild required. An untripped first run means the content append did not land (source unchanged) or the override env leaked into the shell.
+A restored run that still exits 69 means the restore was not byte-exact — confirm `git diff` on the source file is empty — or another tracked source in the advisor's watched set genuinely changed and is newer than the compiled dist output; rebuild instead of restoring. If the diff is clean but the restored run still refuses, the on-disk hash cache next to the dist entry has no matching entry for the restored content yet; `touch` the dist entry (e.g. `dist/runtime/skill-advisor-cli.js`) so its mtime is newer than the restored source and re-run — no rebuild required. An untripped first run means the content append did not land (source unchanged) or the override env leaked into the shell.
 
 ---
 
@@ -94,8 +94,7 @@ A restored run that still exits 69 means the restore was not byte-exact — conf
 | File | Role |
 |---|---|
 | `.skilled/skills/system-spec-kit/runtime/cli/lib/dist-freshness.cjs` | Shared `checkPackageFreshness()` module: mtime comparison, lazy same-session hash cache, `DIST_PACKAGES` registry (7 watched packages) |
-| `.skilled/bin/skill-advisor.cjs` | `ensureFreshDist` guard, exit 69, `SYSTEM_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE` |
-| `.skilled/bin/skill-advisor.cjs` | Same guard for skill-advisor, `SYSTEM_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE` |
+| `.skilled/bin/skill-advisor.cjs` | `ensureFreshDist` guard, exit 69, `SYSTEM_SKILLED_ADVISOR_CLI_DEV_ALLOW_STALE` |
 
 Provenance: manual only - git diff
 

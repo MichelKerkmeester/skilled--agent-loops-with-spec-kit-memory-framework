@@ -515,7 +515,7 @@ describe('session-cleanup live process tree', () => {
     // Each node forks the next generation, then execs a renamed sleep so it is
     // a single, correctly named process that stays parent of its child.
     const helperPath = writeNode(dir, 'helper.sh',
-      `#!/usr/bin/env bash\nexec -a "${token}-system-skill-advisor-launcher.cjs" sleep ${FAKE_SLEEP_SECONDS}\n`);
+      `#!/usr/bin/env bash\nexec -a "${token}-system-skilled-advisor-launcher.cjs" sleep ${FAKE_SLEEP_SECONDS}\n`);
     const wrapperPath = writeNode(dir, 'wrapper.sh',
       `#!/usr/bin/env bash\n"${helperPath}" &\nexec -a "${token}-mcp-code-mode-launcher.cjs" sleep ${FAKE_SLEEP_SECONDS}\n`);
     const rootPath = writeNode(dir, 'root.sh',
@@ -532,7 +532,7 @@ describe('session-cleanup live process tree', () => {
       if (!helperPid) return null;
       // Require both to have reached their renamed sleep so is_target_command matches.
       if (!psCommand(wrapperPid).includes('mcp-code-mode-launcher.cjs')) return null;
-      if (!psCommand(helperPid).includes('system-skill-advisor-launcher.cjs')) return null;
+      if (!psCommand(helperPid).includes('system-skilled-advisor-launcher.cjs')) return null;
       return { wrapperPid, helperPid };
     });
     assert.ok(tree, 'root -> wrapper -> helper tree established');
@@ -546,7 +546,7 @@ describe('session-cleanup live process tree', () => {
 
     const killLines = log.split('\n').filter((line) => line.includes('action=kill signal=TERM'));
     assert.equal(killLines.length, 2, log);
-    const helperIdx = killLines.findIndex((line) => line.includes('system-skill-advisor-launcher.cjs'));
+    const helperIdx = killLines.findIndex((line) => line.includes('system-skilled-advisor-launcher.cjs'));
     const wrapperIdx = killLines.findIndex((line) => line.includes('mcp-code-mode-launcher.cjs'));
     assert.ok(helperIdx !== -1 && wrapperIdx !== -1, log);
     assert.ok(helperIdx < wrapperIdx,

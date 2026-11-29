@@ -10,7 +10,7 @@ trigger_phrases:
   - "devin agent.md profile"
 importance_tier: normal
 contextType: implementation
-version: 1.4.1.0
+version: 1.4.2.0
 ---
 
 # Devin Subagent Delegation Reference
@@ -429,7 +429,7 @@ The installed Devin CLI discovers repository skills and rules that are already p
   /sk-git [user,model] (./.skilled/skills/sk-git)
   /mcp-tooling [user,model] (./.skilled/skills/mcp-tooling)
   /mcp-code-mode [user,model] (./.skilled/skills/mcp-code-mode)
-  /system-skill-advisor [user,model] (./.skilled/skills/system-skill-advisor)
+  /system-skilled-advisor [user,model] (./.skilled/skills/system-skilled-advisor)
   /system-spec-kit [user,model] (./.skilled/skills/system-spec-kit)
   /sk-code [user,model] (./.skilled/skills/sk-code)
   /system-deep-loop [user,model] (./.skilled/skills/system-deep-loop)

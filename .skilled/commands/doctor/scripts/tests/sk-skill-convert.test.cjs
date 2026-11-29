@@ -211,7 +211,7 @@ print('Compiled skill-graph.json: %d skills' % len(signals))
 function makeIntegrationContext(tempRoot, options = {}) {
   writeTree(tempRoot, {
     '.skilled/bin/skill-advisor.cjs': CONVERT_ADVISOR_STUB,
-    '.skilled/skills/system-skill-advisor/runtime/scripts/skill_graph_compiler.py': CONVERT_COMPILER_STUB,
+    '.skilled/skills/system-skilled-advisor/runtime/scripts/skill_graph_compiler.py': CONVERT_COMPILER_STUB,
   });
   fs.chmodSync(path.join(tempRoot, '.skilled', 'bin', 'skill-advisor.cjs'), 0o755);
   const scripts = path.join(REPO_ROOT, '.skilled', 'skills', 'sk-doc', 'sk-create-skill', 'scripts');
@@ -241,10 +241,10 @@ function makeIntegrationContext(tempRoot, options = {}) {
       auditDescriptions: path.join(REPO_ROOT, '.skilled', 'commands', 'doctor', 'scripts', 'audit_descriptions.py'),
       advisor: path.join(tempRoot, '.skilled', 'bin', 'skill-advisor.cjs'),
       skillGraphCompiler: path.join(
-        tempRoot, '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'scripts', 'skill_graph_compiler.py',
+        tempRoot, '.skilled', 'skills', 'system-skilled-advisor', 'runtime', 'scripts', 'skill_graph_compiler.py',
       ),
       skillGraphJson: path.join(
-        tempRoot, '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'scripts', 'skill-graph.json',
+        tempRoot, '.skilled', 'skills', 'system-skilled-advisor', 'runtime', 'scripts', 'skill-graph.json',
       ),
       regressionCorpus: path.join(tempRoot, 'no-framework-corpus.jsonl'),
       resolver: path.join(
@@ -984,7 +984,7 @@ test('plain apply stages a copy, preserves the source, generates metadata, and p
     env: {
       ...environment(),
       SKILL_GRAPH_FRESHNESS_ROOT: tempRoot,
-      SYSTEM_SKILL_ADVISOR_DB_DIR: path.join(tempRoot, 'no-database'),
+      SYSTEM_SKILLED_ADVISOR_DB_DIR: path.join(tempRoot, 'no-database'),
     },
   });
   assert.equal(freshness.status, 0, `${freshness.stdout}\n${freshness.stderr}`);

@@ -8,7 +8,7 @@ trigger_phrases:
   - "rebuild dist before verifying"
 importance_tier: normal
 contextType: implementation
-version: 1.0.2.0
+version: 1.0.4.0
 ---
 
 # OpenCode Workflow Guardrails
@@ -66,6 +66,6 @@ When verification discovers missing build output, stale generated runtime files,
 ## 4. RUNTIME BUILD TRAPS
 
 - MCP servers, daemon-backed CLIs, and runtime hooks execute built `dist/` output. Editing a `.ts` source file has no runtime effect until the owning package rebuilds its `dist/` artifacts.
-- Rebuild before verifying behavior that depends on generated output. For `system-skill-advisor`, the server package names `dist/mcp-server/advisor-server.js` as the compiled backend artifact and `npm run build` as the command that builds TypeScript into `dist/`.
+- Rebuild before verifying behavior that depends on generated output. For `system-skilled-advisor`, the server package names `dist/runtime/advisor-server.js` as the compiled backend artifact and `npm run build` as the command that builds TypeScript into `dist/`.
 - Keep env-sensitive tests deterministic. Set feature flags, provider choices, database paths, and timeout knobs explicitly in the command or test fixture. Record those values with the result. Do not rely on inherited shell state when the claim depends on a flag.
 - After a Node version change, run the native rebuild helper from the spec-kit root: `bash scripts/setup/rebuild-native-modules.sh`. It rebuilds native modules including `better-sqlite3` in `runtime/` and shared workspace modules, then records the new Node version marker.

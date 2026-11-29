@@ -1,0 +1,7 @@
+# Suite results against the baseline captured at the packet commit (base 72e5fd804c5)
+suite: advisor-runtime baseline=3558 passed, 4 skipped (3562) first-run=26 failed, 3538 passed (3568) final=3564 passed, 4 skipped (3568) new-failures: 0
+suite: spec-kit-runtime baseline=1378 passed, 11 skipped (1389) final=1378 passed, 11 skipped (1389) new-failures: 0
+suite: skilled-bin baseline=95 passed (95) final=103 passed (103) new-failures: 0
+suite: opencode-plugins baseline=595 pass, 0 fail final=595 pass, 0 fail new-failures: 0
+suite: doctor-scripts baseline=1717 pass, 6 fail (1723) final=1723 pass, 0 fail (1723) new-failures: 0
+# First-run advisor failures and their fixes: launcher env helper fallback, orphan-reaping fixture copies the helper, kill-switch list length pin 13, command-routing baseline re-captured. First-run doctor failure: a frozen sk-git fixture restored from the base.

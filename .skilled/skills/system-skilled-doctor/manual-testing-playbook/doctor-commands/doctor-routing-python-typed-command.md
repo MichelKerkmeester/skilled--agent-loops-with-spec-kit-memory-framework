@@ -1,7 +1,7 @@
 ---
 title: "DOC-388 -- Doctor routing typed command in the Python fallback"
 description: "Manual scenario validating that the Python fallback scorer ranks a doctor bridge first only for the typed `/doctor:git setup` command and surfaces no doctor bridge for the plain git hooks wording."
-version: 1.0.0.1
+version: 1.0.1.0
 id: doctor-commands-doctor-routing-python-typed-command
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -23,7 +23,7 @@ The scenario runs the Python fallback scorer three times. Steps 1 and 3 force th
 - Playbook ID: DOC-388.
 - Real user request: `/doctor:git setup`
 - Prompt: `/doctor:git setup`
-- Preconditions: The advisor runtime is built (`npm --prefix .skilled/skills/system-skill-advisor/runtime run build` exits 0) and the bridge projection is fresh (`node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"status": "fresh"`).
+- Preconditions: The advisor runtime is built (`npm --prefix .skilled/skills/system-skilled-advisor/runtime run build` exits 0) and the bridge projection is fresh (`node .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"status": "fresh"`).
 - Expected execution process: Run the forced-local scorer for the typed command and read the first element. Run the forced-local scorer for the plain git hooks wording and read the whole array. Run the scorer without a flag for the same wording and read the element order.
 - Expected signals: In step 1, the first element has `"skill": "command-doctor-git-setup"` and `"kind": "command"`. In step 3, no element has a `skill` that starts with `command-doctor-`, and the first element is `sk-git`. In step 5, when any element has a `skill` that starts with `command-doctor-`, the `sk-git` element comes before every doctor element. All three commands exit 0 and print a JSON array on stdout.
 - Desired user-visible outcome: A typed doctor command routes to its doctor bridge in the Python fallback, and plain wording does not, so the operator can trust the fallback scorer to require a typed command.
@@ -47,7 +47,7 @@ Run every command from the repository root.
 1. Run the forced-local scorer for the typed command exactly as written.
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-local "/doctor:git setup"
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-local "/doctor:git setup"
 ```
 
 2. Confirm the first element of the array has `"skill": "command-doctor-git-setup"` and `"kind": "command"`.
@@ -55,7 +55,7 @@ python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --
 3. Run the forced-local scorer for the plain git hooks wording exactly as written.
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-local "check my git hooks setup"
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-local "check my git hooks setup"
 ```
 
 4. Confirm no element has a `skill` that starts with `command-doctor-` and the first element is `sk-git`.
@@ -63,7 +63,7 @@ python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --
 5. Run the scorer for the same wording with no flag exactly as written. No flag means the run uses the native advisor when the daemon answers and the local scorer otherwise.
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "check my git hooks setup"
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "check my git hooks setup"
 ```
 
 6. Confirm that when any element has a `skill` that starts with `command-doctor-`, the `sk-git` element comes before every doctor element.
@@ -91,16 +91,16 @@ All three commands exit 0.
 
 ### Failure Triage
 
-If step 1 does not rank the doctor bridge first, check the generated Python block in `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py` for `"slash_markers": ["/doctor:git setup"]` and `"routing_enabled": True`. If step 5 puts the doctor bridge first, inspect the sort in `recommend_with_native_advisor` in the same file.
+If step 1 does not rank the doctor bridge first, check the generated Python block in `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py` for `"slash_markers": ["/doctor:git setup"]` and `"routing_enabled": True`. If step 5 puts the doctor bridge first, inspect the sort in `recommend_with_native_advisor` in the same file.
 
 ---
 
 ## 4. SOURCE FILES
 
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
-- Feature catalog: [scorer-fusion/doctor-command-routing.md](../../../system-skill-advisor/feature-catalog/scorer-fusion/doctor-command-routing.md)
-- Python fallback scorer: [.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py](../../../system-skill-advisor/runtime/scripts/skill_advisor.py)
-- Bridge projection deriver: [.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs](../../../system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs)
+- Feature catalog: [scorer-fusion/doctor-command-routing.md](../../../system-skilled-advisor/feature-catalog/scorer-fusion/doctor-command-routing.md)
+- Python fallback scorer: [.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py](../../../system-skilled-advisor/runtime/scripts/skill_advisor.py)
+- Bridge projection deriver: [.skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs](../../../system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs)
 
 ---
 

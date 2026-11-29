@@ -35,7 +35,7 @@ Current state:
 | `parse-frontmatter.test.ts` | `parseFrontmatter` from `../frontmatter/parse-frontmatter.ts`: no fence, CRLF endings, a fence that is not on line 1, inner `---` lines in the body and an unclosed fence |
 | `readme-env-readers.test.ts` | `checkReadme()` from `../scripts/env-reader-table.mjs`, which proves the configuration table in `shared/README.md` still matches the environment reads in the code |
 | `secret-scrubber.test.ts` | `scrubSecrets` and `scrubSecretsDetailed` from `../parsing/secret-scrubber.ts`, with AWS and Anthropic key samples and prose that carries no credentials |
-| `socket-server.test.ts` | `parseMaxClients` and `SOCKET_FILE_NAME` from `../ipc/socket-server.ts`. The second half reads `.skilled/bin/skill-advisor.cjs` and `.skilled/bin/system-skill-advisor-launcher.cjs`, which spell the socket file name as a literal because they run before the package is built |
+| `socket-server.test.ts` | `parseMaxClients` and `SOCKET_FILE_NAME` from `../ipc/socket-server.ts`. The second half reads `.skilled/bin/skill-advisor.cjs` and `.skilled/bin/system-skilled-advisor-launcher.cjs`, which spell the socket file name as a literal because they run before the package is built |
 | `spec-doc-health.test.ts` | `evaluateSpecDocHealth` from `../parsing/spec-doc-health.ts`, run against fixture documents written to temporary directories |
 
 ---

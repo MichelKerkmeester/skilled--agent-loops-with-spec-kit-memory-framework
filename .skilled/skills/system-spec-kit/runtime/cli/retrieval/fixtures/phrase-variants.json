@@ -1,5 +1,5 @@
 {
-  "manifestHash": "b6789ba472678fecf5ed6ae1caaf963536a19b6e912030c0b5a7467dc144f3cd",
+  "manifestHash": "e120f62c854b5afe11721f47fd94e62bdb94be11dd53d16a0bd8688cfac0803c",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -1566,6 +1566,9 @@
     ],
     "005 q4 quantization": [
       "005 q4 quantization"
+    ],
+    "005 rename to system skilled advisor operator decisions": [
+      "005-rename-to-system-skilled-advisor operator decisions"
     ],
     "005 reply rule pruning operator decisions": [
       "005-reply-rule-pruning operator decisions"
@@ -15228,6 +15231,18 @@
     ],
     "barter open items tasks": [
       "barter open items tasks"
+    ],
+    "barter overlay and cite redirect": [
+      "barter overlay and cite redirect"
+    ],
+    "barter overlay and cite redirect implementation summary": [
+      "barter overlay and cite redirect implementation summary"
+    ],
+    "barter overlay and cite redirect plan": [
+      "barter overlay and cite redirect plan"
+    ],
+    "barter overlay and cite redirect tasks": [
+      "barter overlay and cite redirect tasks"
     ],
     "barter overlay mechanics research": [
       "barter overlay mechanics research"
@@ -83564,6 +83579,21 @@
     "outside loop handoff tasks": [
       "outside loop handoff tasks"
     ],
+    "outside path consumers": [
+      "outside path consumers"
+    ],
+    "outside path consumers acceptance criteria": [
+      "outside path consumers acceptance criteria"
+    ],
+    "outside path consumers implementation summary": [
+      "outside path consumers implementation summary"
+    ],
+    "outside path consumers plan": [
+      "outside path consumers plan"
+    ],
+    "outside path consumers tasks": [
+      "outside path consumers tasks"
+    ],
     "outside quality checklists": [
       "outside quality checklists"
     ],
@@ -86590,6 +86620,9 @@
     "phase 1 skill and tag move": [
       "phase 1 skill and tag move"
     ],
+    "phase 1 skill folder move and identity": [
+      "phase 1 skill folder move and identity"
+    ],
     "phase 1 skill readmes": [
       "phase 1 skill readmes"
     ],
@@ -87652,6 +87685,9 @@
     "phase 2 onboarding fixes": [
       "phase 2 onboarding fixes"
     ],
+    "phase 2 outside path consumers": [
+      "phase 2 outside path consumers"
+    ],
     "phase 2 overlay engine": [
       "phase 2 overlay engine"
     ],
@@ -88294,6 +88330,9 @@
     "phase 3 playbook root and stale refs": [
       "phase 3 playbook root and stale refs"
     ],
+    "phase 3 prose path citations": [
+      "phase 3 prose path citations"
+    ],
     "phase 3 quality floor rule ids": [
       "phase 3 quality floor rule ids"
     ],
@@ -88657,6 +88696,9 @@
     "phase 4 quality obsidian coverage": [
       "phase 4 quality obsidian coverage"
     ],
+    "phase 4 rebuilds and runtime verification": [
+      "phase 4 rebuilds and runtime verification"
+    ],
     "phase 4 reference evidence research": [
       "phase 4 reference evidence research"
     ],
@@ -88782,6 +88824,9 @@
     ],
     "phase 5 authoring card routing": [
       "phase 5 authoring card routing"
+    ],
+    "phase 5 barter overlay and cite redirect": [
+      "phase 5 barter overlay and cite redirect"
     ],
     "phase 5 barter parity": [
       "phase 5 barter parity"
@@ -94938,6 +94983,21 @@
     "prose option menu live test": [
       "prose option menu live test"
     ],
+    "prose path citations": [
+      "prose path citations"
+    ],
+    "prose path citations acceptance criteria": [
+      "prose path citations acceptance criteria"
+    ],
+    "prose path citations implementation summary": [
+      "prose path citations implementation summary"
+    ],
+    "prose path citations plan": [
+      "prose path citations plan"
+    ],
+    "prose path citations tasks": [
+      "prose path citations tasks"
+    ],
     "prose semicolon": [
       "prose semicolon"
     ],
@@ -97614,6 +97674,21 @@
     ],
     "rebuild sentinel corruption handling tasks": [
       "rebuild sentinel corruption handling tasks"
+    ],
+    "rebuilds and runtime verification": [
+      "rebuilds and runtime verification"
+    ],
+    "rebuilds and runtime verification acceptance criteria": [
+      "rebuilds and runtime verification acceptance criteria"
+    ],
+    "rebuilds and runtime verification implementation summary": [
+      "rebuilds and runtime verification implementation summary"
+    ],
+    "rebuilds and runtime verification plan": [
+      "rebuilds and runtime verification plan"
+    ],
+    "rebuilds and runtime verification tasks": [
+      "rebuilds and runtime verification tasks"
     ],
     "rebuttals record": [
       "rebuttals record"
@@ -101141,8 +101216,23 @@
     "rename surface taxonomy": [
       "rename surface taxonomy"
     ],
+    "rename system skill advisor to system skilled advisor": [
+      "rename system skill advisor to system skilled advisor"
+    ],
     "rename the lane fusion files": [
       "rename the lane fusion files"
+    ],
+    "rename to system skilled advisor": [
+      "rename to system skilled advisor"
+    ],
+    "rename to system skilled advisor implementation summary": [
+      "rename to system skilled advisor implementation summary"
+    ],
+    "rename to system skilled advisor plan": [
+      "rename to system skilled advisor plan"
+    ],
+    "rename to system skilled advisor tasks": [
+      "rename to system skilled advisor tasks"
     ],
     "render advisory": [
       "render advisory"
@@ -121955,6 +122045,21 @@
     "skill file scaffold": [
       "skill file scaffold"
     ],
+    "skill folder move and identity": [
+      "skill folder move and identity"
+    ],
+    "skill folder move and identity acceptance criteria": [
+      "skill folder move and identity acceptance criteria"
+    ],
+    "skill folder move and identity implementation summary": [
+      "skill folder move and identity implementation summary"
+    ],
+    "skill folder move and identity plan": [
+      "skill folder move and identity plan"
+    ],
+    "skill folder move and identity tasks": [
+      "skill folder move and identity tasks"
+    ],
     "skill folder placeholder examples": [
       "skill folder placeholder examples"
     ],
@@ -130645,9 +130750,6 @@
     "system skill advisor changelogs tasks": [
       "system skill advisor changelogs tasks"
     ],
-    "system skill advisor cli trusted": [
-      "SYSTEM_SKILL_ADVISOR_CLI_TRUSTED"
-    ],
     "system skill advisor conversation plan": [
       "system skill advisor conversation plan"
     ],
@@ -130665,9 +130767,6 @@
     ],
     "system skill advisor graph id": [
       "system-skill-advisor graph id"
-    ],
-    "system skill advisor hooks claude": [
-      "system-skill-advisor hooks/claude"
     ],
     "system skill advisor implementation summary": [
       "system skill advisor implementation summary"
@@ -130687,26 +130786,11 @@
     "system skill advisor plan": [
       "system skill advisor plan"
     ],
-    "system skill advisor plugin": [
-      "system-skill-advisor plugin"
-    ],
-    "system skill advisor router": [
-      "system-skill-advisor router"
-    ],
-    "system skill advisor routing": [
-      "system-skill-advisor routing"
-    ],
     "system skill advisor runtime": [
       "system skill advisor runtime"
     ],
     "system skill advisor runtime config": [
       "system_skill_advisor runtime config"
-    ],
-    "system skill advisor runtime lib scorer lanes": [
-      "system-skill-advisor runtime/lib/scorer/lanes"
-    ],
-    "system skill advisor runtime scripts routing accuracy": [
-      "system-skill-advisor runtime/scripts/routing-accuracy"
     ],
     "system skill advisor scaffold": [
       "system-skill-advisor scaffold"
@@ -130974,6 +131058,36 @@
     ],
     "system skill advisor v2 0 5 0": [
       "system-skill-advisor v2.0.5.0"
+    ],
+    "system skilled advisor cli trusted": [
+      "SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED"
+    ],
+    "system skilled advisor cutover order": [
+      "system-skilled-advisor cutover order"
+    ],
+    "system skilled advisor hooks claude": [
+      "system-skilled-advisor hooks/claude"
+    ],
+    "system skilled advisor plugin": [
+      "system-skilled-advisor plugin"
+    ],
+    "system skilled advisor rename inventory": [
+      "system-skilled-advisor rename inventory"
+    ],
+    "system skilled advisor rename plan": [
+      "system-skilled-advisor rename plan"
+    ],
+    "system skilled advisor router": [
+      "system-skilled-advisor router"
+    ],
+    "system skilled advisor routing": [
+      "system-skilled-advisor routing"
+    ],
+    "system skilled advisor runtime lib scorer lanes": [
+      "system-skilled-advisor runtime/lib/scorer/lanes"
+    ],
+    "system skilled advisor runtime scripts routing accuracy": [
+      "system-skilled-advisor runtime/scripts/routing-accuracy"
     ],
     "system skilled bots": [
       "system-skilled-bots"
