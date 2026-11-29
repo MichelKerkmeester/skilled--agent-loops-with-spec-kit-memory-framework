@@ -1,6 +1,6 @@
 ---
 title: "system-skilled-bots checker fixtures"
-description: "One clean bots folder and one single-defect copy per hard invariant, used to prove bot-check.cjs fails each invariant by name."
+description: "Three clean bots folders and one single-defect copy per hard invariant, used to prove bot-check.cjs fails each invariant by name."
 trigger_phrases:
   - "bot-check fixtures"
   - "bots checker defect fixtures"
@@ -24,7 +24,7 @@ Each folder here is a miniature repository holding a bots folder with a config f
 
 ## 2. DIRECTORY TREE
 
-Every folder has the shape of `clean` or `routine-clean`. Only `duplicate-id` adds a file.
+Every folder has the shape of `clean` or `routine-clean`. Only `duplicate-id` adds a file, and only `apps-unknown-server` adds `.utcp_config.json` at its root, which is the config its checker run reads rather than an injected defect.
 
 ```text
 fixtures/
@@ -44,6 +44,12 @@ fixtures/
 │       ├── digest/
 │       ├── nightly-report/
 │       └── plain/
+├── apps-unknown-server/
+│   ├── .utcp_config.json
+│   └── bots/
+│       ├── config.json
+│       └── nightly-digest/
+│           └── BOT.md
 ├── bad-budget/
 ├── cron-untranslatable/
 ├── delivery-channel-unknown/
@@ -102,6 +108,8 @@ The clean bot is `nightly-digest`: a `cron` trigger at `0 9 * * *`, the `cli-cod
 | `reserved-id/` | `reserved-id` |
 | `executor-kind-native/` | `executor-kind-native` |
 | `posture-unhonorable/` | `posture-unhonorable` |
+| `apps-unknown-server/` | `apps-unknown-server` |
+| `clean/` | none, it passes |
 | `routine-clean/` | none, it passes |
 | `routine-trigger-conflict/` | `definition.routine-trigger-conflict` |
 | `routine-tell-with-targets/` | `definition.routine-tell-with-targets` |

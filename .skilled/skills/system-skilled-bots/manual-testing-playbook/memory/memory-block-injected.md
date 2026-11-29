@@ -1,7 +1,7 @@
 ---
 title: "BOT-049 -- The memory block reaches the prompt and a false flag keeps it out"
 description: "This scenario proves that `buildBotPrompt` inserts the shared file's block and then the bot's file's block at the memory position, each inside one `<memory file=\"<path>\">` block, that a bot with `memory: false` receives neither, that any other value is refused `memory-invalid`, and that a bot with no memory file of its own receives the shared block alone because a block is omitted for an empty file."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-049 -- The memory block reaches the prompt and a false flag keeps it out
@@ -83,7 +83,7 @@ pbots run pb-bad; echo "exit=$?"
 # 7. Turn 6: run the bot with no memory files of its own.
 pbots run pb-empty; echo "exit=$?"
 blocks
-# 8. Turn 7: the empty bot's prompt carries no memory block.
+# 8. Turn 7: the memory flag reads on every receipt.
 "$NODE" -e 'const fs=require("fs"),p=require("path");const d=process.argv[1];for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log(f+" :: memory="+String(r.prompt||"").includes("<memory file="))}' "$W/acct/stub-receipts"
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots blocks

@@ -1,0 +1,116 @@
+---
+title: "Terminal screen"
+description: "Draws the bots runtime as one terminal screen with four tabs, reads the CLI's JSON verbs and answers a needs-you item without leaving the screen."
+trigger_phrases:
+  - "terminal screen"
+  - "bots ui"
+  - "bots ui tabs"
+  - "answer a bot from the terminal screen"
+version: 1.0.0.0
+---
+
+# Terminal screen
+
+## 1. OVERVIEW
+
+Draws the bots runtime as one terminal screen with four tabs, reads the CLI's JSON verbs and answers a needs-you item without leaving the screen.
+
+`bots ui` opens the screen in the checkout it runs from. The screen reads `status`, `activity`, `inbox` and `routines` through `--json` and opens no state file of its own, so what it draws is what the CLI reports. An operator who wants to see what every bot is doing, or answer a question a bot parked, stays in one window instead of running four verbs and reading four documents.
+
+---
+
+## 2. HOW IT WORKS
+
+### The verb and the binary
+
+`bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` inside the skilled tree and refuses before it touches the terminal when the crate folder or the binary is missing. The two refusals are `ui-unavailable` and `ui-not-built`, each exit 4 and each naming the `cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml` command that fixes it. A third refusal, `ui-contract-mismatch`, fires when `bots-ui --version` reports a payload contract other than `PAYLOAD_CONTRACT`, the number the CLI reads, so a screen built against another contract never starts.
+
+The verb passes `--repo` and `--skilled-tree` to the binary, adds `--mono` when `NO_COLOR` is set and adds `--ascii` when the operator runs `bots ui --ascii`. The binary reads no environment variable of its own, so both display choices travel as flags. The verb returns the binary's own exit code, 128 plus the signal number when a signal ended it and 1 when the binary did not start. It runs before the runtime loads, so a screen that cannot start never depends on the modules a run needs.
+
+### The four tabs
+
+Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`. `Alt+1` to `Alt+4` select one and `[` and `]` cycle, wrapping at either end. The active tab is bracketed and reversed, so the bar still reads with colour and reverse video both off.
+
+Each data pane draws one of five states: loading, error, empty, rows and stale. A failed read never blanks a pane that holds rows, because a screen that empties itself on a transient failure tells the operator their bots vanished. The header reads `bots · <n> bots · index <age>` and carries the stale or failed flag on the right. The banner counts the items waiting on an answer and names the inbox key it reads from the key table.
+
+A refresh reads the inbox always, the active tab's surface and the status payload, and the chat surface only when a bot is chosen. The input thread sends a tick each second and the reducer issues the reads every 5 seconds, so the header's index age moves in whole seconds.
+
+### The answer path
+
+`Enter` on the Inbox tab opens the overlay and captures the item id, its options and the item as it stood. Every answer from that overlay carries the captured id, so a refresh that reorders rows cannot retarget the answer.
+
+| Key | Text sent | Scope |
+|-----|-----------|-------|
+| `y` | `approve` | `--scope once` |
+| `n` | `deny` | `--scope deny` |
+| `1` to `9` | The option at that position | `--scope once` |
+| `Enter` in typing | The typed line | `--scope once` |
+
+The call is `<program> answer --scope <once|deny> --repo <repo> -- <item-id> <text>`. The overlay moves to `sending` and the item id goes on the pending list, so every answer key is a no-op until the reply lands. A landed answer closes the overlay and puts the outcome word on the row: `denied` for a deny, `approved` for an approve and `answered` for a typed line or a picked option. The row keeps its word until the next successful inbox read.
+
+A refusal keeps the overlay open with the first stderr line in the panel and in the status row, and the answer keys are live again with the typed line kept. A refusal named `item-unknown`, `item-expired` or `item-answered-differently` moves the overlay to `gone` instead.
+
+`t` and `y` bind only on an item with no options, so a choice item offers `n deny` and `1-9 pick` and no free-text answer. `n` binds on both shapes. In text mode every single-key shortcut is paused, so an answer may begin with `y` or `n`.
+
+A read has a 10-second deadline and is killed at it. An answer has a 30-second deadline and it is not a kill: the worker stops waiting, reports that the answer may have landed and leaves the child running, because a kill could land between the item write and the print.
+
+### The size floor
+
+The screen draws in a terminal of at least 24 columns and 8 rows. Below either bound the frame draws one line, `Too small · Ctrl+D exit`, and nothing else, and the too-small context binds `Ctrl+D` alone. `Ctrl+C` is unbound there.
+
+At 120 columns or wider the list draws beside a 47-column detail column and a `│` rule. Below 120 columns the list takes the whole width. The overlay and the palette are capped at the body's height, so neither draws past it.
+
+A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the binary cannot parse exits 2 and a signal exits 128 plus its number.
+
+---
+
+## 3. SOURCE FILES
+
+### Implementation
+
+| File | Layer | Role |
+|---|---|---|
+| `.skilled/bin/bots.cjs` | Script | The `ui` verb: binary resolution, the three refusals and the exit code passthrough |
+| `.skilled/skills/system-skilled-bots/runtime/lib/contract.ts` | Shared | `PAYLOAD_CONTRACT`, the number the `ui` verb compares against the binary's `--version` line |
+| `.skilled/crates/bots-tui/src/lib.rs` | Shared | The argument parser, the version line and the run entry |
+| `.skilled/crates/bots-tui/src/main.rs` | Shared | Passes argv in and the exit code out |
+| `.skilled/crates/bots-tui/src/app.rs` | Shared | The loop that draws a frame and reads the next message |
+| `.skilled/crates/bots-tui/src/state.rs` | Shared | The reducer, the context stack, the pane states and the answer path |
+| `.skilled/crates/bots-tui/src/keys.rs` | Shared | The key table, its seven contexts and the label each row draws |
+| `.skilled/crates/bots-tui/src/theme.rs` | Shared | The System and Mono palettes and the glyph table |
+| `.skilled/crates/bots-tui/src/model.rs` | Shared | The four payload shapes and the chat transcript |
+| `.skilled/crates/bots-tui/src/cli.rs` | Shared | Runs the bots verbs as child processes, the two chat calls included |
+| `.skilled/crates/bots-tui/src/data.rs` | Shared | The read worker and the chat worker with the job queues they drain |
+| `.skilled/crates/bots-tui/src/event.rs` | Shared | The terminal events and the clock |
+| `.skilled/crates/bots-tui/src/terminal.rs` | Shared | The terminal guard and the signal handling |
+| `.skilled/crates/bots-tui/src/view/` | Shared | The frame: header, tabs, panes, banner, footer and overlay |
+| `.skilled/crates/bots-tui/Cargo.toml` | Shared | The crate manifest, the `bots-ui` binary and the MIT licence |
+
+### Validation And Tests
+
+| File | Type | Role |
+|---|---|---|
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts` | Vitest | The `ui` verb: the argv it passes, the three refusals and the exit code passthrough |
+| `.skilled/crates/bots-tui/tests/render_keys.rs` | Integration | Every bound key drawn in its frame at both widths and the shell bands |
+| `.skilled/crates/bots-tui/tests/panes.rs` | Integration | The pane bodies, their five states and the frames they must match |
+| `.skilled/crates/bots-tui/tests/answer_flow.rs` | Integration | The answer path from the fake CLI's argv log: the two scopes, the in-flight lock, the refusals and the quit |
+| `.skilled/crates/bots-tui/tests/chat.rs` | Integration | The chat tab's frames and the send's exit routing |
+| `.skilled/crates/bots-tui/tests/cli_client.rs` | Integration | The four reads and the answer against the fake CLI |
+| `.skilled/crates/bots-tui/tests/end_to_end.rs` | Integration | The scripted loop from the fake CLI to a drawn frame, compared cell for cell with the design |
+| `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Integration | The built binary in a pseudo-terminal, approving one item |
+| `.skilled/crates/bots-tui/tests/common/` | Test harness | The fixture folder, the call log and the frame loader the targets share |
+| `.skilled/crates/bots-tui/tests/fixtures/bots` | Fixture | The fake bots CLI every test runs instead of the real one |
+| `.skilled/crates/bots-tui/tests/fixtures/payloads/` | Fixture | The sample payloads the fake CLI prints |
+
+---
+
+## 4. SOURCE METADATA
+
+- Group: Terminal Screen
+- Canonical catalog source: `feature-catalog.md`
+- Feature file path: `terminal-screen/terminal-screen.md`
+
+Related references:
+- [../status/status-and-inbox-report.md](../status/status-and-inbox-report.md) - the status and inbox verbs the header, the inbox pane and the banner read
+- [../operator-loop/needs-you-items.md](../operator-loop/needs-you-items.md) - the items the inbox pane lists
+- [../operator-loop/needs-you-answer.md](../operator-loop/needs-you-answer.md) - the answer the screen records

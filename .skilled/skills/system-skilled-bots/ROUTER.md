@@ -6,7 +6,7 @@ trigger_phrases:
   - "system-skilled-bots routing"
 importance_tier: normal
 contextType: general
-version: 1.0.1.0
+version: 1.0.2.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -29,10 +29,10 @@ Every path below is packet-qualified (`<packet>/references/...`, where `<packet>
 
 Every keyword names a bot or the bot-only term needs-you, so a bare verb like run, schedule or status fires nothing here and the hub defers.
 
-- **Author leaves.** Writing or editing a `BOT.md` loads the bot definition reference: the layout, the template and the check command that `/doctor:bots` runs.
-- **Run leaves.** Starting a bot run, queueing or draining runs, or answering a bot's needs-you item loads the run reference. `bots answer` routes here.
+- **Author leaves.** Writing or editing a `BOT.md` loads the bot definition reference: the layout, the template, the `apps` list a bot may reach and the check command that `/doctor:bots` runs.
+- **Run leaves.** Starting a bot run, queueing or draining runs, or answering a bot's needs-you item loads the run reference. Chat, channels, remember and skill proposals route here too. `bots answer` routes here.
 - **Schedule leaves.** Installing or removing a bot's schedule, or enabling, disabling, pausing or resuming a bot, loads the schedule lifecycle reference.
-- **Status leaves.** Reading bot status, the last bot run, the needs-you inbox or whether a bot's schedule needs a reinstall loads the status and inbox reference. `bots inbox` routes here.
+- **Status leaves.** Reading bot status, the last bot run, the needs-you inbox or whether a bot's schedule needs a reinstall loads the status and inbox reference. Activity, routines, where a run happened and the bots ui screen route here too. `bots inbox` routes here.
 
 ---
 
@@ -48,10 +48,10 @@ DEFAULT_RESOURCE = []
 SHARED_CONTROL_RESOURCES = []
 
 INTENT_SIGNALS = {
-    "AUTHOR":   {"weight": 4, "keywords": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot", "bot.md", "new bot", "bot template", "bots:author"]},
-    "RUN":      {"weight": 4, "keywords": ["run the bot", "run a bot", "drain the bot queue", "enqueue a bot run", "answer the bot", "bots answer", "bots run", "bots drain", "bots enqueue", "bot run request", "answer a needs-you", "bot's needs-you", "run the nightly-digest bot", "run my nightly bot", "run the nightly bot", "kick off the nightly-digest bot", "queue a bot run", "~drain bot", "~run bot", "~start the bot", "~launch the bot", "bots:run"]},
+    "AUTHOR":   {"weight": 4, "keywords": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot", "bot.md", "new bot", "bot template", "bots:author", "apps a bot may reach"]},
+    "RUN":      {"weight": 4, "keywords": ["run the bot", "run a bot", "drain the bot queue", "drain the bot", "enqueue a bot run", "answer the bot", "bots answer", "bot's pending request", "bots run", "bots drain", "bots enqueue", "bot run request", "answer a needs-you", "bot's needs-you", "run the nightly-digest bot", "run my nightly bot", "run the nightly bot", "kick off the nightly-digest bot", "queue a bot run", "bots chat", "chat with the bot", "chat with my bot", "send a chat message to the bot", "bot conversation", "bots channel", "link the bot to", "link a chat channel to the bot", "bot messaging channel", "bot channel roster", "bot answers on", "bots remember", "make the bot remember", "the bot remember", "bot memory", "fact for this bot", "bots skill propose", "bot skill proposal", "propose a bot skill from the run", "add a skill to my bot", "~drain bot", "~run bot", "~start the bot", "~launch the bot", "~answer needs-you", "~talk bot", "~link chat", "~bot memory", "~bot remember", "bots:run"]},
     "SCHEDULE": {"weight": 4, "keywords": ["schedule a bot", "pause the bot", "resume the bot", "enable the bot", "disable the bot", "bots schedule", "bot schedule", "launchd bot", "bot on a schedule", "cron bot", "pause the nightly-digest bot", "schedule for the nightly-digest bot", "bot on a launchd", "~bot schedule", "~pause bot", "~resume bot", "~enable bot", "~disable bot", "bots:schedule"]},
-    "STATUS":   {"weight": 4, "keywords": ["bot status", "bots status", "last bot run", "which bots are installed", "bot inbox", "bots inbox", "what do the bots need from me", "bot runs", "bot needs-you", "bot needs me", "status of my bots", "needs-you inbox", "bot's schedule needs", "bots:status"]},
+    "STATUS":   {"weight": 4, "keywords": ["bot status", "bots status", "last bot run", "which bots are installed", "bot inbox", "bots inbox", "what do the bots need from me", "open bot needs-you items", "bot runs", "bot needs-you", "bot needs me", "status of my bots", "needs-you inbox", "bot's schedule needs", "bots activity", "bot activity", "bot activity feed", "what the bot did", "what is every bot doing", "what did the bots do", "bots routines", "routine bots", "which bot routines are enabled", "bot routine failure streak", "bots ui", "bots terminal screen", "bots ui key bindings", "bots ui glyphs", "bots ui too small", "terminal screen for the bots", "what every bot is doing", "routine bots with their failure streak", "where the bot ran", "~bot doing", "~installed bots", "bots:status"]},
 }
 
 RESOURCE_MAP = {
@@ -88,6 +88,7 @@ RESOURCE_MAP = {
 - [`mode-registry.json`](./mode-registry.json): the mode registry that maps each `workflowMode` to its packet.
 - [`leaf-manifest.json`](./leaf-manifest.json): the generated inventory of routed leaves.
 - [`SKILL.md`](./SKILL.md): the hub routing entry point.
+- [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md): the files in this skill that lift code or rules from a third-party project, with each source path, licence and change.
 
 ---
 
@@ -101,13 +102,14 @@ The hub's routing directive. The stage-two maps live in section 3, so no second 
 > ```
 > Follow the returned decision: `route` uses its `targets`, `clarify` and `defer` ask for disambiguation, and `reject` refuses. On a `{"servingAuthority":"legacy"}` sentinel or any error, use the registry routing in `hub-router.json`. Set `SPECKIT_COMPILED_ROUTING=0` to force legacy routing for every hub.
 
-A fresh `system-skilled-bots` ships without a compiled activation manifest, so the directive above returns the legacy sentinel until the hub is activated, and routing then uses `hub-router.json` and the maps in section 3.
+`system-skilled-bots` serves compiled routing by default, so the directive above returns a compiled decision. The legacy sentinel appears only when the kill flag is set, when the hub's activation manifest is stale or missing, or when the engine errors, and routing then uses `hub-router.json` and the maps in section 3.
 
 ```python
 UNKNOWN_FALLBACK_CHECKLIST = [
     "Name the bot outcome: write a BOT.md, run a bot, change its schedule, or read status and the inbox",
     "Name the bot id, or the needs-you item id for an answer",
     "Confirm whether the request may run an executor or install a launchd agent",
+    "A secret request is the operator's own terminal step: run `bots secret set`, `bots secret list` or `bots secret forget`, because no mode runs the vault",
 ]
 UNKNOWN_FALLBACK = {
     "load_level": "UNKNOWN_FALLBACK",

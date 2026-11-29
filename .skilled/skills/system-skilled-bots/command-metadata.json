@@ -47,8 +47,8 @@
   {
     "command": "/bots:run",
     "ownerMode": "run",
-    "description": "Start a bot run, queue or drain bot run requests, or answer a needs-you item. :auto/:confirm.",
-    "argumentHint": "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer <item-id> <text>> [--repo <path>] [:auto|:confirm]",
+    "description": "Run, queue or drain runs, answer an item, chat, manage channels, remember or propose a skill. :auto/:confirm.",
+    "argumentHint": "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose> [--repo <path>] [:auto|:confirm]",
     "mutating": "mutates",
     "gate3_location": "the run record under the user-level state root, and the consumer checkout when a shared-isolation run edits files",
     "ask_first": [
@@ -60,7 +60,11 @@
       "ownedSignals": [
         "run the bot",
         "drain the bot queue",
-        "answer the bot"
+        "answer the bot",
+        "chat with the bot",
+        "manage bot channels",
+        "remember for the bot",
+        "propose a skill"
       ]
     },
     "choreography": [
@@ -97,7 +101,7 @@
     "command": "/bots:schedule",
     "ownerMode": "schedule",
     "description": "Install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot. :auto/:confirm.",
-    "argumentHint": "<install|uninstall|enable|disable|pause|resume> <bot-id> [--repo <path>] [:auto|:confirm]",
+    "argumentHint": "<install|uninstall|enable|disable|pause|resume> <bot-id> [--repo <path>] [--full-access] [:auto|:confirm]",
     "mutating": "mutates",
     "gate3_location": "a launchd agent under ~/Library/LaunchAgents and control state under the user-level state root",
     "ask_first": [
@@ -145,8 +149,8 @@
   {
     "command": "/bots:status",
     "ownerMode": "status",
-    "description": "Read installed bots, last runs, deliveries and the needs-you inbox. Read-only. :auto/:confirm.",
-    "argumentHint": "[status|inbox] [--json] [--all] [--repo <path>] [:auto|:confirm]",
+    "description": "Read installed bots, last runs, deliveries, activity, routines and needs-you items. Read-only. :auto/:confirm.",
+    "argumentHint": "[status|activity|inbox|routines] [--json] [--all] [--repo <path>] [:auto|:confirm]",
     "mutating": "read-only",
     "gate3_location": "n/a: reads only; --rebuild rewrites the status index under the user-level state root",
     "userIntent": {
@@ -154,7 +158,9 @@
       "ownedSignals": [
         "bot status",
         "bot inbox",
-        "which bots are installed"
+        "which bots are installed",
+        "bot activity",
+        "bot routines"
       ]
     },
     "choreography": [

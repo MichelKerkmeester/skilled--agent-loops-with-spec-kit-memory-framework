@@ -1,12 +1,12 @@
 ---
 title: "bots-run"
-description: "Run mode of system-skilled-bots: start a bot run, queue or drain run requests, and answer a needs-you item so its run continues."
-version: 1.0.1.0
+description: "Run mode of system-skilled-bots: run, queue, drain or answer a bot, chat, link a channel and write memory or a skill proposal."
+version: 1.0.2.0
 ---
 
 # bots-run
 
-> The run mode of `system-skilled-bots`. It starts a bot run through `.skilled/bin/bots.cjs`, queues or drains run requests, and answers a needs-you item so the parked run continues.
+> The run mode of `system-skilled-bots`. It starts a bot run through `.skilled/bin/bots.cjs`, queues or drains run requests, answers a needs-you item so the parked run continues, chats with a bot, links a chat channel and writes a bot's memory or a skill proposal.
 
 ---
 
@@ -16,27 +16,33 @@ The run mode is the one mode that starts an executor. A run dispatches a real ex
 
 | Aspect | What it gives you |
 |---|---|
-| **Use it for** | A request to start a run of one bot, or to queue a run from an event. A request to drain the bot request queue. A request to answer a bot's open question so its run continues |
+| **Use it for** | A request to start a run of one bot, or to queue a run from an event. A request to drain the bot request queue. A request to answer a bot's open question so its run continues. A request to chat with a bot, to link a chat channel, to write a bot's memory or to turn a finished run into a skill proposal |
 | **Command** | `/bots:run` |
-| **Tools** | Read, Bash, Grep, Glob. Bash runs only the `bots.cjs` run verbs |
+| **Tools** | Read, Bash, Grep, Glob. Bash runs `node .skilled/bin/bots.cjs`, the whole CLI, and this mode's scope is the verbs in section 2 |
 | **Hands off** | Reading which items are open, which is `bots inbox` and belongs to the status mode. Putting a bot on a schedule, which the schedule mode owns through launchd |
 
-`bots answer` lives here because answering an item queues the run that continues the parked one. The hub's `run` signal and the packet's own `ROUTER.md` both route to the same reference leaf.
+`bots answer` lives here because answering an item queues the run that continues the parked one. `bots remember` lives here because it writes a bot's memory, and `bots answer` confirms or rejects a fact a bot proposed. `bots skill propose` lives here because it raises one review item that `bots answer` confirms or rejects. `bots chat` lives here because each message it sends is one bot run. `bots channel` lives here because a chat answers a needs-you item and starts a run the same way `bots answer` and `bots chat` do. The hub's `run` signal and the packet's own `ROUTER.md` both route to the same reference leaf.
 
 ---
 
 ## 2. VERBS
 
-The mode runs four verbs. Each takes `--repo <path>` for the consumer checkout.
+The mode runs eight verbs. Each takes `--repo <path>` for the consumer checkout.
 
 ```text
 bots run <id> --repo <path>
 bots enqueue <id> --source <name> (--event-id <id> | --key <key>) --repo <path>
 bots drain --repo <path>
 bots answer <item-id> <text> --repo <path>
+bots remember <fact> [--bot <id>] [--type <type>] --repo <path>
+bots skill propose <run-id> [--name <skill-name>] --repo <path>
+bots chat <id> [--message <text> | --transcript [--json]] [--conversation <name>] --repo <path>
+bots channel <action> --repo <path>
 ```
 
-`bots run` starts one bot in the shared checkout. `bots enqueue` queues one request, and an event sent twice is a duplicate. `bots drain` claims every queued request once and routes each outcome. `bots answer` answers a needs-you item and queues the run that continues it. Read the item id from `bots inbox`, which the status mode owns.
+`bots run` starts one bot now, in the shared checkout or, for a bot whose isolation is `worktree`, in its own worktree. `bots enqueue` queues one request, and an event sent twice is a duplicate. `bots drain` claims every queued request once and routes each outcome. `bots answer` answers a needs-you item and queues the run that continues it. Read the item id from `bots inbox`, which the status mode owns.
+
+`bots remember` appends one fact to the shared memory file, or to the bot's own file with `--bot`, and `--list` reads the facts and `--forget` removes one. `bots skill propose` writes a draft `SKILL.md` and a `proposal.json` from one finished run into the state root and raises one review item to answer with `confirm` or `reject`. `bots chat` sends each message as one run and appends the message and the reply to a conversation file under the state root. `bots channel` holds `roster`, `link`, `unlink`, `list`, `listen`, `send` and `drain`, and its setup per transport is in [`references/messaging-channels.md`](./references/messaging-channels.md).
 
 ---
 
@@ -71,6 +77,8 @@ Never start a run only to test routing. Routing is checked by replaying the requ
 - `SKILL.md`: the run workflow, its rules and its success criteria.
 - `ROUTER.md`: the packet machine router.
 - `references/run-queue-and-answer.md`: the run verbs and their contract.
+- `references/approval-ladder.md`: the approval ladder's rungs and the two answer scopes.
+- `references/messaging-channels.md`: the `bots channel` setup per transport, its checks and its failure table.
 - `changelog/`: release notes for this packet.
 
 ---
@@ -92,5 +100,7 @@ The run passes when it ends with `OK: parent-skill-check`. A routing replay with
 - [`SKILL.md`](./SKILL.md): the run workflow, its rules and its success criteria.
 - [`ROUTER.md`](./ROUTER.md): this packet's machine router.
 - [`references/run-queue-and-answer.md`](./references/run-queue-and-answer.md): the run verbs and their contract.
+- [`references/approval-ladder.md`](./references/approval-ladder.md): the approval ladder's rungs and the two answer scopes.
+- [`references/messaging-channels.md`](./references/messaging-channels.md): the `bots channel` setup per transport, its checks and its failure table.
 - [`../README.md`](../README.md): the hub overview with all four modes.
 - [`../mode-registry.json`](../mode-registry.json): the packet registration this mode resolves through.

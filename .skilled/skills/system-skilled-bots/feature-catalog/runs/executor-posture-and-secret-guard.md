@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot posture matrix"
   - "posture-unhonorable"
   - "bot secret literal check"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Executor posture and secret guard
@@ -25,7 +25,7 @@ The `native` executor kind is never admitted, because its child inherits the ful
 
 The prompt carries the child-dispatch exemption, the bound spec folder and the decision-marker rule. The child's environment passes only through the deep-loop allowlist, and the command line and audited spawn are the deep-loop runtime's own, so a bot run is confined and receipted like a loop iteration.
 
-Known secret values are collected from the environment and the checkout, and the prompt is searched for any of them before dispatch. A body that holds one is refused as `body-secret`, naming the key and never the value. A resumed run's answer gets the same check.
+Known secret values are collected from the environment, the checkout and the identity's vault, and the prompt is searched for any of them before dispatch. A body that holds one is refused as `body-secret`, naming the key and never the value. A resumed run's answer gets the same check.
 
 ---
 

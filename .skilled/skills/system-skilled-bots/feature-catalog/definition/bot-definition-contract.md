@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot definition fields"
   - "bot template"
   - "/bots:author"
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT.md definition contract (/bots:author)
@@ -23,11 +23,11 @@ A bot is one `bots/<id>/BOT.md` file: YAML frontmatter for the machine fields an
 
 ### Fields
 
-The frontmatter accepts `id`, `trigger`, `runtime`, `budget`, `enabled`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `precheck`, `spec_folder` and the document `version`, which is checked and dropped because it describes the file and not the bot. An unknown key is refused. A bot id is label-safe: lowercase letters, digits and hyphens, starting with a letter or digit. The body must not be empty, because it is the prompt the executor receives. `apps` lists the connector servers a run may reach by name from the checkout's `.utcp_config.json`. Absent means none, and a name the config does not hold is refused.
+The frontmatter accepts `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and the document `version`, which is checked and dropped because it describes the file and not the bot. An unknown key is refused. A bot id is label-safe: lowercase letters, digits and hyphens, starting with a letter or digit. The body must not be empty, because it is the prompt the executor receives. `apps` lists the connector servers a run may reach by name from the checkout's `.utcp_config.json`. Absent means none, and a name the config does not hold is refused. `memory` is a boolean that defaults to true, and false keeps the shared memory file and the bot's own out of its prompt. `skills` names skill folders whose `SKILL.md` the prompt carries whole in list order. Absent means none, a name outside the bot id grammar is refused `skills-name-invalid` and a repeated name is refused `skills-duplicate`. Each body is at most 16384 bytes and the list at most 20480, or the run is refused.
 
 ### Triggers And Runtime
 
-A trigger has one of four kinds: `cron` with an expression, `queue` with a name, `git-hook` or `manual`, and each kind accepts only its own keys. The `runtime` block names a deep-loop executor kind and passes any further keys to that executor. The budget uses the deep-loop vocabulary (`maxIterations`, `maxDurationMinutes` and `timeoutSeconds`), and a bound check refuses an executor kind the deep-loop runtime does not know or a timeout outside its schema.
+A bot declares when it runs with a `trigger` or with a `routine`. A `trigger` has one of four kinds: `cron` with an expression, `queue` with a name, `git-hook` or `manual`, and each kind accepts only its own keys. A `routine` replaces the trigger and says what the bot is for, when it starts, whether it acts or only tells, and when it is done. Its five keys are `what`, `starts`, `does`, `until` and `until_check`. `starts` holds exactly one start, in the same four kinds, and that start renders the trigger every other reader consumes. `does` is `act` or `tell`, and `tell` sends nothing, so a `delivery` key beside it is refused `routine-tell-with-targets`. `until` is prose and never reaches a shell, so a shell metacharacter in it is refused `routine-until-shell-metacharacters`, and `until_check` needs the `until` it measures. A file that carries both a routine and a trigger is refused `routine-trigger-conflict`. A cron start fires at most every 15 minutes, with or without a routine block. The `runtime` block names a deep-loop executor kind and passes any further keys to that executor. The budget uses the deep-loop vocabulary (`maxIterations`, `maxDurationMinutes` and `timeoutSeconds`), and a bound check refuses an executor kind the deep-loop runtime does not know or a timeout outside its schema.
 
 ### Delivery, Posture And Precheck
 
@@ -46,6 +46,8 @@ A trigger has one of four kinds: `cron` with an expression, `queue` with a name,
 | File | Layer | Role |
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` | Shared | Frontmatter parser, field predicates, isolation resolution and executor bound check |
+| `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Shared | Routine block parser, trigger render and the `does` to delivery mapping |
+| `.skilled/skills/system-skilled-bots/runtime/lib/skills.ts` | Shared | Skill list shape check, body load, byte caps and digest pins |
 | `.skilled/skills/system-skilled-bots/assets/bot-template.txt` | Shared | The authoring template with every field and its default |
 | `.skilled/skills/system-skilled-bots/bots-author/SKILL.md` | Handler | Author mode contract: write from the template, hand the check to `/doctor:bots` |
 | `.skilled/commands/bots/author.md` | Handler | The `/bots:author` command router |

@@ -1,7 +1,7 @@
 ---
 title: "BOT-038 -- A cron under fifteen minutes is refused by the checker and by the install"
-description: "This scenario proves that a cron start whose shortest period is under 900 seconds is refused `routine-floor-15-minutes` by the checker and by the schedule installer, that a fifteen-minute cron is accepted, and that a fourteen-minute cron is refused."
-version: 1.0.1.0
+description: "This scenario proves that a cron start whose shortest period is under 900 seconds is refused by the checker with `routine-floor-15-minutes` and by the schedule installer's preflight, that a fifteen-minute cron is accepted and that a fourteen-minute cron is refused."
+version: 1.0.2.0
 ---
 
 # BOT-038 -- A cron under fifteen minutes is refused by the checker and by the install
@@ -26,7 +26,7 @@ A bot on a five-minute cron spends the operator's quota faster than they can rea
 - Real user request: `Show me the shortest schedule my bot is allowed to have, and that anything faster is rejected before it is installed.`
 - Prompt: `Show me the shortest schedule my bot is allowed to have, and that anything faster is rejected before it is installed.`
 - Expected execution process: build the world with three cron bots, run the checker, install each fast bot, clear them, install the fifteen-minute bot, then read the routines list.
-- Expected signals: the checker prints `FAIL: routine-floor-15-minutes` for the five-minute and fourteen-minute bots and exits 1, the installer exits 4 with `routine-floor-15-minutes` for both, the fifteen-minute bot installs with exit 0 and the list holds one row.
+- Expected signals: the checker prints `FAIL: routine-floor-15-minutes` for the five-minute and fourteen-minute bots and exits 1, the installer exits 4 with `checker-failed` and the checker's `FAIL: routine-floor-15-minutes` lines for both, the fifteen-minute bot installs with exit 0 and the list holds one row.
 - Desired user-visible outcome: the operator sees the floor enforced at the same boundary by the checker and by the install.
 - Pass/fail: PASS if both fast bots are refused by the checker and by the install and the fifteen-minute bot is accepted by both. FAIL if a fast bot is accepted, the fifteen-minute bot is refused or the checker and the install disagree.
 
@@ -103,11 +103,11 @@ rm -rf "$W" && unset -f pbots sbots
 
 ### Turn 2 -- the installer refuses the five-minute bot
 
-- Expected: `bots: routine-floor-15-minutes` and `exit=4`, with no plist written for `pb-five`.
+- Expected: `bots: checker-failed:` followed by the checker's `FAIL: routine-floor-15-minutes` line for `pb-five` and `exit=4`, with no plist written for `pb-five`.
 
 ### Turn 3 -- the installer refuses the fourteen-minute bot
 
-- Expected: `bots: routine-floor-15-minutes` and `exit=4`, with no plist written for `pb-fourteen`.
+- Expected: `bots: checker-failed:` followed by the checker's `FAIL: routine-floor-15-minutes` line for `pb-fourteen` and `exit=4`, with no plist written for `pb-fourteen`.
 
 ### Turn 4 -- the installer accepts the fifteen-minute bot
 
@@ -124,7 +124,7 @@ rm -rf "$W" && unset -f pbots sbots
 ### Expected
 
 - `FAIL: routine-floor-15-minutes: ...` for `pb-five` and for `pb-fourteen`, and `exit=1` from the checker.
-- `bots: routine-floor-15-minutes` and `exit=4` on the installs of `pb-five` and `pb-fourteen`.
+- `bots: checker-failed:` with the checker's `FAIL: routine-floor-15-minutes` lines and `exit=4` on the installs of `pb-five` and `pb-fourteen`.
 - `exit=0` on the fifteen-minute install.
 - One row in the routines list.
 - No plist and no disabled override left behind.
@@ -144,8 +144,8 @@ The checker's two `FAIL:` lines and its `PASS:` line with the exit, both install
 1. The checker passes `pb-five`: the floor check is missing from the checker. Read the cron branch in `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs`.
 2. The checker passes `pb-fourteen`: the period is computed as fifteen for a fourteen-minute cron. Read the period calculation and confirm it uses the gap between consecutive slots.
 3. The checker refuses `pb-fifteen`: the comparison is strict where it should be inclusive. Read the 900-second comparison.
-4. The installer accepts a fast bot: the installer does not run the checker. Read the preflight in `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`.
-5. The checker and the install disagree: one reads the expression and the other reads the rendered trigger. Read both and make them read the same field.
+4. The installer accepts a fast bot: the installer's checker call is skipped or its exit code ignored. Read the preflight in `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`.
+5. The checker and the install disagree: both call the same floor function over the same expression, so a disagreement means the two read different files. Confirm the checkout holds the same bots for both commands.
 
 ---
 

@@ -7,7 +7,7 @@ trigger_phrases:
   - "bot schedule lifecycle"
 importance_tier: normal
 contextType: reference
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Bot Schedules: Install, Enable, Pause and Uninstall
@@ -34,8 +34,8 @@ Give the schedule mode the lifecycle of a scheduled bot, from a held install to 
 
 | Verb | Does |
 |------|------|
-| `bots schedule install <id>` | Installs a cron bot's schedule, held disabled until `bots enable`, and approves the bot's current `BOT.md` and `bots/config.json` for its unattended runs. The id `drain` installs this repository's queue-drain job |
-| `bots enable <id>` | Lifts a disable and approves the bot's current `BOT.md` and `bots/config.json`, with or without a schedule. For an installed schedule it rechecks the schedule and lets it fire |
+| `bots schedule install <id> [--full-access]` | Installs a cron bot's schedule, held disabled until `bots enable`, and approves the bot's current `BOT.md` and `bots/config.json` for its unattended runs. `--full-access` is the only way a definition's `danger-full-access` sandbox is honored. Without it the installer caps that sandbox to `workspace-write`, and the flag needs a tty. The id `drain` installs this repository's queue-drain job |
+| `bots enable <id>` | Lifts a disable and clears the `completed` switch that a routine's until check sets, so a bot that reached its outcome runs again. It approves the bot's current `BOT.md` and `bots/config.json`, with or without a schedule. For an installed schedule it rechecks the schedule and lets it fire |
 | `bots disable <id>` | Stops every run of a bot until enabled, and its installed schedule |
 | `bots pause <id>` | Holds a bot's runs after the lease until resumed |
 | `bots resume <id>` | Lifts a pause. It is not the resume of a parked run, which `bots answer` queues |
@@ -51,4 +51,4 @@ Installing writes a launchd agent into the user's `~/Library/LaunchAgents` and l
 
 A scheduled or queued run uses only the `BOT.md` and `bots/config.json` an operator approved. After either file changes it is refused as `definition-drifted` until the change is reviewed and approved again with `bots enable <id>` or a hand-typed `bots run <id>`. Enabling therefore approves whatever the files say now, so read them first.
 
-Every job file pins the state root and identity it was installed under, and a bot's job file carries the marker that lets it pass `--schedule-index`. A job file installed before those values existed exits 2 at every fire. Run `bots schedule install <id>` again to rewrite it.
+Every job file pins the state root and identity it was installed under, and a bot's job file carries the marker that lets it pass `--schedule-index`. A job file installed before those values existed exits 2 at every fire. Run `bots schedule install <id>` again to rewrite it. A reinstall records the full-access grant from the command line it is given, so reinstall a bot that was installed with `--full-access` with the flag again. Without it the record drops the grant and the bot's `danger-full-access` sandbox is capped to `workspace-write`.

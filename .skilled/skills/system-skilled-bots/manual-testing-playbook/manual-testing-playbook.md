@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.3.0
+version: 1.3.4.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -17,7 +17,7 @@ This is the operator index for the bots hub and its runtime. The routing scenari
 
 ## 1. OVERVIEW
 
-The playbook holds 58 scenarios in seventeen categories. The 8 hub-routing scenarios carry routing gold in their frontmatter, so the admission check replays every prompt through the compiled router. The 50 runtime scenarios carry no routing fields: they are operator scenarios, and the admission check never reads them.
+The playbook holds 58 scenarios in seventeen categories. The package validator counts 6 routing-gold scenarios and 52 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 50 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
 
 ### Realistic Test Model
 
@@ -33,12 +33,12 @@ The playbook holds 58 scenarios in seventeen categories. The 8 hub-routing scena
 
 - The working directory is the repository root.
 - The advisor index includes `system-skilled-bots`. Routing scenarios need nothing else.
-- Runtime scenarios need macOS, node, git and the runtime's installed dependencies under `.skilled/skills/system-skilled-bots/runtime/node_modules`. BOT-017 also needs a logged-in desktop session, and BOT-021 the user launchd domain.
+- Runtime scenarios need macOS, node, git and the runtime's installed dependencies under `.skilled/skills/system-skilled-bots/runtime/node_modules`. BOT-017 also needs a logged-in desktop session. BOT-021, BOT-036 and BOT-038 also need the user launchd domain.
 - BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/crates/bots-tui`. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network.
-- Run the runtime scenarios from a plain terminal, never from inside an AI runtime session. The recursion guard reads the command lines and session variables of every ancestor process, and a match refuses the run with exit 3. That is a setup `SKIP`, not a product `FAIL`.
+- Run the runtime scenarios from a plain terminal, never from inside an AI runtime session. The CLI refuses `run`, `drain` and `answer` from a bot child before the runtime loads, with `bots: child-write-refused` and exit 2, and the recursion guard refuses a dispatch whose ancestry or environment names an executor with exit 3. That is a setup `SKIP`, not a product `FAIL`.
 - Neither the repository path nor any temp path may contain an executor word: `claude`, `codex`, `opencode` or `vibe`.
 - Every runtime scenario uses the throwaway identity `local/bots-playbook`, a `pb-` bot id and a state root inside its own temp folder, so it never touches a real bot's state.
-- BOT-021 is the one scenario that writes outside its temp folder: it installs a launchd job into the account's `~/Library/LaunchAgents`. It never enables the job, and its last step removes it.
+- Three scenarios write outside their temp folder: BOT-021, BOT-036 and BOT-038 each install a launchd job into the account's `~/Library/LaunchAgents`. BOT-021 never enables its job and its last step removes it. BOT-036 enables its job so it can fire at the computed slot, and BOT-038 installs a fifteen-minute job. Both remove what they installed.
 
 ---
 
@@ -65,9 +65,9 @@ The playbook holds 58 scenarios in seventeen categories. The 8 hub-routing scena
 - A routing scenario passes only when stage one returns `system-skilled-bots` above threshold and stage two selects the gold mode, or both miss for an out-of-domain prompt.
 - A routing drift is a finding for the routing owner. The prompt and the gold stay as they are.
 - A runtime scenario passes only when every expected signal appears, every exit matches and the record, folder or status evidence agrees with the printed lines.
-- A runtime `SKIP` names its blocker: the platform, a missing tool or an executor word in the environment. A `SKIP` of BOT-021 still runs its removal step if an install happened.
+- A runtime `SKIP` names its blocker: the platform, a missing tool or an executor word in the environment. A `SKIP` of BOT-021, BOT-036 or BOT-038 still runs its removal step if an install happened.
 - The hub is ready only when `node .skilled/bin/compiled-route-admission.cjs --hub system-skilled-bots` reports no drift and no stale gold.
-- The runtime is ready only when no runtime scenario is `FAIL` and BOT-021 shows its job file and label gone after uninstall.
+- The runtime is ready only when no runtime scenario is `FAIL` and BOT-021, BOT-036 and BOT-038 show their job file and label gone after uninstall.
 
 ---
 
@@ -75,17 +75,17 @@ The playbook holds 58 scenarios in seventeen categories. The 8 hub-routing scena
 
 - Wave 1: the 8 routing scenarios. They are read-only and parallel-safe.
 - Wave 2: BOT-009 to BOT-020 and BOT-022 to BOT-025. Each builds its own temp world, so they can run side by side, but each one runs its block in a single shell from start to finish.
-- Wave 3: BOT-026 to BOT-042 and BOT-046 to BOT-057. Each builds its own temp world, so they can run side by side, and each one runs its block in a single shell from start to finish.
+- Wave 3: BOT-026 to BOT-035, BOT-037, BOT-039 to BOT-042 and BOT-046 to BOT-057. Each builds its own temp world, so they can run side by side, and each one runs its block in a single shell from start to finish.
 - Wave 4: BOT-043 to BOT-045, which need `cargo` and the phase 003 crate. Run them after the crate lands.
 - Wave 5: BOT-058, which needs one free local port for its stand-in daemon. Run it alone so the port is not taken.
-- Wave 6: BOT-021 alone, last, because it writes into the account's launchd domain. Confirm its removal step ran before the wave ends.
-- No wave may run from inside an AI runtime session, because the recursion guard would refuse the runs.
+- Wave 6: BOT-021, BOT-036 and BOT-038, one at a time and last, because each writes into the account's launchd domain. BOT-036 holds that domain for minutes while it waits for its slot, so the three never run side by side. Confirm every removal step ran before the wave ends.
+- No wave may run from inside an AI runtime session, because the CLI refuses `run`, `drain` and `answer` from a bot child with exit 2.
 
 ---
 
 ## 7. HUB ROUTING
 
-Eight scenarios: one or two per mode, the defer contract and one out-of-domain prompt. The frontmatter of each scenario is routing gold, so the admission check replays every prompt through the compiled router.
+Eight scenarios: one or two per mode, the defer contract and one out-of-domain prompt. Six of the eight carry routing gold in their frontmatter. BOT-007 and BOT-008 declare the defer mode with an empty leaf list, so the routing-gold signature does not match and the package validator counts them as operator scenarios. The admission check keys on `expected_workflow_mode`, so it replays all eight prompts through the compiled router.
 
 ### BOT-001 | New bot request routes to author
 
@@ -191,7 +191,8 @@ Expected signals: the router prints `action: "defer"` with an empty `targets` li
 #### Test Execution
 > **Feature File:** [BOT-008](hub-routing/out-of-domain-defer.md)
 
-----|--------|------|
+| Scenario | Prompt | Gold |
+|----------|--------|------|
 | BOT-001 | `author a bot that summarizes open pull requests every morning` | author |
 | BOT-002 | `run the bot nightly-digest now` | run |
 | BOT-003 | `schedule a bot to run on weekdays at nine` | schedule |
@@ -199,7 +200,7 @@ Expected signals: the router prints `action: "defer"` with an empty `targets` li
 | BOT-005 | `what do the bots need from me in the bot inbox` | status |
 | BOT-006 | `answer the bot's open question with yes` | run |
 | BOT-007 | `help with my headless bots` | hub selected, mode deferred |
-| BOT-008 | `run the tests` | neither stage selects the hub |
+| BOT-008 | `check my email inbox` | neither stage selects the hub |
 
 ---
 
@@ -398,7 +399,7 @@ Expected signals: every commit `exit=0`, one inbox request keyed `git-commit:<sh
 
 ## 12. SCHEDULE LIFECYCLE (`BOT-020..BOT-021`)
 
-Two scenarios on stopping and scheduling a bot. BOT-021 is the only scenario that writes into the account's launchd domain, and it ends by removing what it installed.
+Two scenarios on stopping and scheduling a bot. BOT-021 writes into the account's launchd domain, and it ends by removing what it installed. BOT-036 and BOT-038 install launchd jobs too, and the wave plan runs all three one at a time.
 
 ### BOT-020 | Pause and disable stop a bot's runs until lifted
 
@@ -998,7 +999,7 @@ The runtime's vitest suite covers the same behavior with stubbed hosts. These sc
 
 ## 25. FEATURE CATALOG CROSS-REFERENCE INDEX
 
-The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](../feature-catalog/feature-catalog.md). Each scenario maps to the catalog entry it exercises most directly. Five catalog entries have no dedicated scenario: repository config and identity, state layout, cron translation, missed-slot accounting, and the run record and result ledger. The 33 rows from BOT-026 on carry a dash in the last column, because the feature catalog has no entry for those features yet and a link to a near neighbour would claim coverage the catalog does not hold. The runtime vitest suite covers them in `identity.vitest.ts`, `repo-config.vitest.ts`, `state-root.vitest.ts`, `cron-translator.vitest.ts`, `slot-accounting.vitest.ts`, `run-record.vitest.ts` and `result-ledger.vitest.ts`.
+The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](../feature-catalog/feature-catalog.md). Each scenario maps to the catalog entry it exercises most directly, and every row names that entry. Five catalog entries have no dedicated scenario: repository config and identity, state layout, cron translation, missed-slot accounting and the run record and result ledger. The runtime vitest suite covers them in `identity.vitest.ts`, `repo-config.vitest.ts`, `state-root.vitest.ts`, `cron-translator.vitest.ts`, `slot-accounting.vitest.ts`, `run-record.vitest.ts` and `result-ledger.vitest.ts`.
 
 | Feature ID | Feature Name | Category | Feature File | Catalog Entry |
 |---|---|---|---|---|
@@ -1027,36 +1028,36 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-023 | Status and the inbox agree on an open needs-you item | Status And Inbox | [BOT-023](status-and-inbox/status-json-open-item.md) | [status-and-inbox-report](../feature-catalog/status/status-and-inbox-report.md) |
 | BOT-024 | A request for a bot whose BOT.md changed after approval is quarantined | Request Queue | [BOT-024](request-queue/drift-refused-before-run.md) | [definition-approval](../feature-catalog/runs/definition-approval.md) |
 | BOT-025 | A commit in an opted-in repository queues one request | Request Queue | [BOT-025](request-queue/commit-enqueues-request.md) | [commit-triggered-requests](../feature-catalog/requests/commit-triggered-requests.md) |
-| BOT-026 | A chat message appends one human and one bot message | Conversations | [BOT-026](conversations/chat-appends-one-message.md) | - |
-| BOT-027 | An at-bot address routes the message and an unknown bot is refused | Conversations | [BOT-027](conversations/at-bot-routing.md) | - |
-| BOT-028 | A parked chat run is answered with scope once and the resume replies | Conversations | [BOT-028](conversations/park-answer-scope-once.md) | - |
-| BOT-029 | A denied scope records a denial and an unsupported scope is refused | Conversations | [BOT-029](conversations/scope-deny-and-unsupported.md) | - |
-| BOT-030 | The grant rides on the item, on the inbox line and on the resumed run | Conversations | [BOT-030](conversations/grants-on-the-item.md) | - |
-| BOT-031 | A remember line becomes a proposal and only confirm appends it | Conversations | [BOT-031](conversations/memory-proposal-confirm.md) | - |
-| BOT-032 | A skill proposal writes a draft and a review item, and a stale target is refused | Conversations | [BOT-032](conversations/skill-proposal-review.md) | - |
-| BOT-033 | A terminal chat links with a one-time code and answers a prompt by number | Conversations | [BOT-033](conversations/channel-link-and-reply.md) | - |
-| BOT-034 | A chat whose actor left the roster cannot answer an item | Conversations | [BOT-034](conversations/channel-non-approver.md) | - |
-| BOT-035 | A routine block renders on the routines verb and its conflicts are refused | Routines | [BOT-035](routines/routine-block-renders.md) | - |
-| BOT-036 | A cron start fires at the slot computed from the current clock | Routines | [BOT-036](routines/cron-start-fires-at-computed-slot.md) | - |
-| BOT-037 | An until check sets completed only when it exits zero | Routines | [BOT-037](routines/until-outcome-completes.md) | - |
-| BOT-038 | A cron under fifteen minutes is refused by the run and by the install | Routines | [BOT-038](routines/floor-fifteen-minutes.md) | - |
-| BOT-039 | Ten consecutive failures fatigue a bot and one enable brings it back | Routines | [BOT-039](routines/fatigue-after-ten-failures.md) | - |
-| BOT-040 | Activity prints its rows under the seven ids in one fixed order | Activity | [BOT-040](activity/activity-groups-seven-ids.md) | - |
-| BOT-041 | The JSON inbox carries ten fields and hides an answered item until all is asked | Activity | [BOT-041](activity/inbox-json-item-fields.md) | - |
-| BOT-042 | The actor rides on the run record and the answer names its approver | Activity | [BOT-042](activity/actor-on-answer-and-record.md) | - |
-| BOT-043 | The ui verb refuses a missing crate and a missing binary, and the crate is MIT | Terminal Screen | [BOT-043](terminal-screen/screen-refuses-without-binary.md) | - |
-| BOT-044 | The inbox pane answers with y and n and a closed input writes nothing | Terminal Screen | [BOT-044](terminal-screen/inbox-pane-answers.md) | - |
-| BOT-045 | Every bound key is drawn in the frame that binds it | Terminal Screen | [BOT-045](terminal-screen/banner-and-overlay.md) | - |
-| BOT-046 | The prompt names the working place, its branch and the run folder | Working Place | [BOT-046](working-place/working-place-line.md) | - |
-| BOT-047 | Status prints the branch and the worktree the last run recorded | Working Place | [BOT-047](working-place/status-branch-and-worktree.md) | - |
-| BOT-048 | Remember appends one line, lists it and forgets it by id | Memory | [BOT-048](memory/remember-appends-and-lists.md) | - |
-| BOT-049 | The memory block reaches the prompt and a false flag keeps it out | Memory | [BOT-049](memory/memory-block-injected.md) | - |
-| BOT-050 | The memory file refuses a sixty-first entry, a long text and an unsafe bot id | Memory | [BOT-050](memory/memory-bound-refuses.md) | - |
-| BOT-051 | A bot's apps filter the run's utcp config and reach the child | Apps | [BOT-051](apps/apps-filter-utcp-config.md) | - |
-| BOT-052 | An unknown app name is refused by name and the checker fails on it | Apps | [BOT-052](apps/apps-unknown-server.md) | - |
-| BOT-053 | Secret set reads stdin, list prints no value and forget is idempotent | Vault | [BOT-053](vault/secret-set-and-list.md) | - |
-| BOT-054 | A named secret reaches the child environment and the record names it | Vault | [BOT-054](vault/secret-reaches-child.md) | - |
-| BOT-055 | A secret printed by the child is redacted and the run is not delivered | Vault | [BOT-055](vault/secret-in-output-redacted.md) | - |
-| BOT-056 | A named skill's body reaches the prompt inside its own block | Skills | [BOT-056](skills/skills-list-injects-body.md) | - |
-| BOT-057 | Both byte caps refuse before the prompt is built | Skills | [BOT-057](skills/skills-over-budget.md) | - |
-| BOT-058 | A queued send is written before the I/O and an unknown send is never retried | Channels | [BOT-058](channels/queue-unknown-not-retried.md) | - |
+| BOT-026 | A chat message appends one human and one bot message | Conversations | [BOT-026](conversations/chat-appends-one-message.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |
+| BOT-027 | An at-bot address routes the message and an unknown bot is refused | Conversations | [BOT-027](conversations/at-bot-routing.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |
+| BOT-028 | A parked chat run is answered with scope once and the resume replies | Conversations | [BOT-028](conversations/park-answer-scope-once.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |
+| BOT-029 | A denied scope records a denial and an unsupported scope is refused | Conversations | [BOT-029](conversations/scope-deny-and-unsupported.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |
+| BOT-030 | The grant rides on the item, on the inbox line and on the resumed run | Conversations | [BOT-030](conversations/grants-on-the-item.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |
+| BOT-031 | A remember line becomes a proposal and only confirm appends it | Conversations | [BOT-031](conversations/memory-proposal-confirm.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |
+| BOT-032 | A skill proposal writes a draft and a review item, and a stale target is refused | Conversations | [BOT-032](conversations/skill-proposal-review.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |
+| BOT-033 | A terminal chat links with a one-time code and answers a prompt by number | Conversations | [BOT-033](conversations/channel-link-and-reply.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |
+| BOT-034 | A chat whose actor left the roster cannot answer an item | Conversations | [BOT-034](conversations/channel-non-approver.md) | [bot-conversations](../feature-catalog/conversations/bot-conversations.md) |
+| BOT-035 | A routine block renders on the routines verb and its conflicts are refused | Routines | [BOT-035](routines/routine-block-renders.md) | [routine-layer](../feature-catalog/routines/routine-layer.md) |
+| BOT-036 | A cron start fires at the slot computed from the current clock | Routines | [BOT-036](routines/cron-start-fires-at-computed-slot.md) | [routine-layer](../feature-catalog/routines/routine-layer.md) |
+| BOT-037 | An until check sets completed only when it exits zero | Routines | [BOT-037](routines/until-outcome-completes.md) | [routine-layer](../feature-catalog/routines/routine-layer.md) |
+| BOT-038 | A cron under fifteen minutes is refused by the checker and by the install | Routines | [BOT-038](routines/floor-fifteen-minutes.md) | [routine-layer](../feature-catalog/routines/routine-layer.md) |
+| BOT-039 | Ten consecutive failures fatigue a bot and one enable brings it back | Routines | [BOT-039](routines/fatigue-after-ten-failures.md) | [routine-layer](../feature-catalog/routines/routine-layer.md) |
+| BOT-040 | Activity prints its rows under the seven ids in one fixed order | Activity | [BOT-040](activity/activity-groups-seven-ids.md) | [activity-report](../feature-catalog/activity/activity-report.md) |
+| BOT-041 | The JSON inbox carries eleven fields and hides an answered item until all is asked | Activity | [BOT-041](activity/inbox-json-item-fields.md) | [activity-report](../feature-catalog/activity/activity-report.md) |
+| BOT-042 | The actor rides on the run record and the answer names its approver | Activity | [BOT-042](activity/actor-on-answer-and-record.md) | [activity-report](../feature-catalog/activity/activity-report.md) |
+| BOT-043 | The ui verb refuses a missing crate and a missing binary, and the crate is MIT | Terminal Screen | [BOT-043](terminal-screen/screen-refuses-without-binary.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
+| BOT-044 | The inbox pane answers with y and n and a closed input writes nothing | Terminal Screen | [BOT-044](terminal-screen/inbox-pane-answers.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
+| BOT-045 | Every bound key is drawn in the frame that binds it | Terminal Screen | [BOT-045](terminal-screen/banner-and-overlay.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
+| BOT-046 | The prompt names the working place, its branch and the run folder | Working Place | [BOT-046](working-place/working-place-line.md) | [working-place-line](../feature-catalog/working-place/working-place-line.md) |
+| BOT-047 | Status prints the branch and the worktree the last run recorded | Working Place | [BOT-047](working-place/status-branch-and-worktree.md) | [working-place-line](../feature-catalog/working-place/working-place-line.md) |
+| BOT-048 | Remember appends one line, lists it and forgets it by id | Memory | [BOT-048](memory/remember-appends-and-lists.md) | [bot-memory](../feature-catalog/memory/bot-memory.md) |
+| BOT-049 | The memory block reaches the prompt and a false flag keeps it out | Memory | [BOT-049](memory/memory-block-injected.md) | [bot-memory](../feature-catalog/memory/bot-memory.md) |
+| BOT-050 | The memory file refuses a sixty-first entry, a long text and an unsafe bot id | Memory | [BOT-050](memory/memory-bound-refuses.md) | [bot-memory](../feature-catalog/memory/bot-memory.md) |
+| BOT-051 | A bot's apps filter the run's utcp config and reach the child | Apps | [BOT-051](apps/apps-filter-utcp-config.md) | [per-bot-apps](../feature-catalog/apps/per-bot-apps.md) |
+| BOT-052 | An unknown app name is refused by name and the checker fails on it | Apps | [BOT-052](apps/apps-unknown-server.md) | [per-bot-apps](../feature-catalog/apps/per-bot-apps.md) |
+| BOT-053 | Secret set reads stdin, list prints no value and forget is idempotent | Vault | [BOT-053](vault/secret-set-and-list.md) | [secret-vault](../feature-catalog/vault/secret-vault.md) |
+| BOT-054 | A named secret reaches the child environment and the record names it | Vault | [BOT-054](vault/secret-reaches-child.md) | [secret-vault](../feature-catalog/vault/secret-vault.md) |
+| BOT-055 | A secret printed by the child is redacted and the run is not delivered | Vault | [BOT-055](vault/secret-in-output-redacted.md) | [secret-vault](../feature-catalog/vault/secret-vault.md) |
+| BOT-056 | A named skill's body reaches the prompt inside its own block | Skills | [BOT-056](skills/skills-list-injects-body.md) | [bot-skills](../feature-catalog/skills/bot-skills.md) |
+| BOT-057 | Both byte caps refuse before the prompt is built | Skills | [BOT-057](skills/skills-over-budget.md) | [bot-skills](../feature-catalog/skills/bot-skills.md) |
+| BOT-058 | A queued send is written before the I/O and an unknown send is never retried | Channels | [BOT-058](channels/queue-unknown-not-retried.md) | [messaging-channels](../feature-catalog/operator-loop/messaging-channels.md) |

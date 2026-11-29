@@ -47,20 +47,20 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      ".skilled/commands/assets/local-doc-alignment/topics.json",
+      ".skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md",
+      ".github/workflows/bots-runtime.yml",
+      ".skilled/commands/README.txt",
+      ".skilled/bin/bots.cjs",
+      "scratch/rebuttals.md",
+      "scratch/review-intake.md",
+      "runtime/lib/README.md",
+      ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
       "design/records.md",
+      "evidence/README.md",
       "design/state-machines.md",
       "design/sequences.md",
-      "design/refusals.md",
-      "design/mockups.md",
-      "evidence/README.md",
-      "design/fixtures/README.md",
-      ".skilled/bin/bots.cjs",
-      ".skilled/commands/assets/local-doc-alignment/topics.json",
-      ".skilled/skills/system-skilled-bots/SKILL.md",
-      ".skilled/skills/system-skilled-bots/ROUTER.md",
-      ".skilled/skills/system-skilled-bots/README.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/implementation-summary.md",
-      ".skilled/crates/bots-tui/design/architecture.md"
+      "design/refusals.md"
     ],
     "entities": [
       {
@@ -96,7 +96,61 @@
       {
         "name": "implementation-summary.md",
         "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/implementation-summary.md",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "topics.json",
+        "kind": "config",
+        "path": ".skilled/commands/assets/local-doc-alignment/topics.json",
+        "source": "derived"
+      },
+      {
+        "name": "terminal-screen.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots-runtime.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "README.txt",
+        "kind": "file",
+        "path": ".skilled/commands/README.txt",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "rebuttals.md",
+        "kind": "doc",
+        "path": "scratch/rebuttals.md",
+        "source": "derived"
+      },
+      {
+        "name": "review-intake.md",
+        "kind": "doc",
+        "path": "scratch/review-intake.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "ENV-REFERENCE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
         "source": "derived"
       },
       {
@@ -121,48 +175,6 @@
         "name": "refusals.md",
         "kind": "doc",
         "path": "design/refusals.md",
-        "source": "derived"
-      },
-      {
-        "name": "mockups.md",
-        "kind": "doc",
-        "path": "design/mockups.md",
-        "source": "derived"
-      },
-      {
-        "name": "README.md",
-        "kind": "doc",
-        "path": "evidence/README.md",
-        "source": "derived"
-      },
-      {
-        "name": "bots.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "topics.json",
-        "kind": "config",
-        "path": ".skilled/commands/assets/local-doc-alignment/topics.json",
-        "source": "derived"
-      },
-      {
-        "name": "SKILL.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/SKILL.md",
-        "source": "derived"
-      },
-      {
-        "name": "ROUTER.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/ROUTER.md",
-        "source": "derived"
-      },
-      {
-        "name": "architecture.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/design/architecture.md",
         "source": "derived"
       },
       {
@@ -194,23 +206,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Problem Statement Phases",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Phases 001 to 013 change the bots CLI, the runtime modules and the skill's own docs, and nothing in the packet checks either against the standard it is held to",
     "created_at": "2026-11-25T19:32:29Z",
-    "last_save_at": "2026-11-28T18:52:26.202Z",
+    "last_save_at": "2026-11-29T00:57:41.315Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:1d0634e1b919ae1cf83b7fdc1ad42e2a600e53849629786621e044fe4a023a04",
+    "source_fingerprint": "sha256:a9fb3d2d45b9b7a58e95152e46d3774d21248ad796a111c2cfeee50a29167b04",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "0cd960dd63c8195952946f49130f8ad1c35bf6af1f1ec7c3e6098b13262c096d",
       "plan.md": "49af01fc3fd6be9cd3bbfa782e9d74a0bf8c22903c50a955f9de2ba0dd3dc001",
-      "tasks.md": "ca240dd64bf90b6c7df80428ab5eb4156f2e1e189a7dab083005d0777af79093",
-      "implementation-summary.md": "b1f440343f7df17f955300f6c22c135b0f8493c2f22300f4d519d1d78a12fc24"
+      "tasks.md": "5f3875614556ed07f428000e57f6f51e84f75aa292c185941734fb6337084709",
+      "implementation-summary.md": "603b37de1939f35c87b4348edbfd629ac7fe7559f8407287242d5b6c7e233835"
     },
     "last_active_at": null
   }

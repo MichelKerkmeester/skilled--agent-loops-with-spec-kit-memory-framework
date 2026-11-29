@@ -1,6 +1,6 @@
 ---
-description: Start a bot run, queue or drain bot run requests, or answer a needs-you item. :auto/:confirm.
-argument-hint: "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer <item-id> <text>> [--repo <path>] [:auto|:confirm]"
+description: Run, queue or drain runs, answer an item, chat, manage channels, remember or propose a skill. :auto/:confirm.
+argument-hint: "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose> [--repo <path>] [:auto|:confirm]"
 allowed-tools: Read, Bash, Grep, Glob
 ---
 
@@ -10,13 +10,13 @@ This command is a thin router. It separates execution routing from user-facing p
 
 ## 0. REQUIRED INPUT
 
-`/bots:run` needs a verb and its arguments. When `$ARGUMENTS` does not carry them, stop and ask for them. Never infer a bot id or an item id from context or conversation history.
+`/bots:run` needs a verb and its arguments. The verb is one of `run`, `enqueue`, `drain`, `answer`, `chat`, `channel`, `remember` or `skill propose`. When `$ARGUMENTS` does not carry them, stop and ask for them. Never infer a bot id or an item id from context or conversation history.
 
 ---
 
 ## 1. ROUTER CONTRACT
 
-Route /bots:run to its presentation contract and workflow YAML. Start one bots CLI verb that starts or continues a run, then report its exit code with its meaning.
+Route /bots:run to its presentation contract and workflow YAML. Start one bots CLI verb, then report its exit code with its meaning.
 
 Do not run any bots CLI verb from this document. The `bots-run` packet of `system-skilled-bots` owns the run workflow, and the workflow YAML owns setup, execution mode and every command it runs.
 

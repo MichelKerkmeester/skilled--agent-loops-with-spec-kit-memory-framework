@@ -1,6 +1,6 @@
 ---
 description: Install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot. :auto/:confirm.
-argument-hint: "<install|uninstall|enable|disable|pause|resume> <bot-id> [--repo <path>] [:auto|:confirm]"
+argument-hint: "<install|uninstall|enable|disable|pause|resume> <bot-id> [--repo <path>] [--full-access] [:auto|:confirm]"
 allowed-tools: Read, Bash, Grep, Glob
 ---
 
@@ -11,6 +11,8 @@ This command is a thin router. It separates execution routing from user-facing p
 ## 0. REQUIRED INPUT
 
 `/bots:schedule` needs an action and a bot id. When `$ARGUMENTS` does not carry them, stop and ask for them. Never infer a bot id from context or conversation history.
+
+Two optional flags pass through to the workflow. `--repo <path>` names the consumer checkout. `--full-access` applies to `schedule install` only: it keeps a definition's danger-full-access sandbox instead of capping it to workspace-write, and it needs a tty.
 
 ---
 

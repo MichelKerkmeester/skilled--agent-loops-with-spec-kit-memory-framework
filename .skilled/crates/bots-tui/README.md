@@ -33,7 +33,7 @@ The crate folder holds the binary's own files, and nothing the bots runtime or t
 | The crate manifest and lock file, `Cargo.toml` and `Cargo.lock`, and this README. | The `target/` build output, which git ignores. |
 | The binary's Rust source under `src/`. | The bots runtime TypeScript, which lives under `../../skills/system-skilled-bots/runtime/`. |
 | Integration tests and their fixtures under `tests/`. | The bots CLI, which lives at `../../bin/bots.cjs`. |
-| The shipped copy of the approved screen designs under `design/`. | A design change made only here. The `design/` files are copies, and the bots CI workflow diffs them against their source, so the source changes first and the copy in the same change. |
+| `design/` holds the frame fixtures the tests read, `mockups.md` and `chat-mockups.md`, plus a `README.md`. | A design change made only here. The `design/` files are copies, and the bots CI workflow diffs them against their source, so the source changes first and the copy in the same change. |
 | Nothing else. | Run-time state. The binary reads the bots CLI's JSON output and opens no state file of its own. |
 
 ---
@@ -44,7 +44,7 @@ The crate folder holds three folders, and `tests/` holds five more.
 
 ```text
 bots-tui/
-+-- design/                  # copies of the approved screen designs, which the CI design guard compares with their source
++-- design/                  # the frame fixtures the tests read, mockups.md and chat-mockups.md, plus a README.md
 +-- src/                     # the binary's modules, listed in KEY FILES below
 |   `-- view/                # the frame drawing modules: banner, header, tabs, panes, footer and overlay
 `-- tests/                   # one integration test target per top-level .rs file: answer_flow, chat, cli_client, end_to_end, panes, pty_smoke and render_keys
@@ -180,10 +180,11 @@ The send runs on a chat worker thread of its own, in its own process group with 
 |---|---|
 | `0` | `Ctrl+C` with no overlay open, `Ctrl+D` or a closed input |
 | `1` | A lost thread or a terminal error |
+| `2` | A usage error: an unknown option, or a missing value for `--repo` or `--skilled-tree` |
 | `101` | A panic |
 | `128` plus N | Signal N: `129` SIGHUP, `130` SIGINT, `143` SIGTERM |
 
-The `ui` verb passes the code through.
+The `ui` verb returns 4 when the crate folder is missing, the binary is missing or the binary speaks another payload contract, and 1 when the binary does not start. Otherwise it returns the binary's own code, with a signal turned into 128 plus N.
 
 ---
 
@@ -225,11 +226,7 @@ The last command runs the release binary in a pseudo-terminal and approves one i
 
 - [`design/mockups.md`](design/mockups.md) holds one frame per screen state at 80x24 and 120x40.
 - [`design/chat-mockups.md`](design/chat-mockups.md) holds the Chat tab's thirteen states at 80x24 and 120x40, copied from the approved chat design.
-- [`design/key-map.md`](design/key-map.md) holds every binding, its context, its action and the label the footer draws.
-- [`design/glyph-table.md`](design/glyph-table.md) holds the eight glyphs, their fallback and the rule that colour is never the meaning.
-- [`design/component-inventory.md`](design/component-inventory.md) holds every component, what it reads and every state it can be in.
-- [`design/architecture.md`](design/architecture.md) holds the shared types, the thread model, the owner map and the layout grid.
-- [`design/contracts.md`](design/contracts.md) holds the four JSON payloads, one sample and one field table per verb.
+- [`../../skills/system-skilled-bots/bots-status/references/terminal-screen.md`](../../skills/system-skilled-bots/bots-status/references/terminal-screen.md) describes the key bindings, glyphs, panes, payloads, thread model and size floor.
 
 ---
 

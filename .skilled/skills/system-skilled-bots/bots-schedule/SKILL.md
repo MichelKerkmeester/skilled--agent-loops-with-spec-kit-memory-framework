@@ -47,7 +47,7 @@ The machine router, its intent signals and its resource map live in
 ## 3. HOW IT WORKS
 
 1. Confirm the bot id and the repository.
-2. Run the one verb the request names, with `--repo <path>`: `bots schedule install <id>`, `bots enable <id>`, `bots disable <id>`, `bots pause <id>`, `bots resume <id>` or `bots schedule uninstall <id>`.
+2. Run the one verb the request names, with `--repo <path>`: `bots schedule install <id>`, `bots enable <id>`, `bots disable <id>`, `bots pause <id>`, `bots resume <id>` or `bots schedule uninstall <id>`. Add `--full-access` to an install that must keep a definition's `danger-full-access` sandbox, because without it the installer caps that sandbox to `workspace-write`. The flag needs a tty.
 3. Read `bots status` afterwards and report the bot's row.
 
 ---
@@ -57,6 +57,7 @@ The machine router, its intent signals and its resource map live in
 ### ALWAYS
 
 - Say that a first install is held disabled until `bots enable`.
+- Say when an install would cap a declared `danger-full-access` sandbox, and name `--full-access` as the grant that keeps it.
 - Confirm before an install, because it writes and loads a launchd agent.
 
 ### NEVER

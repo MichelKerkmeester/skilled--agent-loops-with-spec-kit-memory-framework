@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots-run routing"
 importance_tier: normal
 contextType: general
-version: 1.0.1.0
+version: 1.0.2.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -22,7 +22,7 @@ link that points here. This file holds the declaration a reader parses to decide
 
 ### Purpose
 
-A request reaches this packet when the `system-skilled-bots` hub's `run` signal selects it, or through `/bots:run`. The router selects from one reference leaf under `references/`: `references/run-queue-and-answer.md`.
+A request reaches this packet when the `system-skilled-bots` hub's `run` signal selects it, or through `/bots:run`. The packet holds three reference leaves under `references/`: `references/run-queue-and-answer.md`, `references/approval-ladder.md` and `references/messaging-channels.md`. The router selects among them by intent, and `references/run-queue-and-answer.md` links on to the approval ladder.
 
 The router answers one question: given a request, which packet-local resources load, in what order, and
 what happens when nothing matches. Every path below stays inside this packet folder, and no resource
@@ -37,8 +37,12 @@ loads before an intent selects it.
 
 ## 2. INTENT MODEL
 
-- **`RUN`** fires on run the bot, run a bot, bots run, drain the bot queue, drain the bot, bots drain, enqueue a bot run, queue a bot run and bots enqueue at weight 4. It loads `references/run-queue-and-answer.md`.
-- **`ANSWER`** fires on answer the bot, bots answer and answer a needs-you at weight 4. It loads `references/run-queue-and-answer.md`.
+- **`RUN`** fires on run the bot, run a bot, bots run, drain the bot queue, drain the bot, bots drain, enqueue a bot run, queue a bot run, bots enqueue, bot run request, run the nightly-digest bot, run my nightly bot, run the nightly bot and kick off the nightly-digest bot at weight 4. It loads `references/run-queue-and-answer.md`.
+- **`ANSWER`** fires on answer the bot, bots answer, bot's pending request, bot's needs-you, answer a needs-you and `~answer needs-you` at weight 4. It loads `references/run-queue-and-answer.md`.
+- **`CHAT`** fires on bots chat, chat with the bot, chat with my bot, send a chat message to the bot, bot conversation and `~talk bot` at weight 4. It loads `references/run-queue-and-answer.md`.
+- **`CHANNEL`** fires on bots channel, link the bot to, link a chat channel to the bot, bot messaging channel, bot channel roster, bot answers on and `~link chat` at weight 4. It loads `references/messaging-channels.md`.
+- **`REMEMBER`** fires on bots remember, make the bot remember, the bot remember, bot memory, fact for this bot, `~bot memory` and `~bot remember` at weight 4. It loads `references/run-queue-and-answer.md`.
+- **`SKILL`** fires on bots skill propose, bot skill proposal, propose a bot skill from the run and add a skill to my bot at weight 4. It loads `references/run-queue-and-answer.md`.
 
 A request that fires no intent returns `UNKNOWN_FALLBACK` with the checklist below.
 
@@ -61,17 +65,25 @@ DEFAULT_RESOURCE_SEMANTICS = "fallback-only"
 UNKNOWN_FALLBACK_CHECKLIST = [
     "Name the bot id, or the needs-you item id for an answer",
     "Name the repository the bot belongs to",
-    "Say whether this is a single run, a queued request, a drain or an answer",
+    "Say whether this is a single run, a queued request, a drain, an answer, a chat message, a channel setup, a memory write or a skill proposal",
 ]
 
 INTENT_SIGNALS = {
-    "RUN": {"weight": 4, "keywords": ["run the bot", "run a bot", "bots run", "drain the bot queue", "drain the bot", "bots drain", "enqueue a bot run", "queue a bot run", "bots enqueue"]},
-    "ANSWER": {"weight": 4, "keywords": ["answer the bot", "bots answer", "answer a needs-you"]},
+    "RUN": {"weight": 4, "keywords": ["run the bot", "run a bot", "bots run", "drain the bot queue", "drain the bot", "bots drain", "enqueue a bot run", "queue a bot run", "bots enqueue", "bot run request", "run the nightly-digest bot", "run my nightly bot", "run the nightly bot", "kick off the nightly-digest bot"]},
+    "ANSWER": {"weight": 4, "keywords": ["answer the bot", "bots answer", "bot's pending request", "bot's needs-you", "answer a needs-you", "~answer needs-you"]},
+    "CHAT": {"weight": 4, "keywords": ["bots chat", "chat with the bot", "chat with my bot", "send a chat message to the bot", "bot conversation", "~talk bot"]},
+    "CHANNEL": {"weight": 4, "keywords": ["bots channel", "link the bot to", "link the bot to telegram", "link a chat channel to the bot", "bot messaging channel", "bot channel roster", "bot answers on", "~link chat"]},
+    "REMEMBER": {"weight": 4, "keywords": ["bots remember", "make the bot remember", "the bot remember", "bot memory", "fact for this bot", "~bot memory", "~bot remember"]},
+    "SKILL": {"weight": 4, "keywords": ["bots skill propose", "bot skill proposal", "propose a bot skill from the run", "add a skill to my bot"]},
 }
 
 RESOURCE_MAP = {
     "RUN": ["references/run-queue-and-answer.md"],
     "ANSWER": ["references/run-queue-and-answer.md"],
+    "CHAT": ["references/run-queue-and-answer.md"],
+    "CHANNEL": ["references/messaging-channels.md"],
+    "REMEMBER": ["references/run-queue-and-answer.md"],
+    "SKILL": ["references/run-queue-and-answer.md"],
 }
 
 def discover_markdown_resources() -> set[str]:

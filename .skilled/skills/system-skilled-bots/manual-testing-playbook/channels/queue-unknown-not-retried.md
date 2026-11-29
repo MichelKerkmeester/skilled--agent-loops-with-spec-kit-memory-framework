@@ -1,7 +1,7 @@
 ---
 title: "BOT-058 -- A queued send is written before the I/O and an unknown send is never retried"
-description: "This scenario proves that every outbound message reaches the durable send queue before the I/O, that a send whose result is uncertain is recorded `unknown` and never retried, that `bots channel list` reports the queue depth, that the entry holds no token value, and that `delivery.ts` names the four channel names beside `desktop`."
-version: 1.0.1.0
+description: "This scenario proves that every outbound message reaches the durable send queue before the I/O, that a send whose result is uncertain is recorded `unknown` and never retried, that `bots channel list` reports one linked chat and a queue depth of `0`, that the entry holds no token value, and that `delivery.ts` names the four channel names beside `desktop`."
+version: 1.0.2.0
 ---
 
 # BOT-058 -- A queued send is written before the I/O and an unknown send is never retried
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-058`. It names the verbs, the r
 
 ## 1. OVERVIEW
 
-The operator puts the OS user on the roster, links a Signal channel and seeds the link record for one chat. A stand-in daemon then accepts the JSON-RPC request and closes the socket without answering, and the operator sends one message. The send is written to the queue before the request leaves, the result is uncertain, and the entry reads `unknown`. A second drain pass sends nothing. `bots channel list` reports the depth. The entry holds the secret's name and never its value. The delivery constant names the four channels beside `desktop`.
+The operator puts the OS user on the roster, links a Signal channel and seeds the link record for one chat. A stand-in daemon then accepts the JSON-RPC request and closes the socket without answering, and the operator sends one message. The send is written to the queue before the request leaves, the result is uncertain, and the entry reads `unknown`. A second drain pass sends nothing. `bots channel list` reports one linked chat and a queue depth of `0`, because an `unknown` entry is not pending. The entry holds the secret's name and never its value. The delivery constant names the four channels beside `desktop`.
 
 ### Why This Matters
 
@@ -22,13 +22,13 @@ A send that is retried after an uncertain result is a message the recipient may 
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove enqueue before the I/O, the `unknown` state and its no-retry rule, the list depth, the token rule and the four delivery names.
+- Objective: Prove enqueue before the I/O, the `unknown` state and its no-retry rule, the list's linked-chat count and its queue depth of `0`, the token rule and the four delivery names.
 - Real user request: `Show me a send that lands in the queue first, show me an uncertain send is never retried, and show me the queue depth in the channel list.`
 - Prompt: `Show me a send that lands in the queue first, show me an uncertain send is never retried, and show me the queue depth in the channel list.`
 - Expected execution process: build the world, store the token as a secret, put the OS user on the roster, link the channel, seed the link record for one chat, start a stand-in daemon that drops the RPC request, send one message, drain again, list the channels, read the entry and read the delivery constant.
-- Expected signals: one file in `queue/`, the entry holding `unknown`, the stand-in's request log holding one line after two drain passes, the `signal` line of `channel list` holding a `1`, no token value anywhere under `queue/`, and `DELIVERY_CHANNELS` holding five names.
-- Desired user-visible outcome: the operator sees the message queued before it was sent, sees it marked `unknown` and left alone, and sees the depth in the list.
-- Pass/fail: PASS if the entry exists before the request, reads `unknown`, survives a second drain with no new request, the list shows the depth, no token value is on disk and the constant holds five names. FAIL if the entry is written after the request, if a second drain re-sends, if the entry holds the token value or if the constant holds fewer than five names.
+- Expected signals: one file in `queue/`, the entry holding `unknown`, the stand-in's request log holding one line after two drain passes, the `signal` line of `channel list` reading `linked 1 queued 0`, so the `1` is the linked-chat count and the queue depth is `0`, no token value anywhere under `queue/`, and `DELIVERY_CHANNELS` holding five names.
+- Desired user-visible outcome: the operator sees the message queued before it was sent, sees it marked `unknown` and left alone, and sees one linked chat with a queue depth of `0` in the list.
+- Pass/fail: PASS if the entry exists before the request, reads `unknown`, survives a second drain with no new request, the list shows one linked chat and a queue depth of `0`, no token value is on disk and the constant holds five names. FAIL if the entry is written after the request, if a second drain re-sends, if the entry holds the token value or if the constant holds fewer than five names.
 
 ---
 
@@ -77,9 +77,9 @@ wc -l < "$W/requests.log"
 # 4. Turn 3: a second drain pass sends nothing.
 pbots channel drain; echo "exit=$?"
 wc -l < "$W/requests.log"
-# 5. Turn 4: the list reports the channel and its depth.
+# 5. Turn 4: the list reports the channel, its linked chats and its queue depth.
 pbots channel list; echo "exit=$?"
-pbots channel list | grep 'signal' | grep -c '1'
+pbots channel list | grep 'signal' | grep -c 'linked 1 queued 0'
 # 6. Turn 5: the entry holds the secret's name and never its value.
 grep -rc 'pb-signal-token-7f3a' "$W"/state/*/channels/queue/ | grep -c ':0$'
 # 7. Turn 6: delivery names the four channels beside desktop.
@@ -101,9 +101,9 @@ rm -rf "$W" && unset -f pbots
 
 - Expected: `wc -l` still reading `1`, so no second request left the process. The entry is never retried.
 
-### Turn 4 -- the list reports the channel and its depth
+### Turn 4 -- the list reports the channel, its linked chats and its queue depth
 
-- Expected: one `signal` line holding a `1`, which is the queue depth, and `exit=0`.
+- Expected: one `signal` line whose `linked` field reads `1` and whose `queued` field reads `0`, so the `1` is the linked-chat count and the queue depth is `0`, and `exit=0`.
 
 ### Turn 5 -- no token value on disk
 
@@ -118,17 +118,17 @@ rm -rf "$W" && unset -f pbots
 - `exit=0` on the secret write, the roster add, the link and the list.
 - One queue entry, holding `unknown`.
 - One request in the stand-in's log after two drain passes.
-- The `signal` line of the list holding a `1`.
+- The `signal` line of the list reading `linked 1 queued 0`.
 - Zero occurrences of the token value under `queue/`.
 - `DELIVERY_CHANNELS` holding five names.
 
 ### Evidence
 
-The secret, roster and link exits, the port line, the queue file count, the `unknown` count, the request log count before and after the second drain, the list output with its depth count, the token count and the delivery constant with its count.
+The secret, roster and link exits, the port line, the queue file count, the `unknown` count, the request log count before and after the second drain, the list output with its linked and queued counts, the token count and the delivery constant with its count.
 
 ### Pass / Fail
 
-- **Pass**: the entry exists before the request, reads `unknown`, survives a second drain with no new request, the list shows the depth, no token value is on disk and the constant holds five names.
+- **Pass**: the entry exists before the request, reads `unknown`, survives a second drain with no new request, the list shows one linked chat and a queue depth of `0`, no token value is on disk and the constant holds five names.
 - **Fail**: the entry is written after the request, a second drain re-sends, the entry holds the token value or the constant holds fewer than five names.
 - **Skip**: when `node` or `git` is unavailable, when the `channel` verb is missing, when the OS user name fails the actor pattern so no roster can name it or when the transport names no port in its source, naming the missing piece and phase 011 as the blocker.
 
@@ -143,8 +143,9 @@ The secret, roster and link exits, the port line, the queue file count, the `unk
 7. The request log reads `2` after the second drain: the `unknown` state is retried. Read the drain and skip every entry in that state.
 8. The request log reads `0` after the first send: the stand-in never received the request, so the port is wrong or the transport refused before the I/O. Read the send's stderr.
 9. The list prints no `signal` line: the channel is not in `$W/state/*/channels/config.json`. Read the link and confirm it writes the entry with `enabled: true`.
-10. The token count reads `0` instead of `1`: a file under `queue/` holds the value. Read the entry writer and store the secret's name only.
-11. `count=1`: the constant still holds `desktop` alone. Read `delivery.ts` and add the four channel names.
+10. The `queued` field reads `1` instead of `0`: the `unknown` entry is counted as pending. Read the depth filter and confirm it counts only `queued` and `sending`.
+11. The token count reads `0` instead of `1`: a file under `queue/` holds the value. Read the entry writer and store the secret's name only.
+12. `count=1`: the constant still holds `desktop` alone. Read `delivery.ts` and add the four channel names.
 
 ---
 

@@ -12,9 +12,9 @@ trigger_phrases:
 
 ## 1. OVERVIEW
 
-This folder is the executable test surface for the bots runtime. Each .vitest.ts file covers one `lib/` module or one end-to-end behavior of the request pipeline. Four support files build the temp worlds those suites share. One shell harness drives the post-commit hook leg.
+This folder is the executable test surface for the bots runtime. Each .vitest.ts file covers one `lib/` module or one end-to-end behavior of a verb. Five support files build the temp worlds those suites share. One shell harness drives the post-commit hook leg.
 
-Every test works in temp folders outside the checkout: a temp state root, temp repositories, a temp Skilled tree and a temp agents folder. Executors are stubs first on a PATH that holds nothing else, and `launchctl` is answered by an in-process stand-in. No test calls a model or the real scheduler, and none writes the operator's state root or agents folder.
+Every test works in temp folders outside the checkout: a temp state root, temp repositories, a temp Skilled tree and a temp agents folder. Executors are stubs first on a PATH that holds nothing else, and `launchctl` is answered by an in-process stand-in. Channel suites send through a scripted fake transport, so no test opens a socket. No test calls a model or the real scheduler, and none writes the operator's state root or agents folder.
 
 ---
 
@@ -27,6 +27,7 @@ tests/
 ├── runner-support.ts         # Runner worlds with a stub codex on PATH
 ├── queue-support.ts          # Queue folders, records and one drain pass
 ├── status-support.ts         # Run records, install records and a launchctl stand-in
+├── channel-support.ts        # Channel worlds, a fake transport and the conformance driver
 ├── post-commit-leg.test.sh   # Hook harness, run by hand
 └── *.vitest.ts               # One suite per module or behavior
 ```
@@ -43,6 +44,7 @@ tests/
 | `runner-support.ts` | Builds runner worlds from `fixtures/bots/` with the stub executors from `fixtures/stub-executor/` first on PATH. |
 | `queue-support.ts` | Names a world's queue folders and run records, writes needs-you items to the state root and runs one drain pass with the recursion guard's host reads pinned empty. |
 | `status-support.ts` | Builds run records, needs-you items, install records with their job files and a stand-in for `launchctl`, all in temp folders. |
+| `channel-support.ts` | Builds a temp state root with the bots CLI pointed at it, a scripted fake transport that opens no socket, the capability-matrix driver and a fake platform standing where each provider's API stands. |
 
 ### Contracts and Schedule
 
@@ -100,6 +102,53 @@ tests/
 | `bot-check.vitest.ts` | Runs `../../scripts/bot-check.cjs` on a temp copy of every fixture under `../../scripts/fixtures/` and checks one defect per hard invariant, a folder that differs from its bot id included. |
 | `post-commit-leg.test.sh` | Commits through the real post-commit hook in temp repositories and counts what lands in the watched folder of a temp state root. Vitest does not collect it. |
 
+### Channels
+
+| File | Responsibility |
+|---|---|
+| `channel.vitest.ts` | The undeclared-operation refusal, the message model, the config entry, every reply golden and a token redacted in a URL. |
+| `channel-approval.vitest.ts` | A press resolved after a restart, refused past `expiresAt` and refused from a group, the fall-through to `answerItem`, the reply grammar and the rule that answers only a delivered prompt. |
+| `channel-conformance.vitest.ts` | The capability matrix walked one case per transport and operation, an undeclared operation returning the unsupported result without reaching a platform, a declared operation returning one receipt under one key, and the hardening rows. |
+| `channel-link.vitest.ts` | A chat locked after five wrong codes and a chat whose actor is off the roster refused. |
+| `channel-queue.vitest.ts` | An uncertain send recorded as unknown, the backoff ladder, a prompt holding a secret withheld, the button and text forms and the reply target. |
+| `channel-transports.vitest.ts` | The Telegram, Slack, terminal, Signal and WhatsApp transports against their wire tables, the credential probe before the first poll, the shared send rules and the golden set. |
+| `cli-channel.vitest.ts` | `bots channel link`, `unlink`, `roster`, `list`, `send` and `drain` with their exit codes. |
+
+### Conversation and Chat
+
+| File | Responsibility |
+|---|---|
+| `conversation.vitest.ts` | The nine-key message, the append-only file at mode 0600, the eight routing rules, the id block with its escape and bound, the injection rows and two appenders interleaving. |
+| `cli-chat.vitest.ts` | `bots chat` appending a human and a bot message, routing an addressed message, the `bot-unknown` and usage exits, `/exit`, `transcript`, the parked and failed forms, a duplicate message id, the resumed reply, a stored secret refused and a three-line paste. |
+
+### Memory, Skills and Secrets
+
+| File | Responsibility |
+|---|---|
+| `memory.vitest.ts` | The shared and per-bot append, the bound, `list`, `forget`, the owner-only rule, the line grammar, a torn line, a stored secret refused and the state root. |
+| `skills.vitest.ts` | `parseSkillList` and its refusals, `loadSkills` with the per-skill and total caps and the pinned digest, and `renderSkillsPrompt` with a closing tag escaped. |
+| `skill-proposal.vitest.ts` | `writeProposal` writing the draft then the proposal then the item, its refusals, the repair of an interrupted proposal and the pin that refuses a stale target. |
+| `secret-matcher.vitest.ts` | The indexed matcher finding the same stretches as a per-value scan, overlapping matches merged and touching ones kept apart, and `findSecretLiteral` in one pass. |
+| `secrets.vitest.ts` | The file and keychain backends, the index reader, the write rule and its orphans, the known-secret map, the scratch keychain, injection and its keys, the post-run scan, the vault boundary, the dispatch env gate, the leak surfaces, an unreadable vault and the `secret` verb. |
+
+### Activity, Actor and Approval
+
+| File | Responsibility |
+|---|---|
+| `activity.vitest.ts` | The group order, the empty read, one data set compared against the screen's own sample, the refresh on read and the row sources. |
+| `actor.vitest.ts` | The actor resolution matrix, the pinned operator and the adversarial rows. |
+| `action-kind.vitest.ts` | `classifyAction` over the six kinds in order, a whole-word match only, the declaration tokens removed before the scan and the `ACTION` line taking the declared kind as a floor. |
+| `approval-ladder.vitest.ts` | `decideApproval` with the first answer winning, never returning rungs 2 to 4, the 21-row matrix, the scope rule and the adversarial questions. |
+
+### Apps, Routines and the Screen
+
+| File | Responsibility |
+|---|---|
+| `apps.vitest.ts` | The apps declaration and its refusals, resolution against the UTCP config, the filtered file written into the run folder and the worktree root with its restore, the record, the child environment and the `apps-refused` and `apps-unenforceable` refusals. |
+| `routine.vitest.ts` | The routine block, the trigger rendered from the first start, the fifteen-minute floor, the `does` to delivery mapping and each parse refusal by name. |
+| `routine-state.vitest.ts` | The state file at mode 0600, the `until` outcome, the fatigue streak and its one item, a refusal with no failure class, runs counted only after `enabledAt` and the repair of an interrupted write. |
+| `cli-ui.vitest.ts` | `bots ui` handing the screen binary the resolved repo and the Skilled tree, passing its exit code through, `--mono` under `NO_COLOR`, `--ascii`, the `ui-unavailable`, `ui-not-built` and `ui-contract-mismatch` refusals and the unknown-option exit. |
+
 ---
 
 ## 4. VALIDATION
@@ -126,3 +175,7 @@ bash .skilled/skills/system-skilled-bots/runtime/tests/post-commit-leg.test.sh
 - [Runtime library](../lib/README.md)
 - [Test fixtures](fixtures/README.md)
 - [Checker fixtures](../../scripts/fixtures/README.md)
+
+<!-- readme-check
+allow-count Five support files | the five support files are named in the DIRECTORY TREE and the Support table, and the folder also holds the .vitest.ts suites and the shell harness
+-->

@@ -119,6 +119,7 @@ Phase 004 adds no refusal. Its requirements add a prompt line and two record fie
 | `memory-secret` | Verb refusal (`remember`, `answer confirm`) | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011] |
 | `memory-proposal-secret` | Post-run cause | - | The run's own, 0 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011] |
 | `remember-type-invalid` | Post-run cause | - | The run's own, 0 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] |
+| `remember-fact-too-long` | Post-run cause, the fact is longer than the memory text bound | - | The run's own, 0 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1699] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:224] |
 | `review-answer-invalid` | Verb refusal (`answer` on a `memory-proposal` item, text other than `confirm` or `reject`) | - | 4 | No | Named here, see section 5 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-008] |
 | `bot-id-invalid` | Verb refusal (`remember --bot`) | - | 2 | No | Named here, see section 5 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-012] |
 | `prompt-over-budget` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-015] |
@@ -147,6 +148,8 @@ The prompt budget and its overflow rule are in [prompt-sections.md](prompt-secti
 | `apps-refused` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md, REQ-007] |
 | `apps-unenforceable` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md, REQ-005] |
 | `utcp-config-missing`, `utcp-config-invalid` | Detail of `apps-refused` | `author` | 4 | No, they are details | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md, section "6. RISKS & DEPENDENCIES"] |
+| `utcp-config-unwritten` | Detail of `apps-refused`, the filtered copy or the tree's own file could not be written | `author` | 4 | No, it is a detail | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/apps.ts:87] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1340] |
+| `utcp-config-unrestored` | Detail of `apps-refused`, a reopened tree's own config could not be put back | `author` | 4 | No, it is a detail | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:962] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1439] |
 
 ### 3.7 Phase 008, vault
 
@@ -155,11 +158,13 @@ The prompt budget and its overflow rule are in [prompt-sections.md](prompt-secti
 | `secret-no-input` | Verb refusal (`secret set`), in `bots.cjs` | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-001] |
 | `secret-empty` | Verb refusal (`secret set`) | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-010] |
 | `secret-too-long` | Verb refusal (`secret set`), on the value read | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, section "8. EDGE CASES"] |
+| `secret-keychain-unavailable` | Verb refusal (`secret set`), the host has no keychain program and the store named the keychain | - | 2 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:170] [SOURCE: .skilled/bin/bots.cjs:156] |
 | `secret-write-dropped` | Verb refusal (`secret set`), the read-back found no value | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-011] |
 | `secret-name-invalid` | Definition parse, and a verb refusal on `secret set` | - | 4 run, 1 checker, 2 verb | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-005] |
 | `secret-unknown` | Run refusal | `operator` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-006] |
 | `secret-store-unreadable` | Run refusal, and a verb refusal on `secret set`, `secret list`, `secret forget` and `answer`, each printing `bots: secret-store-unreadable: <detail>` | `environment` on a run | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-017] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/design/leak-checks.md, section "2. THE KNOWN-SECRET MAP"] |
 | `secret-in-output` | Post-run cause. The line is redacted and the delivery withheld | - | The run's own | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-014] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "Shared Records"] |
+| `bots: secret forget: <name> left the index, its <backend> value was not removed (<reason>), run forget again`, no refusal name | Failure line of `secret forget` when the index entry is gone and a backend value survived. The name is already out of the index | - | 1 | No | [SOURCE: .skilled/bin/bots.cjs:1590] |
 
 `secret-in-output` is one cause name for the `stdout.log` scan and for 010's reply scan. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "Shared Records"] It is not a refusal, because the child already ran, so it stays out of `REFUSAL_CAUSES` and the run keeps the exit its outcome gives. Its field on the run record is in [records.md](records.md).
 
@@ -174,12 +179,14 @@ No refusal names a short value. A value under 8 characters is stored, but no lit
 | `skills-unknown` | Checker invariant | - | 1 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-007] |
 | `skills-too-large` | Checker invariant | - | 1 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-007] |
 | `skills-over-budget` | Checker invariant | - | 1 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-007] |
+| `skills-unreadable` | Checker invariant, the plural of the run refusal `skill-unreadable` | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:90] |
 | `skill-unknown` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-002] |
 | `skill-too-large` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-003] |
 | `skills-over-budget` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-003] |
 | `skill-unreadable` | Run refusal | `environment` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, section "Reliability"] |
 | `skill-changed` | Run refusal | `operator` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-011] |
 | `run-record-missing` | Verb refusal (`skill propose`) | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/plan.md, section "Waves"] |
+| `run-id-invalid` | Verb refusal (`skill propose`), a run id that is not a safe path segment. The state root and the run record raise the same name | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts:336] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:525] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:310] |
 | `review-already-exists` | Verb refusal (`skill propose`) | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, section "Reliability"] |
 | `proposal-secret` | Verb refusal (`skill propose`) | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-009] |
 | `proposal-hidden-character` | Verb refusal (`skill propose`), the draft holds a hidden direction or zero-width character | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-013] |
@@ -192,6 +199,7 @@ The checker names are plural (`skills-unknown`) and the run names singular (`ski
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
 | `bot-unknown` | Verb refusal (`chat`), nothing is appended | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-004] |
+| `conversation-append-failed` | Verb refusal (`chat`), the append failed and the detail is the errno code | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:292] [SOURCE: .skilled/bin/bots.cjs:895] |
 | `body-secret` for a human message | Run refusal with the existing cause. Nothing is appended | `author` | 4 | Already there | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-014] |
 | `prompt-over-budget` | Run refusal, 005's cause | `author` | 4 | Yes, one entry | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-009] |
 | `secret-in-output` on the reply | Post-run cause, 008's name | - | The run's own | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-014] |
@@ -206,15 +214,26 @@ The checker names are plural (`skills-unknown`) and the run names singular (`ski
 | `channel-roster-owner` | Verb refusal (`channel roster remove`) | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, REQ-020] |
 | `channel-group-approval` | Inbound answer refusal for a group chat | - | 4 where a verb returns it | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-006] |
 | `channel-signature` | Inbound refusal on the WhatsApp webhook before any parse | - | None, the webhook answers the HTTP request | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/spec.md, REQ-012] |
-| `channel-daemon-unreachable` | Send refusal on the Signal transport. The queue keeps the entry | - | 4 on `channel send`. `channel drain` exits 1 while any due entry is still queued or failed | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/spec.md, section "6. RISKS & DEPENDENCIES"] |
+| `HTTP 400 on a signed body that is not JSON`, no refusal name | Inbound, on the WhatsApp webhook after the signature check | - | None, the webhook answers the HTTP request | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:716] |
+| `channel-daemon-unreachable` | Send refusal on the Signal transport, and the start probe refusal of `channel listen` on Signal. The queue keeps the entry | - | 4 on `channel send`, `channel drain` and `channel listen` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts:230] [SOURCE: .skilled/bin/bots.cjs:1415] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/spec.md, section "6. RISKS & DEPENDENCIES"] |
 | `channel-listening` | Verb refusal (`channel listen`), the per-channel lease is held | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md, REQ-024] |
 | `bots: <channel> rejected the credential`, no refusal name | Failure line of `channel listen` when the provider rejects the credential on the start probe, as a `401` from Telegram's `getMe`. The lease is released | - | 1 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md, REQ-024 and REQ-025] |
+| `bots: <channel> probe failed`, no refusal name | Failure line of `channel listen` when the start probe returns a kind that is neither `secret`, `rejected` nor `unreachable`. The lease is released | - | 1 | No | [SOURCE: .skilled/bin/bots.cjs:1418] |
+| `channel-config-invalid` | Verb refusal (`channel list`, `channel send`, `channel drain`, `channel listen`, `channel link`, `channel unlink`), the channel config cannot be trusted | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:290] |
+| `channel-links-invalid` | Verb refusal (`channel list`, `channel send`, `channel link`, `channel unlink`), the link record cannot be trusted | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:265] |
+| `channel-approvals-invalid` | Verb refusal (`channel list`), the approval index cannot be trusted | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:113] |
+| `channel-busy` | Verb refusal (`channel list`, `channel link`, `channel unlink`), a state lock is still held past the wait. It is thrown, so the CLI catch prints it and exits 1 | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:498] [SOURCE: .skilled/bin/bots.cjs:1517] |
+| `channel-send-secret` | Verb refusal (`channel send`), the text holds a literal of a known secret | - | 4 | No | [SOURCE: .skilled/bin/bots.cjs:1185] |
+| `queue-key-invalid` | Verb refusal (`channel send`), the idempotency key is not a safe queue key | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:280] |
+| `queue-entry-invalid` | Verb refusal (`channel send`), a queued entry under the same key is malformed | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:127] |
+| `surface-invalid` | Answer refusal (`answer`), the surface is neither `terminal` nor `channel` | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:274] |
+| `reply-ambiguous` | Inbound reply outcome, not a refusal. A bare answer matches two or more open prompts, so the reply names them and every item stays open | - | Not a CLI exit | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:556] |
 | `unsupported` | The adapter result for an undeclared operation, `retryable: false` | - | Not a CLI exit | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, REQ-001] |
 | `answer-not-approver`, `item-expired` on a press | Answer refusals, existing names | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, REQ-005] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-006] |
 
 A rejected credential exits 1 and carries no name, as 011 chose. The secret resolved, so it is not `secret-unknown`, and the provider's answer is a runtime failure the operator fixes by storing a new value, not a refusal the runtime decides. Exit 1 is also what 011's transport children specify, so the contract and 011 agree. A later name would be a new row here and a new exit for 011.
 
-**The drain's exit.** `channel drain` walks every due entry once. It exits 0 when every due entry reached a terminal state, 1 when any due entry is still `queued` or `failed` after the pass, and 4 only when the verb refuses before it walks the queue, such as a channel name it does not know. `channel send` exits 4 on a refusal and 1 on a send failure. This is the rule `bots drain` already follows, where a stopped drain exits 1 and a completed one exits 0. 005 REQ-024 names who runs the pass: `listen` runs it for its own channel after each inbound turn and on a fixed tick, and `bots channel drain` runs it once by hand.
+**The drain's exit.** `channel drain` walks every due entry once. It exits 0 when no entry failed and no entry's outcome is unknown, 1 when any entry is `failed` or its outcome is `unknown` after the pass, and 4 when the verb refuses before it walks the queue, such as a queue context that does not resolve, a channel config that cannot be read or a drain refusal such as `channel-daemon-unreachable`. An entry that merely stays `queued`, such as a retryable send failure waiting on its backoff, changes no exit code. `channel send` exits 4 on a refusal and 1 on a send failure. This is the rule `bots drain` already follows, where a stopped drain exits 1 and a completed one exits 0. 005 REQ-024 names who runs the pass: `listen` runs it for its own channel after each inbound turn and on a fixed tick, and `bots channel drain` runs it once by hand.
 
 `channel-unsupported` is not new. It is the evidence a delivery entry on an unknown channel already records today, and it returns for a channel target if 011 is reverted. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:142] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/plan.md, section "7. ROLLBACK PLAN"]
 
@@ -226,7 +245,7 @@ These phases test, align and review. They add no refusal.
 
 ## 4. THE REGISTRY AFTER THE PACKET
 
-`REFUSAL_CAUSES` today holds 25 causes. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:122-149] The packet adds the twelve below and removes none, so the registry ends at 37.
+`REFUSAL_CAUSES` holds 37 causes today. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:144-182] The packet added the twelve below and removed none, so the registry went from 25 to 37.
 
 | Cause | Phase | Class |
 |-------|-------|-------|

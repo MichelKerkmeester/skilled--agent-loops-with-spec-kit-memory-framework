@@ -7,7 +7,7 @@ metadata:
   family: system
 ---
 
-<!-- Keywords: system-skilled-bots, mode-registry, hub-router, workflowMode, packetKind, bots-author, bots-run, bots-schedule, bots-status, headless-bot, bot-md, bots-cli, launchd -->
+<!-- Keywords: system-skilled-bots, mode-registry, hub-router, workflowMode, packetKind, bots-author, bots-run, bots-schedule, bots-status, headless-bot, bot-md, bots-cli, launchd, bots chat, bots channel, bots remember, bots skill propose, bots activity, bots routines, bots ui, vault, memory, routines -->
 
 # Skilled Bots Hub (system-skilled-bots)
 
@@ -24,15 +24,15 @@ Use this hub for a request about a file-defined bot: writing one, running one, p
 | Mode | Use it for | Packet | Command |
 |------|------------|--------|---------|
 | **author** | Write or edit a `BOT.md` from the shipped template. The check runs under `/doctor:bots` | `bots-author/` | `/bots:author` |
-| **run** | Run a bot, queue a run, drain the queue or answer a bot's needs-you item | `bots-run/` | `/bots:run` |
+| **run** | Run a bot, queue a run, drain the queue or answer a needs-you item, plus `bots chat`, `bots channel`, `bots remember` and `bots skill propose` | `bots-run/` | `/bots:run` |
 | **schedule** | Install or remove a bot's launchd schedule, and pause, resume, enable or disable a bot | `bots-schedule/` | `/bots:schedule` |
-| **status** | Read installed bots, last runs, deliveries and the needs-you inbox | `bots-status/` | `/bots:status` |
+| **status** | Read installed bots, last runs, deliveries and the needs-you inbox, plus `bots activity`, `bots routines` and the `bots ui` screen | `bots-status/` | `/bots:status` |
 
 `bots inbox` belongs to status and `bots answer` belongs to run. Neither has a mode of its own.
 
 `bots chat` belongs to run as well. Each message it sends is one bot run, and the thread is kept in a conversation file under the state root.
 
-`bots channel` belongs to run as well. It links a chat on Telegram, Slack, Signal, WhatsApp or the terminal to a roster member, so a needs-you item is answered from the chat where it was asked.
+`bots channel` belongs to run as well. It links a chat on Telegram, Slack, Signal or WhatsApp to a roster member, so a needs-you item is answered from the chat where it was asked.
 
 `bots ui` belongs to status too. It opens the terminal screen, a live status surface over the same reads that can also answer a needs-you item.
 
@@ -48,7 +48,7 @@ Use this hub for a request about a file-defined bot: writing one, running one, p
 
 `hub-router.json` scores the request against its vocabulary classes. It then selects one `workflowMode`, an ordered bundle or a defer outcome. `mode-registry.json` maps that mode to its packet folder. The root [`ROUTER.md`](./ROUTER.md) holds the hub's routing directive and its fallback checklist, so read it before selecting a packet.
 
-Every signal is anchored on the word bot or the bot-only term needs-you, because bare verbs like run, schedule and status also name unrelated work. A bot request that names no mode defers: ask which mode the reader means, using the table above.
+Every signal is anchored on the word bot or the bot-only term needs-you, because bare verbs like run, schedule and status also name unrelated work, and a noun that names no bot, such as messaging channel or skill proposal, would capture requests this hub cannot serve. A bot request that names no mode defers: ask which mode the reader means, using the table above.
 
 ---
 
@@ -129,3 +129,6 @@ system-skilled-bots/
 - [`ROUTER.md`](ROUTER.md): the hub routing directive and its fallback checklist.
 - [`README.md`](README.md): operator-facing hub overview.
 - [`feature-catalog/feature-catalog.md`](feature-catalog/feature-catalog.md): current-state feature inventory.
+- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md): the adapted third-party sources and their licences.
+
+The `.skilled/crates/bots-tui` Rust crate is written and reviewed against `sk-code` through its [`sk-code-skilled`](../sk-code/sk-code-skilled/SKILL.md) surface, whose Rust set lives in [`references/rust/`](../sk-code/sk-code-skilled/references/rust/) and [`assets/checklists/rust-checklist/`](../sk-code/sk-code-skilled/assets/checklists/rust-checklist/). That set holds no rendering or terminal-state rules for ratatui or crossterm yet, so read [`bots-status/references/terminal-screen.md`](bots-status/references/terminal-screen.md) for how the screen draws and holds its state.

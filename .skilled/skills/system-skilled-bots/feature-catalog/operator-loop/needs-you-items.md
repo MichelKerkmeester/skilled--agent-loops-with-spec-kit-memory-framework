@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot needs a decision"
   - "parked bot run"
   - "NEEDS-DECISION marker"
-version: 1.0.0.1
+version: 1.0.0.2
 ---
 
 # Needs-you items
@@ -50,6 +50,8 @@ The item's own `kind` is a different vocabulary, one of `decision`, `memory-prop
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Shared | Item shape, derived state, expiry, listing, the hold rule and the resumed prompt |
 | `.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts` | Shared | The decision and option markers and their parser |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Shared | Parks the run, writes the item and checks the hold before the lease |
+| `.skilled/skills/system-skilled-bots/runtime/lib/action-kind.ts` | Shared | The six action kinds and their word lists, the `[ACTION: <kind>]` floor and the 120-character clip |
+| `.skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts` | Shared | The four rungs, the rungs no store supplies and the `bot` fallback |
 
 ### Validation And Tests
 

@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `.skilled/crates/` holds the Rust crates Skilled ships outside any skill folder. Each crate builds on its own with `--manifest-path`. There is no Cargo workspace file at this level.
 
-The crates sit here for two reasons. A skill hub root may hold only the folders `.skilled/commands/doctor/scripts/parent-skill-check.cjs` allows, and that list has no crates folder. A crate inside a skill would also put its `target/` build output where the skill tools walk.
+The crates sit here for two reasons. A skill hub root may hold only the folders `.skilled/commands/doctor/scripts/parent-skill-check.cjs` allows, and that list has no crates folder. A crate inside a skill would also put its build output, `<crate>/target/`, where the skill tools walk.
 
 ---
 
@@ -30,7 +30,7 @@ The crates sit here for two reasons. A skill hub root may hold only the folders 
 | Does not belong | Where it goes |
 |---|---|
 | Skill documents, mode packets and the bots runtime TypeScript | Under [`../skills/system-skilled-bots/`](../skills/system-skilled-bots/README.md) |
-| A crate's `target/` build output | Nowhere, git ignores it through the `/.skilled/crates/bots-tui/target` line |
+| A crate's build output, `<crate>/target/` | Nowhere, git ignores it through the `/.skilled/crates/bots-tui/target` line |
 | Loose files at this level other than this README | Inside the crate folder that owns them |
 | Planning and design work in progress | The spec packet that owns it |
 
@@ -45,7 +45,7 @@ crates/
     +-- Cargo.toml       # The crate manifest, read through --manifest-path
     +-- Cargo.lock       # The locked dependency set every --locked command reads
     +-- README.md        # Build, run, keys and validation for bots-ui
-    +-- design/          # The screen mockups, key map, glyph table and payload contracts
+    +-- design/          # The two approved screen design copies the frame tests read
     +-- src/             # The crate source
     `-- tests/           # The crate tests and the fake bots CLI they read
 ```

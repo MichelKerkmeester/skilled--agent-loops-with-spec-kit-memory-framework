@@ -1,7 +1,7 @@
 ---
 title: "BOT-029 -- A denied scope records a denial and an unsupported scope is refused"
 description: "This scenario proves that `--scope deny` records a denial on the item's grant, that `--scope always` is refused `grant-scope-unsupported` with exit 2 and leaves the item open, and that a bare `no` records a denial with no scope flag."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-029 -- A denied scope records a denial and an unsupported scope is refused
@@ -143,7 +143,7 @@ The park line with its exit, the `item` dumps after turns 2, 4 and 5, the refusa
 ### Failure Triage
 
 1. `bots: unknown option: --scope`: phase 001 has not landed. Read the answer verb's option table in `.skilled/bin/bots.cjs`.
-2. The denial reads `once`: the NO rule is not applied. Read the scope decision in `answerItem` and the three accepted words `deny`, `no` and `n`.
+2. The denial reads `once`: the NO rule is not applied. Read the scope decision in `answerItem` and the four accepted words `deny`, `no`, `n` and `reject`.
 3. `--scope always` exits 0: the unsupported-scope refusal is missing. Read the `grant-scope-unsupported` row in `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md` section 3.1.
 4. The refused answer closed the item: the refusal runs after the write. Read the order in `specs/system-skilled-bots/003-openbot-parity-build/contracts/answer-seam.md` and move the check before the item write.
 5. `request.grant` reads `null` on a resumed run: the grant is stamped on the request after the review seam. Read the resume stamp in `answer.ts`.

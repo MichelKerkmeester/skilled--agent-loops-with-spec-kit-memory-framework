@@ -296,7 +296,7 @@ Fifteen skills ship with Skilled. Gate 2 loads one when the advisor matches it t
 
 **[mcp-browser-use](.skilled/skills/mcp-browser-use/README.md)** routes browser work to three modes: Chrome DevTools for inspection, debugging, Lighthouse and traces, Aside for deterministic signed-in proof, and Bladebro for stealth and agentic browsing.
 
-**[system-skilled-bots](.skilled/skills/system-skilled-bots/README.md)** runs file-defined headless bots through four modes. `bots-author` writes a bot's `BOT.md`, and `bots-run` runs a bot or answers its needs-you question. `bots-schedule` installs or pauses its launchd schedule, and `bots-status` shows bot status and the needs-you inbox.
+**[system-skilled-bots](.skilled/skills/system-skilled-bots/README.md)** runs file-defined headless bots through four modes. `bots-author` writes a bot's `BOT.md`, and `bots-run` runs a bot, queues a run or answers its needs-you question. `bots-schedule` installs or pauses its launchd schedule, and `bots-status` shows bot status and the needs-you inbox. The `bots` CLI also opens a terminal screen with `bots ui` and reports what every bot is doing with `bots activity`, grouped as needs you, working, scheduled, done, stopped, failed or recurring. Every run's prompt names the directory it works in, the branch that directory is on and the run folder. A status row adds `branch <name>` and `worktree <path>` when the last run recorded them. It keeps routines, shared and per-bot memory, a secret vault and per-bot apps. A bot's `skills` field loads a named `SKILL.md` into its prompt whole. A finished run can become a skill proposal, `bots chat` keeps a conversation per bot, and `bots channel` links a chat on Telegram, Slack, Signal or WhatsApp.
 
 ### Standalone Skills
 

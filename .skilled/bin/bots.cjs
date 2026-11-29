@@ -93,7 +93,7 @@ const USAGE = [
   '                 send every due queued message once; exits 1 when one failed or may',
   '                 have landed, and never resends a message that may have landed',
   '  channel listen <channel>',
-  '                 run one transport until stopped: telegram, slack or terminal',
+  '                 run one transport until stopped: telegram, slack, signal, whatsapp or terminal',
   '  secret set <name> [--store keychain|file]',
   '                 store one secret in the vault, read from a prompt with echo off,',
   '                 or one piped line, and never from an argument; --store picks',
@@ -121,7 +121,7 @@ const USAGE = [
   'approvals: a bot asks before an action in this order, and the first answer wins:',
   '  1. a kind of action: pay, credentials, delete, send, share or post',
   '  2. a rule, 3. auto-review, 4. extra vigilant',
-  'rungs 2 to 4 are not implemented in this phase, because no store supplies them.',
+  'rungs 2 to 4 are not implemented, because no store supplies them.',
 ].join('\n');
 
 const COMMON_OPTIONS = ['repo', 'skilled-tree'];

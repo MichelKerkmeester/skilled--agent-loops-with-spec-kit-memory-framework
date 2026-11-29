@@ -1,7 +1,7 @@
 ---
 title: "BOT-014 -- A run that asks a question parks and holds the next run"
 description: "This scenario validates the manual runner for `BOT-014`. It focuses on a decision marker parking the run with exit 5, the inbox listing the item and a second run being refused until it is answered."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-014 -- A run that asks a question parks and holds the next run
@@ -78,9 +78,9 @@ rm -rf "$W" && unset -f pbots records
 ### Expected
 
 - Run one: `bots: pb-ask run <run id> is waiting on a decision: item <item id>. See bots inbox.` and `exit=5`.
-- Inbox: a line `open<TAB><item id><TAB>pb-ask<TAB>created ...<TAB>expires ...`, then the question `Ship the release notes now or wait for review?`, then `- ship now` and `- wait for review`, and `exit=0`.
+- Inbox: a line `open<TAB><item id><TAB>pb-ask<TAB><grant kind><TAB><grant rung><TAB><grant scope><TAB>created ...<TAB>expires ...`, then the question `Ship the release notes now or wait for review?`, then `- ship now` and `- wait for review`, and `exit=0`.
 - Run two: `bots: pb-ask refused before dispatch (awaiting-decision-hold): answer it first: bots inbox lists item <item id>` and `exit=4`.
-- `records` prints two `pb-ask` lines, the parked one with reason `blockedStop`.
+- `records` prints two `pb-ask` lines, the parked one with reason `awaiting-decision` and the refused one with reason `blockedStop`.
 - The stub receipt count is `1`.
 
 ### Evidence

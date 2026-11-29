@@ -19,6 +19,9 @@ Use this packet when the `system-skilled-bots` hub selects the `run` mode, or wh
 - A request to drain the bot request queue.
 - A request to answer a bot's open question so its run continues.
 - A request to propose a skill from a finished run, or to answer that proposal's review.
+- A request to talk to a bot in a chat, where each message is one run.
+- A request to link a chat on Telegram, Slack, Signal or WhatsApp so it can answer a needs-you item, or to run the terminal transport, which needs no link.
+- A request to add, list or forget a fact in a bot's memory.
 
 ### When NOT to Use
 
@@ -48,7 +51,7 @@ The machine router, its intent signals and its resource map live in
 ## 3. HOW IT WORKS
 
 1. Confirm the bot id, or the needs-you item id for an answer, and the repository.
-2. Run the one verb the request names: `bots run <id>`, `bots enqueue <id> ...`, `bots drain`, `bots answer <item-id> <text>`, `bots remember <fact>` or `bots skill propose <run-id> [--name <skill-name>]`, with `--repo <path>`.
+2. Run the one verb the request names: `bots run <id>`, `bots enqueue <id> ...`, `bots drain`, `bots answer <item-id> <text>`, `bots chat <id>`, `bots channel <subverb>`, `bots remember <fact>` or `bots skill propose <run-id> [--name <skill-name>]`, with `--repo <path>`.
 3. Read the exit code against the table in `references/run-queue-and-answer.md`.
 4. Report the verb, its exit code and what the code means.
 
@@ -78,6 +81,7 @@ The machine router, its intent signals and its resource map live in
 - [`ROUTER.md`](./ROUTER.md): this packet's machine router.
 - [`references/run-queue-and-answer.md`](./references/run-queue-and-answer.md): the run verbs and their contract.
 - [`references/messaging-channels.md`](./references/messaging-channels.md): the `bots channel` setup per transport, its checks and its failure table.
+- [`references/approval-ladder.md`](./references/approval-ladder.md): the rungs that decide whether a bot asks before it acts and the two scopes an answer may grant.
 - [`README.md`](./README.md): packet overview.
 - `../mode-registry.json`: authoritative packet registration.
 - `../hub-router.json`: parent routing policy.

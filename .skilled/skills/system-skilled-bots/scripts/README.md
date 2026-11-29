@@ -4,7 +4,7 @@ description: "Read-only BOT.md definition checker that audits a repository's bot
 trigger_phrases:
   - "bot-check.cjs"
   - "bots definition checker"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # system-skilled-bots / scripts
@@ -13,7 +13,7 @@ version: 1.0.1.0
 
 ## 1. OVERVIEW
 
-This folder holds `bot-check.cjs`, the audit a repository's bots folder passes before anything installs it. A bad BOT.md would otherwise fail only at its first unattended fire. The checker loads the runtime's TypeScript modules through the runtime's own `tsx` and calls the same parser, config reader, identity resolver, executor bounds, cron translator, label grammar, worktree path resolver and delivery channel list the runner and installer use. It restates no field rule, so it cannot pass a file the runtime would refuse.
+This folder holds `bot-check.cjs`, the audit a repository's bots folder passes before anything installs it. A bad BOT.md would otherwise fail only at its first unattended fire. The checker loads the runtime's TypeScript modules through the runtime's own `tsx` and calls the same parser, config reader, identity resolver, executor bounds, cron translator, routine floor, label grammar, worktree shared-path resolver, delivery channel list, apps resolver and skills loader the runner and installer use. It restates no field rule, so it cannot pass a file the runtime would refuse.
 
 The checker only reads. It writes no state, installs nothing and never dispatches a bot.
 
@@ -24,7 +24,7 @@ The checker only reads. It writes no state, installs nothing and never dispatche
 ```text
 scripts/
 ├── bot-check.cjs   # The definition checker CLI
-└── fixtures/       # One clean bots folder plus one folder per hard invariant
+└── fixtures/       # Three clean bots folders plus one folder per hard invariant
 ```
 
 ---
@@ -52,7 +52,7 @@ node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root> [
 | Exit 2 | The target is missing or the audit cannot finish. |
 | `--strict` | Accepted and changes nothing, because no advisory invariant is defined. It would turn an advisory `WARN` into `FAIL` and never changes a hard failure. |
 
-The hard invariants are `definition.missing-id`, `duplicate-id`, `definition.missing-trigger`, `definition.trigger-kind-invalid`, `definition.empty-body`, `runtime-kind-unknown`, `definition.budget.maxIterations-invalid`, `budget.timeoutSeconds-out-of-bounds`, `cron-reboot`, `identity-missing`, `config.identity-invalid`, `isolation-undeclared`, `definition.isolation-invalid`, `worktree-shared-paths-unresolved`, `delivery-channel-unknown`, `reserved-id`, `executor-kind-native` and `posture-unhonorable`. The last two come from the runner's own posture check, so a bot the runner would refuse before dispatch never passes here. Any other parse, config or cron refusal reports under its own named reason. A folder whose name differs from its bot id fails as `folder-id-mismatch`, because the runner and the installer refuse that definition.
+The hard invariants are `definition.missing-id`, `duplicate-id`, `definition.missing-trigger`, `definition.trigger-kind-invalid`, `definition.empty-body`, `runtime-kind-unknown`, `definition.budget.maxIterations-invalid`, `budget.timeoutSeconds-out-of-bounds`, `cron-reboot`, `identity-missing`, `config.identity-invalid`, `isolation-undeclared`, `definition.isolation-invalid`, `worktree-shared-paths-unresolved`, `delivery-channel-unknown`, `reserved-id`, `executor-kind-native`, `posture-unhonorable`, `apps-unknown-server`, `definition.routine-trigger-conflict`, `definition.routine-tell-with-targets`, `definition.routine-starts-empty`, `definition.routine-starts-multiple-cron`, `definition.routine-starts-cron-not-first`, `definition.routine-starts-multiple`, `definition.routine-until-check-without-outcome`, `definition.routine-until-shell-metacharacters`, `routine-floor-15-minutes`, `skills-unknown`, `skills-too-large` and `skills-over-budget`. `executor-kind-native` and `posture-unhonorable` come from the runner's own posture check, so a bot the runner would refuse before dispatch never passes here. A refusal outside this list still reports under its own named reason, such as `definition.<reason>` for a parse refusal, `config.<reason>` for a config refusal or the translator's own id for a cron refusal. An unreadable skill file reports as `skills-unreadable`. A folder whose name differs from its bot id fails as `folder-id-mismatch`, because the runner and the installer refuse that definition.
 
 ---
 
@@ -84,6 +84,7 @@ PASS: executor-bounds: bots/nightly-digest/BOT.md: runtime cli-codex within the 
 PASS: isolation: bots/nightly-digest/BOT.md: shared
 PASS: posture: bots/nightly-digest/BOT.md: cli-codex honors sandbox workspace-write
 PASS: schedule: bots/nightly-digest/BOT.md: "0 9 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/nightly-digest/BOT.md: "0 9 * * *" fires at most every 15 minutes
 PASS: label: bots/nightly-digest/BOT.md: com.skilled.bots.local_2ftool.nightly-digest.0
 ```
 

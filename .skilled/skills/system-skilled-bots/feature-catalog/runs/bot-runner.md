@@ -7,7 +7,7 @@ trigger_phrases:
   - "run a bot manually"
   - "/bots:run"
   - "bot run exit codes"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Bot runner (bots run)
@@ -24,7 +24,7 @@ Every way a run starts (by hand, from a schedule or from a queued request) ends 
 
 ### Check Order
 
-The runner checks definition approval, the disable switch, the needs-you hold, the lease, the pause switch, the precheck, the posture and the secret check, then dispatches and records the result. Each refusal records a cause such as `definition-unapproved`, `definition-drifted`, `disabled`, `lease-held`, `precheck-failed`, `precheck-silent`, `posture-refused` or `body-secret`. An unknown bot id is refused without a record, and a malformed definition is refused with one.
+The runner checks definition approval, the disable and completed switches, the needs-you hold, the lease, the pause switch, the precheck, the posture and the secret check, loads and pins the bot's skills, then dispatches and records the result. Each refusal records a cause such as `definition-unapproved`, `definition-drifted`, `disabled`, `routine-completed`, `lease-held`, `precheck-failed`, `precheck-silent`, `posture-refused` or `body-secret`. An unknown bot id is refused without a record, and a malformed definition is refused with one.
 
 Approval applies to a scheduled fire, a queued request and a resume. A manual run is never refused for drift, and it approves the definition and config it runs. A scheduled or queued run, but never a resume or a manual run, also waits as `awaiting-resume-hold` while an answered needs-you item of the same bot still waits for its resume, so the resume finds the lease free and no newer question in its way.
 
