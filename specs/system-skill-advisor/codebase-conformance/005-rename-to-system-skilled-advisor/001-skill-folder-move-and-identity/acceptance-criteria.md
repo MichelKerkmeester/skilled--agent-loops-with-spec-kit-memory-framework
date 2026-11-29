@@ -38,7 +38,7 @@ _memory:
 
 **Packet:** system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/001-skill-folder-move-and-identity
 **Level:** 3
-**Status:** Draft
+**Status:** Complete
 **Date:** 2026-11-29
 <!-- /ANCHOR:metadata -->
 
@@ -51,12 +51,12 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 | ------- | ----- | --------------------- | -------------- | -------- | -------- |
-| AC-001 | REQ-001 | Given the workspace after T008, When the old paths are tested, Then none exists and the three new paths exist | T006, T007 and T008 verify output | Unmet | - |
-| AC-002 | REQ-002 | Given the workspace after T009, When every tracked symlink is resolved, Then 11 links print `ok` and none prints `BROKEN` | T017 verify output | Unmet | - |
-| AC-003 | REQ-003 | Given the moved folder, When `name`, `skill_id` and the package name are read, Then each prints the new id | T010 verify output and `rg -n '^name:' $R/SKILL.md` | Unmet | - |
-| AC-004 | REQ-004 | Given the phase scope, When the residue command runs, Then every printed line is recorded with a keep class | T016 verify output and `scratch/kept-lines.txt` | Unmet | - |
-| AC-005 | REQ-005 | Given a clean workspace before T006, When the five suites run, Then `scratch/baseline.txt` holds one `suite:` line each | T004 verify output | Unmet | - |
-| AC-006 | REQ-006 | Given the base commit, When the frozen files are diffed with rename detection, Then no content line changed | T018 verify output | Unmet | - |
+| AC-001 | REQ-001 | Given the workspace after T008, When the old paths are tested, Then none exists and the three new paths exist | T006, T007 and T008 verify output | Met | - |
+| AC-002 | REQ-002 | Given the workspace after T009, When every tracked symlink is resolved, Then 11 links print `ok` and none prints `BROKEN` | T017 verify output | Met | - |
+| AC-003 | REQ-003 | Given the moved folder, When `name`, `skill_id` and the package name are read, Then each prints the new id | T010 verify output and `rg -n '^name:' $R/SKILL.md` | Met | - |
+| AC-004 | REQ-004 | Given the phase scope, When the residue command runs, Then every printed line is recorded with a keep class | T016 verify output and `scratch/kept-lines.txt` | Met | - |
+| AC-005 | REQ-005 | Given a clean workspace before T006, When the five suites run, Then `scratch/baseline.txt` holds one `suite:` line each | T004 verify output | Met | - |
+| AC-006 | REQ-006 | Given the base commit, When the frozen files are diffed with rename detection, Then no content line changed | T018 verify output | Met | - |
 
 ### Status values
 
@@ -81,7 +81,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-The phase is planned and not built, so every criterion is unmet.
+All six criteria were verified on 2026-11-29 with the evidence named in `tasks.md`.
 <!-- /ANCHOR:closure -->

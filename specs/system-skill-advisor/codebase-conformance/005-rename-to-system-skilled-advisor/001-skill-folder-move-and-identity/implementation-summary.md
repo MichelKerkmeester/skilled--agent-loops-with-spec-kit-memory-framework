@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Open with a hook: what changed and why it matters. One paragraph, impact first."
+description: "The advisor skill folder, its identity and its two moved files now carry the new id, with old environment names kept as permanent aliases."
 trigger_phrases:
   - "skill folder move and identity implementation summary"
 importance_tier: "normal"
@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/001-skill-folder-move-and-identity"
     last_updated_at: "2026-11-29T11:38:17Z"
     last_updated_by: "template-author"
-    recent_action: "Initialized Level 3 template"
-    next_safe_action: "Replace continuity placeholders"
+    recent_action: "Phase 001 built and verified"
+    next_safe_action: "Start phase 002"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-001-skill-folder-move-and-identity"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -45,60 +45,69 @@ _memory:
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-<!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
 
-[YOUR_VALUE_HERE: Opening hook: 2-3 sentences on what changed and why it matters. Lead with impact.]
+The advisor skill now lives at `.skilled/skills/system-skilled-advisor` and calls itself `system-skilled-advisor` in its `SKILL.md`, its graph metadata and its package name. The launcher and the OpenCode plugin moved with it, the 11 tracked symlinks point at the new paths, and every pre-rename environment name keeps working through a small alias helper.
 
 ### Phase 1: skill-folder-move-and-identity
 
-[What this feature does and why it exists. 1-2 paragraphs. Use direct address.
-Explain what the user gains, not what files you touched.]
+The folder, the launcher, the plugin and the plugin's runtime test moved with `git mv`, so history follows them. Inside the folder every machine-read file now names the new id, and the environment prefix is `SYSTEM_SKILLED_ADVISOR_`. A process that still exports `SYSTEM_SKILL_ADVISOR_<X>` gets the value copied to the new name at start-up, and a new name that is already set wins. The three kill switches that `hook-flags.cjs` derives from the short `skill-advisor` concern slug keep their spelling.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| [YOUR_VALUE_HERE: path] | [YOUR_VALUE_HERE: Created/Modified/Deleted] | [YOUR_VALUE_HERE: What this change accomplishes] |
+| `.skilled/skills/system-skilled-advisor/` | Moved | Folder, `name`, `skill_id`, package name and 101 machine-read files |
+| `.skilled/bin/system-skilled-advisor-launcher.cjs` | Moved and modified | New paths and service name, alias helper called first |
+| `.opencode/plugins/system-skilled-advisor.js` | Moved and modified | New plugin id, alias function, legacy config file fallback |
+| `.skilled/bin/lib/legacy-advisor-env.cjs` | Created | CommonJS environment alias helper |
+| `.skilled/bin/legacy-advisor-env.vitest.ts` | Created | Tests the CommonJS helper |
+| `runtime/lib/legacy-env-aliases.ts` | Created | TypeScript alias helper, imported first by the server, the CLI and the projection |
+| `runtime/tests/legacy-env-aliases.vitest.ts` | Created | Tests the TypeScript helper |
+| `runtime/scripts/skill_advisor.py` | Modified | Python alias block after `import os` |
+| 11 tracked symlinks | Retargeted | Point at the new folder and plugin paths |
 <!-- /ANCHOR:what-built -->
 
 ---
 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
-<!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-[YOUR_VALUE_HERE: How was this tested, verified and shipped? What was the rollout approach?]
+The worktree's own daemon was stopped first and the five suites were run for a baseline. The orchestrator did the `git mv` and the symlink retargets. Eight Vibe workers on `deepseek-flash` made the file edits in two waves of four, and each export record read `exit_code` 0 and `outcome` `finished`. The orchestrator then reviewed the diff: every changed line outside the alias helpers is a pure old-to-new rename. The residue, symlink and frozen-file checks ran last.
 <!-- /ANCHOR:how-delivered -->
 
 ---
 
 <!-- ANCHOR:decisions -->
 ## Key Decisions
-<!-- FILL: Write one decision per row. Give the reason, not the label. GOOD: Option over environment variable: one run can pick a different count without editing config. WEAK: Used the best approach. -->
 
 | Decision | Why |
 |----------|-----|
-| [YOUR_VALUE_HERE: What was decided] | [YOUR_VALUE_HERE: Active-voice rationale with specific reasoning] |
+| Kill-switch names `SYSTEM_SKILL_ADVISOR_DISABLED`, `_HOOK_DISABLED` and `_PLUGIN_DISABLED` keep their spelling | `hook-flags.cjs` builds them from the concern slug `skill-advisor`, which is the kept short token; phase 002 adds the new spellings as accepted aliases |
+| The alias helpers apply on import and are imported first | `projection.ts` reads the environment at module load, so a call after the imports would be too late |
+| The legacy socket-directory lookup goes in the IPC bridge, not in each client | The socket path is scoped by a hash under the directory, and the bridge is the one place that computes it |
 <!-- /ANCHOR:decisions -->
 
 ---
 
 <!-- ANCHOR:verification -->
 ## Verification
-<!-- FILL: Write one check per row with the exact output. GOOD: `ls logs/archive | wc -l` after `--keep 3`: 3. After a plain run: 10. Suite: PASSED. WEAK: All tests pass. -->
 
 | Check | Result |
 |-------|--------|
-| [YOUR_VALUE_HERE: Validation, lint, tests, manual check] | [YOUR_VALUE_HERE: PASS/FAIL with specifics] |
+| Residue over the phase scope | 125 lines, all classed in `scratch/kept-lines.txt` (F2 regenerated, F1 baseline, K3 config fallback) |
+| Symlinks | 11 `ok`, 0 `BROKEN` |
+| Frozen files | 85 files moved, 0 insertions, 0 deletions |
+| `npm run typecheck` in the runtime | exit 0 |
+| `node --check` on launcher and plugin | exit 0 |
+| Suites against baseline | Not compared yet: phase 004 does that after the rebuilds. A run straight after this phase failed 69 advisor tests, as expected while the outside consumers and `dist/` still point at the old path |
 <!-- /ANCHOR:verification -->
 
 ---
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-<!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **[YOUR_VALUE_HERE: Limitation]** [YOUR_VALUE_HERE: Specific detail with workaround if one exists.]
+1. **The tree does not build or pass its suites until phase 004.** Phase 002 updates the outside consumers and phase 004 rebuilds `dist/`. Until then, do not merge the branch.
 <!-- /ANCHOR:limitations -->
 
 ---

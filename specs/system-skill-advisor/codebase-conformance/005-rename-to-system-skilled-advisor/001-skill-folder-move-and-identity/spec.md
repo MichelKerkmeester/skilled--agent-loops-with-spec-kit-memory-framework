@@ -30,7 +30,7 @@ The advisor skill is named `system-skill-advisor` while its siblings are `system
 | ------- | ------- |
 | **Level** | 3 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | Set by decision D-002 in `../decision-record.md`; phases 001 to 004 share one branch |
 | **Parent Spec** | ../spec.md |

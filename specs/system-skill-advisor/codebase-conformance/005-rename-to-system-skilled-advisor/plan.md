@@ -133,6 +133,7 @@ The new name is canonical everywhere. Each reader accepts the old name as a fall
 - **Socket directory**: the default becomes `/tmp/system-skilled-advisor`. A client that finds no socket in the new directory tries `/tmp/system-skill-advisor`. The daemon binds only the new directory.
 - **Service id**: the launcher announces `system-skilled-advisor`. The IPC bridge accepts both ids.
 - **Plugin ids**: `PLUGIN_ID` and `definePlugin` take the new id. The user config file is read from `system-skilled-advisor.json`, and from `system-skill-advisor.json` when the new file is absent.
+- **Kill switches**: `SYSTEM_SKILL_ADVISOR_DISABLED`, `SYSTEM_SKILL_ADVISOR_HOOK_DISABLED` and `SYSTEM_SKILL_ADVISOR_PLUGIN_DISABLED` are not long-id names. `hook-flags.cjs` builds the canonical one from the concern slug `skill-advisor`, which is the kept short token, so they keep their spelling, and the `SYSTEM_SKILLED_ADVISOR_` spellings of the same three are added to that concern's accepted aliases. Found during phase 001.
 - **`system_skill_advisor`**: the decommissioned MCP server name. Lists that exempt or forbid it gain `system_skilled_advisor` beside it, and the decommission invariants assert neither name returns.
 - **Tests**: one test per family proves the old name still works and the new name wins when both are set.
 <!-- /ANCHOR:phases -->
