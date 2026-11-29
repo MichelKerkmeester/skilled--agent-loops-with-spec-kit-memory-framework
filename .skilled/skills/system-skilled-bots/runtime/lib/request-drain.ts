@@ -299,8 +299,16 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     }
     switch (route.kind) {
       case 'stop': {
-        const released = releaseClaim(folders, name);
-        if (!released.ok) return released;
+        // A chat request is never put back, because a second dispatch would answer the conversation twice.
+        if (request.source === CHAT_SOURCE) {
+          const quarantine: Route = { kind: 'quarantine', reason: lastCause(outcome), detail: null };
+          const moved = quarantineRequest(folders, name, request.id, quarantine.reason, quarantine.detail);
+          if (!moved.ok) return moved;
+          lines.push({ requestId: request.id, outcome: 'quarantined', reason: quarantine.reason, runId, run: outcome, reply: appendReply(stateRoot, identity, request, outcome, quarantine) });
+        } else {
+          const released = releaseClaim(folders, name);
+          if (!released.ok) return released;
+        }
         return { ok: false, reason: 'drain-stopped', detail: route.detail };
       }
       case 'done': {
