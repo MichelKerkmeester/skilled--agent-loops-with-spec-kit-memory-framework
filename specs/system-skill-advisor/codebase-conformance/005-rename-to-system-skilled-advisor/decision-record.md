@@ -56,6 +56,7 @@ _memory:
 | Q012 | You run for cli pi, opencode and vibe and codex | AC-003 is checked by live headless sessions on Pi, OpenCode, Vibe and Codex, which this session dispatches from the worktree. Claude and the other runtimes are not part of this check. | AC-003 covers four of six runtimes | AC-003 |
 | Q013 | Cursor we skip | AC-003 drops the Cursor live session. Claude Code was also checked live; DSH's dispatch shape skips the brief by design, so its live check is open. | Cursor's host loader is not live-checked | AC-003 |
 | Q014 | Accept the hook check (Recommended) | DSH counts for AC-003 through its passing headless hook check, because a dispatched DSH run is a fan-out leaf whose advisor hook skips the brief by design. | No live DSH session | AC-003 |
+| Q015 | Full sequence (Recommended) | Push the closing evidence, back up the primary graph DB and stop the old daemon, merge PR #109, rebuild in the primary checkout, then phase 005 and the private alignment files. Rollback: revert the merge commit and restart the old launcher. | Main gains the rename | All phases |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -503,6 +504,26 @@ Skip DSH like Cursor
 Answer:
 ```text
 Accept the hook check (Recommended)
+```
+
+### Q015
+<!-- source: claude:76b1c47b-e35c-453b-a643-426e724fa7bd:AskUserQuestion -->
+
+Question:
+```text
+How far should the merge sequence go: push, daemon stop with DB backup, merge PR #109, primary rebuild, phase 005 and the private files?
+```
+
+Options:
+```text
+Push only, I merge
+Full sequence (Recommended)
+Hold everything
+```
+
+Answer:
+```text
+Full sequence (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
