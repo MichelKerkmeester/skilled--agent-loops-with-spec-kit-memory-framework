@@ -84,8 +84,8 @@ Neither guide exists yet, and 016's research output is not on this branch, so th
 ## 3. SCOPE
 
 ### In Scope
-- Write `INSTALL-GUIDE.md` with the ten H2 sections of `plan.md` section 4.1, numbered 0 to 9, where every install step carries a check.
-- Write `USER-GUIDE.md` with the twelve H2 sections of `plan.md` section 4.2, task-led from the first bot through to the related documents.
+- Write `INSTALL-GUIDE.md` with the ten H2 sections of `plan.md` section 3.1, numbered 0 to 9, where every install step carries a check.
+- Write `USER-GUIDE.md` with the twelve H2 sections of `plan.md` section 3.2, task-led from the first bot through to the related documents.
 - Add one link line to each guide in `.skilled/skills/system-skilled-bots/README.md` section 3 and `SKILL.md` section 5.
 - Run every `bash` block outside MESSAGING CLIENTS in a `mktemp -d` world with its own checkout, home and state root (D7, D8), and record each run.
 - Read every claim in both guides against the code in one Fable medium pass, and run the voice check on both guides (D12).
@@ -158,7 +158,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 |----|-------------|------------|
 | REQ-001 | The build starts only after 015 and 016 have merged. | AC-001 |
 | REQ-002 | `INSTALL-GUIDE.md` exists at the skill root, passes the `install_guide` class and keeps the install-guide contract test green. | AC-002 |
-| REQ-003 | `USER-GUIDE.md` exists at the skill root, passes the `readme` class and holds the twelve H2 sections of section 4.2 in order. | AC-003 |
+| REQ-003 | `USER-GUIDE.md` exists at the skill root, passes the `readme` class and holds the twelve H2 sections of `plan.md` section 3.2 in order. | AC-003 |
 | REQ-004 | Neither guide holds a spec id, a `specs/` path or phase talk. | AC-004 |
 | REQ-005 | Every refusal name after `bots: ` and every `--flag` in the guides exists in `bots.cjs`, `runtime/lib/*.ts`, `scripts/bot-check.cjs` or the crate source. Four external-tool flags are excepted by name. | AC-005 |
 | REQ-006 | A Fable medium pass reads every claim in both guides against the code and records zero wrong claims after fixes. | AC-006 |
@@ -197,7 +197,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | 015 and 016 merged into `system-skilled-bots` | High | T001 checks 015's registry and 016's `research.md` and stops the build if either fails |
-| Risk | 015 changes a refusal name, an exit code, a printed line or a key after this plan | Med | T002 captures the merged surface and its diff from `a332282c0c5`. Every literal in section 4 is re-read from that capture before a writer uses it, and V-005 fails on a name the code no longer holds |
+| Risk | 015 changes a refusal name, an exit code, a printed line or a key after this plan | Med | T002 captures the merged surface and its diff from `a332282c0c5`. Every literal in `plan.md` section 3 is re-read from that capture before a writer uses it, and V-005 fails on a name the code no longer holds |
 | Risk | 015 changes routing or the hub `SKILL.md` | Med | Re-read `SKILL.md` section 5 and `README.md` section 3 before T019 and T020, and re-run the two routing checks |
 | Risk | The plan's inferred items are wrong | Med | T003 settles all seven with a `file:line` before any guide states them |
 | Risk | An example run touches real state | High | `stateRoot` and `HOME` both point into the world, secrets use `--store file`, and AC-008 searches the transcripts for the real state root path. Recipe 1 does write one real job file to `~/Library/LaunchAgents`, as the playbook does, and V-008 proves it is gone |

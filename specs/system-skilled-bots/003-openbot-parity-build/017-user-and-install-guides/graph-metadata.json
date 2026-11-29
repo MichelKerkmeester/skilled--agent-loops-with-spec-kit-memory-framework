@@ -203,7 +203,7 @@
     ],
     "causal_summary": "The skill has a `README.md` and mode references written for agents, but no install guide and no task-led user guide",
     "created_at": "2026-11-29T13:50:20Z",
-    "last_save_at": "2026-11-29T14:02:32.348Z",
+    "last_save_at": "2026-11-29T14:16:53.691Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,13 +214,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:6a02c5b98d0e48033d0df463029d0363079621bad4f52c867ce9492142a29f1e",
+    "source_fingerprint": "sha256:7103b0116d260b1171b983ae4a2773ac95ee4b46fa1ea8e0e6a84f71c2679b38",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ff307dd0f484a07b162ddfa8d6961955b7e5ad89b725029d4b9951ac3cab6c78",
-      "plan.md": "68e35b004656887e963ceb0b8893fcd7ca5c7f706b3cf109efddce04fe8bb553",
-      "tasks.md": "c754b8fe4c94a07c4d2f9f7dc71ab2ab511865c5d0779a6b30749a83aec5e2c0",
-      "implementation-summary.md": "4b0cfffdb4829920771b4c1aeed03aef47dd67e5d4fafc0c8c1be5147f3c231a"
+      "spec.md": "727ea06df649f1958479c0c693e7ced6ab307a5e96d2ca292193c1bbcf364088",
+      "plan.md": "6d91547f96b73c5345a0c3ea3068318b610f23f7a262882c04594455a8570da3",
+      "tasks.md": "3a22fb714c90b281a08f2a790856b435c59869312257e431b933ed2d1b38d886",
+      "implementation-summary.md": "aa29adac6c68654996dc18ae4ec13cfe73840578ca5619c03271abee19b06057"
     },
     "last_active_at": null
   }

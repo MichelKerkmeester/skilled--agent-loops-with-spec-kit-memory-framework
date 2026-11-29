@@ -38,7 +38,7 @@ Every bots command in a task runs as `env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN
 
 - [ ] T001 Confirm 015 and 016 have merged, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `node -e "const s=require('./$P/015-deep-review/review/deep-review-findings-registry.json').findingsBySeverity;console.log(s.P0,s.P1)"` prints `0 0`, and `ls $P/016-improvement-research/research/research.md` exits 0. If either fails, stop.
 - [ ] T002 [P] Capture the surface as merged (`$F/scratch/surface.md`): the full `bots --help` text, every refusal name in `bots.cjs` and `runtime/lib/*.ts`, the key table of the crate `README.md`, and `git diff --stat a332282c0c5 HEAD -- .skilled/bin/bots.cjs $SK/runtime/lib .skilled/crates/bots-tui/src`. Verify: `rg -c '^exit codes: ' $F/scratch/surface.md` prints `1`.
-- [ ] T003 [P] Settle the plan's inferred items (`$F/scratch/confirmed.md`), one row each with a `file:line`: the smallest set of `npm ci` roots, schedules being macOS only, the Slack suffix, who drains a chat-started request on each of the four transports, no multi-bot workflow key, no HTTP trigger, and where the post-commit hook is installed. Verify: `rg -c '^\| [^|]+ \| (confirmed|changed) \| [^|]+:[0-9]+' $F/scratch/confirmed.md` prints `7`.
+- [ ] T003 [P] Settle the plan's inferred items (`$F/scratch/confirmed.md`), one row each with a `file:line`: the smallest set of `npm ci` roots, schedules being macOS only, the Slack suffix, who drains a chat-started request on each of the four transports (one row covers who drains on all four transports), no multi-bot workflow key, no HTTP trigger, and where the post-commit hook is installed. Verify: `rg -c '^\| [^|]+ \| (confirmed|changed) \| [^|]+:[0-9]+' $F/scratch/confirmed.md` prints `7`.
 - [ ] T004 [P] Read 016's `research.md` and list each opportunity that names operator friction in the CLI, the screen, a channel or routines (`$F/scratch/research-notes.md`), with the guide section that should explain it. Verify: `rg -c '^\| IO-[0-9]{2} \|' $F/scratch/research-notes.md` prints at least `1`, or the file holds the line `No opportunity touches the guides.`
 <!-- /ANCHOR:phase-1 -->
 
@@ -62,7 +62,7 @@ Every guide brief names its section rows from `plan.md` section 3, the source fi
 - [ ] T012 Write `INSTALL-GUIDE.md` brief 2: sections 3 and 4 (`$SK/INSTALL-GUIDE.md`). Verify: `rg -c '^## [3-4]\. ' $SK/INSTALL-GUIDE.md` prints `2`.
 - [ ] T013 Write `INSTALL-GUIDE.md` brief 3: sections 5 to 9 (`$SK/INSTALL-GUIDE.md`). Verify: `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0, and `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10`.
 - [ ] T014 [P] Write `USER-GUIDE.md` brief 1: frontmatter, sections 1 to 3 (`$SK/USER-GUIDE.md`). Verify: `rg -c '^## [1-3]\. ' $SK/USER-GUIDE.md` prints `3`.
-- [ ] T015 Write `USER-GUIDE.md` brief 2: sections 4 and 5 (`$SK/USER-GUIDE.md`). Verify: `rg -c '^## [4-5]\. ' $SK/USER-GUIDE.md` prints `2`.
+- [ ] T015 Write `USER-GUIDE.md` brief 2: sections 4 and 5 (`$SK/USER-GUIDE.md`). If the merged code's detail text for U-11 still says `this phase`, the guide names the refusal `grant-scope-unsupported` and prints no detail text. Otherwise it copies the line. Verify: `rg -c '^## [4-5]\. ' $SK/USER-GUIDE.md` prints `2`.
 - [ ] T016 Write `USER-GUIDE.md` brief 3: section 6 (`$SK/USER-GUIDE.md`). Verify: `rg -c '^## 6\. THE TERMINAL APP$' $SK/USER-GUIDE.md` prints `1`.
 - [ ] T017 Write `USER-GUIDE.md` brief 4: section 7 (`$SK/USER-GUIDE.md`). Verify: `rg -c '^## 7\. MESSAGING CLIENTS$' $SK/USER-GUIDE.md` prints `1`.
 - [ ] T018 Write `USER-GUIDE.md` brief 5: sections 8 to 12 (`$SK/USER-GUIDE.md`). Verify: `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0, and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12`.
@@ -91,7 +91,7 @@ The commit gate raises the `README.md` version itself. `SKILL.md` keeps `1.0.0.0
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] T021 Write `$E/example-runs.md` with one table. Block ids are assigned in order of appearance: `I-01` is the first `bash` fence of the install guide and `U-01` the first of the user guide. A block whose text differs from its transcript's command is run again first.
+- [ ] T021 Write `$E/example-runs.md` with one table. Block ids are assigned in order of appearance: `I-01` is the first `bash` fence of the install guide and `U-01` the first of the user guide. A block whose text differs from its transcript's command is run again first. Verify: V-007 in `acceptance-criteria.md` prints `0 true true`.
 
   ```markdown
   | Block | Section | State | Exit | Transcript | First line printed, or the reason it was not run |
@@ -101,7 +101,7 @@ The commit gate raises the `README.md` version itself. `SKILL.md` keeps `1.0.0.0
   ```
 - [ ] T022 Fable medium, one pass per guide. Read every claim against the code and run the judgment pass of the Human Voice Rules. Write `$E/claim-review.md` (`| Guide | Claims checked | Wrong | Model | Effort |`) and `$E/voice.md` (`| Guide | Lines | Hard blockers | Deductions | Verdict |`), plus one finding line per wrong claim with its `file:line`. Verify: `ls $E/claim-review.md $E/voice.md` exits 0.
 - [ ] T023 Fix every finding, one worker per guide (`$SK/INSTALL-GUIDE.md`, `$SK/USER-GUIDE.md`). Run a changed block again. Then repeat T021's table and T022's pass, until `Wrong` reads `0` and the verdict reads `publish`. Verify: AC-006's and AC-012's checks in `acceptance-criteria.md`.
-- [ ] T024 Run the gates, mark each acceptance row, write `implementation-summary.md`, set the parent map's 017 status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+- [ ] T024 Run the gates, mark each acceptance row, write `implementation-summary.md` and keep the `Base:` line T001 wrote, set the parent map's 017 status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---

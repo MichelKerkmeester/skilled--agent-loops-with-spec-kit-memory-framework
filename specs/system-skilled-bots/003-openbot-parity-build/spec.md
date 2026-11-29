@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Build OpenBot parity for skilled bots from the 002 research: activity, routines, terminal screen, workspace, memory, approvals, apps, vault, skills and chat"
-description: "Sixteen phases that close the OpenBot parity gaps the 002 research ranked, from the activity view and actor field through routines, a Rust terminal screen, memory, approvals, apps, vault, skills, conversations and messaging channels, then a folder architecture pass, the operator scenario corpus, the skills and doc alignment and one deep review, then one improvement research run."
+description: "Seventeen phases that close the OpenBot parity gaps the 002 research ranked, from the activity view and actor field through routines, a Rust terminal screen, memory, approvals, apps, vault, skills, conversations and messaging channels, then a folder architecture pass, the operator scenario corpus, the skills and doc alignment and one deep review, then one improvement research run and the install and user guides."
 trigger_phrases:
   - "openbot parity build phase parent spec"
 importance_tier: "important"
@@ -101,7 +101,7 @@ Close each gap the 002 research ranked, one child phase per gap, so a small team
 - **Recording a skill from a demonstration** (§8, open question 6): no counterpart and no design.
 
 ### Files to Change
-Per-phase detail lives in each child's `plan.md`. This table is the audit trail of the surfaces the fifteen phases touch.
+Per-phase detail lives in each child's `plan.md`. This table is the audit trail of the surfaces the sixteen file-changing phases touch. 016 changes no file.
 
 | File Path | Change Type | Phase | Description |
 |-----------|-------------|-------|-------------|
@@ -124,6 +124,7 @@ Per-phase detail lives in each child's `plan.md`. This table is the audit trail 
 | `.skilled/commands/assets/local-doc-alignment/topics.json` | Modify | 014 | The `system-skilled-bots` topic: its title, `terms`, three `codeRoots` and the three package checks |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/` | Create | 001-014 | The shared shapes every phase reads: `records.md`, `cli-json.md`, `versioning.md`, `refusals.md`, `prompt-sections.md`, `answer-seam.md`, `runtime-architecture.md`, `decisions.md` and one golden per record in `fixtures/` |
 | `.skilled/bin/bots.cjs`, `runtime/lib/` and the phase docs | Modify | 015 | The fix for every P0 and P1 the review reports, and the re-run of the affected tests |
+| `.skilled/skills/system-skilled-bots/INSTALL-GUIDE.md`, `USER-GUIDE.md`, `README.md` and `SKILL.md` | Create/Modify | 017 | The two operator guides at the skill root, and one link line to each in the skill `README.md` and `SKILL.md` |
 
 > **State root:** the state root is the unit of backup, and `bots status --rebuild` is the only repair.
 
@@ -276,7 +277,7 @@ Each row is a unit, the units it waits for and the exact output it needs. Merged
 | 015 | 014 | A clean 014, so the review reads a checked surface [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/plan.md:134] |
 | 017 | 015 and 016 | The merged, reviewed code and 016's `research/research.md` |
 
-**Critical path.** The edges alone give a longest chain of 13 waves: 001, 004, 005, 006, 011.003, 011.004, 011.005, 011.006, 011.007, 012, 013, 014 and 015. The file rule makes it 17. The runtime lane holds 14 units. Eleven of them write `bots.cjs` and nine write `runner.ts`, so they cannot share a wave. Only 007 can share a wave with another runtime unit, and only with 011.003. Every other file-disjoint pair is joined by a chain of edges, such as 004 and 011.003 through 005 and 006. The runtime lane therefore takes 13 waves, and 012, 013, 014 and 015 add four. The realised path is 001, 002, 004, 005, 006, 007, 008, 011.004, 009, 010.002, 011.005, 011.006, 011.007, 012, 013, 014 and 015, which is 17 waves. 002 takes W2 because it shares `runner.ts` with 004. 008 must merge before 011.004 and 011.005, and 010.002 before 011.005. 009 shares a file with every runtime unit, so it takes a wave of its own.
+**Critical path.** The edges alone give a longest chain of 14 waves: 001, 004, 005, 006, 011.003, 011.004, 011.005, 011.006, 011.007, 012, 013, 014, 015 and 017. The file rule makes it 18. The runtime lane holds 14 units. Eleven of them write `bots.cjs` and nine write `runner.ts`, so they cannot share a wave. Only 007 can share a wave with another runtime unit, and only with 011.003. Every other file-disjoint pair is joined by a chain of edges, such as 004 and 011.003 through 005 and 006. The runtime lane therefore takes 13 waves, and 012, 013, 014, 015 and 017 add five. The realised path is 001, 002, 004, 005, 006, 007, 008, 011.004, 009, 010.002, 011.005, 011.006, 011.007, 012, 013, 014, 015 and 017, which is 18 waves. 002 takes W2 because it shares `runner.ts` with 004. 008 must merge before 011.004 and 011.005, and 010.002 before 011.005. 009 shares a file with every runtime unit, so it takes a wave of its own.
 
 ### Wave schedule
 
@@ -303,7 +304,7 @@ A wave is a round. It lasts as long as its slowest unit, and a unit may open ins
 | W17 | 015 at 5 | Every file a fix touches | Runs alone. Its wave 1 replaces a lineage whose executor is out with `--count=2` on the next one, by its own rule, and stops rather than run Vibe as the only executor group [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/tasks.md:127] |
 | W18 | 017 at 3 | The hub `README.md` and `SKILL.md` | Runs alone, after 015 and 016 have merged |
 
-**The slip rule.** Two crate units own a file in the runtime lane's chain. 003.002 owns `bots.cjs` in W3, ahead of 005. 003.006 owns the hub `SKILL.md` in W7, ahead of 010.002. Neither may stall that lane. When 004 opens, the orchestrator runs `rg -n '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/key-map.md`. If it prints no line, 003.002 leaves W3 and opens in W13 beside 011.007, the next wave whose units leave `bots.cjs` free. Every later crate unit then moves ten waves: 003.003 to W14, 003.004 to W15, 003.005 to W16, 003.006 to W17 and 010.003 to W18. 012, 013, 014 and 015 take W19, W20, W21 and W22. A held 003.002 or 003.006 is handled the same way. Its branch stays unmerged as evidence, its shared file passes to the next owner and it reopens after the operator's repair from a fresh worktree, in the next wave whose units leave that file free, with its tasks dispatched again. It then edits on top of every owner that went before it.
+**The slip rule.** Two crate units own a file in the runtime lane's chain. 003.002 owns `bots.cjs` in W3, ahead of 005. 003.006 owns the hub `SKILL.md` in W7, ahead of 010.002. Neither may stall that lane. When 004 opens, the orchestrator runs `rg -n '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/key-map.md`. If it prints no line, 003.002 leaves W3 and opens in W13 beside 011.007, the next wave whose units leave `bots.cjs` free. Every later crate unit then moves ten waves: 003.003 to W14, 003.004 to W15, 003.005 to W16, 003.006 to W17 and 010.003 to W18. 012, 013, 014 and 015 take W19, W20, W21 and W22, and 017 takes W23. A held 003.002 or 003.006 is handled the same way. Its branch stays unmerged as evidence, its shared file passes to the next owner and it reopens after the operator's repair from a fresh worktree, in the next wave whose units leave that file free, with its tasks dispatched again. It then edits on top of every owner that went before it.
 
 Three child tables name more workers than their phase row above. 003.002 names 5 and 003.003 names 4 against the 003 row's 3. 011.002 names 5 against the 011 row's 4. The counts here follow the child tables, because goal.md ranks child detail above a summary of it. The phase row still sets each phase's executor, model and effort.
 
@@ -389,7 +390,7 @@ Every unit's primary is `cli-mistral-vibe` at `deepseek-flash`. The mode's `SKIL
 1. Ask the workspace question and wait for the answer.
 2. Record the baseline on `main`: `(cd .skilled/skills/system-skilled-bots/runtime && npm test)`, `(cd .skilled/skills/system-skilled-bots/runtime && npm run typecheck)` and the Summary line of `validate.sh --strict` for this folder. Every later no-regression claim is a delta against these three.
 3. Run the Vibe preflight above. Treat `cli-opencode` as out of usage until the operator says OpenCode Go has reset, because its monthly limit ran out on 2026-11-25. It is the third rung on every ladder, so a wave that falls past `cli-pi` skips it and goes to `cli-devin`.
-4. Ask the operator for the two key map approvals. 003.002 needs 003.001's approval before 004 opens, and a later approval moves the build from 17 waves to 22 under the slip rule, so this one is on the critical path. 010.003 needs 010.001's delta approval at W11. After 003.006 merges, ask for the hand answer its acceptance step names.
+4. Ask the operator for the two key map approvals. 003.002 needs 003.001's approval before 004 opens, and a later approval moves the build from 18 waves to 23 under the slip rule, so this one is on the critical path. 010.003 needs 010.001's delta approval at W11. After 003.006 merges, ask for the hand answer its acceptance step names.
 
 **Each wave:**
 
@@ -411,12 +412,12 @@ Every unit's primary is `cli-mistral-vibe` at `deepseek-flash`. The mode's `SKIL
 
 | Measure | One unit after another | This schedule |
 |---------|------------------------|---------------|
-| Rounds | 28, one per unit | 17 waves |
+| Rounds | 29, one per unit | 18 waves |
 | Units at once | 1 | 3 by the table, in W1, W2 and W6 |
 | Workers at once | 5, in 003.002, 011.002 or 015 | 10, in W6 |
-| Critical path | 28 units | 17 waves. The edges alone would allow 13, and a late 003.001 approval makes it 22 |
+| Critical path | 29 units | 18 waves. The edges alone would allow 14, and a late 003.001 approval makes it 23 |
 
-The four waves between 13 and 17 are the price of the file rule, not of the schedule. Only a change to the phase plans could buy them back, for example by moving each phase's `bots.cjs` verb entry and `runner.ts` hook into one integration unit per file. That is a plan amendment for the operator, and nothing in this section assumes it.
+The four waves between 14 and 18 are the price of the file rule, not of the schedule. Only a change to the phase plans could buy them back, for example by moving each phase's `bots.cjs` verb entry and `runner.ts` hook into one integration unit per file. That is a plan amendment for the operator, and nothing in this section assumes it.
 <!-- /ANCHOR:build-orchestration -->
 
 ---

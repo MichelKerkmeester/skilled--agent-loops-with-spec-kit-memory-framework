@@ -72,7 +72,7 @@ W1 confirms the two upstream phases merged and captures the merged surface, the 
 
 **Names in examples.** Bot ids are single words: `digest`, `triage`, `reviewer`, `collect`, `writer`. `bots` means `node .skilled/bin/bots.cjs`, said once per guide.
 
-#### 4.1 `INSTALL-GUIDE.md`
+#### 3.1 `INSTALL-GUIDE.md`
 
 Frontmatter: `title`, `description`, `version: 1.0.0.0`. Model: `.skilled/skills/system-skill-advisor/INSTALL-GUIDE.md`. H2 sections are numbered, uppercase and separated by `---`.
 
@@ -92,9 +92,9 @@ Frontmatter: `title`, `description`, `version: 1.0.0.0`. Model: `.skilled/skills
 Two things in this outline are inferred and are confirmed in T003 (W1) before the guide says them:
 
 - Which of the four `npm ci` roots a run needs. CI installs all four, and T005 proves the smallest set in a scratch clone.
-- That schedules are macOS only. I saw only launchd code in the installer.
+- That schedules are macOS only. Only launchd code was found in the installer.
 
-#### 4.2 `USER-GUIDE.md`
+#### 3.2 `USER-GUIDE.md`
 
 Frontmatter: `title`, `description`, `trigger_phrases`, `version: 1.0.0.0`. The first H2 is OVERVIEW and the last matches "related". It has no table of contents and no anchor navigation, because the `readme` class forbids both.
 
@@ -124,7 +124,7 @@ Each names its refusal. Sources: `assets/bot-template.txt`, `runtime/lib/definit
 - U-08 `bots inbox`
 - U-09 `bots answer`, with `bots: item <id> answered; resume request <id> enqueued`
 - U-10 `bots drain`
-- U-11 `bots answer <id> yes --scope always`, refused `grant-scope-unsupported`
+- U-11 `bots answer <id> yes --scope always`, refused `grant-scope-unsupported`. If the merged code's detail text still says `this phase`, the guide names the refusal `grant-scope-unsupported` and prints no detail text. Otherwise it copies the line.
 - U-12 `bots chat digest --message "..."`
 - U-13 `bots chat digest --transcript`
 
@@ -155,7 +155,7 @@ The frame is the 80-column "Shell, Activity tab, rows" frame copied byte for byt
 
 **12. RELATED DOCUMENTS.** `INSTALL-GUIDE.md`, the four mode references, the template, the feature catalog.
 
-#### 4.3 MESSAGING CLIENTS in full (section 7)
+#### 3.3 MESSAGING CLIENTS in full (section 7)
 
 Sources for every subsection: `runtime/lib/channel.ts` (`CAPABILITY_MATRIX`, `REPLIES`), `channel-link.ts`, `channel-approval.ts`, `channel-queue.ts`, the five transport files, `bots.cjs` `channelVerb` and `listenVerb`, and `$SK/bots-run/references/messaging-channels.md`. That reference still says "this phase" in places, so its wording is not copied.
 
@@ -189,8 +189,8 @@ Facts every channel section states:
 Each provider section's commands are `bash` blocks recorded `not-run` with the reason `needs a provider account`, and the section carries the sentence `Documented, not run here.` These are U-22 to U-25.
 
 Two things here are inferred and checked in T003:
-- The Slack `-bot` suffix. I read it in the reference, not in `channel-slack.ts`.
-- That a queued chat run waits for `bots drain` or the drain job. `channel-telegram.ts` contains no drain call, and I did not check the other three transports.
+- The Slack `-bot` suffix. It was read in the reference, not in `channel-slack.ts`.
+- That a queued chat run waits for `bots drain` or the drain job. `channel-telegram.ts` contains no drain call, and the other three transports were not checked.
 
 **7.7 The terminal transport.** `bots channel listen terminal` needs no account and no link. It prints open items, takes `1`, `YES` or `NO` for the newest one, and sends any other line to a bot as a chat message. With one bot the line goes to that bot. With several it must start with `@<bot-id>`. Run for real: U-26, a parked item answered by `printf '1\n' | bots channel listen terminal`, with the `Answer 1 recorded...` line.
 
@@ -203,7 +203,7 @@ Two things here are inferred and checked in T003:
 
 Run: U-27 is the Signal stand-in daemon from playbook scenario `channels/queue-unknown-not-retried.md`, with no account. If the builder prefers, the same result comes from `runChannelVerb` with a fake `fetch`. Either counts as the fake transport, and the row names which was used.
 
-#### 4.4 LOOPS AND WORKFLOWS in full (section 8)
+#### 3.4 LOOPS AND WORKFLOWS in full (section 8)
 
 **8.1 What you can build with.** One table with the header `| Mechanism | Exists | How you use it |`.
 
@@ -269,7 +269,7 @@ Follow the ordered tasks in `tasks.md`. The build starts only when T001 passes.
 | W6 | T023 | `cli-mistral-vibe` | 2 | One fix worker per guide |
 | W7 | T024 | The orchestrator | 1 | Gates and the close |
 
-- **W1, gate and reads**: T001 confirms 015 and 016 merged and writes `Base: <sha>`, T002 captures the surface, T003 settles the inferred items and T004 lists the research friction. Exit check: the 015 registry prints `0 0`, `$P/016-improvement-research/research/research.md` exists, `rg -c '^exit codes: ' $F/scratch/surface.md` prints `1`, `rg -c '^\| [^|]+ \| (confirmed|changed) \| [^|]+:[0-9]+' $F/scratch/confirmed.md` prints `7` and `rg -c '^\| IO-[0-9]{2} \|' $F/scratch/research-notes.md` prints at least `1`.
+- **W1, gate and reads**: T001 confirms 015 and 016 merged and writes `Base: <sha>`, T002 captures the surface, T003 settles the inferred items and T004 lists the research friction. Exit check: the 015 registry prints `0 0`, `$P/016-improvement-research/research/research.md` exists, `rg -c '^exit codes: ' $F/scratch/surface.md` prints `1`, `rg -c '^\| [^|]+ \| (confirmed|changed) \| [^|]+:[0-9]+' $F/scratch/confirmed.md` prints `7` and `rg -c '^\| IO-[0-9]{2} \|' $F/scratch/research-notes.md` prints at least `1`, or the file holds the line `No opportunity touches the guides.`
 - **W2, the example runs**: T005 writes the harness, T006 runs the install examples in a scratch clone, T007 runs the sections 2 to 5 and 9 examples, T008 runs the five recipes with the real install and uninstall, T009 runs the screen examples and the crate tests, T010 runs the channel host-side verbs, the terminal transport and the failed send. Exit check: `bash -n $F/scratch/world.sh` exits 0, `ls $E/transcripts/install-*.txt` lists at least nine files, `rg -l 'exit=' $E/transcripts/user-*.txt` lists at least seventeen files, `rg -c 'bots: removed ' $E/transcripts/recipe-1.txt` prints at least `1`, `rg -c 'ui-not-built' $E/transcripts/screen-refusal.txt` prints `1`, the cargo transcript ends `test result: ok`, `rg -c 'recorded for item' $E/transcripts/channel-terminal.txt` prints `1` and `rg -c 'is unknown: the send may have landed' $E/transcripts/channel-failed-send.txt` prints `1`.
 - **W3, the two guides**: T011 to T013 write `INSTALL-GUIDE.md` in three section briefs, T014 to T018 write `USER-GUIDE.md` in five. Exit check: `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0, `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0 and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12`.
 - **W4, the link lines**: T019 adds two rows to the `README.md` navigation table and T020 adds two bullets to the `SKILL.md` references. Exit check: `rg -c -e 'INSTALL-GUIDE\.md' -e 'USER-GUIDE\.md' $SK/README.md $SK/SKILL.md` prints `2` for each file.

@@ -68,6 +68,20 @@ Explain what the user gains, not what files you touched.]
 <!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
 [YOUR_VALUE_HERE: How was this tested, verified and shipped? What was the rollout approach?]
+
+### Deviations
+
+The planning unit wrote these docs from the Fable plan and recorded six deviations from it, each with its evidence.
+
+| # | Deviation | Evidence |
+|---|-----------|----------|
+| 1 | The plan's acceptance cells wrote alternation as `\|` inside table cells, which `rg` reads as a literal pipe. AC-004, AC-006, AC-012 and AC-013 split each alternation into separate `-e` patterns, and the P2 and P5 verify commands ran with the pipes unescaped | A two-row fixture: the escaped AC-006 pattern printed nothing with exit 1 and the split one printed `2`. The escaped AC-004 pattern missed `REQ-001`. The escaped AC-013 exclusion kept `README.md` and printed `2`, the split one printed `1` |
+| 2 | The orchestrator wrote the parent binding row for 017 itself, as step 4 of the `/create:goal` phase-add workflow, before the Vibe cuts landed | `goal.cjs packet` read `packet_durable_chars=4043` and `packet_budget=over` after the row alone, then `3996` and `ok` after the cuts |
+| 3 | The phase-map row that `create.sh` appended was replaced by the parent `spec.md` worker in the amendment step, not in the scaffold step | The appended row read `\| 17 \| 017-user-and-install-guides/ \| [Phase 17 scope] \| Pending \|`, and `rg -c -F '[Phase 17 scope]'` on the parent `spec.md` now prints nothing |
+| 4 | `plan.md` gained a five-line list of the recipe H3 titles, because the plan's outline names no `Recipe <digit>` and the P3 verify counts that text | `rg -c 'Recipe [1-5]'` over the plan's section 4 exits 1 with no output |
+| 5 | The plan gave no verify for T011, T012, T014 to T017 and T022, one shared verify for T019 and T020 and none in T023's own line. Those verifies were written in, and the plan's guide outlines sit in `plan.md` section 3 as subsections 3.1 to 3.4 | `rg -c '^- \[ \] T0' tasks.md` prints `24`, and every T line carries a `Verify:` |
+| 6 | The V-005 and V-007 label paragraphs in `acceptance-criteria.md` were rewritten out of the plan's first person, and the Q037 appendix fills its Options and Answer fences with the operator's quoted labels in place of the plan's paraphrase | The fence bodies are byte for byte the plan's, and Q037's source comment names no id beyond its own |
+
 <!-- /ANCHOR:how-delivered -->
 
 ---
