@@ -22,7 +22,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
@@ -219,6 +219,16 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 ### Research Context
 
 The deep-research run adds its bounded note here when it starts, and `research/research.md` stays the canonical output.
+
+<!-- BEGIN GENERATED: deep-research/spec-findings -->
+Fifteen iterations ran, five on `fable` and ten on `vibe`, and both lineages stopped on `maxIterationsReached`. `research/research.md` ranks 38 opportunities, 15 of them High value. The top five:
+
+- IO-01: wrap and scroll the approval overlay so nothing is approved unread.
+- IO-02: gate chat-started runs on the roster and lock roster writes.
+- IO-03: send one failure message per failure streak.
+- IO-04: name the floor refusal inside a checker failure.
+- IO-05: persist the skilled tree as a repository default.
+<!-- END GENERATED: deep-research/spec-findings -->
 <!-- /ANCHOR:questions -->
 
 ---

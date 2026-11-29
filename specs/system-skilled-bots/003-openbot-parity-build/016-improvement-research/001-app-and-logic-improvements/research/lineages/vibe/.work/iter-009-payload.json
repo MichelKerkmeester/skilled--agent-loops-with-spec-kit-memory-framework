@@ -1,0 +1,29 @@
+{
+  "iteration": 9,
+  "status": "complete",
+  "newInfoRatio": 0.92,
+  "noveltyJustification": "11 of 13 findings are fully new to this packet, 1 partially restates the record's actor field from iteration 2, and 1 withdraws an earlier finding.",
+  "keyQuestions": ["What does a run record carry, what does it omit, and can the operator reconstruct a day of work from the records alone?"],
+  "answeredQuestions": ["What does a run record carry, what does it omit, and can the operator reconstruct a day of work from the records alone?"],
+  "ruledOut": ["Reading the absent endedAt as a data-loss bug rather than a printed-duration gap", "Reading status --unregister as a delete rather than a hide"],
+  "focusTrack": "records",
+  "edgeCase": "contradictory-evidence",
+  "toolsUsed": ["Read", "Grep", "Bash", "WebSearch"],
+  "sourcesQueried": [".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:1", ".skilled/bin/bots.cjs:116", ".skilled/bin/bots.cjs:1163", ".skilled/bin/bots.cjs:1186", ".skilled/bin/bots.cjs:1826", ".skilled/bin/bots.cjs:1836", "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verb-and-record-map.md:40", "https://pushary.com/blog/ai-agent-audit-log-compliance"],
+  "findings": [
+    {"id": "f-iter009-001", "label": "The record has no end timestamp: DispatchSnapshot carries scheduledAt, dispatchedAt and latenessSeconds but no endedAt, so a wall-clock duration cannot be computed from the record and budget.measured.elapsedMinutes is the only duration, itself nullable.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:1"]},
+    {"id": "f-iter009-002", "label": "The budget block is the packet best honesty pattern: measured documents that an unknown cost is null, never zero, so it never reads as a free run, which is the shape every other optional field should copy.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:1"]},
+    {"id": "f-iter009-003", "label": "The record names the actor twice and the surface never: actor is who the run was recorded as and answeredBy is who answered the item it continues, so a resumed run names both people and still cannot say which surface either used.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:1"]},
+    {"id": "f-iter009-004", "label": "Three fields are optional and absent reads as none: actor, answeredBy and postRunCauses all document absent on a record written before the field, so a run with no post-run causes and a run recorded before the field existed are the same bytes.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:1"]},
+    {"id": "f-iter009-005", "label": "No verb prints a run history: the USAGE block offers status for every installed bot its last run and delivery and activity for a grouping, so a per-run list has to be read from the state root records folder by hand.", "sources": [".skilled/bin/bots.cjs:116", "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verb-and-record-map.md:40"]},
+    {"id": "f-iter009-006", "label": "The index is derived and the records are the source of truth: status --rebuild rebuilds the index from run records and reports how many files did not read and was left out, so a stale index is invisible until someone rebuilds.", "sources": [".skilled/bin/bots.cjs:1836"]},
+    {"id": "f-iter009-007", "label": "status --unregister hides rather than deletes: the printed line reads its rows are hidden from status and nothing was deleted, so a hidden identity records still count in any hand count of the records folder.", "sources": [".skilled/bin/bots.cjs:1826"]},
+    {"id": "f-iter009-008", "label": "The evidence block is a pointer set, not a summary: six locations plus an optional worktree block, so the operator must open each path to learn what a run actually produced.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:1"]},
+    {"id": "f-iter009-009", "label": "The posture block records skills by name and digest and secrets by name only, never a value or a body, which is the right shape for a record that may be shared.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:1"]},
+    {"id": "f-iter009-010", "label": "A comparable audit log captures five things per action, what the agent did, the exact arguments, the decision, who approved it and which surface, and the run record carries the first four and drops the fifth.", "sources": ["https://pushary.com/blog/ai-agent-audit-log-compliance"]},
+    {"id": "f-iter009-011", "label": "The same source frames the goal as a per-session receipt you can hand to a teammate or an auditor rather than a log dump, which is the standard the record pointer-set evidence block falls short of.", "sources": ["https://pushary.com/blog/ai-agent-audit-log-compliance"]},
+    {"id": "f-iter009-012", "label": "Correction to iteration 8: channel list does print one notApprover actor failures line per actor a chat refused, so iteration 8 finding that the count is never surfaced is wrong and is withdrawn here.", "sources": [".skilled/bin/bots.cjs:1186"]},
+    {"id": "f-iter009-013", "label": "The same verb reads the approval index and uses only its notApprover section, so the held prompts are loaded on every channel list call and then discarded, which makes the missing held-prompt line a one-line omission rather than a missing read.", "sources": [".skilled/bin/bots.cjs:1163"]}
+  ],
+  "proposals": []
+}
