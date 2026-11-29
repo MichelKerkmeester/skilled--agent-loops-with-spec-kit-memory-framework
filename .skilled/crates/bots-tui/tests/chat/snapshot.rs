@@ -1,3 +1,7 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Chat Snapshot Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! One whole-frame snapshot per chat state at 80x24 and at 120x40.
 
 use super::support::*;

@@ -1,5 +1,9 @@
-// Loads one frame out of a design document, padded to its declared width.
-// A test compares what the screen draws against the frame the design fixes.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Design Frame Loader
+// ───────────────────────────────────────────────────────────────────
+
+//! Loads one frame out of a design document, padded to its declared width.
+//! A test compares what the screen draws against the frame the design fixes.
 
 use unicode_width::UnicodeWidthStr;
 

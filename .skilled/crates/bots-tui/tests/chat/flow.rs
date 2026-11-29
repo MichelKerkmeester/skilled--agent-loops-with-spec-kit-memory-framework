@@ -1,9 +1,18 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Chat Flow Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! The chat flows: the send's exit routing, the four footer lines, the chat worker beside the
 //! reads, the quit with a send out and one send read back through the transcript.
 
 use std::sync::atomic::AtomicBool;
 use std::time::{Duration, Instant};
 
+use ratatui::backend::TestBackend;
+use ratatui::Terminal;
+
+use super::common::fixture::{fixture, Fixture};
+use super::support::*;
 use bots_tui::app::App;
 use bots_tui::cli::{chat_send, chat_transcript};
 use bots_tui::keys::{self, FooterLine, Key};
@@ -13,11 +22,6 @@ use bots_tui::state::{
 };
 use bots_tui::view::footer;
 use bots_tui::Options;
-use ratatui::backend::TestBackend;
-use ratatui::Terminal;
-
-use super::common::fixture::{fixture, Fixture};
-use super::support::*;
 
 /// A state at one size on the chat tab with the transcript fixture landed, so a flow test starts
 /// from the rows the pane draws.

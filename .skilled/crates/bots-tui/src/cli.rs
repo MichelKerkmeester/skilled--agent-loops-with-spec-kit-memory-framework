@@ -1,3 +1,13 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Bots CLI Client
+// ───────────────────────────────────────────────────────────────────
+
+//! Runs the bots verbs as child processes, the two chat calls included.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
 use std::io::{Read as _, Write as _};
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
@@ -11,11 +21,19 @@ use crate::state::{
     Scope, Surface,
 };
 
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
 /// How often the wait loop looks at a child.
 const POLL: Duration = Duration::from_millis(10);
 
 /// The number of chat sends this process has started, so two sends never share a stderr file.
 static CHAT_SEND_COUNT: AtomicU64 = AtomicU64::new(0);
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
+// ───────────────────────────────────────────────────────────────────
 
 /// The program and the arguments every call starts with.
 #[derive(Clone, Debug, PartialEq)]
@@ -31,6 +49,20 @@ pub struct Program {
     /// How long a write may run.
     pub answer_timeout: Duration,
 }
+
+/// How one child stopped.
+enum Stop {
+    /// The child exited with this code, -1 when a signal ended it.
+    Exited(i32),
+    /// The deadline passed first.
+    Timeout,
+    /// The quit flag was set first.
+    Cancel,
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
 
 impl Program {
     /// The production program, the bots CLI inside the skilled tree.
@@ -127,16 +159,6 @@ fn command(program: &Program, argv: &[String]) -> Command {
     command.args(argv);
     command.stdin(Stdio::null());
     command
-}
-
-/// How one child stopped.
-enum Stop {
-    /// The child exited with this code, -1 when a signal ended it.
-    Exited(i32),
-    /// The deadline passed first.
-    Timeout,
-    /// The quit flag was set first.
-    Cancel,
 }
 
 /// Waits for one child, polling so a deadline and a quit flag are both seen.
@@ -274,6 +296,13 @@ where
 }
 
 /// Runs one read and parses its payload.
+///
+/// # Errors
+///
+/// Returns an error when the surface is the chat surface, which names no bot.
+/// Returns an error when the child does not start. A read that passes its deadline or sees
+/// the quit flag set fails, and so does a child that exits non-zero or prints a payload that
+/// does not parse.
 pub fn read(program: &Program, surface: Surface, cancel: &AtomicBool) -> Result<Read, ReadError> {
     // The chat read names one bot, so the surface alone cannot build its call.
     if surface == Surface::Chat {
@@ -294,6 +323,12 @@ pub fn read(program: &Program, surface: Surface, cancel: &AtomicBool) -> Result<
 }
 
 /// Reads the chosen bot's conversation on the read worker, under the read deadline.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start. A read that passes its deadline or sees
+/// the quit flag set fails, and so does a child that exits non-zero or prints a transcript
+/// that does not parse or names another conversation.
 pub fn chat_transcript(
     program: &Program,
     bot: &BotId,
@@ -314,6 +349,11 @@ pub fn chat_transcript(
 /// The child is left running when the deadline passes or the screen quits,
 /// because a kill could land between the item write and the print and turn a
 /// landed answer into a reported failure.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start or exits non-zero. A write that passes its
+/// deadline or sees the quit flag set fails with a line that says it may have landed.
 #[allow(clippy::zombie_processes)]
 pub fn answer(
     program: &Program,
@@ -384,6 +424,10 @@ pub fn answer(
 ///
 /// The child is never waited for, because the write outlives the screen and a
 /// wait here would hold the quit path open.
+///
+/// # Errors
+///
+/// Returns an error when the child cannot be spawned.
 #[allow(clippy::zombie_processes)]
 pub fn answer_detached(
     program: &Program,
@@ -422,6 +466,11 @@ fn chat_stderr_path() -> PathBuf {
 /// run. Its stdout is null, because the reply is read from the transcript. The draft goes to its
 /// stdin as one line. Its stderr goes to a temporary file that is read after it exits and then
 /// removed, so no pipe reader has to outlive the screen.
+///
+/// # Errors
+///
+/// Returns an error when the stderr file cannot be created or the child does not start, and
+/// when the child exits 2 or 4, which are the usage and refusal codes.
 pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, ChatError> {
     let stderr_path = chat_stderr_path();
     let file = std::fs::OpenOptions::new()
@@ -486,6 +535,12 @@ pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, C
 }
 
 /// Parses one read's stdout into the payload its surface carries.
+///
+/// # Errors
+///
+/// Returns an error when the stdout does not parse as the surface's payload or speaks a
+/// contract version newer than this build reads. The chat surface is an error too, because
+/// it is read for one bot.
 pub fn parse_payload(surface: Surface, stdout: &str) -> Result<Payload, String> {
     let verb = verb(surface);
     match surface {
@@ -520,6 +575,12 @@ pub fn parse_payload(surface: Surface, stdout: &str) -> Result<Payload, String> 
 }
 
 /// Parses the transcript payload and checks it is the chosen bot's conversation in a version this build reads.
+///
+/// # Errors
+///
+/// Returns an error when the stdout does not parse as a transcript or speaks a contract
+/// version newer than this build reads. A transcript that names another conversation is an
+/// error too.
 pub fn parse_transcript(bot: &BotId, stdout: &str) -> Result<Payload, String> {
     let payload: Transcript =
         serde_json::from_str(stdout).map_err(|error| no_payload("chat --transcript", &error))?;
@@ -595,8 +656,13 @@ pub fn refusal_name(line: &str) -> Option<String> {
     }
 }
 
+// ───────────────────────────────────────────────────────────────────
+// 5. TESTS
+// ───────────────────────────────────────────────────────────────────
+
 /// A fresh temporary directory for one test.
 #[cfg(test)]
+// Not every test module calls this helper.
 #[allow(dead_code)]
 pub(crate) fn test_dir(name: &str) -> PathBuf {
     let path = std::env::temp_dir().join(format!("bots-tui-{}-{}", std::process::id(), name));
@@ -609,6 +675,7 @@ pub(crate) fn test_dir(name: &str) -> PathBuf {
 
 /// The fixture program one test runs, with its log path and its scenario.
 #[cfg(test)]
+// Not every test module calls this helper.
 #[allow(dead_code)]
 pub(crate) fn test_program(log: &Path, scenario: &str) -> Program {
     Program {

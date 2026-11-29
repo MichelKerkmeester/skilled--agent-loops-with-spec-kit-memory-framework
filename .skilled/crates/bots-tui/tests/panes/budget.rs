@@ -1,4 +1,13 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Row Budget Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! The row budget: a large payload visits at most the body height.
+
+use std::time::{Duration, Instant};
+
+use ratatui::backend::TestBackend;
+use ratatui::Terminal;
 
 use super::support::*;
 use bots_tui::keys::Key;
@@ -6,9 +15,6 @@ use bots_tui::model::{ActivityGroup, ActivityRow, RunState};
 use bots_tui::state::{update, ActivityKey, Msg, Payload, State, Tab};
 use bots_tui::view;
 use bots_tui::Options;
-use ratatui::backend::TestBackend;
-use ratatui::Terminal;
-use std::time::{Duration, Instant};
 
 /// The body rows a 120x40 terminal leaves for the pane.
 const BODY_ROWS: usize = 33;

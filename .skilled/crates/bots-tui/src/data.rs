@@ -1,3 +1,13 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Data Workers
+// ───────────────────────────────────────────────────────────────────
+
+//! The worker thread that runs every read and the one write, and the chat worker that runs each send.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
 use std::collections::VecDeque;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
@@ -6,6 +16,10 @@ use std::thread::JoinHandle;
 
 use crate::cli::{self, Program};
 use crate::state::{BotId, Effect, FailKind, ItemId, Msg, ReadError, Scope, Surface};
+
+// ───────────────────────────────────────────────────────────────────
+// 2. TYPES
+// ───────────────────────────────────────────────────────────────────
 
 /// One unit of work the worker thread runs.
 #[derive(Clone, Debug, PartialEq)]
@@ -36,6 +50,31 @@ pub struct Worker {
     shutting_down: Arc<AtomicBool>,
     handle: Option<JoinHandle<()>>,
 }
+
+/// One chat send the chat worker runs.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ChatJob {
+    /// The bot the send is addressed to.
+    pub bot: BotId,
+    /// The trimmed draft.
+    pub text: String,
+}
+
+/// The thread that runs chat sends, so a bot run that lasts minutes never holds a read.
+pub struct ChatWorker {
+    jobs: Option<Sender<ChatJob>>,
+    handle: Option<JoinHandle<()>>,
+}
+
+/// Reports a thread that died by panicking, so the loop can leave with 1.
+pub struct ThreadGuard {
+    tx: Sender<Msg>,
+    thread: &'static str,
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 3. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
 
 impl Worker {
     /// Starts the worker thread and returns the handle the loop keeps.
@@ -197,21 +236,6 @@ fn abandon(program: &Program, queue: VecDeque<Job>) {
     }
 }
 
-/// One chat send the chat worker runs.
-#[derive(Clone, Debug, PartialEq)]
-pub struct ChatJob {
-    /// The bot the send is addressed to.
-    pub bot: BotId,
-    /// The trimmed draft.
-    pub text: String,
-}
-
-/// The thread that runs chat sends, so a bot run that lasts minutes never holds a read.
-pub struct ChatWorker {
-    jobs: Option<Sender<ChatJob>>,
-    handle: Option<JoinHandle<()>>,
-}
-
 impl ChatWorker {
     /// Starts the chat worker thread beside the read worker.
     ///
@@ -266,12 +290,6 @@ fn run_chat(program: Program, jobs: Receiver<ChatJob>, tx: Sender<Msg>) {
     }
 }
 
-/// Reports a thread that died by panicking, so the loop can leave with 1.
-pub struct ThreadGuard {
-    tx: Sender<Msg>,
-    thread: &'static str,
-}
-
 impl ThreadGuard {
     /// Builds the guard around the channel and the thread's name.
     pub fn new(tx: Sender<Msg>, thread: &'static str) -> ThreadGuard {
@@ -288,6 +306,10 @@ impl Drop for ThreadGuard {
         }
     }
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {

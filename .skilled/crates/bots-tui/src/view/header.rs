@@ -1,3 +1,13 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Header Row
+// ───────────────────────────────────────────────────────────────────
+
+//! The header row: the bot count, the index age and the stale-read warning.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
 use ratatui::layout::{Alignment, Rect};
 use ratatui::style::Style;
 use ratatui::widgets::Paragraph;
@@ -6,6 +16,10 @@ use ratatui::Frame;
 use crate::model::parse_utc;
 use crate::state::{EpochMs, State};
 use crate::theme::Theme;
+
+// ───────────────────────────────────────────────────────────────────
+// 2. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
 
 /// The largest whole unit a duration fits, rounded down.
 fn span(ms: i64) -> String {
@@ -104,6 +118,10 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
         );
     }
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {

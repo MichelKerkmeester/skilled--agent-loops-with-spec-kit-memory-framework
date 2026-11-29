@@ -1,5 +1,10 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Chat Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! The chat tab: its frames against the approved chat mockups, and the flows behind them.
 //! An integration test file is a crate root, so each group names its file under `tests/chat/`.
+
 mod common;
 #[path = "chat/flow.rs"]
 mod flow;

@@ -1,3 +1,7 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Selection Reorder Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! The selection surviving a reorder of the payload.
 
 use super::support::*;

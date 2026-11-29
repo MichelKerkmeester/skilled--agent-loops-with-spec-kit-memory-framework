@@ -1,5 +1,9 @@
-// Builds a fresh fixture folder and the program that runs the fake bots CLI.
-// Each test gets its own folder and log, so two tests never read each other's calls.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Fake CLI Fixture
+// ───────────────────────────────────────────────────────────────────
+
+//! Builds a fresh fixture folder and the program that runs the fake bots CLI.
+//! Each test gets its own folder and log, so two tests never read each other's calls.
 
 use std::path::PathBuf;
 use std::time::Duration;

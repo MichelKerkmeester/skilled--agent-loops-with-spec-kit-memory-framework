@@ -1,3 +1,13 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Terminal Events
+// ───────────────────────────────────────────────────────────────────
+
+//! The terminal events and the clock.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
 use std::sync::mpsc::Sender;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -6,11 +16,19 @@ use crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 use crate::keys::Key;
 use crate::state::{EpochMs, Msg};
 
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
 /// How long one poll waits for an event before the loop looks at its other work.
 const POLL_INTERVAL: Duration = Duration::from_millis(100);
 
 /// How much time passes between two ticks.
 const TICK_INTERVAL: Duration = Duration::from_secs(1);
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
+// ───────────────────────────────────────────────────────────────────
 
 /// A source of messages, run on a thread of its own.
 pub trait EventSource: Send {
@@ -27,6 +45,20 @@ pub trait Clock: Send {
 /// The production clock, read from the system time.
 pub struct SystemClock;
 
+/// The production event source, crossterm polled at a fixed interval.
+pub struct TerminalEvents {
+    clock: Box<dyn Clock>,
+}
+
+/// A source that sends a fixed list of messages, then closes the input.
+pub struct ScriptedEvents {
+    steps: Vec<Msg>,
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
 impl Clock for SystemClock {
     fn now(&self) -> EpochMs {
         match SystemTime::now().duration_since(UNIX_EPOCH) {
@@ -34,11 +66,6 @@ impl Clock for SystemClock {
             Err(_) => 0,
         }
     }
-}
-
-/// The production event source, crossterm polled at a fixed interval.
-pub struct TerminalEvents {
-    clock: Box<dyn Clock>,
 }
 
 impl TerminalEvents {
@@ -105,11 +132,6 @@ impl EventSource for TerminalEvents {
     }
 }
 
-/// A source that sends a fixed list of messages, then closes the input.
-pub struct ScriptedEvents {
-    steps: Vec<Msg>,
-}
-
 impl ScriptedEvents {
     /// Builds the source around the messages it sends in order.
     pub fn new(steps: Vec<Msg>) -> ScriptedEvents {
@@ -170,6 +192,10 @@ pub fn map_event(event: Event) -> Option<Msg> {
 pub fn signal_message() -> Option<Msg> {
     crate::terminal::take_signal().map(|signal| Msg::Terminate { signal })
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 5. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {

@@ -1,22 +1,48 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Terminal Screen Crate
+// ───────────────────────────────────────────────────────────────────
+
 //! The terminal screen for skilled bots.
 //! It reads the bots CLI's JSON verbs and draws them, one frame at a time.
 
+/// The draw loop.
 pub mod app;
+/// The bots CLI client.
 pub mod cli;
+/// The data workers.
 pub mod data;
+/// The terminal events and the clock.
 pub mod event;
+/// The key table.
 pub mod keys;
+/// The payload model.
 pub mod model;
+/// The screen state.
 pub mod state;
+/// The terminal guard.
 pub mod terminal;
+/// The theme.
 pub mod theme;
+/// The frame view.
 pub mod view;
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
 
 use std::path::PathBuf;
 use std::sync::Arc;
 
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
 /// The payload contract major this binary reads.
 pub const CONTRACT: u32 = 1;
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
+// ───────────────────────────────────────────────────────────────────
 
 /// The parsed command line.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -42,6 +68,10 @@ pub struct Options {
     pub ascii: bool,
 }
 
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
 impl Args {
     /// Copies the two drawing flags out of the parsed arguments.
     pub fn options(&self) -> Options {
@@ -65,6 +95,11 @@ pub fn version_line() -> String {
 ///
 /// The binary reads no environment variable. The `bots ui` verb reads the no-colour setting
 /// and passes `--mono`, so every flag here comes from argv alone.
+///
+/// # Errors
+///
+/// Returns an error when the option list names an unknown flag or a flag misses its value or
+/// when `--repo` or `--skilled-tree` is absent and no version was asked for.
 pub fn parse_args(argv: &[String]) -> Result<Args, String> {
     let mut args = Args::default();
     let mut rest = argv.iter();
@@ -161,6 +196,10 @@ pub fn main_with(argv: &[String]) -> i32 {
         }
     }
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 5. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod args {

@@ -1,3 +1,7 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Sanitize Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! Control characters never reaching the buffer.
 
 use super::support::*;

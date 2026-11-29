@@ -1,19 +1,25 @@
-#![allow(dead_code)]
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Answer Flow Test Support
+// ───────────────────────────────────────────────────────────────────
+
 //! The shared flow every answer-flow test runs, and the helpers that read its argv log and draw its frame.
+
+// Not every test group calls every helper, so the unused ones are allowed.
+#![allow(dead_code)]
 
 use std::time::Duration;
 
+use ratatui::backend::TestBackend;
+use ratatui::Terminal;
+
+use super::common::fixture::{fixture, Fixture};
+use super::common::frames;
 use bots_tui::app::App;
 use bots_tui::keys::Key;
 use bots_tui::model::{InboxItem, ItemState};
 use bots_tui::state::{ItemId, Msg, Payload, Phase, Read, Surface};
 use bots_tui::view;
 use bots_tui::Options;
-use ratatui::backend::TestBackend;
-use ratatui::Terminal;
-
-use super::common::fixture::{fixture, Fixture};
-use super::common::frames;
 
 /// The instant every fixture payload is written against, 2026-11-25T21:14:04Z.
 pub const NOW_MS: i64 = 1_795_641_244_000;
@@ -93,7 +99,7 @@ pub fn open(app: &mut App<'_, TestBackend>, id: &str) {
     assert_eq!(overlay.item_id, ItemId(id.to_string()));
 }
 
-/// The open overlay's phase, absent while no overlay is open.
+/// The open overlay's `Phase`, absent while no overlay is open.
 pub fn phase(app: &App<'_, TestBackend>) -> Option<Phase> {
     app.state.overlay.as_ref().map(|open| open.phase.clone())
 }

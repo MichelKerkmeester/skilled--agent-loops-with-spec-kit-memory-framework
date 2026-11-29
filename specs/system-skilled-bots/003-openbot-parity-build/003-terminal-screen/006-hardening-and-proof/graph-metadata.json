@@ -208,7 +208,7 @@
     ],
     "causal_summary": "The five children before this one each add a surface, and each one's own tests prove only its own surface",
     "created_at": "2026-11-25T20:22:35Z",
-    "last_save_at": "2026-11-28T11:23:49.835Z",
+    "last_save_at": "2026-11-29T08:13:45.553Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,13 +219,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:fdf0a880d97a56cd227f5100fe5f9e7d973901917d23e55841706382be8f45c7",
+    "source_fingerprint": "sha256:fcd5588123c5f1234f87644a19612f08331dba3fa5e79a99bb54af7e8e2ac8db",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9064948ea22f039590b352c70ec40f84b035c6352e992c9abbc9d6edd78a0a07",
+      "spec.md": "a434d888de88e28da934ad3dfd652a035f50f6393d1579b1b018e8dc5365dd83",
       "plan.md": "00f074a2d4aa47befa306caa578cc05493d39c38ff624f9b34250d9552184a6f",
-      "tasks.md": "361c90e9d17cacd489c754aff92118fe2e6923b27e12d28b7003b996d8ea7d1c",
-      "implementation-summary.md": "02d7fd7aab8c3bbfb0166667e78031599e0bf503db259ba4d92fcb5e42c54526"
+      "tasks.md": "2e76da7c29151e317cc6800bea310353f7f290028d75fcc48f56797473f702da",
+      "implementation-summary.md": "69c3a13c5ea7ce4170434223b93c564c7068d76951342b54f63f36215984b7aa"
     },
     "last_active_at": null
   }
