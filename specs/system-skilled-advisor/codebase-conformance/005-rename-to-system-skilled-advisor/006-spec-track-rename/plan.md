@@ -40,9 +40,9 @@ One `git mv` moves the track. `scratch/rewrite-track-locators.mjs` then rewrites
 - [x] Dependencies identified
 
 ### Definition of Done
-- [ ] All acceptance criteria met
-- [ ] `validate.sh specs/system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor --strict --recursive` prints `RESULT: PASSED` for every folder
-- [ ] Docs updated (spec/plan/tasks)
+- [x] All acceptance criteria met
+- [x] `validate.sh specs/system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor --strict --recursive` prints `RESULT: PASSED` for every folder
+- [x] Docs updated (spec/plan/tasks)
 <!-- /ANCHOR:quality-gates -->
 
 ---
@@ -70,7 +70,7 @@ Move, then rewrite locators.
 |---------|--------------|--------|--------------|
 | Track metadata and packet pointers | Record each packet's path | update | Live-surface rows in section 5 print 0 |
 | Trigger index and its fixtures | Index document paths | regenerate | `generate-trigger-index.mjs --check` exits 0 |
-| `specs/descriptions.json` | Cache of every packet description | regenerate | `git grep -c 'system-skill-advisor/' specs/descriptions.json` finds no track row |
+| `specs/descriptions.json` | Cache of every packet description | deferred to `main` | A worktree rebuild stamps every row with the checkout time, so it runs on `main` after the merge |
 | `cite-drift-redirects.json` | Maps moved prefixes for cite scans | update | The new row reads `specs/system-skill-advisor/` to `specs/system-skilled-advisor/` |
 | `baseline-readme-verdicts.json` | Parity baseline read by file path | update | `test_readme_verdict_parity.py` prints `PARITY PASS` |
 | `anchor-repair-sample/index.json`, `synthesis-closeout-refinements.vitest.ts` | Frozen test data | not a consumer | Both test files pass unchanged |
@@ -96,17 +96,7 @@ Setup captures the baseline in `scratch/rg/` and scaffolds this phase. Implement
 | Integration | Every packet in the parent, and the README verdict baseline | `validate.sh --strict --recursive`, `test_readme_verdict_parity.py` |
 | Manual | Live and historical path counts | `git grep` against the baseline in `scratch/rg/` |
 
-The check, run from the worktree root:
-
-```bash
-# live rows, each must print 0
-git ls-files specs/system-skill-advisor | wc -l
-node <phase>/scratch/rewrite-track-locators.mjs --root specs/system-skilled-advisor --from system-skill-advisor --to system-skilled-advisor   # every count 0
-git grep -c 'specs/system-skill-advisor/' -- .skilled/skills/system-spec-kit/runtime/data/trigger-index.json .skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures specs/descriptions.json .skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json | wc -l
-# historical rows, each must match scratch/rg/before-*.txt
-git grep -c -i 'specs/system-skill-advisor' -- . ':!specs' | awk -F: '{s+=$NF} END{print s}'
-git grep -c -i 'specs/system-skill-advisor' -- specs ':!specs/system-skilled-advisor' ':!specs/descriptions.json' | awk -F: '{s+=$NF} END{print s}'
-```
+The check is `scratch/rg/check.sh`, run from the repository root with bash. Its live rows must print 0, apart from the redirect row, which prints 1, and the description cache row, which is deferred to `main`. Each historical row prints its before and after counts at `e74f59b5ce3` and `HEAD`. The last run is saved in `scratch/rg/after-counts.txt`.
 <!-- /ANCHOR:testing -->
 
 ---
@@ -117,7 +107,7 @@ git grep -c -i 'specs/system-skill-advisor' -- specs ':!specs/system-skilled-adv
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
 | Provisioned worktree `599-rename-skilled-advisor-spec-track` | Internal | Green | The toolchain would not run and validate results would mean nothing |
-| `generate-trigger-index.mjs`, `cite-drift-scan.mjs`, `ensureDescriptionCache` | Internal | Green | An index keeps the old paths |
+| `generate-trigger-index.mjs`, `cite-drift-scan.mjs` | Internal | Green | An index keeps the old paths |
 <!-- /ANCHOR:dependencies -->
 
 ---

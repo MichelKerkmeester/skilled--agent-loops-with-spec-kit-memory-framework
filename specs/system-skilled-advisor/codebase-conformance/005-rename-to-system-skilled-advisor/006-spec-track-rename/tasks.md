@@ -43,14 +43,14 @@ contextType: "implementation"
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T004 Move the track with one `git mv` (`specs/system-skill-advisor/`). Verify: `test ! -e specs/system-skill-advisor` exits 0.
-- [ ] T005 Run the rewrite with `--apply` (`scratch/rewrite-track-locators.mjs`). Verify: a second run of `R` reports every count as 0.
-- [ ] T006 Re-derive the metadata of every packet in the track (`repair-derived.cjs --roots specs/system-skilled-advisor --apply`). Verify: the report run afterwards exits 0.
-- [ ] T007 Refresh the track and sub-track roots (`refresh-track-roots.mjs --track system-skilled-advisor --apply`). Verify: the dry run afterwards exits 0.
-- [ ] T008 Follow the eight moved README paths in the parity baseline (`baseline-readme-verdicts.json`). Verify: `test_readme_verdict_parity.py` prints `PARITY PASS`.
-- [ ] T009 Regenerate the trigger index set (`generate-trigger-index.mjs`). Verify: `generate-trigger-index.mjs --check` exits 0.
-- [ ] T010 Add the derived redirect row for the moved track (`cite-drift-redirects.json`). Verify: `node -e` over the file finds one rule from `specs/system-skill-advisor/`.
-- [ ] T011 Regenerate the description cache (`specs/descriptions.json`). Verify: no row's `specFolder` starts with `system-skill-advisor/`.
+- [x] T004 Move the track with one `git mv` (`specs/system-skill-advisor/`). Verify: `test ! -e specs/system-skill-advisor` exits 0. Done in `676df2ee7d3`: 14,854 files moved, 14,838 detected as renames and 16 small graph-metadata files as add and delete pairs.
+- [x] T005 Run the rewrite with `--apply` (`scratch/rewrite-track-locators.mjs`). Verify: a second run of `R` reports every count as 0. The apply edited 326 description files, 326 graph files and 964 pointer lines; the second run printed all zeros.
+- [x] T006 Re-derive the metadata of every packet in the track (`repair-derived.cjs --roots specs/system-skilled-advisor --apply`). Verify: the report run afterwards exits 0. It printed `inspected=315 repairable=0 failed=0`; the apply also corrected 54 pointers in 53 packets that did not name their own folder before the move.
+- [x] T007 Refresh the track and sub-track roots (`refresh-track-roots.mjs --track system-skilled-advisor --apply`). Verify: the dry run afterwards exits 0. The track and its four sub-tracks printed `up to date`, and `sweep-track-roots.mjs` reported every track root matching.
+- [x] T008 Follow the eight moved README paths in the parity baseline (`baseline-readme-verdicts.json`). Verify: `test_readme_verdict_parity.py` prints `PARITY PASS`.
+- [x] T009 Regenerate the trigger index set (`generate-trigger-index.mjs`). Verify: `generate-trigger-index.mjs --check` exits 0. Committed as `b15cbe77c74`.
+- [x] T010 Add the derived redirect row for the moved track (`cite-drift-redirects.json`). Verify: `node -e` over the file finds one rule from `specs/system-skill-advisor/`. Committed as `9c9df991867`, 14,838 records, agreement 1.
+- [x] T011 Leave the description cache for a rebuild on `main` (`specs/descriptions.json`). Verify: `scratch/rg/check.sh` row L6 prints 308, and `implementation-summary.md` names the rebuild command. A rebuild here rewrote 5,271 unrelated rows from checkout times, so it was reverted.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -58,9 +58,9 @@ contextType: "implementation"
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] T012 Run the recursive strict validate on the parent (`../`). Verify: every folder prints `RESULT: PASSED`.
-- [ ] T013 Run the two vitest files that carry old-track strings (`anchor-repair-sample.vitest.ts`, `synthesis-closeout-refinements.vitest.ts`). Verify: 1 and 4 tests pass.
-- [ ] T014 Run the live and historical rows of `plan.md` section 5 (`scratch/rg/`). Verify: live rows print 0 and historical rows print their baseline counts.
+- [x] T012 Run the recursive strict validate on the parent (`../`). Verify: every folder prints `RESULT: PASSED`.
+- [x] T013 Run the two vitest files that carry old-track strings (`anchor-repair-sample.vitest.ts`, `synthesis-closeout-refinements.vitest.ts`). Verify: 1 and 4 tests pass.
+- [x] T014 Run the live and historical rows of `plan.md` section 5 (`scratch/rg/check.sh`). Verify: live rows print 0 and historical rows print their baseline counts. Saved in `scratch/rg/after-counts.txt`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -68,10 +68,10 @@ contextType: "implementation"
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed
-- [ ] `scratch/rg/after-*.txt` exists beside the baseline
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed
+- [x] `scratch/rg/after-counts.txt` exists beside the baseline
 <!-- /ANCHOR:completion -->
 
 ---
@@ -115,9 +115,9 @@ A blocked task stays `[B]` with its blocker named on the line.
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-010 [P0] `node --check scratch/rewrite-track-locators.mjs` exits 0
-- [ ] CHK-011 [P0] The rewrite reports no non-canonical JSON file, so every rewritten file keeps its bytes outside the changed values
-- [ ] CHK-012 [P1] A second `--apply` run reports zero edits
+- [x] CHK-010 [P0] `node --check scratch/rewrite-track-locators.mjs` exits 0
+- [x] CHK-011 [P0] The rewrite reports no non-canonical JSON file, so every rewritten file keeps its bytes outside the changed values
+- [x] CHK-012 [P1] A second run reports zero edits, after a fix so that a no-op key-topic match is not counted as an edit
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -125,10 +125,10 @@ A blocked task stays `[B]` with its blocker named on the line.
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] All acceptance criteria met
-- [ ] CHK-021 [P0] Recursive strict validate passed on the parent
-- [ ] CHK-022 [P1] README parity test passed after the move
-- [ ] CHK-023 [P1] Both vitest files passed after the move
+- [x] CHK-020 [P0] All acceptance criteria met
+- [x] CHK-021 [P0] Recursive strict validate passed on the parent
+- [x] CHK-022 [P1] README parity test passed after the move
+- [x] CHK-023 [P1] Both vitest files passed after the move
 <!-- /ANCHOR:testing -->
 
 ---
@@ -144,8 +144,8 @@ A blocked task stays `[B]` with its blocker named on the line.
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-040 [P1] Spec, plan and tasks name the same moved and edited counts
-- [ ] CHK-041 [P1] The parent phase map lists this phase with its real scope
+- [x] CHK-040 [P1] Spec, plan and tasks name the same moved and edited counts
+- [x] CHK-041 [P1] The parent phase map lists this phase with its real scope
 <!-- /ANCHOR:docs -->
 
 ---
@@ -153,8 +153,8 @@ A blocked task stays `[B]` with its blocker named on the line.
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-050 [P1] The rewrite script and the baseline live in this phase's `scratch/` only
-- [ ] CHK-051 [P1] No temporary output is left outside `scratch/`
+- [x] CHK-050 [P1] The rewrite script and the baseline live in this phase's `scratch/` only
+- [x] CHK-051 [P1] No temporary output is left outside `scratch/`
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -164,8 +164,8 @@ A blocked task stays `[B]` with its blocker named on the line.
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 7 | 3/7 |
-| P1 Items | 8 | 1/8 |
+| P0 Items | 7 | 7/7 |
+| P1 Items | 8 | 8/8 |
 | P2 Items | 0 | 0/0 |
 
 **Verification Date**: 2026-11-29

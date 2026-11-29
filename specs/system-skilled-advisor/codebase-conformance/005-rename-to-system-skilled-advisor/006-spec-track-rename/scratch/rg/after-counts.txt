@@ -1,0 +1,13 @@
+== LIVE
+L1 tracked files under specs/system-skill-advisor: 0
+L2 identity and pointer rewrite still pending: {"apply":false,"descriptionFiles":0,"graphFiles":0,"mdFiles":0,"mdPointerLines":0,"fieldEdits":{},"nonCanonicalJson":[]}
+L3 old-path text in the trigger index set and the README baseline: 0
+L4 redirect rows specs/system-skill-advisor/ -> specs/system-skilled-advisor/ (expect 1): 1
+L5 packet-level pointers naming the old track: 0
+L6 deferred: specs/descriptions.json rows with an old specFolder (rebuild on main): 308
+== HISTORICAL
+H1 outside specs, live files excluded: before=91 after=91 files-before=60 files-after=60
+H2 cite-drift rows naming the old path (after = before + the new row): before=69 after=70
+H3 other spec tracks, the description cache excluded: before=19936 after=19936
+H4 inside the track, metadata and this phase excluded (after = before - 1 live pointer + 1 parent phase-map row): before=26643 after=26643
+H5 inside the track, old-track pointers outside packet-level docs: before=979 after=17 (after = before - 962 rewritten)

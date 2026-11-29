@@ -35,7 +35,7 @@
       "criteria"
     ],
     "importance_tier": "normal",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -43,11 +43,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md",
       "scratch/rewrite-track-locators.mjs",
-      ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
-      "specs/descriptions.json",
-      ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
       ".skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json",
-      "scratch/rg/before-counts-all.txt"
+      ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+      ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
+      "scratch/rg/check.sh",
+      "specs/descriptions.json",
+      "scratch/evidence.txt",
+      "scratch/rg/after-counts.txt"
     ],
     "entities": [
       {
@@ -87,15 +89,15 @@
         "source": "derived"
       },
       {
-        "name": "trigger-index.json",
+        "name": "baseline-readme-verdicts.json",
         "kind": "config",
-        "path": ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+        "path": ".skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json",
         "source": "derived"
       },
       {
-        "name": "descriptions.json",
+        "name": "trigger-index.json",
         "kind": "config",
-        "path": "specs/descriptions.json",
+        "path": ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
         "source": "derived"
       },
       {
@@ -105,25 +107,31 @@
         "source": "derived"
       },
       {
-        "name": "baseline-readme-verdicts.json",
-        "kind": "config",
-        "path": ".skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json",
+        "name": "check.sh",
+        "kind": "script",
+        "path": "scratch/rg/check.sh",
         "source": "derived"
       },
       {
-        "name": "before-counts-all.txt",
+        "name": "descriptions.json",
+        "kind": "config",
+        "path": "specs/descriptions.json",
+        "source": "derived"
+      },
+      {
+        "name": "evidence.txt",
         "kind": "file",
-        "path": "scratch/rg/before-counts-all.txt",
+        "path": "scratch/evidence.txt",
+        "source": "derived"
+      },
+      {
+        "name": "after-counts.txt",
+        "kind": "file",
+        "path": "scratch/rg/after-counts.txt",
         "source": "derived"
       },
       {
         "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -148,6 +156,12 @@
       },
       {
         "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -181,23 +195,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Data Flow",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The skill folder is `system-skilled-advisor`, but its 14,843 tracked spec files still sit under `specs/system-skill-advisor/`",
     "created_at": "2026-11-29T19:48:46Z",
-    "last_save_at": "2026-11-29T20:03:10.372Z",
+    "last_save_at": "2026-11-29T20:25:21.436Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +209,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ab313648c59a09f9c344e9a715ed0ac16c3d9e28a3e28bc247b0b67618f55cf6",
+    "source_fingerprint": "sha256:58d99af59aa16f5a19081a063dac386a0e0736426e141e408aaf66bb5777ed57",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2acdd104fc1584abc7d44b5b647e94a27a1bbe27ce70380b47f2b27934fabe07",
-      "plan.md": "fe3367a71e00e16481e31f1d2cdd6474f60c408c457b09db361ecec6d97710f1",
-      "tasks.md": "21ca942b270ae9b97926451519dcd1077fc780e24c0eb2416768e2f68e9b1418",
-      "implementation-summary.md": "f4665a71a03659d12efe675bb45da5f972c54fd63c711b9e48d0f9fb0dc20479"
+      "spec.md": "bae814e7bf7d4003de31462ba937f4c5912e90b48976e4b64499bf4b8ea62f7f",
+      "plan.md": "e92dd67d169570f20f9ff2998222a24c363cde745f43a1fe885305324a37be0b",
+      "tasks.md": "68963ca84db84b9b8752c74b74873b76407216bc88ffda95496f08f88d7e5966",
+      "implementation-summary.md": "f6e826b98ec809d7e162faefb5829ce926ab2d638dc5a4f6e021813f9dd4aace"
     },
     "last_active_at": null
   }

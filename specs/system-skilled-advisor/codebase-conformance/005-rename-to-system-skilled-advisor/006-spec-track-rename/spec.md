@@ -22,7 +22,7 @@ contextType: "implementation"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P2 |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | `worktrees/599-rename-skilled-advisor-spec-track` |
 | **Parent Spec** | ../spec.md |
@@ -46,7 +46,7 @@ This is **Phase 6** of the rename of `system-skill-advisor` to `system-skilled-a
 
 **Deliverables**:
 - `specs/system-skilled-advisor/` holding every packet the old track held.
-- A trigger index, a description cache and a cite-drift redirect that know the new path.
+- A trigger index and a cite-drift redirect that know the new path.
 <!-- /ANCHOR:phase-context -->
 
 ---
@@ -92,7 +92,7 @@ The counts come from `main` at `e74f59b5ce3`. `relocate.mjs` moves packets, not 
 - Move `specs/system-skill-advisor/` to `specs/system-skilled-advisor/` with one `git mv`.
 - Rewrite the identity fields of every `description.json` and `graph-metadata.json` in the track, and the `packet_pointer` line in the leading YAML block of every packet-level document.
 - Refresh the track and sub-track roots with `refresh-track-roots.mjs`, and re-derive the metadata fingerprints the pointer edits invalidate.
-- Regenerate the trigger index set and the description cache, and add the cite-drift redirect row for the moved track.
+- Regenerate the trigger index set, and add the cite-drift redirect row for the moved track.
 - Follow the move in the one test fixture that reads moved paths live, `baseline-readme-verdicts.json`.
 
 ### Out of Scope
@@ -100,6 +100,7 @@ The counts come from `main` at `e74f59b5ce3`. `relocate.mjs` moves packets, not 
 - Research and review iterations, scratch files and logs inside the track - frozen records of past runs.
 - Changelogs, benchmark reports, the anchor-repair sample and the deep-loop closeout test - frozen data whose tests do not read the path from disk.
 - `relocation-ledger.json` - it records `relocate.mjs` batches, and this move did not run through `relocate.mjs`.
+- `specs/descriptions.json` - its producer stamps each row from file times, and every file in a fresh worktree carries the checkout time, so a rebuild here rewrote 5,271 unrelated rows. It is rebuilt on `main` after the merge.
 - `.skilled/commands/doctor/` and worktree 597 - another session owns them.
 
 ### Files to Change
@@ -110,7 +111,6 @@ The counts come from `main` at `e74f59b5ce3`. `relocate.mjs` moves packets, not 
 | `specs/system-skilled-advisor/**/description.json`, `**/graph-metadata.json` | Modify | Identity fields and derived fingerprints |
 | `specs/system-skilled-advisor/**/*.md` (packet level) | Modify | `packet_pointer` line only |
 | `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json` and its `retrieval/fixtures/` sidecars | Regenerate | `generate-trigger-index.mjs` |
-| `specs/descriptions.json` | Regenerate | The description cache's own producer |
 | `.skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json` | Modify | One derived redirect row |
 | `.skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json` | Modify | Eight moved README paths |
 <!-- /ANCHOR:scope -->
@@ -134,7 +134,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | ID | Requirement |
 |----|-------------|
 | REQ-004 | The count of old-path citations in historical files is unchanged |
-| REQ-005 | The trigger index, its sidecars and the description cache name no old-track path, and the trigger index check passes |
+| REQ-005 | The trigger index and its sidecars name no old-track path, and the trigger index check passes |
 | REQ-006 | The README verdict parity test and the two vitest files that carry old-track strings pass |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
@@ -183,7 +183,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 ## L2: EDGE CASES
 
 - Empty input: a packet with no packet-level document gets its JSON identity fields rewritten and no document edit.
-- Maximum input: the whole track, 326 metadata pairs and 962 pointer lines, runs in one pass.
+- Maximum input: the whole track, 326 metadata pairs and 964 pointer lines, runs in one pass.
 - Failure path: a `packet_pointer` that already names another location, such as a `scaffold/` pointer, is left as it is because it does not start with the old track.
 <!-- /ANCHOR:edge-cases -->
 
