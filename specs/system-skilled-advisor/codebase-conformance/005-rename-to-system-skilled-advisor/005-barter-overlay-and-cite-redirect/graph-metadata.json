@@ -32,13 +32,14 @@
       "specs"
     ],
     "importance_tier": "normal",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
       ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
+      "barter/ai-speckit/overlays/overlay-manifest.json",
       "scratch/repin.txt"
     ],
     "entities": [
@@ -73,6 +74,12 @@
         "source": "derived"
       },
       {
+        "name": "overlay-manifest.json",
+        "kind": "config",
+        "path": "barter/ai-speckit/overlays/overlay-manifest.json",
+        "source": "derived"
+      },
+      {
         "name": "repin.txt",
         "kind": "file",
         "path": "scratch/repin.txt",
@@ -80,12 +87,6 @@
       },
       {
         "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -110,6 +111,12 @@
       },
       {
         "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Frozen",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -175,21 +182,15 @@
         "source": "derived"
       },
       {
-        "name": "Phase 1: Setup",
-        "kind": "heading",
+        "name": "the",
+        "kind": "key_phrase",
         "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Summary",
-        "kind": "proper_noun",
-        "path": "implementation-summary.md",
         "source": "derived"
       }
     ],
     "causal_summary": "Frozen docs under `specs/` keep citing `.skilled/skills/system-skill-advisor/...` on purpose, and none of the 43 redirect rows that mention the old id maps the live root, so those citations stop resolving after the move",
     "created_at": "2026-11-29T11:38:28Z",
-    "last_save_at": "2026-11-29T20:03:10.223Z",
+    "last_save_at": "2026-11-29T21:26:08.660Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -198,13 +199,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f5b41f3e542e82118dc0bf1c03c0a9aefb73805d58431a5a5c19dfcc9661b541",
+    "source_fingerprint": "sha256:08159aa16ee394dbe3c0a001d96267fb9784b8402a57b42ac85e734301512a95",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8de9ed7dd1145a1148dbe8d0e0304584d6e119f4d867b3a2f473c51f96f570b3",
+      "spec.md": "ebd70e0501be3f47675170cd1cdb38b3c91b2024d1367b6f12a1702f6066031d",
       "plan.md": "84802d215a46dbc7616bfd693a9b738b370d131861cf326aff6cd8972209f723",
-      "tasks.md": "d3325ad51916e3b0ea9b1861a307b1c603773a89595d19e73da5b3db1051980a",
-      "implementation-summary.md": "25320374f34c62e56fb8047d3bc0f806c8058274d6e435a7c13956bdde341535"
+      "tasks.md": "6905fa9e7dd7f4f3bc95afbc61d70dd26108196b47205fdcabd38c4dc30b7d86",
+      "implementation-summary.md": "1a7da35e3e3b3db1d9f98c7ff2a38a1d0c2dcf99117740f75e23370aa59b6777"
     },
     "last_active_at": null
   }

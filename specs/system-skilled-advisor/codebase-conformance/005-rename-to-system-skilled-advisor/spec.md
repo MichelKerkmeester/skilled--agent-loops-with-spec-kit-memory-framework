@@ -185,7 +185,7 @@ Deep research ran for this topic through `/deep:research:auto`. `research/resear
 | 2 | 002-outside-path-consumers/ | 115 machine-read files outside the folder: launcher and IPC, build and freshness, hooks and plugins, doctor and create commands, CI filters, `.gitignore`, cleanup matchers and their tests | complete |
 | 3 | 003-prose-path-citations/ | 290 prose files, `AGENTS.md:64` first | complete |
 | 4 | 004-rebuilds-and-runtime-verification/ | The five rebuilds in order, then the per-runtime brief check, the doctor checks, CI on a pushed branch and the untracked-file check | in progress |
-| 5 | 005-barter-overlay-and-cite-redirect/ | Redirect row for the moved root, Barter overlay manifest rebase and repin | in progress |
+| 5 | 005-barter-overlay-and-cite-redirect/ | Redirect row for the moved root, Barter overlay manifest rebase and repin | complete |
 | 6 | 006-spec-track-rename/ | Move `specs/system-skill-advisor/` to `specs/system-skilled-advisor/`, rewrite its path locators, re-derive its metadata and regenerate the indexes that name it | complete |
 
 ### Phase Transition Rules

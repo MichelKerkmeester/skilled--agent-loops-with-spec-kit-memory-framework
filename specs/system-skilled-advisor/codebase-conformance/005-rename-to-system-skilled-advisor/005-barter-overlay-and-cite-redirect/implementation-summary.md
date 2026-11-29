@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "The cite-drift table redirects the old advisor root to the new one; the Barter repin waits for the merge."
+description: "The cite-drift table redirects the old advisor root to the new one, and Barter is re-pinned across the rename onto 4e9db2e0a1b."
 trigger_phrases:
   - "barter overlay and cite redirect implementation summary"
 importance_tier: "normal"
@@ -11,14 +11,14 @@ _memory:
     last_updated_at: "2026-11-29T11:38:29Z"
     last_updated_by: "template-author"
     recent_action: "Redirect row added and verified"
-    next_safe_action: "Operator: merge, then rebase and repin the Barter overlay"
+    next_safe_action: "Operator: push Barter's two local re-pin commits when ready"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-005-barter-overlay-and-cite-redirect"
       parent_session_id: null
-    completion_pct: 40
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -46,17 +46,20 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The cite-drift redirect table now maps `.skilled/skills/system-skill-advisor/` to `.skilled/skills/system-skilled-advisor/`, so the drift scanner resolves old citations to the moved root. The Barter overlay rebase and repin wait for the merge commit.
+The cite-drift redirect table now maps `.skilled/skills/system-skill-advisor/` to `.skilled/skills/system-skilled-advisor/`, so the drift scanner resolves old citations to the moved root. Barter is re-pinned onto the merge commit `4e9db2e0a1b`, and its overlays follow the advisor to the new folder.
 
 ### Phase 5: barter-overlay-and-cite-redirect
 
 The row carries the values the table's own derivation computed: 703 rename records at 0.9804 agreement.
+
+The Barter repin needed an engine change first: the overlay engine had no path for an overlay whose destination moved upstream. It gained `repin --move <old>/=<new>/`, and the staged and live repins ran with the advisor move.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
 | `.skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json` | Modified | One redirect row for the moved root |
+| `barter/ai-speckit/overlays/` and `barter/ai-speckit/skilled/` | Modified | The re-pin onto `4e9db2e0a1b`, committed in Barter's own repository as `1461bae92a3` and `6fcd1c60fec` |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -75,7 +78,7 @@ The derivation ran into a temporary file. Its row for the moved root was copied 
 | Decision | Why |
 |----------|-----|
 | Insert only the derived row | A full rebuild would also add 18 unrelated rules and change 2 others, which belong to other renames |
-| Stop before Barter | The repin needs the merge commit, and the Barter tree is outside this worktree |
+| Run the Barter repin with `--move` | Without it the engine refused both stages before any write, so the rename needed the engine to follow a moved destination |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -88,6 +91,9 @@ The derivation ran into a temporary file. Its row for the moved root was copied 
 | Rename commit exists | `fb6136c9311` |
 | Redirect row present | jq count 1 |
 | Scanner run with the new table | exit 0 |
+| Barter staged repin | `RESULT: STAGED`, copy 1955, delete 713 |
+| Barter live repin | `run-id: 20261129T205807Z-06866f`, `RESULT: PASSED` |
+| Barter overlay status | `checked=174 ok=174 miss=0`, `RESULT: PASSED` |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -95,7 +101,7 @@ The derivation ran into a temporary file. Its row for the moved root was copied 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Barter not rebased.** T003 to T006 run after the merge: rebase the 23 old-root manifest lines, repin and read the overlay status.
+1. **One manifest id keeps the old name.** `adopted-skilled-skills-system-skill-advisor-runtime-…` is an entry id, and the move rewrites paths only, so a plain `grep -c system-skill-advisor` on the manifest prints 1.
 2. **The redirect table is behind its derivation.** A full rebuild would pick up 18 rules from other renames. That is a separate refresh.
 <!-- /ANCHOR:limitations -->
 

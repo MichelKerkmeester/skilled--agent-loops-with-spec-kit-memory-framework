@@ -35,3 +35,14 @@ a rebased entry is refused because the new path is absent at the old pin, and an
 Holding the entries out turns the old-path overlay and generated outputs into unowned edits the copy would revert.
 Upstream also changed three of the four overlaid files in the rename (gate2-golden-prompts, command-routing-baseline, command-prompts; the divergence ledger is byte-identical), so those overlays need a content rebase too.
 The Barter overlays were restored to their HEAD bytes (23 old-root lines, nothing staged); Barter keeps working at pin b53cc3ffe3f.
+
+Unblocked, 2026-11-29. The overlay engine gained repin --move <old>/=<new>/ (system-skilled-doctor packet 017, local commit da5a1da7fa9).
+Staged repin onto 4e9db2e0a1b with --move .skilled/skills/system-skill-advisor/=.skilled/skills/system-skilled-advisor/:
+  move: 18 manifest path(s), 6 state key(s); copy 1955 paths, delete 713 paths; checked=174 ok=174 miss=0; RESULT: STAGED
+Live repin:
+run-id: 20261129T205807Z-06866f
+  RESULT: PASSED; apply --relayout moved the four advisor overlay sources; record-base --pin 4e9db2e0a1b... recorded 80 units
+Status after the AGENTS.md root overlay rebase: in-sync=687 checked=174 ok=174 miss=0, RESULT: PASSED
+grep -c system-skill-advisor overlays/overlay-manifest.json: 1, the entry id adopted-skilled-skills-system-skill-advisor-runtime-...;
+  the move rewrites paths, not ids, and its path fields name the new root. grep -c 'system-skill-advisor/' prints 0.
+Barter commits (local, not pushed): 1461bae92a3 overlays, 6fcd1c60fec skilled tree. Full record: packet 017 scratch/barter-repin.txt.
