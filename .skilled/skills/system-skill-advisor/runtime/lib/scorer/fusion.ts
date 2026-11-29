@@ -632,6 +632,16 @@ function readOnlyBridgeAnswersPrompt(promptLower: string, skill: SkillProjection
     && skill.keywords.some((phrase) => matchesPhraseBoundary(promptLower, phrase.toLowerCase()));
 }
 
+// The last segment of a skill id is the noun that names it, and a segment
+// shorter than four letters is an ordinary word that names nothing. A plural
+// noun also matches its singular form.
+function intentSignalNamesIdNoun(phraseLower: string, skillId: string): boolean {
+  const noun = skillId.split('-').at(-1) ?? '';
+  if (noun.length < 4) return false;
+  return matchesPhraseBoundary(phraseLower, noun)
+    || matchesPhraseBoundary(phraseLower, noun.replace(/s$/, ''));
+}
+
 export function readOnlyRouteAllowed(
   promptLower: string,
   skill: SkillProjection,
@@ -656,12 +666,15 @@ export function readOnlyRouteAllowed(
   // answers that question, so the floor would abstain on the one prompt the
   // skill exists for. A single word is what an unrelated question also carries,
   // and a CI workflow inventory is the doctor's ci-report, so neither lifts. A
-  // read-only command bridge that already lifts on the same prompt is the route
-  // that answers the question, so the skill steps aside for it.
+  // generic two-word signal such as "task list" or "decision tree" is what many
+  // prompts carry, so the signal must also name the noun the skill's id ends in.
+  // A read-only command bridge that already lifts on the same prompt is the
+  // route that answers the question, so the skill steps aside for it.
   if (!readOnlyBridgeLifts && skill.kind === 'skill' && /^\s*(list|show)\b/.test(promptLower)
     && !/\b(ci workflow|github actions|workflow switch)/.test(promptLower)
     && skill.intentSignals.some((phrase) => /\s/.test(phrase.trim())
-      && matchesPhraseBoundary(promptLower, phrase.toLowerCase()))) {
+      && matchesPhraseBoundary(promptLower, phrase.toLowerCase())
+      && intentSignalNamesIdNoun(phrase.toLowerCase(), skillId))) {
     return true;
   }
   if (skillId === 'sk-code' && /\b(compare|audit|review)\b/.test(promptLower)

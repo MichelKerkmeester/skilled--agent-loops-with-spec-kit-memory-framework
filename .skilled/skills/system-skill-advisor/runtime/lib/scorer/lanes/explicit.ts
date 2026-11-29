@@ -330,12 +330,17 @@ function hasCloseContentWords(promptContent: readonly string[], phrase: string, 
 // the weekly-report bot" asks for "chat with the bot". Only phrases of three or
 // more words qualify, and the name must sit directly before the phrase's last
 // word, so a prompt that merely shares the phrase's words apart does not match.
-// The filled slot must be the skill's own id noun, because a name in any other
-// slot belongs to whatever the phrase's last word names.
+// The extra word must be a hyphenated name such as weekly-report or
+// nightly-digest, because a plain word is what an unrelated prompt carries. The
+// phrase's last word must be the skill's own id noun, because a name in any
+// other slot belongs to whatever that last word names.
 const ONE_SLOT_MIN_WORDS = 3;
 // A hyphenated name is one word to the reader, so the prompt is read with its
 // hyphens kept and the name fills a single slot.
 const PROMPT_WORD = /[\w-]+/g;
+// The extra word holds a hyphen between two letters or digits, which is what
+// makes it a name rather than an ordinary word.
+const HYPHENATED_NAME = /[a-z0-9]-[a-z0-9]/;
 // The last segment of a skill id is the noun that names it, and a segment
 // shorter than four letters is an ordinary word that names nothing.
 const ID_NOUN_MIN_LENGTH = 4;
@@ -355,6 +360,7 @@ function hasOneSlotPhraseMatch(promptLower: string, phrase: string, skillId: str
     if (!head.every((word, offset) => promptWords[start + offset] === word)) continue;
     const extra = promptWords[start + lastIndex];
     if (extra === undefined || phraseWordSet.has(extra)) continue;
+    if (!HYPHENATED_NAME.test(extra)) continue;
     if (promptWords[start + lastIndex + 1] === phraseWords[lastIndex]) return true;
   }
   return false;
