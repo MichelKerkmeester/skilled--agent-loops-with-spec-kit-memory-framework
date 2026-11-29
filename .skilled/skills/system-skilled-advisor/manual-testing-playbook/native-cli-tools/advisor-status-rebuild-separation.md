@@ -6,13 +6,13 @@ trigger_phrases:
   - "advisor_status diagnostic only"
   - "advisor_rebuild explicit repair"
   - "skill advisor stale rebuild"
-version: 0.8.1.0
+version: 0.8.2.0
 id: NC-006
 category: native_cli_tools
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: feature-catalog/cli-surface/advisor-status.md
 ---
 
@@ -50,7 +50,7 @@ Validate the separation between `advisor_status` and `advisor_rebuild`. `advisor
 WORK="/tmp/skill-advisor-nc-006-$(date +%s)"
 rsync -a --exclude node_modules --exclude .git ./ "$WORK/"
 cd "$WORK"
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 touch .skilled/skills/system-spec-kit/graph-metadata.json
 ```
 
@@ -99,7 +99,7 @@ rm -rf "$WORK"
 
 - Replace copied `skill-graph.sqlite` with invalid bytes and verify `advisor_status` remains diagnostic while `advisor_rebuild` is the repair path.
 - Remove the copied skill graph artifact and verify absent-state repair.
-- A dead `SPECKIT_SKILL_GRAPH_DAEMON_PID` cannot reach the daemon through the CLI, because the launcher's `CHILD_ENV_ALLOWLIST` does not forward it. Run that case in process from `.skilled/skills/system-skill-advisor/runtime` with `SPECKIT_RUN_STRESS=true npx vitest run stress-test/skill-advisor/mcp-diagnostics-stress.vitest.ts -t "advisor_status returns a schema-valid"` and verify status reports the `daemonPid` with a `no live daemon PID/process evidence` error and no prompt text.
+- A dead `SPECKIT_SKILL_GRAPH_DAEMON_PID` cannot reach the daemon through the CLI, because the launcher's `CHILD_ENV_ALLOWLIST` does not forward it. Run that case in process from `.skilled/skills/system-skilled-advisor/runtime` with `SPECKIT_RUN_STRESS=true npx vitest run stress-test/skill-advisor/mcp-diagnostics-stress.vitest.ts -t "advisor_status returns a schema-valid"` and verify status reports the `daemonPid` with a `no live daemon PID/process evidence` error and no prompt text.
 
 ---
 

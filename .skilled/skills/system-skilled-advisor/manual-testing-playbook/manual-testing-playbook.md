@@ -1,7 +1,7 @@
 ---
 title: "Skill Advisor: Manual Testing Playbook"
 description: "Canonical sk-doc manual testing playbook for the Skill Advisor manual scenario corpus across the native command surface, runtime hooks, compatibility, daemon state, indexing, lifecycle, scorer and Python compatibility workflows."
-version: 0.8.20.0
+version: 0.8.21.0
 ---
 
 # Skill Advisor: Manual Testing Playbook
@@ -27,7 +27,7 @@ Canonical package artifacts:
 ### Result persistence
 
 <!-- MANUAL_PLAYBOOK_RESULT_PERSISTENCE_CONTRACT -->
-A scenario run is complete only after its `PASS`, `FAIL` or `SKIP` outcome, its reason and its evidence paths are saved into `.skilled/skills/system-skill-advisor/benchmark/reports/<dated-run-label>/` by `record-playbook-run.cjs`, the one writer for run folders: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/record-playbook-run.cjs --playbook .skilled/skills/system-skill-advisor/manual-testing-playbook --results <verdicts.csv> --label manual-testing-playbook--<variant> --executor "<runtime and model>"`. The first recorded run creates that folder.
+A scenario run is complete only after its `PASS`, `FAIL` or `SKIP` outcome, its reason and its evidence paths are saved into `.skilled/skills/system-skilled-advisor/benchmark/reports/<dated-run-label>/` by `record-playbook-run.cjs`, the one writer for run folders: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/record-playbook-run.cjs --playbook .skilled/skills/system-skilled-advisor/manual-testing-playbook --results <verdicts.csv> --label manual-testing-playbook--<variant> --executor "<runtime and model>"`. The first recorded run creates that folder.
 
 ---
 
@@ -61,7 +61,7 @@ Coverage note (2026-05-07): the prior operator scenario corpus now lives under `
 3. The advisor runtime build is current:
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 ```
 
 4. `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED` is unset unless a scenario explicitly sets it.
@@ -303,14 +303,14 @@ Doctor command scenarios for the Skill Advisor now live in the [system-skilled-d
 
 ## 17. AUTOMATED TEST CROSS-REFERENCE
 
-The active inventory check lives at `.skilled/skills/system-skill-advisor/runtime/tests/manual-testing-playbook.vitest.ts`. It verifies the root playbook rows, the live per-feature file inventory and the scenario package count.
+The active inventory check lives at `.skilled/skills/system-skilled-advisor/runtime/tests/manual-testing-playbook.vitest.ts`. It verifies the root playbook rows, the live per-feature file inventory and the scenario package count.
 
 | Area | Automated test anchors |
 |---|---|
-| Native command surface | `.skilled/skills/system-skill-advisor/runtime/tests/handlers/advisor-recommend.vitest.ts`, `.skilled/skills/system-skill-advisor/runtime/tests/advisor-rebuild.vitest.ts` |
-| Hooks and plugin | `.skilled/skills/system-skill-advisor/runtime/tests/hooks/settings-driven-invocation-parity.vitest.ts`, `.skilled/skills/system-skill-advisor/runtime/tests/hooks/runtime-parity.vitest.ts`, `.opencode/plugins/tests/opencode-goal-state.test.cjs`, `.opencode/plugins/tests/opencode-goal-continuation.test.cjs` |
-| Compatibility and Python entrypoints | `.skilled/skills/system-skill-advisor/runtime/tests/manual-testing-playbook.vitest.ts` |
-| Scoring, lifecycle, indexing and daemon state | `.skilled/skills/system-skill-advisor/runtime/tests/handlers/advisor-recommend.vitest.ts`, `.skilled/skills/system-skill-advisor/runtime/tests/legacy/advisor-privacy.vitest.ts` |
+| Native command surface | `.skilled/skills/system-skilled-advisor/runtime/tests/handlers/advisor-recommend.vitest.ts`, `.skilled/skills/system-skilled-advisor/runtime/tests/advisor-rebuild.vitest.ts` |
+| Hooks and plugin | `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/settings-driven-invocation-parity.vitest.ts`, `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/runtime-parity.vitest.ts`, `.opencode/plugins/tests/opencode-goal-state.test.cjs`, `.opencode/plugins/tests/opencode-goal-continuation.test.cjs` |
+| Compatibility and Python entrypoints | `.skilled/skills/system-skilled-advisor/runtime/tests/manual-testing-playbook.vitest.ts` |
+| Scoring, lifecycle, indexing and daemon state | `.skilled/skills/system-skilled-advisor/runtime/tests/handlers/advisor-recommend.vitest.ts`, `.skilled/skills/system-skilled-advisor/runtime/tests/legacy/advisor-privacy.vitest.ts` |
 
 Validator limitation: `validate_document.py` validates this root document and per-feature documents individually, but it does not prove that every command can execute in the current sandbox. Operators must capture execution evidence during release review.
 

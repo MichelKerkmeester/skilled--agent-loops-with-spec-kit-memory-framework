@@ -7,7 +7,7 @@ trigger_phrases:
   - "skill graph rebuild"
 importance_tier: "normal"
 contextType: "implementation"
-version: 0.8.5.0
+version: 0.8.6.0
 ---
 
 # Skill Graph Drift Reconciliation
@@ -94,7 +94,7 @@ Compare against the daemon's recorded signature stored alongside `runtime/databa
 
 ## 4. RECONCILIATION
 
-The CLI refuses a mutation unless `--trusted` or `SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1` is supplied, so mutation commands require the maintainer path. The daemon trusts what a caller asserts. A caller that asserts nothing gets `SYSTEM_SKILL_ADVISOR_TRUST_DEFAULT`, which the launcher sets to trusted when it starts the daemon.
+The CLI refuses a mutation unless `--trusted` or `SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1` is supplied, so mutation commands require the maintainer path. The daemon trusts what a caller asserts. A caller that asserts nothing gets `SYSTEM_SKILLED_ADVISOR_TRUST_DEFAULT`, which the launcher sets to trusted when it starts the daemon.
 
 ### Standard reconciliation
 
@@ -121,9 +121,9 @@ If `advisor_rebuild` plus `skill_graph_scan` both fail:
 ```bash
 # Stop the advisor daemon first to release the lease
 # Then:
-rm -f .skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite{,-wal,-shm}
-rm -f .skilled/skills/system-skill-advisor/runtime/database/.skill-graph.sig
-rm -f .skilled/skills/system-skill-advisor/runtime/database/.skill-graph.lease
+rm -f .skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite{,-wal,-shm}
+rm -f .skilled/skills/system-skilled-advisor/runtime/database/.skill-graph.sig
+rm -f .skilled/skills/system-skilled-advisor/runtime/database/.skill-graph.lease
 # The next CLI call cold-starts the daemon, which recreates it from scratch.
 ```
 
@@ -142,7 +142,7 @@ After hard reset, verify with `advisor_status` plus `skill_graph_validate` befor
 | Hash signature corruption | Daemon refuses to detect drift (signature unreadable) | Delete `.skill-graph.sig`. Daemon regenerates on next scan |
 | New skill added but never indexed | `skill_graph_query` returns empty for the new skill | Run `skill_graph_scan` manually. If still missing, verify the new graph-metadata.json passes JSON validation |
 | Drift after `git pull` brings new graph-metadata.json files | Common after upstream sync | Run `advisor_rebuild --force` once after `git pull` to re-sync |
-| Watcher fires repeatedly on the same file | Some editor saves trigger multiple change events | Daemon debounces (configurable). If debounce is too short, increase via `SYSTEM_SKILL_ADVISOR_WATCH_DEBOUNCE_MS` env var |
+| Watcher fires repeatedly on the same file | Some editor saves trigger multiple change events | Daemon debounces (configurable). If debounce is too short, increase via `SYSTEM_SKILLED_ADVISOR_WATCH_DEBOUNCE_MS` env var |
 
 ---
 

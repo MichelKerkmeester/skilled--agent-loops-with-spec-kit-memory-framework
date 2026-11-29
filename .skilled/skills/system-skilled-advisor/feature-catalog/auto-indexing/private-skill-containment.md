@@ -6,7 +6,7 @@ trigger_phrases:
   - "local skill link"
   - "SPECKIT_PRIVATE_SKILL_ROOTS"
   - "trusted private skill roots"
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # Private Skill Containment
@@ -31,16 +31,16 @@ The launcher forwards `SPECKIT_PRIVATE_SKILL_ROOTS` to the daemon child through 
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/private-skill-target.cjs` | Library | Trusted roots, realpath containment and the per-scan check |
-| `.skilled/skills/system-skill-advisor/runtime/lib/private-skill-target.ts` | Library | Typed wrapper that re-exports the containment rule |
-| `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_runtime.py` | Compat | Python mirror of the containment rule for the compatibility scans |
-| `.skilled/bin/system-skill-advisor-launcher.cjs` | Launcher | `SPECKIT_PRIVATE_SKILL_ROOTS` in `CHILD_ENV_ALLOWLIST` |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/private-skill-target.cjs` | Library | Trusted roots, realpath containment and the per-scan check |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/private-skill-target.ts` | Library | Typed wrapper that re-exports the containment rule |
+| `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor_runtime.py` | Compat | Python mirror of the containment rule for the compatibility scans |
+| `.skilled/bin/system-skilled-advisor-launcher.cjs` | Launcher | `SPECKIT_PRIVATE_SKILL_ROOTS` in `CHILD_ENV_ALLOWLIST` |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/private-skill-target.vitest.ts` | Automated test | Trusted and untrusted links, the self-root refusal and the declared roots |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/private-skill-target.vitest.ts` | Automated test | Trusted and untrusted links, the self-root refusal and the declared roots |
 | `.skilled/bin/launcher-private-skill-roots.vitest.ts` | Automated test | The launcher forwards the variable to the daemon child |
 
 ---

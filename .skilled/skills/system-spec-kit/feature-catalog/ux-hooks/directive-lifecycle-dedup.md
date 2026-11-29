@@ -7,7 +7,7 @@ trigger_phrases:
   - "SPECKIT_DIRECTIVE_LIFECYCLE_DEDUP"
   - "SPECKIT_PI_DIRECTIVE_DEDUP"
   - "advisor directive repetition"
-version: 1.7.2.0
+version: 1.7.3.0
 ---
 
 # Cross-runtime directive-lifecycle dedup
@@ -54,23 +54,23 @@ Kill switches:
 
 | File | Role |
 |---|---|
-| `.skilled/skills/system-skill-advisor/hooks/lib/directive-lifecycle-contract.ts` | Versioned state and decision contract. |
-| `.skilled/skills/system-skill-advisor/hooks/lib/directive-lifecycle.ts` | Canonical decision, high-water logic, clocks, and in-memory state. |
-| `.skilled/skills/system-skill-advisor/hooks/lib/directive-lifecycle-file-store.ts` | Hardened cross-process durable store. |
-| `.skilled/skills/system-skill-advisor/hooks/claude/directive-lifecycle-boundary.ts` | Canonical trusted-boundary target. |
-| `.skilled/skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts` | Prompt adapter applying the canonical decision. |
+| `.skilled/skills/system-skilled-advisor/hooks/lib/directive-lifecycle-contract.ts` | Versioned state and decision contract. |
+| `.skilled/skills/system-skilled-advisor/hooks/lib/directive-lifecycle.ts` | Canonical decision, high-water logic, clocks, and in-memory state. |
+| `.skilled/skills/system-skilled-advisor/hooks/lib/directive-lifecycle-file-store.ts` | Hardened cross-process durable store. |
+| `.skilled/skills/system-skilled-advisor/hooks/claude/directive-lifecycle-boundary.ts` | Canonical trusted-boundary target. |
+| `.skilled/skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts` | Prompt adapter applying the canonical decision. |
 | `.skilled/skills/system-spec-kit/runtime/hooks/claude/directive-lifecycle-boundary.ts` | Registered runtime-to-advisor boundary bridge. |
-| `.opencode/plugins/system-skill-advisor.js` | OpenCode identity, generation, epoch, and directive-delivery mirror. |
-| `.skilled/skills/system-skill-advisor/hooks/pi/prompt-advisor.ts` | Pi lifecycle delivery. |
+| `.opencode/plugins/system-skilled-advisor.js` | OpenCode identity, generation, epoch, and directive-delivery mirror. |
+| `.skilled/skills/system-skilled-advisor/hooks/pi/prompt-advisor.ts` | Pi lifecycle delivery. |
 
 ### Validation And Evidence
 
 | File | Role |
 |---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/hooks/directive-lifecycle.vitest.ts` | High-water, uncertainty, generation, secure-store, contention, cleanup, and isolation tests. |
-| `.skilled/skills/system-skill-advisor/runtime/tests/hooks/directive-lifecycle-boundary.vitest.ts` | Identified and global boundary invalidation tests. |
-| `.skilled/skills/system-skill-advisor/runtime/tests/hooks/claude-user-prompt-submit-hook.vitest.ts` | Claude handler cadence, fallback, flag, and transcript integration. |
-| `.skilled/skills/system-skill-advisor/runtime/tests/system-skill-advisor-plugin.vitest.ts` | OpenCode cadence, identity rejection, global invalidation, and status tests. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/directive-lifecycle.vitest.ts` | High-water, uncertainty, generation, secure-store, contention, cleanup, and isolation tests. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/directive-lifecycle-boundary.vitest.ts` | Identified and global boundary invalidation tests. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/claude-user-prompt-submit-hook.vitest.ts` | Claude handler cadence, fallback, flag, and transcript integration. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/system-skilled-advisor-plugin.vitest.ts` | OpenCode cadence, identity rejection, global invalidation, and status tests. |
 | `.skilled/skills/system-spec-kit/runtime/tests/directive-lifecycle-adapter-parity.vitest.ts` | Registered Claude/Codex/Cursor/Devin payload and envelope parity. |
 | `.skilled/skills/system-spec-kit/runtime/tests/directive-lifecycle-boundary-bridge.vitest.ts` | Registered host-boundary coupling. |
 | `.skilled/hooks/cli-dispatch/pi` | Pi dispatch and lifecycle suite. |

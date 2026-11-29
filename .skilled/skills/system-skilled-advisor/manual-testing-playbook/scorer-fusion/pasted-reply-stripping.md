@@ -6,13 +6,13 @@ trigger_phrases:
   - "pasted reply stripping"
   - "pasted assistant reply"
   - "task marker stripping"
-version: 1.0.0.0
+version: 1.0.1.0
 id: SC-006
 category: scorer_fusion
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: references/scoring/advisor-scorer.md
 ---
 
@@ -52,7 +52,7 @@ The scorer removes a recognized earlier reply before it scores the task after th
 1. Build the advisor runtime.
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 ```
 
 2. Request the route for the pasted form.
@@ -113,9 +113,9 @@ Keep both JSON outputs and the printed top-route comparison under `/tmp/skill-ad
 ## 4. SOURCE FILES
 
 - Feature [`pasted-reply-stripping.md`](../../feature-catalog/scorer-fusion/pasted-reply-stripping.md).
-- `.skilled/skills/system-skill-advisor/runtime/lib/prompt-policy.ts`
-- `.skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts`
-- `.skilled/skills/system-skill-advisor/runtime/tests/legacy/advisor-prompt-policy.vitest.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/prompt-policy.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/tests/legacy/advisor-prompt-policy.vitest.ts`
 
 ---
 

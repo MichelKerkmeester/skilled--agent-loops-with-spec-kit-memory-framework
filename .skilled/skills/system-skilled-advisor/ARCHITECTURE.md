@@ -1,6 +1,6 @@
 ---
-title: "Architecture: system-skill-advisor"
-description: "Current package architecture for system-skill-advisor: CLI front door, daemon, scorer, skill graph, hook integration, and validators."
+title: "Architecture: system-skilled-advisor"
+description: "Current package architecture for system-skilled-advisor: CLI front door, daemon, scorer, skill graph, hook integration, and validators."
 trigger_phrases:
   - "system skill advisor architecture"
   - "skill advisor architecture"
@@ -8,18 +8,18 @@ trigger_phrases:
   - "advisor daemon"
   - "skill graph"
 importance_tier: "important"
-version: 1.0.9.0
+version: 1.0.10.0
 ---
 
-# Architecture: system-skill-advisor
+# Architecture: system-skilled-advisor
 
-> Current-reality architecture for the `system-skill-advisor` package. The advisor scores prompts against indexed skill metadata and serves recommendations through one daemon-backed CLI front door.
+> Current-reality architecture for the `system-skilled-advisor` package. The advisor scores prompts against indexed skill metadata and serves recommendations through one daemon-backed CLI front door.
 
 ---
 
 ## 1. OVERVIEW
 
-`system-skill-advisor` is the standalone routing runtime that picks the right skill for a non-trivial prompt. Its single front door is `node .skilled/bin/skill-advisor.cjs`, a nine-command CLI that reaches the resident daemon over a unix socket. The daemon holds the scorer and the SQLite skill graph, and a file watcher keeps that graph fresh. No MCP transport ships: no stdio server, no SDK, no plugin bridge and no server declaration in any runtime config.
+`system-skilled-advisor` is the standalone routing runtime that picks the right skill for a non-trivial prompt. Its single front door is `node .skilled/bin/skill-advisor.cjs`, a nine-command CLI that reaches the resident daemon over a unix socket. The daemon holds the scorer and the SQLite skill graph, and a file watcher keeps that graph fresh. No MCP transport ships: no stdio server, no SDK, no plugin bridge and no server declaration in any runtime config.
 
 The package owns three authored zones:
 
@@ -68,7 +68,7 @@ The recommendation command is `advisor_recommend`. The trust surface is `advisor
 ## 2. PACKAGE TOPOLOGY
 
 ```text
-system-skill-advisor/
+system-skilled-advisor/
 ├── runtime/                 # The package runtime
 │   ├── advisor-server.ts    # Daemon entrypoint: IPC server and lifecycle
 │   ├── skill-advisor-cli.ts # Nine-command CLI over the daemon IPC
@@ -139,7 +139,7 @@ The daemon is composed of focused subsystems that share the IPC layer and the SQ
 
 ## 5. HOOK AND PLUGIN INTEGRATION
 
-The advisor ships prompt-submit adapters for Claude, Codex, Cursor, Devin, DSH and Pi, plus the OpenCode plugin at `.opencode/plugins/system-skill-advisor.js`. The DSH adapter at `hooks/dsh/prompt-advisor.mjs` runs the Claude handler from `runtime/dist/hooks/claude/user-prompt-submit.js`. The native adapters and Pi run the same hook handler, which gates the prompt, calls the advisor CLI and renders with `renderAdvisorBrief`; the OpenCode plugin calls the CLI itself. When the handler has no brief, including after a timeout or a no-route result, it emits the directives fallback and lets the prompt proceed. The Claude adapter applies `SPECKIT_CLAUDE_HOOK_TIMEOUT_MS` to its advisor subprocess. When the operator leaves it unset, the Claude shim sets 2,200 ms for the hook under its own 2,500 ms kill so the fallback prints in time. Pi runs the handler in-process and races it against the budget plus 300 ms. The hook's request sends `includeCompiledRoute: true`, because the advisor derives a recommendation's slash command from the compiled route. The hook keeps that `command` field and reads nothing from the route itself. The OpenCode plugin does not send the option and gets the default of true. The plugin appends the brief to the system prompt and exposes the advisor status tool.
+The advisor ships prompt-submit adapters for Claude, Codex, Cursor, Devin, DSH and Pi, plus the OpenCode plugin at `.opencode/plugins/system-skilled-advisor.js`. The DSH adapter at `hooks/dsh/prompt-advisor.mjs` runs the Claude handler from `runtime/dist/hooks/claude/user-prompt-submit.js`. The native adapters and Pi run the same hook handler, which gates the prompt, calls the advisor CLI and renders with `renderAdvisorBrief`; the OpenCode plugin calls the CLI itself. When the handler has no brief, including after a timeout or a no-route result, it emits the directives fallback and lets the prompt proceed. The Claude adapter applies `SPECKIT_CLAUDE_HOOK_TIMEOUT_MS` to its advisor subprocess. When the operator leaves it unset, the Claude shim sets 2,200 ms for the hook under its own 2,500 ms kill so the fallback prints in time. Pi runs the handler in-process and races it against the budget plus 300 ms. The hook's request sends `includeCompiledRoute: true`, because the advisor derives a recommendation's slash command from the compiled route. The hook keeps that `command` field and reads nothing from the route itself. The OpenCode plugin does not send the option and gets the default of true. The plugin appends the brief to the system prompt and exposes the advisor status tool.
 
 ---
 

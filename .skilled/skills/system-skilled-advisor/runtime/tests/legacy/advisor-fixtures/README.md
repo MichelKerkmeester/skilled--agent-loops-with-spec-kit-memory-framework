@@ -61,8 +61,8 @@ Legacy Vitest suites in `tests/legacy/` load these JSON files directly.
 Run from the repository root.
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime run test -- tests/legacy
-python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skill-advisor/runtime/tests/legacy/advisor-fixtures/README.md
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run test -- tests/legacy
+python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-advisor/runtime/tests/legacy/advisor-fixtures/README.md
 ```
 
 ---

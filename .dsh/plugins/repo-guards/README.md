@@ -94,7 +94,7 @@ repo-guards/
 | `mcp-route-guard.mjs` | `tools/pre-execute` on `mcp__*` | `.skilled/hooks/mcp-route-guard/dsh/mcp-route-guard.mjs` | Denies a call the route core flags. It also denies a `code_mode` tool outside `call_tool_chain`, `list_tools`, `search_tools` and `tool_info`. |
 | `overlay-guard.mjs` | `tools/pre-execute` on `write`, `edit` and `apply_patch` | `.skilled/hooks/overlay-guard/dsh/overlay-guard.mjs` | Denies a write that touches a file a vendored tree's overlay owns. |
 | `post-edit-quality.mjs` | `tools/post-execute` on `write`, `edit` and `apply_patch` | `.skilled/hooks/post-edit-quality/dsh/post-edit-quality.mjs` | Adds the post-edit findings and a dist-staleness banner. |
-| `prompt-advisor.mjs` | `agent/pre-step`, with receipt resets on `agent/created` and `session/event` | `.skilled/skills/system-skill-advisor/hooks/dsh/prompt-advisor.mjs` | Adds the advisor brief to the step. The directive block arrives once per session start or compaction. |
+| `prompt-advisor.mjs` | `agent/pre-step`, with receipt resets on `agent/created` and `session/event` | `.skilled/skills/system-skilled-advisor/hooks/dsh/prompt-advisor.mjs` | Adds the advisor brief to the step. The directive block arrives once per session start or compaction. |
 | `session-compact-context.mjs` | `session/event` on `compaction/end` | `.skilled/skills/system-spec-kit/runtime/hooks/dsh/session-compact-context.mjs` | Re-primes the agent after a completed compaction. |
 | `session-start-advisories.mjs` | `agent/created` on `startup` | `.skilled/skills/system-spec-kit/runtime/hooks/dsh/session-start-advisories.mjs` | Injects one notice with the warnings from the warn-only session-start scripts. |
 | `session-start-context.mjs` | `agent/created` | `.skilled/skills/system-spec-kit/runtime/hooks/dsh/session-start-context.mjs` | Injects the `session-prime.js` output for the session. |
@@ -189,7 +189,7 @@ Expected result: two lines print, the second carries `[runtime-mirror-sync] PASS
 [runtime-mirror-sync] PASS: 260 mirrors across 10 trees are in sync.
 ```
 
-The mirror check reads every `dsh/` folder in the hook library and expects one link here per `.mjs` file, so a new adapter without a link fails it. Each adapter's own suite sits beside its core, as `.skilled/hooks/goal/tests/dsh-goal.test.mjs` or `.skilled/skills/system-skill-advisor/hooks/tests/dsh-prompt-advisor.test.mjs`. Most of those suites share the fake plugin context in `.skilled/hooks/shared/tests/dsh-plugin-harness.mjs`. The MCP route guard suite builds its own.
+The mirror check reads every `dsh/` folder in the hook library and expects one link here per `.mjs` file, so a new adapter without a link fails it. Each adapter's own suite sits beside its core, as `.skilled/hooks/goal/tests/dsh-goal.test.mjs` or `.skilled/skills/system-skilled-advisor/hooks/tests/dsh-prompt-advisor.test.mjs`. Most of those suites share the fake plugin context in `.skilled/hooks/shared/tests/dsh-plugin-harness.mjs`. The MCP route guard suite builds its own.
 
 ---
 

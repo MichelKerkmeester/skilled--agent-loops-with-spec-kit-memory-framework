@@ -1,7 +1,7 @@
 ---
 title: "433 -- CLI Hook Transport-Down Fail-Open"
 description: "Manual check that the skill-advisor prompt hook exits 0 and never blocks the prompt when the daemon socket is absent, with a status line or a brief in every case."
-version: 1.6.4.0
+version: 1.6.5.0
 id: ux-hooks-cli-hook-transport-down-fail-open
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -22,7 +22,7 @@ The check drives compiled hook scripts directly with a sandbox socket directory 
 - Objective: Confirm the advisor hook exits 0 and never blocks the prompt when the daemon socket is absent.
 - Real user request: `If the skill-advisor daemon is down when I submit a prompt, does my prompt hang or fail?`
 - Prompt: `Validate hook transport-down fail-open: absent socket, exit 0, a status line or brief in every case, never a blocked prompt.`
-- Expected execution process: Point `SPECKIT_IPC_SOCKET_DIR` and `SYSTEM_SKILL_ADVISOR_DB_DIR` at directories inside an empty sandbox and pipe each hook payload into the compiled Claude hook script. Run the work payload twice, once with a 300 ms hook budget and once with the default budget, then run the casual payload once. Use a 20-second outer timeout when `gtimeout` or `timeout` is installed; if neither is available, invoke the hook with `node` directly. Capture each exit code and the first `additionalContext` line. Then tear down without sending a signal: wait until the lease, the socket and every open file in the sandbox are gone, confirm the live generation file is unchanged and remove the sandbox.
+- Expected execution process: Point `SPECKIT_IPC_SOCKET_DIR` and `SYSTEM_SKILLED_ADVISOR_DB_DIR` at directories inside an empty sandbox and pipe each hook payload into the compiled Claude hook script. Run the work payload twice, once with a 300 ms hook budget and once with the default budget, then run the casual payload once. Use a 20-second outer timeout when `gtimeout` or `timeout` is installed; if neither is available, invoke the hook with `node` directly. Capture each exit code and the first `additionalContext` line. Then tear down without sending a signal: wait until the lease, the socket and every open file in the sandbox are gone, confirm the live generation file is unchanged and remove the sandbox.
 - Expected signals: All three runs exit 0. The `short:` first line starts with `Advisor: outage (fail_open); route by hand:`. The `casual:` first line is `Advisor: prompt skipped.` The `default:` first line starts with `Advisor: live;`, `Advisor: stale;` or `Advisor: outage (fail_open);`.
 - Desired user-visible outcome: Every case keeps the prompt unblocked and shows a status line or a brief.
 - Pass/fail: PASS when all three runs exit 0, each first line matches the expected signals and the teardown prints `live generation file unchanged` and `sandbox advisor exited; sandbox removed`.
@@ -44,11 +44,11 @@ The optional `gtimeout` runner comes from GNU coreutils.
 ```bash
 SANDBOX=$(mktemp -d /tmp/cli-playbook.XXXXXX)
 export SPECKIT_IPC_SOCKET_DIR="$SANDBOX/sock"
-export SYSTEM_SKILL_ADVISOR_DB_DIR="$SANDBOX/db"
+export SYSTEM_SKILLED_ADVISOR_DB_DIR="$SANDBOX/db"
 export SPECKIT_LAUNCHER_IDLE_TIMEOUT_MIN=0.2
 GEN=.skilled/skills/.state/advisor/skill-graph-generation.json
 GEN_BEFORE=$(shasum "$GEN")
-HOOK=.skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js
+HOOK=.skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js
 WORK='{"session_id":"playbook-433","hook_event_name":"UserPromptSubmit","prompt":"help me refactor the advisor hook timeout handling"}'
 CASUAL='{"session_id":"playbook-433","hook_event_name":"UserPromptSubmit","prompt":"hello"}'
 
@@ -74,12 +74,12 @@ if [ -z "${SANDBOX:-}" ] || [ -z "${GEN:-}" ] || [ -z "${GEN_BEFORE:-}" ]; then
   echo "the block's variables are missing; rerun the whole block in one shell"
 else
   sandbox_advisor_running() {
-    [ -e "$SANDBOX/db/.system-skill-advisor-launcher.json" ] || [ -n "$(ls -A "$SANDBOX/sock" 2>/dev/null)" ] ||
+    [ -e "$SANDBOX/db/.system-skilled-advisor-launcher.json" ] || [ -n "$(ls -A "$SANDBOX/sock" 2>/dev/null)" ] ||
       [ -n "$(lsof -t +D "$SANDBOX" 2>/dev/null)" ]
   }
   for i in $(seq 1 60); do [ "$i" -gt 25 ] && ! sandbox_advisor_running && break; sleep 1; done
   [ "$(shasum "$GEN")" = "$GEN_BEFORE" ] && echo "live generation file unchanged" || echo "live generation file CHANGED"
-  unset SPECKIT_IPC_SOCKET_DIR SYSTEM_SKILL_ADVISOR_DB_DIR SPECKIT_LAUNCHER_IDLE_TIMEOUT_MIN
+  unset SPECKIT_IPC_SOCKET_DIR SYSTEM_SKILLED_ADVISOR_DB_DIR SPECKIT_LAUNCHER_IDLE_TIMEOUT_MIN
   if [ -z "$(lsof -t -p $$ 2>/dev/null)" ]; then
     echo "lsof cannot list open files here; sandbox kept at $SANDBOX"
   elif sandbox_advisor_running; then
@@ -111,7 +111,7 @@ Shell transcript with the three exit codes, the three first lines and the teardo
 
 ### Failure Triage
 
-A non-zero exit breaks the fail-open contract: hooks must degrade output and never fail the prompt. A `short:` result that is not the outage line means the hook budget no longer bounds the CLI call (inspect `.skilled/skills/system-skill-advisor/hooks/lib/skill-advisor-cli-fallback.ts`). A `casual:` result other than `Advisor: prompt skipped.` means the prompt gate no longer runs before the CLI. A kept sandbox is the teardown refusing to guess. `lsof cannot list open files here` means `lsof` is missing or the runtime's sandbox blocks it, so the block cannot tell whether the sandbox daemon still holds its database. `still running after the wait` means a sandbox process outlived the wait: check the pids in the kept lease, if there is one, and the pids `lsof -t +D "$SANDBOX"` prints, with `ps`. Either way, remove the sandbox by hand once no process holds a file in it, and never stop the live daemon. `the block's variables are missing` means its lines ran in separate shells, so rerun the whole block in one shell. `live generation file CHANGED` does not always mean the sandbox. The live advisor also rewrites that file when it starts, stops, scans, rebuilds or reindexes, and it reindexes about three seconds after any skill file it watches changes, with the reason `advisor-server-watcher-reindex`. So another session's edit during the run changes it too. Rerun the block while no skill file is being edited, the live advisor keeps its pids and no one runs a skill-graph scan or an advisor rebuild. A `CHANGED` line on that quiet rerun points to the sandbox writing live advisor state.
+A non-zero exit breaks the fail-open contract: hooks must degrade output and never fail the prompt. A `short:` result that is not the outage line means the hook budget no longer bounds the CLI call (inspect `.skilled/skills/system-skilled-advisor/hooks/lib/skill-advisor-cli-fallback.ts`). A `casual:` result other than `Advisor: prompt skipped.` means the prompt gate no longer runs before the CLI. A kept sandbox is the teardown refusing to guess. `lsof cannot list open files here` means `lsof` is missing or the runtime's sandbox blocks it, so the block cannot tell whether the sandbox daemon still holds its database. `still running after the wait` means a sandbox process outlived the wait: check the pids in the kept lease, if there is one, and the pids `lsof -t +D "$SANDBOX"` prints, with `ps`. Either way, remove the sandbox by hand once no process holds a file in it, and never stop the live daemon. `the block's variables are missing` means its lines ran in separate shells, so rerun the whole block in one shell. `live generation file CHANGED` does not always mean the sandbox. The live advisor also rewrites that file when it starts, stops, scans, rebuilds or reindexes, and it reindexes about three seconds after any skill file it watches changes, with the reason `advisor-server-watcher-reindex`. So another session's edit during the run changes it too. Rerun the block while no skill file is being edited, the live advisor keeps its pids and no one runs a skill-graph scan or an advisor rebuild. A `CHANGED` line on that quiet rerun points to the sandbox writing live advisor state.
 
 ---
 
@@ -128,10 +128,10 @@ A non-zero exit breaks the fail-open contract: hooks must degrade output and nev
 
 | File | Role |
 |---|---|
-| `.skilled/skills/system-skill-advisor/hooks/lib/skill-advisor-cli-fallback.ts` | Shared skill-advisor CLI fallback helper |
-| `.skilled/skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts` | Claude advisor hook using the fallback |
-| `.opencode/plugins/system-skill-advisor.js` | OpenCode advisor plugin using the fallback |
-| `.skilled/skills/system-skill-advisor/runtime/skill-advisor-cli.ts` | Cold-start window and local scorer |
+| `.skilled/skills/system-skilled-advisor/hooks/lib/skill-advisor-cli-fallback.ts` | Shared skill-advisor CLI fallback helper |
+| `.skilled/skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts` | Claude advisor hook using the fallback |
+| `.opencode/plugins/system-skilled-advisor.js` | OpenCode advisor plugin using the fallback |
+| `.skilled/skills/system-skilled-advisor/runtime/skill-advisor-cli.ts` | Cold-start window and local scorer |
 
 Provenance: manual only - run the scenario prompt: Validate hook transport-down fail-open: absent socket, exit 0, a status line or brief in every case, never a blocked prompt.
 

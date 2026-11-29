@@ -6,7 +6,7 @@ trigger_phrases:
   - "claude user-prompt-submit"
   - "hookSpecificOutput claude"
   - "claude advisor hook"
-version: 0.11.7.0
+version: 0.11.8.0
 ---
 
 # Claude Code user-prompt-submit Hook
@@ -51,18 +51,18 @@ Each record carries `runtime`, taken from `SPECKIT_RUNTIME` when it names a know
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts` | Implementation | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/metrics.ts` | Library | `SPECKIT_METRICS_ENABLED` emission gate |
-| `.skilled/skills/system-skill-advisor/runtime/lib/render.ts` | Library | fallback status line and directives block |
+| `.skilled/skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts` | Implementation | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/metrics.ts` | Library | `SPECKIT_METRICS_ENABLED` emission gate |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/render.ts` | Library | fallback status line and directives block |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
 | `Playbook scenario [CL-001](../../manual-testing-playbook/cli-hooks-and-plugin/claude-user-prompt-submit.md).` | Manual playbook | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/tests/hooks/runtime-parity.vitest.ts` | Automated test | parity across hooks |
-| `.skilled/skills/system-skill-advisor/runtime/tests/hooks/claude-user-prompt-submit-hook.vitest.ts` | Automated test | prompt gate, fallback status lines, repeats, runtime and bytes, diagnostic flush |
-| `.skilled/skills/system-skill-advisor/runtime/tests/hooks/route-receipt.vitest.ts` | Automated test | weak follow-up route-receipt guard and storage |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/runtime-parity.vitest.ts` | Automated test | parity across hooks |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/claude-user-prompt-submit-hook.vitest.ts` | Automated test | prompt gate, fallback status lines, repeats, runtime and bytes, diagnostic flush |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/route-receipt.vitest.ts` | Automated test | weak follow-up route-receipt guard and storage |
 | `.skilled/skills/system-spec-kit/runtime/tests/user-prompt-submit-shim.vitest.ts` | Automated test | shim child budget |
 
 ---

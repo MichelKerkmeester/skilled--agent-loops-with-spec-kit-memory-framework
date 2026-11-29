@@ -63,8 +63,8 @@ Compiled consumers load these from `runtime/dist/runtime/lib/ipc/`.
 Run from the repository root.
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime run test -- tests/launcher-lease.vitest.ts
-python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skill-advisor/runtime/lib/ipc/README.md
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run test -- tests/launcher-lease.vitest.ts
+python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-advisor/runtime/lib/ipc/README.md
 ```
 
 ---

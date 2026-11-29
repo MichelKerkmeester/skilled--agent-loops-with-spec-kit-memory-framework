@@ -33,16 +33,21 @@
       "skilled"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "implementation-summary.md",
+      ".skilled/hooks/hook-flags.env.example",
       "scratch/scope-files.txt",
+      ".skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook.md",
       ".skilled/skills/README.txt",
-      ".skilled/commands/doctor/assets/agents-md-manifest.json"
+      "scratch/short-token-baseline.txt",
+      "scratch/kept-lines.txt",
+      ".skilled/commands/doctor/assets/agents-md-manifest.json",
+      "scratch/short-token-after.txt"
     ],
     "entities": [
       {
@@ -76,9 +81,21 @@
         "source": "derived"
       },
       {
+        "name": "hook-flags.env.example",
+        "kind": "file",
+        "path": ".skilled/hooks/hook-flags.env.example",
+        "source": "derived"
+      },
+      {
         "name": "scope-files.txt",
         "kind": "file",
         "path": "scratch/scope-files.txt",
+        "source": "derived"
+      },
+      {
+        "name": "skill-advisor-hook.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook.md",
         "source": "derived"
       },
       {
@@ -88,9 +105,27 @@
         "source": "derived"
       },
       {
+        "name": "short-token-baseline.txt",
+        "kind": "file",
+        "path": "scratch/short-token-baseline.txt",
+        "source": "derived"
+      },
+      {
+        "name": "kept-lines.txt",
+        "kind": "file",
+        "path": "scratch/kept-lines.txt",
+        "source": "derived"
+      },
+      {
         "name": "agents-md-manifest.json",
         "kind": "config",
         "path": ".skilled/commands/doctor/assets/agents-md-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "short-token-after.txt",
+        "kind": "file",
+        "path": "scratch/short-token-after.txt",
         "source": "derived"
       },
       {
@@ -158,41 +193,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Data Flow No",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Checklist",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Prose that cites `.skilled/skills/system-skill-advisor/` misleads a reader after the move",
     "created_at": "2026-11-29T11:38:26Z",
-    "last_save_at": "2026-11-29T12:38:35.707Z",
+    "last_save_at": "2026-11-29T13:31:10.436Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -202,13 +207,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7666016ea66d00bdd98218dfce42f3690379838a0a1b0de1853e095c352589aa",
+    "source_fingerprint": "sha256:f574a161474d291dfe0dd27cbef87f7fca4277d855f4f40f3a0a8e6cd7f63ee7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3b9149059690cc9be28518e1d6d259be72b6881feba12937515d389c7ebe6f8b",
+      "spec.md": "ee8e118ade026efd0efb0b7c972874585b1c8a2896f6f15067af79c416cf2b61",
       "plan.md": "e389c0747abf243d3985a84fb743ee7eafc6f15590c8483b1a3315eba1febc73",
-      "tasks.md": "58d8405995cf19a445e1560e2bc39982f4312fd683e5ce94910a6aa636aee493",
-      "implementation-summary.md": "89866cf6dc622d195ecfd6509df052e84955af5728dd2225d16fe2ce373ef318"
+      "tasks.md": "5d195c24d0481e162283d83d94ad655501af753a20c42f9f50ea4e238d83b267",
+      "implementation-summary.md": "2fa4d2667cfb825dd36975c64561826dd83e2366c9fdc09c8822763e09ff48a3"
     },
     "last_active_at": null
   }

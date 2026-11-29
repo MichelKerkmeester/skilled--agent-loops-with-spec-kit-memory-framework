@@ -61,7 +61,7 @@ Trigger: EACH new user message (re-evaluate even in ongoing conversations)
 | **Override** | Blockers/conflicts → ask regardless of score |
 
 #### GATE 2: SKILL ROUTING [REQUIRED for non-trivial tasks]
-1. A) Primary: use the Skill Advisor Hook brief the runtime surfaced, when present. See `.skilled/skills/system-skill-advisor/hooks/skill-advisor-hook.md`.
+1. A) Primary: use the Skill Advisor Hook brief the runtime surfaced, when present. See `.skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook.md`.
 2. B) Direct call: run `printf '%s' '{"prompt":"[request]"}' | node .skilled/bin/skill-advisor.cjs advisor_recommend --json - --format json` when no hook brief is present or when diagnosing hook behavior.
 3. C) Cite user's explicit direction: "User specified: [exact quote]"
 - Confidence ≥ 0.8 → MUST invoke skill | < 0.8 → general approach | User names skill → cite and proceed

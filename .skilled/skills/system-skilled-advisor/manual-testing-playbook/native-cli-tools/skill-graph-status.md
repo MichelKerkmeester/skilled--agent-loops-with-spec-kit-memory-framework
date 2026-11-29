@@ -1,13 +1,13 @@
 ---
 title: "283 -- Skill graph status"
 description: "Manual scenario for validating skill_graph_status health output."
-version: 0.8.0.7
+version: 0.8.1.0
 id: NC-007
 category: native_cli_tools
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: references/graph/skill-graph-query-cookbook.md
 ---
 
@@ -16,7 +16,7 @@ expected_leaf_resources:
 Prompt: Manual scenario for validating skill_graph_status health output.
 
 
-**Owned by**: the `system-skill-advisor` CLI front door and its daemon (since `013/009/008`).
+**Owned by**: the `system-skilled-advisor` CLI front door and its daemon (since `013/009/008`).
 
 ## 1. OVERVIEW
 
@@ -75,9 +75,9 @@ The status call returns a non-error payload with live graph totals and database 
 
 ## 4. SOURCE FILES
 
-- `.skilled/skills/system-skill-advisor/runtime/handlers/skill-graph/status.ts`
-- `.skilled/skills/system-skill-advisor/runtime/tools/skill-graph-tools.ts`
-- `.skilled/skills/system-skill-advisor/runtime/tests/skill-graph-handlers.vitest.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/handlers/skill-graph/status.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/tools/skill-graph-tools.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/tests/skill-graph-handlers.vitest.ts`
 
 ---
 

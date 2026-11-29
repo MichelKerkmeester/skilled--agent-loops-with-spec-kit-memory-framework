@@ -1,5 +1,5 @@
 ---
-title: system-skill-advisor
+title: system-skilled-advisor
 description: Picks the right skill for a non-trivial prompt with a calibrated score and an explicit trust state, so a runtime can route work without guessing and without leaking prompt text into logs.
 trigger_phrases:
   - "skill advisor"
@@ -7,10 +7,10 @@ trigger_phrases:
   - "advisor_recommend"
   - "which skill should handle this"
   - "route this request"
-version: 0.12.30.0
+version: 0.12.31.0
 ---
 
-# system-skill-advisor
+# system-skilled-advisor
 
 > Tells a runtime which skill should handle a non-trivial prompt, with a score you can check and a trust state you can act on.
 
@@ -29,7 +29,7 @@ version: 0.12.30.0
 
 ### What It Does
 
-system-skill-advisor is the routing skill for Gate 2. It scores a prompt against the metadata of every installed skill and returns the candidates in rank order through `advisor_recommend`, one of nine CLI commands behind `node .skilled/bin/skill-advisor.cjs`.
+system-skilled-advisor is the routing skill for Gate 2. It scores a prompt against the metadata of every installed skill and returns the candidates in rank order through `advisor_recommend`, one of nine CLI commands behind `node .skilled/bin/skill-advisor.cjs`.
 
 The skill runs as a resident daemon behind that one CLI. Routing state lives in this package and memory lives in `system-spec-kit`, so the advisor can be restarted or retuned on its own. The responses that read the index, such as status and recommend, carry a trust state. `includeAttribution` also adds a per-lane breakdown with no raw prompt text. The skill stops at the recommendation, because `sk-code`, `sk-doc`, `sk-git`, `mcp-code-mode` or another target owns the work once routing lands.
 
@@ -74,7 +74,7 @@ node .skilled/bin/skill-advisor.cjs advisor_rebuild --trusted --force true --for
 
 Expected output: freshness and generation values from before and after the rebuild, the skill count, an indexing summary and any warnings. A live index is skipped unless `--force true` is present.
 
-Mutating commands require `--trusted` or `SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1`. Read commands never need either.
+Mutating commands require `--trusted` or `SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1`. Read commands never need either.
 
 ---
 
@@ -151,8 +151,8 @@ The graph is a package-local SQLite file at `runtime/database/skill-graph.sqlite
 | What you see | Why | Fix |
 |---|---|---|
 | `trustState` reads `absent` | The SQLite database file is missing | Run `advisor_rebuild --trusted`. If that fails, delete the `skill-graph.sqlite` database and its `-wal` and `-shm` sidecar files under `runtime/database/`, then rebuild with `--trusted --force` |
-| The CLI exits 64 on a mutation | The trusted gate fails closed | Add `--trusted` or set `SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1` |
-| The CLI exits 69 with a stale-build message | The `dist` build is older than its source | Run `npm --prefix .skilled/skills/system-skill-advisor/runtime run build`, then retry |
+| The CLI exits 64 on a mutation | The trusted gate fails closed | Add `--trusted` or set `SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1` |
+| The CLI exits 69 with a stale-build message | The `dist` build is older than its source | Run `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build`, then retry |
 | A skill you just added never appears | The daemon has not seen the new file yet | Run `advisor_rebuild --trusted` or wait for the watcher |
 | The top two candidates sit within 0.05 on score or confidence | The prompt fits two skills | Show both candidates instead of routing silently |
 | `advisor_validate` moves outside the dated gate | Scorer behavior or fixtures changed | Compare `perSkill[]` and `slices.corpus` against the [validation baselines](./references/scoring/validation-baselines.md) |
@@ -163,9 +163,9 @@ The graph is a package-local SQLite file at `runtime/database/skill-graph.sqlite
 
 | Check | Command | A pass looks like |
 |---|---|---|
-| README structure | `python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skill-advisor/README.md --type readme` | `VALID` and zero issues |
-| TypeScript build | `npm --prefix .skilled/skills/system-skill-advisor/runtime run build` | Exit 0 and a fresh `dist` |
-| Typecheck | `npm --prefix .skilled/skills/system-skill-advisor/runtime run typecheck` | Exit 0 |
+| README structure | `python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-advisor/README.md --type readme` | `VALID` and zero issues |
+| TypeScript build | `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build` | Exit 0 and a fresh `dist` |
+| Typecheck | `npm --prefix .skilled/skills/system-skilled-advisor/runtime run typecheck` | Exit 0 |
 | Validation battery | `node .skilled/bin/skill-advisor.cjs advisor_validate --confirm-heavy-run true --format json` | Accuracy slices inside the dated bounded-delta gate |
 | Operator scenarios | The scenarios under `manual-testing-playbook/` | Each scenario passes in a live session |
 

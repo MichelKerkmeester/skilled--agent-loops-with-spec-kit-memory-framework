@@ -6,7 +6,7 @@ trigger_phrases:
   - "lane ablation"
   - "scorer ablation"
   - "ablation accuracy"
-version: 0.8.4.0
+version: 0.8.5.0
 ---
 
 # Lane-by-Lane Ablation Protocol
@@ -29,7 +29,7 @@ Quantify each lane's contribution to accuracy so lane weights can be reasoned ab
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/ablation.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/ablation.ts` | Library | Source reference |
 
 ### Validation And Tests
 

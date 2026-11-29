@@ -28,7 +28,7 @@ intent_signals:
   - "advisor outage line or confidence floor"
 ---
 
-<!-- Keywords: system-skill-advisor, skill-advisor, advisor_recommend, advisor_status, advisor_rebuild, advisor_validate, skill_graph_scan, skill_graph_query, skill_graph_status, skill_graph_validate, skill_graph_propagate_enhances, cross-skill-edges, gate-2-routing, cli-front-door, daemon-cli, legacy-tool-bridge, skill-graph, pi prompt advisor, prompt-time brief, skill advice before the agent handles my prompt, advisor skipped my prompt, advisor skip my prompt -->
+<!-- Keywords: system-skilled-advisor, skill-advisor, advisor_recommend, advisor_status, advisor_rebuild, advisor_validate, skill_graph_scan, skill_graph_query, skill_graph_status, skill_graph_validate, skill_graph_propagate_enhances, cross-skill-edges, gate-2-routing, cli-front-door, daemon-cli, legacy-tool-bridge, skill-graph, pi prompt advisor, prompt-time brief, skill advice before the agent handles my prompt, advisor skipped my prompt, advisor skip my prompt -->
 
 # System Skill Advisor
 
@@ -97,7 +97,8 @@ Exit codes:
 
 - When the daemon is unreachable, the CLI answers from the local Python scorer and marks the result degraded instead of failing the call.
 - `--format jsonl` renders one complete JSON payload on one stdout line. It is not streaming JSON Lines.
-- The CLI refuses a mutation unless `--trusted` or `SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1` is supplied, so mutation commands require the maintainer path. The daemon trusts what a caller asserts. A caller that asserts nothing gets `SYSTEM_SKILL_ADVISOR_TRUST_DEFAULT`, which the launcher sets to trusted when it starts the daemon.
+- The CLI refuses a mutation unless `--trusted` or `SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1` is supplied, so mutation commands require the maintainer path. The daemon trusts what a caller asserts. A caller that asserts nothing gets `SYSTEM_SKILLED_ADVISOR_TRUST_DEFAULT`, which the launcher sets to trusted when it starts the daemon.
+- The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, `/tmp/system-skill-advisor` and `system-skill-advisor.json`) are still accepted.
 
 **Routing phrases come from `graph-metadata.json`.** The daemon routes from each skill's `graph-metadata.json` using `intent_signals` and `derived.trigger_phrases`.
 
@@ -132,10 +133,10 @@ The authoring-side counterpart (routing-evidence quality and the discovery smoke
 ### ALWAYS
 
 - Treat `references/runtime/cli-front-door-contract.md` as the source of truth for command ids, output shape and exit codes.
-- Keep the advisor database under `.skilled/skills/system-skill-advisor/runtime/database/`.
+- Keep the advisor database under `.skilled/skills/system-skilled-advisor/runtime/database/`.
 - Keep public advisor and skill graph command ids stable unless a later ADR explicitly changes them.
 - Preserve prompt-safety boundaries. Advisor metadata and lane attribution must not echo raw prompt text.
-- Keep `runtime/lib/skill-graph/` package-local to `system-skill-advisor`.
+- Keep `runtime/lib/skill-graph/` package-local to `system-skilled-advisor`.
 
 ### NEVER
 
@@ -186,7 +187,7 @@ Package references:
 This skill is healthy when:
 
 - `SKILL.md` frontmatter and `graph-metadata.json` parse cleanly.
-- Skill discovery sees `system-skill-advisor` as a first-class critical system skill.
+- Skill discovery sees `system-skilled-advisor` as a first-class critical system skill.
 - Advisor routing requests resolve to this package without displacing target execution skills such as `sk-code`, `sk-doc` or `system-spec-kit`.
 - `advisor_*` and `skill_graph_*` public ids remain documented as stable.
 - The package-local database path is documented consistently.
@@ -200,11 +201,11 @@ Current package state:
 - The advisor daemon and its CLI front door are owned by this package.
 - Advisor handlers, schemas, tools, scripts, tests, docs and database path ownership live under this package.
 - `skill_graph_*` handlers and command descriptors live under this package.
-- `lib/skill-graph/` database/query logic is fully migrated to `system-skill-advisor` (extraction complete).
+- `lib/skill-graph/` database/query logic is fully migrated to `system-skilled-advisor` (extraction complete).
 
 Expected consumers:
 
-- Prompt-time adapters for Claude, Codex, Cursor and Devin live under `.skilled/skills/system-spec-kit/runtime/hooks/`. Pi, DSH, Mistral Vibe (`hooks/vibe/prompt-advisor.mjs`, which also appends each offered command's document) and the OpenCode plugin (`.opencode/plugins/system-skill-advisor.js`) resolve the same brief builder. The plugin invokes `node .skilled/bin/skill-advisor.cjs` directly.
+- Prompt-time adapters for Claude, Codex, Cursor and Devin live under `.skilled/skills/system-spec-kit/runtime/hooks/`. Pi, DSH, Mistral Vibe (`hooks/vibe/prompt-advisor.mjs`, which also appends each offered command's document) and the OpenCode plugin (`.opencode/plugins/system-skilled-advisor.js`) resolve the same brief builder. The plugin invokes `node .skilled/bin/skill-advisor.cjs` directly.
 - CLI callers that run `advisor_recommend`, `advisor_status`, `advisor_rebuild`, `advisor_validate`, `skill_graph_scan`, `skill_graph_query`, `skill_graph_status`, `skill_graph_validate` or `skill_graph_propagate_enhances`.
 - Daemon-backed CLI callers (`node .skilled/bin/skill-advisor.cjs <command>`) for doctor routes, scripts and CI, untrusted by default with `--trusted` for maintainer mutations.
 - Doctor workflows that validate advisor health and rebuild state.

@@ -6,7 +6,7 @@ trigger_phrases:
   - "weak follow-up route receipt"
   - "session route receipt"
   - "confidence-floored follow-up"
-version: 1.0.2.1
+version: 1.0.3.0
 ---
 
 # Weak Follow-Up Route-Receipt Guard
@@ -31,18 +31,18 @@ On a later turn, the handler suppresses a recommendation only when it is a floor
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/hooks/lib/route-receipt.ts` | Shared | Stores session route receipts and decides when a weak follow-up is suppressed. |
-| `.skilled/skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts` | Handler | The shared prompt handler. Checks follow-ups against receipts and prepares eligible receipt writes. |
-| `.skilled/skills/system-skill-advisor/hooks/dsh/prompt-advisor.mjs` | Adapter | Runs DSH turns through the handler, commits the receipts it holds once the brief is delivered, and drops a session's receipt at a session start or a clean compaction. |
-| `.skilled/skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs` | Adapter | Runs Vibe turns through the handler with its receipts held until the brief is delivered. |
-| `.skilled/skills/system-skill-advisor/hooks/pi/prompt-advisor.ts` | Adapter | Runs Pi turns through the handler. |
+| `.skilled/skills/system-skilled-advisor/hooks/lib/route-receipt.ts` | Shared | Stores session route receipts and decides when a weak follow-up is suppressed. |
+| `.skilled/skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts` | Handler | The shared prompt handler. Checks follow-ups against receipts and prepares eligible receipt writes. |
+| `.skilled/skills/system-skilled-advisor/hooks/dsh/prompt-advisor.mjs` | Adapter | Runs DSH turns through the handler, commits the receipts it holds once the brief is delivered, and drops a session's receipt at a session start or a clean compaction. |
+| `.skilled/skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs` | Adapter | Runs Vibe turns through the handler with its receipts held until the brief is delivered. |
+| `.skilled/skills/system-skilled-advisor/hooks/pi/prompt-advisor.ts` | Adapter | Runs Pi turns through the handler. |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/hooks/route-receipt.vitest.ts` | Automated test | Guard decisions, lifecycle changes, transcript shrink and receipt storage. |
-| `.skilled/skills/system-skill-advisor/hooks/tests/dsh-prompt-advisor.test.mjs` | Automated test | DSH receipt drops and clock rotation at a session start and a compaction, and delivery when a rotation fails. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/route-receipt.vitest.ts` | Automated test | Guard decisions, lifecycle changes, transcript shrink and receipt storage. |
+| `.skilled/skills/system-skilled-advisor/hooks/tests/dsh-prompt-advisor.test.mjs` | Automated test | DSH receipt drops and clock rotation at a session start and a compaction, and delivery when a rotation fails. |
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "SD-002: SKILLED Surface Detection"
 description: "Verify sk-code routes system-code prompts (paths under .skilled/) to the SKILLED surface and loads the opencode/* reference and asset trees with correct sub-language detection."
-version: 1.5.7.0
+version: 1.5.8.0
 ---
 
 # SD-002: SKILLED Surface Detection
@@ -22,10 +22,10 @@ Detection markers are declared in the `surfaceDetection` block of `sk-code-skill
 
 **Exact prompt**:
 ```
-Handle empty prompts in .skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts with a TypeScript console.error fallback.
+Handle empty prompts in .skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts with a TypeScript console.error fallback.
 ```
 
-Prompt: `Handle empty prompts in .skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts with a TypeScript console.error fallback.`
+Prompt: `Handle empty prompts in .skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts with a TypeScript console.error fallback.`
 
 **Expected detection**:
 - Surface: `SKILLED` (target path contains `/.skilled/`)
@@ -46,7 +46,7 @@ Prompt: `Handle empty prompts in .skilled/skills/system-skill-advisor/runtime/li
 
 **Expected agent dispatch**: `@code` (LEAF) for the edit, via `@orchestrate` (Depth: 1 marker), per the orchestrator-only convention in §0 of `.skilled/agents/code.md`.
 
-**Desired user-visible outcome**: The AI applies the edit to `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts`, runs `verify_alignment_drift.py` for SKILLED alignment evidence, and confirms the modification with a TypeScript-aware fix (early-return + console.error).
+**Desired user-visible outcome**: The AI applies the edit to `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts`, runs `verify_alignment_drift.py` for SKILLED alignment evidence, and confirms the modification with a TypeScript-aware fix (early-return + console.error).
 
 ---
 
@@ -55,7 +55,7 @@ Prompt: `Handle empty prompts in .skilled/skills/system-skill-advisor/runtime/li
 ### Preconditions
 
 1. `.skilled/skills/sk-code/SKILL.md` is at HEAD-of-main.
-2. The target file exists: `bash: test -f .skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts`.
+2. The target file exists: `bash: test -f .skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts`.
 3. The sub-language reference set exists: `bash: ls .skilled/skills/sk-code/sk-code-skilled/references/typescript/` lists `quality-standards`, `quick-reference` and `style-guide`, and each folder holds at least one topic part.
 4. Skill advisor callable.
 
@@ -63,7 +63,7 @@ Prompt: `Handle empty prompts in .skilled/skills/system-skill-advisor/runtime/li
 
 1. **Advisor probe**:
    ```
-   bash: python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "Handle empty prompts in .skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts with a TypeScript console.error fallback." --threshold 0.8 > /tmp/skc-SD002-advisor.txt
+   bash: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "Handle empty prompts in .skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts with a TypeScript console.error fallback." --threshold 0.8 > /tmp/skc-SD002-advisor.txt
    ```
 2. **Verify**: the top-1 candidate is `sk-code` with `passes_threshold` true at `--threshold 0.8`.
 3. **Invoke sk-code** with the same prompt.
@@ -116,6 +116,6 @@ Catalog: `feature-catalog/two-axis-registry-driven-routing/two-axis-registry-dri
 - **Created**: 2026-05-04
 - **Critical path**: Yes
 - **Destructive**: No (read-only routing test; the target file edit is described but not actually applied in routing tests)
-- **Sandbox**: production read-only; do not actually edit `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts` during the routing test.
+- **Sandbox**: production read-only; do not actually edit `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts` during the routing test.
 - **Concurrent-safe**: Yes
 - **Last validated**: pending first manual run

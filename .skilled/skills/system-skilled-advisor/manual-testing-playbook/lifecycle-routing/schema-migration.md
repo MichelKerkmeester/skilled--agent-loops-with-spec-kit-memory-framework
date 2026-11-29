@@ -6,11 +6,11 @@ trigger_phrases:
   - "schema migration"
   - "outdated database discard"
   - "schema version rescan"
-version: 0.8.3.0
+version: 0.8.4.0
 id: LC-004
 category: lifecycle_routing
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -43,16 +43,16 @@ Validate that the skill graph database layer in `lib/skill-graph/skill-graph-db.
 
 ```bash
 WORK="/tmp/skill-advisor-lc-004-$(date +%s)"
-rsync -a --exclude node_modules --exclude .git --exclude '/.skilled/skills/system-skill-advisor/runtime/database/' ./ "$WORK/"
+rsync -a --exclude node_modules --exclude .git --exclude '/.skilled/skills/system-skilled-advisor/runtime/database/' ./ "$WORK/"
 cd "$WORK"
-npm --prefix .skilled/skills/system-skill-advisor/runtime ci
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime ci
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 ```
 
 2. Before any advisor call in the copy, replace its database with a schema version 1 file that carries a marker table:
 
 ```bash
-DB=".skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite"
+DB=".skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite"
 mkdir -p "$(dirname "$DB")"
 rm -f "$DB" "$DB-wal" "$DB-shm" "$DB-journal"
 sqlite3 "$DB" "CREATE TABLE schema_version (version INTEGER NOT NULL); INSERT INTO schema_version VALUES (1); CREATE TABLE skill_nodes (id TEXT PRIMARY KEY); CREATE TABLE lc004_marker (note TEXT); INSERT INTO lc004_marker VALUES ('v1 seed');"
@@ -109,7 +109,7 @@ rm -rf "$WORK"
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
 - Scenario [AU-005](../../manual-testing-playbook/auto-update-daemon/rebuild-from-source.md), rebuild-from-source.
 - Feature [`feature-catalog/daemon-and-freshness/rebuild-from-source.md`](../../feature-catalog/daemon-and-freshness/rebuild-from-source.md), outdated database discard.
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/skill-graph/skill-graph-db.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/skill-graph/skill-graph-db.ts`.
 
 ---
 

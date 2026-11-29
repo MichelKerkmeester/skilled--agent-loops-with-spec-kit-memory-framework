@@ -1,8 +1,8 @@
 ---
 title: "system skill advisor runtime scripts routing accuracy: Code README"
-description: "Code-facing README for .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy."
+description: "Code-facing README for .skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy."
 trigger_phrases:
-  - "system-skill-advisor runtime/scripts/routing-accuracy"
+  - "system-skilled-advisor runtime/scripts/routing-accuracy"
   - "code README"
 ---
 
@@ -16,7 +16,7 @@ Operator and maintenance scripts for this skill.
 
 ### Purpose
 
-This README documents the code-bearing folder `.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy` so operators can understand its role without opening every source file first. It follows the sk-doc skill README structure while staying focused on code navigation.
+This README documents the code-bearing folder `.skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy` so operators can understand its role without opening every source file first. It follows the sk-doc skill README structure while staying focused on code navigation.
 
 ### Usage
 
@@ -36,12 +36,12 @@ Use this file to identify the folder boundary, the likely verification path and 
 
 **Step 1: Confirm the owner.**
 
-Start with `.skilled/skills/system-skill-advisor/SKILL.md` for runtime routing and workflow boundaries.
+Start with `.skilled/skills/system-skilled-advisor/SKILL.md` for runtime routing and workflow boundaries.
 
 **Step 2: Inspect the local code.**
 
 ```bash
-rg --files .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy
+rg --files .skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy
 ```
 
 Expected result: the command lists the source files summarized below.
@@ -95,7 +95,7 @@ A typed command travels on its owner. It is delivered only when the leading reco
 
 ### Measure the brief cost
 
-`.skilled/skills/system-skill-advisor/runtime/scripts/measure-brief-cost.mjs` reports what the Claude prompt hook actually sends the model for a typed row.
+`.skilled/skills/system-skilled-advisor/runtime/scripts/measure-brief-cost.mjs` reports what the Claude prompt hook actually sends the model for a typed row.
 
 - Flags: `node measure-brief-cost.mjs [--rows <id,id>] [--root <dir>]` keeps every typed row on the `none` split, `--rows` narrows the run to named corpus ids and `--root` names the checkout the corpus and hook are read from, defaulting to the current directory. A holdout or unknown id exits 2 before anything is spawned, and no prompt is ever printed.
 - Output keys: one JSON object holds `rows`, then `liveRows`, `totalBytes`, `medianBytes`, `maxBytes`, `medianHeadBytes` and `maxHeadBytes`. Each entry of `rows` carries `id`, `bytes`, `headBytes`, `estimatedTokens` and `live`, where bytes are the UTF-8 length of `hookSpecificOutput.additionalContext`, headBytes is the UTF-8 length of its first line, live says whether that first line starts `Advisor: live`, and tokens divide the context bytes by four, the renderer's own characters per token. Every byte statistic is taken over live rows only.
@@ -165,7 +165,7 @@ Each arm's `startRate`, `startedOfOffered` and each policy's `started` count in 
 **Audit this folder**
 
 ```text
-User request: Check .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy for sk-code and README coverage.
+User request: Check .skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy for sk-code and README coverage.
 Skill routing: sk-code plus sk-doc.
 Expected output: Findings recorded in the 026 audit report.
 ```
@@ -173,7 +173,7 @@ Expected output: Findings recorded in the 026 audit report.
 **Score captured runs**
 
 ```bash
-node .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/score-command-transcripts.mjs \
+node .skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy/score-command-transcripts.mjs \
   --summary scratch/runs-pre.jsonl scratch/runs-post.jsonl --json
 ```
 
@@ -182,8 +182,8 @@ Exit 2 means no score was produced. A missing or malformed log prints `run_log_m
 **Inspect and run one behaviour turn**
 
 ```bash
-node .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/run-command-behaviour.mjs --print-argv claude
-node .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/run-command-behaviour.mjs \
+node .skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy/run-command-behaviour.mjs --print-argv claude
+node .skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy/run-command-behaviour.mjs \
   --runtime claude --set chat --out scratch/runs-pre.jsonl --dry-run
 ```
 
@@ -192,7 +192,7 @@ Exit 2 means the run was refused before or during its first prompt: bad flags, a
 **Backfill a finished log**
 
 ```bash
-node .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/run-command-behaviour.mjs \
+node .skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy/run-command-behaviour.mjs \
   --backfill scratch/runs-pre.jsonl --out scratch/runs-pre-attributed.jsonl
 ```
 
@@ -213,6 +213,6 @@ The output log holds the same lines plus `offeredCommand`, `offeredPolicy`, `off
 
 | Document | Purpose |
 |---|---|
-| [`system-skill-advisor/SKILL.md`](../../../SKILL.md) | Runtime instructions for the owning skill. |
+| [`system-skilled-advisor/SKILL.md`](../../../SKILL.md) | Runtime instructions for the owning skill. |
 | [`sk-code/SKILL.md`](../../../../sk-code/SKILL.md) | OpenCode coding standards and verification routing. |
 | [`sk-doc skill-readme-template.md`](../../../../sk-doc/sk-create-readme/assets/skill-readme-template.md) | README structure used for this code README. |

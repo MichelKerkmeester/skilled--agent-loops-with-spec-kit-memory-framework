@@ -6,7 +6,7 @@ trigger_phrases:
   - "chokidar narrow scope"
   - "skill.md watcher"
   - "key_files watcher"
-version: 0.8.4.0
+version: 0.8.5.0
 ---
 
 # Chokidar Narrow-Scope Watcher
@@ -29,14 +29,14 @@ Keep the advisor graph fresh without incurring the cost of watching the whole wo
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/daemon/watcher.ts` | Daemon | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/daemon/lifecycle.ts` | Daemon | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/daemon/watcher.ts` | Daemon | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/daemon/lifecycle.ts` | Daemon | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/daemon-freshness-foundation.vitest.ts` | Automated test | watcher bring-up, scope assertions, debounce checks |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/daemon-freshness-foundation.vitest.ts` | Automated test | watcher bring-up, scope assertions, debounce checks |
 | `Playbook scenario [AU-001](../../manual-testing-playbook/auto-update-daemon/watcher-narrow-scope.md)` | Manual playbook | manual scope validation |
 
 ---

@@ -8,7 +8,7 @@ trigger_phrases:
   - "import ordering rules"
 importance_tier: normal
 contextType: implementation
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # Code Organization - File Structure and Module Principles
@@ -40,7 +40,7 @@ This reference defines how to organize files, structure modules, and order impor
 |---------|-------------|----------------|
 | TypeScript module structure | `.skilled/skills/system-spec-kit/runtime/lib/search/folder-discovery.ts` | Lines 1-45 |
 | TypeScript exports | `.skilled/skills/system-spec-kit/runtime/cli/core/config.ts` | Export block near file end |
-| Python imports | `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py` | Import block near file top |
+| Python imports | `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py` | Import block near file top |
 | Shell structure | `lib/common.sh` | Lines 1-40 |
 
 ---

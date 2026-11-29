@@ -9,7 +9,7 @@ importance_tier: "important"
 contextType: "spec"
 _memory:
   continuity:
-    packet_pointer: "system-skill-advisor/z_archive/004-skill-graph/006-system-skill-advisor-package-extraction/016-fix-deep-review-p2-findings-for-package-extraction"
+    packet_pointer: "system-skilled-advisor/z_archive/004-skill-graph/006-system-skilled-advisor-package-extraction/016-fix-deep-review-p2-findings-for-package-extraction"
     last_updated_at: "2026-05-14T21:30:00Z"
     last_updated_by: "codex"
     recent_action: "P2 remediation committed and pushed"
@@ -63,7 +63,7 @@ Close or document all 11 bounded items without changing locked ids, package owne
 ### In Scope
 
 - Refresh parent `013/009/graph-metadata.json` entries for the mk-prefixed launcher and active child.
-- Add `MK_SKILL_ADVISOR_DB_DIR` as the preferred database override while preserving `SYSTEM_SKILL_ADVISOR_DB_DIR` as a legacy fallback.
+- Add `MK_SKILL_ADVISOR_DB_DIR` as the preferred database override while preserving `SYSTEM_SKILLED_ADVISOR_DB_DIR` as a legacy fallback.
 - Add advisor Vitest coverage for server id, launcher identity, and four runtime config entries.
 - Rebuild advisor MCP output or otherwise verify build freshness.
 - Fix the stale advisor validation command in README-adjacent documentation.
@@ -82,9 +82,9 @@ Close or document all 11 bounded items without changing locked ids, package owne
 |-----------|-------------|-------------|
 | `.opencode/specs/.../013/009/graph-metadata.json` | Modify | Replace stale launcher path/entity/trigger and register child 016 as active. |
 | `.opencode/bin/mk-skill-advisor-launcher.cjs` | Modify | Prefer `MK_SKILL_ADVISOR_DB_DIR`, keep legacy fallback. |
-| `.opencode/skills/system-skill-advisor/mcp_server/**` | Modify/Create | Align env var reads and add rename-invariant Vitest coverage. |
+| `.opencode/skills/system-skilled-advisor/mcp_server/**` | Modify/Create | Align env var reads and add rename-invariant Vitest coverage. |
 | `opencode.json`, `.claude/mcp.json`, `.codex/config.toml`, `.gemini/settings.json` | Modify | Update DB override notes. |
-| `.opencode/skills/system-skill-advisor/{README.md,SET-UP_GUIDE.md,ARCHITECTURE.md,references/db-path-policy.md}` | Modify | Update validation and env-var documentation. |
+| `.opencode/skills/system-skilled-advisor/{README.md,SET-UP_GUIDE.md,ARCHITECTURE.md,references/db-path-policy.md}` | Modify | Update validation and env-var documentation. |
 | `.opencode/specs/.../016-fix-deep-review-p2-findings-for-package-extraction/*` | Create | Level 2 packet documentation and metadata. |
 <!-- /ANCHOR:scope -->
 
@@ -97,7 +97,7 @@ Close or document all 11 bounded items without changing locked ids, package owne
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-001 | Preserve locked ids and boundaries. | `mk_skill_advisor` server id, public `advisor_*` and `skill_graph_*` tool ids, and `system-skill-advisor` folder remain unchanged. |
+| REQ-001 | Preserve locked ids and boundaries. | `mk_skill_advisor` server id, public `advisor_*` and `skill_graph_*` tool ids, and `system-skilled-advisor` folder remain unchanged. |
 | REQ-002 | Keep changes inside the whitelist. | `git diff --name-only` contains only scoped remediation and packet files. |
 
 ### P1 - Required (complete OR user-approved deferral)
@@ -105,7 +105,7 @@ Close or document all 11 bounded items without changing locked ids, package owne
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
 | REQ-003 | Close architecture P2s F-001 through F-003. | Parent metadata no longer references `.opencode/bin/skill-advisor-launcher.cjs`, old launcher entity, or `system_skill_advisor next steps`. |
-| REQ-004 | Close correctness P2 F-004. | All DB dir readers prefer `MK_SKILL_ADVISOR_DB_DIR` and keep `SYSTEM_SKILL_ADVISOR_DB_DIR` as fallback. |
+| REQ-004 | Close correctness P2 F-004. | All DB dir readers prefer `MK_SKILL_ADVISOR_DB_DIR` and keep `SYSTEM_SKILLED_ADVISOR_DB_DIR` as fallback. |
 | REQ-005 | Close robustness P2 F-005. | Advisor MCP build runs after source changes and completion docs record freshness evidence. |
 | REQ-006 | Close testing P2s F-006 through F-008. | New Vitest assertions cover server registration, launcher state identity, and config parity. |
 | REQ-007 | Close documentation P2 F-009. | Advisor validation docs point at the standalone advisor package test command. |
@@ -154,7 +154,7 @@ Close or document all 11 bounded items without changing locked ids, package owne
 - **NFR-S02**: Runtime DB override remains explicit through environment variables only.
 
 ### Reliability
-- **NFR-R01**: Existing `SYSTEM_SKILL_ADVISOR_DB_DIR` consumers continue to work.
+- **NFR-R01**: Existing `SYSTEM_SKILLED_ADVISOR_DB_DIR` consumers continue to work.
 - **NFR-R02**: New `MK_SKILL_ADVISOR_DB_DIR` behavior is covered by code review and package tests.
 <!-- /ANCHOR:nfr -->
 
@@ -165,7 +165,7 @@ Close or document all 11 bounded items without changing locked ids, package owne
 
 ### Data Boundaries
 - Both env vars unset: use package-local advisor database.
-- Only `SYSTEM_SKILL_ADVISOR_DB_DIR` set: use legacy fallback.
+- Only `SYSTEM_SKILLED_ADVISOR_DB_DIR` set: use legacy fallback.
 - Both env vars set: `MK_SKILL_ADVISOR_DB_DIR` wins.
 
 ### Error Scenarios

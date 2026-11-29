@@ -1,7 +1,7 @@
 ---
 title: "CL-010 The Vibe Brief Names Each Command's Document"
 description: "Manual validation that the Vibe prompt hook appends the offered command's document path to the routing head and returns nothing at all in a child session."
-version: 1.0.1.0
+version: 1.0.2.0
 id: CL-010
 category: cli_hooks_and_plugin
 stage: routing
@@ -60,7 +60,7 @@ mkdir -p /tmp/skill-advisor-playbook
 d=${TMPDIR:-/tmp}; T=$(mktemp -d "${d%/}/cl-010.XXXXXX")
 env -u AI_SESSION_CHILD TMPDIR=$T SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR=$T/state \
   node --input-type=module -e '
-const { buildAdvisorPart } = await import("./.skilled/skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs");
+const { buildAdvisorPart } = await import("./.skilled/skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs");
 const text = await buildAdvisorPart({
   hook_event_name: "pre_agent",
   prompt: process.argv[1],
@@ -80,7 +80,7 @@ cat /tmp/skill-advisor-playbook/cl-010-readme-parent.txt
 d=${TMPDIR:-/tmp}; T=$(mktemp -d "${d%/}/cl-010.XXXXXX")
 env AI_SESSION_CHILD=1 TMPDIR=$T SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR=$T/state \
   node --input-type=module -e '
-const { buildAdvisorPart } = await import("./.skilled/skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs");
+const { buildAdvisorPart } = await import("./.skilled/skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs");
 const text = await buildAdvisorPart({
   hook_event_name: "pre_agent",
   prompt: process.argv[1],
@@ -129,7 +129,7 @@ write a readme for the utils folder
 2. The line appears in the child run: confirm `AI_SESSION_CHILD=1` sits in the environment of the `node` process, because `buildAdvisorPart()` returns an empty string for a child session.
 3. The line names a different path: confirm `.skilled/commands/create/readme.md` resolves in this checkout, because the line is added only for a document that exists.
 4. The head prints but the document line does not: read the head, because a head that names no command keeps no line, and rebuild the advisor runtime if the route itself is missing.
-5. The parent run is empty: rebuild the advisor runtime with `npm --prefix .skilled/skills/system-skill-advisor/runtime run build` and rerun, because the Vibe part loads the built advisor.
+5. The parent run is empty: rebuild the advisor runtime with `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build` and rerun, because the Vibe part loads the built advisor.
 
 ---
 
@@ -137,8 +137,8 @@ write a readme for the utils folder
 
 | File | Role |
 |---|---|
-| `.skilled/skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs` | `withCommandDocuments` and `buildAdvisorPart`, the one that appends the document line and the one that drops the whole brief in a child session |
-| `.skilled/skills/system-skill-advisor/runtime/tests/hooks/vibe-prompt-advisor.vitest.ts` | Regression tests for the document line, a repeated head and a command whose document does not resolve |
+| `.skilled/skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs` | `withCommandDocuments` and `buildAdvisorPart`, the one that appends the document line and the one that drops the whole brief in a child session |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/vibe-prompt-advisor.vitest.ts` | Regression tests for the document line, a repeated head and a command whose document does not resolve |
 | [`skill-advisor-hook.md`](../../hooks/skill-advisor-hook.md) | Hook contract doc that states what the prompt hooks deliver |
 
 ---

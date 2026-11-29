@@ -7,7 +7,7 @@ trigger_phrases:
   - "derived provenance"
   - "lane source tagging"
   - "source_kind"
-version: 0.8.1.0
+version: 0.8.2.0
 ---
 
 # Provenance Fingerprints and Trust Lanes
@@ -43,19 +43,19 @@ Skill-graph edge propagation also records write provenance. The guarded apply pa
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/derived/provenance.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/derived/trust-lanes.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/cross-skill-edges/apply-graph-metadata-patch.ts` | Library | derives `source_kind` and guards manual provenance |
-| `.skilled/skills/system-skill-advisor/runtime/lib/cross-skill-edges/index.ts` | Library | passes write intent into guarded edge apply |
-| `.skilled/skills/system-skill-advisor/runtime/lib/cross-skill-edges/types.ts` | Library | defines edge source and write-intent types |
-| `.skilled/skills/system-skill-advisor/runtime/handlers/skill-graph/propagate-enhances.ts` | Handler | forces automated server intent for propagation writes |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/derived/provenance.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/derived/trust-lanes.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/cross-skill-edges/apply-graph-metadata-patch.ts` | Library | derives `source_kind` and guards manual provenance |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/cross-skill-edges/index.ts` | Library | passes write intent into guarded edge apply |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/cross-skill-edges/types.ts` | Library | defines edge source and write-intent types |
+| `.skilled/skills/system-skilled-advisor/runtime/handlers/skill-graph/propagate-enhances.ts` | Handler | forces automated server intent for propagation writes |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/lifecycle-derived-metadata.vitest.ts` | Automated test | lane assignment and fingerprint stability |
-| `.skilled/skills/system-skill-advisor/runtime/tests/cross-skill-edges.vitest.ts` | Automated test | `source_kind`, manual protection, trusted update and legacy tolerance |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/lifecycle-derived-metadata.vitest.ts` | Automated test | lane assignment and fingerprint stability |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/cross-skill-edges.vitest.ts` | Automated test | `source_kind`, manual protection, trusted update and legacy tolerance |
 | `Playbook scenario [AI-003](../../manual-testing-playbook/auto-indexing/provenance-and-trust-lanes.md).` | Manual playbook | Source reference |
 
 ---

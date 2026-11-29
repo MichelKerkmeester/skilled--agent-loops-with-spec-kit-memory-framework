@@ -6,7 +6,7 @@ trigger_phrases:
   - "lane weights canonical"
   - "fusion scorer"
   - "advisor analytical fusion"
-version: 0.8.7.0
+version: 0.8.8.0
 ---
 
 # Analytical Lane Fusion
@@ -36,7 +36,7 @@ The opt-in `SPECKIT_ADVISOR_RRF_FUSION` flag (default off) routes the same four 
 
 ### Self-recommendation penalty
 
-On read-only audit and explainer prompts the scorer applies `auditRecsAdvisorPenalty` (-0.25) to any recommendation whose skill is in the canonical self-recommendation id set. That set covers both `system-skill-advisor` and the `skill-advisor` alias, so neither the canonical id nor the alias self-recommends to the top. The penalty is the SOLE defense: the separate opt-in self-recommendation guard that once sat behind it was removed as behaviorally redundant (a benchmark built to trigger it moved zero top-1 results, and the advisor never reaches the guard's confidence branch since it is never `readOnlyRouteAllowed`). The penalty therefore carries a durable rationale and a regression contract test.
+On read-only audit and explainer prompts the scorer applies `auditRecsAdvisorPenalty` (-0.25) to any recommendation whose skill is in the canonical self-recommendation id set. That set covers both `system-skilled-advisor` and the `skill-advisor` alias, so neither the canonical id nor the alias self-recommends to the top. The penalty is the SOLE defense: the separate opt-in self-recommendation guard that once sat behind it was removed as behaviorally redundant (a benchmark built to trigger it moved zero top-1 results, and the advisor never reaches the guard's confidence branch since it is never `readOnlyRouteAllowed`). The penalty therefore carries a durable rationale and a regression contract test.
 
 ---
 
@@ -46,20 +46,20 @@ On read-only audit and explainer prompts the scorer applies `auditRecsAdvisorPen
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts` | Library | Weighted blend and the flag-gated RRF fusion path with its conflict-rerank seam, plus the self-recommendation penalty predicate over the canonical id set |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/scoring-constants.ts` | Library | Holds `auditRecsAdvisorPenalty` (-0.25) and the read-only explainer floor |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/weights-config.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/lexical.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/graph-causal.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/derived.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts` | Library | Weighted blend and the flag-gated RRF fusion path with its conflict-rerank seam, plus the self-recommendation penalty predicate over the canonical id set |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/scoring-constants.ts` | Library | Holds `auditRecsAdvisorPenalty` (-0.25) and the read-only explainer floor |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/weights-config.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/lexical.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/graph-causal.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/derived.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | fusion arithmetic and lane weights |
-| `.skilled/skills/system-skill-advisor/runtime/tests/handlers/advisor-status.vitest.ts` | Automated test | `laneWeights` exposure |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | fusion arithmetic and lane weights |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/handlers/advisor-status.vitest.ts` | Automated test | `laneWeights` exposure |
 | `Playbook scenario [SC-001](../../manual-testing-playbook/scorer-fusion/lane-fusion.md).` | Manual playbook | Source reference |
 
 ---

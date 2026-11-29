@@ -1,7 +1,7 @@
 ---
 title: "449 -- CLI compact list-tools and completion generation"
 description: "Manual check that the skill-advisor CLI exposes compact and names-only list-tools output without schemas, and generates parseable bash/zsh completion scripts."
-version: 2.0.0.0
+version: 2.0.1.0
 id: tooling-and-scripts-cli-compact-and-completion
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -112,10 +112,10 @@ If counts drift, rerun the list-tools parity scenario first. If schemas appear i
 | File | Role |
 |---|---|
 | `.skilled/bin/skill-advisor.cjs` | skill-advisor shim |
-| `.skilled/skills/system-skill-advisor/runtime/skill-advisor-cli.ts` | skill-advisor compact/names-only and completion implementation |
-| `.skilled/skills/system-skill-advisor/runtime/tests/skill-advisor-cli-help-aliases-errors.vitest.ts` | skill-advisor compact/names-only and completion tests |
+| `.skilled/skills/system-skilled-advisor/runtime/skill-advisor-cli.ts` | skill-advisor compact/names-only and completion implementation |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/skill-advisor-cli-help-aliases-errors.vitest.ts` | skill-advisor compact/names-only and completion tests |
 
-Provenance: .skilled/skills/system-skill-advisor/runtime/tests/skill-advisor-cli-help-aliases-errors.vitest.ts
+Provenance: .skilled/skills/system-skilled-advisor/runtime/tests/skill-advisor-cli-help-aliases-errors.vitest.ts
 
 ---
 

@@ -6,11 +6,11 @@ trigger_phrases:
   - "python regression suite"
   - "regression harness coverage"
   - "skill_advisor_regression.py"
-version: 0.8.1.0
+version: 0.8.2.0
 id: PC-004
 category: python_compat
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -42,8 +42,8 @@ Validate that `scripts/skill_advisor_regression.py` runs the P0 regression datas
 1. Run the suite:
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_regression.py \
-  --dataset .skilled/skills/system-skill-advisor/runtime/scripts/fixtures/skill-advisor-regression-cases.jsonl
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor_regression.py \
+  --dataset .skilled/skills/system-skilled-advisor/runtime/scripts/fixtures/skill-advisor-regression-cases.jsonl
 ```
 
 2. Capture stdout and exit code.
@@ -83,7 +83,7 @@ python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_regre
 - Scenario [PC-005](../../manual-testing-playbook/python-compat/bench-runner.md), bench runner.
 - Scenario [NC-003](../../manual-testing-playbook/native-cli-tools/native-validate-slices.md), native validate.
 - Feature [`python-compat/regression-suite.md`](../../feature-catalog/python-compat/regression-suite.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_regression.py` and `scripts/fixtures/skill-advisor-regression-cases.jsonl`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor_regression.py` and `scripts/fixtures/skill-advisor-regression-cases.jsonl`.
 
 ---
 

@@ -6,13 +6,13 @@ trigger_phrases:
   - "ambiguity window"
   - "top-2 within 0.05"
   - "ambiguous brief"
-version: 0.8.0.15
+version: 0.8.1.0
 id: SC-003
 category: scorer_fusion
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: references/scoring/advisor-scorer.md
 ---
 
@@ -73,7 +73,7 @@ node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "<ambiguous promp
 - Scenario [NC-004](../../manual-testing-playbook/native-cli-tools/ambiguous-brief-rendering.md), ambiguous brief rendering.
 - Scenario [SC-004](../../manual-testing-playbook/scorer-fusion/lane-attribution.md), lane attribution.
 - Feature [`scorer-fusion/ambiguity.md`](../../feature-catalog/scorer-fusion/ambiguity.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/scorer/ambiguity.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/ambiguity.ts`.
 
 ---
 

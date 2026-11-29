@@ -7,7 +7,7 @@ trigger_phrases:
   - "advisor graph traversal"
 importance_tier: "normal"
 contextType: "implementation"
-version: 0.8.2.0
+version: 0.8.3.0
 ---
 
 # Skill Graph Query Cookbook
@@ -64,7 +64,7 @@ Query examples should reflect live advisor semantics and remain tied to the pack
 **Input**:
 
 ```json
-{ "queryType": "depends_on", "skillId": "system-skill-advisor" }
+{ "queryType": "depends_on", "skillId": "system-skilled-advisor" }
 ```
 
 **Output shape**:
@@ -72,12 +72,12 @@ Query examples should reflect live advisor semantics and remain tied to the pack
 ```json
 {
   "queryType": "depends_on",
-  "skillId": "system-skill-advisor",
+  "skillId": "system-skilled-advisor",
   "relationships": []
 }
 ```
 
-**Worked example**: `system-skill-advisor` currently has no hard dependencies. Query returns an empty edge list from the source graph-metadata.json.
+**Worked example**: `system-skilled-advisor` currently has no hard dependencies. Query returns an empty edge list from the source graph-metadata.json.
 
 **Gotcha**: An empty `relationships[]` does not mean the skill has no upstream needs. Many skills rely on `system-spec-kit` implicitly through the validate workflow without declaring it as a hard dependency. Cross-reference with the manual_testing_playbook for the runtime dependency story.
 
@@ -119,7 +119,7 @@ Query examples should reflect live advisor semantics and remain tied to the pack
 **Input**:
 
 ```json
-{ "queryType": "enhances", "skillId": "system-skill-advisor" }
+{ "queryType": "enhances", "skillId": "system-skilled-advisor" }
 ```
 
 **Output shape**:
@@ -127,7 +127,7 @@ Query examples should reflect live advisor semantics and remain tied to the pack
 ```json
 {
   "queryType": "enhances",
-  "skillId": "system-skill-advisor",
+  "skillId": "system-skilled-advisor",
   "relationships": [
     { "target": "cli-claude-code", "weight": 0.7, "context": "routes claude delegation requests" },
     { "target": "cli-opencode", "weight": 0.7, "context": "routes opencode delegation requests" }
@@ -158,7 +158,7 @@ Query examples should reflect live advisor semantics and remain tied to the pack
   "queryType": "enhanced_by",
   "skillId": "sk-code",
   "relationships": [
-    { "source": "system-skill-advisor", "weight": 0.7, "context": "routes implementation requests" }
+    { "source": "system-skilled-advisor", "weight": 0.7, "context": "routes implementation requests" }
   ]
 }
 ```
@@ -187,7 +187,7 @@ Query examples should reflect live advisor semantics and remain tied to the pack
   "family": "system",
   "members": [
     { "skillId": "system-spec-kit", "category": "system" },
-    { "skillId": "system-skill-advisor", "category": "system" }
+    { "skillId": "system-skilled-advisor", "category": "system" }
   ]
 }
 ```
@@ -231,7 +231,7 @@ Query examples should reflect live advisor semantics and remain tied to the pack
 **Input**:
 
 ```json
-{ "queryType": "transitive_path", "from": "system-skill-advisor", "to": "sk-code" }
+{ "queryType": "transitive_path", "from": "system-skilled-advisor", "to": "sk-code" }
 ```
 
 **Output shape**:
@@ -239,10 +239,10 @@ Query examples should reflect live advisor semantics and remain tied to the pack
 ```json
 {
   "queryType": "transitive_path",
-  "from": "system-skill-advisor",
+  "from": "system-skilled-advisor",
   "to": "sk-code",
   "path": [
-    { "skillId": "system-skill-advisor", "edge": "enhances", "weight": 0.7 },
+    { "skillId": "system-skilled-advisor", "edge": "enhances", "weight": 0.7 },
     { "skillId": "sk-code", "edge": "(terminal)", "weight": null }
   ]
 }
@@ -318,7 +318,7 @@ Each `node` carries the full skill node. The count above is an example, not a me
 **Input**:
 
 ```json
-{ "queryType": "subgraph", "skillId": "system-skill-advisor", "radius": 2 }
+{ "queryType": "subgraph", "skillId": "system-skilled-advisor", "radius": 2 }
 ```
 
 **Output shape**:
@@ -326,15 +326,15 @@ Each `node` carries the full skill node. The count above is an example, not a me
 ```json
 {
   "queryType": "subgraph",
-  "skillId": "system-skill-advisor",
+  "skillId": "system-skilled-advisor",
   "radius": 2,
   "graph": {
     "nodes": [
-      { "skillId": "system-skill-advisor", "depth": 0 },
+      { "skillId": "system-skilled-advisor", "depth": 0 },
       { "skillId": "cli-claude-code", "depth": 1 }
     ],
     "edges": [
-      { "source": "system-skill-advisor", "target": "cli-claude-code", "type": "enhances" }
+      { "source": "system-skilled-advisor", "target": "cli-claude-code", "type": "enhances" }
     ]
   }
 }

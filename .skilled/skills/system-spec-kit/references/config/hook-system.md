@@ -9,7 +9,7 @@ trigger_phrases:
   - "opencode timeout fallback"
 importance_tier: important
 contextType: implementation
-version: 1.6.3.0
+version: 1.6.4.0
 ---
 
 # Hook System Reference
@@ -49,7 +49,7 @@ Claude Code registers the maintained compiled adapter in `.claude/settings.json`
 
 The other native registrations are `.codex/hooks.json`, `.cursor/hooks.json`, and `.devin/hooks.v1.json`. Each points at the maintained runtime directory under `system-spec-kit/runtime/`; the Codex prompt adapter is registered and present at `.skilled/skills/system-spec-kit/runtime/dist/hooks/codex/user-prompt-submit.js`.
 
-OpenCode prompt-time advisor delivery is registered through `.opencode/plugins/system-skill-advisor.js`, which spawns the advisor CLI at `.skilled/bin/skill-advisor.cjs` directly. There is no checked-in `.opencode/settings.json` hook template; the one native OpenCode source adapter in this tree is the spec gate at `runtime/hooks/opencode/system-spec-gate.js`, and the Pi adapters live under `runtime/hooks/pi/`.
+OpenCode prompt-time advisor delivery is registered through `.opencode/plugins/system-skilled-advisor.js`, which spawns the advisor CLI at `.skilled/bin/skill-advisor.cjs` directly. There is no checked-in `.opencode/settings.json` hook template; the one native OpenCode source adapter in this tree is the spec gate at `runtime/hooks/opencode/system-spec-gate.js`, and the Pi adapters live under `runtime/hooks/pi/`.
 
 ---
 
@@ -84,7 +84,7 @@ When a runtime cannot deliver automatic advisor context, use `/speckit:resume`, 
 | Codex | `runtime/hooks/codex/*.ts` | `runtime/dist/hooks/codex/*.js` |
 | Cursor | `runtime/hooks/cursor/*.ts` | `runtime/dist/hooks/cursor/*.js` |
 | Devin | `runtime/hooks/devin/*.ts` | `runtime/dist/hooks/devin/*.js` |
-| OpenCode | `.opencode/plugins/system-skill-advisor.js` | Plugin entrypoint; spawns `.skilled/bin/skill-advisor.cjs` |
+| OpenCode | `.opencode/plugins/system-skilled-advisor.js` | Plugin entrypoint; spawns `.skilled/bin/skill-advisor.cjs` |
 
 ---
 
@@ -96,7 +96,7 @@ When a runtime cannot deliver automatic advisor context, use `/speckit:resume`, 
 | Codex | yes (`UserPromptSubmit`) | yes (`SessionStart`, `PreCompact`, `Stop`) | `.codex/hooks.json` | `/speckit:resume`, `lookup-trigger-index.mjs` |
 | Cursor | yes (`beforeSubmitPrompt`) | yes (`sessionStart`, `preCompact`, `sessionEnd`) | `.cursor/hooks.json` | `/speckit:resume`, `lookup-trigger-index.mjs` |
 | Devin | yes (`UserPromptSubmit`) | yes (`SessionStart`, `Stop`) | `.devin/hooks.v1.json` | `/speckit:resume`, `lookup-trigger-index.mjs` |
-| OpenCode | yes (`experimental.chat.system.transform`) | plugin events | `.opencode/plugins/system-skill-advisor.js` | `/speckit:resume`, `lookup-trigger-index.mjs` |
+| OpenCode | yes (`experimental.chat.system.transform`) | plugin events | `.opencode/plugins/system-skilled-advisor.js` | `/speckit:resume`, `lookup-trigger-index.mjs` |
 
 ---
 
@@ -127,7 +127,7 @@ The command checks project registration and project adapter paths. A report abou
 
 ## 8. OPENCODE TIMEOUT FALLBACK
 
-The timeout flag's ownership is the `system-skill-advisor` hub because its live consumers are `runtime/lib/subprocess.ts` and `runtime/scripts/skill_advisor.py`. See the advisor hub's runtime contract for `SPECKIT_OPENCODE_HOOK_TIMEOUT_MS` and its default `3000` ms. This sibling reference is a pointer, not the owner of that flag.
+The timeout flag's ownership is the `system-skilled-advisor` hub because its live consumers are `runtime/lib/subprocess.ts` and `runtime/scripts/skill_advisor.py`. See the advisor hub's runtime contract for `SPECKIT_OPENCODE_HOOK_TIMEOUT_MS` and its default `3000` ms. This sibling reference is a pointer, not the owner of that flag.
 
 ---
 
@@ -135,7 +135,7 @@ The timeout flag's ownership is the `system-skill-advisor` hub because its live 
 
 ```bash
 npm --prefix .skilled/skills/system-spec-kit/runtime run build
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 ```
 
-The complete adapter matrix and smoke commands live in [`skill-advisor-hook.md`](../../../system-skill-advisor/hooks/skill-advisor-hook.md).
+The complete adapter matrix and smoke commands live in [`skill-advisor-hook.md`](../../../system-skilled-advisor/hooks/skill-advisor-hook.md).

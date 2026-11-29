@@ -43,7 +43,7 @@ No test file lives in this folder now. The skill-graph database cases run from `
 ## 5. ENTRYPOINTS
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime run test -- tests/skill-graph-db.vitest.ts
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run test -- tests/skill-graph-db.vitest.ts
 ```
 
 ---
@@ -53,8 +53,8 @@ npm --prefix .skilled/skills/system-skill-advisor/runtime run test -- tests/skil
 Run from the repository root.
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime run test -- tests/skill-graph-db.vitest.ts
-python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skill-advisor/runtime/tests/skill-graph/README.md
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run test -- tests/skill-graph-db.vitest.ts
+python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-advisor/runtime/tests/skill-graph/README.md
 ```
 
 ---

@@ -38,7 +38,7 @@ _memory:
 
 **Packet:** system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/003-prose-path-citations
 **Level:** 2
-**Status:** Draft
+**Status:** Complete
 **Date:** 2026-11-29
 <!-- /ANCHOR:metadata -->
 
@@ -51,10 +51,10 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 | ------- | ----- | --------------------- | -------------- | -------- | -------- |
-| AC-001 | REQ-001 | Given `AGENTS.md` after T003, When line 64 is read, Then it names the new hook doc path and `test -f` on that path exits 0 | T003 verify output | Unmet | - |
-| AC-002 | REQ-002 | Given the prose scope, When the residue command runs, Then every printed line is recorded with a keep class | T008 verify output and `scratch/kept-lines.txt` | Unmet | - |
-| AC-003 | REQ-003 | Given the manifest edited in phase 002, When it is searched for the old and new hook doc path, Then the new one is found and the old one is not | T009 verify output | Unmet | - |
-| AC-004 | REQ-004 | Given the short-token counts taken before T003, When they are recounted after T007, Then the two files do not differ | T010 verify output | Unmet | - |
+| AC-001 | REQ-001 | Given `AGENTS.md` after T003, When line 64 is read, Then it names the new hook doc path and `test -f` on that path exits 0 | T003 verify output | Met | - |
+| AC-002 | REQ-002 | Given the prose scope, When the residue command runs, Then every printed line is recorded with a keep class | T008 verify output and `scratch/kept-lines.txt` | Met | - |
+| AC-003 | REQ-003 | Given the manifest edited in phase 002, When it is searched for the old and new hook doc path, Then the new one is found and the old one is not | T009 verify output | Met | - |
+| AC-004 | REQ-004 | Given the short-token counts taken before T003, When they are recounted after T007, Then the two files do not differ | T010 verify output | Met | - |
 
 ### Status values
 
@@ -79,7 +79,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-The phase is planned and not built, so every criterion is unmet.
+All criteria were verified on 2026-11-29 with the evidence named in `tasks.md`.
 <!-- /ANCHOR:closure -->

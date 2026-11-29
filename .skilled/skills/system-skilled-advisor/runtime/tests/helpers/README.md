@@ -24,8 +24,8 @@ description: "Test-only helper for the skill-advisor runtime tests, not product 
 
 ## 3. CONSUMERS
 
-- `.skilled/skills/system-skill-advisor/runtime/stress-test/skill-advisor/opencode-plugin-bridge-stress.vitest.ts`
-- `.skilled/skills/system-skill-advisor/runtime/tests/policy-observation-sink.vitest.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/stress-test/skill-advisor/opencode-plugin-bridge-stress.vitest.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/tests/policy-observation-sink.vitest.ts`
 
 ---
 

@@ -6,11 +6,11 @@ trigger_phrases:
   - "force local and force native toggles"
   - "force local"
   - "force"
-version: 0.8.1.0
+version: 0.8.2.0
 id: CP-002
 category: compat_and_disable
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -42,19 +42,19 @@ Validate `--force-local` and `--force-native` behavior in the compatibility shim
 1. Force local:
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-local "help me commit my changes"
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-local "help me commit my changes"
 ```
 
 2. Force native:
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-native "help me commit my changes"
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-native "help me commit my changes"
 ```
 
 3. Invalid combination:
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-local --force-native "help me commit my changes"
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-local --force-native "help me commit my changes"
 ```
 
 ### Expected Signals
@@ -88,7 +88,7 @@ python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --
 ## 4. SOURCE FILES
 
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
-- `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py`
+- `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py`
 
 ---
 

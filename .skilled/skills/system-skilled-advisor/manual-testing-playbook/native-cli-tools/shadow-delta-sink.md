@@ -6,11 +6,11 @@ trigger_phrases:
   - "shadow delta sink"
   - "shadow delta opt-in"
   - "advisor shadow recording"
-version: 0.8.2.0
+version: 0.8.3.0
 id: NC-010
 category: native_cli_tools
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -59,7 +59,7 @@ SPECKIT_ADVISOR_SHADOW_DELTA_PATH=/tmp/skill-advisor-playbook/shadow-deltas.json
 5. Run the shadow-sink contract test:
 
 ```bash
-cd .skilled/skills/system-skill-advisor/runtime && npm exec -- vitest run tests/shadow-sink.vitest.ts --reporter=default
+cd .skilled/skills/system-skilled-advisor/runtime && npm exec -- vitest run tests/shadow-sink.vitest.ts --reporter=default
 ```
 
 ### Expected
@@ -93,8 +93,8 @@ cd .skilled/skills/system-skill-advisor/runtime && npm exec -- vitest run tests/
 ## 4. SOURCE FILES
 
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
-- `.skilled/skills/system-skill-advisor/runtime/lib/shadow/shadow-sink.ts`
-- `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/shadow/shadow-sink.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-recommend.ts`
 - Feature [`feature-catalog/cli-surface/advisor-recommend.md`](../../feature-catalog/cli-surface/advisor-recommend.md).
 
 ---

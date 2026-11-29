@@ -1,13 +1,13 @@
 ---
 title: "Skill Graph Library Extraction Status"
-description: "Current state and roadmap for lib/skill-graph/ ownership inside system-skill-advisor after migration from system-spec-kit."
+description: "Current state and roadmap for lib/skill-graph/ ownership inside system-skilled-advisor after migration from system-spec-kit."
 trigger_phrases:
   - "skill graph extraction"
   - "skill graph library ownership"
   - "skill graph migration status"
 importance_tier: "normal"
 contextType: "planning"
-version: 0.8.2.0
+version: 0.8.3.0
 ---
 
 # Skill Graph Library Extraction Status
@@ -20,7 +20,7 @@ Open this when old docs still credit `system-spec-kit` with skill graph ownershi
 
 ### Purpose
 
-Records the current ownership state of `lib/skill-graph/` inside `system-skill-advisor` after extraction from `system-spec-kit`.
+Records the current ownership state of `lib/skill-graph/` inside `system-skilled-advisor` after extraction from `system-spec-kit`.
 
 ### When to Use
 
@@ -44,7 +44,7 @@ Extraction is complete; future work here is documentation alignment unless a new
 The `lib/skill-graph/` library resides inside the advisor skill package:
 
 ```text
-.skilled/skills/system-skill-advisor/runtime/lib/skill-graph/
+.skilled/skills/system-skilled-advisor/runtime/lib/skill-graph/
 ```
 
 The directory contains six files:
@@ -70,7 +70,7 @@ That statement is outdated. The extraction completed earlier and no `skill-graph
 
 ## 4. EXTRACTION STATUS
 
-Extraction is complete. `lib/skill-graph/` is fully migrated to `system-skill-advisor/runtime/lib/skill-graph/`.
+Extraction is complete. `lib/skill-graph/` is fully migrated to `system-skilled-advisor/runtime/lib/skill-graph/`.
 
 No pending extraction work remains. The old cleanup reference is obsolete and SKILL.md drift is corrected by the realignment delta. Downstream code paths now import the library only from the advisor package.
 
@@ -80,7 +80,7 @@ No pending extraction work remains. The old cleanup reference is obsolete and SK
 
 The remaining work is purely documentation alignment, not code movement:
 
-- Update [SKILL.md](../../SKILL.md) to state that extraction is complete. ARCHITECTURE.md §1 plus §9 plus SKILL.md §4 RULES now describe `lib/skill-graph/` as package-local to system-skill-advisor.
+- Update [SKILL.md](../../SKILL.md) to state that extraction is complete. ARCHITECTURE.md §1 plus §9 plus SKILL.md §4 RULES now describe `lib/skill-graph/` as package-local to system-skilled-advisor.
 - Remove the obsolete pending-cleanup reference from any operator or maintainer docs that still cite it. The future-work bullet is absent from ARCHITECTURE.md §9.
 - Preserve a migration note where helpful so operators reading historical context understand the prior location.
 

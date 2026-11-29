@@ -6,7 +6,7 @@ trigger_phrases:
   - "live stale absent unavailable"
   - "freshness vocabulary"
   - "fail open trust"
-version: 0.8.0.12
+version: 0.8.1.0
 ---
 
 # Live / Stale / Absent / Unavailable Trust State
@@ -38,14 +38,14 @@ All consumers fail open: a `stale`, `absent` or `unavailable` state never crashe
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/freshness/trust-state.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/freshness.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/freshness/trust-state.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/freshness.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/legacy/advisor-freshness.vitest.ts` | Automated test | state transitions |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/legacy/advisor-freshness.vitest.ts` | Automated test | state transitions |
 | `Playbook scenarios [NC-002](../../manual-testing-playbook/native-cli-tools/native-status-transitions.md) and [OP-001..OP-003](../../manual-testing-playbook/operator-h5).` | Manual playbook | Source reference |
 
 ---

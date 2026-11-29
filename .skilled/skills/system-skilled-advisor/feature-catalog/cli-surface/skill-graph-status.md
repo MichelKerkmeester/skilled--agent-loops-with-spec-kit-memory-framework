@@ -7,12 +7,12 @@ trigger_phrases:
   - "check skill graph health"
   - "skill graph staleness"
   - "skill graph db availability"
-version: 0.8.0.10
+version: 0.8.1.0
 ---
 
 # Skill graph status
 
-**Owned by**: the `system-skill-advisor` CLI front door and its daemon (since `013/009/008`).
+**Owned by**: the `system-skilled-advisor` CLI front door and its daemon (since `013/009/008`).
 
 ## 1. OVERVIEW
 
@@ -34,8 +34,8 @@ Source staleness compares each indexed node's stored `content_hash` with a fresh
 
 | File | Role |
 |------|------|
-| `system-skill-advisor/runtime/tools/skill-graph-tools.ts` | Public command descriptor |
-| `system-skill-advisor/runtime/handlers/skill-graph/status.ts` | Handler |
+| `system-skilled-advisor/runtime/tools/skill-graph-tools.ts` | Public command descriptor |
+| `system-skilled-advisor/runtime/handlers/skill-graph/status.ts` | Handler |
 
 ---
 

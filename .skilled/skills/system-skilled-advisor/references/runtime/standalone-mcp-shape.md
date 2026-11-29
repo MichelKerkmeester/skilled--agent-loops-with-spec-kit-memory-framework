@@ -1,13 +1,13 @@
 ---
 title: "Standalone Advisor Shape"
-description: "Summary of ADR-001 standalone system-skill-advisor topology and migration boundary."
+description: "Summary of ADR-001 standalone system-skilled-advisor topology and migration boundary."
 trigger_phrases:
   - "standalone advisor shape"
   - "system_skill_advisor topology"
   - "advisor standalone boundary"
 importance_tier: "normal"
 contextType: "implementation"
-version: 0.8.1.0
+version: 0.8.2.0
 ---
 
 # Standalone Advisor Shape
@@ -30,7 +30,7 @@ Documents the standalone `system_skill_advisor` topology chosen by ADR-001 (its 
 
 ### Core Principle
 
-Advisor routing is a standalone process boundary (the daemon behind the CLI front door); documentation can point across packages, but runtime ownership stays inside `system-skill-advisor`.
+Advisor routing is a standalone process boundary (the daemon behind the CLI front door); documentation can point across packages, but runtime ownership stays inside `system-skilled-advisor`.
 
 ### Key Sources
 

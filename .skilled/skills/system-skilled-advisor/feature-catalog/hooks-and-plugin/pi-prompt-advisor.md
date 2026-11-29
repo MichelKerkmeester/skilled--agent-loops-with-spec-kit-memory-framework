@@ -6,7 +6,7 @@ trigger_phrases:
   - "pi prompt advisor extension"
   - "pi advisor extension"
   - "SPECKIT_PI_ADVISOR_DEBUG"
-version: 0.1.5.0
+version: 0.1.6.0
 ---
 
 # Pi Prompt Advisor Extension
@@ -35,13 +35,13 @@ With `SPECKIT_PI_ADVISOR_DEBUG` set to `1` or `true`, the handler classifies the
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/hooks/pi/prompt-advisor.ts` | Implementation | Source reference |
+| `.skilled/skills/system-skilled-advisor/hooks/pi/prompt-advisor.ts` | Implementation | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/hooks/prompt-advisor.vitest.ts` | Automated test | dist specifier resolution, deadline, debug labels |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/prompt-advisor.vitest.ts` | Automated test | dist specifier resolution, deadline, debug labels |
 
 ---
 

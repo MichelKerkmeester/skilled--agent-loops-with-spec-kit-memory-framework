@@ -6,13 +6,13 @@ trigger_phrases:
   - "native advisor_recommend happy path"
   - "native advisor_recommend"
   - "native"
-version: 0.8.0.6
+version: 0.8.1.0
 id: NC-001
 category: native_cli_tools
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: feature-catalog/cli-surface/advisor-recommend.md
 ---
 
@@ -34,7 +34,7 @@ Validate the native `advisor_recommend` command with a prompt that should map to
 ## 2. SCENARIO CONTRACT
 
 - Repo root is the working directory.
-- Advisor runtime has been built with `npm --prefix .skilled/skills/system-skill-advisor/runtime run build`.
+- Advisor runtime has been built with `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build`.
 - `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED` is unset.
 
 ---
@@ -87,8 +87,8 @@ node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "save this conver
 
 ## 4. SOURCE FILES
 
-- `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts`
-- `.skilled/skills/system-skill-advisor/runtime/schemas/advisor-tool-schemas.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-recommend.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/schemas/advisor-tool-schemas.ts`
 
 ---
 

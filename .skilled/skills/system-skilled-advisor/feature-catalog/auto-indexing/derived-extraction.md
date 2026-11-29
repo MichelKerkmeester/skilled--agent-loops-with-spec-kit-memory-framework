@@ -6,7 +6,7 @@ trigger_phrases:
   - "n-gram extraction"
   - "graph-metadata derived"
   - "deterministic extraction"
-version: 0.8.0.14
+version: 0.8.1.0
 ---
 
 # Deterministic Derived Extraction
@@ -29,14 +29,14 @@ Automatically generate routing-ready derived entries for every skill without han
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/derived/extract.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/derived/sync.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/derived/extract.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/derived/sync.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/lifecycle-derived-metadata.vitest.ts` | Automated test | derived-sync correctness |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/lifecycle-derived-metadata.vitest.ts` | Automated test | derived-sync correctness |
 | `Playbook scenario [AI-001](../../manual-testing-playbook/auto-indexing/derived-extraction.md).` | Manual playbook | Source reference |
 
 ---

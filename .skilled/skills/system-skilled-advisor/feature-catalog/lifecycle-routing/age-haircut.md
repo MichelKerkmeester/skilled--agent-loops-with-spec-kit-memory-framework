@@ -6,7 +6,7 @@ trigger_phrases:
   - "derived age decay"
   - "age weighted derived"
   - "lifecycle age"
-version: 0.8.2.0
+version: 0.8.3.0
 ---
 
 # Derived-Lane-Only Age Haircut
@@ -29,14 +29,14 @@ Keep routing sensitive to currency without discounting author-declared signals. 
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/lifecycle/age-haircut.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/derived.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/lifecycle/age-haircut.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/derived.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | derived-lane decay application |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | derived-lane decay application |
 | `Playbook scenario [LC-001](../../manual-testing-playbook/lifecycle-routing/age-haircut.md).` | Manual playbook | Source reference |
 
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Tool IDs Reference"
-description: "Reference for the nine stable system-skill-advisor command ids with purposes, input or output schemas and usage signals."
+description: "Reference for the nine stable system-skilled-advisor command ids with purposes, input or output schemas and usage signals."
 trigger_phrases:
   - "advisor tool ids"
   - "skill graph tool ids"
@@ -8,7 +8,7 @@ trigger_phrases:
   - "tool namespace convention"
 importance_tier: "normal"
 contextType: "implementation"
-version: 0.8.4.0
+version: 0.8.5.0
 ---
 
 # Tool IDs Reference
@@ -82,7 +82,7 @@ Every id is invoked through the single CLI front door:
 node .skilled/bin/skill-advisor.cjs <command> --format json
 ```
 
-Calls are sent untrusted by default, and the mutation commands (`advisor_rebuild`, `skill_graph_scan`, apply-mode `skill_graph_propagate_enhances`) additionally require `--trusted` or `SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1`.
+Calls are sent untrusted by default, and the mutation commands (`advisor_rebuild`, `skill_graph_scan`, apply-mode `skill_graph_propagate_enhances`) additionally require `--trusted` or `SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1`.
 
 Worked examples:
 

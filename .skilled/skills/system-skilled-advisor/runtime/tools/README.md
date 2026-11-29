@@ -103,7 +103,7 @@ Advisor handler validates input and runs logic
 Run from the repository root.
 
 ```bash
-python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skill-advisor/runtime/tools/README.md
+python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-advisor/runtime/tools/README.md
 ```
 
 Expected result: exit code `0`.

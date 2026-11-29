@@ -6,11 +6,11 @@ trigger_phrases:
   - "global disable flag"
   - "global disable"
   - "global"
-version: 0.8.7.0
+version: 0.8.8.0
 id: CP-003
 category: compat_and_disable
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -52,19 +52,19 @@ HOOK_FLAGS_CONFIG=/dev/null env -u SYSTEM_HOOKS_DISABLED -u MK_HOOKS_DISABLED -u
 2. Python shim:
 
 ```bash
-SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1 python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "help me commit my changes"
+SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1 python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "help me commit my changes"
 ```
 
 3. OpenCode plugin:
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime run test -- tests/system-skill-advisor-plugin.vitest.ts -t "opt-out"
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run test -- tests/system-skilled-advisor-plugin.vitest.ts -t "opt-out"
 ```
 
 4. One hook adapter. The spec-kit shim never forwards its child's stderr, so read the skipped record from the diagnostics JSONL. The hook appends that record on every run, disabled or not, and `SKILL_ADVISOR_DEBUG=1` adds nothing to a skipped record:
 
 ```bash
-DIAG=$(node --input-type=module -e "const m = await import('./.skilled/skills/system-skill-advisor/runtime/dist/runtime/lib/metrics.js'); console.log(m.advisorHookDiagnosticsPath(process.cwd()))")
+DIAG=$(node --input-type=module -e "const m = await import('./.skilled/skills/system-skilled-advisor/runtime/dist/runtime/lib/metrics.js'); console.log(m.advisorHookDiagnosticsPath(process.cwd()))")
 BEFORE=$(cat "$DIAG" 2>/dev/null | wc -l | tr -d ' ')
 printf '%s' '{"prompt":"help me commit my changes","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit"}' \
   | SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1 SKILL_ADVISOR_DEBUG=1 node .skilled/skills/system-spec-kit/runtime/dist/hooks/claude/user-prompt-submit.js
@@ -108,13 +108,13 @@ tail -n 1 "$DIAG"
 ## 4. SOURCE FILES
 
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
-- `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts`
-- `.skilled/skills/system-skill-advisor/runtime/skill-advisor-cli.ts`
-- `.skilled/skills/system-skill-advisor/runtime/lib/advisor-disabled.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-recommend.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/skill-advisor-cli.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/advisor-disabled.ts`
 - `.skilled/hooks/shared/hook-flags.cjs`
-- `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py`
-- `.opencode/plugins/system-skill-advisor.js`
-- `.skilled/skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py`
+- `.opencode/plugins/system-skilled-advisor.js`
+- `.skilled/skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts`
 
 ---
 

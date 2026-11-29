@@ -7,7 +7,7 @@ trigger_phrases:
   - "workflow-owner guard"
   - "delegate this refactor to codex"
   - "split delegation phrasing"
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # Executor Delegation and Workflow-Owner Guard
@@ -46,19 +46,19 @@ Before the hub takes first place, the advisor looks for a workflow owner: a pass
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts` | Shared | Alias table, resolver, split handoff, lift and workflow-owner guard |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts` | Shared | Calls the override once per ranking run, after every abstention gate |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts` | Shared | Research-loop and review-loop evidence the guard reads |
-| `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py` | Script | Python mirror of the resolver, the split handoff and the workflow-owner guard |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/executor-delegation.ts` | Shared | Alias table, resolver, split handoff, lift and workflow-owner guard |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts` | Shared | Calls the override once per ranking run, after every abstention gate |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts` | Shared | Research-loop and review-loop evidence the guard reads |
+| `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py` | Script | Python mirror of the resolver, the split handoff and the workflow-owner guard |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/scorer/executor-delegation.vitest.ts` | Vitest | Resolver, split handoff, prose rejection and workflow-owner ordering |
-| `.skilled/skills/system-skill-advisor/runtime/tests/scorer/executor-delegation-cache.vitest.ts` | Vitest | Alias table cache |
-| `.skilled/skills/system-skill-advisor/runtime/tests/parity/fixtures/executor-delegation-cases.json` | Fixture | Shared TypeScript and Python delegation cases |
-| `.skilled/skills/system-skill-advisor/runtime/tests/scorer/route-gates.vitest.ts` | Vitest | Loop vocabulary the guard depends on |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/executor-delegation.vitest.ts` | Vitest | Resolver, split handoff, prose rejection and workflow-owner ordering |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/executor-delegation-cache.vitest.ts` | Vitest | Alias table cache |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/parity/fixtures/executor-delegation-cases.json` | Fixture | Shared TypeScript and Python delegation cases |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/route-gates.vitest.ts` | Vitest | Loop vocabulary the guard depends on |
 
 ---
 

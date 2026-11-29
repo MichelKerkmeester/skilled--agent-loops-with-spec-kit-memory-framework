@@ -19,8 +19,8 @@ trigger_phrases:
 
 Current state:
 
-- `advisor-server.ts` is the advisor daemon entrypoint. It serves the IPC socket (`startIpcSocketServer`), dispatches command frames into `tools/`, manages daemon lifecycle and triggers skill metadata indexing on startup. Its caller-context builder takes trust from the caller block. An explicit `trusted` or `callerAuthority` value wins. A caller that asserts nothing gets `SYSTEM_SKILL_ADVISOR_TRUST_DEFAULT` from the daemon's environment. The code default is untrusted. When the daemon is started by the launcher, the launcher sets the default to `trusted` if the environment leaves it unset. Callers assert their own trust, so the flag guards against accidental mutation. The owner-only socket is the access boundary.
-- `skill-advisor-cli.ts` (with `skill-advisor-cli-manifest.ts`) is the daemon-backed CLI over the same 9 commands, fronted by the `.skilled/bin/skill-advisor.cjs` shim: the single front door. Calls are sent untrusted by default; `--trusted` / `SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1` marks maintainer mutations (`advisor_rebuild`, `skill_graph_scan`, apply-mode `skill_graph_propagate_enhances`), and the gate fails closed with a usage error (exit `64`) otherwise. Shared exit taxonomy `0`/`1`/`64`/`69`/`75`; `--warm-only` probes and exits `75` instead of cold-spawning the daemon.
+- `advisor-server.ts` is the advisor daemon entrypoint. It serves the IPC socket (`startIpcSocketServer`), dispatches command frames into `tools/`, manages daemon lifecycle and triggers skill metadata indexing on startup. Its caller-context builder takes trust from the caller block. An explicit `trusted` or `callerAuthority` value wins. A caller that asserts nothing gets `SYSTEM_SKILLED_ADVISOR_TRUST_DEFAULT` from the daemon's environment. The code default is untrusted. When the daemon is started by the launcher, the launcher sets the default to `trusted` if the environment leaves it unset. Callers assert their own trust, so the flag guards against accidental mutation. The owner-only socket is the access boundary.
+- `skill-advisor-cli.ts` (with `skill-advisor-cli-manifest.ts`) is the daemon-backed CLI over the same 9 commands, fronted by the `.skilled/bin/skill-advisor.cjs` shim: the single front door. Calls are sent untrusted by default; `--trusted` / `SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1` marks maintainer mutations (`advisor_rebuild`, `skill_graph_scan`, apply-mode `skill_graph_propagate_enhances`), and the gate fails closed with a usage error (exit `64`) otherwise. Shared exit taxonomy `0`/`1`/`64`/`69`/`75`; `--warm-only` probes and exits `75` instead of cold-spawning the daemon.
 - `tools/` defines command descriptors and dispatches calls. `tools/index.ts` registers `TOOL_DEFINITIONS` with 4 advisor commands plus the spread of skill-graph commands.
 - `handlers/` owns orchestration for advisor tools (recommend, rebuild, status, validate) and skill-graph subhandlers (scan, query, status, validate, propagate_enhances).
 - `lib/` carries runtime helpers across active subdirectories including `scorer/`, `daemon/`, `freshness/`, `lifecycle/`, `derived/`, `compat/`, `auth/`, `cross-skill-edges/`, `shadow/`, `skill-graph/`, `ipc/`, `shared/` and `utils/`, plus several flat modules.
@@ -160,7 +160,7 @@ runtime/
 |   `-- README.md
 +-- database/                      # SQLite runtime state
 |   +-- skill-graph.sqlite
-|   +-- .system-skill-advisor-launcher.json
+|   +-- .system-skilled-advisor-launcher.json
 |   `-- README.md
 +-- data/                          # Runtime data (opt-in shadow deltas)
 |   +-- shadow-deltas.jsonl
@@ -195,7 +195,7 @@ runtime/
 `-- vitest.config.ts
 ```
 
-`database/` is the default home for the SQLite graph and the launcher state file. With `SYSTEM_SKILL_ADVISOR_DB_DIR` set, `skill-graph.sqlite` and `.system-skill-advisor-launcher.json` live in that directory instead. [`db-path-policy.md`](../references/config/db-path-policy.md) lists every file the override moves.
+`database/` is the default home for the SQLite graph and the launcher state file. With `SYSTEM_SKILLED_ADVISOR_DB_DIR` set, `skill-graph.sqlite` and `.system-skilled-advisor-launcher.json` live in that directory instead. [`db-path-policy.md`](../references/config/db-path-policy.md) lists every file the override moves.
 
 ---
 
@@ -203,7 +203,7 @@ runtime/
 
 | File | Responsibility |
 |---|---|
-| `advisor-server.ts` | Advisor daemon entrypoint: IPC socket server, command dispatch, daemon startup, skill graph indexing via `indexSkillMetadata`, and trusted-caller resolution. `resolveTrustedCaller` honors an explicit caller assertion first. A caller without an assertion gets `SYSTEM_SKILL_ADVISOR_TRUST_DEFAULT`. The launcher sets it to `trusted` when it starts the daemon. |
+| `advisor-server.ts` | Advisor daemon entrypoint: IPC socket server, command dispatch, daemon startup, skill graph indexing via `indexSkillMetadata`, and trusted-caller resolution. `resolveTrustedCaller` honors an explicit caller assertion first. A caller without an assertion gets `SYSTEM_SKILLED_ADVISOR_TRUST_DEFAULT`. The launcher sets it to `trusted` when it starts the daemon. |
 | `skill-advisor-cli.ts` | Daemon-backed CLI over the same 9 tools (built to `dist/runtime/skill-advisor-cli.js`, fronted by `.skilled/bin/skill-advisor.cjs`). Untrusted-by-default `_meta` (`callerAuthority`), trusted-mutation gate for `advisor_rebuild` / `skill_graph_scan` / apply-mode `skill_graph_propagate_enhances`, warm-only probe support, launcher auto-spawn, exit taxonomy `0`/`1`/`64`/`69`/`75`. Retries `advisor_recommend` once without `includeCompiledRoute` when a daemon from an older build rejects that option with JSON-RPC `-32602`. |
 | `skill-advisor-cli-manifest.ts` | Hand-maintained CLI tool manifest asserted at CLI startup and covered by the manifest parity suite so command schemas stay byte-identical to the tool registry. |
 | `tools/index.ts` (lines 1-70) | Tool descriptor registry (`TOOL_DEFINITIONS` at line 37) and dispatch router for 9 public tools. |
@@ -285,7 +285,7 @@ The runtime defines 9 public commands (4 advisor + 5 skill_graph) in `tools/inde
 | `skill_graph_status` | Tool | Reports skill graph health and counts. |
 | `skill_graph_validate` | Tool | Validates skill graph for schema drift, broken edges, cycles, weight bands, reciprocal symmetry, orphan skills and derived-freshness warnings. |
 | `skill_graph_propagate_enhances` | Tool | Detects and (opt-in) applies missing inbound enhance edges across skills. |
-| `node .skilled/bin/skill-advisor.cjs <command>` | CLI | Daemon-backed front door for all 9 commands (shim guards dist freshness, exit `69`; `SYSTEM_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE=1` dev override; `list-tools` answers offline; `--trusted` for maintainer mutations). |
+| `node .skilled/bin/skill-advisor.cjs <command>` | CLI | Daemon-backed front door for all 9 commands (shim guards dist freshness, exit `69`; `SYSTEM_SKILLED_ADVISOR_CLI_DEV_ALLOW_STALE=1` dev override; `list-tools` answers offline; `--trusted` for maintainer mutations). |
 | `npm run build` | Command | Builds TypeScript into `dist/`. |
 | `npm test` | Command | Runs Vitest and Python test coverage. |
 
@@ -304,8 +304,8 @@ npm test
 Focused documentation checks from the repository root:
 
 ```bash
-python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skill-advisor/runtime/README.md
-python3 .skilled/skills/sk-doc/scripts/extract_structure.py .skilled/skills/system-skill-advisor/runtime/README.md
+python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-advisor/runtime/README.md
+python3 .skilled/skills/sk-doc/scripts/extract_structure.py .skilled/skills/system-skilled-advisor/runtime/README.md
 ```
 
 Expected result: build and tests exit 0, README validation reports no blocking issues and structure extraction returns a README document profile.

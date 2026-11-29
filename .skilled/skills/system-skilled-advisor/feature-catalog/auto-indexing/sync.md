@@ -6,7 +6,7 @@ trigger_phrases:
   - "graph-metadata write"
   - "derived.json write"
   - "sync derived block"
-version: 0.8.0.14
+version: 0.8.1.0
 ---
 
 # Graph-Metadata Derived Sync
@@ -29,14 +29,14 @@ Persist derived extraction so the scorer and rebuild-from-source pipeline can bo
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/derived/sync.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/derived/sanitizer.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/derived/sync.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/derived/sanitizer.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/lifecycle-derived-metadata.vitest.ts` | Automated test | sync correctness and non-derived preservation |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/lifecycle-derived-metadata.vitest.ts` | Automated test | sync correctness and non-derived preservation |
 | `Playbook scenario [AI-001](../../manual-testing-playbook/auto-indexing/derived-extraction.md).` | Manual playbook | Source reference |
 
 ---

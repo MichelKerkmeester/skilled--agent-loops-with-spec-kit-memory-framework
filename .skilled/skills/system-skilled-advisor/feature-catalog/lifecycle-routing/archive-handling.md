@@ -6,7 +6,7 @@ trigger_phrases:
   - "z_archive skills"
   - "z_future skills"
   - "indexed but not routed"
-version: 0.8.2.0
+version: 0.8.3.0
 ---
 
 # Archive and Future Skills Indexed But Not Routed
@@ -33,14 +33,14 @@ Preserve historical and staged skills for inspection (audits, history, pre-activ
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/lifecycle/archive-handling.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/df-idf.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/lifecycle/archive-handling.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/df-idf.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | archived-skill exclusion |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | archived-skill exclusion |
 | `Playbook scenario [LC-003](../../manual-testing-playbook/lifecycle-routing/archive-handling.md).` | Manual playbook | Source reference |
 
 ---

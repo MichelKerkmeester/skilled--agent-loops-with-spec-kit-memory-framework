@@ -1,7 +1,7 @@
 ---
 title: "Skill Advisor Install + Setup Guide"
 description: "Bootstrap, verification, runtime hooks, local scorer, rollback, operator notes and reference commands for the daemon-backed skill advisor CLI."
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # Skill Advisor Install + Setup Guide
@@ -15,7 +15,7 @@ This is the canonical install + setup guide for the Skill Advisor. The advisor r
 Copy and paste this prompt to your AI assistant to get setup help:
 
 ```
-I want to set up the Skill Advisor from .skilled/skills/system-skill-advisor/runtime
+I want to set up the Skill Advisor from .skilled/skills/system-skilled-advisor/runtime
 
 Please help me:
 1. Verify Node.js, npm and python3 are installed
@@ -39,7 +39,7 @@ Your AI assistant will:
 
 ## 1. OVERVIEW
 
-The advisor is a TypeScript package under `.skilled/skills/system-skill-advisor/runtime/`, served through one CLI front door at `.skilled/bin/skill-advisor.cjs`. The CLI exposes 9 commands (`advisor_recommend`, `advisor_rebuild`, `advisor_status`, `advisor_validate`, `skill_graph_scan`, `skill_graph_query`, `skill_graph_status`, `skill_graph_validate` and the trusted-only `skill_graph_propagate_enhances`) and reaches the resident daemon over a unix socket. The package owns the handlers, schemas, tools, launcher, plus the package-local SQLite DB at `.skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite`. The Python scorer at `runtime/scripts/skill_advisor.py` is called in production: the CLI runs it when the daemon is unreachable and marks the answer degraded. Nothing registers per runtime, because the prompt-time hooks and the OpenCode plugin ship with the repository.
+The advisor is a TypeScript package under `.skilled/skills/system-skilled-advisor/runtime/`, served through one CLI front door at `.skilled/bin/skill-advisor.cjs`. The CLI exposes 9 commands (`advisor_recommend`, `advisor_rebuild`, `advisor_status`, `advisor_validate`, `skill_graph_scan`, `skill_graph_query`, `skill_graph_status`, `skill_graph_validate` and the trusted-only `skill_graph_propagate_enhances`) and reaches the resident daemon over a unix socket. The package owns the handlers, schemas, tools, launcher, plus the package-local SQLite DB at `.skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite`. The Python scorer at `runtime/scripts/skill_advisor.py` is called in production: the CLI runs it when the daemon is unreachable and marks the answer degraded. Nothing registers per runtime, because the prompt-time hooks and the OpenCode plugin ship with the repository.
 
 ---
 
@@ -59,14 +59,14 @@ The advisor is a TypeScript package under `.skilled/skills/system-skill-advisor/
 The package ships source, not build output, so build it once:
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime install
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime install
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 ```
 
 Verify the local shared package link exists. Missing this link breaks the build with `ERR_MODULE_NOT_FOUND` for `@spec-kit/shared`.
 
 ```bash
-test -e .skilled/skills/system-skill-advisor/runtime/node_modules/@spec-kit/shared && echo "shared dependency linked"
+test -e .skilled/skills/system-skilled-advisor/runtime/node_modules/@spec-kit/shared && echo "shared dependency linked"
 ```
 
 That is the whole install. The CLI starts the daemon on first use, so there is nothing to register or start by hand.
@@ -99,10 +99,10 @@ Expected:
 Run before declaring setup complete:
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime run typecheck
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
-node -e "import('./.skilled/skills/system-skill-advisor/runtime/dist/runtime/lib/scorer/lanes/lexical.js')"
-npm --prefix .skilled/skills/system-skill-advisor/runtime run test -- tests/handlers/advisor-recommend.vitest.ts tests/compat/shim.vitest.ts --reporter=default
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run typecheck
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
+node -e "import('./.skilled/skills/system-skilled-advisor/runtime/dist/runtime/lib/scorer/lanes/lexical.js')"
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run test -- tests/handlers/advisor-recommend.vitest.ts tests/compat/shim.vitest.ts --reporter=default
 ```
 
 For routing accuracy, run the validator and treat its JSON output as the baseline. One call returns the corpus, holdout, parity, safety and latency slices:
@@ -119,11 +119,11 @@ The prompt-time brief ships with the repository, so there is nothing to register
 
 | Runtime | Hook Surface |
 | --- | --- |
-| Claude Code | `.skilled/skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts`, with the runtime shim at `.skilled/skills/system-spec-kit/runtime/hooks/claude/user-prompt-submit.ts` |
+| Claude Code | `.skilled/skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts`, with the runtime shim at `.skilled/skills/system-spec-kit/runtime/hooks/claude/user-prompt-submit.ts` |
 | Codex and Devin | shims at `.skilled/skills/system-spec-kit/runtime/hooks/codex/user-prompt-submit.ts` and `.../devin/user-prompt-submit.ts`, which delegate to the Claude shim |
 | Cursor | `.skilled/skills/system-spec-kit/runtime/hooks/cursor/user-prompt-submit.ts` |
-| Pi | `.skilled/skills/system-skill-advisor/hooks/pi/prompt-advisor.ts`, loaded as a Pi extension through the entry file at `.pi/extensions/prompt-advisor.ts` that imports it |
-| OpenCode | `.opencode/plugins/system-skill-advisor.js` |
+| Pi | `.skilled/skills/system-skilled-advisor/hooks/pi/prompt-advisor.ts`, loaded as a Pi extension through the entry file at `.pi/extensions/prompt-advisor.ts` that imports it |
+| OpenCode | `.opencode/plugins/system-skilled-advisor.js` |
 
 Every surface ends at the same stable entrypoint, the CLI:
 
@@ -140,8 +140,8 @@ The CLI attaches to the daemon, starts it when the socket is cold and falls back
 `runtime/scripts/skill_advisor.py` is the advisor's local scorer. The CLI runs it in production whenever `advisor_recommend` cannot reach the daemon, and the answer it returns is marked degraded rather than live. Called directly, it probes the advisor first and falls back to local scoring when the probe is unavailable.
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "help me commit my changes"
-printf '%s' "help me commit my changes" | python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --stdin
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "help me commit my changes"
+printf '%s' "help me commit my changes" | python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --stdin
 ```
 
 Mode meanings:
@@ -156,11 +156,11 @@ Mode meanings:
 Testing controls:
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-native "save this context"
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-local "save this context"
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-native "save this context"
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-local "save this context"
 ```
 
-Prompt-time surfaces run the same scorer, which is why a shim smoke test doubles as a hook smoke test. There is no plugin bridge or MCP client in the chain: the hooks and the OpenCode plugin shell out to `.skilled/bin/skill-advisor.cjs`, and the CLI starts the daemon through `.skilled/bin/system-skill-advisor-launcher.cjs` when the socket is cold.
+Prompt-time surfaces run the same scorer, which is why a shim smoke test doubles as a hook smoke test. There is no plugin bridge or MCP client in the chain: the hooks and the OpenCode plugin shell out to `.skilled/bin/skill-advisor.cjs`, and the CLI starts the daemon through `.skilled/bin/system-skilled-advisor-launcher.cjs` when the socket is cold.
 
 ---
 
@@ -175,6 +175,8 @@ Use rollback only long enough to diagnose or recover the daemon path.
 | `--force-local` | Python scorer flag: bypass the advisor and score locally. |
 | `--force-native` | Python scorer flag: require the advisor and fail prompt-safely. |
 
+The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, `/tmp/system-skill-advisor` and `system-skill-advisor.json`) are still accepted.
+
 ```bash
 # Disable prompt-time advisor surfaces and native recommendation output.
 export SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1
@@ -183,7 +185,7 @@ export SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1
 export SPECKIT_SKILL_ADVISOR_FORCE_LOCAL=1
 
 # CLI-only Python path.
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-local "your prompt"
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-local "your prompt"
 ```
 
 Unset variables after recovery:
@@ -219,7 +221,7 @@ State interpretation:
 Manual recovery scenarios live at:
 
 ```text
-.skilled/skills/system-skill-advisor/manual-testing-playbook/manual-testing-playbook.md
+.skilled/skills/system-skilled-advisor/manual-testing-playbook/manual-testing-playbook.md
 ```
 
 ### Indexer scan-vs-index counts
@@ -234,7 +236,7 @@ H5 operator scenarios live in the manual playbook under `operator-h5/`.
 
 | What You See | Cause | Fix |
 | --- | --- | --- |
-| Build or CLI startup fails with `ERR_MODULE_NOT_FOUND` for `@spec-kit/shared` | The advisor package is installed but the local shared package link is missing from `runtime/node_modules`. | Run `npm --prefix .skilled/skills/system-skill-advisor/runtime install` then `npm --prefix .skilled/skills/system-skill-advisor/runtime run build`. |
+| Build or CLI startup fails with `ERR_MODULE_NOT_FOUND` for `@spec-kit/shared` | The advisor package is installed but the local shared package link is missing from `runtime/node_modules`. | Run `npm --prefix .skilled/skills/system-skilled-advisor/runtime install` then `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build`. |
 | The brief says `Advisor: stale`, or `advisor_recommend` returns `degraded: true` | The daemon was unreachable, so the CLI answered from the Python local scorer. | A degraded answer is usable. Check `python3` is on PATH and retry; pass `--warm-only` to make the CLI fail instead of degrading. |
 
 ---
@@ -243,8 +245,8 @@ H5 operator scenarios live in the manual playbook under `operator-h5/`.
 
 ```bash
 # Build and typecheck the runtime package
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
-npm --prefix .skilled/skills/system-skill-advisor/runtime run typecheck
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run typecheck
 
 # Advisor health and recommendation through the CLI
 node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root "$PWD" --format json
@@ -254,19 +256,19 @@ node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "create a pull re
 node .skilled/bin/skill-advisor.cjs skill_graph_scan --trusted --format json
 
 # Python local scorer, direct
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "create a pull request on github"
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "create a pull request on github"
 printf '%s' "save this conversation context to memory" | \
-  python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --stdin
+  python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --stdin
 
 # Native required
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-native "save this context"
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-native "save this context"
 
 # Python fallback required
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-local "save this context"
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-local "save this context"
 
 # Regression compatibility
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_regression.py \
-  --dataset .skilled/skills/system-skill-advisor/runtime/scripts/fixtures/skill-advisor-regression-cases.jsonl
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor_regression.py \
+  --dataset .skilled/skills/system-skilled-advisor/runtime/scripts/fixtures/skill-advisor-regression-cases.jsonl
 ```
 
 ---
@@ -298,7 +300,7 @@ Most "match my setup" needs are signal additions, not lane-weight changes:
    - Trusted CLI: `node .skilled/bin/skill-advisor.cjs skill_graph_scan --trusted --format json`
 3. Verify: `node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "your test phrase" --format json` — your skill should now appear.
 
-> **Critical:** the advisor reads scoring inputs from `.skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite`, NOT from `graph-metadata.json` directly. Editing JSON without re-indexing produces identical pre-edit scores.
+> **Critical:** the advisor reads scoring inputs from `.skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite`, NOT from `graph-metadata.json` directly. Editing JSON without re-indexing produces identical pre-edit scores.
 
 ### 13.2 Full tuning: `/doctor:skill-advisor tune`
 
@@ -317,8 +319,8 @@ Five phases gated behind operator approval: Discovery → Analysis → Proposal 
 
 Mutates only:
 
-- `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts` (`TOKEN_BOOSTS`, `PHRASE_BOOSTS`)
-- `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/lexical.ts` (`CATEGORY_HINTS`)
+- `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts` (`TOKEN_BOOSTS`, `PHRASE_BOOSTS`)
+- `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/lexical.ts` (`CATEGORY_HINTS`)
 - `.skilled/skills/<name>/graph-metadata.json` (`intent_signals`, `derived.trigger_phrases`, `derived.key_topics`)
 
 Never touches any `SKILL.md` content, `weights-config.ts`, the fusion scorer, or daemon code. Any MANUAL edit to these files (e.g. the Quick-tuning recipe above) requires a re-index (`skill_graph_scan`) — the SQLite graph is the runtime source of truth.
@@ -331,12 +333,12 @@ If the per-run script is unavailable (the run failed before Phase 3 completed), 
 
 ```bash
 git stash push -m "skill-advisor-rollback-safety" -- \
-  .skilled/skills/system-skill-advisor/runtime/lib/ \
+  .skilled/skills/system-skilled-advisor/runtime/lib/ \
   .skilled/skills/*/graph-metadata.json
 
 git restore --source=HEAD -- \
-  .skilled/skills/system-skill-advisor/runtime/lib/ \
+  .skilled/skills/system-skilled-advisor/runtime/lib/ \
   .skilled/skills/*/graph-metadata.json
 
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 ```

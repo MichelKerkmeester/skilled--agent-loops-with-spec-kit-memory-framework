@@ -5,13 +5,13 @@ trigger_phrases:
   - "op-002"
   - "quarantined daemon"
   - "quarantined"
-version: 0.8.0.12
+version: 0.8.1.0
 id: OP-002
 category: operator_h5
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: references/runtime/freshness-contract.md
 ---
 
@@ -70,8 +70,8 @@ node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root /tmp/path-to
 
 ## 4. SOURCE FILES
 
-- `.skilled/skills/system-skill-advisor/runtime/lib/daemon/watcher.ts`
-- `.skilled/skills/system-skill-advisor/runtime/schemas/daemon-status.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/daemon/watcher.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/schemas/daemon-status.ts`
 
 ---
 
@@ -114,7 +114,7 @@ Do NOT modify, create, or delete any file OTHER than the single scenario file na
 - The scenario's own execution step 1 requires creating a temporary workspace, and steps 2 and 6 require modifying a copied `SKILL.md`; those writes are outside the only allowed write path:
 
 ```text
-.skilled/skills/system-skill-advisor/manual-testing-playbook/operator-h5/quarantined-daemon.md (this file only)
+.skilled/skills/system-skilled-advisor/manual-testing-playbook/operator-h5/quarantined-daemon.md (this file only)
 ```
 
 ---

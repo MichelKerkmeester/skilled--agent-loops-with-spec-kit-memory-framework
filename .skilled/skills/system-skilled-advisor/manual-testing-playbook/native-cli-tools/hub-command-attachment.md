@@ -1,7 +1,7 @@
 ---
 title: "NC-011 Hub Recommendation Names Its Slash Command"
 description: "Manual validation that advisor_recommend adds the routed mode's slash command to a hub recommendation, holds a deep-loop command back until the prompt asks for the loop itself and does not report a command row and its owner as a tie."
-version: 1.0.2.0
+version: 1.0.3.0
 id: NC-011
 category: native_cli_tools
 stage: routing
@@ -114,11 +114,11 @@ The scores can move after an index rebuild. The commands, the routes and the `am
 
 | File | Role |
 |---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/command-attach.ts` | Mode-to-command table, the loop wording lists, the single-mode rule and the deferred-route mode cue |
-| `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts` | Adds `command` beside `compiledRoute` and skips a command whose own row already ranks |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/ambiguity.ts` | Keeps a command row and its owner out of the same tie |
-| `.skilled/skills/system-skill-advisor/runtime/tests/command-attach.vitest.ts` | Unit tests for the table and the loop-request gate |
-| `.skilled/skills/system-skill-advisor/runtime/tests/scorer/same-owner-ambiguity.vitest.ts` | Unit tests for the same-owner tie rule |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/command-attach.ts` | Mode-to-command table, the loop wording lists, the single-mode rule and the deferred-route mode cue |
+| `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-recommend.ts` | Adds `command` beside `compiledRoute` and skips a command whose own row already ranks |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/ambiguity.ts` | Keeps a command row and its owner out of the same tie |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/command-attach.vitest.ts` | Unit tests for the table and the loop-request gate |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/same-owner-ambiguity.vitest.ts` | Unit tests for the same-owner tie rule |
 | [`advisor-recommend.md`](../../feature-catalog/cli-surface/advisor-recommend.md) | Feature catalog entry for `advisor_recommend` |
 | [`ambiguity.md`](../../feature-catalog/scorer-fusion/ambiguity.md) | Feature catalog entry for the ambiguity window |
 

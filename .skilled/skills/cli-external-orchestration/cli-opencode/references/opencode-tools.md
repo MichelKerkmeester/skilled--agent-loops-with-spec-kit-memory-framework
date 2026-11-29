@@ -9,7 +9,7 @@ trigger_phrases:
   - "opencode vs sibling cli skills"
 importance_tier: normal
 contextType: general
-version: 1.4.16.0
+version: 1.4.17.0
 ---
 
 # OpenCode CLI - Unique Capabilities
@@ -76,7 +76,7 @@ cd "$REPO_ROOT" && opencode run --standalone \
 
 The effort level rides the model id as a `#<level>` suffix and the working directory moves into a `cd`. OpenCode 2.0.32 listed no `opencode-go` provider on this machine (2.3.2 listed `opencode-go/` ids on 2026-11-19), so confirm that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m`, before the first dispatch (a 2.0.32 run used `llmgateway/deepseek-v4.1-flash-1017#max`). On OpenCode 2.0.32, `--agent <slug>` runs the session as that agent, but these examples omit it and use the default agent.
 
-Whether the dispatched session loads the `system-skill-advisor` skill, calls `advisor_status` (an MCP tool), inspects the daemon state, and writes the proposal back through the normal `/speckit:save` continuity pipeline is unverified on OpenCode 2.0.32.
+Whether the dispatched session loads the `system-skilled-advisor` skill, calls `advisor_status` (an MCP tool), inspects the daemon state, and writes the proposal back through the normal `/speckit:save` continuity pipeline is unverified on OpenCode 2.0.32.
 
 ---
 

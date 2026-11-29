@@ -6,11 +6,11 @@ trigger_phrases:
   - "force-native flag"
   - "force-local flag"
   - "compat force toggles"
-version: 0.8.2.0
+version: 0.8.3.0
 id: PC-002
 category: python_compat
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -42,19 +42,19 @@ Validate `--force-native` (requires native. Fails if unavailable) and `--force-l
 1. Run native-required:
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-native "save this conversation context to memory" --threshold 0.8
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-native "save this conversation context to memory" --threshold 0.8
 ```
 
 2. Run local-forced:
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-local "save this conversation context to memory" --threshold 0.8
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-local "save this conversation context to memory" --threshold 0.8
 ```
 
 3. Disable native and re-run `--force-native`:
 
 ```bash
-SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1 python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --force-native "save this conversation context to memory"
+SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1 python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-native "save this conversation context to memory"
 ```
 
 ### Expected Signals
@@ -90,7 +90,7 @@ SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1 python3 .skilled/skills/system-skill-advis
 - Scenario [CP-002](../../manual-testing-playbook/compat-and-disable/force-local-force-native.md), original toggles scenario.
 - Scenario [PC-003](../../manual-testing-playbook/python-compat/threshold-flag.md), threshold flag.
 - Feature [`feature-catalog/python-compat/cli-shim.md`](../../feature-catalog/python-compat/cli-shim.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py` and `scripts/skill_advisor_runtime.py`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py` and `scripts/skill_advisor_runtime.py`.
 
 ---
 

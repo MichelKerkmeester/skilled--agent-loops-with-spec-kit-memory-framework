@@ -53,7 +53,7 @@ Current state:
 Run from the repository root.
 
 ```bash
-cd .skilled/skills/system-skill-advisor/runtime && npm test -- tests/scorer/bm25-lexical-shadow.vitest.ts tests/parity/local-native-divergence-ratchet.vitest.ts
+cd .skilled/skills/system-skilled-advisor/runtime && npm test -- tests/scorer/bm25-lexical-shadow.vitest.ts tests/parity/local-native-divergence-ratchet.vitest.ts
 ```
 
 Expected result: exit code 0.

@@ -5,8 +5,8 @@ trigger_phrases:
   - "skill-advisor cli"
   - "advisor cli fallback"
   - "trusted mutation gate"
-  - "SYSTEM_SKILL_ADVISOR_CLI_TRUSTED"
-version: 0.8.3.0
+  - "SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED"
+version: 0.8.4.0
 ---
 
 # Daemon-backed skill-advisor CLI
@@ -21,11 +21,13 @@ The CLI front door `node .skilled/bin/skill-advisor.cjs` is the only surface ove
 
 ### Client-side trusted-mutation gate
 
-Calls are untrusted by default. The mutation set is `advisor_rebuild`, `skill_graph_scan`, and real apply calls to `skill_graph_propagate_enhances`. A real apply uses `mode=apply` when `dryRun` is not true. The schema defaults `dryRun` to true, so the default apply-mode call remains read-safe. These calls require `--trusted`, its `--maintainer` alias, or `SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1`. Untrusted attempts are refused client-side with exit 64 before any IPC frame. The daemon also checks the caller block the CLI sends (`_meta.trusted` and `_meta.callerAuthority`). A caller can assert its own trust, so this protects cooperative callers. The owner-only IPC socket is the access boundary. A frame without a caller block gets `SYSTEM_SKILL_ADVISOR_TRUST_DEFAULT` from the daemon's environment. The code default is untrusted. The launcher sets the value to `trusted` when it starts the daemon and the environment leaves the value unset.
+Calls are untrusted by default. The mutation set is `advisor_rebuild`, `skill_graph_scan`, and real apply calls to `skill_graph_propagate_enhances`. A real apply uses `mode=apply` when `dryRun` is not true. The schema defaults `dryRun` to true, so the default apply-mode call remains read-safe. These calls require `--trusted`, its `--maintainer` alias, or `SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1`. Untrusted attempts are refused client-side with exit 64 before any IPC frame. The daemon also checks the caller block the CLI sends (`_meta.trusted` and `_meta.callerAuthority`). A caller can assert its own trust, so this protects cooperative callers. The owner-only IPC socket is the access boundary. A frame without a caller block gets `SYSTEM_SKILLED_ADVISOR_TRUST_DEFAULT` from the daemon's environment. The code default is untrusted. The launcher sets the value to `trusted` when it starts the daemon and the environment leaves the value unset.
 
 ### Shim guards and exit taxonomy
 
-`.skilled/bin/skill-advisor.cjs` defaults the socket dir to `/tmp/system-skill-advisor`, walks the TypeScript source tree for mtimes and refuses stale dist with exit 69 (`SYSTEM_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE=1` or `SPECKIT_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE=1` override in development), and maps spawn failure to 75. The entrypoint shares the program taxonomy: 0 success, 1 runtime, 64 usage/validation/trust refusal, 69 protocol, 75 retryable. `--warm-only` (default via `SYSTEM_SKILL_ADVISOR_CLI_WARM_ONLY` / `SPECKIT_SKILL_ADVISOR_CLI_WARM_ONLY`, or when any prompt-time marker is set: `SYSTEM_SKILL_ADVISOR_CLI_PROMPT_TIME`, `SPECKIT_SKILL_ADVISOR_CLI_PROMPT_TIME`, `SPECKIT_CLI_PROMPT_TIME`, `OPENCODE_PROMPT_TIME`, `CLAUDE_CODE_PROMPT_TIME`) probes the socket and exits 75 instead of auto-spawning.
+`.skilled/bin/skill-advisor.cjs` defaults the socket dir to `/tmp/system-skilled-advisor`, walks the TypeScript source tree for mtimes and refuses stale dist with exit 69 (`SYSTEM_SKILLED_ADVISOR_CLI_DEV_ALLOW_STALE=1` or `SPECKIT_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE=1` override in development), and maps spawn failure to 75. The entrypoint shares the program taxonomy: 0 success, 1 runtime, 64 usage/validation/trust refusal, 69 protocol, 75 retryable. `--warm-only` (default via `SYSTEM_SKILLED_ADVISOR_CLI_WARM_ONLY` / `SPECKIT_SKILL_ADVISOR_CLI_WARM_ONLY`, or when any prompt-time marker is set: `SYSTEM_SKILLED_ADVISOR_CLI_PROMPT_TIME`, `SPECKIT_SKILL_ADVISOR_CLI_PROMPT_TIME`, `SPECKIT_CLI_PROMPT_TIME`, `OPENCODE_PROMPT_TIME`, `CLAUDE_CODE_PROMPT_TIME`) probes the socket and exits 75 instead of auto-spawning.
+
+The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, `/tmp/system-skill-advisor` and `system-skill-advisor.json`) are still accepted.
 
 ### Stale-daemon compatibility retry
 
@@ -50,7 +52,7 @@ A resident daemon started from an older build rejects the newer request options 
 | `.skilled/bin/skill-advisor.cjs` | Script | Stable shim: socket-dir defaulting, recursive source-mtime dist guard, spawn-failure mapping |
 | `runtime/skill-advisor-cli.ts` | CLI entrypoint | Dispatcher, trusted-mutation gate, caller-authority tagging, warm-only probe, exit taxonomy |
 | `runtime/skill-advisor-cli-manifest.ts` | CLI manifest | Hand-maintained command registry, held byte-identical to `TOOL_DEFINITIONS` by the manifest parity suite |
-| `runtime/advisor-server.ts` | Daemon | Daemon-side trust default (`SYSTEM_SKILL_ADVISOR_TRUST_DEFAULT`) |
+| `runtime/advisor-server.ts` | Daemon | Daemon-side trust default (`SYSTEM_SKILLED_ADVISOR_TRUST_DEFAULT`) |
 | `.skilled/bin/skill-advisor.cjs` | Advisor CLI | The plugin's advisor path: front door over the daemon-backed commands |
 | `hooks/lib/skill-advisor-cli-fallback.ts` | Hook helper | Shared CLI fallback that runs `--no-warm-only` for the Claude prompt handler, which the Pi, DSH and Vibe adapters also call |
 

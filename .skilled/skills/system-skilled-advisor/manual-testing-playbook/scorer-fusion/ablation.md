@@ -6,13 +6,13 @@ trigger_phrases:
   - "ablation protocol"
   - "lane ablation"
   - "scorer ablation"
-version: 0.8.5.0
+version: 0.8.6.0
 id: SC-005
 category: scorer_fusion
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: references/scoring/advisor-scorer.md
 ---
 
@@ -93,7 +93,7 @@ BLOCKED: `advisor_validate({"skillSlug":null})` did not return a baseline becaus
 
 - Scenario [SC-001](../../manual-testing-playbook/scorer-fusion/lane-fusion.md), fusion baseline.
 - Feature [`scorer-fusion/ablation.md`](../../feature-catalog/scorer-fusion/ablation.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/scorer/ablation.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/ablation.ts`.
 
 ---
 

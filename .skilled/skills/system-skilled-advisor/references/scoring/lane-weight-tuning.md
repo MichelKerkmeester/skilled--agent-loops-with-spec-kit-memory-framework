@@ -8,7 +8,7 @@ trigger_phrases:
   - "lane ablation"
 importance_tier: "normal"
 contextType: "implementation"
-version: 0.8.5.0
+version: 0.8.6.0
 ---
 
 # Lane Weight Tuning Guide
@@ -65,7 +65,7 @@ Every weight change requires a baseline plus a comparison run. The measurement c
 **Step 1: Capture baseline.**
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 node .skilled/bin/skill-advisor.cjs advisor_validate --confirm-heavy-run true --format json
 ```
 
@@ -138,7 +138,7 @@ Rollback procedure:
 
 ```bash
 git revert <commit-sha>
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 node .skilled/bin/skill-advisor.cjs advisor_rebuild --trusted --force true --format json
 node .skilled/bin/skill-advisor.cjs advisor_validate --confirm-heavy-run true --format json
 ```

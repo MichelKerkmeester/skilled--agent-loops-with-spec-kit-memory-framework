@@ -6,11 +6,11 @@ trigger_phrases:
   - "python shim --stdin mode"
   - "python shim"
   - "python"
-version: 0.8.1.0
+version: 0.8.2.0
 id: CP-001
 category: compat_and_disable
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -42,13 +42,13 @@ Validate that `skill_advisor.py --stdin` reads exactly one prompt from stdin and
 1. Run:
 
 ```bash
-printf '%s' "save this conversation context to memory" | python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --stdin --threshold 0.8
+printf '%s' "save this conversation context to memory" | python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --stdin --threshold 0.8
 ```
 
 2. Repeat with native required:
 
 ```bash
-printf '%s' "save this conversation context to memory" | python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py --stdin --force-native --threshold 0.8
+printf '%s' "save this conversation context to memory" | python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --stdin --force-native --threshold 0.8
 ```
 
 ### Expected Signals
@@ -83,8 +83,8 @@ printf '%s' "save this conversation context to memory" | python3 .skilled/skills
 ## 4. SOURCE FILES
 
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
-- `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py`
-- `.skilled/skills/system-skill-advisor/runtime/tests/compat/shim.vitest.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py`
+- `.skilled/skills/system-skilled-advisor/runtime/tests/compat/shim.vitest.ts`
 
 ---
 

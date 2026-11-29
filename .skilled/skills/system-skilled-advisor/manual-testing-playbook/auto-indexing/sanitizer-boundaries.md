@@ -6,11 +6,11 @@ trigger_phrases:
   - "a7 sanitizer"
   - "sanitizeSkillLabel"
   - "write boundary sanitization"
-version: 0.8.2.0
+version: 0.8.3.0
 id: AI-002
 category: auto_indexing
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -84,7 +84,7 @@ node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "save this conver
 - Scenario [AI-001](../../manual-testing-playbook/auto-indexing/derived-extraction.md), derived extraction correctness.
 - Scenario [AI-005](../../manual-testing-playbook/auto-indexing/anti-stuffing.md), repetition-density and adversarial rejection.
 - Feature [`feature-catalog/auto-indexing/sanitizer.md`](../../feature-catalog/auto-indexing/sanitizer.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/derived/sanitizer.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/derived/sanitizer.ts`.
 
 ---
 

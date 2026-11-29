@@ -1,7 +1,7 @@
 ---
 title: "cli-opencode: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, integrated review/orchestration guidance, execution expectations, and per-feature validation files for the cli-opencode CLI orchestrator skill."
-version: 1.4.32.0
+version: 1.4.33.0
 ---
 
 # cli-opencode: Manual Testing Playbook
@@ -924,7 +924,7 @@ Validator support: the shared `validate_document.py` validates this root playboo
 - CO-051: [System completion sentinel](../manual-testing-playbook/plugin-utilization/system-completion-sentinel.md)
 - CO-052: [System deep-loop guard](../manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md)
 - CO-053: [System dist freshness guard](../manual-testing-playbook/plugin-utilization/system-dist-freshness-guard.md)
-- CO-054: [System skill advisor](../manual-testing-playbook/plugin-utilization/system-skill-advisor.md)
+- CO-054: [System skill advisor](../manual-testing-playbook/plugin-utilization/system-skilled-advisor.md)
 - CO-055: [System spec gate](../manual-testing-playbook/plugin-utilization/system-spec-gate.md)
 - CO-056: [System speckit completion](../manual-testing-playbook/plugin-utilization/system-speckit-completion.md)
 
@@ -1006,6 +1006,6 @@ Run results live in the skill's `benchmark/reports/` folder; the first run is `2
 - `CO-051`: [System completion sentinel](plugin-utilization/system-completion-sentinel.md)
 - `CO-052`: [System deep-loop guard](plugin-utilization/system-deep-loop-guard.md)
 - `CO-053`: [System dist freshness guard](plugin-utilization/system-dist-freshness-guard.md)
-- `CO-054`: [System skill advisor](plugin-utilization/system-skill-advisor.md)
+- `CO-054`: [System skill advisor](plugin-utilization/system-skilled-advisor.md)
 - `CO-055`: [System spec gate](plugin-utilization/system-spec-gate.md)
 - `CO-056`: [System speckit completion](plugin-utilization/system-speckit-completion.md)

@@ -6,7 +6,7 @@ trigger_phrases:
   - "cardinality cap derived"
   - "repetition density demote"
   - "adversarial rejection"
-version: 0.8.0.14
+version: 0.8.1.0
 ---
 
 # Anti-Stuffing and Cardinality Caps
@@ -35,13 +35,13 @@ Demoted or rejected entries never reach the scorer, so stuffed fixtures cannot o
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/derived/anti-stuffing.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/derived/anti-stuffing.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | derived-lane boundary behavior |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | derived-lane boundary behavior |
 | `Playbook scenario [AI-005](../../manual-testing-playbook/auto-indexing/anti-stuffing.md).` | Manual playbook | Source reference |
 
 ---

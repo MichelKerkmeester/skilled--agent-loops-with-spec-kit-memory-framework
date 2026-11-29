@@ -6,13 +6,13 @@ trigger_phrases:
   - "lifecycle redirect metadata"
   - "lifecycle redirect"
   - "lifecycle"
-version: 0.8.1.0
+version: 0.8.2.0
 id: NC-005
 category: native_cli_tools
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: feature-catalog/cli-surface/advisor-recommend.md
 ---
 
@@ -42,7 +42,7 @@ Validate lifecycle redirect metadata for non-active skill states.
 1. Run lifecycle tests:
 
 ```bash
-cd .skilled/skills/system-skill-advisor/runtime && npm exec -- vitest run tests/lifecycle-derived-metadata.vitest.ts --reporter=default
+cd .skilled/skills/system-skilled-advisor/runtime && npm exec -- vitest run tests/lifecycle-derived-metadata.vitest.ts --reporter=default
 ```
 
 2. If a runtime fixture is available, call:
@@ -72,8 +72,8 @@ node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "route a supersed
 
 ## 4. SOURCE FILES
 
-- `.skilled/skills/system-skill-advisor/runtime/lib/lifecycle/`
-- `.skilled/skills/system-skill-advisor/runtime/lib/render.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/lifecycle/`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/render.ts`
 
 ---
 

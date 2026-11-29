@@ -95,7 +95,7 @@ Humans may edit `derive-command-bridges.cjs`, `scoring-compatibility.json` and `
 Run the deriver in check mode from the repository root:
 
 ```bash
-node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check
+node .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check
 ```
 
 ---

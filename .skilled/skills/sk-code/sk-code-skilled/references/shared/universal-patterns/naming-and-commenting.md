@@ -8,7 +8,7 @@ trigger_phrases:
   - "reference comment patterns"
 importance_tier: normal
 contextType: implementation
-version: 1.1.3.0
+version: 1.1.4.0
 ---
 
 # Universal Patterns - Cross-Language Code Standards
@@ -41,7 +41,7 @@ This reference defines patterns that apply universally across JavaScript, TypeSc
 | Reference comments | `.skilled/skills/system-spec-kit/runtime/lib/search/folder-discovery.ts` | Near file top and import blocks |
 | Section organization | `.skilled/skills/system-spec-kit/runtime/cli/core/config.ts` | Numbered divider blocks |
 | Naming conventions | `.skilled/skills/system-spec-kit/runtime/lib/config/spec-doc-paths.ts` | Throughout |
-| Python docstrings | `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py` | Module and function docstrings |
+| Python docstrings | `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py` | Module and function docstrings |
 
 ---
 

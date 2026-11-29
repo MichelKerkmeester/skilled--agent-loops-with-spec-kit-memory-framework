@@ -8,7 +8,7 @@ trigger_phrases:
   - "cross-runtime hook smoke"
 importance_tier: normal
 contextType: implementation
-version: 3.6.3.0
+version: 3.6.4.0
 ---
 
 # Skill Advisor Hook Validation Playbook
@@ -40,20 +40,20 @@ Run from the repository root:
 ```bash
 cd "$(git rev-parse --show-toplevel)"
 npm --prefix .skilled/skills/system-spec-kit/runtime run build
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 ```
 
 Required files:
 
 | File | Purpose |
 |------|---------|
-| `.skilled/skills/system-skill-advisor/hooks/skill-advisor-hook.md` | Operator reference (native tool table + runtime matrix + shared threshold/render contract) |
-| `.skilled/skills/system-skill-advisor/hooks/skill-advisor-hook-validation.md` | This playbook |
-| `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts` | `advisor_recommend` handler (must accept `workspaceRoot`) |
-| `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-validate.ts` | `advisor_validate` handler (must surface `thresholdSemantics` + telemetry totals) |
-| `.skilled/skills/system-skill-advisor/runtime/lib/render.ts` | Shared `renderAdvisorBrief(...)` invariants |
-| `.skilled/skills/system-skill-advisor/runtime/lib/metrics.ts` | Durable JSONL diagnostics sink + metric labels |
-| `.opencode/plugins/system-skill-advisor.js` | OpenCode plugin |
+| `.skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook.md` | Operator reference (native tool table + runtime matrix + shared threshold/render contract) |
+| `.skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook-validation.md` | This playbook |
+| `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-recommend.ts` | `advisor_recommend` handler (must accept `workspaceRoot`) |
+| `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-validate.ts` | `advisor_validate` handler (must surface `thresholdSemantics` + telemetry totals) |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/render.ts` | Shared `renderAdvisorBrief(...)` invariants |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/metrics.ts` | Durable JSONL diagnostics sink + metric labels |
+| `.opencode/plugins/system-skilled-advisor.js` | OpenCode plugin |
 | `.skilled/bin/skill-advisor.cjs` | Advisor CLI the hooks and OpenCode plugin shell out to |
 
 ---
@@ -66,7 +66,7 @@ Goal: verify `advisor_recommend` accepts explicit `workspaceRoot` and surfaces t
 
 ```bash
 npx vitest run tests/hooks/claude-user-prompt-submit-hook.vitest.ts tests/hooks/runtime-parity.vitest.ts \
-  --config .skilled/skills/system-skill-advisor/runtime/vitest.config.ts \
+  --config .skilled/skills/system-skilled-advisor/runtime/vitest.config.ts \
   --reporter verbose
 ```
 
@@ -155,7 +155,7 @@ export SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1
 Run a fast direct-hook smoke:
 
 ```bash
-cd .skilled/skills/system-skill-advisor/runtime
+cd .skilled/skills/system-skilled-advisor/runtime
 npx vitest run tests/hooks/claude-user-prompt-submit-hook.vitest.ts \
   --config vitest.config.ts \
   --reporter verbose
@@ -175,8 +175,8 @@ Confirm no runtime or plugin still routes through a bespoke formatter or a non-s
 
 ```bash
 rg -n "renderAdvisorBrief|effectiveThresholds|thresholdSemantics|workspaceRoot" \
-  .skilled/skills/system-skill-advisor/runtime \
-  .opencode/plugins/system-skill-advisor.js \
+  .skilled/skills/system-skilled-advisor/runtime \
+  .opencode/plugins/system-skilled-advisor.js \
   .skilled/skills/system-spec-kit/runtime/hooks
 
 rg -n "formatAdvisorBrief|legacyAdvisorRender|custom formatter" \
@@ -192,7 +192,7 @@ Pass condition: the first grep returns the expected shared-contract references; 
 Confirm metric names match the reference doc:
 
 ```bash
-rg -n "speckit_advisor_hook_" .skilled/skills/system-skill-advisor/runtime/lib/metrics.ts
+rg -n "speckit_advisor_hook_" .skilled/skills/system-skilled-advisor/runtime/lib/metrics.ts
 ```
 
 Expected metric names:
@@ -224,12 +224,12 @@ Pass condition: rollback and re-enable need no state cleanup.
 
 | Symptom | Root Cause | Fix |
 |---------|------------|-----|
-| `workspaceRoot` missing from `advisor_recommend` / `advisor_validate` output | Handler not rebuilt or `workspaceRoot` resolver returning undefined | Rebuild the advisor runtime, confirm the request includes `workspaceRoot`, check the resolver in `.skilled/skills/system-skill-advisor/runtime/lib/` |
-| `thresholdSemantics` absent from `advisor_validate` | Validator on a stale build or unified-builder path bypassed | Check `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-validate.ts` and confirm it imports the shared threshold contract |
+| `workspaceRoot` missing from `advisor_recommend` / `advisor_validate` output | Handler not rebuilt or `workspaceRoot` resolver returning undefined | Rebuild the advisor runtime, confirm the request includes `workspaceRoot`, check the resolver in `.skilled/skills/system-skilled-advisor/runtime/lib/` |
+| `thresholdSemantics` absent from `advisor_validate` | Validator on a stale build or unified-builder path bypassed | Check `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-validate.ts` and confirm it imports the shared threshold contract |
 | Different brief bodies from OpenCode vs OpenCode for equivalent input | One path still routes through a custom formatter | Run Step 7 grep; any `formatAdvisorBrief`/`legacyAdvisorRender` hit is drift to fix |
 | No brief appears in any runtime | Disable flag set, advisor script missing, or prompt policy skipped | Unset `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED`, check `skill_advisor.py`, use a work-intent prompt |
 | Brief appears in Claude but not Copilot | Runtime registration drift or Copilot custom-instructions target mismatch | Check `.github/hooks/*.json`, `SPECKIT_COPILOT_INSTRUCTIONS_PATH`, and the managed block in `$HOME/.copilot/copilot-instructions.md` |
-| JSONL sink empty or unbounded | Metrics root misconfigured, no prompt hook ran in this checkout or rotation disabled | Check `TMPDIR`, run one prompt through the hook, confirm `.skilled/skills/system-skill-advisor/runtime/lib/metrics.ts` sink wiring, and verify rotation bounds |
+| JSONL sink empty or unbounded | Metrics root misconfigured, no prompt hook ran in this checkout or rotation disabled | Check `TMPDIR`, run one prompt through the hook, confirm `.skilled/skills/system-skilled-advisor/runtime/lib/metrics.ts` sink wiring, and verify rotation bounds |
 | `freshness: "unavailable"` persists | Probe failure, missing graph, or corrupt generation counter | Check `.skilled/skills/.state/advisor/generation.json`, `skill-graph.sqlite`, and JSONL `errorCode` |
 | Fail-open rate exceeds 5% | Python missing, timeout, invalid JSON, SQLite busy or script missing | Inspect `speckit_advisor_hook_fail_open_total` by `errorCode`, then fix the top code |
 

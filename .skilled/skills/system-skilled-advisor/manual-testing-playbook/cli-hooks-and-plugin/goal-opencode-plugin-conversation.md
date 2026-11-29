@@ -2,7 +2,7 @@
 title: "CL-008 -- Goal OpenCode Later-Turn Injection"
 description: "This scenario validates later-turn active-goal context in the OpenCode goal plugin for CL-008. It focuses on carrying the active goal prompt into a later request."
 stage: routing
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # CL-008 -- Goal OpenCode Later-Turn Injection
@@ -83,7 +83,7 @@ Operators run the exact prompt and command sequence for CL-008 and confirm the e
 
 ### Commands
 
-1. `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs --scenario .skilled/skills/system-skill-advisor/manual-testing-playbook/cli-hooks-and-plugin/goal-opencode-plugin-conversation.md --runtime opencode --scratch "/tmp/system-skill-advisor-cl008-scratch-$$" --out "/tmp/system-skill-advisor-cl008-evidence-$$"`
+1. `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs --scenario .skilled/skills/system-skilled-advisor/manual-testing-playbook/cli-hooks-and-plugin/goal-opencode-plugin-conversation.md --runtime opencode --scratch "/tmp/system-skilled-advisor-cl008-scratch-$$" --out "/tmp/system-skilled-advisor-cl008-evidence-$$"`
 
 The scratch directory is outside the repository.
 

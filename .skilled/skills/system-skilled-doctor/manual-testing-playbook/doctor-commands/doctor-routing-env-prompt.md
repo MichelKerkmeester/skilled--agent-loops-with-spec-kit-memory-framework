@@ -1,7 +1,7 @@
 ---
 title: "DOC-386 -- Doctor routing environment variables prompt"
 description: "Manual scenario validating that a plain environment-variables prompt surfaces the runnable /doctor:env list line as the advisor's top recommendation."
-version: 1.1.0.0
+version: 1.1.1.0
 id: doctor-commands-doctor-routing-env-prompt
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -23,7 +23,7 @@ The runnable form names `list` because `/doctor:env` with no selector stops at a
 - Playbook ID: DOC-386.
 - Real user request: `check my environment variables`
 - Prompt: `check my environment variables`
-- Preconditions: The advisor runtime is built (`npm --prefix .skilled/skills/system-skill-advisor/runtime run build` exits 0) and the bridge projection is fresh (`node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"status": "fresh"`).
+- Preconditions: The advisor runtime is built (`npm --prefix .skilled/skills/system-skilled-advisor/runtime run build` exits 0) and the bridge projection is fresh (`node .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"status": "fresh"`).
 - Expected execution process: Record the repository state. Run the hook command for the environment-variables prompt and read the advisor brief. Run the recommend command for the same prompt and read the first recommendation. Record the repository state again.
 - Expected signals: The first line of the brief matches `^Advisor: (live|stale); use system-skilled-doctor → /doctor:env list \(run\) [0-9.]+/[0-9.]+ pass\.$`. The freshness word is `live` or `stale` and the two numbers vary. The brief shows `/doctor:env list`, not `/doctor:env` alone. The recommend JSON has `data.recommendations[0].skillId` equal to `command-doctor-env`. Both `git status --porcelain` runs print the same output.
 - Desired user-visible outcome: A plain environment-variables prompt routes to the runnable `/doctor:env list` line, so the operator can act on the advisor's top pick without landing on the selection menu.
@@ -49,7 +49,7 @@ Run every command from the repository root.
 2. Run the hook command exactly as written. The prompt is `check my environment variables` and the session id is `pb-doc-386`.
 
 ```bash
-printf '{"prompt":"check my environment variables","session_id":"pb-doc-386","hook_event_name":"UserPromptSubmit","cwd":"%s"}' "$PWD" | node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['hookSpecificOutput']['additionalContext'])"
+printf '{"prompt":"check my environment variables","session_id":"pb-doc-386","hook_event_name":"UserPromptSubmit","cwd":"%s"}' "$PWD" | node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['hookSpecificOutput']['additionalContext'])"
 ```
 
 3. Confirm the first line of the brief matches `^Advisor: (live|stale); use system-skilled-doctor → /doctor:env list \(run\) [0-9.]+/[0-9.]+ pass\.$` and that the brief shows `/doctor:env list`, not `/doctor:env` alone.
@@ -92,10 +92,10 @@ If the line shows `/doctor:env` alone, check the `runnable: /doctor:env list` fi
 ## 4. SOURCE FILES
 
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
-- Feature catalog: [scorer-fusion/doctor-command-routing.md](../../../system-skill-advisor/feature-catalog/scorer-fusion/doctor-command-routing.md)
+- Feature catalog: [scorer-fusion/doctor-command-routing.md](../../../system-skilled-advisor/feature-catalog/scorer-fusion/doctor-command-routing.md)
 - Route manifest: [.skilled/commands/doctor/_routes.yaml](../../../../commands/doctor/_routes.yaml)
 - Command entrypoint: [.skilled/commands/doctor/env.md](../../../../commands/doctor/env.md)
-- Brief renderer: [.skilled/skills/system-skill-advisor/runtime/lib/render.ts](../../../system-skill-advisor/runtime/lib/render.ts)
+- Brief renderer: [.skilled/skills/system-skilled-advisor/runtime/lib/render.ts](../../../system-skilled-advisor/runtime/lib/render.ts)
 
 ---
 

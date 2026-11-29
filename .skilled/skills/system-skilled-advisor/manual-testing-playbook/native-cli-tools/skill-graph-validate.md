@@ -1,13 +1,13 @@
 ---
 title: "285 -- Skill graph validate"
 description: "Manual scenario for validating skill_graph_validate diagnostics."
-version: 0.8.0.7
+version: 0.8.1.0
 id: NC-009
 category: native_cli_tools
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: references/graph/skill-graph-query-cookbook.md
 ---
 
@@ -16,7 +16,7 @@ expected_leaf_resources:
 Prompt: Manual scenario for validating skill_graph_validate diagnostics.
 
 
-**Owned by**: the `system-skill-advisor` CLI front door and its daemon (since `013/009/008`).
+**Owned by**: the `system-skilled-advisor` CLI front door and its daemon (since `013/009/008`).
 
 ## 1. OVERVIEW
 
@@ -72,10 +72,10 @@ Tool response transcript showing validation categories and severity state.
 
 ## 4. SOURCE FILES
 
-- `.skilled/skills/system-skill-advisor/runtime/handlers/skill-graph/validate.ts`
-- `.skilled/skills/system-skill-advisor/runtime/tools/skill-graph-tools.ts`
-- `.skilled/skills/system-skill-advisor/runtime/tests/skill-graph-handlers.vitest.ts`
-- `.skilled/skills/system-skill-advisor/runtime/tests/skill-graph-db.vitest.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/handlers/skill-graph/validate.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/tools/skill-graph-tools.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/tests/skill-graph-handlers.vitest.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/tests/skill-graph-db.vitest.ts`
 
 ---
 

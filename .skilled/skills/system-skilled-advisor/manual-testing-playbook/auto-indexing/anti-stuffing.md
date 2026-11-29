@@ -6,11 +6,11 @@ trigger_phrases:
   - "anti stuffing"
   - "cardinality cap"
   - "repetition density demote"
-version: 0.8.2.0
+version: 0.8.3.0
 id: AI-005
 category: auto_indexing
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -82,7 +82,7 @@ touch /tmp/path-to-copy/.skilled/skills/adversarial-fixture/SKILL.md
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
 - Scenario [AI-002](../../manual-testing-playbook/auto-indexing/sanitizer-boundaries.md), sanitizer at write boundaries.
 - Feature [`auto-indexing/anti-stuffing.md`](../../feature-catalog/auto-indexing/anti-stuffing.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/derived/anti-stuffing.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/derived/anti-stuffing.ts`.
 
 ---
 

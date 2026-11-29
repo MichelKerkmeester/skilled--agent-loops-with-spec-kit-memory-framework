@@ -6,7 +6,7 @@ trigger_phrases:
   - "skill_advisor_bench.py"
   - "advisor latency bench"
   - "cache-hit uncached p95"
-version: 0.8.0.14
+version: 0.8.1.0
 ---
 
 # Python Bench Runner (skill_advisor_bench.py)
@@ -29,8 +29,8 @@ Keep latency visible from the Python surface so routing performance regressions 
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_bench.py` | Script | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/bench/` | Implementation | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor_bench.py` | Script | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/bench/` | Implementation | Source reference |
 
 ### Validation And Tests
 

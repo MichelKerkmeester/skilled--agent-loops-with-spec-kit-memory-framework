@@ -85,7 +85,7 @@ daemon startup or file change
 Run from the repository root.
 
 ```bash
-python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skill-advisor/runtime/lib/daemon/README.md
+python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-advisor/runtime/lib/daemon/README.md
 ```
 
 Expected result: exit code `0`.

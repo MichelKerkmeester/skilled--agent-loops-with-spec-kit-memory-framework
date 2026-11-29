@@ -33,7 +33,7 @@ trigger_phrases:
   - "vibe advisor adapter"
 importance_tier: normal
 contextType: reference
-version: 3.6.25.0
+version: 3.6.26.0
 ---
 
 # Skill Advisor: Prompt Routing Context
@@ -70,7 +70,7 @@ Pi calls the shared handler from its input extension. DSH calls it from the repo
 | **Codex** | `UserPromptSubmit` | `.skilled/hooks/skill-advisor/codex/user-prompt-submit.js`, the compiled adapter the runtime runs | [Codex source shim, compiled to `dist/`](../../system-spec-kit/runtime/hooks/codex/user-prompt-submit.ts) | Advisor context in the hook response. No response is emitted when the child has no output. |
 | **Cursor** | `beforeSubmitPrompt` | `.skilled/hooks/skill-advisor/cursor/user-prompt-submit.js`, the compiled adapter the runtime runs | [Cursor source shim, compiled to `dist/`](../../system-spec-kit/runtime/hooks/cursor/user-prompt-submit.ts) | Advisor context in Cursor's response when the hook fires. Missing context returns `permission: allow`. Delivery is unconfirmed, because `beforeSubmitPrompt` did not fire under the tested Cursor CLI build. |
 | **Devin** | `UserPromptSubmit` | `.skilled/hooks/skill-advisor/devin/user-prompt-submit.js`, the compiled adapter the runtime runs | [Devin source shim, compiled to `dist/`](../../system-spec-kit/runtime/hooks/devin/user-prompt-submit.ts) | Advisor context in `hookSpecificOutput.additionalContext`. Invalid child output adds no context. |
-| **OpenCode** | `experimental.chat.system.transform` | [OpenCode plugin entry](../../../hooks/skill-advisor/opencode/system-skill-advisor.js) | [OpenCode plugin file](../../../../.opencode/plugins/system-skill-advisor.js) | Appends the advisor brief to `output.system`. A caught error adds a fallback directive when enabled. |
+| **OpenCode** | `experimental.chat.system.transform` | [OpenCode plugin entry](../../../hooks/skill-advisor/opencode/system-skilled-advisor.js) | [OpenCode plugin file](../../../../.opencode/plugins/system-skilled-advisor.js) | Appends the advisor brief to `output.system`. A caught error adds a fallback directive when enabled. |
 | **Pi** | `input` | [Pi extension entry](../../../hooks/skill-advisor/pi/prompt-advisor.ts) | [Pi extension file](pi/prompt-advisor.ts) | Transforms the input to add advisor context. Without context the input stays unchanged, unless `SPECKIT_PI_ADVISOR_DEBUG` is on and adds its debug block. |
 | **DSH** | `agent/pre-step` | [DSH adapter entry](../../../hooks/skill-advisor/dsh/prompt-advisor.mjs) | [DSH adapter file](dsh/prompt-advisor.mjs) | Adds an advisor message to the step. An adapter error keeps the downstream result. |
 | **Vibe** | `pre_agent` | [Vibe adapter entry](../../../hooks/skill-advisor/vibe/prompt-advisor.mjs) | [Vibe adapter file](vibe/prompt-advisor.mjs) | Adds advisor text to `additional_context`. A failed part adds no text. |
@@ -83,7 +83,7 @@ Cursor registers the adapter in [Cursor hooks](../../../../.cursor/hooks.json). 
 
 Devin registers the compiled adapter in [Devin hooks](../../../../.devin/hooks.v1.json). The event is `UserPromptSubmit` with an empty matcher. The timeout is 10 seconds. It runs `.skilled/skills/system-spec-kit/runtime/dist/hooks/devin/user-prompt-submit.js`.
 
-The `.opencode/plugins/` glob loads the plugin's default export from `.opencode/plugins/system-skill-advisor.js`. Pi loads [the Pi extension entry](../../../../.pi/extensions/prompt-advisor.ts), which re-exports the advisor adapter.
+The `.opencode/plugins/` glob loads the plugin's default export from `.opencode/plugins/system-skilled-advisor.js`. Pi loads [the Pi extension entry](../../../../.pi/extensions/prompt-advisor.ts), which re-exports the advisor adapter.
 
 The DSH bundle registers its adapter from `.dsh/plugins/repo-guards/index.mjs`. It skips registration only when the `promptAdvisor` option is `false`. Vibe registers `turn-start` in [.vibe/hooks.toml](../../../../.vibe/hooks.toml). The turn-start composer calls `buildAdvisorPart`.
 
@@ -104,7 +104,7 @@ The DSH bundle registers its adapter from `.dsh/plugins/repo-guards/index.mjs`. 
 `-- vibe/
 ```
 
-`README.md` is a symlink to `.skilled/skills/system-skill-advisor/hooks/skill-advisor-hook.md`. The runtime folders index their adapter files with symlinks.
+`README.md` is a symlink to `.skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook.md`. The runtime folders index their adapter files with symlinks.
 
 ---
 
@@ -116,7 +116,7 @@ The DSH bundle registers its adapter from `.dsh/plugins/repo-guards/index.mjs`. 
 | `lib/skill-advisor-cli-fallback.ts` | Calls the advisor CLI for the shared handler. |
 | `lib/route-receipt.ts` | Stores and checks session route receipts for weak follow-ups. |
 | `.skilled/hooks/shared/hook-flags.cjs` | Resolves the concern switch and the master switch. |
-| `.opencode/plugins/system-skill-advisor.js` | Adds advisor context through OpenCode's system transform. |
+| `.opencode/plugins/system-skilled-advisor.js` | Adds advisor context through OpenCode's system transform. |
 | `.pi/extensions/prompt-advisor.ts` | Re-exports the Pi advisor extension. |
 | `.dsh/plugins/repo-guards/index.mjs` | Registers the DSH adapter. |
 | `.skilled/hooks/session-lifecycle/vibe/turn-start.mjs` | Calls the Vibe advisor part. |
@@ -142,19 +142,19 @@ The resolver treats `1`, `true`, `yes` and `on` as active values, in any letter 
 Run these focused hook checks from the repository root.
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime test -- tests/hooks/advisor-runtime-list-parity.vitest.ts
+npm --prefix .skilled/skills/system-skilled-advisor/runtime test -- tests/hooks/advisor-runtime-list-parity.vitest.ts
 ```
 
 Expected result: Vitest exits 0 and reports no runtime-list gaps.
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime test -- tests/hooks/claude-user-prompt-submit-hook.vitest.ts -t 'AS4 respects SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1 without calling the producer'
+npm --prefix .skilled/skills/system-skilled-advisor/runtime test -- tests/hooks/claude-user-prompt-submit-hook.vitest.ts -t 'AS4 respects SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1 without calling the producer'
 ```
 
 Expected result: the switch smoke test passes. The hook returns `{}` and does not call the producer.
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime test -- tests/hooks/route-receipt.vitest.ts
+npm --prefix .skilled/skills/system-skilled-advisor/runtime test -- tests/hooks/route-receipt.vitest.ts
 ```
 
 Expected result: the route-receipt checks pass.

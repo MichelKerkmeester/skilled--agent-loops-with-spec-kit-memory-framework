@@ -6,7 +6,7 @@ trigger_phrases:
   - "snapshot publication"
   - "post commit publication"
   - "atomic reindex"
-version: 0.8.0.12
+version: 0.8.1.0
 ---
 
 # Generation-Tagged Snapshot Publication
@@ -29,15 +29,15 @@ Make reindex transitions observable and atomic. Every snapshot is tagged with a 
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/freshness/generation.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/generation.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/freshness/cache-invalidation.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/freshness/generation.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/generation.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/freshness/cache-invalidation.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/daemon-freshness-foundation.vitest.ts` | Automated test | generation bump atomicity |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/daemon-freshness-foundation.vitest.ts` | Automated test | generation bump atomicity |
 | `Playbook scenario [AU-004](../../manual-testing-playbook/auto-update-daemon/generation-publication.md).` | Manual playbook | Source reference |
 
 ---

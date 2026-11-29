@@ -8,12 +8,12 @@ trigger_phrases:
   - "lease env-var override"
 importance_tier: normal
 contextType: implementation
-version: 1.6.2.0
+version: 1.6.3.0
 ---
 
 # Launcher Lease
 
-`system-skill-advisor-launcher.cjs` uses a launcher-local PID file to prevent duplicate advisor MCP daemons from racing the same SQLite stores.
+`system-skilled-advisor-launcher.cjs` uses a launcher-local PID file to prevent duplicate advisor MCP daemons from racing the same SQLite stores.
 
 ---
 
@@ -33,7 +33,7 @@ The launcher may reclaim stale owners, but it must not open a second writer when
 
 ### Lease Summary
 
-The launcher lease is a process-boundary guard. Before bootstrap work begins, the launcher reads `.system-skill-advisor-launcher.json` from its database directory and probes the recorded PID with `process.kill(pid, 0)`.
+The launcher lease is a process-boundary guard. Before bootstrap work begins, the launcher reads `.system-skilled-advisor-launcher.json` from its database directory and probes the recorded PID with `process.kill(pid, 0)`.
 
 - **Live recorded PID:** If the recorded process is alive, the launcher calls `bridgeOrReportLeaseHeld()`, which first attempts to bridge stdio through the existing daemon's session proxy so the second client survives a daemon recycle transparently; it only prints `LEASE_HELD_BY:<pid>` to stdout and exits with code `0` when bridge fallback is unavailable (for example, the bridge module is missing or `SPECKIT_LAUNCHER_BRIDGE_DISABLED=1`).
 - **Missing recorded PID:** If the recorded process is gone, the launcher logs `staleReclaimed: true`, continues boot, and overwrites the PID file after bootstrap succeeds.
@@ -42,11 +42,13 @@ The launcher lease is a process-boundary guard. Before bootstrap work begins, th
 
 ## 2. PID-FILE FORMAT
 
-The PID file lives beside the launcher's database state, under `SYSTEM_SKILL_ADVISOR_DB_DIR`:
+The PID file lives beside the launcher's database state, under `SYSTEM_SKILLED_ADVISOR_DB_DIR`:
 
 ```text
-<SYSTEM_SKILL_ADVISOR_DB_DIR>/.system-skill-advisor-launcher.json
+<SYSTEM_SKILLED_ADVISOR_DB_DIR>/.system-skilled-advisor-launcher.json
 ```
+
+The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
 
 The active lease payload is intentionally small. `pid`, `startedAt`, and `ownerPid` are always present; `childPid` is optional, written only when the launcher has spawned a daemon child:
 
@@ -79,12 +81,12 @@ Stale reclaim handles interrupted owners, especially `SIGKILL` or host crashes t
 4. Bootstrap proceeds.
 5. Launcher writes a fresh PID file for its own process before spawning `advisor-server.js`.
 
-If the OS has reused the recorded PID for another live process, the launcher treats the lease as held. Remove the PID file manually only after verifying no real `system-skill-advisor-launcher.cjs` owner is running.
+If the OS has reused the recorded PID for another live process, the launcher treats the lease as held. Remove the PID file manually only after verifying no real `system-skilled-advisor-launcher.cjs` owner is running.
 
 ---
 
 ## 5. RELATED
 
-- `.skilled/bin/system-skill-advisor-launcher.cjs` owns the inline PID-file primitive.
+- `.skilled/bin/system-skilled-advisor-launcher.cjs` owns the inline PID-file primitive.
 - `.skilled/skills/system-spec-kit/references/retrieval/retrieval-conventions.md` covers spec-folder retrieval, which needs no launcher and no lease.
 - Internal design notes define the propagation contract.

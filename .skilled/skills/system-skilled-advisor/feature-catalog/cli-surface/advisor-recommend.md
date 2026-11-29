@@ -7,7 +7,7 @@ trigger_phrases:
   - "native recommend"
   - "skill recommendation tool"
   - "compiledRoute enrichment"
-version: 0.9.18.0
+version: 0.9.19.0
 ---
 
 # advisor_recommend Command
@@ -56,24 +56,24 @@ The renderer and the degraded path read the same contract. `lib/render.ts` build
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts` | Handler | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/advisor-disabled.ts` | Shared | The disable switch list, its lookup and the disabled envelope the handler and the CLI client both return. |
-| `.skilled/skills/system-skill-advisor/runtime/schemas/advisor-tool-schemas.ts` | Schema | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/tools/` | Command surface | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/command-attach.ts` | Shared | `attachCommand()`, the generated `MODE_COMMANDS` table and the `LOOP_REQUEST` gate that name the slash command for a single routed mode, plus `deferredLoopCommand()` for a deferred deep-loop route with one `MODE_CUES` cue. |
-| `.skilled/skills/system-skill-advisor/runtime/lib/compiled-routing-flag.ts` | Shared | `COMPILED_ROUTING_HUBS` eligibility set, `DEFAULT_ON_HUBS` cohort, and the tri-state flag parser the enrichment gate reads. |
+| `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-recommend.ts` | Handler | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/advisor-disabled.ts` | Shared | The disable switch list, its lookup and the disabled envelope the handler and the CLI client both return. |
+| `.skilled/skills/system-skilled-advisor/runtime/schemas/advisor-tool-schemas.ts` | Schema | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/tools/` | Command surface | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/command-attach.ts` | Shared | `attachCommand()`, the generated `MODE_COMMANDS` table and the `LOOP_REQUEST` gate that name the slash command for a single routed mode, plus `deferredLoopCommand()` for a deferred deep-loop route with one `MODE_CUES` cue. |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/compiled-routing-flag.ts` | Shared | `COMPILED_ROUTING_HUBS` eligibility set, `DEFAULT_ON_HUBS` cohort, and the tri-state flag parser the enrichment gate reads. |
 | `.skilled/bin/compiled-route.cjs` | Script | Promoted CLI front door `compiledRouteForRecommendation()` shells out to. |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/handlers/advisor-recommend.vitest.ts` | Automated test | Validation reference |
-| `.skilled/skills/system-skill-advisor/runtime/tests/advisor-disabled.vitest.ts` | Automated test | The switch names, the hooks' active-value rule (`1`/`true`/`yes`/`on`) and the envelope fields. |
-| `.skilled/skills/system-skill-advisor/runtime/tests/skill-advisor-cli-stale-daemon-retry.vitest.ts` | Automated test | The client abstains under the switch with no call to a warm daemon and no launcher, and still asks the daemon without it. |
-| `.skilled/skills/system-skill-advisor/runtime/tests/handlers/advisor-recommend-compiled-route-option.vitest.ts` | Automated test | `includeCompiledRoute: false` skips enrichment on fresh and cached returns. `compiledRouteTopOnly: true` looks up the first recommendation alone. A command that ranks through its own row is not offered again by its hub. |
-| `.skilled/skills/system-skill-advisor/runtime/tests/legacy/advisor-privacy.vitest.ts` | Automated test | Validation reference |
-| `.skilled/skills/system-skill-advisor/runtime/tests/compiled-routing-consumption.vitest.ts` | Automated test | Bridge child-env allowlist forwarding, `buildNativeBrief` decision threading, and `=0` cache-invalidation coverage for the `compiledRoute` enrichment. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/handlers/advisor-recommend.vitest.ts` | Automated test | Validation reference |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/advisor-disabled.vitest.ts` | Automated test | The switch names, the hooks' active-value rule (`1`/`true`/`yes`/`on`) and the envelope fields. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/skill-advisor-cli-stale-daemon-retry.vitest.ts` | Automated test | The client abstains under the switch with no call to a warm daemon and no launcher, and still asks the daemon without it. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/handlers/advisor-recommend-compiled-route-option.vitest.ts` | Automated test | `includeCompiledRoute: false` skips enrichment on fresh and cached returns. `compiledRouteTopOnly: true` looks up the first recommendation alone. A command that ranks through its own row is not offered again by its hub. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/legacy/advisor-privacy.vitest.ts` | Automated test | Validation reference |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/compiled-routing-consumption.vitest.ts` | Automated test | Bridge child-env allowlist forwarding, `buildNativeBrief` decision threading, and `=0` cache-invalidation coverage for the `compiledRoute` enrichment. |
 | `.skilled/bin/compiled-routing-flag-propagation.vitest.ts` | Automated test | Tri-state flag propagation coverage. |
 | `Playbook scenarios [NC-001](../../manual-testing-playbook/native-cli-tools/native-recommend-happy-path.md), [NC-004](../../manual-testing-playbook/native-cli-tools/ambiguous-brief-rendering.md), [NC-005](../../manual-testing-playbook/native-cli-tools/lifecycle-redirect-metadata.md).` | Manual playbook | Source reference |
 

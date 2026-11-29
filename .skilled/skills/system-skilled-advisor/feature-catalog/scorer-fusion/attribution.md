@@ -7,7 +7,7 @@ trigger_phrases:
   - "laneBreakdown"
   - "attribution metadata"
   - "why_recommended"
-version: 0.8.4.0
+version: 0.8.5.0
 ---
 
 # Lane Contribution Attribution
@@ -32,16 +32,16 @@ The same opt-in response also includes `why_recommended`, a prompt-safe explanat
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/attribution.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts` | Handler | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/schemas/advisor-tool-schemas.ts` | Schema | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/attribution.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-recommend.ts` | Handler | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/schemas/advisor-tool-schemas.ts` | Schema | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/handlers/advisor-recommend.vitest.ts` | Automated test | attribution shape and prompt-safe `why_recommended` gating |
-| `.skilled/skills/system-skill-advisor/runtime/tests/legacy/advisor-privacy.vitest.ts` | Automated test | no prompt leakage |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/handlers/advisor-recommend.vitest.ts` | Automated test | attribution shape and prompt-safe `why_recommended` gating |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/legacy/advisor-privacy.vitest.ts` | Automated test | no prompt leakage |
 | `Playbook scenario [SC-004](../../manual-testing-playbook/scorer-fusion/lane-attribution.md).` | Manual playbook | Source reference |
 
 ---

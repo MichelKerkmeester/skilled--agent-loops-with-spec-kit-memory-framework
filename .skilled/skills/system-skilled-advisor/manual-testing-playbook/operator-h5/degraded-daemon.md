@@ -5,13 +5,13 @@ trigger_phrases:
   - "op-001"
   - "degraded daemon"
   - "degraded"
-version: 0.8.6.0
+version: 0.8.7.0
 id: OP-001
 category: operator_h5
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: references/runtime/freshness-contract.md
 ---
 
@@ -71,8 +71,8 @@ node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root /absolute/pa
 
 ## 4. SOURCE FILES
 
-- `.skilled/skills/system-skill-advisor/runtime/lib/daemon/`
-- `.skilled/skills/system-skill-advisor/runtime/lib/freshness/`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/daemon/`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/freshness/`
 
 ---
 
@@ -115,32 +115,32 @@ Command run: `advisor_status({"workspaceRoot":"."})`
 }
 ```
 
-Command run: `glob("**/*log*", ".skilled/skills/system-skill-advisor")`
+Command run: `glob("**/*log*", ".skilled/skills/system-skilled-advisor")`
 
 ```text
-.opencode/skills/system-skill-advisor/feature-catalog/feature-catalog.md
+.opencode/skills/system-skilled-advisor/feature-catalog/feature-catalog.md
 ```
 
-Command run: `glob("runtime/**/*.log", ".skilled/skills/system-skill-advisor")`
+Command run: `glob("runtime/**/*.log", ".skilled/skills/system-skilled-advisor")`
 
 ```text
 No files found
 ```
 
-Command run: `glob("runtime/**/*stderr*", ".skilled/skills/system-skill-advisor")`
+Command run: `glob("runtime/**/*stderr*", ".skilled/skills/system-skilled-advisor")`
 
 ```text
 No files found
 ```
 
-Command run: `glob("runtime/**/*err*", ".skilled/skills/system-skill-advisor")`
+Command run: `glob("runtime/**/*err*", ".skilled/skills/system-skilled-advisor")`
 
 ```text
-.skilled/skills/system-skill-advisor/runtime/tests/fixtures/errors.ts
-.skilled/skills/system-skill-advisor/runtime/tests/skill-advisor-cli-help-aliases-errors.vitest.ts
-.skilled/skills/system-skill-advisor/runtime/lib/error-diagnostics.ts
-.skilled/skills/system-skill-advisor/runtime/lib/utils/error-format.ts
-.skilled/skills/system-skill-advisor/runtime/tests/scorer/lane-registry-env-override.vitest.ts
+.skilled/skills/system-skilled-advisor/runtime/tests/fixtures/errors.ts
+.skilled/skills/system-skilled-advisor/runtime/tests/skill-advisor-cli-help-aliases-errors.vitest.ts
+.skilled/skills/system-skilled-advisor/runtime/lib/error-diagnostics.ts
+.skilled/skills/system-skilled-advisor/runtime/lib/utils/error-format.ts
+.skilled/skills/system-skilled-advisor/runtime/tests/scorer/lane-registry-env-override.vitest.ts
 ```
 
 Command run: `skill_graph_scan({})`
@@ -186,4 +186,4 @@ Command run: `advisor_status({"workspaceRoot":"."})`
 
 BLOCKED
 
-Reason: The degraded state was visible (`freshness: "unavailable"`, `trustState.reason: "SIGTERM"`), but the scenario precondition requiring access to MCP server logs or stderr was not satisfied by any discoverable current system-skill-advisor log/stderr file, and remediation was blocked by `.skilled/skills/z_archive/cli-codex-retired/graph-metadata.json` containing `skill_id "cli-codex"` while the folder name is `cli-codex-retired`.
+Reason: The degraded state was visible (`freshness: "unavailable"`, `trustState.reason: "SIGTERM"`), but the scenario precondition requiring access to MCP server logs or stderr was not satisfied by any discoverable current system-skilled-advisor log/stderr file, and remediation was blocked by `.skilled/skills/z_archive/cli-codex-retired/graph-metadata.json` containing `skill_id "cli-codex"` while the folder name is `cli-codex-retired`.

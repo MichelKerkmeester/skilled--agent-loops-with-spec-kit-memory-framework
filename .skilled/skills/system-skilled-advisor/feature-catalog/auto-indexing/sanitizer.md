@@ -6,7 +6,7 @@ trigger_phrases:
   - "sanitizeSkillLabel"
   - "write boundary sanitizer"
   - "skill label hygiene"
-version: 0.8.0.13
+version: 0.8.1.0
 ---
 
 # A7 Sanitizer at Every Write Boundary
@@ -36,16 +36,16 @@ Unsanitized labels never leak to readers.
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/derived/sanitizer.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/derived/sync.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts` | Handler | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/derived/sanitizer.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/derived/sync.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-recommend.ts` | Handler | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/legacy/advisor-privacy.vitest.ts` | Automated test | boundary sanitization |
-| `.skilled/skills/system-skill-advisor/runtime/tests/handlers/advisor-recommend.vitest.ts` | Automated test | envelope sanitization |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/legacy/advisor-privacy.vitest.ts` | Automated test | boundary sanitization |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/handlers/advisor-recommend.vitest.ts` | Automated test | envelope sanitization |
 | `Playbook scenario [AI-002](../../manual-testing-playbook/auto-indexing/sanitizer-boundaries.md).` | Manual playbook | Source reference |
 
 ---

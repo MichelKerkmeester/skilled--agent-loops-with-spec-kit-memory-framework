@@ -6,7 +6,7 @@ trigger_phrases:
   - "mcp status tool"
   - "advisor freshness status"
   - "trust state status"
-version: 0.8.6.0
+version: 0.8.7.0
 ---
 
 # advisor_status Command
@@ -39,18 +39,18 @@ The status call refuses the two retired health flags, and its error names the fl
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-status.ts` | Handler | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/skill-advisor-cli.ts` | CLI | Warm-only error and retryable exit handling |
-| `.skilled/skills/system-skill-advisor/runtime/schemas/advisor-tool-schemas.ts` | Schema | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/freshness/trust-state.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-rebuild.ts:46-51` | Handler | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-status.ts` | Handler | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/skill-advisor-cli.ts` | CLI | Warm-only error and retryable exit handling |
+| `.skilled/skills/system-skilled-advisor/runtime/schemas/advisor-tool-schemas.ts` | Schema | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/freshness/trust-state.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-rebuild.ts:46-51` | Handler | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/handlers/advisor-status.vitest.ts` | Automated test | compact status, the four lane weights and the refused retired health flags |
-| `.skilled/skills/system-skill-advisor/runtime/tests/cli-exit-taxonomy.vitest.ts` | Automated test | retryable daemon exit code |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/handlers/advisor-status.vitest.ts` | Automated test | compact status, the four lane weights and the refused retired health flags |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/cli-exit-taxonomy.vitest.ts` | Automated test | retryable daemon exit code |
 | `Playbook scenario [NC-002](../../manual-testing-playbook/native-cli-tools/native-status-transitions.md).` | Manual playbook | Source reference |
 
 ---

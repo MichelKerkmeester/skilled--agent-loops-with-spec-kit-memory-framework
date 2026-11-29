@@ -6,7 +6,7 @@ trigger_phrases:
   - "pasted reply strip"
   - "pasted assistant response"
   - "task marker stripping"
-version: 1.0.2.1
+version: 1.0.3.0
 ---
 
 # Pasted Reply Stripping
@@ -29,23 +29,23 @@ When a prompt starts with a recognized attribution header and includes a `Task:`
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/prompt-policy.ts` | Shared | Recognizes and removes a pasted earlier reply before scoring. |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts` | Shared | Cleans the prompt before building lane scores. |
-| `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts` | Handler | Strips once so the cache key and the scorer read the same text. |
-| `.skilled/skills/system-skill-advisor/runtime/lib/skill-advisor-brief.ts` | Shared | Strips before the fire decision and the routed prompt. |
-| `.skilled/skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts` | Handler | Strips before the prompt cut and before the route-receipt guard. |
-| `.skilled/skills/system-skill-advisor/hooks/lib/skill-advisor-cli-fallback.ts` | Shared | Strips the prompt handed to the Python advisor on the crash path. |
-| `.skilled/skills/system-skill-advisor/runtime/skill-advisor-cli.ts` | CLI | Strips before reading typed commands, so a pasted command is not offered. |
-| `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py` | Python fallback | `strip_leading_pasted_reply`, the Python copy of the rule, run before the native bridge call and the local scorer. |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/prompt-policy.ts` | Shared | Recognizes and removes a pasted earlier reply before scoring. |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts` | Shared | Cleans the prompt before building lane scores. |
+| `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-recommend.ts` | Handler | Strips once so the cache key and the scorer read the same text. |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/skill-advisor-brief.ts` | Shared | Strips before the fire decision and the routed prompt. |
+| `.skilled/skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts` | Handler | Strips before the prompt cut and before the route-receipt guard. |
+| `.skilled/skills/system-skilled-advisor/hooks/lib/skill-advisor-cli-fallback.ts` | Shared | Strips the prompt handed to the Python advisor on the crash path. |
+| `.skilled/skills/system-skilled-advisor/runtime/skill-advisor-cli.ts` | CLI | Strips before reading typed commands, so a pasted command is not offered. |
+| `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py` | Python fallback | `strip_leading_pasted_reply`, the Python copy of the rule, run before the native bridge call and the local scorer. |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/legacy/advisor-prompt-policy.vitest.ts` | Automated test | Attributed-reply and marker fixtures, plus repeat-pass behavior. |
-| `.skilled/skills/system-skill-advisor/runtime/tests/fixtures/pasted-reply-strip-cases.json` | Fixture | Strip cases both runtimes read, so the TypeScript rule and the Python copy cannot drift apart. |
-| `.skilled/skills/system-skill-advisor/runtime/tests/python/test_skill_advisor.py` | Automated test | Runs the Python copy over the shared strip cases. |
-| `.skilled/skills/system-skill-advisor/runtime/tests/hooks/route-receipt.vitest.ts` | Automated test | Confirms a pasted follow-up is classified after stripping. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/legacy/advisor-prompt-policy.vitest.ts` | Automated test | Attributed-reply and marker fixtures, plus repeat-pass behavior. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/fixtures/pasted-reply-strip-cases.json` | Fixture | Strip cases both runtimes read, so the TypeScript rule and the Python copy cannot drift apart. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/python/test_skill_advisor.py` | Automated test | Runs the Python copy over the shared strip cases. |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/route-receipt.vitest.ts` | Automated test | Confirms a pasted follow-up is classified after stripping. |
 
 ---
 

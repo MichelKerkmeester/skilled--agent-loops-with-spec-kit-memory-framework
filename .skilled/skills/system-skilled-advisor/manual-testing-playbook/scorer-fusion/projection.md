@@ -6,13 +6,13 @@ trigger_phrases:
   - "scorer projection"
   - "skill_nodes skill_edges"
   - "graph projection"
-version: 0.8.1.0
+version: 0.8.2.0
 id: SC-002
 category: scorer_fusion
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: references/scoring/advisor-scorer.md
 ---
 
@@ -53,7 +53,7 @@ node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "help me commit m
 4. Run the routing drift guard:
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime test -- routing-registry-drift-guard.vitest.ts
+npm --prefix .skilled/skills/system-skilled-advisor/runtime test -- routing-registry-drift-guard.vitest.ts
 ```
 
 5. Trigger a generated deep-loop alias and verify `workflowMode` appears:
@@ -90,10 +90,10 @@ node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "run a deep revie
 - Scenario [SC-001](../../manual-testing-playbook/scorer-fusion/lane-fusion.md), fusion weights.
 - Scenario [NC-003](../../manual-testing-playbook/native-cli-tools/native-validate-slices.md), validate slices.
 - Feature [`scorer-fusion/projection.md`](../../feature-catalog/scorer-fusion/projection.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/scorer/projection.ts`.
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/scorer/aliases.ts`.
-- Source: `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts`.
-- Test: `.skilled/skills/system-skill-advisor/runtime/tests/routing-registry-drift-guard.vitest.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/projection.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/aliases.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-recommend.ts`.
+- Test: `.skilled/skills/system-skilled-advisor/runtime/tests/routing-registry-drift-guard.vitest.ts`.
 
 ---
 

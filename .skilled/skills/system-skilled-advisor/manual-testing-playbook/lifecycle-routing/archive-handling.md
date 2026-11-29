@@ -6,11 +6,11 @@ trigger_phrases:
   - "z_archive skills"
   - "z_future skills"
   - "indexed not routed"
-version: 0.8.2.0
+version: 0.8.3.0
 id: LC-003
 category: lifecycle_routing
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -80,7 +80,7 @@ node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root /absolute/pa
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
 - Scenario [AI-004](../../manual-testing-playbook/auto-indexing/corpus-df-idf.md), active-only corpus.
 - Feature [`lifecycle-routing/archive-handling.md`](../../feature-catalog/lifecycle-routing/archive-handling.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/lifecycle/archive-handling.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/lifecycle/archive-handling.ts`.
 
 ---
 

@@ -6,7 +6,7 @@ trigger_phrases:
   - "regression dataset"
   - "skill_advisor_regression.py"
   - "p0 regression dataset"
-version: 0.8.0.13
+version: 0.8.1.0
 ---
 
 # Python Regression Dataset
@@ -29,14 +29,14 @@ Guarantee the Python compatibility surface does not regress on hand-curated P0 c
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_regression.py` | Script | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/scripts/fixtures/skill-advisor-regression-cases.jsonl` | Script | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor_regression.py` | Script | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/scripts/fixtures/skill-advisor-regression-cases.jsonl` | Script | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/parity/` | Automated test | Python/TS parity harness consuming the same corpus |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/parity/` | Automated test | Python/TS parity harness consuming the same corpus |
 | `Playbook scenario [PC-004](../../manual-testing-playbook/python-compat/regression-suite.md).` | Manual playbook | Source reference |
 
 ---

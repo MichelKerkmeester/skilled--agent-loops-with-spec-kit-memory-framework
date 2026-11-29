@@ -7,7 +7,7 @@ trigger_phrases:
   - "advisor database policy"
 importance_tier: "important"
 contextType: "implementation"
-version: 0.8.3.0
+version: 0.8.4.0
 ---
 
 # System Skill Advisor DB Path Policy
@@ -30,7 +30,7 @@ Defines the package-local SQLite database location for the standalone advisor ru
 
 ### Core Principle
 
-The advisor owns its SQLite state inside `system-skill-advisor`; adjacent packages must not become competing writers.
+The advisor owns its SQLite state inside `system-skilled-advisor`; adjacent packages must not become competing writers.
 
 ### Key Sources
 
@@ -44,7 +44,7 @@ The advisor owns its SQLite state inside `system-skill-advisor`; adjacent packag
 The advisor database lives inside the standalone advisor skill package:
 
 ```text
-.skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite
+.skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite
 ```
 
 It must not live under:
@@ -77,15 +77,17 @@ This separation gives cleaner mutation scope:
 
 ## 4. TEST AND CI OVERRIDE
 
-- `SYSTEM_SKILL_ADVISOR_DB_DIR` is allowed for tests and disposable CI runs only.
+- `SYSTEM_SKILLED_ADVISOR_DB_DIR` is allowed for tests and disposable CI runs only.
 - The retired `MK_SKILL_ADVISOR_DB_DIR` name has no read site of its own.
-- The retired name reaches this variable only in a process that runs the env alias bridge (`.skilled/hooks/shared/env-aliases.cjs`) before the read, and only while `SYSTEM_SKILL_ADVISOR_DB_DIR` is unset.
+- The retired name reaches this variable only in a process that runs the env alias bridge (`.skilled/hooks/shared/env-aliases.cjs`) before the read, and only while `SYSTEM_SKILLED_ADVISOR_DB_DIR` is unset.
+
+The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
 
 The override moves these advisor state files with the database, so a test or CI run keeps them out of the workspace and does not disturb the live advisor:
 
 - **Generation file.** `skill-graph-generation.json` and its lock and temporary files live in the override directory instead of `.skilled/skills/.state/advisor/` (`runtime/lib/freshness/generation.ts`, `getSkillGraphGenerationPath`). Freshness pairs the counter with the database it describes, so a sandboxed daemon never marks the live advisor unavailable when it shuts down.
 - **Quarantine store.** The watcher writes `skill-graph-quarantine.sqlite` in the override directory. The workspace default, the `.state/advisor` lease SQLite file, is unchanged, and an explicit store path still wins (`runtime/lib/daemon/watcher.ts`, `quarantineDbPath`).
-- **Launcher state and bootstrap lock.** `.system-skill-advisor-launcher.json` and `.system-skill-advisor-launcher.lockdir` sit in the override directory instead of `runtime/database/` (`.skilled/bin/system-skill-advisor-launcher.cjs`, `refreshPaths()`).
+- **Launcher state and bootstrap lock.** `.system-skilled-advisor-launcher.json` and `.system-skilled-advisor-launcher.lockdir` sit in the override directory instead of `runtime/database/` (`.skilled/bin/system-skilled-advisor-launcher.cjs`, `refreshPaths()`).
 
 Production and operator docs should treat the package-local path as the default. A runtime override must not be used to silently re-collocate the advisor DB with `system-spec-kit/runtime/database/`.
 

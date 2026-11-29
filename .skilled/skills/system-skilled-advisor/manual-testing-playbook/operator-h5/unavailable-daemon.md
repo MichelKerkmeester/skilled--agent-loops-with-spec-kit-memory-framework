@@ -5,13 +5,13 @@ trigger_phrases:
   - "op-003"
   - "unavailable daemon"
   - "unavailable"
-version: 0.8.0.13
+version: 0.8.1.0
 id: OP-003
 category: operator_h5
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: references/runtime/freshness-contract.md
 ---
 
@@ -75,8 +75,8 @@ node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root /tmp/path-to
 
 ## 4. SOURCE FILES
 
-- `.skilled/skills/system-skill-advisor/runtime/lib/freshness/rebuild-from-source.ts`
-- `.skilled/skills/system-skill-advisor/runtime/lib/daemon/lifecycle.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/freshness/rebuild-from-source.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/daemon/lifecycle.ts`
 
 ---
 
@@ -124,7 +124,7 @@ Do NOT modify, create, or delete any file OTHER than the single scenario file na
 - The scenario's own execution step 1 requires creating and corrupting a copied `skill-graph.sqlite`, and step 5 may require deleting the corrupt copied database; those writes are outside the only allowed write path:
 
 ```text
-.skilled/skills/system-skill-advisor/manual-testing-playbook/operator-h5/unavailable-daemon.md (this file only)
+.skilled/skills/system-skilled-advisor/manual-testing-playbook/operator-h5/unavailable-daemon.md (this file only)
 ```
 
 ---

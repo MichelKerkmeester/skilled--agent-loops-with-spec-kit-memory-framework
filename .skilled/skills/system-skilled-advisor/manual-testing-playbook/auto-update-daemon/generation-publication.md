@@ -6,11 +6,11 @@ trigger_phrases:
   - "generation counter"
   - "snapshot publication"
   - "reindex commit"
-version: 0.8.2.0
+version: 0.8.3.0
 id: AU-004
 category: auto_update_daemon
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -99,7 +99,7 @@ node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root /absolute/pa
 - Scenario [AU-001](../../manual-testing-playbook/auto-update-daemon/watcher-narrow-scope.md), watcher scope.
 - Scenario [AU-005](../../manual-testing-playbook/auto-update-daemon/rebuild-from-source.md), recovery when snapshot unreadable.
 - Feature [`feature-catalog/daemon-and-freshness/generation.md`](../../feature-catalog/daemon-and-freshness/generation.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/freshness/generation.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/freshness/generation.ts`.
 
 ---
 

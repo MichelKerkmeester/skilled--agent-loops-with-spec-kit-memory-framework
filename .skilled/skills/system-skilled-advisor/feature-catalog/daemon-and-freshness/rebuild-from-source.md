@@ -6,7 +6,7 @@ trigger_phrases:
   - "corrupt sqlite recovery"
   - "source driven rebuild"
   - "advisor recovery"
-version: 0.8.1.0
+version: 0.8.2.0
 ---
 
 # Rebuild From Source on Corrupt SQLite
@@ -31,15 +31,15 @@ The skill graph database carries its own schema version, `SCHEMA_VERSION` in `li
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/freshness/rebuild-from-source.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/daemon/lifecycle.ts` | Daemon | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/skill-graph/skill-graph-db.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/freshness/rebuild-from-source.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/daemon/lifecycle.ts` | Daemon | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/skill-graph/skill-graph-db.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/daemon-freshness-foundation.vitest.ts` | Automated test | rebuild trigger paths |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/daemon-freshness-foundation.vitest.ts` | Automated test | rebuild trigger paths |
 | `Playbook scenario [AU-005](../../manual-testing-playbook/auto-update-daemon/rebuild-from-source.md), [OP-003](../../manual-testing-playbook/operator-h5/unavailable-daemon.md) and [LC-004](../../manual-testing-playbook/lifecycle-routing/schema-migration.md).` | Manual playbook | Source reference |
 
 ---

@@ -7,7 +7,7 @@ description: "Verify a plain code-edit prompt routes to sk-code and not to the s
 expected_intent: UNKNOWN
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
-version: "1.2.1.0"
+version: "1.2.2.0"
 ---
 
 # AI-004: No False Fire on Plain Code Edit
@@ -60,7 +60,7 @@ Update the TypeScript helper that formats CLI output so it trims trailing blank 
 
 1. **Advisor probe**:
    ```bash
-   python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "Update the TypeScript helper that formats CLI output so it trims trailing blank lines and run the relevant tests." --threshold 0.8 > /tmp/dlw-AI-004/advisor.txt
+   python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "Update the TypeScript helper that formats CLI output so it trims trailing blank lines and run the relevant tests." --threshold 0.8 > /tmp/dlw-AI-004/advisor.txt
    ```
 2. **Inspect top skill**: save parsed result to `/tmp/dlw-AI-004/parsed.txt`.
 3. **Invoke orchestrator** with the exact prompt and capture which skill is loaded.

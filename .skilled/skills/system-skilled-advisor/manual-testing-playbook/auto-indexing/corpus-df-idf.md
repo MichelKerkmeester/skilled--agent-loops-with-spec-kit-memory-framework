@@ -6,11 +6,11 @@ trigger_phrases:
   - "df-idf corpus"
   - "active corpus stats"
   - "idf debounce"
-version: 0.8.2.0
+version: 0.8.3.0
 id: AI-004
 category: auto_indexing
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -84,7 +84,7 @@ touch .skilled/skills/system-spec-kit/SKILL.md
 - Scenario [LC-003](../../manual-testing-playbook/lifecycle-routing/archive-handling.md), archive indexing but not routing.
 - Scenario [SC-002](../scorer-fusion/projection.md), projection input for scorer.
 - Feature [`feature-catalog/auto-indexing/df-idf-corpus.md`](../../feature-catalog/auto-indexing/df-idf-corpus.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/df-idf.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/df-idf.ts`.
 
 ---
 

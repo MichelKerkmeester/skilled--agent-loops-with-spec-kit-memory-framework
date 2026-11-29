@@ -1,12 +1,12 @@
 ---
 title: "System Skill Advisor Router"
-description: "Sibling router for system-skill-advisor: the intent signals, the resource map and the no-match checklist a reader parses first."
+description: "Sibling router for system-skilled-advisor: the intent signals, the resource map and the no-match checklist a reader parses first."
 trigger_phrases:
-  - "system-skill-advisor router"
-  - "system-skill-advisor routing"
+  - "system-skilled-advisor router"
+  - "system-skilled-advisor routing"
 importance_tier: normal
 contextType: general
-version: 1.0.7.0
+version: 1.0.8.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -97,13 +97,13 @@ Resource domains:
 - `manual-testing-playbook/` documents deterministic operator scenarios for advisor tools, hooks, compatibility, daemon behavior and skill graph flows.
 - `runtime/` owns handlers, schemas, tools, scripts, tests, library modules and the package-local SQLite database.
 
-**Typed leaf projection (fleet routing standard).** system-skill-advisor is a normal, standalone single-mode skill. Its sole workflow mode is `system-skilled-advisor`, and there is no `mode-registry.json`.
+**Typed leaf projection (fleet routing standard).** system-skilled-advisor is a normal, standalone single-mode skill. Its sole workflow mode is `system-skilled-advisor`, and there is no `mode-registry.json`.
 
 - Every routable leaf under the five declared leaf roots, `references/`, `assets/`, `feature-catalog/`, `manual-testing-playbook/` and `hooks/`, is enumerated in `leaf-manifest.json`, generated from `leaf-manifest.config.json` and narrowed by `leaf-scopes.json`.
 - `hooks/` is Markdown-only through `leaf-scopes.json`: the scope names its five hook docs, and the nine runtime `.ts`, `.py` and `.json` files beside them are never leaves. `assets/` is declared and has no docs to contribute.
 - Regenerate both generated class-S artifacts with `node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs --fix`.
 - The plain gate must keep them byte-stable.
-- `leaf-aliases.json` binds each router-emitted root-relative path (e.g. `references/scoring/advisor-scorer.md`) to its typed `(system-skill-advisor, leafResourceId)` identity. A deterministic router replay recovers real typed pairs against the manifest.
+- `leaf-aliases.json` binds each router-emitted root-relative path (e.g. `references/scoring/advisor-scorer.md`) to its typed `(system-skilled-advisor, leafResourceId)` identity. A deterministic router replay recovers real typed pairs against the manifest.
 - The `RESOURCE_MAP` below emits those exact leaf paths.
 - The feature-catalog and manual-testing-playbook package indexes are navigation only. They are never routed as typed leaves.
 - Do not hand-edit either generated file.
@@ -342,7 +342,7 @@ return {
 - Use `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"<request>"}' --format json` for live runtime routing. The CLI is the only front door.
 - Use `runtime/scripts/skill_advisor.py` for the JSON-array facade contract: compatibility scripts and callers that parse the Python output shape.
 - Exit `75` is retryable fail-open: bound the call with a timeout and continue without a recommendation rather than blocking. The CLI cold-starts the daemon and bounds the wait itself.
-- CLI calls are sent untrusted by default. Mutations (`advisor_rebuild`, `skill_graph_scan`, apply-mode `skill_graph_propagate_enhances`) require `--trusted` or `SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1`, the maintainer path. Read commands never need it.
+- CLI calls are sent untrusted by default. Mutations (`advisor_rebuild`, `skill_graph_scan`, apply-mode `skill_graph_propagate_enhances`) require `--trusted` or `SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1`, the maintainer path. Read commands never need it.
 
 ### Anti-patterns
 

@@ -175,7 +175,7 @@ tests/
 +-- sqlite-integrity.vitest.ts
 +-- state-containment.vitest.ts
 +-- subprocess-output-cap.vitest.ts
-+-- system-skill-advisor-plugin.vitest.ts
++-- system-skilled-advisor-plugin.vitest.ts
 +-- tsconfig.tests.json
 +-- typo-flags.vitest.ts
 +-- vocabulary-agreement.vitest.ts
@@ -255,7 +255,7 @@ fixture or inline scenario
 Run from the repository root.
 
 ```bash
-python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skill-advisor/runtime/tests/README.md
+python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-advisor/runtime/tests/README.md
 ```
 
 Expected result: exit code `0`.

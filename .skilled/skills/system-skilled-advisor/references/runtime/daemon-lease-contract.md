@@ -7,7 +7,7 @@ trigger_phrases:
   - "single writer lease"
 importance_tier: "important"
 contextType: "implementation"
-version: 0.8.4.0
+version: 0.8.5.0
 ---
 
 # Daemon Lease Contract
@@ -44,9 +44,9 @@ Only one advisor daemon may hold the workspace lease for a resolved database dir
 
 ### Launcher-Boundary Enforcement
 
-This enforcement is gated by the `SYSTEM_SKILL_ADVISOR_STRICT_SINGLE_WRITER` environment variable (default `1`/true). When set to `0` or `false`, the launcher logs a warning and continues without exiting (dev override).
+This enforcement is gated by the `SYSTEM_SKILLED_ADVISOR_STRICT_SINGLE_WRITER` environment variable (default `1`/true). When set to `0` or `false`, the launcher logs a warning and continues without exiting (dev override).
 
-The `system-skill-advisor-launcher.cjs` script enforces single-writer semantics at process startup before opening the SQLite skill-graph database. It combines the owner-lease sidecar with the launcher PID lease and bridges secondary clients through `maybeBridgeLeaseHolder` when a live owner already exists:
+The `system-skilled-advisor-launcher.cjs` script enforces single-writer semantics at process startup before opening the SQLite skill-graph database. It combines the owner-lease sidecar with the launcher PID lease and bridges secondary clients through `maybeBridgeLeaseHolder` when a live owner already exists:
 
 - If a live owner holds the lease: the launcher tries to bridge this client to the live owner's IPC socket through the session proxy. `LEASE_HELD_BY:<ownerPid>` is now only the fallback diagnostic when bridging is disabled or the socket cannot be used.
 - If the socket is dead or refused while the owner can be reclaimed: the launcher enters the guarded respawn path instead of treating `LEASE_HELD_BY` as the normal outcome.
@@ -58,7 +58,7 @@ The `system-skill-advisor-launcher.cjs` script enforces single-writer semantics 
 
 Daemon attempts lease acquisition on startup. The lease database lives next to the canonical skill graph database directory as `skill-graph-daemon-lease.sqlite`. Canonical means lexical `path.resolve()` followed by `fs.realpathSync.native()` when the path exists; if the directory did not exist yet, the daemon creates it and canonicalizes again before deriving the `workspace_key`.
 
-With the default configuration that directory is `.skilled/skills/system-skill-advisor/runtime/database/`. With `SYSTEM_SKILL_ADVISOR_DB_DIR` set, the override relocates both `skill-graph.sqlite` and `skill-graph-daemon-lease.sqlite` together. The launcher's `.system-skill-advisor-launcher.json` state file and its `.system-skill-advisor-launcher.lockdir` bootstrap lock move with them, so a launcher pointed at its own database never overwrites the workspace launcher's state or contends for its bootstrap lock. On success the lease row records:
+With the default configuration that directory is `.skilled/skills/system-skilled-advisor/runtime/database/`. With `SYSTEM_SKILLED_ADVISOR_DB_DIR` set, the override relocates both `skill-graph.sqlite` and `skill-graph-daemon-lease.sqlite` together. The launcher's `.system-skilled-advisor-launcher.json` state file and its `.system-skilled-advisor-launcher.lockdir` bootstrap lock move with them, so a launcher pointed at its own database never overwrites the workspace launcher's state or contends for its bootstrap lock. On success the lease row records:
 
 - holder PID
 - holder owner ID
@@ -128,7 +128,9 @@ During the Phase 006 compatibility window, launcher startup also probes the old 
 
 ## 6. DATABASE DIRECTORY OVERRIDE CONSTRAINT
 
-`SYSTEM_SKILL_ADVISOR_DB_DIR` overrides the skill graph database directory. The daemon lease database is co-located with that canonical directory, so two workspaces pointing at the same SQLite directory through different symlinks or path aliases share the same single-writer boundary.
+`SYSTEM_SKILLED_ADVISOR_DB_DIR` overrides the skill graph database directory. The daemon lease database is co-located with that canonical directory, so two workspaces pointing at the same SQLite directory through different symlinks or path aliases share the same single-writer boundary.
+
+The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
 
 This keeps "same SQLite file" and "same lease owner" aligned:
 

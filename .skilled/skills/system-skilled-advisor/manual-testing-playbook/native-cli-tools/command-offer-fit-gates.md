@@ -1,7 +1,7 @@
 ---
 title: "NC-012 A Command the Prompt Does Not Ask For Is Not Offered"
 description: "Manual validation that advisor_recommend withholds a hub's slash command when the prompt refuses it, asks about it, rules out a change or asks for a small correction, and still names a command row's own command with its policy."
-version: 1.0.2.0
+version: 1.0.3.0
 id: NC-012
 category: native_cli_tools
 stage: routing
@@ -119,8 +119,8 @@ The scores and confidences can move after an index rebuild. The routes, the comm
 
 | File | Role |
 |---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/command-attach.ts` | `commandOnlyMentioned`, `NO_EDIT_REQUEST` and `SMALL_EDIT_WORDING`, plus the mode table that maps `sk-create-readme` to `/create:readme` |
-| `.skilled/skills/system-skill-advisor/runtime/tests/command-attach-guards.vitest.ts` | Regression tests for the refusal, question, no-edit and small-edit gates |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/command-attach.ts` | `commandOnlyMentioned`, `NO_EDIT_REQUEST` and `SMALL_EDIT_WORDING`, plus the mode table that maps `sk-create-readme` to `/create:readme` |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/command-attach-guards.vitest.ts` | Regression tests for the refusal, question, no-edit and small-edit gates |
 | [`advisor-recommend.md`](../../feature-catalog/cli-surface/advisor-recommend.md) | Feature catalog entry for `advisor_recommend` |
 
 ---

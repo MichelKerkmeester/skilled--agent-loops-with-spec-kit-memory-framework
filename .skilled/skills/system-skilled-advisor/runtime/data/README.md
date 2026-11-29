@@ -75,7 +75,7 @@ build or runtime path
 Run from the repository root.
 
 ```bash
-python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skill-advisor/runtime/data/README.md
+python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-advisor/runtime/data/README.md
 ```
 
 Expected result: exit code `0`.

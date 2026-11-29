@@ -6,11 +6,11 @@ trigger_phrases:
   - "doc harvest smoke"
   - "matchedDocs validation"
   - "doc trigger flag"
-version: 0.8.2.0
+version: 0.8.3.0
 id: AI-006
 category: auto_indexing
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -30,7 +30,7 @@ Validate that with `SPECKIT_ADVISOR_DOC_TRIGGERS=true` the scan harvests referen
 ## 2. SCENARIO CONTRACT
 
 - Advisor runtime built. The daemon must be spawned by a launcher whose environment carries the flag. The launcher forwards only `CHILD_ENV_ALLOWLIST` keys. A daemon started before the flag changed must be respawned via a fresh session. Do not recycle it with SIGTERM.
-- Trusted caller for the scan (`--trusted` on the CLI or `SYSTEM_SKILL_ADVISOR_TRUST_DEFAULT=trusted` in the daemon env).
+- Trusted caller for the scan (`--trusted` on the CLI or `SYSTEM_SKILLED_ADVISOR_TRUST_DEFAULT=trusted` in the daemon env).
 - Generated trigger index present at `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json` for the negative boundary check.
 
 ---
@@ -48,7 +48,7 @@ node .skilled/bin/skill-advisor.cjs skill_graph_scan --trusted --format json
 2. Inspect `skill_docs` directly (counts should match the scan's `docs` counters):
 
 ```bash
-sqlite3 .skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite "SELECT COUNT(*) FROM skill_docs;"
+sqlite3 .skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite "SELECT COUNT(*) FROM skill_docs;"
 ```
 
 3. Call `node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "coverage graph script exit codes" --format json` and read the top candidate.
@@ -77,7 +77,7 @@ sqlite3 .skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite
 
 | Symptom | Detection | Action |
 | --- | --- | --- |
-| Scan shows no `docs` counters with flag set in configs | `skill_docs` has 0 rows | Daemon child never received the flag: verify `CHILD_ENV_ALLOWLIST` in `system-skill-advisor-launcher.cjs` and respawn via fresh session. |
+| Scan shows no `docs` counters with flag set in configs | `skill_docs` has 0 rows | Daemon child never received the flag: verify `CHILD_ENV_ALLOWLIST` in `system-skilled-advisor-launcher.cjs` and respawn via fresh session. |
 | `matchedDocs` missing while harvest counters look right | Evidence shows no `doc:` entries | Inspect projection flag gate and `runtime/lib/scorer/lanes/derived.ts` scoring. |
 | Doc-heavy skill outranks curated matches | doc evidence dominates attribution | Audit top-3/tier-weight/0.45-cap constants in `runtime/lib/scorer/lanes/derived.ts`. |
 | Skill docs appear in spec-doc retrieval results | the trigger index lookup returns skill paths | Block release. That boundary is an operator directive. |
@@ -89,8 +89,8 @@ sqlite3 .skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
 - Scenario [AI-001](../../manual-testing-playbook/auto-indexing/derived-extraction.md), derived extraction baseline.
 - Feature [`auto-indexing/doc-frontmatter-harvest.md`](../../feature-catalog/auto-indexing/doc-frontmatter-harvest.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/skill-graph/doc-frontmatter.ts`.
-- Tests: `.skilled/skills/system-skill-advisor/runtime/tests/skill-doc-harvest.vitest.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/skill-graph/doc-frontmatter.ts`.
+- Tests: `.skilled/skills/system-skilled-advisor/runtime/tests/skill-doc-harvest.vitest.ts`.
 
 ---
 

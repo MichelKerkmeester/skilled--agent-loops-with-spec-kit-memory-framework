@@ -8,7 +8,7 @@ trigger_phrases:
   - "projection layer"
   - "workflowMode publication"
   - "routing registry drift guard"
-version: 0.8.1.0
+version: 0.8.2.0
 ---
 
 # Registry Projection Drift Guard and workflowMode Publication
@@ -37,21 +37,21 @@ Expose the scorer projection data the advisor needs, including the generated dee
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/projection.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/aliases.ts` | Library | Generated deep routing projection and workflowMode mapping |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/graph-causal.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts` | Handler | Publishes workflowMode and includes projection hash in cache signature |
-| `.skilled/skills/system-skill-advisor/runtime/schemas/advisor-tool-schemas.ts` | Schema | Optional workflowMode response field |
-| `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py` | Compatibility script | Emits the routing projection and Python parity constants |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/projection.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/aliases.ts` | Library | Generated deep routing projection and workflowMode mapping |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/graph-causal.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-recommend.ts` | Handler | Publishes workflowMode and includes projection hash in cache signature |
+| `.skilled/skills/system-skilled-advisor/runtime/schemas/advisor-tool-schemas.ts` | Schema | Optional workflowMode response field |
+| `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py` | Compatibility script | Emits the routing projection and Python parity constants |
 | `.skilled/commands/create/assets/create-skill-parent-auto.yaml` | Command asset | Requires projection emission for lexical/alias-fold parent-skill modes |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | graph-causal lane behavior |
-| `.skilled/skills/system-skill-advisor/runtime/tests/routing-registry-drift-guard.vitest.ts` | Automated test | Registry hash freshness and projection drift guard |
-| `.skilled/skills/system-skill-advisor/runtime/tests/handlers/advisor-recommend.vitest.ts` | Automated test | workflowMode publication on generated deep-loop aliases |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | graph-causal lane behavior |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/routing-registry-drift-guard.vitest.ts` | Automated test | Registry hash freshness and projection drift guard |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/handlers/advisor-recommend.vitest.ts` | Automated test | workflowMode publication on generated deep-loop aliases |
 | `Playbook scenario [SC-002](../../manual-testing-playbook/scorer-fusion/projection.md).` | Manual playbook | Source reference |
 
 ---

@@ -132,7 +132,7 @@ Every line of the agent body follows the indicator, indented by six spaces. The 
 | Prompt stubs match their commands | `node .skilled/skills/system-spec-kit/runtime/cli/dsh/sync-prompts-dsh.cjs --check` | 0 in sync, 1 on drift |
 | Persona patches match their agents | `node .skilled/skills/system-spec-kit/runtime/cli/dsh/sync-agents-dsh.cjs --check` | 0 in sync, 1 on drift |
 | Adapter links match the hook library | `node .skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-runtime-mirrors.cjs --check` | 0 in sync, 1 on drift |
-| Every adapter behaves | `node --test .skilled/hooks/*/tests/dsh-*.test.mjs .skilled/skills/system-skill-advisor/hooks/tests/dsh-*.test.mjs .dsh/plugins/repo-guards/tests/` | 0 pass, 1 fail |
+| Every adapter behaves | `node --test .skilled/hooks/*/tests/dsh-*.test.mjs .skilled/skills/system-skilled-advisor/hooks/tests/dsh-*.test.mjs .dsh/plugins/repo-guards/tests/` | 0 pass, 1 fail |
 | Every runtime covers the agent roster | `node .skilled/commands/doctor/scripts/agent-roster-mirror-check.cjs` | 0 covered, 1 on drift, 2 on a checker error |
 | The patches still compose | the `--dump-config` runs in section 5 | 0 composed. Read stderr for an unmatched target |
 | Mirror, generator and roster checks for every runtime | `/doctor:runtime-mirrors`, from a Claude Code, OpenCode, Codex, Cursor or Pi session | read-only |

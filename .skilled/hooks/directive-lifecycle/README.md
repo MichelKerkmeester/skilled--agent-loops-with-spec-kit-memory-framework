@@ -50,10 +50,10 @@ The shared prompt-submit adapters use the decision core. OpenCode keeps its life
 | Codex | `UserPromptSubmit` | `.skilled/skills/system-spec-kit/runtime/dist/hooks/codex/user-prompt-submit.js` | `.skilled/skills/system-spec-kit/runtime/hooks/codex/user-prompt-submit.ts` | Shared decision core |
 | Cursor | `beforeSubmitPrompt` | `.skilled/skills/system-spec-kit/runtime/dist/hooks/cursor/user-prompt-submit.js` | `.skilled/skills/system-spec-kit/runtime/hooks/cursor/user-prompt-submit.ts` | Adapter is registered. Its source marks event delivery as unconfirmed. |
 | Devin | `UserPromptSubmit` | `.skilled/skills/system-spec-kit/runtime/dist/hooks/devin/user-prompt-submit.js` | `.skilled/skills/system-spec-kit/runtime/hooks/devin/user-prompt-submit.ts` | Shared decision core |
-| OpenCode | `experimental.chat.system.transform` | `.opencode/plugins/system-skill-advisor.js` | `.opencode/plugins/system-skill-advisor.js` | Plugin lifecycle state |
-| Pi | `input` | `.pi/extensions/prompt-advisor.ts` | `.skilled/skills/system-skill-advisor/hooks/pi/prompt-advisor.ts` | In-memory repeat check |
-| DSH | `agent/pre-step` | `.dsh/plugins/repo-guards/adapters/prompt-advisor.mjs` | `.skilled/skills/system-skill-advisor/hooks/dsh/prompt-advisor.mjs` | Shared handler with a local receipt |
-| Vibe | `pre_agent` | `.skilled/hooks/session-lifecycle/vibe/turn-start.mjs` | `.skilled/skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs` | Shared handler with a file-backed receipt |
+| OpenCode | `experimental.chat.system.transform` | `.opencode/plugins/system-skilled-advisor.js` | `.opencode/plugins/system-skilled-advisor.js` | Plugin lifecycle state |
+| Pi | `input` | `.pi/extensions/prompt-advisor.ts` | `.skilled/skills/system-skilled-advisor/hooks/pi/prompt-advisor.ts` | In-memory repeat check |
+| DSH | `agent/pre-step` | `.dsh/plugins/repo-guards/adapters/prompt-advisor.mjs` | `.skilled/skills/system-skilled-advisor/hooks/dsh/prompt-advisor.mjs` | Shared handler with a local receipt |
+| Vibe | `pre_agent` | `.skilled/hooks/session-lifecycle/vibe/turn-start.mjs` | `.skilled/skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs` | Shared handler with a file-backed receipt |
 
 Claude registers its hooks in `.claude/settings.json`. Codex uses `.codex/hooks.json`. Cursor uses `.cursor/hooks.json`. Devin uses `.devin/hooks.v1.json`. OpenCode loads plugins through the `.opencode/plugins/` glob. Pi uses the `.pi/extensions/prompt-advisor.ts` extension entry. DSH loads the guard bundle from `.dsh/patches/guards.patch.yml`. Vibe registers turn-start hooks in `.vibe/hooks.toml`.
 
@@ -65,7 +65,7 @@ Claude registers its hooks in `.claude/settings.json`. Codex uses `.codex/hooks.
 directive-lifecycle/
 +-- README.md
 `-- claude/
-    +-- directive-lifecycle-boundary.ts -> ../../../skills/system-skill-advisor/hooks/claude/directive-lifecycle-boundary.ts
+    +-- directive-lifecycle-boundary.ts -> ../../../skills/system-skilled-advisor/hooks/claude/directive-lifecycle-boundary.ts
     `-- speckit-directive-lifecycle-boundary.ts -> ../../../skills/system-spec-kit/runtime/hooks/claude/directive-lifecycle-boundary.ts
 ```
 
@@ -75,15 +75,15 @@ directive-lifecycle/
 
 | File | Purpose |
 |---|---|
-| `.skilled/skills/system-skill-advisor/hooks/lib/directive-lifecycle.ts` | Decision core and in-memory store |
-| `.skilled/skills/system-skill-advisor/hooks/lib/directive-lifecycle-contract.ts` | Shared constants and types |
-| `.skilled/skills/system-skill-advisor/hooks/lib/directive-lifecycle-file-store.ts` | File-backed store |
-| `.skilled/skills/system-skill-advisor/hooks/claude/directive-lifecycle-boundary.ts` | Canonical boundary adapter |
+| `.skilled/skills/system-skilled-advisor/hooks/lib/directive-lifecycle.ts` | Decision core and in-memory store |
+| `.skilled/skills/system-skilled-advisor/hooks/lib/directive-lifecycle-contract.ts` | Shared constants and types |
+| `.skilled/skills/system-skilled-advisor/hooks/lib/directive-lifecycle-file-store.ts` | File-backed store |
+| `.skilled/skills/system-skilled-advisor/hooks/claude/directive-lifecycle-boundary.ts` | Canonical boundary adapter |
 | `.skilled/skills/system-spec-kit/runtime/hooks/claude/directive-lifecycle-boundary.ts` | Spec-Kit bridge to the compiled adapter |
-| `.skilled/skills/system-skill-advisor/hooks/pi/prompt-advisor.ts` | Pi prompt handling |
-| `.skilled/skills/system-skill-advisor/hooks/dsh/prompt-advisor.mjs` | DSH prompt handling |
-| `.skilled/skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs` | Vibe prompt handling |
-| `.opencode/plugins/system-skill-advisor.js` | OpenCode prompt and lifecycle handling |
+| `.skilled/skills/system-skilled-advisor/hooks/pi/prompt-advisor.ts` | Pi prompt handling |
+| `.skilled/skills/system-skilled-advisor/hooks/dsh/prompt-advisor.mjs` | DSH prompt handling |
+| `.skilled/skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs` | Vibe prompt handling |
+| `.opencode/plugins/system-skilled-advisor.js` | OpenCode prompt and lifecycle handling |
 
 The `claude/` entries in this folder are relative symlinks to the two boundary adapters above.
 
@@ -108,15 +108,15 @@ The `SYSTEM_*` settings use the shared hook resolver. That resolver reads `.skil
 
 The advisor runtime package includes tests for the directive decision and boundary behavior. The Spec-Kit runtime includes a test for the boundary bridge.
 
-- `.skilled/skills/system-skill-advisor/runtime/tests/hooks/directive-lifecycle.vitest.ts`
-- `.skilled/skills/system-skill-advisor/runtime/tests/hooks/directive-lifecycle-boundary.vitest.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/directive-lifecycle.vitest.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/directive-lifecycle-boundary.vitest.ts`
 - `.skilled/skills/system-spec-kit/runtime/tests/directive-lifecycle-boundary-bridge.vitest.ts`
 
 This read-only smoke check uses an in-memory store. It prints the first decision and an unchanged repeat.
 
 ```bash
 SPECKIT_DIRECTIVE_LIFECYCLE_DEDUP=1 node --input-type=module -e '
-import * as lifecycle from "./.skilled/skills/system-skill-advisor/runtime/dist/hooks/lib/directive-lifecycle.js"
+import * as lifecycle from "./.skilled/skills/system-skilled-advisor/runtime/dist/hooks/lib/directive-lifecycle.js"
 const state = new lifecycle.InMemoryDirectiveLifecycleStore()
 const input = {
   state,
@@ -139,6 +139,6 @@ Expected output: `first=full repeat=suppressed`.
 ## 8. RELATED
 
 - [Hooks overview](../README.md): hook folders and runtime coverage.
-- [Advisor hook contract](../../skills/system-skill-advisor/hooks/skill-advisor-hook.md): the advisor behavior that adds the directive block.
+- [Advisor hook contract](../../skills/system-skilled-advisor/hooks/skill-advisor-hook.md): the advisor behavior that adds the directive block.
 - [Shared hook flags](../shared/README.md): the shared resolver for `SYSTEM_*` settings.
 

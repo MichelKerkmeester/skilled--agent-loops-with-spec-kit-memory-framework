@@ -6,13 +6,13 @@ trigger_phrases:
   - "daemon lifecycle"
   - "sigterm shutdown"
   - "daemon health"
-version: 0.8.4.0
+version: 0.8.5.0
 id: AU-003
 category: auto_update_daemon
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: references/runtime/daemon-lease-contract.md
 ---
 
@@ -127,8 +127,8 @@ BLOCKED - `/tmp/path-to-copy` does not exist, and `advisor_status({"workspaceRoo
 - Scenario [AU-002](../../manual-testing-playbook/auto-update-daemon/lease-single-writer.md), single-writer lease reclaim.
 - Scenario [OP-001](../../manual-testing-playbook/operator-h5/degraded-daemon.md), degraded state detection.
 - Feature [`daemon-and-freshness/lifecycle.md`](../../feature-catalog/daemon-and-freshness/lifecycle.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/daemon/lifecycle.ts`.
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/ipc/launcher-idle-timeout.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/daemon/lifecycle.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/ipc/launcher-idle-timeout.ts`.
 
 ---
 

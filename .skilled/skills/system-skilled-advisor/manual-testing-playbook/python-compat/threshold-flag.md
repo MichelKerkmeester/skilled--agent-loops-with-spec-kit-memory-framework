@@ -6,11 +6,11 @@ trigger_phrases:
   - "threshold flag"
   - "confidence cutoff shim"
   - "dual threshold shim"
-version: 0.8.2.0
+version: 0.8.3.0
 id: PC-003
 category: python_compat
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -42,19 +42,19 @@ Validate that `--threshold <value>` adjusts the confidence cutoff applied by the
 1. Run at the default threshold:
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "review this pull request" --threshold 0.8
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "review this pull request" --threshold 0.8
 ```
 
 2. Run at a looser threshold:
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "review this pull request" --threshold 0.6
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "review this pull request" --threshold 0.6
 ```
 
 3. Run at a strict threshold:
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "review this pull request" --threshold 0.95
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "review this pull request" --threshold 0.95
 ```
 
 4. Record the number of entries returned in each case.
@@ -92,7 +92,7 @@ python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "r
 - Scenario [PC-002](../../manual-testing-playbook/python-compat/force-native-force-local.md), force toggles.
 - Scenario [PC-004](../../manual-testing-playbook/python-compat/regression-suite.md), regression suite coverage of threshold behavior.
 - Feature [`feature-catalog/python-compat/cli-shim.md`](../../feature-catalog/python-compat/cli-shim.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py`.
 
 ---
 

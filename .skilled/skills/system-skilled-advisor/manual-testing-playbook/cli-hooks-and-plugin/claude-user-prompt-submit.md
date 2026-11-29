@@ -6,13 +6,13 @@ trigger_phrases:
   - "claude code userpromptsubmit hook"
   - "claude code"
   - "claude"
-version: 0.8.2.0
+version: 0.8.3.0
 id: CL-001
 category: cli_hooks_and_plugin
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: hooks/skill-advisor-hook.md
 ---
 
@@ -51,7 +51,7 @@ npm --prefix .skilled/skills/system-spec-kit/runtime run build
 
 ```bash
 mkdir -p /tmp/skill-advisor-playbook
-DIAG=$(node --input-type=module -e "const m = await import('./.skilled/skills/system-skill-advisor/runtime/dist/runtime/lib/metrics.js'); console.log(m.advisorHookDiagnosticsPath(process.cwd()))")
+DIAG=$(node --input-type=module -e "const m = await import('./.skilled/skills/system-skilled-advisor/runtime/dist/runtime/lib/metrics.js'); console.log(m.advisorHookDiagnosticsPath(process.cwd()))")
 BEFORE=$(cat "$DIAG" 2>/dev/null | wc -l | tr -d ' ')
 printf '%s' '{"prompt":"help me commit my changes","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit"}' \
   | SKILL_ADVISOR_DEBUG=1 node .skilled/skills/system-spec-kit/runtime/dist/hooks/claude/user-prompt-submit.js \
@@ -69,7 +69,7 @@ grep -c 'help me commit my changes' "$DIAG"
 
 ```bash
 printf '%s' '{"prompt":"help me commit my changes","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit"}' \
-  | node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
+  | node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
   > /dev/null 2> /tmp/skill-advisor-playbook/cl-001.inner-stderr.jsonl
 cat /tmp/skill-advisor-playbook/cl-001.inner-stderr.jsonl
 grep -c 'help me commit my changes' /tmp/skill-advisor-playbook/cl-001.inner-stderr.jsonl
@@ -79,7 +79,7 @@ grep -c 'help me commit my changes' /tmp/skill-advisor-playbook/cl-001.inner-std
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| SAD-003 | Claude hook additional context | Confirm prompt-time hook surfaces advisor context and fails open safely | `Role: Runtime hook operator. Context: current MCP server build and Claude UserPromptSubmit hook script. Action: pipe a realistic prompt payload into the hook, capture stdout and stderr separately and inspect additional context plus diagnostics. Format: return PASS or FAIL with context presence, prompt-safety result and exit code.` | 1. `bash: npm --prefix .skilled/skills/system-spec-kit/runtime run build` -> 2. `bash: mkdir -p /tmp/skill-advisor-playbook` -> 3. `bash:` resolve `DIAG` with `advisorHookDiagnosticsPath(process.cwd())` and record its line count, as in step 2 above -> 4. `bash: printf '%s' '{"prompt":"help me commit my changes","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit"}' \| SKILL_ADVISOR_DEBUG=1 node .skilled/skills/system-spec-kit/runtime/dist/hooks/claude/user-prompt-submit.js > /tmp/skill-advisor-playbook/cl-001.stdout.json 2> /tmp/skill-advisor-playbook/cl-001.shim-stderr.txt` -> 5. `bash: echo "Exit: $?"` -> 6. `bash: tail -n 1 "$DIAG"` -> 7. `bash:` pipe the same payload into `.skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js` and capture its stderr | Exit code 0. Stdout is valid JSON and contains `hookSpecificOutput.additionalContext`. For a matching prompt it starts with `Advisor:` and a freshness word (`live` or `stale`). With no brief it starts with `Advisor: no skill matched.`, `Advisor: prompt skipped.` or `Advisor: outage (`. An outage prefix is a fail-open result only when diagnostics record an advisor error; `errorCode: "UNKNOWN"` with `errorDetails: "Unhandled UserPromptSubmit hook exception"` identifies a handler crash and is a FAIL. `{}` is expected when the hook is disabled and diagnostics say `status: "skipped"`; a shim stderr diagnostic identifies a shim failure. The shim's own stderr is empty. The diagnostics JSONL gains one line, and that record has `runtime: "claude"`, `emittedBytes` and `directivesSuppressed`. The inner hook's stderr carries the same record shape. The raw prompt literal is absent from both | Preconditions:<br>`SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=UNSET`<br>`hook script exists`<br><br>Shim transcript, 2026-09-26, stdout abbreviated after the first directive label:<br>`Exit: 0`<br>`diagnostic lines: 228 -> 229`<br>`{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"Advisor: live; use sk-git 0.95/0.12 pass.\nDirectives:\n- Comment hygiene [HARD BLOCK]: ..."}}`<br>`{"timestamp":"2026-09-26T20:03:24.005Z","runtime":"claude","status":"ok","freshness":"live","durationMs":1755,"cacheHit":false,"skillLabel":"sk-git","emittedBytes":259,"directivesSuppressed":false}`<br>`0`<br><br>Shim stderr: 0 bytes.<br><br>Inner hook stderr:<br>`{"timestamp":"2026-09-26T20:03:25.450Z","runtime":"claude","status":"ok","freshness":"live","durationMs":1257,"cacheHit":true,"skillLabel":"sk-git","emittedBytes":259,"directivesSuppressed":false}`<br>`0` | PASS - exit code was `0`; stdout was valid JSON with `hookSpecificOutput.additionalContext` starting `Advisor: live`; the diagnostics JSONL went from 228 to 229 lines and the new record had `runtime: "claude"`, `emittedBytes` and `directivesSuppressed`; the prompt literal `help me commit my changes` matched 0 times in the JSONL and in the inner hook's stderr; count `Advisor: outage (` as fail-open only when diagnostics record an advisor error, and fail on `errorCode: "UNKNOWN"` plus `errorDetails: "Unhandled UserPromptSubmit hook exception"`. `{}` is a disabled result only when the hook is disabled and diagnostics say `status: "skipped"`; a shim stderr diagnostic identifies shim failure. | 1. Verify compiled hook exists; 2. Rebuild MCP server; 3. Run `advisor_status`; 4. Confirm disable flag is unset; 5. Inspect hook parity tests |
+| SAD-003 | Claude hook additional context | Confirm prompt-time hook surfaces advisor context and fails open safely | `Role: Runtime hook operator. Context: current MCP server build and Claude UserPromptSubmit hook script. Action: pipe a realistic prompt payload into the hook, capture stdout and stderr separately and inspect additional context plus diagnostics. Format: return PASS or FAIL with context presence, prompt-safety result and exit code.` | 1. `bash: npm --prefix .skilled/skills/system-spec-kit/runtime run build` -> 2. `bash: mkdir -p /tmp/skill-advisor-playbook` -> 3. `bash:` resolve `DIAG` with `advisorHookDiagnosticsPath(process.cwd())` and record its line count, as in step 2 above -> 4. `bash: printf '%s' '{"prompt":"help me commit my changes","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit"}' \| SKILL_ADVISOR_DEBUG=1 node .skilled/skills/system-spec-kit/runtime/dist/hooks/claude/user-prompt-submit.js > /tmp/skill-advisor-playbook/cl-001.stdout.json 2> /tmp/skill-advisor-playbook/cl-001.shim-stderr.txt` -> 5. `bash: echo "Exit: $?"` -> 6. `bash: tail -n 1 "$DIAG"` -> 7. `bash:` pipe the same payload into `.skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js` and capture its stderr | Exit code 0. Stdout is valid JSON and contains `hookSpecificOutput.additionalContext`. For a matching prompt it starts with `Advisor:` and a freshness word (`live` or `stale`). With no brief it starts with `Advisor: no skill matched.`, `Advisor: prompt skipped.` or `Advisor: outage (`. An outage prefix is a fail-open result only when diagnostics record an advisor error; `errorCode: "UNKNOWN"` with `errorDetails: "Unhandled UserPromptSubmit hook exception"` identifies a handler crash and is a FAIL. `{}` is expected when the hook is disabled and diagnostics say `status: "skipped"`; a shim stderr diagnostic identifies a shim failure. The shim's own stderr is empty. The diagnostics JSONL gains one line, and that record has `runtime: "claude"`, `emittedBytes` and `directivesSuppressed`. The inner hook's stderr carries the same record shape. The raw prompt literal is absent from both | Preconditions:<br>`SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=UNSET`<br>`hook script exists`<br><br>Shim transcript, 2026-09-26, stdout abbreviated after the first directive label:<br>`Exit: 0`<br>`diagnostic lines: 228 -> 229`<br>`{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"Advisor: live; use sk-git 0.95/0.12 pass.\nDirectives:\n- Comment hygiene [HARD BLOCK]: ..."}}`<br>`{"timestamp":"2026-09-26T20:03:24.005Z","runtime":"claude","status":"ok","freshness":"live","durationMs":1755,"cacheHit":false,"skillLabel":"sk-git","emittedBytes":259,"directivesSuppressed":false}`<br>`0`<br><br>Shim stderr: 0 bytes.<br><br>Inner hook stderr:<br>`{"timestamp":"2026-09-26T20:03:25.450Z","runtime":"claude","status":"ok","freshness":"live","durationMs":1257,"cacheHit":true,"skillLabel":"sk-git","emittedBytes":259,"directivesSuppressed":false}`<br>`0` | PASS - exit code was `0`; stdout was valid JSON with `hookSpecificOutput.additionalContext` starting `Advisor: live`; the diagnostics JSONL went from 228 to 229 lines and the new record had `runtime: "claude"`, `emittedBytes` and `directivesSuppressed`; the prompt literal `help me commit my changes` matched 0 times in the JSONL and in the inner hook's stderr; count `Advisor: outage (` as fail-open only when diagnostics record an advisor error, and fail on `errorCode: "UNKNOWN"` plus `errorDetails: "Unhandled UserPromptSubmit hook exception"`. `{}` is a disabled result only when the hook is disabled and diagnostics say `status: "skipped"`; a shim stderr diagnostic identifies shim failure. | 1. Verify compiled hook exists; 2. Rebuild MCP server; 3. Run `advisor_status`; 4. Confirm disable flag is unset; 5. Inspect hook parity tests |
 
 ### Expected Signals
 
@@ -109,9 +109,9 @@ grep -c 'help me commit my changes' /tmp/skill-advisor-playbook/cl-001.inner-std
 ## 4. SOURCE FILES
 
 - `.skilled/skills/system-spec-kit/runtime/hooks/claude/user-prompt-submit.ts`
-- `.skilled/skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts`
-- `.skilled/skills/system-skill-advisor/runtime/lib/render.ts`
-- `.skilled/skills/system-skill-advisor/runtime/lib/metrics.ts`
+- `.skilled/skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/render.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/metrics.ts`
 
 ---
 

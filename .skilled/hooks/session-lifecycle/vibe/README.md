@@ -86,6 +86,6 @@ The session-start suite injects a runner for every part that shells out. The goa
 - [`../../../hooks/session-handover/vibe/handover-parts.mjs`](../../../hooks/session-handover/vibe/handover-parts.mjs): the hand-over parts the adapters call.
 - [`../../../hooks/ask-surface-guard/vibe/ask-surface-post-agent.mjs`](../../../hooks/ask-surface-guard/vibe/ask-surface-post-agent.mjs): the part that can deny a turn end.
 - [`../../../skills/system-spec-kit/runtime/hooks/vibe/completion-evidence-post-agent.cjs`](../../../skills/system-spec-kit/runtime/hooks/vibe/completion-evidence-post-agent.cjs): the completion part and the advisory it leaves for the next turn.
-- [`../../../skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs`](../../../skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs): the advisor part the turn-start composer calls.
+- [`../../../skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs`](../../../skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs): the advisor part the turn-start composer calls.
 - [`../../../hooks/goal/vibe/goal-inject.mjs`](../../../hooks/goal/vibe/goal-inject.mjs): the slice renderer the session-start hook and the detector import.
 - [`../../../../.vibe/plugins/repo-guards/session-cleanup.mjs`](../../../../.vibe/plugins/repo-guards/session-cleanup.mjs): the startup guards and the session-end cleanup.

@@ -6,11 +6,11 @@ trigger_phrases:
   - "provenance fingerprint"
   - "trust lanes"
   - "derived provenance"
-version: 0.8.1.0
+version: 0.8.2.0
 id: AI-003
 category: auto_indexing
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -89,7 +89,7 @@ jq '.derived | {provenance_fingerprint, trust_lane, intent_signals, source_docs}
 - Scenario [AI-001](../../manual-testing-playbook/auto-indexing/derived-extraction.md), deterministic extraction.
 - Scenario [SC-004](../../manual-testing-playbook/scorer-fusion/lane-attribution.md), lane attribution on the read side.
 - Feature [`auto-indexing/provenance-and-trust-lanes.md`](../../feature-catalog/auto-indexing/provenance-and-trust-lanes.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/derived/provenance.ts` and `lib/derived/trust-lanes.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/derived/provenance.ts` and `lib/derived/trust-lanes.ts`.
 
 ---
 

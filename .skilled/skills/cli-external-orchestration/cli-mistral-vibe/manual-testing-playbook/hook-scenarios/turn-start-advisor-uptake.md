@@ -1,7 +1,7 @@
 ---
 title: "VIB-HK-028 -- The model loads the skill the turn-start advisor brief names"
 description: "This scenario validates that a Vibe session acts on the skill advisor brief: a request that names no skill gets a brief naming one, and the model loads that skill through its skill tool, judged from the session journal."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # VIB-HK-028 -- The model loads the skill the turn-start advisor brief names
@@ -138,7 +138,7 @@ Capture matrix.md, checkpoints.tsv, each turn's screen.txt and check.txt.
 | File | Role |
 |---|---|
 | `.skilled/hooks/session-lifecycle/vibe/turn-start.mjs` | The composer that adds the advisor part |
-| `.skilled/skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs` | The brief builder under the `vibe` runtime label |
+| `.skilled/skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs` | The brief builder under the `vibe` runtime label |
 | `.vibe/skills/` | The generated skill mirror |
 | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs` | The runner and its `vibe` adapter |
 

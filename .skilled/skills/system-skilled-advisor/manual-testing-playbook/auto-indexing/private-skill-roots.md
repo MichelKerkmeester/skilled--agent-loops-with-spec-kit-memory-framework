@@ -6,11 +6,11 @@ trigger_phrases:
   - "private skill roots"
   - "SPECKIT_PRIVATE_SKILL_ROOTS"
   - "local skill link discovery"
-version: 1.0.1.0
+version: 1.0.2.0
 id: AI-007
 category: auto_indexing
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -64,7 +64,7 @@ mkdir -p "$FIXTURE/skills/alpha" "$FIXTURE/private/beta" "$FIXTURE/private-x/gam
 for d in skills/alpha private/beta private-x/gamma; do printf -- '---\nname: %s\n---\n' "${d##*/}" > "$FIXTURE/$d/SKILL.md"; done
 ln -s "$FIXTURE/private/beta" "$FIXTURE/skills/local-beta"
 ln -s "$FIXTURE/private-x/gamma" "$FIXTURE/skills/local-gamma"
-SCRIPTS="$CHECKOUT/.skilled/skills/system-skill-advisor/runtime/scripts"
+SCRIPTS="$CHECKOUT/.skilled/skills/system-skilled-advisor/runtime/scripts"
 DISCOVER='import os, sys; sys.path.insert(0, sys.argv[1]); import skill_advisor_runtime as r; print(sorted(os.path.basename(os.path.dirname(p)) for p in r._discover_skill_files(sys.argv[2])))'
 ```
 
@@ -131,8 +131,8 @@ rm -rf "$FIXTURE" && test ! -e "$FIXTURE" && echo CLEANED
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
 - Scenario [AI-003](../../manual-testing-playbook/auto-indexing/provenance-and-trust-lanes.md), provenance fingerprints and trust lanes.
 - Feature [`feature-catalog/auto-indexing/private-skill-containment.md`](../../feature-catalog/auto-indexing/private-skill-containment.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_runtime.py` (Python discovery) and `.skilled/skills/system-skill-advisor/runtime/lib/private-skill-target.cjs` (the shared containment rule, re-exported with types by `private-skill-target.ts`).
-- Automated test: `.skilled/skills/system-skill-advisor/runtime/tests/private-skill-target.vitest.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor_runtime.py` (Python discovery) and `.skilled/skills/system-skilled-advisor/runtime/lib/private-skill-target.cjs` (the shared containment rule, re-exported with types by `private-skill-target.ts`).
+- Automated test: `.skilled/skills/system-skilled-advisor/runtime/tests/private-skill-target.vitest.ts`.
 
 ---
 

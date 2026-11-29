@@ -7,12 +7,12 @@ trigger_phrases:
   - "index skill graph metadata"
   - "sqlite-backed skill graph"
   - "refresh skill relationships"
-version: 0.8.1.0
+version: 0.8.2.0
 ---
 
 # Skill graph scan
 
-**Owned by**: the `system-skill-advisor` CLI front door and its daemon (since `013/009/008`).
+**Owned by**: the `system-skilled-advisor` CLI front door and its daemon (since `013/009/008`).
 
 ## 1. OVERVIEW
 
@@ -26,7 +26,7 @@ relationships before structural skill queries.
 
 Current runtime behavior is documented in the source files below.
 
-`skill_graph_scan` mutates advisor state, so the CLI refuses the call unless the caller passes `--trusted` or sets `SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1` in the environment. An untrusted call exits 64 with the message `skill_graph_scan requires --trusted or SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1`. Example: `node .skilled/bin/skill-advisor.cjs skill_graph_scan --trusted --format text`.
+`skill_graph_scan` mutates advisor state, so the CLI refuses the call unless the caller passes `--trusted` or sets `SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1` in the environment. An untrusted call exits 64 with the message `skill_graph_scan requires --trusted or SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1`. Example: `node .skilled/bin/skill-advisor.cjs skill_graph_scan --trusted --format text`.
 
 A narrow `skillsRoot` re-indexes only the skills under that root. It deletes only graph rows whose stored source lies under the root. Text output includes `deletedNodes`.
 
@@ -36,8 +36,8 @@ A narrow `skillsRoot` re-indexes only the skills under that root. It deletes onl
 
 | File | Role |
 |------|------|
-| `system-skill-advisor/runtime/tools/skill-graph-tools.ts` | Public command descriptor |
-| `system-skill-advisor/runtime/handlers/skill-graph/scan.ts` | Handler |
+| `system-skilled-advisor/runtime/tools/skill-graph-tools.ts` | Public command descriptor |
+| `system-skilled-advisor/runtime/handlers/skill-graph/scan.ts` | Handler |
 
 ---
 

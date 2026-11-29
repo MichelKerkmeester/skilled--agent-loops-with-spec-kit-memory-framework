@@ -7,7 +7,7 @@ trigger_phrases:
   - "ambiguous brief"
   - "0.05 ambiguity window"
   - "dual-margin ambiguity"
-version: 0.8.2.0
+version: 0.8.3.0
 ---
 
 # Top-2 Ambiguity Window
@@ -37,14 +37,14 @@ If either gap is within margin, the response carries an ambiguity signal that th
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/ambiguity.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/render.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/ambiguity.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/render.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | ambiguity window behavior |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | ambiguity window behavior |
 | `Playbook scenarios [SC-003](../../manual-testing-playbook/scorer-fusion/ambiguity.md) and [NC-004](../../manual-testing-playbook/native-cli-tools/ambiguous-brief-rendering.md).` | Manual playbook | Source reference |
 
 ---

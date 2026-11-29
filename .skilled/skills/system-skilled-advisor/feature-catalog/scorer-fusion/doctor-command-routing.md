@@ -7,7 +7,7 @@ trigger_phrases:
   - "runnable doctor command line"
   - "doctor setup hint"
   - "/doctor:setup"
-version: 1.0.16.0
+version: 1.0.17.0
 ---
 
 # Doctor Command Routing
@@ -47,25 +47,25 @@ The renderer reads a generated lookup of runnable strings, so a doctor bridge sh
 | File | Layer | Role |
 |---|---|---|
 | `.skilled/commands/doctor/_routes.yaml` | Script | Doctor route manifest and trigger phrases |
-| `.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs` | Script | Third inventory source, runtime fields and the renderer lookup block |
-| `.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/scoring-compatibility.json` | Script | Activation of each admitted doctor bridge |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts` | Shared | Phrase-anchor rule and skill-first ordering |
-| `.skilled/skills/system-skill-advisor/runtime/lib/render.ts` | Shared | Runnable doctor line, second line and setup hint |
-| `.skilled/skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts` | Handler | Setup-wording flag for the no-match hint |
-| `.skilled/skills/system-skill-advisor/hooks/pi/prompt-advisor.ts` | Handler | Passes the setup flag on Pi's deadline path |
+| `.skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs` | Script | Third inventory source, runtime fields and the renderer lookup block |
+| `.skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/scoring-compatibility.json` | Script | Activation of each admitted doctor bridge |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts` | Shared | Phrase-anchor rule and skill-first ordering |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/render.ts` | Shared | Runnable doctor line, second line and setup hint |
+| `.skilled/skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts` | Handler | Setup-wording flag for the no-match hint |
+| `.skilled/skills/system-skilled-advisor/hooks/pi/prompt-advisor.ts` | Handler | Passes the setup flag on Pi's deadline path |
 | `.opencode/plugins/lib/skill-advisor-render.js` | Shared | OpenCode copy of the setup check |
-| `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py` | Script | Python slash markers and the native wrapper order |
+| `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py` | Script | Python slash markers and the native wrapper order |
 | `.skilled/commands/doctor/scripts/doctor-phrase-reach.cjs` | Script | Doctor reach probe |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/doctor-routing-slice.vitest.ts` | Vitest | Doctor routing slice gate |
-| `.skilled/skills/system-skill-advisor/runtime/tests/doctor-command-bridges.vitest.ts` | Vitest | Manifest-to-bridge parity |
-| `.skilled/skills/system-skill-advisor/runtime/tests/scorer/doctor-ordering.vitest.ts` | Vitest | Phrase anchor and skill-first ordering |
-| `.skilled/skills/system-skill-advisor/runtime/tests/doctor-brief-render.vitest.ts` | Vitest | Runnable line, second line and sanitizer |
-| `.skilled/skills/system-skill-advisor/runtime/tests/hooks/doctor-setup-hint.vitest.ts` | Vitest | Setup hint on and off |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/doctor-routing-slice.vitest.ts` | Vitest | Doctor routing slice gate |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/doctor-command-bridges.vitest.ts` | Vitest | Manifest-to-bridge parity |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/doctor-ordering.vitest.ts` | Vitest | Phrase anchor and skill-first ordering |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/doctor-brief-render.vitest.ts` | Vitest | Runnable line, second line and sanitizer |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/doctor-setup-hint.vitest.ts` | Vitest | Setup hint on and off |
 | `Playbook scenarios [DOC-385](../../../system-skilled-doctor/manual-testing-playbook/doctor-commands/doctor-routing-setup-onboarding.md) to [DOC-391](../../../system-skilled-doctor/manual-testing-playbook/doctor-commands/doctor-setup-run.md).` | Manual playbook | Agent-runnable end-to-end checks |
 
 ---

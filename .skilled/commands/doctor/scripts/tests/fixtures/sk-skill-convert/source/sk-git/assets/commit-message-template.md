@@ -228,7 +228,7 @@ Git-generated subjects listed in `passthroughSubjects` skip every rule.
     "scopePattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
     "scopeAliases": {
       "spec-kit": "system-spec-kit",
-      "skill-advisor": "system-skill-advisor",
+      "skill-advisor": "system-skilled-advisor",
       "deep-loop": "system-deep-loop",
       "rules": "repo-rules"
     },

@@ -6,13 +6,13 @@ trigger_phrases:
   - "native advisor_status transitions"
   - "native advisor_status"
   - "native"
-version: 0.8.4.0
+version: 0.8.5.0
 id: NC-002
 category: native_cli_tools
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: feature-catalog/cli-surface/advisor-status.md
 ---
 
@@ -50,9 +50,9 @@ node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root /absolute/pa
 4. Hook health check: send one prompt through the advisor hook with `SKILL_ADVISOR_DEBUG` unset, then call `advisor_status` again and read the newest hook record:
 
 ```bash
-DIAG=$(node --input-type=module -e "const m = await import('./.skilled/skills/system-skill-advisor/runtime/dist/runtime/lib/metrics.js'); console.log(m.advisorHookDiagnosticsPath(process.cwd()))")
+DIAG=$(node --input-type=module -e "const m = await import('./.skilled/skills/system-skilled-advisor/runtime/dist/runtime/lib/metrics.js'); console.log(m.advisorHookDiagnosticsPath(process.cwd()))")
 printf '%s' '{"prompt":"help me commit my changes","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit"}' \
-  | env -u SKILL_ADVISOR_DEBUG node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js > /dev/null 2>&1
+  | env -u SKILL_ADVISOR_DEBUG node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js > /dev/null 2>&1
 node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root "$PWD" --format json
 tail -n 1 "$DIAG"
 grep -c 'help me commit my changes' "$DIAG"
@@ -79,9 +79,9 @@ grep -c 'help me commit my changes' "$DIAG"
 
 ## 4. SOURCE FILES
 
-- `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-status.ts`
-- `.skilled/skills/system-skill-advisor/runtime/lib/freshness/`
-- `.skilled/skills/system-skill-advisor/runtime/lib/metrics.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-status.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/freshness/`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/metrics.ts`
 
 ---
 

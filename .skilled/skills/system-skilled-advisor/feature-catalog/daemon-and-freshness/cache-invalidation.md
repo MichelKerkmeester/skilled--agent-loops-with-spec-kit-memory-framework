@@ -6,7 +6,7 @@ trigger_phrases:
   - "generation tied cache"
   - "prompt cache invalidation"
   - "targeted invalidation"
-version: 0.8.0.13
+version: 0.8.1.0
 ---
 
 # Generation-Tied Cache Invalidation
@@ -29,14 +29,14 @@ Prevent stale cache reads after a graph reindex. Every cache entry is tagged wit
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/freshness/cache-invalidation.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/prompt-cache.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/freshness/cache-invalidation.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/prompt-cache.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/legacy/advisor-prompt-cache.vitest.ts` | Automated test | prompt cache TTL and invalidation |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/legacy/advisor-prompt-cache.vitest.ts` | Automated test | prompt cache TTL and invalidation |
 | `Playbook scenario [AU-004](../../manual-testing-playbook/auto-update-daemon/generation-publication.md).` | Manual playbook | Source reference |
 
 ---

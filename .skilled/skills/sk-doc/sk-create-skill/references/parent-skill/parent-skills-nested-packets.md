@@ -9,7 +9,7 @@ trigger_phrases:
   - "surface packet workflow packet"
 importance_tier: normal
 contextType: implementation
-version: 1.2.15.0
+version: 1.2.16.0
 ---
 
 # Parent Skills with Nested Mode Packets
@@ -287,7 +287,7 @@ Then replay both stages, because each can pass while the other is broken:
 
 ```bash
 node .skilled/bin/compiled-route.cjs --hub <hub> --prompt "<a real request for the new mode>"
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "<same request>" --threshold 0.5
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "<same request>" --threshold 0.5
 ```
 
 A stage-one hit with `surfaceIntents: []`, or a stage-two hit with `intents: [NONE]`, means

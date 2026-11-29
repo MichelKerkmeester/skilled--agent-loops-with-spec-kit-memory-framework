@@ -6,13 +6,13 @@ trigger_phrases:
   - "native advisor_validate slice bundle"
   - "native advisor_validate"
   - "native"
-version: 0.8.1.0
+version: 0.8.2.0
 id: NC-003
 category: native_cli_tools
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: feature-catalog/cli-surface/advisor-validate.md
 ---
 
@@ -86,9 +86,9 @@ node .skilled/bin/skill-advisor.cjs advisor_validate --json '{"confirmHeavyRun":
 
 ## 4. SOURCE FILES
 
-- `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-validate.ts`
-- `.skilled/skills/system-skill-advisor/runtime/schemas/advisor-tool-schemas.ts`
-- `.skilled/skills/system-skill-advisor/runtime/bench/`
+- `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-validate.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/schemas/advisor-tool-schemas.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/bench/`
 
 ---
 

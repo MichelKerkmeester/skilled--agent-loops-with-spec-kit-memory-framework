@@ -1,7 +1,7 @@
 ---
 title: "DOC-390 -- Doctor routing no hint on an unrelated prompt"
 description: "Manual scenario validating that an unrelated prompt which matches no skill gets the plain no-match advisor line and no doctor hint."
-version: 1.0.0.1
+version: 1.0.1.0
 id: doctor-commands-doctor-routing-no-hint-unrelated
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -23,7 +23,7 @@ The hook must stay silent about doctor commands here. A no-match prompt is not a
 - Playbook ID: DOC-390.
 - Real user request: `describe how photosynthesis turns sunlight into sugar in plants`
 - Prompt: `describe how photosynthesis turns sunlight into sugar in plants`
-- Preconditions: The advisor runtime is built (`npm --prefix .skilled/skills/system-skill-advisor/runtime run build` exits 0) and the bridge projection is fresh (`node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"status": "fresh"`).
+- Preconditions: The advisor runtime is built (`npm --prefix .skilled/skills/system-skilled-advisor/runtime run build` exits 0) and the bridge projection is fresh (`node .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"status": "fresh"`).
 - Expected execution process: Run the hook command once from the repository root and read the brief it prints.
 - Expected signals: The first line is exactly `Advisor: no skill matched.`. The second line is exactly `Directives:`. The rest of the brief is the comment hygiene directive, and `/doctor:` appears nowhere in the output.
 - Desired user-visible outcome: An unrelated prompt gets the plain no-match brief. No doctor hint appears.
@@ -45,7 +45,7 @@ describe how photosynthesis turns sunlight into sugar in plants
 1. From the repository root, run the UserPromptSubmit hook with the scenario prompt and the session id `pb-doc-390`:
 
 ```bash
-printf '{"prompt":"describe how photosynthesis turns sunlight into sugar in plants","session_id":"pb-doc-390","hook_event_name":"UserPromptSubmit","cwd":"%s"}' "$PWD" | node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['hookSpecificOutput']['additionalContext'])"
+printf '{"prompt":"describe how photosynthesis turns sunlight into sugar in plants","session_id":"pb-doc-390","hook_event_name":"UserPromptSubmit","cwd":"%s"}' "$PWD" | node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['hookSpecificOutput']['additionalContext'])"
 ```
 
 2. Read the exit status and the output. Check the first two lines against the expected text and search the whole output for `/doctor:`.
@@ -69,16 +69,16 @@ The no-match line carries no freshness word and no scores, so both lines are che
 
 ### Failure Triage
 
-If the hint appears, check that `SETUP_WORDING` in `.skilled/skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts` does not match the prompt. If a skill matched, record the brief, because the prompt no longer reaches the no-match path.
+If the hint appears, check that `SETUP_WORDING` in `.skilled/skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts` does not match the prompt. If a skill matched, record the brief, because the prompt no longer reaches the no-match path.
 
 ---
 
 ## 4. SOURCE FILES
 
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
-- Feature catalog: [scorer-fusion/doctor-command-routing.md](../../../system-skill-advisor/feature-catalog/scorer-fusion/doctor-command-routing.md)
-- Hook entrypoint: [.skilled/skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts](../../../system-skill-advisor/hooks/claude/user-prompt-submit.ts)
-- Brief rendering: [.skilled/skills/system-skill-advisor/runtime/lib/render.ts](../../../system-skill-advisor/runtime/lib/render.ts)
+- Feature catalog: [scorer-fusion/doctor-command-routing.md](../../../system-skilled-advisor/feature-catalog/scorer-fusion/doctor-command-routing.md)
+- Hook entrypoint: [.skilled/skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts](../../../system-skilled-advisor/hooks/claude/user-prompt-submit.ts)
+- Brief rendering: [.skilled/skills/system-skilled-advisor/runtime/lib/render.ts](../../../system-skilled-advisor/runtime/lib/render.ts)
 
 ---
 

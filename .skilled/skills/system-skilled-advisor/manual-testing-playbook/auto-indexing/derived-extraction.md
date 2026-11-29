@@ -6,11 +6,11 @@ trigger_phrases:
   - "derived extraction"
   - "deterministic n-gram"
   - "graph-metadata derived"
-version: 0.8.1.0
+version: 0.8.2.0
 id: AI-001
 category: auto_indexing
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -96,7 +96,7 @@ cp .skilled/skills/sk-doc/graph-metadata.json /tmp/post-derived.json
 - Scenario [AI-002](../../manual-testing-playbook/auto-indexing/sanitizer-boundaries.md), A7 sanitizer boundary enforcement.
 - Scenario [AI-003](../../manual-testing-playbook/auto-indexing/provenance-and-trust-lanes.md), provenance and trust lane tagging.
 - Feature [`auto-indexing/derived-extraction.md`](../../feature-catalog/auto-indexing/derived-extraction.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/derived/extract.ts` and `lib/derived/sync.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/derived/extract.ts` and `lib/derived/sync.ts`.
 
 ---
 

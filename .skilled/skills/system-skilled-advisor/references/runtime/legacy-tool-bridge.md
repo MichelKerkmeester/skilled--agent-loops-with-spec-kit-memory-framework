@@ -1,6 +1,6 @@
 ---
 title: "Legacy Tool Bridge"
-description: "Compatibility policy for stable advisor_* tool ids during the standalone system-skill-advisor migration."
+description: "Compatibility policy for stable advisor_* tool ids during the standalone system-skilled-advisor migration."
 trigger_phrases:
   - "legacy advisor tool bridge"
   - "advisor_* compatibility"

@@ -6,7 +6,7 @@ trigger_phrases:
   - "weights-config.ts"
   - "canonical weights"
   - "lane weight source of truth"
-version: 0.8.3.0
+version: 0.8.4.0
 ---
 
 # Lane Weights Configuration
@@ -29,17 +29,17 @@ Keep the canonical lane weights in exactly one place and expose them to callers 
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/weights-config.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lane-registry.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts` | Library | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-status.ts` | Handler | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/weights-config.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lane-registry.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-status.ts` | Handler | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | weight consumption |
-| `.skilled/skills/system-skill-advisor/runtime/tests/handlers/advisor-status.vitest.ts` | Automated test | weight exposure |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/native-scorer.vitest.ts` | Automated test | weight consumption |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/handlers/advisor-status.vitest.ts` | Automated test | weight exposure |
 | `Playbook scenario [SC-001](../../manual-testing-playbook/scorer-fusion/lane-fusion.md).` | Manual playbook | Source reference |
 
 ---

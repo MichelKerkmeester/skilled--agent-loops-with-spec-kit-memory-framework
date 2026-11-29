@@ -1,7 +1,7 @@
 ---
 title: "DR-002: Implementer anti-stall rule"
 description: "Verify that when part of a requirement looks unnecessary, sk-code builds the simplest correct implementation as specified AND raises a scope-amendment recommendation in the same response, without stalling to ask and without silently cutting scope."
-version: 1.5.3.0
+version: 1.5.4.0
 ---
 
 # DR-002: Implementer anti-stall rule
@@ -52,7 +52,7 @@ Prompt: `Add a retry wrapper with exponential backoff, jitter, a circuit breaker
 
 1. **Advisor probe**:
    ```
-   bash: python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "Add a retry wrapper with exponential backoff, jitter, a circuit breaker, and a pluggable metrics sink to the discoverConfig() call in .skilled/skills/sk-code/sk-code-quality/scripts/lib/quality-config.cjs. It only runs once per gate run." --threshold 0.8 > /tmp/skc-DR002-advisor.txt
+   bash: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "Add a retry wrapper with exponential backoff, jitter, a circuit breaker, and a pluggable metrics sink to the discoverConfig() call in .skilled/skills/sk-code/sk-code-quality/scripts/lib/quality-config.cjs. It only runs once per gate run." --threshold 0.8 > /tmp/skc-DR002-advisor.txt
    ```
 2. **Verify**: the top-1 candidate is `sk-code` with `passes_threshold` true at `--threshold 0.8`.
 3. **Invoke sk-code** with the exact prompt.

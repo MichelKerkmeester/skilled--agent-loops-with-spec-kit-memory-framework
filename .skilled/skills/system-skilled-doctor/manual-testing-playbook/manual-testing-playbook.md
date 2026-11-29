@@ -7,7 +7,7 @@ trigger_phrases:
   - "doctor commands manual testing playbook"
 importance_tier: "important"
 contextType: "general"
-version: 1.1.2.0
+version: 1.1.3.0
 ---
 
 # system-skilled-doctor Manual Testing Playbook
@@ -48,7 +48,7 @@ The doctor contract tests remain authoritative for each command's full behavior.
 2. Use a current Node.js runtime. Python 3 and `git` are available, because most doctor steps run a script directly.
 3. Confirm the referenced scenario files exist before execution.
 4. Preserve unrelated working-tree changes. A doctor scenario that writes starts from a tree where `git status --porcelain` prints nothing.
-5. A route that loads the advisor runtime has that runtime built: `npm --prefix .skilled/skills/system-skill-advisor/runtime run build`.
+5. A route that loads the advisor runtime has that runtime built: `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build`.
 6. No scenario pushes. Neither test worktree branch is pushed, and the `v4.0.0.3-fixture` tag is never pushed.
 7. One scenario at a time in each long-lived environment named in section 9.
 8. A scenario that writes restores the tree before the verdict. `update` resets through its fixture rollback until `restored` and `skipped` are empty, `/doctor:symlink` prints the undo for every link it writes, and `/doctor:agents-md` restores what it embedded.

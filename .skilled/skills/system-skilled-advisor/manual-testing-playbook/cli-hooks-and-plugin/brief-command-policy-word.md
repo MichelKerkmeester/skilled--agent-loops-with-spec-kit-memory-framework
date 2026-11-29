@@ -1,7 +1,7 @@
 ---
 title: "CL-009 The Brief's Command Policy Word in a Parent and a Child Session"
 description: "Manual validation that the Claude prompt hook keeps a command's policy word in a parent session and replaces it with the parent-named-only marker in a dispatched child session, for a head command and for a companion command."
-version: 1.0.2.0
+version: 1.0.3.0
 id: CL-009
 category: cli_hooks_and_plugin
 stage: routing
@@ -58,7 +58,7 @@ mkdir -p /tmp/skill-advisor-playbook
 d=${TMPDIR:-/tmp}; T=$(mktemp -d "${d%/}/cl-009.XXXXXX")
 printf '%s' '{"prompt":"Check my git hooks setup","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit","session_id":"cl-009-git-parent"}' \
   | env AI_SESSION_CHILD=0 TMPDIR=$T SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR=$T/state \
-      node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
+      node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
       2>/dev/null \
   | jq -r '.hookSpecificOutput.additionalContext' | head -2 \
   > /tmp/skill-advisor-playbook/cl-009-git-parent.txt
@@ -72,7 +72,7 @@ cat /tmp/skill-advisor-playbook/cl-009-git-parent.txt
 d=${TMPDIR:-/tmp}; T=$(mktemp -d "${d%/}/cl-009.XXXXXX")
 printf '%s' '{"prompt":"Check my git hooks setup","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit","session_id":"cl-009-git-child"}' \
   | env AI_SESSION_CHILD=1 TMPDIR=$T SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR=$T/state \
-      node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
+      node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
       2>/dev/null \
   | jq -r '.hookSpecificOutput.additionalContext' | head -2 \
   > /tmp/skill-advisor-playbook/cl-009-git-child.txt
@@ -86,7 +86,7 @@ cat /tmp/skill-advisor-playbook/cl-009-git-child.txt
 d=${TMPDIR:-/tmp}; T=$(mktemp -d "${d%/}/cl-009.XXXXXX")
 printf '%s' '{"prompt":"check for skilled updates","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit","session_id":"cl-009-update-parent"}' \
   | env AI_SESSION_CHILD=0 TMPDIR=$T SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR=$T/state \
-      node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
+      node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
       2>/dev/null \
   | jq -r '.hookSpecificOutput.additionalContext' | head -2 \
   > /tmp/skill-advisor-playbook/cl-009-update-parent.txt
@@ -100,7 +100,7 @@ cat /tmp/skill-advisor-playbook/cl-009-update-parent.txt
 d=${TMPDIR:-/tmp}; T=$(mktemp -d "${d%/}/cl-009.XXXXXX")
 printf '%s' '{"prompt":"check for skilled updates","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit","session_id":"cl-009-update-child"}' \
   | env AI_SESSION_CHILD=1 TMPDIR=$T SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR=$T/state \
-      node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
+      node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
       2>/dev/null \
   | jq -r '.hookSpecificOutput.additionalContext' | head -2 \
   > /tmp/skill-advisor-playbook/cl-009-update-child.txt
@@ -114,7 +114,7 @@ cat /tmp/skill-advisor-playbook/cl-009-update-child.txt
 d=${TMPDIR:-/tmp}; T=$(mktemp -d "${d%/}/cl-009.XXXXXX")
 printf '%s' '{"prompt":"spec search is broken even for indexed terms","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit","session_id":"cl-009-speckit-parent"}' \
   | env AI_SESSION_CHILD=0 TMPDIR=$T SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR=$T/state \
-      node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
+      node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
       2>/dev/null \
   | jq -r '.hookSpecificOutput.additionalContext' | head -2 \
   > /tmp/skill-advisor-playbook/cl-009-speckit-parent.txt
@@ -128,7 +128,7 @@ cat /tmp/skill-advisor-playbook/cl-009-speckit-parent.txt
 d=${TMPDIR:-/tmp}; T=$(mktemp -d "${d%/}/cl-009.XXXXXX")
 printf '%s' '{"prompt":"spec search is broken even for indexed terms","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit","session_id":"cl-009-speckit-child"}' \
   | env AI_SESSION_CHILD=1 TMPDIR=$T SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR=$T/state \
-      node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
+      node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
       2>/dev/null \
   | jq -r '.hookSpecificOutput.additionalContext' | head -2 \
   > /tmp/skill-advisor-playbook/cl-009-speckit-child.txt
@@ -175,7 +175,7 @@ spec search is broken even for indexed terms
 1. A child run keeps `ask`, `start` or a mutating `run` word: check `policyWord()` and `parentNamedOnly()` in `runtime/lib/render.ts`, then run `runtime/tests/render-child-session.vitest.ts`.
 2. A companion line drops its marker: check `companionCommandLabel()` and the companion selection in `renderAdvisorBrief()`, then run `runtime/tests/doctor-brief-render.vitest.ts`.
 3. The child run matches the parent for the head command: confirm `AI_SESSION_CHILD=1` sits in the environment of the `node` process, not of the shell that builds the payload.
-4. The hook prints `{}` or a stale build warning: rebuild the advisor runtime with `npm --prefix .skilled/skills/system-skill-advisor/runtime run build` and rerun the run.
+4. The hook prints `{}` or a stale build warning: rebuild the advisor runtime with `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build` and rerun the run.
 5. A command or its owner changes between the two sessions: rebuild the advisor runtime and rerun, because both sessions read the same generated row.
 
 ---
@@ -184,9 +184,9 @@ spec search is broken even for indexed terms
 
 | File | Role |
 |---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/render.ts` | `policyWord` and `companionCommandLabel`, the two functions that choose the policy word and the child marker |
-| `.skilled/skills/system-skill-advisor/runtime/tests/doctor-brief-render.vitest.ts` | Regression tests for the head command and the companion line, including the child marker |
-| `.skilled/skills/system-skill-advisor/runtime/tests/render-child-session.vitest.ts` | Regression tests for every policy and class pair in a child session and in a parent session |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/render.ts` | `policyWord` and `companionCommandLabel`, the two functions that choose the policy word and the child marker |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/doctor-brief-render.vitest.ts` | Regression tests for the head command and the companion line, including the child marker |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/render-child-session.vitest.ts` | Regression tests for every policy and class pair in a child session and in a parent session |
 
 ---
 

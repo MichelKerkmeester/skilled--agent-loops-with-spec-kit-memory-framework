@@ -10,9 +10,9 @@ version: 0.8.4.0
 id: CL-007
 category: cli_hooks_and_plugin
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: hooks/skill-advisor-hook.md
 ---
 

@@ -6,13 +6,13 @@ trigger_phrases:
   - "watcher scope"
   - "chokidar narrow scope"
   - "auto update daemon watcher"
-version: 0.8.4.0
+version: 0.8.5.0
 id: AU-001
 category: auto_update_daemon
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: references/runtime/daemon-lease-contract.md
 ---
 
@@ -32,7 +32,7 @@ Validate that the daemon watcher in `lib/daemon/watcher.ts` subscribes only to `
 ## 2. SCENARIO CONTRACT
 
 - Repo root is the working directory.
-- Advisor runtime has been built with `npm --prefix .skilled/skills/system-skill-advisor/runtime run build`.
+- Advisor runtime has been built with `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build`.
 - The advisor daemon is running (started through the launcher or on-demand through `advisor_status`).
 - `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED` is unset.
 - Terminal capture is enabled so daemon stderr or structured logs are recorded.
@@ -52,7 +52,7 @@ node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root /absolute/pa
 2. Touch an unrelated file under `.skilled/`:
 
 ```bash
-touch .opencode/plugins/system-skill-advisor.js
+touch .opencode/plugins/system-skilled-advisor.js
 ```
 
 3. Wait 3 seconds and recheck status:
@@ -101,7 +101,7 @@ touch .skilled/skills/sk-doc/ROUTER.md
 - Scenario [AU-002](../../manual-testing-playbook/auto-update-daemon/lease-single-writer.md), single-writer lease semantics.
 - Scenario [AU-004](../../manual-testing-playbook/auto-update-daemon/generation-publication.md), generation bump publication.
 - Feature [`daemon-and-freshness/watcher.md`](../../feature-catalog/daemon-and-freshness/watcher.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/daemon/watcher.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/daemon/watcher.ts`.
 
 ---
 

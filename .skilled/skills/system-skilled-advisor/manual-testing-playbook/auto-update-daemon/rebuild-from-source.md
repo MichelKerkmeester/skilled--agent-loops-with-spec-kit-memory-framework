@@ -6,13 +6,13 @@ trigger_phrases:
   - "rebuild from source"
   - "corrupt sqlite advisor"
   - "daemon recovery rebuild"
-version: 0.8.0.15
+version: 0.8.1.0
 id: AU-005
 category: auto_update_daemon
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: feature-catalog/cli-surface/advisor-rebuild.md
 ---
 
@@ -50,7 +50,7 @@ Validate the rebuild-from-source recovery path in `lib/freshness/rebuild-from-so
 1. In the disposable copy, replace `skill-graph.sqlite` with invalid bytes:
 
 ```bash
-printf 'corrupt' > /tmp/path-to-copy/.opencode/skills/system-skill-advisor/runtime/database/skill-graph.sqlite
+printf 'corrupt' > /tmp/path-to-copy/.opencode/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite
 ```
 
 2. Detect the failure:
@@ -88,16 +88,16 @@ BLOCKED before executing Step 1. The scenario contract requires:
 The scenario command uses an unresolved placeholder path:
 
 ```bash
-printf 'corrupt' > /tmp/path-to-copy/.opencode/skills/system-skill-advisor/runtime/database/skill-graph.sqlite
+printf 'corrupt' > /tmp/path-to-copy/.opencode/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite
 ```
 
 The task-level allowed write path is only:
 
 ```text
-.skilled/skills/system-skill-advisor/manual-testing-playbook/auto-update-daemon/rebuild-from-source.md
+.skilled/skills/system-skilled-advisor/manual-testing-playbook/auto-update-daemon/rebuild-from-source.md
 ```
 
-No disposable workspace copy path or database backup path was provided, and creating or corrupting `/tmp/path-to-copy/.opencode/skills/system-skill-advisor/runtime/database/skill-graph.sqlite` would modify a file outside the allowed write path. Therefore Step 1, Step 2, Step 3, and Step 4 were not executed.
+No disposable workspace copy path or database backup path was provided, and creating or corrupting `/tmp/path-to-copy/.opencode/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite` would modify a file outside the allowed write path. Therefore Step 1, Step 2, Step 3, and Step 4 were not executed.
 
 ### Pass/Fail
 
@@ -118,7 +118,7 @@ BLOCKED - Missing disposable workspace copy and backup required by the scenario 
 - Scenario [OP-003](../../manual-testing-playbook/operator-h5/unavailable-daemon.md), operator recovery flow.
 - Scenario [AU-004](../../manual-testing-playbook/auto-update-daemon/generation-publication.md), generation publication after rebuild.
 - Feature [`daemon-and-freshness/rebuild-from-source.md`](../../feature-catalog/daemon-and-freshness/rebuild-from-source.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/freshness/rebuild-from-source.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/freshness/rebuild-from-source.ts`.
 
 ---
 

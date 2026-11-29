@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-doctor readme"
   - "skilled doctor commands"
   - "put skilled into my project"
-version: 1.0.14.0
+version: 1.0.15.0
 ---
 
 # system-skilled-doctor
@@ -132,7 +132,7 @@ Six doctor commands check the setup of one skill. The skill keeps its own work, 
 | `sk-code` | `/doctor:sk-code` and `/doctor:ci` |
 | `sk-git` | `/doctor:git` |
 | `sk-doc` | `/doctor:sk-skill` |
-| `system-skill-advisor` | `/doctor:skill-advisor` |
+| `system-skilled-advisor` | `/doctor:skill-advisor` |
 | `system-deep-loop` | `/doctor:deep-loop` |
 
 `system-spec-kit` owns the scripts several of the commands call, such as the trigger-index lookup. It also owns the `ENV-REFERENCE.md` that `/doctor:env` reads. `mcp-code-mode` owns Code Mode itself, which `/doctor:mcp` installs and debugs in a project.
@@ -159,7 +159,7 @@ Run the checks below from the repository root. The manual playbook covers what a
 |---|---|
 | README structure | `python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-doctor/README.md --type readme` prints `✅ VALID` and `Total issues: 0` |
 | Doctor command contracts | `node --test .skilled/commands/doctor/scripts/tests/*.test.cjs` reports `fail 0` in its summary |
-| Advisor command bridges | `node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"changed": []` |
+| Advisor command bridges | `node .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"changed": []` |
 | Operator scenarios | [The manual playbook](./manual-testing-playbook/manual-testing-playbook.md) holds the routing and overlay scenarios `SKD-001` to `SKD-013` and the `DOC` scenarios of every doctor command in its `doctor-commands/` category |
 
 ---

@@ -6,11 +6,11 @@ trigger_phrases:
   - "age haircut derived"
   - "age decay"
   - "lifecycle age"
-version: 0.8.3.0
+version: 0.8.4.0
 id: LC-001
 category: lifecycle_routing
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -83,7 +83,7 @@ node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "<prompt matching
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
 - Scenario [SC-001](../../manual-testing-playbook/scorer-fusion/lane-fusion.md), lane fusion basics.
 - Feature [`lifecycle-routing/age-haircut.md`](../../feature-catalog/lifecycle-routing/age-haircut.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/lib/lifecycle/age-haircut.ts`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/lib/lifecycle/age-haircut.ts`.
 
 ---
 

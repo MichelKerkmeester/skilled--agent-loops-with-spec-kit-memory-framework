@@ -6,7 +6,7 @@ trigger_phrases:
   - "skill_advisor.py"
   - "compat shim advisor"
   - "native first shim"
-version: 0.8.0.15
+version: 0.8.1.0
 ---
 
 # Python CLI Shim (skill_advisor.py)
@@ -40,17 +40,17 @@ The local scorer keeps a deep-loop command row, `/deep:research`, `/deep:review`
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py` | Script | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_runtime.py` | Script | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/compat/daemon-probe.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py` | Script | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor_runtime.py` | Script | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/compat/daemon-probe.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/compat/shim.vitest.ts` | Automated test | Validation reference |
-| `.skilled/skills/system-skill-advisor/runtime/tests/compat/daemon-probe.vitest.ts` | Automated test | Validation reference |
-| `.skilled/skills/system-skill-advisor/runtime/tests/python/` | Automated test | Python unit test |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/compat/shim.vitest.ts` | Automated test | Validation reference |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/compat/daemon-probe.vitest.ts` | Automated test | Validation reference |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/python/` | Automated test | Python unit test |
 | `Playbook scenarios [PC-001](../../manual-testing-playbook/python-compat/stdin-mode.md), [PC-002](../../manual-testing-playbook/python-compat/force-native-force-local.md), [PC-003](../../manual-testing-playbook/python-compat/threshold-flag.md) and [CP-001..CP-004](../../manual-testing-playbook/compat-and-disable).` | Manual playbook | Source reference |
 
 ---

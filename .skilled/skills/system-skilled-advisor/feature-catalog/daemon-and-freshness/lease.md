@@ -6,7 +6,7 @@ trigger_phrases:
   - "single writer lease"
   - "heartbeat reclaim"
   - "workspace lease"
-version: 0.8.0.13
+version: 0.8.1.0
 ---
 
 # Workspace Single-Writer Lease
@@ -29,14 +29,14 @@ Prevent duplicate daemon writers from corrupting the advisor graph by ensuring e
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/lib/daemon/lease.ts` | Daemon | Source reference |
-| `.skilled/skills/system-skill-advisor/runtime/lib/freshness/trust-state.ts` | Library | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/daemon/lease.ts` | Daemon | Source reference |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/freshness/trust-state.ts` | Library | Source reference |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skill-advisor/runtime/tests/daemon-freshness-foundation.vitest.ts` | Automated test | lease acquire, heartbeat and reclaim paths |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/daemon-freshness-foundation.vitest.ts` | Automated test | lease acquire, heartbeat and reclaim paths |
 | `Playbook scenario [AU-002](../../manual-testing-playbook/auto-update-daemon/lease-single-writer.md).` | Manual playbook | Source reference |
 
 ---

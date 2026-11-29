@@ -6,11 +6,11 @@ trigger_phrases:
   - "daemon absent fallback"
   - "daemon absent"
   - "daemon"
-version: 0.8.2.0
+version: 0.8.3.0
 id: CP-004
 category: compat_and_disable
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -42,7 +42,7 @@ Validate two fallback paths: the Python shim routes to local scoring when native
 1. Python local fallback:
 
 ```bash
-SPECKIT_SKILL_ADVISOR_FORCE_LOCAL=1 python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "help me commit my changes"
+SPECKIT_SKILL_ADVISOR_FORCE_LOCAL=1 python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "help me commit my changes"
 ```
 
 2. Create the sandbox and record the live generation file's checksum:
@@ -50,7 +50,7 @@ SPECKIT_SKILL_ADVISOR_FORCE_LOCAL=1 python3 .skilled/skills/system-skill-advisor
 ```bash
 SANDBOX=$(mktemp -d /tmp/cp004.XXXXXX)
 export SPECKIT_IPC_SOCKET_DIR="$SANDBOX/sock"
-export SYSTEM_SKILL_ADVISOR_DB_DIR="$SANDBOX/db"
+export SYSTEM_SKILLED_ADVISOR_DB_DIR="$SANDBOX/db"
 export SPECKIT_DAEMON_REELECTION=0
 GEN=.skilled/skills/.state/advisor/skill-graph-generation.json
 GEN_BEFORE=$(shasum "$GEN")
@@ -79,12 +79,12 @@ if [ -z "${SANDBOX:-}" ] || [ -z "${GEN:-}" ] || [ -z "${GEN_BEFORE:-}" ]; then
   echo "step 2 variables are missing; rerun steps 2 to 5 in one shell"
 else
   sandbox_advisor_running() {
-    [ -e "$SANDBOX/db/.system-skill-advisor-launcher.json" ] || [ -n "$(ls -A "$SANDBOX/sock" 2>/dev/null)" ] ||
+    [ -e "$SANDBOX/db/.system-skilled-advisor-launcher.json" ] || [ -n "$(ls -A "$SANDBOX/sock" 2>/dev/null)" ] ||
       [ -n "$(lsof -t +D "$SANDBOX" 2>/dev/null)" ]
   }
   for i in $(seq 1 60); do [ "$i" -gt 25 ] && ! sandbox_advisor_running && break; sleep 1; done
   [ "$(shasum "$GEN")" = "$GEN_BEFORE" ] && echo "live generation file unchanged" || echo "live generation file CHANGED"
-  unset SPECKIT_IPC_SOCKET_DIR SYSTEM_SKILL_ADVISOR_DB_DIR SPECKIT_DAEMON_REELECTION
+  unset SPECKIT_IPC_SOCKET_DIR SYSTEM_SKILLED_ADVISOR_DB_DIR SPECKIT_DAEMON_REELECTION
   if [ -z "$(lsof -t -p $$ 2>/dev/null)" ]; then
     echo "lsof cannot list open files here; sandbox kept at $SANDBOX"
   elif sandbox_advisor_running; then
@@ -139,10 +139,10 @@ fi
 ## 4. SOURCE FILES
 
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
-- `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts`
-- `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py`
-- `.skilled/skills/system-skill-advisor/runtime/skill-advisor-cli.ts`
-- `.skilled/bin/system-skill-advisor-launcher.cjs`
+- `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-recommend.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py`
+- `.skilled/skills/system-skilled-advisor/runtime/skill-advisor-cli.ts`
+- `.skilled/bin/system-skilled-advisor-launcher.cjs`
 - `.skilled/bin/lib/launcher-ipc-bridge.cjs`
 
 ---

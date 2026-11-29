@@ -7,12 +7,12 @@ trigger_phrases:
   - "traverse skill relationships"
   - "relationship traversals"
   - "query skill dependencies"
-version: 0.8.0.10
+version: 0.8.1.0
 ---
 
 # Skill graph query
 
-**Owned by**: the `system-skill-advisor` CLI front door and its daemon (since `013/009/008`).
+**Owned by**: the `system-skilled-advisor` CLI front door and its daemon (since `013/009/008`).
 
 ## 1. OVERVIEW
 
@@ -32,8 +32,8 @@ Current runtime behavior is documented in the source files below.
 
 | File | Role |
 |------|------|
-| `system-skill-advisor/runtime/tools/skill-graph-tools.ts` | Public command descriptor |
-| `system-skill-advisor/runtime/handlers/skill-graph/query.ts` | Handler |
+| `system-skilled-advisor/runtime/tools/skill-graph-tools.ts` | Public command descriptor |
+| `system-skilled-advisor/runtime/handlers/skill-graph/query.ts` | Handler |
 
 ---
 

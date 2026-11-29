@@ -6,13 +6,13 @@ trigger_phrases:
   - "weak follow-up route receipt"
   - "route-receipt guard"
   - "session route receipt"
-version: 1.0.0.0
+version: 1.0.1.0
 id: CL-011
 category: cli_hooks_and_plugin
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: hooks/skill-advisor-hook.md
 ---
 
@@ -53,7 +53,7 @@ The Claude hook records a delivered, non-floored route for a confirmed session. 
 1. Build the advisor runtime.
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 ```
 
 2. Run the three turns through the compiled hook with the same session state. The first hook response must leave a route receipt before the second turn runs.
@@ -67,21 +67,21 @@ mkdir -m 700 "$T/state"
 printf '%s' '{"prompt":"Update the advisor README to document the new corpus file layout","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit","session_id":"cl-011-session"}' \
   | env -u SPECKIT_SKILL_ADVISOR_HOOK_DISABLED -u SYSTEM_SKILL_ADVISOR_DISABLED -u SYSTEM_DIRECTIVE_LIFECYCLE_DISABLED \
       TMPDIR="$T" SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR="$T/state" \
-      node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
+      node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
       > /tmp/skill-advisor-playbook/cl-011-seed.json 2> /tmp/skill-advisor-playbook/cl-011-seed.stderr
 cp "$T/state/route-receipts/"*.json /tmp/skill-advisor-playbook/cl-011-route-receipt.json
 
 printf '%s' '{"prompt":"fix that too","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit","session_id":"cl-011-session"}' \
   | env -u SPECKIT_SKILL_ADVISOR_HOOK_DISABLED -u SYSTEM_SKILL_ADVISOR_DISABLED -u SYSTEM_DIRECTIVE_LIFECYCLE_DISABLED \
       TMPDIR="$T" SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR="$T/state" \
-      node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
+      node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
       > /tmp/skill-advisor-playbook/cl-011-weak-follow-up.json 2> /tmp/skill-advisor-playbook/cl-011-weak-follow-up.stderr
 grep -F '"skill":"sk-doc"' "$T/state/route-receipts/"*.json
 
 printf '%s' '{"prompt":"Refactor the session store module to remove duplicated locking code","cwd":"'"$PWD"'","hook_event_name":"UserPromptSubmit","session_id":"cl-011-session"}' \
   | env -u SPECKIT_SKILL_ADVISOR_HOOK_DISABLED -u SYSTEM_SKILL_ADVISOR_DISABLED -u SYSTEM_DIRECTIVE_LIFECYCLE_DISABLED \
       TMPDIR="$T" SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR="$T/state" \
-      node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
+      node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js \
       > /tmp/skill-advisor-playbook/cl-011-detailed-task.json 2> /tmp/skill-advisor-playbook/cl-011-detailed-task.stderr
 
 cat /tmp/skill-advisor-playbook/cl-011-seed.json
@@ -129,10 +129,10 @@ Keep the three JSON responses, their stderr files, the copied route-receipt JSON
 ## 4. SOURCE FILES
 
 - Feature [`weak-follow-up-route-receipt-guard.md`](../../feature-catalog/hooks-and-plugin/weak-follow-up-route-receipt-guard.md).
-- `.skilled/skills/system-skill-advisor/hooks/lib/route-receipt.ts`
-- `.skilled/skills/system-skill-advisor/hooks/claude/user-prompt-submit.ts`
-- `.skilled/skills/system-skill-advisor/runtime/tests/hooks/route-receipt.vitest.ts`
-- `.skilled/skills/system-skill-advisor/runtime/tests/hooks/claude-user-prompt-submit-hook.vitest.ts`
+- `.skilled/skills/system-skilled-advisor/hooks/lib/route-receipt.ts`
+- `.skilled/skills/system-skilled-advisor/hooks/claude/user-prompt-submit.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/route-receipt.vitest.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/claude-user-prompt-submit-hook.vitest.ts`
 
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "CL-006 -- skill-advisor CLI Fallback Surface"
 description: "Operator check for the daemon-backed skill-advisor CLI shipped by the 028 program: 9-command list-tools parity, warm-only no-spawn exit 75, fail-closed trusted-mutation refusal exit 64, and dist-freshness guard exit 69."
-version: 0.8.1.0
+version: 0.8.2.0
 id: CL-006
 category: cli_hooks_and_plugin
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources:
-  - workflow_mode: system-skill-advisor
+  - workflow_mode: system-skilled-advisor
     leaf_resource_id: feature-catalog/cli-surface/skill-advisor-cli.md
 ---
 
@@ -60,7 +60,7 @@ rm -rf "$SANDBOX"
 
 - `ok 9` — manifest parity with `TOOL_DEFINITIONS`.
 - `warm-only exit=75` (`backend unavailable`) with no spawn and no socket created.
-- `untrusted exit=64`, followed by the JSON error envelope the CLI writes to stderr: `"status": "error"`, `"error": "advisor_rebuild requires --trusted or SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1"` and `"exitCode": 64`. The call is refused client-side before IPC.
+- `untrusted exit=64`, followed by the JSON error envelope the CLI writes to stderr: `"status": "error"`, `"error": "advisor_rebuild requires --trusted or SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1"` and `"exitCode": 64`. The call is refused client-side before IPC.
 - `trusted exit=75` — the gate passed and only the absent daemon stopped the call.
 
 ### Evidence
@@ -80,7 +80,7 @@ The untrusted refusal, rerun on 2026-09-26 with its output captured:
 untrusted exit=64
 {
   "status": "error",
-  "error": "advisor_rebuild requires --trusted or SYSTEM_SKILL_ADVISOR_CLI_TRUSTED=1",
+  "error": "advisor_rebuild requires --trusted or SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1",
   "exitCode": 64
 }
 ```

@@ -6,11 +6,11 @@ trigger_phrases:
   - "python bench"
   - "skill_advisor_bench.py"
   - "latency bench runner"
-version: 0.8.1.0
+version: 0.8.2.0
 id: PC-005
 category: python_compat
 stage: routing
-expected_workflow_mode: system-skill-advisor
+expected_workflow_mode: system-skilled-advisor
 expected_leaf_resources: []
 ---
 
@@ -42,8 +42,8 @@ Validate that `scripts/skill_advisor_bench.py` runs the performance bench, measu
 1. Run the bench:
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_bench.py \
-  --dataset .skilled/skills/system-skill-advisor/runtime/scripts/fixtures/skill-advisor-regression-cases.jsonl \
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor_bench.py \
+  --dataset .skilled/skills/system-skilled-advisor/runtime/scripts/fixtures/skill-advisor-regression-cases.jsonl \
   --runs 1 \
   --out /tmp/skill-advisor-bench.json
 ```
@@ -90,7 +90,7 @@ python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_bench
 - Scenario [PC-004](../../manual-testing-playbook/python-compat/regression-suite.md), regression suite.
 - Scenario [NC-003](../../manual-testing-playbook/native-cli-tools/native-validate-slices.md), native validate latency slice.
 - Feature [`python-compat/bench-runner.md`](../../feature-catalog/python-compat/bench-runner.md).
-- Source: `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor_bench.py`.
+- Source: `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor_bench.py`.
 
 ---
 
