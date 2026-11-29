@@ -33,13 +33,24 @@
       "files"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      ".skilled/bin/system-skilled-advisor-launcher.cjs",
+      ".skilled/commands/doctor/assets/agents-md-manifest.json",
+      "scratch/primary-daemon.txt",
+      "scratch/suite-results.txt",
+      "scratch/runtime-brief.txt",
+      "scratch/residue-whole-tree.txt",
+      "scratch/doctor-runtime-mirrors.txt",
+      ".codex/hooks.json",
+      "scratch/doctor-symlink.txt",
+      "scratch/doctor-skill-advisor.txt",
+      "scratch/comment-scan.txt"
     ],
     "entities": [
       {
@@ -73,7 +84,79 @@
         "source": "derived"
       },
       {
+        "name": "system-skilled-advisor-launcher.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/system-skilled-advisor-launcher.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "agents-md-manifest.json",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/assets/agents-md-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "primary-daemon.txt",
+        "kind": "file",
+        "path": "scratch/primary-daemon.txt",
+        "source": "derived"
+      },
+      {
+        "name": "suite-results.txt",
+        "kind": "file",
+        "path": "scratch/suite-results.txt",
+        "source": "derived"
+      },
+      {
+        "name": "runtime-brief.txt",
+        "kind": "file",
+        "path": "scratch/runtime-brief.txt",
+        "source": "derived"
+      },
+      {
+        "name": "residue-whole-tree.txt",
+        "kind": "file",
+        "path": "scratch/residue-whole-tree.txt",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-runtime-mirrors.txt",
+        "kind": "file",
+        "path": "scratch/doctor-runtime-mirrors.txt",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.json",
+        "kind": "config",
+        "path": ".codex/hooks.json",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-symlink.txt",
+        "kind": "file",
+        "path": "scratch/doctor-symlink.txt",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-skill-advisor.txt",
+        "kind": "file",
+        "path": "scratch/doctor-skill-advisor.txt",
+        "source": "derived"
+      },
+      {
+        "name": "comment-scan.txt",
+        "kind": "file",
+        "path": "scratch/comment-scan.txt",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -103,12 +186,6 @@
         "source": "derived"
       },
       {
-        "name": "Problem Statement The",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -119,77 +196,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Overview Five",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Pattern Ordered",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Claude Code",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Checklist",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Protocol",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Acceptance Criteria",
-        "kind": "proper_noun",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
-      },
-      {
-        "name": "The Verification",
-        "kind": "proper_noun",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The generated projections are built from the files phases 001 to 003 edited, so until they are rebuilt they describe a skill that is no longer there: the leaf manifests carry the old id, `dist/` holds 14 files with old paths, the skill graph is keyed on the old `skillid` and the trigger index points at the old folder",
     "created_at": "2026-11-29T11:38:27Z",
-    "last_save_at": "2026-11-29T12:38:38.967Z",
+    "last_save_at": "2026-11-29T14:00:40.891Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,13 +210,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c4d0f4149b7a78d9b018072f9c94224ad0d881f0f5e04e2680fa806cc55ca0f1",
+    "source_fingerprint": "sha256:b77a99e0b98343fb84d315c9b00a233b531bdc8a7d81dbf9be4b56b9a01ef403",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "92af701890b2444ba29d93266b50fc626316f658bfc72b8beeb5e263f22bbcfb",
+      "spec.md": "7dff98c46cd7d1c3948a3d8d1b236b8ef63f03940e861be05c874b421854b48d",
       "plan.md": "a9957a1da3b97a024e5a1692c01a91c270b5d09f293a641f053b5c10dedb849b",
-      "tasks.md": "174801b963976325f3ec0be642ca5582eb56da418e586ebc5e0459bc37877bbb",
-      "implementation-summary.md": "e32515c360b88741a62746908a42e7454df948b4119621d33a504c664475e8a5"
+      "tasks.md": "fd811baa5f7a6c72b74c5bfafb50202b33e88e17bdb77b637842f915f09f7f3f",
+      "implementation-summary.md": "5b0ba59d1df2c554ee46870b7e2aef4ff9d06ca55e5061a254dc2f9e457ee667"
     },
     "last_active_at": null
   }

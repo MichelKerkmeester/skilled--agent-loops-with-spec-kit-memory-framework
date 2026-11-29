@@ -200,6 +200,8 @@ function createWorkspace(options: { daemonSocketDelayMs?: number } = {}): Worksp
   copyFileSync(join(repoRoot, '.skilled/bin/system-skilled-advisor-launcher.cjs'), launcherPath);
   copyFileSync(join(repoRoot, '.skilled/bin/lib/launcher-ipc-bridge.cjs'), bridgePath);
   copyFileSync(join(repoRoot, '.skilled/bin/lib/launcher-session-proxy.cjs'), sessionProxyPath);
+  // The bridge requires its env alias sibling, so the fixture's lib/ carries it too.
+  copyFileSync(join(repoRoot, '.skilled/bin/lib/legacy-advisor-env.cjs'), join(dirname(bridgePath), 'legacy-advisor-env.cjs'));
   const dbDir = join(root, 'skill-advisor-db');
   const socketDir = join(root, 'ipc');
   const socketPath = join(socketDir, 'daemon-ipc.sock');

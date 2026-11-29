@@ -21,7 +21,7 @@ contextType: "general"
 | ------- | ------- |
 | **Level** | 2 |
 | **Priority** | P0 |
-| **Status** | Draft |
+| **Status** | In Progress |
 | **Created** | 2026-11-29 |
 | **Branch** | Set by decision D-002 in `../decision-record.md`; phases 001 to 004 share one branch |
 | **Parent Spec** | ../spec.md |

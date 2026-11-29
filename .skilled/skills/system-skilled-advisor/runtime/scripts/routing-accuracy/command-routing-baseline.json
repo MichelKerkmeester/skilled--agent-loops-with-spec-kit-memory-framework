@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "capturedAt": "2026-10-11",
-  "capturedAtSha": "2bc34a023f4",
-  "corpusSha256": "sha256:613802e52a85ac8e8544311e90771539f30e794bd202804a4b119b16a03344bb",
+  "capturedAtSha": "bc74be503ae",
+  "corpusSha256": "sha256:d324563bae9b21c09198b51667820695192888ca01fc264d31202913ba23e312",
   "bridgeCounts": {
     "commandMetadata": 31,
     "doctorRoutes": 36,
@@ -1456,7 +1456,7 @@
     },
     "cmd-doctor-skill-advisor-plain-tune-01": {
       "expected_command": "/doctor:skill-advisor",
-      "top": "system-skill-advisor",
+      "top": "system-skilled-advisor",
       "top1": false,
       "top3": false,
       "offered": false
@@ -1701,7 +1701,7 @@
     },
     "mns-d3-01": {
       "expected_command": null,
-      "top": "system-skill-advisor",
+      "top": "system-skilled-advisor",
       "top1": false,
       "top3": false,
       "offered": false
@@ -1895,7 +1895,7 @@
       "top3": false,
       "offered": false
     },
-    "nm-system-skill-advisor-01": {
+    "nm-system-skilled-advisor-01": {
       "expected_command": null,
       "top": "sk-doc",
       "top1": false,
@@ -2721,7 +2721,7 @@
       "total": 57
     },
     "needsModeRows": [
-      "nm-system-skill-advisor-01"
+      "nm-system-skilled-advisor-01"
     ]
   }
 }

@@ -1,0 +1,59 @@
+# /doctor:skill-advisor skill-graph-freshness and /doctor:agents-md check, 2026-11-29
+## skill-graph-freshness
+Skill-graph freshness panel (read-only)
+  compiled skill-graph.json : 15 skills, generated_at 2026-11-29T13:32:11.593392+00:00
+  SQLite skill-graph.sqlite : 15 nodes
+  on-disk graph-metadata    : 15 skills (source of truth)
+  scan rule                 : depth-1 only (direct children of .skilled/skills); nested folders are not read
+  STALE COMPILED: none (generated_at 2026-11-29T13:32:11.593392+00:00, newest source stamp 2026-11-24T00:00:00.000Z)
+  UNREADABLE graph-metadata: none
+  ZOMBIE (in SQLite, not on disk): none
+  MISSING (on disk, not in SQLite): none
+  FAMILY MISMATCH SQLite vs disk: none
+  GHOST (in compiled json, not on disk): none
+  MISSING (on disk, not in compiled json): none
+  FAMILY MISMATCH compiled vs disk: none
+  SIGNAL DRIFT compiled vs disk: none
+  NULL derived timestamp: none
+  (report-only — the canonical reindex is operator-gated; nothing was written)
+exit=0
+## agents-md check
+A1 install state: forked   (FINDING)
+  gate-2: edited
+A2 sections present: 44/44 matched   (PASS)
+A3 order and numbering: manifest order and section numbers unchanged   (PASS)
+A4 section currency: 43 current, 0 stale-known, 1 edited, 0 unknown-base   (FINDING)
+  gate-2: edited (closest known body 0340d1847a43)
+A5 pins: 31/31 pins hold   (PASS)
+A6 delivery budget: 16252 of 16384 bytes to the last anchor, 27752 of 32768 bytes total   (PASS)
+A7 repo-local block: block 148 bytes, 5016 bytes of headroom   (PASS)
+A8 unmarked repo-unique content: no section outside the block   (PASS)
+A9 unmarked local edits: 1 section(s) carry 0 local line(s); 1 of them differ only in whitespace, order or a repeat   (INFO)
+A10 runtime copies: 3/6 copies as expected, 2 reported only, 1 pointer missing   (PASS)
+  CLAUDE.md: pointer missing - Claude Code reads only CLAUDE.md, so without a one-line @AGENTS.md pointer it never loads AGENTS.md
+A11 REPO RULES.md: 0 shipped row(s) missing; [repo-rules-check] RESULT: PASSED (11/11 checks)   (PASS)
+  [repo-rules-check] RESULT: PASSED (11/11 checks)
+A12 template purity: the source template is not pure   (FINDING)
+  [agents-md-manifest] FAIL: the manifest's derived key does not match AGENTS.md
+  [agents-md-manifest]   the root document hash differs
+  [agents-md-manifest]   budget total_bytes: stored 27750, measured 27752
+  [agents-md-manifest]   budget prefix_end_bytes: stored 16250, measured 16252
+  [agents-md-manifest]   section gate-2: end, sha256 differs from the root document
+  [agents-md-manifest]   section gate-3: start, end differs from the root document
+  [agents-md-manifest]   section gate-4: start, end differs from the root document
+  [agents-md-manifest]   section gate-5: start, end differs from the root document
+  [agents-md-manifest]   section gate-6: start, end differs from the root document
+  [agents-md-manifest]   section consolidated-question-protocol: start, end differs from the root document
+  [agents-md-manifest]   section violation-recovery: start, end differs from the root document
+  [agents-md-manifest]   section s4-verification: start, end differs from the root document
+  [agents-md-manifest]   section verification-standards: start, end differs from the root document
+  [agents-md-manifest]   section post-execution-gates: start, end differs from the root document
+  [agents-md-manifest]   section final-state-verification: start, end differs from the root document
+  [agents-md-manifest]   section completion-verification: start, end differs from the root document
+  [agents-md-manifest]   section memory-save: start, end differs from the root document
+  [agents-md-manifest]   section goal-posture: start, end differs from the root document
+  [agents-md-manifest]   section self-check: start, end differs from the root document
+  [agents-md-manifest]   section reply-rules-and-mandates: start, end differs from the root document
+  ... 23 more line(s), all of them in the JSON report
+STATUS=FINDINGS rows=12 findings=3 unknown=0
+exit=1

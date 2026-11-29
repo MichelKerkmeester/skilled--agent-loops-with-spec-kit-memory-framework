@@ -7,8 +7,19 @@
 'use strict';
 
 // Older shells still export the pre-rename advisor names. Alias them before the
-// first environment read so every downstream lookup sees one spelling.
-require('./lib/legacy-advisor-env.cjs').applyLegacyAdvisorEnvAliases(process.env);
+// first environment read so every downstream lookup sees one spelling. The launcher
+// also runs copied on its own, without lib/, so a missing helper falls back to the
+// same rule inline: the new name wins and a legacy key only fills an unset slot.
+try {
+  require('./lib/legacy-advisor-env.cjs').applyLegacyAdvisorEnvAliases(process.env);
+} catch (error) {
+  if (error.code !== 'MODULE_NOT_FOUND') throw error;
+  for (const key of Object.keys(process.env)) {
+    if (!key.startsWith('SYSTEM_SKILL_ADVISOR_')) continue;
+    const aliasKey = `SYSTEM_SKILLED_ADVISOR_${key.slice('SYSTEM_SKILL_ADVISOR_'.length)}`;
+    if (process.env[aliasKey] === undefined) process.env[aliasKey] = process.env[key];
+  }
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 1. IMPORTS

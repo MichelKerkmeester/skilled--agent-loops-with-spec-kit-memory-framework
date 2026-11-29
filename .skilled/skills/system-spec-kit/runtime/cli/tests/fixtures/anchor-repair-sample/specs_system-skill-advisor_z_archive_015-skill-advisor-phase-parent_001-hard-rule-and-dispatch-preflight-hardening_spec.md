@@ -12,7 +12,7 @@ importance_tier: "high"
 contextType: "general"
 _memory:
   continuity:
-    packet_pointer: "system-skilled-advisor/z_archive/015-skill-advisor-phase-parent/001-hard-rule-and-dispatch-preflight-hardening"
+    packet_pointer: "system-skill-advisor/z_archive/015-skill-advisor-phase-parent/001-hard-rule-and-dispatch-preflight-hardening"
     last_updated_at: "2026-07-05T08:13:59.253Z"
     last_updated_by: "claude-opus"
     recent_action: "Shipped Wave D + A'+B2 hardening; both acceptance tests met"
@@ -22,7 +22,7 @@ _memory:
       - ".opencode/skills/deep-loop-runtime/lib/deep-loop/executor-config.ts"
       - ".opencode/skills/deep-loop-runtime/scripts/fanout-run.cjs"
       - ".opencode/skills/cli-opencode/SKILL.md"
-      - ".opencode/skills/system-skilled-advisor/mcp_server/lib/render.ts"
+      - ".opencode/skills/system-skill-advisor/mcp_server/lib/render.ts"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "session-hardrule-dispatch-plan"
