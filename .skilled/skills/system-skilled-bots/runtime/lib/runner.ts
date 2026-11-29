@@ -1753,6 +1753,10 @@ async function runSeeded(
       // The answer resumes this run in this same tree, so the tree waits with the item.
       seed.evidence.worktree = { ...seed.evidence.worktree, disposition: 'kept', keptReason: AWAITING_DECISION_KEPT_REASON };
       observe(seed, 'worktree', 'kept', { reason: AWAITING_DECISION_KEPT_REASON });
+    } else if (tree !== null && seed.evidence.worktree && parkedTree !== null && parkedTree.value !== null && !outcome.dispatched) {
+      // A resumed run whose dispatch started no child keeps the tree its answer resumes in,
+      // because the retry is refused without it.
+      settleUnusedTree(seed, tree, true, context.checkoutRoot, env);
     } else if (tree !== null && seed.evidence.worktree) {
       const finished = finishBotWorktree(context.checkoutRoot, tree, env);
       const detail = [seed.evidence.worktree.detail, finished.detail].filter((part): part is string => part !== null && part !== '').join('; ');
