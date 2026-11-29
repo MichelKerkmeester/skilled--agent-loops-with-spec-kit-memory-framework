@@ -39,6 +39,8 @@ _memory:
 | **Spec Folder** | 017-user-and-install-guides |
 | **Completed** | 2026-11-29 |
 | **Level** | 2 |
+
+Base: ba5e43cfd1b58d20955d63598f209af72a136894
 <!-- /ANCHOR:metadata -->
 
 ---

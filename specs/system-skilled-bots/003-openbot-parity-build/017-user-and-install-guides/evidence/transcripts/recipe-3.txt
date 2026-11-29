@@ -1,0 +1,32 @@
+# setup: mkdir -p bots/reviewer
+# setup: printf -- '---\nid: reviewer\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nCheck the release notes in notes/release.md.\nBefore you send them, ask me with a [NEEDS-DECISION] line and wait for my answer.\nSTUB:park-edit=release-draft.txt\n' > bots/reviewer/BOT.md
+# setup: cat bots/reviewer/BOT.md
+---
+id: reviewer
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Check the release notes in notes/release.md.
+Before you send them, ask me with a [NEEDS-DECISION] line and wait for my answer.
+STUB:park-edit=release-draft.txt
+$ bots run reviewer
+# ran: pbots run reviewer
+[executor-audit] child stdout 64 bytes, not echoed
+bots: reviewer run 20261129T182629Z-52a45f39 is waiting on a decision: item 20261129T182629Z-52a45f39. See bots inbox.
+exit=5
+$ bots inbox
+# ran: pbots inbox
+open	20261129T182629Z-52a45f39	reviewer	other	bot	-	created 2026-11-29T18:26:29.573Z	expires 2026-12-06T18:26:29.573Z
+	Keep the parked edit?
+exit=0
+$ bots answer <item-id> yes --scope once
+# ran: pbots answer 20261129T182629Z-52a45f39 yes --scope once
+bots: item 20261129T182629Z-52a45f39 answered; resume request rq-d1fb654159c752c6e319a4315d438c9d enqueued
+exit=0
+$ bots drain
+# ran: pbots drain
+[executor-audit] child stdout 38 bytes, not echoed
+rq-d1fb654159c752c6e319a4315d438c9d ran
+exit=0

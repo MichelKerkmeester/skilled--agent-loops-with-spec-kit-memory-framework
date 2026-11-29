@@ -1,0 +1,5 @@
+$ bots inbox
+# ran: pbots inbox
+open	20261129T182708Z-7f88aa46	digest	other	bot	-	created 2026-11-29T18:27:08.376Z	expires 2026-12-06T18:27:08.376Z
+	Keep the parked edit?
+exit=0
