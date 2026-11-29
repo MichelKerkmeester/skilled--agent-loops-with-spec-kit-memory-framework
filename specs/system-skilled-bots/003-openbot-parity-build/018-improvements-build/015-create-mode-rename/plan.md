@@ -145,7 +145,7 @@ There is no Z1: the rename is itself the surface sync, and REQ-005 proves it.
 The clean-rename check (REQ-005) and the mirror check (REQ-009), written out from the repository root:
 
 ```bash
-rg -l -e 'bots:author' -e 'bots-author' -e '"author"' .skilled .claude .opencode .codex .cursor .pi .devin .dsh .vibe --glob '!**/changelog/**' --glob '!**/node_modules/**' --glob '!**/package.json' --glob '!**/spec-kit-docs.json'; rg --files .skilled .claude .opencode .codex .cursor .pi .devin .dsh .vibe --glob '!**/node_modules/**' --glob '!**/changelog/**' | rg 'bots-author'
+rg -l -e 'bots:author' -e 'bots-author' -e '"author"' README.md .skilled .claude .opencode .codex .cursor .pi .devin .dsh .vibe --glob '!**/changelog/**' --glob '!**/node_modules/**' --glob '!**/package.json' --glob '!**/spec-kit-docs.json'; rg --files .skilled .claude .opencode .codex .cursor .pi .devin .dsh .vibe --glob '!**/node_modules/**' --glob '!**/changelog/**' | rg 'bots-author'; rg -n -e 'author modes?\b' -e 'routes? to `?author\b' -e '`author` (mode|signal)' -e 'to author\.' -e 'is `author`' README.md .skilled/skills/system-skilled-bots .skilled/commands/bots .skilled/commands/doctor --glob '!**/changelog/**' --glob '!**/benchmark/**' --glob '!**/node_modules/**'
 ```
 
 ```bash
@@ -154,7 +154,7 @@ for s in codex/sync-prompts pi/sync-prompts-pi dsh/sync-prompts-dsh vibe/sync-pr
 
 Whole-gate checks the goal names:
 
-- `rg -l -e 'bots:author' -e 'bots-author' -e '"author"' .skilled .claude .opencode .codex .cursor .pi .devin .dsh .vibe --glob '!**/changelog/**' --glob '!**/node_modules/**' --glob '!**/package.json' --glob '!**/spec-kit-docs.json'; rg --files .skilled .claude .opencode .codex .cursor .pi .devin .dsh .vibe --glob '!**/node_modules/**' --glob '!**/changelog/**' | rg 'bots-author'` prints nothing.
+- ``rg -l -e 'bots:author' -e 'bots-author' -e '"author"' README.md .skilled .claude .opencode .codex .cursor .pi .devin .dsh .vibe --glob '!**/changelog/**' --glob '!**/node_modules/**' --glob '!**/package.json' --glob '!**/spec-kit-docs.json'; rg --files .skilled .claude .opencode .codex .cursor .pi .devin .dsh .vibe --glob '!**/node_modules/**' --glob '!**/changelog/**' | rg 'bots-author'; rg -n -e 'author modes?\b' -e 'routes? to `?author\b' -e '`author` (mode|signal)' -e 'to author\.' -e 'is `author`' README.md .skilled/skills/system-skilled-bots .skilled/commands/bots .skilled/commands/doctor --glob '!**/changelog/**' --glob '!**/benchmark/**' --glob '!**/node_modules/**'`` prints nothing.
 - `node -e "const m=require('./.skilled/skills/system-skilled-bots/mode-registry.json').modes;console.log(m.length,m.map(x=>x.workflowMode).join(' '))"` prints `4 create run schedule status`, and `ls .skilled/commands/bots/create.md .skilled/commands/bots/assets/bots-create-auto.yaml .skilled/commands/bots/assets/bots-create-confirm.yaml .skilled/commands/bots/assets/bots-create-presentation.txt .skilled/skills/system-skilled-bots/bots-create/SKILL.md` exits 0.
 - `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "create a bot that posts a daily digest" | rg -c '"workflowMode":"create"'` prints `1`.
 - `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `3`, `node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` exits 0, `(cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts)` exits 0, and `node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/system-skilled-bots | rg -c '^OK: parent-skill-check'` prints `1`.
@@ -170,7 +170,7 @@ Whole-gate checks the goal names:
 
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
-| 018.017 merged into `system-skilled-bots` | Internal | Green | Supplies the architecture map, which builds first and shows every connection this child adds. The child cannot start until it merges |
+| 018.017 merged into `system-skilled-bots` | Internal | Yellow | Supplies the architecture map, which builds first and shows every connection this child adds. The child cannot start until it merges |
 | 017 merged into `system-skilled-bots` | Internal | Green | Supplies the merged 017 state, where the two guides exist and name the mode. The child cannot start until it merges, and REQ-010 would have nothing to validate |
 | `npm` in `$RT` | Tool | Green | The runtime suite and the type check cannot run, and the advisor's routing slice needs `npx vitest` |
 | `node` for the generators and `.skilled/bin/compiled-route.cjs` | Tool | Green | The leaf manifest, the bridges, the baseline, the compiled routes, the mirrors and the trigger index cannot be regenerated, and the REQ-006 route check cannot run |
@@ -201,11 +201,11 @@ Whole-gate checks the goal names:
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| 018.017 | 017 merged: the two guides and their link lines sit beside the architecture files | 018.015 and every later 018 child |
+| 018.017 | 017 merged, and 016.004 merged with its `design/interaction-spec.md` and `design/key-map.md` | Every other 018 child |
 | 017 | 016, which merged before it (018 D1) | 018.015 and every later 018 child |
-| 018.015 (this child) | 018.017, the architecture map, which builds first and shows every connection this child adds, and 017 merged, because the two guides exist and name the mode | 018.005, 018.001's Z1 and 018.016 |
-| 018.005 | 017 merged and 018.015, because the command, mode and packet folder are already named `create` | 018.006 |
-| 018.016 | 018.001 to 018.015, each merged, and 017 | None |
+| 018.015 (this child) | 018.017 and 017 merged | 018.005, 018.019 and 018.016 |
+| 018.005 | 018.017, 017 merged and 018.015 | 018.006 and 018.019 |
+| 018.016 | 018.001 to 018.015 and 018.017 to 018.019, each merged, and 017 | None |
 <!-- /ANCHOR:phase-deps -->
 
 ---

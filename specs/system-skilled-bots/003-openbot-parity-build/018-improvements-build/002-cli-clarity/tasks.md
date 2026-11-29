@@ -95,9 +95,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z1 [W3] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: cli-clarity]` to `[built: cli-clarity]`. Verify: `rg -c -F '[planned: cli-clarity]' $SK/ARCHITECTURE.md` prints nothing.
-- [ ] Z2 [W4 to W6] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: cli-clarity]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z1 [W3] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. It starts only after T006 is verified, in the same worker slot. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: cli-clarity]` to `[built: cli-clarity]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: cli-clarity]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [ ] Z2 [W4 to W6] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: cli-clarity]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 [W4 to W6] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 [W4 to W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
@@ -110,7 +110,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 |---|---|---|---|
 | W1 | 2 | T001 `installer.ts` (IO-04, IO-05) and `repo-config.ts`, with tests. T002 `runner.ts` taxonomy export | REQ-001, REQ-003, REQ-004 |
 | W2 | 3 | T003 `bots.cjs`, six sequential briefs. T004 `cli-run` and `cli-ui` tests. T005 `cli-channel` and `cli-json-error` tests | REQ-002, REQ-005 to REQ-008 |
-| W3 | 2 | T006 `cli-json.md` and `refusals.md`. Z1 | REQ-009 |
+| W3 | 2 | T006 `cli-json.md` and `refusals.md`. Z1 runs after T006 | REQ-009 |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 
 The executor is Vibe `deepseek-flash` at max, a failed worker re-runs once on Vibe then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, and a unit that fails both is held. No two live workers ever write the same file. Tasks that share a file run one after another in one worker slot.

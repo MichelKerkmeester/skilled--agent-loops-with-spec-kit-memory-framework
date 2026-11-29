@@ -82,7 +82,7 @@ WhatsApp knows its window, an answered prompt says so in place, and one Slack th
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
 
 ```text
 $ rg -c -e thread_ts -e "chat\.update" $RT/lib
@@ -156,10 +156,11 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | IO-28 | With the last inbound 25 hours ago the entry ends `failed` with `whatsapp-window-closed` and no fetch call | `vt channel-transports.vitest.ts IO-28` |
-| REQ-002 | IO-28 | `channel list` shows the closed window | `vt cli-channel.vitest.ts IO-28` |
-| REQ-003 | IO-27 | A terminal answer makes the Slack adapter receive one `chat.update` for the prompt's message id | `vt channel-transports.vitest.ts IO-27` |
-| REQ-004 | IO-38 | The second post of a run carries the first post's `ts` as `thread_ts` | `vt channel-transports.vitest.ts IO-38` |
+| REQ-001 | IO-28 | With the last inbound 25 hours ago the entry ends `failed` with `whatsapp-window-closed` and no fetch call | `vt channel-transports.vitest.ts IO-28` prints `1` |
+| REQ-002 | IO-28 | `channel list` shows the closed window | `vt cli-channel.vitest.ts IO-28` prints `1` |
+| REQ-003 | IO-27 | A terminal answer makes the Slack adapter receive one `chat.update` for the prompt's message id | `vt channel-transports.vitest.ts IO-27` prints `1` |
+| REQ-004 | IO-38 | The second post of a run carries the first post's `ts` as `thread_ts` | `vt channel-transports.vitest.ts IO-38` prints `1` |
+| REQ-005 | IO-27 | A terminal answer makes the Telegram adapter receive one `editMessageText` for the prompt's message id (D2) | `vt channel-transports.vitest.ts "IO-27 telegram"` prints `1` |
 
 Each `vt` check prints `1`.
 
@@ -196,7 +197,7 @@ None. Every requirement above is P0.
 | Dependency | `018.008` (`008-record-provenance`), which needs 018.004 and 018.007 | High: this child cannot start until it merges | Held until 018.008 merges, in the wave order the 018 plan sets |
 | Dependency | `018.011` (`011-declared-chain`), which needs 018.006, 018.008 and 018.010 | High: this child cannot start until it merges | Held until 018.011 merges, in the wave order the 018 plan sets |
 | Risk | A Vibe worker invents a line or flag | Med | Z2 and each child's row tests. Briefs name the exact REQ text |
-| Risk | `bots.cjs` has eleven owners | Med | One wave each. A held runtime unit holds every later one |
+| Risk | `bots.cjs` has twelve owners across W21 to W33 | Med | One wave each. A held runtime unit holds every later one |
 | Risk | CLI usage checks run before the child bar | Low | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
 <!-- /ANCHOR:risks -->
 
@@ -242,7 +243,7 @@ None. Every requirement above is P0.
 | Risk ID | Description | Impact | Likelihood | Mitigation |
 |---------|-------------|--------|------------|------------|
 | R-001 | A Vibe worker invents a line or flag | M | M | Z2 and each child's row tests. Briefs name the exact REQ text |
-| R-002 | `bots.cjs` has eleven owners | M | M | One wave each. A held runtime unit holds every later one |
+| R-002 | `bots.cjs` has twelve owners across W21 to W33 | M | M | One wave each. A held runtime unit holds every later one |
 | R-003 | CLI usage checks run before the child bar | L | L | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
 
 ---

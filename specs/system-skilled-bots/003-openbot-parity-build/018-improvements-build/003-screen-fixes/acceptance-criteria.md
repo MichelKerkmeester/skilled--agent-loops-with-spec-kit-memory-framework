@@ -64,11 +64,11 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given the picker open, When the status rows are reordered, Then the highlighted bot is still the one chosen | `ct io_06_f107` | Unmet | - |
-| AC-002 | REQ-002 | Given a send in flight, When the composer and the picker are used, Then the send stays bound, the composer places the cursor and the picker windows | `ct io_06_f106`, `ct io_06_f110`, `ct io_06_f112` | Unmet | - |
-| AC-003 | REQ-003 | Given an answer that timed out, When the screen draws it, Then it shows the exact `bots answer` command to re-run | `ct io_16_f105` | Unmet | - |
-| AC-004 | REQ-004 | Given the screen cases F030, F109 and F108, When each is drawn, Then each behaves as its finding requires | `ct io_16_f030`, `ct io_16_f109`, `ct io_16_f108` | Unmet | - |
-| AC-005 | REQ-005 | Given `--ascii`, When the screen draws, Then every byte is below 0x80 and no frame part hides between 24 by 8 and 80 by 24 | `ct io_32_f114`, `ct io_32_f113` | Unmet | - |
+| AC-001 | REQ-001 | Given the picker open, When the status rows are reordered, Then the highlighted bot is still the one chosen | `ct io_06_f107` prints at least `1` | Unmet | - |
+| AC-002 | REQ-002 | Given a send in flight, When the composer and the picker are used, Then the send stays bound, the composer places the cursor and the picker windows | `ct io_06_f106` prints at least `1`, `ct io_06_f110` prints at least `1`, `ct io_06_f112` prints at least `1` | Unmet | - |
+| AC-003 | REQ-003 | Given an answer that timed out, When the screen draws it, Then it shows the exact `bots answer` command to re-run | `ct io_16_f105` prints at least `1` | Unmet | - |
+| AC-004 | REQ-004 | Given the screen cases F030, F109 and F108, When each is drawn, Then each behaves as its finding requires | `ct io_16_f030` prints at least `1`, `ct io_16_f109` prints at least `1`, `ct io_16_f108` prints at least `1` | Unmet | - |
+| AC-005 | REQ-005 | Given `--ascii`, When the screen draws, Then every byte is below 0x80 and no frame part hides between 24 by 8 and 80 by 24 | `ct io_32_f114` prints at least `1`, `ct io_32_f113` prints at least `1` | Unmet | - |
 | AC-006 | REQ-006 | Given the README, When its flags table is read, Then it lists all five flags | V-006 below prints `5` (it prints `2` today) | Unmet | - |
 | AC-007 | REQ-007 | Given `channel-whatsapp.ts`, When it is read, Then the stale comment is gone | `rg -c 'This build sends nothing' $RT/lib/channel-whatsapp.ts` prints nothing (it prints `1` today) | Unmet | - |
 | AC-008 | Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
@@ -77,7 +77,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-011 | Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-012 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
 
-None can pass early: each names code, a test or an evidence file the build has not written yet.
+The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
 **V-006.** The README flags table lists all five flags, and it prints `5` (it prints `2` today).
 

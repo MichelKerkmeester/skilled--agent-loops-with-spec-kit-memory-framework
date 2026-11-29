@@ -82,13 +82,14 @@ The drain follows an operator-approved chain under a stored hash, a step cap and
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
 
 ```text
 $ rg -n "const CHILD_REFUSED_VERBS" $B
 211:const CHILD_REFUSED_VERBS = new Set(['answer', 'enable', 'skill', 'run', 'disable', 'pause', 'resume', 'enqueue', 'drain', 'schedule']);
-$ ls $RT/lib/workflow.ts
-ls: .skilled/skills/system-skilled-bots/runtime/lib/workflow.ts: No such file or directory
+$ ls $RT/lib/chain.ts
+ls: .skilled/skills/system-skilled-bots/runtime/lib/chain.ts: No such file or directory
+$ rg -c 'workflow approve' $B
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -151,12 +152,12 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | WF-10 | In a two-step fixture the drain enqueues step two exactly once after step one completes | `vt chain.vitest.ts "WF-10 follows"` |
-| REQ-002 | WF-10 | A chain file edited after approval makes the drain enqueue nothing | `vt chain.vitest.ts "WF-10 drift"` |
-| REQ-003 | WF-10 | A failed step enqueues nothing, a ninth step is refused and no step runs twice | `vt chain.vitest.ts "WF-10 bounds"` |
-| REQ-004 | WF-10 | `bots enqueue` under the run marker still exits 2 with `child-write-refused` | `vt chain.vitest.ts "WF-10 bar"` |
-| REQ-005 | WF-10 | Approve is refused inside a bot run | `SKILLED_BOT_RUN_ID=x node $B workflow approve x 2>&1 \| head -1 \| rg -c '^bots: child-write-refused'` prints `1` |
-| REQ-006 | WF-10 | A chain-queued run records its workflow and step | `vt chain.vitest.ts "WF-10 record"` |
+| REQ-001 | WF-10 | In a two-step fixture the drain enqueues step two exactly once after step one completes | `vt chain.vitest.ts "WF-10 follows"` prints `1` |
+| REQ-002 | WF-10 | A chain file edited after approval makes the drain enqueue nothing | `vt chain.vitest.ts "WF-10 drift"` prints `1` |
+| REQ-003 | WF-10 | A failed step enqueues nothing, a ninth step is refused and no step runs twice | `vt chain.vitest.ts "WF-10 bounds"` prints `1` |
+| REQ-004 | WF-10 | `bots enqueue` under the run marker still exits 2 with `child-write-refused` | `vt chain.vitest.ts "WF-10 bar"` prints `1` |
+| REQ-005 | WF-10 | Approve is refused inside a bot run before its own argument checks, with and without an id | `bash -c 'for v in "workflow approve x" "workflow approve"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 \| head -1; done' \| rg -c '^bots: child-write-refused'` prints `2` |
+| REQ-006 | WF-10 | A chain-queued run records its workflow and step | `vt chain.vitest.ts "WF-10 record"` prints `1` |
 
 Each `vt` check prints `1`.
 
@@ -194,7 +195,7 @@ None. Every requirement above is P0.
 | Dependency | `018.008` | The drain hook has no `workflow` group to set, so D6 cannot be built | The phase waits for 018.008 to merge before its first wave starts |
 | Dependency | `018.010` | The phase order breaks, because the phase before this one must be merged first | The phase waits for 018.010 to merge before its first wave starts |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
-| Risk | `bots.cjs` has eleven owners | High | One wave each. A held runtime unit holds every later one |
+| Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each. A held runtime unit holds every later one |
 | Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
 <!-- /ANCHOR:risks -->
 
@@ -240,7 +241,7 @@ None. Every requirement above is P0.
 | Risk ID | Description | Impact | Likelihood | Mitigation |
 |---------|-------------|--------|------------|------------|
 | R-001 | A Vibe worker invents a line or flag | H | M | Z2 and each child's row tests. Briefs name the exact REQ text |
-| R-002 | `bots.cjs` has eleven owners | H | M | One wave each. A held runtime unit holds every later one |
+| R-002 | `bots.cjs` has twelve owners across W21 to W33 | H | M | One wave each. A held runtime unit holds every later one |
 | R-003 | CLI usage checks run before the child bar | M | M | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
 
 ---

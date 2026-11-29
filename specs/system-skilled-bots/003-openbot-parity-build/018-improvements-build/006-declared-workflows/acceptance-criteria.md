@@ -64,13 +64,13 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given a valid workflow file and a malformed one, When `bots workflow check` runs on each, Then it exits 0 on the valid file and 1 on the malformed one | `vt workflow.vitest.ts WF-03` | Unmet | - |
-| AC-002 | REQ-002 | Given a two-step fixture whose second step names a precheck its bot does not declare, When `bots workflow check` runs, Then it exits 1 with `workflow.step-precheck-mismatch` and exits 0 once the precheck is declared | `vt workflow.vitest.ts WF-05` | Unmet | - |
-| AC-003 | REQ-003 | Given a two-step workflow, When the second bot runs with a failing precheck, Then it records `precheck-failed` and starts no run | `vt workflow.vitest.ts "WF-05 precheck gate"` | Unmet | - |
-| AC-004 | REQ-004 | Given a ClickUp `taskStatusUpdated` event start on `history_items.0.after.status`, When it is parsed, Then it parses and an unknown source is refused by name | `vt definition.vitest.ts WF-07` and `vt routine.vitest.ts WF-07` | Unmet | - |
-| AC-005 | REQ-005 | Given a workflow step naming a missing bot, When the definition checker runs, Then it prints a `FAIL` line with `workflow.step-bot-unknown` and exits 1 | `vt bot-check.vitest.ts WF-08` | Unmet | - |
+| AC-001 | REQ-001 | Given a valid workflow file and a malformed one, When `bots workflow check` runs on each, Then it exits 0 on the valid file and 1 on the malformed one | `vt workflow.vitest.ts WF-03` prints `1` | Unmet | - |
+| AC-002 | REQ-002 | Given a two-step fixture whose second step names a precheck its bot does not declare, When `bots workflow check` runs, Then it exits 1 with `workflow.step-precheck-mismatch` and exits 0 once the precheck is declared | `vt workflow.vitest.ts WF-05` prints `1` | Unmet | - |
+| AC-003 | REQ-003 | Given a two-step workflow, When the second bot runs with a failing precheck, Then it records `precheck-failed` and starts no run | `vt workflow.vitest.ts "WF-05 precheck gate"` prints `1` | Unmet | - |
+| AC-004 | REQ-004 | Given a ClickUp `taskStatusUpdated` event start on `history_items.0.after.status`, When it is parsed, Then it parses and an unknown source is refused by name | `vt definition.vitest.ts WF-07` prints `1` and `vt routine.vitest.ts WF-07` prints `1` | Unmet | - |
+| AC-005 | REQ-005 | Given a workflow step naming a missing bot, When the definition checker runs, Then it prints a `FAIL` line with `workflow.step-bot-unknown` and exits 1 | `vt bot-check.vitest.ts WF-08` prints `1` | Unmet | - |
 | AC-006 | REQ-006 | Given the seven hard `workflow.*` ids, When the fixtures are listed, Then each id has a fixture | V-006 below prints at least `7` | Unmet | - |
-| AC-007 | REQ-007 | Given the doctor presentation, When it is read, Then it has a workflow section | `rg -c -i 'workflow' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` | Unmet | - |
+| AC-007 | REQ-007 | Given the doctor presentation, When it is read, Then it has a workflow section | `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` | Unmet | - |
 | AC-008 | REQ-008 | Given a bot run marker, When `bots workflow check` runs inside it, Then the read verb stays open | V-008 below prints nothing | Unmet | - |
 | AC-009 | REQ: Gate | Given the rows of this phase, When their tests run, Then each row has a named test and every one passes | V-S1 below prints `1` and no `no test for` line | Unmet | - |
 | AC-010 | REQ: Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
@@ -79,7 +79,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-013 | REQ: Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-014 | REQ: Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
 
-None can pass early: each names code, a test or an evidence file the build has not written yet.
+The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
 **V-006.** Lists the workflow defect fixtures and counts them, and prints at least `7`.
 
@@ -96,7 +96,7 @@ SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 | rg -c 'child-write-refused'; 
 **V-S1.** Checks that each of the five rows has a named test and that the filtered suite passes, and prints `1` with no `no test for` line.
 
 ```bash
-rows_tested WF-05 WF-07 WF-03 WF-08 WF-19; (cd $RT && NO_COLOR=1 npx vitest run -t "^(WF-05|WF-07|WF-03|WF-08|WF-19) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')
+rows_tested WF-05 WF-07 WF-03 WF-08; (cd $RT && NO_COLOR=1 npx vitest run -t "^(WF-05|WF-07|WF-03|WF-08) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')
 ```
 
 **V-S4.** Runs each write verb inside a bot run and counts the refusals, and prints `2`.

@@ -41,7 +41,7 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | New keys `/`, `r`, `j`, `k`, `?`, and `Enter` on Activity and Routines are listed in `design/key-map-delta.md`. That delta is superseded by the parity key map (Q042). It follows the approved parity key map and interaction spec of `016.004`. The crate wave opens only when the parity key map holds a row `\| **Approved** \| Met \|`. |
+| D1 | New keys `/`, `r`, `j`, `k`, `?`, and `Enter` on Activity and Routines are listed in `design/key-map-delta.md`. That delta is superseded by the parity key map (Q042). It follows the approved parity key map and interaction spec of `016.004`. The crate wave opens only when the parity key map holds a row `\| **Approved** \| Met \|`. Where the parity key map differs, it wins. |
 | D2 | Palette verbs call the existing `run`, `pause`, `resume`, `enable` and `disable` through the write worker, each behind a confirm line. It follows the approved parity key map and interaction spec of `016.004`. |
 | D3 | The first-run page draws only when the repository has no bot. |
 | D4 | `bots chat <id> --list [--json]` is a read and stays open inside a bot run. |
@@ -77,8 +77,8 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017, 018.007, 018.008 and 016.004 have not merged. 016.004 is the approved Claude Code parity key map and interaction spec, which this child's screen work follows |
-| Build | Pending | Nothing is built at `ba5e43cfd1b`, so every criterion fails today |
+| Depends on | Pending | 018.017, 018.007, 018.008 and 016.004 have not merged. 016.004 is the approved Claude Code parity key map and interaction spec, which this child's screen work follows. 017 merged as `e96dc2fa237`. |
+| Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
 ### Deviations and findings

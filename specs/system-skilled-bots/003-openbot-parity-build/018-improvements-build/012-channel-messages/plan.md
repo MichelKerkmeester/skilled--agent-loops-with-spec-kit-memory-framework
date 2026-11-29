@@ -149,10 +149,10 @@ The whole-gate checks the goal names, run from the repository root:
 
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
-| 018.017 (`017-architecture-map`), which supplies the architecture map and needs 017 merged | Internal | Green | This child cannot start, because 018.017 must merge into `system-skilled-bots` first |
-| 018.007 (`007-channel-health`), which supplies the channel health work and needs 018.001, 018.002 and 018.004 | Internal | Green | This child cannot start, because 018.007 must merge into `system-skilled-bots` first |
-| 018.008 (`008-record-provenance`), which supplies the record provenance work and needs 018.004 and 018.007 | Internal | Green | This child cannot start, because 018.008 must merge into `system-skilled-bots` first |
-| 018.011 (`011-declared-chain`), which supplies the declared chain work and needs 018.006, 018.008 and 018.010 | Internal | Green | This child cannot start, because 018.011 must merge into `system-skilled-bots` first |
+| 018.017 (`017-architecture-map`), which supplies the architecture map and needs 017 merged | Internal | Yellow | This child cannot start, because 018.017 must merge into `system-skilled-bots` first |
+| 018.007 (`007-channel-health`), which supplies the channel health work and needs 018.001, 018.002 and 018.004 | Internal | Yellow | This child cannot start, because 018.007 must merge into `system-skilled-bots` first |
+| 018.008 (`008-record-provenance`), which supplies the record provenance work and needs 018.004 and 018.007 | Internal | Yellow | This child cannot start, because 018.008 must merge into `system-skilled-bots` first |
+| 018.011 (`011-declared-chain`), which supplies the declared chain work and needs 018.006, 018.008 and 018.010 | Internal | Yellow | This child cannot start, because 018.011 must merge into `system-skilled-bots` first |
 | `npm` in `$RT` | Internal | Green | The runtime tests and the type check cannot run |
 <!-- /ANCHOR:dependencies -->
 
@@ -177,11 +177,11 @@ The whole-gate checks the goal names, run from the repository root:
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| 018.017 | None in this child | 018.012 |
-| 018.007 | None in this child | 018.012 |
-| 018.008 | None in this child | 018.012 |
-| 018.011 | None in this child | 018.012 |
-| 018.012 (this child) | 018.017, 018.007, 018.008, 018.011 | 018.013, 018.016 |
+| 018.017 | 017 merged, and 016.004 merged with its `design/interaction-spec.md` and `design/key-map.md` | Every other 018 child |
+| 018.007 | 018.017, 018.001, 018.002 and 018.004 | 018.008, 018.009, 018.010, 018.012 and 018.018 |
+| 018.008 | 018.017, 018.004 and 018.007 | 018.009, 018.010, 018.011, 018.012 and 018.013 |
+| 018.011 | 018.017, 018.006, 018.008 and 018.010 | 018.012 and 018.014 |
+| 018.012 (this child) | 018.017, 018.007, 018.008 and 018.011 | 018.013 and 018.018 |
 <!-- /ANCHOR:phase-deps -->
 
 

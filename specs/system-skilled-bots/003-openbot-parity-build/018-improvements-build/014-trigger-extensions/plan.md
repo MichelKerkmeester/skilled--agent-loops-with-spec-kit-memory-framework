@@ -162,10 +162,10 @@ The whole-gate checks the goal names:
 
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
-| `018.017` `017-architecture-map` | Internal | Green, merged in W19 | The architecture map, which builds first and shows every connection this child adds |
-| `018.010` `010-event-intake` | Internal | Green, merged in W27 | The reconcile leg has no key to share, so REQ-002 and REQ-003 wait |
-| `018.011` `011-declared-chain` | Internal | Green, merged in W28 | W31 waits until the unit is merged |
-| `018.013` `013-grants-and-skills` | Internal | Green, merged in W30 | W31 waits until the unit is merged |
+| `018.017` `017-architecture-map` | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds |
+| `018.010` `010-event-intake` | Internal | Yellow | The reconcile leg has no key to share, so REQ-002 and REQ-003 wait |
+| `018.011` `011-declared-chain` | Internal | Yellow | W31 waits until the unit is merged |
+| `018.013` `013-grants-and-skills` | Internal | Yellow | W31 waits until the unit is merged |
 | `npm` in `$RT` | Internal | Green | The runtime tests and the type check cannot run |
 | `cargo` | Not in scope | N/A | The crate is not in this child's Files list, so no crate gate runs |
 <!-- /ANCHOR:dependencies -->
@@ -195,11 +195,11 @@ The whole-gate checks the goal names:
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| `018.010` `010-event-intake` | 017 merged | `018.014` |
-| `018.011` `011-declared-chain` | `018.006`, `018.008` and `018.010` | `018.014` |
-| `018.013` `013-grants-and-skills` | `018.001`, `018.008`, `018.009` and `018.012` | `018.014` |
-| `018.014` `014-trigger-extensions` | `018.017`, `018.010`, `018.011` and `018.013` | `018.016` |
-| `018.016` `016-guide-refresh` | `018.001` to `018.015`, each merged, and 017 | None |
+| `018.010` `010-event-intake` | `018.017`, `018.001`, `018.006`, `018.007`, `018.008` and `018.009` | `018.011` and `018.014` |
+| `018.011` `011-declared-chain` | `018.017`, `018.006`, `018.008` and `018.010` | `018.012` and `018.014` |
+| `018.013` `013-grants-and-skills` | `018.017`, `018.001`, `018.008`, `018.009`, `018.012` and `016.004` approved | `018.014` and `018.018` |
+| `018.014` `014-trigger-extensions` | `018.017`, `018.010`, `018.011` and `018.013` | `018.018` |
+| `018.016` `016-guide-refresh` | `018.001` to `018.015` and `018.017` to `018.019`, each merged, and 017 | None |
 
 The table lists the edges that reach this child. The 018 plan holds the full map.
 <!-- /ANCHOR:phase-deps -->

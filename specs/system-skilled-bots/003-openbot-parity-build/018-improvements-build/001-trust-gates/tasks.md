@@ -82,9 +82,9 @@ F=$N/001-trust-gates
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: trust-gates]` to `[built: trust-gates]`. Verify: `rg -c -F '[planned: trust-gates]' $SK/ARCHITECTURE.md` prints nothing.
-- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: trust-gates]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. It starts only after T007 is verified, in the same worker slot. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: trust-gates]` to `[built: trust-gates]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: trust-gates]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: trust-gates]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
@@ -96,7 +96,7 @@ F=$N/001-trust-gates
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
 | W1 | 3 | T001 gate, unlink, lock. T002 its tests. T003 label and `renderEventFields`. T004 their tests. T005 overlay wrap and scroll. T006 its tests | REQ-001 to REQ-006 |
-| W2 | 2 | T007 `prompt-sections.md`. Z1, which starts only after 018.015 has merged, because both write catalog, playbook and `runtime/lib/README.md` pages | REQ-007 |
+| W2 | 2 | T007 `prompt-sections.md`. Z1, which starts only after 018.015 has merged, because both write catalog, playbook and `runtime/lib/README.md` pages. Z1 runs after T007 | REQ-007 |
 | W3 to W5 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 
 The executor is Vibe `deepseek-flash` at max. A failed worker re-runs once on Vibe and then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, and a unit that fails both is held. No two live workers ever write the same file. Tasks that share a file run one after another in one worker slot.
@@ -198,7 +198,7 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] CHK-017 [P0] D1's gate refuses a chat line from an actor off the roster and answers `M14`: `vt channel-link.vitest.ts IO-02` prints `1`
 - [ ] CHK-018 [P0] D4's label wraps the request text of a queued request whose source is not `answer`: `vt dispatch.vitest.ts WF-01` prints `1`
 - [ ] CHK-019 [P0] The child-write bar refuses every write verb inside a bot run (S4): `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`
-- [ ] CHK-020 [P1] D1 leaves `channel-terminal.ts:357` ungated, because its actor is the OS user: `rg -n 'enqueueFromCheckout\(' $RT/lib/channel-terminal.ts` prints one line
+- [ ] CHK-020 [P1] D1 leaves `channel-terminal.ts:357` ungated, because its actor is the OS user. This is a regression guard that passes today and must still pass: `rg -n 'enqueueFromCheckout\(' $RT/lib/channel-terminal.ts` prints one line
 <!-- /ANCHOR:security -->
 
 ---

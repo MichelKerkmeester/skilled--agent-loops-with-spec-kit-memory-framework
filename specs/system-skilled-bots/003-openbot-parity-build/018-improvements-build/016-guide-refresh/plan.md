@@ -154,8 +154,8 @@ The whole-gate checks the goal names:
 
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
-| `018.017` `017-architecture-map` | Internal | Green, merged in W19 | The architecture map, which builds first and shows every connection this child adds, so REQ-012 would have nothing to check |
-| `018.001` to `018.015`, `018.018` and `018.019`, each merged | Internal | Green, merged in W20 to W33 | A guide cannot describe a surface that has not merged, so REQ-005 would have nothing to find |
+| `018.017` `017-architecture-map` | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds, so REQ-012 would have nothing to check |
+| `018.001` to `018.015`, `018.018` and `018.019` | Internal | Yellow | A guide cannot describe a surface that has not merged, so REQ-005 would have nothing to find |
 | `017` `017-user-and-install-guides` | Internal | Green, merged before W34 | There would be no guide to refresh, and REQ-002 and REQ-003 would have nothing to validate |
 | `npm` in `$RT` | Not in scope | N/A | The Files list names no runtime file, so no runtime test and no type check runs |
 | `cargo` | Not in scope | N/A | The crate is not in this child's Files list, so no crate gate runs |
@@ -190,8 +190,25 @@ The whole-gate checks the goal names:
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| `018.001` to `018.015` | 018.017 and 017 merged, in file order | `018.016` |
-| `017` `017-user-and-install-guides` | None, it merges before W34 | `018.016` |
+| `017` `017-user-and-install-guides` | `016`, which merged before it | `018.016` |
+| `018.017` `017-architecture-map` | `017` merged, and `016.004` merged with its `design/interaction-spec.md` and `design/key-map.md` | Every other 018 child |
+| `018.001` `001-trust-gates` | `018.017`, `017` merged and `016.004` approved | `018.003`, `018.006`, `018.007`, `018.010`, `018.013` and `018.018` |
+| `018.002` `002-cli-clarity` | `018.017` and `017` merged | `018.004`, `018.006`, `018.007`, `018.018` and `018.019` |
+| `018.003` `003-screen-fixes` | `018.017`, `018.001` and `016.004` approved | `018.004` |
+| `018.004` `004-routine-clock` | `018.017`, `018.002`, `018.003` and `018.006` | `018.007` and `018.008` |
+| `018.005` `005-recipe-gallery` | `018.017`, `017` merged and `018.015` | `018.006` and `018.019` |
+| `018.006` `006-declared-workflows` | `018.017`, `018.001`, `018.002` and `018.005` | `018.004`, `018.010`, `018.011` and `018.019` |
+| `018.007` `007-channel-health` | `018.017`, `018.001`, `018.002` and `018.004` | `018.008`, `018.009`, `018.010`, `018.012` and `018.018` |
+| `018.008` `008-record-provenance` | `018.017`, `018.004` and `018.007` | `018.009`, `018.010`, `018.011`, `018.012` and `018.013` |
+| `018.009` `009-screen-commands` | `018.017`, `018.007`, `018.008` and `016.004` approved | `018.010`, `018.013` and `018.019` |
+| `018.010` `010-event-intake` | `018.017`, `018.001`, `018.006`, `018.007`, `018.008` and `018.009` | `018.011` and `018.014` |
+| `018.011` `011-declared-chain` | `018.017`, `018.006`, `018.008` and `018.010` | `018.012` and `018.014` |
+| `018.012` `012-channel-messages` | `018.017`, `018.007`, `018.008` and `018.011` | `018.013` and `018.018` |
+| `018.013` `013-grants-and-skills` | `018.017`, `018.001`, `018.008`, `018.009`, `018.012` and `016.004` approved | `018.014` and `018.018` |
+| `018.014` `014-trigger-extensions` | `018.017`, `018.010`, `018.011` and `018.013` | `018.018` |
+| `018.015` `015-create-mode-rename` | `018.017` and `017` merged | `018.005`, `018.019` and `018.016` |
+| `018.018` `018-channel-setup` | `018.017`, `018.001`, `018.002`, `018.007`, `018.012`, `018.013` and `018.014` | `018.019` |
+| `018.019` `019-first-run-setup` | `018.017`, `018.002`, `018.005`, `018.006`, `018.009`, `018.015` and `018.018` | `018.016` |
 | `018.016` `016-guide-refresh` | `018.001` to `018.015` and `018.017` to `018.019`, each merged, and 017 | None |
 
 The table lists the edges that reach this child. The 018 plan holds the full map.

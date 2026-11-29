@@ -84,7 +84,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] Read 007's job functions and the provider docs, and record one row per channel with its URLs in `$F/decision-record.md`. Verify: `rg -c '^\| (telegram\|slack\|signal\|whatsapp) \|' $F/decision-record.md` prints `4`.
+- [ ] T001 [W1] Read 007's job functions and the provider docs, and record one row per channel with its URLs in `$F/decision-record.md`. Verify: `rg -c '^\| (telegram|slack|signal|whatsapp) \|' $F/decision-record.md` prints `4`.
 - [ ] T002 [W2] [P] `setup-steps.ts`, `state-root.ts` and tests, in `$RT/lib/setup-steps.ts`, `$RT/lib/state-root.ts` and `$RT/tests/setup-steps.vitest.ts`. Verify: REQ-005 `vt setup-steps.vitest.ts CS-02` prints `1`.
 - [ ] T003 [W2] [P] `host-tools.ts`, in `$RT/lib/host-tools.ts`. Verify: `rg -c 'signal-cli' $RT/lib/host-tools.ts` prints at least `1` and `rg -c 'cloudflared' $RT/lib/host-tools.ts` prints at least `1`.
 - [ ] T004 [W2] [P] The six asset files, in `$SK/assets/channels/slack-app-manifest.yaml`, `$SK/assets/channels/telegram.md`, `$SK/assets/channels/slack.md`, `$SK/assets/channels/signal.md`, `$SK/assets/channels/whatsapp.md` and `$SK/assets/channels/README.md`. Verify: REQ-007 `rg -c -e 'socket_mode_enabled: true' -e 'chat:write' -e 'im:history' -e 'message.im' $SK/assets/channels/slack-app-manifest.yaml` prints `4`, and `vt channel-setup.vitest.ts CS-04` prints `1` once T007's tests exist.
@@ -101,9 +101,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z1 [W5] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 [W5] Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: channel-setup]` to `[built: channel-setup]`. Verify: `rg -c -F '[planned: channel-setup]' $SK/ARCHITECTURE.md` prints nothing.
-- [ ] Z2 [W6 to W8] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: channel-setup]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z1 [W5] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. It starts only after T010 is verified, in the same worker slot. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] Z5 [W5] Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: channel-setup]` to `[built: channel-setup]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: channel-setup]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [ ] Z2 [W6 to W8] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: channel-setup]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 [W6 to W8] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 [W6 to W8] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
@@ -118,7 +118,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 | W2 | 4 | T002 `setup-steps.ts`, `state-root.ts` and tests. T003 `host-tools.ts`. T004 the six asset files. T005 `installer.ts` and `plist-render.ts` service jobs with tests | REQ-005, REQ-007, REQ-011 |
 | W3 | 2 | T006 `channel-setup.ts`, four sequential briefs, one per channel. T007 fixtures and `channel-setup.vitest.ts` | REQ-004, REQ-006, REQ-008 to REQ-010, REQ-013, REQ-014 |
 | W4 | 2 | T008 `bots.cjs`: the bar, parsing, the verb, `confirmChange`, usage. T009 `cli-channel-setup.vitest.ts` | REQ-001 to REQ-003, REQ-012 |
-| W5 | 3 | T010 contracts and `lib/README.md`. Z1. Z5 | REQ-015 |
+| W5 | 3 | T010 contracts and `lib/README.md`. Z1. Z5. Z1 runs after T010 | REQ-015 |
 | W6 to W8 | 1 | Z2, Z3, Z4 | Tail verifies |
 
 Vibe `deepseek-flash` at max. A failed worker re-runs once on Vibe, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`. A unit that fails both is held.

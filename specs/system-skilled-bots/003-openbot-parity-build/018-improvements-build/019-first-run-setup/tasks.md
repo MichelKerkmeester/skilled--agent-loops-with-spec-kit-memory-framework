@@ -94,7 +94,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] T008 [W4] [P] The `/doctor:bots` files and `_routes.yaml`, in `.skilled/commands/doctor/bots.md`, `.skilled/commands/doctor/_routes.yaml`, `.skilled/commands/doctor/assets/doctor-bots-auto.yaml`, `.skilled/commands/doctor/assets/doctor-bots-confirm.yaml` and `.skilled/commands/doctor/assets/doctor-bots-presentation.txt`. Verify: REQ-016 `rg -c -F 'bots.cjs setup --check --json' .skilled/commands/doctor/_routes.yaml` prints `1` and `rg -c -F 'node .skilled/bin/bots.cjs setup' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1`.
 - [ ] T009 [W4] [P] The `/doctor:install` files, the contract test and the `/doctor:setup` row, in `.skilled/commands/doctor/install.md`, `.skilled/commands/doctor/assets/doctor-install.yaml`, `.skilled/commands/doctor/assets/doctor-install-presentation.txt`, `.skilled/commands/doctor/assets/doctor-setup-presentation.txt`, `.skilled/commands/doctor/scripts/tests/doctor-install-contract.test.cjs` and the runtime mirrors. Verify: REQ-015 `rg -c -F '6) /doctor:bots --root <dir>' .skilled/commands/doctor/assets/doctor-install-presentation.txt` prints `1` and `node --test .skilled/commands/doctor/scripts/tests/doctor-install-contract.test.cjs` exits 0.
 - [ ] T010 [W4] [P] Contracts and `lib/README.md`, in `$P/contracts/refusals.md`, `$P/contracts/cli-json.md`, `$P/contracts/records.md` and `$RT/lib/README.md`. Verify: REQ-017 `rg -c -F 'bots setup --check --json' $P/contracts/cli-json.md` and `rg -c 'first-run' $P/contracts/records.md` each print at least `1`.
-- [ ] Z5 [W5] Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: first-run-setup]` to `[built: first-run-setup]`. Verify: `rg -c -F '[planned: first-run-setup]' $SK/ARCHITECTURE.md` prints nothing.
+- [ ] Z5 [W5] Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: first-run-setup]` to `[built: first-run-setup]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: first-run-setup]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -102,8 +102,8 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z1 [W4] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. This child's Z1 also covers the doctor skill's README and playbook pages and the mirrors. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z2 [W6 to W8] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: first-run-setup]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z1 [W4] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. This child's Z1 also covers the doctor skill's README and playbook pages and the mirrors. It starts only after T010 is verified, in the same worker slot. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] Z2 [W6 to W8] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: first-run-setup]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 [W6 to W8] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 [W6 to W8] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
@@ -117,7 +117,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 | W1 | 1 | T001 read and record: 005's instantiate exports, 002's `skilledTree` key, 009's first-run page, 018's engine exports, the doctor contract test's step table | `ls $F/scratch/surface.md` exits 0 |
 | W2 | 3 | T002 `setup-bootstrap.cjs` and its test. T003 `first-run-setup.ts`, five sequential briefs. T004 its tests, plus the `cargo` row | REQ-003 to REQ-009, REQ-011, REQ-014 |
 | W3 | 3 | T005 `bots.cjs`: the verb, usage, the `ui` offer. T006 `cli-setup` and `cli-ui` tests. T007 the crate line and its test | REQ-001, REQ-002, REQ-010, REQ-012, REQ-013 |
-| W4 | 4 | T008 the `/doctor:bots` files and `_routes.yaml`. T009 the `/doctor:install` files, the contract test and the `/doctor:setup` row. T010 contracts and `lib/README.md`. Z1, which also covers the doctor skill's README and playbook pages and the mirrors | REQ-015 to REQ-017 |
+| W4 | 4 | T008 the `/doctor:bots` files and `_routes.yaml`. T009 the `/doctor:install` files, the contract test and the `/doctor:setup` row. T010 contracts and `lib/README.md`. Z1, which also covers the doctor skill's README and playbook pages and the mirrors. Z1 runs after T010 | REQ-015 to REQ-017 |
 | W5 | 1 | Z5 | The 017 loops print nothing |
 | W6 to W8 | 1 | Z2, Z3, Z4 | Tail verifies |
 
@@ -301,7 +301,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 ## L3+: Compliance Verification
 
 - [ ] CHK-035 [P1] The phase adds no dependency: D3 runs `npm ci --prefix` on the two existing runtime roots and names no new package
-- [ ] CHK-036 [P1] No task writes a secret or the state root: D13 keeps the state root, records, memory and other secrets out of `--remove`, and one manual line names the state root
+- [ ] CHK-036 [P1] `--remove` never touches the state root: D13 keeps the state root, records, memory and other secrets out of `--remove`, and one manual line names the state root
 <!-- /ANCHOR:compliance-verify -->
 
 ---

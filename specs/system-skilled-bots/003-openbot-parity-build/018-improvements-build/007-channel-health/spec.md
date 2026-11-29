@@ -56,8 +56,8 @@ This is **Phase 7** of the 018 improvements build, a phase parent with nineteen 
 
 **Dependencies**:
 - `018.017`: the architecture map, which builds first and shows every connection this child adds.
-- `018.001`: 017 merged.
-- `018.002`: 017 merged.
+- `018.001`: the roster gate in `channel-link.ts` and the transports, in file order.
+- `018.002`: the `--json` error object and `installer.ts`, in file order.
 - `018.004`: 018.002, 018.003 and 018.006 (file order).
 
 **Deliverables**:
@@ -83,7 +83,7 @@ Keep channel listeners alive, show whether each is up, and print the channel sig
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
 
 ```text
 $ rg -c listenLeaseFile $RT/lib/channel.ts
@@ -138,7 +138,7 @@ $ rg -c KeepAlive $RT/lib/plist-render.ts
 | `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Modify | The plist holds `KeepAlive` (REQ-002) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel.ts` | Modify | Health is read from the listen lease (D1) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts` | Modify | A group link prints one warning line (D3) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts`, `channel-telegram.ts`, `channel-terminal.ts` and `channel-whatsapp.ts` | Modify | The receipt line is queued before the reply (D4) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts`, `channel-telegram.ts`, `channel-signal.ts` and `channel-whatsapp.ts` | Modify | The receipt line is queued before the reply (D4) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Modify | Prints up-since or down (D2) |
 | `.skilled/bin/bots.cjs` | Modify | `channel list --json` carries `held` and `notApprover` (D5) |
 | `.skilled/crates/bots-tui/src/view/header.rs` | Modify | The header draws the listener state (REQ-003) |
@@ -165,13 +165,13 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | IO-13 | With no listener, `bots channel list --json` reports `listener: down` | `vt cli-channel.vitest.ts IO-13` |
-| REQ-002 | IO-13 | `schedule install listen:telegram` renders a plist with `KeepAlive`, and uninstall removes it | `vt installer.vitest.ts IO-13` |
+| REQ-001 | IO-13 | With no listener, `bots channel list --json` reports `listener: down` | `vt cli-channel.vitest.ts IO-13` prints `1` |
+| REQ-002 | IO-13 | `schedule install listen:telegram` renders a plist with `KeepAlive`, and uninstall removes it | `vt installer.vitest.ts IO-13` prints `1` |
 | REQ-003 | IO-13 | The header draws the listener state | `ct io_13_` prints at least `1` |
-| REQ-004 | IO-20 | Linking a group prints the warning, a direct chat prints none | `vt channel-link.vitest.ts IO-20` |
-| REQ-005 | IO-10 | A chat with one open prompt prints a held line and a `held` count | `vt cli-channel.vitest.ts IO-10` |
-| REQ-006 | IO-19 | Every transport queues the receipt before the reply | `vt channel-conformance.vitest.ts IO-19` |
-| REQ-007 | IO-35 | After two refused answers, the JSON holds that actor with count 2 and a last attempt time | `vt cli-channel.vitest.ts IO-35` |
+| REQ-004 | IO-20 | Linking a group prints the warning, a direct chat prints none | `vt channel-link.vitest.ts IO-20` prints `1` |
+| REQ-005 | IO-10 | A chat with one open prompt prints a held line and a `held` count | `vt cli-channel.vitest.ts IO-10` prints `1` |
+| REQ-006 | IO-19 | Every transport queues the receipt before the reply | `vt channel-conformance.vitest.ts IO-19` prints `1` |
+| REQ-007 | IO-35 | After two refused answers, the JSON holds that actor with count 2 and a last attempt time | `vt cli-channel.vitest.ts IO-35` prints `1` |
 
 Each `vt` check prints `1`.
 
@@ -210,7 +210,7 @@ None. Every requirement above is P0.
 | Dependency | `018.004` | This child cannot start until 018.004 has merged | It merges first, in file order |
 | Risk | The CI design guard diffs the crate fixtures against their packet copies | Med | Change both `status.json` copies in one commit, because `.github/workflows/bots-runtime.yml:180-189` diffs them |
 | Risk | Additive JSON without a contract bump | High | Re-run `rg deny_unknown_fields $CR/src`, which prints nothing today, so 018 D6 holds |
-| Risk | `bots.cjs` has eleven owners across W21 to W31 | High | One wave each, and a held runtime unit holds every later one |
+| Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each, and a held runtime unit holds every later one |
 | Risk | A Vibe worker invents a line or flag | Med | Z2 and each child's row tests, with briefs that name the exact REQ text |
 <!-- /ANCHOR:risks -->
 
@@ -257,7 +257,7 @@ None. Every requirement above is P0.
 |---------|-------------|--------|------------|------------|
 | R-001 | The CI design guard diffs the crate fixtures against their packet copies | M | M | Change both `status.json` copies in one commit, because `.github/workflows/bots-runtime.yml:180-189` diffs them |
 | R-002 | Additive JSON without a contract bump | H | L | Re-run `rg deny_unknown_fields $CR/src`, which prints nothing today, so 018 D6 holds |
-| R-003 | `bots.cjs` has eleven owners across W21 to W31 | H | M | One wave each, and a held runtime unit holds every later one |
+| R-003 | `bots.cjs` has twelve owners across W21 to W33 | H | M | One wave each, and a held runtime unit holds every later one |
 | R-004 | A Vibe worker invents a line or flag | M | M | Z2 and each child's row tests, with briefs that name the exact REQ text |
 
 ---

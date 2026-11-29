@@ -90,7 +90,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] T004 [W2] [P] `installer.ts` (`$RT/lib/installer.ts`, `$RT/tests/installer.vitest.ts`). Verify: `vt installer.vitest.ts IO-37` prints `1` (REQ-004).
 - [ ] T005 [W2] [P] `bot-check.cjs`, fixtures and template (`$SK/scripts/bot-check.cjs` and its fixtures, `$SK/assets/bot-template.txt`, `$RT/tests/bot-check.vitest.ts`). Verify: `vt bot-check.vitest.ts IO-37` prints `1` (REQ-004).
 - [ ] T006 [W3] [P] The reconcile leg in `event-intake.ts` (`$RT/lib/event-intake.ts`). Verify: `vt event-intake.vitest.ts WF-17` prints `1` (REQ-003).
-- [ ] T007 [W3] [P] The reconcile leg's tests and contracts (`$RT/tests/event-intake.vitest.ts`, `$P/contracts/records.md`). Verify: `ls $RT/tests/event-intake.vitest.ts $P/contracts/records.md` exits 0.
+- [ ] T007 [W3] [P] The reconcile leg's tests and contracts (`$RT/tests/event-intake.vitest.ts`, `$P/contracts/records.md`). Verify: `vt event-intake.vitest.ts WF-17` prints `1`, and `rg -c -i 'cursor' $P/contracts/records.md` prints at least `1`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -99,8 +99,8 @@ BLOCKED with its output, holds the unit and stops the wave.
 ## Phase 3: Verification
 
 - [ ] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: trigger-extensions]` to `[built: trigger-extensions]`. Verify: `rg -c -F '[planned: trigger-extensions]' $SK/ARCHITECTURE.md` prints nothing.
-- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: trigger-extensions]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: trigger-extensions]` to `[built: trigger-extensions]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: trigger-extensions]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: trigger-extensions]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
@@ -173,7 +173,7 @@ A task whose verify fails twice is marked `[B]` with its output, and the wave st
 ## Pre-Implementation
 
 - [ ] CHK-001 [P0] T000 wrote a `Base:` line: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
-- [ ] CHK-002 [P0] Each Measured Behavior check of `spec.md` still shows the gap on the merged code: `sed -n 90,100p $RT/lib/routine.ts` still prints `routine-starts-multiple-cron`
+- [ ] CHK-002 [P0] Each Measured Behavior check of `spec.md` still shows the gap on the merged code: `rg -c 'routine-starts-multiple-cron' $RT/lib/routine.ts` prints at least `1`
 - [ ] CHK-003 [P1] The four units in Depends on, `018.017`, `018.010`, `018.011` and `018.013`, are merged into `system-skilled-bots` before W1 starts
 <!-- /ANCHOR:pre-impl -->
 

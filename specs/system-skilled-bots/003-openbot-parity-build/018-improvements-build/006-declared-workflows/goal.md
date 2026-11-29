@@ -56,7 +56,7 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `for r in WF-05 WF-07 WF-03 WF-08 WF-19; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(WF-05|WF-07|WF-03|WF-08|WF-19) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`.
+- [ ] `for r in WF-05 WF-07 WF-03 WF-08; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(WF-05|WF-07|WF-03|WF-08) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
 - [ ] `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
@@ -79,8 +79,8 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017, 018.001, 018.002 and 018.005 have not merged |
-| Build | Pending | Nothing is built at `ba5e43cfd1b`, so every criterion fails today |
+| Depends on | Pending | 018.017, 018.001, 018.002 and 018.005 have not merged. 017 merged as `e96dc2fa237`. |
+| Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
 ### Deviations and findings

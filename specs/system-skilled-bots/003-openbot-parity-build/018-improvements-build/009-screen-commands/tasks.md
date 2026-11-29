@@ -85,12 +85,12 @@ BLOCKED with its output, holds the unit and stops the wave.
 ## Phase 2: Implementation
 
 - [ ] T001 [W1] [P] The delta was written in the plan unit (`$F/design/key-map-delta.md`) and is superseded by the parity key map (Q042). Verify: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` (REQ-006). The check fails until the operator approves the parity key map. T001 waits for that, and the crate wave waits for T001.
-- [ ] T002 [W1] [P] `conversation.ts`, `bots.cjs` and tests (IO-33) (`$RT/lib/conversation.ts`, `$B`, `$RT/tests/cli-chat.vitest.ts`, `$RT/tests/conversation.vitest.ts`). Verify: `vt cli-chat.vitest.ts IO-33` prints `1` (REQ-004), and REQ-006's check already prints `1`.
-- [ ] T003 [W2] [P] IO-12: Turn the palette into a command surface with operator verbs: run now, pause, resume, enable, disable, open item, go to bot (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/cli.rs`, `$CR/tests/render_keys.rs`). It follows the approved parity key map and interaction spec of `016.004`. Verify: `ct io_12_` prints at least `1` (REQ-001).
-- [ ] T004 [W2] [P] IO-25: List ergonomics on every tab: `/` filter, `Enter` drill-in from Activity and Routines, `r` refresh, `j` and `k`, and `?` as a help view (`$CR/src/view/panes.rs`, `$CR/src/view/footer.rs`, `$CR/tests/panes.rs`). It follows the approved parity key map and interaction spec of `016.004`. Verify: `ct io_25_` prints at least `1` (REQ-002).
-- [ ] T005 [W2] [P] IO-30: Add a first-run check page to the screen that names what is installed and what is missing (`$CR/src/view/mod.rs` and one of the three crate test files the Files list names). Verify: `ct io_30_` prints at least `1` (REQ-003).
-- [ ] T006 [W2] [P] IO-33 picker: List a bot's conversations and pick one on the chat tab (`$CR/src/data.rs`, `$CR/tests/chat.rs`). Verify: `ct io_33_` prints at least `1` (REQ-005).
-- [ ] T007 [W3] [P] `$CR/README.md` and contracts (`$CR/README.md`, `$P/contracts/cli-json.md`). Verify: ``rg -n '^\| [^|]+ \| `[rjk/?]` \|' $CR/README.md`` prints one row per new key, so the README key table lists each new key.
+- [ ] T002 [W1] [P] `conversation.ts`, `bots.cjs` and tests (IO-33) (`$RT/lib/conversation.ts`, `$B`, `$RT/tests/cli-chat.vitest.ts`, `$RT/tests/conversation.vitest.ts`). Verify: `vt cli-chat.vitest.ts IO-33` prints `1` (REQ-004). REQ-006 fails until the operator approves the parity key map.
+- [ ] T003 [W2] IO-12: Turn the palette into a command surface with operator verbs: run now, pause, resume, enable, disable, open item, go to bot (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/cli.rs`, `$CR/tests/render_keys.rs`). It follows the approved parity key map and interaction spec of `016.004`. Verify: `ct io_12_` prints at least `1` (REQ-001).
+- [ ] T004 [W2] IO-25: List ergonomics on every tab: `/` filter, `Enter` drill-in from Activity and Routines, `r` refresh, `j` and `k`, and `?` as a help view (`$CR/src/view/panes.rs`, `$CR/src/view/footer.rs`, `$CR/tests/panes.rs`). It follows the approved parity key map and interaction spec of `016.004`. Verify: `ct io_25_` prints at least `1` (REQ-002).
+- [ ] T005 [W2] IO-30: Add a first-run check page to the screen that names what is installed and what is missing (`$CR/src/view/mod.rs` and `$CR/tests/panes.rs`). Verify: `ct io_30_` prints at least `1` (REQ-003).
+- [ ] T006 [W2] IO-33 picker: List a bot's conversations and pick one on the chat tab (`$CR/src/data.rs`, `$CR/tests/chat.rs`). Verify: `ct io_33_` prints at least `1` (REQ-005).
+- [ ] T007 [W3] [P] `$CR/README.md` and contracts (`$CR/README.md`, `$P/contracts/cli-json.md`). Verify: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE" -- $CR/README.md | rg -c '^\+| '` prints at least `6`, one added key-table row for each new key.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -98,9 +98,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z1 (Vibe, 1 worker) Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: screen-commands]` to `[built: screen-commands]`. Verify: `rg -c -F '[planned: screen-commands]' $SK/ARCHITECTURE.md` prints nothing.
-- [ ] Z2 (Fable 5.2 medium, one pass) Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `\| Commit \| Finding \| Regression test \| Fails when reverted \| Model \| Effort \| Verdict \|`. It also checks that Z5 moved every connection this child built to `[built: screen-commands]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z1 (Vibe, 1 worker) Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. It starts only after T007 is verified, in the same worker slot. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: screen-commands]` to `[built: screen-commands]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: screen-commands]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [ ] Z2 (Fable 5.2 medium, one pass) Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `\| Commit \| Finding \| Regression test \| Fails when reverted \| Model \| Effort \| Verdict \|`. It also checks that Z5 moved every connection this child built to `[built: screen-commands]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 (Vibe, one worker per file group) One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 (Orchestrator) Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
@@ -111,9 +111,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 1 | T001 waits for the parity key map of `016.004` to be approved. 009's delta was written in the plan unit and is superseded by that map (Q042). T002 `conversation.ts`, `bots.cjs` and tests (IO-33) | REQ-004, and REQ-006 already prints `1` |
+| W1 | 1 | T001 waits for the parity key map of `016.004` to be approved. 009's delta was written in the plan unit and is superseded by that map (Q042). T002 `conversation.ts`, `bots.cjs` and tests (IO-33) | REQ-004. REQ-006 fails until the parity key map is approved |
 | W2 | 1 | T003 to T006, one crate worker in sequence: IO-12, IO-25, IO-30, IO-33 picker | REQ-001, REQ-002, REQ-003, REQ-005 |
-| W3 | 2 | T007 `$CR/README.md` and contracts. Z1 | The README key table lists each new key |
+| W3 | 2 | T007 `$CR/README.md` and contracts. Z1 runs after T007 | The README key table lists each new key |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 
 The executor is Vibe `deepseek-flash` at max: a failed worker re-runs once on Vibe, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, and a unit that fails both is held. No two live workers ever write the same file. Tasks that share a file run one after another in one worker slot.

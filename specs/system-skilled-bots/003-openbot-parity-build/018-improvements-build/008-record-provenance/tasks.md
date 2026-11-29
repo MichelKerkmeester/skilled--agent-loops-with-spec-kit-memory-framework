@@ -88,7 +88,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] T004 [W1] [P] `run-history.ts` and `request-queue.ts` (IO-15, WF-11), in `$RT/lib/run-history.ts`, `$RT/lib/request-queue.ts`, `$RT/tests/run-history.vitest.ts` and `$RT/tests/request-queue.vitest.ts`. Verify: REQ-002 `vt run-history.vitest.ts IO-15` prints `1`.
 - [ ] T005 [W2] [P] `status.ts` (WF-11, IO-23), in `$RT/lib/status.ts` and `$RT/tests/status.vitest.ts`. Verify: REQ-003 `vt status.vitest.ts WF-11` prints `1`, and REQ-005 `vt status.vitest.ts IO-23` prints `1`.
 - [ ] T006 [W2] [P] `bots.cjs`, five briefs (IO-15), in `$B`. Verify: REQ-008 `SKILLED_BOT_RUN_ID=x node $B runs 2>&1 | head -1 | rg -c -e 'unknown verb' -e 'child-write-refused'` prints nothing.
-- [ ] T007 [W3] [P] Contracts and `lib/README.md` (D1, D2, D4, D6), in `$P/contracts/records.md` sections 2, 4 and 7, `$P/contracts/cli-json.md` and `$RT/lib/README.md`. Verify: `rg -c 'surface' $P/contracts/records.md` prints at least `1`.
+- [ ] T007 [W3] [P] Contracts and `lib/README.md` (D1, D2, D4, D6), in `$P/contracts/records.md` sections 2, 4 and 7, `$P/contracts/cli-json.md` and `$RT/lib/README.md`. Verify: `rg -c -F 'channel:<name>' $P/contracts/records.md` prints at least `1`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -96,9 +96,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z1 [W3] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: record-provenance]` to `[built: record-provenance]`. Verify: `rg -c -F '[planned: record-provenance]' $SK/ARCHITECTURE.md` prints nothing.
-- [ ] Z2 [W4 to W6] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: record-provenance]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z1 [W3] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. It starts only after T007 is verified, in the same worker slot. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: record-provenance]` to `[built: record-provenance]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: record-provenance]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [ ] Z2 [W4 to W6] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: record-provenance]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 [W4 to W6] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 [W4 to W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
@@ -111,7 +111,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 |---|---|---|---|
 | W1 | 4 | T001 `needs-you.ts`, `answer.ts`, `channel-approval.ts`. T002 `run-record.ts`, `status-index.ts`, `runner.ts`. T003 `memory.ts`. T004 `run-history.ts` and `request-queue.ts` | REQ-001, REQ-004, REQ-006 |
 | W2 | 2 | T005 `status.ts`. T006 `bots.cjs`, five briefs | REQ-002, REQ-003, REQ-005, REQ-007, REQ-008 |
-| W3 | 2 | T007 contracts and `lib/README.md`. Z1 | `rg -c 'surface' $P/contracts/records.md` prints at least `1` |
+| W3 | 2 | T007 contracts and `lib/README.md`. Z1 runs after T007 | `rg -c -F 'channel:<name>' $P/contracts/records.md` prints at least `1` |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 
 The executor is Vibe `deepseek-flash` at max, and a failed worker re-runs once on Vibe, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, and a unit that fails both is held. No two live workers ever write the same file. Tasks that share a file run one after another in one worker slot.

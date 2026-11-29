@@ -95,7 +95,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | ClickUp's key is `<webhook_id>:<history_item_id>` | T001 reads GitHub's redelivery doc before the GitHub key is fixed |
 | The intake answers 2xx for a duplicate, a filtered event and a paused or disabled bot | None of the three is an error |
 | Prompt text goes through `renderEventFields` and the untrusted label | The label marks the event fields as untrusted |
-| `GET /healthz` answers 200 and `bots schedule install intake` reuses 007's kept-alive job | The install is 007's kept-alive job, so the intake adds no second one |
+| `GET /healthz` answers 200 and `bots schedule install intake` reuses 007's kept-alive job | The `intake` job id is new, and 007's kept-alive job renderer renders it |
 | A prune removes only markers of sources that sign a timestamp, older than `retention.seenMarkerDays` | ClickUp and GitHub sign no timestamp, so their markers stay |
 <!-- /ANCHOR:decisions -->
 

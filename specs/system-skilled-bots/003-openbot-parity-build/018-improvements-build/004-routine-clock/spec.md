@@ -82,7 +82,7 @@ Each routine shows its next fire, last run and missed slots, sends one failure n
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
 
 ```text
 $ rg -c nextFireAt $RT/lib $B
@@ -138,14 +138,18 @@ $ rg -n "FATIGUE_THRESHOLD = 10" $RT/lib/routine-state.ts
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
 | `.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts` | Modify | A failure message goes out only when the failure streak is one (D1) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts` | Modify | The IO-03 failure-notice test (REQ-001) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Modify | Three failed runs with an `onFailure` target queue exactly one failure entry (REQ-001) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts` | Modify | The state file records the last run id, instant and outcome (D2) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/routine-state.vitest.ts` | Modify | The IO-11, IO-21 and IO-24 tests (REQ-002, REQ-007, REQ-008) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Modify | `nextFireAt`, `lastRun`, `lastFire` and `missed` are additive on each routines row (D3) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Modify | The routines payload carries next fire and last run (REQ-003) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts` | Modify | A skipped slot is reported as missed and never fired (D2) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/slot-lister.ts` | Modify | `bots schedule preview <id>` is a pure read (D4) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts` | Modify | Preview of `0 9 * * 1-5` prints five weekday slots at 09:00 with the zone (REQ-006) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cron-translator.vitest.ts` | Modify | The IO-18 slot test (REQ-006) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Modify | `fatigueThreshold` defaults to 10 (D5) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts` | Modify | The IO-21 threshold key test (REQ-007) |
 | `.skilled/bin/bots.cjs` | Modify | `schedule` stays in `CHILD_REFUSED_VERBS` (D4) |
 | `.skilled/crates/bots-tui/src/model.rs` | Modify | The routines row carries `nextFireAt`, `lastRun`, `lastFire` and `missed` (D3) |
 | `.skilled/crates/bots-tui/src/view/panes.rs` | Modify | The Routines tab draws next fire and last run (REQ-004) |
@@ -168,14 +172,14 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | IO-03 | Three failed runs with an `onFailure` target queue exactly one failure entry | `vt delivery.vitest.ts IO-03` |
-| REQ-002 | IO-11 | The state file holds the last run after one fire, and a skipped slot reads as missed without a run | `vt routine-state.vitest.ts IO-11` |
-| REQ-003 | IO-11 | `bots routines --json` prints a parseable `nextFireAt` later than now and the last run id | `vt cli-run.vitest.ts IO-11` |
+| REQ-001 | IO-03 | Three failed runs with an `onFailure` target queue exactly one failure entry | `vt delivery.vitest.ts IO-03` prints `1` |
+| REQ-002 | IO-11 | The state file holds the last run after one fire, and a skipped slot reads as missed without a run | `vt routine-state.vitest.ts IO-11` prints `1` |
+| REQ-003 | IO-11 | `bots routines --json` prints a parseable `nextFireAt` later than now and the last run id | `vt cli-run.vitest.ts IO-11` prints `1` |
 | REQ-004 | IO-11 | The Routines tab draws next fire and last run | `ct io_11_` prints at least `1` |
-| REQ-005 | IO-08 | The text row prints `what` | `vt cli-run.vitest.ts IO-08` |
-| REQ-006 | IO-18 | Preview of `0 9 * * 1-5` prints five weekday slots at 09:00 with the zone, exits 0 and touches no launchd | `vt cron-translator.vitest.ts IO-18` and `vt cli-run.vitest.ts IO-18` |
-| REQ-007 | IO-21 | A threshold of three fatigues on the third failure, and the question names the dominant reason | `vt routine-state.vitest.ts IO-21` and `vt repo-config.vitest.ts IO-21` |
-| REQ-008 | IO-24 | One call on a twenty-bot repository lists the records folder once | `vt routine-state.vitest.ts IO-24` |
+| REQ-005 | IO-08 | The text row prints `what` | `vt cli-run.vitest.ts IO-08` prints `1` |
+| REQ-006 | IO-18 | Preview of `0 9 * * 1-5` prints five weekday slots at 09:00 with the zone, exits 0 and touches no launchd | `vt cron-translator.vitest.ts IO-18` prints `1` and `vt cli-run.vitest.ts IO-18` prints `1` |
+| REQ-007 | IO-21 | A threshold of three fatigues on the third failure, and the question names the dominant reason | `vt routine-state.vitest.ts IO-21` prints `1` and `vt repo-config.vitest.ts IO-21` prints `1` |
+| REQ-008 | IO-24 | One call on a twenty-bot repository lists the records folder once | `vt routine-state.vitest.ts IO-24` prints `1` |
 
 ### P1 - Required (complete OR user-approved deferral)
 

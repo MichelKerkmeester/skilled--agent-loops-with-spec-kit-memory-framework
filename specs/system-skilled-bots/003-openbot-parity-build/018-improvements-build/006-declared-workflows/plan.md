@@ -42,7 +42,7 @@ Everything that can be declared and checked before any new runtime behaviour: th
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
 ### Definition of Done
-- [ ] Each of WF-05, WF-07, WF-03, WF-08 and WF-19 has a named test and the filtered run reports passing tests
+- [ ] Each of WF-05, WF-07, WF-03 and WF-08 has a named test and the filtered run reports passing tests. WF-19 is checked by REQ-007's text check
 - [ ] The runtime test suite and the type check pass
 - [ ] Both write verbs are still refused `child-write-refused` inside a bot run marker
 - [ ] The manual testing playbook validator passes with 58 scenarios and no violation
@@ -93,7 +93,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` | Owns the `workflow.*` invariant family, seven hard ids and two advisory ids | update | REQ-005: `vt bot-check.vitest.ts WF-08` prints `1` |
 | `.skilled/skills/system-skilled-bots/scripts/fixtures/workflow-*` | Own one defect fixture per hard id | update | REQ-006: `ls -d $SK/scripts/fixtures/workflow-*/ \| rg -c .` prints at least `7` |
 | `.skilled/bin/bots.cjs` | Reads the checker through `bots workflow check`, a pure read | update | REQ-001 and REQ-008: the verb exits 0 on a valid file and stays open inside a bot run |
-| `.skilled/commands/doctor/assets/doctor-bots-presentation.txt` | Reads the findings and prints them beside the bot findings | update | REQ-007: `rg -c -i 'workflow' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` |
+| `.skilled/commands/doctor/assets/doctor-bots-presentation.txt` | Reads the findings and prints them beside the bot findings | update | REQ-007: `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Reads the event start fields | update | REQ-004 |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` | Reads the `bots workflow check` output | update | REQ-001 |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md` | Reads `routine-event-source-unknown` | update | REQ-004 |
@@ -134,7 +134,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | REQ-004 | `.skilled/skills/system-skilled-bots/runtime/tests/definition.vitest.ts` and `.skilled/skills/system-skilled-bots/runtime/tests/routine.vitest.ts` | `describe('WF-07 ...')` in both | A ClickUp `taskStatusUpdated` event start on `history_items.0.after.status` parses, and an unknown source is refused by name |
 | REQ-005 | `.skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts` | `describe('WF-08 ...')` | A step naming a missing bot prints a `FAIL` line with `workflow.step-bot-unknown` and exits 1 |
 | REQ-006 | `.skilled/skills/system-skilled-bots/scripts/fixtures/workflow-*` | No test: `ls -d $SK/scripts/fixtures/workflow-*/ \| rg -c .` prints at least `7` | Seven hard ids each have a fixture |
-| REQ-007 | `.skilled/commands/doctor/assets/doctor-bots-presentation.txt` | No test: `rg -c -i 'workflow' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` | The doctor presentation has a workflow section |
+| REQ-007 | `.skilled/commands/doctor/assets/doctor-bots-presentation.txt` | No test: `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` | The doctor presentation has a workflow section |
 | REQ-008 | `.skilled/bin/bots.cjs` | No test: `SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 \| rg -c 'child-write-refused'` prints nothing | The read verb stays open inside a bot run |
 
 Whole-gate checks the goal names:
@@ -154,10 +154,10 @@ Whole-gate checks the goal names:
 
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
-| 018.017 | Internal | Green | This child cannot start, because 018.017 is the architecture map, which builds first and shows every connection this child adds |
-| 018.001 | Internal | Green | This child cannot start, because 018.001 supplies the merged 017 state and W22 starts only after it has merged |
-| 018.002 | Internal | Green | This child cannot start, because 018.002 supplies the merged 017 state and W22 starts only after it has merged |
-| 018.005 | Internal | Green | This child cannot start, because 018.005 supplies the command, mode and packet folder already named `create`, so `$SK/bots-create/references/bot-definition.md` is the path this child edits |
+| 018.017 | Internal | Yellow | This child cannot start, because 018.017 is the architecture map, which builds first and shows every connection this child adds |
+| 018.001 | Internal | Yellow | This child cannot start, because 018.001 supplies the roster gate and the untrusted-event label, so a `workflow.*` finding names an actor the roster knows. W22 starts only after it has merged |
+| 018.002 | Internal | Yellow | This child cannot start, because 018.002 supplies the `--json` error object and the named refusals, so a single failed invariant leads the refusal line. W22 starts only after it has merged |
+| 018.005 | Internal | Yellow | This child cannot start, because 018.005 supplies the command, mode and packet folder already named `create`, so `$SK/bots-create/references/bot-definition.md` is the path this child edits |
 | `npm` in `.skilled/skills/system-skilled-bots/runtime` | Internal | Green | The runtime tests and the type check cannot run |
 | `node` for `.skilled/bin/bots.cjs` | Internal | Green | The CLI checks cannot run |
 
@@ -184,11 +184,11 @@ Whole-gate checks the goal names:
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| 018.017 | None in this child | 018.006 |
-| 018.001 | None in this child | 018.006 |
-| 018.002 | None in this child | 018.006 |
-| 018.005 | None in this child | 018.006 |
-| 018.006 (this child) | 018.017, 018.001, 018.002, 018.005 | 018.004, 018.010, 018.011, 018.016 |
+| 018.017 | 017 merged, and 016.004 merged with its `design/interaction-spec.md` and `design/key-map.md` | Every other 018 child |
+| 018.001 | 018.017, 017 merged and 016.004 approved | 018.003, 018.006, 018.007, 018.010, 018.013 and 018.018 |
+| 018.002 | 018.017 and 017 merged | 018.004, 018.006, 018.007, 018.018 and 018.019 |
+| 018.005 | 018.017, 017 merged and 018.015 | 018.006 and 018.019 |
+| 018.006 (this child) | 018.017, 018.001, 018.002 and 018.005 | 018.004, 018.010, 018.011 and 018.019 |
 <!-- /ANCHOR:phase-deps -->
 
 ---
@@ -260,7 +260,7 @@ Z4 gates
 | Milestone | Description | Success Criteria | Target |
 |-----------|-------------|------------------|--------|
 | M1 | Setup done | `Base: <sha>` is written in `implementation-summary.md` | W1 |
-| M2 | The last build wave verified | REQ-001 to REQ-003, REQ-007 and REQ-008: `vt workflow.vitest.ts WF-03`, `vt workflow.vitest.ts WF-05` and `vt workflow.vitest.ts "WF-05 precheck gate"` each print `1`, `rg -c -i 'workflow' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` and `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs workflow check 2>&1 \| rg -c 'child-write-refused'` prints nothing | W3 |
+| M2 | The last build wave verified | REQ-001 to REQ-003, REQ-007 and REQ-008: `vt workflow.vitest.ts WF-03`, `vt workflow.vitest.ts WF-05` and `vt workflow.vitest.ts "WF-05 precheck gate"` each print `1`, `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` and `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs workflow check 2>&1 \| rg -c 'child-write-refused'` prints nothing | W3 |
 | M3 | The tail done | S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W7 |
 <!-- /ANCHOR:milestones -->
 

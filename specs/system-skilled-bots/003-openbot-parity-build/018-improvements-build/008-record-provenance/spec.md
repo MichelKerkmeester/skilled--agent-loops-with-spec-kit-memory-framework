@@ -89,7 +89,7 @@ Records name the surface, run, event and workflow they came from, and runs and l
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
 
 ```text
 $ rg -c quarantin $RT/lib/status.ts
@@ -182,13 +182,13 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | IO-14 | A chat answer and a terminal answer store different `surface` values, and the item read returns them | `vt answer.vitest.ts IO-14` |
-| REQ-002 | IO-15 | `bots runs` prints one line per record, newest first | `vt run-history.vitest.ts IO-15` |
-| REQ-003 | WF-11 | After an enqueue for a paused bot is drained, `bots status` prints one quarantined request with reason `paused` | `vt status.vitest.ts WF-11` |
-| REQ-004 | IO-22 | A confirmed proposal raised by run R stores R | `vt memory.vitest.ts IO-22` |
-| REQ-005 | IO-23 | A finished run row prints its duration | `vt status.vitest.ts IO-23` |
-| REQ-006 | WF-14 | A run drained from `enqueue --event-id` shows the event key. A `bots run` run shows null for both | `vt run-record.vitest.ts WF-14` |
-| REQ-007 | IO-34 | Unregistering an identity with two rows prints two | `vt status-index.vitest.ts IO-34` |
+| REQ-001 | IO-14 | A chat answer and a terminal answer store different `surface` values, and the item read returns them | `vt answer.vitest.ts IO-14` prints `1` |
+| REQ-002 | IO-15 | `bots runs` prints one line per record, newest first | `vt run-history.vitest.ts IO-15` prints `1` |
+| REQ-003 | WF-11 | After an enqueue for a paused bot is drained, `bots status` prints one quarantined request with reason `paused` | `vt status.vitest.ts WF-11` prints `1` |
+| REQ-004 | IO-22 | A confirmed proposal raised by run R stores R | `vt memory.vitest.ts IO-22` prints `1` |
+| REQ-005 | IO-23 | A finished run row prints its duration | `vt status.vitest.ts IO-23` prints `1` |
+| REQ-006 | WF-14 | A run drained from `enqueue --event-id` shows the event key. A `bots run` run shows null for both | `vt run-record.vitest.ts WF-14` prints `1` |
+| REQ-007 | IO-34 | Unregistering an identity with two rows prints two | `vt status-index.vitest.ts IO-34` prints `1` |
 | REQ-008 | IO-15 | `runs` is not refused inside a bot run | `SKILLED_BOT_RUN_ID=x node $B runs 2>&1 \| head -1 \| rg -c -e 'unknown verb' -e 'child-write-refused'` prints nothing |
 
 ### P1 - Required (complete OR user-approved deferral)
@@ -225,7 +225,7 @@ None. Every requirement above is P0.
 | Dependency | 018.007 | The child cannot start, because its wave W25 follows 018.007's wave W24 | The wave order puts W24 ahead of W25 |
 | Risk | Additive JSON without a contract bump | High | 018 D6 rests on `rg deny_unknown_fields $CR/src` printing nothing, which it does today. Re-run it |
 | Risk | A Vibe worker invents a line or flag | Med | Z2 and each child's row tests. Briefs name the exact REQ text |
-| Risk | `bots.cjs` has eleven owners | High | One wave each. A held runtime unit holds every later one |
+| Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each. A held runtime unit holds every later one |
 <!-- /ANCHOR:risks -->
 
 ---
@@ -271,7 +271,7 @@ None. Every requirement above is P0.
 |---------|-------------|--------|------------|------------|
 | R-001 | Additive JSON without a contract bump | H | M | 018 D6 rests on `rg deny_unknown_fields $CR/src` printing nothing, which it does today. Re-run it |
 | R-002 | A Vibe worker invents a line or flag | M | M | Z2 and each child's row tests. Briefs name the exact REQ text |
-| R-003 | `bots.cjs` has eleven owners | H | M | One wave each. A held runtime unit holds every later one |
+| R-003 | `bots.cjs` has twelve owners across W21 to W33 | H | M | One wave each. A held runtime unit holds every later one |
 
 ---
 

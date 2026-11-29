@@ -206,7 +206,7 @@
     ],
     "causal_summary": "Three paths let someone other than the operator shape a run, or let an operator approve unread",
     "created_at": "2026-11-29T18:40:55Z",
-    "last_save_at": "2026-11-29T21:16:55.883Z",
+    "last_save_at": "2026-11-29T22:12:52.339Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d8a1551fe01bbbdee2883f8ad7ee5ebbf221e076f24087ba938dd086eb21f2b7",
+    "source_fingerprint": "sha256:9d7b18a23a3036bc96a5a775866294931dbbb1cbec8b3bf561458a2187579d51",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "bbde19f106b713795cdae91107799c375fdea1f78150ecea51cf116601d1fce9",
-      "plan.md": "fa9bbf979f4503d1f4e4bc511ab73552f0fe68742ad5b51eb3c7aac73584de17",
-      "tasks.md": "8e4e87caaf22792517b610358b0fa439a754f75ce528a09d38aeeb9ba0a18858",
-      "implementation-summary.md": "be0c50a131f489d009f500687e061a3a5c8a99d4dd526f34ec7bc4d2cca74eee"
+      "spec.md": "94370becd6e51e959f27ce172d268d306be13a2d3df91185779b130ec752c95d",
+      "plan.md": "404f9747d9e85d27a2f6f5c8f8b9d082801b24b22605b8618a5c23cc7eb214d7",
+      "tasks.md": "1a2fba61d2af458aea25faa8857f253a6a71cf0bdb1306821765232ef6bebce2",
+      "implementation-summary.md": "3bc714fc86912873f95441972026a477e7f410739b1915b319a20c35c537898e"
     },
     "last_active_at": null
   }

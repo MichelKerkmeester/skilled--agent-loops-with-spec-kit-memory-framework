@@ -228,13 +228,13 @@ Every row test is a vitest test in `$RT/tests/` whose top-level `describe` start
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| `018.017` `017-architecture-map` | 017 merged | This child |
-| `018.002` `002-cli-clarity` | `018.017` and 017 merged | This child |
-| `018.005` `005-recipe-gallery` | `018.017`, 017 merged and `018.015` | This child |
-| `018.006` `006-declared-workflows` | `018.017`, `018.001`, `018.002` and `018.005` | This child |
-| `018.009` `009-screen-commands` | `018.017`, `018.007` and `018.008`. The parity key map is approved (Q042) | This child |
-| `018.015` `015-create-mode-rename` | `018.017`, and 017 merged | This child |
-| `018.018` `018-channel-setup` | `018.017`, `018.001`, `018.002`, `018.007`, `018.012`, `018.013` and `018.014` | This child |
+| `018.017` `017-architecture-map` | 017 merged, and 016.004 merged with its `design/interaction-spec.md` and `design/key-map.md` | Every other 018 child |
+| `018.002` `002-cli-clarity` | `018.017` and 017 merged | `018.004`, `018.006`, `018.007`, `018.018` and `018.019` |
+| `018.005` `005-recipe-gallery` | `018.017`, 017 merged and `018.015` | `018.006` and `018.019` |
+| `018.006` `006-declared-workflows` | `018.017`, `018.001`, `018.002` and `018.005` | `018.004`, `018.010`, `018.011` and `018.019` |
+| `018.009` `009-screen-commands` | `018.017`, `018.007` and `018.008`. It needs the parity key map approved (Q042) | `018.010`, `018.013` and `018.019` |
+| `018.015` `015-create-mode-rename` | `018.017` and 017 merged | `018.005`, `018.019` and `018.016` |
+| `018.018` `018-channel-setup` | `018.017`, `018.001`, `018.002`, `018.007`, `018.012`, `018.013` and `018.014` | `018.019` |
 | `018.019` `019-first-run-setup` | `018.017`, `018.002`, `018.005`, `018.006`, `018.009`, `018.015` and `018.018` | `018.016` |
 | `018.016` `016-guide-refresh` | `018.001` to `018.015` and `018.017` to `018.019`, each merged, and 017 | None |
 <!-- /ANCHOR:phase-deps -->

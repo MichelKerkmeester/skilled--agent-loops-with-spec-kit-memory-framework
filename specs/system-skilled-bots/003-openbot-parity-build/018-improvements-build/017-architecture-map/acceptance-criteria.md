@@ -70,13 +70,14 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-004 | REQ-004 | Given `ARCHITECTURE.md`, When it is searched for a spec id, a `specs/` path, phase talk or the word `packet`, Then it holds none of them | V-004 below exits 1 | Unmet | - |
 | AC-005 | REQ-005 | Given every module in `runtime/lib/*.ts`, When `ARCHITECTURE.md` is searched, Then each module is named there | V-005 below prints nothing | Unmet | - |
 | AC-006 | REQ-006 | Given every top-level verb in `bots --help`, When `ARCHITECTURE.md` is searched, Then each verb is named there | V-006 below prints nothing | Unmet | - |
-| AC-007 | REQ-007 | Given every connection `ARCHITECTURE.md` claims, When a fresh Opus high review checks them against the code, Then it passes them all | `rg -c '^Final verdict: PASS$' $F/evidence/review.md` prints `1` | Unmet | - |
+| AC-007 | REQ-007 | Given every connection `ARCHITECTURE.md` claims, When a fresh Opus high review checks them against the code, Then it passes them all, with one review row for each of the twelve parts | `rg -c '^Final verdict: PASS$' $F/evidence/review.md` prints `1`, and `for p in P01 P02 P03 P04 P05 P06 P07 P08 P09 P10 P11 P12; do rg -q "^\| $p \|" $F/evidence/review.md \|\| echo "no review row for $p"; done` prints nothing | Unmet | - |
 | AC-008 | REQ-008 | Given `assets/architecture-map.html`, When it is opened, Then it is a standalone document that draws an SVG | V-008 below prints `1`, and `rg -c '<svg' $SK/assets/architecture-map.html` prints at least `1` | Unmet | - |
-| AC-009 | REQ-009 | Given `README.md` and `SKILL.md`, When both are read, Then each links both product files and the routing files stay unchanged | `rg -c -e 'ARCHITECTURE\.md' -e 'architecture-map\.html' $SK/README.md $SK/SKILL.md` prints at least `1` for each file, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, and V-009 below prints `1` | Unmet | - |
+| AC-009 | REQ-009 | Given `README.md` and `SKILL.md`, When both are read, Then each links both product files and the routing files stay unchanged | `rg -l 'ARCHITECTURE\.md' $SK/README.md $SK/SKILL.md \| rg -c .` prints `2`, and `rg -l 'architecture-map\.html' $SK/README.md $SK/SKILL.md \| rg -c .` prints `2`, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, and V-009 below prints `1` | Unmet | - |
 | AC-010 | REQ-010 | Given every plan conflict the writer found, When `evidence/plan-conflicts.md` is read, Then no row reads `open` and each is fixed in its child's spec docs | `ls $F/evidence/plan-conflicts.md` exits 0, and `rg -c '\| open \|$' $F/evidence/plan-conflicts.md` prints nothing | Unmet | - |
 | AC-011 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+| AC-012 | REQ-011 | Given `ARCHITECTURE.md`, When its planned connections are read, Then each of the seven carries its tag | The tags check prints nothing | Unmet | - |
 
-None can pass early: each names code, a test or an evidence file the build has not written yet.
+The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
 **V-004.** This checks `ARCHITECTURE.md` for a spec id, a `specs/` path, phase talk or the word `packet` and exits 1 printing nothing.
 
@@ -106,6 +107,12 @@ head -1 $SK/assets/architecture-map.html | rg -c -i '^<!doctype html>'
 
 ```bash
 node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK | rg -c '^OK: parent-skill-check'
+```
+
+**The tags check.** This checks that each of the seven planned connections carries its tag in `ARCHITECTURE.md` and prints nothing.
+
+```bash
+for t in event-intake declared-chain declared-workflows grants-and-skills record-provenance channel-health create-mode-rename; do rg -q -F "[planned: $t]" $SK/ARCHITECTURE.md || echo "no tag $t"; done
 ```
 
 ### Status values

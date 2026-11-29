@@ -48,7 +48,6 @@ Frozen choices. Changing one is an amendment.
 | D5 | A planned connection is tagged `[planned: <child slug>]` and a built one `[built: <child slug>]`. A `Waived` row shows no connection. Every current-state claim cites `path:line`. |
 | D6 | The docs are in product voice, as 017's guides are: no spec id, no `specs/` path, no phase talk and the word "packet" is not used (a mode lives in a "mode folder"). |
 | D7 | The writer lists every place a later child's plan gets a connection wrong in `evidence/plan-conflicts.md`, one row per conflict ending `\| open \|` or `\| fixed \|`. It also covers `018-channel-setup` and `019-first-run-setup`, and reads the parity interaction spec and key map of `016.004`. Each is fixed in that child's spec docs through a Vibe brief before that child builds. |
-| D9 | Neither file writes `bots:author`, `bots-author` or a double-quoted `"author"`, not even as a former name, because the rename child's clean-rename check reads every file under `.skilled`. A failure class is written in backticks, never in double quotes. |
 | D8 | The skill-root entry follows `.skilled/repo-rules/skill-hub-routing.md` as 017 did: no mode, router or manifest file changes, so `generate-leaf-manifest.cjs --check` and `parent-skill-check.cjs` still pass. |
 
 <!-- /ANCHOR:directive -->
@@ -62,8 +61,8 @@ Frozen choices. Changing one is an amendment.
 - [ ] `python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-bots/ARCHITECTURE.md --type readme` exits 0, and `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py .skilled/skills/system-skilled-bots/ARCHITECTURE.md` exits 0.
 - [ ] `rg -i -e 'specs/' -e '\bREQ-[0-9]{3}\b' -e '\bAC-[0-9]{3}\b' -e '\bCHK-[0-9]{3}\b' -e '\bT0[0-9]{2}\b' -e '\bQ0[0-9]{2}\b' -e '\bphase [0-9]' -e 'this phase' -e '\bpacket\b' .skilled/skills/system-skilled-bots/ARCHITECTURE.md` exits 1.
 - [ ] `for f in .skilled/skills/system-skilled-bots/runtime/lib/*.ts; do rg -q -F "$(basename "$f")" .skilled/skills/system-skilled-bots/ARCHITECTURE.md || echo "missing $f"; done; for v in $(node .skilled/bin/bots.cjs --help 2>&1 | sed -n 's/^  \([a-z][a-z-]*\).*/\1/p' | sort -u); do rg -q -F "bots $v" .skilled/skills/system-skilled-bots/ARCHITECTURE.md || echo "missing $v"; done` prints nothing.
-- [ ] `rg -c '^Final verdict: PASS$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/review.md` prints `1`.
-- [ ] `rg -c -e 'ARCHITECTURE\.md' -e 'architecture-map\.html' .skilled/skills/system-skilled-bots/README.md .skilled/skills/system-skilled-bots/SKILL.md` prints at least `1` for each file, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check .skilled/skills/system-skilled-bots` exits 0, and `ls specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/plan-conflicts.md && rg -c '\| open \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/plan-conflicts.md` prints nothing.
+- [ ] `rg -c '^Final verdict: PASS$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/review.md` prints `1`, and `for p in P01 P02 P03 P04 P05 P06 P07 P08 P09 P10 P11 P12; do rg -q "^\| $p \|" specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/review.md || echo "no review row for $p"; done` prints nothing.
+- [ ] `rg -l 'ARCHITECTURE\.md' .skilled/skills/system-skilled-bots/README.md .skilled/skills/system-skilled-bots/SKILL.md | rg -c .` prints `2`, and `rg -l 'architecture-map\.html' .skilled/skills/system-skilled-bots/README.md .skilled/skills/system-skilled-bots/SKILL.md | rg -c .` prints `2`, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check .skilled/skills/system-skilled-bots` exits 0, and `test -f specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/plan-conflicts.md && rg -c '\| open \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/plan-conflicts.md` prints nothing.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
@@ -81,8 +80,8 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | `017-user-and-install-guides` has not merged |
-| Build | Pending | Nothing is built at `ba5e43cfd1b`, so every criterion fails today |
+| Depends on | Pending | 016.004 has not merged its `design/interaction-spec.md` and `design/key-map.md`. 017 merged as `e96dc2fa237` |
+| Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
 ### Deviations and findings

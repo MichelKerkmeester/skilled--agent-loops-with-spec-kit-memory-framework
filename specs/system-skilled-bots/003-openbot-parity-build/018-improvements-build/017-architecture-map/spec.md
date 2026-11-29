@@ -45,6 +45,7 @@ This is **Phase 17** of the 018 improvements build, a phase parent with nineteen
 
 **Dependencies**:
 - `017-user-and-install-guides` merged into `system-skilled-bots`, because the two guides and their link lines in `README.md` and `SKILL.md` are the surface it sits beside.
+- `016-improvement-research/004-claude-code-ui-parity` merged into `system-skilled-bots`, with its `design/interaction-spec.md` and `design/key-map.md`, because D7 reads both. W19 waits for it.
 
 **Deliverables**:
 - `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `.skilled/skills/system-skilled-bots/assets/architecture-map.html`, both new and written by Fable 5.2 high.
@@ -67,7 +68,7 @@ Plan and document the architecture of the whole of skilled bots, how every part 
 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root.
 
 ```text
 $ ls .skilled/skills/system-skilled-bots/ARCHITECTURE.md .skilled/skills/system-skilled-bots/assets/architecture-map.html
@@ -90,6 +91,25 @@ exit=0
 ### In Scope
 - MAP-01: `ARCHITECTURE.md` at the skill root: every part of skilled bots and how the parts connect, with ASCII diagrams in fenced `text` blocks, each part shown as built and as planned
 - MAP-02: One standalone HTML system map at `assets/architecture-map.html`, built through the `/design:diagram` workflow
+
+### Architecture coverage
+
+Both files show each part as it is at the merged code and as it will be after the 018 children.
+
+- P01: the `bots` CLI and its verbs
+- P02: the runtime library's modules and who calls whom
+- P03: the state root and its records, with their owners
+- P04: the launchd jobs
+- P05: the request queue and the drain
+- P06: runs and the runner
+- P07: needs-you, answers and the approval ladder
+- P08: memory, skills and the vault
+- P09: conversations and channels: transports, listeners and the roster
+- P10: the terminal app and its CLI boundary
+- P11: the hub, its modes, its commands and the advisor routing
+- P12: the child-write bar and where it is enforced
+
+The seven planned connections are tagged `[planned: event-intake]` (the intake), `[planned: declared-chain]` (the chain), `[planned: declared-workflows]` (the workflow file), `[planned: grants-and-skills]` (grants), `[planned: record-provenance]` (`bots runs`), `[planned: channel-health]` (the listener jobs) and `[planned: create-mode-rename]` (the `/bots:create` rename).
 
 ### Setup connections
 - **CLI.** `channel setup` and `setup`. The two-stage start, with `setup-bootstrap.cjs` running before the runtime loads.
@@ -120,7 +140,6 @@ exit=0
 | D5 | A planned connection is tagged `[planned: <child slug>]` and a built one `[built: <child slug>]`. A `Waived` row shows no connection. Every current-state claim cites `path:line` |
 | D6 | The docs are in product voice, as 017's guides are: no spec id, no `specs/` path, no phase talk and the word "packet" is not used (a mode lives in a "mode folder") |
 | D7 | The writer lists every place a later child's plan gets a connection wrong in `evidence/plan-conflicts.md`, one row per conflict ending `\| open \|` or `\| fixed \|`. It also covers `018-channel-setup` and `019-first-run-setup`, and reads the parity interaction spec and key map of `016.004`. Each is fixed in that child's spec docs through a Vibe brief before that child builds |
-| D9 | Neither file writes `bots:author`, `bots-author` or a double-quoted `"author"`, not even as a former name, because the rename child's clean-rename check reads every file under `.skilled`. A failure class is written in backticks, never in double quotes |
 | D8 | The skill-root entry follows `.skilled/repo-rules/skill-hub-routing.md` as 017 did: no mode, router or manifest file changes, so `generate-leaf-manifest.cjs --check` and `parent-skill-check.cjs` still pass |
 
 ### Out of Scope
@@ -128,7 +147,6 @@ exit=0
 - Rows the other eighteen 018 children own
 - Mermaid diagrams: D1 says "Its diagrams are ASCII in fenced `text` blocks. No Mermaid".
 - A mode, router or manifest file change: D8 says "no mode, router or manifest file changes", so `generate-leaf-manifest.cjs --check` and `parent-skill-check.cjs` still pass.
-- Neither file writes `bots:author`, `bots-author` or a double-quoted `"author"`, not even as a former name: D9, because the rename child's clean-rename check reads every file under `.skilled`.
 
 ### Files to Change
 
@@ -160,10 +178,11 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-004 | MAP-01 | Product voice: no spec id, `specs/` path, phase talk or "packet" | The product-voice check below exits 1 |
 | REQ-005 | MAP-01 | Every module in `runtime/lib/*.ts` is named | The module check below prints nothing |
 | REQ-006 | MAP-01 | Every top-level verb in `bots --help` is named | The verb check below prints nothing |
-| REQ-007 | MAP-01 | A fresh Opus high review passed every claimed connection | `rg -c '^Final verdict: PASS$' $F/evidence/review.md` prints `1` |
+| REQ-007 | MAP-01 | A fresh Opus high review passed every claimed connection, with one row for each of the twelve parts | `rg -c '^Final verdict: PASS$' $F/evidence/review.md` prints `1`, and `for p in P01 P02 P03 P04 P05 P06 P07 P08 P09 P10 P11 P12; do rg -q "^\| $p \|" $F/evidence/review.md \|\| echo "no review row for $p"; done` prints nothing |
 | REQ-008 | MAP-02 | The HTML map is a standalone document with an SVG | `head -1 $SK/assets/architecture-map.html \| rg -c -i '^<!doctype html>'` prints `1`, and `rg -c '<svg' $SK/assets/architecture-map.html` prints at least `1` |
-| REQ-009 | MAP-01 | `README.md` and `SKILL.md` link both files, and the routing files are unchanged | `rg -c -e 'ARCHITECTURE\.md' -e 'architecture-map\.html' $SK/README.md $SK/SKILL.md` prints at least `1` for each file, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, and `node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK \| rg -c '^OK: parent-skill-check'` prints `1` |
+| REQ-009 | MAP-01 | `README.md` and `SKILL.md` link both files, and the routing files are unchanged | `rg -l 'ARCHITECTURE\.md' $SK/README.md $SK/SKILL.md \| rg -c .` prints `2`, and `rg -l 'architecture-map\.html' $SK/README.md $SK/SKILL.md \| rg -c .` prints `2`, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, and `node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK \| rg -c '^OK: parent-skill-check'` prints `1` |
 | REQ-010 | MAP-01 | Every plan conflict the writer found is fixed in its child's spec docs | `ls $F/evidence/plan-conflicts.md` exits 0, and `rg -c '\| open \|$' $F/evidence/plan-conflicts.md` prints nothing |
+| REQ-011 | MAP-01 | Each of the seven planned connections carries its tag | `for t in event-intake declared-chain declared-workflows grants-and-skills record-provenance channel-health create-mode-rename; do rg -q -F "[planned: $t]" $SK/ARCHITECTURE.md \|\| echo "no tag $t"; done` prints nothing |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -195,6 +214,7 @@ None. Every requirement above is P0.
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | `017-user-and-install-guides` merged into `system-skilled-bots`, because the two guides and their link lines in `README.md` and `SKILL.md` are the surface it sits beside | There would be no guide surface to sit beside, and the link lines of REQ-009 would have no neighbour | W19 waits for that merge, and T001 confirms it and writes `Base:` before any file is written |
+| Dependency | `016-improvement-research/004-claude-code-ui-parity` merged into `system-skilled-bots`, with its `design/interaction-spec.md` and `design/key-map.md`, because D7 reads both | D7 could not read the interaction spec or the key map, so the plan-conflict rows would have no source | W19 waits for that merge, and T001 confirms it and writes `Base:` before any file is written |
 | Risk | 017's live checks break after the refresh | Med | 018 D8. The parent reads 017's stored rows, never its commands |
 | Risk | A Vibe worker invents a line or flag | Med | Z2 and each child's row tests. Briefs name the exact REQ text |
 <!-- /ANCHOR:risks -->

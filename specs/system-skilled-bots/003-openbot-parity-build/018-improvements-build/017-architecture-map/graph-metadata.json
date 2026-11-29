@@ -195,7 +195,7 @@
     ],
     "causal_summary": "An operator has no single place that shows the whole of skilled bots and how the parts connect",
     "created_at": "2026-11-29T19:49:43Z",
-    "last_save_at": "2026-11-29T21:17:54.468Z",
+    "last_save_at": "2026-11-29T22:13:48.495Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,13 +206,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:80b61a5f7c0345862bb16fd876a024ce38ae74eda507819a3d2f899f64503596",
+    "source_fingerprint": "sha256:83553551a5f8063af315bfc15ce7967a08380fa0bd10a5fd08ce37668db9c0b6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "18bfcdf7d68fbd6207989582a17e540b1dfdd06ca9b3170ebebfe8036a91c896",
-      "plan.md": "ef43d5ea18c4a9139dce13950e357354208dc4b000f835da4349d03f862ea952",
-      "tasks.md": "58d87e03930512e20ecbb5228062176cac66a94ce66ead3a1d63c81a42dbfa94",
-      "implementation-summary.md": "d43192efcfffc0579d69e1cfff8d122d102c47c2a9bb81d348d2015274974c05"
+      "spec.md": "577d8dd92ffb7c6588a0674b69ddc9e2f159fb92bbe49b41d3347ca7c8a60588",
+      "plan.md": "02771327b5eaf2a3b431cee820da60e37b9421bddc63f8485a4dc6af28554cf0",
+      "tasks.md": "5f841bc3d92334ff4159114d6f9215c827fa92d7a5a8195d63d6f5f671262418",
+      "implementation-summary.md": "04a2d4fa1e2e07ebe2cdc3602517db769ee3a12028279462db60f9e4f56081af"
     },
     "last_active_at": null
   }

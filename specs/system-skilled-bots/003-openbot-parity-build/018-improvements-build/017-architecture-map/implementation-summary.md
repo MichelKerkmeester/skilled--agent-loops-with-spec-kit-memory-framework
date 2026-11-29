@@ -80,6 +80,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 3 | `ARCHITECTURE.md` is validated as `readme` | `validate_document.py` lists no architecture class, and on `system-deep-loop/ARCHITECTURE.md` it warns `document_type_fallback` without `--type` and exits 0 with `--type readme` |
 | 4 | Planned connections carry a child slug, not a child number | A number such as `018.010` is a spec id, which the product voice rules keep out of a skill doc |
 | 5 | There is no Z1, Z2 or Z3 | The Opus high review replaces the Fable medium pass, by the operator's answer "Fable high writes, Opus reviews (Recommended)" |
+| 6 | Z2, a Fable 5.2 medium review of the link lines and the plan-conflict edits, is added | 018's D5 asks for a Fable medium review of each child before it merges, and the Opus high review covers only the two architecture files. An orchestrator auto-decision of 2026-11-29, for operator review |
+| 7 | D9 is deleted | The rename child 015 owns the rename in both architecture files, and in W19 the mode folder is still `bots-author/`, which D5's `path:line` rule must be free to cite (plan review ruling, 2026-11-29) |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -98,7 +100,6 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | The docs are in product voice, as 017's guides are | No spec id, no `specs/` path, no phase talk and no use of the word "packet", so a mode lives in a "mode folder" |
 | The writer lists every wrong connection in `evidence/plan-conflicts.md`, one row per conflict ending `\| open \|` or `\| fixed \|`. It also covers `018-channel-setup` and `019-first-run-setup`, and reads the parity interaction spec and key map of `016.004` | Each is fixed in that child's spec docs through a Vibe brief before that child builds |
 | The skill-root entry follows `.skilled/repo-rules/skill-hub-routing.md` as 017 did | No mode, router or manifest file changes, so `generate-leaf-manifest.cjs --check` and `parent-skill-check.cjs` still pass |
-| Neither file writes `bots:author`, `bots-author` or a double-quoted `"author"`, not even as a former name | The rename child's clean-rename check reads every file under `.skilled`, and a failure class is written in backticks, never in double quotes |
 <!-- /ANCHOR:decisions -->
 
 ---

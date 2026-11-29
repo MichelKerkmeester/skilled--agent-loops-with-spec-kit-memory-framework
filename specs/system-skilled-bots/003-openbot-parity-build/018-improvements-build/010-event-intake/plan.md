@@ -149,7 +149,7 @@ Whole-gate checks the goal names:
 
 - `for r in WF-09 WF-18; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(WF-09|WF-18) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`.
 - `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
-- `bash -c 'for v in "run x" drain "intake listen clickup"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `3`.
+- `bash -c 'for v in "run x" drain "intake listen clickup" "intake listen" "intake listen --bogus"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`.
 - `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/evidence/review.md` prints nothing.
 - `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/acceptance-criteria.md` prints nothing.
@@ -199,12 +199,12 @@ Each unit merges into `system-skilled-bots` before W27, in file order.
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| 018.001 | 017 merged | 018.003, 018.006, 018.007, 018.010, 018.013 and 018.016 |
-| 018.006 | 018.001, 018.002 and 018.005 | 018.004, 018.010, 018.011 and 018.016 |
-| 018.007 | 018.001, 018.002 and 018.004 | 018.008, 018.009, 018.010, 018.012 and 018.016 |
-| 018.008 | 018.004 and 018.007 | 018.009, 018.010, 018.011, 018.012, 018.013 and 018.016 |
-| 018.009 | 018.007 and 018.008 | 018.010, 018.013 and 018.016 |
-| 018.010 (this child) | 018.017, 018.001, 018.006, 018.007, 018.008 and 018.009 | 018.011, 018.014 and 018.016 |
+| 018.001 | 018.017, 017 merged and 016.004 approved | 018.003, 018.006, 018.007, 018.010, 018.013 and 018.018 |
+| 018.006 | 018.017, 018.001, 018.002 and 018.005 | 018.004, 018.010, 018.011 and 018.019 |
+| 018.007 | 018.017, 018.001, 018.002 and 018.004 | 018.008, 018.009, 018.010, 018.012 and 018.018 |
+| 018.008 | 018.017, 018.004 and 018.007 | 018.009, 018.010, 018.011, 018.012 and 018.013 |
+| 018.009 | 018.017, 018.007, 018.008 and 016.004 approved | 018.010, 018.013 and 018.019 |
+| 018.010 (this child) | 018.017, 018.001, 018.006, 018.007, 018.008 and 018.009 | 018.011 and 018.014 |
 <!-- /ANCHOR:phase-deps -->
 
 ---

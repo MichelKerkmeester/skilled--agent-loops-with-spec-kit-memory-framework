@@ -115,7 +115,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | W1 | 1 | T001 (orchestrator) confirm `017-user-and-install-guides` has merged, write `Base:` | `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha |
 | W2 | 0 | T002 `HANDOFF ARCHITECTURE`: the top orchestrator dispatches Fable 5.2 high to read the code and write `ARCHITECTURE.md`, the HTML map through `/design:diagram` and `evidence/plan-conflicts.md`, which also covers `018-channel-setup` and `019-first-run-setup` and reads the parity interaction spec and key map of `016.004`. T003 a fresh Opus high agent checks every claimed connection and writes `evidence/review.md`. T004 on `REVISE`, one Fable high revision pass and one Opus high re-check | REQ-001 to REQ-008 |
 | W3 | 2 | T005 the link lines in `README.md` and `SKILL.md`, one worker each. T006 one Vibe brief per spec file `plan-conflicts.md` names, each marking its row `\| fixed \|` | REQ-009, REQ-010 |
-| W4 | 1 | Z4 | S7 |
+| W4 | 1 | Z2, then Z4 | S7 |
 <!-- /ANCHOR:phases -->
 
 ---
@@ -159,6 +159,7 @@ The whole-gate checks the goal names:
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
 | `017` `017-user-and-install-guides`, merged | Internal | Green, merged before W19 | The two guides and their link lines in `README.md` and `SKILL.md` are the surface this child sits beside, so the map would have no neighbour to link from |
+| `016.004` `004-claude-code-ui-parity`, merged with `design/interaction-spec.md` and `design/key-map.md` | Internal | Yellow | D7 reads both, so W19 cannot start until they merge |
 | `npm` in `$RT` | Not in scope | N/A | The Files list names no runtime file, so no runtime test and no type check runs |
 | `cargo` | Not in scope | N/A | The crate is not in this child's Files list, so no crate gate runs |
 | `python3` and the sk-doc validators | Internal | Green | REQ-002 and REQ-003 cannot run |
@@ -186,13 +187,14 @@ The whole-gate checks the goal names:
 ## L2: PHASE DEPENDENCIES
 
 ```
-017 ──► 018.017 ──► 018.001 to 018.016
+017 and 016.004 ──► 018.017 ──► 018.001 to 018.016, 018.018 and 018.019
 ```
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
 | `017` `017-user-and-install-guides` | None, it merges before W19 | `018.017` |
-| `018.017` `017-architecture-map` | `017` merged | `018.001` to `018.016` |
+| `016.004` `004-claude-code-ui-parity` | Its research, review and operator approval | `018.017` |
+| `018.017` `017-architecture-map` | `017` merged, and `016.004` merged with its `design/interaction-spec.md` and `design/key-map.md` | `018.001` to `018.016`, `018.018` and `018.019` |
 
 The table lists the edges that reach this child. The 018 plan holds the full map.
 <!-- /ANCHOR:phase-deps -->

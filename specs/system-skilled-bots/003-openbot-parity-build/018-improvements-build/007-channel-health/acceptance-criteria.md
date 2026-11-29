@@ -64,13 +64,13 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given no listener, When `bots channel list --json` runs, Then it reports `listener: down` | `vt cli-channel.vitest.ts IO-13` | Unmet | - |
-| AC-002 | REQ-002 | Given the command `schedule install listen:telegram`, When it runs, Then it renders a plist with `KeepAlive`, and uninstall removes it | `vt installer.vitest.ts IO-13` | Unmet | - |
+| AC-001 | REQ-001 | Given no listener, When `bots channel list --json` runs, Then it reports `listener: down` | `vt cli-channel.vitest.ts IO-13` prints `1` | Unmet | - |
+| AC-002 | REQ-002 | Given the command `schedule install listen:telegram`, When it runs, Then it renders a plist with `KeepAlive`, and uninstall removes it | `vt installer.vitest.ts IO-13` prints `1` | Unmet | - |
 | AC-003 | REQ-003 | Given the screen header, When it draws, Then it draws the listener state | `ct io_13_` prints at least `1` | Unmet | - |
-| AC-004 | REQ-004 | Given a link from a group, When it completes, Then the warning prints, and a direct chat prints none | `vt channel-link.vitest.ts IO-20` | Unmet | - |
-| AC-005 | REQ-005 | Given a chat with one open prompt, When `bots channel list` runs, Then it prints a held line and a `held` count | `vt cli-channel.vitest.ts IO-10` | Unmet | - |
-| AC-006 | REQ-006 | Given every transport, When a chat message is queued, Then the receipt is queued before the reply | `vt channel-conformance.vitest.ts IO-19` | Unmet | - |
-| AC-007 | REQ-007 | Given two refused answers, When the JSON is read, Then it holds that actor with count 2 and a last attempt time | `vt cli-channel.vitest.ts IO-35` | Unmet | - |
+| AC-004 | REQ-004 | Given a link from a group, When it completes, Then the warning prints, and a direct chat prints none | `vt channel-link.vitest.ts IO-20` prints `1` | Unmet | - |
+| AC-005 | REQ-005 | Given a chat with one open prompt, When `bots channel list` runs, Then it prints a held line and a `held` count | `vt cli-channel.vitest.ts IO-10` prints `1` | Unmet | - |
+| AC-006 | REQ-006 | Given every transport, When a chat message is queued, Then the receipt is queued before the reply | `vt channel-conformance.vitest.ts IO-19` prints `1` | Unmet | - |
+| AC-007 | REQ-007 | Given two refused answers, When the JSON is read, Then it holds that actor with count 2 and a last attempt time | `vt cli-channel.vitest.ts IO-35` prints `1` | Unmet | - |
 | AC-008 | REQ: Gate | Given the rows of this phase, When their tests run, Then each row has a named test and every one passes | V-S1 below prints `1` and no `no test for` line | Unmet | - |
 | AC-009 | REQ: Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
 | AC-010 | REQ: Gate | Given the screen crate, When format, lint and tests run, Then all three pass | `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Unmet | - |
@@ -79,7 +79,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-013 | REQ: Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-014 | REQ: Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
 
-None can pass early: each names code, a test or an evidence file the build has not written yet.
+The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
 **V-S1.** Every row of this phase has a named test and the filtered vitest run passes, so it prints `1` and no `no test for` line.
 

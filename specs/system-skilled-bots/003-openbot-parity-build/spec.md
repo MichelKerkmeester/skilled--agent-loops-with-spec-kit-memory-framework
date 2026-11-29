@@ -29,7 +29,7 @@ _memory:
   FORBIDDEN content (do NOT author at phase-parent level):
     - merge/migration/consolidation narratives (consolidate*, merged from, renamed from, collapsed, X→Y, reorganization history)
     - migrated from, ported from, originally in
-    - heavy docs: plan.md, tasks.md, decision-record.md, implementation-summary.md — these belong in child phase folders only
+    - heavy docs: plan.md, tasks.md, decision-record.md, implementation-summary.md. These belong in child phase folders only
   REQUIRED content (MUST author at phase-parent level):
     - Root purpose: what problem does this entire phased decomposition solve?
     - Sub-phase list: which child phase folders exist and what each one does
@@ -177,7 +177,7 @@ The packet has eighteen phases. Phases 001 to 011 build the parity slices the 00
 | 13 | `013-manual-testing-scenarios/` | 33 operator scenarios in ten new category folders, `BOT-026` to `BOT-058`, the root index's sections and counts, and one recorded execution of all 58 scenarios with the three system-deep-loop scenarios that cover the executor audit | 001 to 011, whose verbs and records every scenario asserts, and 012, whose layout the scenarios name. This is the phase that proves an operator can drive them | Pending |
 | 14 | `014-skilled-and-doc-alignment/` | The `system-skilled-bots` topic in `topics.json`, one `/local-skilled-alignment` run and one `/local-doc-alignment` run over the packet's change set, and the fix for every finding either report names | 001 to 013, whose `.skilled` change set and docs the two runs read | Pending |
 | 15 | `015-deep-review/` | One expanded `/deep:review` run over the code and docs 001 to 014 built, the merged findings registry, and the fix for every P0 and P1 it reports | 014, which must be clean first so the review reads a checked surface rather than an assumed one | Pending |
-| 16 | `016-improvement-research/` | A phase parent with four children. 001 researches app UI, UX and bot logic improvements and 002 workflow triggers and authoring, with a ClickUp code review status loop as the worked case, each as one expansive `/deep:research:auto` fan-out of Fable 5.2 medium beside Vibe deepseek-flash, 15 and 20 iterations. 003 writes the Fable 5.2 high synthesis across all 35 and has it peer-reviewed by a fresh Opus high agent. It builds nothing. 004 reviews the current terminal app design and researches Claude Code UI and UX parity in five Fable 5.2 medium iterations, then writes an interaction spec and a key map that the operator approves (Q042) | 015, merged into `system-skilled-bots` with its registry at `0 0` for P0 and P1 and its strict validation passing, so the research reads the final reviewed code | Pending |
+| 16 | `016-improvement-research/` | A phase parent with three children, plus 004, which is in progress. 001 researches app UI, UX and bot logic improvements and 002 workflow triggers and authoring, with a ClickUp code review status loop as the worked case, each as one expansive `/deep:research:auto` fan-out of Fable 5.2 medium beside Vibe deepseek-flash, 15 and 20 iterations. 003 writes the Fable 5.2 high synthesis across all 35 and has it peer-reviewed by a fresh Opus high agent. It builds nothing. 004 reviews the current terminal app design and researches Claude Code UI and UX parity in five Fable 5.2 medium iterations, then writes an interaction spec and a key map that the operator approves (Q042) | 015, merged into `system-skilled-bots` with its registry at `0 0` for P0 and P1 and its strict validation passing, so the research reads the final reviewed code | Pending |
 | 17 | `017-user-and-install-guides/` | An `INSTALL-GUIDE.md` and a task-led `USER-GUIDE.md` at the root of `.skilled/skills/system-skilled-bots/`, each linked from the skill `README.md` and `SKILL.md`. They cover the install, the bots CLI, the terminal screen, the four messaging clients and five loop and workflow recipes, with every non-channel example run in a scratch world. It changes no runtime file | 015 and 016, both merged into `system-skilled-bots`: 015's registry at `0 0`, so the guides describe the reviewed code, and 016's `research/research.md`, so the guides explain the friction it found | Complete |
 | 18 | `018-improvements-build/` | A phase parent with nineteen children that map the architecture first, then build the 57 ranked rows of 016's synthesis and a guided setup as themed phases in value order: trust gates, CLI clarity, screen fixes, the routine clock, a recipe gallery, declared workflows, channel health, record provenance, screen commands, the event intake, the declared chain, channel messages, grants and skills, trigger extensions, a clean rename of the author mode to `create`, a channel setup and a first-run setup, and a last child that refreshes both guides. No bot run starts, queues, schedules or answers a run of any bot | 016 and 017, both merged into `system-skilled-bots`, 017 first: 016's `research/research.md` supplies every row and 017's two guides are the files the last child refreshes. The screen children also wait for 016's fourth child's approved key map | Pending |
 
@@ -282,7 +282,7 @@ Each row is a unit, the units it waits for and the exact output it needs. Merged
 | 014 | 013 | The packet's whole `.skilled` change set and its docs [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/plan.md:45] |
 | 015 | 014 | A clean 014, so the review reads a checked surface [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/plan.md:134] |
 | 017 | 015 and 016 | The merged, reviewed code and 016's synthesis, `016-improvement-research/003-synthesis-and-peer-review/research/research.md` |
-| 018.017 | 017 | The merged guides phase and the code it documents |
+| 018.017 | 017 and 016.004 | The merged guides phase and the code it documents, and 016.004's merged `design/interaction-spec.md` and `design/key-map.md`, which its writer reads |
 | 018.015 | 018.017 and 017 | The architecture map and the two guides, which the rename edits |
 | 018.001 | 018.017 and 017. **Operator gate:** the approved key map of `016-improvement-research/004-claude-code-ui-parity` | The architecture map. The parity key map and interaction spec the screen work follows |
 | 018.002 | 018.017 and 017 | The architecture map |
@@ -304,7 +304,7 @@ Each row is a unit, the units it waits for and the exact output it needs. Merged
 
 **Critical path.** The edges alone give a longest chain of 14 waves: 001, 004, 005, 006, 011.003, 011.004, 011.005, 011.006, 011.007, 012, 013, 014, 015 and 017. The file rule makes it 18. The runtime lane holds 14 units. Eleven of them write `bots.cjs` and nine write `runner.ts`, so they cannot share a wave. Only 007 can share a wave with another runtime unit, and only with 011.003. Every other file-disjoint pair is joined by a chain of edges, such as 004 and 011.003 through 005 and 006. The runtime lane therefore takes 13 waves, and 012, 013, 014, 015 and 017 add five. The realised path is 001, 002, 004, 005, 006, 007, 008, 011.004, 009, 010.002, 011.005, 011.006, 011.007, 012, 013, 014, 015 and 017, which is 18 waves. 002 takes W2 because it shares `runner.ts` with 004. 008 must merge before 011.004 and 011.005, and 010.002 before 011.005. 009 shares a file with every runtime unit, so it takes a wave of its own.
 
-018 adds sixteen waves, W19 to W34. Thirteen of its nineteen units write `bots.cjs`, so they take one wave each. 018.017 runs alone in W19, ahead of every other 018 unit, because each later unit keeps its map current. 018.006 opens in W22, ahead of 018.004, because 018.004 also writes the crate and must wait for 018.003.
+018 adds sixteen waves, W19 to W34. Twelve of its nineteen units write `bots.cjs`, so they take one wave each. 018.017 runs alone in W19, ahead of every other 018 unit, because each later unit keeps its map current. 018.006 opens in W22, ahead of 018.004, because 018.004 also writes the crate and must wait for 018.003.
 
 ### Wave schedule
 
@@ -332,7 +332,7 @@ A wave is a round. It lasts as long as its slowest unit, and a unit may open ins
 | W18 | 017 at 3 | The hub `README.md` and `SKILL.md` | Runs alone, after 015 and 016 have merged |
 | W19 | 018.017 at 2 | `ARCHITECTURE.md`, `assets/architecture-map.html` and one link line each in the hub `README.md` and `SKILL.md` | Opens once 017 has merged. Fable 5.2 high writes the two files and Opus high reviews them |
 | W20 | 018.015 at 3, 018.001 at 3. 6 workers | 018.015: the registry, router, `command-metadata.json`, the advisor files, the hub `SKILL.md`, `README.md` and `ROUTER.md`, the command and its assets, the mode folder, the mirrors, the compiled routes and both guides. 018.001: the channel transports, `channel-link.ts`, `dispatch.ts`, `request-record.ts`, the crate and `contracts/prompt-sections.md` | 018.001's screen work opens on the approved parity key map. Its Z1 waits for 018.015, because both write catalog, playbook and `runtime/lib/README.md` pages |
-| W21 | 018.002 at 3, 018.003 at 2, 018.005 at 4. 9 workers | 018.002: `bots.cjs`, `installer.ts`, `repo-config.ts`, `runner.ts`, `contracts/cli-json.md` and `contracts/refusals.md`. 018.003: the crate and `channel-whatsapp.ts`. 018.005: the registry, router, advisor corpus, the create command and `feature-catalog.md` | 018.003 opens on the approved parity key map |
+| W21 | 018.002 at 3, 018.003 at 2, 018.005 at 4. 9 workers | 018.002: `bots.cjs`, `installer.ts`, `repo-config.ts`, `runner.ts`, `contracts/cli-json.md` and `contracts/refusals.md`. 018.003: the crate and `channel-whatsapp.ts`. 018.005: the registry, router, advisor corpus, the create command and `feature-catalog.md` | 018.003 opens on the approved parity key map. 018.003's Z1 and Z5 start only after 018.002 has merged, and 018.005's only after 018.003 has merged |
 | W22 | 018.006 at 3 | `bots.cjs`, `definition.ts`, `routine.ts`, `request-record.ts`, `bot-check.cjs`, the template and three contracts | None |
 | W23 | 018.004 at 4 | `bots.cjs`, `runner.ts`, `routine.ts`, `routine-state.ts`, `status.ts`, `repo-config.ts`, `delivery.ts`, the slot modules, the crate and both `routines.json` copies | None |
 | W24 | 018.007 at 4 | `bots.cjs`, `installer.ts`, `plist-render.ts`, `channel.ts`, `channel-link.ts`, the transports, `status.ts`, the crate and both `status.json` copies | None |
@@ -407,7 +407,7 @@ The wave order is the owner order. A unit holds every shared file it writes from
 
 | File | Owners in wave order | Note |
 |------|----------------------|------|
-| `.skilled/bin/bots.cjs` | 018.002 (W21) > 018.006 (W22) > 018.004 (W23) > 018.007 (W24) > 018.008 (W25) > 018.009 (W26) > 018.010 (W27) > 018.011 (W28) > 018.012 (W29) > 018.013 (W30) > 018.014 (W31) > 018.018 (W32) > 018.019 (W33) | 018.001, 018.003, 018.005, 018.015, 018.016 and 018.017 never write it |
+| `.skilled/bin/bots.cjs` | 018.002 (W21) > 018.006 (W22) > 018.004 (W23) > 018.007 (W24) > 018.008 (W25) > 018.009 (W26) > 018.010 (W27) > 018.011 (W28) > 018.012 (W29) > 018.013 (W30) > 018.018 (W32) > 018.019 (W33) | 018.001, 018.003, 018.005, 018.014, 018.015, 018.016 and 018.017 never write it |
 | `runtime/lib/runner.ts` | 018.002 > 018.004 > 018.008 > 018.014 | None |
 | `runtime/lib/installer.ts` | 018.002 > 018.007 > 018.011 > 018.014 > 018.018 | None |
 | `runtime/lib/repo-config.ts` | 018.002 > 018.004 > 018.010 | One key per owner |
@@ -427,7 +427,7 @@ The wave order is the owner order. A unit holds every shared file it writes from
 | `runtime/lib/channel-approval.ts` | 018.008 > 018.012 | None |
 | The slot modules | 018.004 > 018.014 | `slot-accounting.ts`, `slot-lister.ts`, `cron-translator.ts` |
 | `runtime/lib/event-intake.ts` | 018.010 > 018.014 | 018.010 creates it |
-| `runtime/lib/README.md` | 018.006 > 018.008 > 018.010 > 018.011 > 018.018 > 018.019 | One module row per new module |
+| `runtime/lib/README.md` | 018.015 > 018.006 > 018.008 > 018.010 > 018.011 > 018.018 > 018.019 | One module row per new module |
 | `assets/bot-template.txt` and `bots-create/references/bot-definition.md` | 018.005 (reference only) > 018.006 > 018.014 | None |
 | `assets/recipes/` and `scripts/recipe-instantiate.cjs` | 018.005 > 018.010 > 018.019 | 018.010 adds one folder |
 | The registry, router, `command-metadata.json` and the three advisor files | 018.015 > 018.005 | Each owner recaptures the baseline |
@@ -437,9 +437,9 @@ The wave order is the owner order. A unit holds every shared file it writes from
 | `.skilled/commands/doctor/bots.md` and `doctor-bots-presentation.txt` | 018.015 (W20) > 018.006 (W22) > 018.019 (W33) | The other doctor files 018.019 changes have no other owner |
 | `.skilled/crates/bots-tui/src/` and `tests/` | 018.001 (W20) > 018.003 (W21) > 018.004 (W23) > 018.007 (W24) > 018.009 (W26) > 018.013 (W30) > 018.019 (W33) | One crate unit per wave |
 | The crate payload fixtures and their copies in `003-terminal-screen/002-architecture-and-contracts/design/payloads/` | 018.004 (`routines.json`) > 018.007 (`status.json`) | Both copies change in one commit, because CI diffs them |
-| The crate `design/` mockups and their copies in 003 and 010 | 018.003 > 018.004 > 018.007 > 018.009 | Only when a frame changes, and both copies together |
+| The crate `design/` mockups and their copies in 003 and 010 | 018.003 > 018.004 > 018.007 > 018.009 > 018.019 | Only when a frame changes, and both copies together |
 | `contracts/cli-json.md` | 018.002 > 018.006 > 018.004 > 018.007 > 018.008 > 018.009 > 018.010 > 018.018 > 018.019 | None |
-| `contracts/records.md` | 018.006 > 018.004 > 018.008 > 018.010 > 018.011 > 018.013 > 018.014 > 018.018 > 018.019 | One section per owner |
+| `contracts/records.md` | 018.006 > 018.004 > 018.008 > 018.010 > 018.011 > 018.012 > 018.013 > 018.014 > 018.018 > 018.019 | One section per owner |
 | `contracts/refusals.md` | 018.002 > 018.006 > 018.007 > 018.010 > 018.011 > 018.012 > 018.013 > 018.018 > 018.019 | None |
 | `contracts/prompt-sections.md` | 018.001 | None |
 | Each `runtime/tests/<module>.vitest.ts` | The owner order of its module | None |

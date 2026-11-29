@@ -64,26 +64,26 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given a two-step fixture, When step one completes, Then the drain enqueues step two exactly once | `vt chain.vitest.ts "WF-10 follows"` | Unmet | - |
-| AC-002 | REQ-002 | Given an approved chain file, When it is edited after approval, Then the drain enqueues nothing | `vt chain.vitest.ts "WF-10 drift"` | Unmet | - |
-| AC-003 | REQ-003 | Given a chain run, When a step fails, a ninth step is reached or a step repeats, Then nothing is enqueued, the ninth step is refused and no step runs twice | `vt chain.vitest.ts "WF-10 bounds"` | Unmet | - |
-| AC-004 | REQ-004 | Given a bot run marker, When `bots enqueue` runs under it, Then it still exits 2 with `child-write-refused` | `vt chain.vitest.ts "WF-10 bar"` | Unmet | - |
-| AC-005 | REQ-005 | Given a bot run marker, When `bots workflow approve` runs inside it, Then it is refused | V-005 below prints `1` | Unmet | - |
-| AC-006 | REQ-006 | Given a run the chain queued, When its record is read, Then it holds its workflow and step | `vt chain.vitest.ts "WF-10 record"` | Unmet | - |
-| AC-007 | Gate | Given the chain module, When it is searched, Then it holds no enqueue call, so only the drain queues a step | `rg -c 'enqueue' $RT/lib/chain.ts` prints nothing | Unmet | - |
+| AC-001 | REQ-001 | Given a two-step fixture, When step one completes, Then the drain enqueues step two exactly once | `vt chain.vitest.ts "WF-10 follows"` prints `1` | Unmet | - |
+| AC-002 | REQ-002 | Given an approved chain file, When it is edited after approval, Then the drain enqueues nothing | `vt chain.vitest.ts "WF-10 drift"` prints `1` | Unmet | - |
+| AC-003 | REQ-003 | Given a chain run, When a step fails, a ninth step is reached or a step repeats, Then nothing is enqueued, the ninth step is refused and no step runs twice | `vt chain.vitest.ts "WF-10 bounds"` prints `1` | Unmet | - |
+| AC-004 | REQ-004 | Given a bot run marker, When `bots enqueue` runs under it, Then it still exits 2 with `child-write-refused` | `vt chain.vitest.ts "WF-10 bar"` prints `1` | Unmet | - |
+| AC-005 | REQ-005 | Given a bot run marker, When `bots workflow approve` runs inside it, Then it is refused | V-005 below prints `2` | Unmet | - |
+| AC-006 | REQ-006 | Given a run the chain queued, When its record is read, Then it holds its workflow and step | `vt chain.vitest.ts "WF-10 record"` prints `1` | Unmet | - |
+| AC-007 | Gate | Given the chain module, When it is searched, Then it holds no enqueue call, so only the drain queues a step | `ls $RT/lib/chain.ts` exits 0, `rg -c 'enqueue' $RT/lib/chain.ts` prints nothing, and `rg -c 'enqueue' $RT/lib/request-drain.ts` prints at least `1` | Unmet | - |
 | AC-008 | Gate | Given the rows of this phase, When their tests run, Then each row has a named test and every one passes | V-S1 below prints `1` and no `no test for` line | Unmet | - |
 | AC-009 | Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
-| AC-010 | Gate | Given a bot run marker, When each write verb runs inside it, Then each is refused `child-write-refused` | V-S4 below prints `4` | Unmet | - |
+| AC-010 | Gate | Given a bot run marker, When each write verb runs inside it, Then each is refused `child-write-refused` | V-S4 below prints `5` | Unmet | - |
 | AC-011 | Gate | Given the manual testing playbook, When its validator runs, Then it passes with 58 scenarios and no violation | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
 | AC-012 | Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-013 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
 
-None can pass early: each names code, a test or an evidence file the build has not written yet.
+The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
-**V-005.** It checks that `bots workflow approve` is refused inside a bot run and prints `1`.
+**V-005.** It checks that `bots workflow approve` is refused inside a bot run before its own argument checks, with and without an id, and prints `2`.
 
 ```bash
-SKILLED_BOT_RUN_ID=x node $B workflow approve x 2>&1 | head -1 | rg -c '^bots: child-write-refused'
+bash -c 'for v in "workflow approve x" "workflow approve"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'
 ```
 
 **V-S1.** It checks that every row of this phase has a named test and that the WF-10 tests pass, and prints `1` with no `no test for` line.
@@ -92,10 +92,10 @@ SKILLED_BOT_RUN_ID=x node $B workflow approve x 2>&1 | head -1 | rg -c '^bots: c
 rows_tested WF-10; (cd $RT && NO_COLOR=1 npx vitest run -t "^(WF-10) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')
 ```
 
-**V-S4.** It checks that each write verb is refused inside a bot run and prints `4`.
+**V-S4.** It checks that each write verb is refused inside a bot run and prints `5`.
 
 ```bash
-bash -c 'for v in "run x" drain "workflow approve x" "enqueue x --source t --key k"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'
+bash -c 'for v in "run x" drain "workflow approve x" "workflow approve" "enqueue x --source t --key k"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'
 ```
 
 ### Status values

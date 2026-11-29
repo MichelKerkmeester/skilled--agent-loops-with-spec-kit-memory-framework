@@ -85,7 +85,7 @@ An operator-side loopback intake verifies, dedupes and filters ClickUp, GitHub a
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
 
 ```text
 $ rg -n "127\.0\.0\.1" $RT/lib/channel-whatsapp*.ts | head -3
@@ -122,6 +122,8 @@ $ rg -n "127\.0\.0\.1" $RT/lib/channel-whatsapp*.ts | head -3
 | D7 | Prompt text goes through `renderEventFields` and the untrusted label |
 | D8 | `GET /healthz` answers 200. `bots schedule install intake` reuses 007's kept-alive job |
 | D9 | A prune removes only markers of sources that sign a timestamp, older than `retention.seenMarkerDays` |
+| D10 | The verb is `bots intake listen <provider> [--port <n>] [--secret <name>]`. `<provider>` is `clickup`, `github` or `linear` |
+| D11 | The signing secret is a vault name, read through the vault when the listener starts. Its value never appears in argv, in the `intake` job plist or in a log line |
 
 ### Out of Scope
 - Any change that lets a bot run start, queue, schedule or answer a run of any bot, which 018's D3 bars
@@ -163,13 +165,14 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | WF-09 | A signed ClickUp fixture posted twice yields one request and one duplicate. A wrong signature yields none | `vt event-intake.vitest.ts "WF-09 clickup"` |
-| REQ-002 | WF-09 | A correctly signed Linear fixture stamped ten minutes ago is refused `intake-timestamp-stale` | `vt event-intake.vitest.ts "WF-09 linear"` |
-| REQ-003 | WF-09 | A GitHub fixture verifies over raw bytes, and an oversized body is refused | `vt event-intake.vitest.ts "WF-09 github"` |
-| REQ-004 | WF-09 | An event for a paused bot is answered 2xx and starts nothing | `vt event-intake.vitest.ts "WF-09 paused"` |
-| REQ-005 | WF-09 | The verb is refused inside a bot run | `SKILLED_BOT_RUN_ID=x node $B intake listen clickup 2>&1 \| head -1` prints `bots: child-write-refused` |
-| REQ-006 | WF-18 | After a prune, a ClickUp event older than the retention age is still a duplicate, and a Linear marker older than it is gone | `vt request-queue.vitest.ts WF-18` |
-| REQ-007 | WF-09 | The worked-case recipe passes the gate | `vt recipe-gate.vitest.ts WF-13` prints `1` with six recipes present |
+| REQ-001 | WF-09 | A signed ClickUp fixture posted twice yields one request and one duplicate. A wrong signature yields none | `vt event-intake.vitest.ts "WF-09 clickup"` prints `1` |
+| REQ-002 | WF-09 | A correctly signed Linear fixture stamped ten minutes ago is refused `intake-timestamp-stale` | `vt event-intake.vitest.ts "WF-09 linear"` prints `1` |
+| REQ-003 | WF-09 | A GitHub fixture verifies over raw bytes, and an oversized body is refused | `vt event-intake.vitest.ts "WF-09 github"` prints `1` |
+| REQ-004 | WF-09 | An event for a paused bot is answered 2xx and starts nothing | `vt event-intake.vitest.ts "WF-09 paused"` prints `1` |
+| REQ-005 | WF-09 | The verb is refused inside a bot run before its own argument checks, in three shapes | `bash -c 'for v in "intake listen clickup" "intake listen" "intake listen --bogus"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 \| head -1; done' \| rg -c '^bots: child-write-refused'` prints `3` |
+| REQ-006 | WF-18 | After a prune, a ClickUp event older than the retention age is still a duplicate, and a Linear marker older than it is gone | `vt request-queue.vitest.ts WF-18` prints `1` |
+| REQ-007 | WF-09 | The worked-case recipe passes the gate | `vt recipe-gate.vitest.ts WF-13` prints `1`, `ls -d $SK/assets/recipes/clickup-code-review` exits 0, and `ls -d $SK/assets/recipes/*/ \| rg -c .` prints `6` |
+| REQ-008 | WF-09 | A planted signing secret value appears in no plist, no spawn argv and no captured line (D11) | `vt event-intake.vitest.ts "WF-09 secret"` prints `1` |
 
 Each `vt` check prints `1`.
 
@@ -209,7 +212,7 @@ None. Every requirement above is P0.
 | Dependency | 018.008 | Blocks this phase | Lands in W25, before this phase's W27 |
 | Dependency | 018.009, which waits for the approved parity key map of `016.004` (Q042) | Blocks this phase | Lands in W26, before this phase's W27 |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
-| Risk | `bots.cjs` has eleven owners | High | One wave each. A held runtime unit holds every later one |
+| Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each. A held runtime unit holds every later one |
 | Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
 | Risk | The ClickUp shared key may not be rebuildable from a poll | High | 014 T001 decides before any poller. If it cannot be rebuilt, 014 adds a second marker and 010's key stays |
 | Risk | The GitHub delivery id, two lineages disagree | Med | 010 T001 reads GitHub's doc first |
@@ -257,7 +260,7 @@ None. Every requirement above is P0.
 | Risk ID | Description | Impact | Likelihood | Mitigation |
 |---------|-------------|--------|------------|------------|
 | R-001 | A Vibe worker invents a line or flag | H | M | Z2 and each child's row tests. Briefs name the exact REQ text |
-| R-002 | `bots.cjs` has eleven owners | H | M | One wave each. A held runtime unit holds every later one |
+| R-002 | `bots.cjs` has twelve owners across W21 to W33 | H | M | One wave each. A held runtime unit holds every later one |
 | R-003 | CLI usage checks run before the child bar | M | M | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
 | R-004 | The ClickUp shared key may not be rebuildable from a poll | H | M | 014 T001 decides before any poller. If it cannot be rebuilt, 014 adds a second marker and 010's key stays |
 | R-005 | The GitHub delivery id, two lineages disagree | M | M | 010 T001 reads GitHub's doc first |

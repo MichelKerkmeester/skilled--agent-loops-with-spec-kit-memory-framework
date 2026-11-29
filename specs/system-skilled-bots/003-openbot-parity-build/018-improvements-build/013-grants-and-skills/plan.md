@@ -143,7 +143,7 @@ Each `vt` check prints `1` and `ct io_31_` prints at least `1`. The whole-gate c
 - `for r in IO-29 IO-31; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(IO-29|IO-31) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`, and `rg -c -i '^\| \*\*Scope\*\* \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md` prints `1`.
 - `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
 - `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
-- `bash -c 'for v in "run x" drain "grants list" "grants revoke x"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
+- `bash -c 'for v in "run x" drain "grants list" "grants revoke x" "grants revoke" "answer x yes --scope always"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `6`.
 - `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/evidence/review.md` prints nothing.
 - `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/acceptance-criteria.md` prints nothing.
@@ -158,7 +158,7 @@ Each `vt` check prints `1` and `ct io_31_` prints at least `1`. The whole-gate c
 |------------|------|--------|-------------------|
 | `018.001` `001-trust-gates` | Internal | Yellow | The approval overlay and its keys are not there, so the numbered grant option has no surface to join (D4) |
 | `018.008` `008-record-provenance` | Internal | Yellow | The answer record's `surface` field is not there, so the grant answer has no record to sit beside (D4) |
-| `018.009` `009-screen-commands` | Internal | Yellow | The approved key map is not there, so the numbered grant option cannot be placed without a collision (D4) |
+| `018.009` `009-screen-commands` | Internal | Yellow | The screen commands the numbered prompt joins are not there yet (D4) |
 | `018.012` `012-channel-messages` | Internal | Yellow | The answered prompt that says so in place is not there, so the ladder rung has no item to read before it asks (D4) |
 | `018.017` `017-architecture-map` | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds |
 | `016.004` `004-claude-code-ui-parity` | Internal | Yellow | The approved Claude Code parity key map and interaction spec, which this child's screen work follows |
@@ -194,13 +194,13 @@ Each `vt` check prints `1` and `ct io_31_` prints at least `1`. The whole-gate c
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| 018.001 | 017 merged | 018.003, 018.006, 018.007, 018.010, 018.013 and 018.016 |
-| 018.008 | 018.004 and 018.007 | 018.009, 018.010, 018.011, 018.012, 018.013 and 018.016 |
-| 018.009 | 018.007 and 018.008 | 018.010, 018.013 and 018.016 |
-| 018.012 | 018.007, 018.008 and 018.011 | 018.013 and 018.016 |
-| 018.013 | 018.017, 018.001, 018.008, 018.009, 018.012 and 016.004 | 018.014 and 018.016 |
-| 018.014 | 018.010, 018.011 and 018.013 | 018.016 |
-| 018.016 | 018.001 to 018.015, each merged, and 017 | None |
+| 018.001 | 018.017, 017 merged and 016.004 approved | 018.003, 018.006, 018.007, 018.010, 018.013 and 018.018 |
+| 018.008 | 018.017, 018.004 and 018.007 | 018.009, 018.010, 018.011, 018.012 and 018.013 |
+| 018.009 | 018.017, 018.007, 018.008 and 016.004 approved | 018.010, 018.013 and 018.019 |
+| 018.012 | 018.017, 018.007, 018.008 and 018.011 | 018.013 and 018.018 |
+| 018.013 | 018.017, 018.001, 018.008, 018.009, 018.012 and 016.004 approved | 018.014 and 018.018 |
+| 018.014 | 018.017, 018.010, 018.011 and 018.013 | 018.018 |
+| 018.016 | 018.001 to 018.015 and 018.017 to 018.019, each merged, and 017 | None |
 <!-- /ANCHOR:phase-deps -->
 
 ---

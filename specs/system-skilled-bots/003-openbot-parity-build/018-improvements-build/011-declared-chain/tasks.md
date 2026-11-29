@@ -90,7 +90,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] T004 [W2] [P] The drain hook and `run-record.ts` (`$RT/lib/request-drain.ts`, `$RT/lib/run-record.ts`). Verify: REQ-001 `vt chain.vitest.ts "WF-10 follows"` prints `1`, REQ-003 `vt chain.vitest.ts "WF-10 bounds"` prints `1`, and REQ-006 `vt chain.vitest.ts "WF-10 record"` prints `1`.
 - [ ] T005 [W2] [P] `chain` tests (`$RT/tests/chain.vitest.ts`). Verify: REQ-004 `vt chain.vitest.ts "WF-10 bar"` prints `1`.
 - [ ] T006 [W3] [P] `bots.cjs` approve verb (`$B`). Verify: REQ-005 `SKILLED_BOT_RUN_ID=x node $B workflow approve x 2>&1 | head -1 | rg -c '^bots: child-write-refused'` prints `1`.
-- [ ] T007 [W3] [P] Contracts and `lib/README.md` (`$P/contracts/records.md`, `$P/contracts/refusals.md`, `$RT/lib/README.md`). Verify: `rg -c 'workflow runs no write inside a bot run' $P/contracts/refusals.md` prints at least `1`, and `rg -c 'workflow' $P/contracts/records.md` prints at least `1`.
+- [ ] T007 [W3] [P] Contracts and `lib/README.md` (`$P/contracts/records.md`, `$P/contracts/refusals.md`, `$RT/lib/README.md`). Verify: `rg -c 'workflow runs no write inside a bot run' $P/contracts/refusals.md` prints at least `1`, and `rg -c 'CHAIN_STEP_CAP' $P/contracts/records.md` prints at least `1`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -99,8 +99,8 @@ BLOCKED with its output, holds the unit and stops the wave.
 ## Phase 3: Verification
 
 - [ ] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: declared-chain]` to `[built: declared-chain]`. Verify: `rg -c -F '[planned: declared-chain]' $SK/ARCHITECTURE.md` prints nothing.
-- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: declared-chain]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: declared-chain]` to `[built: declared-chain]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: declared-chain]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: declared-chain]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
@@ -127,11 +127,11 @@ The criteria in goal.md decide done. In helper form they are:
 
 - [ ] **S1** `rows_tested WF-10` prints nothing, and `(cd $RT && NO_COLOR=1 npx vitest run -t "^(WF-10) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`.
 - [ ] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
-- [ ] **S4** `bash -c 'for v in "run x" drain "workflow approve x" "enqueue x --source t --key k"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
+- [ ] **S4** `bash -c 'for v in "run x" drain "workflow approve x" "workflow approve" "enqueue x --source t --key k"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`.
 - [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] **S7** `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
-- [ ] **SC-007** `rg -c 'enqueue' $RT/lib/chain.ts` prints nothing, so only `request-drain.ts` holds the enqueue call.
+- [ ] **SC-007** `ls $RT/lib/chain.ts` exits 0, `rg -c 'enqueue' $RT/lib/chain.ts` prints nothing, and `rg -c 'enqueue' $RT/lib/request-drain.ts` prints at least `1`, so only the drain holds the enqueue call.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -204,11 +204,11 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:fix-completeness -->
 ## FIX ADDENDUM: FIX COMPLETENESS
 
-- [ ] CHK-015 [P0] `$F/evidence/review.md` holds Z2's row header: `rg -c '^| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |$' $F/evidence/review.md` prints `1`
+- [ ] CHK-015 [P0] `$F/evidence/review.md` holds Z2's row header: `rg -c '^\| Commit \| Finding \| Regression test \| Fails when reverted \| Model \| Effort \| Verdict \|$' $F/evidence/review.md` prints `1`
 - [ ] CHK-042 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: declared-chain]' $SK/ARCHITECTURE.md` prints nothing
 - [ ] CHK-016 [P0] Every fix commit carries a test that fails when the fix is reverted: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing
 - [ ] CHK-017 [P1] Fable medium re-read each fix commit and added its row: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`
-- [ ] CHK-018 [P1] Evidence is pinned to a commit, not a moving branch range: `rg -c '^| [0-9a-f]{7,} |' $F/evidence/review.md` prints at least `1`
+- [ ] CHK-018 [P1] Evidence is pinned to a commit, not a moving branch range: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1`
 <!-- /ANCHOR:fix-completeness -->
 
 ---
@@ -216,7 +216,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-019 [P0] S4, the child-write bar: `bash -c 'for v in "run x" drain "workflow approve x" "enqueue x --source t --key k"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`
+- [ ] CHK-019 [P0] S4, the child-write bar: `bash -c 'for v in "run x" drain "workflow approve x" "workflow approve" "enqueue x --source t --key k"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`
 - [ ] CHK-020 [P0] D2 and NFR-S01: approve is refused inside a bot run: `SKILLED_BOT_RUN_ID=x node $B workflow approve x 2>&1 | head -1 | rg -c '^bots: child-write-refused'` prints `1`
 - [ ] CHK-021 [P0] D2: the refusal text is recorded: `rg -c 'workflow runs no write inside a bot run' $P/contracts/refusals.md` prints at least `1`
 - [ ] CHK-022 [P1] D5: `drain` and `enqueue` stay in `CHILD_REFUSED_VERBS`: `rg -c "'enqueue'" $B` prints at least `1` and `rg -c "'drain'" $B` prints at least `1`
@@ -229,7 +229,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 
 - [ ] CHK-023 [P0] Z1's surface sync ran: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`
 - [ ] CHK-024 [P1] `$P/contracts/records.md` names the run record's `workflow` group: `rg -c 'workflow' $P/contracts/records.md` prints at least `1`
-- [ ] CHK-025 [P1] `$P/contracts/refusals.md` and `$RT/lib/README.md` quote the new refusal and the chain: `rg -c 'workflow runs no write inside a bot run' $P/contracts/refusals.md` prints at least `1`, and `rg -c 'chain' $RT/lib/README.md` prints at least `1`
+- [ ] CHK-025 [P1] `$P/contracts/refusals.md` and `$RT/lib/README.md` quote the new refusal and the chain: `rg -c 'workflow runs no write inside a bot run' $P/contracts/refusals.md` prints at least `1`, and `rg -c -F 'chain.ts' $RT/lib/README.md` prints at least `1`
 <!-- /ANCHOR:docs -->
 
 ---
@@ -260,9 +260,9 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:arch-verify -->
 ## L3+: Architecture Verification
 
-- [ ] CHK-028 [P0] D1: the actor is the drain, so `chain.ts` holds no enqueue call: `rg -c 'enqueue' $RT/lib/chain.ts` prints nothing
+- [ ] CHK-028 [P0] D1: the actor is the drain, so `chain.ts` holds no enqueue call: `ls $RT/lib/chain.ts` exits 0, `rg -c 'enqueue' $RT/lib/chain.ts` prints nothing, and `rg -c 'enqueue' $RT/lib/request-drain.ts` prints at least `1`
 - [ ] CHK-029 [P0] D2: the approved sha256 is stored by the installer: `rg -c 'sha256' $RT/lib/installer.ts` prints at least `1`
-- [ ] CHK-030 [P1] D2: the approved hash lives under the state root: `rg -c -i 'approv' $RT/lib/state-root.ts` prints at least `1`
+- [ ] CHK-030 [P1] D2: the approved hash lives under the state root: `rg -c 'sha256' $RT/lib/state-root.ts` prints at least `1`
 - [ ] CHK-031 [P1] D6: the drain hook sets the run record's `workflow` group: `rg -c 'workflow' $RT/lib/run-record.ts` prints at least `1`
 <!-- /ANCHOR:arch-verify -->
 
@@ -299,8 +299,8 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:docs-verify -->
 ## L3+: Documentation Verification
 
-- [ ] CHK-039 [P1] `spec.md` and `tasks.md` agree on the six REQ ids: `rg -c '^| REQ-00[1-6] |' $F/spec.md` prints `6`
-- [ ] CHK-040 [P1] `plan.md` and `tasks.md` agree on the three build waves: `rg -c '^| W[1-3] |' $F/tasks.md` prints `3`
+- [ ] CHK-039 [P1] `spec.md` and `tasks.md` agree on the six REQ ids: `rg -c '^\| REQ-00[1-6] \|' $F/spec.md` prints `6`
+- [ ] CHK-040 [P1] `plan.md` and `tasks.md` agree on the three build waves: `rg -c '^\| W[1-3] \|' $F/tasks.md` prints `3`
 - [ ] CHK-041 [P2] `implementation-summary.md` keeps T000's `Base:` line and records the deviations: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
 <!-- /ANCHOR:docs-verify -->
 

@@ -84,10 +84,10 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] `installer.ts` and `plist-render.ts` (IO-13), in `$RT/lib/installer.ts` and `$RT/lib/plist-render.ts`. Verify: REQ-002 `vt installer.vitest.ts IO-13` prints `1`.
+- [ ] T001 [W1] [P] `installer.ts` and `plist-render.ts` (IO-13), in `$RT/lib/installer.ts`, `$RT/lib/plist-render.ts` and `$RT/tests/installer.vitest.ts`. Verify: REQ-002 `vt installer.vitest.ts IO-13` prints `1`.
 - [ ] T002 [W1] [P] `channel.ts` lease read and receipt line (IO-13, IO-19), in `$RT/lib/channel.ts`. Verify: REQ-006 `vt channel-conformance.vitest.ts IO-19` prints `1`, the receipt line T002 builds.
-- [ ] T003 [W1] [P] `channel-link.ts` warning (IO-20), in `$RT/lib/channel-link.ts`. Verify: REQ-004 `vt channel-link.vitest.ts IO-20` prints `1`.
-- [ ] T004 [W1] [P] The four transports' receipt call (IO-19), in `$RT/lib/channel-slack.ts`, `$RT/lib/channel-telegram.ts`, `$RT/lib/channel-terminal.ts` and `$RT/lib/channel-whatsapp.ts`. Verify: REQ-006 `vt channel-conformance.vitest.ts IO-19` prints `1`, the four transports' call T004 adds.
+- [ ] T003 [W1] [P] `channel-link.ts` warning (IO-20), in `$RT/lib/channel-link.ts` and `$RT/tests/channel-link.vitest.ts`. Verify: REQ-004 `vt channel-link.vitest.ts IO-20` prints `1`.
+- [ ] T004 [W1] [P] The four transports' receipt call (IO-19), in `$RT/lib/channel-slack.ts`, `$RT/lib/channel-telegram.ts`, `$RT/lib/channel-signal.ts`, `$RT/lib/channel-whatsapp.ts` and `$RT/tests/channel-conformance.vitest.ts`. Verify: REQ-006 `vt channel-conformance.vitest.ts IO-19` prints `1`, the four transports' call T004 adds.
 - [ ] T005 [W2] [P] `status.ts` and `bots.cjs`, four briefs (IO-13, IO-10, IO-35), in `$RT/lib/status.ts` and `$B`. Verify: REQ-001 `vt cli-channel.vitest.ts IO-13` prints `1`, REQ-005 `vt cli-channel.vitest.ts IO-10` prints `1` and REQ-007 `vt cli-channel.vitest.ts IO-35` prints `1`.
 - [ ] T006 [W2] [P] `cli-channel` tests (IO-13, IO-10, IO-35), in `$RT/tests/cli-channel.vitest.ts`. Verify: REQ-001 `vt cli-channel.vitest.ts IO-13` prints `1`, REQ-005 `vt cli-channel.vitest.ts IO-10` prints `1` and REQ-007 `vt cli-channel.vitest.ts IO-35` prints `1`, the tests T006 writes.
 - [ ] T007 [W3] [P] The crate header and both `status.json` copies (IO-13), in `$CR/src/view/header.rs`, `$CR/src/model.rs`, `$CR/tests/render_keys.rs`, `$CR/tests/fixtures/payloads/status.json` and `$P/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json`. Verify: REQ-003 `ct io_13_` prints at least `1`, and `diff` of the two `status.json` copies prints nothing.
@@ -99,9 +99,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z1 [W3] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: channel-health]` to `[built: channel-health]`. Verify: `rg -c -F '[planned: channel-health]' $SK/ARCHITECTURE.md` prints nothing.
-- [ ] Z2 [W4 to W6] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: channel-health]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z1 [W3] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. It starts only after T008 is verified, in the same worker slot. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: channel-health]` to `[built: channel-health]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: channel-health]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [ ] Z2 [W4 to W6] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: channel-health]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 [W4 to W6] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 [W4 to W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
@@ -114,7 +114,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 |---|---|---|---|
 | W1 | 4 | T001 `installer.ts` and `plist-render.ts`. T002 `channel.ts` lease read and receipt line. T003 `channel-link.ts` warning. T004 the four transports' receipt call | REQ-002, REQ-004, REQ-006 |
 | W2 | 2 | T005 `status.ts` and `bots.cjs`, four briefs. T006 `cli-channel` tests | REQ-001, REQ-005, REQ-007 |
-| W3 | 3 | T007 crate header and both `status.json` copies. T008 contracts. Z1 | REQ-003 |
+| W3 | 3 | T007 crate header and both `status.json` copies. T008 contracts. Z1 runs after T008 | REQ-003 |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 
 Vibe `deepseek-flash` at max. A failed worker re-runs once on Vibe, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`. A unit that fails both is held.

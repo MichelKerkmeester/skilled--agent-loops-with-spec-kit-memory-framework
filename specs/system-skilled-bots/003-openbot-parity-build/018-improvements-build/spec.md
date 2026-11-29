@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 18: improvements-build"
-description: "A phase parent with nineteen themed children that build the 57 ranked rows of the 016 synthesis in value order, starting with a clean rename of the author mode to create, and end with a refresh of both guides."
+description: "A phase parent with nineteen themed children that map the architecture first, then build the 57 ranked rows of the 016 synthesis and a guided setup in value order, and end with a refresh of both guides."
 trigger_phrases:
   - "improvements build"
   - "phase 18 improvements build"
@@ -13,7 +13,7 @@ _memory:
     last_updated_at: "2026-11-29T20:00:00Z"
     last_updated_by: "018-plan-writer"
     recent_action: "Planned nineteen themed children"
-    next_safe_action: "Build 015 and 001 in wave W20 once 017 has merged"
+    next_safe_action: "Build 017 alone in W19 once 016.004 has merged its interaction spec and key map"
     blockers: []
     key_files: []
     session_dedup:
@@ -40,7 +40,7 @@ _memory:
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | `../spec.md` |
 | **Parent Packet** | `system-skilled-bots/003-openbot-parity-build` |
-| **Phase** | 18 of 19 |
+| **Phase** | 18 of 18 |
 | **Predecessor** | `017-user-and-install-guides` |
 | **Successor** | None |
 | **Handoff Criteria** | All nineteen children close with every acceptance row `Met`, or `Waived` against a decision record, each merges into `system-skilled-bots` in wave order and `validate.sh --recursive --strict` prints `RESULT: PASSED` for this folder and every child. |
@@ -52,7 +52,7 @@ _memory:
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-The 016 research ranked 57 improvement rows across the CLI, the screen, routines, channels, records, approvals, recipes and event-driven workflows, and none of them is built. The operator decided on 2026-11-29 to build all of them in this packet, grouped into themed phases (Q039), and answered the three questions the plan raised (Q040).
+The 016 research ranked 57 improvement rows across the CLI, the screen, routines, channels, records, approvals, recipes and event-driven workflows, and none of them is built. The operator decided on 2026-11-29 to build all of them in this packet, grouped into themed phases (Q039), answered the three questions the plan raised (Q040), added the two setup children (Q041) and asked for Claude Code parity in the screen (Q042).
 
 ### Purpose
 Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, and leave both guides describing the result.
@@ -85,18 +85,18 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 
 | File Path | Change Type | Phase | Description |
 |-----------|-------------|-------|-------------|
-| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Create/Modify | 017, then 001 to 015 | The architecture map, kept current by each child that changes a connection |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Create/Modify | 017, then 001 to 015, 018 and 019, with 016 checking it | The architecture map, kept current by each child that changes a connection |
 | `.skilled/commands/bots/` and `.skilled/skills/system-skilled-bots/bots-create/` | Move/Modify | 015, 005 | The author mode, command and packet renamed to `create`, then the recipe input |
 | `.skilled/skills/system-skilled-bots/` hub routing files and `.skilled/skills/system-skill-advisor/runtime/` corpus, bridges and baseline | Modify | 015, 005 | The renamed mode and the workflow, loop, recipe and trigger aliases |
-| `.skilled/bin/bots.cjs` | Modify | 002, 004, 006 to 014, 018, 019 | New verbs and lines, one owner per wave |
+| `.skilled/bin/bots.cjs` | Modify | 002, 004, 006 to 013, 018, 019 | New verbs and lines, one owner per wave |
 | `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts`, `channel-setup.ts`, `host-tools.ts` and `first-run-setup.ts` | Create | 018, 019 | The setup engine, the channel steps, the host tools and the first-run steps |
 | `.skilled/skills/system-skilled-bots/assets/channels/` and `scripts/setup-bootstrap.cjs` | Create | 018, 019 | The shipped app configs and step sheets, and the dependency-free first stage |
 | `.skilled/commands/doctor/bots.md`, `install.md`, `_routes.yaml`, their `assets/` and `scripts/tests/doctor-install-contract.test.cjs` | Modify | 019 | Step 6 of `/doctor:install` and the check leg of `/doctor:bots` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/` and `runtime/tests/` | Create/Modify | 001, 002, 004, 006 to 014 | The modules and their row-named tests |
-| `.skilled/crates/bots-tui/` | Modify | 001, 003, 004, 007, 009, 013 | The screen changes, one crate unit per wave |
+| `.skilled/crates/bots-tui/` | Modify | 001, 003, 004, 007, 009, 013, 019 | The screen changes, one crate unit per wave |
 | `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` and `scripts/fixtures/` | Modify | 006, 011, 014 | The `workflow.*` checks and their defect fixtures |
-| `.skilled/skills/system-skilled-bots/assets/recipes/` | Create | 005, 010 | The recipe gallery and the worked ClickUp case |
-| `specs/system-skilled-bots/003-openbot-parity-build/contracts/` | Modify | 001, 002, 004, 006 to 014 | The contract pages each change touches |
+| `.skilled/skills/system-skilled-bots/assets/recipes/` | Create | 005, 010, 019 | The recipe gallery and the worked ClickUp case |
+| `specs/system-skilled-bots/003-openbot-parity-build/contracts/` | Modify | 001, 002, 004, 006 to 014, 018, 019 | The contract pages each change touches |
 | `.skilled/skills/system-skilled-bots/INSTALL-GUIDE.md` and `USER-GUIDE.md` | Modify | 015, 016 | The rename, then the refresh for everything 018 built |
 | `specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/scenario-inventory.md` | Modify | 016 | The Verdict column matched to `results.csv` |
 <!-- /ANCHOR:scope -->
@@ -138,6 +138,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 - Run `validate.sh --recursive` on parent to validate all phases as integrated unit
 - Children build in the wave order below, not in number order. 017 builds first, alone in W19, because every later child keeps its map current. 015 builds next, in W20, because every later child writes `bots-create/` paths
 - The screen children 001, 003, 009 and 013 start only once the parity key map of `016-improvement-research/004-claude-code-ui-parity` reads `| **Approved** | Met |`, and build to its interaction spec
+- 017 starts only once `016-improvement-research/004-claude-code-ui-parity` has merged its `design/interaction-spec.md` and `design/key-map.md`, because its writer reads both. So W19 waits for 016.004, which merges on its own after its research and review.
 - No two live workers ever write the same file, across every child of a wave
 
 ### Build order
@@ -161,7 +162,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 | W33 | 018.019 at 4 | 4 |
 | W34 | 018.016 at 3 | 3 |
 
-Sixteen waves. The largest is W21 at 9 workers, so the bound for 018 is 9. W19's architecture files are written by Fable 5.2 high and reviewed by Opus high, which the top orchestrator dispatches. Its 2 Vibe workers write only the link lines. Inside W20, 018.001's Z1 starts only after 018.015 has merged, because both write feature catalog, playbook and `runtime/lib/README.md` pages.
+Sixteen waves. The largest is W21 at 9 workers, so the bound for 018 is 9. W19's architecture files are written by Fable 5.2 high and reviewed by Opus high, which the top orchestrator dispatches. Its 2 Vibe workers write only the link lines. Inside W20, 018.001's Z1 starts only after 018.015 has merged, because both write feature catalog, playbook and `runtime/lib/README.md` pages. Inside W21, 018.003's Z1 and Z5 start only after 018.002 has merged, and 018.005's only after 018.003 has merged, because their Z1 and Z5 write the same catalog, reference, contract and architecture pages.
 
 ### Phase Handoff Criteria
 
@@ -203,5 +204,5 @@ Sixteen waves. The largest is W21 at 9 workers, so the bound for 018 is 9. W19's
 - **Phase children**: the nineteen `[0-9][0-9][0-9]-*/` folders beside this file
 - **Parent Spec**: `../spec.md`
 - **Parent Goal**: `../goal.md`, whose row for this phase binds this folder's `goal.md`
-- **Decisions**: Q039 and Q040 in `../decision-record.md`
+- **Decisions**: Q039 to Q042 in `../decision-record.md`
 - **Research**: `../016-improvement-research/003-synthesis-and-peer-review/research/research.md`

@@ -202,7 +202,7 @@
     ],
     "causal_summary": "An operator has no declared chain for the drain to follow",
     "created_at": "2026-11-29T18:41:05Z",
-    "last_save_at": "2026-11-29T21:17:33.150Z",
+    "last_save_at": "2026-11-29T22:13:27.467Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,12 +213,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5145d60268b4565bb8a0ce23b3c7787872551e319de24a6dee517a24dbbd9ad3",
+    "source_fingerprint": "sha256:d83080d766e7d8b16d70d3ac59650e6caf23202b8f9ef9716cfd3c762a58f1fa",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e3f451ee55ca7459d094f308c1a00e87ffbacb672e48592ae13f0b4b5b5600be",
-      "plan.md": "d50ffa79ff66c3d9243d3a12c442bffa525976c52b587bfc4eb3b3ac29179ab5",
-      "tasks.md": "888fe899048d432dba680d9502ad69802d2f6bf504618d2929243a2f26d26465",
+      "spec.md": "33cced266358d408aaacda52bb6f6f940e18cb412083fb8897c7521ef034b241",
+      "plan.md": "258365c051fc0b1cfc64a439206ff914dd7a3c02f3461cc9ce880ee12f120155",
+      "tasks.md": "26677896508e6020d96e02ea1b06d5fd9bee7c62dbc9185970668f1ce4379f29",
       "implementation-summary.md": "55f5c9a38e6791f2a0d7ac30b9e767ea098059b6002232153e09b86684da394a"
     },
     "last_active_at": null

@@ -71,7 +71,7 @@ Ship five recipes that run on today's runtime, a create route that starts from o
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
 
 ```text
 $ node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make a workflow that reviews code when a ClickUp task moves to code review" | rg -o "\"action\":\"[a-z]+\""
@@ -79,6 +79,7 @@ $ node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make 
 $ rg -c "\"expected_command\":\"/bots:author\"" .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl
 3
 ```
+After 018.015 merges, T000 takes the second count on `/bots:create` in place of `/bots:author`, and it still prints `3`.
 <!-- /ANCHOR:measured-behavior -->
 
 ---

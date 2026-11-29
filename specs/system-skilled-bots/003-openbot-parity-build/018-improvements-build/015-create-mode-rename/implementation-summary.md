@@ -111,7 +111,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| Goal criteria and acceptance rows | Not run. The rename checks fail today. Criteria 5 and 6, AC-008 and AC-011 are regression gates that pass today. |
 <!-- /ANCHOR:verification -->
 
 ---

@@ -50,13 +50,13 @@
       "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/routines.json",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/routine-state.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/slot-lister.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts"
     ],
     "entities": [
       {
@@ -132,6 +132,12 @@
         "source": "derived"
       },
       {
+        "name": "delivery.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts",
+        "source": "derived"
+      },
+      {
         "name": "runner.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
@@ -141,6 +147,12 @@
         "name": "routine-state.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+        "source": "derived"
+      },
+      {
+        "name": "routine-state.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/routine-state.vitest.ts",
         "source": "derived"
       },
       {
@@ -159,18 +171,6 @@
         "name": "slot-accounting.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts",
-        "source": "derived"
-      },
-      {
-        "name": "slot-lister.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/slot-lister.ts",
-        "source": "derived"
-      },
-      {
-        "name": "cron-translator.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts",
         "source": "derived"
       },
       {
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An operator cannot see when a routine will fire or what its last run did, because the routines payload carries neither",
     "created_at": "2026-11-29T18:40:59Z",
-    "last_save_at": "2026-11-29T21:17:07.162Z",
+    "last_save_at": "2026-11-29T22:13:02.862Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,12 +217,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e18a9d71faecee441f4df68109b936e69c8916c554cb164cc2f6623e44862e69",
+    "source_fingerprint": "sha256:798b96ab1cca21db53b2394774ca079bd5658496957e3e45e6cfc7e17eaa2b89",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "456ff6a32e041f2f2d96f92eb8adf1f250dd80827ab51110b9c4ce41a85ac1d6",
-      "plan.md": "205910ad6180291897cd02c52c58839ac38fcef32efec0f9397cc78422111636",
-      "tasks.md": "7c2c9459f7938cdffc379be5ecb39c8b5f890d5d32221e2ac9e4050bd11bcfb7",
+      "spec.md": "abbf86838512fdfaf7d15bdade054d39fae2964648eff80f5ed25e5032339707",
+      "plan.md": "71c320cc92d1e8834e8f8301a92532a34cf1643928d904343cbca2fde58c9654",
+      "tasks.md": "d34dbd8ae8f5ab16bf33e0d8d0604bedbe8a734fb45379d5a93fbafd67152795",
       "implementation-summary.md": "b9e71c40266646a69f5de3454fc4294c858b6b58e4f9d4a17dcce5cc9d798a87"
     },
     "last_active_at": null

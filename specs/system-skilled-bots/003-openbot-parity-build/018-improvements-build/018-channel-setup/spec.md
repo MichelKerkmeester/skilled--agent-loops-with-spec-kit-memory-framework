@@ -165,10 +165,55 @@ $ rg -c 'setup-needs-tty' specs/system-skilled-bots/003-openbot-parity-build/con
 | D9 | **Verify token.** Setup generates 32 random bytes as hex, stores them, and shows the value once on the terminal, because Meta's panel needs it [17]. It is never logged |
 | D10 | **Probe.** `transport.probe()` is called unchanged and each kind maps to one line naming the secret or address to fix. WhatsApp adds a handshake self-test with `hub.mode`, `hub.verify_token` and `hub.challenge` [17] |
 | D11 | **Link.** `startLink`, then a poll of `readLinks` on the injected clock until a link for the channel appears or the code's five minutes end. Expiry exits 5, and the rerun resumes at the link step |
-| D12 | **Jobs.** `listen:<channel>` reuses 007's job. `daemon:signal` runs `signal-cli daemon --http 127.0.0.1:8080` with no `-a` [11][12]. `tunnel:whatsapp` runs `cloudflared tunnel --url http://127.0.0.1:8787` [16] or `cloudflared tunnel run <name>` [20]. Never `--token`. Each binary path is pinned at install |
+| D12 | **Jobs.** `listen:<channel>` reuses 007's job. `daemon:signal` runs `signal-cli daemon --http 127.0.0.1:8080` with no `-a` [11][12]. `tunnel:whatsapp` runs `cloudflared tunnel --url http://127.0.0.1:8787` [16] or `cloudflared tunnel run <name>` [20]. Never `--token`. Each binary path is pinned at install. A named tunnel is the recommended kind. `--tunnel quick` and `--tunnel own` are allowed, and each prints one warning line before the job is installed (Q041, OD-4) |
 | D13 | **`--check`.** Local reads only: no provider call, no prompt, no write. Exit 0 when every step is `done` or `skipped`, else 1 |
-| D14 | **`--remove`.** Reverse order, only steps recorded `by: setup`, one plan and a typed yes. It uninstalls the jobs, calls `unlinkChannel` and `forgetSecret`, then deletes the scope. It prints the manual lines for what it cannot undo: the Signal linked device and the provider app |
+| D14 | **`--remove`.** Reverse order, only steps recorded `by: setup`, one plan and a typed yes. It uninstalls the jobs, calls `unlinkChannel` and `forgetSecret`, then deletes the scope. It prints the manual lines for what it cannot undo: the Signal linked device and the provider app. A brew tool setup installed (`signal-cli`, `cloudflared`) is uninstalled only after its own typed yes, and a tool that was there before setup is never removed (Q041, OD-5) |
 | D15 | No playbook scenario is added (018's D7) |
+
+### What setup does per channel
+
+| Channel | Stays manual | Setup does | Vault names (default) | Jobs |
+|---|---|---|---|---|
+| telegram | `/newbot` in BotFather, a name, a username ending in `bot` [1]. Open the bot's `t.me` link and send the code | Prompts the token, probes, installs the listener, prints the code and `https://t.me/<username>` from the probe's name [1] | `telegram` | `listen:telegram` |
+| slack | Create the app from the manifest, install it, generate an app-level token under Basic Information [5]. DM the app the code | Prints the prefilled create link `https://api.slack.com/apps?new_app=1&manifest_yaml=<encoded>` [4], prompts both tokens | `slack` (app-level, `xapp-`), `slack-bot` (bot, `xoxb-`) [10] | `listen:slack` |
+| signal | A phone with Signal to scan the QR that `signal-cli link` prints [11]. Registering a new number stays wholly manual [11] | `brew install signal-cli` after a yes [13], runs `signal-cli link -n skilled-bots` on the tty, prompts the number, installs the daemon job, probes | `signal` (the E.164 number) | `daemon:signal`, `listen:signal` |
+| whatsapp | The Meta developer account, business portfolio, app, phone number id and tokens [18]. Enter the callback URL and verify token and subscribe the `messages` field in the WhatsApp Configuration panel [19] | `brew install cloudflared` after a yes [14], generates the verify token, prompts three secrets, installs both jobs, tests the handshake on loopback and through the tunnel, prints the callback URL | `whatsapp`, `whatsapp-app-secret`, `whatsapp-verify-token`, `whatsapp-phone-number-id` | `listen:whatsapp`, `tunnel:whatsapp` |
+
+### Names
+
+| Surface | Name | Owner |
+|---|---|---|
+| Verbs | `bots channel setup <channel> [--check [--json]] [--remove] [--secret <name>] [--tunnel quick\|named\|own] [--hostname <host>]` and `bots setup [--check [--json]] [--remove]` | 018, 019 |
+| Job ids | `daemon:signal`, `tunnel:whatsapp` (beside 007's `listen:<channel>`) | 018 |
+| Record | `setup.json`, scopes `channel:<name>` and `first-run` | 018 owns the shape, 019 adds one scope |
+| Step states | `done`, `missing`, `manual`, `skipped`, `failed`, `unavailable` | 018 |
+| Refusals | `child-write-refused: setup runs no write inside a bot run` (exit 2), `setup-needs-tty` (exit 4), `setup-step-failed` (exit 1), `setup-waiting` (exit 5) | 018 |
+| Check document | `{"version":1,"scope","steps":[{"id","state","by","detail"}],"next"}` | 018 |
+
+### Sources
+
+The bracketed numbers in the decisions and the per-channel table cite these pages. The operator's answers that set this child's depth are Q041 of the parent decision record.
+
+1. https://core.telegram.org/bots/features
+2. https://core.telegram.org/bots/api
+3. https://docs.slack.dev/reference/app-manifest
+4. https://docs.slack.dev/app-manifests/configuring-apps-with-app-manifests
+5. https://docs.slack.dev/apis/events-api/using-socket-mode
+6. https://docs.slack.dev/reference/scopes/connections.write
+7. https://docs.slack.dev/reference/methods/apps.connections.open
+8. https://docs.slack.dev/reference/methods/chat.postMessage
+9. https://docs.slack.dev/reference/events/message.im
+10. https://docs.slack.dev/authentication/tokens
+11. https://github.com/AsamK/signal-cli/blob/master/man/signal-cli.1.adoc
+12. https://github.com/AsamK/signal-cli/blob/master/man/signal-cli-jsonrpc.5.adoc
+13. https://formulae.brew.sh/formula/signal-cli
+14. https://formulae.brew.sh/formula/cloudflared
+15. Not used.
+16. https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/
+17. https://developers.facebook.com/docs/graph-api/webhooks/getting-started
+18. https://developers.facebook.com/docs/whatsapp/cloud-api/get-started
+19. https://developers.facebook.com/docs/whatsapp/cloud-api/guides/set-up-webhooks
+20. https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/create-local-tunnel/
 
 ### Out of Scope
 - Any change that lets a bot run start, queue, schedule or answer a run of any bot, which 018's D3 bars
@@ -214,20 +259,20 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
 | REQ-001 | CS-01 | Four shapes of the verb are refused inside a bot run before any argument check | `bash -c 'for v in "channel setup telegram" "channel setup telegram --remove" "channel setup --bogus" "channel setup"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 \| head -1; done' \| rg -c '^bots: child-write-refused'` prints `4` (prints nothing today) |
-| REQ-002 | CS-01 | `AI_SESSION_CHILD=1` is refused the same way, through `runChannelVerb` too | `vt cli-channel-setup.vitest.ts "CS-01 bar"` |
-| REQ-003 | CS-01 | With no tty the plan prints, the exit is 4 and the state root is byte-identical | `vt cli-channel-setup.vitest.ts "CS-01 no tty"` |
-| REQ-004 | CS-02 | A setup stopped after the secrets step asks for no stored secret on rerun and resumes at the probe | `vt channel-setup.vitest.ts "CS-02 resume"` |
-| REQ-005 | CS-02 | The record is 0600, sits in the identity folder and holds no value | `vt setup-steps.vitest.ts CS-02` |
-| REQ-006 | CS-03 | With `signal-cli` missing, any answer but `yes` runs no brew, and `yes` runs exactly `brew install signal-cli` | `vt channel-setup.vitest.ts CS-03` |
-| REQ-007 | CS-04 | The manifest holds Socket Mode, both scopes and the event, and the scope test passes | `rg -c -e 'socket_mode_enabled: true' -e 'chat:write' -e 'im:history' -e 'message.im' $SK/assets/channels/slack-app-manifest.yaml` prints `4` (no such file today), and `vt channel-setup.vitest.ts CS-04` |
-| REQ-008 | CS-05 | Each secret reaches `setSecret` from the echo-off prompt, and the generated verify token is stored under `-verify-token` | `vt channel-setup.vitest.ts CS-05` |
-| REQ-009 | CS-06 | A rejected token and an unreachable daemon each print one line naming what to fix | `vt channel-setup.vitest.ts CS-06` |
-| REQ-010 | CS-07 | The code line prints, a fake pairing ends the wait as linked, and expiry exits 5 | `vt channel-setup.vitest.ts CS-07` |
-| REQ-011 | CS-08 | After a yes the launchd fake installs `listen:telegram`. The Signal plist holds `127.0.0.1:8080` and no `-a`. The tunnel plist holds `http://127.0.0.1:8787` and no `--token` | `vt installer.vitest.ts CS-08` |
-| REQ-012 | CS-09 | `--check` prints one line per step, exits 1 with a step missing, makes zero fetch calls, and `--json` parses | `vt cli-channel-setup.vitest.ts CS-09` |
-| REQ-013 | CS-10 | After a full fake setup, `--remove` uninstalls the jobs, unlinks, forgets what setup stored and keeps a secret that was there before | `vt channel-setup.vitest.ts CS-10` |
-| REQ-014 | CS-11 | Planted values appear in no file outside `secrets/`, no plist, no spawn argv and no captured line but the one verify-token line. A global `fetch` that throws leaves the suite green | `vt channel-setup.vitest.ts CS-11` |
-| REQ-015 | CS-09 | The contracts hold the refusal, the check document and the record | `rg -c 'setup-needs-tty' $P/contracts/refusals.md`, `rg -c -F 'bots channel setup <channel> --check --json' $P/contracts/cli-json.md` and `rg -c 'setup\.json' $P/contracts/records.md` each print at least `1` |
+| REQ-002 | CS-01 | `AI_SESSION_CHILD=1` is refused the same way, through `runChannelVerb` too | `vt cli-channel-setup.vitest.ts "CS-01 bar"` prints `1` |
+| REQ-003 | CS-01 | With no tty the plan prints, the exit is 4 and the state root is byte-identical | `vt cli-channel-setup.vitest.ts "CS-01 no tty"` prints `1` |
+| REQ-004 | CS-02 | A setup stopped after the secrets step asks for no stored secret on rerun and resumes at the probe | `vt channel-setup.vitest.ts "CS-02 resume"` prints `1` |
+| REQ-005 | CS-02 | The record is 0600, sits in the identity folder and holds no value | `vt setup-steps.vitest.ts CS-02` prints `1` |
+| REQ-006 | CS-03 | With `signal-cli` missing, any answer but `yes` runs no brew, and `yes` runs exactly `brew install signal-cli` | `vt channel-setup.vitest.ts CS-03` prints `1` |
+| REQ-007 | CS-04 | The manifest holds Socket Mode, both scopes and the event, and the scope test passes | `rg -c -e 'socket_mode_enabled: true' -e 'chat:write' -e 'im:history' -e 'message.im' $SK/assets/channels/slack-app-manifest.yaml` prints `4` (no such file today), and `vt channel-setup.vitest.ts CS-04` prints `1` |
+| REQ-008 | CS-05 | Each secret reaches `setSecret` from the echo-off prompt, and the generated verify token is stored under `-verify-token` | `vt channel-setup.vitest.ts CS-05` prints `1` |
+| REQ-009 | CS-06 | A rejected token and an unreachable daemon each print one line naming what to fix | `vt channel-setup.vitest.ts CS-06` prints `1` |
+| REQ-010 | CS-07 | The code line prints, a fake pairing ends the wait as linked, and expiry exits 5 | `vt channel-setup.vitest.ts CS-07` prints `1` |
+| REQ-011 | CS-08 | After a yes the launchd fake installs `listen:telegram`. The Signal plist holds `127.0.0.1:8080` and no `-a`. The tunnel plist holds `http://127.0.0.1:8787` and no `--token`. `--tunnel quick` and `--tunnel own` each print the warning line, and any answer but `yes` installs no job | `vt installer.vitest.ts CS-08` prints `1` |
+| REQ-012 | CS-09 | `--check` prints one line per step, exits 1 with a step missing, makes zero fetch calls, and `--json` parses | `vt cli-channel-setup.vitest.ts CS-09` prints `1` |
+| REQ-013 | CS-10 | After a full fake setup, `--remove` uninstalls the jobs, unlinks, forgets what setup stored and keeps a secret that was there before. A brew tool setup installed is removed only after its own yes, and any answer but `yes` changes nothing | `vt channel-setup.vitest.ts CS-10` prints `1` |
+| REQ-014 | CS-11 | Planted values appear in no file outside `secrets/`, no plist, no spawn argv and no captured line but the one verify-token line. A global `fetch` that throws leaves the suite green | `vt channel-setup.vitest.ts CS-11` prints `1` |
+| REQ-015 | CS-09 | The contracts hold the refusal, the check document and the record | `rg -c 'setup-needs-tty' $P/contracts/refusals.md`, `rg -c -F 'bots channel setup <channel> --check --json' $P/contracts/cli-json.md` and `rg -c 'setup\.json' $P/contracts/records.md` each prints at least `1` |
 
 Each `vt` check prints `1`.
 
@@ -268,7 +313,7 @@ None. Every requirement above is P0.
 | Dependency | `018.013` `013-grants-and-skills`, wave W30 | W32 cannot start | W32 waits for W30 to merge |
 | Dependency | `018.014` `014-trigger-extensions`, wave W31 | W32 cannot start | W32 waits for W31 to merge |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
-| Risk | `bots.cjs` has eleven owners | High | One wave each. A held runtime unit holds every later one |
+| Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each. A held runtime unit holds every later one |
 | Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
 <!-- /ANCHOR:risks -->
 
@@ -314,7 +359,7 @@ None. Every requirement above is P0.
 | Risk ID | Description | Impact | Likelihood | Mitigation |
 |---------|-------------|--------|------------|------------|
 | R-001 | A Vibe worker invents a line or flag | H | M | Z2 and each child's row tests. Briefs name the exact REQ text |
-| R-002 | `bots.cjs` has eleven owners | H | M | One wave each. A held runtime unit holds every later one |
+| R-002 | `bots.cjs` has twelve owners across W21 to W33 | H | M | One wave each. A held runtime unit holds every later one |
 | R-003 | CLI usage checks run before the child bar | M | L | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
 
 ---

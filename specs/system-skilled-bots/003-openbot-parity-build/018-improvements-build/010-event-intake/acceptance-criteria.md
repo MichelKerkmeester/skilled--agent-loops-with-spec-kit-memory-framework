@@ -64,22 +64,23 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given a signed ClickUp fixture, When it is posted twice, Then it yields one request and one duplicate, and a wrong signature yields none | `vt event-intake.vitest.ts "WF-09 clickup"` | Unmet | - |
-| AC-002 | REQ-002 | Given a correctly signed Linear fixture stamped ten minutes ago, When it is posted, Then it is refused `intake-timestamp-stale` | `vt event-intake.vitest.ts "WF-09 linear"` | Unmet | - |
-| AC-003 | REQ-003 | Given a GitHub fixture, When it is posted, Then it verifies over raw bytes, and an oversized body is refused | `vt event-intake.vitest.ts "WF-09 github"` | Unmet | - |
-| AC-004 | REQ-004 | Given an event for a paused bot, When it is posted, Then it is answered 2xx and starts nothing | `vt event-intake.vitest.ts "WF-09 paused"` | Unmet | - |
-| AC-005 | REQ-005 | Given a bot run marker, When the intake verb runs inside it, Then it is refused `child-write-refused` | V-005 below prints `bots: child-write-refused` | Unmet | - |
-| AC-006 | REQ-006 | Given a prune, When it has run, Then a ClickUp event older than the retention age is still a duplicate, and a Linear marker older than it is gone | `vt request-queue.vitest.ts WF-18` | Unmet | - |
-| AC-007 | REQ-007 | Given the worked-case recipe, When the recipe gate runs, Then it passes | `vt recipe-gate.vitest.ts WF-13` prints `1` with six recipes present | Unmet | - |
+| AC-001 | REQ-001 | Given a signed ClickUp fixture, When it is posted twice, Then it yields one request and one duplicate, and a wrong signature yields none | `vt event-intake.vitest.ts "WF-09 clickup"` prints `1` | Unmet | - |
+| AC-002 | REQ-002 | Given a correctly signed Linear fixture stamped ten minutes ago, When it is posted, Then it is refused `intake-timestamp-stale` | `vt event-intake.vitest.ts "WF-09 linear"` prints `1` | Unmet | - |
+| AC-003 | REQ-003 | Given a GitHub fixture, When it is posted, Then it verifies over raw bytes, and an oversized body is refused | `vt event-intake.vitest.ts "WF-09 github"` prints `1` | Unmet | - |
+| AC-004 | REQ-004 | Given an event for a paused bot, When it is posted, Then it is answered 2xx and starts nothing | `vt event-intake.vitest.ts "WF-09 paused"` prints `1` | Unmet | - |
+| AC-005 | REQ-005 | Given a bot run marker, When the intake verb runs inside it, Then it is refused `child-write-refused` | `bash -c 'for v in "intake listen clickup" "intake listen" "intake listen --bogus"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 \| head -1; done' \| rg -c '^bots: child-write-refused'` prints `3` | Unmet | - |
+| AC-006 | REQ-006 | Given a prune, When it has run, Then a ClickUp event older than the retention age is still a duplicate, and a Linear marker older than it is gone | `vt request-queue.vitest.ts WF-18` prints `1` | Unmet | - |
+| AC-007 | REQ-007 | Given the worked-case recipe, When the recipe gate runs, Then it passes | `vt recipe-gate.vitest.ts WF-13` prints `1`, `ls -d $SK/assets/recipes/clickup-code-review` exits 0, and `ls -d $SK/assets/recipes/*/ \| rg -c .` prints `6` | Unmet | - |
 | AC-008 | Gate | Given the intake module, When it is searched, Then it binds loopback and never every interface | `rg -c "127\.0\.0\.1" $RT/lib/event-intake.ts` prints at least `1`, and `rg -c "0\.0\.0\.0" $RT/lib/event-intake.ts` prints nothing | Unmet | - |
 | AC-009 | Gate | Given the rows of this phase, When their tests run, Then each row has a named test and every one passes | V-S1 below prints `1` and no `no test for` line | Unmet | - |
 | AC-010 | Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
-| AC-011 | Gate | Given a bot run marker, When each write verb runs inside it, Then each is refused `child-write-refused` | V-S4 below prints `3` | Unmet | - |
+| AC-011 | Gate | Given a bot run marker, When each write verb runs inside it, Then each is refused `child-write-refused` | V-S4 below prints `5` | Unmet | - |
 | AC-012 | Gate | Given the manual testing playbook, When its validator runs, Then it passes with 58 scenarios and no violation | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
 | AC-013 | Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-014 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+| AC-015 | REQ-008 | Given a planted signing secret, When the listener starts and its job is installed, Then the value appears in no plist, argv or captured line | `vt event-intake.vitest.ts "WF-09 secret"` prints `1` | Unmet | - |
 
-None can pass early: each names code, a test or an evidence file the build has not written yet.
+The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
 **V-005.** Checks that the intake verb is refused inside a bot run, and prints `bots: child-write-refused`.
 
@@ -93,10 +94,10 @@ SKILLED_BOT_RUN_ID=x node $B intake listen clickup 2>&1 | head -1
 rows_tested WF-09 WF-18; (cd $RT && NO_COLOR=1 npx vitest run -t "^(WF-09|WF-18) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')
 ```
 
-**V-S4.** Checks that each write verb is refused inside a bot run, and prints `3`.
+**V-S4.** Checks that each write verb is refused inside a bot run, and prints `5`.
 
 ```bash
-bash -c 'for v in "run x" drain "intake listen clickup"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'
+bash -c 'for v in "run x" drain "intake listen clickup" "intake listen" "intake listen --bogus"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'
 ```
 
 ### Status values

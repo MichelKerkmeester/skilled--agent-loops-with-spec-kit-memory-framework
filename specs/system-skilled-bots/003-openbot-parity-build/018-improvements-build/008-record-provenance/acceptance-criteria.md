@@ -64,13 +64,13 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given a chat answer and a terminal answer, When each is stored, Then they hold different `surface` values and the item read returns them | `vt answer.vitest.ts IO-14` | Unmet | - |
-| AC-002 | REQ-002 | Given stored run records, When `bots runs` runs, Then it prints one line per record, newest first | `vt run-history.vitest.ts IO-15` | Unmet | - |
-| AC-003 | REQ-003 | Given an enqueue for a paused bot, When it is drained, Then `bots status` prints one quarantined request with reason `paused` | `vt status.vitest.ts WF-11` | Unmet | - |
-| AC-004 | REQ-004 | Given a proposal raised by run R, When it is confirmed, Then the memory entry stores R | `vt memory.vitest.ts IO-22` | Unmet | - |
-| AC-005 | REQ-005 | Given a finished run, When its status row is read, Then the row prints its duration | `vt status.vitest.ts IO-23` | Unmet | - |
-| AC-006 | REQ-006 | Given a run drained from `enqueue --event-id`, When its record is read, Then it shows the event key, and a `bots run` run shows null for both | `vt run-record.vitest.ts WF-14` | Unmet | - |
-| AC-007 | REQ-007 | Given an identity with two rows, When `status --unregister` runs, Then it prints two | `vt status-index.vitest.ts IO-34` | Unmet | - |
+| AC-001 | REQ-001 | Given a chat answer and a terminal answer, When each is stored, Then they hold different `surface` values and the item read returns them | `vt answer.vitest.ts IO-14` prints `1` | Unmet | - |
+| AC-002 | REQ-002 | Given stored run records, When `bots runs` runs, Then it prints one line per record, newest first | `vt run-history.vitest.ts IO-15` prints `1` | Unmet | - |
+| AC-003 | REQ-003 | Given an enqueue for a paused bot, When it is drained, Then `bots status` prints one quarantined request with reason `paused` | `vt status.vitest.ts WF-11` prints `1` | Unmet | - |
+| AC-004 | REQ-004 | Given a proposal raised by run R, When it is confirmed, Then the memory entry stores R | `vt memory.vitest.ts IO-22` prints `1` | Unmet | - |
+| AC-005 | REQ-005 | Given a finished run, When its status row is read, Then the row prints its duration | `vt status.vitest.ts IO-23` prints `1` | Unmet | - |
+| AC-006 | REQ-006 | Given a run drained from `enqueue --event-id`, When its record is read, Then it shows the event key, and a `bots run` run shows null for both | `vt run-record.vitest.ts WF-14` prints `1` | Unmet | - |
+| AC-007 | REQ-007 | Given an identity with two rows, When `status --unregister` runs, Then it prints two | `vt status-index.vitest.ts IO-34` prints `1` | Unmet | - |
 | AC-008 | REQ-008 | Given a bot run marker, When `runs` runs inside it, Then it is not refused | V-008 below prints nothing | Unmet | - |
 | AC-009 | REQ: Gate | Given the rows of this phase, When their tests run, Then each row has a named test and every one passes | V-S1 below prints `1` and no `no test for` line | Unmet | - |
 | AC-010 | REQ: Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
@@ -79,7 +79,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-013 | REQ: Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-014 | REQ: Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
 
-None can pass early: each names code, a test or an evidence file the build has not written yet.
+The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
 **V-008.** Checks that `runs` is not refused inside a bot run, and prints nothing.
 

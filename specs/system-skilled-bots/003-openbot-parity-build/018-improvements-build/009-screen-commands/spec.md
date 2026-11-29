@@ -85,7 +85,7 @@ The screen runs operator verbs from its palette, filters and drills into lists, 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
 
 ```text
 $ rg -n 'label: "Enter' $CR/src/keys.rs
@@ -95,8 +95,8 @@ $ rg -n 'label: "Enter' $CR/src/keys.rs
 435:        label: "Enter type",
 459:        label: "Enter send",
 523:        label: "Enter choose",
-$ ls $F/design/key-map-delta.md
-ls: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/design/key-map-delta.md: No such file or directory
+$ rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md
+rg: specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md: IO error for operation on specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md: No such file or directory (os error 2)
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -124,7 +124,7 @@ ls: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/00
 
 | D | Decision |
 |---|---|
-| D1 | New keys `/`, `r`, `j`, `k`, `?`, and `Enter` on Activity and Routines are listed in `design/key-map-delta.md`, and 009's delta is superseded by the parity key map (Q042). The crate wave opens only when the parity key map holds a row `\| **Approved** \| Met \|`. It follows the approved parity key map and interaction spec of `016.004` |
+| D1 | New keys `/`, `r`, `j`, `k`, `?`, and `Enter` on Activity and Routines are listed in `design/key-map-delta.md`, and 009's delta is superseded by the parity key map (Q042). The crate wave opens only when the parity key map holds a row `\| **Approved** \| Met \|`. It follows the approved parity key map and interaction spec of `016.004`. Where the parity key map differs from these keys, the parity key map wins. |
 | D2 | Palette verbs call the existing `run`, `pause`, `resume`, `enable` and `disable` through the write worker, each behind a confirm line. It follows the approved parity key map and interaction spec of `016.004` |
 | D3 | The first-run page draws only when the repository has no bot |
 | D4 | `bots chat <id> --list [--json]` is a read and stays open inside a bot run |
@@ -172,12 +172,13 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | IO-12 | Selecting a routine and running "pause" sends `pause -- <bot id>` to the fake CLI | `ct io_12_` |
-| REQ-002 | IO-25 | Typing `/pb-` on Activity draws only rows whose bot id contains `pb-` | `ct io_25_` |
-| REQ-003 | IO-30 | A repository with no bot draws the check page | `ct io_30_` |
+| REQ-001 | IO-12 | Selecting a routine and running "pause" sends `pause -- <bot id>` to the fake CLI | `ct io_12_` prints at least `1` |
+| REQ-002 | IO-25 | Typing `/pb-` on Activity draws only rows whose bot id contains `pb-` | `ct io_25_` prints at least `1` |
+| REQ-003 | IO-30 | A repository with no bot draws the check page | `ct io_30_` prints at least `1` |
 | REQ-004 | IO-33 | After two named conversations exist, `--list --json` prints both names with their last message time | `vt cli-chat.vitest.ts IO-33` prints `1` |
-| REQ-005 | IO-33 | The chat tab picks a conversation | `ct io_33_` |
+| REQ-005 | IO-33 | The chat tab picks a conversation | `ct io_33_` prints at least `1` |
 | REQ-006 | IO-25 | The parity key map of `016.004` is approved, and 009's delta is superseded by it (Q042) | `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` |
+| REQ-007 | IO-33 | `bots chat <id> --list` is a read and stays open inside a bot run (D4) | `SKILLED_BOT_RUN_ID=x node $B chat x --list 2>&1 \| head -1 \| rg -c -e 'unknown' -e 'child-write-refused'` prints nothing |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -215,7 +216,7 @@ None. Every requirement above is P0.
 | Risk | The CI design guard | High | `.github/workflows/bots-runtime.yml:180-189` diffs the crate fixtures against their packet copies, so both copies change in one commit |
 | Risk | Additive JSON without a contract bump | Med | 018 D6 rests on `rg deny_unknown_fields $CR/src` printing nothing, which it does today. Re-run it |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
-| Risk | `bots.cjs` has eleven owners | High | One wave each. A held runtime unit holds every later one |
+| Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each. A held runtime unit holds every later one |
 <!-- /ANCHOR:risks -->
 
 ---
@@ -262,7 +263,7 @@ None. Every requirement above is P0.
 | R-001 | The CI design guard | H | M | `.github/workflows/bots-runtime.yml:180-189` diffs the crate fixtures against their packet copies, so both copies change in one commit |
 | R-002 | Additive JSON without a contract bump | M | L | 018 D6 rests on `rg deny_unknown_fields $CR/src` printing nothing, which it does today. Re-run it |
 | R-003 | A Vibe worker invents a line or flag | H | M | Z2 and each child's row tests. Briefs name the exact REQ text |
-| R-004 | `bots.cjs` has eleven owners | H | M | One wave each. A held runtime unit holds every later one |
+| R-004 | `bots.cjs` has twelve owners across W21 to W33 | H | M | One wave each. A held runtime unit holds every later one |
 
 ---
 

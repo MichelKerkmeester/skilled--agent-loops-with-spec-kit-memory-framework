@@ -64,18 +64,19 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given the last inbound 25 hours ago, When the entry is sent, Then it ends `failed` with `whatsapp-window-closed` and no fetch call | `vt channel-transports.vitest.ts IO-28` | Unmet | - |
-| AC-002 | REQ-002 | Given a chat whose window is closed, When `channel list` runs, Then it shows the closed window | `vt cli-channel.vitest.ts IO-28` | Unmet | - |
-| AC-003 | REQ-003 | Given a prompt on Slack, When a terminal answer arrives, Then the Slack adapter receives one `chat.update` for the prompt's message id | `vt channel-transports.vitest.ts IO-27` | Unmet | - |
-| AC-004 | REQ-004 | Given a run whose first post is stored, When its second post is sent, Then that post carries the first post's `ts` as `thread_ts` | `vt channel-transports.vitest.ts IO-38` | Unmet | - |
+| AC-001 | REQ-001 | Given the last inbound 25 hours ago, When the entry is sent, Then it ends `failed` with `whatsapp-window-closed` and no fetch call | `vt channel-transports.vitest.ts IO-28` prints `1` | Unmet | - |
+| AC-002 | REQ-002 | Given a chat whose window is closed, When `channel list` runs, Then it shows the closed window | `vt cli-channel.vitest.ts IO-28` prints `1` | Unmet | - |
+| AC-003 | REQ-003 | Given a prompt on Slack, When a terminal answer arrives, Then the Slack adapter receives one `chat.update` for the prompt's message id | `vt channel-transports.vitest.ts IO-27` prints `1` | Unmet | - |
+| AC-004 | REQ-004 | Given a run whose first post is stored, When its second post is sent, Then that post carries the first post's `ts` as `thread_ts` | `vt channel-transports.vitest.ts IO-38` prints `1` | Unmet | - |
 | AC-005 | Gate | Given the rows of this phase, When their tests run, Then each row has a named test and every one passes | V-S1 below prints `1` and no `no test for` line | Unmet | - |
 | AC-006 | Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
 | AC-007 | Gate | Given a bot run marker, When each write verb runs inside it, Then each is refused `child-write-refused` | V-S4 below prints `2` | Unmet | - |
 | AC-008 | Gate | Given the manual testing playbook, When its validator runs, Then it passes with 58 scenarios and no violation | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
 | AC-009 | Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-010 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+| AC-011 | REQ-005 | Given a Telegram prompt, When a terminal answer arrives, Then the adapter receives one `editMessageText` for the prompt's message id | `vt channel-transports.vitest.ts "IO-27 telegram"` prints `1` | Unmet | - |
 
-None can pass early: each names code, a test or an evidence file the build has not written yet.
+The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
 **V-S1.** It checks that each of the three rows has a named test and that the filtered vitest run passes, printing `1` with no `no test for` line.
 

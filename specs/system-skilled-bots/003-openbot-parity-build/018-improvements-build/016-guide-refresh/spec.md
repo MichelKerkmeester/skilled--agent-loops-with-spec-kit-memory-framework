@@ -69,12 +69,24 @@ Both guides describe what 018 built, with every block run again and every claim 
 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `SK=.skilled/skills/system-skilled-bots`. Both guides exist. These are the gaps the refresh closes.
 
 ```text
-$ ls $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md
-ls: .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md: No such file or directory
-ls: .skilled/skills/system-skilled-bots/USER-GUIDE.md: No such file or directory
+$ bash -c 'for s in "bots runs" "bots workflow check" "bots intake listen" "bots schedule preview" "bots grants list" "bots setup" "bots channel setup" "setup --check" "setup --remove" "listen:" "skilledTree" "fatigueThreshold"; do rg -q -F -- "$s" .skilled/skills/system-skilled-bots/USER-GUIDE.md .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md || echo "missing $s"; done'
+missing bots runs
+missing bots workflow check
+missing bots intake listen
+missing bots schedule preview
+missing bots grants list
+missing bots setup
+missing bots channel setup
+missing setup --check
+missing setup --remove
+missing listen:
+missing skilledTree
+missing fatigueThreshold
+$ node -e "const f=require('fs'),D='specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/',r=new Map(f.readFileSync(D+'results.csv','utf8').split('\n').slice(1).filter(Boolean).map(l=>{const c=l.split(',');return [c[0],c[2]]})),bad=f.readFileSync(D+'scenario-inventory.md','utf8').split('\n').filter(l=>/^\| BOT-\d{3} \|/.test(l)).filter(l=>{const c=l.split('|').map(s=>s.trim());return r.has(c[1])&&c[c.length-2]!==r.get(c[1])});console.log(bad.length)"
+33
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -108,6 +120,21 @@ ls: .skilled/skills/system-skilled-bots/USER-GUIDE.md: No such file or directory
 | D8 | Recipes 6 and 7 are added as `### Recipe 6: A review that starts when a task changes status` and `### Recipe 7: A chain the drain follows` |
 | D9 | One Fable medium pass per guide checks every claim against the code and the voice |
 | D10 | The inventory's Verdict column is copied from `results.csv` |
+
+### Section map
+
+| Guide section | What changes |
+|---|---|
+| Install 3, 6, 7 | The `listen:<channel>` and `intake` jobs: install, upgrade, remove |
+| Install 5 | Three new config keys |
+| Install 8 | Named checker refusals, the `--json` error object, the `ui` fallback line |
+| User 3 | Recipes through `/bots:create`, the event start, the cursor, several cron starts |
+| User 4 | `bots runs`, the answer surface, an approved skill that lands, a standing grant with its expiry |
+| User 5 | `schedule preview`, the routine clock, missed slots, one failure notice, the threshold |
+| User 6 | Overlay scroll, palette verbs, the new keys, the first-run page, the conversation picker, the listener in the header |
+| User 7 | The roster gate on starts, the group warning, the receipt, held prompts, listener health, the WhatsApp window, edited prompts, Slack threads |
+| User 8 | The workflow file and `workflow check`, the intake with ClickUp as the worked case, the chain, the reconcile leg, the tunnel, the mechanisms table, recipes 6 and 7 |
+| User 9, 10, 11 | Memory run ids. Quarantined requests and failed-read lines. "Can one bot start another?" still answers no |
 
 ### Setup additions to the guides
 
@@ -162,13 +189,13 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-003 | Guides | The user guide passes its class and keeps twelve sections | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0, and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12` |
 | REQ-004 | Guides | Neither guide holds a hard voice blocker | `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2` |
 | REQ-005 | Guides | Every built surface is named | `bash -c 'for s in "bots runs" "bots workflow check" "bots intake listen" "bots schedule preview" "bots grants list" "bots setup" "bots channel setup" "setup --check" "setup --remove" "listen:" "skilledTree" "fatigueThreshold"; do rg -q -F -- "$s" '$SK'/USER-GUIDE.md '$SK'/INSTALL-GUIDE.md \|\| echo "missing $s"; done'` prints nothing |
-| REQ-006 | Guides | Every refusal name and flag in the guides exists in the code | 017's V-005 command, copied unchanged, prints a third number of `0` |
+| REQ-006 | Guides | Every refusal name and flag in the guides exists in the code | 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'` added to its code list, prints a third number of `0`. An outside-tool flag the setup sections document may join the exclusion list `x`, each with one recorded reason in `evidence/flag-exclusions.md` |
 | REQ-007 | Guides | Every `bash` block has a row here, and each row outside MESSAGING CLIENTS reads `ran` with an exit code and a transcript | 017's V-007 command with `E` set to this folder's `evidence/` prints `0 true true` |
 | REQ-008 | Guides | A Fable medium pass records zero wrong claims | `rg -c -e '^\| INSTALL-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' -e '^\| USER-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `2` |
 | REQ-009 | WF-20 | The tunnel precheck exits 0 when the intake answers and 1 when it does not | `rg -c '^exit=0$' $F/evidence/transcripts/tunnel-up.txt` and `rg -c '^exit=1$' $F/evidence/transcripts/tunnel-down.txt` each print `1`, and `rg -c -F '/healthz' $SK/USER-GUIDE.md` prints at least `1` |
 | REQ-010 | Guides | Seven recipes, and no launchd job left behind | `rg -c '^### Recipe [1-7]: ' $SK/USER-GUIDE.md` prints `7`, and 017's V-008 command over this folder's transcripts prints `clean` |
 | REQ-011 | IO-36 | Every inventory verdict matches its results row | The command below prints `0` |
-| REQ-012 | Map | The architecture map matches the merged code: no connection is marked planned, a `Waived` row shows no connection, and every module and top-level verb is named | `rg -c '\[planned:' $SK/ARCHITECTURE.md` prints nothing, the module and verb checks of child 017 (its V-005 and V-006) print nothing, and `rg -c '^\| ARCHITECTURE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `1` |
+| REQ-012 | Map | The architecture map matches the merged code: no connection is marked planned, a `Waived` row shows no connection, and every module and top-level verb is named | `rg -c '\[planned:' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing, the module and verb checks of child 017 (its V-005 and V-006) print nothing, and `rg -c '^\| ARCHITECTURE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `1` |
 
 ### P1 - Required (complete OR user-approved deferral)
 

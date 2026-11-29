@@ -157,7 +157,7 @@
         "source": "derived"
       },
       {
-        "name": "Purpose Build",
+        "name": "Claude Code",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -169,13 +169,13 @@
         "source": "derived"
       },
       {
-        "name": "Claude Code",
-        "kind": "proper_noun",
+        "name": "a",
+        "kind": "key_phrase",
         "path": "goal.md",
         "source": "derived"
       },
       {
-        "name": "a",
+        "name": "it",
         "kind": "key_phrase",
         "path": "goal.md",
         "source": "derived"
@@ -191,27 +191,21 @@
         "kind": "heading",
         "path": "goal.md",
         "source": "derived"
-      },
-      {
-        "name": "Decisions",
-        "kind": "heading",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016 research ranked 57 improvement rows across the CLI, the screen, routines, channels, records, approvals, recipes and event-driven workflows, and none of them is built",
     "created_at": "2026-11-29T18:40:07Z",
-    "last_save_at": "2026-11-29T21:19:47.170Z",
+    "last_save_at": "2026-11-29T22:12:49.103Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:53226c162699fea50eb254b7bc280342961a4c15d7e50fe586fdc43854b72a6d",
+    "source_fingerprint": "sha256:397cdc5bd829fdc90a273e686f23a0981f6329265b8f858cdae4ae7fbc96963b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ad2552c27b552256f53da11df81a516d0ff55d37614646249a67b885e202e8e8"
+      "spec.md": "30a43db49d08c2916c97d6ea92be73c3ada3b5581277be4ad7293bcd401eefeb"
     },
     "last_active_at": null
   }

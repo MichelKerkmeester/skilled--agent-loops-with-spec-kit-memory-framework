@@ -84,9 +84,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 - [ ] T001 [W1] [P] Write the IO-31 decision record from Q040, with the `**Scope**` row, the cap and the defaults, asking nothing (`$F/decision-record.md`). Verify: REQ-003's check, `rg -c -i '^\| \*\*Scope\*\* \|' $F/decision-record.md` prints `1`.
 - [ ] T002 [W1] [P] `skill-proposal.ts`, `skills.ts` and tests (`$RT/lib/skill-proposal.ts`, `$RT/lib/skills.ts`, `$RT/tests/skill-proposal.vitest.ts`). Verify: REQ-001's check, `vt skill-proposal.vitest.ts IO-29` prints `1`, and REQ-002's check, `vt skill-proposal.vitest.ts "IO-29 budget"` prints `1`.
-- [ ] T003 [W2] [P] `answer.ts` and `bots.cjs` (IO-29) (`$RT/lib/answer.ts`, `$B`). Verify: REQ-001's check, `vt skill-proposal.vitest.ts IO-29` prints `1`.
+- [ ] T003 [W2] [P] `answer.ts` and `bots.cjs` (IO-29) (`$RT/lib/answer.ts`, `$B`, `$RT/tests/answer.vitest.ts`). Verify: `vt answer.vitest.ts IO-29` prints `1`.
 - [ ] T004 [W2] [P] Grant store in `state-root.ts` and the ladder rung in `approval-ladder.ts` and `needs-you.ts`, with tests (`$RT/lib/state-root.ts`, `$RT/lib/approval-ladder.ts`, `$RT/lib/needs-you.ts`, `$RT/tests/approval-ladder.vitest.ts`). Verify: REQ-004's check, `vt approval-ladder.vitest.ts IO-31` prints `1`.
-- [ ] T005 [W3] [P] `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, with tests (`$B`, `$RT/lib/answer.ts`, `$RT/tests/answer.vitest.ts`). Verify: REQ-005's check, `vt answer.vitest.ts "IO-31 expiry"` prints `1`, REQ-006's check, `vt approval-ladder.vitest.ts "IO-31 revoke"` prints `1` and REQ-007's check, `bash -c 'for v in "grants list" "grants revoke x"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
+- [ ] T005 [W3] [P] `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, with tests (`$B`, `$RT/lib/answer.ts`, `$RT/tests/answer.vitest.ts`). Verify: REQ-005's check, `vt answer.vitest.ts "IO-31 expiry"` prints `1`, REQ-006's check, `vt approval-ladder.vitest.ts "IO-31 revoke"` prints `1` and REQ-007's check, `bash -c 'for v in "grants list" "grants revoke x" "grants revoke" "answer x yes --scope always"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
 - [ ] T006 [W3] [P] Following the parity interaction spec of `016.004`, the numbered grant option in `keys.rs` and `view/overlay.rs`, with a crate test (`$CR/src/keys.rs`, `$CR/src/view/overlay.rs`, `$CR/tests/answer_flow.rs`). Verify: REQ-008's check, `ct io_31_` prints at least `1`, and S3, `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
 - [ ] T007 [W3] [P] Contracts and Z1 (`$P/contracts/records.md`, `$P/contracts/refusals.md`). Verify: `rg -c -e 'grant-expiry-required' -e 'grant-expiry-over-cap' $P/contracts/refusals.md` prints `2`, and Z1's check, `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 <!-- /ANCHOR:phase-2 -->
@@ -96,9 +96,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: grants-and-skills]` to `[built: grants-and-skills]`. Verify: `rg -c -F '[planned: grants-and-skills]' $SK/ARCHITECTURE.md` prints nothing.
-- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: grants-and-skills]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. It starts only after T007 is verified, in the same worker slot. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: grants-and-skills]` to `[built: grants-and-skills]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: grants-and-skills]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: grants-and-skills]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
@@ -111,7 +111,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 |---|---|---|---|
 | W1 | 2 | T001 write the IO-31 decision record from Q040, with the `**Scope**` row, the cap and the defaults, asking nothing. T002 `skill-proposal.ts`, `skills.ts` and tests | REQ-001, REQ-002, REQ-003 |
 | W2 | 2 | T003 `answer.ts` and `bots.cjs` (IO-29). T004 grant store in `state-root.ts` and the ladder rung in `approval-ladder.ts` and `needs-you.ts`, with tests | REQ-004 |
-| W3 | 3 | T005 `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, with tests. T006 the numbered grant option in `keys.rs` and `view/overlay.rs`, with a crate test. T007 contracts and Z1 | REQ-005 to REQ-008, S3 |
+| W3 | 3 | T005 `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, with tests. T006 the numbered grant option in `keys.rs` and `view/overlay.rs`, with a crate test. T007 contracts and Z1. Z1 runs after T007 | REQ-005 to REQ-008, S3 |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 
 The executor is Vibe `deepseek-flash` at max. A failed worker re-runs once on Vibe, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, and a unit that fails both is held. No two live workers ever write the same file. Tasks that share a file run one after another in one worker slot.
@@ -126,7 +126,7 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] **S1** `rows_tested IO-29 IO-31` prints nothing, `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-29|IO-31) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1` and `rg -c -i '^\| \*\*Scope\*\* \|' $F/decision-record.md` prints `1`.
 - [ ] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
 - [ ] **S3** `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
-- [ ] **S4** `bash -c 'for v in "run x" drain "grants list" "grants revoke x"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
+- [ ] **S4** `bash -c 'for v in "run x" drain "grants list" "grants revoke x" "grants revoke" "answer x yes --scope always"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `6`.
 - [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
@@ -220,7 +220,7 @@ A failed verify gets one retry on the same task, files and verify. A second fail
 ## Documentation
 
 - [ ] CHK-018 [P0] Z1's surface sync ran: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`
-- [ ] CHK-019 [P0] `$P/contracts/records.md` holds the grant record: `rg -c -i 'grant' $P/contracts/records.md` prints at least `1`
+- [ ] CHK-019 [P0] `$P/contracts/refusals.md` holds the two grant refusals: `rg -c -e 'grant-expiry-required' -e 'grant-expiry-over-cap' $P/contracts/refusals.md` prints at least `1`
 - [ ] CHK-020 [P1] `$P/contracts/refusals.md` holds both refusal names: `rg -c -e 'grant-expiry-required' -e 'grant-expiry-over-cap' $P/contracts/refusals.md` prints `2`
 - [ ] CHK-021 [P1] `$F/decision-record.md` carries its `**Scope**` row: `rg -c -i '^\| \*\*Scope\*\* \|' $F/decision-record.md` prints `1`
 <!-- /ANCHOR:docs -->
@@ -231,7 +231,7 @@ A failed verify gets one retry on the same task, files and verify. A second fail
 ## File Organization
 
 - [ ] CHK-022 [P1] The decision record sits in this folder: `ls $F/decision-record.md` exits 0
-- [ ] CHK-023 [P1] The crate test sits in `$CR/tests/answer_flow.rs`: `ls $CR/tests/answer_flow.rs` exits 0
+- [ ] CHK-023 [P1] The crate test for the numbered grant option passes in `$CR/tests/answer_flow.rs`: `ct io_31_` prints at least `1`
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -272,7 +272,7 @@ A failed verify gets one retry on the same task, files and verify. A second fail
 ## L3+: Deployment Readiness
 
 - [ ] CHK-028 [P0] The rollback plan in `plan.md` section 7 names its trigger and its procedure: `rg -c -e '^\*\*Trigger\*\*' -e '^\*\*Procedure\*\*' $F/plan.md` prints `2`
-- [ ] CHK-029 [P1] A revert leaves `PAYLOAD_CONTRACT` at 1 and `schemaVersion` at `'2'` (018 D6): `rg -c -e 'PAYLOAD_CONTRACT' -e 'schemaVersion' $P/contracts/records.md` prints at least `1`
+- [ ] CHK-029 [P1] A revert leaves `PAYLOAD_CONTRACT` at 1 and `schemaVersion` at `'2'` (018 D6). This is a regression guard that passes today and must still pass after a revert: `rg -c -e 'PAYLOAD_CONTRACT' -e 'schemaVersion' $P/contracts/records.md` prints at least `1`
 <!-- /ANCHOR:deploy-ready -->
 
 ---

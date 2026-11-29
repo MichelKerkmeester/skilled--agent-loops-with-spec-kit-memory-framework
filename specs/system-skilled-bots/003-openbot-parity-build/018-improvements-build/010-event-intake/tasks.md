@@ -84,7 +84,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] Read the three signing docs and GitHub's redelivery doc, and record the adapter table in `decision-record.md` (`$F/decision-record.md`). Verify: `rg -c '^\| (clickup\|github\|linear) \|' $F/decision-record.md` prints `3`.
+- [ ] T001 [W1] Read the three signing docs and GitHub's redelivery doc, and record the adapter table in `decision-record.md` (`$F/decision-record.md`). Verify: `rg -c '^\| (clickup|github|linear) \|' $F/decision-record.md` prints `3`.
 - [ ] T002 [W2] [P] `event-adapters.ts` (`$RT/lib/event-adapters.ts`). Verify: REQ-002 `vt event-intake.vitest.ts "WF-09 linear"` prints `1`, and REQ-003 `vt event-intake.vitest.ts "WF-09 github"` prints `1`.
 - [ ] T003 [W2] [P] `event-intake.ts` (`$RT/lib/event-intake.ts`). Verify: REQ-001 `vt event-intake.vitest.ts "WF-09 clickup"` prints `1`.
 - [ ] T004 [W2] [P] Fixtures and tests (`$RT/tests/event-intake.vitest.ts` and its fixtures). Verify: REQ-004 `vt event-intake.vitest.ts "WF-09 paused"` prints `1`.
@@ -100,8 +100,8 @@ BLOCKED with its output, holds the unit and stops the wave.
 ## Phase 3: Verification
 
 - [ ] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: event-intake]` to `[built: event-intake]`. Verify: `rg -c -F '[planned: event-intake]' $SK/ARCHITECTURE.md` prints nothing.
-- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: event-intake]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: event-intake]` to `[built: event-intake]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: event-intake]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: event-intake]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
@@ -128,7 +128,7 @@ The criteria in goal.md decide done. In helper form they are:
 
 - [ ] **S1** `rows_tested WF-09 WF-18` prints nothing, and `(cd $RT && NO_COLOR=1 npx vitest run -t "^(WF-09|WF-18) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`.
 - [ ] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
-- [ ] **S4** `bash -c 'for v in "run x" drain "intake listen clickup"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `3`.
+- [ ] **S4** `bash -c 'for v in "run x" drain "intake listen clickup" "intake listen" "intake listen --bogus"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`.
 - [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] **S7** `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
@@ -173,9 +173,9 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 ## Pre-Implementation
 
 - [ ] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
-- [ ] CHK-004 [P0] The Measured Behavior gap still shows on the merged code: `rg -n "127\.0\.0\.1" $RT/lib/channel-whatsapp*.ts | head -3` prints `54:export const WHATSAPP_LISTEN_HOST = '127.0.0.1';`
+- [ ] CHK-004 [P0] The Measured Behavior gap still shows on the merged code: `rg -c "WHATSAPP_LISTEN_HOST = '127.0.0.1'" $RT/lib/channel-whatsapp.ts` prints at least `1`
 - [ ] CHK-005 [P0] `018.017`, `018.001`, `018.006`, `018.007`, `018.008` and `018.009` have merged into `system-skilled-bots` before W1 starts
-- [ ] CHK-006 [P1] The three signing docs and GitHub's redelivery doc are read before the adapter table is fixed (D5): `rg -c '^\| (clickup\|github\|linear) \|' $F/decision-record.md` prints `3`
+- [ ] CHK-006 [P1] The three signing docs and GitHub's redelivery doc are read before the adapter table is fixed (D5): `rg -c '^\| (clickup|github|linear) \|' $F/decision-record.md` prints `3`
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -185,7 +185,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 
 - [ ] CHK-007 [P0] `cd $RT && npm run typecheck` exits 0
 - [ ] CHK-008 [P0] `cd $RT && npm test` exits 0
-- [ ] CHK-009 [P0] D3: one adapter row per provider, each with an event name, an event id, a signature header, a signed timestamp with tolerance and a body limit: `rg -c '^\| (clickup\|github\|linear) \|' $F/decision-record.md` prints `3`
+- [ ] CHK-009 [P0] D3: one adapter row per provider, each with an event name, an event id, a signature header, a signed timestamp with tolerance and a body limit: `rg -c '^\| (clickup|github|linear) \|' $F/decision-record.md` prints `3`
 - [ ] CHK-010 [P1] D2: `intake` joins `CHILD_REFUSED_VERBS` in `$B`: `rg -c 'intake' $B` prints at least `1`
 <!-- /ANCHOR:code-quality -->
 
@@ -217,7 +217,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-019 [P0] S4, the child-write bar: `bash -c 'for v in "run x" drain "intake listen clickup"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `3`
+- [ ] CHK-019 [P0] S4, the child-write bar: `bash -c 'for v in "run x" drain "intake listen clickup" "intake listen" "intake listen --bogus"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`
 - [ ] CHK-020 [P0] D1 and NFR-S01: `rg -c "127\.0\.0\.1" $RT/lib/event-intake.ts` prints at least `1`, and `rg -c "0\.0\.0\.0" $RT/lib/event-intake.ts` prints nothing
 - [ ] CHK-021 [P0] REQ-002: a Linear fixture stamped ten minutes ago is refused `intake-timestamp-stale`, and `rg -c 'intake-timestamp-stale' $P/contracts/refusals.md` prints at least `1`
 - [ ] CHK-022 [P1] D6: the intake answers 2xx for a duplicate, a filtered event and a paused or disabled bot: `rg -c '2xx' $P/contracts/cli-json.md` prints at least `1`
@@ -272,7 +272,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:perf-verify -->
 ## L3+: Performance Verification
 
-- [ ] CHK-032 [P1] NFR-P01: each adapter row carries a body limit, so an oversized body is refused: `rg -c '^\| (clickup\|github\|linear) \|' $F/decision-record.md` prints `3`
+- [ ] CHK-032 [P1] NFR-P01: each adapter row carries a body limit, so an oversized body is refused: `rg -c '^\| (clickup|github|linear) \|' $F/decision-record.md` prints `3`
 - [ ] CHK-033 [P2] No benchmark file is added: `git diff --name-only <Base>..HEAD | rg -c -i 'bench'` prints nothing
 <!-- /ANCHOR:perf-verify -->
 
@@ -282,7 +282,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 ## L3+: Deployment Readiness
 
 - [ ] CHK-034 [P0] D8: `bots schedule install intake` reuses 007's kept-alive job: `rg -c 'intake' $RT/lib/plist-render.ts` prints at least `1`
-- [ ] CHK-035 [P1] No new launchd job is added, because the `intake` job id is the one 007 keeps alive: `git diff <Base>..HEAD -- $RT/lib/plist-render.ts` shows the reuse and no new job id
+- [ ] CHK-035 [P1] The `intake` job id is new, and 007's kept-alive job renderer renders it, so no second renderer is added: `rg -c "'intake'" $RT/lib/plist-render.ts $RT/lib/installer.ts` prints at least `1`
 - [ ] CHK-036 [P2] The rollback is one revert of the phase commit: `git log --oneline <Base>..HEAD` lists the commits it covers
 <!-- /ANCHOR:deploy-ready -->
 

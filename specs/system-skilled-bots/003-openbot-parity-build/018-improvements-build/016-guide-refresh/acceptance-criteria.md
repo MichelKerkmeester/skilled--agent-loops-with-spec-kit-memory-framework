@@ -73,12 +73,12 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-007 | REQ-007 | Given every `bash` block in both guides, When the example runs table is read, Then each block has a row, and each row outside MESSAGING CLIENTS reads `ran` with an exit code and a transcript. | V-007 below prints `0 true true` | Unmet | - |
 | AC-008 | REQ-008 | Given both guides, When a Fable medium pass reads every claim, Then it records zero wrong claims. | `rg -c -e '^\| INSTALL-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' -e '^\| USER-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `2` | Unmet | - |
 | AC-009 | REQ-009 | Given the tunnel precheck, When it runs against an intake that answers and against one that does not, Then it exits 0 in the first case and 1 in the second. | `rg -c '^exit=0$' $F/evidence/transcripts/tunnel-up.txt` and `rg -c '^exit=1$' $F/evidence/transcripts/tunnel-down.txt` each print `1`, and `rg -c -F '/healthz' $SK/USER-GUIDE.md` prints at least `1` | Unmet | - |
-| AC-010 | REQ-010 | Given the user guide, When its recipes are counted and the example runs are checked, Then there are seven recipes and no launchd job is left behind. | V-010 below prints `clean` and no `loaded` or `file` line | Unmet | - |
+| AC-010 | REQ-010 | Given the user guide, When its recipes are counted and the example runs are checked, Then there are seven recipes and no launchd job is left behind. | `rg -c '^### Recipe [1-7]: ' $SK/USER-GUIDE.md` prints `7`, and V-010 below prints `clean` and no `loaded` or `file` line | Unmet | - |
 | AC-011 | REQ-011 | Given the scenario inventory, When each verdict is compared with its results row, Then every one matches. | V-011 below prints `0` | Unmet | - |
 | AC-012 | REQ-012 | Given the architecture map, When it is checked against the merged code, Then no connection is marked planned, a `Waived` row shows no connection and every module and top-level verb is named. | `rg -c '\[planned:' $SK/ARCHITECTURE.md` prints nothing, the module and verb checks of child 017 (its V-005 and V-006) print nothing, and `rg -c '^\| ARCHITECTURE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `1` | Unmet | - |
 | AC-013 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
 
-None can pass early: each names code, a test or an evidence file the build has not written yet.
+The refresh checks fail today, because the guides do not yet describe what 018 builds. AC-002, AC-003 and AC-006 are regression gates that pass today and must still pass.
 
 **V-001.** It checks that no earlier child acceptance file holds an `Unmet` row, 018.017 included, and prints `0`.
 
@@ -95,8 +95,10 @@ bash -c 'for s in "bots runs" "bots workflow check" "bots intake listen" "bots s
 **V-006.** It checks that every refusal name and flag in the guides exists in the code, and prints a third number of `0`.
 
 ```bash
-node -e "const f=require('fs'),S='.skilled/skills/system-skilled-bots/',T='.skilled/crates/bots-tui/src/',g=['INSTALL-GUIDE.md','USER-GUIDE.md'].map(n=>f.readFileSync(S+n,'utf8')).join('\n'),c=['.skilled/bin/bots.cjs',S+'scripts/bot-check.cjs',...f.readdirSync(S+'runtime/lib').filter(n=>n.endsWith('.ts')).map(n=>S+'runtime/lib/'+n),...f.readdirSync(T).filter(n=>n.endsWith('.rs')).map(n=>T+n)].map(p=>f.readFileSync(p,'utf8')).join('\n'),u=a=>[...new Set(a)],r=u([...g.matchAll(/bots: ([a-z]+(?:-[a-z0-9]+)+)/g)].map(m=>m[1])),o=u(g.match(/(?<![\w-])--[a-z][a-z-]+/g)||[]),x=['--http','--prefix','--locked','--branch'],m=[...r,...o.filter(v=>!x.includes(v))].filter(v=>!c.includes(v));console.log(r.length,o.length,m.length,m.join(' '))"
+node -e "const f=require('fs'),S='.skilled/skills/system-skilled-bots/',T='.skilled/crates/bots-tui/src/',g=['INSTALL-GUIDE.md','USER-GUIDE.md'].map(n=>f.readFileSync(S+n,'utf8')).join('\n'),c=['.skilled/bin/bots.cjs',S+'scripts/bot-check.cjs',S+'scripts/setup-bootstrap.cjs',...f.readdirSync(S+'runtime/lib').filter(n=>n.endsWith('.ts')).map(n=>S+'runtime/lib/'+n),...f.readdirSync(T).filter(n=>n.endsWith('.rs')).map(n=>T+n)].map(p=>f.readFileSync(p,'utf8')).join('\n'),u=a=>[...new Set(a)],r=u([...g.matchAll(/bots: ([a-z]+(?:-[a-z0-9]+)+)/g)].map(m=>m[1])),o=u(g.match(/(?<![\w-])--[a-z][a-z-]+/g)||[]),x=['--http','--prefix','--locked','--branch'],m=[...r,...o.filter(v=>!x.includes(v))].filter(v=>!c.includes(v));console.log(r.length,o.length,m.length,m.join(' '))"
 ```
+
+An outside-tool flag the setup sections document may join the list `x`, each with one recorded reason in `evidence/flag-exclusions.md`.
 
 **V-007.** It checks that every `bash` block has a row in `evidence/example-runs.md`, and prints `0 true true`.
 
@@ -119,7 +121,7 @@ node -e "const f=require('fs'),D='specs/system-skilled-bots/003-openbot-parity-b
 **V-012.** It checks the architecture map against the merged code.
 
 ```bash
-rg -c '\[planned:' $SK/ARCHITECTURE.md
+rg -c '\[planned:' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html
 for f in $RT/lib/*.ts; do rg -q -F "$(basename "$f")" $SK/ARCHITECTURE.md || echo "missing $f"; done
 for v in $(node $B --help 2>&1 | sed -n 's/^  \([a-z][a-z-]*\).*/\1/p' | sort -u); do rg -q -F "bots $v" $SK/ARCHITECTURE.md || echo "missing $v"; done
 ```

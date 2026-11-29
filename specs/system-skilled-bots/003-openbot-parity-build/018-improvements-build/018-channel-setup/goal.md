@@ -70,7 +70,7 @@ Frozen choices. Changing one is an amendment.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/evidence/review.md` prints nothing.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/acceptance-criteria.md` prints nothing.
-- [ ] `rg -c -e 'socket_mode_enabled: true' -e 'chat:write' -e 'im:history' -e 'message.im' .skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml` prints `4`, and `rg -c '0\.0\.0\.0' .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` prints nothing.
+- [ ] `rg -c -e 'socket_mode_enabled: true' -e 'chat:write' -e 'im:history' -e 'message.im' .skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml` prints `4`, `ls .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` exits 0, and `rg -c '0\.0\.0\.0' .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -87,8 +87,8 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017, 018.001, 018.002, 018.007, 018.012, 018.013 and 018.014 have not merged |
-| Build | Pending | Nothing is built at `ba5e43cfd1b`, so every criterion fails today |
+| Depends on | Pending | 018.017, 018.001, 018.002, 018.007, 018.012, 018.013 and 018.014 have not merged. 017 merged as `e96dc2fa237`. |
+| Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
 ### Deviations and findings

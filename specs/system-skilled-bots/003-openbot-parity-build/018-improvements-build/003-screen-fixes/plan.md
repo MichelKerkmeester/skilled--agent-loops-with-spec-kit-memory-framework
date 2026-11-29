@@ -117,7 +117,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
 | W1 | 2 | T001 to T003, one crate worker in sequence: IO-06, then IO-16, then the IO-32 code. T004 README table and the comment | REQ-001 to REQ-007 |
-| W2 to W5 | 1 | Z1, Z5, Z2, Z3, Z4 | Tail verifies |
+| W2 to W5 | 1 | Z1, Z5, Z2, Z3, Z4. Z1 and Z5 start only after 018.002 has merged | Tail verifies |
 <!-- /ANCHOR:phases -->
 
 ---
@@ -183,7 +183,7 @@ Setup ──► Implementation ──► Verification
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| 018.003 screen-fixes | 018.017, 018.001 and 016.004 approved | 018.004, and through it every later unit in the build order |
+| 018.003 screen-fixes | 018.017, 018.001 and 016.004 approved | 018.004 |
 <!-- /ANCHOR:phase-deps -->
 
 ---

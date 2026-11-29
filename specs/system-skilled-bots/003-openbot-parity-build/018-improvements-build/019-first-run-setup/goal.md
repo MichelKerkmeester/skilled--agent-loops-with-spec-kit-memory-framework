@@ -45,7 +45,7 @@ Frozen choices. Changing one is an amendment.
 | D2 | **Two stages.** Stage one is `setup-bootstrap.cjs` and needs no dependency: the Node range from the runtime's `engines`, `npm` on `PATH`, and `tsx` resolvable from both runtime roots. Stage two loads the runtime and runs on 018's engine. |
 | D3 | **Dependencies.** `npm ci --prefix` on the deep-loop runtime, then the bots runtime, in the tree's real path. The consent text names that path, says so when it is outside the repo, and says npm runs package install scripts. |
 | D4 | **State root.** `ensureIdentityState` creates it at 0700 with no question, because it is the tool's own owner-only state. |
-| D5 | **Config.** Setup shows the exact JSON and asks. It writes `defaultIsolation: "worktree"` (the template's own value, `bot-template.txt:29`), `skilledTree` only when the tree is linked or the checkout is a linked worktree, and `identity` per OD-8. An existing file gains only missing keys; an existing key is kept and reported. |
+| D5 | **Config.** Setup shows the exact JSON and asks. It writes `defaultIsolation: "worktree"` (the template's own value, `bot-template.txt:29`), `skilledTree` only when the tree is linked or the checkout is a linked worktree, and `identity` only when no remote resolves (OD-8). An existing file gains only missing keys; an existing key is kept and reported. |
 | D6 | **First bot.** Only when no `bots/*/BOT.md` exists. It lists 005's recipes, defaults to `nightly-report`, asks each parameter, and shows the file list before the yes. With no gallery it copies `bot-template.txt`. |
 | D7 | **Checker.** `bot-check.cjs` runs through the installer's checker seam. `FAIL` lines print as written, and a failed check stops before any job. |
 | D8 | **Drain job.** One yes covers `bots schedule install drain` and `bots enable drain`, because a first install is held disabled (`installer.ts:1051`). |
@@ -87,8 +87,8 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/019-first-run-setup` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017, 018.002, 018.005, 018.006, 018.009, 018.015 and 018.018 have not merged |
-| Build | Pending | Nothing is built at `ba5e43cfd1b`, so every criterion fails today |
+| Depends on | Pending | 018.017, 018.002, 018.005, 018.006, 018.009, 018.015 and 018.018 have not merged. 017 merged as `e96dc2fa237`. |
+| Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
 ### Deviations and findings

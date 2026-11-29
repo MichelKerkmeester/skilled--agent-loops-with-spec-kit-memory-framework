@@ -126,7 +126,7 @@ The criteria in goal.md decide done. In helper form they are:
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
 
-- **Specification**: `spec.md` holds the rows, the decisions D1 to D10, the requirements REQ-001 to REQ-011 and the measured behavior.
+- **Specification**: `spec.md` holds the rows, the decisions D1 to D10, the requirements REQ-001 to REQ-012 and the measured behavior.
 - **Plan**: `plan.md` holds the implementation phases, the testing strategy and the rollback plan.
 - **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-012 and the labelled command fences.
 - **Goal**: `goal.md` holds the objective, the decisions and the completion criteria that decide done.

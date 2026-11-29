@@ -64,11 +64,11 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given two consecutive fires, When they run, Then they read different cursors and the second starts where the first stopped | `vt runner.vitest.ts WF-15` | Unmet | - |
+| AC-001 | REQ-001 | Given two consecutive fires, When they run, Then they read different cursors and the second starts where the first stopped | `vt runner.vitest.ts WF-15` prints `1` | Unmet | - |
 | AC-002 | REQ-002 | Given the poll reconcile leg, When the decision record is read, Then the shared key it uses is recorded | `rg -c -i '^\| \*\*Shared key\*\* \|' $F/decision-record.md` prints `1` | Unmet | - |
-| AC-003 | REQ-003 | Given a status move, When the webhook fixture delivers it and the poll fixture then finds it, Then the intake yields one request and one duplicate | `vt event-intake.vitest.ts WF-17` | Unmet | - |
-| AC-004 | REQ-004 | Given two cron starts, When the checker and the installer run, Then the checker accepts both and the plist holds the entries of both | `vt bot-check.vitest.ts IO-37` and `vt installer.vitest.ts IO-37` | Unmet | - |
-| AC-005 | REQ-005 | Given two cron starts, When their merged slots fall under 15 minutes, Then the routine is refused `routine-floor-15-minutes` | `vt routine.vitest.ts IO-37` | Unmet | - |
+| AC-003 | REQ-003 | Given a status move, When the webhook fixture delivers it and the poll fixture then finds it, Then the intake yields one request and one duplicate | `vt event-intake.vitest.ts WF-17` prints `1` | Unmet | - |
+| AC-004 | REQ-004 | Given two cron starts, When the checker and the installer run, Then the checker accepts both and the plist holds the entries of both | `vt bot-check.vitest.ts IO-37` prints `1` and `vt installer.vitest.ts IO-37` prints `1` | Unmet | - |
+| AC-005 | REQ-005 | Given two cron starts, When their merged slots fall under 15 minutes, Then the routine is refused `routine-floor-15-minutes` | `vt routine.vitest.ts IO-37` prints `1` | Unmet | - |
 | AC-006 | Gate | Given the rows of this phase, When their tests run, Then each row has a named test and every one passes | V-S1 below prints `1` and no `no test for` line | Unmet | - |
 | AC-007 | Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
 | AC-008 | Gate | Given a bot run marker, When each write verb runs inside it, Then each is refused `child-write-refused` | V-S4 below prints `2` | Unmet | - |
@@ -76,7 +76,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-010 | Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-011 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
 
-None can pass early: each names code, a test or an evidence file the build has not written yet.
+The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
 **V-S1.** It checks that every row of this phase has a named test and that the filtered run passes, and it prints `1` with no `no test for` line.
 

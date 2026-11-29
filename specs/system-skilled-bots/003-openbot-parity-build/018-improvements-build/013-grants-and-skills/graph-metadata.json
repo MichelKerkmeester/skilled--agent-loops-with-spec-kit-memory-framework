@@ -205,7 +205,7 @@
     ],
     "causal_summary": "An approved skill proposal does not land as a skill",
     "created_at": "2026-11-29T18:41:07Z",
-    "last_save_at": "2026-11-29T21:17:40.539Z",
+    "last_save_at": "2026-11-29T22:13:34.563Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,12 +216,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c46d1b532e454a9a391e46a00771369ac4fc9fa64c4d46e2b67608d7ebf0ea4a",
+    "source_fingerprint": "sha256:0a5b3867c7ac8e99845972afbda9693bdfe5df5f88039cf3dc619fab4562be3d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "10b88f089985085c37c4c67cef53143a2756587aa88462e3faac3b212fde43e2",
-      "plan.md": "44cc1ba4797cc02ee300a391a24e6d571d27d734a718d7250798832c69f1be80",
-      "tasks.md": "9e8cc7687e2a3aa431ccda128b1843145ebbc08501b75683c3a1af79a47d29f4",
+      "spec.md": "d90cadd0c737ba469e349cfd5b214c54a115b9e84ee7f7dff399d4e970c710c4",
+      "plan.md": "39d7ce840e271cab39d82609735f469703bc5933c464f584096fa58242fde920",
+      "tasks.md": "55873026a116b7c485522fc56313fae70dacaa2bad132daff7932c51d36b713f",
       "implementation-summary.md": "dc0dd12346f0bdf94be8d4dd35ae9f57282d0aeef692ef009025da7f363683aa"
     },
     "last_active_at": null

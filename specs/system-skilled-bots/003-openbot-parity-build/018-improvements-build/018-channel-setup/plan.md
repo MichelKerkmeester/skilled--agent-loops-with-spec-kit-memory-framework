@@ -215,14 +215,14 @@ No `cargo`. The crate is not in this child's Files list.
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| `018.017` `017-architecture-map` | 017 merged | This child |
-| `018.001` `001-trust-gates` | `018.017` and 017 merged | This child |
-| `018.002` `002-cli-clarity` | `018.017` and 017 merged | This child |
-| `018.007` `007-channel-health` | `018.017`, `018.001`, `018.002` and `018.004` | This child |
-| `018.012` `012-channel-messages` | `018.017`, `018.007`, `018.008` and `018.011` | This child |
-| `018.013` `013-grants-and-skills` | `018.017`, `018.001`, `018.008`, `018.009` and `018.012` | This child |
-| `018.014` `014-trigger-extensions` | `018.017`, `018.010`, `018.011` and `018.013` | This child |
-| `018.019` `019-first-run-setup` | `018.017`, `018.002`, `018.005`, `018.006`, `018.009`, `018.015` and `018.018` | None |
+| `018.017` `017-architecture-map` | `017` merged, and `016.004` merged with its `design/interaction-spec.md` and `design/key-map.md` | Every other 018 child |
+| `018.001` `001-trust-gates` | `018.017`, `017` merged and `016.004` approved | `018.003`, `018.006`, `018.007`, `018.010`, `018.013` and `018.018` |
+| `018.002` `002-cli-clarity` | `018.017` and `017` merged | `018.004`, `018.006`, `018.007`, `018.018` and `018.019` |
+| `018.007` `007-channel-health` | `018.017`, `018.001`, `018.002` and `018.004` | `018.008`, `018.009`, `018.010`, `018.012` and `018.018` |
+| `018.012` `012-channel-messages` | `018.017`, `018.007`, `018.008` and `018.011` | `018.013` and `018.018` |
+| `018.013` `013-grants-and-skills` | `018.017`, `018.001`, `018.008`, `018.009`, `018.012` and `016.004` approved | `018.014` and `018.018` |
+| `018.014` `014-trigger-extensions` | `018.017`, `018.010`, `018.011` and `018.013` | `018.018` |
+| `018.019` `019-first-run-setup` | `018.017`, `018.002`, `018.005`, `018.006`, `018.009`, `018.015` and `018.018` | `018.016` |
 | `018.016` `016-guide-refresh` | `018.001` to `018.015` and `018.017` to `018.019`, each merged, and 017 | None |
 <!-- /ANCHOR:phase-deps -->
 

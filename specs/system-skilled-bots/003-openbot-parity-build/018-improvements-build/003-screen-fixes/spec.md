@@ -69,7 +69,7 @@ Close the eleven deferred screen findings so the chat tab holds its place and th
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
 
 ```text
 $ rg -n -e F030 -e F041 -e F105 -e F106 -e F107 -e F108 -e F109 -e F110 -e F112 -e F113 -e F114 $P/015-deep-review/review/fix-ledger.md | rg -c deferred
@@ -142,11 +142,11 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | IO-06 | F107: reordering status rows with the picker open still chooses the highlighted bot | `ct io_06_f107` |
-| REQ-002 | IO-06 | F106, F110, F112: the send stays bound, the composer places the cursor, the picker windows | `ct io_06_f106`, `ct io_06_f110`, `ct io_06_f112` |
-| REQ-003 | IO-16 | F105: a timed-out answer draws the exact `bots answer` command to re-run | `ct io_16_f105` |
-| REQ-004 | IO-16 | F030, F109, F108 | `ct io_16_f030`, `ct io_16_f109`, `ct io_16_f108` |
-| REQ-005 | IO-32 | F114 and F113: every byte under `--ascii` is below 0x80, and no frame part hides between 24 by 8 and 80 by 24 | `ct io_32_f114`, `ct io_32_f113` |
+| REQ-001 | IO-06 | F107: reordering status rows with the picker open still chooses the highlighted bot | `ct io_06_f107` prints at least `1` |
+| REQ-002 | IO-06 | F106, F110, F112: the send stays bound, the composer places the cursor, the picker windows | `ct io_06_f106` prints at least `1`, `ct io_06_f110` prints at least `1`, `ct io_06_f112` prints at least `1` |
+| REQ-003 | IO-16 | F105: a timed-out answer draws the exact `bots answer` command to re-run | `ct io_16_f105` prints at least `1` |
+| REQ-004 | IO-16 | F030, F109, F108 | `ct io_16_f030` prints at least `1`, `ct io_16_f109` prints at least `1`, `ct io_16_f108` prints at least `1` |
+| REQ-005 | IO-32 | F114 and F113: every byte under `--ascii` is below 0x80, and no frame part hides between 24 by 8 and 80 by 24 | `ct io_32_f114` prints at least `1`, `ct io_32_f113` prints at least `1` |
 | REQ-006 | IO-32 | F041: the README flags table lists all five flags | `rg -c '^\| `--(repo\|skilled-tree\|mono\|ascii\|version)' $CR/README.md` prints `5` (it prints `2` today) |
 | REQ-007 | IO-32 | The stale comment is gone | `rg -c 'This build sends nothing' $RT/lib/channel-whatsapp.ts` prints nothing (it prints `1` today) |
 

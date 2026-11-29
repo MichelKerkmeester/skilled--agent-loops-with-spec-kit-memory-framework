@@ -116,7 +116,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 1. **The line estimate.** The Level 2 rating rests on an inferred estimate of about 270 lines with tests, not a measurement. The diff size after the build confirms or corrects it.
 2. **The terminal transport's actor.** D1 leaves `channel-terminal.ts:357` ungated because its header says a line is answered with the OS user as the actor, which is the operator. That is a reading of a header comment, not a test. A test that shows the terminal transport's actor is the OS user confirms it.
-3. **The overlay's movement keys.** D6 scrolls with movement keys the overlay's context already binds and adds no key. The risk row says the worker stops and the key joins 009's delta if the overlay has no free movement key. Reading `keys.rs` at build time, or the `io_01_` test, confirms it.
+3. **The overlay's movement keys.** D6 scrolls with movement keys the overlay's context already binds and adds no key. The risk row says the worker stops and the key is raised against the parity key map of 016.004 if the overlay has no free movement key. Reading `keys.rs` at build time, or the `io_01_` test, confirms it.
 <!-- /ANCHOR:limitations -->
 
 ---

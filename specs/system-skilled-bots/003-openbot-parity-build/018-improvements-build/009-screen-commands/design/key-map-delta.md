@@ -13,7 +13,7 @@ version: 1.0.0.0
 
 > Superseded on 2026-11-29 by the parity key map, `016-improvement-research/004-claude-code-ui-parity/design/key-map.md` (Q042). The screen builds to that map. This file stays as the record of the earlier approval.
 
-This delta adds the keys and palette writes phase 9 binds to the approved terminal key map in `003-terminal-screen/001-ux-and-component-map/design/key-map.md`. A key not in it is not bound by this phase. It follows the approved parity key map and interaction spec of `016.004`.
+This delta adds the keys and palette writes phase 9 binds to the approved terminal key map in `003-terminal-screen/001-ux-and-component-map/design/key-map.md`. A key not in it is not bound by this phase.
 
 ---
 

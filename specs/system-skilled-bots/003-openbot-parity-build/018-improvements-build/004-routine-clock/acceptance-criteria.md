@@ -64,14 +64,14 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given a routine with an `onFailure` target, When three runs fail, Then exactly one failure entry is queued | `vt delivery.vitest.ts IO-03` | Unmet | - |
-| AC-002 | REQ-002 | Given one fire, When the state file is read, Then it holds the last run, and a skipped slot reads as missed without a run | `vt routine-state.vitest.ts IO-11` | Unmet | - |
-| AC-003 | REQ-003 | Given a routine, When `bots routines --json` runs, Then it prints a parseable `nextFireAt` later than now and the last run id | `vt cli-run.vitest.ts IO-11` | Unmet | - |
+| AC-001 | REQ-001 | Given a routine with an `onFailure` target, When three runs fail, Then exactly one failure entry is queued | `vt delivery.vitest.ts IO-03` prints `1` | Unmet | - |
+| AC-002 | REQ-002 | Given one fire, When the state file is read, Then it holds the last run, and a skipped slot reads as missed without a run | `vt routine-state.vitest.ts IO-11` prints `1` | Unmet | - |
+| AC-003 | REQ-003 | Given a routine, When `bots routines --json` runs, Then it prints a parseable `nextFireAt` later than now and the last run id | `vt cli-run.vitest.ts IO-11` prints `1` | Unmet | - |
 | AC-004 | REQ-004 | Given the Routines tab, When it draws a routine, Then it shows next fire and last run | `ct io_11_` prints at least `1` | Unmet | - |
-| AC-005 | REQ-005 | Given a routine with a `what`, When the text row prints, Then it prints `what` | `vt cli-run.vitest.ts IO-08` | Unmet | - |
-| AC-006 | REQ-006 | Given the schedule `0 9 * * 1-5`, When its preview runs, Then it prints five weekday slots at 09:00 with the zone, exits 0 and touches no launchd | `vt cron-translator.vitest.ts IO-18` and `vt cli-run.vitest.ts IO-18` | Unmet | - |
-| AC-007 | REQ-007 | Given a threshold of three, When the third failure arrives, Then the routine fatigues, and the question names the dominant reason | `vt routine-state.vitest.ts IO-21` and `vt repo-config.vitest.ts IO-21` | Unmet | - |
-| AC-008 | REQ-008 | Given a twenty-bot repository, When one call runs, Then it lists the records folder once | `vt routine-state.vitest.ts IO-24` | Unmet | - |
+| AC-005 | REQ-005 | Given a routine with a `what`, When the text row prints, Then it prints `what` | `vt cli-run.vitest.ts IO-08` prints `1` | Unmet | - |
+| AC-006 | REQ-006 | Given the schedule `0 9 * * 1-5`, When its preview runs, Then it prints five weekday slots at 09:00 with the zone, exits 0 and touches no launchd | `vt cron-translator.vitest.ts IO-18` prints `1` and `vt cli-run.vitest.ts IO-18` prints `1` | Unmet | - |
+| AC-007 | REQ-007 | Given a threshold of three, When the third failure arrives, Then the routine fatigues, and the question names the dominant reason | `vt routine-state.vitest.ts IO-21` prints `1` and `vt repo-config.vitest.ts IO-21` prints `1` | Unmet | - |
+| AC-008 | REQ-008 | Given a twenty-bot repository, When one call runs, Then it lists the records folder once | `vt routine-state.vitest.ts IO-24` prints `1` | Unmet | - |
 | AC-009 | Gate | Given the rows of this phase, When their tests run, Then each row has a named test and every one passes | V-S1 below prints `1` and no `no test for` line | Unmet | - |
 | AC-010 | Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
 | AC-011 | Gate | Given the screen crate, When format, lint and tests run, Then all three pass | `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Unmet | - |
@@ -80,7 +80,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-014 | Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-015 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
 
-None can pass early: each names code, a test or an evidence file the build has not written yet.
+The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
 **V-S1.** Checks that each of the six rows has a named test and that the filtered vitest run passes, and prints `1` with no `no test for` line.
 

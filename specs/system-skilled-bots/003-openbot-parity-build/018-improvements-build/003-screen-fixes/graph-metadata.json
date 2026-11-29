@@ -205,7 +205,7 @@
     ],
     "causal_summary": "Eleven screen findings were deferred, so the chat tab loses its place and the screen can draw wrong data",
     "created_at": "2026-11-29T18:40:58Z",
-    "last_save_at": "2026-11-29T21:17:03.331Z",
+    "last_save_at": "2026-11-29T22:12:59.406Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,12 +216,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d20986d7842c329d5330e94a0efaca708a11741096fb6405c927be319892f150",
+    "source_fingerprint": "sha256:e230fb157e908777b4b8fdb3b8520560c3b0b3ecb34321eb46a9354b8530c20a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b5a5a8e791a83f357779fc05f738e0d39b50435685690655c3d3734d2cce6ed0",
-      "plan.md": "7520f3a1481841b0f1ae124ba2f8f049f4d2fa4d7af4725ea64a55ab9b4dac5a",
-      "tasks.md": "ee3ce90f87d19d711ec7a0bd845c1c7e8dbb970447967fb92eefb5b430968bc8",
+      "spec.md": "5a28079e5a78703d79c3c6415e53ce2a0e3ecb5e26ce72143246cd4d852c555b",
+      "plan.md": "b37707fde70b8b52bc273d5d470c3d2b105059e7c75fdc3e8790c4c99f16b5f7",
+      "tasks.md": "774b203c8cedebdab20c9b019998697fbed73a6ec0479412e8d05a36060fad58",
       "implementation-summary.md": "1e43c07bf298c249a7139c99961c868f20ee1a34060e4814c888650e4aa97d4a"
     },
     "last_active_at": null

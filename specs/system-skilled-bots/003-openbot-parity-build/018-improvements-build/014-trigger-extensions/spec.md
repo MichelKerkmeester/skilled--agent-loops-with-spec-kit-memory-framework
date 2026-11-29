@@ -85,7 +85,7 @@ A polling bot resumes from its cursor, the intake reconciles by poll under one k
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
 
 ```text
 $ sed -n 90,100p $RT/lib/routine.ts
@@ -127,7 +127,7 @@ $ sed -n 90,100p $RT/lib/routine.ts
 |---|---|
 | D1 | A cron bot with `cursor: true` gets `SKILLED_BOT_CURSOR`, and its last `[CURSOR] <value>` line is stored only on a completed run. The polling bot queues nothing |
 | D2 | T001 settles the shared key before any poller: which ClickUp field identifies one entry into a status, and whether the poll can rebuild 010's key |
-| D3 | The poller runs inside the operator-side intake, never in a precheck and never in a bot |
+| D3 | The poller runs inside the operator-side intake, never in a precheck and never in a bot. Its ClickUp API credential is a vault name, never a value in a file, argv or plist. |
 | D4 | The one-start rule lifts for cron beside cron and for one cron beside one event start. Calendar entries merge into one job, and the 15-minute floor is measured over the merged slots |
 
 ### Out of Scope
@@ -169,11 +169,11 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | WF-15 | Two consecutive fires read different cursors and the second starts where the first stopped | `vt runner.vitest.ts WF-15` |
+| REQ-001 | WF-15 | Two consecutive fires read different cursors and the second starts where the first stopped | `vt runner.vitest.ts WF-15` prints `1` |
 | REQ-002 | WF-17 | The shared key is recorded | `rg -c -i '^\| \*\*Shared key\*\* \|' $F/decision-record.md` prints `1` |
-| REQ-003 | WF-17 | A status move delivered by the webhook fixture and then found by the poll fixture yields one request and one duplicate | `vt event-intake.vitest.ts WF-17` |
-| REQ-004 | IO-37 | The checker accepts two cron starts and the plist holds the entries of both | `vt bot-check.vitest.ts IO-37` and `vt installer.vitest.ts IO-37` |
-| REQ-005 | IO-37 | Two cron starts whose merged slots fall under 15 minutes are refused `routine-floor-15-minutes` | `vt routine.vitest.ts IO-37` |
+| REQ-003 | WF-17 | A status move delivered by the webhook fixture and then found by the poll fixture yields one request and one duplicate | `vt event-intake.vitest.ts WF-17` prints `1` |
+| REQ-004 | IO-37 | The checker accepts two cron starts and the plist holds the entries of both | `vt bot-check.vitest.ts IO-37` prints `1` and `vt installer.vitest.ts IO-37` prints `1` |
+| REQ-005 | IO-37 | Two cron starts whose merged slots fall under 15 minutes are refused `routine-floor-15-minutes` | `vt routine.vitest.ts IO-37` prints `1` |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -209,7 +209,7 @@ None. Every requirement above is P0.
 | Dependency | `018.011` `011-declared-chain`, in wave W28 | W31 waits until the unit is merged | W31 runs after W28, so the unit is merged first |
 | Dependency | `018.013` `013-grants-and-skills`, in wave W30 | W31 waits until the unit is merged | W31 runs after W30, so the unit is merged first |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
-| Risk | `bots.cjs` has eleven owners | Med | One wave each. A held runtime unit holds every later one |
+| Risk | `bots.cjs` has twelve owners across W21 to W33 | Med | One wave each. A held runtime unit holds every later one |
 | Risk | CLI usage checks run before the child bar | Low | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
 | Risk | The ClickUp shared key may not be rebuildable from a poll | High | 014 T001 decides before any poller. If it cannot be rebuilt, 014 adds a second marker and 010's key stays |
 <!-- /ANCHOR:risks -->
@@ -256,7 +256,7 @@ None. Every requirement above is P0.
 | Risk ID | Description | Impact | Likelihood | Mitigation |
 |---------|-------------|--------|------------|------------|
 | R-001 | A Vibe worker invents a line or flag | H | M | Z2 and each child's row tests. Briefs name the exact REQ text |
-| R-002 | `bots.cjs` has eleven owners | M | M | One wave each. A held runtime unit holds every later one |
+| R-002 | `bots.cjs` has twelve owners across W21 to W33 | M | M | One wave each. A held runtime unit holds every later one |
 | R-003 | CLI usage checks run before the child bar | L | L | `SKILLED_BOT_RUN_ID=x bots enqueue x` prints `enqueue needs --source` today, so a new write verb checks the bar first |
 | R-004 | The ClickUp shared key may not be rebuildable from a poll | H | M | 014 T001 decides before any poller. If it cannot be rebuilt, 014 adds a second marker and 010's key stays |
 

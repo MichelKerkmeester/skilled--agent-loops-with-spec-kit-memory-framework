@@ -46,7 +46,7 @@ F=$N/017-architecture-map
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit in Depends on has merged into `system-skilled-bots`, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [ ] T000 Confirm every unit in Depends on has merged into `system-skilled-bots`, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. It also confirms 016.004 has merged: `ls $P/016-improvement-research/004-claude-code-ui-parity/design/interaction-spec.md $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` exits 0. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -54,11 +54,11 @@ F=$N/017-architecture-map
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] Orchestrator: confirm `017-user-and-install-guides` has merged, write `Base:` (`$F/implementation-summary.md`). Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
-- [ ] T002 [W2] [P] `HANDOFF ARCHITECTURE`: the top orchestrator dispatches Fable 5.2 high to read the code and write `ARCHITECTURE.md`, the HTML map through `/design:diagram` and `evidence/plan-conflicts.md` (`$SK/ARCHITECTURE.md`, `$SK/assets/architecture-map.html`, `$F/evidence/plan-conflicts.md`). The conflict list also covers `018-channel-setup` and `019-first-run-setup`, and also reads the parity interaction spec and key map of `016.004`. Verify: REQ-001, `ls $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` exits 0. REQ-002, `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/ARCHITECTURE.md --type readme` exits 0. REQ-003, `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/ARCHITECTURE.md` exits 0. REQ-004, `rg -i -e 'specs/' -e '\bREQ-[0-9]{3}\b' -e '\bAC-[0-9]{3}\b' -e '\bCHK-[0-9]{3}\b' -e '\bT0[0-9]{2}\b' -e '\bQ0[0-9]{2}\b' -e '\bphase [0-9]' -e 'this phase' -e '\bpacket\b' $SK/ARCHITECTURE.md` exits 1. REQ-005, `for f in $RT/lib/*.ts; do rg -q -F "$(basename "$f")" $SK/ARCHITECTURE.md || echo "missing $f"; done` prints nothing. REQ-006, `for v in $(node $B --help 2>&1 | sed -n 's/^  \([a-z][a-z-]*\).*/\1/p' | sort -u); do rg -q -F "bots $v" $SK/ARCHITECTURE.md || echo "missing $v"; done` prints nothing. REQ-008, `head -1 $SK/assets/architecture-map.html | rg -c -i '^<!doctype html>'` prints `1`, and `rg -c '<svg' $SK/assets/architecture-map.html` prints at least `1`.
-- [ ] T003 [W2] [P] A fresh Opus high agent checks every claimed connection and writes `evidence/review.md` (`$F/evidence/review.md`). Verify: REQ-007, `rg -c '^Final verdict: PASS$' $F/evidence/review.md` prints `1`.
+- [ ] T001 [W1] Orchestrator: confirm `017-user-and-install-guides` has merged, write `Base:` (`$F/implementation-summary.md`). It also confirms 016.004 has merged: `ls $P/016-improvement-research/004-claude-code-ui-parity/design/interaction-spec.md $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` exits 0. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
+- [ ] T002 [W2] [P] `HANDOFF ARCHITECTURE`: the top orchestrator dispatches Fable 5.2 high to read the code and write `ARCHITECTURE.md`, the HTML map through `/design:diagram` and `evidence/plan-conflicts.md`. The writer covers the twelve parts P01 to P12 and tags the seven planned connections listed in spec.md (`$SK/ARCHITECTURE.md`, `$SK/assets/architecture-map.html`, `$F/evidence/plan-conflicts.md`). The conflict list also covers `018-channel-setup` and `019-first-run-setup`, and also reads the parity interaction spec and key map of `016.004`. Verify: REQ-001, `ls $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` exits 0. REQ-002, `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/ARCHITECTURE.md --type readme` exits 0. REQ-003, `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/ARCHITECTURE.md` exits 0. REQ-004, `rg -i -e 'specs/' -e '\bREQ-[0-9]{3}\b' -e '\bAC-[0-9]{3}\b' -e '\bCHK-[0-9]{3}\b' -e '\bT0[0-9]{2}\b' -e '\bQ0[0-9]{2}\b' -e '\bphase [0-9]' -e 'this phase' -e '\bpacket\b' $SK/ARCHITECTURE.md` exits 1. REQ-005, `for f in $RT/lib/*.ts; do rg -q -F "$(basename "$f")" $SK/ARCHITECTURE.md || echo "missing $f"; done` prints nothing. REQ-006, `for v in $(node $B --help 2>&1 | sed -n 's/^  \([a-z][a-z-]*\).*/\1/p' | sort -u); do rg -q -F "bots $v" $SK/ARCHITECTURE.md || echo "missing $v"; done` prints nothing. REQ-008, `head -1 $SK/assets/architecture-map.html | rg -c -i '^<!doctype html>'` prints `1`, and `rg -c '<svg' $SK/assets/architecture-map.html` prints at least `1`.
+- [ ] T003 [W2] [P] A fresh Opus high agent checks every claimed connection and writes `evidence/review.md` (`$F/evidence/review.md`). It writes one row per part, each starting `| P<nn> |`. Verify: REQ-007, `rg -c '^Final verdict: PASS$' $F/evidence/review.md` prints `1`, and `for p in P01 P02 P03 P04 P05 P06 P07 P08 P09 P10 P11 P12; do rg -q "^\| $p \|" $F/evidence/review.md || echo "no review row for $p"; done` prints nothing.
 - [ ] T004 [W2] [P] On `REVISE`, one Fable high revision pass and one Opus high re-check (`$SK/ARCHITECTURE.md`, `$SK/assets/architecture-map.html`, `$F/evidence/review.md`). Verify: REQ-007, `rg -c '^Final verdict: PASS$' $F/evidence/review.md` prints `1` after the re-check.
-- [ ] T005 [W3] [P] The link lines in `README.md` and `SKILL.md`, one worker each (`$SK/README.md`, `$SK/SKILL.md`). Verify: REQ-009, `rg -c -e 'ARCHITECTURE\.md' -e 'architecture-map\.html' $SK/README.md $SK/SKILL.md` prints at least `1` for each file, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, and `node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK | rg -c '^OK: parent-skill-check'` prints `1`.
+- [ ] T005 [W3] [P] The link lines in `README.md` and `SKILL.md`, one worker each (`$SK/README.md`, `$SK/SKILL.md`). Verify: REQ-009, `rg -l 'ARCHITECTURE\.md' $SK/README.md $SK/SKILL.md | rg -c .` prints `2`, `rg -l 'architecture-map\.html' $SK/README.md $SK/SKILL.md | rg -c .` prints `2`, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, and `node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK | rg -c '^OK: parent-skill-check'` prints `1`.
 - [ ] T006 [W3] [P] One Vibe brief per spec file `plan-conflicts.md` names, each marking its row `| fixed |` (`$F/evidence/plan-conflicts.md`, and the spec docs it names). Verify: REQ-010, `ls $F/evidence/plan-conflicts.md` exits 0, and `rg -c '\| open \|$' $F/evidence/plan-conflicts.md` prints nothing.
 <!-- /ANCHOR:phase-2 -->
 
@@ -67,6 +67,7 @@ F=$N/017-architecture-map
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
+- [ ] Z2 Fable 5.2 medium, one pass. Read the link lines in `$SK/README.md` and `$SK/SKILL.md` and every plan-conflict edit T006 made, against D1 to D8, 018's D1 to D6 and the child-write bar. Write `evidence/link-review.md` with rows `| Commit | Finding | Model | Effort | Verdict |`. Verify: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/link-review.md` prints at least `1`.
 - [ ] Z4 Orchestrator: run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
@@ -79,7 +80,7 @@ F=$N/017-architecture-map
 | W1 | 1 | T001 (orchestrator) confirm `017-user-and-install-guides` has merged, write `Base:` | `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha |
 | W2 | 0 | T002 `HANDOFF ARCHITECTURE`: the top orchestrator dispatches Fable 5.2 high to read the code and write `ARCHITECTURE.md`, the HTML map through `/design:diagram` and `evidence/plan-conflicts.md`. T003 a fresh Opus high agent checks every claimed connection and writes `evidence/review.md`. T004 on `REVISE`, one Fable high revision pass and one Opus high re-check | REQ-001 to REQ-008 |
 | W3 | 2 | T005 the link lines in `README.md` and `SKILL.md`, one worker each. T006 one Vibe brief per spec file `plan-conflicts.md` names, each marking its row `\| fixed \|` | REQ-009, REQ-010 |
-| W4 | 1 | Z4 | S7 |
+| W4 | 1 | Z2, then Z4 | S7 |
 
 The executor is Vibe `deepseek-flash` at max. A failed worker re-runs once on Vibe, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, and a unit that fails both is held. No two live workers ever write the same file. Tasks that share a file run one after another in one worker slot.
 
@@ -150,7 +151,6 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 - [ ] CHK-011 [P0] No hard voice blocker (REQ-003): `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/ARCHITECTURE.md` exits 0
 - [ ] CHK-012 [P0] Product voice, with no spec id, `specs/` path, phase talk or "packet" (REQ-004, D6): the product-voice check exits 1
 - [ ] CHK-013 [P1] The diagrams are ASCII in fenced `text` blocks and no Mermaid (D1): `rg -c -i 'mermaid' $SK/ARCHITECTURE.md` prints nothing
-- [ ] CHK-014 [P1] Neither file writes `bots:author`, `bots-author` or a double-quoted `"author"` (D9): `rg -c -e 'bots:author' -e 'bots-author' -e '"author"' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing
 <!-- /ANCHOR:code-quality -->
 
 ---

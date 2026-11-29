@@ -128,11 +128,12 @@ and findings belong here.
 |------|------|
 | D9 is amended by Q040 | The 018 plan read "IO-31 and WF-06 open on a recorded operator answer. A no closes their rows `Waived`." The operator answered both on 2026-11-29 |
 | Binding row 015 names `015-create-mode-rename` | The 018 plan named `015-workflow-mode`, a fifth hub mode the operator did not want |
-| Criterion 4 keeps four verbs and prints `4` | With `grants revoke x` the slice measured 4,190 characters once the two new binding rows were in, over the 4,000 limit |
+| `grants revoke x` stays out of criterion 4 | With it the slice measured 4,190 characters once the two new binding rows were in, over the 4,000 limit. Child 013's own criterion holds it |
 | Criterion 5 drops the `rg -c 'bots intake listen'` tail | Child 016's goal criterion 3 already checks that the user guide names `bots intake listen` |
 | D1 names parent phase 017 and drops its merge target | A bare `017` could be read as `017-architecture-map`, and the slice had no room for `into system-skilled-bots` |
 | D5 carries the kept-current rule | Q040: a child that changes a connection updates the architecture map in the same commit |
 | The objective names a guided setup, D9 drops its restatement of child 015 and criterion 4 adds `setup` and prints `5` | Q041 and the setup plan's goal edits. `"channel setup x"` stays in child 018's own criterion, because adding it here measured 4,009 |
 | D1 also waits for 016.004's approved key map | Q042: the screen children 001, 003, 009 and 013 build to the Claude Code parity key map |
 | D1, D3, D4, D5, D8 and criterion 1 shortened, keeping each choice | With every Q041 and Q042 edit the slice measured 4,048. The cut order of `sk-create-goal`'s budget rules allows shorter decision prose. The final slice measures 3,997 |
+| Criterion 5 exits 0 today, before the refresh | It is a regression gate for the guides' classes. Criterion 2's zero-`Unmet` count and child 016's own criteria prove the refresh. A `rg -q 'bots setup'` tail does not fit, because the slice measures 3,997 |
 <!-- /ANCHOR:log -->

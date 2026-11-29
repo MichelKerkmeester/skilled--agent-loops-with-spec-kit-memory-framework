@@ -95,7 +95,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `.skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md` | Reads the gallery and indexes it | update | REQ-001: the five recipe folders it indexes exist |
 | `.skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md` | Reads the `recipe.json` parameter shape | update | REQ-004: the create route names the recipe input |
 | Runtime mirrors of the create command | Read the create command and carry the recipe input | update | REQ-004: the mirrors carry the recipe input |
-| `.skilled/skills/system-skilled-bots/runtime/lib` and `.skilled/bin/bots.cjs` | Do not read the recipe gallery | unchanged | The last goal criterion: `git diff --name-only <Base> HEAD -- $RT/lib $B \| rg -c --include-zero .` prints `0` |
+| `.skilled/skills/system-skilled-bots/runtime/lib` and `.skilled/bin/bots.cjs` | Do not read the recipe gallery | unchanged | The last goal criterion: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE" HEAD -- $RT/lib $B \| rg -c --include-zero .` prints `0` |
 | `.skilled/crates/bots-tui` | Does not read the recipe gallery | unchanged | No crate file is in this child's Files list |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/` | Reads the CLI JSON and refusal shapes, which this child does not change | unchanged | No contract page is in this child's Files list |
 
@@ -117,8 +117,8 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 |---|---|---|---|
 | W1 | 4 | T001 and T002 the five recipes, two workers. T003 the create command, assets and `bots-create/SKILL.md`. T004 registry, router, metadata, advisor row | REQ-001, REQ-004, REQ-006 |
 | W2 | 3 | T005 instantiate helper and gate test. T006 gallery index and `bot-definition.md`. T007 recapture baseline, regenerate bridges, sync compiled routes and mirrors | REQ-002, REQ-003, REQ-007 |
-| W3 | 1 | T008 the recorded authoring run. Z1 | REQ-005 |
-| W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
+| W3 | 1 | T008 the recorded authoring run. Z1. Z1 and Z5 start only after 018.003 has merged | REQ-005 |
+| W4 to W6 | 1 | Z5, Z2, Z3, Z4. Z1 and Z5 start only after 018.003 has merged | Tail verifies |
 <!-- /ANCHOR:phases -->
 
 ---
@@ -155,8 +155,8 @@ Whole-gate checks the goal names:
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
 | 017 merged into `system-skilled-bots` | Internal | Green | This child cannot start, because W21 starts only after 017 has merged |
-| 018.017 merged into `system-skilled-bots` | Internal | Green | The architecture map, which builds first and shows every connection this child adds. This child cannot start, because W21 starts only after 018.017 has merged |
-| 018.015 `015-create-mode-rename` | Internal | Green | The command, mode and packet folder are not yet named `create`, so every author name in this child would be wrong |
+| 018.017 merged into `system-skilled-bots` | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds. This child cannot start, because W21 starts only after 018.017 has merged |
+| 018.015 `015-create-mode-rename` | Internal | Yellow | The command, mode and packet folder are not yet named `create`, so every author name in this child would be wrong |
 | `npm` in `.skilled/skills/system-skilled-bots/runtime` | Internal | Green | The gate test and the type check cannot run |
 | `node` for `.skilled/bin/compiled-route.cjs` | Internal | Green | The WF-12 route check cannot run |
 
@@ -183,10 +183,10 @@ Whole-gate checks the goal names:
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| 017 merged | None in this child | 018.005 |
-| 018.017 `017-architecture-map` | 017 merged | 018.005 |
-| 018.015 `015-create-mode-rename` | 018.017, and 017 merged | 018.005 |
-| 018.005 (this child) | 018.017, 017 merged and 018.015 | 018.006 |
+| 017 merged | 016, which merged before it | 018.005 |
+| 018.017 `017-architecture-map` | 017 merged, and 016.004 merged with its `design/interaction-spec.md` and `design/key-map.md` | Every other 018 child |
+| 018.015 `015-create-mode-rename` | 018.017 and 017 merged | 018.005, 018.019 and 018.016 |
+| 018.005 (this child) | 018.017, 017 merged and 018.015 | 018.006 and 018.019 |
 <!-- /ANCHOR:phase-deps -->
 
 ---

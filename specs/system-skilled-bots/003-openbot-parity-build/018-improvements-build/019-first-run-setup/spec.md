@@ -159,15 +159,15 @@ ls: .skilled/skills/system-skilled-bots/scripts/setup-bootstrap.cjs: No such fil
 | D2 | **Two stages.** Stage one is `setup-bootstrap.cjs` and needs no dependency: the Node range from the runtime's `engines`, `npm` on `PATH`, and `tsx` resolvable from both runtime roots. Stage two loads the runtime and runs on 018's engine |
 | D3 | **Dependencies.** `npm ci --prefix` on the deep-loop runtime, then the bots runtime, in the tree's real path. The consent text names that path, says so when it is outside the repo, and says npm runs package install scripts |
 | D4 | **State root.** `ensureIdentityState` creates it at 0700 with no question, because it is the tool's own owner-only state |
-| D5 | **Config.** Setup shows the exact JSON and asks. It writes `defaultIsolation: "worktree"` (the template's own value, `bot-template.txt:29`), `skilledTree` only when the tree is linked or the checkout is a linked worktree, and `identity` per OD-8. An existing file gains only missing keys; an existing key is kept and reported |
+| D5 | **Config.** Setup shows the exact JSON and asks. It writes `defaultIsolation: "worktree"` (the template's own value, `bot-template.txt:29`), `skilledTree` only when the tree is linked or the checkout is a linked worktree, and `identity` only when no remote resolves (Q041, OD-8). An existing file gains only missing keys; an existing key is kept and reported |
 | D6 | **First bot.** Only when no `bots/*/BOT.md` exists. It lists 005's recipes, defaults to `nightly-report`, asks each parameter, and shows the file list before the yes. With no gallery it copies `bot-template.txt` |
 | D7 | **Checker.** `bot-check.cjs` runs through the installer's checker seam. `FAIL` lines print as written, and a failed check stops before any job |
 | D8 | **Drain job.** One yes covers `bots schedule install drain` and `bots enable drain`, because a first install is held disabled (`installer.ts:1051`) |
 | D9 | **Commit trigger.** Offered only when a bot's trigger is `git-hook`. Per OD-6 it sets the key and prints `/doctor:git setup` |
-| D10 | **Screen.** Per OD-2: `cargo build --release --locked` after a yes. Missing cargo plans `brew install rust`. A vendored tree has no crate and reads `unavailable`. `bots ui` with no binary offers the same build at a tty and keeps `ui-not-built` at exit 4 without one |
+| D10 | **Screen.** Per OD-2: `cargo build --release --locked` after a yes. Missing cargo plans `brew install rust`. A vendored tree has no crate and reads `unavailable`. `bots ui` with no binary offers the same build at a tty and keeps `ui-not-built` at exit 4 without one. Inside a bot run the offer is skipped, and `bots ui` with no binary exits 4 with `ui-not-built` |
 | D11 | **Channels.** One question per channel: yes, no or later. Yes calls 018's `setupChannel`. No records `skipped`, so the check stops counting it |
 | D12 | **Check.** Local reads only. The document's `next` is one command. `/doctor:bots` renders the same document after the checker |
-| D13 | **Remove.** Reverse order, only what setup did. A file goes only if its sha256 still matches what setup wrote. The state root, records, memory and other secrets are never touched; one manual line names the state root |
+| D13 | **Remove.** Reverse order, only what setup did. A file goes only if its sha256 still matches what setup wrote. The state root, records, memory and other secrets are never touched; one manual line names the state root. A brew tool setup installed (`rust`) is uninstalled only after its own typed yes, and a tool that was there before setup is never removed (Q041, OD-5) |
 | D14 | Setup never runs a bot and never enables a bot's schedule (OD-9). It ends by printing the next commands |
 | D15 | **Reach.** `/doctor:install` gains step 6, `/doctor:bots --root <dir>`. `/doctor:bots` gains a read-only leg that runs `setup --check --json` and names `node .skilled/bin/bots.cjs setup`. No doctor route runs setup |
 
@@ -235,22 +235,22 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
 | REQ-001 | FS-01 | Four shapes are refused inside a bot run before any argument check | `bash -c 'for v in setup "setup --check" "setup --remove" "setup --bogus"; do SKILLED_BOT_RUN_ID=x node $B $v 2>&1 \| head -1; done' \| rg -c '^bots: child-write-refused'` prints `4` (prints nothing today) |
-| REQ-002 | FS-01 | With no tty every pending command prints, the exit is 4, and the repo and state root are unchanged | `vt cli-setup.vitest.ts "FS-01 no tty"` |
-| REQ-003 | FS-02 | With `tsx` unresolvable, `setup --check` reports `missing deps` with both `npm ci` commands and never prints `Cannot find module` | `vt setup-bootstrap.vitest.ts FS-02` |
-| REQ-004 | FS-02 | A yes runs exactly the two `npm ci --prefix` calls in order, and anything else runs none | `vt setup-bootstrap.vitest.ts "FS-02 consent"` |
-| REQ-005 | FS-03 | A fresh repo gets a config that `parseRepoConfig` accepts. An existing key is kept. A linked worktree gains `skilledTree` | `vt first-run-setup.vitest.ts FS-03` |
-| REQ-006 | FS-03 | State folders are 0700 and `setup.json` is 0600. A rerun after the config step writes nothing twice | `vt first-run-setup.vitest.ts "FS-03 modes"` and `"FS-03 resume"` |
-| REQ-007 | FS-04 | With no bot, the chosen recipe lands and the checker passes. With a bot, the step reads `done` by `found` and nothing is written | `vt first-run-setup.vitest.ts FS-04` |
-| REQ-008 | FS-05 | A yes sends install then enable to the launchd fake. A no sends nothing | `vt first-run-setup.vitest.ts FS-05` |
-| REQ-009 | FS-06 | The offer appears only with a `git-hook` bot, and no test ever sees a hook installer spawn | `vt first-run-setup.vitest.ts FS-06` |
-| REQ-010 | FS-07 | A yes spawns one cargo build with `--release --locked`. A vendored tree reads `unavailable`. `bots ui` offers the build at a tty | `vt first-run-setup.vitest.ts FS-07` and `vt cli-ui.vitest.ts FS-07` |
-| REQ-011 | FS-08 | A yes for telegram calls `setupChannel` once. A no records `skipped` | `vt first-run-setup.vitest.ts FS-08` |
-| REQ-012 | FS-09 | `--check --json` parses, lists every step and gives one `next`. A full fake setup exits 0 with `next` null | `vt cli-setup.vitest.ts FS-09` |
+| REQ-002 | FS-01 | With no tty every pending command prints, the exit is 4, and the repo and state root are unchanged | `vt cli-setup.vitest.ts "FS-01 no tty"` prints `1` |
+| REQ-003 | FS-02 | With `tsx` unresolvable, `setup --check` reports `missing deps` with both `npm ci` commands and never prints `Cannot find module` | `vt setup-bootstrap.vitest.ts FS-02` prints `1` |
+| REQ-004 | FS-02 | A yes runs exactly the two `npm ci --prefix` calls in order, and anything else runs none | `vt setup-bootstrap.vitest.ts "FS-02 consent"` prints `1` |
+| REQ-005 | FS-03 | A fresh repo gets a config that `parseRepoConfig` accepts. An existing key is kept. A linked worktree gains `skilledTree`. A repo whose origin resolves gets no `identity` key, a repo with no remote gets one, and any answer but `yes` writes no config | `vt first-run-setup.vitest.ts FS-03` prints `1` |
+| REQ-006 | FS-03 | State folders are 0700 and `setup.json` is 0600. A rerun after the config step writes nothing twice | `vt first-run-setup.vitest.ts "FS-03 modes"` prints `1` and `vt first-run-setup.vitest.ts "FS-03 resume"` prints `1` |
+| REQ-007 | FS-04 | With no bot, the chosen recipe lands and the checker passes. With a bot, the step reads `done` by `found` and nothing is written. Any answer but `yes` writes no bot | `vt first-run-setup.vitest.ts FS-04` prints `1` |
+| REQ-008 | FS-05 | A yes sends install then enable to the launchd fake. A no sends nothing | `vt first-run-setup.vitest.ts FS-05` prints `1` |
+| REQ-009 | FS-06 | The offer appears only with a `git-hook` bot, and no test ever sees a hook installer spawn | `vt first-run-setup.vitest.ts FS-06` prints `1` |
+| REQ-010 | FS-07 | A yes spawns one cargo build with `--release --locked`. A vendored tree reads `unavailable`. `bots ui` offers the build at a tty. Any answer but `yes` spawns no build. Inside a bot run `bots ui` offers nothing and exits 4 with `ui-not-built` | `vt first-run-setup.vitest.ts FS-07` prints `1` and `vt cli-ui.vitest.ts FS-07` prints `1` |
+| REQ-011 | FS-08 | A yes for telegram calls `setupChannel` once. A no records `skipped` | `vt first-run-setup.vitest.ts FS-08` prints `1` |
+| REQ-012 | FS-09 | `--check --json` parses, lists every step and gives one `next`. A full fake setup exits 0 with `next` null | `vt cli-setup.vitest.ts FS-09` prints `1` |
 | REQ-013 | FS-09 | The screen's first-run page names `bots setup` | `ct fs_09_` prints at least `1` |
-| REQ-014 | FS-10 | Remove uninstalls the drain job, deletes unchanged files, keeps an edited `BOT.md` and says so, and leaves the state root | `vt first-run-setup.vitest.ts FS-10` |
+| REQ-014 | FS-10 | Remove uninstalls the drain job, deletes unchanged files, keeps an edited `BOT.md` and says so, and leaves the state root. A brew tool setup installed is removed only after its own yes, and any answer but `yes` changes nothing | `vt first-run-setup.vitest.ts FS-10` prints `1` |
 | REQ-015 | FS-11 | The install checklist has step 6 and its contract test passes | `rg -c -F '6) /doctor:bots --root <dir>' .skilled/commands/doctor/assets/doctor-install-presentation.txt` prints `1` (prints nothing today), and `node --test .skilled/commands/doctor/scripts/tests/doctor-install-contract.test.cjs` exits 0 |
 | REQ-016 | FS-11 | The bots route runs the check leg and names the command | `rg -c -F 'bots.cjs setup --check --json' .skilled/commands/doctor/_routes.yaml` prints `1` (prints nothing today), and `rg -c -F 'node .skilled/bin/bots.cjs setup' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1` |
-| REQ-017 | FS-09 | The contracts hold the verb and the scope | `rg -c -F 'bots setup --check --json' $P/contracts/cli-json.md` and `rg -c 'first-run' $P/contracts/records.md` each print at least `1` |
+| REQ-017 | FS-09 | The contracts hold the verb and the scope | `rg -c -F 'bots setup --check --json' $P/contracts/cli-json.md` prints at least `1` and `rg -c 'first-run' $P/contracts/records.md` prints at least `1` |
 
 ### P1 - Required (complete OR user-approved deferral)
 

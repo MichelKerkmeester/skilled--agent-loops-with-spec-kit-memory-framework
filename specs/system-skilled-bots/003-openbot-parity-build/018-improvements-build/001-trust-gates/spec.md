@@ -69,7 +69,7 @@ Only a roster actor starts a run from a chat, event text reaches a bot as untrus
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 
-Captured on 2026-11-29 at `ba5e43cfd1b`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
+Captured on 2026-11-29 at `d90d0bcfd1f`, from the repository root, with `RT=.skilled/skills/system-skilled-bots/runtime`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs` and `P=specs/system-skilled-bots/003-openbot-parity-build`.
 
 ```text
 $ rg -n 'enqueueFromCheckout\(' $RT/lib/channel-*.ts
@@ -191,7 +191,7 @@ None. Every requirement above is P0.
 | Dependency | 018.017 and 017 merged | The child cannot start, because 018.017 is the architecture map, which builds first and shows every connection this child adds, and 017 is the other dependency the 018 plan names | The child waits until 018.017 and 017 have merged |
 | Dependency | 016.004 approved | The child cannot start, because its screen work follows the approved Claude Code parity key map and interaction spec | The child waits until the parity key map is approved |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
-| Risk | IO-01 may need a key | Med | If the overlay has no free movement key, the worker stops and the key joins 009's delta |
+| Risk | IO-01 may need a key | Med | If the overlay has no free movement key, the worker stops and the key is raised against the parity key map of 016.004 |
 <!-- /ANCHOR:risks -->
 
 ---

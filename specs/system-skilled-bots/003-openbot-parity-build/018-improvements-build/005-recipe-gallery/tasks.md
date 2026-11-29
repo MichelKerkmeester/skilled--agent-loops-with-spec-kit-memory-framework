@@ -54,8 +54,8 @@ F=$N/005-recipe-gallery
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] The five recipes, two workers (WF-02), worker one, in `$SK/assets/recipes/<name>/BOT.md` and `recipe.json` for `nightly-report`, `commit-reviewer`, `ci-queue-worker`, `review-then-fix` and `artifact-hand-off`. Verify: REQ-001 `ls $SK/assets/recipes/*/recipe.json | rg -c .` prints `5`.
-- [ ] T002 [W1] [P] The five recipes, two workers (WF-02), worker two, in the same five folders. Verify: REQ-001 `ls $SK/assets/recipes/*/recipe.json | rg -c .` prints `5`.
+- [ ] T001 [W1] [P] Three of the five recipes, worker one (WF-02), in `$SK/assets/recipes/<name>/BOT.md` and `recipe.json` for `nightly-report`, `commit-reviewer` and `ci-queue-worker`. Verify: REQ-001 `ls $SK/assets/recipes/*/recipe.json | rg -c .` prints `5`.
+- [ ] T002 [W1] [P] Two of the five recipes, worker two (WF-02), in `$SK/assets/recipes/<name>/BOT.md` and `recipe.json` for `review-then-fix` and `artifact-hand-off`. Verify: REQ-001 `ls $SK/assets/recipes/*/recipe.json | rg -c .` prints `5` after T001.
 - [ ] T003 [W1] [P] The create command, assets and `bots-create/SKILL.md` (WF-04, D3), in `.skilled/commands/bots/create.md`, `.skilled/commands/bots/assets/bots-create-auto.yaml`, `.skilled/commands/bots/assets/bots-create-confirm.yaml`, `.skilled/commands/bots/assets/bots-create-presentation.txt` and `$SK/bots-create/SKILL.md`. Verify: REQ-004 `rg -c 'recipe' .skilled/commands/bots/assets/bots-create-auto.yaml` prints at least `3`, and `rg -c -e '--recipe' $SK/command-metadata.json` prints `1`.
 - [ ] T004 [W1] [P] Registry, router, metadata, advisor row (WF-12, D5), in `$SK/mode-registry.json`, `$SK/hub-router.json`, `$SK/command-metadata.json` and the advisor row in `.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl`. Verify: REQ-006 `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make a workflow that reviews code when a ClickUp task moves to code review" | rg -c '"workflowMode":"create"'` prints `1`.
 - [ ] T005 [W2] [P] Instantiate helper and gate test (WF-13, D4), in `$SK/scripts/recipe-instantiate.cjs` and `$RT/tests/recipe-gate.vitest.ts`. Verify: REQ-002 `vt recipe-gate.vitest.ts WF-13` prints `1`, and REQ-003 `vt recipe-gate.vitest.ts "WF-13 unknown key"` prints `1`.
@@ -69,9 +69,9 @@ F=$N/005-recipe-gallery
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z1 [W3] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: recipe-gallery]` to `[built: recipe-gallery]`. Verify: `rg -c -F '[planned: recipe-gallery]' $SK/ARCHITECTURE.md` prints nothing.
-- [ ] Z2 [W4] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: recipe-gallery]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z1 [W3] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. It starts only after 018.003 has merged, because 018.003's Z1 and Z5 write the same pages in W21. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: recipe-gallery]` to `[built: recipe-gallery]`. It starts only after 018.003 has merged, because 018.003's Z1 and Z5 write the same pages in W21. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: recipe-gallery]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [ ] Z2 [W4] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: recipe-gallery]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 [W5] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 [W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
@@ -84,8 +84,8 @@ F=$N/005-recipe-gallery
 |---|---|---|---|
 | W1 | 4 | T001 and T002 the five recipes, two workers. T003 the create command, assets and `bots-create/SKILL.md`. T004 registry, router, metadata, advisor row | REQ-001, REQ-004, REQ-006 |
 | W2 | 3 | T005 instantiate helper and gate test. T006 gallery index and `bot-definition.md`. T007 recapture baseline, regenerate bridges, sync compiled routes and mirrors | REQ-002, REQ-003, REQ-007 |
-| W3 | 1 | T008 the recorded authoring run. Z1 | REQ-005 |
-| W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
+| W3 | 1 | T008 the recorded authoring run. Z1. Z1 and Z5 start only after 018.003 has merged | REQ-005 |
+| W4 to W6 | 1 | Z5, Z2, Z3, Z4. Z1 and Z5 start only after 018.003 has merged | Tail verifies |
 
 Vibe `deepseek-flash` at max. A failed worker re-runs once on Vibe, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`. A unit that fails both is held.
 
@@ -108,7 +108,7 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
-- [ ] **Runtime untouched** `git diff --name-only <Base> HEAD -- $RT/lib $B | rg -c --include-zero .` prints `0`.
+- [ ] **Runtime untouched** `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE" HEAD -- $RT/lib $B | rg -c --include-zero .` prints `0`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -159,7 +159,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 ## Code Quality
 
 - [ ] CHK-006 [P0] `cd $RT && npm run typecheck` exits 0 (S2)
-- [ ] CHK-007 [P0] The phase changes no runtime file: `git diff --name-only <Base> HEAD -- $RT/lib $B | rg -c --include-zero .` prints `0`
+- [ ] CHK-007 [P0] The phase changes no runtime file: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE" HEAD -- $RT/lib $B | rg -c --include-zero .` prints `0`
 - [ ] CHK-008 [P1] The four prompt-mirror `--check` scripts, `node .skilled/bin/compiled-route-sync.cjs --check` and `node .skilled/bin/derive-command-bridges.cjs --check` exit 0 after T007
 <!-- /ANCHOR:code-quality -->
 

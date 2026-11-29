@@ -78,7 +78,7 @@ Key-driven state and view layers
 - **`$RT/tests/cli-chat.vitest.ts`**: Holds the `IO-33` test, so `vt cli-chat.vitest.ts IO-33` prints `1` (REQ-004)
 - **`$RT/tests/conversation.vitest.ts`**: Holds the conversation list tests, so `--list --json` prints both names with their last message time (REQ-004)
 - **`$P/contracts/cli-json.md`**: Holds the `--list --json` shape (REQ-004)
-- **`$F/design/key-map-delta.md`**: Holds the earlier key-map delta, which the parity key map of `016.004` supersedes (Q042), so the crate wave opens (REQ-006)
+- **`$F/design/key-map-delta.md`**: Holds the earlier key-map delta, which the parity key map of `016.004` supersedes (Q042). The crate wave opens only once that map is approved (REQ-006)
 
 ### Data Flow
 `keys.rs` lists the new keys `/`, `r`, `j`, `k`, `?` and `Enter` on Activity and Routines, and the crate wave opens only because the parity key map of `016.004` holds the approved row (D1), which supersedes 009's delta (Q042). `state.rs` and `cli.rs` turn a palette selection into the existing `run`, `pause`, `resume`, `enable` and `disable` through the write worker, each behind a confirm line (D2). `view/panes.rs` filters a list on `/`, `view/footer.rs` draws `?` as a help view and `view/mod.rs` draws the check page only when the repository has no bot (D3). `data.rs` lists a bot's conversations and the chat tab picks one, while `bots chat <id> --list [--json]` stays a read through `conversation.ts` and the contract page (D4).
@@ -123,7 +123,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 1 | T001 waits for the parity key map of `016.004` to be approved. 009's delta was written in the plan unit and is superseded by that map (Q042). T002 `conversation.ts`, `bots.cjs` and tests (IO-33) | REQ-004, and REQ-006 already prints `1` |
+| W1 | 1 | T001 waits for the parity key map of `016.004` to be approved. 009's delta was written in the plan unit and is superseded by that map (Q042). T002 `conversation.ts`, `bots.cjs` and tests (IO-33) | REQ-004. REQ-006 fails until the parity key map is approved |
 | W2 | 1 | T003 to T006, one crate worker in sequence: IO-12, IO-25, IO-30, IO-33 picker | REQ-001, REQ-002, REQ-003, REQ-005 |
 | W3 | 2 | T007 `$CR/README.md` and contracts. Z1 | The README key table lists each new key |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
@@ -162,8 +162,8 @@ The whole-gate checks the goal names, run from the repository root:
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
 | 018.017 | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds |
-| 018.007 | Internal | Green | This child cannot start, because 018.007 must merge into `system-skilled-bots` first, and 009's delta is superseded by the parity key map (Q042), so the crate wave opens |
-| 018.008 | Internal | Green | This child cannot start, because 018.008 must merge into `system-skilled-bots` first, and 009's delta is superseded by the parity key map (Q042), so the crate wave opens |
+| 018.007 | Internal | Yellow | This child cannot start, because 018.007 must merge into `system-skilled-bots` first. The crate wave opens only once the parity key map of `016.004` is approved (Q042) |
+| 018.008 | Internal | Yellow | This child cannot start, because 018.008 must merge into `system-skilled-bots` first. The crate wave opens only once the parity key map of `016.004` is approved (Q042) |
 | 016.004 | Internal | Yellow | The approved Claude Code parity key map and interaction spec, which this child's screen work follows. The child cannot start until the map is approved |
 | `npm` in `$RT` | Internal | Green | The runtime tests and the type check cannot run |
 | `cargo` | Internal | Green | The crate's format check, lint and tests cannot run |
@@ -192,9 +192,9 @@ The whole-gate checks the goal names, run from the repository root:
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| 018.007 | None in this child | 018.009 |
-| 018.008 | None in this child | 018.009 |
-| 018.009 (this child) | 018.017, 018.007, 018.008 and 016.004 approved | 018.010, 018.013, 018.016 |
+| 018.007 | 018.017, 018.001, 018.002 and 018.004 | 018.008, 018.009, 018.010, 018.012 and 018.018 |
+| 018.008 | 018.017, 018.004 and 018.007 | 018.009, 018.010, 018.011, 018.012 and 018.013 |
+| 018.009 (this child) | 018.017, 018.007, 018.008 and 016.004 approved | 018.010, 018.013 and 018.019 |
 <!-- /ANCHOR:phase-deps -->
 
 ---

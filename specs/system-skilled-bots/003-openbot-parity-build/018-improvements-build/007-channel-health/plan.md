@@ -65,7 +65,7 @@ Lease-backed listener health
 - **`.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts`**: the rendered plist holds `KeepAlive` (REQ-002).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts`**: reads listener health from the listen lease and queues the receipt line (D1, D4).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts`**: prints one warning line when a link completes from a group (D3).
-- **The four chat transports `channel-slack.ts`, `channel-telegram.ts`, `channel-terminal.ts` and `channel-whatsapp.ts`**: queue the receipt line before the run's reply, and send a typing action only where the platform has one (D4).
+- **The four chat transports `channel-slack.ts`, `channel-telegram.ts`, `channel-signal.ts` and `channel-whatsapp.ts`**: queue the receipt line before the run's reply, and send a typing action only where the platform has one (D4).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/status.ts`**: prints up-since or down (D2).
 - **`.skilled/bin/bots.cjs`**: `channel list --json` carries `held` and `notApprover` with `lastAttemptAt` (D5).
 - **`.skilled/crates/bots-tui/src/view/header.rs` and `model.rs`**: the model carries the listener state and the header draws it (REQ-003).
@@ -90,7 +90,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Producer: owns the rendered plist, which holds `KeepAlive` | update | REQ-002: `vt installer.vitest.ts IO-13` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel.ts` | Producer: owns the listen lease read and the receipt line | update | REQ-001: `vt cli-channel.vitest.ts IO-13` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts` | Producer: owns the group link warning | update | REQ-004: `vt channel-link.vitest.ts IO-20` prints `1` |
-| The four chat transports `channel-slack.ts`, `channel-telegram.ts`, `channel-terminal.ts` and `channel-whatsapp.ts` | Producer: own the receipt line before the reply | update | REQ-006: `vt channel-conformance.vitest.ts IO-19` prints `1` |
+| The four chat transports `channel-slack.ts`, `channel-telegram.ts`, `channel-signal.ts` and `channel-whatsapp.ts` | Producer: own the receipt line before the reply | update | REQ-006: `vt channel-conformance.vitest.ts IO-19` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Producer: owns the up-since or down line | update | REQ-001: `vt cli-channel.vitest.ts IO-13` prints `1` |
 | `.skilled/bin/bots.cjs` | Producer: owns `channel list --json` and its `held` and `notApprover` fields | update | REQ-001, REQ-005 and REQ-007: `vt cli-channel.vitest.ts IO-13`, `IO-10` and `IO-35` each print `1` |
 | `.skilled/crates/bots-tui/src/view/header.rs` and `model.rs` | Producer: own the header line and the model field it draws | update | REQ-003: `ct io_13_` prints at least `1` |
@@ -189,10 +189,10 @@ Each unit merges into `system-skilled-bots` before W24, in file order.
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| 018.001 | 017 merged | 018.003, 018.006, 018.007, 018.010, 018.013 and 018.016 |
-| 018.002 | 017 merged | 018.004, 018.006, 018.007 and 018.016 |
-| 018.004 | 018.002, 018.003 and 018.006 | 018.007, 018.008 and 018.016 |
-| 018.007 (this child) | 018.017, 018.001, 018.002 and 018.004 | 018.008, 018.009, 018.010, 018.012 and 018.016 |
+| 018.001 | 018.017, 017 merged and 016.004 approved | 018.003, 018.006, 018.007, 018.010, 018.013 and 018.018 |
+| 018.002 | 018.017 and 017 merged | 018.004, 018.006, 018.007, 018.018 and 018.019 |
+| 018.004 | 018.017, 018.002, 018.003 and 018.006 | 018.007 and 018.008 |
+| 018.007 (this child) | 018.017, 018.001, 018.002 and 018.004 | 018.008, 018.009, 018.010, 018.012 and 018.018 |
 <!-- /ANCHOR:phase-deps -->
 
 ---

@@ -64,19 +64,20 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given a routine is selected, When the operator runs "pause", Then `pause -- <bot id>` is sent to the fake CLI | `ct io_12_` | Unmet | - |
-| AC-002 | REQ-002 | Given the Activity tab, When the operator types `/pb-`, Then only rows whose bot id contains `pb-` are drawn | `ct io_25_` | Unmet | - |
-| AC-003 | REQ-003 | Given a repository with no bot, When the screen draws, Then it draws the check page | `ct io_30_` | Unmet | - |
+| AC-001 | REQ-001 | Given a routine is selected, When the operator runs "pause", Then `pause -- <bot id>` is sent to the fake CLI | `ct io_12_` prints at least `1` | Unmet | - |
+| AC-002 | REQ-002 | Given the Activity tab, When the operator types `/pb-`, Then only rows whose bot id contains `pb-` are drawn | `ct io_25_` prints at least `1` | Unmet | - |
+| AC-003 | REQ-003 | Given a repository with no bot, When the screen draws, Then it draws the check page | `ct io_30_` prints at least `1` | Unmet | - |
 | AC-004 | REQ-004 | Given two named conversations exist, When `--list --json` runs, Then it prints both names with their last message time | `vt cli-chat.vitest.ts IO-33` prints `1` | Unmet | - |
-| AC-005 | REQ-005 | Given the chat tab, When the operator picks a conversation, Then the chat tab picks that conversation | `ct io_33_` | Unmet | - |
+| AC-005 | REQ-005 | Given the chat tab, When the operator picks a conversation, Then the chat tab picks that conversation | `ct io_33_` prints at least `1` | Unmet | - |
 | AC-006 | REQ-006 | Given the parity key map of `016.004`, When it is read, Then it is approved, and 009's delta is superseded by it (Q042) | `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` | Unmet | - |
 | AC-007 | REQ: Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
 | AC-008 | REQ: Gate | Given the screen crate, When format, lint and tests run, Then all three pass | `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Unmet | - |
 | AC-009 | REQ: Gate | Given the manual testing playbook, When its validator runs, Then it passes with 58 scenarios and no violation | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
 | AC-010 | REQ: Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-011 | REQ: Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+| AC-012 | REQ-007 | Given a bot run marker, When `bots chat x --list` runs inside it, Then it is not refused, because listing is a read | `SKILLED_BOT_RUN_ID=x node $B chat x --list 2>&1 \| head -1 \| rg -c -e 'unknown' -e 'child-write-refused'` prints nothing | Unmet | - |
 
-None can pass early except AC-006, which prints `1` once the parity key map of `016.004` holds its approved row and supersedes 009's delta (Q042): every other row names code, a test or an evidence file the build has not written yet.
+The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
 ### Status values
 

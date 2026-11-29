@@ -147,7 +147,7 @@ Whole-gate checks the goal names:
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
 | 017 merged into `system-skilled-bots` | Internal | Green | This child cannot start, because W21 starts only after 017 has merged |
-| 018.017 merged into `system-skilled-bots` | Internal | Green | The architecture map, which builds first and shows every connection this child adds. This child cannot start, because W21 starts only after 018.017 has merged |
+| 018.017 merged into `system-skilled-bots` | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds. This child cannot start, because W21 starts only after 018.017 has merged |
 | `npm` in `.skilled/skills/system-skilled-bots/runtime` | Internal | Green | The runtime tests and the type check cannot run |
 | `node` for `.skilled/bin/bots.cjs` | Internal | Green | The CLI checks cannot run |
 
@@ -174,9 +174,9 @@ Whole-gate checks the goal names:
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| 017 merged | None in this child | 018.002 |
-| 018.017 `017-architecture-map` | 017 merged | 018.002 |
-| 018.002 (this child) | 018.017, and 017 merged | 018.004, 018.006, 018.007, 018.016 |
+| 017 merged | 016, which merged before it | 018.002 |
+| 018.017 `017-architecture-map` | 017 merged, and 016.004 merged with its `design/interaction-spec.md` and `design/key-map.md` | Every other 018 child |
+| 018.002 (this child) | 018.017 and 017 merged | 018.004, 018.006, 018.007, 018.018 and 018.019 |
 <!-- /ANCHOR:phase-deps -->
 
 ---
