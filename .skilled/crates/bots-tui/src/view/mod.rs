@@ -1,9 +1,19 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Frame View
+// ───────────────────────────────────────────────────────────────────
+
+//! The frame: banner, header, tabs, panes, footer and overlay.
+
 pub mod banner;
 pub mod footer;
 pub mod header;
 pub mod overlay;
 pub mod panes;
 pub mod tabs;
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
@@ -15,6 +25,10 @@ use crate::state::{Palette, Size, State};
 use crate::theme::Theme;
 use crate::Options;
 
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
 /// The narrowest terminal the shell draws in.
 pub const MIN_COLS: u16 = 24;
 
@@ -23,6 +37,10 @@ pub const MIN_ROWS: u16 = 8;
 
 /// The one line the shell draws when the terminal is below the floor.
 pub const TOO_SMALL: &str = "Too small · Ctrl+D exit";
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
+// ───────────────────────────────────────────────────────────────────
 
 /// The seven rows the shell splits the frame into.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -42,6 +60,10 @@ pub struct Bands {
     /// The two key lines.
     pub footer: Rect,
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
 
 /// Splits the frame into the seven bands, with the body taking the rows the other six leave.
 pub fn bands(area: Rect) -> Bands {
@@ -173,6 +195,10 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, palette: &Palette, theme: &Th
     }
     frame.render_widget(Paragraph::new(lines), inner);
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 5. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {

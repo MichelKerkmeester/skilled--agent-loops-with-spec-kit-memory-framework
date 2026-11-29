@@ -1,3 +1,7 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Activity Pane Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! The activity pane's rows, their order and the frame they must match.
 
 use super::support::*;

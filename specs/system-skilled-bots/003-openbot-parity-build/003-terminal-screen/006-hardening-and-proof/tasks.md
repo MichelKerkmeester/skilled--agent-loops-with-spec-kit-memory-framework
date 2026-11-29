@@ -103,6 +103,12 @@ The build orchestrator added these two tasks, because the crate's frozen contrac
 - [x] T034 Added by the build orchestrator: the identity row filter of `002-architecture-and-contracts/design/contracts.md` section 2. The screen keeps only rows whose `identity` is the checkout's own identity and drops every other row before it reaches a pane, so a count, a selection and an answer target all name this checkout's rows. The own identity is the `identity` of the status bot row whose `path` is the checkout passed as `--repo`, and an inbox item is dropped when a status needs-you row lists its id under another identity (`$CRATE/src/state.rs`, `$CRATE/src/model.rs`, `$CRATE/src/app.rs`). Verify: `cargo test --locked --manifest-path $CRATE/Cargo.toml --lib -- foreign_ unknown_identity_keeps_every_row` prints `test result: ok. 3 passed` and names `foreign_identity_rows_reach_no_pane` and `foreign_item_cannot_be_answered`. Evidence: `3 passed`. With `keep_own_rows` stubbed to return at once, `foreign_identity_rows_reach_no_pane` and `foreign_item_cannot_be_answered` both FAILED, so the tests fail without the filter.
 - [x] T035 Added by the build orchestrator: the `quit_does_not_wait_for_answer` test of `002-architecture-and-contracts/design/architecture.md` section 2.5, with the code change that test needs. The answer child is spawned with stdout null, a quit returns without the child's exit, and an answer queued at quit starts with stdout and stderr null (`$CRATE/src/cli.rs`, `$CRATE/tests/fixtures/bots`, `$CRATE/tests/answer_flow.rs`, `$CRATE/tests/answer_flow/quit.rs`). Verify: `cargo test --locked --manifest-path $CRATE/Cargo.toml --test answer_flow quit` prints `test result: ok. 2 passed` and names `quit_does_not_wait_for_answer`. Evidence: `2 passed`. With the answer child spawned with stdout piped again, `quit_does_not_wait_for_answer` FAILED on its `stdout=null` assert.
 
+### Follow-up: the Skilled Rust style
+
+The build orchestrator added this task after the phase closed. sk-code-skilled's drift checker found no Skilled Rust file header in the crate's `src` files, and the crate's comments had not been read against the Skilled Rust commenting rules.
+
+- [x] T036 Give every `.rs` file in the crate the sk-code Skilled Rust file header with its `//!` module doc, the three import groups, numbered section dividers in each `src` file over 150 lines and comments that follow the Skilled Rust commenting rules, with no code token changed (`$CRATE/src`, `$CRATE/tests`). Verify: `python3 .skilled/skills/sk-code/sk-code-skilled/assets/scripts/verify_alignment_drift.py --root $CRATE --check-exact-headers --check-sections` prints `Errors: 0`, and `rg -n '//.*(specs/|REQ-[0-9]|\bT[0-9]{3}\b|\bCHK-|\bRB-[0-9]|\bAC-[0-9]|\bphase\b)' $CRATE/src $CRATE/tests` prints nothing and exits 1. Evidence: `Errors: 0` and `Warnings: 34` against 18 errors and 34 warnings at the start, every warning a `RUST-PANIC-BOUNDARY` row in test code. The comment grep exited 1 against 9 lines at the start. Every file kept the same set of top-level items as the base commit, and `cargo test --locked` listed the same 293 test names.
+
 ### Wave 2b - The pseudo-terminal test
 
 - [x] T033 Write the pseudo-terminal smoke test: build a temp skilled tree whose `.skilled/bin/bots.cjs` is a small Node shim that spawns `$CRATE/tests/fixtures/bots` with the argv it is given, resolve the binary with `env!("CARGO_BIN_EXE_bots-ui")`, open a pseudo-terminal, send the keys that answer one item and read the drawn screen. The test has no skip branch, so a missing binary or a missing shim fails it rather than passing it (`$CRATE/tests/pty_smoke.rs`). Verify: `cargo test --manifest-path $CRATE/Cargo.toml --release --test pty_smoke` prints `test result: ok. 1 passed` and names `answers_one_item_in_a_pseudo_terminal`. Evidence: the release run printed `1 passed` three times in a row (0.35 s to 0.42 s), and the debug run inside the full suite passed too.
@@ -239,6 +245,7 @@ rg -n 'openhuman|tinychannels' $CRATE/src
 - [x] CHK-011 [P0] `cargo clippy --manifest-path $CRATE/Cargo.toml --all-targets -- -D warnings` exits 0. Evidence: exit 0.
 - [x] CHK-012 [P1] `rg -n 'unwrap\(\)|expect\(' $CRATE/src` matches only lines inside `#[cfg(test)]` blocks. Evidence: every match sits after the first `#[cfg(test)]` of its file.
 - [x] CHK-013 [P1] `rg -n 'Command::new' $CRATE/src` matches only `cli.rs`. Evidence: `cli.rs:95` alone.
+- [x] CHK-014 [P1] `python3 .skilled/skills/sk-code/sk-code-skilled/assets/scripts/verify_alignment_drift.py --root $CRATE --check-exact-headers --check-sections` prints `Errors: 0`, so every crate source file carries the Skilled Rust `MODULE:` header. Evidence: `Errors: 0` and `Warnings: 34`, every warning a `RUST-PANIC-BOUNDARY` row in test code.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -292,10 +299,10 @@ rg -n 'openhuman|tinychannels' $CRATE/src
 | Category | Total | Verified |
 |----------|-------|----------|
 | P0 Items | 10 | 10/10 |
-| P1 Items | 11 | 11/11 |
+| P1 Items | 12 | 12/12 |
 | P2 Items | 1 | 1/1 |
 
-**Verification Date**: 2026-11-28
+**Verification Date**: 2026-11-29
 <!-- /ANCHOR:summary -->
 
 ---

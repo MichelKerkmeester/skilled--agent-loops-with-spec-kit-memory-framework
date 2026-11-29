@@ -1,5 +1,13 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Pane Bodies
+// ───────────────────────────────────────────────────────────────────
+
 //! Draws the four pane bodies into the body band.
 //! Every runtime string passes through the theme's sanitizer before it reaches a cell.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
@@ -17,6 +25,10 @@ use crate::state::{
 };
 use crate::theme::{marker, printable, state_color, Theme};
 use crate::view::{banner, header, window_start};
+
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
 
 /// The narrowest body that draws the detail column beside the list.
 const WIDE: u16 = 120;
@@ -58,14 +70,6 @@ const PICKER_NOTE: &str = "  The bot you pick is the default bot of its own conv
 /// The note a stale transcript draws under its messages.
 const STALE_NOTE: &str = "  Messages from the last successful read stay on screen.";
 
-/// One data pane's name and the verb its loading line names.
-struct Pane {
-    /// The pane's name, drawn as its title.
-    name: &'static str,
-    /// The verb the loading line names.
-    verb: &'static str,
-}
-
 /// The activity pane.
 const ACTIVITY: Pane = Pane {
     name: "Activity",
@@ -101,6 +105,46 @@ const ERROR_NOTE: &str = "  No rows yet. The last read failed.";
 
 /// The detail line the activity pane draws when no row is selected.
 const NO_ROW_SELECTED: &str = "No row selected.";
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
+// ───────────────────────────────────────────────────────────────────
+
+/// One data pane's name and the verb its loading line names.
+struct Pane {
+    /// The pane's name, drawn as its title.
+    name: &'static str,
+    /// The verb the loading line names.
+    verb: &'static str,
+}
+
+/// One pane's title, list lines and detail lines, ready to paint.
+struct Body {
+    /// The pane title, drawn on the body's first row.
+    title: Line<'static>,
+    /// The list lines, drawn from the body's third row.
+    lines: Vec<Line<'static>>,
+    /// The detail lines, drawn from the body's first row when the body is wide.
+    detail: Vec<Line<'static>>,
+}
+
+/// Where one pane's title, list window and detail column sit inside the body band.
+struct Geometry {
+    /// The rectangle the list lines draw into.
+    list: Rect,
+    /// The column the vertical rule draws in, present only when the body is wide.
+    rule: Option<u16>,
+    /// The rectangle the detail lines draw into, present only when the body is wide.
+    detail: Option<Rect>,
+    /// How many list lines fit below the title and its blank row.
+    visible: usize,
+    /// The display width the list lines are cut to.
+    width: usize,
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
 
 /// Cuts text to a display width, marking the cut so a clipped line never reads as complete.
 ///
@@ -214,30 +258,6 @@ fn count(n: usize, one: &str, many: &str) -> String {
     } else {
         format!("{n} {many}")
     }
-}
-
-/// One pane's title, list lines and detail lines, ready to paint.
-struct Body {
-    /// The pane title, drawn on the body's first row.
-    title: Line<'static>,
-    /// The list lines, drawn from the body's third row.
-    lines: Vec<Line<'static>>,
-    /// The detail lines, drawn from the body's first row when the body is wide.
-    detail: Vec<Line<'static>>,
-}
-
-/// Where one pane's title, list window and detail column sit inside the body band.
-struct Geometry {
-    /// The rectangle the list lines draw into.
-    list: Rect,
-    /// The column the vertical rule draws in, present only when the body is wide.
-    rule: Option<u16>,
-    /// The rectangle the detail lines draw into, present only when the body is wide.
-    detail: Option<Rect>,
-    /// How many list lines fit below the title and its blank row.
-    visible: usize,
-    /// The display width the list lines are cut to.
-    width: usize,
 }
 
 /// Splits the body band into the title row, the list window and the detail column.
@@ -1408,6 +1428,10 @@ fn chat_pane(state: &State, theme: &Theme, area: Rect) -> Body {
         detail: chat_detail(state, bot, pane, DETAIL_WIDTH, ascii),
     }
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 5. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {

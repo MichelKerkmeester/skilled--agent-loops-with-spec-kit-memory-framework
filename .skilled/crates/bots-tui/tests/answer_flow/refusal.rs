@@ -1,3 +1,7 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Answer Flow Refusal Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! Refusals, gone items and expired items.
 
 use super::support::*;

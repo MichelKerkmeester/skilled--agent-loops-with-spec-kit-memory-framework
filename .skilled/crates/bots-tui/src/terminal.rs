@@ -1,5 +1,34 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Terminal Guard
+// ───────────────────────────────────────────────────────────────────
+
+//! The terminal guard and the signal handling.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
 use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
 use std::sync::{Arc, Mutex, Once};
+
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
+/// The live guard's modes and its restored flag, so the panic hook can reach them.
+// One static holds both halves, so the panic hook reads them under a single lock.
+#[allow(clippy::type_complexity)]
+static ACTIVE: Mutex<Option<(Arc<dyn Modes>, Arc<AtomicBool>)>> = Mutex::new(None);
+
+/// Guards the one-time panic hook install.
+static HOOK: Once = Once::new();
+
+/// The termination signal the handler recorded, or 0 when none is pending.
+static SIGNAL: AtomicI32 = AtomicI32::new(0);
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
+// ───────────────────────────────────────────────────────────────────
 
 /// One terminal mode the guard turns on and off.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -22,6 +51,16 @@ pub trait Modes: Send + Sync {
 
 /// The production mode calls, made through crossterm.
 pub struct CrosstermModes;
+
+/// Restores every mode it turned on, once, however the loop leaves.
+pub struct Guard {
+    modes: Arc<dyn Modes>,
+    restored: Arc<AtomicBool>,
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
 
 impl Modes for CrosstermModes {
     fn set(&self, mode: Mode, on: bool) -> std::io::Result<()> {
@@ -49,13 +88,6 @@ impl Modes for CrosstermModes {
         }
     }
 }
-
-/// The live guard's modes and its restored flag, so the panic hook can reach them.
-#[allow(clippy::type_complexity)]
-static ACTIVE: Mutex<Option<(Arc<dyn Modes>, Arc<AtomicBool>)>> = Mutex::new(None);
-
-/// Guards the one-time panic hook install.
-static HOOK: Once = Once::new();
 
 /// Turns every mode off in the order that leaves the terminal usable, and ignores each error so
 /// one failure cannot skip the rest.
@@ -85,14 +117,12 @@ fn restore_active() {
     }
 }
 
-/// Restores every mode it turned on, once, however the loop leaves.
-pub struct Guard {
-    modes: Arc<dyn Modes>,
-    restored: Arc<AtomicBool>,
-}
-
 impl Guard {
     /// Turns the modes on and returns the guard that turns them off.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error when a mode cannot be turned on or the signal handler cannot be installed.
     pub fn install(modes: Arc<dyn Modes>) -> std::io::Result<Guard> {
         for mode in [
             Mode::Raw,
@@ -159,9 +189,6 @@ impl Drop for Guard {
     }
 }
 
-/// The termination signal the handler recorded, or 0 when none is pending.
-static SIGNAL: AtomicI32 = AtomicI32::new(0);
-
 /// Records the signal number and returns. It writes nothing to the terminal, because a handler
 /// that wrote while the UI thread holds the output lock could deadlock.
 extern "C" fn on_signal(signal: libc::c_int) {
@@ -169,6 +196,10 @@ extern "C" fn on_signal(signal: libc::c_int) {
 }
 
 /// Installs the handler that records a termination signal.
+///
+/// # Errors
+///
+/// Returns an error when the operating system refuses to install the handler for a signal.
 pub fn install_signal_handler() -> std::io::Result<()> {
     for signal in [libc::SIGTERM, libc::SIGHUP, libc::SIGINT] {
         // SAFETY: `sigaction` is a plain C struct of integers and a handler pointer, so an
@@ -199,6 +230,10 @@ pub fn take_signal() -> Option<i32> {
         signal => Some(signal),
     }
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 5. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {

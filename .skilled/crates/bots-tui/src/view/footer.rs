@@ -1,3 +1,13 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Footer Band
+// ───────────────────────────────────────────────────────────────────
+
+//! The footer band: the two key lines and the status row.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
 use ratatui::layout::Rect;
 use ratatui::style::Style;
 use ratatui::widgets::Paragraph;
@@ -8,8 +18,16 @@ use crate::keys::FooterLine;
 use crate::state::State;
 use crate::theme::Theme;
 
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
 /// The text between two footer labels, so one label never runs into the next.
 pub const SEPARATOR: &str = " \u{b7} ";
+
+// ───────────────────────────────────────────────────────────────────
+// 3. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
 
 /// The labels one footer line draws, in table order so the shell's keys lead the list keys.
 pub fn labels(state: &State, line: FooterLine) -> Vec<&'static str> {
@@ -94,6 +112,10 @@ pub fn draw_status(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) 
         area,
     );
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {

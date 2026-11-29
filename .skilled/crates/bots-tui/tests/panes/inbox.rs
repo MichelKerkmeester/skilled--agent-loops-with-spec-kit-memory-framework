@@ -1,4 +1,13 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Inbox Pane Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! The inbox rows, their states and the expired note.
+
+use ratatui::backend::TestBackend;
+use ratatui::buffer::Buffer;
+use ratatui::style::Modifier;
+use ratatui::Terminal;
 
 use super::support::*;
 use bots_tui::keys::Key;
@@ -7,10 +16,6 @@ use bots_tui::state::{update, ItemId, Msg, Payload, State, Tab};
 use bots_tui::theme::Theme;
 use bots_tui::view;
 use bots_tui::Options;
-use ratatui::backend::TestBackend;
-use ratatui::buffer::Buffer;
-use ratatui::style::Modifier;
-use ratatui::Terminal;
 
 /// The column the needs-you gutter draws in, the one cell that says a row can be answered.
 const GUTTER: u16 = 4;

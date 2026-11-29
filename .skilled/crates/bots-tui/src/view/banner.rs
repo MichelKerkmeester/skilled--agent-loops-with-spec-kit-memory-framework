@@ -1,4 +1,12 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Banner Row
+// ───────────────────────────────────────────────────────────────────
+
 //! The row above the status row that counts the items waiting on an answer.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
 use ratatui::style::Style;
@@ -9,6 +17,10 @@ use crate::keys::{Action, Context, Key, KeyMatch};
 use crate::model::ItemState;
 use crate::state::{State, Tab};
 use crate::theme::Theme;
+
+// ───────────────────────────────────────────────────────────────────
+// 2. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
 
 /// The items in the inbox that are open and carry no answer mark.
 pub fn open_count(state: &State) -> usize {
@@ -68,6 +80,10 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
         area,
     );
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {

@@ -1,5 +1,12 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Shell Render Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! Proves the shell draws every bound key and holds its bands at both sizes.
 //! The body rows are skipped, because the panes own them.
+
+use ratatui::backend::TestBackend;
+use ratatui::Terminal;
 
 use bots_tui::keys::{self, Action, Cond, Context, FooterLine, Key, KeyMatch, Row, When};
 use bots_tui::model::{parse_utc, InboxItem, StatusPayload, StatusRow};
@@ -9,8 +16,6 @@ use bots_tui::state::{
 };
 use bots_tui::view;
 use bots_tui::Options;
-use ratatui::backend::TestBackend;
-use ratatui::Terminal;
 
 /// The instant a test names, parsed so a bad literal fails loudly.
 fn at(text: &str) -> i64 {

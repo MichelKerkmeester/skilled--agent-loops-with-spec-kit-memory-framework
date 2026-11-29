@@ -1,4 +1,13 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Display Width Clip Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! The display-width cut, including a double-width cell.
+
+use ratatui::backend::TestBackend;
+use ratatui::buffer::Buffer;
+use ratatui::Terminal;
+use unicode_width::UnicodeWidthStr;
 
 use super::support::*;
 use bots_tui::model::{InboxItem, ItemState};
@@ -6,10 +15,6 @@ use bots_tui::state::{ItemId, Payload, State, Tab};
 use bots_tui::theme::Theme;
 use bots_tui::view;
 use bots_tui::Options;
-use ratatui::backend::TestBackend;
-use ratatui::buffer::Buffer;
-use ratatui::Terminal;
-use unicode_width::UnicodeWidthStr;
 
 /// The frame width every case draws at.
 const COLS: u16 = 80;

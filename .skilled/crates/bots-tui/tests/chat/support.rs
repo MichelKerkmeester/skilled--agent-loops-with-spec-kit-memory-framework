@@ -1,5 +1,14 @@
-#![allow(dead_code)]
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Chat Test Support
+// ───────────────────────────────────────────────────────────────────
+
 //! The states the chat frames are drawn from and the helpers that build them.
+
+// Not every test group calls every helper, so the unused ones are allowed.
+#![allow(dead_code)]
+
+use ratatui::backend::TestBackend;
+use ratatui::Terminal;
 
 use bots_tui::model::{parse_utc, InboxItem, InboxPayload, StatusPayload, Transcript};
 use bots_tui::state::{
@@ -8,8 +17,6 @@ use bots_tui::state::{
 };
 use bots_tui::view;
 use bots_tui::Options;
-use ratatui::backend::TestBackend;
-use ratatui::Terminal;
 
 /// The instant every fixture is written against.
 pub const NOW: &str = "2026-11-25T21:14:04.000Z";

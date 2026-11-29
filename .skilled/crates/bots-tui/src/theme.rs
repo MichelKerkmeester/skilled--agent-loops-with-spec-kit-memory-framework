@@ -1,110 +1,21 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Theme
+// ───────────────────────────────────────────────────────────────────
+
+//! The System and Mono palettes and the glyph table.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
 use ratatui::style::Color;
 
 use crate::model::RunState;
 use crate::Options;
 
-/// The two drawing flags, and the palettes and glyphs they select.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Theme {
-    /// Draw without colour.
-    pub mono: bool,
-    /// Draw with ASCII glyphs only.
-    pub ascii: bool,
-}
-
-impl Theme {
-    /// Copies the two drawing flags out of the options.
-    pub fn new(opts: &Options) -> Theme {
-        Theme {
-            mono: opts.mono,
-            ascii: opts.ascii,
-        }
-    }
-
-    /// The palette this theme draws with.
-    pub fn colors(&self) -> Colors {
-        if self.mono {
-            MONO
-        } else {
-            SYSTEM
-        }
-    }
-
-    /// The marker glyph for a row state, in this theme's glyph column.
-    pub fn marker(&self, state: &RunState) -> &'static str {
-        marker(state, self.ascii)
-    }
-
-    /// The glyph that marks the focused row.
-    pub fn focus_mark(&self) -> &'static str {
-        if self.ascii {
-            ">"
-        } else {
-            "\u{203a}"
-        }
-    }
-
-    /// The glyph that draws a horizontal rule.
-    pub fn rule(&self) -> &'static str {
-        if self.ascii {
-            "-"
-        } else {
-            "\u{2500}"
-        }
-    }
-}
-
-/// One colour per meaning the screen draws.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Colors {
-    /// Ordinary text.
-    pub text: Color,
-    /// Secondary text.
-    pub dim: Color,
-    /// The accent the shell uses for focus.
-    pub accent: Color,
-    /// The header's stale warning.
-    pub stale: Color,
-    /// An error.
-    pub error: Color,
-    /// A run waiting for an answer.
-    pub needs_you: Color,
-    /// A run in progress.
-    pub working: Color,
-    /// A run that has not started.
-    pub scheduled: Color,
-    /// A run that finished.
-    pub done: Color,
-    /// A run that was stopped.
-    pub stopped: Color,
-    /// A run that failed.
-    pub failed: Color,
-    /// A run that repeats on a schedule.
-    pub recurring: Color,
-    /// A state word this build does not know.
-    pub unknown: Color,
-}
-
-impl Colors {
-    /// The thirteen colours in declaration order, so a caller can sweep them all.
-    pub fn all(&self) -> [Color; 13] {
-        [
-            self.text,
-            self.dim,
-            self.accent,
-            self.stale,
-            self.error,
-            self.needs_you,
-            self.working,
-            self.scheduled,
-            self.done,
-            self.stopped,
-            self.failed,
-            self.recurring,
-            self.unknown,
-        ]
-    }
-}
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
 
 /// The palette a colour terminal draws.
 pub const SYSTEM: Colors = Colors {
@@ -139,17 +50,6 @@ pub const MONO: Colors = Colors {
     recurring: Color::Reset,
     unknown: Color::Reset,
 };
-
-/// One row state's marker in both glyph columns.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Glyph {
-    /// The state word the row belongs to.
-    pub state: &'static str,
-    /// The marker a Unicode terminal draws.
-    pub unicode: &'static str,
-    /// The marker an ASCII terminal draws.
-    pub ascii: &'static str,
-}
 
 /// The one glyph table, so the markers and their fallback are defined once.
 pub const GLYPHS: [Glyph; 8] = [
@@ -194,6 +94,128 @@ pub const GLYPHS: [Glyph; 8] = [
         ascii: "?",
     },
 ];
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
+// ───────────────────────────────────────────────────────────────────
+
+/// The two drawing flags, and the palettes and glyphs they select.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Theme {
+    /// Draw without colour.
+    pub mono: bool,
+    /// Draw with ASCII glyphs only.
+    pub ascii: bool,
+}
+
+/// One colour per meaning the screen draws.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Colors {
+    /// Ordinary text.
+    pub text: Color,
+    /// Secondary text.
+    pub dim: Color,
+    /// The accent the shell uses for focus.
+    pub accent: Color,
+    /// The header's stale warning.
+    pub stale: Color,
+    /// An error.
+    pub error: Color,
+    /// A run waiting for an answer.
+    pub needs_you: Color,
+    /// A run in progress.
+    pub working: Color,
+    /// A run that has not started.
+    pub scheduled: Color,
+    /// A run that finished.
+    pub done: Color,
+    /// A run that was stopped.
+    pub stopped: Color,
+    /// A run that failed.
+    pub failed: Color,
+    /// A run that repeats on a schedule.
+    pub recurring: Color,
+    /// A state word this build does not know.
+    pub unknown: Color,
+}
+
+/// One row state's marker in both glyph columns.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Glyph {
+    /// The state word the row belongs to.
+    pub state: &'static str,
+    /// The marker a Unicode terminal draws.
+    pub unicode: &'static str,
+    /// The marker an ASCII terminal draws.
+    pub ascii: &'static str,
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
+impl Theme {
+    /// Copies the two drawing flags out of the options.
+    pub fn new(opts: &Options) -> Theme {
+        Theme {
+            mono: opts.mono,
+            ascii: opts.ascii,
+        }
+    }
+
+    /// The palette this theme draws with.
+    pub fn colors(&self) -> Colors {
+        if self.mono {
+            MONO
+        } else {
+            SYSTEM
+        }
+    }
+
+    /// The marker glyph for a row state, in this theme's glyph column.
+    pub fn marker(&self, state: &RunState) -> &'static str {
+        marker(state, self.ascii)
+    }
+
+    /// The glyph that marks the focused row.
+    pub fn focus_mark(&self) -> &'static str {
+        if self.ascii {
+            ">"
+        } else {
+            "\u{203a}"
+        }
+    }
+
+    /// The glyph that draws a horizontal rule.
+    pub fn rule(&self) -> &'static str {
+        if self.ascii {
+            "-"
+        } else {
+            "\u{2500}"
+        }
+    }
+}
+
+impl Colors {
+    /// The thirteen colours in declaration order, so a caller can sweep them all.
+    pub fn all(&self) -> [Color; 13] {
+        [
+            self.text,
+            self.dim,
+            self.accent,
+            self.stale,
+            self.error,
+            self.needs_you,
+            self.working,
+            self.scheduled,
+            self.done,
+            self.stopped,
+            self.failed,
+            self.recurring,
+            self.unknown,
+        ]
+    }
+}
 
 /// The one place a row state becomes a character.
 pub fn marker(state: &RunState, ascii: bool) -> &'static str {
@@ -243,6 +265,10 @@ pub fn printable(text: &str) -> String {
         })
         .collect()
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 5. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {

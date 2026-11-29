@@ -1,3 +1,7 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: End-to-End Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! The scripted loop, from the fake CLI to a drawn frame, compared cell for cell with the design.
 mod common;
 #[path = "panes/support.rs"]
@@ -5,12 +9,13 @@ mod support;
 
 use std::time::Duration;
 
+use ratatui::backend::TestBackend;
+use ratatui::Terminal;
+
 use bots_tui::app::App;
 use bots_tui::keys::Key;
 use bots_tui::state::Msg;
 use bots_tui::Options;
-use ratatui::backend::TestBackend;
-use ratatui::Terminal;
 
 /// The rows a terminal's buffer holds, each row's cell symbols joined.
 fn buffer_rows(terminal: &Terminal<TestBackend>, cols: u16, rows: u16) -> Vec<String> {

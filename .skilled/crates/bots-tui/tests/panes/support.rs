@@ -1,6 +1,17 @@
-#![allow(dead_code)]
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Pane Test Support
+// ───────────────────────────────────────────────────────────────────
+
 //! The shared helpers the pane tests build their states and compare their frames with.
 
+// Not every test group calls every helper, so the unused ones are allowed.
+#![allow(dead_code)]
+
+use ratatui::backend::TestBackend;
+use ratatui::Terminal;
+use unicode_width::UnicodeWidthStr;
+
+use super::common::frames;
 use bots_tui::model::{
     parse_utc, ActivityGroup, ActivityPayload, InboxItem, InboxPayload, Routine, RoutinesPayload,
     RunState, StatusPayload, Transcript,
@@ -12,11 +23,6 @@ use bots_tui::state::{
 use bots_tui::theme::Theme;
 use bots_tui::view;
 use bots_tui::Options;
-use ratatui::backend::TestBackend;
-use ratatui::Terminal;
-use unicode_width::UnicodeWidthStr;
-
-use super::common::frames;
 
 /// The instant every fixture is written against.
 pub const NOW: &str = "2026-11-25T21:14:04.000Z";

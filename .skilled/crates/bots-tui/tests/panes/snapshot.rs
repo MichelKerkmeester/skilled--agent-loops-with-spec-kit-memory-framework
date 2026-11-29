@@ -1,3 +1,7 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Pane Snapshot Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! One buffer snapshot per pane per state at both sizes.
 
 use super::support::*;

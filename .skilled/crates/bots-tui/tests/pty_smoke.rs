@@ -1,3 +1,7 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Pseudo-Terminal Smoke Test
+// ───────────────────────────────────────────────────────────────────
+
 //! Runs the built `bots-ui` binary in a pseudo-terminal against the crate's fake bots CLI.
 //! It presses the keys that approve one inbox item and proves the answer was written.
 

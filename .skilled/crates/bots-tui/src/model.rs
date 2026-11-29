@@ -1,20 +1,20 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Payload Model
+// ───────────────────────────────────────────────────────────────────
+
+//! The four payload shapes and the chat transcript.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
 use serde::{Deserialize, Deserializer};
 
 use crate::state::{BotId, EpochMs, ItemId};
 
-/// The contract major an absent `version` key reads as.
-fn contract_one() -> u32 {
-    1
-}
-
-/// Reads a JSON null as an empty list, so a null `options` key parses.
-fn null_as_empty<'de, D>(deserializer: D) -> Result<Vec<String>, D::Error>
-where
-    D: Deserializer<'de>,
-{
-    let value = Option::<Vec<String>>::deserialize(deserializer)?;
-    Ok(value.unwrap_or_default())
-}
+// ───────────────────────────────────────────────────────────────────
+// 2. TYPES
+// ───────────────────────────────────────────────────────────────────
 
 /// The `status --json` payload.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
@@ -113,7 +113,7 @@ pub struct InboxItem {
     pub id: ItemId,
     /// The bot's id.
     pub bot_id: String,
-    /// The item's kind, absent until a later packet writes one.
+    /// The item's kind, absent when the payload names none, which the pane draws as a decision.
     pub kind: Option<String>,
     /// The question the item asks.
     pub question: String,
@@ -231,6 +231,58 @@ pub enum Role {
     Unknown(String),
 }
 
+/// A run's state word.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum RunState {
+    /// The run is waiting for an answer.
+    NeedsYou,
+    /// The run is in progress.
+    Working,
+    /// The run is scheduled and has not started.
+    Scheduled,
+    /// The run finished.
+    Done,
+    /// The run was stopped.
+    Stopped,
+    /// The run failed.
+    Failed,
+    /// The run repeats on a schedule.
+    Recurring,
+    /// A state word this build does not know, kept as it arrived.
+    Unknown(String),
+}
+
+/// An inbox item's state word.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ItemState {
+    /// The item is waiting for an answer.
+    Open,
+    /// The item has been answered.
+    Answered,
+    /// The item stopped being answerable.
+    Expired,
+    /// A state word this build does not know, kept as it arrived.
+    Unknown(String),
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 3. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
+/// The contract major an absent `version` key reads as.
+fn contract_one() -> u32 {
+    1
+}
+
+/// Reads a JSON null as an empty list, so a null `options` key parses.
+fn null_as_empty<'de, D>(deserializer: D) -> Result<Vec<String>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let value = Option::<Vec<String>>::deserialize(deserializer)?;
+    Ok(value.unwrap_or_default())
+}
+
 impl Role {
     /// Reads a wire role word, keeping an unknown one as it arrived.
     pub fn from_raw(raw: &str) -> Self {
@@ -265,27 +317,6 @@ impl<'de> Deserialize<'de> for Role {
         let raw = String::deserialize(deserializer)?;
         Ok(Role::from_raw(&raw))
     }
-}
-
-/// A run's state word.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum RunState {
-    /// The run is waiting for an answer.
-    NeedsYou,
-    /// The run is in progress.
-    Working,
-    /// The run is scheduled and has not started.
-    Scheduled,
-    /// The run finished.
-    Done,
-    /// The run was stopped.
-    Stopped,
-    /// The run failed.
-    Failed,
-    /// The run repeats on a schedule.
-    Recurring,
-    /// A state word this build does not know, kept as it arrived.
-    Unknown(String),
 }
 
 impl RunState {
@@ -332,19 +363,6 @@ impl<'de> Deserialize<'de> for RunState {
         let raw = String::deserialize(deserializer)?;
         Ok(RunState::from_raw(&raw))
     }
-}
-
-/// An inbox item's state word.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum ItemState {
-    /// The item is waiting for an answer.
-    Open,
-    /// The item has been answered.
-    Answered,
-    /// The item stopped being answerable.
-    Expired,
-    /// A state word this build does not know, kept as it arrived.
-    Unknown(String),
 }
 
 impl ItemState {
@@ -499,6 +517,10 @@ pub fn parse_utc(text: &str) -> Option<EpochMs> {
         days * 86_400 + i64::from(hour) * 3_600 + i64::from(minute) * 60 + i64::from(second);
     Some(seconds * 1_000 + millis)
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {

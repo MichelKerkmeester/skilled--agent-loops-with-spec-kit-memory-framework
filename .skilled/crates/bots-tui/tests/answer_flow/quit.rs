@@ -1,10 +1,15 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Answer Flow Quit Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! The quit path, which never waits for an answer child and leaves its unread streams null.
+
+use std::time::{Duration, Instant};
 
 use super::common::fixture::Fixture;
 use super::support::*;
 use bots_tui::keys::Key;
 use bots_tui::state::Msg;
-use std::time::{Duration, Instant};
 
 /// Polls the fixture log until one line matches, so a test waits on the child rather than on a fixed sleep.
 fn wait_for_line(fx: &Fixture, line: &str, limit: Duration) -> bool {

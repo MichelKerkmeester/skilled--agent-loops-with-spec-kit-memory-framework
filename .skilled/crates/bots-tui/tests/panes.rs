@@ -1,5 +1,10 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Pane Tests
+// ───────────────────────────────────────────────────────────────────
+
 //! The pane bodies, their states and the frames they must match.
 //! An integration test file is a crate root, so each group names its file under `tests/panes/`.
+
 #[path = "panes/activity.rs"]
 mod activity;
 #[path = "panes/budget.rs"]

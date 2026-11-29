@@ -1,3 +1,13 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Draw Loop
+// ───────────────────────────────────────────────────────────────────
+
+//! The loop that draws a frame and reads the next message.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::time::{Duration, Instant};
 
@@ -10,6 +20,10 @@ use crate::event::EventSource;
 use crate::state::{Effect, Msg, State};
 use crate::Options;
 
+// ───────────────────────────────────────────────────────────────────
+// 2. TYPES
+// ───────────────────────────────────────────────────────────────────
+
 /// The loop's own state, its channel ends and the worker it hands effects to.
 pub struct App<'t, B: Backend> {
     terminal: &'t mut Terminal<B>,
@@ -21,6 +35,10 @@ pub struct App<'t, B: Backend> {
     chat: Option<ChatWorker>,
     opts: Options,
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 3. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
 
 impl<'t, B: Backend> App<'t, B> {
     /// Builds the loop and starts its worker.
@@ -189,6 +207,10 @@ pub fn run<B: Backend>(
         }
     }
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {

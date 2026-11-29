@@ -1,8 +1,23 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Screen State
+// ───────────────────────────────────────────────────────────────────
+
+//! The screen state and the key dispatch.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
+use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
+
 use crate::keys::{self, Action, Cond, Context, Key};
 use crate::model::{
     ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, StatusPayload, Transcript,
 };
-use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
+
+// ───────────────────────────────────────────────────────────────────
+// 2. TYPES
+// ───────────────────────────────────────────────────────────────────
 
 /// Milliseconds since the Unix epoch, UTC.
 pub type EpochMs = i64;
@@ -119,16 +134,6 @@ pub struct PaneView<K> {
     pub anchor: usize,
     /// The first visible display line of the list.
     pub scroll: usize,
-}
-
-impl<K> Default for PaneView<K> {
-    fn default() -> Self {
-        PaneView {
-            selected: None,
-            anchor: 0,
-            scroll: 0,
-        }
-    }
 }
 
 /// The decision or choice overlay, when one is open.
@@ -490,6 +495,37 @@ pub enum Scope {
 pub trait RowCount {
     /// The number of rows the payload holds.
     fn row_count(&self) -> usize;
+}
+
+/// One display line of the chat transcript, before the view styles it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ChatLine {
+    /// The marker for the messages above the window, holding how many there are.
+    Earlier(usize),
+    /// The label line of the message at this index of the transcript.
+    Label(usize),
+    /// One line of a message's text, already indented four columns.
+    Text(String),
+    /// The line under the newest human message while its send is in flight.
+    Working,
+    /// The note a stale transcript draws under its messages.
+    StaleNote,
+    /// An empty line.
+    Blank,
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 3. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
+impl<K> Default for PaneView<K> {
+    fn default() -> Self {
+        PaneView {
+            selected: None,
+            anchor: 0,
+            scroll: 0,
+        }
+    }
 }
 
 impl<T> RowCount for Vec<T> {
@@ -1638,7 +1674,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
             else {
                 return Vec::new();
             };
-            // The captured id decides the phase, so a refresh that reorders rows cannot retarget the answer.
+            // The captured id decides the `Phase`, so a refresh that reorders rows cannot retarget the answer.
             let phase = if state.pending_answers.contains(&item.id) {
                 Phase::Sending
             } else if item.state != ItemState::Open
@@ -1861,23 +1897,6 @@ fn chat_on_paste(state: &mut State, text: &str) {
     state.chat_view.history_index = None;
 }
 
-/// One display line of the chat transcript, before the view styles it.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum ChatLine {
-    /// The marker for the messages above the window, holding how many there are.
-    Earlier(usize),
-    /// The label line of the message at this index of the transcript.
-    Label(usize),
-    /// One line of a message's text, already indented four columns.
-    Text(String),
-    /// The line under the newest human message while its send is in flight.
-    Working,
-    /// The note a stale transcript draws under its messages.
-    StaleNote,
-    /// An empty line.
-    Blank,
-}
-
 /// The columns the transcript and the composer draw in: the list column when the detail column is drawn.
 pub fn chat_width(state: &State) -> usize {
     if state.wide() {
@@ -2035,6 +2054,10 @@ pub fn chat_unanswered(state: &State, index: usize) -> bool {
     true
 }
 
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2157,7 +2180,7 @@ mod tests {
         );
     }
 
-    /// The phase the overlay is in, absent when it is closed.
+    /// The `Phase` the overlay is in, absent when it is closed.
     fn phase_of(state: &State) -> Option<Phase> {
         state.overlay.as_ref().map(|open| open.phase.clone())
     }
@@ -2908,7 +2931,7 @@ mod on_overlay_action {
         }]
     }
 
-    /// The phase the overlay is in, absent when it is closed.
+    /// The `Phase` the overlay is in, absent when it is closed.
     fn phase_of(state: &State) -> Option<Phase> {
         state.overlay.as_ref().map(|open| open.phase.clone())
     }
@@ -2956,7 +2979,7 @@ mod on_overlay_action {
         }
     }
 
-    /// Every key the overlay binds, from each phase it can start in, with where it lands.
+    /// Every key the overlay binds, from each `Phase` it can start in, with where it lands.
     #[test]
     fn overlay_transition_table() {
         type Case = (

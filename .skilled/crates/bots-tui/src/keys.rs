@@ -1,188 +1,18 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Key Table
+// ───────────────────────────────────────────────────────────────────
+
+//! The key table, its seven contexts and the label each row draws.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
 use crate::state::Tab;
 
-/// Where a key row binds.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Context {
-    /// The main context, outside any list.
-    Main,
-    /// The inbox list.
-    Inbox,
-    /// A list on any tab.
-    List,
-    /// The decision or choice overlay.
-    Overlay,
-    /// The command palette.
-    Palette,
-    /// The too-small screen.
-    TooSmall,
-    /// The chat pane's text entry and bot picker, on the chat tab.
-    Chat,
-}
-
-/// A key after the event source maps it.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum Key {
-    /// A plain character.
-    Char(char),
-    /// A character with Alt held.
-    Alt(char),
-    /// A character with Ctrl held.
-    Ctrl(char),
-    /// The Enter key.
-    Enter,
-    /// The Esc key.
-    Esc,
-    /// The Backspace key.
-    Backspace,
-    /// The Up arrow.
-    Up,
-    /// The Down arrow.
-    Down,
-    /// The Page Up key.
-    PageUp,
-    /// The Page Down key.
-    PageDown,
-    /// Any key the screen does not bind.
-    Other,
-}
-
-/// What a row matches.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum KeyMatch {
-    /// Exactly this key.
-    Exact(Key),
-    /// One of the digits 1 to 9.
-    Digit,
-    /// Any printable character.
-    Printable,
-}
-
-/// One condition a row needs beyond its context.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum When {
-    /// The inbox tab is the active one.
-    InboxTab,
-    /// The open item offers no options.
-    NoOptions,
-    /// The open item offers options.
-    Options,
-    /// The overlay is not typing.
-    NotTyping,
-    /// The overlay is typing.
-    Typing,
-    /// The open item is not gone.
-    NotGone,
-    /// No answer is out.
-    NotSending,
-    /// The chat tab is the active one.
-    ChatTab,
-    /// The chat pane's bot picker is open.
-    Picking,
-}
-
-/// The footer line a label lands on.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum FooterLine {
-    /// The first footer line.
-    One,
-    /// The second footer line.
-    Two,
-}
-
-/// One row of the key map.
-#[derive(Clone, Debug, PartialEq)]
-pub struct Row {
-    /// Where the row binds.
-    pub context: Context,
-    /// What it matches.
-    pub key: KeyMatch,
-    /// Every condition here must hold.
-    pub when: &'static [When],
-    /// What it does.
-    pub action: Action,
-    /// What the frame draws.
-    pub label: &'static str,
-    /// Where the footer draws it.
-    pub line: FooterLine,
-}
-
-/// What a key row does.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Action {
-    /// Switch to this tab.
-    SelectTab(Tab),
-    /// Move to the tab on the left.
-    PrevTab,
-    /// Move to the tab on the right.
-    NextTab,
-    /// Move the selection up one row.
-    MoveUp,
-    /// Move the selection down one row.
-    MoveDown,
-    /// Move the selection up one page.
-    PageUp,
-    /// Move the selection down one page.
-    PageDown,
-    /// Open the selected inbox item.
-    OpenItem,
-    /// Open the command palette.
-    OpenPalette,
-    /// Move the palette selection up one entry.
-    PaletteUp,
-    /// Move the palette selection down one entry.
-    PaletteDown,
-    /// Append a character to the palette filter.
-    PaletteType(char),
-    /// Delete the last character of the palette filter.
-    PaletteDelete,
-    /// Run the selected palette entry.
-    PaletteRun,
-    /// Close the overlay or the palette.
-    Close,
-    /// Start typing a line in the overlay.
-    EnterText,
-    /// Deny the open item.
-    Deny,
-    /// Approve the open item once.
-    ApproveOnce,
-    /// Pick the option at this position.
-    Pick(u8),
-    /// Append a character to the typed line.
-    TypeChar(char),
-    /// Delete the last character of the typed line.
-    DeleteChar,
-    /// Send the typed line.
-    SendText,
-    /// Open the chat pane's bot picker.
-    ChatPick,
-    /// Choose the selected bot and read its conversation.
-    ChatChoose,
-    /// Put the previous sent line in the chat draft.
-    ChatHistoryUp,
-    /// Put the next sent line, or the kept draft, in the chat draft.
-    ChatHistoryDown,
-    /// Leave the screen.
-    Quit,
-}
-
-/// The facts a row's conditions read.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Cond {
-    /// The inbox tab is the active one.
-    pub inbox_tab: bool,
-    /// The open item offers options.
-    pub has_options: bool,
-    /// The overlay is typing.
-    pub typing: bool,
-    /// The open item is gone.
-    pub gone: bool,
-    /// An answer is out.
-    pub sending: bool,
-    /// The chat tab is the active one.
-    pub chat_tab: bool,
-    /// The chat pane's bot picker is open.
-    pub picking: bool,
-}
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
 
 /// The shell's rows: the tab, palette and quit keys of the main, inbox, palette and too-small contexts.
 pub const SHELL_ROWS: &[Row] = &[
@@ -722,6 +552,201 @@ pub const CHAT_ROWS: &[Row] = &[
 /// The SHELL_ROWS rows that come before the chat rows: the main context's tab and palette keys, ahead of its two quit keys.
 const SHELL_SPLIT: usize = 8;
 
+/// The entry lines the palette panel shows at its full height, so the reducer's scroll and the drawn window agree.
+pub const PALETTE_LINES: usize = 4;
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
+// ───────────────────────────────────────────────────────────────────
+
+/// Where a key row binds.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Context {
+    /// The main context, outside any list.
+    Main,
+    /// The inbox list.
+    Inbox,
+    /// A list on any tab.
+    List,
+    /// The decision or choice overlay.
+    Overlay,
+    /// The command palette.
+    Palette,
+    /// The too-small screen.
+    TooSmall,
+    /// The chat pane's text entry and bot picker, on the chat tab.
+    Chat,
+}
+
+/// A key after the event source maps it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Key {
+    /// A plain character.
+    Char(char),
+    /// A character with Alt held.
+    Alt(char),
+    /// A character with Ctrl held.
+    Ctrl(char),
+    /// The Enter key.
+    Enter,
+    /// The Esc key.
+    Esc,
+    /// The Backspace key.
+    Backspace,
+    /// The Up arrow.
+    Up,
+    /// The Down arrow.
+    Down,
+    /// The Page Up key.
+    PageUp,
+    /// The Page Down key.
+    PageDown,
+    /// Any key the screen does not bind.
+    Other,
+}
+
+/// What a row matches.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum KeyMatch {
+    /// Exactly this key.
+    Exact(Key),
+    /// One of the digits 1 to 9.
+    Digit,
+    /// Any printable character.
+    Printable,
+}
+
+/// One condition a row needs beyond its context.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum When {
+    /// The inbox tab is the active one.
+    InboxTab,
+    /// The open item offers no options.
+    NoOptions,
+    /// The open item offers options.
+    Options,
+    /// The overlay is not typing.
+    NotTyping,
+    /// The overlay is typing.
+    Typing,
+    /// The open item is not gone.
+    NotGone,
+    /// No answer is out.
+    NotSending,
+    /// The chat tab is the active one.
+    ChatTab,
+    /// The chat pane's bot picker is open.
+    Picking,
+}
+
+/// The footer line a label lands on.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FooterLine {
+    /// The first footer line.
+    One,
+    /// The second footer line.
+    Two,
+}
+
+/// One row of the key map.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Row {
+    /// Where the row binds.
+    pub context: Context,
+    /// What it matches.
+    pub key: KeyMatch,
+    /// Every condition here must hold.
+    pub when: &'static [When],
+    /// What it does.
+    pub action: Action,
+    /// What the frame draws.
+    pub label: &'static str,
+    /// Where the footer draws it.
+    pub line: FooterLine,
+}
+
+/// What a key row does.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    /// Switch to this tab.
+    SelectTab(Tab),
+    /// Move to the tab on the left.
+    PrevTab,
+    /// Move to the tab on the right.
+    NextTab,
+    /// Move the selection up one row.
+    MoveUp,
+    /// Move the selection down one row.
+    MoveDown,
+    /// Move the selection up one page.
+    PageUp,
+    /// Move the selection down one page.
+    PageDown,
+    /// Open the selected inbox item.
+    OpenItem,
+    /// Open the command palette.
+    OpenPalette,
+    /// Move the palette selection up one entry.
+    PaletteUp,
+    /// Move the palette selection down one entry.
+    PaletteDown,
+    /// Append a character to the palette filter.
+    PaletteType(char),
+    /// Delete the last character of the palette filter.
+    PaletteDelete,
+    /// Run the selected palette entry.
+    PaletteRun,
+    /// Close the overlay or the palette.
+    Close,
+    /// Start typing a line in the overlay.
+    EnterText,
+    /// Deny the open item.
+    Deny,
+    /// Approve the open item once.
+    ApproveOnce,
+    /// Pick the option at this position.
+    Pick(u8),
+    /// Append a character to the typed line.
+    TypeChar(char),
+    /// Delete the last character of the typed line.
+    DeleteChar,
+    /// Send the typed line.
+    SendText,
+    /// Open the chat pane's bot picker.
+    ChatPick,
+    /// Choose the selected bot and read its conversation.
+    ChatChoose,
+    /// Put the previous sent line in the chat draft.
+    ChatHistoryUp,
+    /// Put the next sent line, or the kept draft, in the chat draft.
+    ChatHistoryDown,
+    /// Leave the screen.
+    Quit,
+}
+
+/// The facts a row's conditions read.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Cond {
+    /// The inbox tab is the active one.
+    pub inbox_tab: bool,
+    /// The open item offers options.
+    pub has_options: bool,
+    /// The overlay is typing.
+    pub typing: bool,
+    /// The open item is gone.
+    pub gone: bool,
+    /// An answer is out.
+    pub sending: bool,
+    /// The chat tab is the active one.
+    pub chat_tab: bool,
+    /// The chat pane's bot picker is open.
+    pub picking: bool,
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
 /// Every row of the key map, in owner order.
 pub fn rows() -> impl Iterator<Item = &'static Row> {
     SHELL_ROWS[..SHELL_SPLIT]
@@ -783,9 +808,6 @@ pub fn palette_entries_in<'a>(rows: impl Iterator<Item = &'a Row>) -> Vec<&'a Ro
 pub fn palette_entries() -> Vec<&'static Row> {
     palette_entries_in(SHELL_ROWS.iter().chain(LIST_ROWS).chain(OVERLAY_ROWS))
 }
-
-/// The entry lines the palette panel shows at its full height, so the reducer's scroll and the drawn window agree.
-pub const PALETTE_LINES: usize = 4;
 
 /// Whether every condition a row carries holds, so the footer draws only the rows whose conditions hold.
 pub fn row_holds(row: &Row, cond: &Cond) -> bool {
@@ -863,6 +885,10 @@ fn action_for(row: &Row, key: &Key) -> Action {
         _ => row.action,
     }
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 5. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {
@@ -1521,7 +1547,7 @@ mod tests {
         }
     }
 
-    /// The overlay's rows follow its phase: shortcuts, options, sending and gone.
+    /// The overlay's rows follow its `Phase`: shortcuts, options, sending and gone.
     #[test]
     fn overlay_rows_follow_the_phase() {
         let stack = [Context::Overlay];

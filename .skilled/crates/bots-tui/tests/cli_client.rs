@@ -1,12 +1,19 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: CLI Client Tests
+// ───────────────────────────────────────────────────────────────────
+
+//! The bots CLI client's reads and writes, checked against the fake CLI's argv log.
+
 mod common;
 
 use std::sync::atomic::AtomicBool;
+
+use unicode_width::UnicodeWidthStr;
 
 use bots_tui::cli::{answer, read};
 use bots_tui::state::{FailKind, Payload, Scope, Surface};
 use common::fixture::{fixture, Fixture};
 use common::frames::load_frame;
-use unicode_width::UnicodeWidthStr;
 
 /// The one line the fixture logs for a read of this verb.
 fn read_line(fx: &Fixture, verb: &str) -> String {

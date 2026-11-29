@@ -69,6 +69,7 @@ Every command runs from the repository root. The Verification column names the b
 | AC-013 | REQ-022 | Given the release binary T017 builds and the fixture, When the pseudo-terminal run sends the keys that answer one item, Then the screen draws the outcome and the fixture records one `answer` argv | `cargo test --manifest-path .skilled/crates/bots-tui/Cargo.toml --release --test pty_smoke` prints `test result: ok. 1 passed` and names `answers_one_item_in_a_pseudo_terminal`. Observed: `test result: ok. 1 passed` naming `answers_one_item_in_a_pseudo_terminal`, three runs in a row, and the fixture log holds the one `answer --scope once` line | Met | - |
 | AC-014 | REQ-014 | Given a status read that lists a second checkout's identity, When the rows reach the panes, Then every foreign row is dropped and a foreign item cannot be answered | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib -- foreign_ unknown_identity_keeps_every_row` prints `3 passed`, and both foreign tests fail when the filter is stubbed. Observed: `3 passed`, and with `keep_own_rows` returning at once both foreign tests FAILED | Met | - |
 | AC-015 | REQ-014 | Given an answer whose child sleeps past the quit, When the screen quits, Then the loop returns without the child's exit and the child's stdout is null | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test answer_flow quit` prints `2 passed`. Observed: `2 passed`, and with stdout piped again `quit_does_not_wait_for_answer` FAILED on its `stdout=null` assert | Met | - |
+| AC-016 | REQ-023 | Given the crate's 50 `.rs` files, When sk-code-skilled's drift checker and the comment id grep run, Then every file carries the Skilled Rust header, no comment names an id or a spec path and no code token changed | AC-016 block prints `Errors: 0`, then nothing from the comment grep, and `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` lists the same test names as before. Observed: `Errors: 0` and `Warnings: 34` against 18 errors at the start, every warning a `RUST-PANIC-BOUNDARY` row in test code. The comment grep printed nothing and exited 1. Every file kept its set of top-level items against the base commit `8a2f4ab9e85`, and the suite printed 148, 24, 41, 8, 2, 51 with 1 ignored, 1 and 17 passed over the same 293 test names | Met | - |
 
 ### The commands
 
@@ -111,6 +112,13 @@ rg -c -e "- '.skilled/crates/bots-tui/\*\*'" .github/workflows/bots-runtime.yml
 rg -n 'cargo fmt|cargo clippy|cargo test' .github/workflows/bots-runtime.yml
 ```
 
+**AC-016**: every crate source file carries the Skilled Rust header, and no comment names an id or a spec path.
+
+```bash
+python3 .skilled/skills/sk-code/sk-code-skilled/assets/scripts/verify_alignment_drift.py --root .skilled/crates/bots-tui --check-exact-headers --check-sections
+rg -n '//.*(specs/|REQ-[0-9]|\bT[0-9]{3}\b|\bCHK-|\bRB-[0-9]|\bAC-[0-9]|\bphase\b)' .skilled/crates/bots-tui/src .skilled/crates/bots-tui/tests
+```
+
 ### Status values
 
 | Value | Meaning |
@@ -136,5 +144,5 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 **Closeable:** Yes
 
-Every row is Met with the evidence its Verification cell names. Nothing is waived or superseded, so no decision record carries a closure ADR. AC-014 and AC-015 cover the two tasks the build orchestrator added. The operator's hand answer from the overlay stays the acceptance step after the merge, and no row here waits on it.
+Every row is Met with the evidence its Verification cell names. Nothing is waived or superseded, so no decision record carries a closure ADR. AC-014 and AC-015 cover the two tasks the build orchestrator added, and AC-016 covers the Skilled Rust style follow-up. The operator's hand answer from the overlay stays the acceptance step after the merge, and no row here waits on it.
 <!-- /ANCHOR:closure -->

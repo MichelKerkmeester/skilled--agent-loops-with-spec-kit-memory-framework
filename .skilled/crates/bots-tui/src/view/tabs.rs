@@ -1,3 +1,9 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Tab Bar
+// ───────────────────────────────────────────────────────────────────
+
+//! The tab bar: the four tabs in the order it draws them, with the active one bracketed.
+
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};

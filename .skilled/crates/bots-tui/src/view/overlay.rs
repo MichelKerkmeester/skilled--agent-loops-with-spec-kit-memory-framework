@@ -1,4 +1,12 @@
-//! The decision and choice overlay: the item, its options, its grant, the typed line and the phase it is in.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Answer Overlay
+// ───────────────────────────────────────────────────────────────────
+
+//! The decision and choice overlay: the item, its options, its grant, the typed line and the `Phase` it is in.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
 use ratatui::style::Style;
@@ -12,8 +20,16 @@ use crate::state::{Overlay, Phase, State};
 use crate::theme::{self, Theme};
 use crate::view::{header, panes};
 
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
 /// The columns a field's key takes, so every value in the panel starts in the same column.
 pub const LABEL_WIDTH: usize = 9;
+
+// ───────────────────────────────────────────────────────────────────
+// 3. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
 
 /// One field line: a fixed key, then the value the caller already made printable.
 pub fn field(key: &str, value: &str) -> String {
@@ -209,6 +225,10 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
     }
 }
 
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -250,7 +270,7 @@ mod tests {
         }
     }
 
-    /// A state at the given size with this item open in this phase.
+    /// A state at the given size with this item open in this `Phase`.
     fn state_with(item: InboxItem, phase: Phase, buffer: &str, width: u16, height: u16) -> State {
         State {
             size: Size {
