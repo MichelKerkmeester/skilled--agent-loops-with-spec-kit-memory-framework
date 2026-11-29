@@ -243,9 +243,9 @@ These phases test, align and review. They add no refusal. 015 narrows one existi
 
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
-| `checker-failed` | Verb refusal | - | 4 `bots install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:602] |
+| `checker-failed` | Verb refusal | - | 4 `bots install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:603] |
 
-`bots install` returns `checker-failed` for a checker FAIL other than this bot's own floor line, which returns `routine-floor-15-minutes` as section 3.2 says.
+`bots install` returns `routine-floor-15-minutes` whenever the checker prints this bot's own floor line, as section 3.2 says, and returns `checker-failed` for a checker FAIL when none of its FAIL lines is this bot's own floor line.
 
 ---
 
