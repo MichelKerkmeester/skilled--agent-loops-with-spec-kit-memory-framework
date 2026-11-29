@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots answer"
   - "answer the bot"
   - "resume a parked bot run"
-version: 1.0.0.1
+version: 1.0.1.0
 ---
 
 # Needs-you answer (bots answer)
@@ -25,7 +25,7 @@ An expired item, an unknown item, a missing text or a different answer to an ans
 
 Every item carries one `grants` object holding `kind`, `action`, `rung`, `scope`, `grantedBy` and `grantedAt`. The first three are set when the item is written and the last three are null while it is open. The answer writes `grants.scope`, `grants.grantedBy` and `grants.grantedAt` in the same write as the answer itself, so `grants.scope` always equals `answer.scope`, `grantedBy` equals `answer.by` and `grantedAt` equals `answer.answeredAt`. An item written before the field existed reads `grants: null` and still lists in `bots inbox`.
 
-`--scope` takes `once` or `deny`. No `--scope` records `once`, except a NO: a text of `deny`, `no`, `n` or `reject`, trimmed and in any case, records `deny` even when `--scope once` is given, so a refusal is never recorded as an approval. A review item decides its own scope, so on a memory-proposal item `reject` records `deny` and `confirm` records `once` whatever `--scope` says. `--scope always` and `--scope conversation` exit 2 with `bots: grant-scope-unsupported: no rule store lands in this phase`. Any other value exits 2 with `bots: --scope takes once or deny`.
+`--scope` takes `once` or `deny`. No `--scope` records `once`, except a NO: a text of `deny`, `no`, `n` or `reject`, trimmed and in any case, records `deny` even when `--scope once` is given, so a refusal is never recorded as an approval. A review item decides its own scope, so on a memory-proposal item `reject` records `deny` and `confirm` records `once` whatever `--scope` says. `--scope always` and `--scope conversation` exit 2 with `bots: grant-scope-unsupported: stored approval rules are not supported, answer with --scope once or --scope deny`. Any other value exits 2 with `bots: --scope takes once or deny`.
 
 The answer's identity is its text and its scope together, so a second answer with another text or another scope exits 4 with `bots: item-answered-differently: answered at <instant>`, and the recorded answer stands. The write takes an exclusive lock file beside the item, `<item-id>.lock` in the needs-you folder, holding the writer's pid, a nonce and its creation instant. A lock whose owner pid is gone, or older than 60 seconds, is reclaimed, so a killed process never blocks the next answer. A lock held by a live process is waited on for up to 2,000 ms, then the answer exits 4 with `bots: item-busy: held by pid <pid> since <instant>`, and retrying the same answer is safe. Two answers that race land one, and the loser is refused `item-answered-differently`.
 
