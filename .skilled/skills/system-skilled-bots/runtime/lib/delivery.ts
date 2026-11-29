@@ -151,8 +151,8 @@ export function parseTarget(target: string): { channel: string; known: boolean }
  * question sends a notice for its needs-you item, keyed by the item id.
  *
  * The reply target is the request's, never the definition's, so a
- * chat-started run answers the chat that asked, and it joins the declared
- * targets.
+ * chat-started run answers the chat that asked. The asking chat comes first,
+ * so it holds its channel's notice when a declared target shares that channel.
  *
  * @returns One `queued` entry per target, or the single no-send entry.
  */
@@ -162,7 +162,7 @@ export function resolveDeliveryEntries(delivery: Delivery | null, exit: RunExit,
   const failed = exit.class !== null && !parked;
   const declared = delivery === null || delivery.mode === 'local-only' ? [] : (failed && delivery.onFailure !== null ? delivery.onFailure : delivery.targets);
   const asked = replyTarget === null ? [] : [replyTarget];
-  const targets = [...new Set([...declared, ...asked].map((target) => target.trim()).filter((target) => target !== ''))];
+  const targets = [...new Set([...asked, ...declared].map((target) => target.trim()).filter((target) => target !== ''))];
   if (targets.length === 0) return [{ ...NO_SEND_ENTRY }];
   return targets.map((target) => {
     const { channel, known } = parseTarget(target);

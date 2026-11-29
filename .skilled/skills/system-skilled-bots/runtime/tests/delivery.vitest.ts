@@ -10,12 +10,13 @@ import { dirname, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { noticeKey, readQueueEntry } from '../lib/channel-queue.js';
 import { createDesktopSender, deliverRecord, NO_SEND_ENTRY, resolveDeliveryEntries } from '../lib/delivery.js';
 import { readRunRecord, writeRunRecord } from '../lib/run-record.js';
 import { runBot } from '../lib/runner.js';
 import { deliveryClaimFolder, generationStampFile, recordFile } from '../lib/state-root.js';
 import { cleanupTemp, tempDir, writeConfig } from './support.js';
-import { botWorld, IDENTITY, writeBot } from './runner-support.js';
+import { approveBots, botWorld, IDENTITY, writeBot } from './runner-support.js';
 
 import type { DeliveryMessage, DeliverySenders, SendResult } from '../lib/delivery.js';
 import type { RunExit, RunRecord } from '../lib/run-record.js';
@@ -217,6 +218,25 @@ describe('delivery through the runner', () => {
     const second = deliverRecord({ stateRoot: world.stateRoot, identity: IDENTITY, runId: outcome.runId as string, senders });
     expect(second).toMatchObject({ ok: true, value: { sends: 0 } });
     expect(messages).toHaveLength(2);
+  });
+
+  it('queues the asking chat first, so a declared target on its channel is the one left not-attempted', async () => {
+    const world = botWorld();
+    writeBot(world, 'notify-chat', bot('notify-chat', '{targets: [telegram:declared]}'));
+    // A queued run uses only approved bytes, so the definition is approved before it runs.
+    approveBots(world);
+    const outcome = await runBot(
+      world.input('notify-chat', {
+        request: { kind: 'queued', requestId: 'rq-asked', source: 'telegram', firedSlot: null, prompt: '', delivery: 'telegram:asked' },
+      }),
+    );
+    expect(outcome.kind).toBe('completed');
+    const key = noticeKey(outcome.runId as string, 'telegram');
+    expect(recordOf(world, outcome.runId).delivery).toEqual([
+      { channel: 'telegram', target: 'telegram:asked', state: 'queued', evidence: key },
+      { channel: 'telegram', target: 'telegram:declared', state: 'not-attempted', evidence: `queue-key-taken: ${key}` },
+    ]);
+    expect(readQueueEntry(world.stateRoot, IDENTITY, key)).toMatchObject({ ok: true, value: { conversationId: 'asked', state: 'queued' } });
   });
 
   it('puts no environment value, secret or command line in any delivery body', async () => {
