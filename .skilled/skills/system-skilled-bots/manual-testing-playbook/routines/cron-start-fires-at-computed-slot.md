@@ -1,7 +1,7 @@
 ---
 title: "BOT-036 -- A cron start fires at the slot computed from the current clock"
 description: "This scenario proves that a cron start two minutes from now parses into a summary, installs as a launchd job held disabled until it is enabled, fires once at that slot and writes a run record, and that a cron whose shortest period is under 900 seconds is refused by the checker with `routine-floor-15-minutes` and by the install's preflight with `checker-failed`."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-036 -- A cron start fires at the slot computed from the current clock
@@ -125,7 +125,7 @@ rm -rf "$W" && unset -f pbots sbots records
 ### Turn 4 -- a one-minute cron is refused
 
 - Expected: `FAIL: routine-floor-15-minutes: bots/pb-fast/BOT.md: "* * * * *" is under the 900-second floor` and `exit=1` from the checker.
-- Expected: `bots: checker-failed:` followed by the checker's `FAIL: routine-floor-15-minutes` line for `pb-fast` and `exit=4`, with no plist written for `pb-fast`.
+- Expected: `bots: routine-floor-15-minutes: bots/pb-fast/BOT.md:` followed by the floor detail and `exit=4`, with no plist written for `pb-fast`.
 
 ### Turn 5 -- the schedule is gone
 
@@ -137,7 +137,7 @@ rm -rf "$W" && unset -f pbots sbots records
 - A next-fire line reading `UNKNOWN`, because no launchd surface reports a fire time.
 - One record for `pb-slot` after the slot.
 - `FAIL: routine-floor-15-minutes: ...` and `exit=1` from the checker for the one-minute cron.
-- `bots: checker-failed:` with the checker's `FAIL: routine-floor-15-minutes` line and `exit=4` from the install for the one-minute cron.
+- `bots: routine-floor-15-minutes: bots/pb-fast/BOT.md:` with the floor detail and `exit=4` from the install for the one-minute cron.
 - No plist and no disabled override left behind.
 
 ### Evidence

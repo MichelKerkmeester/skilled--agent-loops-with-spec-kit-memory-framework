@@ -443,6 +443,19 @@ describe('preflight', () => {
     expect(installSchedule(input)).toMatchObject({ detail: expect.stringMatching(/^bots\/digest\/BOT\.md: /) });
   }, 60_000);
 
+  it('refuses a cron start under the floor when another bot in the checkout is under it too', () => {
+    const world = installWorld();
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *'));
+    mkdirSync(join(world.checkoutRoot, 'bots', 'notes'), { recursive: true });
+    writeFileSync(join(world.checkoutRoot, 'bots', 'notes', 'BOT.md'), cronBot('notes', '*/14 * * * *'));
+    const { checker: _stub, ...realChecker } = world.seams;
+    const input = world.input('digest', { seams: realChecker });
+    expectRefusal(world, input, 'routine-floor-15-minutes');
+    const result = installSchedule(input);
+    expect(result).toMatchObject({ detail: expect.stringMatching(/^bots\/digest\/BOT\.md: /) });
+    expect(!result.ok && result.detail).not.toContain('bots/notes/BOT.md');
+  }, 60_000);
+
   it('refuses a posture the runner would refuse at the real checker, naming it', () => {
     const world = installWorld();
     writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'native'));
