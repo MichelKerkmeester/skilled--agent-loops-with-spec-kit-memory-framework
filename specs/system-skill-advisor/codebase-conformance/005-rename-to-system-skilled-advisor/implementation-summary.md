@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "A 10-iteration deep-research run inventoried every surface a full rename of system-skill-advisor to system-skilled-advisor touches, and a planning pass turned it into five phase children. Nothing is renamed yet."
+description: "A 10-iteration deep-research run inventoried every surface a full rename of system-skill-advisor to system-skilled-advisor touches, and a planning pass turned it into five phase children, and a Vibe swarm built phases 001 to 005 on the worktree branch. Live per-runtime checks, CI and the Barter repin wait on the operator."
 trigger_phrases:
   - "rename to system skilled advisor implementation summary"
 importance_tier: "normal"
@@ -41,7 +41,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 005-rename-to-system-skilled-advisor |
-| **Completed** | Research and plan 2026-11-29; the rename itself is not built |
+| **Completed** | Built on branch `worktrees/592-rename-system-skilled-advisor` 2026-11-29; not merged. Phase 004 stays In Progress (AC-003, AC-005) and phase 005 waits for the merge |
 | **Level** | 1 |
 <!-- /ANCHOR:metadata -->
 
@@ -50,21 +50,21 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 <!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
+The skill advisor is now `system-skilled-advisor` on the worktree branch: the folder, skill id, package `@spec-kit/system-skilled-advisor`, launcher `.skilled/bin/system-skilled-advisor-launcher.cjs`, OpenCode plugin `.opencode/plugins/system-skilled-advisor.js` and every live root path. The old protocol names stay accepted for good (decision D-004): `SYSTEM_SKILL_ADVISOR_*` variables, the `/tmp/system-skill-advisor` socket dir, the `system-skill-advisor` service id and the old plugin config file. The short `skill-advisor` token and the `SYSTEM_SKILL_ADVISOR_DISABLED` kill switch keep their names.
 
-You now have a classified inventory of the 508 live files and 11 symlinks a full rename must update, and a five-phase plan that turns it into ordered tasks with a check and a rollback each. Nothing is renamed yet: the build starts once the operator answers decisions D-001 and D-002.
+### Commits on the branch
 
-### Rename system-skill-advisor to system-skilled-advisor: research inventory
+| Commit | What it holds |
+|--------|---------------|
+| `1e0401c2cc3` | Plan amendment for the permanent protocol-name aliases |
+| `fb6136c9311` | Phase 001: folder move, identity sources, 11 symlinks |
+| `2c530cce040` | Phase 002: outside path consumers, alias fallbacks and their tests |
+| `bc74be503ae` | Phase 003: prose path citations |
+| `30b063e7c34` | Phase 004: rebuilds and verification (phase stays In Progress) |
+| `86cf297bbae` | Phase 005: cite-drift redirect row |
+| `82e75bdf5bb` | Fixes from `/local-doc-alignment` and `/local-skilled-alignment` |
 
-`research/research.md` sorts every hit into loud failures, silent failures, prose and frozen history, and names where the kept short `skill-advisor` token makes a substring replace unsafe. Use it as the checklist for the rename build.
-
-### Files Changed
-
-| File | Action | Purpose |
-|------|--------|---------|
-| `research/` | Created | Loop state, 10 iteration narratives and deltas, `research.md` and `resource-map.md` |
-| `spec.md`, `plan.md`, `tasks.md` | Created, then rewritten | Packet docs for the research run, now the phase parent's spec, cross-phase plan and program tasks |
-| `decision-record.md` | Modified | Open decisions D-001 and D-002 with both options each, and the defaults the planning pass took |
-| `001-skill-folder-move-and-identity/` to `005-barter-overlay-and-cite-redirect/` | Created | One child per phase: `spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md` at Level 2 and 3, and a measured scope list in `scratch/` for phases 001 to 003 |
+The v4.3.0.0 root changelog (with a placeholder lead for the bots session), the skill's v2.1.0.0 entry and the `SKILL.md` version bump land in the next commit.
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -72,10 +72,7 @@ You now have a classified inventory of the 508 live files and 11 symlinks a full
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 <!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
-
-The `/deep:research:auto` workflow dispatched each iteration to cli-codex (`gpt-6-luna`, xhigh, fast tier) and checked it with `verify-iteration.cjs`. Iteration 1 halted before its delta and gateway call and was recorded as an error; the run was resumed once after the orchestrating process exited during iteration 6. The headline counts were re-measured with `git grep` before synthesis.
-
-The planning pass then ran `recommend-level.sh`, which printed Level 3 at 82/100 and a phase score of 40/50, scaffolded five children with `create.sh --phase --parent`, and wrote each child from the research. The per-phase scope lists were generated from `git grep -c` on the same day and sum to the 508 live files.
+Research ran as a 10-iteration `/deep:research:auto` loop on cli-codex (`gpt-6-luna`, xhigh, fast). Planning ran on Fable 5.2. Each phase was built by up to four cli-mistral-vibe workers on `deepseek-flash` at max, with each diff reviewed by the orchestrator before its commit. `/local-doc-alignment` (306 docs, new topic `skilled-advisor-rename`) and `/local-skilled-alignment` (1,743 files, 502 battery rows) then ran with Vibe lanes and Vibe critics, and the same swarm fixed the findings that survived verification.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -83,13 +80,12 @@ The planning pass then ran `recommend-level.sh`, which printed Level 3 at 82/100
 <!-- ANCHOR:decisions -->
 ## Key Decisions
 <!-- FILL: Write one decision per row. Give the reason, not the label. GOOD: Option over environment variable: one run can pick a different count without editing config. WEAK: Used the best approach. -->
-
 | Decision | Why |
 |----------|-----|
-| Run all 10 iterations with stop policy max-iterations | The operator asked for 10 iterations, so convergence could not end the run early |
-| Raise maxDurationMinutes from 120 to 360 | Ten xhigh iterations take about 13 minutes each, so the default budget would have cut the run short |
-| Make this packet a phase parent | Both thresholds are met: Level 3 and a phase score of 40 against a threshold of 25 |
-| Plan for "keep" on D-001 without deciding it | The operator has not answered; the plan names the tasks that change under "rename" |
+| Rename the protocol identifiers too, with permanent aliases (D-001, D-004) | Operator choice; aliases keep a pre-rename daemon, shell or plugin config working with no removal date |
+| Keep the short `skill-advisor` token | It names the CLI, the doctor command and the hook concern; renaming it would change commands people type |
+| Build in a worktree (D-002) | The primary checkout and its running daemon stay untouched until the merge |
+| Skill version v2.1.0.0, not v3.0.0.0 (D-010) | Operator choice: the aliases keep old names working and path consumers are internal |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -97,13 +93,16 @@ The planning pass then ran `recommend-level.sh`, which printed Level 3 at 82/100
 <!-- ANCHOR:verification -->
 ## Verification
 <!-- FILL: Write one check per row with the exact output. GOOD: `ls logs/archive | wc -l` after `--keep 3`: 3. After a plain run: 10. Suite: PASSED. WEAK: All tests pass. -->
-
 | Check | Result |
 |-------|--------|
-| `verify-iteration.cjs` per iteration | Iterations 2 to 10 OK; iteration 1 failed `state_record_missing` twice and was recorded as error |
-| `git grep -l system-skill-advisor` recount | 16,292 total, 15,784 frozen, 508 live |
-| Scope lists of phases 001, 002 and 003 | 103, 115 and 290 files, which sum to 508 |
-| `validate.sh --strict` on the parent and five children | See the planning pass's close-out; rerun before the build |
+| Advisor runtime suite | 3558 passed at baseline, 3566 after the fixes |
+| Spec-kit runtime suite | 1378 and 1378 |
+| `.skilled/bin` vitest | 95 and 106 |
+| OpenCode plugin tests | 595 and 597 |
+| Doctor script tests | 1717 passed with 6 failing at baseline, 1724 passed with 0 failing after |
+| Alignment battery | 492 pass and 5 fail before the fixes, 493 pass and 4 fail after; the 4 left predate the branch or are the release notes, now written |
+| Headless advisor brief per runtime | Claude, Codex, Cursor, Devin, Pi, Vibe and DSH hooks returned a brief naming `system-skilled-advisor`, also with an old variable set; OpenCode through its plugin tests |
+| `validate.sh --strict` on the parent and five children | `RESULT: PASSED` on all six |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -111,12 +110,12 @@ The planning pass then ran `recommend-level.sh`, which printed Level 3 at 82/100
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 <!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
-
-1. **The registry shows 0 of 5 questions answered.** The leaves never matched a strategy question's exact text, so the reducer ticked no box. `research/research.md` sections 4 to 11 answer all five.
-2. **Barter repin path list is unknown.** It needs a commit that contains the rename. Phase 005 task T003 records it.
-3. **The uppercase and underscore forms were not inventoried.** `SYSTEM_SKILL_ADVISOR_*` is in 118 live files and `system_skill_advisor` in 16; 46 of them hold no hyphen-form match. The plan keeps both forms under D-001 option A, so no phase edits them. Option B needs that inventory first.
-4. **Several test commands are not pinned.** The advisor and spec-kit runtime suites run through `npm test`. For the `.skilled/bin` vitest files, the plugin tests and the doctor script tests, phase 001 task T004 takes the command from the CI workflow that runs each.
-5. **No test ran in the planning pass.** Every check in the children is a planned command, not an observed result.
+1. **Live sessions per runtime have not been run (phase 004 AC-003).** The brief was proven headless only.
+2. **CI has not run (phase 004 AC-005).** It needs the branch pushed, which waits for the operator.
+3. **The primary checkout's old daemon is still running.** Stop it and back up its graph database before the merge; the steps are in `004-rebuilds-and-runtime-verification/scratch/primary-daemon.txt`.
+4. **The Barter overlay rebase and repin wait for the merge** (phase 005 T003 to T006).
+5. **Two operator-private files still name the old folder.** `surface-map.yaml` and the two older advisor topics in `topics.json` under `.skilled/commands/assets/` are gitignored; update them after the merge.
+6. **Two generic advisor probes route to no skill.** "Tell me which skill should handle this request." and "Show the advisor status for this workspace." route to nothing on `main` too, so they predate the rename.
 <!-- /ANCHOR:limitations -->
 
 ---

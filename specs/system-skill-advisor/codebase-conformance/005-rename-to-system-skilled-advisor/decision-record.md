@@ -43,6 +43,14 @@ _memory:
 | D-006 | Fallback on 429 or 402: cli-pi on DeepSeek V4.1 Flash at max | Operator choice: same model family, the ladder the bots build uses. | None | All phases |
 | D-007 | Swarm size: 4 parallel workers | Operator choice: parallel within a phase on non-overlapping file sets; phases stay in order. | None | All phases |
 | D-010 | Skill version: system-skilled-advisor goes to v2.1.0.0 (minor), not v3.0.0.0 | Operator choice: the aliases keep the old env names, socket and service id working, and the path consumers are internal, so the rename is not breaking. The operator sets `SKILL.md`'s version and writes the skill changelog with the v4.3.0.0 release notes. | The v3.0.0.0 (major) recommendation | The v4.3.0.0 changelog, outside this packet |
+| Q002 | Recorded automatically: Rename with compat window | Same answer as D-001: protocol identifiers get the new id too. | None | Not linked to a requirement yet. |
+| Q003 | Recorded automatically: Permanent fallback | Same answer as D-004: old names stay accepted as permanent aliases. | None | Not linked to a requirement yet. |
+| Q004 | Recorded automatically: Fall back to cli-pi (Recommended) | Same answer as D-006: a rate-limited Vibe wave moves to cli-pi on the same model family. | None | Not linked to a requirement yet. |
+| Q005 | Recorded automatically: 4 workers (Recommended) | Same answer as D-007: four parallel workers on non-overlapping files. | None | Not linked to a requirement yet. |
+| Q006 | Recorded automatically: Placeholder for bots | The bots work belongs to another session, so the v4.3.0.0 entry leaves a marked placeholder for it and this packet writes only the rename section. | None | Not linked to a requirement yet. |
+| Q007 | Recorded automatically: After both alignments (Recommended) | The changelog is written on the rename branch after both alignment runs and their fixes, so it ships with the merge. | None | Not linked to a requirement yet. |
+| Q008 | Recorded automatically: No release yet (Recommended) | No GitHub release until the bots work is merged and the notes are final. | None | Not linked to a requirement yet. |
+| Q009 | Recorded automatically: Switch lanes to Vibe (Recommended) | The operator wants the alignment reviews run on Vibe with DeepSeek Flash at max, not on Opus, so both runs' lanes and critics use the vibe-deepseek preset. | None | Not linked to a requirement yet. |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -236,6 +244,162 @@ Options:
 Answer:
 ```text
 4 workers (Recommended)
+```
+
+### Q002
+<!-- source: claude:a565bb64-0939-42ea-b5b2-90a3ff61b149:toolu_013KVSWoMN6sQVi9Lc7BzPoS:0 -->
+
+Question:
+```text
+Should the runtime identifiers that contain the long name keep their old names after the rename? They are how running clients find and configure the advisor daemon: the service name, the /tmp/system-skill-advisor socket directory, about 120 files using SYSTEM_SKILL_ADVISOR_* variables, the OpenCode plugin ids and the system_skill_advisor token.
+```
+
+Options:
+```text
+Keep legacy names (Recommended)
+Rename with compat window
+```
+
+Answer:
+```text
+Rename with compat window
+```
+
+### Q003
+<!-- source: claude:a565bb64-0939-42ea-b5b2-90a3ff61b149:toolu_01Fs98rscaBtURN1CZmRuCSu:0 -->
+
+Question:
+```text
+Renaming the identifiers means the code accepts both the old and new names for a while. How long should that period last before the old names are removed? (The packet's decision-record.md D-001 leaves this as a separate decision.)
+```
+
+Options:
+```text
+Until next release (Recommended)
+Permanent fallback
+No window
+```
+
+Answer:
+```text
+Permanent fallback
+```
+
+### Q004
+<!-- source: claude:a565bb64-0939-42ea-b5b2-90a3ff61b149:toolu_01Fs98rscaBtURN1CZmRuCSu:2 -->
+
+Question:
+```text
+If a Vibe worker hits a rate limit (429) or budget refusal (402), what should the swarm do?
+```
+
+Options:
+```text
+Fall back to cli-pi (Recommended)
+Vibe only, pause
+```
+
+Answer:
+```text
+Fall back to cli-pi (Recommended)
+```
+
+### Q005
+<!-- source: claude:a565bb64-0939-42ea-b5b2-90a3ff61b149:toolu_01Fs98rscaBtURN1CZmRuCSu:3 -->
+
+Question:
+```text
+How many Vibe workers should run in parallel?
+```
+
+Options:
+```text
+4 workers (Recommended)
+2 workers
+8 workers
+```
+
+Answer:
+```text
+4 workers (Recommended)
+```
+
+### Q006
+<!-- source: claude:a565bb64-0939-42ea-b5b2-90a3ff61b149:toolu_01VrABcYMdkhxrPoXhRNEQfj:0 -->
+
+Question:
+```text
+The v4.3.0.0 changelog leads with system-skilled-bots, which another session is still building (branch system-skilled-bots, worktree 549, plus openbot child worktrees). How should I write the bots part?
+```
+
+Options:
+```text
+Draft from bots specs (Recommended)
+Placeholder for bots
+Rename section only
+```
+
+Answer:
+```text
+Placeholder for bots
+```
+
+### Q007
+<!-- source: claude:a565bb64-0939-42ea-b5b2-90a3ff61b149:toolu_01VrABcYMdkhxrPoXhRNEQfj:1 -->
+
+Question:
+```text
+When should the changelog be created, and on which branch? (The rename lives on worktrees/592 and isn't merged; bots isn't merged to main either.)
+```
+
+Options:
+```text
+After both alignments (Recommended)
+On main after merges
+```
+
+Answer:
+```text
+After both alignments (Recommended)
+```
+
+### Q008
+<!-- source: claude:a565bb64-0939-42ea-b5b2-90a3ff61b149:toolu_01VrABcYMdkhxrPoXhRNEQfj:2 -->
+
+Question:
+```text
+Should /create:changelog also publish a GitHub release for v4.3.0.0?
+```
+
+Options:
+```text
+No release yet (Recommended)
+Create the release
+```
+
+Answer:
+```text
+No release yet (Recommended)
+```
+
+### Q009
+<!-- source: claude:a565bb64-0939-42ea-b5b2-90a3ff61b149:toolu_0161GkzL1pd95hutSwmq8U2q:0 -->
+
+Question:
+```text
+Both alignment runs already have 10 native reviewers (Claude subagents) in progress. What should 'review with Vibe on DeepSeek Flash max' change?
+```
+
+Options:
+```text
+Switch lanes to Vibe (Recommended)
+Add a Vibe code review
+Both: Vibe lanes + review
+```
+
+Answer:
+```text
+Switch lanes to Vibe (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
