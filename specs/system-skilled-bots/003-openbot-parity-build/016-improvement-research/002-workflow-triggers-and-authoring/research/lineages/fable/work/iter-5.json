@@ -1,0 +1,41 @@
+{
+  "status": "complete",
+  "focus": "Second angle on frontier nodes F-1-004 and F-1-006: recipe shapes checked against the definition checker and the hub registry, and how a chain step hands a result to the next step without a bot answering a bot",
+  "newInfoRatio": 0.83,
+  "noveltyJustification": "6 of 9 findings are new and 3 (several starts, the author tool surface, the recipe parameter list) extend findings from iterations 1 to 3.",
+  "keyQuestions": [
+    "What workflow templates and recipe galleries do n8n, Zapier and GitHub Actions ship, how are they discovered, parameterised and versioned, and what would a skilled bots recipe gallery hold for its first release?",
+    "How do Temporal, GitHub Actions and agent schedulers compose several steps or agents into one workflow, and how can skilled bots compose several bots into one loop while the child-write bar stays, so that the user or the runtime sequences the steps and a bot never starts, queues, schedules or answers another bot?"
+  ],
+  "answeredQuestions": [],
+  "focusTrack": "recipes-and-chains",
+  "edgeCase": "partial-success",
+  "toolsUsed": ["Read", "Bash", "Grep", "Write"],
+  "sourcesQueried": [
+    "https://code.claude.com/docs/en/routines",
+    "https://docs.crewai.com/en/concepts/flows",
+    ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:6",
+    ".skilled/skills/system-skilled-bots/mode-registry.json:23",
+    ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:345",
+    ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1393",
+    ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:155",
+    ".skilled/skills/system-skilled-bots/assets/bot-template.txt:32"
+  ],
+  "questionNode": {"id": "q-F-1-006", "label": "Multi-bot composition under the child-write bar"},
+  "findings": [
+    {"label": "A queued request's prompt is appended to the dispatched prompt under a request-prompt header, scanned for secret literals and bounded by a 32,000 character composed-prompt cap, so events and chain steps can hand over a reference with no new field.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts", ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts"]},
+    {"label": "The request prompt is not marked untrusted, while Claude Code scheduled tasks wrap API text in a routine-fire-payload block labelled untrusted that the saved prompt must opt in to; event text needs the same wrapper and an allow-list of rendered fields.", "sources": ["https://code.claude.com/docs/en/routines", ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts"]},
+    {"label": "Claude Code scheduled tasks are one saved configuration with several starts (schedule, an API endpoint with a per-task bearer token, filtered GitHub events), start an independent session per event, drop events past an hourly cap and describe no task that starts another task.", "sources": ["https://code.claude.com/docs/en/routines"]},
+    {"label": "BOT.md's routine block already lists starts but only the first renders the trigger and the checker fails multiple starts, so an event start beside a cron start (webhook leg plus polling reconcile leg) belongs in the routine block and needs that rule relaxed.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/routine.ts", ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs", ".skilled/skills/system-skilled-bots/assets/bot-template.txt"]},
+    {"label": "CrewAI Flows compose by a flow object that passes each step's output to its listener and holds shared state under a unique id; steps do not message each other, matching a chain run id with runtime-rendered references.", "sources": ["https://docs.crewai.com/en/concepts/flows"]},
+    {"label": "The definition checker reads only the checkout's bots/<folder>/BOT.md with the runtime's own predicates, so a recipe under the hub's assets is never checked; a gallery needs a gate that instantiates each recipe into a scratch checkout and runs the checker, fitting the existing fixtures layout.", "sources": [".skilled/skills/system-skilled-bots/scripts/bot-check.cjs", ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts"]},
+    {"label": "All 31 hard invariants concern one definition or the repository config and the advisory list is empty, so nothing checks cross-file workflow facts: chain steps that name existing enabled bots, an acyclic chain inside its cap, an event start with a known provider adapter, or a recipe origin that still ships.", "sources": [".skilled/skills/system-skilled-bots/scripts/bot-check.cjs"]},
+    {"label": "A recipe gallery fits the author mode as registered (template-scaffold backend, file tools only, Bash and Task forbidden), while storing a secret, scheduling or registering a webhook needs the bots.cjs allowlist of the run and schedule modes, so authoring from a recipe ends in a printed list of operator commands.", "sources": [".skilled/skills/system-skilled-bots/mode-registry.json", ".skilled/commands/bots/author.md"]},
+    {"label": "The code review recipe's parameters follow from template limits: a bot declares one vault secret so the signing secret belongs to the intake, only three executor kinds write so the reviewer defaults to read-only, and the prompts are bot id, ClickUp List id, status name, secret name, executor kind and delivery target.", "sources": [".skilled/skills/system-skilled-bots/assets/bot-template.txt", ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts"]}
+  ],
+  "ruledOut": [
+    {"direction": "Carrying a prior step's full answer in the request prompt", "reason": "The 32,000 character composed-prompt cap and the secret scan make a reference the safe hand-off."},
+    {"direction": "Checking recipes with /doctor:bots as it is", "reason": "The checker scans only the repository's bots/ folder."}
+  ],
+  "proposals": []
+}

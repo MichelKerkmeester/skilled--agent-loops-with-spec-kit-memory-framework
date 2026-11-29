@@ -1,0 +1,38 @@
+{
+  "record": {
+    "status": "complete",
+    "focus": "Deepening the answered frontier share (F-1-001 terminal screen, F-1-003 routines, F-1-005 conversations and channels) with the third source: the deferred 015 review advisories and the 013 verdict rows that touch the bots-tui crate, the routine modules and the channel modules.",
+    "newInfoRatio": 0.55,
+    "noveltyJustification": "9 findings restate recorded review advisories as operator-value clusters: 1 fully new observation (the manual run tests contracts, not feel), 8 partially new, plus the simplicity bonus for one ranked cluster model.",
+    "keyQuestions": [],
+    "answeredQuestions": [],
+    "ruledOut": ["Rust style advisories F125 to F136 as improvement opportunities", "re-ranking advisories outside this lineage's share"],
+    "focusTrack": "recorded-friction",
+    "edgeCase": "ambiguous-input",
+    "toolsUsed": ["Read", "Bash", "Grep", "Write"],
+    "sourcesQueried": [
+      "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json",
+      "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv",
+      ".skilled/crates/bots-tui/src/cli.rs",
+      ".skilled/crates/bots-tui/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts"
+    ]
+  },
+  "findings": [
+    {"label": "The 015 review left 123 P2 advisories deferred as the starter for a later packet; eleven in this share are operator-visible on the terminal screen and have never been ranked by operator value.", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md", "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md"]},
+    {"label": "The approval overlay cuts a long question and long options to one line (F111), so the operator can approve text that was not read; wrapping must land before any wider grant scope.", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md", "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json"]},
+    {"label": "The chat tab has four deferred defects: no caret in the composer (F110), a picker with no window (F112), a picker that selects by row index (F107) and a send drawn under another conversation after a bot switch (F106).", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md", "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json"]},
+    {"label": "Screen failure paths give no next step: a timed-out answer draws no re-run command (F105) and a read cancelled at quit is classed as a timeout (F030), with a 30 second answer deadline.", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md", ".skilled/crates/bots-tui/src/cli.rs"]},
+    {"label": "The screen can briefly show wrong data: the first poll draws another checkout's activity rows (F109) and a payload without its envelope key reads as an empty list (F108).", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md"]},
+    {"label": "Small and plain terminals are under-served: parts of the frame hide between the size floor and the mockup size (F113), --ascii still draws non-ASCII glyphs (F114) and the README lists two of five flags (F041).", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md", ".skilled/crates/bots-tui/README.md"]},
+    {"label": "Deferred channel advisories affect who may act from a chat: a removed roster actor keeps starting runs (F069), a pending link code outlives unlink (F082), the roster is written with no lock (F080) and the Telegram keyboard is unbounded (F044).", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md", ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts"]},
+    {"label": "Two deferred advisories make status wrong: a grant install over a live schedule reports the bot as not installed (F116) and a chat transcript loses an earlier no-reply marker (F028).", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md"]},
+    {"label": "The 013 manual run recorded no screen friction because its scenarios assert payload keys and exit codes; no scenario drives a long question, a small terminal or a mid-send bot switch (partly inferred).", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv"]}
+  ],
+  "ruledOut": [
+    {"direction": "Rust style advisories F125 to F136 as improvement opportunities", "reason": "They change no operator outcome."},
+    {"direction": "Re-ranking advisories outside this lineage's share", "reason": "CLI, approvals logic, memory and skills are frontier nodes dealt to another lineage."}
+  ]
+}

@@ -21,7 +21,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "016-am1-parent-goal"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -82,13 +82,13 @@ string, not these files.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `node -e "const s=require('./specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json').findingsBySeverity;console.log(s.P0,s.P1)"` prints `0 0`.
-- [ ] `node -e "const d='specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/',g=p=>require('./'+d+p+'/findings-registry.json').metrics.iterationsCompleted;console.log(g('001-app-and-logic-improvements/research'),g('001-app-and-logic-improvements/research/lineages/fable'),g('002-workflow-triggers-and-authoring/research'),g('002-workflow-triggers-and-authoring/research/lineages/fable'))"` prints `15 5 20 5`.
-- [ ] `node -e "const g=c=>{const x=require('./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/'+c+'/research/deep-research-config.json');return x.stopPolicy+' '+x.antiConvergence.depthMode};console.log(g('001-app-and-logic-improvements'),g('002-workflow-triggers-and-authoring'))"` prints `max-iterations expansive max-iterations expansive`.
-- [ ] `rg -c '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/research/research.md` prints `1`.
-- [ ] `rg -c '^Final verdict: PASS$' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/research/peer-review.md` prints `1`.
-- [ ] `git status --porcelain | rg -c --include-zero -v -e '^.. specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/(graph-metadata|description)[.]json$'` prints `0`.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research --recursive --strict` prints `RESULT: PASSED`.
+- [x] `node -e "const s=require('./specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json').findingsBySeverity;console.log(s.P0,s.P1)"` prints `0 0`.
+- [x] `node -e "const d='specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/',g=p=>require('./'+d+p+'/findings-registry.json').metrics.iterationsCompleted;console.log(g('001-app-and-logic-improvements/research'),g('001-app-and-logic-improvements/research/lineages/fable'),g('002-workflow-triggers-and-authoring/research'),g('002-workflow-triggers-and-authoring/research/lineages/fable'))"` prints `15 5 20 5`.
+- [x] `node -e "const g=c=>{const x=require('./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/'+c+'/research/deep-research-config.json');return x.stopPolicy+' '+x.antiConvergence.depthMode};console.log(g('001-app-and-logic-improvements'),g('002-workflow-triggers-and-authoring'))"` prints `max-iterations expansive max-iterations expansive`.
+- [x] `rg -c '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/research/research.md` prints `1`.
+- [x] `rg -c '^Final verdict: PASS$' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/research/peer-review.md` prints `1`.
+- [x] `git status --porcelain | rg -c --include-zero -v -e '^.. specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/(graph-metadata|description)[.]json$'` prints `0`.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research --recursive --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -105,8 +105,8 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research` prints `RESULT: PASSED` |
-| Children 001 and 002 | Pending | Neither run has started: criterion 2 fails on a missing registry |
-| Child 003 | Pending | Waits for both research children |
+| Children 001 and 002 | Done | Criterion 2 prints `15 5 20 5` and criterion 3 `max-iterations expansive max-iterations expansive`. Every lineage stopped on `maxIterationsReached` with no fallback |
+| Child 003 | Done | 57 ranked rows; the review returned `Verdict: REVISE`, one revision and one re-check ran, and the record ends `Final verdict: PASS` |
 | Two-step Vibe fallback, operator answer of 2026-11-29 in Q038 | Done | Vibe's `deepseek-flash` is the same model, so a dropped Vibe lineage re-runs on Vibe first and on the LLM Gateway route through `cli-pi` only when that fails or the failure is a Mistral quota or provider error. D5 and both children's `plan.md` section 7 say so |
 
 ### Deviations and findings
@@ -116,5 +116,6 @@ and findings belong here.
 | Three children, not two | The operator chose "016 splits into two children". The synthesis and review need tasks and acceptance rows, which the phase rule keeps in children only, so they sit in child 003 |
 | Phase thresholds | A standard packet gains phase children only when both thresholds pass. This split rests on the operator's decision Q038, not on the score |
 | Vibe fallback route | The operator named the LLM Gateway route through Vibe. Vibe's roster is closed to `deepseek-flash` and `glm-flash`, so the route runs through `cli-pi` |
+| AC-003 pattern in child 003 | Its seven-cell pattern could never match a cell ending in a space before the pipe. It now uses the form child 003's goal criterion 3 already used |
 | Criteria cover child detail | Each child goal holds the full checks: the lineage split, the table regexes, the exclusions and the Unmet rows. Criterion 7's recursive validation runs every child's own gate |
 <!-- /ANCHOR:log -->

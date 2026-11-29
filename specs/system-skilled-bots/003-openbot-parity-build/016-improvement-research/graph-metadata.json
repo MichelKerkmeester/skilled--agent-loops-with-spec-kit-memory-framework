@@ -39,7 +39,7 @@
       "binding"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "goal.md",
@@ -109,6 +109,12 @@
         "source": "derived"
       },
       {
+        "name": "no",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
         "name": "1. DURABLE DIRECTIVE",
         "kind": "heading",
         "path": "goal.md",
@@ -125,28 +131,23 @@
         "kind": "heading",
         "path": "goal.md",
         "source": "derived"
-      },
-      {
-        "name": "3. COMPLETION CRITERIA",
-        "kind": "heading",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but none looks across the finished surface for what to improve next, and the runtime has no external-event trigger, no multi-bot workflow file and no create-workflow command, so a loop such as a ClickUp code review status loop needs hand-written glue today",
     "created_at": "2026-11-29T10:05:31Z",
-    "last_save_at": "2026-11-29T15:56:55.370Z",
+    "last_save_at": "2026-11-29T17:57:21.809Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:fd2b0188f7c95f0deaa7623ad2d6cfbe62f5634cb7ca858e6aaf4705a03375a5",
+    "source_fingerprint": "sha256:67bc75f4ab7c6117729199c6278b4d5a8f8f80701f2d3ab9cad2ffb0585b21fe",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2974de34f8e7130f9df618e2f402973f943cfe12828b2265660d30cad71919a5"
+      "spec.md": "7498a3acd6bf35657d55ec82f09b5699030bd1576fa18beed8db3dbbe1909b93"
     },
-    "last_active_at": null
+    "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring",
+    "last_active_at": "2026-11-29T16:50:13.033Z"
   }
 }

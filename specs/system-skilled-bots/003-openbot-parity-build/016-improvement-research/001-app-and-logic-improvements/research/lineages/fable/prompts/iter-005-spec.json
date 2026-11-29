@@ -1,0 +1,39 @@
+{
+  "record": {
+    "status": "complete",
+    "focus": "Settling the open inferences inside the answered frontier share (F-1-003 failure notification path, F-1-005 WhatsApp send wiring and listener downtime) with narrow source reads, then ranking every opportunity from iterations 1 to 4 by value against cost.",
+    "newInfoRatio": 0.6,
+    "noveltyJustification": "2 of 5 findings are new (failure messages repeat rather than stay silent, test seams per opportunity), 2 are partial (WhatsApp send resolved, listener lease) and 1 is a ranking judgment.",
+    "keyQuestions": [],
+    "answeredQuestions": [],
+    "ruledOut": ["failures are silent until fatigue (iteration 2 inference)", "a new store for listener health"],
+    "focusTrack": "inference-closure",
+    "edgeCase": "contradictory-evidence",
+    "toolsUsed": ["Read", "Bash", "Grep", "WebSearch", "Write"],
+    "sourcesQueried": [
+      ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts",
+      ".skilled/crates/bots-tui/README.md",
+      "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md",
+      "https://core.telegram.org/bots/faq",
+      "https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/34087808/telegram-bot-and-the-method-getupdates"
+    ]
+  },
+  "findings": [
+    {"label": "A failed routine run is repeated, not silent: resolveDeliveryEntries sends every failed run to onFailure or the declared targets with no streak input, so a bot with a target sends up to nine failure messages before the fatigue stop, where OpenBot sends one on the first failure after a success.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts", ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts", ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts", "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md"]},
+    {"label": "The WhatsApp send path is live (adapter send posts chunks, sendText true in the capability matrix), so the comment saying the build sends nothing is stale and the customer service window gap applies to real traffic.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts", ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts"]},
+    {"label": "Listener liveness is already on disk as a per-channel listen lease file, so channel list and status can show listener health without a new store; Telegram redelivers unconfirmed updates on the next poll and the 24 hour retention figure is unverified.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/channel.ts", ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts", "https://core.telegram.org/bots/faq", "https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/34087808/telegram-bot-and-the-method-getupdates"]},
+    {"label": "Every opportunity has a test seam for its first acceptance check: the crate's integration targets run against a fake bots CLI and the runtime has one vitest file per module.", "sources": [".skilled/crates/bots-tui/README.md", ".skilled/skills/system-skilled-bots/runtime/README.md"]},
+    {"label": "Rank order by value against cost: overlay wrap, chat tab defects, roster gate on chat runs, failure message collapse, routines payload time and history, list keys first; then kept-alive listener, operator palette, prompt edits and chat receipt; a bounded standing grant last.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts", "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md"]}
+  ],
+  "ruledOut": [
+    {"direction": "Failures are silent until the fatigue stop", "reason": "delivery.ts sends every failed run to onFailure or the declared targets."},
+    {"direction": "A new store for listener health", "reason": "A per-channel listen lease file already exists."}
+  ]
+}

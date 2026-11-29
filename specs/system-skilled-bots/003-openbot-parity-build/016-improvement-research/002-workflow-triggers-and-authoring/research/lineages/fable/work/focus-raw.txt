@@ -1,0 +1,1 @@
+165-Frontier node F-1-004 (depth 1, scope web search on n8n, Zapier and GitHub Actions templates, .skilled/skills/system-skilled-bots/assets/bot-template.txt): What workflow templates and recipe galleries do n8n, Zapier and GitHub Actions ship, how are they discovered, parameterised and versioned, and what would a skilled bots recipe gallery hold for its first release?

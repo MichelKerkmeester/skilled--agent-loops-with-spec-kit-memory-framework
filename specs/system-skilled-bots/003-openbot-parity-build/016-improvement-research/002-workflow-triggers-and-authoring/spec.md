@@ -20,7 +20,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
@@ -218,6 +218,16 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 ### Research Context
 
 The deep-research run adds its bounded note here when it starts, and `research/research.md` stays the canonical output.
+
+<!-- BEGIN GENERATED: deep-research/spec-findings -->
+Twenty iterations ran, fifteen on `vibe` and five on `fable`, and both lineages stopped on `maxIterationsReached`. `research/research.md` ranks 20 workflow opportunities, 10 of them High value. The top five:
+
+- WF-01: wrap event-sourced request prompts as untrusted data.
+- WF-02: ship a recipe gallery that runs on today's runtime.
+- WF-03: a workflow file format with a read-only check verb.
+- WF-04: extend `/bots:author` with a recipe input.
+- WF-05: compose bots through the precheck gate and the lease with no new runtime code.
+<!-- END GENERATED: deep-research/spec-findings -->
 <!-- /ANCHOR:questions -->
 
 ---
