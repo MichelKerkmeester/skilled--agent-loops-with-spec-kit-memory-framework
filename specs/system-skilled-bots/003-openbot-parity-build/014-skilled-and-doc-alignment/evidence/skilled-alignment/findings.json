@@ -41,8 +41,8 @@
     "outside_scope": false,
     "outside_reason": null,
     "disposition": {
-      "status": "rebutted",
-      "note": "the trigger index is system-spec-kit's committed artifact, rebuilt by its own chore commit, and this phase's spec lists no file of it, so the finding is outside the phase scope"
+      "status": "handed_off",
+      "note": "the trigger index is system-spec-kit's committed artifact, rebuilt by its own chore commit, and this phase's spec lists no file of it. The top orchestrator runs the trigger-index rebuild after the merge, and 015 confirms it"
     }
   },
   {
@@ -66,8 +66,8 @@
     "outside_scope": false,
     "outside_reason": null,
     "disposition": {
-      "status": "rebutted",
-      "note": "the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase"
+      "status": "handed_off",
+      "note": "the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase. It is a playbook coverage gap, so 015 records it as a follow-up: schedule install --full-access has no scenario"
     }
   },
   {
@@ -164,7 +164,11 @@
     "fix": null,
     "inferred": false,
     "outside_scope": false,
-    "outside_reason": null
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "the probe phrase routes now, but a bot id between the keyword words still breaks the match: run the release-notes bot goes to sk-doc/sk-create-changelog at 0.21 over the hub at 0.180, run the triage bot scores 0.2314 and schedule the triage bot gets the hub with no mode, and matching a variable id between keyword words needs advisor scorer code"
+    }
   },
   {
     "id": "D-04",
@@ -692,8 +696,8 @@
     "outside_scope": false,
     "outside_reason": null,
     "disposition": {
-      "status": "rebutted",
-      "note": "the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase"
+      "status": "handed_off",
+      "note": "the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase. It is a playbook coverage gap, so 015 records it as a follow-up: bots channel unlink has no scenario"
     }
   },
   {
@@ -717,8 +721,8 @@
     "outside_scope": false,
     "outside_reason": null,
     "disposition": {
-      "status": "rebutted",
-      "note": "the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase"
+      "status": "handed_off",
+      "note": "the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase. It is a playbook coverage gap, so 015 records it as a follow-up: bots chat --conversation has no scenario"
     }
   },
   {
@@ -742,8 +746,8 @@
     "outside_scope": false,
     "outside_reason": null,
     "disposition": {
-      "status": "rebutted",
-      "note": "the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase"
+      "status": "handed_off",
+      "note": "the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase. It is a playbook coverage gap, so 015 records it as a follow-up: the bots ui display surface has no scenario"
     }
   },
   {

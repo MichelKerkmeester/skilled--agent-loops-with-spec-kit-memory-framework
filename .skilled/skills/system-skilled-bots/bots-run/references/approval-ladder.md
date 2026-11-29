@@ -7,7 +7,7 @@ trigger_phrases:
   - "grant scope"
 importance_tier: normal
 contextType: reference
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Bot Runs: The Approval Ladder
@@ -60,9 +60,9 @@ A payment that also deletes reads as `pay`. A benign first sentence cannot hide 
 
 ## 4. RUNGS 2 TO 4
 
-- **Rule.** A stored rule matches the action and answers allow or deny. It is not implemented in this phase.
-- **Auto-review.** A reviewer reads the action and answers before it runs. It is not implemented in this phase.
-- **Extra vigilant.** The bot asks about everything it would otherwise do. It is not implemented in this phase.
+- **Rule.** A stored rule matches the action and answers allow or deny. It is not implemented, because no rule store supplies one.
+- **Auto-review.** A reviewer reads the action and answers before it runs. It is not implemented, because no store supplies an auto-review switch.
+- **Extra vigilant.** The bot asks about everything it would otherwise do. It is not implemented, because no store supplies an extra-vigilant switch.
 
 No store supplies these three rungs, so they are never recorded. A grant names rung 1 or the fallback and nothing else.
 
@@ -83,13 +83,13 @@ An answer grants one of two scopes.
 
 A NO records `deny`. A text of `deny`, `no`, `n` or `reject`, trimmed and in any case, records `deny` even when the answer asks for `once`, so a refusal is never recorded as an approval. On a memory-proposal review item, `reject` records `deny` and `confirm` records `once` whatever the answer asks for.
 
-`always` and `conversation` are refused `grant-scope-unsupported`, because no rule store lands in this phase. Any other value is refused as a scope that takes `once` or `deny`.
+`always` and `conversation` are refused `grant-scope-unsupported`, because no rule store supplies them. Any other value is refused as a scope that takes `once` or `deny`.
 
 ---
 
 ## 7. THE STRICTEST RULE WITHIN RUNG 2
 
-Rung 2 is not implemented in this phase. The rule is written now so the order is complete.
+Rung 2 is not implemented, because no rule store supplies a rule. The rule is written so the order is complete.
 
 When more than one rule matches one action, the strictest rule wins, so a deny rule beats an allow rule. A standing allow attaches to a kind of action and never to a phrase, so the same words in another context do not inherit it. A standing allow on an action whose kind is `other` would be refused `grant-kind-unknown`, because there is no kind to attach it to.
 

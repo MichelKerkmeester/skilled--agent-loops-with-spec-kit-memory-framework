@@ -1,6 +1,6 @@
 # Rebuttals
 
-One heading per finding the last run of each command settled by disposition, as handed off to 015 or rebutted. Every other finding in those two runs was fixed in the docs after the run. Earlier runs' handoffs that the last runs did not raise again are listed in implementation-summary.md.
+One heading per finding the last run of each command settled by disposition, as handed off to 015 or rebutted. Every other finding in those two runs was fixed in the docs after the run. The handed-off rows are the intake of 015, and the playbook coverage gaps among them are follow-ups because the corpus is fixed at 58 scenarios for this build. Earlier runs' handoffs that the last runs did not raise again are listed in implementation-summary.md.
 
 ## L4-1
 
@@ -146,6 +146,15 @@ One heading per finding the last run of each command settled by disposition, as 
 - Reason: Handed to 015 because the advisor scorer floors a prompt that opens with show or list to 0.25 (system-skill-advisor/runtime/lib/scorer/text.ts:147 and fusion.ts:408) unless the prompt names the skill id or matches a read-only command keyword (fusion.ts:627), and the /bots:status hand row in projection.ts:845 carries three keywords, so the same words without the opening verb route to the status mode and the fix is scorer code.
 - Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries PRB-04 and its re-aggregated report.md counts it handed off
 
+## D-02
+
+- Status: handed_off
+- Severity: P1
+- Phase: 010
+- File: .skilled/skills/system-skilled-bots/hub-router.json:59
+- Reason: Handed to 015 because the probe phrase routes now, but a bot id between the keyword words still breaks the match: run the release-notes bot goes to sk-doc/sk-create-changelog at 0.21 over the hub at 0.180, run the triage bot scores 0.2314 and schedule the triage bot gets the hub with no mode, and matching a variable id between keyword words needs advisor scorer code.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries D-02 and its re-aggregated report.md counts it handed off
+
 ## PRB-08
 
 - Status: rebutted
@@ -166,48 +175,48 @@ One heading per finding the last run of each command settled by disposition, as 
 
 ## B-02
 
-- Status: rebutted
+- Status: handed_off
 - Severity: P1
 - Phase: 014
 - File: .skilled/skills/system-spec-kit/runtime/data/trigger-index.json:1
-- Reason: the trigger index is system-spec-kit's committed artifact, rebuilt by its own chore commit, and this phase's spec lists no file of it, so the finding is outside the phase scope.
-- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-02 and its re-aggregated report.md counts it rebutted
+- Reason: Handed to 015 because the trigger index is system-spec-kit's committed artifact, rebuilt by its own chore commit, and this phase's spec lists no file of it. The top orchestrator runs the trigger-index rebuild after the merge, and 015 confirms it.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-02 and its re-aggregated report.md counts it handed off
 
 ## B-07
 
-- Status: rebutted
+- Status: handed_off
 - Severity: P1
-- Phase: 014
+- Phase: 001
 - File: .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:1
-- Reason: the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase.
-- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-07 and its re-aggregated report.md counts it rebutted
+- Reason: Handed to 015 because the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase. It is a playbook coverage gap, so 015 records it as a follow-up: schedule install --full-access has no scenario.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-07 and its re-aggregated report.md counts it handed off
 
 ## B-08
 
-- Status: rebutted
+- Status: handed_off
 - Severity: P2
-- Phase: 014
+- Phase: 011
 - File: .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:1
-- Reason: the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase.
-- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-08 and its re-aggregated report.md counts it rebutted
+- Reason: Handed to 015 because the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase. It is a playbook coverage gap, so 015 records it as a follow-up: bots channel unlink has no scenario.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-08 and its re-aggregated report.md counts it handed off
 
 ## F-02
 
-- Status: rebutted
+- Status: handed_off
 - Severity: P2
-- Phase: 014
+- Phase: 010
 - File: .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:1
-- Reason: the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase.
-- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries F-02 and its re-aggregated report.md counts it rebutted
+- Reason: Handed to 015 because the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase. It is a playbook coverage gap, so 015 records it as a follow-up: bots chat --conversation has no scenario.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries F-02 and its re-aggregated report.md counts it handed off
 
 ## F-03
 
-- Status: rebutted
+- Status: handed_off
 - Severity: P2
-- Phase: 014
+- Phase: 003
 - File: .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:1
-- Reason: the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase.
-- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries F-03 and its re-aggregated report.md counts it rebutted
+- Reason: Handed to 015 because the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase. It is a playbook coverage gap, so 015 records it as a follow-up: the bots ui display surface has no scenario.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries F-03 and its re-aggregated report.md counts it handed off
 
 ## C-07
 
