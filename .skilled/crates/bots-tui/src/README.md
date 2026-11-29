@@ -44,7 +44,7 @@ The modules split along one axis: what a module is allowed to touch. `cli.rs` is
                      model.rs  payload types
 ```
 
-Dependency direction: `main.rs` → `lib.rs` → `app.rs` → `state.rs` → `data.rs` → `cli.rs` → `model.rs`. `app.rs` also calls `view::draw` once per frame, and `state.rs` calls `keys::resolve` for every key press. `event.rs` sends its messages to `app.rs` and reads the pending signal through `terminal::take_signal`.
+The diagram follows the control path, not the imports. `state.rs` returns an `Effect`, and `app.rs` hands a fetch, an answer or a chat send to the workers in `data.rs`, which run the bots CLI through `cli.rs`. `app.rs` also calls `view::draw` once per frame, and `state.rs` calls `keys::resolve` for every key press. `event.rs` sends its messages to `app.rs` and reads the pending signal through `terminal::take_signal`. On the import side `state.rs` is the shared base: `data.rs`, `cli.rs`, `model.rs` and `view/` import its types, and `state.rs` imports only `keys.rs`, `model.rs` and `theme.rs`.
 
 ---
 

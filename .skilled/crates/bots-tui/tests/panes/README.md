@@ -15,7 +15,7 @@ version: 1.0.0.0
 
 This folder holds the modules of the `panes` integration target. The target root is `../panes.rs`. An integration test file is a crate root, so the root names each module with a `#[path]` attribute and loads `common` beside them.
 
-Every module builds a `State` through the helpers in `support.rs`, draws the pane body or the whole frame on a `TestBackend` and compares the result against a frame the design fixes. A module that needs a payload reads it from the fixture folder through `include_str!`, so the sample is the one the runtime prints.
+Every module builds a `State` through the helpers in `support.rs`, draws the pane body or the whole frame on a `TestBackend` and compares the result against a frame the design fixes. A module that needs a payload reads it from `../fixtures/payloads/` through `include_str!`, so the test draws the bytes that file holds.
 
 ---
 
