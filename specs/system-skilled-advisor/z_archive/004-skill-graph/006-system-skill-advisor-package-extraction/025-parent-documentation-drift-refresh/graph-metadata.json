@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/004-skill-graph/006-system-skill-advisor-package-extraction/025-parent-documentation-drift-refresh",
+  "spec_folder": "system-skilled-advisor/z_archive/004-skill-graph/006-system-skill-advisor-package-extraction/025-parent-documentation-drift-refresh",
+  "parent_id": "system-skilled-advisor/z_archive/004-skill-graph/006-system-skill-advisor-package-extraction",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "018 parent doc drift follow-on",
+      "parent handover refresh",
+      "advisor extraction parent metadata"
+    ],
+    "key_topics": [
+      "parent",
+      "doc",
+      "drift",
+      "follow-on",
+      "handover",
+      "refresh",
+      "advisor",
+      "extraction",
+      "metadata",
+      "still",
+      "opened",
+      "original"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Make",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Focused Vitest",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Refreshes",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Small",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 2: Implementation",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 3: Verification",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cross-References",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built Refreshes",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The parent handover still opened with the original seven-child framing even though graph metadata already listed children 001-021",
+    "created_at": "2026-05-15T10:50:18Z",
+    "last_save_at": "2026-11-29T20:03:46.294Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:8f62068408eabff7c945f50181ede697f142b4de7b9e09da9aa16b903e34dfc2",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "d4363034c71d597f903620432035aaf75e9b03a384b73f5118d8592073a80bee",
+      "plan.md": "705b26fe0e9fda172c07773d061a4c287afb8c1d20cb4dc9f999157187b704c4",
+      "tasks.md": "f95d63edfc3bf5d87a60d53e97350e2bbf132c6d03863ea0a54a9a91fe9c2d92",
+      "implementation-summary.md": "ea890244dd130b0862853f7bb81ef04f0a172ba0b157acc230f0ccfe41c309ce"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/004-rebuilds-and-runtime-verification",
+  "spec_folder": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/004-rebuilds-and-runtime-verification",
+  "parent_id": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "rebuilds and runtime verification",
+      "phase 4 rebuilds and runtime verification",
+      "rebuilds and runtime verification plan",
+      "rebuilds and runtime verification tasks",
+      "rebuilds and runtime verification acceptance criteria",
+      "rebuilds and runtime verification implementation summary"
+    ],
+    "key_topics": [
+      "rebuilds",
+      "runtime",
+      "verification",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "implementation",
+      "summary",
+      "projections",
+      "files"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".skilled/bin/system-skilled-advisor-launcher.cjs",
+      ".skilled/commands/doctor/assets/agents-md-manifest.json",
+      "scratch/primary-daemon.txt",
+      "scratch/suite-results.txt",
+      "scratch/runtime-brief.txt",
+      "scratch/residue-whole-tree.txt",
+      "scratch/doctor-runtime-mirrors.txt",
+      ".codex/hooks.json",
+      "scratch/doctor-symlink.txt",
+      "scratch/doctor-skill-advisor.txt",
+      "scratch/ci-run.txt",
+      "scratch/comment-scan.txt",
+      ".skilled/bin/lib/launcher-ipc-bridge.cjs",
+      "scratch/alignment-remediation.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "system-skilled-advisor-launcher.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/system-skilled-advisor-launcher.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "agents-md-manifest.json",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/assets/agents-md-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "primary-daemon.txt",
+        "kind": "file",
+        "path": "scratch/primary-daemon.txt",
+        "source": "derived"
+      },
+      {
+        "name": "suite-results.txt",
+        "kind": "file",
+        "path": "scratch/suite-results.txt",
+        "source": "derived"
+      },
+      {
+        "name": "runtime-brief.txt",
+        "kind": "file",
+        "path": "scratch/runtime-brief.txt",
+        "source": "derived"
+      },
+      {
+        "name": "residue-whole-tree.txt",
+        "kind": "file",
+        "path": "scratch/residue-whole-tree.txt",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-runtime-mirrors.txt",
+        "kind": "file",
+        "path": "scratch/doctor-runtime-mirrors.txt",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.json",
+        "kind": "config",
+        "path": ".codex/hooks.json",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-symlink.txt",
+        "kind": "file",
+        "path": "scratch/doctor-symlink.txt",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-skill-advisor.txt",
+        "kind": "file",
+        "path": "scratch/doctor-skill-advisor.txt",
+        "source": "derived"
+      },
+      {
+        "name": "ci-run.txt",
+        "kind": "file",
+        "path": "scratch/ci-run.txt",
+        "source": "derived"
+      },
+      {
+        "name": "comment-scan.txt",
+        "kind": "file",
+        "path": "scratch/comment-scan.txt",
+        "source": "derived"
+      },
+      {
+        "name": "launcher-ipc-bridge.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/lib/launcher-ipc-bridge.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "alignment-remediation.txt",
+        "kind": "file",
+        "path": "scratch/alignment-remediation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The generated projections are built from the files phases 001 to 003 edited, so until they are rebuilt they describe a skill that is no longer there: the leaf manifests carry the old id, `dist/` holds 14 files with old paths, the skill graph is keyed on the old `skillid` and the trigger index points at the old folder",
+    "created_at": "2026-11-29T11:38:27Z",
+    "last_save_at": "2026-11-29T20:03:10.436Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:de02dccbc094650267f76e52076787e70df80fdb49dd555e4ad878dbd9aa9883",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "7dff98c46cd7d1c3948a3d8d1b236b8ef63f03940e861be05c874b421854b48d",
+      "plan.md": "a9957a1da3b97a024e5a1692c01a91c270b5d09f293a641f053b5c10dedb849b",
+      "tasks.md": "a5a9eeb376026e0b92562ae56eace236de58d67d88c0a4c961c8a5a998b6f215",
+      "implementation-summary.md": "7532bfacf13192b4edf9be0fc15299908c1e4a30c4650aa9eae42d593f01de4a"
+    },
+    "last_active_at": null
+  }
+}

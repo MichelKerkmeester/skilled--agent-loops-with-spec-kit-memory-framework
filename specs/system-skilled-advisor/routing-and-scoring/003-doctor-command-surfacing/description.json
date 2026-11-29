@@ -1,0 +1,30 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/routing-and-scoring/003-doctor-command-surfacing",
+  "description": "The advisor has no route to doctor commands, so plain setup and health prompts surface no command and domain prompts return only a skill",
+  "keywords": [
+    "advisor",
+    "route",
+    "doctor",
+    "commands",
+    "plain",
+    "setup",
+    "health",
+    "prompts",
+    "surface",
+    "command",
+    "domain",
+    "return",
+    "only",
+    "skill"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.505Z",
+  "specId": "003",
+  "folderSlug": "doctor-command-surfacing",
+  "parentChain": [
+    "system-skilled-advisor",
+    "routing-and-scoring"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

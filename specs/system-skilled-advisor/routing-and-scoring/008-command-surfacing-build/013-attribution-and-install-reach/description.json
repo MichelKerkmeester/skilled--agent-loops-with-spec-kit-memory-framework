@@ -1,0 +1,25 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/013-attribution-and-install-reach",
+  "description": "The committed after arm answers `briefDelivered` on 24 of 144 lines, Claude only, although Pi",
+  "keywords": [
+    "committed",
+    "arm",
+    "answers",
+    "briefdelivered",
+    "lines",
+    "claude",
+    "only",
+    "although"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.425Z",
+  "specId": "013",
+  "folderSlug": "attribution-and-install-reach",
+  "parentChain": [
+    "system-skilled-advisor",
+    "routing-and-scoring",
+    "008-command-surfacing-build"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

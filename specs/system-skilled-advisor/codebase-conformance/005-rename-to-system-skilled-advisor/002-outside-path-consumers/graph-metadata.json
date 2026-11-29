@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/002-outside-path-consumers",
+  "spec_folder": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/002-outside-path-consumers",
+  "parent_id": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "outside path consumers",
+      "phase 2 outside path consumers",
+      "outside path consumers plan",
+      "outside path consumers tasks",
+      "outside path consumers acceptance criteria",
+      "outside path consumers implementation summary"
+    ],
+    "key_topics": [
+      "outside",
+      "path",
+      "consumers",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "implementation",
+      "summary",
+      "launcher",
+      "imports"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".skilled/bin/lib/launcher-ipc-bridge.cjs",
+      ".skilled/bin/skill-advisor.cjs",
+      ".skilled/bin/launcher-ipc-bridge-legacy-names.vitest.ts",
+      ".skilled/hooks/shared/hook-flags.cjs",
+      ".skilled/scripts/orphan-mcp-sweeper.sh",
+      ".opencode/plugins/tests/system-skilled-advisor.test.cjs",
+      "scratch/kept-lines.txt",
+      "scratch/scope-files.txt",
+      "scratch/drift-guard-reader.txt",
+      "scratch/snapshot-refresh.txt",
+      ".github/actions/setup/action.yml",
+      ".github/scripts/tests/broken-move-drill.sh",
+      ".skilled/skills/system-deep-loop/mode-registry.json",
+      "runtime/package.json",
+      "scratch/env-token-inventory.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "launcher-ipc-bridge.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/lib/launcher-ipc-bridge.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "skill-advisor.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/skill-advisor.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "launcher-ipc-bridge-legacy-names.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/bin/launcher-ipc-bridge-legacy-names.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "hook-flags.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/shared/hook-flags.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "orphan-mcp-sweeper.sh",
+        "kind": "script",
+        "path": ".skilled/scripts/orphan-mcp-sweeper.sh",
+        "source": "derived"
+      },
+      {
+        "name": "system-skilled-advisor.test.cjs",
+        "kind": "file",
+        "path": ".opencode/plugins/tests/system-skilled-advisor.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "kept-lines.txt",
+        "kind": "file",
+        "path": "scratch/kept-lines.txt",
+        "source": "derived"
+      },
+      {
+        "name": "scope-files.txt",
+        "kind": "file",
+        "path": "scratch/scope-files.txt",
+        "source": "derived"
+      },
+      {
+        "name": "drift-guard-reader.txt",
+        "kind": "file",
+        "path": "scratch/drift-guard-reader.txt",
+        "source": "derived"
+      },
+      {
+        "name": "snapshot-refresh.txt",
+        "kind": "file",
+        "path": "scratch/snapshot-refresh.txt",
+        "source": "derived"
+      },
+      {
+        "name": "action.yml",
+        "kind": "config",
+        "path": ".github/actions/setup/action.yml",
+        "source": "derived"
+      },
+      {
+        "name": "broken-move-drill.sh",
+        "kind": "script",
+        "path": ".github/scripts/tests/broken-move-drill.sh",
+        "source": "derived"
+      },
+      {
+        "name": "mode-registry.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-deep-loop/mode-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "package.json",
+        "kind": "config",
+        "path": "runtime/package.json",
+        "source": "derived"
+      },
+      {
+        "name": "env-token-inventory.txt",
+        "kind": "file",
+        "path": "scratch/env-token-inventory.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "After phase 001 the launcher imports, the build freshness registry, the hook entry paths of each runtime and the doctor commands point at a folder that no longer exists, so they error",
+    "created_at": "2026-11-29T11:38:25Z",
+    "last_save_at": "2026-11-29T20:03:10.386Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:ba43e74230e71d2d6cf70dab48454f10023ea1326dcd930282bc0bf85e968f6d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "0fb1592d273494cd6f4571ddec16e00ee27ee37588517fea36aa5f7fb0cbec36",
+      "plan.md": "8d6cb6719a9bfccb51b1198a83b2772fc1586bf9277ed751b6e64620de5157fd",
+      "tasks.md": "93cbc7ae3472dd225c1b77d5607c1cee51fa8bcddab9faad62ac849d8f944608",
+      "implementation-summary.md": "699cf54ebc958e8f25df629ae9de570b3c80c56b91769c7c09db4bc3702e62fe"
+    },
+    "last_active_at": null
+  }
+}

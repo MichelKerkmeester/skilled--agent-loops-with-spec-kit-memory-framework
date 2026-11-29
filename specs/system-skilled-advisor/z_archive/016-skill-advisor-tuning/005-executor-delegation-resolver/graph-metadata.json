@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/005-executor-delegation-resolver",
+  "spec_folder": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/005-executor-delegation-resolver",
+  "parent_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "executor delegation resolver",
+      "cli-opencode delegation routing",
+      "metadata-driven executor aliases",
+      "post-fusion delegation override",
+      "executor delegation resolver plan",
+      "post-fusion override architecture",
+      "python ts executor parity",
+      "executor delegation resolver tasks",
+      "ws2 task breakdown",
+      "executor delegation resolver summary",
+      "ws2 implementation summary",
+      "cli-opencode band-aid removed"
+    ],
+    "key_topics": [
+      "executor",
+      "delegation",
+      "resolver",
+      "cli-opencode",
+      "routing",
+      "metadata-driven",
+      "aliases",
+      "post-fusion",
+      "override",
+      "plan",
+      "architecture",
+      "python"
+    ],
+    "importance_tier": "high",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Driven Executor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Delegation Resolver",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Route",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Python",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "no",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Breakdown",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built The",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Files Changed",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The advisor scorer routed explicit OpenCode delegation prompts to `cli-opencode` through an inline pre-clamp band-aid in the explicit lane (`+0.9` cli-opencode / `-3.0` sk-code)",
+    "created_at": "2026-07-06T19:37:38.596Z",
+    "last_save_at": "2026-11-29T20:04:00.669Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f4bd79618c8b25e554d22f597fac09cb9ce5ab46501c5fc31da252dc73a834b2",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5200141dc7103e67dd8fd7f76551ec4fca0b2f7f02100a6752ad014ccae2396a",
+      "plan.md": "1ef1f22526b205e942b880eef865308caa451723e6b138cc25092f8de53feb75",
+      "tasks.md": "7b5a5e4b8ca6a6028998bb7a088e40412920ba1a90400ecf75109583eeb721a0",
+      "implementation-summary.md": "5b6be022f565f21bf0d603c2aad4dcc73d1c4097154501986420f3d7669af886"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/runtime-lifecycle/002-launcher-test-bootstrap-guard",
+  "spec_folder": "system-skilled-advisor/runtime-lifecycle/002-launcher-test-bootstrap-guard",
+  "parent_id": "system-skilled-advisor/runtime-lifecycle",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "launcher npm ci wipes node_modules",
+      "advisor suite teardown hang",
+      "launcher bootstrap test guard",
+      "launcher bootstrap guard plan",
+      "launcher bootstrap guard tasks",
+      "launcher bootstrap guard summary"
+    ],
+    "key_topics": [
+      "launcher",
+      "npm",
+      "wipes",
+      "advisor",
+      "suite",
+      "teardown",
+      "hang",
+      "bootstrap",
+      "test",
+      "guard",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Launcher Test",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Bootstrap Guard",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Make",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Add",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Fail",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Files Changed",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`mk-skill-advisor-launcher.cjs buildIfNeeded()` runs `npm ci` when advisor build artifacts look stale",
+    "created_at": "2026-08-15T15:18:56.799Z",
+    "last_save_at": "2026-11-29T20:03:37.454Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:8565d4d48a69ba68462080bb05a2cfdb7292bb60dd178fcef361e2dc3b4e8019",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5127e852e7359010c3077f0487b205e25a5055c88a03ecc8a9ab50cf78fe58a7",
+      "plan.md": "ee4066ebe4a7da4533ecf1849d30e9b8040d40756de9625f721a9559e0954913",
+      "tasks.md": "02ce4d9104151487c3193fc274bf1cc32701ee7f72ca2164f9433f08fc370840",
+      "implementation-summary.md": "dbfb7a90e7dc5ef824714fba297d14628b2cb8f7810d9ef99dfedc7619208680"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

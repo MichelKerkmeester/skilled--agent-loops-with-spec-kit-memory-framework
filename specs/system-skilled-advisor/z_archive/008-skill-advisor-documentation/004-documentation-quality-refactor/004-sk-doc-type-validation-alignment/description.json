@@ -1,0 +1,27 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/z_archive/008-skill-advisor-documentation/004-documentation-quality-refactor/004-sk-doc-type-validation-alignment",
+  "description": "Per-file sk-doc template adherence varies across system-skill-advisor doc surfaces",
+  "keywords": [
+    "per-file",
+    "sk-doc",
+    "template",
+    "adherence",
+    "varies",
+    "across",
+    "system-skill-advisor",
+    "doc",
+    "surfaces"
+  ],
+  "lastUpdated": "2026-11-13T10:05:03.030Z",
+  "specId": "004",
+  "folderSlug": "sk-doc-type-validation-alignment",
+  "parentChain": [
+    "system-skilled-advisor",
+    "z_archive",
+    "008-skill-advisor-documentation",
+    "004-documentation-quality-refactor"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

@@ -1,0 +1,20 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement",
+  "description": "The skill advisor routes by push",
+  "keywords": [
+    "skill",
+    "advisor",
+    "routes",
+    "push"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.422Z",
+  "specId": "003",
+  "folderSlug": "pi-skill-orchestrator-based-research-refinement",
+  "parentChain": [
+    "system-skilled-advisor",
+    "host-integrations"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

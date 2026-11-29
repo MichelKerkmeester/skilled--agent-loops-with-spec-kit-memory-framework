@@ -1,0 +1,26 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/runtime-lifecycle/003-model-server-lifecycle/001-model-server-default-spawn",
+  "description": "The memory server's launcher used to start the shared HF model server on first embed demand",
+  "keywords": [
+    "memory",
+    "server",
+    "launcher",
+    "start",
+    "shared",
+    "model",
+    "first",
+    "embed",
+    "demand"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.440Z",
+  "specId": "001",
+  "folderSlug": "model-server-default-spawn",
+  "parentChain": [
+    "system-skilled-advisor",
+    "runtime-lifecycle",
+    "003-model-server-lifecycle"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

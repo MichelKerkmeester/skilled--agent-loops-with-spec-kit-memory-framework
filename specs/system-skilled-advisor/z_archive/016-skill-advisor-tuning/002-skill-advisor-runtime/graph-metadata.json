@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime",
+  "spec_folder": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime",
+  "parent_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning",
+  "children_ids": [
+    "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/001-rrf-determinism-spine",
+    "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/002-runtime-lane-health-degrade",
+    "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/003-embedding-staleness-signal",
+    "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/004-c4-shadow-seam-beta-posterior",
+    "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/005-conflict-rerank-query-routing",
+    "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/006-provenance-drift-observability",
+    "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/007-outcome-weighted-ranking-followon",
+    "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/008-advisor-workspace-root-resolution"
+  ],
+  "migrated": true,
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "028 skill advisor implementation parent",
+      "skill advisor child phase map",
+      "advisor implementation planning",
+      "028 skill advisor candidate tail",
+      "skill advisor research to implementation"
+    ],
+    "key_topics": [
+      "skill",
+      "advisor",
+      "implementation",
+      "parent",
+      "child",
+      "phase",
+      "map",
+      "planning",
+      "candidate",
+      "tail",
+      "research",
+      "surfaced"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "001-rrf-determinism-spine/spec.md",
+      "007-outcome-weighted-ranking-followon/spec.md",
+      "008-advisor-workspace-root-resolution/spec.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Advisor Phase Parent",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Advisor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Wired Skill Advisor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The Skill Advisor research surfaced candidate work across deterministic fusion, lane health, embedding freshness, query routing, drift metrics and outcome-weighted ranking",
+    "created_at": "2026-06-16T14:27:21.651Z",
+    "last_save_at": "2026-11-29T20:03:59.649Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:6ca3bcbe5eea69432c25b500f8d96c2ab0ef71364e736a1cb6abe312d822df8c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "14b4c3650ad291d87d0d774625ea4b9d8b0410c2f46af3d00c6229c249277eec"
+    },
+    "last_active_child_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/008-advisor-workspace-root-resolution",
+    "last_active_at": null
+  }
+}

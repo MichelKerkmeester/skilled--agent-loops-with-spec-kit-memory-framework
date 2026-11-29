@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/routing-and-scoring/010-baseline-capture-after-graph-scan",
+  "spec_folder": "system-skilled-advisor/routing-and-scoring/010-baseline-capture-after-graph-scan",
+  "parent_id": "system-skilled-advisor/routing-and-scoring",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "baseline capture after graph scan",
+      "find why a command routing baseline capture run",
+      "baseline capture after graph scan plan",
+      "baseline capture after graph scan tasks",
+      "baseline capture after graph scan goal",
+      "010-baseline-capture-after-graph-scan operator decisions",
+      "baseline capture after graph scan implementation summary"
+    ],
+    "key_topics": [
+      "baseline",
+      "capture",
+      "graph",
+      "scan",
+      "find",
+      "command",
+      "routing",
+      "run",
+      "plan",
+      "tasks",
+      "goal",
+      "010-baseline-capture-after-graph-scan"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "scratch/repro-capture-after-scan.sh",
+      "scratch/trace-reads.mjs",
+      "scratch/summarize-inputs.sh",
+      "scratch/repro-results.txt",
+      "scratch/inputs-at-capture.txt",
+      "scratch/host-capture-check.sh",
+      "runtime/tests/README.md",
+      "specs/system-skilled-doctor/001-skill-and-overlay-build/010-fix-barter-repin-handover-items-for-overlay-engine/handover-from-barter-024.md",
+      "specs/system-skilled-doctor/001-skill-and-overlay-build/012-fix-barter-022-handover-items-for-doctor-scripts/handover-from-barter-022.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "repro-capture-after-scan.sh",
+        "kind": "script",
+        "path": "scratch/repro-capture-after-scan.sh",
+        "source": "derived"
+      },
+      {
+        "name": "trace-reads.mjs",
+        "kind": "file",
+        "path": "scratch/trace-reads.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "summarize-inputs.sh",
+        "kind": "script",
+        "path": "scratch/summarize-inputs.sh",
+        "source": "derived"
+      },
+      {
+        "name": "repro-results.txt",
+        "kind": "file",
+        "path": "scratch/repro-results.txt",
+        "source": "derived"
+      },
+      {
+        "name": "inputs-at-capture.txt",
+        "kind": "file",
+        "path": "scratch/inputs-at-capture.txt",
+        "source": "derived"
+      },
+      {
+        "name": "host-capture-check.sh",
+        "kind": "script",
+        "path": "scratch/host-capture-check.sh",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/tests/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "handover-from-barter-024.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-doctor/001-skill-and-overlay-build/010-fix-barter-repin-handover-items-for-overlay-engine/handover-from-barter-024.md",
+        "source": "derived"
+      },
+      {
+        "name": "handover-from-barter-022.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-doctor/001-skill-and-overlay-build/012-fix-barter-022-handover-items-for-doctor-scripts/handover-from-barter-022.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview This",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A vendoring project reported, as item 10 of its second handover, that `capture-command-routing-baseline.mjs` run in the same command as `skill-advisor.cjs skillgraphscan --trusted` returned the value from before the scan for one row",
+    "created_at": "2026-11-16T09:33:10Z",
+    "last_save_at": "2026-11-29T20:03:35.834Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:60b58c1403f95770a597452bec0b35fea62150b2a2de3b9136420f16839f4ac8",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "255463c5b10ec5ae5f89eef142060e3e60be270646fb8ab13c6d0a298d3bddb8",
+      "plan.md": "ca22f463f8d9fe19ce9f729021cb79ea81d5697f9d0d3ab7af4df0aee203cc2f",
+      "tasks.md": "6c205af10bb7cc54c06e78a6a600ae20419c853fa0ffa84fd54fb041f4570430",
+      "decision-record.md": "12c6e00fb54ae433cd8a86f0efb6f29a5887db6e757365edfb1c87568654d1e3",
+      "implementation-summary.md": "fabed502c39b956e65a882580fbdd10a25db46d5aa98092f19de33a2bb56e75e"
+    },
+    "last_active_at": null
+  }
+}

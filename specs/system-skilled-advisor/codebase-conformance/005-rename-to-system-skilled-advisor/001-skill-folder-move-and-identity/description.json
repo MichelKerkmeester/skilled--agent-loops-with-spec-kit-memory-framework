@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/001-skill-folder-move-and-identity",
+  "description": "Phase 1: skill-folder-move-and-identity",
+  "keywords": [
+    "phase",
+    "skill-folder-move-and-identity"
+  ],
+  "lastUpdated": "2026-11-29T11:38:17.617Z",
+  "specId": "001",
+  "folderSlug": "skill-folder-move-and-identity",
+  "parentChain": [
+    "system-skilled-advisor",
+    "codebase-conformance",
+    "005-rename-to-system-skilled-advisor"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "3"
+}

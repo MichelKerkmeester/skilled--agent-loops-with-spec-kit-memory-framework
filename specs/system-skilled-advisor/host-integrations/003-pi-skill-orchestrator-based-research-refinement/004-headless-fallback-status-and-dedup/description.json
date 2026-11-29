@@ -1,0 +1,27 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement/004-headless-fallback-status-and-dedup",
+  "description": "The fallback is the directives block alone (`.skilled/skills/system-skill-advisor/runtime/lib/render.ts:443-448`)",
+  "keywords": [
+    "fallback",
+    "directives",
+    "block",
+    "alone",
+    "skilled",
+    "skills",
+    "system-skill-advisor",
+    "runtime",
+    "lib",
+    "render"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.302Z",
+  "specId": "004",
+  "folderSlug": "headless-fallback-status-and-dedup",
+  "parentChain": [
+    "system-skilled-advisor",
+    "host-integrations",
+    "003-pi-skill-orchestrator-based-research-refinement"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

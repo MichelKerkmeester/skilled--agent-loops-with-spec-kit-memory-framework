@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/009-ux-performance-cross-cli-research",
+  "spec_folder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/009-ux-performance-cross-cli-research",
+  "parent_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "ux performance cross cli research",
+      "phase 9 command surfacing research",
+      "command surfacing further gains research",
+      "ux performance cross cli research plan",
+      "ux performance cross cli research tasks",
+      "ux performance cross cli research implementation summary"
+    ],
+    "key_topics": [
+      "performance",
+      "cross",
+      "cli",
+      "research",
+      "phase",
+      "command",
+      "surfacing",
+      "gains",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "research/fanout-attribution.md",
+      "research/deep-research-config-segment-2.json",
+      "research/research-segment-2.md",
+      "research/research-segment-3.md",
+      "research/research-segment-4.md",
+      "research/deep-research-config.json",
+      ".codex/README.md",
+      ".dsh/plugins/repo-guards/index.mjs",
+      "research/orchestration-summary.json",
+      "research/findings-registry.json",
+      ".claude/settings.json",
+      "hooks/claude/user-prompt-submit.ts",
+      ".codex/hooks.json",
+      ".dsh/plugins/repo-guards/README.md",
+      ".skilled/commands/doctor/scripts/hook-wiring-check.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-attribution.md",
+        "kind": "doc",
+        "path": "research/fanout-attribution.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-research-config-segment-2.json",
+        "kind": "config",
+        "path": "research/deep-research-config-segment-2.json",
+        "source": "derived"
+      },
+      {
+        "name": "research-segment-2.md",
+        "kind": "doc",
+        "path": "research/research-segment-2.md",
+        "source": "derived"
+      },
+      {
+        "name": "research-segment-3.md",
+        "kind": "doc",
+        "path": "research/research-segment-3.md",
+        "source": "derived"
+      },
+      {
+        "name": "research-segment-4.md",
+        "kind": "doc",
+        "path": "research/research-segment-4.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-research-config.json",
+        "kind": "config",
+        "path": "research/deep-research-config.json",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".codex/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "index.mjs",
+        "kind": "file",
+        "path": ".dsh/plugins/repo-guards/index.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "orchestration-summary.json",
+        "kind": "config",
+        "path": "research/orchestration-summary.json",
+        "source": "derived"
+      },
+      {
+        "name": "findings-registry.json",
+        "kind": "config",
+        "path": "research/findings-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "settings.json",
+        "kind": "config",
+        "path": ".claude/settings.json",
+        "source": "derived"
+      },
+      {
+        "name": "user-prompt-submit.ts",
+        "kind": "code",
+        "path": "hooks/claude/user-prompt-submit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.json",
+        "kind": "config",
+        "path": ".codex/hooks.json",
+        "source": "derived"
+      },
+      {
+        "name": "hook-wiring-check.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/hook-wiring-check.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Phases 005 to 008 plan the recommendation contract, the Gate 2 binding, the per-runtime proof and the embedder setup",
+    "created_at": "2026-11-12T23:26:03.950Z",
+    "last_save_at": "2026-11-29T20:03:40.432Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:e49e6fbeec2f334148c591b47ea18102a1ac179b150586c611deb9d716d466f8",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "fda2315bea5952f98d774852e24934e50ecd762521627831d478cd7ed43af85c",
+      "plan.md": "0643b5d1a9e91356dfbc80447f5731ea94436e7135efe16333226402ea85cc56",
+      "tasks.md": "1574c86b5fed5d6835db711054a6d2fe500435c8778869e97361997bdc811e6e",
+      "implementation-summary.md": "e8e1656eb4d2ffc154d614e17c702c2c6bcecf507f445aec58b07ce36619fc1a",
+      "research/research.md": "072a00b3bcd9252c7a3852f3935e96760c9c2036a45b9ef9bd48de992c8df8f5"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

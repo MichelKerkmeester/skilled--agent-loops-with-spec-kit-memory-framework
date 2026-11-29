@@ -1,0 +1,31 @@
+{
+  "level": "3",
+  "specFolder": "system-skilled-advisor/host-integrations/001-mcp-decommission-cli-front-door/005-mcp-transport-removal",
+  "description": "The MCP layer is a pass-through that costs a declaration in five runtime config roots, an SDK dependency, a bridge process for OpenCode, and an",
+  "keywords": [
+    "mcp",
+    "layer",
+    "pass-through",
+    "costs",
+    "declaration",
+    "five",
+    "runtime",
+    "config",
+    "roots",
+    "sdk",
+    "dependency",
+    "bridge",
+    "process",
+    "opencode"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.243Z",
+  "specId": "005",
+  "folderSlug": "mcp-transport-removal",
+  "parentChain": [
+    "system-skilled-advisor",
+    "host-integrations",
+    "001-mcp-decommission-cli-front-door"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

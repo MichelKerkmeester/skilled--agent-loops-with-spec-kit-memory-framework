@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/011-skill-advisor-cli/001-cli-core",
+  "spec_folder": "system-skilled-advisor/z_archive/011-skill-advisor-cli/001-cli-core",
+  "parent_id": "system-skilled-advisor/z_archive/011-skill-advisor-cli",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "skill-advisor cli core",
+      "003 001-cli-core",
+      "skill-advisor phase 1",
+      "skill-advisor cli core plan",
+      "003 001-cli-core plan",
+      "skill-advisor phase 1 plan",
+      "skill-advisor cli core tasks",
+      "003 001-cli-core tasks",
+      "skill-advisor phase 1 tasks",
+      "skill-advisor cli core result",
+      "003 001-cli-core result",
+      "skill-advisor phase 1 result"
+    ],
+    "key_topics": [
+      "skill-advisor",
+      "cli",
+      "core",
+      "001-cli-core",
+      "phase",
+      "plan",
+      "tasks",
+      "result",
+      "only",
+      "mkskilladvisor",
+      "tools",
+      "real"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".opencode/bin/skill-advisor.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "skill-advisor.cjs",
+        "kind": "file",
+        "path": ".opencode/bin/skill-advisor.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Only",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Implemented",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Thin",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "shipped CLI",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "evidence",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Only 1 of 9 mkskilladvisor tools has real CLI coverage today (skilladvisor.py covers advisorrecommend); advisorrebuild and 4 of 5 skillgraph tools have no shell path at all",
+    "created_at": "2026-06-06T14:45:16Z",
+    "last_save_at": "2026-11-29T20:03:57.385Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:43e58e7303236eac57116cd7ab7b51dbc6d2ad8dabe33635957bdd32171dacc7",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "9597f0e7c69a3be12bce4fc54f2de34e2deb4a6883df76f027e32873fd23c21c",
+      "plan.md": "b429311c4370a2ad2b41aafc9f8f959785d49dd8281fa8e62775d6ac8396613b",
+      "tasks.md": "976359684e606a7ede5880c875cd85fd0f4202fd2730305d7473952520187529",
+      "implementation-summary.md": "c315297b389891599ae917430aa7618cd5a27121fbb4da37b70c13d7cf0e92c6"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/005-recommendation-contract-and-brief",
+  "spec_folder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/005-recommendation-contract-and-brief",
+  "parent_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "recommendation contract and brief",
+      "phase 5 recommendation contract and brief",
+      "recommendation contract and brief plan",
+      "recommendation contract and brief tasks",
+      "recommendation contract and brief acceptance criteria",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "recommendation contract and brief implementation summary"
+    ],
+    "key_topics": [
+      "recommendation",
+      "contract",
+      "brief",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scratch/brief-heads-before.txt",
+      "scratch/brief-heads-after.txt",
+      "scratch/relabel-list.txt",
+      "scratch/reach-before.txt",
+      "scratch/reach-after.txt",
+      "scratch/nm-sk-doc-source.txt",
+      "scratch/nm-sk-doc-before.txt",
+      "scratch/before.txt",
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/ci-router-vocabulary-reach.cjs",
+      ".skilled/skills/sk-doc/graph-metadata.json",
+      ".skilled/skills/system-spec-kit/command-metadata.json",
+      "scratch/suite-before.txt",
+      "scratch/suite-after.txt",
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/tests/ci-router-vocabulary-reach.test.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "brief-heads-before.txt",
+        "kind": "file",
+        "path": "scratch/brief-heads-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "brief-heads-after.txt",
+        "kind": "file",
+        "path": "scratch/brief-heads-after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "relabel-list.txt",
+        "kind": "file",
+        "path": "scratch/relabel-list.txt",
+        "source": "derived"
+      },
+      {
+        "name": "reach-before.txt",
+        "kind": "file",
+        "path": "scratch/reach-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "reach-after.txt",
+        "kind": "file",
+        "path": "scratch/reach-after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "nm-sk-doc-source.txt",
+        "kind": "file",
+        "path": "scratch/nm-sk-doc-source.txt",
+        "source": "derived"
+      },
+      {
+        "name": "nm-sk-doc-before.txt",
+        "kind": "file",
+        "path": "scratch/nm-sk-doc-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "before.txt",
+        "kind": "file",
+        "path": "scratch/before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "ci-router-vocabulary-reach.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-skill/scripts/ci-router-vocabulary-reach.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "graph-metadata.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/graph-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "command-metadata.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-spec-kit/command-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "suite-before.txt",
+        "kind": "file",
+        "path": "scratch/suite-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "suite-after.txt",
+        "kind": "file",
+        "path": "scratch/suite-after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "ci-router-vocabulary-reach.test.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-skill/scripts/tests/ci-router-vocabulary-reach.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A model that reads the hook brief sees `use command-speckit-save` or `use command-spec-kit-plan`, a raw scorer id that names no slash command and no policy",
+    "created_at": "2026-11-12T12:27:36Z",
+    "last_save_at": "2026-11-29T20:03:26.939Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7ecd2d02451de2b35d0e09739f6b83a326a35549da01bf5f2dcd4ca843bd1579",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "7e76c1637a970415c9d7389c2cd84bf529776b630557c8bb3577ea5fbc622817",
+      "plan.md": "ff6f6fbe9098c100a7754015acd5a61ee17528240b13bcc57b448fc64c356719",
+      "tasks.md": "022a12743a32ef34518aa0b9753bd3c6853d659ab5e1b0198c335e8361d82802",
+      "implementation-summary.md": "d24988b11e862a482c0271a28ecdb78c194c4e29117c2113d65ad4b3624b7ee5"
+    },
+    "last_active_at": null
+  }
+}

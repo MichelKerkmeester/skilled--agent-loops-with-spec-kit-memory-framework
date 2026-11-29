@@ -1,0 +1,23 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/z_archive/004-skill-graph/006-system-skill-advisor-package-extraction/012-sk-doc-documentation-alignment",
+  "description": "The `system-skill-advisor` package had grown through extraction packets",
+  "keywords": [
+    "system-skill-advisor",
+    "package",
+    "grown",
+    "extraction",
+    "packets"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.739Z",
+  "specId": "012",
+  "folderSlug": "sk-doc-documentation-alignment",
+  "parentChain": [
+    "system-skilled-advisor",
+    "z_archive",
+    "004-skill-graph",
+    "006-system-skill-advisor-package-extraction"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

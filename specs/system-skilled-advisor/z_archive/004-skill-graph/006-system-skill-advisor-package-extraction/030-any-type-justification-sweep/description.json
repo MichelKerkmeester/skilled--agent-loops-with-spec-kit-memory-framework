@@ -1,0 +1,26 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/z_archive/004-skill-graph/006-system-skill-advisor-package-extraction/030-any-type-justification-sweep",
+  "description": "Packet 026 recorded unresolved sk-code violations after the README coverage sweep",
+  "keywords": [
+    "packet",
+    "recorded",
+    "unresolved",
+    "sk-code",
+    "violations",
+    "readme",
+    "coverage",
+    "sweep"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.764Z",
+  "specId": "030",
+  "folderSlug": "any-type-justification-sweep",
+  "parentChain": [
+    "system-skilled-advisor",
+    "z_archive",
+    "004-skill-graph",
+    "006-system-skill-advisor-package-extraction"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}
