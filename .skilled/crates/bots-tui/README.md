@@ -52,7 +52,7 @@ bots-tui/
     +-- chat/                # the modules of the target with the same name, loaded by that target's .rs file
     +-- panes/               # the modules of the target with the same name, loaded by that target's .rs file
     +-- common/              # helpers the targets share through mod common
-    `-- fixtures/            # the bots file, a fake bots CLI every test runs instead of the real one
+    `-- fixtures/            # the bots file, a fake bots CLI the answer_flow, chat, cli_client, end_to_end and pty_smoke targets run instead of the real one
         `-- payloads/        # sample JSON payloads. CI diffs status, activity, inbox and routines against the payload contract samples, and the chat and grant samples feed the chat and answer tests
 ```
 
@@ -230,7 +230,7 @@ cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
 cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --release --test pty_smoke
 ```
 
-The last command runs the release binary in a pseudo-terminal and approves one item. Every test reads the fake CLI at `tests/fixtures/bots`.
+The last command runs the release binary in a pseudo-terminal and approves one item. The `answer_flow`, `chat`, `cli_client`, `end_to_end` and `pty_smoke` targets run the fake bots CLI at `tests/fixtures/bots` instead of the real one, and `panes` and `render_keys` draw from states the tests build, so they start no CLI at all.
 
 ---
 
