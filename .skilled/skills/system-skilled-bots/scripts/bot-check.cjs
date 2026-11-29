@@ -254,15 +254,15 @@ async function runCheck(checkoutRoot, options = {}) {
       }
     }
 
-    // The runner's own resolver, so a name the runner would refuse fails here first. A checkout
-    // with no readable config is a checkout defect rather than a definition defect, so it is
-    // reported and never failed.
+    // The runner's own resolver, so a name the runner would refuse fails here first. A config
+    // that is not there is a checkout defect and is reported, never failed. A config that does
+    // not read is failed, because the runner refuses every run of a bot with apps then.
     if (bot.posture.apps !== null) {
       const appsId = 'apps-unknown-server';
       const apps = runtime.apps.resolveApps(root, bot.posture.apps);
       if (!apps.ok && apps.reason === appsId) fail(appsId, `${shown}: ${apps.detail}`);
       else if (!apps.ok && apps.reason === 'utcp-config-missing') info(appsId, `${apps.detail} is not there, so no server name can be checked`);
-      else if (!apps.ok) info(appsId, `${join(root, runtime.apps.UTCP_CONFIG_NAME)} does not read (${apps.reason}: ${apps.detail}), so no server name can be checked`);
+      else if (!apps.ok) fail(appsId, `${join(root, runtime.apps.UTCP_CONFIG_NAME)} does not read (${apps.reason}: ${apps.detail}), so the runner refuses this bot's runs until it reads`);
     }
 
     // The runner's own loader with no pin, so a list the runner would refuse fails here before

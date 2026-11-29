@@ -107,6 +107,14 @@ function baseOf(name: string): string {
   return name.startsWith('routine-') ? 'routine-clean' : 'clean';
 }
 
+/** A clean checkout whose bot declares apps, so the checkout's UTCP config alone decides the verdict. */
+function appsRepo(): string {
+  const repo = copyFixture('clean');
+  const bot = join(repo, 'bots', 'nightly-digest', 'BOT.md');
+  writeFileSync(bot, readFileSync(bot, 'utf8').replace('isolation: shared', 'isolation: shared\napps: [github]'));
+  return repo;
+}
+
 afterEach(() => cleanupTemp());
 
 describe('fixtures', () => {
@@ -226,6 +234,24 @@ describe('bot-check.cjs', () => {
 
   it('exits 2 on an unknown option', () => {
     expect(run(copyFixture('clean'), '--fast').status).toBe(2);
+  });
+});
+
+describe('the apps invariant', () => {
+  it('keeps the INFO line for a bot that declares apps in a checkout with no UTCP config', () => {
+    const repo = appsRepo();
+    expect(existsSync(join(repo, UTCP_CONFIG))).toBe(false);
+    const result = run(repo);
+    expect(result.status).toBe(0);
+    expect(result.lines).toContainEqual(expect.stringMatching(/^INFO: apps-unknown-server: .*\.utcp_config\.json is not there, so no server name can be checked$/));
+  });
+
+  it('fails a bot that declares apps in a checkout whose UTCP config does not parse', () => {
+    const repo = appsRepo();
+    writeFileSync(join(repo, UTCP_CONFIG), '{ not json');
+    const result = run(repo);
+    expect(result.status).toBe(1);
+    expect(result.lines).toContainEqual(expect.stringMatching(/^FAIL: apps-unknown-server: .*\.utcp_config\.json does not read \(utcp-config-invalid: .*\), so the runner refuses this bot's runs until it reads$/));
   });
 });
 
