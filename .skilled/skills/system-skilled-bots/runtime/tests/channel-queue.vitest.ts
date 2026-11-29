@@ -283,6 +283,37 @@ describe('bots channel queue', () => {
     expect(readdirSync(folder).filter((name) => name.startsWith(`${staleKey}.claim`))).toEqual([]);
   });
 
+  it('leaves a sending entry that finished before the sweep read it again', async () => {
+    const world = botWorld();
+    const folder = queueFolder(world.stateRoot, IDENTITY);
+    const exited = spawnSync(process.execPath, ['-e', '']);
+    const deadPid = exited.pid;
+    if (!Number.isSafeInteger(deadPid) || deadPid <= 0) throw new Error('the spawned process left no pid');
+
+    const key = `send-${'i'.repeat(32)}`;
+    const queued = enqueueChannel({ stateRoot: world.stateRoot, identity: IDENTITY, key, channel: 'telegram', conversationId: '81234567', text: 'hello' });
+    expect(queued.ok).toBe(true);
+    const sending = { ...entryOf(world, key), state: 'sending' as const };
+    writeStateFile(queueEntryFile(world.stateRoot, IDENTITY, key), sending);
+    writeFileSync(join(folder, `${key}.claim`), `${JSON.stringify({ pid: deadPid, at: new Date().toISOString() }, null, 2)}\n`);
+
+    // The owner finishes between the list and the sweep's claim, so the entry is delivered by the time the sweep reads it again.
+    fsControl.beforeLink = (from, to) => {
+      if (!to.includes('.claim.stale-')) return;
+      fsControl.beforeLink = undefined;
+      writeStateFile(queueEntryFile(world.stateRoot, IDENTITY, key), { ...sending, state: 'delivered', nextAttemptAt: null });
+    };
+
+    const fake = fakeTransport();
+    const report = await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: fake } });
+
+    expect(entryOf(world, key).state).toBe('delivered');
+    expect(report.unknown).toEqual([]);
+    expect(report.lines).toEqual([]);
+    expect(sends(fake)).toEqual([]);
+    expect(readdirSync(folder).filter((name) => name.startsWith(`${key}.claim`))).toEqual([]);
+  });
+
   it('leaves a fresh claim in place when the link catches one', async () => {
     const world = botWorld();
     const folder = queueFolder(world.stateRoot, IDENTITY);

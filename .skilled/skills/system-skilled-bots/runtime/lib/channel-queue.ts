@@ -614,19 +614,26 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
     if (entry.state !== 'sending') continue;
     // A live claim owner is still sending, so its entry is left for that drain.
     if (claimHeld(input.stateRoot, input.identity, entry.idempotencyKey)) continue;
-    // The owner is gone, so its claim is removed and a later drain can take the entry.
-    releaseClaim(input.stateRoot, input.identity, entry.idempotencyKey);
-    advance(entry, 'unknown');
-    entry.nextAttemptAt = null;
-    write(entry);
-    if (recordOutcome(input.stateRoot, input.identity, entry)) recorded = true;
-    report.unknown.push(entry);
-    report.lines.push({
-      key: entry.idempotencyKey,
-      channel: entry.channel,
-      state: entry.state,
-      note: 'found sending at the start of a drain',
-    });
+    // The claim is taken before the entry is read again, so an owner that finished between the list and here is never overwritten.
+    if (!takeClaim(input.stateRoot, input.identity, entry.idempotencyKey, now)) continue;
+    try {
+      const swept = readQueueEntry(input.stateRoot, input.identity, entry.idempotencyKey);
+      if (!swept.ok || swept.value.state !== 'sending') continue;
+      const stopped = swept.value;
+      advance(stopped, 'unknown');
+      stopped.nextAttemptAt = null;
+      write(stopped);
+      if (recordOutcome(input.stateRoot, input.identity, stopped)) recorded = true;
+      report.unknown.push(stopped);
+      report.lines.push({
+        key: stopped.idempotencyKey,
+        channel: stopped.channel,
+        state: stopped.state,
+        note: 'found sending at the start of a drain',
+      });
+    } finally {
+      releaseClaim(input.stateRoot, input.identity, entry.idempotencyKey);
+    }
   }
 
   const due = entries.filter((entry) => entry.state === 'queued' && isDue(entry, now));
