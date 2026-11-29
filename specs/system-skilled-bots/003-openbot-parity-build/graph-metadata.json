@@ -222,7 +222,7 @@
     ],
     "causal_summary": "Skilled bots already holds the hard half of a bot runtime: approved definitions, an atomic file queue, exact cron, worktree isolation, needs-you decisions, run records and a status index",
     "created_at": "2026-11-25T07:13:37Z",
-    "last_save_at": "2026-11-29T14:23:29.368Z",
+    "last_save_at": "2026-11-29T14:55:41.162Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -230,11 +230,11 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:1816a3bb8334b0fe558064880fc9a4a8ffc62b0cb6f410b041d0e393775f2cd1",
+    "source_fingerprint": "sha256:1d6774b378ae75e094a2d7a5a1f543f9347c6cb170118ec46e12608acecf75a3",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "34879e590db534471d6e93ec0abd5a744247e93fe088707fe449288cfa6fa7c6",
-      "decision-record.md": "294ebc3db5f833b7edf7fe76d7289f9d9a13db8f3eb95172b884dd4872cb01df"
+      "spec.md": "c60e624de45d8be61d0f080817594cc67e245e9fe2974a93be8acb2e0ed29843",
+      "decision-record.md": "a13a8437dfb8cfe9f2aaab1bf3cd5a466373bf10443bcc142abad34c74c085b1"
     },
     "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/005-memory",
     "last_active_at": "2026-11-27T13:33:12.999Z"

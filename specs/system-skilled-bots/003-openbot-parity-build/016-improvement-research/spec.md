@@ -41,9 +41,9 @@ _memory:
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | `../spec.md` |
 | **Parent Packet** | `system-skilled-bots/003-openbot-parity-build` |
-| **Phase** | 16 of 16 |
+| **Phase** | 16 of 17 |
 | **Predecessor** | `015-deep-review` |
-| **Successor** | None |
+| **Successor** | `017-user-and-install-guides` |
 | **Handoff Criteria** | Children 001 and 002 close with their merged registries at 15 and 20 iterations, child 003's `research/research.md` holds the ranked table across both runs and its `research/peer-review.md` ends `Final verdict: PASS`, and `validate.sh --recursive --strict` prints `RESULT: PASSED` for this folder. A plan seed becomes a later phase only when the operator approves it. |
 <!-- /ANCHOR:metadata -->
 
