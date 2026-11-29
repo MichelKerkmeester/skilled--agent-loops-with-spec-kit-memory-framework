@@ -332,6 +332,21 @@ describe('disabled default', () => {
     expect(world.scheduler.loaded.has(label)).toBe(false);
   });
 
+  it('holds a bot that gains a cron trigger after a grant-only install', () => {
+    const world = installWorld();
+    mkdirSync(join(world.checkoutRoot, 'bots', 'by-hand'), { recursive: true });
+    writeFileSync(join(world.checkoutRoot, 'bots', 'by-hand', 'BOT.md'), ['---', 'id: by-hand', 'trigger: {kind: manual}', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Body.', ''].join('\n'));
+    const granted = mustInstall(world, 'by-hand', { fullAccess: true });
+    expect(granted.record.labels).toEqual([]);
+    expect(granted.hold).toBeNull();
+
+    writeFileSync(join(world.checkoutRoot, 'bots', 'by-hand', 'BOT.md'), cronBot('by-hand'));
+    const report = mustInstall(world, 'by-hand');
+    expect(report.hold).toBe('first-install');
+    expect(report.steps.map((step) => step.step)).toContain('disable');
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'by-hand')?.hold).toBe('first-install');
+  });
+
   it('boots a held label out again when the host loads it anyway', () => {
     const world = installWorld();
     world.scheduler.loadsDisabled = true;
