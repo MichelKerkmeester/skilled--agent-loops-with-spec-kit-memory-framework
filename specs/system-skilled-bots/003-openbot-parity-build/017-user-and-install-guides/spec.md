@@ -173,7 +173,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 |----|-------------|------------|
 | REQ-011 | `README.md` and `SKILL.md` each link both guides, and the derived routing files are unchanged. | AC-011 |
 | REQ-012 | Both guides pass the Human Voice Rules: no hard blocker and a `publish` verdict. | AC-012 |
-| REQ-013 | The phase changes no file outside the four product files, its own folder and the parent's docs, and its folder passes strict validation. | AC-013 |
+| REQ-013 | The phase changes no file outside the four product files, its own folder, the parent's docs and a trigger index rebuild (`trigger-index.json` and `retrieval/fixtures/`), and its folder passes strict validation. | AC-013 |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.

@@ -52,7 +52,7 @@ _memory:
 | **Parent Packet** | system-skilled-bots/003-openbot-parity-build |
 | **Predecessor** | `002-openbot-parity-research` |
 | **Successor** | None |
-| **Handoff Criteria** | Each child passes `validate.sh --strict` before any child that depends on it starts, in the waves of BUILD ORCHESTRATION. 015-deep-review closes the build and 016-improvement-research closes the program |
+| **Handoff Criteria** | Each child passes `validate.sh --strict` before any child that depends on it starts, in the waves of BUILD ORCHESTRATION. 015-deep-review closes the review, 016-improvement-research follows it and 017-user-and-install-guides closes the program |
 <!-- /ANCHOR:metadata -->
 
 ---
