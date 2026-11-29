@@ -1,5 +1,5 @@
 {
-  "manifestHash": "e120f62c854b5afe11721f47fd94e62bdb94be11dd53d16a0bd8688cfac0803c",
+  "manifestHash": "d4834b2f7ce31756d32e0c3747b81fa0095e436f52e57ed472a9f855f7138ba8",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -9370,11 +9370,17 @@
     "advisor daemon protocol": [
       "advisor daemon protocol"
     ],
+    "advisor daemon rebuild after rename": [
+      "advisor daemon rebuild after rename"
+    ],
     "advisor daemon research": [
       "advisor daemon research"
     ],
     "advisor daemon stress": [
       "advisor daemon stress"
+    ],
+    "advisor daemon upgrade steps": [
+      "advisor daemon upgrade steps"
     ],
     "advisor data": [
       "advisor data"
@@ -9745,6 +9751,9 @@
     "advisor lease semantics": [
       "advisor lease semantics"
     ],
+    "advisor legacy name aliases": [
+      "advisor legacy name aliases"
+    ],
     "advisor legacy regression tests": [
       "advisor legacy regression tests"
     ],
@@ -10060,6 +10069,12 @@
     ],
     "advisor regression tests": [
       "advisor regression tests"
+    ],
+    "advisor rename aliases": [
+      "advisor rename aliases"
+    ],
+    "advisor rename legacy aliases": [
+      "advisor rename legacy aliases"
     ],
     "advisor renderer fixture drift": [
       "advisor renderer fixture drift"
@@ -34117,6 +34132,9 @@
     ],
     "cp 004": [
       "cp-004"
+    ],
+    "cp 005": [
+      "cp-005"
     ],
     "cp op au ai lc sc pc scenarios": [
       "CP OP AU AI LC SC PC scenarios"
@@ -68496,6 +68514,9 @@
     "legacy active goal migration": [
       "legacy active goal migration"
     ],
+    "legacy advisor names": [
+      "legacy advisor names"
+    ],
     "legacy advisor tool bridge": [
       "legacy advisor tool bridge"
     ],
@@ -68621,6 +68642,12 @@
     ],
     "legacy modernization before": [
       "legacy modernization before"
+    ],
+    "legacy name acceptance": [
+      "legacy name acceptance"
+    ],
+    "legacy name compatibility": [
+      "legacy name compatibility"
     ],
     "legacy node index": [
       "legacy node index"
@@ -81205,6 +81232,9 @@
     ],
     "oklch color clustering": [
       "OKLCH color clustering"
+    ],
+    "old advisor names": [
+      "old advisor names"
     ],
     "old and new state replay fixtures": [
       "old and new state replay fixtures"
@@ -123514,6 +123544,9 @@
     "skilled v4 2 0 0": [
       "skilled v4.2.0.0"
     ],
+    "skilled v4 3 0 0": [
+      "skilled v4.3.0.0"
+    ],
     "skilled verification phase goal": [
       "skilled verification phase goal"
     ],
@@ -131059,6 +131092,9 @@
     "system skill advisor v2 0 5 0": [
       "system-skill-advisor v2.0.5.0"
     ],
+    "system skilled advisor 2 1 0 0": [
+      "system-skilled-advisor 2.1.0.0"
+    ],
     "system skilled advisor cli trusted": [
       "SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED"
     ],
@@ -131070,6 +131106,9 @@
     ],
     "system skilled advisor plugin": [
       "system-skilled-advisor plugin"
+    ],
+    "system skilled advisor rename": [
+      "system-skilled-advisor rename"
     ],
     "system skilled advisor rename inventory": [
       "system-skilled-advisor rename inventory"
@@ -131088,6 +131127,9 @@
     ],
     "system skilled advisor runtime scripts routing accuracy": [
       "system-skilled-advisor runtime/scripts/routing-accuracy"
+    ],
+    "system skilled advisor v2 1 0 0": [
+      "system-skilled-advisor v2.1.0.0"
     ],
     "system skilled bots": [
       "system-skilled-bots"
@@ -138022,6 +138064,9 @@
     ],
     "v4 2 0 0 release notes": [
       "v4.2.0.0 release notes"
+    ],
+    "v4 3 0 0 release notes": [
+      "v4.3.0.0 release notes"
     ],
     "v4 changelog": [
       "v4 changelog"

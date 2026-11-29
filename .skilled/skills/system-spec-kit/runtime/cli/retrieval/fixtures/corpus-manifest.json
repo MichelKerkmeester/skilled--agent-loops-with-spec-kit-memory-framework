@@ -1,5 +1,5 @@
 {
-  "corpusHash": "c32c85a04ffed26e9ade98e9caf392393fb66049eb8293e8c45e10fb8fe7f4f9",
+  "corpusHash": "70068ae958e6e943f657ce055b3825abae1caa920998fa7ebf591b2f6ae66ad4",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30139,
+  "includedPathCount": 30143,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -94,6 +94,7 @@
     ".skilled/changelog/skilled/v4.0.2.0.md",
     ".skilled/changelog/skilled/v4.1.0.0.md",
     ".skilled/changelog/skilled/v4.2.0.0.md",
+    ".skilled/changelog/skilled/v4.3.0.0.md",
     ".skilled/hooks/README.md",
     ".skilled/hooks/ask-surface-guard/README.md",
     ".skilled/hooks/classifier-injection-screen/README.md",
@@ -8356,6 +8357,7 @@
     ".skilled/skills/system-skilled-advisor/changelog/v2.0.3.0.md",
     ".skilled/skills/system-skilled-advisor/changelog/v2.0.4.0.md",
     ".skilled/skills/system-skilled-advisor/changelog/v2.0.5.0.md",
+    ".skilled/skills/system-skilled-advisor/changelog/v2.1.0.0.md",
     ".skilled/skills/system-skilled-advisor/feature-catalog/auto-indexing/anti-stuffing.md",
     ".skilled/skills/system-skilled-advisor/feature-catalog/auto-indexing/derived-extraction.md",
     ".skilled/skills/system-skilled-advisor/feature-catalog/auto-indexing/df-idf-corpus.md",
@@ -8369,6 +8371,7 @@
     ".skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/advisor-status.md",
     ".skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/advisor-validate.md",
     ".skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/compat-entrypoint.md",
+    ".skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/legacy-name-compat.md",
     ".skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/skill-advisor-cli.md",
     ".skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/skill-graph-query.md",
     ".skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/skill-graph-scan.md",
@@ -8430,6 +8433,7 @@
     ".skilled/skills/system-skilled-advisor/manual-testing-playbook/compat-and-disable/daemon-absent-fallback.md",
     ".skilled/skills/system-skilled-advisor/manual-testing-playbook/compat-and-disable/force-local-force-native.md",
     ".skilled/skills/system-skilled-advisor/manual-testing-playbook/compat-and-disable/global-disable-flag.md",
+    ".skilled/skills/system-skilled-advisor/manual-testing-playbook/compat-and-disable/legacy-name-acceptance.md",
     ".skilled/skills/system-skilled-advisor/manual-testing-playbook/compat-and-disable/python-shim-stdin.md",
     ".skilled/skills/system-skilled-advisor/manual-testing-playbook/lifecycle-routing/age-haircut.md",
     ".skilled/skills/system-skilled-advisor/manual-testing-playbook/lifecycle-routing/archive-handling.md",
@@ -30171,7 +30175,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "e120f62c854b5afe11721f47fd94e62bdb94be11dd53d16a0bd8688cfac0803c",
+  "manifestHash": "d4834b2f7ce31756d32e0c3747b81fa0095e436f52e57ed472a9f855f7138ba8",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
