@@ -28,7 +28,7 @@ import { BOT_UNKNOWN_REPLY as TELEGRAM_BOT_UNKNOWN_REPLY, createTelegramTranspor
 import { BOT_UNKNOWN_REPLY as TERMINAL_BOT_UNKNOWN_REPLY, createTerminalTransport } from '../lib/channel-terminal.js';
 import { BOT_UNKNOWN_REPLY as WHATSAPP_BOT_UNKNOWN_REPLY, createWhatsAppTransport } from '../lib/channel-whatsapp.js';
 import { acquireListenLease, listenLeaseFile, readSeenRecord, redactToken, releaseListenLease, REPLIES } from '../lib/channel.js';
-import { conversationFile, CONVERSATION_LABEL, readConversation } from '../lib/conversation.js';
+import { appendMessage, conversationFile, CONVERSATION_LABEL, humanMessage, readConversation, TRANSCRIPT_MAX_MESSAGES } from '../lib/conversation.js';
 import { listNeedsYouItems, readNeedsYouItem } from '../lib/needs-you.js';
 import { queuePaths } from '../lib/request-queue.js';
 import { readRunRecord } from '../lib/run-record.js';
@@ -1167,6 +1167,56 @@ describe('transport terminal', () => {
     expect(out.text()).toContain('digest › hi there');
     expect(pushed).toHaveLength(1);
     expect(terminal.status().running).toBe(false);
+  });
+
+  it('accepts a long body with a full conversation instead of refusing the message', async () => {
+    const world = temporaryStateRoot();
+    mkdirSync(join(world.checkoutRoot, 'bots', 'digest'), { recursive: true });
+    writeFileSync(
+      join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'),
+      `---\nid: digest\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\n---\n${'b'.repeat(27_000)}\n`,
+    );
+
+    // The conversation is already at the block's own cap, so the new message joins a full block.
+    const file = conversationFile(world.stateRoot, world.identity, 'terminal-ada');
+    if (!file.ok) throw new Error(file.reason);
+    for (let index = 0; index < TRANSCRIPT_MAX_MESSAGES; index += 1) {
+      const stored = humanMessage({
+        id: `msg-s${index}`,
+        conversationId: 'terminal-ada',
+        botId: 'digest',
+        text: 'z'.repeat(166),
+        by: 'ada',
+        at: new Date('2026-11-25T21:12:00.000Z'),
+      });
+      const appended = appendMessage(file.value, stored);
+      if (!appended.ok) throw new Error(appended.reason);
+    }
+
+    const drained: string[] = [];
+    const out = collect();
+    const terminal = createTerminalTransport({
+      stateRoot: world.stateRoot,
+      identity: world.identity,
+      checkoutRoot: world.checkoutRoot,
+      env: world.env,
+      resolveEnv: world.env,
+      osUser: 'ada',
+      input: Readable.from(['what changed?\n']),
+      output: out,
+      listOpen: () => [],
+      knownSecrets: () => ({ ok: true, value: new Map() }),
+      drainRequest: async (requestId) => {
+        drained.push(requestId);
+        return { botId: 'digest', text: 'hi there' };
+      },
+    });
+
+    await terminal.start({ push: () => {} });
+
+    expect(out.text()).not.toContain('prompt-over-budget');
+    expect(drained).toHaveLength(1);
+    expect(out.text()).toContain('digest › hi there');
   });
 });
 
