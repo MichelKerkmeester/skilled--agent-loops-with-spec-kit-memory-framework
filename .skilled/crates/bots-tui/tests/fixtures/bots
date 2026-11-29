@@ -230,6 +230,10 @@ if [ "$VERB" = "chat" ]; then
         ;;
     esac
 
+    # The real verb prints this once the send is accepted, so a refusal or a
+    # usage exit prints no progress line.
+    printf '· %s · working…\n' "$CHAT_BOT" >&2
+
     CHAT_REPLY="fixture reply"
     CHAT_EXIT=0
     case "$SCENARIO" in

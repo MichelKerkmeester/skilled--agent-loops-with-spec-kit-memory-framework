@@ -460,6 +460,21 @@ fn chat_stderr_path() -> PathBuf {
     ))
 }
 
+/// The stderr a chat send leaves once the progress line it prints before the drain is dropped.
+///
+/// The screen draws that line itself, so reading it back would put the progress text in the
+/// status row.
+fn without_progress(stderr: &str) -> String {
+    stderr
+        .lines()
+        .filter(|line| {
+            let line = line.trim();
+            !(line.starts_with("· ") && line.ends_with(" · working…"))
+        })
+        .collect::<Vec<&str>>()
+        .join("\n")
+}
+
 /// Runs one chat send and waits for it with no deadline, because a bot run lasts as long as its own bound.
 ///
 /// The child leads its own process group, so a signal to the screen's group does not stop the
@@ -514,6 +529,7 @@ pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, C
         .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
         .unwrap_or_default();
     let _ = std::fs::remove_file(&stderr_path);
+    let stderr = without_progress(&stderr);
 
     match code {
         2 | 4 => Err(ChatError {
@@ -1059,6 +1075,35 @@ mod tests {
         let error = chat_send(&program, &bot, "ship it").expect_err("exit 2 appended nothing");
         assert_eq!(error.kind, FailKind::Exit(2));
         assert_eq!(error.line, "bots: chat: the message is empty");
+    }
+
+    #[test]
+    fn progress_line_never_becomes_the_warning() {
+        let only_progress = without_progress("· hello · working…\n");
+        assert_eq!(first_line(&only_progress), None);
+
+        let with_failure = without_progress("· hello · working…\nbots: x\n");
+        assert_eq!(first_line(&with_failure), Some("bots: x".to_string()));
+    }
+
+    #[test]
+    fn chat_send_drops_the_progress_line() {
+        let dir = test_dir("chat-send-drops-the-progress-line");
+        let program = test_program(&dir.join("calls.log"), "ok");
+        let bot = BotId("hello".to_string());
+        let outcome = chat_send(&program, &bot, "ship it").expect("the fixture answers");
+        assert_eq!(outcome.code, 0);
+        assert_eq!(outcome.warning, None);
+    }
+
+    #[test]
+    fn chat_send_failure_warning_has_no_progress_line() {
+        let dir = test_dir("chat-send-failure-warning-has-no-progress-line");
+        let program = test_program(&dir.join("calls.log"), "chat-fail");
+        let bot = BotId("hello".to_string());
+        let outcome = chat_send(&program, &bot, "ship it").expect("exit 1 appended a reply");
+        let warning = outcome.warning.expect("the failure names a line");
+        assert!(!warning.contains("working…"), "{warning}");
     }
 
     #[test]
