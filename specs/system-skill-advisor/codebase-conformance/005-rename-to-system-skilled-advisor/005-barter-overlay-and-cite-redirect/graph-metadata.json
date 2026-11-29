@@ -32,14 +32,13 @@
       "specs"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
-      "barter/ai-speckit/overlays/overlay-manifest.json"
+      ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json"
     ],
     "entities": [
       {
@@ -73,13 +72,13 @@
         "source": "derived"
       },
       {
-        "name": "overlay-manifest.json",
-        "kind": "config",
-        "path": "barter/ai-speckit/overlays/overlay-manifest.json",
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Feature Specification",
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -104,12 +103,6 @@
       },
       {
         "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Problem Statement Frozen",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -169,13 +162,13 @@
         "source": "derived"
       },
       {
-        "name": "Phase 1: Setup",
-        "kind": "heading",
+        "name": "both",
+        "kind": "key_phrase",
         "path": "tasks.md",
         "source": "derived"
       },
       {
-        "name": "Phase 2: Implementation",
+        "name": "Phase 1: Setup",
         "kind": "heading",
         "path": "tasks.md",
         "source": "derived"
@@ -185,11 +178,17 @@
         "kind": "proper_noun",
         "path": "implementation-summary.md",
         "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Frozen docs under `specs/` keep citing `.skilled/skills/system-skill-advisor/...` on purpose, and none of the 43 redirect rows that mention the old id maps the live root, so those citations stop resolving after the move",
     "created_at": "2026-11-29T11:38:28Z",
-    "last_save_at": "2026-11-29T11:52:47.097Z",
+    "last_save_at": "2026-11-29T14:05:29.653Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -198,13 +197,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:53921e438d5471c62e87a0a611e20efe2bbaa661e9091c63b69e477c3ec16122",
+    "source_fingerprint": "sha256:33af54bdf87d273ab66d9c9e913524a8568e495787e11160ce098705379b3b7d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8044201c003cff9d1c1e70c83c6480d2d1b6cf7acde82ef7ba71a84d3fa28947",
+      "spec.md": "8de9ed7dd1145a1148dbe8d0e0304584d6e119f4d867b3a2f473c51f96f570b3",
       "plan.md": "84802d215a46dbc7616bfd693a9b738b370d131861cf326aff6cd8972209f723",
-      "tasks.md": "dae38f1a26204f7b2ea5a64d7f533c97c15f812510ff4c03fe00a02b44645587",
-      "implementation-summary.md": "ace565a9c945029e7b2ee1a4b6b0f38093da8e60d74ded0b024da2df17712a7b"
+      "tasks.md": "907ce078131fd9b889c3c509148b20a6b98e4c4dfb8a8a173f75786966b25416",
+      "implementation-summary.md": "342670415af3c2a9113f0a27695ba98927bda1343364b045221fc27439173d04"
     },
     "last_active_at": null
   }

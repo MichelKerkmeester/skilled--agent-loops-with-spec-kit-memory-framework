@@ -181,11 +181,11 @@ Deep research ran for this topic through `/deep:research:auto`. `research/resear
 
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
-| 1 | 001-skill-folder-move-and-identity/ | Workspace and daemon stop, `git mv` of the folder, launcher and plugin, 11 symlink retargets, identity sources, runtime code and tests inside the folder | draft |
-| 2 | 002-outside-path-consumers/ | 115 machine-read files outside the folder: launcher and IPC, build and freshness, hooks and plugins, doctor and create commands, CI filters, `.gitignore`, cleanup matchers and their tests | draft |
-| 3 | 003-prose-path-citations/ | 290 prose files, `AGENTS.md:64` first | draft |
-| 4 | 004-rebuilds-and-runtime-verification/ | The five rebuilds in order, then the per-runtime brief check, the doctor checks, CI on a pushed branch and the untracked-file check | draft |
-| 5 | 005-barter-overlay-and-cite-redirect/ | Redirect row for the moved root, Barter overlay manifest rebase and repin | draft |
+| 1 | 001-skill-folder-move-and-identity/ | Workspace and daemon stop, `git mv` of the folder, launcher and plugin, 11 symlink retargets, identity sources, runtime code and tests inside the folder | complete |
+| 2 | 002-outside-path-consumers/ | 115 machine-read files outside the folder: launcher and IPC, build and freshness, hooks and plugins, doctor and create commands, CI filters, `.gitignore`, cleanup matchers and their tests | complete |
+| 3 | 003-prose-path-citations/ | 290 prose files, `AGENTS.md:64` first | complete |
+| 4 | 004-rebuilds-and-runtime-verification/ | The five rebuilds in order, then the per-runtime brief check, the doctor checks, CI on a pushed branch and the untracked-file check | in progress |
+| 5 | 005-barter-overlay-and-cite-redirect/ | Redirect row for the moved root, Barter overlay manifest rebase and repin | in progress |
 
 ### Phase Transition Rules
 

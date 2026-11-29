@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Open with a hook: what changed and why it matters. One paragraph, impact first."
+description: "The cite-drift table redirects the old advisor root to the new one; the Barter repin waits for the merge."
 trigger_phrases:
   - "barter overlay and cite redirect implementation summary"
 importance_tier: "normal"
@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/005-barter-overlay-and-cite-redirect"
     last_updated_at: "2026-11-29T11:38:29Z"
     last_updated_by: "template-author"
-    recent_action: "Initialize continuity block"
-    next_safe_action: "Replace template defaults on first save"
+    recent_action: "Redirect row added and verified"
+    next_safe_action: "Operator: merge, then rebase and repin the Barter overlay"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-005-barter-overlay-and-cite-redirect"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 40
     open_questions: []
     answered_questions: []
 ---
@@ -45,60 +45,58 @@ _memory:
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-<!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
 
-[YOUR_VALUE_HERE: Opening hook: 2-3 sentences on what changed and why it matters. Lead with impact.]
+The cite-drift redirect table now maps `.skilled/skills/system-skill-advisor/` to `.skilled/skills/system-skilled-advisor/`, so the drift scanner resolves old citations to the moved root. The Barter overlay rebase and repin wait for the merge commit.
 
 ### Phase 5: barter-overlay-and-cite-redirect
 
-[What this feature does and why it exists. 1-2 paragraphs. Use direct address.
-Explain what the user gains, not what files you touched.]
+The row carries the values the table's own derivation computed: 703 rename records at 0.9804 agreement.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| [YOUR_VALUE_HERE: path] | [YOUR_VALUE_HERE: Created/Modified/Deleted] | [YOUR_VALUE_HERE: What this change accomplishes] |
+| `.skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json` | Modified | One redirect row for the moved root |
 <!-- /ANCHOR:what-built -->
 
 ---
 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
-<!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-[YOUR_VALUE_HERE: How was this tested, verified and shipped? What was the rollout approach?]
+The derivation ran into a temporary file. Its row for the moved root was copied into the committed table at its sorted position, and the rest of its output was left out. The scanner then ran in advise mode against the new table and exited 0.
 <!-- /ANCHOR:how-delivered -->
 
 ---
 
 <!-- ANCHOR:decisions -->
 ## Key Decisions
-<!-- FILL: Write one decision per row. Give the reason, not the label. GOOD: Option over environment variable: one run can pick a different count without editing config. WEAK: Used the best approach. -->
 
 | Decision | Why |
 |----------|-----|
-| [YOUR_VALUE_HERE: What was decided] | [YOUR_VALUE_HERE: Active-voice rationale with specific reasoning] |
+| Insert only the derived row | A full rebuild would also add 18 unrelated rules and change 2 others, which belong to other renames |
+| Stop before Barter | The repin needs the merge commit, and the Barter tree is outside this worktree |
 <!-- /ANCHOR:decisions -->
 
 ---
 
 <!-- ANCHOR:verification -->
 ## Verification
-<!-- FILL: Write one check per row with the exact output. GOOD: `ls logs/archive | wc -l` after `--keep 3`: 3. After a plain run: 10. Suite: PASSED. WEAK: All tests pass. -->
 
 | Check | Result |
 |-------|--------|
-| [YOUR_VALUE_HERE: Validation, lint, tests, manual check] | [YOUR_VALUE_HERE: PASS/FAIL with specifics] |
+| Rename commit exists | `fb6136c9311` |
+| Redirect row present | jq count 1 |
+| Scanner run with the new table | exit 0 |
 <!-- /ANCHOR:verification -->
 
 ---
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-<!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **[YOUR_VALUE_HERE: Limitation]** [YOUR_VALUE_HERE: Specific detail with workaround if one exists.]
+1. **Barter not rebased.** T003 to T006 run after the merge: rebase the 23 old-root manifest lines, repin and read the overlay status.
+2. **The redirect table is behind its derivation.** A full rebuild would pick up 18 rules from other renames. That is a separate refresh.
 <!-- /ANCHOR:limitations -->
 
 ---
