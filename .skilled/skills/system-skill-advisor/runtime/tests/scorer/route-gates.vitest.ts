@@ -189,3 +189,62 @@ describe('read-only question about git history', () => {
     }
   });
 });
+
+describe('read-only prompt that carries a skill intent signal', () => {
+  const bots: SkillProjection = {
+    ...skill('system-skilled-bots'),
+    intentSignals: ['routine bots', 'what every bot is doing'],
+  };
+
+  it('lets a skill answer a list prompt that carries its two-word signal', () => {
+    expect(readOnlyRouteAllowed('list the routine bots with their start, outcome and failure streak', bots)).toBe(true);
+  });
+
+  it('keeps the floor on an explain prompt that carries the same phrase', () => {
+    expect(readOnlyRouteAllowed('explain what every bot is doing right now', bots)).toBe(false);
+  });
+
+  it('keeps the floor when the matching signal is one word', () => {
+    const singleWord: SkillProjection = { ...skill('system-skilled-bots'), intentSignals: ['bots'] };
+    expect(readOnlyRouteAllowed('list the bots', singleWord)).toBe(false);
+  });
+
+  it('yields to a read-only command bridge that lifts on the same prompt', () => {
+    expect(readOnlyRouteAllowed(
+      'list the routine bots with their start, outcome and failure streak',
+      bots,
+      true,
+    )).toBe(false);
+  });
+});
+
+describe('declared phrase written around a name', () => {
+  const projection = createFixtureProjection([
+    { ...skill('system-skilled-bots'), intentSignals: ['chat with the bot'] },
+    skill('sk-doc'),
+  ]);
+
+  function nearPhraseEvidence(prompt: string): string[] {
+    return scoreExplicitLane(prompt.toLowerCase(), projection)
+      .filter((match) => match.skillId === 'system-skilled-bots')
+      .flatMap((match) => match.evidence);
+  }
+
+  it('reads a name inside the phrase as the phrase itself', () => {
+    expect(nearPhraseEvidence('chat with the weekly-report bot')).toContain('author~:chat with the bot');
+  });
+
+  it('keeps the phrase off a prompt that names no bot', () => {
+    expect(nearPhraseEvidence('chat with the support team about the release')).not.toContain('author~:chat with the bot');
+  });
+
+  it('keeps the phrase off a name that fills a slot other than the id noun', () => {
+    const teamPhrase = createFixtureProjection([
+      { ...skill('system-skilled-bots'), intentSignals: ['chat with the team'] },
+    ]);
+    const evidence = scoreExplicitLane('chat with the support team', teamPhrase)
+      .filter((match) => match.skillId === 'system-skilled-bots')
+      .flatMap((match) => match.evidence);
+    expect(evidence).not.toContain('author~:chat with the team');
+  });
+});
