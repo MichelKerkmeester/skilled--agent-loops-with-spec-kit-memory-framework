@@ -52,9 +52,21 @@ bots-tui/
     +-- chat/                # the modules of the target with the same name, loaded by that target's .rs file
     +-- panes/               # the modules of the target with the same name, loaded by that target's .rs file
     +-- common/              # helpers the targets share through mod common
-    `-- fixtures/            # the bots file, a fake bots CLI every test runs instead of the real one
+    `-- fixtures/            # the bots file, a fake bots CLI the answer_flow, chat, cli_client, end_to_end and pty_smoke targets run instead of the real one
         `-- payloads/        # sample JSON payloads. CI diffs status, activity, inbox and routines against the payload contract samples, and the chat and grant samples feed the chat and answer tests
 ```
+
+Each code folder carries its own README:
+
+- [`src/README.md`](src/README.md): the binary's modules
+- [`src/view/README.md`](src/view/README.md): the frame drawing modules
+- [`tests/README.md`](tests/README.md): the integration test targets
+- [`tests/answer_flow/README.md`](tests/answer_flow/README.md): the answer flow test modules
+- [`tests/chat/README.md`](tests/chat/README.md): the chat tab test modules
+- [`tests/panes/README.md`](tests/panes/README.md): the pane test modules
+- [`tests/common/README.md`](tests/common/README.md): the shared test helpers
+- [`tests/fixtures/README.md`](tests/fixtures/README.md): the fake bots CLI
+- [`tests/fixtures/payloads/README.md`](tests/fixtures/payloads/README.md): the sample JSON payloads
 
 ---
 
@@ -218,7 +230,7 @@ cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
 cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --release --test pty_smoke
 ```
 
-The last command runs the release binary in a pseudo-terminal and approves one item. Every test reads the fake CLI at `tests/fixtures/bots`.
+The last command runs the release binary in a pseudo-terminal and approves one item. The `answer_flow`, `chat`, `cli_client`, `end_to_end` and `pty_smoke` targets run the fake bots CLI at `tests/fixtures/bots` instead of the real one, and `panes` and `render_keys` draw from states the tests build, so they start no CLI at all.
 
 ---
 

@@ -100,6 +100,7 @@ Of the 18 findings the fifth runs left open, 17 were fixed in the docs after tho
 | `.skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md` | Created | The product-voice reference that replaces the five crate design docs |
 | `.skilled/skills/system-skilled-bots/feature-catalog/` | Modified | Nine new entries for the parity features plus fixes to the existing ones |
 | `.skilled/crates/bots-tui/design/` | Modified | Five design docs removed, a README added, the two frame fixtures kept |
+| `.skilled/crates/bots-tui/src/`, `src/view/`, `tests/` and its `answer_flow/`, `chat/`, `common/`, `fixtures/`, `fixtures/payloads/` and `panes/` folders | Created | A code-folder `README.md` in each, and link lines in `.skilled/crates/bots-tui/README.md` and `.skilled/crates/README.md` |
 | `.github/workflows/bots-runtime.yml` | Modified | The design guard diffs only the two frame fixtures |
 | `.skilled/commands/bots/` and `.skilled/commands/README.txt` | Modified | The four bots commands name every verb their mode runs |
 | `.skilled/bin/bots.cjs` | Modified | Two USAGE help lines, no code |
@@ -108,6 +109,10 @@ Of the 18 findings the fifth runs left open, 17 were fixed in the docs after tho
 | `scratch/rebuttals.md` | Created | One heading per finding the last runs settled by disposition |
 | `scratch/review-intake.md` | Created | One line per review-store row routed to this phase |
 | `evidence/` | Modified | The last run of each command, copied |
+
+### Follow-up: a code README in every crate folder
+
+The operator found that the crate's code folders had no README: only the crates root, `bots-tui/` and `bots-tui/design/` carried one. Nine folders now carry a code-folder README written through `/create:readme` from the code they describe, one Vibe `deepseek-flash` worker per README (REQ-012, T032, CHK-058, AC-012). `bots-tui/README.md` links all nine and `.skilled/crates/README.md` links the `src/` and `tests/` ones. The payloads README says that CI diffs `status.json`, `activity.json`, `inbox.json` and `routines.json` against the screen's payload contract samples and that the other nine samples are owned in the crate, because only those four have a source. Every reader opens a payload by name, so the README beside the JSON files changes no test.
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -180,6 +185,8 @@ The gate is `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh s
 | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` | 148, 24, 41, 8, 2, 51 with 1 ignored, 1 and 17 passed |
 | `post-commit-leg.test.sh` | 30 passed |
 | The two design guard diffs run by hand | both exit 0 |
+| Follow-up: every crate folder holds a README, and the nine new ones validate | the folder loop printed nothing, `validate_document.py --no-exclude` printed `VALID` on all nine, `check_readme_references.py` and `check_derived_readme_counts.py` each printed `SUMMARY files=9 pass=9 fail=0`, the product-voice `rg` exited 1 on all nine and `extract_structure.py` scored them 83 to 87 |
+| Follow-up: `cargo test --locked` for the bots-tui crate | exit 0, with 148, 24, 41, 8, 2, 51 with 1 ignored, 1 and 17 passed, equal to the baseline |
 <!-- /ANCHOR:verification -->
 
 ---

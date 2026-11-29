@@ -50,6 +50,8 @@ crates/
     `-- tests/           # The crate tests and the fake bots CLI they read
 ```
 
+The crate's code folders each carry a README, starting at [`bots-tui/src/README.md`](bots-tui/src/README.md) and [`bots-tui/tests/README.md`](bots-tui/tests/README.md).
+
 ---
 
 ## 4. CRATES
