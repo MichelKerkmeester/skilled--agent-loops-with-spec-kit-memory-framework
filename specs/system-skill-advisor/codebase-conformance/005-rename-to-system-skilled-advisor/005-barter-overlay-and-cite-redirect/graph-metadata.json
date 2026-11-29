@@ -38,7 +38,9 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json"
+      ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
+      "barter/ai-speckit/overlays/overlay-manifest.json",
+      "scratch/repin.txt"
     ],
     "entities": [
       {
@@ -69,6 +71,18 @@
         "name": "cite-drift-redirects.json",
         "kind": "config",
         "path": ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-manifest.json",
+        "kind": "config",
+        "path": "barter/ai-speckit/overlays/overlay-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "repin.txt",
+        "kind": "file",
+        "path": "scratch/repin.txt",
         "source": "derived"
       },
       {
@@ -172,23 +186,11 @@
         "kind": "heading",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Implementation Summary",
-        "kind": "proper_noun",
-        "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "Spec Folder",
-        "kind": "proper_noun",
-        "path": "implementation-summary.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Frozen docs under `specs/` keep citing `.skilled/skills/system-skill-advisor/...` on purpose, and none of the 43 redirect rows that mention the old id maps the live root, so those citations stop resolving after the move",
     "created_at": "2026-11-29T11:38:28Z",
-    "last_save_at": "2026-11-29T14:05:29.653Z",
+    "last_save_at": "2026-11-29T18:00:59.998Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -197,12 +199,12 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:33af54bdf87d273ab66d9c9e913524a8568e495787e11160ce098705379b3b7d",
+    "source_fingerprint": "sha256:f371064ddb1046c3e48c7656297dfb0681fc511b2ae8d0374811c3523b00bc37",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "8de9ed7dd1145a1148dbe8d0e0304584d6e119f4d867b3a2f473c51f96f570b3",
       "plan.md": "84802d215a46dbc7616bfd693a9b738b370d131861cf326aff6cd8972209f723",
-      "tasks.md": "907ce078131fd9b889c3c509148b20a6b98e4c4dfb8a8a173f75786966b25416",
+      "tasks.md": "d3325ad51916e3b0ea9b1861a307b1c603773a89595d19e73da5b3db1051980a",
       "implementation-summary.md": "342670415af3c2a9113f0a27695ba98927bda1343364b045221fc27439173d04"
     },
     "last_active_at": null

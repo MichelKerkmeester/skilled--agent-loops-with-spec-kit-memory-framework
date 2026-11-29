@@ -57,6 +57,9 @@ _memory:
 | Q013 | Cursor we skip | AC-003 drops the Cursor live session. Claude Code was also checked live; DSH's dispatch shape skips the brief by design, so its live check is open. | Cursor's host loader is not live-checked | AC-003 |
 | Q014 | Accept the hook check (Recommended) | DSH counts for AC-003 through its passing headless hook check, because a dispatched DSH run is a fan-out leaf whose advisor hook skips the brief by design. | No live DSH session | AC-003 |
 | Q015 | Full sequence (Recommended) | Push the closing evidence, back up the primary graph DB and stop the old daemon, merge PR #109, rebuild in the primary checkout, then phase 005 and the private alignment files. Rollback: revert the merge commit and restart the old launcher. | Main gains the rename | All phases |
+| D-011 | Barter re-pin stopped after two staged refusals; Barter overlays restored to HEAD | The phase plan names `/doctor:overlay repin`, and its engine cannot carry an overlay across a moved destination: the rebased manifest is refused at the old pin, and holding the four advisor entries out makes their old-path outputs unowned edits. Two failed stages, so the method goes back to the operator instead of a hand-built third. Plan said `--root barter/ai-speckit`; the vendored tree is `barter/ai-speckit/skilled`. | Phase 005 T003 to T006 stay blocked; Barter stays on pin b53cc3ffe3f | Phase 005 |
+| Q016 | Teach the engine renames (Recommended) | Barter gets the rename through a new packet that teaches overlay-engine.cjs a moved destination, then the planned /doctor:overlay re-pin. | Phase 005 waits on that packet | Phase 005 |
+| Q017 | Keep as is | The gh CLI stays on the MichelKerkmeester account. | None | None |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -524,6 +527,45 @@ Hold everything
 Answer:
 ```text
 Full sequence (Recommended)
+```
+
+### Q016
+<!-- source: claude:76b1c47b-e35c-453b-a643-426e724fa7bd:AskUserQuestion -->
+
+Question:
+```text
+How should Barter get the rename, given the overlay engine cannot carry an overlay whose destination upstream moved?
+```
+
+Options:
+```text
+Teach the engine renames (Recommended)
+Hand-rebase Barter once
+Leave Barter on old pin
+```
+
+Answer:
+```text
+Teach the engine renames (Recommended)
+```
+
+### Q017
+<!-- source: claude:76b1c47b-e35c-453b-a643-426e724fa7bd:AskUserQuestion -->
+
+Question:
+```text
+Switch the gh CLI back to michelkerkmeester-barter?
+```
+
+Options:
+```text
+Switch back
+Keep as is
+```
+
+Answer:
+```text
+Keep as is
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
