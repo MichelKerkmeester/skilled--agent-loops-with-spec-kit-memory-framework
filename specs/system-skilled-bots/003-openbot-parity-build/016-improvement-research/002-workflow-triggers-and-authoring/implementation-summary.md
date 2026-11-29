@@ -124,7 +124,7 @@ None taken. Both lineages succeeded on their first run, so neither fallback step
 | AC-004 and AC-005: ranked table | header `1`, rows `20`, seven-cell rows `20`, value and cost `20`, cited `20` |
 | AC-006: nothing outside this folder | `0` |
 | AC-008: three sources | runtime `37`, OpenBot `6`, URLs `21` |
-| AC-011: seven areas | webhook `25`, polling `7`, signature `11`, replay `13`, bots:author `7`, recipe `19`, doctor:bots `7`, advisor `7` |
+| AC-011: seven areas | webhook `25`, polling `7`, signature `11`, replay `13`, bots:author `7`, recipe `20`, doctor:bots `7`, advisor `8` |
 | AC-009 and AC-010: exclusions | `0` and `0`, and every row read by hand |
 | AC-007: strict validation | `RESULT: PASSED` |
 | Read-only on the product | State root, launchd and the `skilled-bots` keychain item (exit 44) unchanged across the run, and no lineage ran `bots` |
