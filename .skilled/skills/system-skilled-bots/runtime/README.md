@@ -72,6 +72,10 @@ The `node_modules/` folder is the installed dependency root and is not part of t
 | `vitest.config.ts` | Node environment, a 30 second test timeout and an include pattern that collects only the .vitest.ts files under `tests/`. |
 | `package-lock.json` | Locks the dependency tree for reproducible installs. |
 
+<!-- readme-check
+allow-count two scripts | the two scripts are named in the same sentence, typecheck and test, and live in package.json rather than in this folder
+-->
+
 ---
 
 ## 5. ENTRYPOINTS

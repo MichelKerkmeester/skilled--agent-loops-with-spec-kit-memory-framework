@@ -1,7 +1,7 @@
 ---
 title: "BOT-057 -- Both byte caps refuse before the prompt is built"
 description: "This scenario proves the two byte caps on skill bodies, 16,384 bytes for one body and 20,480 bytes for the list, that neither cap truncates, that the list cap names the skill that crossed the line, that a duplicate name and a name outside the grammar are refused at parse time, and that the checker reports the two budget invariants without a run."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-057 -- Both byte caps refuse before the prompt is built
@@ -25,7 +25,7 @@ A cap that truncates is worse than no cap, because a truncated body reads as a c
 - Objective: Prove both caps, the no-truncation rule, the named crossing skill, the two parse refusals and the two checker invariants.
 - Real user request: `Show me the skill size caps refusing, tell me which skill crossed the list cap, and show me a duplicate name refused.`
 - Prompt: `Show me the skill size caps refusing, tell me which skill crossed the list cap, and show me a duplicate name refused.`
-- Expected execution process: build four bodies at exact byte counts and five bots, run the bot at each cap, run the bot one byte over each cap, run the duplicate and the bad name, then run the checker.
+- Expected execution process: build five bodies at exact byte counts and five bots, run the bot at each cap, run the bot one byte over each cap, run the duplicate and the bad name, then run the checker.
 - Expected signals: the body at 16,384 bytes runs, the body at 16,385 bytes exits 4 with `skill-too-large`, the list at 20,481 bytes exits 4 with `skills-over-budget` naming `pb-sum-b`, the duplicate exits 4 with `definition-malformed` and the detail `skills-duplicate`, the bad name exits 4 with `definition-malformed` and the detail `skills-name-invalid`, and the checker prints one `FAIL: skills-too-large` line and one `FAIL: skills-over-budget` line.
 - Desired user-visible outcome: the operator sees each cap refuse at its exact byte, sees the crossing skill named and sees no truncated body reach a child.
 - Pass/fail: PASS if each cap refuses one byte over and accepts at the byte, the list refusal names `pb-sum-b`, both parse reasons surface and the checker reports both invariants. FAIL if a cap truncates, if the list refusal names no skill, if a parse reason is missing or if the checker exits 0.

@@ -22,6 +22,7 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 | `channel_args` | Yes | Required for channel. The subverb and its operands, passed after channel: link, unlink, roster, list, send, drain or listen. |
 | `fact` | Yes | Required for remember. The fact to add, passed as the first argument. |
 | `run_id` | Yes | Required for skill propose. The finished run id, passed after propose. |
+| `as` | No | Optional for run, passed as --as <name>. Records who started the run as the run record's actor. Without it the run records the OS user. |
 | `repo` | No | Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory. |
 
 ### Consolidated Prompt Template
@@ -38,6 +39,7 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 - channel_args: [value or default]
 - fact: [value or default]
 - run_id: [value or default]
+- as: [value or default]
 - repo: [value or default]
 
 Reply with the missing value, or "go" to proceed.
@@ -47,7 +49,7 @@ Reply with the missing value, or "go" to proceed.
 
 ```text
 /bots:run needs a missing input: [field].
-Usage: /bots:run <bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer <item-id> <text>|chat <bot-id> --message <text>|channel <subverb>|remember <fact>|skill propose <run-id>> [--repo <path>] [:auto|:confirm]
+Usage: /bots:run <bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer <item-id> <text>|chat <bot-id> --message <text>|channel <subverb>|remember <fact>|skill propose <run-id>> [--as <name>] [--repo <path>] [:auto|:confirm]
 
 STATUS=FAIL ERROR="Missing required input: [field]"
 ```

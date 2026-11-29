@@ -140,7 +140,19 @@
     "apps a bot may reach",
     "what every bot is doing",
     "routine bots with their failure streak",
-    "where the bot ran"
+    "where the bot ran",
+    "manage bot channels",
+    "remember for the bot",
+    "propose a bot skill",
+    "bot's memory",
+    "in the bot's memory",
+    "keep the bot thread",
+    "bot once now",
+    "run the bot once",
+    "bot once",
+    "skill from the finished bot run",
+    "skill from the bot run",
+    "bot routines"
   ],
   "derived": {
     "trigger_phrases": [

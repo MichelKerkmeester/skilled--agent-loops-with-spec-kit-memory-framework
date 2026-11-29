@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-bots"
   - "skilled bots hub"
   - "headless bots"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # system-skilled-bots
@@ -76,7 +76,7 @@ The tie-break order is status, author, schedule, then run, so a request that nam
 
 ### Code standards
 
-The `.skilled/crates/bots-tui` Rust crate is written and reviewed against `sk-code` through its `sk-code-skilled` surface, so its rules are [`references/rust/`](../sk-code/sk-code-skilled/references/rust/) and [`assets/checklists/rust-checklist/`](../sk-code/sk-code-skilled/assets/checklists/rust-checklist/). That surface holds no rendering or terminal-state rules for ratatui or crossterm yet, so the screen's own layout and state rules live in the crate.
+The `.skilled/crates/bots-tui` Rust crate is written and reviewed against `sk-code` through its `sk-code-skilled` surface, so its rules are [`references/rust/`](../sk-code/sk-code-skilled/references/rust/) and [`assets/checklists/rust-checklist/`](../sk-code/sk-code-skilled/assets/checklists/rust-checklist/). That surface holds no rendering or terminal-state rules for ratatui or crossterm yet, so read [`bots-status/references/terminal-screen.md`](bots-status/references/terminal-screen.md) for how the screen draws and holds its state.
 
 ---
 

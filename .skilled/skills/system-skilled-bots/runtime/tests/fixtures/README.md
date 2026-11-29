@@ -122,3 +122,10 @@ Expected result: every suite passes and Vitest exits 0.
 - [Runtime tests](../README.md)
 - [Runtime library](../../lib/README.md)
 - [Checker fixtures](../../../scripts/fixtures/README.md)
+
+<!-- readme-check
+allow-count Four files | the four signal recordings sit in channels/, which the sentence above names, not in this folder
+allow-count Seven files | the seven slack recordings sit in channels/, which the sentence above names, not in this folder
+allow-count Ten files | the ten telegram recordings sit in channels/, which the sentence above names, not in this folder
+allow-count Seven files | the seven whatsapp recordings sit in channels/, which the sentence above names, not in this folder
+-->

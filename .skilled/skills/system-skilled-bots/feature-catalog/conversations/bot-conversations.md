@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots chat"
   - "chat transcript"
   - "at-bot routing"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Bot conversations (bots chat)
@@ -35,7 +35,7 @@ A stored message keeps its line feeds and drops every other control character, s
 
 ### At-Bot Routing
 
-A message that starts with `@<bot-id>` routes to that bot for that one message and never changes the conversation's own bot. Only the first token can address, the token must name an authored bot with a `BOT.md`, and the address stays in the stored text so the bot reads who was addressed. A name with no `BOT.md` is refused `bot-unknown` with exit 4 and appends nothing, and an address with nothing after it is refused as an empty message.
+A message that starts with `@<bot-id>` routes to that bot for that one message and never changes the conversation's own bot. Only the first token can address, the token must name an authored bot with a `BOT.md`, and the address stays in the stored text so the bot reads who was addressed. A name with no `BOT.md` is refused `bot-unknown` with exit 4, and an address with nothing after it is refused `address-without-message` with exit 2. Neither appends a line.
 
 ### The Prompt Block
 

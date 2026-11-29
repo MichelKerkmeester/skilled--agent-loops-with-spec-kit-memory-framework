@@ -38,6 +38,7 @@ inputs:
   channel_args: "Required for channel. The subverb and its operands, passed after channel: link, unlink, roster, list, send, drain or listen."
   fact: "Required for remember. The fact to add, passed as the first argument."
   run_id: "Required for skill propose. The finished run id, passed after propose."
+  as: "Optional for run, passed as --as <name>. Records who started the run as the run record's actor. Without it the run records the OS user."
   repo: "Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory."
 
 execution:
@@ -45,7 +46,7 @@ execution:
     - "Check that .skilled/bin/bots.cjs exists. If it is missing, report its path and stop with STATUS=FAIL."
     - "Load .skilled/skills/system-skilled-bots/bots-run/SKILL.md and follow its workflow."
     - "Run exactly one verb, the one the resolved verb names, from the matching step below."
-    - "When the verb is run, run node .skilled/bin/bots.cjs run {bot_id} --repo \"{repo}\"."
+    - "When the verb is run, run node .skilled/bin/bots.cjs run {bot_id} --repo \"{repo}\", and add --as {as} when as is given."
     - "When the verb is enqueue, run node .skilled/bin/bots.cjs enqueue {bot_id} --source {source} --key {key} --repo \"{repo}\"."
     - "When the verb is drain, run node .skilled/bin/bots.cjs drain --repo \"{repo}\"."
     - "When the verb is answer, run node .skilled/bin/bots.cjs answer {item_id} \"{answer_text}\" --repo \"{repo}\"."

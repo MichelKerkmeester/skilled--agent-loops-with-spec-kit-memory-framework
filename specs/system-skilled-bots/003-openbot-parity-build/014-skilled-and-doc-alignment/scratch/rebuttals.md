@@ -1,156 +1,255 @@
 # Rebuttals
 
-One heading per finding the last run of each command settled by disposition, as handed off to 015 or rebutted. Every other finding in those two runs was fixed in the docs after the run.
+One heading per finding the last run of each command settled by disposition, as handed off to 015 or rebutted. Every other finding in those two runs was fixed in the docs after the run. Earlier runs' handoffs that the last runs did not raise again are listed in implementation-summary.md.
 
 ## L4-1
-
-- Status: handed_off
-- Severity: P1
-- Phase: 009
-- File: .skilled/skills/system-skilled-bots/runtime/lib/README.md:69
-- Reason: Handed to 015 because runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the runner row's run order lacks the completed switch and the skills step.
-- Evidence: the local-doc-alignment run 20261128T234011Z findings.json carries L4-1 and its re-aggregated report.md counts it handed off
-
-## L4-2
-
-- Status: handed_off
-- Severity: P1
-- Phase: 011
-- File: .skilled/skills/system-skilled-bots/runtime/lib/README.md:74
-- Reason: Handed to 015 because runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the delivery row still says desktop is the one channel.
-- Evidence: the local-doc-alignment run 20261128T234011Z findings.json carries L4-2 and its re-aggregated report.md counts it handed off
-
-## L4-3
-
-- Status: handed_off
-- Severity: P1
-- Phase: 007
-- File: .skilled/skills/system-skilled-bots/runtime/lib/README.md:47
-- Reason: Handed to 015 because runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the FILES table and topology have no apps.ts or contract.ts row.
-- Evidence: the local-doc-alignment run 20261128T234011Z findings.json carries L4-3 and its re-aggregated report.md counts it handed off
-
-## L4-4
 
 - Status: handed_off
 - Severity: P2
 - Phase: 011
 - File: .skilled/skills/system-skilled-bots/runtime/lib/README.md:15
 - Reason: Handed to 015 because runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the overview still counts 32 modules.
-- Evidence: the local-doc-alignment run 20261128T234011Z findings.json carries L4-4 and its re-aggregated report.md counts it handed off
+- Evidence: the local-doc-alignment run 20261129T020827Z findings.json carries L4-1 and its re-aggregated report.md counts it handed off
 
-## L1-2
+## L4-2
 
 - Status: handed_off
 - Severity: P1
+- Phase: 007
+- File: .skilled/skills/system-skilled-bots/runtime/lib/README.md:47
+- Reason: Handed to 015 because runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the FILES table has no apps.ts or contract.ts row.
+- Evidence: the local-doc-alignment run 20261129T020827Z findings.json carries L4-2 and its re-aggregated report.md counts it handed off
+
+## L4-3
+
+- Status: handed_off
+- Severity: P1
+- Phase: 011
+- File: .skilled/skills/system-skilled-bots/runtime/lib/README.md:74
+- Reason: Handed to 015 because runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the delivery row still says desktop is the one channel.
+- Evidence: the local-doc-alignment run 20261129T020827Z findings.json carries L4-3 and its re-aggregated report.md counts it handed off
+
+## L1-1
+
+- Status: handed_off
+- Severity: P2
 - Phase: 003
-- File: .skilled/crates/bots-tui/design/mockups.md:321
+- File: .skilled/crates/bots-tui/design/mockups.md:50
 - Reason: Handed to 015 because the crate mockups.md frame must stay byte-equal to its spec-folder source, which the CI design guard diffs and this phase keeps unchanged, so 015 changes the frame and its source together.
-- Evidence: the local-doc-alignment run 20261128T234011Z findings.json carries L1-2 and its re-aggregated report.md counts it handed off
+- Evidence: the local-doc-alignment run 20261129T020827Z findings.json carries L1-1 and its re-aggregated report.md counts it handed off
 
-## L1-3
-
-- Status: handed_off
-- Severity: P2
-- Phase: 010
-- File: .skilled/crates/bots-tui/design/chat-mockups.md:15
-- Reason: Handed to 015 because the crate chat-mockups.md must stay byte-equal to its spec-folder source, which the CI design guard diffs and this phase keeps unchanged, so 015 changes the fixture and its source together.
-- Evidence: the local-doc-alignment run 20261128T234011Z findings.json carries L1-3 and its re-aggregated report.md counts it handed off
-
-## L2-4
-
-- Status: rebutted
-- Severity: P2
-- Phase: 014
-- File: .skilled/skills/sk-git/assets/worktree-checklist.md:57
-- Reason: the file is an sk-git asset that no bots doc names, and this phase writes only the bots docs its spec lists, so the finding is outside the phase scope.
-- Evidence: the local-doc-alignment run 20261128T234011Z findings.json carries L2-4 and its re-aggregated report.md counts it rebutted
-
-## F1
-
-- Status: handed_off
-- Severity: P2
-- Phase: 006
-- File: .skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:9
-- Reason: Handed to 015 because a phase label in a code comment of approval-ladder.ts is code, so 015 fixes it.
-- Evidence: the local-skilled-alignment run 20261128T234011Z findings.json carries F1 and its re-aggregated report.md counts it handed off
-
-## F2
-
-- Status: handed_off
-- Severity: P2
-- Phase: 006
-- File: .skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:32
-- Reason: Handed to 015 because a phase label in a code comment of approval-ladder.ts is code, so 015 fixes it.
-- Evidence: the local-skilled-alignment run 20261128T234011Z findings.json carries F2 and its re-aggregated report.md counts it handed off
-
-## F3
-
-- Status: handed_off
-- Severity: P2
-- Phase: 001
-- File: .skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:759
-- Reason: Handed to 015 because a phase label in a test comment of cli-run.vitest.ts is test code, so 015 fixes it.
-- Evidence: the local-skilled-alignment run 20261128T234011Z findings.json carries F3 and its re-aggregated report.md counts it handed off
-
-## F4
-
-- Status: handed_off
-- Severity: P2
-- Phase: 006
-- File: .skilled/bin/bots.cjs:253
-- Reason: Handed to 015 because the grant-scope refusal message in bots.cjs is code that three test assertions pin, so 015 changes the message and its tests together.
-- Evidence: the local-skilled-alignment run 20261128T234011Z findings.json carries F4 and its re-aggregated report.md counts it handed off
-
-## F5
+## B-03
 
 - Status: handed_off
 - Severity: P2
 - Phase: 011
-- File: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:720
-- Reason: Handed to 015 because the REPLIES doc comment in channel.ts is code, so 015 fixes it.
-- Evidence: the local-skilled-alignment run 20261128T234011Z findings.json carries F5 and its re-aggregated report.md counts it handed off
+- File: .skilled/skills/system-skilled-bots/runtime/lib/README.md:15
+- Reason: Handed to 015 because runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the overview still counts 32 modules.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-03 and its re-aggregated report.md counts it handed off
 
-## F6
-
-- Status: handed_off
-- Severity: P2
-- Phase: 008
-- File: .skilled/bin/bots.cjs:1627
-- Reason: Handed to 015 because the echo-off prompt in bots.cjs stores a Ctrl-C or Ctrl-D byte typed after other characters, which is a code defect, so 015 fixes it.
-- Evidence: the local-skilled-alignment run 20261128T234011Z findings.json carries F6 and its re-aggregated report.md counts it handed off
-
-## E-01
+## B-04
 
 - Status: handed_off
 - Severity: P2
 - Phase: 007
-- File: .skilled/skills/system-skilled-bots/runtime/lib/README.md:15
-- Reason: Handed to 015 because runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the overview count and the missing apps.ts and contract.ts rows.
-- Evidence: the local-skilled-alignment run 20261128T234011Z findings.json carries E-01 and its re-aggregated report.md counts it handed off
+- File: .skilled/skills/system-skilled-bots/runtime/lib/README.md:45
+- Reason: Handed to 015 because runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the FILES table has no apps.ts or contract.ts row.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-04 and its re-aggregated report.md counts it handed off
 
-## C-1
+## B-05
+
+- Status: handed_off
+- Severity: P2
+- Phase: 009
+- File: .skilled/skills/system-skilled-bots/runtime/lib/README.md:69
+- Reason: Handed to 015 because runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the runner row lacks the completed switch and the skills step.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-05 and its re-aggregated report.md counts it handed off
+
+## B-06
+
+- Status: handed_off
+- Severity: P2
+- Phase: 011
+- File: .skilled/skills/system-skilled-bots/runtime/lib/README.md:74
+- Reason: Handed to 015 because runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the delivery row still says desktop is the one channel.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-06 and its re-aggregated report.md counts it handed off
+
+## C-06
+
+- Status: handed_off
+- Severity: P2
+- Phase: 011
+- File: .skilled/skills/system-skilled-bots/runtime/lib/README.md:80
+- Reason: Handed to 015 because runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: two code spans name state-root paths.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries C-06 and its re-aggregated report.md counts it handed off
+
+## A-01
+
+- Status: handed_off
+- Severity: P2
+- Phase: 002
+- File: .skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts:1
+- Reason: Handed to 015 because seven test files carry no module header, which is test code.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries A-01 and its re-aggregated report.md counts it handed off
+
+## A-02
+
+- Status: handed_off
+- Severity: P2
+- Phase: 007
+- File: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:266
+- Reason: Handed to 015 because bot-check.cjs reports an unparseable connector config as info and the installer preflight passes it, which is checker code.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries A-02 and its re-aggregated report.md counts it handed off
+
+## F-01
+
+- Status: handed_off
+- Severity: P2
+- Phase: 003
+- File: .skilled/crates/bots-tui/src/lib.rs:1
+- Reason: Handed to 015 because no crate source file carries the Rust module header and neither crate root declares a safety attribute, which is crate code.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries F-01 and its re-aggregated report.md counts it handed off
+
+## D-01
+
+- Status: handed_off
+- Severity: P1
+- Phase: 002
+- File: .skilled/skills/system-skilled-bots/graph-metadata.json:44
+- Reason: Handed to 015 because the advisor scorer floors a prompt that opens with show or list to 0.25 (system-skill-advisor/runtime/lib/scorer/text.ts:147 and fusion.ts:408) unless the prompt names the skill id or matches a read-only command keyword (fusion.ts:627), and the /bots:status hand row in projection.ts:845 carries three keywords, so the same words without the opening verb route to the status mode and the fix is scorer code.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries D-01 and its re-aggregated report.md counts it handed off
+
+## PRB-02
+
+- Status: handed_off
+- Severity: P1
+- Phase: 011
+- File: none
+- Reason: Handed to 015 because the advisor scorer floors a prompt that opens with show or list to 0.25 (system-skill-advisor/runtime/lib/scorer/text.ts:147 and fusion.ts:408) unless the prompt names the skill id or matches a read-only command keyword (fusion.ts:627), and the /bots:status hand row in projection.ts:845 carries three keywords, so the same words without the opening verb route to the status mode and the fix is scorer code.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries PRB-02 and its re-aggregated report.md counts it handed off
+
+## PRB-03
+
+- Status: handed_off
+- Severity: P1
+- Phase: 001
+- File: none
+- Reason: Handed to 015 because the advisor scorer floors a prompt that opens with show or list to 0.25 (system-skill-advisor/runtime/lib/scorer/text.ts:147 and fusion.ts:408) unless the prompt names the skill id or matches a read-only command keyword (fusion.ts:627), and the /bots:status hand row in projection.ts:845 carries three keywords, so the same words without the opening verb route to the status mode and the fix is scorer code.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries PRB-03 and its re-aggregated report.md counts it handed off
+
+## PRB-04
+
+- Status: handed_off
+- Severity: P1
+- Phase: 002
+- File: none
+- Reason: Handed to 015 because the advisor scorer floors a prompt that opens with show or list to 0.25 (system-skill-advisor/runtime/lib/scorer/text.ts:147 and fusion.ts:408) unless the prompt names the skill id or matches a read-only command keyword (fusion.ts:627), and the /bots:status hand row in projection.ts:845 carries three keywords, so the same words without the opening verb route to the status mode and the fix is scorer code.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries PRB-04 and its re-aggregated report.md counts it handed off
+
+## PRB-08
 
 - Status: rebutted
-- Severity: P2
+- Severity: P1
 - Phase: 014
-- File: .skilled/skills/system-skilled-bots/changelog/v1.0.0.0.md:1
-- Reason: release notes and changelog entries are written at release, the doc command skips changelogs by design and this phase's spec lists no changelog file, so the finding is outside the phase scope.
-- Evidence: the local-skilled-alignment run 20261128T234011Z findings.json carries C-1 and its re-aggregated report.md counts it rebutted
+- File: none
+- Reason: no mode runs bots secret by design, because set reads the value from a prompt with echo off, and the hub README and the hub ROUTER.md fallback both send a secret request to the operator's terminal.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries PRB-08 and its re-aggregated report.md counts it rebutted
 
-## E-04
+## D-04
 
 - Status: rebutted
-- Severity: P2
+- Severity: P1
 - Phase: 014
-- File: .skilled/skills/system-skilled-bots/manual-testing-playbook/schedule-lifecycle/schedule-install-held-and-removed.md:39
-- Reason: the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase.
-- Evidence: the local-skilled-alignment run 20261128T234011Z findings.json carries E-04 and its re-aggregated report.md counts it rebutted
+- File: .skilled/skills/system-skilled-bots/SKILL.md:27
+- Reason: no mode runs bots secret by design, because set reads the value from a prompt with echo off, and the hub README and the hub ROUTER.md fallback both send a secret request to the operator's terminal.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries D-04 and its re-aggregated report.md counts it rebutted
 
-## B-01
+## B-02
 
 - Status: rebutted
 - Severity: P1
 - Phase: 014
 - File: .skilled/skills/system-spec-kit/runtime/data/trigger-index.json:1
 - Reason: the trigger index is system-spec-kit's committed artifact, rebuilt by its own chore commit, and this phase's spec lists no file of it, so the finding is outside the phase scope.
-- Evidence: the local-skilled-alignment run 20261128T234011Z findings.json carries B-01 and its re-aggregated report.md counts it rebutted
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-02 and its re-aggregated report.md counts it rebutted
+
+## B-07
+
+- Status: rebutted
+- Severity: P1
+- Phase: 014
+- File: .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:1
+- Reason: the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-07 and its re-aggregated report.md counts it rebutted
+
+## B-08
+
+- Status: rebutted
+- Severity: P2
+- Phase: 014
+- File: .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:1
+- Reason: the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries B-08 and its re-aggregated report.md counts it rebutted
+
+## F-02
+
+- Status: rebutted
+- Severity: P2
+- Phase: 014
+- File: .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:1
+- Reason: the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries F-02 and its re-aggregated report.md counts it rebutted
+
+## F-03
+
+- Status: rebutted
+- Severity: P2
+- Phase: 014
+- File: .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:1
+- Reason: the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries F-03 and its re-aggregated report.md counts it rebutted
+
+## C-07
+
+- Status: rebutted
+- Severity: P1
+- Phase: 014
+- File: .skilled/skills/system-skilled-bots/changelog:1
+- Reason: release notes and changelog entries are written at release, the doc command skips changelogs by design and this phase's spec lists no changelog file, so the finding is outside the phase scope.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries C-07 and its re-aggregated report.md counts it rebutted
+
+## C-08
+
+- Status: rebutted
+- Severity: P1
+- Phase: 014
+- File: .skilled/changelog/skilled/v4.2.0.0.md:1
+- Reason: release notes and changelog entries are written at release, the doc command skips changelogs by design and this phase's spec lists no changelog file, so the finding is outside the phase scope.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries C-08 and its re-aggregated report.md counts it rebutted
+
+## F-06
+
+- Status: rebutted
+- Severity: P2
+- Phase: 014
+- File: .skilled/commands/assets/local-skilled-alignment/surface-map.yaml:44
+- Reason: the surface map is the alignment command's own operator-local asset outside this checkout's committed files, so its coverage is outside this phase.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries F-06 and its re-aggregated report.md counts it rebutted
+
+## D-05
+
+- Status: rebutted
+- Severity: P2
+- Phase: 014
+- File: .skilled/commands/assets/local-skilled-alignment/surface-map.yaml:276
+- Reason: the surface map is the alignment command's own operator-local asset outside this checkout's committed files, so its coverage is outside this phase.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries D-05 and its re-aggregated report.md counts it rebutted
+
+## C-11
+
+- Status: rebutted
+- Severity: P2
+- Phase: 014
+- File: .skilled/skills/system-deep-loop/benchmark/reports/2026-11-28--manual-testing-playbook--executor-audit/README.md:21
+- Reason: the file is a system-deep-loop benchmark report that no bots doc names, and this phase writes only the bots docs its spec lists, so the finding is outside the phase scope.
+- Evidence: the local-skilled-alignment run 20261129T020827Z findings.json carries C-11 and its re-aggregated report.md counts it rebutted

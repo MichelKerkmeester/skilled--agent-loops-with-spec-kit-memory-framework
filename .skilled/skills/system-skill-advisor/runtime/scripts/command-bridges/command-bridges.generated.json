@@ -75,7 +75,7 @@
         "chat with the bot",
         "manage bot channels",
         "remember for the bot",
-        "propose a skill"
+        "propose a bot skill"
       ],
       "standalone": false,
       "mutating": "mutates",

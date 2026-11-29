@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots activity"
   - "what every bot is doing"
   - "activity groups"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Activity report (bots activity)
@@ -36,7 +36,7 @@ Each group is fed by one source.
 | `needs_you` | An open needs-you item whose expiry has not passed |
 | `working` | A lease side file whose owner process is alive and whose run has no record yet |
 | `scheduled` | A queued request not yet claimed, and the next fire of each installed, unheld cron schedule |
-| `done` | A run record with no exit class |
+| `done` | A run record with no refusal and no exit class |
 | `stopped` | A run record whose refusal carries no exit class |
 | `failed` | A run record that carries an exit class |
 | `recurring` | The same next fire a `scheduled` row names |

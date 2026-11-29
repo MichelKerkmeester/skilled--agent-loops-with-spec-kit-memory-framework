@@ -1,43 +1,120 @@
 [
   {
-    "id": "L1-1",
-    "source_id": "L1-1",
-    "lane": "L1",
-    "surface": "D1",
-    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "id": "L4-2",
+    "source_id": "L4-2",
+    "lane": "L4",
+    "surface": "runtime-lib",
+    "standard": null,
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+    "line": "47",
+    "issue": "The FILES table is the doc's per-module inventory (\"File | Group | Responsibility\") but omits two modules that exist in the folder. `apps.ts` is the Per-Bot Apps module: `readUtcpServerNames`, `resolveApps`, `writeRunUtcpConfig` and `restoreTreeUtcpConfig`, the only reader of the checkout's `.utcp_config.json` and the only writer of a run's filtered `utcp.json`, which the hub README advertises as a shipped surface (\"Author declares per-bot apps in the `apps` field\"). `contract.ts` holds `PAYLOAD_CONTRACT = 1`, the version every `--json` read verb prints and the `ui` verb checks. Neither appears in the table or in the PACKAGE TOPOLOGY block, so a reader of the inventory cannot find the module that owns per-bot apps or the payload contract.",
+    "evidence": {
+      "cmd": "cd .skilled/skills/system-skilled-bots/runtime/lib && for f in $(ls -1 *.ts); do grep -q \"^| \\`$f\\`\" README.md || echo \"MISSING: $f\"; done",
+      "exit": 0,
+      "out": "MISSING: apps.ts\nMISSING: contract.ts"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the FILES table has no apps.ts or contract.ts row"
+    }
+  },
+  {
+    "id": "L4-3",
+    "source_id": "L4-3",
+    "lane": "L4",
+    "surface": "runtime-lib",
+    "standard": null,
     "severity": "P1",
     "fix_class": "literal",
-    "file": ".skilled/commands/README.txt",
-    "line": "141",
-    "issue": "The Run row says the command can \"link a chat on Telegram, Slack, Signal, WhatsApp or the terminal\". `bots channel link` accepts only telegram, slack, signal and whatsapp; `terminal` is a listen-only transport, so `bots channel link terminal` exits 2 with \"channel link takes telegram, slack, signal, whatsapp\".",
+    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+    "line": "74",
+    "issue": "The `delivery.ts` row says \"The one channel is `desktop`, sent through `osascript`.\" The module declares five channels, `DELIVERY_CHANNELS = ['desktop', 'telegram', 'slack', 'signal', 'whatsapp']`, and `deliverRecord` handles the four chat channels in the same loop: it enqueues their notice through `enqueueChannel` and records `queued`, `delivered`, `failed` or `unknown` instead of sending it here. Only `desktop` goes through `osascript`.",
     "evidence": {
-      "cmd": "node .skilled/bin/bots.cjs channel link terminal; echo exit=$?",
-      "exit": 2,
-      "out": "bots: channel link takes telegram, slack, signal, whatsapp\nexit=2"
+      "cmd": "cd .skilled/skills/system-skilled-bots/runtime/lib && rg -n \"export const DELIVERY_CHANNELS|export const CHAT_CHANNELS\" delivery.ts",
+      "exit": 0,
+      "out": "49:export const DELIVERY_CHANNELS = ['desktop', 'telegram', 'slack', 'signal', 'whatsapp'] as const;\n54:export const CHAT_CHANNELS = ['telegram', 'slack', 'signal', 'whatsapp'] as const;"
     },
     "fix": {
-      "old": "link a chat on Telegram, Slack, Signal, WhatsApp or the terminal",
-      "new": "link a chat on Telegram, Slack, Signal or WhatsApp, or listen on the terminal"
+      "old": "The one channel is `desktop`, sent through `osascript`.",
+      "new": "The channels are `desktop`, sent through `osascript`, and the four chat channels `telegram`, `slack`, `signal` and `whatsapp`, whose notice is queued for the channel drain instead of sent here."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the delivery row still says desktop is the one channel"
+    }
+  },
+  {
+    "id": "C1",
+    "source_id": "C1",
+    "lane": "critic",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/feature-catalog/foundations/state-layout.md",
+    "line": "24",
+    "issue": "The identity-folder enumeration names ten things and omits seven folders that `identityStatePaths` and its siblings actually create under the identity base: `routines/`, `memory/`, `secrets/`, `proposals/`, `conversations/`, `deliveries/` and `agent-logs/`. A reader of the state-layout feature doc cannot find where a bot's memory, the vault, a skill proposal, a conversation or a routine state file lives, even though each is a shipped surface with its own feature doc.",
+    "evidence": {
+      "cmd": "rg -n \"join\\(base, '\" .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts; rg -n \"base, 'deliveries'|base, 'slots'|base, 'agent-logs'\" .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+      "exit": 0,
+      "out": "133:  const requestsRoot = join(base, 'requests');\n139:    leases: join(base, 'leases'),\n140:    switches: join(base, 'switches'),\n141:    needsYou: join(base, 'needs-you'),\n142:    records: join(base, 'records'),\n143:    installs: join(base, 'installs'),\n144:    receipts: join(base, 'receipts'),\n145:    routines: join(base, 'routines'),\n146:    memory: join(base, 'memory'),\n147:    secrets: join(base, 'secrets'),\n148:    proposals: join(base, 'proposals'),\n149:    conversations: join(base, 'conversations'),\n---\n295:  return join(identityStatePaths(stateRoot, identity).base, 'deliveries');\n318:  return join(identityStatePaths(stateRoot, identity).base, 'slots', `${segmentOrThrow('bot-id', botId)}.${scheduleIndex}.json`);\n336:  return join(identityStatePaths(stateRoot, identity).base, 'agent-logs', `${segmentOrThrow('label', label)}.log`);"
+    },
+    "fix": {
+      "old": "requests, leases, switches, needs-you items, run records, install records, definition approvals under `approvals/`, dispatch receipts, per-schedule fire records and the drain backoff",
+      "new": "requests, leases, switches, needs-you items, run records, install records, definition approvals under `approvals/`, dispatch receipts, per-schedule fire records under `slots/`, delivery entries under `deliveries/`, routine state under `routines/`, memory under `memory/`, the vault under `secrets/`, skill proposals under `proposals/`, conversations under `conversations/`, agent logs under `agent-logs/` and the drain backoff"
     },
     "inferred": false,
     "outside_scope": false,
     "outside_reason": null
   },
   {
-    "id": "L1-2",
-    "source_id": "L1-2",
+    "id": "C2",
+    "source_id": "C2",
+    "lane": "critic",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/feature-catalog/activity/activity-report.md",
+    "line": "39",
+    "issue": "The group-source table says `done` is \"A run record with no exit class\", which overlaps the `stopped` row directly below it (\"A run record whose refusal carries no exit class\"). `runGroup` sends a record with a refusal and no exit class to `stopped` and only a record with no refusal and no exit class to `done`, so as written the table puts one record in two groups and a reader implementing from it mis-groups every refused run that carries no exit class.",
+    "evidence": {
+      "cmd": "sed -n '146,152p' .skilled/skills/system-skilled-bots/runtime/lib/activity.ts",
+      "exit": 0,
+      "out": "function runGroup(summary: SummaryWithActor): ActivityGroupId | null {\n  if (summary.exitReason === 'awaiting-decision') return null;\n  const refusal = summary.refusalCause ?? null;\n  const exitClass = summary.exitClass ?? null;\n  if (refusal !== null) return exitClass === null ? 'stopped' : 'failed';\n  return exitClass === null ? 'done' : 'failed';\n}"
+    },
+    "fix": {
+      "old": "| `done` | A run record with no exit class |",
+      "new": "| `done` | A run record with no refusal and no exit class |"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-1",
+    "source_id": "L1-1",
     "lane": "L1",
     "surface": "D1",
     "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
-    "severity": "P1",
+    "severity": "P2",
     "fix_class": "judgment",
     "file": ".skilled/crates/bots-tui/design/mockups.md",
-    "line": "321",
-    "issue": "The \"Shell, Chat tab, placeholder\" frame (state 4 in the index at line 50, frame at lines 311-386) says \"The chat pane lands with phase 010 (`bots chat <id>`). This tab holds no state until then.\" The Chat tab now draws the transcript: tests/panes/chat.rs asserts the body contains no \"phase 010\", and chat-mockups.md documents the 13 real chat states. The doc's claim that every frame is a state the screen can be in no longer holds for this frame.",
+    "line": "50",
+    "issue": "The state index still lists state 4 as \"Shell, Chat tab, placeholder\" and the frame at line 311 still draws \"The chat pane lands with phase 010 (`bots chat <id>`). This tab holds no state until then.\" The chat pane has landed: the crate draws a real Chat tab (13 states in design/chat-mockups.md), and tests/panes/chat.rs asserts the body draws no placeholder (\"the body draws no placeholder at {cols}x{rows}\"). The frame is a removed screen state, so the doc's claim of \"one frame per screen state\" no longer holds for this entry.",
     "evidence": {
-      "cmd": "rg -n \"phase 010\" .skilled/crates/bots-tui/src .skilled/crates/bots-tui/tests",
+      "cmd": "rg -n \"placeholder\" .skilled/crates/bots-tui/tests/panes/chat.rs .skilled/crates/bots-tui/design/mockups.md",
       "exit": 0,
-      "out": ".skilled/crates/bots-tui/tests/panes/chat.rs:28:            !body.contains(\"phase 010\"),"
+      "out": ".skilled/crates/bots-tui/tests/panes/chat.rs:29:            \"the body draws no placeholder at {cols}x{rows}: {body}\"\n.skilled/crates/bots-tui/design/mockups.md:50:| 4 | Shell, Chat tab, placeholder | Header, tab bar, chat | One line naming phase 010, no state |\n.skilled/crates/bots-tui/design/mockups.md:311:### Shell, Chat tab, placeholder\n.skilled/crates/bots-tui/design/mockups.md:321:  The chat pane lands with phase 010 (`bots chat <id>`).\n.skilled/crates/bots-tui/design/mockups.md:322:  This tab holds no state until then."
     },
     "fix": null,
     "inferred": false,
@@ -49,22 +126,73 @@
     }
   },
   {
-    "id": "L2-3",
-    "source_id": "L2-3",
+    "id": "L2-1",
+    "source_id": "L2-1",
     "lane": "L2",
     "surface": "D1",
     "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
-    "severity": "P1",
-    "fix_class": "judgment",
-    "file": ".skilled/skills/system-skilled-bots/feature-catalog/requests/queue-drain.md",
-    "line": "30",
-    "issue": "The retry rule is stated for every run failure, but a chat request is never retried: `request-drain.ts:275` rewrites a `retry` route into a quarantine under the last cause when `request.source === CHAT_SOURCE` ('chat', conversation.ts:32), before the retry-bound check. A failed chat run is therefore quarantined at once, and the doc's 'Two failures skip the retry' undercounts the cases that skip it; the module header itself says 'A chat request is never retried'.",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/feature-catalog/conversations/bot-conversations.md",
+    "line": "38",
+    "issue": "The doc says an address with nothing after it is refused as an empty message, which conflates two distinct refusals. `parseAddress` returns `message-empty` only for text that trims to nothing (conversation.ts:422); an `@<bot-id>` with no text after it returns the separate reason `address-without-message` with detail `@<token>` (conversation.ts:428), and the CLI prints `bots: chat needs a message after @<bot>` at exit 2 (bots.cjs:876-882) rather than the `chat needs a message` line that `message-empty` produces.",
     "evidence": {
-      "cmd": "grep -n \"request.source === CHAT_SOURCE\" .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "cmd": "rg -n \"address-without-message|message-empty\" .skilled/skills/system-skilled-bots/runtime/lib/conversation.ts .skilled/bin/bots.cjs",
       "exit": 0,
-      "out": "275:    if (route.kind === 'retry' && request.source === CHAT_SOURCE) route = { kind: 'quarantine', reason: lastCause(outcome), detail: null };"
+      "out": ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:422:  if (text.trim() === '') return { ok: false, reason: 'message-empty' };\n.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:428:    if (rest.trim() === '') return { ok: false, reason: 'address-without-message', detail: `@${token}` };\n.skilled/bin/bots.cjs:876:    if (prepared.reason === 'address-without-message') {\n.skilled/bin/bots.cjs:877:      const line = `chat needs a message after ${prepared.detail}`;"
     },
-    "fix": null,
+    "fix": {
+      "old": "and an address with nothing after it is refused as an empty message.",
+      "new": "and an address with nothing after it is refused `address-without-message` with exit 2 and appends nothing."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L3-1",
+    "source_id": "L3-1",
+    "lane": "L3",
+    "surface": "Memory",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/memory/remember-appends-and-lists.md",
+    "line": "164",
+    "issue": "The anchor table says the CLI owns \"the remember verb and its four flags\", but the verb takes six: REMEMBER_OPTIONS in .skilled/bin/bots.cjs:137 is ['bot','type','as','list','json','forget'], and the USAGE block at lines 68-73 documents all six. The doc's own command block already uses five of them (--bot, --type, --list, --json, --forget), so the count is stale.",
+    "evidence": {
+      "cmd": "rg -n 'REMEMBER_OPTIONS = ' .skilled/bin/bots.cjs",
+      "exit": 0,
+      "out": "137:const REMEMBER_OPTIONS = ['bot', 'type', 'as', 'list', 'json', 'forget'];"
+    },
+    "fix": {
+      "old": "| `.skilled/bin/bots.cjs` | Owns the remember verb and its four flags |",
+      "new": "| `.skilled/bin/bots.cjs` | Owns the remember verb and its six flags |"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L4-4",
+    "source_id": "L4-4",
+    "lane": "L4",
+    "surface": "playbook-skills",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/skills/skills-over-budget.md",
+    "line": "28",
+    "issue": "The scenario contract says the operator builds \"four bodies at exact byte counts and five bots\". The bash block builds five bodies (`pb-exact`, `pb-over`, `pb-sum-a`, `pb-sum-b`, `pb-sum-c`), and both the OVERVIEW (\"builds five bodies at known byte counts\") and step 1 (\"five bodies at exact byte counts and five bots\") say five. An operator following the contract line would expect one fewer body than the block creates.",
+    "evidence": {
+      "cmd": "rg -n 'four bodies|^mkbody \"' .skilled/skills/system-skilled-bots/manual-testing-playbook/skills/skills-over-budget.md",
+      "exit": 0,
+      "out": "28:- Expected execution process: build four bodies at exact byte counts and five bots, run the bot at each cap, run the bot one byte over each cap, run the duplicate and the bad name, then run the checker.\n66:mkbody \"$W/skilled/.skilled/skills/pb-exact/SKILL.md\" 16384 pb-exact\n67:mkbody \"$W/skilled/.skilled/skills/pb-over/SKILL.md\" 16385 pb-over\n68:mkbody \"$W/skilled/.skilled/skills/pb-sum-a/SKILL.md\" 10240 pb-sum-a\n69:mkbody \"$W/skilled/.skilled/skills/pb-sum-b/SKILL.md\" 10241 pb-sum-b\n70:mkbody \"$W/skilled/.skilled/skills/pb-sum-c/SKILL.md\" 10240 pb-sum-c"
+    },
+    "fix": {
+      "old": "build four bodies at exact byte counts and five bots",
+      "new": "build five bodies at exact byte counts and five bots"
+    },
     "inferred": false,
     "outside_scope": false,
     "outside_reason": null
@@ -73,271 +201,17 @@
     "id": "L4-1",
     "source_id": "L4-1",
     "lane": "L4",
-    "surface": "D1",
-    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
-    "severity": "P1",
-    "fix_class": "literal",
-    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-    "line": "69",
-    "issue": "The `runner.ts` row states the run order as \"approval, disable switch, needs-you hold, lease, pause switch, precheck, posture, secret check, dispatch, result\". The code runs two more steps: the completed switch (alongside the disable switch) and the skills resolution between the secret check and dispatch. `runner.ts:6` states the order as \"approval, disable and completed switches, needs-you hold, lease, pause switch, precheck, posture, secret check, skills, dispatch, result\", and `skills.ts` refusals (`skill-unknown`, `skill-too-large`, `skills-over-budget`, `skill-changed`) are only reachable because that step exists.",
-    "evidence": {
-      "cmd": "sed -n '1,12p' .skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-      "exit": 0,
-      "out": "// Runs one bot once, in a fixed order: approval, disable and completed switches, needs-you\n// hold, lease, pause switch, precheck, posture, secret check, skills, dispatch, result."
-    },
-    "fix": {
-      "old": "approval, disable switch, needs-you hold, lease, pause switch, precheck, posture, secret check, dispatch, result",
-      "new": "approval, disable and completed switches, needs-you hold, lease, pause switch, precheck, posture, secret check, skills, dispatch, result"
-    },
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null,
-    "disposition": {
-      "status": "handed_off",
-      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the runner row's run order lacks the completed switch and the skills step"
-    }
-  },
-  {
-    "id": "L4-2",
-    "source_id": "L4-2",
-    "lane": "L4",
-    "surface": "D1",
-    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
-    "severity": "P1",
-    "fix_class": "literal",
-    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-    "line": "74",
-    "issue": "The `delivery.ts` row says \"The one channel is `desktop`, sent through `osascript`.\" The code declares five channels, `desktop`, `telegram`, `slack`, `signal` and `whatsapp`, and the four chat channels are not sent from this module at all: each chat target becomes one entry on the durable send queue that `request-drain.ts` sends. The doc's own playbook scenarios (`worktree-and-delivery/desktop-delivery-recorded.md`, `vault/secret-in-output-redacted.md`) rely on the queued chat path, so the row understates the module it claims to describe.",
-    "evidence": {
-      "cmd": "rg -n 'DELIVERY_CHANNELS' -A 10 .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts",
-      "exit": 0,
-      "out": "49:export const DELIVERY_CHANNELS = ['desktop', 'telegram', 'slack', 'signal', 'whatsapp'] as const;\n54:export const CHAT_CHANNELS = ['telegram', 'slack', 'signal', 'whatsapp'] as const;\n// The four chat channels never send from here. A chat target becomes one entry on the durable send queue that its drain sends"
-    },
-    "fix": {
-      "old": "The one channel is `desktop`, sent through `osascript`.",
-      "new": "Five channels are declared: `desktop`, sent through `osascript`, and the four chat channels `telegram`, `slack`, `signal` and `whatsapp`, which never send from here but become entries on the durable send queue."
-    },
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null,
-    "disposition": {
-      "status": "handed_off",
-      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the delivery row still says desktop is the one channel"
-    }
-  },
-  {
-    "id": "L4-3",
-    "source_id": "L4-3",
-    "lane": "L4",
-    "surface": "D1",
-    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
-    "severity": "P1",
-    "fix_class": "judgment",
-    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-    "line": "47",
-    "issue": "The §3 FILES table claims to be the folder's file inventory but lists 48 of the 50 modules. `apps.ts` (per-bot apps: the only reader of the checkout's connector config and the only writer of a run's filtered UTCP copy, source of the `apps-unknown-server`, `apps-unenforceable` and `apps-refused` refusals) and `contract.ts` (the payload contract number the four read verbs and `bots ui` share) have no row. The §2 PACKAGE TOPOLOGY diagram omits both as well, so neither module is named anywhere in the README.",
-    "evidence": {
-      "cmd": "node -e 'const fs=require(\"fs\");const md=fs.readFileSync(\"README.md\",\"utf8\");const listed=new Set([...md.matchAll(/^\\| `([a-z0-9-]+\\.ts)`/gm)].map(m=>m[1]));const files=fs.readdirSync(\".\").filter(f=>f.endsWith(\".ts\"));console.log(\"listed\",listed.size,\"files\",files.length);console.log(\"present but unlisted:\",files.filter(f=>!listed.has(f)))'",
-      "exit": 0,
-      "out": "listed 48 files 51\npresent but unlisted: [ 'apps.ts', 'better-sqlite3.d.ts', 'contract.ts' ]"
-    },
-    "fix": null,
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null,
-    "disposition": {
-      "status": "handed_off",
-      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the FILES table and topology have no apps.ts or contract.ts row"
-    }
-  },
-  {
-    "id": "C-1",
-    "source_id": "C-1",
-    "lane": "critic",
-    "surface": "D1",
-    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
-    "severity": "P2",
-    "fix_class": "literal",
-    "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
-    "line": "194",
-    "issue": "The hub-routing summary table under §7 has no header row. Line 194 is a bare separator `----|--------|------|` with no leading pipe and no `| Scenario | Prompt | Gold |` line above it, so the eight rows at 195-202 render as plain text instead of a table. A scan of all 206 in-scope docs for a separator line whose predecessor is not a table row finds this one line and no other, so it is the corpus's only malformed table.",
-    "evidence": {
-      "cmd": "awk 'NR>=193 && NR<=196 {printf \"%d: %s\\n\", NR, $0}' .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
-      "exit": 0,
-      "out": "193: \n194: ----|--------|------|\n195: | BOT-001 | `author a bot that summarizes open pull requests every morning` | author |\n196: | BOT-002 | `run the bot nightly-digest now` | run |"
-    },
-    "fix": {
-      "old": "----|--------|------|",
-      "new": "| Scenario | Prompt | Gold |\n|----------|--------|------|"
-    },
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null
-  },
-  {
-    "id": "C-2",
-    "source_id": "C-2",
-    "lane": "critic",
-    "surface": "D1",
-    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
-    "severity": "P2",
-    "fix_class": "judgment",
-    "file": ".skilled/skills/system-skilled-bots/bots-schedule/references/schedule-lifecycle.md",
-    "line": "38",
-    "issue": "The `bots enable <id>` row says the verb \"Lifts a disable and approves the bot's current `BOT.md` and `bots/config.json`\". The verb also clears the `completed` switch (bots.cjs:2207-2213), and that clear is the only way to reopen a bot a routine's until check completed: `runner.ts:1196` refuses every later run `routine-completed` with exit 4, and `feature-catalog/routines/routine-layer.md` names no recovery for it, describing `bots enable` only as the fatigue answer. No doc in scope mentions the clear, so an operator whose routine bot reached its outcome has no documented way back, and the verb prints only `bots: <id> no longer disabled`.",
-    "evidence": {
-      "cmd": "grep -n \"clearSwitch(stateRoot, identity, parsed.id, 'completed')\" .skilled/bin/bots.cjs; grep -n \"routine-completed\" .skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-      "exit": 0,
-      "out": "2208:    const cleared = switches.clearSwitch(stateRoot, identity, parsed.id, 'completed');\n1197:    return refusalRecord(context.stateRoot, seed, 'routine-completed', null, null, null);"
-    },
-    "fix": {
-      "old": "Lifts a disable and approves the bot's current `BOT.md` and `bots/config.json`, with or without a schedule.",
-      "new": "Lifts a disable, clears the `completed` switch a routine's until check set so the bot runs again, and approves the bot's current `BOT.md` and `bots/config.json`, with or without a schedule."
-    },
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null
-  },
-  {
-    "id": "L1-3",
-    "source_id": "L1-3",
-    "lane": "L1",
-    "surface": "D1",
-    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
-    "severity": "P2",
-    "fix_class": "literal",
-    "file": ".skilled/crates/bots-tui/design/chat-mockups.md",
-    "line": "15",
-    "issue": "The intro says \"The frames replace the one placeholder frame the screen draws today.\" The screen no longer draws a placeholder: the Chat tab draws the transcript, and tests/panes/chat.rs asserts the body holds no placeholder.",
-    "evidence": {
-      "cmd": "rg -n \"placeholder\" .skilled/crates/bots-tui/src .skilled/crates/bots-tui/tests",
-      "exit": 0,
-      "out": ".skilled/crates/bots-tui/tests/panes/chat.rs:29:            \"the body draws no placeholder at {cols}x{rows}: {body}\""
-    },
-    "fix": {
-      "old": "The frames replace the one placeholder frame the screen draws today.",
-      "new": "The frames replace the placeholder frame the screen drew before the chat pane landed."
-    },
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null,
-    "disposition": {
-      "status": "handed_off",
-      "note": "the crate chat-mockups.md must stay byte-equal to its spec-folder source, which the CI design guard diffs and this phase keeps unchanged, so 015 changes the fixture and its source together"
-    }
-  },
-  {
-    "id": "L1-4",
-    "source_id": "L1-4",
-    "lane": "L1",
-    "surface": "D1",
-    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
-    "severity": "P2",
-    "fix_class": "literal",
-    "file": ".skilled/crates/bots-tui/README.md",
-    "line": "177",
-    "issue": "The EXIT CODES table lists 0, 1, 101 and 128+N but omits 2, which the binary returns for a usage error: `main_with` returns 2 when `parse_args` fails, so a direct run with an unknown option or a missing `--repo`/`--skilled-tree` exits 2.",
-    "evidence": {
-      "cmd": "rg -n \"Err\\(message\\) =>|^            2$\" .skilled/crates/bots-tui/src/lib.rs",
-      "exit": 0,
-      "out": "155:        Err(message) => {\n160:            2"
-    },
-    "fix": {
-      "old": "| `1` | A lost thread or a terminal error |",
-      "new": "| `1` | A lost thread or a terminal error |\n| `2` | A usage error: an unknown option, or a missing `--repo` or `--skilled-tree` |"
-    },
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null
-  },
-  {
-    "id": "L2-1",
-    "source_id": "L2-1",
-    "lane": "L2",
-    "surface": "D1",
-    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
-    "severity": "P2",
-    "fix_class": "literal",
-    "file": ".skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md",
-    "line": "68",
-    "issue": "The doc says a cron start whose expression the phrase table cannot render reads 'its own expression'. `describeStart` returns null for such a cron (routine.ts:164, 175, 200) and `routinesVerb` prints `row.starts[0].summary ?? '-'` (bots.cjs:1902), so the start column prints `-`, not the expression. `feature-catalog/routines/routine-layer.md` already states the correct behavior ('a cron the table cannot phrase prints a dash rather than a guess').",
-    "evidence": {
-      "cmd": "grep -n \"summary ?? '-'\" .skilled/bin/bots.cjs; grep -n \"return null;\" .skilled/skills/system-skilled-bots/runtime/lib/routine.ts | tail -2",
-      "exit": 0,
-      "out": "1902:    const fields = [row.botId, row.starts[0].summary ?? '-', row.does, row.until ?? '-', row.untilMetAt ?? '-', row.switch, `streak ${row.failureStreak}`];\n175:  if (fields.length !== 5) return null;\n200:  return null;"
-    },
-    "fix": {
-      "old": "so a cron start reads `every 6h` or its own expression",
-      "new": "so a cron start reads `every 6h`, or `-` when the table cannot phrase its expression"
-    },
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null
-  },
-  {
-    "id": "L2-2",
-    "source_id": "L2-2",
-    "lane": "L2",
-    "surface": "D1",
-    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
-    "severity": "P2",
-    "fix_class": "literal",
-    "file": ".skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md",
-    "line": "51",
-    "issue": "The order is reversed. `remember --list` writes the path line with its entry and byte counts first (bots.cjs:1014) and then one tab-separated row per entry (bots.cjs:1015), so the path is not printed after the entries. `feature-catalog/memory/bot-memory.md` states the correct order.",
-    "evidence": {
-      "cmd": "grep -n \"of \\${limits.entries} entries\\|for (const entry of read.entries)\" .skilled/bin/bots.cjs",
-      "exit": 0,
-      "out": "1014:      process.stdout.write(`bots: ${path} (${read.entries.length} of ${limits.entries} entries, ${read.byteCount} of ${limits.bytes} bytes${skipped})\\n`);\n1015:      for (const entry of read.entries) {"
-    },
-    "fix": {
-      "old": "Prints each entry with its 8-hex id, type, date, actor, source and text, then the path with its entry and byte counts, and writes nothing.",
-      "new": "Prints the path with its entry and byte counts, then each entry with its 8-hex id, type, date, actor, source and text, and writes nothing."
-    },
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null
-  },
-  {
-    "id": "L2-4",
-    "source_id": "L2-4",
-    "lane": "L2",
-    "surface": "D1",
-    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
-    "severity": "P2",
-    "fix_class": "judgment",
-    "file": ".skilled/skills/sk-git/assets/worktree-checklist.md",
-    "line": "57",
-    "issue": "The decision guide says a detached experiment gets no number, but `create-detached` allocates from the `worktrees` counter (`allocate_number worktrees`, worktree-naming.sh:449) and creates `.worktrees/<NNN>-detached-<slug>` (line 450), so it does consume a number; the doc's own Option C `cd` line shows the `NNN`.",
-    "evidence": {
-      "cmd": "grep -n \"allocate_number worktrees\" .skilled/skills/sk-git/scripts/worktree-naming.sh; grep -n 'dir=\"\\$wtbase/\\$nnn-detached-\\$slug\"' .skilled/skills/sk-git/scripts/worktree-naming.sh",
-      "exit": 0,
-      "out": "412:  nnn=\"$(allocate_number worktrees)\" || return 1\n449:  nnn=\"$(allocate_number worktrees)\" || return 1\n450:  dir=\"$wtbase/$nnn-detached-$slug\""
-    },
-    "fix": null,
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null,
-    "disposition": {
-      "status": "rebutted",
-      "note": "the file is an sk-git asset that no bots doc names, and this phase writes only the bots docs its spec lists, so the finding is outside the phase scope"
-    }
-  },
-  {
-    "id": "L4-4",
-    "source_id": "L4-4",
-    "lane": "L4",
-    "surface": "D1",
-    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "surface": "runtime-lib",
+    "standard": null,
     "severity": "P2",
     "fix_class": "literal",
     "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
     "line": "15",
-    "issue": "The opening sentence gives the module count as 32. The folder holds 50 TypeScript modules (51 `.ts` files including the `better-sqlite3.d.ts` declaration), so the count is stale by 18.",
+    "issue": "The overview says the folder holds \"32 flat modules\". The folder holds 51 `.ts` files: 50 modules plus `better-sqlite3.d.ts`, and the doc's own FILES table lists 49 rows. The count is stale by 18 modules.",
     "evidence": {
-      "cmd": "cd .skilled/skills/system-skilled-bots/runtime/lib && ls *.ts | grep -v '\\.d\\.ts$' | wc -l",
+      "cmd": "rg -n '32 flat modules' .skilled/skills/system-skilled-bots/runtime/lib/README.md; ls -1 .skilled/skills/system-skilled-bots/runtime/lib/*.ts | wc -l",
       "exit": 0,
-      "out": "50"
+      "out": "15:This folder holds the bots domain logic as 32 flat modules, one concern per file. The front door CLI and the definition checker load these files through the runtime's own `tsx` and hold no rules themselves. A defect in a definition, a config or a request comes back as a refusal with a named reason, not a throw, so a caller can report it and keep going.\n      51"
     },
     "fix": {
       "old": "32 flat modules",

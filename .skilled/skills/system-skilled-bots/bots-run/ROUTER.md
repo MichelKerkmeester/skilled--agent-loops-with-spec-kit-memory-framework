@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots-run routing"
 importance_tier: normal
 contextType: general
-version: 1.0.2.0
+version: 1.0.3.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -37,12 +37,12 @@ loads before an intent selects it.
 
 ## 2. INTENT MODEL
 
-- **`RUN`** fires on run the bot, run a bot, bots run, drain the bot queue, drain the bot, bots drain, enqueue a bot run, queue a bot run, bots enqueue, bot run request, run the nightly-digest bot, run my nightly bot, run the nightly bot and kick off the nightly-digest bot at weight 4. It loads `references/run-queue-and-answer.md`.
+- **`RUN`** fires on run the bot, run a bot, bots run, drain the bot queue, drain the bot, bots drain, enqueue a bot run, queue a bot run, bots enqueue, bot run request, run the nightly-digest bot, run my nightly bot, run the nightly bot, kick off the nightly-digest bot, bot once now, run the bot once and bot once at weight 4. It loads `references/run-queue-and-answer.md`.
 - **`ANSWER`** fires on answer the bot, bots answer, bot's pending request, bot's needs-you, answer a needs-you and `~answer needs-you` at weight 4. It loads `references/run-queue-and-answer.md`.
-- **`CHAT`** fires on bots chat, chat with the bot, chat with my bot, send a chat message to the bot, bot conversation and `~talk bot` at weight 4. It loads `references/run-queue-and-answer.md`.
-- **`CHANNEL`** fires on bots channel, link the bot to, link a chat channel to the bot, bot messaging channel, bot channel roster, bot answers on and `~link chat` at weight 4. It loads `references/messaging-channels.md`.
-- **`REMEMBER`** fires on bots remember, make the bot remember, the bot remember, bot memory, fact for this bot, `~bot memory` and `~bot remember` at weight 4. It loads `references/run-queue-and-answer.md`.
-- **`SKILL`** fires on bots skill propose, bot skill proposal, propose a bot skill from the run and add a skill to my bot at weight 4. It loads `references/run-queue-and-answer.md`.
+- **`CHAT`** fires on bots chat, chat with the bot, chat with my bot, send a chat message to the bot, bot conversation, keep the bot thread, `~talk bot` and `~chat the bot` at weight 4. It loads `references/run-queue-and-answer.md`.
+- **`CHANNEL`** fires on bots channel, link the bot to, link a chat channel to the bot, bot messaging channel, bot channel roster, bot answers on, manage bot channels and `~link chat` at weight 4. It loads `references/messaging-channels.md`.
+- **`REMEMBER`** fires on bots remember, make the bot remember, the bot remember, bot memory, bot's memory, in the bot's memory, remember for the bot, fact for this bot, `~bot memory` and `~bot remember` at weight 4. It loads `references/run-queue-and-answer.md`.
+- **`SKILL`** fires on bots skill propose, bot skill proposal, propose a bot skill from the run, propose a bot skill, skill from the finished bot run, skill from the bot run and add a skill to my bot at weight 4. It loads `references/run-queue-and-answer.md`.
 
 A request that fires no intent returns `UNKNOWN_FALLBACK` with the checklist below.
 
@@ -69,12 +69,12 @@ UNKNOWN_FALLBACK_CHECKLIST = [
 ]
 
 INTENT_SIGNALS = {
-    "RUN": {"weight": 4, "keywords": ["run the bot", "run a bot", "bots run", "drain the bot queue", "drain the bot", "bots drain", "enqueue a bot run", "queue a bot run", "bots enqueue", "bot run request", "run the nightly-digest bot", "run my nightly bot", "run the nightly bot", "kick off the nightly-digest bot"]},
+    "RUN": {"weight": 4, "keywords": ["run the bot", "run a bot", "bots run", "drain the bot queue", "drain the bot", "bots drain", "enqueue a bot run", "queue a bot run", "bots enqueue", "bot run request", "run the nightly-digest bot", "run my nightly bot", "run the nightly bot", "kick off the nightly-digest bot", "bot once now", "run the bot once", "bot once"]},
     "ANSWER": {"weight": 4, "keywords": ["answer the bot", "bots answer", "bot's pending request", "bot's needs-you", "answer a needs-you", "~answer needs-you"]},
-    "CHAT": {"weight": 4, "keywords": ["bots chat", "chat with the bot", "chat with my bot", "send a chat message to the bot", "bot conversation", "~talk bot"]},
-    "CHANNEL": {"weight": 4, "keywords": ["bots channel", "link the bot to", "link the bot to telegram", "link a chat channel to the bot", "bot messaging channel", "bot channel roster", "bot answers on", "~link chat"]},
-    "REMEMBER": {"weight": 4, "keywords": ["bots remember", "make the bot remember", "the bot remember", "bot memory", "fact for this bot", "~bot memory", "~bot remember"]},
-    "SKILL": {"weight": 4, "keywords": ["bots skill propose", "bot skill proposal", "propose a bot skill from the run", "add a skill to my bot"]},
+    "CHAT": {"weight": 4, "keywords": ["bots chat", "chat with the bot", "chat with my bot", "send a chat message to the bot", "bot conversation", "keep the bot thread", "~talk bot", "~chat the bot"]},
+    "CHANNEL": {"weight": 4, "keywords": ["bots channel", "link the bot to", "link the bot to telegram", "link a chat channel to the bot", "bot messaging channel", "bot channel roster", "bot answers on", "manage bot channels", "~link chat"]},
+    "REMEMBER": {"weight": 4, "keywords": ["bots remember", "make the bot remember", "the bot remember", "bot memory", "bot's memory", "in the bot's memory", "remember for the bot", "fact for this bot", "~bot memory", "~bot remember"]},
+    "SKILL": {"weight": 4, "keywords": ["bots skill propose", "bot skill proposal", "propose a bot skill from the run", "propose a bot skill", "skill from the finished bot run", "skill from the bot run", "add a skill to my bot"]},
 }
 
 RESOURCE_MAP = {

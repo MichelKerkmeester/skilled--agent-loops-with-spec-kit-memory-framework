@@ -8,12 +8,12 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment"
-    last_updated_at: "2026-11-29T01:00:00Z"
+    last_updated_at: "2026-11-29T06:30:00Z"
     last_updated_by: "unit-014-orchestrator"
     recent_action: "Ran four alignment runs per command and settled the last ones"
     next_safe_action: "Waive or reopen the clean criterion"
     blockers:
-      - "The last skilled report reads Open findings 18 and the last doc report reads 7, so the clean criterion is unmet"
+      - "The fifth skilled report reads Open findings 13 and the fifth doc report reads 5, so the clean criterion is unmet"
     key_files:
       - "scratch/rebuttals.md"
       - "scratch/review-intake.md"
@@ -23,7 +23,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "unit-014-skilled-and-doc-alignment"
       parent_session_id: null
-    completion_pct: 85
+    completion_pct: 90
     open_questions:
       - "Is the clean criterion waived by a decision record, or does the fix loop reopen for a fifth pair of runs?"
     answered_questions: []
@@ -42,7 +42,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 014-skilled-and-doc-alignment |
-| **Completed** | Held. Every task ran, and the clean criterion is unmet because the last report of each command still lists findings fixed after it |
+| **Completed** | Held. Every task ran, and the clean criterion is unmet because the fifth report of each command still lists findings fixed after it |
 | **Level** | 2 |
 | **Base commit** | `2500a887047609ce88afd215f8043aaf16637e56`, the worktree cut after 013 merged |
 | **Skilled scope base** | `b04f9f9718e`, the commit before the parity build's first phase |
@@ -72,14 +72,17 @@ The clean criterion is the report line `- Open findings: 0 (0 handed off, 0 rebu
 | local-skilled-alignment | `20261128T230344Z` | 28 | `- Open findings: 28 (0 handed off, 0 rebutted)` |
 | local-skilled-alignment | `20261128T234011Z` | 28 | `- Open findings: 18 (7 handed off, 3 rebutted)` |
 | local-skilled-alignment recheck | `20261129T004316Z` | - | resolved 5, still_open 0, new 0, needs_review 13, disposed 10 |
+| local-skilled-alignment | `20261129T020827Z` | 37 | `- Open findings: 13 (12 handed off, 12 rebutted)` |
+| local-skilled-alignment recheck | `20261129T061521Z` | - | resolved 2, still_open 0, new 0, needs_review 11, disposed 24 |
 | local-doc-alignment | `20261128T204202Z` | 42 | `- Open findings: 42 (0 handed off, 0 rebutted)` |
 | local-doc-alignment | `20261128T213228Z` | 26 | `- Open findings: 26 (0 handed off, 0 rebutted)` |
 | local-doc-alignment | `20261128T230344Z` | 9 | `- Open findings: 9 (0 handed off, 0 rebutted)` |
 | local-doc-alignment | `20261128T234011Z` | 14 | `- Open findings: 7 (6 handed off, 1 rebutted)` |
+| local-doc-alignment | `20261129T020827Z` | 9 | `- Open findings: 5 (4 handed off, 0 rebutted)` |
 
-Every run used the `vibe-deepseek` lanes. The skilled scope is `.skilled --kind path --base b04f9f9718e --full-diff` and the doc scope is the `system-skilled-bots` topic. The first run of each command is the one before any fix, and the fourth is the last.
+Every run used the `vibe-deepseek` lanes. The skilled scope is `.skilled --kind path --base b04f9f9718e --full-diff` and the doc scope is the `system-skilled-bots` topic. The first run of each command is the one before any fix, and the fifth is the last. The fifth pair was made because a `new` bucket above 0 reopens the fix pass.
 
-The 25 open findings of the two last runs were all fixed in the docs after those runs, except three routing probes. The recheck reads the 5 literal ones as resolved and the 13 judgment ones as needing a reviewer, and the package checks below pass on the fixed tree. The three probes that still route nowhere are `show me what every bot is doing right now`, `list the routine bots with their failure streak` and `show me where the bot ran and on which branch`.
+The 18 open findings of the two fifth runs were all fixed in the docs after those runs. The recheck reads the 2 literal ones as resolved and the 11 judgment ones as needing a reviewer, and the package checks below pass on the fixed tree. Four of the run 5 probes that failed now route to their mode. The three show and list probes that still route nowhere are handed to 015, because the advisor scorer floors a prompt that opens with `show` or `list` unless it names the skill, which is scorer code and not hub vocabulary.
 
 ### The re-measured help and verb counts
 
@@ -116,9 +119,9 @@ The 25 open findings of the two last runs were all fixed in the docs after those
 
 Every committed write went to a Vibe `deepseek-flash` worker through `vibe-worker.sh`, one finding cluster per file, as many at once as the files allowed. The orchestrator ran every verify, every gate and both commands' scripts.
 
-The loop ran four times. Each fix pass closed most of the last run's findings, and each fresh run read the fixed docs with new lanes and found new items at the margin. The skilled counts went 52, 35, 28 and 28 and the doc counts went 42, 26, 9 and 14, so the loop stopped at the fourth pair and the last run of each command was settled by disposition and then fixed.
+The loop ran five times. Each fix pass closed most of the last run's findings, and each fresh run read the fixed docs with new lanes and found new items at the margin. The skilled counts went 52, 35, 28, 28 and 37 and the doc counts went 42, 26, 9, 14 and 9, so the fifth run of each command was settled by disposition and then fixed.
 
-Seventeen findings of the two last runs are settled in `scratch/rebuttals.md`: 13 `handed_off` to 015 and 4 `rebutted`. The handed-off ones are code or the gated `runtime/lib/README.md` or the two crate frame fixtures that must stay equal to their spec-folder source.
+Twenty-eight findings of the two fifth runs are settled in `scratch/rebuttals.md`: 16 `handed_off` to 015 and 12 `rebutted`. The handed-off ones are code, the gated `runtime/lib/README.md`, the crate frame fixture that must stay equal to its spec-folder source and the advisor scorer's read-only floor.
 
 These findings from earlier runs were handed to 015 and not raised again by the last runs:
 
@@ -135,6 +138,12 @@ These findings from earlier runs were handed to 015 and not raised again by the 
 | Skilled run 3 A-2 | `.skilled/skills/system-skilled-bots/runtime/tests/approval-ladder.vitest.ts:1` | Seven test files carry no module header |
 | Skilled run 3 X-1 | `.skilled/crates/bots-tui/src/lib.rs:1` | No crate file opens with the Rust module header |
 | Skilled run 3 X-2 | `.github/workflows/bots-runtime.yml:74` | The design path filters sit only under push |
+| Skilled run 4 F1 and F2 | `.skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:9` and `:32` | Phase labels in code comments |
+| Skilled run 4 F3 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:759` | A phase label in a test comment |
+| Skilled run 4 F4 | `.skilled/bin/bots.cjs:253` | The grant-scope refusal message carries a phase label that three tests pin |
+| Skilled run 4 F5 | `.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:720` | The REPLIES doc comment omits YES |
+| Skilled run 4 F6 | `.skilled/bin/bots.cjs:1627` | The echo-off prompt stores a Ctrl-C or Ctrl-D byte typed after other characters |
+| Doc run 4 L1-3 | `.skilled/crates/bots-tui/design/chat-mockups.md:15` | The fixture must stay byte-equal to its spec-folder source |
 
 The gate is `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment --strict`.
 <!-- /ANCHOR:how-delivered -->
@@ -149,7 +158,7 @@ The gate is `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh s
 | The clean criterion matches a prefix and not the whole line | The report line ends in two parenthesised counts, so a `$`-anchored pattern never matches it |
 | The skilled scope is a path scope over `.skilled` from `b04f9f9718e` | The default first-parent scope gave 6 files because the phases landed as merges, and the path scope gives the whole parity change set |
 | The critic runs on the `vibe-deepseek` preset through a scratch copy of `executors.json` | The shared config names a native critic, which this orchestrator cannot dispatch. The doc command has no `--config` flag, so its critic used the same scratch copy through `run-lanes.cjs` |
-| The loop stopped at the fourth pair of runs | Each fresh run found new items at the margin, so a fifth run would not have read zero either |
+| The loop stopped at the fifth pair of runs | The coordinator reopened the loop once, because a `new` bucket above 0 reopens the fix pass, and ruled out a sixth pair |
 | A finding fixed after the last run is not dispositioned | `handed_off` and `rebutted` are the only two statuses, and calling a fixed finding rebutted would be false in the record 015 trusts |
 | The approval ladder gets no notice entry | The approval phase decided that rung names written from OpenBot's docs lift no file, so the section a worker added was removed |
 <!-- /ANCHOR:decisions -->
@@ -166,7 +175,7 @@ The gate is `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh s
 | `validate_skill_package.py .skilled/skills/system-skilled-bots` | exit 0 |
 | `validate_catalog_package.py` | exit 0 |
 | `validate-playbook-package.cjs --package system-skilled-bots` | `PASS` with `scenarios=58` and `violations=0 warnings=0` |
-| `rg -n '^- Open findings' evidence/*/report.md` | `18 (7 handed off, 3 rebutted)` and `7 (6 handed off, 1 rebutted)`, so neither reads zero |
+| `rg -n '^- Open findings' evidence/*/report.md` | `13 (12 handed off, 12 rebutted)` and `5 (4 handed off, 0 rebutted)`, so neither reads zero |
 | Newest skilled `recheck.md` | `still_open 0` and `new 0` |
 | `cd .skilled/skills/system-skilled-bots/runtime && npm test` | 57 files, 800 passed |
 | `npm run typecheck` | exit 0 |
@@ -180,8 +189,8 @@ The gate is `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh s
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The clean criterion is unmet.** The last skilled report reads `- Open findings: 18 (7 handed off, 3 rebutted)` and the last doc report reads `- Open findings: 7 (6 handed off, 1 rebutted)`. Those 25 were fixed after the runs, except three routing probes, and a fifth pair of runs would read the fixed docs with fresh lanes and report new items. Closing needs a waiver in `decision-record.md` or a reopened loop.
-2. **Three routing probes still route nowhere.** The hub vocabulary gained the phrases and the router reach check passes, and the three prompts above still get no recommendation.
+1. **The clean criterion is unmet.** The fifth skilled report reads `- Open findings: 13 (12 handed off, 12 rebutted)` and the fifth doc report reads `- Open findings: 5 (4 handed off, 0 rebutted)`. Those 18 were fixed after the runs. Closing needs a waiver in `decision-record.md`, which is the operator's decision.
+2. **Three show and list probes still route nowhere.** `list the installed bots with their last run and delivery`, `show me what every bot is doing right now grouped by state` and `list the routine bots with their start, outcome and failure streak` hit the scorer's read-only floor in `system-skill-advisor/runtime/lib/scorer/fusion.ts:408`, and are handed to 015.
 3. **The topic entry is not in the commit.** `topics.json` is an ignored operator-local asset linked from the primary checkout, so the entry lives there.
 4. **Verify amendments.** T023 and CHK-031 add `014-`, `contracts/`, `.env.example`, `README.md`, `.skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md` and the compiled routing copy under `specs/sk-doc/z_archive/` to their filter. AC-002, T010, T017 and CHK-021 read the newest folder that holds a `report.md`, because the recheck folder is the newest and holds none. CHK-051 keeps `review-intake.md` beside `rebuttals.md`. T016 ran after the last runs, because its ids come from them. Goal criterion 3 reads only the skilled root and prints `17 7`, because seven headings name doc-run ids. Over both roots it prints `17 0`.
 <!-- /ANCHOR:limitations -->
