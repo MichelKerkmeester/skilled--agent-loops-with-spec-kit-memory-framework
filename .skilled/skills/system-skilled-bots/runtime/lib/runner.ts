@@ -1505,6 +1505,9 @@ async function runSeeded(
       prompt = placed.value;
     }
 
+    // A request that carries a conversation id is the only one whose prompt holds a conversation block, so only it may be cut.
+    const conversationRequest = (request.kind === 'queued' || request.kind === 'resume') && (request.conversationId ?? '') !== '';
+
     if (prompt === null) {
       const built = buildBotPrompt({
         body: definition.body,
@@ -1515,6 +1518,7 @@ async function runSeeded(
         memoryBlocks: memory.map(({ block }) => block),
         skillBlocks: renderSkillsPrompt(context.skilledTree, loadedSkills),
         requestPrompt,
+        conversation: conversationRequest,
       });
       if (!built.ok) {
         settleUnusedTree(seed, tree, false, context.checkoutRoot, env);
@@ -1523,7 +1527,7 @@ async function runSeeded(
       prompt = built.value;
     } else {
       // A resumed run joins its prompt from the parked record and never through the builder, so the bound is checked here.
-      const fitted = checkPromptBudget(prompt);
+      const fitted = checkPromptBudget(prompt, 'resume', conversationRequest);
       if (!fitted.ok) {
         settleUnusedTree(seed, tree, parkedTree !== null && parkedTree.value !== null, context.checkoutRoot, env);
         return refusalRecord(context.stateRoot, seed, 'prompt-over-budget', fitted.detail ?? null, resumeItem?.id ?? null, nonce);
