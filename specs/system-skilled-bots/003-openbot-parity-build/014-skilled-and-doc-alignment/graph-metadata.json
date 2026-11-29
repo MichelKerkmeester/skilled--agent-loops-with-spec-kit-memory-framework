@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Phases 001 to 013 change the bots CLI, the runtime modules and the skill's own docs, and nothing in the packet checks either against the standard it is held to",
     "created_at": "2026-11-25T19:32:29Z",
-    "last_save_at": "2026-11-29T08:12:29.145Z",
+    "last_save_at": "2026-11-29T08:25:04.840Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,12 +222,12 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:02a4d8718e2417fc96625b9b391d45fe1aa2a4f3685e0250bc4e7fea3b67941a",
+    "source_fingerprint": "sha256:abee9695cd19c25654911fdb8b281b1930bb3bfbb46a3a9efa39cf69a61e08e6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "597b392717373f840d139450397b3648f0a9de4fd3719d039c95811fcb5cbb90",
+      "spec.md": "744753b2794f4cef781ac57cfb3080e6dde2aa9c129d17eed815155b832352a4",
       "plan.md": "49af01fc3fd6be9cd3bbfa782e9d74a0bf8c22903c50a955f9de2ba0dd3dc001",
-      "tasks.md": "ec5fff051057538aac79a0e259f0acee6a4733625284b3cd26baf305ddecf68b",
+      "tasks.md": "8116913b4a2f9defe1d796b3316afc61f3818521af7c848a266662c2e52f8f02",
       "decision-record.md": "d4db6bf7c8ef691222ea27ae4f0987b75be068e50f71f250d6ea069de089b370",
       "implementation-summary.md": "ca78a982190defaa964f6ee4dc7c8421af1d7b93ded996bd03d13e44914956dc"
     },

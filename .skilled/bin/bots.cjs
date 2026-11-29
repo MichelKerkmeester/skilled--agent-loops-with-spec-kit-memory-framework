@@ -219,7 +219,7 @@ const PASTE_START = '\x1b[200~';
 const PASTE_END = '\x1b[201~';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 3. ARGUMENT PARSING
+// 3. ARGUMENT PARSING & CALLER CHECKS
 // ─────────────────────────────────────────────────────────────────────────────
 
 function missingValue(name, value) {
@@ -558,7 +558,7 @@ async function readPayloadContract() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 5. QUEUE & ANSWER VERBS
+// 5. QUEUE, ANSWER & SKILL VERBS
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Refusals that mean the request itself was written wrong, as opposed to a repository that cannot enqueue.

@@ -22,9 +22,9 @@ import type { ActionKind } from './action-kind.js';
 import type { Budget } from './definition.js';
 import type { Isolation, Result } from './repo-config.js';
 
-// ────────────────────────────────────────────────────────────────
+// ───────────────────────────────────────────────────────────────────
 // 1. VOCABULARIES
-// ────────────────────────────────────────────────────────────────
+// ───────────────────────────────────────────────────────────────────
 
 const requireCjs = createRequire(import.meta.url);
 
@@ -60,9 +60,9 @@ export const DELIVERY_STATES = ['queued', 'claimed', 'delivered', 'failed', 'unk
 /** One of the delivery states a delivery entry can hold. */
 export type DeliveryState = (typeof DELIVERY_STATES)[number];
 
-// ────────────────────────────────────────────────────────────────
+// ───────────────────────────────────────────────────────────────────
 // 2. TYPES
-// ────────────────────────────────────────────────────────────────
+// ───────────────────────────────────────────────────────────────────
 
 /** The repository, checkout path, bot, run and definition digest a record names. */
 export interface RecordIdentity {
@@ -175,7 +175,7 @@ export interface RefusalDetail {
   detail: string | null;
 }
 
-/** Where a run’s evidence lives: its run folder, ledger, receipts, stream, worktree and branch. */
+/** Where a run's evidence lives: its run folder, ledger, receipts, stream, worktree and branch. */
 export interface EvidenceLocations {
   /** Absolute path of the run folder in the Skilled tree. */
   runFolder: string;
@@ -267,9 +267,9 @@ export interface RecordRead {
   runFolder: { path: string; present: boolean };
 }
 
-// ────────────────────────────────────────────────────────────────
+// ───────────────────────────────────────────────────────────────────
 // 3. VALIDATION
-// ────────────────────────────────────────────────────────────────
+// ───────────────────────────────────────────────────────────────────
 
 const FIELD_GROUPS = ['identity', 'request', 'dispatch', 'budget', 'posture', 'exit', 'evidence', 'delivery'] as const;
 
@@ -460,9 +460,9 @@ export function validateRunRecord(raw: unknown): Result<RunRecord> {
   return { ok: true, value: record };
 }
 
-// ────────────────────────────────────────────────────────────────
+// ───────────────────────────────────────────────────────────────────
 // 4. WRITE & READ
-// ────────────────────────────────────────────────────────────────
+// ───────────────────────────────────────────────────────────────────
 
 /**
  * Validate and write a record by temp file and rename to
