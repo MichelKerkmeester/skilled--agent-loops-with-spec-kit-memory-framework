@@ -340,17 +340,24 @@ export function writePromptEntry(input: {
  * @param stateRoot - The resolved user-level state root.
  * @param identity - An `owner/name` identity.
  * @param itemId - The needs-you item whose entry goes.
+ * @param chat - The chat the entry must name, or undefined to remove whatever the item holds.
  * @param now - The instant an entry is judged expired at.
- * @returns True when an entry was removed, false when the item held none.
+ * @returns True when an entry was removed, false when the item held none or held another chat's.
  */
 export function removePromptEntry(
   stateRoot: string,
   identity: string,
   itemId: string,
+  chat?: { channel: ChannelName; conversation: string },
   now: Date = new Date(),
 ): ChannelResult<boolean> {
   return withIndex(stateRoot, identity, now, ({ index }) => {
-    if (index.prompts[itemId] === undefined) return { value: false, changed: false };
+    const held = index.prompts[itemId];
+    if (held === undefined) return { value: false, changed: false };
+    // A failed send removes only the entry its own chat holds, so a second target's failure never takes the buttons the first chat already has.
+    if (chat !== undefined && (held.channel !== chat.channel || held.conversation !== chat.conversation)) {
+      return { value: false, changed: false };
+    }
     delete index.prompts[itemId];
     return { value: true, changed: true };
   });
@@ -443,7 +450,7 @@ function replyOutcome(
 /** Remove the index entry of one item, ignoring a failure or a throw. */
 function removeEntry(input: ChatAnswerInput, itemId: string, now: Date): void {
   try {
-    removePromptEntry(input.stateRoot, input.identity, itemId, now);
+    removePromptEntry(input.stateRoot, input.identity, itemId, undefined, now);
   } catch {
     // The answer is already recorded, and a stale entry resolves to the duplicate row on the next press.
   }

@@ -1297,7 +1297,7 @@ function drainHooks(approval, stateRoot, identity) {
       const written = approval.writePromptEntry({ stateRoot, identity, itemId: entry.itemId, channel: entry.channel, conversation: entry.conversationId });
       return written.ok ? { ok: true, value: { choices: written.value.choices } } : written;
     },
-    afterFailed: (entry) => { approval.removePromptEntry(stateRoot, identity, entry.itemId); },
+    afterFailed: (entry) => { approval.removePromptEntry(stateRoot, identity, entry.itemId, { channel: entry.channel, conversation: entry.conversationId }); },
   };
 }
 
