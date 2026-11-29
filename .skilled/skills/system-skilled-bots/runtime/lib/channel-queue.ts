@@ -97,6 +97,26 @@ export function queueEntryFile(stateRoot: string, identity: string, key: string)
   return join(queueFolder(stateRoot, identity), `${key}.json`);
 }
 
+/** The suffix of the claim file a drain holds on one entry. A claim file is never an entry file. */
+const CLAIM_SUFFIX = '.claim';
+
+/** The suffix of the tombstone a drain links a stale claim to, so only one drain takes that claim over. */
+const STALE_SUFFIX = '.claim.stale-';
+
+/** The claim file of one queue entry, beside the entry file. Creates nothing. */
+function queueClaimFile(stateRoot: string, identity: string, key: string): string {
+  return join(queueFolder(stateRoot, identity), `${key}${CLAIM_SUFFIX}`);
+}
+
+/**
+ * The tombstone file one stale claim is linked to. The stale pid is part of the
+ * name, so two drains over one claim collide on one link. A claim that names no
+ * process is named 0, so those two drains collide too.
+ */
+function queueTombstoneFile(stateRoot: string, identity: string, key: string, pid: number): string {
+  return join(queueFolder(stateRoot, identity), `${key}${STALE_SUFFIX}${pid}`);
+}
+
 /** The key of the notice one run sends one channel, so a run notifies a channel once. */
 export function noticeKey(runId: string, channel: ChannelName): string {
   return `notice-${runId}-${channel}`;
@@ -221,7 +241,9 @@ export function readQueueEntry(stateRoot: string, identity: string, key: string)
  *
  * A missing folder is an empty queue, because a host that never sent anything
  * has no queue yet. A name that is not an entry file is skipped, and so is an
- * entry that does not read, so one damaged file never hides the rest.
+ * entry that does not read, so one damaged file never hides the rest. A claim
+ * file a drain holds beside an entry is not an entry file, so it is skipped
+ * too, and so is the tombstone a drain links a stale claim to.
  */
 export function listQueueEntries(stateRoot: string, identity: string): QueueEntry[] {
   let names: string[];
@@ -233,7 +255,7 @@ export function listQueueEntries(stateRoot: string, identity: string): QueueEntr
 
   const entries: QueueEntry[] = [];
   for (const name of names) {
-    if (!name.endsWith('.json') || name.includes('.tmp')) continue;
+    if (!name.endsWith('.json') || name.includes('.tmp') || name.includes(STALE_SUFFIX)) continue;
     const read = readQueueEntry(stateRoot, identity, name.slice(0, -'.json'.length));
     if (!read.ok) continue;
     entries.push(read.value);
@@ -427,6 +449,132 @@ function recordOutcome(stateRoot: string, identity: string, entry: QueueEntry): 
   }
 }
 
+/** Whether one entry is due at the drain's own time. */
+function isDue(entry: QueueEntry, now: Date): boolean {
+  return entry.nextAttemptAt === null || Date.parse(entry.nextAttemptAt) <= now.getTime();
+}
+
+/** What one drain writes in a claim file: the process that holds the entry and when it took it. */
+interface QueueClaim {
+  pid: number;
+  at: string;
+}
+
+/**
+ * Whether a process still exists. A process this user may not signal still
+ * exists, so only a missing one reads as gone.
+ */
+function pidAlive(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error: unknown) {
+    return (error as NodeJS.ErrnoException | null)?.code === 'EPERM';
+  }
+}
+
+/**
+ * Read the claim held on one entry.
+ *
+ * @returns Null when no claim file exists, `torn` when it exists but names no
+ *   process, else the claim.
+ */
+function readClaim(path: string): QueueClaim | null | 'torn' {
+  let text: string;
+  try {
+    text = readFileSync(path, 'utf8');
+  } catch {
+    return null;
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return 'torn';
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return 'torn';
+
+  const fields = parsed as Record<string, unknown>;
+  if (typeof fields.pid !== 'number' || !Number.isSafeInteger(fields.pid) || fields.pid <= 0) return 'torn';
+  if (typeof fields.at !== 'string') return 'torn';
+  return { pid: fields.pid, at: fields.at };
+}
+
+/**
+ * Whether another drain still holds one entry.
+ *
+ * A claim that names no live process is a send that stopped, so the entry is
+ * swept rather than left sending.
+ */
+function claimHeld(stateRoot: string, identity: string, key: string): boolean {
+  const held = readClaim(queueClaimFile(stateRoot, identity, key));
+  if (held === null || held === 'torn') return false;
+  return pidAlive(held.pid);
+}
+
+/**
+ * Take the exclusive claim on one entry.
+ *
+ * The create is exclusive, so two drains over one queue cannot both hold the
+ * entry and only the one that created the file sends it. A claim whose owner is
+ * gone is taken over once, so a drain that stopped never blocks the entry.
+ *
+ * @returns True when this drain holds the claim.
+ */
+function takeClaim(stateRoot: string, identity: string, key: string, now: Date): boolean {
+  const claim: QueueClaim = { pid: process.pid, at: now.toISOString() };
+  const body = `${JSON.stringify(claim, null, 2)}\n`;
+  const file = queueClaimFile(stateRoot, identity, key);
+  try {
+    writeFileSync(file, body, { flag: 'wx', mode: STATE_FILE_MODE });
+    return true;
+  } catch (error: unknown) {
+    if ((error as NodeJS.ErrnoException | null)?.code !== 'EEXIST') throw error;
+  }
+
+  // A claim whose owner is gone is a drain that stopped, so this drain takes it over rather than skipping the entry for good.
+  const stale = readClaim(file);
+  if (stale !== null && stale !== 'torn' && pidAlive(stale.pid)) return false;
+
+  // The link is the exclusive step, so two drains over one stale claim cannot both take it over.
+  const tombstone = queueTombstoneFile(stateRoot, identity, key, stale === null || stale === 'torn' ? 0 : stale.pid);
+  try {
+    linkSync(file, tombstone);
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    // Another drain is taking over the same claim, or the claim is already gone.
+    if (code === 'EEXIST' || code === 'ENOENT') return false;
+    throw error;
+  }
+
+  // The link may have caught another drain's fresh claim, so what was linked is checked before anything is removed.
+  const linked = readClaim(tombstone);
+  const sameClaim = stale === null || stale === 'torn'
+    ? linked === stale
+    : linked !== null && linked !== 'torn' && linked.pid === stale.pid;
+  if (!sameClaim || (linked !== null && linked !== 'torn' && pidAlive(linked.pid))) {
+    rmSync(tombstone, { force: true });
+    return false;
+  }
+
+  // Only the drain whose link succeeded removes the stale claim, so no drain removes a claim another one just took.
+  rmSync(file, { force: true });
+  rmSync(tombstone, { force: true });
+  try {
+    writeFileSync(file, body, { flag: 'wx', mode: STATE_FILE_MODE });
+    return true;
+  } catch (error: unknown) {
+    if ((error as NodeJS.ErrnoException | null)?.code === 'EEXIST') return false;
+    throw error;
+  }
+}
+
+/** Remove the claim on one entry, so a later drain can take it. */
+function releaseClaim(stateRoot: string, identity: string, key: string): void {
+  rmSync(queueClaimFile(stateRoot, identity, key), { force: true });
+}
+
 /**
  * Send every due entry once, in queue order.
  *
@@ -434,6 +582,12 @@ function recordOutcome(stateRoot: string, identity: string, entry: QueueEntry): 
  * outcome after, so a process that stops mid-send leaves a sending entry the
  * next drain turns into unknown rather than resending. A transport that cannot
  * be reached stops the pass, because no later entry could go out either.
+ *
+ * A drain claims an entry with an exclusive file before it writes it sending,
+ * so two drains over one queue send it once. The claim is removed after the
+ * outcome is written, and a sending entry whose claim owner is still alive is
+ * left for that owner. A claim left by a drain that stopped is taken over once,
+ * so a queued entry is never skipped for good.
  */
 export async function drainQueue(input: DrainInput): Promise<DrainReport> {
   const now = input.now ?? new Date();
@@ -453,6 +607,10 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
   // A sending entry at the start belongs to a process that stopped mid-send, so it is never resent.
   for (const entry of entries) {
     if (entry.state !== 'sending') continue;
+    // A live claim owner is still sending, so its entry is left for that drain.
+    if (claimHeld(input.stateRoot, input.identity, entry.idempotencyKey)) continue;
+    // The owner is gone, so its claim is removed and a later drain can take the entry.
+    releaseClaim(input.stateRoot, input.identity, entry.idempotencyKey);
     advance(entry, 'unknown');
     entry.nextAttemptAt = null;
     write(entry);
@@ -466,8 +624,7 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
     });
   }
 
-  const due = entries.filter((entry) => entry.state === 'queued'
-    && (entry.nextAttemptAt === null || Date.parse(entry.nextAttemptAt) <= now.getTime()));
+  const due = entries.filter((entry) => entry.state === 'queued' && isDue(entry, now));
 
   for (const entry of due) {
     const transport = input.transports[entry.channel];
@@ -476,119 +633,140 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
       continue;
     }
 
-    let choices: string[] | null = null;
-    if (entry.itemId !== null && hooks.beforeSend !== undefined) {
-      let held: ChannelResult<{ choices: string[] }>;
-      try {
-        held = hooks.beforeSend(entry);
-      } catch (error: unknown) {
-        held = { ok: false, reason: error instanceof Error ? error.message : String(error) };
-      }
-      if (!held.ok) {
-        report.lines.push({ key: entry.idempotencyKey, channel: entry.channel, state: 'queued', note: `held: ${held.reason}` });
-        continue;
-      }
-      choices = held.value.choices;
-    }
-
-    const before = entry.attempts;
-    advance(entry, 'sending');
-    entry.attempts = before + 1;
-    write(entry);
-
-    const kind: ChannelIntentKind = choices !== null && promptForm(entry.channel, choices) === 'buttons' ? 'buttons' : 'text';
-    const intent: ChannelOutboundIntent = {
-      kind,
-      idempotencyKey: entry.idempotencyKey,
-      conversationId: entry.conversationId,
-      text: entry.text,
-      itemId: kind === 'buttons' ? entry.itemId : null,
-      choices: kind === 'buttons' ? choices : null,
-    };
-
-    let result: ChannelSendResult;
-    try {
-      result = await transport.send(intent);
-    } catch (error: unknown) {
-      // A send that threw may already have reached the platform.
-      result = {
-        ok: false,
-        error: {
-          kind: 'send-threw',
-          message: error instanceof Error ? error.message : String(error),
-          unsupported: false,
-          retryable: false,
-          sentBeforeError: true,
-        },
-      };
-    }
-
-    // A platform can report one chunk failed while a later chunk is still posting, so the entry on disk is read again before the send's own result is written.
-    const settled = readQueueEntry(input.stateRoot, input.identity, entry.idempotencyKey);
-    const onDisk = settled.ok ? settled.value : null;
-    if (onDisk !== null && onDisk.state === 'failed' && onDisk.error?.kind === 'platform-failed') {
-      // The platform's own report is the outcome, so the send's result never overwrites it.
-      report.lines.push({ key: onDisk.idempotencyKey, channel: onDisk.channel, state: 'failed', note: onDisk.error?.message ?? null });
+    if (!takeClaim(input.stateRoot, input.identity, entry.idempotencyKey, now)) {
+      report.lines.push({ key: entry.idempotencyKey, channel: entry.channel, state: 'queued', note: 'held by another drain' });
       continue;
     }
 
-    if (result.ok) {
-      advance(entry, 'delivered');
-      entry.error = null;
-      entry.nextAttemptAt = null;
-    } else {
-      const error = result.error;
-      // The stored error is the five fields alone, so a provider wait is read and never written.
-      entry.error = {
-        kind: error.kind,
-        message: error.message,
-        unsupported: error.unsupported,
-        retryable: error.retryable,
-        sentBeforeError: error.sentBeforeError,
+    try {
+      // Another drain may have moved the entry between the list and the claim, so the file is read again before it goes sending.
+      const claimed = readQueueEntry(input.stateRoot, input.identity, entry.idempotencyKey);
+      if (!claimed.ok || claimed.value.state !== 'queued' || !isDue(claimed.value, now)) {
+        report.lines.push({
+          key: entry.idempotencyKey,
+          channel: entry.channel,
+          state: claimed.ok ? claimed.value.state : 'queued',
+          note: 'moved before the claim was taken',
+        });
+        continue;
+      }
+
+      let choices: string[] | null = null;
+      if (entry.itemId !== null && hooks.beforeSend !== undefined) {
+        let held: ChannelResult<{ choices: string[] }>;
+        try {
+          held = hooks.beforeSend(entry);
+        } catch (error: unknown) {
+          held = { ok: false, reason: error instanceof Error ? error.message : String(error) };
+        }
+        if (!held.ok) {
+          report.lines.push({ key: entry.idempotencyKey, channel: entry.channel, state: 'queued', note: `held: ${held.reason}` });
+          continue;
+        }
+        choices = held.value.choices;
+      }
+
+      const before = entry.attempts;
+      advance(entry, 'sending');
+      entry.attempts = before + 1;
+      write(entry);
+
+      const kind: ChannelIntentKind = choices !== null && promptForm(entry.channel, choices) === 'buttons' ? 'buttons' : 'text';
+      const intent: ChannelOutboundIntent = {
+        kind,
+        idempotencyKey: entry.idempotencyKey,
+        conversationId: entry.conversationId,
+        text: entry.text,
+        itemId: kind === 'buttons' ? entry.itemId : null,
+        choices: kind === 'buttons' ? choices : null,
       };
-      if (error.sentBeforeError) {
-        // One entry covers every chunk, so a retry would send a landed chunk twice.
-        advance(entry, 'unknown');
+
+      let result: ChannelSendResult;
+      try {
+        result = await transport.send(intent);
+      } catch (error: unknown) {
+        // A send that threw may already have reached the platform.
+        result = {
+          ok: false,
+          error: {
+            kind: 'send-threw',
+            message: error instanceof Error ? error.message : String(error),
+            unsupported: false,
+            retryable: false,
+            sentBeforeError: true,
+          },
+        };
+      }
+
+      // A platform can report one chunk failed while a later chunk is still posting, so the entry on disk is read again before the send's own result is written.
+      const settled = readQueueEntry(input.stateRoot, input.identity, entry.idempotencyKey);
+      const onDisk = settled.ok ? settled.value : null;
+      if (onDisk !== null && onDisk.state === 'failed' && onDisk.error?.kind === 'platform-failed') {
+        // The platform's own report is the outcome, so the send's result never overwrites it.
+        report.lines.push({ key: onDisk.idempotencyKey, channel: onDisk.channel, state: 'failed', note: onDisk.error?.message ?? null });
+        continue;
+      }
+
+      if (result.ok) {
+        advance(entry, 'delivered');
+        entry.error = null;
         entry.nextAttemptAt = null;
-        report.unknown.push(entry);
-      } else if (DRAIN_REFUSALS.includes(error.kind)) {
-        // The transport itself is unreachable, so no later entry could go out either.
-        advance(entry, 'queued');
-        entry.attempts = before;
-        entry.nextAttemptAt = now.toISOString();
-        report.refusal = { reason: error.kind, detail: error.message };
-        write(entry);
-        report.lines.push({ key: entry.idempotencyKey, channel: entry.channel, state: entry.state, note: error.message });
-        break;
-      } else if (error.retryable && entry.attempts < MAX_ATTEMPTS) {
-        const wait = (error as SendErrorWithWait).retryAfterMs;
-        const retryAfterMs = typeof wait === 'number' && Number.isFinite(wait) && wait >= 0 ? wait : 0;
-        advance(entry, 'queued');
-        entry.nextAttemptAt = new Date(now.getTime() + Math.max(BACKOFF_MS[entry.attempts], retryAfterMs)).toISOString();
       } else {
-        advance(entry, 'failed');
-        entry.nextAttemptAt = null;
-        report.failed += 1;
-        if (entry.itemId !== null) {
-          try {
-            hooks.afterFailed?.(entry);
-          } catch {
-            // The entry is already failed, so a hook that throws must not stop the pass.
+        const error = result.error;
+        // The stored error is the five fields alone, so a provider wait is read and never written.
+        entry.error = {
+          kind: error.kind,
+          message: error.message,
+          unsupported: error.unsupported,
+          retryable: error.retryable,
+          sentBeforeError: error.sentBeforeError,
+        };
+        if (error.sentBeforeError) {
+          // One entry covers every chunk, so a retry would send a landed chunk twice.
+          advance(entry, 'unknown');
+          entry.nextAttemptAt = null;
+          report.unknown.push(entry);
+        } else if (DRAIN_REFUSALS.includes(error.kind)) {
+          // The transport itself is unreachable, so no later entry could go out either.
+          advance(entry, 'queued');
+          entry.attempts = before;
+          entry.nextAttemptAt = now.toISOString();
+          report.refusal = { reason: error.kind, detail: error.message };
+          write(entry);
+          report.lines.push({ key: entry.idempotencyKey, channel: entry.channel, state: entry.state, note: error.message });
+          break;
+        } else if (error.retryable && entry.attempts < MAX_ATTEMPTS) {
+          const wait = (error as SendErrorWithWait).retryAfterMs;
+          const retryAfterMs = typeof wait === 'number' && Number.isFinite(wait) && wait >= 0 ? wait : 0;
+          advance(entry, 'queued');
+          entry.nextAttemptAt = new Date(now.getTime() + Math.max(BACKOFF_MS[entry.attempts], retryAfterMs)).toISOString();
+        } else {
+          advance(entry, 'failed');
+          entry.nextAttemptAt = null;
+          report.failed += 1;
+          if (entry.itemId !== null) {
+            try {
+              hooks.afterFailed?.(entry);
+            } catch {
+              // The entry is already failed, so a hook that throws must not stop the pass.
+            }
           }
         }
       }
-    }
 
-    write(entry);
-    if (entry.state === 'delivered' || entry.state === 'failed' || entry.state === 'unknown') {
-      if (recordOutcome(input.stateRoot, input.identity, entry)) recorded = true;
+      write(entry);
+      if (entry.state === 'delivered' || entry.state === 'failed' || entry.state === 'unknown') {
+        if (recordOutcome(input.stateRoot, input.identity, entry)) recorded = true;
+      }
+      report.lines.push({
+        key: entry.idempotencyKey,
+        channel: entry.channel,
+        state: entry.state,
+        note: entry.error?.message ?? null,
+      });
+    } finally {
+      releaseClaim(input.stateRoot, input.identity, entry.idempotencyKey);
     }
-    report.lines.push({
-      key: entry.idempotencyKey,
-      channel: entry.channel,
-      state: entry.state,
-      note: entry.error?.message ?? null,
-    });
   }
 
   // One stamp per pass, so a status index sees the queue transitions.
