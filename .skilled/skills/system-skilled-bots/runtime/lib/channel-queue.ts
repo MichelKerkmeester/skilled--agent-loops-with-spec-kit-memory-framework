@@ -8,8 +8,8 @@
 // enqueues nothing and the first entry stands. A state only moves forward:
 // queued, then sending, then delivered or failed, and a send whose result is
 // uncertain is unknown and never retried. A platform's later failure report is
-// the one move out of delivered, and the sent records map a platform message
-// id back to its key. This module is the only writer of the queue folder.
+// the one move out of delivered or sending, and the sent records map a platform
+// message id back to its key. This module is the only writer of the queue folder.
 
 import { createHash, randomBytes } from 'node:crypto';
 import { linkSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -523,6 +523,15 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
       };
     }
 
+    // A platform can report one chunk failed while a later chunk is still posting, so the entry on disk is read again before the send's own result is written.
+    const settled = readQueueEntry(input.stateRoot, input.identity, entry.idempotencyKey);
+    const onDisk = settled.ok ? settled.value : null;
+    if (onDisk !== null && onDisk.state === 'failed' && onDisk.error?.kind === 'platform-failed') {
+      // The platform's own report is the outcome, so the send's result never overwrites it.
+      report.lines.push({ key: onDisk.idempotencyKey, channel: onDisk.channel, state: 'failed', note: onDisk.error?.message ?? null });
+      continue;
+    }
+
     if (result.ok) {
       advance(entry, 'delivered');
       entry.error = null;
@@ -634,11 +643,13 @@ export function writeSentRecord(input: {
 }
 
 /**
- * Move a delivered entry to failed on the platform's own later report.
+ * Move a delivered or sending entry to failed on the platform's own later report.
  *
  * A platform may accept a send and report it failed afterwards, so this is the
- * one move out of delivered. A second report for the same id moves nothing,
- * because the entry is no longer delivered.
+ * one move out of delivered. A sending entry moves too, because a platform can
+ * report one chunk failed while a later chunk is still posting. A second report
+ * for the same id moves nothing, because the entry is no longer delivered or
+ * sending.
  *
  * @returns The key the message id named, whether the entry moved, and the item
  *   the entry answered.
@@ -671,11 +682,11 @@ export function failDeliveredEntry(input: {
   const read = readQueueEntry(input.stateRoot, input.identity, key);
   if (!read.ok) return read;
   const entry = read.value;
-  if (entry.channel !== input.channel || entry.state !== 'delivered') {
+  if (entry.channel !== input.channel || (entry.state !== 'delivered' && entry.state !== 'sending')) {
     return { ok: true, value: { key, moved: false, itemId: entry.itemId } };
   }
 
-  // This is the one move out of delivered, because only the platform's own later report can say a delivered message never arrived.
+  // This is the one move out of delivered or sending, because only the platform's own later report can say a message never arrived.
   entry.state = 'failed';
   entry.nextAttemptAt = null;
   entry.error = {

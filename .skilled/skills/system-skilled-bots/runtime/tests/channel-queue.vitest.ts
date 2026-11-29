@@ -17,12 +17,14 @@ import {
   BACKOFF_MS,
   drainQueue,
   enqueueChannel,
+  failDeliveredEntry,
   listQueueEntries,
   MAX_ATTEMPTS,
   m21Line,
   noticeKey,
   queueEntryFile,
   readQueueEntry,
+  writeSentRecord,
 } from '../lib/channel-queue.js';
 import { deliverRecord } from '../lib/delivery.js';
 import { readNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
@@ -162,6 +164,39 @@ describe('bots channel queue', () => {
 
     await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: fake }, hooks: hooks(world) });
     expect(sends(fake)).toHaveLength(1);
+  });
+
+  it('keeps a platform failure that lands while the send is still running', async () => {
+    const world = botWorld();
+    const key = `send-${'d'.repeat(32)}`;
+    const queued = enqueueChannel({ stateRoot: world.stateRoot, identity: IDENTITY, key, channel: 'telegram', conversationId: '81234567', text: 'hello' });
+    expect(queued.ok).toBe(true);
+
+    let moved: boolean | null = null;
+    const fake = fakeTransport();
+    const racing: FakeTransport = {
+      ...fake,
+      send: async (intent) => {
+        writeSentRecord({ stateRoot: world.stateRoot, identity: IDENTITY, channel: 'telegram', platformMessageId: 'wamid-race-1', key: intent.idempotencyKey });
+        const failed = failDeliveredEntry({
+          stateRoot: world.stateRoot,
+          identity: IDENTITY,
+          channel: 'telegram',
+          platformMessageId: 'wamid-race-1',
+          detail: 'the platform reported the chunk failed',
+        });
+        moved = failed.ok ? failed.value.moved : null;
+        return { ok: true, receipt: { platformMessageIds: ['wamid-race-1'], primaryPlatformMessageId: 'wamid-race-1' } };
+      },
+    };
+
+    const report = await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: racing } });
+    const entry = entryOf(world, key);
+    expect(moved).toBe(true);
+    expect(entry.state).toBe('failed');
+    expect(entry.error?.kind).toBe('platform-failed');
+    expect(entry.error?.message).toBe('the platform reported the chunk failed');
+    expect(report.lines.map((line) => line.state)).toEqual(['failed']);
   });
 
   it('queues the text form for a Slack label over 75 characters', async () => {
