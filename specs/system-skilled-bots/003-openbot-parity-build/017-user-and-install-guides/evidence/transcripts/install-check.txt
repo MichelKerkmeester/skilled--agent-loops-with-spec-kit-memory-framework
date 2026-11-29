@@ -1,0 +1,57 @@
+# setup: the operator edits three lines of bots/digest/BOT.md by hand
+# setup: node -e 'const f=require("fs"),p="bots/digest/BOT.md";let s=f.readFileSync(p,"utf8");s=s.replace("id: <your-bot-id>","id: digest").replace("isolation: worktree","isolation: shared").replace("Write the standing instructions for every run here. The body must not be empty.","Summarize the commits merged since the last run.");f.writeFileSync(p,s)'
+# setup: cat bots/digest/BOT.md
+---
+# Bot id: lowercase letters, digits and hyphens. Replace the placeholder; the parser rejects it as written.
+id: digest
+# Required. kind is cron (with expression), queue (with name), git-hook (needs gitHookTrigger in bots/config.json) or manual.
+trigger: {kind: manual}
+# Optional, in place of trigger: say what the bot is for, its one start, whether it acts or only tells,
+# and the outcome that ends it. Uncomment the block below and delete the trigger line. A cron start
+# fires at most every 15 minutes. until is prose and never runs, and until_check exits 0 once it holds.
+# routine:
+#   what: the nightly report
+#   starts:
+#     - {kind: cron, expression: "0 2 * * *"}
+#   does: act
+#   until: the report is filed
+#   until_check: test -f reports/nightly.md
+# Executor block. Pick a cli-* kind: native is refused, since its child inherits your full environment.
+# Only cli-codex, cli-cursor and cli-deepseek-harness can write. The others need sandbox: read-only.
+# Keys past kind (model and the like) go to the executor as written.
+runtime: {kind: cli-codex}
+# Limits. Defaults: maxIterations 10, maxDurationMinutes 120, timeoutSeconds 900.
+budget: {maxIterations: 10, maxDurationMinutes: 120, timeoutSeconds: 900}
+# Default: true. false keeps the definition but runs nothing.
+enabled: true
+# Default: true. false keeps the shared memory file and this bot's own out of its prompt.
+memory: true
+# Default: no target. Use local-only to send nothing, or {targets: [...], onFailure: [...]}.
+delivery: {targets: [], onFailure: null}
+# worktree or shared. Omit to use defaultIsolation from bots/config.json; with neither, the run is refused.
+isolation: shared
+# Sandbox class the executor must honor. Default: undeclared.
+sandbox: null
+# One vault secret, named in lowercase letters, digits and hyphens. Store it once with bots secret set <name>.
+# The child reads it as SKILLED_BOT_SECRET_<NAME>, and a name the vault does not hold refuses the run. Default: none.
+secrets: null
+# Connector servers this bot may reach, by name from .utcp_config.json. Default: none.
+apps: null
+# Skills whose SKILL.md this bot's prompt carries whole, by folder name under the Skilled tree. Each is at most 16384 bytes and the list at most 20480, or the run is refused. Default: none.
+skills: []
+# Command run first. A non-zero exit or [SILENT] output skips the run. Default: none.
+precheck: null
+# Spec folder bound before dispatch. Default: none.
+spec_folder: null
+version: 1.0.0.0
+---
+Summarize the commits merged since the last run.
+$ node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .
+# ran: _benv "$NODE" .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .
+PASS: config: bots/config.json reads cleanly
+PASS: identity: example/bots-guide (from origin)
+PASS: definition: bots/digest/BOT.md parses as digest
+PASS: executor-bounds: bots/digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/digest/BOT.md: shared
+PASS: posture: bots/digest/BOT.md: cli-codex honors sandbox workspace-write
+exit=0

@@ -1,0 +1,4 @@
+$ cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml
+# ran: cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 0.04s
+exit=0

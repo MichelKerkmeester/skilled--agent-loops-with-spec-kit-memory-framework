@@ -1,0 +1,29 @@
+# setup: mkdir -p bots/digest
+# setup: printf -- "---\nid: digest\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nroutine:\n  what: the nightly report\n  starts:\n    - {kind: cron, expression: \"0 2 * * *\"}\n  does: act\n  until: the report is filed\n  until_check: test -f reports/nightly.md\n---\nWrite tonight's report to reports/nightly.md.\n" > bots/digest/BOT.md
+# setup: cat bots/digest/BOT.md
+---
+id: digest
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+routine:
+  what: the nightly report
+  starts:
+    - {kind: cron, expression: "0 2 * * *"}
+  does: act
+  until: the report is filed
+  until_check: test -f reports/nightly.md
+---
+Write tonight's report to reports/nightly.md.
+$ node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .
+# ran: check
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-guide (from config)
+PASS: definition: bots/digest/BOT.md parses as digest
+PASS: executor-bounds: bots/digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/digest/BOT.md: shared
+PASS: posture: bots/digest/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/digest/BOT.md: "0 2 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/digest/BOT.md: "0 2 * * *" fires at most every 15 minutes
+PASS: label: bots/digest/BOT.md: com.skilled.bots.local_2fbots-guide.digest.0
+exit=0

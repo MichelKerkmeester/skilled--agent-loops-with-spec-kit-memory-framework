@@ -1,0 +1,82 @@
+# setup: mkdir -p bots/digest
+# setup: printf -- '---\nid: digest\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nroutine:\n  what: the nightly report\n  starts:\n    - {kind: cron, expression: "34 19 * * *"}\n  does: act\n  until: the report is filed\n  until_check: test -f reports/nightly.md\n---\nWrite tonight'\''s report to reports/nightly.md.\n' > bots/digest/BOT.md
+# setup: cat bots/digest/BOT.md
+---
+id: digest
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+routine:
+  what: the nightly report
+  starts:
+    - {kind: cron, expression: "34 19 * * *"}
+  does: act
+  until: the report is filed
+  until_check: test -f reports/nightly.md
+---
+Write tonight's report to reports/nightly.md.
+# setup: the run uses the computed slot 34 19 * * * in place of 0 2 * * * so the job fires within two minutes
+# setup: pbots enable digest
+bots: warning: no installed schedule found for digest; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: digest no longer disabled
+$ node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .
+# ran: check
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-guide (from config)
+PASS: definition: bots/digest/BOT.md parses as digest
+PASS: executor-bounds: bots/digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/digest/BOT.md: shared
+PASS: posture: bots/digest/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/digest/BOT.md: "34 19 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/digest/BOT.md: "34 19 * * *" fires at most every 15 minutes
+PASS: label: bots/digest/BOT.md: com.skilled.bots.local_2fbots-guide.digest.0
+exit=0
+$ bots schedule install digest
+# ran: sbots schedule install digest
+  render	0
+  lint	0
+  disable	0	first-install
+  bootout	-	not loaded; nothing to boot out
+  move	0	/Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-guide.digest.0.plist
+  bootstrap	5	held (first-install): Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+  print	1	not loaded: held disabled
+  read-back	0
+bots: installed com.skilled.bots.local_2fbots-guide.digest.0 at /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-guide.digest.0.plist
+bots: held disabled (first-install); nothing fires until: bots enable digest
+bots: next fire: UNKNOWN
+bots: check: ok
+exit=0
+$ bots enable digest
+# ran: sbots enable digest
+  enable	0	com.skilled.bots.local_2fbots-guide.digest.0
+  bootstrap	0	com.skilled.bots.local_2fbots-guide.digest.0
+  print	0	com.skilled.bots.local_2fbots-guide.digest.0
+bots: digest no longer disabled
+exit=0
+$ bots routines
+# ran: pbots routines
+digest	daily 19:34	act	the report is filed	-	enabled	streak 0
+exit=0
+# setup: waiting 66s for the slot
+# setup: records
+20261129T183405Z-6a007d01 | digest | converged | null | 2026-11-29T18:34:05.432Z
+# setup: the job fired at the slot and wrote the record above
+# setup: mkdir -p reports && printf '# Nightly report\n' > reports/nightly.md
+# setup: the report is made by hand because the stub executor writes no files
+$ bots run digest
+# ran: pbots run digest
+[executor-audit] child stdout 10 bytes, not echoed
+bots: digest run 20261129T183410Z-a735b7e8 completed
+exit=0
+$ bots run digest
+# ran: pbots run digest
+bots: digest refused before dispatch (routine-completed)
+exit=4
+$ bots schedule uninstall digest
+# ran: sbots schedule uninstall digest
+  bootout	0	com.skilled.bots.local_2fbots-guide.digest.0
+  delete	0	com.skilled.bots.local_2fbots-guide.digest.0
+bots: removed com.skilled.bots.local_2fbots-guide.digest.0
+bots: run folders and run records were left in place
+exit=0

@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-bots"
   - "skilled bots hub"
   - "headless bots"
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # system-skilled-bots
@@ -70,6 +70,8 @@ The tie-break order is status, author, schedule, then run, so a request that nam
 | [`ROUTER.md`](./ROUTER.md) | Stage-two intent and resource maps | See which leaves a selected mode loads |
 | [`leaf-manifest.json`](./leaf-manifest.json) | The generated inventory of routed leaves | Find the reference files a mode loads |
 | [`assets/bot-template.txt`](./assets/bot-template.txt) | The `BOT.md` template | Start a new bot from it |
+| [`INSTALL-GUIDE.md`](./INSTALL-GUIDE.md) | The install steps, each with its check | Set the runtime up on a new machine |
+| [`USER-GUIDE.md`](./USER-GUIDE.md) | Task-led help for the CLI, the terminal app, the messaging clients and bot workflows | Learn how to use the bots day to day |
 | [`scripts/bot-check.cjs`](./scripts/bot-check.cjs) | The read-only definition checker | Prove a `bots/` folder before anything installs it |
 | [`feature-catalog/feature-catalog.md`](./feature-catalog/feature-catalog.md) | The current-state feature inventory with source and test anchors | Find which module and test back a bot capability |
 | [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) | Every file in this skill that lifts code or rules from a third-party project, with its source path, its licence and what changed | Check what is lifted and under which licence before you reuse or redistribute it |

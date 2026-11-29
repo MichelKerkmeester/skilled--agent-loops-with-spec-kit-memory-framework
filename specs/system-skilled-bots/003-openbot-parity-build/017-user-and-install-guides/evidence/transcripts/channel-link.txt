@@ -1,0 +1,17 @@
+# setup: printf '%s\n' 'example-token' | pbots secret set signal --store file
+bots: secret signal stored (file)
+$ bots channel link signal
+# ran: pbots channel link signal
+bots: signal link code 132796, valid for 5 minutes
+exit=0
+$ bots channel list
+# ran: pbots channel list
+signal enabled secret signal linked 0 queued 0
+exit=0
+$ bots channel unlink signal
+# ran: pbots channel unlink signal
+exit=0
+$ bots channel list
+# ran: pbots channel list
+signal disabled secret signal linked 0 queued 0
+exit=0

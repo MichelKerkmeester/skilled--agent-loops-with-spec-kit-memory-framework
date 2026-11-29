@@ -45,15 +45,20 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
       ".skilled/skills/system-skilled-bots/README.md",
       ".skilled/skills/system-skilled-bots/SKILL.md",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json",
+      "scratch/world.sh",
+      "evidence/claim-review.md",
+      "evidence/example-runs.md",
+      "evidence/voice.md",
+      "scratch/surface.md",
       ".skilled/skills/system-skill-advisor/INSTALL-GUIDE.md",
       ".skilled/crates/bots-tui/Cargo.toml",
       ".github/workflows/bots-runtime.yml",
-      ".skilled/crates/bots-tui/README.md",
-      ".skilled/crates/bots-tui/src/keys.rs",
-      ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/repo-rules/skill-hub-routing.md"
+      ".skilled/crates/bots-tui/README.md"
     ],
     "entities": [
       {
@@ -93,6 +98,18 @@
         "source": "derived"
       },
       {
+        "name": "INSTALL-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
         "name": "README.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/README.md",
@@ -105,9 +122,39 @@
         "source": "derived"
       },
       {
-        "name": "INSTALL-GUIDE.md",
+        "name": "manifest.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "world.sh",
+        "kind": "script",
+        "path": "scratch/world.sh",
+        "source": "derived"
+      },
+      {
+        "name": "claim-review.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skill-advisor/INSTALL-GUIDE.md",
+        "path": "evidence/claim-review.md",
+        "source": "derived"
+      },
+      {
+        "name": "example-runs.md",
+        "kind": "doc",
+        "path": "evidence/example-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "voice.md",
+        "kind": "doc",
+        "path": "evidence/voice.md",
+        "source": "derived"
+      },
+      {
+        "name": "surface.md",
+        "kind": "doc",
+        "path": "scratch/surface.md",
         "source": "derived"
       },
       {
@@ -120,24 +167,6 @@
         "name": "bots-runtime.yml",
         "kind": "config",
         "path": ".github/workflows/bots-runtime.yml",
-        "source": "derived"
-      },
-      {
-        "name": "keys.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/keys.rs",
-        "source": "derived"
-      },
-      {
-        "name": "mockups.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/design/mockups.md",
-        "source": "derived"
-      },
-      {
-        "name": "skill-hub-routing.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/skill-hub-routing.md",
         "source": "derived"
       },
       {
@@ -175,35 +204,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Human Voice Rules",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Overview This",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The skill has a `README.md` and mode references written for agents, but no install guide and no task-led user guide",
     "created_at": "2026-11-29T13:50:20Z",
-    "last_save_at": "2026-11-29T15:03:34.623Z",
+    "last_save_at": "2026-11-29T20:30:34.790Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,13 +219,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:11ed8ec8a04bde572d2e946f95ab466898ff67f6fe27842a537a3c8659506adb",
+    "source_fingerprint": "sha256:723143c01bee0ec781831c9751d926c9ef9782ad77e494bebdf6921216565d54",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "6c2034e24707d38b4be017caa29b425fa72b248ea4a03e2731f27ad054119754",
-      "plan.md": "703a7e3488acc9101f862f4ef6bc4f2e18a97e5ed3e481b95ad90cbd28001471",
-      "tasks.md": "559c871831bca807795683679567acfb3ec92531d81b75bb017a46ce9c4dad22",
-      "implementation-summary.md": "13d5fb0c207ab6e226e816b0d2a76a704c0b2d0e4583a4ef738fae3947adcef8"
+      "plan.md": "80e3ec2a6313b26ec36de42f4e496d2dc465c5bd14e39202a54cefe51422a9d0",
+      "tasks.md": "ba0549f03093ddb24acff4e1bd0420187532574695aaeb54007d5dfcc35298ef",
+      "implementation-summary.md": "489876b1fc90418351897a4dfcdb8f339498d52c281efd4fbb5baac70c86259a"
     },
     "last_active_at": null
   }
