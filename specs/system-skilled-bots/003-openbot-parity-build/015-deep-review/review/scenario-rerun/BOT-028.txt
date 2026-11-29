@@ -1,0 +1,63 @@
+# scenario: .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/park-answer-scope-once.md
+# started: 2026-11-29T14:40:14Z
+# ppid: 4850
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.R46wkkOgGA
+· pb-ask · working…
+[executor-audit] child stdout 62 bytes, not echoed
+pb-ask › needs you: Keep the parked edit? (item 20261129T144016Z-fa7dad30)
+bots: answer it with: bots answer 20261129T144016Z-fa7dad30 <text>
+exit=5
+open	20261129T144016Z-fa7dad30	pb-ask	other	bot	-	created 2026-11-29T14:40:17.462Z	expires 2026-12-06T14:40:17.462Z
+	Keep the parked edit?
+exit=0
+20261129T144016Z-fa7dad30 | pb-ask | decision | null | {"kind":"other","action":"Keep the parked edit?","rung":"bot","scope":null,"grantedBy":null,"grantedAt":null} | pb-ask
+bots: item 20261129T144016Z-fa7dad30 answered; resume request rq-e49529100fe17efe79badde8c7919844 enqueued
+exit=0
+20261129T144016Z-fa7dad30 | pb-ask | decision | {"text":"keep it","answeredAt":"2026-11-29T14:40:19.987Z","by":"michelkerkmeester","scope":"once"} | {"kind":"other","action":"Keep the parked edit?","rung":"bot","scope":"once","grantedBy":"michelkerkmeester","grantedAt":"2026-11-29T14:40:19.987Z"} | pb-ask
+[executor-audit] child stdout 36 bytes, not echoed
+rq-e49529100fe17efe79badde8c7919844 ran
+exit=0
+{
+  "version": 1,
+  "conversationId": "pb-ask",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261129T144016Z-bb00c65e",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "human",
+      "text": "Prepare the release notes.",
+      "at": "2026-11-29T14:40:16.745Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261129T144016Z-fa7dad30",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "bot",
+      "text": "needs you: Keep the parked edit? (item 20261129T144016Z-fa7dad30)",
+      "at": "2026-11-29T14:40:19.348Z",
+      "runId": "20261129T144016Z-fa7dad30",
+      "by": "bot"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261129T144020Z-784d4199",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "bot",
+      "text": "continued parked-note.txt\nstub done",
+      "at": "2026-11-29T14:40:22.013Z",
+      "runId": "20261129T144020Z-784d4199",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+20261129T144016Z-fa7dad30 | pb-ask | awaiting-decision | operator | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+20261129T144020Z-784d4199 | pb-ask | converged | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+# block-exit: 0
+# finished: 2026-11-29T14:40:22Z

@@ -1,0 +1,469 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-29T14:46:03Z",
+  "touchedPhases": [
+    "001",
+    "002",
+    "003",
+    "006",
+    "007",
+    "010",
+    "011"
+  ],
+  "scenarios": [
+    {
+      "scenarioId": "BOT-026",
+      "category": "conversations",
+      "phase": "001, 006, 010, 011",
+      "fixIds": [
+        "F005",
+        "F010",
+        "F025",
+        "F058",
+        "F059",
+        "F060",
+        "F064",
+        "F065",
+        "F079",
+        "F085",
+        "F086",
+        "F092",
+        "F093",
+        "F099",
+        "F119",
+        "F120",
+        "F152"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/chat-appends-one-message.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-026.txt"
+    },
+    {
+      "scenarioId": "BOT-027",
+      "category": "conversations",
+      "phase": "001, 006, 010, 011",
+      "fixIds": [
+        "F005",
+        "F010",
+        "F025",
+        "F058",
+        "F059",
+        "F060",
+        "F064",
+        "F065",
+        "F079",
+        "F085",
+        "F086",
+        "F092",
+        "F093",
+        "F099",
+        "F119",
+        "F120",
+        "F152"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/at-bot-routing.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-027.txt"
+    },
+    {
+      "scenarioId": "BOT-028",
+      "category": "conversations",
+      "phase": "001, 006, 010, 011",
+      "fixIds": [
+        "F005",
+        "F010",
+        "F025",
+        "F058",
+        "F059",
+        "F060",
+        "F064",
+        "F065",
+        "F079",
+        "F085",
+        "F086",
+        "F092",
+        "F093",
+        "F099",
+        "F119",
+        "F120",
+        "F152"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/park-answer-scope-once.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-028.txt"
+    },
+    {
+      "scenarioId": "BOT-029",
+      "category": "conversations",
+      "phase": "001, 006, 010, 011",
+      "fixIds": [
+        "F005",
+        "F010",
+        "F025",
+        "F058",
+        "F059",
+        "F060",
+        "F064",
+        "F065",
+        "F079",
+        "F085",
+        "F086",
+        "F092",
+        "F093",
+        "F099",
+        "F119",
+        "F120",
+        "F152"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/scope-deny-and-unsupported.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-029.txt"
+    },
+    {
+      "scenarioId": "BOT-030",
+      "category": "conversations",
+      "phase": "001, 006, 010, 011",
+      "fixIds": [
+        "F005",
+        "F010",
+        "F025",
+        "F058",
+        "F059",
+        "F060",
+        "F064",
+        "F065",
+        "F079",
+        "F085",
+        "F086",
+        "F092",
+        "F093",
+        "F099",
+        "F119",
+        "F120",
+        "F152"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/grants-on-the-item.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-030.txt"
+    },
+    {
+      "scenarioId": "BOT-031",
+      "category": "conversations",
+      "phase": "001, 006, 010, 011",
+      "fixIds": [
+        "F005",
+        "F010",
+        "F025",
+        "F058",
+        "F059",
+        "F060",
+        "F064",
+        "F065",
+        "F079",
+        "F085",
+        "F086",
+        "F092",
+        "F093",
+        "F099",
+        "F119",
+        "F120",
+        "F152"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/memory-proposal-confirm.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-031.txt"
+    },
+    {
+      "scenarioId": "BOT-032",
+      "category": "conversations",
+      "phase": "001, 006, 010, 011",
+      "fixIds": [
+        "F005",
+        "F010",
+        "F025",
+        "F058",
+        "F059",
+        "F060",
+        "F064",
+        "F065",
+        "F079",
+        "F085",
+        "F086",
+        "F092",
+        "F093",
+        "F099",
+        "F119",
+        "F120",
+        "F152"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/skill-proposal-review.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-032.txt"
+    },
+    {
+      "scenarioId": "BOT-033",
+      "category": "conversations",
+      "phase": "001, 006, 010, 011",
+      "fixIds": [
+        "F005",
+        "F010",
+        "F025",
+        "F058",
+        "F059",
+        "F060",
+        "F064",
+        "F065",
+        "F079",
+        "F085",
+        "F086",
+        "F092",
+        "F093",
+        "F099",
+        "F119",
+        "F120",
+        "F152"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/channel-link-and-reply.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-033.txt"
+    },
+    {
+      "scenarioId": "BOT-034",
+      "category": "conversations",
+      "phase": "001, 006, 010, 011",
+      "fixIds": [
+        "F005",
+        "F010",
+        "F025",
+        "F058",
+        "F059",
+        "F060",
+        "F064",
+        "F065",
+        "F079",
+        "F085",
+        "F086",
+        "F092",
+        "F093",
+        "F099",
+        "F119",
+        "F120",
+        "F152"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/channel-non-approver.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-034.txt"
+    },
+    {
+      "scenarioId": "BOT-035",
+      "category": "routines",
+      "phase": "002",
+      "fixIds": [
+        "F001",
+        "F002",
+        "F115"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/routines/routine-block-renders.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-035.txt"
+    },
+    {
+      "scenarioId": "BOT-036",
+      "category": "routines",
+      "phase": "002",
+      "fixIds": [
+        "F001",
+        "F002",
+        "F115"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/routines/cron-start-fires-at-computed-slot.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-036.txt"
+    },
+    {
+      "scenarioId": "BOT-037",
+      "category": "routines",
+      "phase": "002",
+      "fixIds": [
+        "F001",
+        "F002",
+        "F115"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/routines/until-outcome-completes.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-037.txt"
+    },
+    {
+      "scenarioId": "BOT-038",
+      "category": "routines",
+      "phase": "002",
+      "fixIds": [
+        "F001",
+        "F002",
+        "F115"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/routines/floor-fifteen-minutes.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-038.txt"
+    },
+    {
+      "scenarioId": "BOT-039",
+      "category": "routines",
+      "phase": "002",
+      "fixIds": [
+        "F001",
+        "F002",
+        "F115"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/routines/fatigue-after-ten-failures.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-039.txt"
+    },
+    {
+      "scenarioId": "BOT-040",
+      "category": "activity",
+      "phase": "001",
+      "fixIds": [
+        "F025",
+        "F059",
+        "F060",
+        "F092",
+        "F093"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/activity/activity-groups-seven-ids.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-040.txt"
+    },
+    {
+      "scenarioId": "BOT-041",
+      "category": "activity",
+      "phase": "001",
+      "fixIds": [
+        "F025",
+        "F059",
+        "F060",
+        "F092",
+        "F093"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/activity/inbox-json-item-fields.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-041.txt"
+    },
+    {
+      "scenarioId": "BOT-042",
+      "category": "activity",
+      "phase": "001",
+      "fixIds": [
+        "F025",
+        "F059",
+        "F060",
+        "F092",
+        "F093"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/activity/actor-on-answer-and-record.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-042.txt"
+    },
+    {
+      "scenarioId": "BOT-043",
+      "category": "terminal-screen",
+      "phase": "003",
+      "fixIds": [
+        "F104",
+        "F130"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/screen-refuses-without-binary.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-043.txt"
+    },
+    {
+      "scenarioId": "BOT-044",
+      "category": "terminal-screen",
+      "phase": "003",
+      "fixIds": [
+        "F104",
+        "F130"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/inbox-pane-answers.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-044.txt"
+    },
+    {
+      "scenarioId": "BOT-045",
+      "category": "terminal-screen",
+      "phase": "003",
+      "fixIds": [
+        "F104",
+        "F130"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/banner-and-overlay.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-045.txt"
+    },
+    {
+      "scenarioId": "BOT-051",
+      "category": "apps",
+      "phase": "007",
+      "fixIds": [
+        "F013"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/apps/apps-filter-utcp-config.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-051.txt"
+    },
+    {
+      "scenarioId": "BOT-052",
+      "category": "apps",
+      "phase": "007",
+      "fixIds": [
+        "F013"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/apps/apps-unknown-server.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-052.txt"
+    },
+    {
+      "scenarioId": "BOT-058",
+      "category": "channels",
+      "phase": "011",
+      "fixIds": [
+        "F005",
+        "F010",
+        "F058",
+        "F064",
+        "F079",
+        "F085",
+        "F086",
+        "F099"
+      ],
+      "command": "the ### Commands bash block of .skilled/skills/system-skilled-bots/manual-testing-playbook/channels/queue-unknown-not-retried.md, run from the repository root under env -u AI_SESSION_CHILD -u SKILLED_BOT_RUN_ID -u MISTRAL_API_KEY, detached from the AI session so the recursion guard sees no executor ancestor",
+      "result": "PASS",
+      "reason": null,
+      "evidencePath": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/scenario-rerun/BOT-058.txt"
+    }
+  ],
+  "rerunCount": 23,
+  "failedCount": 0
+}

@@ -1,0 +1,1 @@
+{"executors":[{"kind":"cli-mistral-vibe","model":"deepseek-flash","label":"vibe","count":2},{"kind":"cli-pi","model":"deepseek-v4.1-flash-1017","reasoningEffort":"max","label":"pi"},{"kind":"cli-devin","model":"deepseek-v4-1-flash-max","label":"devin"},{"kind":"cli-codex","model":"gpt-6-luna","reasoningEffort":"xhigh","serviceTier":"fast","label":"codex"}],"concurrency":5}

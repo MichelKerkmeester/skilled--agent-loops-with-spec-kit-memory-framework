@@ -1,0 +1,47 @@
+# scenario: .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/channel-link-and-reply.md
+# started: 2026-11-29T14:40:14Z
+# ppid: 4850
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.borT4uCwQI
+bots: channel-unlinked: telegram:terminal-x
+exit=4
+bots: channel-roster-missing: add an owner first
+exit=4
+exit=0
+bots: telegram link code 082826, valid for 5 minutes
+exit=0
+telegram | 082826 | michelkerkmeester | 2026-11-29T14:45:18.557Z
+[executor-audit] child stdout 128 bytes, not echoed
+pb-ask › needs you: Ship the release notes now or wait for review? (item 20261129T144019Z-85847c56)
+Skilled bot pb-ask
+Run 20261129T144019Z-85847c56: needs your decision
+Reason: awaiting-decision
+Needs-you item 20261129T144019Z-85847c56: Ship the release notes now or wait for review?
+Record: <bots state>/local%2Fbots-playbook/records/20261129T144019Z-85847c56.json
+
+Reply with a number:
+1  ship now
+2  wait for review
+exit=0
+Skilled bot pb-ask
+Run 20261129T144019Z-85847c56: needs your decision
+Reason: awaiting-decision
+Needs-you item 20261129T144019Z-85847c56: Ship the release notes now or wait for review?
+Record: <bots state>/local%2Fbots-playbook/records/20261129T144019Z-85847c56.json
+
+Reply with a number:
+1  ship now
+2  wait for review
+Answer 1 recorded for item 20261129T144019Z-85847c56 by michelkerkmeester. The run resumes.
+exit=0
+20261129T144019Z-85847c56 | decision | answered | {"text":"ship now","answeredAt":"2026-11-29T14:40:21.507Z","by":"michelkerkmeester","scope":"once"} | {"kind":"post","action":"Ship the release notes now or wait for review?","rung":"kind","scope":"once","grantedBy":"michelkerkmeester","grantedAt":"2026-11-29T14:40:21.507Z"}
+answered	20261129T144019Z-85847c56	pb-ask	post	kind	once	created 2026-11-29T14:40:19.966Z	expires 2026-12-06T14:40:19.966Z
+	Ship the release notes now or wait for review?
+	- ship now
+	- wait for review
+	answered 2026-11-29T14:40:21.507Z by michelkerkmeester scope once
+exit=0
+[executor-audit] child stdout 128 bytes, not echoed
+rq-d57448a02e48ef6637718fb1bcc0987c ran
+exit=0
+# block-exit: 0
+# finished: 2026-11-29T14:40:24Z

@@ -1,0 +1,106 @@
+# scenario: .skilled/skills/system-skilled-bots/manual-testing-playbook/activity/activity-groups-seven-ids.md
+# started: 2026-11-29T14:40:14Z
+# ppid: 4850
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.MPNsiVd8dq
+bots: no activity
+exit=0
+· pb-ask · working…
+[executor-audit] child stdout 128 bytes, not echoed
+pb-ask › needs you: Ship the release notes now or wait for review? (item 20261129T144017Z-5664c032)
+bots: answer it with: bots answer 20261129T144017Z-5664c032 <text>
+exit=5
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-done run 20261129T144020Z-3071be67 completed
+exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-fail run 20261129T144022Z-aa6502fa failed: crash (class environment)
+exit=1
+bots: pb-paused paused
+exit=0
+bots: pb-paused refused before dispatch (paused)
+exit=4
+needs_you	Needs you
+	pb-ask	local/bots-playbook	2026-11-29T14:40:18.509Z	actor michelkerkmeester	run 20261129T144017Z-5664c032
+done	Done
+	pb-done	local/bots-playbook	2026-11-29T14:40:20.723Z	actor michelkerkmeester	run 20261129T144020Z-3071be67
+stopped	Stopped
+	pb-paused	local/bots-playbook	2026-11-29T14:40:24.212Z	actor michelkerkmeester	run 20261129T144024Z-cd85557c
+failed	Failed
+	pb-fail	local/bots-playbook	2026-11-29T14:40:22.452Z	actor michelkerkmeester	run 20261129T144022Z-aa6502fa
+exit=0
+needs_you
+done
+stopped
+failed
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "needs_you",
+      "title": "Needs you",
+      "rows": [
+        {
+          "botId": "pb-ask",
+          "identity": "local/bots-playbook",
+          "state": "needs_you",
+          "at": "2026-11-29T14:40:18.509Z",
+          "actor": "michelkerkmeester",
+          "runId": "20261129T144017Z-5664c032",
+          "schedule": null
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "title": "Done",
+      "rows": [
+        {
+          "botId": "pb-done",
+          "identity": "local/bots-playbook",
+          "state": "done",
+          "at": "2026-11-29T14:40:20.723Z",
+          "actor": "michelkerkmeester",
+          "runId": "20261129T144020Z-3071be67",
+          "schedule": null
+        }
+      ]
+    },
+    {
+      "id": "stopped",
+      "title": "Stopped",
+      "rows": [
+        {
+          "botId": "pb-paused",
+          "identity": "local/bots-playbook",
+          "state": "stopped",
+          "at": "2026-11-29T14:40:24.212Z",
+          "actor": "michelkerkmeester",
+          "runId": "20261129T144024Z-cd85557c",
+          "schedule": null
+        }
+      ]
+    },
+    {
+      "id": "failed",
+      "title": "Failed",
+      "rows": [
+        {
+          "botId": "pb-fail",
+          "identity": "local/bots-playbook",
+          "state": "failed",
+          "at": "2026-11-29T14:40:22.452Z",
+          "actor": "michelkerkmeester",
+          "runId": "20261129T144022Z-aa6502fa",
+          "schedule": null
+        }
+      ]
+    }
+  ]
+}
+exit=0
+needs_you | Needs you | botId,identity,state,at,actor,runId,schedule
+done | Done | botId,identity,state,at,actor,runId,schedule
+stopped | Stopped | botId,identity,state,at,actor,runId,schedule
+failed | Failed | botId,identity,state,at,actor,runId,schedule
+# block-exit: 0
+# finished: 2026-11-29T14:40:25Z

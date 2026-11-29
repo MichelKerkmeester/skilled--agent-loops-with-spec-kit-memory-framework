@@ -1,0 +1,86 @@
+# scenario: .skilled/skills/system-skilled-bots/manual-testing-playbook/routines/until-outcome-completes.md
+# started: 2026-11-29T14:40:14Z
+# ppid: 4850
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.GGHEoR16bz
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-until run 20261129T144016Z-3318c2a4 completed
+run 1 exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-until run 20261129T144019Z-3d9a0ec1 completed
+run 2 exit=0
+bots: pb-until refused before dispatch (routine-completed)
+run 3 exit=4
+20261129T144016Z-3318c2a4 | pb-until | converged | {"met":false}
+20261129T144019Z-3d9a0ec1 | pb-until | converged | {"met":true}
+20261129T144021Z-106cad2b | pb-until | routine-completed | null
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-until",
+      "what": "Write the summary.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": "The summary file exists.",
+      "untilMetAt": "2026-11-29T14:40:21.427Z",
+      "failureStreak": 0,
+      "switch": "completed"
+    }
+  ]
+}
+exit=0
+bots: pb-until refused before dispatch (routine-completed)
+exit=4
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-prose run 20261129T144022Z-2d7c11d2 completed
+exit=0
+"botId": "pb-prose"
+bots: pb-check refused before dispatch (definition-malformed): routine-until-check-without-outcome
+exit=4
+bots: pb-meta refused before dispatch (definition-malformed): routine-until-shell-metacharacters
+exit=4
+bots: pb-check did not read: routine-until-check-without-outcome
+bots: pb-meta did not read: routine-until-shell-metacharacters
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-prose",
+      "what": "Prose only.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": "The operator is happy.",
+      "untilMetAt": null,
+      "failureStreak": 0,
+      "switch": "enabled"
+    },
+    {
+      "botId": "pb-until",
+      "what": "Write the summary.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": "The summary file exists.",
+      "untilMetAt": "2026-11-29T14:40:21.427Z",
+      "failureStreak": 0,
+      "switch": "completed"
+    }
+  ]
+}
+exit=0
+# block-exit: 0
+# finished: 2026-11-29T14:40:25Z
