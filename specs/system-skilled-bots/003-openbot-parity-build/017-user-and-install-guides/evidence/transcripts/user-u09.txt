@@ -1,0 +1,4 @@
+$ bots answer <item-id> yes
+# ran: pbots answer 20261129T182708Z-7f88aa46 yes
+bots: item 20261129T182708Z-7f88aa46 answered; resume request rq-a19cde7a8ac15d74635c3435d8535440 enqueued
+exit=0

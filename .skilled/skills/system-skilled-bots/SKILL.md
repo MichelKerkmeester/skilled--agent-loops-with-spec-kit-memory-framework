@@ -128,6 +128,8 @@ system-skilled-bots/
 - [`hub-router.json`](hub-router.json): stage-one policy and signal classes.
 - [`ROUTER.md`](ROUTER.md): the hub routing directive and its fallback checklist.
 - [`README.md`](README.md): operator-facing hub overview.
+- [`INSTALL-GUIDE.md`](INSTALL-GUIDE.md): the install steps and their checks.
+- [`USER-GUIDE.md`](USER-GUIDE.md): how to use the CLI, the terminal app, the messaging clients and bot workflows.
 - [`feature-catalog/feature-catalog.md`](feature-catalog/feature-catalog.md): current-state feature inventory.
 - [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md): the adapted third-party sources and their licences.
 

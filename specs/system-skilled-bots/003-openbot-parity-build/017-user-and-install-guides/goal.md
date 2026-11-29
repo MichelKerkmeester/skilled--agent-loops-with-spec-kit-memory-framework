@@ -62,13 +62,13 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `node -e "const s=require('./specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json').findingsBySeverity;console.log(s.P0,s.P1)"` prints `0 0`, and `ls specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/research/research.md` exits 0.
-- [ ] `python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md --type install_guide` and `python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-bots/USER-GUIDE.md --type readme` each exit 0, `git ls-files --error-unmatch .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md` exits 0 and `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0.
-- [ ] `node -e "const f=require('fs'),S='.skilled/skills/system-skilled-bots/',E='specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/evidence/',t=f.readFileSync(E+'example-runs.md','utf8');let bad=0,ran=0,skip=0;for(const [p,n] of [['I','INSTALL-GUIDE.md'],['U','USER-GUIDE.md']]){const k=(f.readFileSync(S+n,'utf8').match(/^\x60\x60\x60bash$/gm)||[]).length;for(let i=1;i<=k;i++){const id=p+'-'+String(i).padStart(2,'0'),m=t.match(new RegExp('^\\\\| '+id+' \\\\| ([^|]+) \\\\| (ran|not-run) \\\\| ([^|]+) \\\\| ([^|]+) \\\\|','m'));if(!m){bad++;continue}if(m[2]==='ran'){ran++;if(m[3].trim()==='-'||!f.existsSync(E+m[4].trim()))bad++}else{skip++;if(m[1].trim()!=='MESSAGING CLIENTS')bad++}}}console.log(bad,ran>=30,skip<=12)"` prints `0 true true`.
-- [ ] `rg -c '^\| (INSTALL|USER)-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/evidence/claim-review.md` prints `2`.
-- [ ] `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md .skilled/skills/system-skilled-bots/USER-GUIDE.md` exits 0.
-- [ ] `rg -c -e 'INSTALL-GUIDE\.md' -e 'USER-GUIDE\.md' .skilled/skills/system-skilled-bots/README.md .skilled/skills/system-skilled-bots/SKILL.md` prints `2` for each file, and `rg -c '^### Recipe [1-5]: ' .skilled/skills/system-skilled-bots/USER-GUIDE.md` prints `5`.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/acceptance-criteria.md` prints nothing.
+- [x] `node -e "const s=require('./specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json').findingsBySeverity;console.log(s.P0,s.P1)"` prints `0 0`, and `ls specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/research/research.md` exits 0.
+- [x] `python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md --type install_guide` and `python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-bots/USER-GUIDE.md --type readme` each exit 0, `git ls-files --error-unmatch .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md` exits 0 and `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0.
+- [x] `node -e "const f=require('fs'),S='.skilled/skills/system-skilled-bots/',E='specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/evidence/',t=f.readFileSync(E+'example-runs.md','utf8');let bad=0,ran=0,skip=0;for(const [p,n] of [['I','INSTALL-GUIDE.md'],['U','USER-GUIDE.md']]){const k=(f.readFileSync(S+n,'utf8').match(/^\x60\x60\x60bash$/gm)||[]).length;for(let i=1;i<=k;i++){const id=p+'-'+String(i).padStart(2,'0'),m=t.match(new RegExp('^\\\\| '+id+' \\\\| ([^|]+) \\\\| (ran|not-run) \\\\| ([^|]+) \\\\| ([^|]+) \\\\|','m'));if(!m){bad++;continue}if(m[2]==='ran'){ran++;if(m[3].trim()==='-'||!f.existsSync(E+m[4].trim()))bad++}else{skip++;if(m[1].trim()!=='MESSAGING CLIENTS')bad++}}}console.log(bad,ran>=30,skip<=12)"` prints `0 true true`.
+- [x] `rg -c '^\| (INSTALL|USER)-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/evidence/claim-review.md` prints `2`.
+- [x] `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md .skilled/skills/system-skilled-bots/USER-GUIDE.md` exits 0.
+- [x] `rg -c -e 'INSTALL-GUIDE\.md' -e 'USER-GUIDE\.md' .skilled/skills/system-skilled-bots/README.md .skilled/skills/system-skilled-bots/SKILL.md` prints `2` for each file, and `rg -c '^### Recipe [1-5]: ' .skilled/skills/system-skilled-bots/USER-GUIDE.md` prints `5`.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -85,9 +85,9 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides` prints `RESULT: PASSED` |
-| Phases 015 and 016 precondition | Pending | 015's findings registry and 016's `research/research.md` do not exist on this branch, so D1 does not hold yet and AC-001 reads `Unmet` |
-| The two guides | Pending | `ls .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md .skilled/skills/system-skilled-bots/USER-GUIDE.md` exits 1 |
-| Acceptance criteria | Pending | All thirteen rows in `acceptance-criteria.md` read `Unmet` |
+| Phases 015 and 016 precondition | Done | The registry prints `0 0` and `research.md` exists at base `ba5e43cfd1b` |
+| The two guides | Done | Both committed in `53c45803e70`. Round 2 claim review: 0 wrong for both, verdict publish |
+| Acceptance criteria | Done | All thirteen rows Met. AC-013 was amended by operator decision 2026-11-29 to allow the two activation manifests the commit gate re-mints, and its check prints `0` |
 
 ### Deviations and findings
 

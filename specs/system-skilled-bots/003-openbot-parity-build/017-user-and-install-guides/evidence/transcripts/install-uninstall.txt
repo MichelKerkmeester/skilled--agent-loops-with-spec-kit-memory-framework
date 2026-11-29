@@ -1,0 +1,13 @@
+$ bots schedule uninstall digest
+# ran: cbots schedule uninstall digest
+  delete	0	com.skilled.bots.example_2fbots-guide.digest.0
+bots: removed com.skilled.bots.example_2fbots-guide.digest.0
+bots: run folders and run records were left in place
+exit=0
+$ bots channel unlink telegram
+# ran: cbots channel unlink telegram
+exit=0
+$ bots secret forget telegram
+# ran: cbots secret forget telegram
+bots: secret telegram was not held
+exit=0

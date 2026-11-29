@@ -1,0 +1,11 @@
+$ bots channel roster add "$(id -un)" --role owner
+# ran: pbots channel roster add "$(id -un)" --role owner
+exit=0
+$ bots channel roster add ben
+# ran: pbots channel roster add ben
+exit=0
+$ bots channel roster list
+# ran: pbots channel roster list
+owner michelkerkmeester
+member ben
+exit=0

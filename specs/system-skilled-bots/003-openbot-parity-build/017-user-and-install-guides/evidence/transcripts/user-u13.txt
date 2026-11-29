@@ -1,0 +1,5 @@
+$ bots chat digest --transcript
+# ran: pbots chat digest --transcript
+2026-11-29T18:27:13Z michelkerkmeester → digest: What changed today?
+2026-11-29T18:27:13Z digest › stub done
+exit=0

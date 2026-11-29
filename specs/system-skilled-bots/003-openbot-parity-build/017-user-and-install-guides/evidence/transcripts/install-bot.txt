@@ -1,0 +1,6 @@
+$ mkdir -p bots/digest
+# ran: mkdir -p bots/digest
+exit=0
+$ cp .skilled/skills/system-skilled-bots/assets/bot-template.txt bots/digest/BOT.md
+# ran: cp .skilled/skills/system-skilled-bots/assets/bot-template.txt bots/digest/BOT.md
+exit=0

@@ -1,0 +1,20 @@
+# setup: mkdir -p bots/digest
+# setup: printf -- '---\nid: digest\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nSummarize the commits merged since the last run.\n' > bots/digest/BOT.md
+# setup: cat bots/digest/BOT.md
+---
+id: digest
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Summarize the commits merged since the last run.
+$ bots remember "The weekly report goes out on Friday."
+# ran: pbots remember "The weekly report goes out on Friday."
+bots: entry 1 in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.HYyEg3dca5/state/memory/shared.md (1 of 60 entries, 99 of 3600 bytes)
+exit=0
+$ bots remember --list
+# ran: pbots remember --list
+bots: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.HYyEg3dca5/state/memory/shared.md (1 of 60 entries, 99 of 3600 bytes)
+	144fd3c5	general	2026-11-29	michelkerkmeester	bots remember	The weekly report goes out on Friday.
+exit=0

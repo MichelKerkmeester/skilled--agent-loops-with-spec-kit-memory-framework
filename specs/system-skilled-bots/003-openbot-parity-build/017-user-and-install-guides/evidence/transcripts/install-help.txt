@@ -1,0 +1,7 @@
+$ alias bots='node .skilled/bin/bots.cjs'
+# ran: alias bots='node .skilled/bin/bots.cjs'
+exit=0
+$ bots --help | head -n 1
+# ran: cbots --help | head -n 1
+usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]
+exit=0
