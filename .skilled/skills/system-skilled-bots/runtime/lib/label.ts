@@ -33,6 +33,7 @@ export const SKILL_PROPOSALS_BOT_ID = 'skill-proposals';
 /** Bot ids a definition may not take, because a label part or a review queue already means something else. */
 export const RESERVED_BOT_IDS: readonly string[] = [DRAIN_SUFFIX, MEMORY_PROPOSALS_BOT_ID, SKILL_PROPOSALS_BOT_ID];
 
+/** The parts a launchd label parses back to, either a bot schedule or a repository's queue-drain agent. */
 export type ParsedLabel =
   | { kind: 'bot'; identity: string; botId: string; scheduleIndex: number }
   | { kind: 'drain'; identity: string };

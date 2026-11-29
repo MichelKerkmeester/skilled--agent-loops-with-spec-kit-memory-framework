@@ -1,3 +1,12 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Bot Runner Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// What a bot run proves: the happy path, the refusals before dispatch, the
+// stops during dispatch, the needs-you decisions, the state a run cannot
+// reach, the lineage folder cleanup, the working place, the memory a run
+// carries and the skills it loads.
+
 import { execFileSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

@@ -67,13 +67,16 @@ const HALF_PROVISIONED_EXIT = 3;
 /** Variables that would point a git child at another repository than the checkout. */
 const GIT_REDIRECT_KEYS = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR', 'GIT_OBJECT_DIRECTORY', 'GIT_NAMESPACE'];
 
+/** Identifies which source supplied a shared-path list. */
 export type SharedPathSource = 'config' | 'env' | 'launcher';
 
+/** Holds the resolved shared paths and the source they came from. */
 export interface SharedPaths {
   paths: string[];
   source: SharedPathSource;
 }
 
+/** Holds the absolute worktree base and the source it came from. */
 export interface WorktreeBase {
   base: string;
   source: 'env' | 'git-config';
@@ -98,10 +101,12 @@ export interface BotWorktree {
   setupMs: number;
 }
 
+/** Holds the made tree, or a refusal with the tree it kept when one exists. */
 export type CreateWorktreeResult =
   | { ok: true; value: BotWorktree }
   | { ok: false; reason: string; detail?: string; kept: BotWorktree | null };
 
+/** Holds everything one worktree creation needs. */
 export interface CreateWorktreeInput {
   checkoutRoot: string;
   skilledTree: string;
@@ -117,12 +122,14 @@ export interface CreateWorktreeInput {
 /** The part of a tree that inspection and removal need. */
 export type TreeHandle = Pick<BotWorktree, 'path' | 'branch' | 'baseCommit' | 'links' | 'createdDirs'>;
 
+/** Holds the reason a tree is kept, or null when it may be removed. */
 export interface WorktreeVerdict {
   /** Null for a clean tree at its base commit with no stash. */
   keptReason: string | null;
   detail: string | null;
 }
 
+/** Holds the disposition of a finished tree and the reason it was kept. */
 export interface FinishResult {
   disposition: 'removed' | 'kept';
   keptReason: string | null;

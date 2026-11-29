@@ -1,3 +1,11 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Needs-You Item Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// A needs-you item round-trips at the user-level path, derives its state from
+// its fields and refuses a bad id or identity by name. A memory proposal item
+// never holds a bot.
+
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 

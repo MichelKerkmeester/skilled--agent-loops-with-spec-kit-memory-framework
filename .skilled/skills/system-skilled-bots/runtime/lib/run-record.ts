@@ -51,17 +51,20 @@ export const AWAITING_DECISION_STOP_REASON = lifecycleTaxonomy.STOP_REASONS.bloc
 /** Who can fix a failed run. Reaching the budget is its own class, apart from a timeout. */
 export const FAILURE_CLASSES = ['author', 'operator', 'environment', 'hub', 'budget'] as const;
 
+/** One of the failure classes a failed run can carry. */
 export type FailureClass = (typeof FAILURE_CLASSES)[number];
 
 /** At-most-once delivery states, plus the two a sender with no acknowledgement can claim. */
 export const DELIVERY_STATES = ['queued', 'claimed', 'delivered', 'failed', 'unknown', 'not-attempted', 'attempted'] as const;
 
+/** One of the delivery states a delivery entry can hold. */
 export type DeliveryState = (typeof DELIVERY_STATES)[number];
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
 // ───────────────────────────────────────────────────────────────────
 
+/** The repository, checkout path, bot, run and definition digest a record names. */
 export interface RecordIdentity {
   repository: string;
   /** Last known checkout path. */
@@ -95,6 +98,7 @@ export interface RequestJoin {
   grant?: RequestGrant | null;
 }
 
+/** When a run was scheduled and dispatched, how late it was and which slots it skipped or held. */
 export interface DispatchSnapshot {
   source: string;
   scheduledAt: string | null;
@@ -125,6 +129,7 @@ export interface HeldSlot {
   reason: string;
 }
 
+/** The budget a run declared and the values it measured against it. */
 export interface BudgetRecord {
   declared: Budget;
   /** Measured values; an unknown cost is null, never zero, so it never reads as a free run. */
@@ -136,6 +141,7 @@ export interface BudgetRecord {
   };
 }
 
+/** The isolation, sandbox, executor, model, connectors, secrets and skills a run actually ran under. */
 export interface HonoredPosture {
   isolation: Isolation;
   sandbox: string | null;
@@ -149,6 +155,7 @@ export interface HonoredPosture {
   skills?: Array<{ name: string; digest: string }>;
 }
 
+/** How a run ended: its raw reason, its failure class, the item it parked and any refusal. */
 export interface RunExit {
   /** The raw stop or failure reason, kept verbatim so old rows keep their meaning. */
   reason: string;
@@ -168,6 +175,7 @@ export interface RefusalDetail {
   detail: string | null;
 }
 
+/** Where a run's evidence lives: its run folder, ledger, receipts, stream, worktree and branch. */
 export interface EvidenceLocations {
   /** Absolute path of the run folder in the Skilled tree. */
   runFolder: string;
@@ -183,6 +191,7 @@ export interface EvidenceLocations {
 /** Where a bot worktree stands: still in use by its run, removed, or kept for the operator. */
 export const WORKTREE_DISPOSITIONS = ['active', 'removed', 'kept'] as const;
 
+/** One of the states a bot worktree can stand in. */
 export type WorktreeDisposition = (typeof WORKTREE_DISPOSITIONS)[number];
 
 /**
@@ -206,6 +215,7 @@ export interface WorktreeEvidence {
   detail: string | null;
 }
 
+/** One delivery attempt: its channel, target, state, evidence and the item it announces. */
 export interface DeliveryEntry {
   channel: string;
   target: string;
@@ -230,6 +240,7 @@ export interface PostRunCause {
   detail: string | null;
 }
 
+/** The whole record one run writes, from its identity through its delivery entries. */
 export interface RunRecord {
   schemaVersion: 1;
   identity: RecordIdentity;

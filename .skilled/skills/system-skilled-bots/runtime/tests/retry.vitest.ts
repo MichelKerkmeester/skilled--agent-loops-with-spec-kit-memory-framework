@@ -1,4 +1,9 @@
-// Retry: a failing request runs at most the bound times, then quarantines; a broken setup never burns the queue.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Retry Bound Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Retry: a failing request runs at most the bound times, then quarantines. A
+// broken setup never burns the queue.
 
 import { afterEach, describe, expect, it } from 'vitest';
 

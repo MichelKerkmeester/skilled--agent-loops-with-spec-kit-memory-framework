@@ -77,10 +77,13 @@ export const BOT_ROW_STATES = [
   'ok',
 ] as const;
 
+/** One state a bot row can show, taken from the ordered state list. */
 export type BotRowState = (typeof BOT_ROW_STATES)[number];
 
+/** How a checkout path reads: present, missing or unreadable. */
 export type PathState = 'present' | 'missing' | 'unreadable';
 
+/** The last run of a bot, as a status row reports it. */
 export interface LastRun {
   runId: string;
   dispatchedAt: string;
@@ -94,6 +97,7 @@ export interface LastRun {
   worktreePath: string | null;
 }
 
+/** One bot row: its state, its path, its install checks and its last run. */
 export interface BotStatusRow {
   kind: 'bot';
   identity: string;
@@ -116,6 +120,7 @@ export interface BotStatusRow {
   lastRun: LastRun | null;
 }
 
+/** One open needs-you item row. */
 export interface ItemStatusRow {
   kind: 'needs-you';
   identity: string;
@@ -127,8 +132,10 @@ export interface ItemStatusRow {
   expiresAt: string;
 }
 
+/** A row of the status report: a bot row or a needs-you item row. */
 export type StatusRow = BotStatusRow | ItemStatusRow;
 
+/** The status payload: the index state, the rows and the notes a read produced. */
 export interface StatusReport {
   /** The payload version, so a reader can refuse a shape it does not know. */
   version: 1;
@@ -146,6 +153,7 @@ export interface StatusReport {
   notes: string[];
 }
 
+/** What a status read takes: the state root, the caller's environment and the seams. */
 export interface StatusInput extends IndexOptions {
   stateRoot: string;
   /** The caller's environment, passed to the installer's own resolution. */
@@ -155,6 +163,7 @@ export interface StatusInput extends IndexOptions {
   includeRetired?: boolean;
 }
 
+/** What an activity read takes: the status input plus the phrase source for a schedule's start. */
 export interface ActivityInput extends StatusInput {
   /** Phrases a schedule's start. Absent means the routine layer's describeStart. */
   describe?: DescribeStart;
@@ -737,6 +746,7 @@ export function rebuildStatusIndex(input: StatusInput): Result<BuildReport> {
   return withHint(rebuildIndex(input.stateRoot, input));
 }
 
+/** What a retirement reports: the identity retired and whether it wrote the first registered-roots file. */
 export interface UnregisterResult {
   identity: string;
   /** True when no registered-roots file existed, so retiring wrote the first one. */

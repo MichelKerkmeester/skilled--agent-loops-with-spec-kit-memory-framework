@@ -25,10 +25,13 @@ import type { Routine } from './routine.js';
 // 1. TYPES & CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
+/** The trigger kinds a definition may declare. */
 export const TRIGGER_KINDS = ['cron', 'queue', 'git-hook', 'manual'] as const;
 
+/** One of the trigger kinds a definition may declare. */
 export type TriggerKind = (typeof TRIGGER_KINDS)[number];
 
+/** A trigger block, narrowed to the fields its kind carries. */
 export type Trigger =
   | { kind: 'cron'; expression: string }
   | { kind: 'queue'; name: string }
@@ -62,6 +65,7 @@ export interface Posture {
   apps: string[] | null;
 }
 
+/** A parsed BOT.md, with every machine field resolved and the body kept as text. */
 export interface BotDefinition {
   id: string;
   trigger: Trigger;
@@ -93,6 +97,7 @@ export const DEFAULT_BUDGET: Readonly<Budget> = Object.freeze({
   timeoutSeconds: 900,
 });
 
+/** The runtime block a definition gets when it declares none. */
 export const DEFAULT_RUNTIME: Readonly<RuntimeBlock> = Object.freeze({ kind: 'native' });
 
 /** Bot ids are label-safe: lowercase letters, digits and hyphens, no dots. */

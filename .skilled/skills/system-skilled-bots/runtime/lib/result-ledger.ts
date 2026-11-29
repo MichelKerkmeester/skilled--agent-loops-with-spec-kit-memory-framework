@@ -81,6 +81,7 @@ export interface ResultLedger {
   storedEventCount(): Promise<number>;
 }
 
+/** The inputs a run's result ledger is opened with: its ledger folder, its authority root and the checkout it binds. */
 export interface OpenResultLedgerInput {
   /** The run's ledger folder, inside its run folder. */
   ledgerDir: string;

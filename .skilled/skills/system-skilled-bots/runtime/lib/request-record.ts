@@ -26,6 +26,7 @@ import type { Result } from './repo-config.js';
 /** A plain run, or the run that continues a parked one after its answer. */
 export const REQUEST_KINDS = ['run', 'resume'] as const;
 
+/** The kind of a request, one of `REQUEST_KINDS`. */
 export type RequestKind = (typeof REQUEST_KINDS)[number];
 
 /** The source of every request `bots answer` writes. */
@@ -40,6 +41,7 @@ export interface RequestTarget {
   path: string;
 }
 
+/** One request record as a queue folder holds it. */
 export interface QueuedRequest {
   schemaVersion: 1;
   id: string;
@@ -63,6 +65,7 @@ export interface QueuedRequest {
   conversationId?: string | null;
 }
 
+/** The fields a caller gives to build one request. */
 export interface RequestInput {
   kind?: RequestKind;
   workflowId: string;

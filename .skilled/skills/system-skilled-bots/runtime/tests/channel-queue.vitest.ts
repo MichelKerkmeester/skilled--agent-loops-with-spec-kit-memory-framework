@@ -1,5 +1,3 @@
-// The send queue driven against a temp state root and a fake transport, so no test opens a socket and no provider is called.
-//
 // ───────────────────────────────────────────────────────────────────
 // MODULE: Channel Queue Tests
 // ───────────────────────────────────────────────────────────────────

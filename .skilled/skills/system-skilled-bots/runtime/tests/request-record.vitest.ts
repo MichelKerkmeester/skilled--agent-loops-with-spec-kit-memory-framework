@@ -1,4 +1,9 @@
-// Request record: the key comes from the event, never the body, and a resume keys on its item.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Run Request Record Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Request record: the key comes from the event, never the body, and a resume
+// keys on its item.
 
 import { describe, expect, it } from 'vitest';
 

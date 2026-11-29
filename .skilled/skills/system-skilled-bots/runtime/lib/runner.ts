@@ -181,8 +181,10 @@ export const REFUSAL_CAUSES = Object.freeze({
   'schedule-stale': { reason: 'schedule-stale', class: 'operator' },
 } as const satisfies Record<string, { reason: string; class: FailureClass | null }>);
 
+/** The name of one cause a run can be refused for. */
 export type RefusalCause = keyof typeof REFUSAL_CAUSES;
 
+/** The text a precheck prints to signal a silent refusal. */
 export const PRECHECK_SILENT_MARKER = '[SILENT]';
 
 const PRECHECK_TIMEOUT_MS = 60_000;
@@ -227,6 +229,7 @@ export const SCHEDULE_SOURCE = 'schedule';
 /** The line that sets a queued request's own prompt apart from the bot body it follows. */
 export { REQUEST_PROMPT_HEADER } from './dispatch.js';
 
+/** The input one bot run is given. */
 export interface RunBotInput {
   /** The repository checkout that holds `bots/`. */
   checkoutRoot: string;
@@ -253,6 +256,7 @@ export interface RunBotInput {
   senders?: DeliverySenders;
 }
 
+/** The outcome of one run, which is a refusal, a failure, a completed run or a parked run. */
 export type RunOutcome =
   | { kind: 'refused'; cause: RefusalCause; detail: string | null; runId: string | null; recordPath: string | null; itemId: string | null }
   | { kind: 'failed'; reason: string; class: FailureClass | null; runId: string; recordPath: string | null; recursionGuard: boolean }
@@ -281,6 +285,7 @@ export interface LeaseSideFile {
   seed: RecordSeed;
 }
 
+/** The fields a run's record is built from. */
 export interface RecordSeed {
   identity: string;
   checkoutRoot: string;

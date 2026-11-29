@@ -52,15 +52,15 @@
       ".skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md",
       ".skilled/crates/bots-tui/README.md",
       ".skilled/crates/README.md",
+      "runtime/vitest.config.ts",
+      ".skilled/bin/bots.cjs",
       ".github/workflows/bots-runtime.yml",
       ".skilled/commands/README.txt",
-      ".skilled/bin/bots.cjs",
       "scratch/rebuttals.md",
       "scratch/review-intake.md",
       "runtime/lib/README.md",
       ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
-      "design/records.md",
-      "evidence/README.md"
+      "design/records.md"
     ],
     "entities": [
       {
@@ -124,6 +124,18 @@
         "source": "derived"
       },
       {
+        "name": "vitest.config.ts",
+        "kind": "code",
+        "path": "runtime/vitest.config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
         "name": "bots-runtime.yml",
         "kind": "config",
         "path": ".github/workflows/bots-runtime.yml",
@@ -133,12 +145,6 @@
         "name": "README.txt",
         "kind": "file",
         "path": ".skilled/commands/README.txt",
-        "source": "derived"
-      },
-      {
-        "name": "bots.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
         "source": "derived"
       },
       {
@@ -200,17 +206,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Phases 001 to 013 change the bots CLI, the runtime modules and the skill's own docs, and nothing in the packet checks either against the standard it is held to",
     "created_at": "2026-11-25T19:32:29Z",
-    "last_save_at": "2026-11-29T07:51:00.612Z",
+    "last_save_at": "2026-11-29T08:25:04.840Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:41455a786c335bf1dc512197db6ffec71e252b25f61fccfca1eac5a834bdaf34",
+    "source_fingerprint": "sha256:abee9695cd19c25654911fdb8b281b1930bb3bfbb46a3a9efa39cf69a61e08e6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "f8416d3de1424d64dea6ef23bbc4a658e0dac347415ece8a0fb2580287ecd4db",
+      "spec.md": "744753b2794f4cef781ac57cfb3080e6dde2aa9c129d17eed815155b832352a4",
       "plan.md": "49af01fc3fd6be9cd3bbfa782e9d74a0bf8c22903c50a955f9de2ba0dd3dc001",
-      "tasks.md": "a1282a371ee2dd9bd66bf33119aa861c6e2508d3b237f248a9556b11af6b77b1",
+      "tasks.md": "8116913b4a2f9defe1d796b3316afc61f3818521af7c848a266662c2e52f8f02",
       "decision-record.md": "d4db6bf7c8ef691222ea27ae4f0987b75be068e50f71f250d6ea069de089b370",
-      "implementation-summary.md": "d13ba4b8208f80b47ebf215ce941e63db0f908874944e75a35974b17433dfd01"
+      "implementation-summary.md": "ca78a982190defaa964f6ee4dc7c8421af1d7b93ded996bd03d13e44914956dc"
     },
     "last_active_at": null
   }

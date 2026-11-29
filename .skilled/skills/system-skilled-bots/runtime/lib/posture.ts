@@ -75,7 +75,7 @@ export function kindsHonoring(sandbox: SandboxMode): ExecutorKind[] {
 /**
  * Check a definition's declared posture against its executor kind.
  *
- * @param access The install record's full-access grant, false for a bot
+ * @param access - The install record's full-access grant, false for a bot
  *   installed without it or not installed at all.
  * @returns The honored posture and executor config, or a refusal such as
  *   `isolation-undeclared`, `executor-kind-native` or `posture-unhonorable`.

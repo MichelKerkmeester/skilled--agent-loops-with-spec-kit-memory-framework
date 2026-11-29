@@ -1,5 +1,3 @@
-// The channel transports, driven against recorded wire fixtures and loopback servers so no test reaches a network beyond loopback.
-//
 // ───────────────────────────────────────────────────────────────────
 // MODULE: Channel Transport Tests
 // ───────────────────────────────────────────────────────────────────
@@ -14,7 +12,6 @@
 import { createHmac } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import { createRequire } from 'node:module';
 import { userInfo } from 'node:os';
 import { join, sep } from 'node:path';
@@ -42,6 +39,7 @@ import { CHANNEL_BOTS_CLI, temporaryStateRoot } from './channel-support.js';
 import { botWorld, filesUnder, IDENTITY, waitFor, writeBot } from './runner-support.js';
 import { cleanupTemp, REAL_CHECKOUT } from './support.js';
 
+import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import type { DrainHooks, QueueEntry } from '../lib/channel-queue.js';
 import type { SignalTransport } from '../lib/channel-signal.js';
 import type { SlackTransport, SocketFactory, SocketLike } from '../lib/channel-slack.js';
@@ -2350,7 +2348,6 @@ describe('transport signal', () => {
     const { itemId } = await parked(world, 'ask-sg', '{targets: [signal:+15550111]}');
     await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { signal: transport }, hooks: hooks(world) });
 
-    // The prompt went out as one send.
     expect(daemon.rpc).toHaveLength(1);
 
     const events = fixture('signal-events.json') as SignalEventsFixture;

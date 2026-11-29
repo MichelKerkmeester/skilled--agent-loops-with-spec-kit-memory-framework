@@ -1,4 +1,9 @@
-// Queued run: a drained request's own prompt reaches the run, and its run record is written once, by the runner.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Queued Run Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Queued run: a drained request's own prompt reaches the run, and its run
+// record is written once, by the runner.
 
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';

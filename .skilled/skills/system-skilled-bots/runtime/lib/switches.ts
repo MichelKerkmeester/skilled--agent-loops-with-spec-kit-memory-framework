@@ -22,8 +22,10 @@ import type { Result } from './repo-config.js';
 // 1. TYPES
 // ───────────────────────────────────────────────────────────────────
 
+/** Holds the three switch kinds a bot can carry. */
 export type SwitchKind = 'disabled' | 'paused' | 'completed';
 
+/** Lists every switch kind a bot can carry. */
 export const SWITCH_KINDS: readonly SwitchKind[] = ['disabled', 'paused', 'completed'];
 
 /** What a switch file holds: when it was set, so a reader can report it. */

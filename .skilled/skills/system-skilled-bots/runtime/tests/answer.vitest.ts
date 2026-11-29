@@ -1,4 +1,9 @@
-// bots answer: the answer is recorded before one resume request keyed by the item, and the item can expire.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Answer Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// bots answer: the answer is recorded before one resume request keyed by the
+// item, and the item can expire.
 
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';

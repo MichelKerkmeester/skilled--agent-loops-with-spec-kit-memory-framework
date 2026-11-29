@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 'use strict';
-
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Bots CLI
+// ───────────────────────────────────────────────────────────────────
+//
 // Front door for file-defined bots.
 //
 // A thin CLI over the bots runtime: it parses one verb and one id, refuses a
@@ -9,9 +12,17 @@
 // tell a run that was refused before dispatch from one that broke and from
 // one that parked a question for the operator.
 
+// ─────────────────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ─────────────────────────────────────────────────────────────────────────────
+
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ─────────────────────────────────────────────────────────────────────────────
 
 const RUNTIME = path.resolve(__dirname, '..', 'skills', 'system-skilled-bots', 'runtime');
 const DEFAULT_SKILLED_TREE = path.resolve(__dirname, '..', '..');
@@ -207,6 +218,10 @@ const FREE_TEXT_OPTIONS = new Set(['prompt', 'origin', 'key', 'message']);
 const PASTE_START = '\x1b[200~';
 const PASTE_END = '\x1b[201~';
 
+// ─────────────────────────────────────────────────────────────────────────────
+// 3. ARGUMENT PARSING & CALLER CHECKS
+// ─────────────────────────────────────────────────────────────────────────────
+
 function missingValue(name, value) {
   if (value === undefined) return true;
   if (!value.startsWith('-')) return false;
@@ -401,6 +416,12 @@ function parseSecret(verb, ids, options) {
   return { verb, id: undefined, args: [sub, rest[0]], options };
 }
 
+/**
+ * Parse the arguments into one verb, its ids and its options, refusing an unknown or misplaced option.
+ *
+ * @param {string[]} argv - The arguments after the script name
+ * @returns {Object} `{ help: true }`, `{ error }` naming the first problem, or `{ verb, id, args, options }`
+ */
 function parseArgs(argv) {
   const options = {};
   const positional = [];
@@ -478,6 +499,10 @@ function parseArgs(argv) {
   return { verb, id: ids[0], args: [], options };
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// 4. RUNTIME LOADING
+// ─────────────────────────────────────────────────────────────────────────────
+
 function checkoutRootFrom(repoOption) {
   const start = path.resolve(repoOption || process.cwd());
   const top = spawnSync('git', ['-C', start, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' });
@@ -531,6 +556,10 @@ async function readPayloadContract() {
   const contract = await runtimeModule('contract');
   return contract.PAYLOAD_CONTRACT;
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 5. QUEUE, ANSWER & SKILL VERBS
+// ─────────────────────────────────────────────────────────────────────────────
 
 // Refusals that mean the request itself was written wrong, as opposed to a repository that cannot enqueue.
 const REQUEST_SHAPE_REASONS = new Set([
@@ -678,6 +707,10 @@ function skillVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
   process.stdout.write(`bots: proposal for skill ${result.value.name} written at proposals/${parsed.id}\n`);
   return 0;
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 6. CHAT VERBS
+// ─────────────────────────────────────────────────────────────────────────────
 
 // Stdout carries only the conversation, so a piped session holds the messages and nothing else. A message that
 // holds line feeds prints each later line on a line of its own, indented four spaces.
@@ -944,6 +977,10 @@ async function sendMessage(chat, rawText, inLoop) {
   return chat.rt.runner.EXIT_CODES.runFailure;
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// 7. MEMORY VERB
+// ─────────────────────────────────────────────────────────────────────────────
+
 // The memory verb writes where a confirmed proposal writes, so it resolves the state root under the
 // drain job's environment. A shared fact needs no identity, because the shared file sits beside the
 // identity folders and a checkout with no identity can still keep shared memory.
@@ -1077,6 +1114,10 @@ async function rememberVerb(rt, parsed, checkoutRoot, resolveEnv) {
     return 1;
   }
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 8. CHANNEL VERBS
+// ─────────────────────────────────────────────────────────────────────────────
 
 // The marker the real CLI passes as its transport table. It stays empty, because channelVerb builds
 // the send table from the channel config and LISTEN_TRANSPORTS, so a caller that hands its own table
@@ -1478,8 +1519,15 @@ async function listenVerb(rt, ctx, io) {
   }
 }
 
-// The body of every channel verb. It takes the transport table and writes only to the streams it is
-// given, so this file passes the real table and a test passes a fake one without spawning the CLI.
+/**
+ * The body of every channel verb. It takes the transport table and writes only to the streams it is
+ * given, so this file passes the real table and a test passes a fake one without spawning the CLI.
+ *
+ * @param {string[]} argv - The arguments after the script name, the channel verb first
+ * @param {Object} transports - The send table, CHANNEL_TRANSPORTS for the real CLI
+ * @param {Object} [io] - Optional env, stdout and stderr to use in place of the process ones
+ * @returns {Promise<number>} The exit code
+ */
 async function runChannelVerb(argv, transports, io = {}) {
   const env = io.env ?? process.env;
   const stdout = io.stdout ?? process.stdout;
@@ -1517,6 +1565,10 @@ async function runChannelVerb(argv, transports, io = {}) {
     return 1;
   }
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 9. SECRET VERBS
+// ─────────────────────────────────────────────────────────────────────────────
 
 // The secret verbs read and write the vault under the drain job's environment, the same state root
 // the run path resolves, so a value set here is the value a run is given. No line any verb prints
@@ -1692,6 +1744,10 @@ function normalizeSecretValue(name, bytes) {
   return { value };
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// 10. SCHEDULE VERB
+// ─────────────────────────────────────────────────────────────────────────────
+
 function printSteps(steps) {
   for (const { step, status, detail } of steps) {
     process.stdout.write(`  ${step}\t${status === null ? '-' : status}${detail ? `\t${detail}` : ''}\n`);
@@ -1734,6 +1790,10 @@ function scheduleVerb(rt, parsed, checkoutRoot, skilledTree) {
   process.stdout.write(`bots: check: ${check.status}${check.reasons.length > 0 ? ` (${check.reasons.join(', ')})` : ''}\n`);
   return 0;
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 11. STATUS & SCREEN VERBS
+// ─────────────────────────────────────────────────────────────────────────────
 
 // The status modules are loaded here and nowhere else, so a native SQLite binding
 // that fails to load can only break status, never a kill switch such as disable.
@@ -1953,6 +2013,10 @@ async function uiVerb(parsed) {
   if (run.signal) return 128 + require('node:os').constants.signals[run.signal];
   return run.status;
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 12. MAIN
+// ─────────────────────────────────────────────────────────────────────────────
 
 function describeOutcome(id, outcome) {
   switch (outcome.kind) {
@@ -2228,6 +2292,10 @@ function noScheduleWarning(id) {
   process.stderr.write(`bots: warning: no installed schedule found for ${id}; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME\n`);
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// 13. ENTRY POINT
+// ─────────────────────────────────────────────────────────────────────────────
+
 if (require.main === module) {
   main(process.argv.slice(2)).then(
     (code) => {
@@ -2239,5 +2307,9 @@ if (require.main === module) {
     },
   );
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 14. EXPORTS
+// ─────────────────────────────────────────────────────────────────────────────
 
 module.exports = { parseArgs, USAGE, runChannelVerb, CHANNEL_TRANSPORTS };

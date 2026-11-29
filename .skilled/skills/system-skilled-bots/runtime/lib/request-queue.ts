@@ -53,6 +53,7 @@ const REASON_SUFFIX = '.reason.json';
 
 type QueueFolders = IdentityStatePaths['requests'];
 
+/** The outcome of an enqueue attempt, with the inbox path set only when the request was enqueued. */
 export interface EnqueueResult {
   status: 'enqueued' | 'duplicate';
   requestId: string;

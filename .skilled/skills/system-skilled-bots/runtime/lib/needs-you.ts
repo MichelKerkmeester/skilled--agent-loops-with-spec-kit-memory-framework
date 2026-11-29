@@ -28,16 +28,19 @@ import type { Result } from './repo-config.js';
 
 /** The scopes an answer may carry. A missing scope reads as once, never as an allow beyond this run. */
 export const ANSWER_SCOPES = ['once', 'deny'] as const;
+/** One of the scopes an answer may carry. */
 export type AnswerScope = (typeof ANSWER_SCOPES)[number];
 
 /** The review kinds an item may carry. An absent or null kind reads as decision. */
 export const ITEM_KINDS = ['decision', 'memory-proposal', 'skill-proposal'] as const;
+/** One of the review kinds an item may carry. */
 export type ItemKind = (typeof ITEM_KINDS)[number];
 /** The four types a memory proposal may name, the same four a memory entry carries. */
 export const PROPOSAL_TYPES = ['user', 'general', 'feedback', 'reference'] as const;
 /** The longest fact a memory proposal may carry, the memory entry's own text bound. */
 export const PROPOSAL_FACT_MAX = 400;
 
+/** An operator's answer to an item, with who gave it and the scope it carries. */
 export interface NeedsYouAnswer {
   text: string;
   answeredAt: string;
@@ -67,6 +70,7 @@ export interface NeedsYouGrant {
   grantedAt: string | null;
 }
 
+/** A parked question an operator answers later, with the run it came from and the answer it holds. */
 export interface NeedsYouItem {
   /** The parked run's id, so one run writes at most one item. */
   id: string;
@@ -99,6 +103,7 @@ export interface NeedsYouItem {
   conversationId?: string | null;
 }
 
+/** The state an item derives from its fields: open, answered or expired. */
 export type NeedsYouState = 'open' | 'answered' | 'expired';
 
 const ITEM_KEYS = [

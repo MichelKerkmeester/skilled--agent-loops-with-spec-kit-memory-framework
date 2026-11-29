@@ -92,6 +92,8 @@ export const DRAIN_THROTTLE_SECONDS = 60;
 
 /** A scheduled drain that stopped on a setup fault waits this long, doubling per fault, up to the cap. */
 export const DRAIN_BACKOFF_BASE_SECONDS = 300;
+
+/** The cap on the drain back-off window, in seconds. */
 export const DRAIN_BACKOFF_MAX_SECONDS = 3_600;
 
 /** The next fire time is never computed: no launchd surface reports it. */
@@ -132,6 +134,7 @@ const PREFLIGHT_RUN_ID = 'install-preflight';
 /** How `.skilled` reaches a repository: its own folder, a link to a Skilled checkout, or a vendored copy. */
 export const SKILLED_KINDS = ['checkout', 'symlink', 'vendored'] as const;
 
+/** One of the kinds `.skilled` reaches a repository as. */
 export type SkilledKind = (typeof SKILLED_KINDS)[number];
 
 /**
@@ -143,6 +146,7 @@ export type Hold = 'first-install' | 'definition' | 'operator';
 /** The reasons the read-only check gives for a schedule that needs a reinstall. */
 export const REINSTALL_REASONS = ['runner-missing', 'runner-retargeted', 'kind-changed', 'pin-changed', 'record-missing', 'identity-changed', 'state-root-changed', 'executor-missing'] as const;
 
+/** One of the reasons the read-only check gives for a schedule that needs a reinstall. */
 export type ReinstallReason = (typeof REINSTALL_REASONS)[number];
 
 /** One process call's outcome. */
@@ -239,6 +243,7 @@ export interface StepRecord {
   detail: string | null;
 }
 
+/** The input an install, enable or uninstall takes. */
 export interface InstallInput {
   checkoutRoot: string;
   /** The Skilled tree the job's runs use; never a linked worktree. */
@@ -254,6 +259,7 @@ export interface InstallInput {
   now?: Date;
 }
 
+/** What an install reports: the labels, the steps, the record and the check. */
 export interface InstallReport {
   botId: string;
   labels: string[];
@@ -1155,6 +1161,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
 // 7. ENABLE & DISABLE
 // ───────────────────────────────────────────────────────────────────
 
+/** What an enable or disable reports: whether a job was installed, the labels and the steps. */
 export interface SwitchReport {
   /**
    * False when no scheduler job was found: no install record, and for a
@@ -1303,6 +1310,7 @@ function disableUnrecorded(seams: InstallerSeams, identity: string, botId: strin
 // 8. UNINSTALL
 // ───────────────────────────────────────────────────────────────────
 
+/** What an uninstall reports: the labels removed, the labels swept and the labels left disabled. */
 export interface UninstallReport {
   removed: string[];
   /** Hub bot labels of this identity whose bot has no definition any more. */
@@ -1564,6 +1572,7 @@ export interface DrainBackoff {
   reason: string;
 }
 
+/** Reads the back-off file of one identity, or null when there is none or it does not read. */
 export function readDrainBackoff(stateRoot: string, identity: string): DrainBackoff | null {
   try {
     const parsed = JSON.parse(readFileSync(drainBackoffFile(stateRoot, identity), 'utf8')) as Partial<DrainBackoff>;
@@ -1579,6 +1588,7 @@ export function drainBackoffSeconds(failures: number): number {
   return Math.min(DRAIN_BACKOFF_MAX_SECONDS, DRAIN_BACKOFF_BASE_SECONDS * 2 ** Math.max(0, failures - 1));
 }
 
+/** The outcome of one start of the scheduled drain job: a back-off, a drain or a refusal. */
 export type ScheduledDrainResult =
   | { kind: 'backing-off'; until: string; reason: string }
   | { kind: 'drained'; report: DrainReport }

@@ -25,6 +25,7 @@ export type Result<T> =
 /** How a run is isolated from the checkout it belongs to. */
 export type Isolation = 'worktree' | 'shared';
 
+/** The isolation values a repository config may declare. */
 export const ISOLATION_VALUES: readonly Isolation[] = ['worktree', 'shared'];
 
 /** Bounds that keep user-level state from growing without limit. */
@@ -35,10 +36,12 @@ export interface RetentionConfig {
   closedNeedsYouPerIdentity: number;
 }
 
+/** The needs-you expiry, in days. */
 export interface NeedsYouConfig {
   expiryDays: number;
 }
 
+/** The per-repository bot policy read from bots/config.json. */
 export interface RepoConfig {
   /** Executor kinds a bot in this repository may use; null means no restriction declared. */
   allowedExecutorKinds: string[] | null;
@@ -69,6 +72,7 @@ export interface RepositoryIdentityModule {
 
 const requireCjs = createRequire(import.meta.url);
 
+/** The sk-code repository-identity module, loaded through createRequire. */
 export const repositoryIdentity = requireCjs(
   '../../../sk-code/shared/scripts/lib/repository-identity.cjs',
 ) as RepositoryIdentityModule;
@@ -76,8 +80,10 @@ export const repositoryIdentity = requireCjs(
 /** The `owner/name` pattern the identity resolver itself applies, so the two never drift. */
 export const IDENTITY_PATTERN: RegExp = repositoryIdentity.REPOSITORY_PATTERN;
 
+/** The checkout-relative path of the bot policy file. */
 export const CONFIG_RELATIVE_PATH = join('bots', 'config.json');
 
+/** The retention bounds used when a repository declares none. */
 export const DEFAULT_RETENTION: Readonly<RetentionConfig> = Object.freeze({
   indexRowsPerIdentity: 1000,
   runFoldersPerBot: 200,
@@ -85,6 +91,7 @@ export const DEFAULT_RETENTION: Readonly<RetentionConfig> = Object.freeze({
   closedNeedsYouPerIdentity: 200,
 });
 
+/** The needs-you expiry used when a repository declares none. */
 export const DEFAULT_NEEDS_YOU: Readonly<NeedsYouConfig> = Object.freeze({ expiryDays: 7 });
 
 const TOP_LEVEL_KEYS = new Set([

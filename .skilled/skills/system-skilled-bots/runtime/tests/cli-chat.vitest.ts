@@ -1,4 +1,10 @@
-// bots chat: the one-message path, routing, the refusals, the loop, the transcript, the parked and resumed forms, the duplicate send, the secret and the paste.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: CLI Chat Verb Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// bots chat: the one-message path, routing, the refusals, the loop, the
+// transcript, the parked and resumed forms, the duplicate send, the secret and
+// the paste.
 
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';

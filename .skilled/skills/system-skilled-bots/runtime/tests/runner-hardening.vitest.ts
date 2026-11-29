@@ -1,3 +1,12 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Runner Hardening Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// These tests prove the runner's hardening: a run that throws still closes
+// with one record and releases its lease. A parked item stays traceable, and
+// a bot is held without dispatch when its needs-you state cannot be read or
+// listed.
+
 import { chmodSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 

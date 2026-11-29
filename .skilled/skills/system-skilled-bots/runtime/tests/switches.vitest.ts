@@ -1,3 +1,11 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Stop Switch Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// These tests prove that a stop switch is set, read and cleared under the
+// user-level switches folder, that a damaged switch file still reads as set
+// and that an unsafe bot id is refused.
+
 import { writeFileSync } from 'node:fs';
 
 import { afterEach, describe, expect, it } from 'vitest';

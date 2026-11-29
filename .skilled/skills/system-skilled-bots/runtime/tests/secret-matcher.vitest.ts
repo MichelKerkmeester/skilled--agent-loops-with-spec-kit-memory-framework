@@ -1,3 +1,7 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Secret Matcher Tests
+// ───────────────────────────────────────────────────────────────────
+//
 // Lifted from Rakazo's secret-matcher test, Copyright 2026 Rakazo contributors,
 // used under the Apache License, Version 2.0. The licence text is in
 // THIRD_PARTY_NOTICES.md at the root of this skill.

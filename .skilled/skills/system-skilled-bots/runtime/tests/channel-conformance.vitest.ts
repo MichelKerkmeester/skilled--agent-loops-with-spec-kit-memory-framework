@@ -1,8 +1,9 @@
-// The five conformance rules over every cell of the capability matrix, each real transport over a fake platform, so no test reaches a network.
-//
 // ───────────────────────────────────────────────────────────────────
 // MODULE: Channel Conformance Tests
 // ───────────────────────────────────────────────────────────────────
+//
+// The five conformance rules over every cell of the capability matrix, each
+// real transport over a fake platform, so no test reaches a network.
 //
 // Every cell of the capability matrix runs here: the real transport for one
 // channel over a fake platform that stands where the provider's API stands and

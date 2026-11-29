@@ -27,6 +27,7 @@ export const MEMORY_LIMITS = Object.freeze({ entries: 60, bytes: 3600, text: 400
 /** The four entry types. A line naming any other type is skipped. */
 export const MEMORY_TYPES = Object.freeze(['user', 'general', 'feedback', 'reference'] as const);
 
+/** Holds one of the four entry type names. */
 export type MemoryType = (typeof MEMORY_TYPES)[number];
 
 /**

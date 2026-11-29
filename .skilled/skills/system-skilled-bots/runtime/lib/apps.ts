@@ -56,6 +56,7 @@ export type UtcpWrite =
   | { runFolder: string; source: UtcpSource | null; honored: string[] }
   | { runFolder: string; worktree: string };
 
+/** The file a write produced, and the tree's own text from before that write. */
 export interface WrittenUtcpConfig {
   /** Absolute path of the file this call wrote. */
   path: string;

@@ -1,4 +1,9 @@
-// Quarantine: every request the runner refuses leaves the watched folder with its reason, and none is replayed.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Quarantine Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Quarantine: every request the runner refuses leaves the watched folder with
+// its reason, and none is replayed.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

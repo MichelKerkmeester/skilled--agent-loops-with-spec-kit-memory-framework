@@ -55,8 +55,10 @@ import type { RunBotInput, RunOutcome } from './runner.js';
 // 1. TYPES & CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
+/** Holds where one request ends after its run. */
 export type DrainOutcome = 'ran' | 'retry' | 'quarantined' | 'lost-claim';
 
+/** Holds one request's line in a drain report. */
 export interface DrainLine {
   /** The request id, or the entry's file name when it is not a request. */
   requestId: string;
@@ -70,6 +72,7 @@ export interface DrainLine {
   reply: ConversationMessage | null;
 }
 
+/** Holds what one drain pass reports. */
 export interface DrainReport {
   lines: DrainLine[];
   /** Entries already in the claimed folder when the pass began: in flight elsewhere, or left by a crash. Never redispatched here. */
@@ -78,6 +81,7 @@ export interface DrainReport {
   remaining: number;
 }
 
+/** Holds what one drain pass needs to run. */
 export interface DrainInput {
   checkoutRoot: string;
   skilledTree: string;

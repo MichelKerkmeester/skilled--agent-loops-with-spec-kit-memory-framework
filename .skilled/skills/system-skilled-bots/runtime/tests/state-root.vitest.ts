@@ -1,3 +1,12 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: State Layout Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// These tests prove the state layout: where the user state root resolves, which
+// folders and files the user-level layout names and how a run folder is placed
+// in an ignored Skilled tree. They also prove the placement guards keep every
+// test path out of the real checkout and the real home.
+
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, statSync, symlinkSync } from 'node:fs';
 import { homedir } from 'node:os';
