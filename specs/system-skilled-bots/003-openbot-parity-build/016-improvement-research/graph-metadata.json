@@ -6,7 +6,8 @@
   "children_ids": [
     "system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements",
     "system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring",
-    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review"
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review",
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity"
   ],
   "manual": {
     "depends_on": [],
@@ -45,7 +46,8 @@
       "goal.md",
       "001-app-and-logic-improvements/goal.md",
       "002-workflow-triggers-and-authoring/goal.md",
-      "003-synthesis-and-peer-review/goal.md"
+      "003-synthesis-and-peer-review/goal.md",
+      "004-claude-code-ui-parity/goal.md"
     ],
     "entities": [
       {
@@ -62,6 +64,12 @@
       },
       {
         "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -86,12 +94,6 @@
       },
       {
         "name": "Problem Statement Phases",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Purpose One",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -135,19 +137,19 @@
     ],
     "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but none looks across the finished surface for what to improve next, and the runtime has no external-event trigger, no multi-bot workflow file and no create-workflow command, so a loop such as a ClickUp code review status loop needs hand-written glue today",
     "created_at": "2026-11-29T10:05:31Z",
-    "last_save_at": "2026-11-29T17:57:21.809Z",
+    "last_save_at": "2026-11-29T23:19:16.492Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:67bc75f4ab7c6117729199c6278b4d5a8f8f80701f2d3ab9cad2ffb0585b21fe",
+    "source_fingerprint": "sha256:8b0ab01b69d0598dec4160c29484eb719c73d8a6d39c8d07bb6bb2922e28adc8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "7498a3acd6bf35657d55ec82f09b5699030bd1576fa18beed8db3dbbe1909b93"
+      "spec.md": "dc82dbc9a81736a3ad4e32b6008b9c95bc078c2d0c40edeae4d9439084927d93"
     },
-    "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring",
-    "last_active_at": "2026-11-29T16:50:13.033Z"
+    "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity",
+    "last_active_at": "2026-11-29T21:52:33.929Z"
   }
 }
