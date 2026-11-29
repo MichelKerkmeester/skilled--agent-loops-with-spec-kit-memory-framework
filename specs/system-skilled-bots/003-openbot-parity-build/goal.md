@@ -36,7 +36,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** Give skilled bots the human surface and the small records OpenBot has and this runtime lacks, proven by an operator scenario corpus, aligned with its docs, closed by one deep review that leaves no open P0 or P1, researched for further improvements, then documented in install and user guides.
+**Objective:** Give skilled bots the human surface and the small records OpenBot has and this runtime lacks, proven by an operator scenario corpus, aligned with its docs, closed by one deep review that leaves no open P0 or P1, researched for improvements, then documented in install and user guides.
 
 ### Decisions
 
@@ -93,12 +93,12 @@ string, not these files.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build --recursive --strict` prints `RESULT: PASSED` for the parent and seventeen children.
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build --recursive --strict` prints `RESULT: PASSED` for the parent and every child.
 - [ ] `cd specs/system-skilled-bots/003-openbot-parity-build && ls -d [0-9][0-9][0-9]-*/ | rg -c . && rg -c '^\| [0-9]+ \| `[0-9]{3}-' spec.md && rg -c '^\| [0-9]{3} \| `cli-' spec.md` prints 17 three times.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test` exits 0.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] `node -e "const s=require('./specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json').findingsBySeverity;console.log(s.P0,s.P1)"` prints `0 0`.
-- [ ] `node -e "const d='./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/';console.log(require(d+'findings-registry.json').metrics.iterationsCompleted,require('fs').existsSync(d+'research.md'))"` prints `5 true`.
+- [ ] `cd specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research && node -p "process.argv.slice(1).map(p=>require(p).metrics.iterationsCompleted)+''" ./00[12]*/research/fi* && rg -c '^Final verdict: PASS$' 003*/research/p*` prints `15,20` and `1`.
 - [ ] `rg -c '\| (Met|Waived) \|' specs/system-skilled-bots/003-openbot-parity-build/017-*/acceptance-criteria.md` prints `13`.
 <!-- /ANCHOR:completion -->
 
@@ -124,6 +124,7 @@ and findings belong here.
 | Vibe made primary in the plan, operator decision of 2026-11-27 | Done | `spec.md` EXTERNAL ORCHESTRATION holds 14 phase rows on `cli-mistral-vibe` at `deepseek-flash` and `max (fixed)`, and the ladder runs Vibe, then `cli-pi`, then the rest. BUILD ORCHESTRATION gains a Vibe dispatch section. No decision or criterion changed, so the durable slice needs no resend |
 | Improvement research phase added, operator decision Q035 of 2026-11-29 | Done | `016-improvement-research` joins the binding table, criteria 1 to 3 count sixteen children and criterion 7 reads 016's findings registry and `research.md`. `goal.cjs packet` reports `packet_durable_chars=3995` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
 | User and install guides phase added, operator decision Q037 of 2026-11-29 | Done | `017-user-and-install-guides` joins the binding table, criteria 1 and 2 count seventeen, the two map-row criteria are one and criterion 7 reads 017's acceptance rows. `goal.cjs packet` reports `packet_durable_chars=3998` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
+| Improvement research split into two fan-out runs, operator decision Q038 of 2026-11-29 | Done | `016-improvement-research` is now a phase parent with children 001, 002 and 003. Criterion 6 reads both research children's merged registries, which must print `15,20`, and child 003's peer review. Criterion 1 now reads "every child" in place of "seventeen children" and the objective drops the word "further", both to hold the budget. The recursive run validates the seventeen direct children only, so 016's three nested children validate through 016's own `--recursive --strict` run. `goal.cjs packet` reports `packet_durable_chars=4000` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
 
 ### Deviations and findings
 

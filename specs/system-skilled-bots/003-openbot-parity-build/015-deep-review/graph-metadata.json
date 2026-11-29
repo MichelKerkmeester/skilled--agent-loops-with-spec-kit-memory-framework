@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Fourteen phases each wrote their own code, their own docs and their own acceptance criteria, and each was validated alone",
     "created_at": "2026-11-25T19:32:30Z",
-    "last_save_at": "2026-11-29T15:02:52.093Z",
+    "last_save_at": "2026-11-29T15:57:34.908Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,10 +221,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e9990dca381f6f6626d77e25497b092200d78ed5eea42e66223658c8de867fa8",
+    "source_fingerprint": "sha256:0be2e0985e7d10cb6c5a9017d37218b8acb9be29dba0c04e71c19e868054d8ec",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b194d50133ced13b320e21442386f297212d611a278ec7e8294f63568be1018a",
+      "spec.md": "569e7d01b69d52319cd735f4c1bec34ffb4251f699cda83ca74aedd754575055",
       "plan.md": "08a08ce7c5c4d22ffb62a4935da8928ff145eaf646a2b37cb6f437df565df71e",
       "tasks.md": "e2388d5e7241d68c4004bb3218b8599eaef7feb03c72da19d02abbe9dd4a26ee",
       "implementation-summary.md": "0d0d173e40dfb997aaedb296a69fa40c105a712a09771f491a66142e8551c47b"

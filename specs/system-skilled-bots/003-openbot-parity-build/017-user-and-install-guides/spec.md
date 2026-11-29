@@ -70,8 +70,8 @@ $ ls .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md .skilled/skills/system
 ls: .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md: No such file or directory
 ls: .skilled/skills/system-skilled-bots/USER-GUIDE.md: No such file or directory
 (exit 1)
-$ ls specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/research.md
-ls: specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/research.md: No such file or directory
+$ ls specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/research/research.md
+ls: specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/research/research.md: No such file or directory
 (exit 1)
 ```
 
