@@ -2817,6 +2817,53 @@ describe('transport whatsapp', () => {
     await done;
   }, 120_000);
 
+  it('keeps another chat prompt entry when a whatsapp status fails', async () => {
+    const world = botWorld();
+    storeWhatsAppSecrets(world.stateRoot, IDENTITY);
+    linkChat(world.stateRoot, IDENTITY, 'whatsapp', WHATSAPP_SENDER, WHATSAPP_SENDER);
+
+    const { itemId } = await parked(world, 'ask-wa-other', '{targets: [whatsapp:15550122]}');
+
+    // The first chat a prompt reached keeps the index, so a telegram chat holds this item before the whatsapp prompt goes out.
+    const held = writePromptEntry({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      itemId,
+      channel: 'telegram',
+      conversation: '81234567',
+    });
+    expect(held.ok).toBe(true);
+
+    const wire = recordedFetch({ messages: { body: fixture('whatsapp-send-message.json') } });
+    const transport = whatsappTransport(world, wire);
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { whatsapp: transport }, hooks: hooks(world) });
+
+    const delivered = listQueueEntries(world.stateRoot, IDENTITY).find((entry) => entry.channel === 'whatsapp' && entry.itemId === itemId);
+    if (delivered === undefined) throw new Error('the prompt was not queued');
+    expect(delivered.state).toBe('delivered');
+
+    const before = readApprovalIndex(world.stateRoot, IDENTITY);
+    if (!before.ok) throw new Error(before.reason);
+    expect(before.value.index.prompts[itemId]?.channel).toBe('telegram');
+    expect(before.value.index.prompts[itemId]?.conversation).toBe('81234567');
+
+    const { base, done } = await listening(transport);
+
+    const failed = rawFixture('whatsapp-webhook-failed-status.json');
+    expect((await post(base, failed, signed(failed))).status).toBe(200);
+
+    expect(entryOf(world, delivered.idempotencyKey).state).toBe('failed');
+
+    // The failed whatsapp send removes only the entry its own chat holds, so the telegram chat keeps the buttons.
+    const after = readApprovalIndex(world.stateRoot, IDENTITY);
+    if (!after.ok) throw new Error(after.reason);
+    expect(after.value.index.prompts[itemId]?.channel).toBe('telegram');
+    expect(after.value.index.prompts[itemId]?.conversation).toBe('81234567');
+
+    await transport.stop();
+    await done;
+  }, 120_000);
+
   it('echoes the handshake challenge', async () => {
     const root = temporaryStateRoot();
     storeWhatsAppSecrets(root.stateRoot, root.identity);

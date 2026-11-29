@@ -842,8 +842,8 @@ export function writeSentRecord(input: {
  * for the same id moves nothing, because the entry is no longer delivered or
  * sending.
  *
- * @returns The key the message id named, whether the entry moved, and the item
- *   the entry answered.
+ * @returns The key the message id named, whether the entry moved, the item the
+ *   entry answered and the conversation the entry was sent to.
  */
 export function failDeliveredEntry(input: {
   stateRoot: string;
@@ -852,11 +852,11 @@ export function failDeliveredEntry(input: {
   platformMessageId: string;
   detail: string;
   now?: Date;
-}): ChannelResult<{ key: string | null; moved: boolean; itemId: string | null }> {
+}): ChannelResult<{ key: string | null; moved: boolean; itemId: string | null; conversationId: string | null }> {
   const now = input.now ?? new Date();
-  const nothing: ChannelResult<{ key: string | null; moved: boolean; itemId: string | null }> = {
+  const nothing: ChannelResult<{ key: string | null; moved: boolean; itemId: string | null; conversationId: string | null }> = {
     ok: true,
-    value: { key: null, moved: false, itemId: null },
+    value: { key: null, moved: false, itemId: null, conversationId: null },
   };
 
   let parsed: unknown;
@@ -874,7 +874,7 @@ export function failDeliveredEntry(input: {
   if (!read.ok) return read;
   const entry = read.value;
   if (entry.channel !== input.channel || (entry.state !== 'delivered' && entry.state !== 'sending')) {
-    return { ok: true, value: { key, moved: false, itemId: entry.itemId } };
+    return { ok: true, value: { key, moved: false, itemId: entry.itemId, conversationId: entry.conversationId } };
   }
 
   // This is the one move out of delivered or sending, because only the platform's own later report can say a message never arrived.
@@ -892,5 +892,5 @@ export function failDeliveredEntry(input: {
 
   if (recordOutcome(input.stateRoot, input.identity, entry)) writeGenerationStamp(input.stateRoot, input.identity, now);
 
-  return { ok: true, value: { key, moved: true, itemId: entry.itemId } };
+  return { ok: true, value: { key, moved: true, itemId: entry.itemId, conversationId: entry.conversationId } };
 }
