@@ -48,7 +48,7 @@ Frozen choices. Changing one is an amendment.
 | D2 | Nothing runs until 015 has merged with its registry at `0 0`. |
 | D3 | 001: Fable 5.2 medium (`cli-claude-code`) x5, Vibe `deepseek-flash` x10. 002: Vibe x15, Fable x5. |
 | D4 | Both runs: `--depth-mode=expansive --stop-policy=max-iterations`. |
-| D5 | A dropped Vibe lineage re-runs on `llmgateway/deepseek-v4.1-flash-1017` through `cli-pi`. |
+| D5 | A dropped Vibe lineage re-runs on Vibe, then on LLM Gateway through `cli-pi`. |
 | D6 | In 003 Fable 5.2 high synthesizes, then a fresh Opus high agent peer-reviews. |
 | D7 | Each child reads its three named sources, cited file:line or by URL. |
 | D8 | No row reopens the build goal's D1 to D6. |
@@ -107,6 +107,7 @@ and findings belong here.
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research` prints `RESULT: PASSED` |
 | Children 001 and 002 | Pending | Neither run has started: criterion 2 fails on a missing registry |
 | Child 003 | Pending | Waits for both research children |
+| Two-step Vibe fallback, operator answer of 2026-11-29 in Q038 | Done | Vibe's `deepseek-flash` is the same model, so a dropped Vibe lineage re-runs on Vibe first and on the LLM Gateway route through `cli-pi` only when that fails or the failure is a Mistral quota or provider error. D5 and both children's `plan.md` section 7 say so |
 
 ### Deviations and findings
 

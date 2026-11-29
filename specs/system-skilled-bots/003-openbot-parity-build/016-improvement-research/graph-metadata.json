@@ -135,17 +135,17 @@
     ],
     "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but none looks across the finished surface for what to improve next, and the runtime has no external-event trigger, no multi-bot workflow file and no create-workflow command, so a loop such as a ClickUp code review status loop needs hand-written glue today",
     "created_at": "2026-11-29T10:05:31Z",
-    "last_save_at": "2026-11-29T14:54:37.065Z",
+    "last_save_at": "2026-11-29T15:56:55.370Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:cb2227eb1f294c3f7e94f862dab8ec48015dc3561cf1c02cadb71de5e5336de8",
+    "source_fingerprint": "sha256:fd2b0188f7c95f0deaa7623ad2d6cfbe62f5634cb7ca858e6aaf4705a03375a5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a4c3407c1c386e58a6e0e6c2497154f87d121c0e721bf68b6926effa97f077ac"
+      "spec.md": "2974de34f8e7130f9df618e2f402973f943cfe12828b2265660d30cad71919a5"
     },
     "last_active_at": null
   }

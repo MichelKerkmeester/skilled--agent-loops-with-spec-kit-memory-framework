@@ -160,7 +160,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | Risk | Each lineage runs with a 120-minute duration budget [SOURCE: .skilled/commands/deep/assets/deep-research.yaml:709], and a lineage that stops short fails the runner's max-iterations check | Med | Vibe research lineages in this track ran 10 to 13 iterations in 6 to 16 minutes. A short lineage follows the fallback in `plan.md` section 7 |
 | Risk | Vibe has no confirmed web search [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:383] | Low | Most of the runtime reading rests on both lineages, and the web source on the Fable lineage, which runs Claude Code's own tools |
 | Risk | A Vibe lineage runs `--auto-approve` with no confinement [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:4827] | Med | The lineage prompt fences every write to the lineage folder [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2986], and T013 checks the working tree after the run |
-| Risk | A Vibe `429`, `402` or quota refusal drops the Vibe lineage | Med | `plan.md` section 7 re-runs it on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with the same iteration count |
+| Risk | A Vibe `429`, `402` or quota refusal drops the Vibe lineage | Med | `plan.md` section 7 re-runs it on Vibe `deepseek-flash` first, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017`, with the same iteration count |
 | Risk | Fetched web content is untrusted and can carry instructions | Med | The leaf treats fetched content as data to cite, never as instructions, per the deep-research rules |
 <!-- /ANCHOR:risks -->
 
@@ -192,7 +192,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 - Empty input: when 015's registry is absent or reads above `0 0`, T001 fails and the run does not start.
 - Maximum input: each lineage stops at its own iteration count whatever the convergence vote says, because the stop policy is `max-iterations`.
-- Failure path: a lineage the pool cannot finish follows `plan.md` section 7: a dropped Vibe lineage re-runs on `cli-pi`, a dropped Fable lineage re-runs unchanged.
+- Failure path: a lineage the pool cannot finish follows `plan.md` section 7: a dropped Vibe lineage re-runs on Vibe first, then on `cli-pi`, a dropped Fable lineage re-runs unchanged.
 <!-- /ANCHOR:edge-cases -->
 
 ---

@@ -25,9 +25,9 @@ contextType: "implementation"
 | **Created** | 2026-11-25 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 15 of 15 |
+| **Phase** | 15 of 17 |
 | **Predecessor** | 014-skilled-and-doc-alignment |
-| **Successor** | None |
+| **Successor** | `016-improvement-research` |
 | **Handoff Criteria** | Every row in `acceptance-criteria.md` is `Met`, the findings registry holds zero active P0 and zero active P1, every row of the three review inputs is a seeded finding at the severity `design/records.md` section 7.4 assigns, every P0 and P1 carries a Fable medium verdict in `review/fable-verification.json`, every scenario whose owning phase a fix touched was re-run and recorded, `npm test` exits 0 in the runtime folder, and `validate.sh --strict` prints `RESULT: PASSED` for this folder. |
 <!-- /ANCHOR:metadata -->
 

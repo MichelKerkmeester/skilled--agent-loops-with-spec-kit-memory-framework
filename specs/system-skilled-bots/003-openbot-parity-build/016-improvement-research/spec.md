@@ -122,7 +122,7 @@ Every write lands under the three children's own folders. Each child's `spec.md`
 ## 4. OPEN QUESTIONS
 
 - None block the plan. Each research run's own questions live in its `research/deep-research-strategy.md`.
-- The Vibe fallback runs the LLM Gateway route through `cli-pi`, because Vibe's roster is closed to `deepseek-flash` and `glm-flash` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:457]. Child 001's `plan.md` section 7 holds the procedure.
+- A dropped Vibe lineage re-runs first on Vibe's `deepseek-flash`, the same model, and only then on the LLM Gateway route through `cli-pi`, because Vibe's roster is closed to `deepseek-flash` and `glm-flash` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:457]. Child 001's `plan.md` section 7 holds the procedure.
 <!-- /ANCHOR:questions -->
 
 ---
