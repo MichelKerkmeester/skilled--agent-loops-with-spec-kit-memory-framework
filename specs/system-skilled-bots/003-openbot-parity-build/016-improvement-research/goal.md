@@ -41,7 +41,7 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | The research is read-only on the product. It writes only under `016-improvement-research/research/`. |
+| D1 | The research is read-only on the product. Its findings go only under `016-improvement-research/research/`, and the workflow's own bounded writes stay inside `016-improvement-research/`. |
 | D2 | It starts only after 015 has merged into `system-skilled-bots`. This is a hard precondition: `015-deep-review`'s registry reads `0 0` for P0 and P1, and its strict validation passes. |
 | D3 | Exactly five iterations, on Fable 5.2 medium. |
 | D4 | The deliverable is the ranked `research.md` with plan seeds. Nothing is built in this phase. |
@@ -56,7 +56,7 @@ Frozen choices. Changing one is an amendment.
 ## 3. COMPLETION CRITERIA
 
 - [ ] `node -e "const s=require('./specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json').findingsBySeverity;console.log(s.P0,s.P1)"` prints `0 0`, and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/015-deep-review --strict` prints `RESULT: PASSED`.
-- [ ] `node -e "const c=require('./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/deep-research-config.json');console.log(c.executor.kind,c.executor.model,c.executor.reasoningEffort,c.executor.sandboxMode,c.maxIterations,c.stopPolicy,c.status)"` prints `cli-claude-code claude-fable-5-2 medium danger-full-access 5 max-iterations complete`.
+- [ ] `node -e "const c=require('./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/deep-research-config.json');console.log(c.executor.kind,c.maxIterations,c.stopPolicy,c.status)"` prints `native 5 max-iterations complete`.
 - [ ] `node -e "const f=require('fs');console.log(new Set(f.readFileSync('specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/deep-research-state.jsonl','utf8').split('\n').filter(Boolean).map(JSON.parse).filter(r=>r.type==='iteration').map(r=>r.run??r.iteration)).size)"` prints `5`.
 - [ ] `rg -c '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/research.md` prints `1`, and `rg -c '^\| IO-[0-9]{2} \|([^|]+\|){6}$' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/research.md` prints the same number of at least `1` as `rg -c '^\| IO-[0-9]{2} \|' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/research.md`.
 - [ ] `rg -c -e '^\| IO-[0-9]{2} \|([^|]+\|){4}[^|]*SOURCE: [^|]+:[0-9]' -e '^\| IO-[0-9]{2} \|([^|]+\|){4}[^|]*https?://' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/research.md` prints the same number as `rg -c '^\| IO-[0-9]{2} \|' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/research.md`, and `rg -c --include-zero -i '^\| IO-[0-9]{2} \|.*(desktop app|skip list|browser computer)' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/research.md` prints `0`.
@@ -86,7 +86,6 @@ and findings belong here.
 
 | Item | Note |
 |------|------|
-| D1 and the workflow's own writes | D1 is copied as the operator decided it. The deep-research workflow also writes inside this folder outside `research/`: a pre-run note under Research Context and one generated findings block in `spec.md`, and a continuity save into `implementation-summary.md`. Those writes stay inside `016-improvement-research/`, and the product stays untouched. A wording that matches the workflow is "The research is read-only on the product. Its findings go only under `016-improvement-research/research/`, and the workflow's own bounded writes stay inside `016-improvement-research/`." The operator decides whether to amend D1 |
 | D5 and D6 wording | D5 names the three sources where the decision said "the three above", and D6 names the parent goal as the owner of D1 to D6, so this goal reads on its own |
 | Seven criteria carry nine acceptance rows | Criterion 1 is AC-001, 2 is AC-002, 3 is AC-003, 4 is AC-004, 5 carries AC-005 and AC-009, 6 is AC-006 and 7 is AC-007. AC-008, the citation of all three sources, rides in D5 because the goal sits at its seven-criterion cap |
 <!-- /ANCHOR:log -->

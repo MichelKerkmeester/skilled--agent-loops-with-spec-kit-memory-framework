@@ -35,10 +35,10 @@ Every command runs from the repository root. Export the two variables once: `P=s
 ## Phase 1: Setup
 
 - [ ] T001 Confirm phase 015 has merged into `system-skilled-bots` (`$P/015-deep-review/review/deep-review-findings-registry.json`). Verify: `node -e "const s=require('./$P/015-deep-review/review/deep-review-findings-registry.json').findingsBySeverity;console.log(s.P0,s.P1)"` prints `0 0`, and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $P/015-deep-review --strict` prints `RESULT: PASSED`. If either fails, stop: the run does not start.
-- [ ] T002 Probe the model in the host session the run will use (`plan.md` section 3). Verify: `claude -p --model claude-fable-5-2 --effort low "Reply with OK" </dev/null` prints `OK`. On `unrecognized_model`, record it in `implementation-summary.md` and use `--model=fable` in T006.
+- [ ] T002 Check that the top orchestrator's Agent dispatch on model `fable` returns (`plan.md` section 3). Verify: an Agent dispatch with model `fable` and the prompt `Reply with OK` returns `OK`, and `implementation-summary.md` records the reply. If it does not return, stop: the run does not start.
 - [ ] T003 [P] Confirm the three sources are readable (`specs/system-skilled-bots/context/OpenBot-main/`, `$P/013-manual-testing-scenarios/scratch/`, `$P/015-deep-review/review/`). Verify: `ls specs/system-skilled-bots/context/OpenBot-main/docs/how-openbot-works.md $P/013-manual-testing-scenarios/scratch/results.csv $P/013-manual-testing-scenarios/scratch/failures.md $P/015-deep-review/review/review-report.md` prints four paths and exits 0.
 - [ ] T004 [P] Confirm the run starts fresh in a flat `research/` folder (`$R`). Verify: `ls $R` exits 1, and `node -e "const {resolveArtifactRoot}=require('./.skilled/skills/system-spec-kit/shared/review-research-paths.cjs');console.log(resolveArtifactRoot('$P/016-improvement-research','research').artifactDir.endsWith('016-improvement-research/research'))"` prints `true`.
-- [ ] T005 [P] Confirm the host session can dispatch `cli-claude-code` (`plan.md` section 3, Host session). Verify: `node -e "console.log(process.env.CLAUDE_CODE_SESSION_ID?(process.env.SPECKIT_ALLOW_HOST_SESSION_EXECUTOR||'unset'):'not-claude')"` prints `1` or `not-claude`.
+- [ ] T005 [P] Confirm the native route's agent definition carries web search (`.claude/agents/deep-research.md`). Verify: `rg -c '^tools: .*WebSearch' .claude/agents/deep-research.md` prints `1`.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -46,7 +46,7 @@ Every command runs from the repository root. Export the two variables once: `P=s
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Run
 
-- [ ] T006 Run the one command in `plan.md` section 3, Run command, from the repository root (`$R/`). Verify: `node -e "const f=require('fs');console.log(new Set(f.readFileSync('$R/deep-research-state.jsonl','utf8').split('\n').filter(Boolean).map(JSON.parse).filter(r=>r.type==='iteration').map(r=>r.run??r.iteration)).size)"` prints `5`, and `node -e "const c=require('./$R/deep-research-config.json');console.log(c.status,c.executor.kind,c.executor.model,c.executor.reasoningEffort,c.executor.sandboxMode,c.maxIterations,c.stopPolicy)"` prints `complete cli-claude-code claude-fable-5-2 medium danger-full-access 5 max-iterations`. When the count is below five, extend the run as `plan.md` section 7 says and run this verify again.
+- [ ] T006 Run the one command in `plan.md` section 3, Run command, from the repository root (`$R/`). Verify: `node -e "const f=require('fs');console.log(new Set(f.readFileSync('$R/deep-research-state.jsonl','utf8').split('\n').filter(Boolean).map(JSON.parse).filter(r=>r.type==='iteration').map(r=>r.run??r.iteration)).size)"` prints `5`, and `node -e "const c=require('./$R/deep-research-config.json');console.log(c.status,c.executor.kind,c.maxIterations,c.stopPolicy)"` prints `complete native 5 max-iterations`, and `implementation-summary.md` records model `fable` and effort `medium` for each dispatch. When the count is below five, extend the run as `plan.md` section 7 says and run this verify again.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -107,7 +107,7 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 
 - [ ] CHK-001 [P0] T001 printed `0 0` and `RESULT: PASSED` for 015 before the run started
 - [ ] CHK-002 [P0] `plan.md` section 3 holds the one run command: `rg -c -- '--max-iterations=5 --stop-policy=max-iterations' $P/016-improvement-research/plan.md` prints `1`
-- [ ] CHK-003 [P1] T002's probe answered `OK`, or its fallback to `fable` is recorded in `implementation-summary.md`
+- [ ] CHK-003 [P1] T002's Agent dispatch on `fable` returned `OK`
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -152,7 +152,7 @@ N/A: this phase fixes no finding.
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-040 [P1] `spec.md`, `plan.md`, `tasks.md` and `acceptance-criteria.md` name the same model: `rg -c 'claude-fable-5-2' $P/016-improvement-research/spec.md $P/016-improvement-research/plan.md $P/016-improvement-research/tasks.md $P/016-improvement-research/acceptance-criteria.md` prints a count for each file
+- [ ] CHK-040 [P1] `spec.md`, `plan.md`, `tasks.md` and `acceptance-criteria.md` name the same model: `rg -c 'fable' $P/016-improvement-research/spec.md $P/016-improvement-research/plan.md $P/016-improvement-research/tasks.md $P/016-improvement-research/acceptance-criteria.md` prints a count for each file
 - [ ] CHK-041 [P1] `implementation-summary.md` names the top three opportunities by id
 <!-- /ANCHOR:docs -->
 

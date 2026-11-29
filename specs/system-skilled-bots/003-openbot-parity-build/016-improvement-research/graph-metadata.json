@@ -44,7 +44,8 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      ".claude/agents/deep-research.md"
     ],
     "entities": [
       {
@@ -84,6 +85,12 @@
         "source": "derived"
       },
       {
+        "name": "deep-research.md",
+        "kind": "doc",
+        "path": ".claude/agents/deep-research.md",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -114,7 +121,7 @@
         "source": "derived"
       },
       {
-        "name": "Problem Statement Phases",
+        "name": "Claude Code",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -145,12 +152,6 @@
       },
       {
         "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Ranked Recommendations",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -194,7 +195,7 @@
     ],
     "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but no phase looks across the finished surface for what an operator would still want improved",
     "created_at": "2026-11-29T10:05:31Z",
-    "last_save_at": "2026-11-29T10:21:18.393Z",
+    "last_save_at": "2026-11-29T10:39:03.773Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,12 +206,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9d1874ddc152b6ae4614e8837bf199bb7ba5bb81f2e844d27858847e59fa935d",
+    "source_fingerprint": "sha256:b341dfac27c3c05528a40ab24ba80a3d380a6d53fd9d5c7cee9acefc43a9ca14",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "49498dbad3df718288663a99bd6fc35b96de7eb4a347dbcd74f398949a29c2b4",
-      "plan.md": "50cce0d99ea5a02d36811a62f65bf4678435d05fc929329e0ed4f82fa2b681e3",
-      "tasks.md": "707cee77b2924f67aead2f762d9cb0e89d8eea5a1369d767f6c3718c3f8f70ad",
+      "spec.md": "450b2185822fd04bc3d9ca5d518542ce6dc67daa487bbbf5fe07c1f7512744b6",
+      "plan.md": "0a3d754f50530e885b6dcd84c596834830e53a3e3e295a5c0ebaf96d0458526f",
+      "tasks.md": "c11cd80ad4354a15958f0dae56c67a6c37180585f7cb4c37c3ed19d16e8e8208",
       "implementation-summary.md": "a61ffe2ab03f8c71c631b61fef481ef9de62ec7ebb95b4ae28407450aa041b47"
     },
     "last_active_at": null

@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 16: improvement-research"
-description: "Runs one /deep:research:auto of exactly five Fable 5.2 medium iterations on cli-claude-code after phase 015 merges, and synthesizes a ranked research.md of improvement opportunities with evidence and plan seeds. Nothing is built."
+description: "Runs one /deep:research:auto of exactly five Fable 5.2 medium iterations on the native executor after phase 015 merges, and synthesizes a ranked research.md of improvement opportunities with evidence and plan seeds. Nothing is built."
 trigger_phrases:
   - "improvement research plan"
   - "skilled bots improvement research plan"
@@ -56,7 +56,7 @@ Single-executor research loop
 
 ### Key Components
 - **`/deep:research:auto` workflow**: owns setup, the per-iteration dispatch, the reducer, the stop decision, synthesis and every write under `research/`
-- **`cli-claude-code` executor**: runs each iteration as `claude -p` on `claude-fable-5-2` with `--effort medium` and `--permission-mode bypassPermissions`
+- **Native executor**: the top orchestrator dispatches each iteration from its Claude Code session as the `@deep-research` agent on model `fable` (Fable 5.2) at effort `medium`, with the agent's own tools, `WebSearch` and `WebFetch` among them
 - **`deep-research` leaf**: writes one iteration file, one delta and one state record per iteration, and reads the three sources
 - **Synthesis step**: compiles `research/research.md`, with the ranked table in its Ranked Recommendations section
 
@@ -68,26 +68,22 @@ The workflow writes the config and strategy, then for each of five iterations re
 Run this one command from the repository root of a checkout of `system-skilled-bots` that holds the merged 015. It is the plan-named workflow, so no other path replaces it.
 
 ```text
-/deep:research:auto "Find further app UI, UX and general skilled-bots logic improvement opportunities after the OpenBot parity build, covering the bots-tui terminal screen, the bots CLI surface, the runtime's bot logic, routines, approvals, memory, skills, conversations and messaging channels. Read three sources. First, the OpenBot source at specs/system-skilled-bots/context/OpenBot-main, for gaps still open after the build. Second, web search on comparable bot, agent-scheduler and terminal UI tools. Third, the run results in specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch and the review findings in specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review, for friction the operator met. Cite every product claim as [SOURCE: path:line] and every web claim with its URL. Change no product file. Do not reopen the frozen decisions D1 to D6: no desktop app, no research skip list and no browser computer per bot. In research.md section 4, Ranked Recommendations, give one table whose header row is exactly | ID | Opportunity | Area | Value | Cost | Evidence | Plan seed | with ids IO-01 upward in rank order of value against cost, Value as High, Medium or Low, Cost as S, M or L, at least one citation in every Evidence cell and in every Plan seed cell a phase-shaped seed that names the phase scope, the files it touches and its first acceptance check." --spec-folder=specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research --executor=cli-claude-code --model=claude-fable-5-2 --reasoning-effort=medium --sandbox-mode=danger-full-access --max-iterations=5 --stop-policy=max-iterations --depth-mode=default
+/deep:research:auto "Find further app UI, UX and general skilled-bots logic improvement opportunities after the OpenBot parity build, covering the bots-tui terminal screen, the bots CLI surface, the runtime's bot logic, routines, approvals, memory, skills, conversations and messaging channels. Read three sources. First, the OpenBot source at specs/system-skilled-bots/context/OpenBot-main, for gaps still open after the build. Second, web search on comparable bot, agent-scheduler and terminal UI tools. Third, the run results in specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch and the review findings in specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review, for friction the operator met. Cite every product claim as [SOURCE: path:line] and every web claim with its URL. Change no product file. Do not reopen the frozen decisions D1 to D6: no desktop app, no research skip list and no browser computer per bot. In research.md section 4, Ranked Recommendations, give one table whose header row is exactly | ID | Opportunity | Area | Value | Cost | Evidence | Plan seed | with ids IO-01 upward in rank order of value against cost, Value as High, Medium or Low, Cost as S, M or L, at least one citation in every Evidence cell and in every Plan seed cell a phase-shaped seed that names the phase scope, the files it touches and its first acceptance check." --spec-folder=specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research --max-iterations=5 --stop-policy=max-iterations --depth-mode=default
 ```
+
+With no `--executor` flag the run takes the native executor, so the top orchestrator dispatches each of the five iterations from its Claude Code session as the `@deep-research` agent on model `fable` (Fable 5.2) at effort `medium`. The workflow's native branch names `model: opus`, and the operator's decision Q035 replaces it with `fable` for this run [SOURCE: .skilled/commands/deep/assets/deep-research.yaml:1598]. The agent definition sets no effort, so `medium` comes from the dispatching session or from an agent definition that sets `effort: medium` [SOURCE: .skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md:37].
 
 ### Why each flag
 
 | Flag | Value | Why |
 |------|-------|-----|
-| `--executor` | `cli-claude-code` | The operator asked for Fable, and `cli-claude-code` is the one executor kind that runs Anthropic models through `claude -p` |
-| `--model` | `claude-fable-5-2` | Fable 5.2, the id the installed Claude Code 2.1.332 binary carries. The mode's roster still lists `claude-fable-5-1`, so T002 probes the id first and falls back to the `fable` alias, which resolves to the newest Fable the CLI knows |
-| `--reasoning-effort` | `medium` | The operator asked for medium. The workflow passes it to `claude -p` as `--effort medium` |
-| `--sandbox-mode` | `danger-full-access` | The default `workspace-write` maps to `acceptEdits`, which cannot run Bash in `-p` mode, so the leaf could not record its state. `danger-full-access` maps to `bypassPermissions`, as the command doc requires for a `cli-claude-code` lineage that records state |
+| `--executor` | absent, so native | The operator chose native dispatch on 2026-11-29, decision Q035. No CLI process is spawned, so no recursion-guard switch, permission mode or sandbox flag applies |
 | `--max-iterations` | `5` | The operator asked for exactly five iterations |
 | `--stop-policy` | `max-iterations` | Convergence is telemetry only, so the loop runs all five iterations and stops on `maxIterationsReached` |
 | `--depth-mode` | `default` | A forced five-iteration run needs no frontier. `expansive` would seed follow-up nodes that share the five iterations, and the command doc names `--stop-policy=max-iterations` as the forced-depth tool, not expansive depth |
 
 The topic carries the deliverable's literal table header and the three sources, because each leaf sees only the topic and the strategy, never this plan. The topic holds no backtick and no dollar sign, so no shell expands it.
 
-### Host session
-
-The recursion guard refuses a `cli-claude-code` dispatch when the `claude` binary sits in the process ancestry or `CLAUDE_CODE_SESSION_ID` is set, which is the case inside a Claude Code session. When the host is Claude Code, start that session with `SPECKIT_ALLOW_HOST_SESSION_EXECUTOR=1` exported, for example `SPECKIT_ALLOW_HOST_SESSION_EXECUTOR=1 claude` from the repository root, and then type the command. The switch relaxes only the ancestry and env layers. The lineage, stack and lockfile layers still refuse, and no `claude` lockfile sits in `~/.claude` today. A host that is not Claude Code needs no switch.
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -127,9 +123,9 @@ Follow the ordered tasks in `tasks.md`. Setup checks the 015 merge, the model, t
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
 | Phase 015 merged into `system-skilled-bots` | Internal | Red until 015 closes | The run does not start |
-| `cli-claude-code` on `claude-fable-5-2` | External | Yellow until T002 probes it | The run falls back to the `fable` alias |
+| The `@deep-research` Agent dispatch on model `fable` | Internal | Yellow until T002 checks it | The run does not start |
 | The OpenBot source at `specs/system-skilled-bots/context/OpenBot-main` | Internal | Green, the context link resolves | The first source is lost and the run records the gap |
-| Web search from the leaf | External | Green, `bypassPermissions` keeps `WebSearch` and `WebFetch` | The second source is lost and the run records the gap |
+| Web search from the leaf | External | Green, the `@deep-research` agent definition lists `WebSearch` and `WebFetch` | The second source is lost and the run records the gap |
 <!-- /ANCHOR:dependencies -->
 
 ---
