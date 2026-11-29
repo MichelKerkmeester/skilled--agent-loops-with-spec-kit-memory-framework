@@ -36,7 +36,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** Give skilled bots the human surface and the small records OpenBot has and this runtime lacks, proven by an operator scenario corpus, aligned with its docs, closed by one deep review that leaves no open P0 or P1, then researched for further improvements.
+**Objective:** Give skilled bots the human surface and the small records OpenBot has and this runtime lacks, proven by an operator scenario corpus, aligned with its docs, closed by one deep review that leaves no open P0 or P1, researched for further improvements, then documented in install and user guides.
 
 ### Decisions
 
@@ -44,11 +44,11 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | Only the parent `spec.md` is authored at the parent level; plan, tasks, checklist and decisions live in the phase folders. |
-| D2 | A phase passes `validate.sh --strict` for its folder before any phase that depends on it starts, and phases build in the `spec.md` BUILD ORCHESTRATION waves. |
+| D1 | Only `spec.md` is authored at the parent level; plan, tasks, checklist and decisions live in the phase folders. |
+| D2 | A phase passes `validate.sh --strict` before any phase that depends on it starts, and phases build in the `spec.md` BUILD ORCHESTRATION waves. |
 | D3 | One owner per shared record fixes its shape, and every other phase reads it. |
 | D4 | The state root stays owner-only: no shared-host 0770 mode, and 011 lands only the minimal `owner`/`members` roster. |
-| D5 | Every MIT or Apache-2.0 lift keeps its notice, and one `THIRD_PARTY_NOTICES.md` entry per lifted file names its source path. |
+| D5 | Every MIT or Apache-2.0 lift keeps its notice, and `THIRD_PARTY_NOTICES.md` names each lifted file's source path. |
 | D6 | The desktop app, the research skip list and a browser computer per bot stay out of scope. |
 
 <!-- /ANCHOR:directive -->
@@ -79,6 +79,7 @@ phase and binds as if written here.
 | 014 | `014-skilled-and-doc-alignment/goal.md` |
 | 015 | `015-deep-review/goal.md` |
 | 016 | `016-improvement-research/goal.md` |
+| 017 | `017-user-and-install-guides/goal.md` |
 
 **Precedence.** Decisions above outrank child detail. Child detail outranks any
 summary of it. Name a conflict rather than resolving it silently.
@@ -92,13 +93,13 @@ string, not these files.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build --recursive --strict` prints `RESULT: PASSED` for the parent and all sixteen children.
-- [ ] `find specs/system-skilled-bots/003-openbot-parity-build -mindepth 1 -maxdepth 1 -type d -name '[0-9][0-9][0-9]-*' | wc -l` prints 16, and `rg -c '^\| [0-9]+ \| `[0-9]{3}-' specs/system-skilled-bots/003-openbot-parity-build/spec.md` prints 16.
-- [ ] `rg -c '^\| [0-9]{3} \| `cli-' specs/system-skilled-bots/003-openbot-parity-build/spec.md` prints 16.
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build --recursive --strict` prints `RESULT: PASSED` for the parent and seventeen children.
+- [ ] `cd specs/system-skilled-bots/003-openbot-parity-build && ls -d [0-9][0-9][0-9]-*/ | wc -l && rg -c '^\| [0-9]+ \| `[0-9]{3}-' spec.md && rg -c '^\| [0-9]{3} \| `cli-' spec.md` prints 17 three times.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test` exits 0.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] `node -e "const s=require('./specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json').findingsBySeverity;console.log(s.P0,s.P1)"` prints `0 0`.
-- [ ] `node -e "const d='./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/';let n=0;try{n=require(d+'findings-registry.json').metrics.iterationsCompleted}catch{}console.log(n,require('fs').existsSync(d+'research.md'))"` prints `5 true`.
+- [ ] `node -e "const d='./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research/';console.log(require(d+'findings-registry.json').metrics.iterationsCompleted,require('fs').existsSync(d+'research.md'))"` prints `5 true`.
+- [ ] `rg -c '\| (Met|Waived) \|' specs/system-skilled-bots/003-openbot-parity-build/017-*/acceptance-criteria.md` prints `13`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -122,6 +123,7 @@ and findings belong here.
 | Folder architecture phase added and the closing phases renumbered, operator decisions of 2026-11-28 | Done | `012-folder-architecture` joins the binding table, the scenario, alignment and review phases moved to 013, 014 and 015 through `relocate.mjs`, and criteria 1 to 3 now count fifteen children. Criterion 6 reads `015-deep-review`. The operator resets the session goal from the new chat slice |
 | Vibe made primary in the plan, operator decision of 2026-11-27 | Done | `spec.md` EXTERNAL ORCHESTRATION holds 14 phase rows on `cli-mistral-vibe` at `deepseek-flash` and `max (fixed)`, and the ladder runs Vibe, then `cli-pi`, then the rest. BUILD ORCHESTRATION gains a Vibe dispatch section. No decision or criterion changed, so the durable slice needs no resend |
 | Improvement research phase added, operator decision Q035 of 2026-11-29 | Done | `016-improvement-research` joins the binding table, criteria 1 to 3 count sixteen children and criterion 7 reads 016's findings registry and `research.md`. `goal.cjs packet` reports `packet_durable_chars=3995` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
+| User and install guides phase added, operator decision Q037 of 2026-11-29 | Done | `017-user-and-install-guides` joins the binding table, criteria 1 and 2 count seventeen, the two map-row criteria are one and criterion 7 reads 017's acceptance rows. `goal.cjs packet` reports `packet_durable_chars=3996` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
 
 ### Deviations and findings
 
