@@ -1670,7 +1670,7 @@ async function runSeeded(
     } else {
       const reason = outcome.reason ?? 'error';
       exit = { reason, class: outcome.class, needsYouItemId: null, refusal: null };
-      result = { kind: 'failed', reason, class: outcome.class, runId, recordPath: null, recursionGuard: outcome.runnerExit !== 0 };
+      result = { kind: 'failed', reason, class: outcome.class, runId, recordPath: null, recursionGuard: outcome.runnerExit === EXIT_CODES.recursionGuard };
     }
 
     // One result event per run, keyed by the run id. A failed write is
