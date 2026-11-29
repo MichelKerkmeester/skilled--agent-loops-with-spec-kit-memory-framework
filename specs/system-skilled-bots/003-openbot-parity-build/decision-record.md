@@ -66,6 +66,7 @@ _memory:
 | Q032 | The crate's design folder keeps only the two frame fixtures the tests read, `mockups.md` and `chat-mockups.md`, beside a `README.md`. The five design docs no code or test reads leave the crate for one product-voice status-mode reference, `bots-status/references/terminal-screen.md`, and the CI guard keeps only the two fixture diffs. The spec-folder design files stay unchanged as the build's history. | The operator asked whether `.skilled/crates/bots-tui/design/` needed a proper template or should become a skill reference, asked what the files are for, was told that only the two mockup files are read by anything and the other five are byte copies of packet design docs a CI step keeps equal, and accepted the recommendation. | The crate's seven-file design copy and the guard's lines for the five files | 014-skilled-and-doc-alignment REQ-011, AC-011, T026 to T031, CHK-052 to CHK-057 and goal D7 |
 | Q033 | The 014 clean criterion is waived, and a Fable medium single-pass verify decides the close instead of more rounds of alignment runs. | The criterion stayed unmet after five pairs of runs, with skilled and doc counts of 52 and 42, 35 and 26, 28 and 9, 28 and 14, then 37 and 9, and every open finding of the fifth runs was fixed after the run. The verify B-014 found no P0 and held the close only on record items 014 then made. | The 014 clean criterion `- Open findings: 0` for the fifth runs | 014-skilled-and-doc-alignment AC-005, AC-009, T017, T018, T021 and goal criteria 2 and 4, with the residual handoffs carried by 015 |
 | Q034 | 015's review is checked by Claude Fable at medium effort. A Fable medium single-pass verifier reads every P0 and P1 once before any fix worker is dispatched, and a Fable medium reviewer reads each fix commit once before its ledger row reads `pass`, while the five CLI review lineages and the Vibe fix workers stay as planned. 015's D1 accepts a 014 row `Met` or `Waived` by a recorded decision. | The operator's standing order of 2026-11-28 keeps Fable medium for reviews of the build's work beside the Vibe DeepSeek Flash implementer swarm and rules out a Fable deep loop. 014 closed with AC-005 and AC-009 `Waived` under Q033, which 015's D1 as written could not accept. Store rows still reach 015 through the bridge at triage, because the operator re-confirmed Q027 on 2026-11-29. | 015's D1 wording that accepted `Met` only | 015-deep-review goal D11 and the amended D1, REQ-001, REQ-013, AC-001, AC-013, AC-014, T001, T020, T021, CHK-024, CHK-025, plan.md §8.7 and design/records.md sections 6 and 13 |
+| Q035 | Phase 016 joins the packet: one `/deep:research:auto` of exactly five iterations on the native executor, each dispatched by the top orchestrator from its Claude Code session as the `@deep-research` agent on model `fable` (Fable 5.2) at effort `medium`, with `--stop-policy=max-iterations`, started only after 015 has merged into `system-skilled-bots`. It reads the OpenBot source, the web on comparable bot, agent-scheduler and terminal UI tools and the 013 run results with the 015 review findings, and it writes one ranked `research/research.md` of further app UI, UX and skilled-bots logic improvements, each with evidence and a phase-shaped plan seed. It builds nothing. | The operator asked on 2026-11-29 for a deep research phase that runs five Fable 5.2 medium iterations once the plan is perfected, then answered four questions on its timing, output, stop rule and sources. Building any plan seed is a later phase the operator approves. The operator then chose native dispatch over `cli-claude-code`, so no recursion-guard switch or permission mode applies. The operator confirmed that Q034 keeps binding 015, where Fable verifies and reviews but never runs a lineage, and that 016 runs Fable research iterations at the operator's explicit request. | goal.md criteria 1 to 3 at fifteen children | goal.md objective, binding table and criteria 1 to 3 and 7, spec.md PHASE DOCUMENTATION MAP and EXTERNAL ORCHESTRATION and 016-improvement-research goal D1 to D6 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -691,5 +692,30 @@ Use fable medium
 ```
 
 The operator re-confirmed Q027 on 2026-11-29 through AskUserQuestion, choosing "Keep Q027: bridge", so review-store rows reach 015 through the top orchestrator's bridge at triage and Q034 adds no 015 intake.
+
+### Q035
+<!-- source: operator request and four AskUserQuestion answers of 2026-11-29, passed in the orchestrator task message. The questions below paraphrase that exchange, the answers are quoted in the order given and the tool-use ids and option lists were not passed to this record. 016-improvement-research carries it -->
+
+Question:
+```text
+Request: add a deep research phase 016 and run five Fable 5.2 medium iterations once the plan is perfected. When do the iterations run, what does the phase deliver, how many iterations run and which sources does the research read?
+```
+
+Options:
+```text
+Not passed to this record
+```
+
+Answer:
+```text
+Add a deep research phase 016 than when perfected we run 5 fable 5.2 medium research iterstions to find further app ui ux and general skilled bots logic improvement opportunities
+After 015 closes
+Ranked report + plan seeds
+Exactly 5
+```
+
+The sources question offered three sources and the operator chose all three. The first is the OpenBot source used in the parity research. The second is web search on comparable bot, agent-scheduler and terminal UI tools. The third is 013's run results with 015's review findings. The option labels were not passed to this record, so this sentence names them rather than quoting them.
+
+The operator answered three follow-up questions on 2026-11-29 through AskUserQuestion. On the executor the answer was "Native, Fable medium". On 016's D1 wording it was "Use the new wording". On Q034's scope it was "Yes, 016 overrides there".
 
 <!-- /ANCHOR:operator-answers-verbatim -->
