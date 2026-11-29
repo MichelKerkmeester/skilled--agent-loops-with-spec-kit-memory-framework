@@ -53,7 +53,7 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | ------- | ----- | --------------------- | -------------- | -------- | -------- |
 | AC-001 | REQ-001 | Given the edited tree, When the five rebuilds run in order, Then each exits 0 and its output file holds the new id | T003 to T007 verify output | Met | - |
 | AC-002 | REQ-002 | Given the phase 001 baseline, When the five suites run, Then no suite has a new failure or a lower test count | `scratch/suite-results.txt` | Met | - |
-| AC-003 | REQ-003 | Given a fresh session on each of six runtimes, When one non-trivial prompt is sent, Then the advisor brief appears | `scratch/runtime-brief.txt`, six `brief: yes` lines | Unmet | - |
+| AC-003 | REQ-003 | Given a fresh session on each of six runtimes, When one non-trivial prompt is sent, Then the advisor brief appears | `scratch/runtime-brief.txt`, six `brief: yes` lines; live sessions show `brief: yes` on OpenCode, Pi and Vibe (and Codex), Claude Code, Cursor and DSH not live-checked | Unmet | - |
 | AC-004 | REQ-004 | Given the rebuilt tree, When the four doctor checks run, Then none reports drift or a broken link | T013, T014 and T015 reports in `scratch/` | Met | - |
 | AC-005 | REQ-005 | Given the operator's go-ahead, When the branch is pushed, Then every CI run concludes `success` and the six workflows ran or are recorded as not triggered | `scratch/ci-run.txt` | Unmet | - |
 | AC-006 | REQ-006 | Given the tree after the build, When untracked files are listed, Then none is listed | T012 verify output | Met | - |

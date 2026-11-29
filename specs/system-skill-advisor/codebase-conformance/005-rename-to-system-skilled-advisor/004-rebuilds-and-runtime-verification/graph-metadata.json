@@ -50,8 +50,10 @@
       ".codex/hooks.json",
       "scratch/doctor-symlink.txt",
       "scratch/doctor-skill-advisor.txt",
+      "scratch/ci-run.txt",
       "scratch/comment-scan.txt",
-      ".skilled/bin/lib/launcher-ipc-bridge.cjs"
+      ".skilled/bin/lib/launcher-ipc-bridge.cjs",
+      "scratch/alignment-remediation.txt"
     ],
     "entities": [
       {
@@ -145,6 +147,12 @@
         "source": "derived"
       },
       {
+        "name": "ci-run.txt",
+        "kind": "file",
+        "path": "scratch/ci-run.txt",
+        "source": "derived"
+      },
+      {
         "name": "comment-scan.txt",
         "kind": "file",
         "path": "scratch/comment-scan.txt",
@@ -154,6 +162,12 @@
         "name": "launcher-ipc-bridge.cjs",
         "kind": "file",
         "path": ".skilled/bin/lib/launcher-ipc-bridge.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "alignment-remediation.txt",
+        "kind": "file",
+        "path": "scratch/alignment-remediation.txt",
         "source": "derived"
       },
       {
@@ -185,23 +199,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The generated projections are built from the files phases 001 to 003 edited, so until they are rebuilt they describe a skill that is no longer there: the leaf manifests carry the old id, `dist/` holds 14 files with old paths, the skill graph is keyed on the old `skillid` and the trigger index points at the old folder",
     "created_at": "2026-11-29T11:38:27Z",
-    "last_save_at": "2026-11-29T15:55:53.734Z",
+    "last_save_at": "2026-11-29T17:23:26.837Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,7 +213,7 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:48eb999d87e094f359a891d8ec547180ce1e0c0b88b5d373c7f75aa13341ef0b",
+    "source_fingerprint": "sha256:93b25d9b8cfd1264024ccfccf0adc152a0d893e530aa498053d7e24742b83fc7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "7dff98c46cd7d1c3948a3d8d1b236b8ef63f03940e861be05c874b421854b48d",

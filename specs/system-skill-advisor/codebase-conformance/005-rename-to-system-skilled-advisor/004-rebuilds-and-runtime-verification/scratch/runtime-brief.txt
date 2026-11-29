@@ -9,3 +9,15 @@ host=dsh file=system-skilled-advisor/hooks/dsh/prompt-advisor.mjs runAdvisor new
 host=opencode file=.opencode/plugins/system-skilled-advisor.js: covered by .opencode/plugins/tests/system-skilled-advisor.test.cjs and runtime/tests/system-skilled-advisor-plugin.vitest.ts, both passing, config read from system-skilled-advisor.json with the old file as fallback.
 # The legacy run sets SYSTEM_SKILL_ADVISOR_MAX_TOKENS and shows the old name does not break delivery; the copy-to-new-name rule itself is proven by legacy-env-aliases.vitest.ts and legacy-advisor-env.vitest.ts.
 # OPERATOR STEP: a fresh interactive session on each of Claude Code, OpenCode, Pi, Cursor, Vibe and DSH after the merge, since a headless call exercises the hook file but not each host's loader.
+
+# Live sessions, 2026-11-29, started from the worktree root by the operator's choice of Pi, OpenCode, Vibe and Codex.
+# Each session got one read-only prompt asking it to quote the Advisor line from its injected context, else NO-ADVISOR-LINE.
+# Prompt 2 asked to route "the skill advisor recommends the wrong skill ... rebuild its skill graph and check the advisor daemon is fresh".
+host=codex    codex exec gpt-6-luna medium fast, read-only sandbox, exit 0 | brief: yes | Advisor: live; ambiguous: sk-code 0.86/0.16 vs system-spec-kit 0.86/0.16 pass.
+host=opencode opencode run --standalone llmgateway/deepseek-v4.1-flash-1017#max, exit 0 | brief: yes | Advisor: live; ambiguous: sk-code 0.86/0.16 vs system-spec-kit 0.86/0.16 pass.
+host=pi       pi -p --offline openai/gpt-6.1-terra --thinking low, exit 0 | brief: yes | Advisor: live; ambiguous: sk-code 0.86/0.16 vs system-spec-kit 0.86/0.16 pass.
+host=vibe     vibe -p deepseek-flash, fresh VIBE_HOME with rendered hooks, scratch cwd, exit 0 | brief: yes | Advisor: live; ambiguous: sk-code 0.86/0.16 vs system-spec-kit 0.86/0.16 pass.
+# Vibe with AI_SESSION_CHILD=1 replied NO-ADVISOR-LINE: prompt-advisor.mjs isChildSession() skips the brief for a dispatched child by design, so the live Vibe check ran without that flag (a read-only prompt, no writes).
+# Source check: the same prompt through the worktree CLI gives sk-code 0.86, system-spec-kit 0.86, system-skilled-advisor 0.83;
+# through the primary checkout it gives sk-code 0.87, system-spec-kit 0.86, system-skill-advisor 0.83. The briefs match the worktree.
+# Not live-checked here: Claude Code, Cursor and DSH (AC-003's six are Claude Code, OpenCode, Pi, Cursor, Vibe, DSH; Codex is extra).

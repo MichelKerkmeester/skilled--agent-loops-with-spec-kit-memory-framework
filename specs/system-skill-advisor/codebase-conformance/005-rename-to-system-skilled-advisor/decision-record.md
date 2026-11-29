@@ -51,6 +51,9 @@ _memory:
 | Q007 | Recorded automatically: After both alignments (Recommended) | The changelog is written on the rename branch after both alignment runs and their fixes, so it ships with the merge. | None | Not linked to a requirement yet. |
 | Q008 | Recorded automatically: No release yet (Recommended) | No GitHub release until the bots work is merged and the notes are final. | None | Not linked to a requirement yet. |
 | Q009 | Recorded automatically: Switch lanes to Vibe (Recommended) | The operator wants the alignment reviews run on Vibe with DeepSeek Flash at max, not on Opus, so both runs' lanes and critics use the vibe-deepseek preset. | None | Not linked to a requirement yet. |
+| Q010 | Recorded automatically: Open a draft PR to main (Recommended) | The six workflows AC-005 needs run only on a push to main or skilled/** or on a pull request, so a draft PR to main (marked do not merge) triggers them without touching main. | None | AC-005 |
+| Q011 | Fix roster in this PR | The agent-roster check failed on main too, because orchestrate.md cited the gitignored built writer path. The save line now names `/speckit:save` in all seven orchestrate copies. CodeQL alert #15 and the bots race-coverage assertion stay as recorded in phase 004 `scratch/ci-run.txt`. | One small change outside the rename's own scope | AC-005 |
+| Q012 | You run for cli pi, opencode and vibe and codex | AC-003 is checked by live headless sessions on Pi, OpenCode, Vibe and Codex, which this session dispatches from the worktree. Claude and the other runtimes are not part of this check. | AC-003 covers four of six runtimes | AC-003 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -400,6 +403,66 @@ Both: Vibe lanes + review
 Answer:
 ```text
 Switch lanes to Vibe (Recommended)
+```
+
+### Q010
+<!-- source: claude:a565bb64-0939-42ea-b5b2-90a3ff61b149:toolu_016PRrqPZ7dnLhuzoQ5d26ff:0 -->
+
+Question:
+```text
+'Message Contract' passed, but none of the six workflows phase 004 needs ran. They trigger on a push only to main or skilled/**, otherwise on a pull request. Advisory-checks can also be started by hand. How should CI run for AC-005?
+```
+
+Options:
+```text
+Open a draft PR to main (Recommended)
+Dispatch advisory-checks only
+Leave CI for now
+```
+
+Answer:
+```text
+Open a draft PR to main (Recommended)
+```
+
+### Q011
+<!-- source: claude:76b1c47b-e35c-453b-a643-426e724fa7bd:AskUserQuestion -->
+
+Question:
+```text
+PR #109: all six advisor workflows pass. Three other checks fail. Two also fail on main: the agent-roster check, which flags a gitignored dist path in orchestrate.md, and CodeQL alert #15, which was already open and only moved paths. The third is the bots race-coverage assertion: it hit the race in 18 and 15 of 50 rounds where it needs more than 25, while correctness checks passed and it passes locally. How should AC-005 treat these?
+```
+
+Options:
+```text
+Accept as pre-existing (Recommended)
+Fix roster in this PR
+Keep AC-005 Unmet
+```
+
+Answer:
+```text
+Fix roster in this PR
+```
+
+### Q012
+<!-- source: claude:76b1c47b-e35c-453b-a643-426e724fa7bd:AskUserQuestion -->
+
+Question:
+```text
+AC-003 needs a fresh live session on each of six runtimes to show the advisor brief after the merge. How do you want to handle it?
+```
+
+Options:
+```text
+After merge, you run them (Recommended)
+Accept the scripted check
+Defer to follow-up
+```
+
+Answer:
+```text
+You run for cli pi, opencode and vibe and codex
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
