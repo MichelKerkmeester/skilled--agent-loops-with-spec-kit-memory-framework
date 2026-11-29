@@ -11,14 +11,14 @@ _memory:
     last_updated_at: "2026-11-29T20:10:00Z"
     last_updated_by: "unit-017-orchestrator"
     recent_action: "Wrote both guides, ran every example, closed two review rounds"
-    next_safe_action: "Operator ruling on the AC-013 allowlist for the two re-minted activation manifests"
+    next_safe_action: "Merge the worktree when the operator approves"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-017-user-and-install-guides"
       parent_session_id: null
-    completion_pct: 95
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 017-user-and-install-guides |
-| **Completed** | 2026-11-29 (AC-013 held for an operator ruling) |
+| **Completed** | 2026-11-29 |
 | **Level** | 2 |
 
 Base: ba5e43cfd1b58d20955d63598f209af72a136894
@@ -61,7 +61,7 @@ An operator can now install skilled bots and use them from two guides at the ski
 | `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Created | The user guide, 1713 lines, 38 bash blocks |
 | `.skilled/skills/system-skilled-bots/README.md` | Modified | Two navigation rows. The commit gate raised its version to 1.0.6.0 |
 | `.skilled/skills/system-skilled-bots/SKILL.md` | Modified | Two reference bullets |
-| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json` and its archive copy under `specs/sk-doc/z_archive/` | Modified by the commit gate | Re-minted policy hash for the changed `SKILL.md`. These hold AC-013 |
+| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json` and its archive copy under `specs/sk-doc/z_archive/` | Modified by the commit gate | Re-minted policy hash for the changed `SKILL.md`. AC-013 allows both by operator decision |
 | `evidence/` | Created | `example-runs.md`, 45 transcripts, `claim-review.md` and `voice.md` |
 | `scratch/` | Created | `surface.md`, `confirmed.md`, `research-notes.md` and the `world.sh` harness |
 <!-- /ANCHOR:what-built -->
@@ -90,6 +90,7 @@ The build added these to the planning unit's six below.
 | 15 | The recipes keep their `### Recipe N:` titles in place of 8.2 to 8.6 numbering, the sentence `Documented, not run here.` stays, and the worktree reaper is named without its flag. AC-009, AC-010 and V-005 require each | `evidence/claim-review.md` round 2 |
 | 16 | The commit gate re-minted two compiled-routing activation manifests. The plan said no generated refresh was needed | AC-013 prints `2` |
 | 17 | The commit gate re-derived the parent `graph-metadata.json` in the second commit, from the 017 row change in the parent `spec.md`. Only derived `key_files` and entity rows changed | `git show 8f7cd06bfe8 -- specs/system-skilled-bots/003-openbot-parity-build/graph-metadata.json` |
+| 18 | AC-013's allowed list gained the two activation manifest patterns, and `plan.md`'s refresh note was corrected, by operator decision 2026-11-29 | `acceptance-criteria.md` AC-013 row |
 
 The planning unit wrote these docs from the Fable plan and recorded six deviations from it, each with its evidence.
 
@@ -113,7 +114,7 @@ The planning unit wrote these docs from the Fable plan and recorded six deviatio
 |----------|-----|
 | Two `npm ci` roots, not four | A clone with only `system-deep-loop/runtime` and `system-skilled-bots/runtime` installed ran a bot to completion |
 | Keep the two re-minted activation manifests | The commit gate derives them from `SKILL.md`, and its only bypass would leave the served routing stale |
-| Hold AC-013 rather than edit it | The allowlist is a frozen criterion, so changing it is an amendment for the operator |
+| Amend AC-013 only on the operator's ruling | The allowlist is a frozen criterion. The operator chose to allow the two manifests on 2026-11-29 |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -123,8 +124,8 @@ The planning unit wrote these docs from the Fable plan and recorded six deviatio
 
 | Check | Result |
 |-------|--------|
-| AC-001 to AC-012 | Met, each with its observed output in `acceptance-criteria.md` |
-| AC-013 diff check | Prints `2`: the two activation manifests. Held |
+| AC-001 to AC-013 | Met, each with its observed output in `acceptance-criteria.md` |
+| AC-013 diff check | Prints `0` with the amended allowlist |
 | V-005, V-007, V-008 | `33 33 0`, `0 true true`, `clean` |
 | Playbook validator | `PASS ... scenarios=58 ... violations=0 warnings=0` |
 | `generate-leaf-manifest.cjs --check` and `parent-skill-check.cjs` | `leaf-manifest.json OK` and `OK: parent-skill-check` |
@@ -140,5 +141,4 @@ The planning unit wrote these docs from the Fable plan and recorded six deviatio
 1. **The optional voice items are deferred to the next guide refresh.** INSTALL-GUIDE: the L15 and L109 wording, the 3.7 opening line, heading links in 3.7 and a fuller recursion-guard fix for the `lineage`, `stack` and `env` layers. USER-GUIDE: `· digest · working…` in the 4.4 block, the repeated script-alias sentence, "the request already sent" at L1288, the three keys never explained (`enabled`, `spec_folder`, `version`), section 3 refusals without their fix, the repeated explanations, the restated usage text in 4.3 and the ungrouped troubleshooting table.
 2. **The provider blocks were not run.** Telegram, Slack, Signal and WhatsApp need provider accounts, so U-22 to U-25 rest on the code alone.
 3. **One print-disabled launchd entry remains.** `com.skilled.bots.local_2fbots-guide.digest.0 => enabled` sits beside the three from the scenario corpus. Clearing it needs root, and no job sits behind it.
-4. **AC-013 is held.** It needs the operator to amend its allowlist or waive it.
 <!-- /ANCHOR:limitations -->

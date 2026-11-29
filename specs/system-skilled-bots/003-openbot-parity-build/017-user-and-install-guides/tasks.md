@@ -101,7 +101,7 @@ The commit gate raises the `README.md` version itself. `SKILL.md` keeps `1.0.0.0
   ```
 - [x] T022 Fable medium, one pass per guide. Read every claim against the code and run the judgment pass of the Human Voice Rules. Write `$E/claim-review.md` (`| Guide | Claims checked | Wrong | Model | Effort |`) and `$E/voice.md` (`| Guide | Lines | Hard blockers | Deductions | Verdict |`), plus one finding line per wrong claim with its `file:line`. Verify: `ls $E/claim-review.md $E/voice.md` exits 0.
 - [x] T023 Fix every finding, one worker per guide (`$SK/INSTALL-GUIDE.md`, `$SK/USER-GUIDE.md`). Run a changed block again. Then repeat T021's table and T022's pass, until `Wrong` reads `0` and the verdict reads `publish`. Verify: AC-006's and AC-012's checks in `acceptance-criteria.md`.
-- [ ] T024 Commit the unit's work in the worktree first, so `git ls-files --error-unmatch $SK/INSTALL-GUIDE.md` exits 0 and AC-013's `git diff --name-only "$B" HEAD` sees the change. Run the gates, mark each acceptance row, write `implementation-summary.md` and keep the `Base:` line T001 wrote, set the parent map's 017 status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+- [x] T024 Commit the unit's work in the worktree first, so `git ls-files --error-unmatch $SK/INSTALL-GUIDE.md` exits 0 and AC-013's `git diff --name-only "$B" HEAD` sees the change. Run the gates, mark each acceptance row, write `implementation-summary.md` and keep the `Base:` line T001 wrote, set the parent map's 017 status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -173,7 +173,7 @@ The primary executor is `cli-mistral-vibe` on `deepseek-flash`, and a wave that 
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-010 [P0] The phase changes no runtime, CLI, crate, playbook, catalog, router or registry file: AC-013's diff check prints `0`
+- [x] CHK-010 [P0] The phase changes no runtime, CLI, crate, playbook, catalog, router or registry file: AC-013's diff check prints `0`
 - [x] CHK-011 [P0] Every refusal name and `--flag` in the guides exists in the code: V-005's third number is `0`
 <!-- /ANCHOR:code-quality -->
 
@@ -182,7 +182,7 @@ The primary executor is `cli-mistral-vibe` on `deepseek-flash`, and a wave that 
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] Every row in `acceptance-criteria.md` reads `Met` or `Waived`
+- [x] CHK-020 [P0] Every row in `acceptance-criteria.md` reads `Met` or `Waived`
 - [x] CHK-021 [P0] V-007 prints `0 true true`
 - [x] CHK-022 [P0] V-008 prints `clean` and no `loaded` or `file` line
 - [x] CHK-023 [P1] `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` ends with `test result: ok`
@@ -231,7 +231,7 @@ N/A: this phase fixes no finding.
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 9 | 7/9 |
+| P0 Items | 9 | 9/9 |
 | P1 Items | 7 | 7/7 |
 | P2 Items | 0 | 0/0 |
 

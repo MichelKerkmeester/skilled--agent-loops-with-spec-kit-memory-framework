@@ -68,7 +68,7 @@ Frozen choices. Changing one is an amendment.
 - [x] `rg -c '^\| (INSTALL|USER)-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/evidence/claim-review.md` prints `2`.
 - [x] `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md .skilled/skills/system-skilled-bots/USER-GUIDE.md` exits 0.
 - [x] `rg -c -e 'INSTALL-GUIDE\.md' -e 'USER-GUIDE\.md' .skilled/skills/system-skilled-bots/README.md .skilled/skills/system-skilled-bots/SKILL.md` prints `2` for each file, and `rg -c '^### Recipe [1-5]: ' .skilled/skills/system-skilled-bots/USER-GUIDE.md` prints `5`.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/acceptance-criteria.md` prints nothing.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -87,7 +87,7 @@ and findings belong here.
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides` prints `RESULT: PASSED` |
 | Phases 015 and 016 precondition | Done | The registry prints `0 0` and `research.md` exists at base `ba5e43cfd1b` |
 | The two guides | Done | Both committed in `53c45803e70`. Round 2 claim review: 0 wrong for both, verdict publish |
-| Acceptance criteria | Held | AC-001 to AC-012 Met. AC-013 prints `2`: the commit gate re-minted two compiled-routing activation manifests outside its allowlist |
+| Acceptance criteria | Done | All thirteen rows Met. AC-013 was amended by operator decision 2026-11-29 to allow the two activation manifests the commit gate re-mints, and its check prints `0` |
 
 ### Deviations and findings
 
