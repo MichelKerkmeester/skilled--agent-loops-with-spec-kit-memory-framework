@@ -15,7 +15,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { linkSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { CAPABILITY_MATRIX, CHANNEL_NAMES } from './channel.js';
+import { BUTTON_LABEL_MAX, CAPABILITY_MATRIX, CHANNEL_NAMES, drawnButtonLabels } from './channel.js';
 import { readRunRecord, writeRunRecord } from './run-record.js';
 import { channelFolder, ensureChannelState, isSafeSegment, STATE_DIR_MODE, STATE_FILE_MODE, writeGenerationStamp, writeStateFile } from './state-root.js';
 
@@ -34,8 +34,12 @@ export const BACKOFF_MS: readonly number[] = Object.freeze([0, 5000, 25000, 1200
 /** How many attempts one entry gets before it is failed. The back-off table has one row per attempt. */
 export const MAX_ATTEMPTS = 5;
 
-/** The longest button label each channel draws, in code points. A channel with no row has no cap. Slack caps a button label at 75. */
-export const BUTTON_LABEL_MAX: Readonly<Partial<Record<ChannelName, number>>> = Object.freeze({ slack: 75 });
+/**
+ * The button label cap lives with the channel contract, so the approval index
+ * reads it without importing the queue. It is re-exported here for the callers
+ * that already read it from the queue.
+ */
+export { BUTTON_LABEL_MAX };
 
 /** Where one entry stands. A state only moves forward, so a later state is never overwritten by an earlier one. */
 export type QueueState = 'queued' | 'sending' | 'delivered' | 'failed' | 'unknown';
@@ -78,13 +82,14 @@ export type PromptForm = 'buttons' | 'text';
  * Choose the form one prompt goes out in.
  *
  * The form is chosen per prompt so one entry holds exactly what its transport
- * sends, and a Slack prompt with a longer option goes out in the text form
- * with no refusal.
+ * sends, and a Slack prompt whose drawn label is longer goes out in the text
+ * form with no refusal. The cap is measured against the drawn label, because
+ * the number and its two spaces are part of what the transport sends.
  */
 export function promptForm(channel: ChannelName, choices: readonly string[]): PromptForm {
   if (CAPABILITY_MATRIX[channel].buttons !== true) return 'text';
   const cap = BUTTON_LABEL_MAX[channel] ?? Infinity;
-  return choices.every((choice) => [...choice].length <= cap) ? 'buttons' : 'text';
+  return drawnButtonLabels(choices).every((label) => [...label].length <= cap) ? 'buttons' : 'text';
 }
 
 /** The queue folder of one identity. Creates nothing. */

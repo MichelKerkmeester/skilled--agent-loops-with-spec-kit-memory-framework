@@ -14,6 +14,7 @@ import { join } from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { BUTTON_LABEL_MAX, drawnButtonLabels } from '../lib/channel.js';
 import { readApprovalIndex, writePromptEntry } from '../lib/channel-approval.js';
 import {
   BACKOFF_MS,
@@ -327,6 +328,42 @@ describe('bots channel queue', () => {
     const sent = sends(fake);
     expect(sent).toHaveLength(1);
     expect(sent[0]?.intent).toMatchObject({ kind: 'text', choices: null });
+  });
+
+  it('measures the Slack cap against the drawn label', async () => {
+    // 74 code points plus the number and its two spaces is 77, over the 75 cap.
+    const over = 'a'.repeat(74);
+    const overWorld = botWorld();
+    const overRun = await parked(overWorld, 'ask-slack-over', '{targets: [slack:C0123ABCD]}', `STUB:decide=Which channel?\nSTUB:option=email\nSTUB:option=${over}\n`);
+    const overEntry = entryOf(overWorld, noticeKey(overRun.runId, 'slack'));
+    expect(overEntry.text.endsWith(`\n\nReply with a number:\n1  email\n2  ${over}`)).toBe(true);
+    expect(overEntry.text).not.toContain('Press a button');
+
+    const overFake = fakeTransport({ name: 'slack' });
+    await drainQueue({ stateRoot: overWorld.stateRoot, identity: IDENTITY, transports: { slack: overFake }, hooks: hooks(overWorld) });
+    const overSent = sends(overFake);
+    expect(overSent).toHaveLength(1);
+    expect(overSent[0]?.intent).toMatchObject({ kind: 'text', choices: null });
+
+    // 70 code points plus the number and its two spaces is 73, inside the cap.
+    const under = 'b'.repeat(70);
+    const underWorld = botWorld();
+    const underRun = await parked(underWorld, 'ask-slack-under', '{targets: [slack:C0123ABCD]}', `STUB:decide=Which channel?\nSTUB:option=email\nSTUB:option=${under}\n`);
+    const underEntry = entryOf(underWorld, noticeKey(underRun.runId, 'slack'));
+    expect(underEntry.text.endsWith('\n\nPress a button to answer.')).toBe(true);
+    expect(underEntry.text).not.toContain('Reply with a number');
+
+    const underFake = fakeTransport({ name: 'slack' });
+    await drainQueue({ stateRoot: underWorld.stateRoot, identity: IDENTITY, transports: { slack: underFake }, hooks: hooks(underWorld) });
+    const underSent = sends(underFake);
+    expect(underSent).toHaveLength(1);
+    expect(underSent[0]?.intent).toMatchObject({ kind: 'buttons', choices: ['email', under] });
+  });
+
+  it('draws a button label from the channel contract', () => {
+    expect(BUTTON_LABEL_MAX).toEqual({ slack: 75 });
+    expect(drawnButtonLabels(['YES', 'NO'])).toEqual(['YES', 'NO']);
+    expect(drawnButtonLabels(['email', 'chat'])).toEqual(['1  email', '2  chat']);
   });
 
   it('waits the backoff ladder', async () => {

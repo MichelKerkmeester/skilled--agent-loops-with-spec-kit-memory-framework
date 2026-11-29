@@ -21,7 +21,7 @@ import { answerItem } from './answer.js';
 import { actionIdFor, answerFromChat } from './channel-approval.js';
 import { pairChat, resolveLink } from './channel-link.js';
 import { enqueueChannel, listQueueEntries, replyKey } from './channel-queue.js';
-import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, redactToken, REPLIES, writeSeenRecord } from './channel.js';
+import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, drawnButtonLabels, readSeenRecord, redactToken, REPLIES, writeSeenRecord } from './channel.js';
 import { botDefined, CHAT_SOURCE, cleanMessageText, renderChannelBlock } from './conversation.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
@@ -230,17 +230,9 @@ export function splitSlackText(escaped: string, limit: number): string[] {
   return chunks;
 }
 
-/**
- * The label of each button a prompt draws.
- *
- * A yes and no prompt keeps the two words, because the words are the answer.
- * Every other prompt numbers its choices with two spaces after the number, so
- * the number a person reads is the number a typed reply sends and the two
- * spaces keep the label clear of the number at a glance.
- */
+/** The label of each button a prompt draws, by the one rule the queue measures the cap against. */
 export function buttonLabels(choices: readonly string[]): string[] {
-  if (choices.length === 2 && choices[0] === 'YES' && choices[1] === 'NO') return [...choices];
-  return choices.map((choice, index) => `${index + 1}  ${choice}`);
+  return drawnButtonLabels(choices);
 }
 
 /** Read one JSON value as an object, or null when it is not one. */

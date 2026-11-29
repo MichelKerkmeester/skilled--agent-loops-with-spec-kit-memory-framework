@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { CAPABILITY_MATRIX, CHANNEL_NAMES, REPLIES, channelLockFile, withStateLock } from './channel.js';
+import { BUTTON_LABEL_MAX, CAPABILITY_MATRIX, CHANNEL_NAMES, REPLIES, channelLockFile, drawnButtonLabels, withStateLock } from './channel.js';
 import { readNeedsYouItem } from './needs-you.js';
 import { channelFolder, ensureChannelState, isSafeSegment, writeStateFile } from './state-root.js';
 
@@ -510,10 +510,11 @@ function settle(
   }
 }
 
-/** Whether a prompt on this channel went out in the text form, the only form a typed reply answers. A buttons channel draws buttons except for a Slack prompt whose option is over the Slack cap. */
+/** Whether a prompt on this channel went out in the text form, the only form a typed reply answers. A buttons channel draws buttons except for a prompt whose drawn label is over the channel's cap. */
 function takesTypedReply(channel: ChannelName, choices: readonly string[]): boolean {
   if (CAPABILITY_MATRIX[channel].buttons !== true) return true;
-  return channel === 'slack' && choices.some((choice) => [...choice].length > SLACK_BUTTON_LABEL_MAX);
+  const cap = BUTTON_LABEL_MAX[channel] ?? Infinity;
+  return drawnButtonLabels(choices).some((label) => [...label].length > cap);
 }
 
 /**
@@ -644,9 +645,6 @@ export type ReplyLine =
   | { kind: 'no' }
   | { kind: 'not-a-choice' }
   | { kind: 'chat' };
-
-/** Slack's button label cap, in code points. It mirrors the queue's BUTTON_LABEL_MAX for slack, because this module may not import the queue. A Slack prompt with a longer option was queued in the text form, so only that prompt takes a typed reply on Slack. */
-export const SLACK_BUTTON_LABEL_MAX = 75;
 
 /**
  * Read one typed line as a reply.
