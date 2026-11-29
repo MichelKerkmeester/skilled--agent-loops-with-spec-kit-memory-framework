@@ -491,4 +491,29 @@ describe('bots channel approval', () => {
 
     expect(ask(made, { channel: 'signal', conversation: direct, answer: a.fn, text: 'hello' })).toEqual({ kind: 'chat' });
   });
+
+  it('keeps the first chat a prompt reached', () => {
+    const made = world();
+    const i = item(made, ['merge', 'open a PR']);
+    prompt(made, i.id, 'telegram', '81234567');
+    prompt(made, i.id, 'signal', '99887766');
+
+    const after = readApprovalIndex(made.stateRoot, IDENTITY);
+    if (!after.ok) throw new Error(after.reason);
+    expect(after.value.index.prompts[i.id]).toMatchObject({ channel: 'telegram', conversation: '81234567' });
+  });
+
+  it('replaces an expired entry with the next chat', () => {
+    const made = world();
+    const i = item(made, ['merge', 'open a PR']);
+    prompt(made, i.id, 'telegram', '81234567');
+    const later = new Date(Date.parse(i.expiresAt) + 1000);
+    prompt(made, i.id, 'signal', '99887766', later);
+
+    // The next chat's entry carries the item's own expiry, so the file is read rather than swept.
+    const file = JSON.parse(readFileSync(approvalsFile(made.stateRoot, IDENTITY), 'utf8')) as {
+      prompts: Record<string, { channel: string; conversation: string }>;
+    };
+    expect(file.prompts[i.id]).toMatchObject({ channel: 'signal', conversation: '99887766' });
+  });
 });

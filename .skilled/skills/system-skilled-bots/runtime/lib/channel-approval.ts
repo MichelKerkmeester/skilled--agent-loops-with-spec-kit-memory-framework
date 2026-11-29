@@ -297,11 +297,11 @@ export function choicesFor(item: Pick<NeedsYouItem, 'options'>): string[] {
  *
  * The drain calls this before the queue entry goes sending, so a prompt a chat
  * may already hold is on disk before the send can happen. Writing it again for
- * one item replaces it, so a drain that stopped after this step writes the same
- * entry on its next pass.
+ * the same chat replaces it, so a drain that stopped after this step writes the
+ * same entry on its next pass.
  *
  * @param input - The identity, the item, the chat and the instant the prompt was sent.
- * @returns The entry as written, or a named refusal.
+ * @returns The entry the index holds after this write, or a named refusal.
  */
 export function writePromptEntry(input: {
   stateRoot: string;
@@ -324,6 +324,11 @@ export function writePromptEntry(input: {
   };
 
   return withIndex(input.stateRoot, input.identity, now, ({ index }) => {
+    // The first chat a prompt reached keeps the index, so a second target's send never takes the buttons the first one holds.
+    const held = index.prompts[input.itemId];
+    if (held !== undefined && (held.channel !== prompt.channel || held.conversation !== prompt.conversation)) {
+      return { value: held, changed: false };
+    }
     index.prompts[input.itemId] = prompt;
     return { value: prompt, changed: true };
   });
