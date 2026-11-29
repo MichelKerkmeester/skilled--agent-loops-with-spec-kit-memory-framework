@@ -1,3 +1,13 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Headless Dispatch Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// The tests here prove that a bot prompt refuses a secret literal, carries its
+// bound spec folder and decision rule, and places the working place, memory and
+// skills blocks in their fixed slots. They also prove that a decision marker is
+// read from each executor's final answer and that a lineage folder is removed
+// even when its nested folders are read-only.
+
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 

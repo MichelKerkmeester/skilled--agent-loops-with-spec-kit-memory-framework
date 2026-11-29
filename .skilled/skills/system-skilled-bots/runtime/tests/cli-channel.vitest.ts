@@ -1,4 +1,9 @@
-// bots channel link, unlink and roster: the pairing code, the link record and the operators.json roster.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: CLI Channel Verb Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// bots channel link, unlink and roster: the pairing code, the link record and
+// the operators.json roster.
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';

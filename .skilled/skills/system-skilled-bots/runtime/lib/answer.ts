@@ -63,6 +63,7 @@ export type AnswerSurface = 'terminal' | 'channel';
 /** Every surface an answer may name. */
 export const ANSWER_SURFACES: readonly AnswerSurface[] = ['terminal', 'channel'];
 
+/** The arguments one answer takes. */
 export interface AnswerInput {
   checkoutRoot: string;
   /** The Skilled tree whose `.skilled/skills` holds a skill proposal's target, the root the loader reads. Absent means the tree this runtime ships in. */
@@ -80,7 +81,7 @@ export interface AnswerInput {
    * refuses the answer, and on terminal it refuses nothing. A present roster must name the actor on both.
    */
   surface: AnswerSurface;
-  /** once or deny. Absent records once, never an allow beyond this run. */
+  /** Once or deny. Absent records once, never an allow beyond this run. */
   scope?: AnswerScope;
   /** False records the answer and queues nothing. Absent or true queues the resume. */
   resume?: boolean;
@@ -88,6 +89,7 @@ export interface AnswerInput {
   enqueue?: typeof enqueueRequest;
 }
 
+/** What an answer returns. */
 export interface AnswerResult {
   /** `reviewed` means the answer was recorded and no resume was queued. */
   status: EnqueueResult['status'] | 'reviewed';

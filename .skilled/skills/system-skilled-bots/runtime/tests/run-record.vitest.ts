@@ -1,3 +1,11 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Run Record Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// These tests prove the run record round-trips every field group and refuses
+// a malformed one. They also prove an awaiting-decision exit keeps its item id
+// and refusal cause, and worktree evidence keeps its disposition with a reason.
+
 import { readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 

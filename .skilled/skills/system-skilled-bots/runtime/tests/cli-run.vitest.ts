@@ -755,8 +755,8 @@ describe('the activity and inbox payloads', () => {
 // them. A key the contract names and the CLI stops printing is a blank
 // column on the screen, so the tables below are read from the contract and
 // checked against both the CLI's real output and the sample files the
-// screen is built from. A key another packet produces is left out, because
-// this phase does not produce it.
+// screen is built from. A key the CLI does not print is left out, because no
+// output here could check it.
 
 const PAYLOAD_DIR = join(
   REAL_CHECKOUT,

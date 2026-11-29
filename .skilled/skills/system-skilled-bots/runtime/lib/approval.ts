@@ -78,6 +78,7 @@ export function configDigest(checkoutRoot: string): string {
 // 3. APPROVE & CHECK
 // ───────────────────────────────────────────────────────────────────
 
+/** The state root, identity, checkout root and bot id an approval write or check needs. */
 export interface ApprovalInput {
   stateRoot: string;
   identity: string;

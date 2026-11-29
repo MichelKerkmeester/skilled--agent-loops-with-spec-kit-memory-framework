@@ -1,4 +1,9 @@
-// Conversation: the message record, the append-only file, the routing rules, the block and its channel form.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Conversation Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Conversation: the message record, the append-only file, the routing rules,
+// the block and its channel form.
 
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

@@ -1,8 +1,11 @@
-// Channel test worlds: a temporary state root with the bots CLI pointed at it, a scripted fake transport that opens no socket, the capability-matrix driver the conformance suite walks, and a fake platform that stands where each provider's API stands.
-//
 // ───────────────────────────────────────────────────────────────────
 // MODULE: Channel Test Support
 // ───────────────────────────────────────────────────────────────────
+//
+// Channel test worlds: a temporary state root with the bots CLI pointed at it,
+// a scripted fake transport that opens no socket, the capability-matrix driver
+// the conformance suite walks, and a fake platform that stands where each
+// provider's API stands.
 //
 // Every channel test that writes state runs in a temp state root with the
 // bots CLI pointed at it, and every channel test that sends runs against a

@@ -1,4 +1,9 @@
-// bots channel link: a chat locks after five wrong codes, and a chat answers only as the actor its link names.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Channel Link and Roster Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// bots channel link: a chat locks after five wrong codes, and a chat answers
+// only as the actor its link names.
 
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

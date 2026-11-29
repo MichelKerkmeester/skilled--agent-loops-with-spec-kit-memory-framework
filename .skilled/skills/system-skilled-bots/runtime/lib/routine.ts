@@ -18,12 +18,16 @@ import type { Result } from './repo-config.js';
 // 1. TYPES & CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
+/** The five keys a routine block may carry. */
 export const ROUTINE_KEYS = ['what', 'starts', 'does', 'until', 'until_check'] as const;
 
+/** The two values the `does` field accepts. */
 export const DOES_VALUES = ['act', 'tell'] as const;
 
+/** The `does` value, either `act` or `tell`. */
 export type Does = (typeof DOES_VALUES)[number];
 
+/** A parsed routine block with its five fields. */
 export interface Routine {
   what: string;
   starts: Trigger[];

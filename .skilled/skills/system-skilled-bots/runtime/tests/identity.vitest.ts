@@ -1,3 +1,12 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Hub Repository Identity Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// These tests prove that a repository's identity resolves from a declared
+// config, an environment variable or an origin remote, and that two checkouts
+// of one origin share one identity folder and one registered-roots key. They
+// also prove that the identity key is filesystem-safe and folds case.
+
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { identityGuard, identityKey, resolveIdentity } from '../lib/identity.js';

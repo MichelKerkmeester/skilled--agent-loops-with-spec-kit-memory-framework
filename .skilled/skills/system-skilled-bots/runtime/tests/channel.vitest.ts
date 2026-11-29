@@ -1,4 +1,9 @@
-// bots channel: the adapter contract, the config entry, the reply table and token redaction.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Channel Contract Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Bots channel: the adapter contract, the config entry, the reply table and
+// token redaction.
 
 import { readFileSync, statSync } from 'node:fs';
 import { userInfo } from 'node:os';

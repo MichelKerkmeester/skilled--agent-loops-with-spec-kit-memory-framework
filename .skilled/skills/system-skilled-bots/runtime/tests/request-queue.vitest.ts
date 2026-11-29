@@ -1,4 +1,9 @@
-// Request queue: every move is one rename between sibling folders on one filesystem.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Request Queue Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Request queue: every move is one rename between sibling folders on one
+// filesystem.
 
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

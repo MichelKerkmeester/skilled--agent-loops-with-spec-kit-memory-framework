@@ -23,15 +23,15 @@ import {
   resolveClaudePermissionMode,
 } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
 
+import { createSecretMatcher } from './secret-matcher.js';
+import { knownSecretValues } from './secrets.js';
+
 import type {
   ExecutorConfig,
   ExecutorKind,
   ExecutorLogFormat,
   SandboxMode,
 } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
-import { createSecretMatcher } from './secret-matcher.js';
-import { knownSecretValues } from './secrets.js';
-
 import type { Result } from './repo-config.js';
 import type { FailureClass } from './run-record.js';
 
@@ -133,6 +133,7 @@ export interface DispatchOutcome {
   dispatched: boolean;
 }
 
+/** Holds everything one headless dispatch needs: the executor, the prompt, the working folder, the run identity, the bound and the paths it writes. */
 export interface DispatchInput {
   executor: ExecutorConfig;
   prompt: string;

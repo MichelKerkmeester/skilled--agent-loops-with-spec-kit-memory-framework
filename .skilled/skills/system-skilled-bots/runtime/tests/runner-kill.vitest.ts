@@ -1,3 +1,10 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Runner Kill Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// A run killed mid-dispatch holds its lease while it is alive, and the next
+// run reclaims the lease and closes the killed run as unknown.
+
 import { readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 

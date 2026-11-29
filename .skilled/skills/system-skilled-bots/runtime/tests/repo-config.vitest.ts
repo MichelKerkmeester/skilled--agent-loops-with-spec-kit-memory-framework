@@ -1,3 +1,12 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Repository Config Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// These tests prove that `readRepoConfig` yields the defaults when
+// `bots/config.json` is missing and reads a full file. They also prove that
+// it names each bad value it rejects and reports an unreadable file as
+// unreadable rather than as missing.
+
 import { chmodSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 

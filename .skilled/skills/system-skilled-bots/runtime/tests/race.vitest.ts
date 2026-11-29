@@ -1,4 +1,9 @@
-// Race: two drain processes released together against one request leave exactly one run, joined to it.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Drain Race Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Race: two drain processes released together against one request leave exactly
+// one run, joined to it.
 
 import { spawn } from 'node:child_process';
 import { existsSync, writeFileSync } from 'node:fs';

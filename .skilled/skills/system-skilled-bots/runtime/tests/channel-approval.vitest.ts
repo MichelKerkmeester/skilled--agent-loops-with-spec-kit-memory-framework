@@ -1,5 +1,3 @@
-// bots channel approval: the approval index and the reply grammar against a temp state root and a fake transport.
-
 // ───────────────────────────────────────────────────────────────────
 // MODULE: Channel Approval Tests
 // ───────────────────────────────────────────────────────────────────

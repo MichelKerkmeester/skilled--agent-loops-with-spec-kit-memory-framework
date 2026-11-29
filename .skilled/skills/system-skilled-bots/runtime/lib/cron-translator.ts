@@ -24,6 +24,7 @@ export interface CalendarEntry {
   Minute?: number;
 }
 
+/** A launchd schedule, either calendar dictionaries or a fixed start interval. */
 export type Translation =
   | { kind: 'calendar'; entries: CalendarEntry[] }
   | { kind: 'interval'; startInterval: number };
@@ -42,6 +43,7 @@ export interface CronField {
   full: boolean;
 }
 
+/** The five expanded cron fields. */
 export interface CronFields {
   minute: CronField;
   hour: CronField;
@@ -66,6 +68,7 @@ export const EVERY_MINUTE_INTERVAL = 60;
  * Setting this back to refuse restores the refusal by its own id.
  */
 export type SingleDayFieldRule = 'emit' | 'refuse';
+/** The rule in force for a cron that restricts only one day field. */
 export const SINGLE_DAY_FIELD_RULE: SingleDayFieldRule = 'emit';
 
 /** Every refusal id the translator can return, so the checker and tests share one list. */
@@ -83,6 +86,7 @@ export const CRON_REFUSALS = [
   'cron-over-cap',
 ] as const;
 
+/** One refusal id from CRON_REFUSALS. */
 export type CronRefusal = (typeof CRON_REFUSALS)[number];
 
 const MACROS: Record<string, string> = {

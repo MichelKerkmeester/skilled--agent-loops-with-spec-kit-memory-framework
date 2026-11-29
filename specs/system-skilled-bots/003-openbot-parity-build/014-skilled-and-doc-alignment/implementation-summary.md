@@ -101,6 +101,9 @@ Of the 18 findings the fifth runs left open, 17 were fixed in the docs after tho
 | `.skilled/skills/system-skilled-bots/feature-catalog/` | Modified | Nine new entries for the parity features plus fixes to the existing ones |
 | `.skilled/crates/bots-tui/design/` | Modified | Five design docs removed, a README added, the two frame fixtures kept |
 | `.skilled/crates/bots-tui/src/`, `src/view/`, `tests/` and its `answer_flow/`, `chat/`, `common/`, `fixtures/`, `fixtures/payloads/` and `panes/` folders | Created | A code-folder `README.md` in each, and link lines in `.skilled/crates/bots-tui/README.md` and `.skilled/crates/README.md` |
+| `.skilled/skills/system-skilled-bots/runtime/lib/*.ts`, `runtime/tests/**/*.ts` and `runtime/vitest.config.ts` | Modified | 73 files: the header box on line 1, numbered dividers in `secret-matcher.ts`, TSDoc on every export and comments under the Skilled commenting rules, with no code change |
+| `.skilled/bin/bots.cjs` | Modified | The header box after the shebang and `'use strict'`, fourteen numbered section dividers and JSDoc on `parseArgs` and `runChannelVerb`, with no code change |
+| `runtime/tests/fixtures/osascript-stub.sh` and `runtime/tests/fixtures/naming-stub/record-calls.sh` | Modified | The canonical bash shebang and `set -euo pipefail` |
 | `.github/workflows/bots-runtime.yml` | Modified | The design guard diffs only the two frame fixtures |
 | `.skilled/commands/bots/` and `.skilled/commands/README.txt` | Modified | The four bots commands name every verb their mode runs |
 | `.skilled/bin/bots.cjs` | Modified | Two USAGE help lines, no code |
@@ -113,6 +116,17 @@ Of the 18 findings the fifth runs left open, 17 were fixed in the docs after tho
 ### Follow-up: a code README in every crate folder
 
 The operator found that the crate's code folders had no README: only the crates root, `bots-tui/` and `bots-tui/design/` carried one. Nine folders now carry a code-folder README written through `/create:readme` from the code they describe, one Vibe `deepseek-flash` worker per README (REQ-012, T032, CHK-058, AC-012). `bots-tui/README.md` links all nine and `.skilled/crates/README.md` links the `src/` and `tests/` ones. The payloads README says that CI diffs `status.json`, `activity.json`, `inbox.json` and `routines.json` against the screen's payload contract samples and that the other nine samples are owned in the crate, because only those four have a source. Every reader opens a payload by name, so the README beside the JSON files changes no test.
+
+### Follow-up: the runtime TypeScript and the CLI follow the Skilled code style
+
+The operator found that the code did not follow sk-code's Skilled comment style and structure, and chose to give the runtime TypeScript and `bots.cjs` the same pass as the crate before the deep review (REQ-013, T033, CHK-059, AC-013). One Vibe `deepseek-flash` worker took each file, 117 at once after one pilot, and six briefs ran one after another on `bots.cjs`. Every write went to a worker.
+
+- **Header box.** 35 of the 115 runtime `.ts` files did not open on the `MODULE:` box: 30 had none and 5 carried a lead line above it. All 115 now open on the box at line 1, with the file's own lead comment under it. `bots.cjs` keeps its shebang and `'use strict'` first and then takes the box, as this follow-up's task directs. The JavaScript style guide puts `'use strict'` after the box, so this order is a recorded deviation from the guide.
+- **Sections.** `secret-matcher.ts` takes four numbered dividers, and its change note now says the dividers were added. `bots.cjs` takes fourteen 77-character dividers from the JavaScript guide, placed above existing code and never moving it. The domain section names in the other library files stay, because the checker accepts any numbered capitals name and the local model file uses them. Test files carry the box only, because the checker exempts them from sections.
+- **Comments.** Comments keep their reason, a restating comment goes, end-of-line comments moved above their code and 135 TSDoc or JSDoc blocks were added or converted on exported items. The two `in this phase` sentences in `approval-ladder.ts` and the one in `cli-run.vitest.ts` now state the durable reason.
+- **Order.** Three import statements moved, and nothing else: a type-only import in `lib/dispatch.ts` and `tests/channel-transports.vitest.ts`, and the second import block of `tests/secrets.vitest.ts` joined the top block in its own order, so module evaluation order is unchanged.
+- **Proof.** A token check built on the TypeScript parser strips comments and whitespace at the base and at the head. It read 71 files `identical stripped` and the three above `same statements, order moved`. The 48 captured help and usage-error outputs of `bots.cjs` are byte-identical.
+
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -187,6 +201,11 @@ The gate is `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh s
 | The two design guard diffs run by hand | both exit 0 |
 | Follow-up: every crate folder holds a README, and the nine new ones validate | the folder loop printed nothing, `validate_document.py --no-exclude` printed `VALID` on all nine, `check_readme_references.py` and `check_derived_readme_counts.py` each printed `SUMMARY files=9 pass=9 fail=0`, the product-voice `rg` exited 1 on all nine and `extract_structure.py` scored them 83 to 87 |
 | Follow-up: `cargo test --locked` for the bots-tui crate | exit 0, with 148, 24, 41, 8, 2, 51 with 1 ignored, 1 and 17 passed, equal to the baseline |
+| Follow-up: `verify_alignment_drift.py --check-exact-headers --check-sections` over the runtime | `PASS`, 0 errors and 0 warnings, where the base read 1 error and 3 warnings |
+| Follow-up: the header loop over `runtime/{lib,tests}/*.ts` | prints nothing, where the base listed 30 files |
+| Follow-up: the per-file token check | 71 `identical stripped` and 3 `same statements, order moved` |
+| Follow-up: `bots.cjs` help and usage errors | the 48 captures are byte-identical |
+| Follow-up: `npm test`, `npm run typecheck`, `post-commit-leg.test.sh`, cargo and the playbook | 57 files and 800 passed with the same test names, exit 0, 30 passed, 148, 24, 41, 8, 2, 51 with 1 ignored, 1 and 17, and `PASS` with `scenarios=58` and `violations=0 warnings=0` |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -198,6 +217,9 @@ The gate is `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh s
 2. **Three show and list probes still route nowhere.** `list the installed bots with their last run and delivery`, `show me what every bot is doing right now grouped by state` and `list the routine bots with their start, outcome and failure streak` hit the scorer's read-only floor in `system-skill-advisor/runtime/lib/scorer/fusion.ts:408`, and are handed to 015.
 3. **The topic entry is not in the commit.** `topics.json` is an ignored operator-local asset linked from the primary checkout, so the entry lives there.
 4. **Verify amendments.** T023 and CHK-031 add `014-`, `contracts/`, `.env.example`, `README.md`, `.skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md` and the compiled routing copy under `specs/sk-doc/z_archive/` to their filter. AC-002, T010, T017 and CHK-021 read the newest folder that holds a `report.md`, because the recheck folder is the newest and holds none. CHK-051 keeps `review-intake.md` beside `rebuttals.md`. T016 ran after the last runs, because its ids come from them. Goal criterion 3 reads only the skilled root and prints `17 7`, because seven headings name doc-run ids. Over both roots it prints `17 0`.
+5. **A code finding for 015.** `.skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:705` reads the signature header by the literal `'x-hub-signature-256'`, while `WHATSAPP_SIGNATURE_HEADER` at line 63 exports the same name. Using the constant is a code change, so the style pass left it.
+6. **Docs that cite `bots.cjs` by line go stale.** The box and the fourteen dividers shift the file's lines. 677 citations of the form `bots.cjs:<line>` in 138 files under `specs/` now point at old lines, and no test or skill doc reads one. They are left for 015 to read as history.
+7. **Kept by rule, not changed.** The four channel transports (`channel-telegram.ts:98`, `channel-slack.ts:97`, `channel-signal.ts:81` and `channel-whatsapp.ts:111`) keep CONSTANTS before TYPES, because each TYPES section holds a value declaration that cannot move above its constants safely. Comment lines over 100 columns keep their words, and the `readline` and `launchd` sentence starts in `bots.cjs` keep the programs' own spelling.
 <!-- /ANCHOR:limitations -->
 
 ---

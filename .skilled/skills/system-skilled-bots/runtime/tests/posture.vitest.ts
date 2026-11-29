@@ -1,3 +1,10 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Posture Matrix Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// These tests prove the posture matrix: which sandbox and isolation class each
+// executor kind honors, and which postures it refuses.
+
 import { describe, expect, it } from 'vitest';
 
 import { EXECUTOR_KINDS } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';

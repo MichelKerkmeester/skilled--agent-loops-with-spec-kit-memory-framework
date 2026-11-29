@@ -1,4 +1,9 @@
-// Proves the approval ladder asks at rung 1 or the bot fallback and that a grant records only once or deny, with every matrix grant validating.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Approval Ladder Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Proves the approval ladder asks at rung 1 or the bot fallback and that a
+// grant records only once or deny, with every matrix grant validating.
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

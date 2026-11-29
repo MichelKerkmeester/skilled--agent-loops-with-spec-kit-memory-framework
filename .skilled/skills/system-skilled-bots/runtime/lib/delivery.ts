@@ -48,10 +48,12 @@ import type { DeliveryEntry, DeliveryState, RunExit, RunRecord } from './run-rec
 /** Channels a target may name. A target is `<channel>` or `<channel>:<address>`. */
 export const DELIVERY_CHANNELS = ['desktop', 'telegram', 'slack', 'signal', 'whatsapp'] as const;
 
+/** One channel a delivery target may name. */
 export type DeliveryChannel = (typeof DELIVERY_CHANNELS)[number];
 
 /** The chat channels, which queue their notice instead of sending it here. The terminal is never one, because its transport reads the open needs-you items itself. */
 export const CHAT_CHANNELS = ['telegram', 'slack', 'signal', 'whatsapp'] as const;
+/** One chat channel, whose notice is queued instead of sent here. */
 export type ChatChannel = (typeof CHAT_CHANNELS)[number];
 
 /** Whether a channel queues its notice instead of sending it here. */
@@ -95,10 +97,13 @@ export interface SendResult {
   evidence: string | null;
 }
 
+/** A function that sends one notice on one channel. */
 export type DeliverySender = (message: DeliveryMessage) => SendResult;
 
+/** The senders a pass may call, keyed by channel. */
 export type DeliverySenders = Partial<Record<DeliveryChannel, DeliverySender>>;
 
+/** What one delivery pass is handed. */
 export interface DeliverInput {
   stateRoot: string;
   identity: string;
@@ -111,6 +116,7 @@ export interface DeliverInput {
   checkoutRoot?: string | null;
 }
 
+/** What one delivery pass reports: the updated record and the number of senders it called. */
 export interface DeliverOutcome {
   record: RunRecord;
   /** How many senders this pass called. */

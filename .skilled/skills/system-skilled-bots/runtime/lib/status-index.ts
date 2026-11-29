@@ -91,6 +91,7 @@ export interface RunSummary {
   branch?: string | null;
 }
 
+/** One run row as the index stores it. */
 export interface RunRow {
   identityKey: string;
   runId: string;
@@ -102,6 +103,7 @@ export interface RunRow {
   summary: string;
 }
 
+/** One delivery attempt of a run, by position, channel and state. */
 export interface DeliveryRow {
   identityKey: string;
   runId: string;
@@ -110,6 +112,7 @@ export interface DeliveryRow {
   state: string;
 }
 
+/** One needs-you item row, with its ids and times but no question text. */
 export interface ItemRow {
   identityKey: string;
   itemId: string;
@@ -122,6 +125,7 @@ export interface ItemRow {
   resumeRequestId: string | null;
 }
 
+/** One retired identity and the time it was retired. */
 export interface RetiredRow {
   identityKey: string;
   identity: string;
@@ -140,6 +144,7 @@ export interface IndexSnapshot {
   retired: RetiredRow[];
 }
 
+/** What one build wrote and what it left out. */
 export interface BuildReport {
   path: string;
   builtAt: string;
@@ -153,6 +158,7 @@ export interface BuildReport {
   retentionSkipped: string[];
 }
 
+/** What one retention pass deleted and what it refused to delete. */
 export interface RetentionReport {
   rowsDeleted: number;
   runFoldersDeleted: string[];
@@ -161,6 +167,7 @@ export interface RetentionReport {
   itemsDeleted: string[];
 }
 
+/** The binding loader and the clock a build or an open may take. */
 export interface IndexOptions {
   /** Loads the SQLite binding; a test passes a failing one. */
   loader?: () => DatabaseCtor;

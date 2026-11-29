@@ -36,10 +36,12 @@ import type { SkippedSlotSummary } from './run-record.js';
 /** How a fire relates to its slot: within grace, past it, or standing in for missed slots. */
 export const LATENESS_CLASSES = ['on-time', 'late', 'catch-up'] as const;
 
+/** One of the lateness classes a fire can carry. */
 export type LatenessClass = (typeof LATENESS_CLASSES)[number];
 
 /** The grace window is half the schedule period, held between these bounds. */
 export const GRACE_MIN_SECONDS = 120;
+/** The widest grace window, in seconds. */
 export const GRACE_MAX_SECONDS = 7_200;
 
 /** Why a fired slot was counted as skipped instead of dispatched: the bot waits on a decision. */
@@ -69,6 +71,7 @@ export interface SlotSnapshot {
   runId: string;
 }
 
+/** What one fire needs in order to be accounted for. */
 export interface AccountInput {
   translation: Translation;
   /** When launchd started the job. */
@@ -79,6 +82,7 @@ export interface AccountInput {
   summaryCap: number;
 }
 
+/** What one schedule fire needs in order to be recorded and snapshotted. */
 export interface ScheduledFireInput {
   stateRoot: string;
   identity: string;

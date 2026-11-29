@@ -1,3 +1,7 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Dedupe Tests
+// ───────────────────────────────────────────────────────────────────
+//
 // Dedupe: one source event sent twice with a changed payload runs once.
 
 import { readFileSync } from 'node:fs';

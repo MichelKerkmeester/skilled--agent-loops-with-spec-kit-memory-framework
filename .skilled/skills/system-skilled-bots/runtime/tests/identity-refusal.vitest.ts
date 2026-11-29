@@ -1,4 +1,9 @@
-// Identity: a repository with no remote and no declared identity cannot enqueue, and writes nothing trying.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Identity Refusal Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Identity: a repository with no remote and no declared identity cannot
+// enqueue, and writes nothing trying.
 
 import { afterEach, describe, expect, it } from 'vitest';
 

@@ -1,3 +1,13 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: BOT.md Definition Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// These tests prove that a BOT.md definition parses from its worked shapes and
+// that a rejected definition names each defect. They also prove that isolation
+// resolves, that the author template parses once its placeholder id is filled,
+// that executor bounds are checked and that the memory key and the skills list
+// are carried.
+
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 

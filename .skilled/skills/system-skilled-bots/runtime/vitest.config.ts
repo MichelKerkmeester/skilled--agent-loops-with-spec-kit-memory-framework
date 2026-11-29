@@ -7,6 +7,7 @@
 
 import { defineConfig } from 'vitest/config';
 
+/** Holds the Vitest config for the runtime suite. */
 export default defineConfig({
   test: {
     environment: 'node',

@@ -16,6 +16,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { beforeAll, describe, expect, it } from 'vitest';
+import { vi } from 'vitest';
 
 import { parseDefinition } from '../lib/definition.js';
 import { collectAllKnownSecrets } from '../lib/dispatch.js';
@@ -34,9 +35,18 @@ import {
   setSecret,
 } from '../lib/secrets.js';
 import { ensureIdentityState, identityStatePaths } from '../lib/state-root.js';
+import { runAuditedExecutorCommand } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-audit.js';
+import { parseExecutorConfig } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
+import { exitCodeFor, runBot } from '../lib/runner.js';
+import { readRunRecord } from '../lib/run-record.js';
+import { botWorld, filesUnder, IDENTITY, stubRunCount, writeBot } from './runner-support.js';
 
 import type { Result } from '../lib/repo-config.js';
 import type { SecretStoreOptions } from '../lib/secrets.js';
+import type { CommandBuilder } from '../lib/dispatch.js';
+import type { DeliveryMessage, DeliverySenders, SendResult } from '../lib/delivery.js';
+import type { RunRecord } from '../lib/run-record.js';
+import type { BotWorld } from './runner-support.js';
 
 /** The value every case plants, a plain word so no credential shape sits in the repository. */
 const VALUE = 'skilled-test-value-7f3a';
@@ -584,19 +594,6 @@ describe('scratch keychain', () => {
 // run does with it: one declared name reaches one child's environment, the
 // record names the secret and never its value, a printed value is caught
 // after the run and the delivery that would carry it is withheld.
-
-import { vi } from 'vitest';
-
-import { runAuditedExecutorCommand } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-audit.js';
-import { parseExecutorConfig } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
-import { exitCodeFor, runBot } from '../lib/runner.js';
-import { readRunRecord } from '../lib/run-record.js';
-import { botWorld, filesUnder, IDENTITY, stubRunCount, writeBot } from './runner-support.js';
-
-import type { CommandBuilder } from '../lib/dispatch.js';
-import type { DeliveryMessage, DeliverySenders, SendResult } from '../lib/delivery.js';
-import type { RunRecord } from '../lib/run-record.js';
-import type { BotWorld } from './runner-support.js';
 
 /** A world whose vault holds the shared value under one name, so a run can declare it. */
 function vaultWorld(): BotWorld {

@@ -11,8 +11,13 @@
 // Version 2.0 (SPDX-License-Identifier: Apache-2.0). The licence text is
 // in THIRD_PARTY_NOTICES.md at the root of this skill.
 //
-// Changes from the source: this header was added and comment sentences
-// that held a semicolon were reworded. The code is unchanged.
+// Changes from the source: this header and the numbered section dividers
+// were added and comment sentences that held a semicolon were reworded.
+// The code is unchanged.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. TYPES & CONSTANTS
+// ───────────────────────────────────────────────────────────────────
 
 /**
  * Finds many values in a text in one pass (Aho–Corasick over UTF-16 code units, as `indexOf`
@@ -42,6 +47,10 @@ const MAX_SECRET_MATCHER_STATES = 1_000_000;
  */
 const BUILD_COST = 8;
 
+// ───────────────────────────────────────────────────────────────────
+// 2. CHOOSING A MATCHER
+// ───────────────────────────────────────────────────────────────────
+
 /**
  * Scans for each value in turn until the scans have cost about what building the one-pass matcher
  * would, then builds it. A short text checked against a fresh list, as a field's check is, costs
@@ -67,6 +76,10 @@ export function createSecretMatcher(values: readonly string[]): SecretMatcher {
     test: (text) => pick(text).test(text),
   };
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 3. ONE-PASS MATCHER
+// ───────────────────────────────────────────────────────────────────
 
 /** The one-pass matcher, or past `maxStates` states the per-value scan. */
 export function createIndexedMatcher(
@@ -174,6 +187,10 @@ export function createIndexedMatcher(
     },
   };
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 4. PER-VALUE SCAN
+// ───────────────────────────────────────────────────────────────────
 
 /** Scans for each value in turn: memory stays at the text's length, time grows with values × text. */
 function scanningMatcher(values: readonly string[]): SecretMatcher {

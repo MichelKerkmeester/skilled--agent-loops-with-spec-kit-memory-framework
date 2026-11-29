@@ -54,6 +54,7 @@ const GIT_TIMEOUT_MS = 10_000;
 /** Request queue folders; only inbox/ is watched. */
 export const REQUEST_FOLDERS = ['inbox', 'tmp', 'claimed', 'done', 'quarantine', 'seen'] as const;
 
+/** One request queue folder name. */
 export type RequestFolder = (typeof REQUEST_FOLDERS)[number];
 
 /** The user-level folders of one repository identity. */
@@ -488,6 +489,7 @@ function realSkilledTree(skilledTree: string): string {
   return existsSync(marker) ? dirname(realpathSync(marker)) : realpathSync(skilledTree);
 }
 
+/** The inputs one run folder resolution needs. */
 export interface RunFolderInput {
   /** The Skilled tree of the registered checkout, never the run's worktree. */
   skilledTree: string;

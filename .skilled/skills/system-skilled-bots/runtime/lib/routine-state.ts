@@ -28,6 +28,7 @@ import type { RunRecord } from './run-record.js';
 // 1. TYPES & CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
+/** The schema version this runtime writes and accepts in a routine state file. */
 export const ROUTINE_STATE_SCHEMA_VERSION = 1;
 
 /** Owner-only: writeStateAtomic sets no mode, so the writer sets it after every write. */
@@ -39,6 +40,7 @@ export const FATIGUE_THRESHOLD = 10;
 /** The one sentence the fatigue notice asks, so the inbox line is stable. */
 export const FATIGUE_QUESTION = 'This bot failed 10 runs in a row. Enable it again?';
 
+/** The routine state of one bot as its state file holds it. */
 export interface RoutineState {
   schemaVersion: 1;
   /** When the until check last exited 0. */
@@ -51,6 +53,7 @@ export interface RoutineState {
   enabledAt: string | null;
 }
 
+/** The state a bot has before any outcome, enable or fatigue is recorded. */
 export const EMPTY_ROUTINE_STATE: Readonly<RoutineState> = Object.freeze({
   schemaVersion: 1,
   untilMetAt: null,
@@ -298,6 +301,7 @@ export function routineSwitch(stateRoot: string, identity: string, botId: string
   return 'enabled';
 }
 
+/** The inputs evaluateFatigue reads to count a streak and write the notice. */
 export interface FatigueInput {
   stateRoot: string;
   identity: string;

@@ -6,8 +6,8 @@
 // first answer wins: a kind of action, then a rule, then auto-review, then
 // extra vigilance. Only the first rung and the bot fallback are implemented,
 // because no store supplies a rule, an auto-review switch or an extra-vigilant
-// switch. Rungs 2 to 4 are not implemented in this phase and this module never
-// returns them. A standing allow would attach to a kind and never to a phrase,
+// switch. Rungs 2 to 4 are not implemented, and this module never returns
+// them. A standing allow would attach to a kind and never to a phrase,
 // and none is recorded, so an answer grants once or deny. The module is pure,
 // so it does no I/O and prints nothing.
 
@@ -29,7 +29,7 @@ export const GRANT_RUNGS = [...RUNGS, RUNG_FALLBACK] as const;
 /** A rung a grant may name. */
 export type GrantRung = (typeof GRANT_RUNGS)[number];
 
-/** The rungs no store supplies, so they are not implemented in this phase. */
+/** The rungs no store supplies, so they are not implemented. */
 export const NOT_IMPLEMENTED_RUNGS = ['rule', 'auto-review', 'extra-vigilant'] as const;
 
 // ───────────────────────────────────────────────────────────────────

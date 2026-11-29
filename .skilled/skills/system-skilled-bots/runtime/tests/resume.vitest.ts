@@ -1,4 +1,9 @@
-// Resume requests: keyed by the needs-you item, so a second send is a duplicate, and drained like any request.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Resume Request Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Resume requests: keyed by the needs-you item, so a second send is a
+// duplicate, and drained like any request.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';

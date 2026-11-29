@@ -52,6 +52,7 @@ export interface PinnedJobValues {
   fullAccess?: boolean;
 }
 
+/** The fields one bot schedule's job is rendered from. */
 export interface BotPlistInput {
   label: string;
   /** Absolute interpreter, resolved at install time. */
@@ -73,6 +74,7 @@ export interface BotPlistInput {
   pinned?: PinnedJobValues | null;
 }
 
+/** The fields the queue-drain job is rendered from. */
 export interface DrainPlistInput {
   label: string;
   interpreter: string;
