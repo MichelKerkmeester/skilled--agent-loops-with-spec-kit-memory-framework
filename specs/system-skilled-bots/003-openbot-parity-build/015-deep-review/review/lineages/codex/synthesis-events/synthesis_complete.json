@@ -1,0 +1,1 @@
+{"stem":"deep_review.synthesis_complete","scope":{"runId":"fanout-codex-1795942815799-kltu0c","sessionId":"fanout-codex-1795942815799-kltu0c"},"data":{"mode":"review","totalIterations":6,"activeP0":0,"activeP1":1,"activeP2":1,"dimensionCoverage":1,"verdict":"FAIL","releaseReadinessState":"in-progress","stopReason":"blockedStop"}}

@@ -5,7 +5,7 @@
 // Resume requests: keyed by the needs-you item, so a second send is a
 // duplicate, and drained like any request.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -17,7 +17,7 @@ import { installFile } from '../lib/state-root.js';
 import { writeNeedsYouItem, readNeedsYouItem } from '../lib/needs-you.js';
 import { approveBots, botWorld, IDENTITY, stubRunCount, writeBot } from './runner-support.js';
 import { drain, entries, queueOf, records, writeItem } from './queue-support.js';
-import { cleanupTemp } from './support.js';
+import { cleanupTemp, tempDir } from './support.js';
 
 import type { NeedsYouItem } from '../lib/needs-you.js';
 import type { BotWorld } from './runner-support.js';
@@ -172,4 +172,37 @@ describe('resume requests', () => {
     expect(resumedAt).toBeDefined();
     expect(Date.parse(queuedRuns[0]?.dispatch.dispatchedAt ?? '')).toBeGreaterThanOrEqual(Date.parse(resumedAt ?? ''));
   }, 120_000);
+
+  it('keeps the parked tree when the resumed dispatch starts no child', async () => {
+    const world = botWorld({ SPECKIT_WORKTREE_BASE: tempDir('bots-wt-base-') });
+    writeBot(world, 'park-tree', [
+      '---',
+      'id: park-tree',
+      'trigger: {kind: manual}',
+      'runtime: {kind: cli-codex}',
+      'isolation: worktree',
+      '---',
+      'Review the notes and ask before deleting any.',
+      'STUB:decide=Delete the stale notes?',
+      '',
+    ].join('\n'));
+    const parked = await runBot(world.input('park-tree', { senders: {} }));
+    if (parked.kind !== 'awaiting-decision') throw new Error(`expected a parked run, got ${parked.kind}`);
+    const tree = records(world).find((record) => record.identity.runId === parked.runId)?.evidence.worktreePath as string;
+    const item = readNeedsYouItem(world.stateRoot, IDENTITY, parked.itemId);
+    if (!item.ok) throw new Error(item.reason);
+    writeNeedsYouItem(world.stateRoot, answeredAs(item.value, 'keep them'));
+
+    // The recursion guard refuses the resumed dispatch, so no child starts in the tree.
+    const resumed = await runBot(world.input('park-tree', {
+      senders: {},
+      guard: { ancestryCmdlines: ['codex'], statePaths: [] },
+      request: { kind: 'resume', requestId: 'rq-guard-tree', itemId: parked.itemId },
+    }));
+    expect(resumed).toMatchObject({ kind: 'failed', class: 'hub', recursionGuard: true });
+    expect(stubRunCount(world)).toBe(1);
+    const resumedRecord = records(world).find((record) => record.identity.runId === resumed.runId);
+    expect(resumedRecord?.evidence.worktree).toMatchObject({ disposition: 'kept', keptReason: 'awaiting-decision' });
+    expect(existsSync(tree)).toBe(true);
+  }, 90_000);
 });

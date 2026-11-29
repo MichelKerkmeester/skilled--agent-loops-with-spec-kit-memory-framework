@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { CAPABILITY_MATRIX, CHANNEL_NAMES, REPLIES, channelLockFile, withStateLock } from './channel.js';
+import { BUTTON_LABEL_MAX, CAPABILITY_MATRIX, CHANNEL_NAMES, REPLIES, channelLockFile, drawnButtonLabels, withStateLock } from './channel.js';
 import { readNeedsYouItem } from './needs-you.js';
 import { channelFolder, ensureChannelState, isSafeSegment, writeStateFile } from './state-root.js';
 
@@ -297,11 +297,11 @@ export function choicesFor(item: Pick<NeedsYouItem, 'options'>): string[] {
  *
  * The drain calls this before the queue entry goes sending, so a prompt a chat
  * may already hold is on disk before the send can happen. Writing it again for
- * one item replaces it, so a drain that stopped after this step writes the same
- * entry on its next pass.
+ * the same chat replaces it, so a drain that stopped after this step writes the
+ * same entry on its next pass.
  *
  * @param input - The identity, the item, the chat and the instant the prompt was sent.
- * @returns The entry as written, or a named refusal.
+ * @returns The entry the index holds after this write, or a named refusal.
  */
 export function writePromptEntry(input: {
   stateRoot: string;
@@ -324,6 +324,11 @@ export function writePromptEntry(input: {
   };
 
   return withIndex(input.stateRoot, input.identity, now, ({ index }) => {
+    // The first chat a prompt reached keeps the index, so a second target's send never takes the buttons the first one holds.
+    const held = index.prompts[input.itemId];
+    if (held !== undefined && (held.channel !== prompt.channel || held.conversation !== prompt.conversation)) {
+      return { value: held, changed: false };
+    }
     index.prompts[input.itemId] = prompt;
     return { value: prompt, changed: true };
   });
@@ -335,17 +340,24 @@ export function writePromptEntry(input: {
  * @param stateRoot - The resolved user-level state root.
  * @param identity - An `owner/name` identity.
  * @param itemId - The needs-you item whose entry goes.
+ * @param chat - The chat the entry must name, or undefined to remove whatever the item holds.
  * @param now - The instant an entry is judged expired at.
- * @returns True when an entry was removed, false when the item held none.
+ * @returns True when an entry was removed, false when the item held none or held another chat's.
  */
 export function removePromptEntry(
   stateRoot: string,
   identity: string,
   itemId: string,
+  chat?: { channel: ChannelName; conversation: string },
   now: Date = new Date(),
 ): ChannelResult<boolean> {
   return withIndex(stateRoot, identity, now, ({ index }) => {
-    if (index.prompts[itemId] === undefined) return { value: false, changed: false };
+    const held = index.prompts[itemId];
+    if (held === undefined) return { value: false, changed: false };
+    // A failed send removes only the entry its own chat holds, so a second target's failure never takes the buttons the first chat already has.
+    if (chat !== undefined && (held.channel !== chat.channel || held.conversation !== chat.conversation)) {
+      return { value: false, changed: false };
+    }
     delete index.prompts[itemId];
     return { value: true, changed: true };
   });
@@ -438,7 +450,7 @@ function replyOutcome(
 /** Remove the index entry of one item, ignoring a failure or a throw. */
 function removeEntry(input: ChatAnswerInput, itemId: string, now: Date): void {
   try {
-    removePromptEntry(input.stateRoot, input.identity, itemId, now);
+    removePromptEntry(input.stateRoot, input.identity, itemId, undefined, now);
   } catch {
     // The answer is already recorded, and a stale entry resolves to the duplicate row on the next press.
   }
@@ -505,10 +517,11 @@ function settle(
   }
 }
 
-/** Whether a prompt on this channel went out in the text form, the only form a typed reply answers. A buttons channel draws buttons except for a Slack prompt whose option is over the Slack cap. */
+/** Whether a prompt on this channel went out in the text form, the only form a typed reply answers. A buttons channel draws buttons except for a prompt whose drawn label is over the channel's cap. */
 function takesTypedReply(channel: ChannelName, choices: readonly string[]): boolean {
   if (CAPABILITY_MATRIX[channel].buttons !== true) return true;
-  return channel === 'slack' && choices.some((choice) => [...choice].length > SLACK_BUTTON_LABEL_MAX);
+  const cap = BUTTON_LABEL_MAX[channel] ?? Infinity;
+  return drawnButtonLabels(choices).some((label) => [...label].length > cap);
 }
 
 /**
@@ -639,9 +652,6 @@ export type ReplyLine =
   | { kind: 'no' }
   | { kind: 'not-a-choice' }
   | { kind: 'chat' };
-
-/** Slack's button label cap, in code points. It mirrors the queue's BUTTON_LABEL_MAX for slack, because this module may not import the queue. A Slack prompt with a longer option was queued in the text form, so only that prompt takes a typed reply on Slack. */
-export const SLACK_BUTTON_LABEL_MAX = 75;
 
 /**
  * Read one typed line as a reply.

@@ -53,11 +53,11 @@ function botExists(botId: string): boolean {
 }
 
 /** Write a minimal definition, so a checkout names one bot that can run. */
-function writeBot(checkoutRoot: string, botId: string): void {
+function writeBot(checkoutRoot: string, botId: string, body = 'Answer in one line.'): void {
   mkdirSync(join(checkoutRoot, 'bots', botId), { recursive: true });
   writeFileSync(
     join(checkoutRoot, 'bots', botId, 'BOT.md'),
-    `---\nid: ${botId}\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\n---\nAnswer in one line.\n`,
+    `---\nid: ${botId}\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\n---\n${body}\n`,
   );
 }
 
@@ -372,6 +372,25 @@ describe('block', () => {
       '</conversation>',
     ]);
     expect(renderChannelBlock('../x', 'hi')).toEqual({ ok: false, reason: 'channel-invalid', detail: '../x' });
+  });
+});
+
+describe('pre-append budget', () => {
+  it('accepts a long body with a full conversation, because the block gives way before the message is refused', () => {
+    const place = world();
+    writeBot(place.checkoutRoot, 'hello', 'b'.repeat(27_000));
+    const file = conversationFile(place.stateRoot, 'acme/tool', 'hello');
+    if (!file.ok) throw new Error(file.reason);
+    for (let index = 0; index < TRANSCRIPT_MAX_MESSAGES; index += 1) {
+      expect(appendMessage(file.value, humanLine('z'.repeat(166), `msg-s${index}`)).ok).toBe(true);
+    }
+
+    const prepared = prepare(place, 'what changed?');
+    expect(prepared.ok).toBe(true);
+    if (!prepared.ok) throw new Error(prepared.reason);
+    expect(prepared.value.botId).toBe('hello');
+    // The block is at its own cap, so the prompt is over the budget until the block gives way.
+    expect(prepared.value.block.split('\n')).toHaveLength(TRANSCRIPT_MAX_MESSAGES + 3);
   });
 });
 

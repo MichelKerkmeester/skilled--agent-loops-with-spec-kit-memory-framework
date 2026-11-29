@@ -387,11 +387,10 @@ export function workingPlaceLine(place: WorkingPlace): string {
 export const SCHEDULED_RUN_LINE = 'This run was started by its schedule. Do the work now. Do not create or change a schedule.';
 
 /**
- * Apply the one cut the budget allows: the conversation block gives way from
- * its oldest message. A prompt already inside the bound, or one with no
- * conversation block, comes back unchanged.
+ * Apply the one cut the budget allows: a conversation request gives way from its oldest message, and any other prompt comes back unchanged.
  */
-function fitConversation(prompt: string): string {
+function fitConversation(prompt: string, conversation: boolean): string {
+  if (!conversation) return prompt;
   const lines = prompt.split('\n');
   const header = lines.lastIndexOf(REQUEST_PROMPT_HEADER);
   if (header === -1) return prompt;
@@ -418,13 +417,13 @@ function fitConversation(prompt: string): string {
 }
 
 /**
- * The one budget check, run on a joined prompt right before dispatch. The conversation gives
+ * The one budget check, run on a joined prompt right before dispatch. A conversation request gives
  * way first, from its oldest message, and nothing else is ever cut, so a prompt still over the
  * bound is refused rather than half rendered. A resumed run's parked prompt is one string, so
  * its refusal names the block resume.
  */
-export function checkPromptBudget(prompt: string, block = 'resume'): Result<string> {
-  const fitted = fitConversation(prompt);
+export function checkPromptBudget(prompt: string, block = 'resume', conversation = false): Result<string> {
+  const fitted = fitConversation(prompt, conversation);
   if (fitted.length <= PROMPT_BUDGET_CHARS) return { ok: true, value: fitted };
   return {
     ok: false,
@@ -460,6 +459,8 @@ export function buildBotPrompt(input: {
   skillBlocks?: readonly string[];
   /** A queued request's own text, joined under REQUEST_PROMPT_HEADER after the body. */
   requestPrompt?: string | null;
+  /** True for a request that carries a conversation block, which is the only prompt the budget may cut. */
+  conversation?: boolean;
 }): Result<string> {
   const blocks: Array<{ name: string; lines: string[] }> = [
     {
@@ -505,7 +506,7 @@ export function buildBotPrompt(input: {
   ];
   const present = blocks.filter((block) => block.lines.length > 0);
   const joined = present.flatMap((block) => block.lines).join('\n');
-  const fitted = fitConversation(joined);
+  const fitted = fitConversation(joined, input.conversation === true);
   if (fitted.length <= PROMPT_BUDGET_CHARS) return { ok: true, value: fitted };
   let name = present.at(-1)?.name ?? 'body';
   let prefix: string[] = [];

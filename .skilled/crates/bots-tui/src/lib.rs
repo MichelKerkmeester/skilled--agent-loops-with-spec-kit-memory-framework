@@ -30,6 +30,7 @@ pub mod view;
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -181,7 +182,9 @@ pub fn main_with(argv: &[String]) -> i32 {
     match parse_args(argv) {
         Ok(args) => {
             if args.version {
-                println!("{}", version_line());
+                // A reader that has already gone must not turn a version request into a panic,
+                // so the write result is dropped and the exit code stays clean.
+                let _ = writeln!(std::io::stdout(), "{}", version_line());
                 0
             } else {
                 run(args)

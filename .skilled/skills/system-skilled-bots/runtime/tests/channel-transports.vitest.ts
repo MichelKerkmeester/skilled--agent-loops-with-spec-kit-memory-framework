@@ -28,7 +28,7 @@ import { BOT_UNKNOWN_REPLY as TELEGRAM_BOT_UNKNOWN_REPLY, createTelegramTranspor
 import { BOT_UNKNOWN_REPLY as TERMINAL_BOT_UNKNOWN_REPLY, createTerminalTransport } from '../lib/channel-terminal.js';
 import { BOT_UNKNOWN_REPLY as WHATSAPP_BOT_UNKNOWN_REPLY, createWhatsAppTransport } from '../lib/channel-whatsapp.js';
 import { acquireListenLease, listenLeaseFile, readSeenRecord, redactToken, releaseListenLease, REPLIES } from '../lib/channel.js';
-import { conversationFile, CONVERSATION_LABEL, readConversation } from '../lib/conversation.js';
+import { appendMessage, conversationFile, CONVERSATION_LABEL, humanMessage, readConversation, TRANSCRIPT_MAX_MESSAGES } from '../lib/conversation.js';
 import { listNeedsYouItems, readNeedsYouItem } from '../lib/needs-you.js';
 import { queuePaths } from '../lib/request-queue.js';
 import { readRunRecord } from '../lib/run-record.js';
@@ -1062,6 +1062,68 @@ describe('transport terminal', () => {
     expect(existsSync(approvalsFile(world.stateRoot, IDENTITY))).toBe(false);
   }, 120_000);
 
+  it('answers the newest prompt it printed', async () => {
+    const world = botWorld();
+    const osUser = userInfo().username;
+    // The terminal answers on the channel surface, so the roster must name the OS user.
+    const added = rosterAdd(world.stateRoot, IDENTITY, osUser, 'owner');
+    if (!added.ok) throw new Error(added.reason);
+
+    // A prompt with no options is a yes/no prompt, so a bare "yes" is a valid answer to it.
+    const { itemId: printedId } = await parked(world, 'ask-term', null, 'STUB:decide=Which channel?\n');
+
+    // The list is newest first, so the first entry is the newest prompt.
+    const listOpen = (): TerminalPrompt[] =>
+      listNeedsYouItems(world.stateRoot, IDENTITY)
+        .items.filter((listing) => listing.state === 'open')
+        .reverse()
+        .map((listing) => ({
+          itemId: listing.item.id,
+          botId: listing.item.botId,
+          options: listing.item.options,
+          expiresAt: listing.item.expiresAt,
+          text: `Needs-you item ${listing.item.id}: ${listing.item.question}`,
+        }));
+
+    const out = collect();
+    const terminal = createTerminalTransport({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      checkoutRoot: world.checkoutRoot,
+      env: world.env,
+      resolveEnv: world.env,
+      osUser,
+      input: Readable.from([]),
+      output: out,
+      listOpen,
+      knownSecrets: () => ({ ok: false, reason: 'unused' }),
+      drainRequest: async () => null,
+    });
+
+    terminal.refresh();
+    expect(out.text()).toContain(`Needs-you item ${printedId}: Which channel?`);
+
+    // A second prompt arrives after that refresh, so the person has read the first one and not this one.
+    const { itemId: unreadId } = await parked(
+      world,
+      'ask-term-late',
+      null,
+      'STUB:decide=Which region?\nSTUB:option=eu\nSTUB:option=us\n',
+    );
+    expect(listOpen()[0]?.itemId).toBe(unreadId);
+
+    await terminal.handleLine('yes');
+
+    const read = readNeedsYouItem(world.stateRoot, IDENTITY, printedId);
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.answer).toMatchObject({ text: 'yes', by: osUser });
+    const unread = readNeedsYouItem(world.stateRoot, IDENTITY, unreadId);
+    if (!unread.ok) throw new Error(unread.reason);
+    expect(unread.value.answer).toBeNull();
+    // The refresh after the answer prints the prompt that arrived since the last one.
+    expect(out.text()).toContain(`Needs-you item ${unreadId}: Which region?`);
+  }, 120_000);
+
   it('appends a chat message through the chat path', async () => {
     const world = temporaryStateRoot();
     mkdirSync(join(world.checkoutRoot, 'bots', 'digest'), { recursive: true });
@@ -1105,6 +1167,56 @@ describe('transport terminal', () => {
     expect(out.text()).toContain('digest › hi there');
     expect(pushed).toHaveLength(1);
     expect(terminal.status().running).toBe(false);
+  });
+
+  it('accepts a long body with a full conversation instead of refusing the message', async () => {
+    const world = temporaryStateRoot();
+    mkdirSync(join(world.checkoutRoot, 'bots', 'digest'), { recursive: true });
+    writeFileSync(
+      join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'),
+      `---\nid: digest\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\n---\n${'b'.repeat(27_000)}\n`,
+    );
+
+    // The conversation is already at the block's own cap, so the new message joins a full block.
+    const file = conversationFile(world.stateRoot, world.identity, 'terminal-ada');
+    if (!file.ok) throw new Error(file.reason);
+    for (let index = 0; index < TRANSCRIPT_MAX_MESSAGES; index += 1) {
+      const stored = humanMessage({
+        id: `msg-s${index}`,
+        conversationId: 'terminal-ada',
+        botId: 'digest',
+        text: 'z'.repeat(166),
+        by: 'ada',
+        at: new Date('2026-11-25T21:12:00.000Z'),
+      });
+      const appended = appendMessage(file.value, stored);
+      if (!appended.ok) throw new Error(appended.reason);
+    }
+
+    const drained: string[] = [];
+    const out = collect();
+    const terminal = createTerminalTransport({
+      stateRoot: world.stateRoot,
+      identity: world.identity,
+      checkoutRoot: world.checkoutRoot,
+      env: world.env,
+      resolveEnv: world.env,
+      osUser: 'ada',
+      input: Readable.from(['what changed?\n']),
+      output: out,
+      listOpen: () => [],
+      knownSecrets: () => ({ ok: true, value: new Map() }),
+      drainRequest: async (requestId) => {
+        drained.push(requestId);
+        return { botId: 'digest', text: 'hi there' };
+      },
+    });
+
+    await terminal.start({ push: () => {} });
+
+    expect(out.text()).not.toContain('prompt-over-budget');
+    expect(drained).toHaveLength(1);
+    expect(out.text()).toContain('digest › hi there');
   });
 });
 
@@ -2700,6 +2812,53 @@ describe('transport whatsapp', () => {
     // A second report for the same id moves nothing, because the entry is no longer delivered.
     expect((await post(base, failed, signed(failed))).status).toBe(200);
     expect(entryOf(world, delivered.idempotencyKey).state).toBe('failed');
+
+    await transport.stop();
+    await done;
+  }, 120_000);
+
+  it('keeps another chat prompt entry when a whatsapp status fails', async () => {
+    const world = botWorld();
+    storeWhatsAppSecrets(world.stateRoot, IDENTITY);
+    linkChat(world.stateRoot, IDENTITY, 'whatsapp', WHATSAPP_SENDER, WHATSAPP_SENDER);
+
+    const { itemId } = await parked(world, 'ask-wa-other', '{targets: [whatsapp:15550122]}');
+
+    // The first chat a prompt reached keeps the index, so a telegram chat holds this item before the whatsapp prompt goes out.
+    const held = writePromptEntry({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      itemId,
+      channel: 'telegram',
+      conversation: '81234567',
+    });
+    expect(held.ok).toBe(true);
+
+    const wire = recordedFetch({ messages: { body: fixture('whatsapp-send-message.json') } });
+    const transport = whatsappTransport(world, wire);
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { whatsapp: transport }, hooks: hooks(world) });
+
+    const delivered = listQueueEntries(world.stateRoot, IDENTITY).find((entry) => entry.channel === 'whatsapp' && entry.itemId === itemId);
+    if (delivered === undefined) throw new Error('the prompt was not queued');
+    expect(delivered.state).toBe('delivered');
+
+    const before = readApprovalIndex(world.stateRoot, IDENTITY);
+    if (!before.ok) throw new Error(before.reason);
+    expect(before.value.index.prompts[itemId]?.channel).toBe('telegram');
+    expect(before.value.index.prompts[itemId]?.conversation).toBe('81234567');
+
+    const { base, done } = await listening(transport);
+
+    const failed = rawFixture('whatsapp-webhook-failed-status.json');
+    expect((await post(base, failed, signed(failed))).status).toBe(200);
+
+    expect(entryOf(world, delivered.idempotencyKey).state).toBe('failed');
+
+    // The failed whatsapp send removes only the entry its own chat holds, so the telegram chat keeps the buttons.
+    const after = readApprovalIndex(world.stateRoot, IDENTITY);
+    if (!after.ok) throw new Error(after.reason);
+    expect(after.value.index.prompts[itemId]?.channel).toBe('telegram');
+    expect(after.value.index.prompts[itemId]?.conversation).toBe('81234567');
 
     await transport.stop();
     await done;

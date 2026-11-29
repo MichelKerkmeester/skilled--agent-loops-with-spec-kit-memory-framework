@@ -8,21 +8,27 @@
 // queues a prompt, because the runner is what turns a chat target into a
 // queue entry.
 
-import { existsSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { BUTTON_LABEL_MAX, drawnButtonLabels } from '../lib/channel.js';
 import { readApprovalIndex, writePromptEntry } from '../lib/channel-approval.js';
 import {
   BACKOFF_MS,
   drainQueue,
   enqueueChannel,
+  failDeliveredEntry,
   listQueueEntries,
   MAX_ATTEMPTS,
   m21Line,
   noticeKey,
   queueEntryFile,
+  queueFolder,
   readQueueEntry,
+  writeSentRecord,
 } from '../lib/channel-queue.js';
 import { deliverRecord } from '../lib/delivery.js';
 import { readNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
@@ -41,7 +47,25 @@ import type { RunBotInput } from '../lib/runner.js';
 import type { FakeCall, FakeTransport } from './channel-support.js';
 import type { BotWorld } from './runner-support.js';
 
-afterEach(cleanupTemp);
+// A claim file can be replaced between the read and the link, so a test reaches
+// the interleaving two drains only meet when they race.
+const fsControl = vi.hoisted(() => ({ beforeLink: undefined as ((from: string, to: string) => void) | undefined }));
+
+vi.mock('node:fs', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('node:fs')>();
+  return {
+    ...actual,
+    linkSync: (from: string, to: string) => {
+      fsControl.beforeLink?.(from, to);
+      return actual.linkSync(from, to);
+    },
+  };
+});
+
+afterEach(() => {
+  fsControl.beforeLink = undefined;
+  cleanupTemp();
+});
 
 /** The question a parked run asks, with two options, so a prompt has a choice block. */
 const PARK = 'STUB:decide=Which channel?\nSTUB:option=email\nSTUB:option=chat\n';
@@ -164,6 +188,163 @@ describe('bots channel queue', () => {
     expect(sends(fake)).toHaveLength(1);
   });
 
+  it('keeps a platform failure that lands while the send is still running', async () => {
+    const world = botWorld();
+    const key = `send-${'d'.repeat(32)}`;
+    const queued = enqueueChannel({ stateRoot: world.stateRoot, identity: IDENTITY, key, channel: 'telegram', conversationId: '81234567', text: 'hello' });
+    expect(queued.ok).toBe(true);
+
+    let moved: boolean | null = null;
+    const fake = fakeTransport();
+    const racing: FakeTransport = {
+      ...fake,
+      send: async (intent) => {
+        writeSentRecord({ stateRoot: world.stateRoot, identity: IDENTITY, channel: 'telegram', platformMessageId: 'wamid-race-1', key: intent.idempotencyKey });
+        const failed = failDeliveredEntry({
+          stateRoot: world.stateRoot,
+          identity: IDENTITY,
+          channel: 'telegram',
+          platformMessageId: 'wamid-race-1',
+          detail: 'the platform reported the chunk failed',
+        });
+        moved = failed.ok ? failed.value.moved : null;
+        return { ok: true, receipt: { platformMessageIds: ['wamid-race-1'], primaryPlatformMessageId: 'wamid-race-1' } };
+      },
+    };
+
+    const report = await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: racing } });
+    const entry = entryOf(world, key);
+    expect(moved).toBe(true);
+    expect(entry.state).toBe('failed');
+    expect(entry.error?.kind).toBe('platform-failed');
+    expect(entry.error?.message).toBe('the platform reported the chunk failed');
+    expect(report.lines.map((line) => line.state)).toEqual(['failed']);
+    expect(report.failed).toBe(1);
+  });
+
+  it('sends one entry once when two drains run at the same time', async () => {
+    const world = botWorld();
+    const key = `send-${'e'.repeat(32)}`;
+    const queued = enqueueChannel({ stateRoot: world.stateRoot, identity: IDENTITY, key, channel: 'telegram', conversationId: '81234567', text: 'hello' });
+    expect(queued.ok).toBe(true);
+
+    const fake = fakeTransport();
+    let open: () => void = () => {};
+    const held = new Promise<void>((resolve) => { open = () => resolve(); });
+    let calls = 0;
+    const slow: FakeTransport = {
+      ...fake,
+      send: async (intent) => {
+        calls += 1;
+        await held;
+        return fake.send(intent);
+      },
+    };
+
+    // The first drain reaches its send before it yields, so the second one starts with the entry already sending.
+    const first = drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: slow } });
+    const second = await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: slow } });
+    expect(second.unknown).toEqual([]);
+    expect(second.lines).toEqual([]);
+    expect(calls).toBe(1);
+
+    open();
+    await first;
+    expect(calls).toBe(1);
+    expect(sends(fake)).toHaveLength(1);
+    expect(entryOf(world, key).state).toBe('delivered');
+  });
+
+  it('takes over a claim a stopped drain left behind', async () => {
+    const world = botWorld();
+    const folder = queueFolder(world.stateRoot, IDENTITY);
+    const exited = spawnSync(process.execPath, ['-e', '']);
+    const deadPid = exited.pid;
+    if (!Number.isSafeInteger(deadPid) || deadPid <= 0) throw new Error('the spawned process left no pid');
+
+    const staleKey = `send-${'f'.repeat(32)}`;
+    const liveKey = `send-${'g'.repeat(32)}`;
+    for (const key of [staleKey, liveKey]) {
+      const queued = enqueueChannel({ stateRoot: world.stateRoot, identity: IDENTITY, key, channel: 'telegram', conversationId: '81234567', text: 'hello' });
+      expect(queued.ok).toBe(true);
+    }
+    const at = new Date().toISOString();
+    writeFileSync(join(folder, `${staleKey}.claim`), `${JSON.stringify({ pid: deadPid, at }, null, 2)}\n`);
+    writeFileSync(join(folder, `${liveKey}.claim`), `${JSON.stringify({ pid: process.pid, at }, null, 2)}\n`);
+
+    const fake = fakeTransport();
+    const report = await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: fake } });
+
+    expect(entryOf(world, staleKey).state).toBe('delivered');
+    expect(entryOf(world, liveKey).state).toBe('queued');
+    expect(sends(fake).map((call) => call.intent?.idempotencyKey)).toEqual([staleKey]);
+    expect(report.lines).toContainEqual({ key: liveKey, channel: 'telegram', state: 'queued', note: 'held by another drain' });
+    expect(report.lines).toContainEqual({ key: staleKey, channel: 'telegram', state: 'delivered', note: null });
+    expect(readdirSync(folder).filter((name) => name.startsWith(`${staleKey}.claim`))).toEqual([]);
+  });
+
+  it('leaves a sending entry that finished before the sweep read it again', async () => {
+    const world = botWorld();
+    const folder = queueFolder(world.stateRoot, IDENTITY);
+    const exited = spawnSync(process.execPath, ['-e', '']);
+    const deadPid = exited.pid;
+    if (!Number.isSafeInteger(deadPid) || deadPid <= 0) throw new Error('the spawned process left no pid');
+
+    const key = `send-${'i'.repeat(32)}`;
+    const queued = enqueueChannel({ stateRoot: world.stateRoot, identity: IDENTITY, key, channel: 'telegram', conversationId: '81234567', text: 'hello' });
+    expect(queued.ok).toBe(true);
+    const sending = { ...entryOf(world, key), state: 'sending' as const };
+    writeStateFile(queueEntryFile(world.stateRoot, IDENTITY, key), sending);
+    writeFileSync(join(folder, `${key}.claim`), `${JSON.stringify({ pid: deadPid, at: new Date().toISOString() }, null, 2)}\n`);
+
+    // The owner finishes between the list and the sweep's claim, so the entry is delivered by the time the sweep reads it again.
+    fsControl.beforeLink = (from, to) => {
+      if (!to.includes('.claim.stale-')) return;
+      fsControl.beforeLink = undefined;
+      writeStateFile(queueEntryFile(world.stateRoot, IDENTITY, key), { ...sending, state: 'delivered', nextAttemptAt: null });
+    };
+
+    const fake = fakeTransport();
+    const report = await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: fake } });
+
+    expect(entryOf(world, key).state).toBe('delivered');
+    expect(report.unknown).toEqual([]);
+    expect(report.lines).toEqual([]);
+    expect(sends(fake)).toEqual([]);
+    expect(readdirSync(folder).filter((name) => name.startsWith(`${key}.claim`))).toEqual([]);
+  });
+
+  it('leaves a fresh claim in place when the link catches one', async () => {
+    const world = botWorld();
+    const folder = queueFolder(world.stateRoot, IDENTITY);
+    const exited = spawnSync(process.execPath, ['-e', '']);
+    const deadPid = exited.pid;
+    if (!Number.isSafeInteger(deadPid) || deadPid <= 0) throw new Error('the spawned process left no pid');
+
+    const key = `send-${'h'.repeat(32)}`;
+    const queued = enqueueChannel({ stateRoot: world.stateRoot, identity: IDENTITY, key, channel: 'telegram', conversationId: '81234567', text: 'hello' });
+    expect(queued.ok).toBe(true);
+
+    const claimFile = join(folder, `${key}.claim`);
+    writeFileSync(claimFile, `${JSON.stringify({ pid: deadPid, at: new Date().toISOString() }, null, 2)}\n`);
+
+    // The other drain takes the stale claim over and writes its own claim between this drain's read and its link.
+    const freshAt = new Date().toISOString();
+    fsControl.beforeLink = (from, to) => {
+      if (!to.includes('.claim.stale-')) return;
+      fsControl.beforeLink = undefined;
+      writeFileSync(from, `${JSON.stringify({ pid: process.pid, at: freshAt }, null, 2)}\n`);
+    };
+
+    const fake = fakeTransport();
+    const report = await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: fake } });
+
+    expect(JSON.parse(readFileSync(claimFile, 'utf8'))).toEqual({ pid: process.pid, at: freshAt });
+    expect(entryOf(world, key).state).toBe('queued');
+    expect(sends(fake)).toEqual([]);
+    expect(report.lines).toContainEqual({ key, channel: 'telegram', state: 'queued', note: 'held by another drain' });
+  });
+
   it('queues the text form for a Slack label over 75 characters', async () => {
     const world = botWorld();
     const long = 'a'.repeat(80);
@@ -179,6 +360,42 @@ describe('bots channel queue', () => {
     const sent = sends(fake);
     expect(sent).toHaveLength(1);
     expect(sent[0]?.intent).toMatchObject({ kind: 'text', choices: null });
+  });
+
+  it('measures the Slack cap against the drawn label', async () => {
+    // 74 code points plus the number and its two spaces is 77, over the 75 cap.
+    const over = 'a'.repeat(74);
+    const overWorld = botWorld();
+    const overRun = await parked(overWorld, 'ask-slack-over', '{targets: [slack:C0123ABCD]}', `STUB:decide=Which channel?\nSTUB:option=email\nSTUB:option=${over}\n`);
+    const overEntry = entryOf(overWorld, noticeKey(overRun.runId, 'slack'));
+    expect(overEntry.text.endsWith(`\n\nReply with a number:\n1  email\n2  ${over}`)).toBe(true);
+    expect(overEntry.text).not.toContain('Press a button');
+
+    const overFake = fakeTransport({ name: 'slack' });
+    await drainQueue({ stateRoot: overWorld.stateRoot, identity: IDENTITY, transports: { slack: overFake }, hooks: hooks(overWorld) });
+    const overSent = sends(overFake);
+    expect(overSent).toHaveLength(1);
+    expect(overSent[0]?.intent).toMatchObject({ kind: 'text', choices: null });
+
+    // 70 code points plus the number and its two spaces is 73, inside the cap.
+    const under = 'b'.repeat(70);
+    const underWorld = botWorld();
+    const underRun = await parked(underWorld, 'ask-slack-under', '{targets: [slack:C0123ABCD]}', `STUB:decide=Which channel?\nSTUB:option=email\nSTUB:option=${under}\n`);
+    const underEntry = entryOf(underWorld, noticeKey(underRun.runId, 'slack'));
+    expect(underEntry.text.endsWith('\n\nPress a button to answer.')).toBe(true);
+    expect(underEntry.text).not.toContain('Reply with a number');
+
+    const underFake = fakeTransport({ name: 'slack' });
+    await drainQueue({ stateRoot: underWorld.stateRoot, identity: IDENTITY, transports: { slack: underFake }, hooks: hooks(underWorld) });
+    const underSent = sends(underFake);
+    expect(underSent).toHaveLength(1);
+    expect(underSent[0]?.intent).toMatchObject({ kind: 'buttons', choices: ['email', under] });
+  });
+
+  it('draws a button label from the channel contract', () => {
+    expect(BUTTON_LABEL_MAX).toEqual({ slack: 75 });
+    expect(drawnButtonLabels(['YES', 'NO'])).toEqual(['YES', 'NO']);
+    expect(drawnButtonLabels(['email', 'chat'])).toEqual(['1  email', '2  chat']);
   });
 
   it('waits the backoff ladder', async () => {

@@ -268,9 +268,10 @@ export function createTerminalTransport(options: TerminalTransportOptions): Term
     const open = options.listOpen();
     const reply = parseReply(line);
 
-    // A bare answer belongs to the newest open prompt, because that is the one the person just read.
-    if (reply.kind !== 'chat' && open.length > 0) {
-      const newest = open[0];
+    // A bare answer belongs to the newest prompt the person has read, so a prompt that arrived since the last refresh is never answered.
+    const seen = open.filter((prompt) => printed.has(prompt.itemId));
+    if (reply.kind !== 'chat' && seen.length > 0) {
+      const newest = seen[0];
       const choices = choicesFor({ options: newest.options });
       const yesNo = choices.length === 2 && choices[0] === 'YES' && choices[1] === 'NO';
       const highest = choices.length;

@@ -332,6 +332,21 @@ describe('disabled default', () => {
     expect(world.scheduler.loaded.has(label)).toBe(false);
   });
 
+  it('holds a bot that gains a cron trigger after a grant-only install', () => {
+    const world = installWorld();
+    mkdirSync(join(world.checkoutRoot, 'bots', 'by-hand'), { recursive: true });
+    writeFileSync(join(world.checkoutRoot, 'bots', 'by-hand', 'BOT.md'), ['---', 'id: by-hand', 'trigger: {kind: manual}', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Body.', ''].join('\n'));
+    const granted = mustInstall(world, 'by-hand', { fullAccess: true });
+    expect(granted.record.labels).toEqual([]);
+    expect(granted.hold).toBeNull();
+
+    writeFileSync(join(world.checkoutRoot, 'bots', 'by-hand', 'BOT.md'), cronBot('by-hand'));
+    const report = mustInstall(world, 'by-hand');
+    expect(report.hold).toBe('first-install');
+    expect(report.steps.map((step) => step.step)).toContain('disable');
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'by-hand')?.hold).toBe('first-install');
+  });
+
   it('boots a held label out again when the host loads it anyway', () => {
     const world = installWorld();
     world.scheduler.loadsDisabled = true;
@@ -417,6 +432,28 @@ describe('preflight', () => {
     writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-nothing'));
     const { checker: _stub, ...realChecker } = world.seams;
     expectRefusal(world, world.input('digest', { seams: realChecker }), 'checker-failed');
+  }, 60_000);
+
+  it('refuses a cron start under the floor at the real checker as the floor refusal', () => {
+    const world = installWorld();
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *'));
+    const { checker: _stub, ...realChecker } = world.seams;
+    const input = world.input('digest', { seams: realChecker });
+    expectRefusal(world, input, 'routine-floor-15-minutes');
+    expect(installSchedule(input)).toMatchObject({ detail: expect.stringMatching(/^bots\/digest\/BOT\.md: /) });
+  }, 60_000);
+
+  it('refuses a cron start under the floor when another bot in the checkout is under it too', () => {
+    const world = installWorld();
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *'));
+    mkdirSync(join(world.checkoutRoot, 'bots', 'notes'), { recursive: true });
+    writeFileSync(join(world.checkoutRoot, 'bots', 'notes', 'BOT.md'), cronBot('notes', '*/14 * * * *'));
+    const { checker: _stub, ...realChecker } = world.seams;
+    const input = world.input('digest', { seams: realChecker });
+    expectRefusal(world, input, 'routine-floor-15-minutes');
+    const result = installSchedule(input);
+    expect(result).toMatchObject({ detail: expect.stringMatching(/^bots\/digest\/BOT\.md: /) });
+    expect(!result.ok && result.detail).not.toContain('bots/notes/BOT.md');
   }, 60_000);
 
   it('refuses a posture the runner would refuse at the real checker, naming it', () => {

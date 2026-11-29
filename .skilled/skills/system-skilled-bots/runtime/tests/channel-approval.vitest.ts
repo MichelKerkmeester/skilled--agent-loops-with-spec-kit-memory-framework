@@ -18,6 +18,7 @@ import {
   answerFromChat,
   approvalsFile,
   readApprovalIndex,
+  removePromptEntry,
   replyAmbiguous,
   writePromptEntry,
 } from '../lib/channel-approval.js';
@@ -490,5 +491,80 @@ describe('bots channel approval', () => {
     expect(second.value.answer).toBeNull();
 
     expect(ask(made, { channel: 'signal', conversation: direct, answer: a.fn, text: 'hello' })).toEqual({ kind: 'chat' });
+  });
+
+  it('keeps the first chat a prompt reached', () => {
+    const made = world();
+    const i = item(made, ['merge', 'open a PR']);
+    prompt(made, i.id, 'telegram', '81234567');
+    prompt(made, i.id, 'signal', '99887766');
+
+    const after = readApprovalIndex(made.stateRoot, IDENTITY);
+    if (!after.ok) throw new Error(after.reason);
+    expect(after.value.index.prompts[i.id]).toMatchObject({ channel: 'telegram', conversation: '81234567' });
+  });
+
+  it('removes a failed prompt only for the chat that failed', () => {
+    // A's send fails for good before B is prompted, so B's write is the first entry the item holds.
+    const first = world();
+    const i = item(first, ['merge', 'open a PR']);
+    const a = answerer(first);
+    prompt(first, i.id, 'telegram', '81234567');
+
+    const removedA = removePromptEntry(first.stateRoot, IDENTITY, i.id, { channel: 'telegram', conversation: '81234567' });
+    if (!removedA.ok) throw new Error(removedA.reason);
+    expect(removedA.value).toBe(true);
+
+    prompt(first, i.id, 'signal', '99887766');
+    const heldB = readApprovalIndex(first.stateRoot, IDENTITY);
+    if (!heldB.ok) throw new Error(heldB.reason);
+    expect(heldB.value.index.prompts[i.id]).toMatchObject({ channel: 'signal', conversation: '99887766' });
+
+    expect(
+      ask(first, {
+        channel: 'signal',
+        conversation: { id: '99887766', isGroup: false },
+        actionId: actionIdFor(i.id, 1),
+        answer: a.fn,
+      }),
+    ).toMatchObject({ kind: 'reply', text: REPLIES.M07({ choice: '1', itemId: i.id, actor: 'ada' }) });
+
+    // B's send fails after A holds the entry, so A keeps it and A can still answer.
+    const second = world();
+    const j = item(second, ['merge', 'open a PR']);
+    const b = answerer(second);
+    prompt(second, j.id, 'telegram', '81234567');
+    prompt(second, j.id, 'signal', '99887766');
+
+    const removedB = removePromptEntry(second.stateRoot, IDENTITY, j.id, { channel: 'signal', conversation: '99887766' });
+    if (!removedB.ok) throw new Error(removedB.reason);
+    expect(removedB.value).toBe(false);
+
+    const heldA = readApprovalIndex(second.stateRoot, IDENTITY);
+    if (!heldA.ok) throw new Error(heldA.reason);
+    expect(heldA.value.index.prompts[j.id]).toMatchObject({ channel: 'telegram', conversation: '81234567' });
+
+    expect(
+      ask(second, {
+        channel: 'telegram',
+        conversation: { id: '81234567', isGroup: false },
+        actionId: actionIdFor(j.id, 2),
+        answer: b.fn,
+      }),
+    ).toMatchObject({ kind: 'reply', text: REPLIES.M07({ choice: '2', itemId: j.id, actor: 'ada' }) });
+  });
+
+  it('replaces an expired entry with the next chat', () => {
+    const made = world();
+    const i = item(made, ['merge', 'open a PR']);
+    prompt(made, i.id, 'telegram', '81234567');
+    const later = new Date(Date.parse(i.expiresAt) + 1000);
+    prompt(made, i.id, 'signal', '99887766', later);
+
+    // The next chat's entry carries the item's own expiry, so the file is read rather than swept.
+    const file = JSON.parse(readFileSync(approvalsFile(made.stateRoot, IDENTITY), 'utf8')) as {
+      prompts: Record<string, { channel: string; conversation: string }>;
+    };
+    expect(file.prompts[i.id]).toMatchObject({ channel: 'signal', conversation: '99887766' });
   });
 });

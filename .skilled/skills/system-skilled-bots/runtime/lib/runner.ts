@@ -1505,6 +1505,9 @@ async function runSeeded(
       prompt = placed.value;
     }
 
+    // A request that carries a conversation id is the only one whose prompt holds a conversation block, so only it may be cut.
+    const conversationRequest = (request.kind === 'queued' || request.kind === 'resume') && (request.conversationId ?? '') !== '';
+
     if (prompt === null) {
       const built = buildBotPrompt({
         body: definition.body,
@@ -1515,6 +1518,7 @@ async function runSeeded(
         memoryBlocks: memory.map(({ block }) => block),
         skillBlocks: renderSkillsPrompt(context.skilledTree, loadedSkills),
         requestPrompt,
+        conversation: conversationRequest,
       });
       if (!built.ok) {
         settleUnusedTree(seed, tree, false, context.checkoutRoot, env);
@@ -1523,7 +1527,7 @@ async function runSeeded(
       prompt = built.value;
     } else {
       // A resumed run joins its prompt from the parked record and never through the builder, so the bound is checked here.
-      const fitted = checkPromptBudget(prompt);
+      const fitted = checkPromptBudget(prompt, 'resume', conversationRequest);
       if (!fitted.ok) {
         settleUnusedTree(seed, tree, parkedTree !== null && parkedTree.value !== null, context.checkoutRoot, env);
         return refusalRecord(context.stateRoot, seed, 'prompt-over-budget', fitted.detail ?? null, resumeItem?.id ?? null, nonce);
@@ -1670,7 +1674,7 @@ async function runSeeded(
     } else {
       const reason = outcome.reason ?? 'error';
       exit = { reason, class: outcome.class, needsYouItemId: null, refusal: null };
-      result = { kind: 'failed', reason, class: outcome.class, runId, recordPath: null, recursionGuard: outcome.runnerExit !== 0 };
+      result = { kind: 'failed', reason, class: outcome.class, runId, recordPath: null, recursionGuard: outcome.runnerExit === EXIT_CODES.recursionGuard };
     }
 
     // One result event per run, keyed by the run id. A failed write is
@@ -1753,6 +1757,10 @@ async function runSeeded(
       // The answer resumes this run in this same tree, so the tree waits with the item.
       seed.evidence.worktree = { ...seed.evidence.worktree, disposition: 'kept', keptReason: AWAITING_DECISION_KEPT_REASON };
       observe(seed, 'worktree', 'kept', { reason: AWAITING_DECISION_KEPT_REASON });
+    } else if (tree !== null && seed.evidence.worktree && parkedTree !== null && parkedTree.value !== null && !outcome.dispatched) {
+      // A resumed run whose dispatch started no child keeps the tree its answer resumes in,
+      // because the retry is refused without it.
+      settleUnusedTree(seed, tree, true, context.checkoutRoot, env);
     } else if (tree !== null && seed.evidence.worktree) {
       const finished = finishBotWorktree(context.checkoutRoot, tree, env);
       const detail = [seed.evidence.worktree.detail, finished.detail].filter((part): part is string => part !== null && part !== '').join('; ');

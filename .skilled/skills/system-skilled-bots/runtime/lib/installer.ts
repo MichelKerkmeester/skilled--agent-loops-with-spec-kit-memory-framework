@@ -592,6 +592,14 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
   const checked = seams.checker(checkoutRoot, env);
   if (checked.exitCode !== 0) {
     const failures = checked.lines.filter((line) => line.startsWith('FAIL:'));
+    // This bot's own floor line decides the refusal, so another bot's floor line in the same
+    // checkout does not fold it into checker-failed.
+    const floorName = 'FAIL: routine-floor-15-minutes: ';
+    const ownFloor = `${floorName}bots/${input.botId}/BOT.md: `;
+    const floorLine = failures.find((line) => line.startsWith(ownFloor));
+    if (floorLine !== undefined) {
+      return { ok: false, reason: 'routine-floor-15-minutes', detail: floorLine.slice(floorName.length) };
+    }
     return { ok: false, reason: 'checker-failed', detail: failures.join('; ') || `exit ${checked.exitCode}` };
   }
   let bytes: Buffer;
@@ -1021,10 +1029,12 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
   const disabled = disabledLabels(seams);
   if (!disabled.ok) return disabled;
   const previous = readInstallRecord(pre.stateRoot, pre.identity, input.botId);
+  // A record with no labels is a grant recorded for a bot with no job file, so it answers like no record at all.
+  const previousJob = previous !== null && previous.labels.length > 0 ? previous : null;
   const labelDisabled = disabled.value.get(pre.label) === true;
   // A hold the installer set itself is not a kill switch. With no record there
   // is no reinstall to stop: the label stays disabled under a first-install hold.
-  if (labelDisabled && previous !== null && previous.hold !== 'first-install' && previous.hold !== 'definition') {
+  if (labelDisabled && previousJob !== null && previousJob.hold !== 'first-install' && previousJob.hold !== 'definition') {
     return {
       ok: false,
       reason: 'label-kill-switch',
@@ -1038,7 +1048,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     return { ok: false, reason: 'label-held-by-clone', detail: `${pre.label} is installed from ${clone}; uninstall it there first. Nothing changed` };
   }
 
-  let hold: Hold | null = previous === null ? 'first-install' : previous.hold;
+  let hold: Hold | null = previousJob === null ? 'first-install' : previousJob.hold;
   if (hold === null && pre.definition?.enabled === false) hold = 'definition';
 
   // The hold is set before the job file lands, so a login in between still skips it.

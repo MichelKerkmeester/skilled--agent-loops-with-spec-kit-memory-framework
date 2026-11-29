@@ -33,6 +33,7 @@ import {
   listClaimed,
   listInbox,
   MALFORMED_REQUEST_REASON,
+  orphanedClaimDetail,
   queueFolders,
   quarantineRequest,
   readClaimed,
@@ -101,6 +102,12 @@ export const HELD_REASON = 'held-needs-you';
 
 /** The quarantine reason of a request whose target is another repository. */
 export const TARGET_MISMATCH_REASON = 'target-mismatch';
+
+/**
+ * The quarantine reason of a claimed request whose drain is gone. It is never
+ * re-run, because the dead drain may already have dispatched it.
+ */
+export const ORPHANED_CLAIM_REASON = 'claim-orphaned';
 
 /** Refusals that would hit every request alike, so the pass stops instead of quarantining. */
 const ENVIRONMENT_CAUSES = new Set(['identity-unknown', 'run-folder-refused']);
@@ -227,6 +234,15 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
 
   const claimedAtStart = listClaimed(folders);
   const lines: DrainLine[] = [];
+  // A claim whose drain died is quarantined rather than re-run, because that drain may already have dispatched it.
+  for (const name of claimedAtStart) {
+    const detail = orphanedClaimDetail(folders, name);
+    if (detail === null) continue;
+    const requestId = name.replace(/\.json$/, '');
+    const moved = quarantineRequest(folders, name, requestId, ORPHANED_CLAIM_REASON, detail);
+    if (!moved.ok) return moved;
+    lines.push({ requestId, outcome: 'quarantined', reason: ORPHANED_CLAIM_REASON, runId: null, run: null, reply: null });
+  }
   const wanted = input.requestIds === undefined ? null : new Set(input.requestIds);
   for (const name of listInbox(folders)) {
     if (wanted !== null && !wanted.has(name.replace(/\.json$/, ''))) continue;
@@ -283,8 +299,16 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     }
     switch (route.kind) {
       case 'stop': {
-        const released = releaseClaim(folders, name);
-        if (!released.ok) return released;
+        // A chat request is never put back, because a second dispatch would answer the conversation twice.
+        if (request.source === CHAT_SOURCE) {
+          const quarantine: Route = { kind: 'quarantine', reason: lastCause(outcome), detail: null };
+          const moved = quarantineRequest(folders, name, request.id, quarantine.reason, quarantine.detail);
+          if (!moved.ok) return moved;
+          lines.push({ requestId: request.id, outcome: 'quarantined', reason: quarantine.reason, runId, run: outcome, reply: appendReply(stateRoot, identity, request, outcome, quarantine) });
+        } else {
+          const released = releaseClaim(folders, name);
+          if (!released.ok) return released;
+        }
         return { ok: false, reason: 'drain-stopped', detail: route.detail };
       }
       case 'done': {
