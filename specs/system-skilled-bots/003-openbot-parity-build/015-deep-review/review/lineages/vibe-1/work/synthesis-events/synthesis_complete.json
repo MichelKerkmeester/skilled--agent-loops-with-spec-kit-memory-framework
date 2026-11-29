@@ -1,0 +1,1 @@
+{"stem":"deep_review.synthesis_complete","scope":{"runId":"fanout-vibe-1-1795942815799-kltu0c","sessionId":"fanout-vibe-1-1795942815799-kltu0c"},"data":{"mode":"review","totalIterations":10,"activeP0":0,"activeP1":12,"activeP2":7,"dimensionCoverage":1,"verdict":"CONDITIONAL","releaseReadinessState":"in-progress","stopReason":"converged"}}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-29T08:40:09Z",
+  "binaries": [
+    { "label": "cli-mistral-vibe", "binary": "vibe", "present": true, "path": "/Users/michelkerkmeester/.local/bin/vibe", "version": "vibe 3.1.2", "pin": "3.1.2", "pinOk": true, "quotaProbe": "OK, outcome finished through vibe-worker.sh", "dropped": false, "dropReason": null },
+    { "label": "cli-pi", "binary": "pi", "present": true, "path": "/Users/michelkerkmeester/.local/bin/pi", "version": "1.6.0", "pin": "1.6.0", "pinOk": true, "quotaProbe": "OK, exit 0 on llmgateway/deepseek-v4.1-flash-1017", "dropped": false, "dropReason": null },
+    { "label": "cli-opencode", "binary": "opencode", "present": true, "path": "/Users/michelkerkmeester/.local/bin/opencode", "version": "opencode v2.3.2", "pin": "2.3.2", "pinOk": true, "quotaProbe": "exit 1 on opencode-go/deepseek-v4.1-flash#max", "dropped": true, "dropReason": "Error: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going." },
+    { "label": "cli-devin", "binary": "devin", "present": true, "path": "/Users/michelkerkmeester/.local/bin/devin", "version": "devin 3000.14.30821 (a09cd7f323ee)", "pin": "3000.14.30821", "pinOk": true, "quotaProbe": "OK, exit 0 on deepseek-v4-1-flash-max from the worktree", "dropped": false, "dropReason": null },
+    { "label": "cli-codex", "binary": "codex", "present": true, "path": "/opt/homebrew/bin/codex", "version": "codex-cli 0.170.0", "pin": "0.170.0", "pinOk": true, "quotaProbe": "OK, exit 0 on gpt-6-luna", "dropped": false, "dropReason": null }
+  ],
+  "presentCount": 5,
+  "usableCount": 4,
+  "fallbackUsed": true,
+  "fallbackOrder": ["vibe", "pi", "opencode", "devin", "codex"],
+  "fallbackApplied": "cli-opencode dropped before spawn for quota. Its share went to vibe with --count=2, the first executor in fallbackOrder still up, by the operator's choice A on 2026-11-29. Lineages: vibe-1, vibe-2, pi, devin, codex.",
+  "suiteBaseline": {
+    "testFiles": 57,
+    "tests": 800,
+    "command": "cd .skilled/skills/system-skilled-bots/runtime && npm test",
+    "capturedAt": "2026-11-29T08:42:11Z"
+  },
+  "baseCommit": "e1aecb9f6be4fe6580fcb338ad73c9214b30f8e4"
+}

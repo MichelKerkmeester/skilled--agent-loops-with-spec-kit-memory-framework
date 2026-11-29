@@ -206,6 +206,22 @@ export const INTENT_CAPABILITY: Readonly<Record<ChannelIntentKind, CapabilityKey
   text: 'sendText', buttons: 'buttons', edit: 'edit', react: 'react', file: 'file',
 });
 
+/** The longest button label each channel draws, in code points. A channel with no row has no cap. Slack caps a button label at 75. */
+export const BUTTON_LABEL_MAX: Readonly<Partial<Record<ChannelName, number>>> = Object.freeze({ slack: 75 });
+
+/**
+ * The label of each button a prompt draws.
+ *
+ * A yes and no prompt keeps the two words, because the words are the answer.
+ * Every other prompt numbers its choices with two spaces after the number, so
+ * the number a person reads is the number a typed reply sends and the two
+ * spaces keep the label clear of the number at a glance.
+ */
+export function drawnButtonLabels(choices: readonly string[]): string[] {
+  if (choices.length === 2 && choices[0] === 'YES' && choices[1] === 'NO') return [...choices];
+  return choices.map((choice, index) => `${index + 1}  ${choice}`);
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 3. UNSUPPORTED RESULT
 // ───────────────────────────────────────────────────────────────────

@@ -458,6 +458,7 @@ describe('memory block', () => {
       specFolder: null,
       memoryBlocks: [shared],
       requestPrompt: conversation(40),
+      conversation: true,
     }));
     expect(cut.length).toBeLessThanOrEqual(PROMPT_BUDGET_CHARS);
     expect(cut).not.toContain('<human> 0 ');
@@ -471,9 +472,35 @@ describe('memory block', () => {
       specFolder: null,
       memoryBlocks: [shared],
       requestPrompt: conversation(2),
+      conversation: true,
     }));
     expect(gone.split('\n')).not.toContain(REQUEST_PROMPT_HEADER);
     expect(gone).not.toContain('<conversation');
+  });
+
+  it('refuses an over-budget prompt that opens with a conversation tag unless the request is a conversation', () => {
+    const shared = fixtureBlock(SHARED_MEMORY, 'shared.md');
+    const block = conversation(40);
+
+    const plain = buildBotPrompt({ body: MEMORY_BODY, specFolder: null, memoryBlocks: [shared], requestPrompt: block });
+    expect(plain).toMatchObject({ ok: false, reason: 'prompt-over-budget' });
+    if (plain.ok) throw new Error('refusal-expected');
+    expect(plain.detail).toMatch(/^request-prompt at \d+ of 32000 characters$/);
+    expect(plain).not.toHaveProperty('value');
+
+    const chat = promptOf(buildBotPrompt({
+      body: MEMORY_BODY,
+      specFolder: null,
+      memoryBlocks: [shared],
+      requestPrompt: block,
+      conversation: true,
+    }));
+    expect(chat.length).toBeLessThanOrEqual(PROMPT_BUDGET_CHARS);
+    expect(chat).not.toContain('<human> 0 ');
+
+    const parked = `${REQUEST_PROMPT_HEADER}\n${block}`;
+    expect(checkPromptBudget(parked)).toMatchObject({ ok: false, reason: 'prompt-over-budget' });
+    expect(checkPromptBudget(parked, 'resume', true).ok).toBe(true);
   });
 });
 

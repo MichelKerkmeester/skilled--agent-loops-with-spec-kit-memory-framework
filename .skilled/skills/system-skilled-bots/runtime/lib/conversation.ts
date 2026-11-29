@@ -582,7 +582,13 @@ export function prepareHumanMessage(input: {
   // A definition that does not parse is not checked here: its run refuses after the append, and the drain appends that refusal as the reply.
   const definition = readDefinition(join(input.checkoutRoot, 'bots', botId, 'BOT.md'));
   if (definition.ok) {
-    const composed = buildBotPrompt({ body: definition.value.body, specFolder: definition.value.specFolder, requestPrompt: block });
+    // The request prompt is always a conversation block, so the budget may cut it from its oldest message rather than refuse the message.
+    const composed = buildBotPrompt({
+      body: definition.value.body,
+      specFolder: definition.value.specFolder,
+      requestPrompt: block,
+      conversation: true,
+    });
     if (!composed.ok) return composed;
   }
   return { ok: true, value: { path: path.value, message, block, botId } };

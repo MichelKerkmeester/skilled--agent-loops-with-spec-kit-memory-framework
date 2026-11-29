@@ -65,7 +65,7 @@ const USAGE = [
   '                 and needs a tty unless it is you; --scope records what the',
   '                 answer grants, once or deny, and a NO with no --scope records',
   '                 deny; always and conversation are refused grant-scope-unsupported',
-  '                 because no rule store lands',
+  '                 because stored approval rules are not supported',
   '  skill propose <run-id> [--name <skill-name>]',
   '                 write a draft SKILL.md and a proposal.json from one finished run',
   '                 into the state root and raise one review item to answer with',
@@ -265,7 +265,7 @@ function checkActorOptions(parsed) {
   if (given && !ACTOR_PATTERN.test(actor)) return { message: '--as takes a name' };
   if (isAnswer && options.scope !== undefined) {
     // The refusal stays a parse refusal at exit 2, and its detail says why a standing allow cannot be recorded.
-    if (UNSUPPORTED_SCOPES.has(options.scope)) return { message: 'grant-scope-unsupported: no rule store lands in this phase' };
+    if (UNSUPPORTED_SCOPES.has(options.scope)) return { message: 'grant-scope-unsupported: stored approval rules are not supported, answer with --scope once or --scope deny' };
     if (!ANSWER_SCOPES.has(options.scope)) return { message: '--scope takes once or deny' };
   }
   const me = osUser();
@@ -664,6 +664,7 @@ function answerVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
     resolveEnv,
     surface: 'terminal',
     actor: parsed.options.as === undefined ? undefined : parsed.options.as.trim(),
+    scheduled: process.env[SCHEDULED_FIRE_ENV] === '1',
     scope: parsed.options.scope,
   });
   if (!result.ok) {
@@ -1296,7 +1297,7 @@ function drainHooks(approval, stateRoot, identity) {
       const written = approval.writePromptEntry({ stateRoot, identity, itemId: entry.itemId, channel: entry.channel, conversation: entry.conversationId });
       return written.ok ? { ok: true, value: { choices: written.value.choices } } : written;
     },
-    afterFailed: (entry) => { approval.removePromptEntry(stateRoot, identity, entry.itemId); },
+    afterFailed: (entry) => { approval.removePromptEntry(stateRoot, identity, entry.itemId, { channel: entry.channel, conversation: entry.conversationId }); },
   };
 }
 

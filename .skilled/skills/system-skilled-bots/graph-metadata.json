@@ -152,7 +152,9 @@
     "bot once",
     "skill from the finished bot run",
     "skill from the bot run",
-    "bot routines"
+    "bot routines",
+    "schedule the bot",
+    "installed bots"
   ],
   "derived": {
     "trigger_phrases": [
@@ -346,7 +348,9 @@
     "apps a bot may reach",
     "what every bot is doing",
     "routine bots with their failure streak",
-    "where the bot ran"
+    "where the bot ran",
+    "schedule the bot",
+    "installed bots"
   ],
   "intent_signals_keep": [
     "drain the bot",

@@ -577,7 +577,10 @@ export function createWhatsAppTransport(options: WhatsAppTransportOptions): What
     if (!failed.ok) throw new Error(`${failed.reason}: ${failed.detail ?? ''}`);
 
     if (failed.value.moved && failed.value.itemId !== null) {
-      removePromptEntry(options.stateRoot, options.identity, failed.value.itemId);
+      const chat = failed.value.conversationId === null
+        ? undefined
+        : { channel: CHANNEL, conversation: failed.value.conversationId };
+      removePromptEntry(options.stateRoot, options.identity, failed.value.itemId, chat);
     }
   };
 

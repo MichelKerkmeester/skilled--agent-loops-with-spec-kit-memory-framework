@@ -1,0 +1,34 @@
+{
+  "stem": "deep_review.terminal_gates_recorded",
+  "scope": {
+    "runId": "fanout-vibe-2-1795942815799-kltu0c",
+    "sessionId": "fanout-vibe-2-1795942815799-kltu0c",
+    "generation": 1,
+    "iterationId": "iteration-13"
+  },
+  "data": {
+    "stopReason": "converged",
+    "gateResults": [
+      {
+        "gateId": "evidence",
+        "status": "pass",
+        "reasonCode": "all-findings-cited",
+        "evidenceDigest": "94c73169956f195283ce761c1f990ef1995c70e9056de3e316f92810bfc1c5da"
+      },
+      {
+        "gateId": "scope",
+        "status": "pass",
+        "reasonCode": "all-findings-in-scope",
+        "evidenceDigest": "f8f2f323d5435585126e9405c4ca75a0d3f998902bf5ac31a4b72f66272ceb79"
+      },
+      {
+        "gateId": "coverage",
+        "status": "pass",
+        "reasonCode": "coverage-complete",
+        "evidenceDigest": "f81df440fadc860dfd0106c4056a555e0f9e337eb4b427b7c6ab0b988641d8dc"
+      }
+    ],
+    "failedRequiredGateIds": [],
+    "appendPosition": 13
+  }
+}

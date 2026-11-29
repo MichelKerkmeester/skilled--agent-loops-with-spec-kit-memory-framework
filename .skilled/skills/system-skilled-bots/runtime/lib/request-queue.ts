@@ -21,7 +21,7 @@
 // the scheduled drain job watches.
 
 import { randomBytes } from 'node:crypto';
-import { readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { readDefinition } from './definition.js';
@@ -50,6 +50,14 @@ export const MALFORMED_REQUEST_REASON = 'malformed-request';
 
 const FILE_MODE = 0o600;
 const REASON_SUFFIX = '.reason.json';
+const OWNER_SUFFIX = '.owner.json';
+
+/**
+ * How long a claimed request with no owner sidecar is given before it reads as
+ * orphaned. A claim from before owners were recorded has no sidecar, so only
+ * the age of its claimed file can say the drain that took it is gone.
+ */
+const CLAIM_GRACE_MS = 5 * 60_000;
 
 type QueueFolders = IdentityStatePaths['requests'];
 
@@ -75,6 +83,12 @@ export interface QuarantineReason {
   reason: string;
   detail: string | null;
   quarantinedAt: string;
+}
+
+/** The owner a claim records in its sidecar: the drain's pid and when it claimed the request. */
+interface ClaimOwner {
+  pid: number;
+  claimedAt: string;
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -260,16 +274,94 @@ export function listInbox(folders: QueueFolders): string[] {
 
 /** Every entry in the claimed folder: requests a drain took and has not finished. */
 export function listClaimed(folders: QueueFolders): string[] {
-  return listFolder(folders.claimed);
+  return listFolder(folders.claimed).filter((name) => !name.endsWith(OWNER_SUFFIX));
+}
+
+/** The owner sidecar of one claimed request. */
+function ownerFile(folders: QueueFolders, name: string): string {
+  return join(folders.claimed, `${name}${OWNER_SUFFIX}`);
+}
+
+/** The pid a sidecar names, or null when the file is missing or names none. */
+function ownerPid(path: string): number | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(path, 'utf8'));
+  } catch {
+    return null;
+  }
+  const pid = (parsed as { pid?: unknown } | null)?.pid;
+  return typeof pid === 'number' && Number.isInteger(pid) && pid > 0 ? pid : null;
+}
+
+/** Whether a process is still running. A process this user may not signal still exists, so only a missing one reads as gone. */
+function pidAlive(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error: unknown) {
+    return (error as NodeJS.ErrnoException | null)?.code === 'EPERM';
+  }
+}
+
+/**
+ * Write the owner sidecar of a claim. A sidecar already there belongs to a
+ * claim in flight, unless its drain died before the rename, which leaves the
+ * request in the watched folder and the sidecar stale.
+ */
+function writeOwner(folders: QueueFolders, name: string): Result<string> {
+  const path = ownerFile(folders, name);
+  const owner: ClaimOwner = { pid: process.pid, claimedAt: new Date().toISOString() };
+  const text = `${JSON.stringify(owner, null, 2)}\n`;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      writeFileSync(path, text, { flag: 'wx', mode: FILE_MODE });
+      return { ok: true, value: path };
+    } catch (error: unknown) {
+      if (errorCode(error) !== 'EEXIST') return { ok: false, reason: 'claim-owner-failed', detail: errorCode(error) };
+      const pid = ownerPid(path);
+      if (pid !== null && pidAlive(pid)) return { ok: false, reason: 'claim-lost' };
+      rmSync(path, { force: true });
+    }
+  }
+  return { ok: false, reason: 'claim-lost' };
+}
+
+/** Remove the owner sidecar of a claim that has left the claimed folder. */
+function removeOwner(folders: QueueFolders, name: string): void {
+  rmSync(ownerFile(folders, name), { force: true });
 }
 
 /**
  * Claim one entry by renaming it out of the watched folder before anything reads it.
+ * The claim writes an owner sidecar first, so a later pass can tell a live claim from one a dead drain left behind.
+ * The sidecar leaves with the request, so a claimed entry with no owner is a claim from before owners were recorded.
  *
  * @returns The claimed path, or `claim-lost` when another consumer renamed it first.
  */
 export function claimRequest(folders: QueueFolders, name: string): Result<string> {
-  return move(join(folders.inbox, name), join(folders.claimed, name), 'claim-lost');
+  const owner = writeOwner(folders, name);
+  if (!owner.ok) return owner;
+  const claimed = move(join(folders.inbox, name), join(folders.claimed, name), 'claim-lost');
+  if (!claimed.ok) rmSync(owner.value, { force: true });
+  return claimed;
+}
+
+/**
+ * Why a claimed request has no live owner, or null when its drain is still
+ * running. A claim from before owners were recorded has no sidecar, so only
+ * the age of its claimed file can say the drain that took it is gone.
+ */
+export function orphanedClaimDetail(folders: QueueFolders, name: string, now: Date = new Date()): string | null {
+  const pid = ownerPid(ownerFile(folders, name));
+  if (pid !== null) return pidAlive(pid) ? null : `pid ${pid}`;
+  let claimedAt: number;
+  try {
+    claimedAt = statSync(join(folders.claimed, name)).mtimeMs;
+  } catch {
+    return null;
+  }
+  return now.getTime() - claimedAt > CLAIM_GRACE_MS ? 'no owner' : null;
 }
 
 /** Read and validate a claimed entry. Nothing here dispatches it. */
@@ -294,12 +386,16 @@ export function readClaimed(folders: QueueFolders, name: string): Result<QueuedR
 
 /** Move a claimed request that ran to `done/`. */
 export function finishRequest(folders: QueueFolders, name: string): Result<string> {
-  return move(join(folders.claimed, name), join(folders.done, name), 'request-vanished');
+  const moved = move(join(folders.claimed, name), join(folders.done, name), 'request-vanished');
+  if (moved.ok) removeOwner(folders, name);
+  return moved;
 }
 
 /** Put a claimed request back unchanged, for a pass that stops before running it. */
 export function releaseClaim(folders: QueueFolders, name: string): Result<string> {
-  return move(join(folders.claimed, name), join(folders.inbox, name), 'request-vanished');
+  const moved = move(join(folders.claimed, name), join(folders.inbox, name), 'request-vanished');
+  if (moved.ok) removeOwner(folders, name);
+  return moved;
 }
 
 /**
@@ -314,7 +410,9 @@ export function retryRequest(folders: QueueFolders, name: string, request: Queue
   } catch (error: unknown) {
     return { ok: false, reason: 'queue-move-failed', detail: errorCode(error) };
   }
-  return move(claimed, join(folders.inbox, name), 'request-vanished');
+  const moved = move(claimed, join(folders.inbox, name), 'request-vanished');
+  if (moved.ok) removeOwner(folders, name);
+  return moved;
 }
 
 /** The reason file of a quarantined entry. */
@@ -340,7 +438,9 @@ export function quarantineRequest(
   } catch (error: unknown) {
     return { ok: false, reason: 'queue-move-failed', detail: errorCode(error) };
   }
-  return move(join(folders.claimed, name), join(folders.quarantine, name), 'request-vanished');
+  const moved = move(join(folders.claimed, name), join(folders.quarantine, name), 'request-vanished');
+  if (moved.ok) removeOwner(folders, name);
+  return moved;
 }
 
 /** Whether one more failure of a request has reached the retry bound. */

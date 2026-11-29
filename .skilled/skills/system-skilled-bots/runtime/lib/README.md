@@ -71,7 +71,7 @@ Allowed direction: a contracts module imports no `lib/` module outside its own g
 | `posture.ts` | Runner and dispatch | `validatePosture` refuses an isolation and sandbox pair the chosen executor kind cannot honor. The `native` kind is never admitted. |
 | `result-ledger.ts` | Runner and dispatch | Writes each run's single result event through the deep-loop mode append gateway, keyed so a resent event is stored once. |
 | `isolation.ts` | Isolation and delivery | `createBotWorktree` and `finishBotWorktree` give a worktree bot its own tree through sk-git's numbering script, never through git branch primitives. A tree holding only gitignored changes is kept as `ignored-changes`, because removing it would delete them. `checkoutBranch` reads the checkout branch of a shared run once and returns null on a detached HEAD or a failed read, never a refusal. |
-| `delivery.ts` | Isolation and delivery | `deliverRecord` tells a run's declared targets what happened, at most once. The one channel is `desktop`, sent through `osascript`. |
+| `delivery.ts` | Isolation and delivery | `deliverRecord` tells a run's declared targets what happened, at most once. It sends `desktop` through `osascript` and hands `telegram`, `slack`, `signal` and `whatsapp` targets to `channel-queue.ts`. |
 | `request-record.ts` | Request pipeline | Builds and validates a `run` or `resume` request. The idempotency key comes from the event source and id, never a hash of the body. |
 | `request-queue.ts` | Request pipeline | File queue keyed by identity. Every state change is one rename between sibling folders, so only one consumer can claim a request. |
 | `request-drain.ts` | Request pipeline | `drainQueue` claims each request, hands it to the runner and routes it to done, back to the watched folder or to quarantine after `RETRY_BOUND` attempts. A failure a second dispatch cannot mend is quarantined at once, and a missing executor stops the pass. With `requestIds` a pass drains only the named requests. It appends the one bot message of every request that carries a `conversationId`, and a `chat` request is never retried. |
@@ -105,7 +105,7 @@ Allowed direction: a contracts module imports no `lib/` module outside its own g
 | Deep-loop imports | `../../../system-deep-loop/runtime/lib/deep-loop/` for atomic state, executor config, executor audit and the loop lock, plus that runtime's `authorized-ledger`, `event-envelope`, `mode-append-gateway` and `deep-research-authority` barrels for the result ledger. |
 | Shared identity | `repo-config.ts` loads `../../../sk-code/shared/scripts/lib/repository-identity.cjs` and never reimplements remote parsing. |
 | Packages | `yaml` in `definition.ts` and `better-sqlite3` in `status-index.ts`. Every other import is a Node built-in. |
-| Side effects | Only `installer.ts` calls `launchctl` or writes the per-user agents folder. Only `isolation.ts` creates worktrees. Only `delivery.ts` sends a notice. |
+| Side effects | Only `installer.ts` calls `launchctl` or writes the per-user agents folder. Only `isolation.ts` creates worktrees. Only `delivery.ts` sends a desktop notice. A run's chat notice is queued in `channel-queue.ts` and sent by a channel transport. |
 
 ---
 

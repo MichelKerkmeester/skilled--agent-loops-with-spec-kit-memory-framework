@@ -555,7 +555,7 @@ describe('bots answer', () => {
 
     const always = runCli(world, ['answer', item.id, 'yes', '--scope', 'always']);
     expect(always.status).toBe(2);
-    expect(firstLine(always.stderr)).toBe('bots: grant-scope-unsupported: no rule store lands in this phase');
+    expect(firstLine(always.stderr)).toBe('bots: grant-scope-unsupported: stored approval rules are not supported, answer with --scope once or --scope deny');
 
     const sometimes = runCli(world, ['answer', item.id, 'yes', '--scope', 'sometimes']);
     expect(sometimes.status).toBe(2);
@@ -670,7 +670,7 @@ describe('bots answer', () => {
 
     const refused = runCli(world, ['answer', item.id, 'yes', '--scope', 'conversation']);
     expect(refused.status).toBe(2);
-    expect(firstLine(refused.stderr)).toBe('bots: grant-scope-unsupported: no rule store lands in this phase');
+    expect(firstLine(refused.stderr)).toBe('bots: grant-scope-unsupported: stored approval rules are not supported, answer with --scope once or --scope deny');
     expect(refused.stdout).toBe('');
   }, 60_000);
 });
@@ -685,7 +685,7 @@ describe('bots answer --scope', () => {
     for (const scope of ['always', 'conversation']) {
       const refused = runCli(world, ['answer', item.id, 'yes', '--scope', scope]);
       expect(refused.status).toBe(2);
-      expect(firstLine(refused.stderr)).toBe('bots: grant-scope-unsupported: no rule store lands in this phase');
+      expect(firstLine(refused.stderr)).toBe('bots: grant-scope-unsupported: stored approval rules are not supported, answer with --scope once or --scope deny');
       const stored = readNeedsYouItem(world.stateRoot, IDENTITY, item.id);
       if (!stored.ok) throw new Error(stored.reason);
       expect(needsYouState(stored.value)).toBe('open');

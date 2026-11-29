@@ -376,3 +376,21 @@ fn answers_one_item_in_a_pseudo_terminal() {
     drop(keys);
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
+
+/// Proves `--version` still exits cleanly when nothing is left to read its output.
+///
+/// The reader is dropped before the child starts, so the child's one write finds no reader and
+/// fails. A version request that panics on that failure exits 101 rather than 0.
+#[test]
+fn version_exits_cleanly_when_the_reader_is_gone() {
+    let (reader, writer) = std::io::pipe().expect("the pipe opens");
+    drop(reader);
+
+    let status = Command::new(env!("CARGO_BIN_EXE_bots-ui"))
+        .arg("--version")
+        .stdout(Stdio::from(writer))
+        .status()
+        .expect("the version request runs");
+
+    assert_eq!(status.code(), Some(0), "the version request exits cleanly");
+}

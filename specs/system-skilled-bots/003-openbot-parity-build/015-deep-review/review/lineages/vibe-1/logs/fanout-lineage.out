@@ -1,0 +1,13 @@
+The `vibe-1` lineage is complete on disk.
+
+**What ran:** 10 iterations over the two bound frontier nodes (F-1-001 contracts-and-state modules, F-1-006 CLI front door), each across the four canonical dimensions, then a cross-reference fallback and a traceability closeout. Every iteration record went through `append-mode-event.cjs` (exit 0, receipted), the reducer ran after each, and the state log now holds 13 rows: 1 config, 10 iterations, 1 `terminal_gates`, 1 `synthesis_complete`.
+
+**Result:** 19 open findings — P0 0, P1 12, P2 7. Verdict CONDITIONAL. All three terminal gates pass (evidence, scope, coverage); `convergenceScore` 1, `searchDebtCount` 0, `corruptionCount` 0.
+
+**Seeded rows:** 20 confirmed, 2 refuted, 2 deferred. The refutations are the notable ones — F012 named seven test files as headerless and all seven carry a `// MODULE:` header, and F011 named a `check_readme_references.py` checker and an `S5-readme-references` battery row that occur nowhere in the repository. F014 and F020 are deferred with reasons: F014 needs the Rust checklist loaded and may be stale after commit `e1aecb9f6be`; F020 needs an index rebuild that writes outside the lineage.
+
+**Two things worth flagging.** The coverage gate initially failed with `traceability-incomplete` because every `spec_code` result was `partial`; it cleared only after iteration 10 ran a complete enumeration of `contracts/versioning.md` rule 3's ten state files. And the phase spec's prose says `maxIterations` 7 while the config says 24 — the run stopped at 10 on convergence, so neither bound was reached, but the report records the disagreement.
+
+Containment held: `git status --porcelain` shows one untracked entry, the `review/` directory that holds the lineage, and no modified tracked file.
+
+FANOUT_LINEAGE_COMPLETE:vibe-1

@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { buildExecutorDispatchEnv } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-audit.js';
 import { parseExecutorConfig } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
@@ -45,7 +45,26 @@ import type { RunOutcome } from '../lib/runner.js';
 import type { RunRecord } from '../lib/run-record.js';
 import type { BotWorld } from './runner-support.js';
 
-afterEach(cleanupTemp);
+// The audited runner returns 0 or the recursion guard's own code, so a test
+// that needs another non-zero exit forces it here and every other test
+// delegates to the real runner.
+const audited = vi.hoisted(() => ({ forcedExit: null as number | null }));
+
+vi.mock('../../../system-deep-loop/runtime/lib/deep-loop/executor-audit.js', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../../system-deep-loop/runtime/lib/deep-loop/executor-audit.js')>();
+  return {
+    ...actual,
+    runAuditedExecutorCommand: (input: Parameters<typeof actual.runAuditedExecutorCommand>[0]) => {
+      const exit = actual.runAuditedExecutorCommand(input);
+      return audited.forcedExit ?? exit;
+    },
+  };
+});
+
+afterEach(() => {
+  audited.forcedExit = null;
+  cleanupTemp();
+});
 
 function record(world: BotWorld, outcome: RunOutcome) {
   if (outcome.runId === null) throw new Error('no run id');
@@ -422,6 +441,14 @@ describe('stops during dispatch', () => {
     const outcome = await runBot(world.input('crash'));
     expect(outcome).toMatchObject({ kind: 'failed', reason: 'crash', class: 'environment' });
     expect(stubRunCount(world)).toBe(1);
+  });
+
+  it('exits 1 for a failed run whose audited runner exited non-zero', async () => {
+    const world = botWorld();
+    audited.forcedExit = 1;
+    const outcome = await runBot(world.input('crash'));
+    expect(outcome).toMatchObject({ kind: 'failed', reason: 'crash', recursionGuard: false });
+    expect(exitCodeFor(outcome)).toBe(EXIT_CODES.runFailure);
   });
 
   it('evaluates the fatigue rule after a failed run', async () => {

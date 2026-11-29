@@ -166,6 +166,36 @@ describe('queued run', () => {
     expect(read.messages[0]?.text.startsWith('failed: ')).toBe(true);
   }, 120_000);
 
+  it('a chat request that stops the pass is quarantined with a failed reply, not put back', async () => {
+    const world = botWorld();
+    const sent = enqueueFromCheckout(
+      world.checkoutRoot,
+      { workflowId: 'manual-ok', source: CHAT_SOURCE, eventId: 'msg-test-2', prompt: 'hello', conversationId: 'talk' },
+      world.env,
+    );
+    if (!sent.ok) throw new Error(sent.reason);
+    const unavailable = async (): Promise<RunOutcome> => ({
+      kind: 'failed',
+      reason: 'executor-unavailable',
+      class: 'environment',
+      runId: 'run-path',
+      recordPath: null,
+      recursionGuard: false,
+    });
+
+    const drained = await drain(world, { runBot: unavailable });
+    expect(drained).toMatchObject({ ok: false, reason: 'drain-stopped', detail: 'executor-unavailable' });
+    expect(entries(queueOf(world).inbox)).toEqual([]);
+    expect(entries(queueOf(world).quarantine)).toContain(`${sent.value.requestId}.json`);
+
+    const file = conversationFile(world.stateRoot, IDENTITY, 'talk');
+    if (!file.ok) throw new Error(file.reason);
+    const read = readConversation(file.value);
+    expect(read.messages).toHaveLength(1);
+    expect(read.messages[0]?.role).toBe('bot');
+    expect(read.messages[0]?.text).toBe('failed: executor-unavailable');
+  }, 120_000);
+
   it('an item and a request carrying conversationId validate', () => {
     const world = botWorld();
     const item = writeItem(world, 'manual-ok');
