@@ -113,7 +113,7 @@ pub struct InboxItem {
     pub id: ItemId,
     /// The bot's id.
     pub bot_id: String,
-    /// The item's kind, absent until a later packet writes one.
+    /// The item's kind, absent when the payload names none, which the pane draws as a decision.
     pub kind: Option<String>,
     /// The question the item asks.
     pub question: String,
