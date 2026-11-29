@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map",
+  "description": "Phase 17: architecture-map",
+  "keywords": [
+    "phase",
+    "architecture-map"
+  ],
+  "lastUpdated": "2026-11-29T19:49:44.538Z",
+  "specId": "017",
+  "folderSlug": "architecture-map",
+  "parentChain": [
+    "system-skilled-bots",
+    "003-openbot-parity-build",
+    "018-improvements-build"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

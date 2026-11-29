@@ -9,7 +9,7 @@ _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build"
     last_updated_at: "2026-11-28T12:00:00.000Z"
-    last_updated_by: "decision-record-writer"
+    last_updated_by: "018-plan-writer"
     recent_action: "Recorded operator decisions"
     next_safe_action: "Review the recorded operator decisions"
     blockers: []
@@ -70,6 +70,10 @@ _memory:
 | Q036 | Phase 015's fix surface widens to the skill advisor's scorer. Review findings F015 to F019, bot status, chat and schedule requests that routed to no skill, are fixed in the scorer: the list and show explainer floor lifts only when the matched intent signal contains the skill's id noun, and a declared phrase matches with one hyphenated name inserted before its last word. `advisor_validate` stays identical to its baseline and the advisor suite holds its baseline count. The fixes are `fusion.ts` and `lanes/explicit.ts` in commits `3db14710b27` and `2104eda012d` and the vocabulary commit `5302bfbd13f`. | F015 to F019 are P1 advisor scorer defects, and the review cannot close a P1 it is not allowed to fix. The operator chose "Widen 015 to the scorer" over "Defer to a scorer phase" and "Downgrade to P2". | 015-deep-review goal D5, which kept the fix pass on the surfaces the review named | 015-deep-review implementation-summary, tasks.md T014 and AC-009, and the advisor runtime files `fusion.ts` and `lanes/explicit.ts` |
 | Q037 | Phase 017 joins the packet: an `INSTALL-GUIDE.md` and a task-led `USER-GUIDE.md` at the root of `.skilled/skills/system-skilled-bots/`, linked from the skill `README.md` and `SKILL.md`. It is a separate phase that builds after 016's research run. Fable plans it, Vibe writes its spec docs and Vibe workers write the guides. | The operator asked on 2026-11-29 for a user and install guide with great UX on how to use the bots, the terminal app, the messaging clients and loops and workflows, then answered questions on its place, its timing, who plans and builds it and its shape. | goal.md criteria 1 to 3 at sixteen children, as two map-row criteria | goal.md objective, D1, D2 and D5 wording, binding table and criteria 1, 2, 6 and 7, spec.md PHASE DOCUMENTATION MAP, EXTERNAL ORCHESTRATION and BUILD ORCHESTRATION and 017-user-and-install-guides goal D1 to D13 |
 | Q038 | Phase 016 becomes a phase parent with three children. 001 keeps the app, UX and bot logic research as one expansive `/deep:research:auto` fan-out of 15 iterations: 5 on Fable 5.2 medium through `cli-claude-code` with `--sandbox-mode=danger-full-access` and 10 on Vibe `deepseek-flash` at max. 002 researches workflow triggers and authoring, with a ClickUp code review status loop as the worked case, over 20: 15 on Vibe and 5 on Fable. Both run `--depth-mode=expansive` and `--stop-policy=max-iterations`, and a dropped Vibe lineage re-runs first on Vibe's `deepseek-flash`, then on `llmgateway/deepseek-v4.1-flash-1017` through `cli-pi`. 003 holds the Fable 5.2 high synthesis across all 35 iterations and a peer review by a fresh Opus high agent, with one revision pass when the review raises findings. Nothing runs until 015 merges. | The operator was told that a ClickUp code review status loop needs hand-written glue today, because the runtime has no external-event trigger, no multi-bot workflow file and no create-workflow command. The operator asked for 20 research iterations on it and 10 more Vibe iterations beside the first 5 Fable ones, then chose the split and the Fable lane through AskUserQuestion. A native lineage is refused in a fan-out, so Fable runs through `cli-claude-code`. The synthesis and review sit in child 003 because the phase rule keeps tasks and acceptance rows in children. Vibe's roster is closed to the gateway id, so the named fallback runs through `cli-pi`. | Q035's "Exactly 5" and "Native, Fable medium", and goal.md criterion 6 as written for one 016 run | goal.md objective wording and criteria 1 and 6, spec.md PHASE DOCUMENTATION MAP, EXTERNAL ORCHESTRATION and BUILD ORCHESTRATION and 016-improvement-research with its goal D1 to D9 and children 001 to 003 |
+| Q039 | Phase 018 joins the packet as a phase parent, `018-improvements-build`, with sixteen themed children that build all 57 ranked rows of 016's synthesis in value order. The packet is extended, not replaced. The parent goal keeps every binding row, replaces its three criteria for 015, 016 and 017 with one check that no acceptance row in the packet reads `Unmet`, and nests the new work under 018's own goal. Phase 017 builds now against today's code and 018's last child refreshes both guides. Fable 5.2 high plans, Vibe writes the spec docs and builds, and Fable 5.2 medium reviews. | The operator asked on 2026-11-29 to recreate the goal from all new phases the final synthesis leads to, then answered four questions through AskUserQuestion. The parent goal stood at 4,000 of 4,000 characters with 7 of 7 criteria, so one more binding row could not fit. `check-goal.cjs` fails a parent that lacks a binding row for a direct child, so the rows stay and the criteria change. | goal.md criteria 5, 6 and 7 as written for 015, 016 and 017, criterion 1's single run and criterion 2 at 17 | goal.md objective, binding table and criteria 1, 2, 5 and 6, spec.md PHASE DOCUMENTATION MAP, EXTERNAL ORCHESTRATION and BUILD ORCHESTRATION, and 018-improvements-build with its goal D1 to D9 and children 001 to 016 |
+| Q040 | The 018 plan's three questions and the architecture child. WF-06 gets no fifth hub mode and closes `Waived`, while child 015, `015-create-mode-rename`, renames the author mode, its command, assets and folder to `create` by a clean rename with no alias. IO-31 builds a grant of one bot and one action kind that always expires, with a 24-hour cap as the orchestrator's revisable default. The key-map delta child 009 builds is approved as listed. 018's goal D9 records both. Then 018 gains a seventeenth child, `017-architecture-map`, which builds first: Fable 5.2 high writes `ARCHITECTURE.md` with ASCII diagrams and one HTML system map, a fresh Opus high agent reviews every claimed connection, and every later child keeps both current. | The 018 plan opened IO-31 and WF-06 on a recorded operator answer and asked for approval of 009's key-map delta. The operator answered all three through AskUserQuestion on 2026-11-29, then asked for an architecture document of the whole system and answered three more questions on its place, its writer and its diagrams. | The 018 plan's `015-workflow-mode` and the conditional `Waived` branches of WF-06 and IO-31. `006-approval-grants/spec.md:204` for the grant scope | 018-improvements-build goal D5 and D9, and children 009, 013, 015 and 017 |
+| Q041 | Two setup children join 018: `018-channel-setup`, a guided `bots channel setup <channel>` that installs host tools after a typed yes, ships the app configs, walks the secrets, the probe and the link and installs the listener, daemon and tunnel jobs, and `019-first-run-setup`, a guided `bots setup` with a check form, an undo and a pointer from `/doctor:install`. Fable 5.2 high planned both. `--remove` undoes only what setup installed, with a yes per tool. The commit trigger sets the key and prints `/doctor:git setup`. `--check` is refused inside a bot run. Setup never runs the first bot. The terminal app is built from source after a yes. Both the `daemon:signal` and `tunnel:whatsapp` jobs are installed, a named tunnel is recommended and a quick tunnel or the operator's own URL is allowed with a warning. `identity` is written only when no remote resolves. | The operator asked on 2026-11-29 for every messaging client and the whole system to arrive as preinstalled and configured as possible, then answered the placement, depth and planner questions and the setup plan's nine open decisions through AskUserQuestion. | The 018 goal's sixteen-phase objective and criterion 4 at four verbs | 018-improvements-build goal objective, binding table and criteria 2 and 4, children 016, 017, 018 and 019, and spec.md BUILD ORCHESTRATION W32 to W34 |
+| Q042 | The terminal app follows Claude Code's interaction model as closely as it can. A new research child, `016-improvement-research/004-claude-code-ui-parity`, reviews the current terminal design and runs five Fable 5.2 medium iterations, then writes an interaction spec and a key map that the operator approves. The screen children 001, 003, 009 and 013 depend on that approved key map and build to the spec. 013's grant becomes an option in a numbered approval prompt, for example `2. Approve and don't ask again for <kind> from <bot> until <time>`, with no letter key. 009's own key-map delta is kept as a record and superseded by the parity key map. | The operator asked on 2026-11-29 for numbered choices like Claude Code's question prompt and for the terminal app to mimic Claude Code closely, then answered three questions on where the research lives, who runs it and how it is approved. | 009's `design/key-map-delta.md` as the screen's key map, and the open question of a letter key for 013's grant | 016-improvement-research with its fourth child, 018-improvements-build goal D1, and children 001, 003, 009, 013 and 017 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -798,5 +802,112 @@ Cli vine also has that deepseek flash it just doesnt have the number at the end
 ```
 
 Vibe's `deepseek-flash` is the same DeepSeek Flash model, served by a `mistral`-provider roster row and billed to the Vibe budget, while its LLM Gateway route `deepseek-v4.1-flash-1017` runs only on `cli-pi`. So the fallback has two steps. A failed Vibe lineage is first re-run on `cli-mistral-vibe --model=deepseek-flash`, the same model, which covers a transient failure. Only if that fails too, or if the failure is a Mistral quota or provider error, it is re-run on `cli-pi --model=deepseek-v4.1-flash-1017 --reasoning-effort=max`, the LLM Gateway route. Each step archives the failed lineage first and skips the finished ones.
+
+### Q039
+<!-- source: operator request and four AskUserQuestion answers of 2026-11-29, passed in the orchestrator task message. The question below paraphrases that exchange, the request and the four chosen answers are quoted as given, and the full option lists were not passed to this record. 018-improvements-build carries it -->
+
+Question:
+```text
+Request: recreate the goal from all new phases the final synthesis leads to. Where do the phases live, what is in scope, when are the guides written and who plans?
+```
+
+Options:
+```text
+Not passed to this record
+```
+
+Answer:
+```text
+Lets recreate a goal based on all new phases we would create based on final synthesis
+Leave out completed phases from goal or do more goal nesting. So yes extend
+Group all into themed phases
+Write 017 now, refresh at the end
+Fable high plans
+```
+
+The first line is the operator's own message. The four that follow were chosen through AskUserQuestion on the same day, on where the phases live, the scope, the guides and the planner. "So yes extend" keeps the work in this packet. Both halves of the first answer are used: the closed phases leave the parent's criteria and the new work nests under 018. The binding rows stay, because the goal checker fails a parent that lacks one for a direct child.
+
+### Q040
+<!-- source: operator answers of 2026-11-29 through AskUserQuestion and one operator message, passed in the orchestrator task message. The questions below paraphrase the 018 plan's three open questions and the architecture request. The answers are quoted as given, and the full option lists were not passed to this record. 018-improvements-build carries it -->
+
+Question:
+```text
+WF-06: build a fifth hub mode for workflows, or not? IO-31: how wide is a standing grant? Is 009's key-map delta approved? Then: where does an architecture document of the whole system go, who writes it and how are its diagrams drawn?
+```
+
+Options:
+```text
+Not passed to this record
+```
+
+Answer:
+```text
+Author is a bad name maybe rename it
+/bots:create (Recommended)
+Clean rename (Recommended)
+Bot + kind, with expiry
+Approve as listed (Recommended)
+Add into that we can nvedst in a architecture doc of sorts so that ar hitecture of whole thing and how it connects is properly planned and documented
+First 018 step, kept current (Recommended)
+Fable high writes, Opus reviews (Recommended)
+ASCII and HTML
+```
+
+The first three lines answer WF-06: no fifth mode, so WF-06 closes `Waived`, and child 015 renames the author mode to `create` with no alias. "Bot + kind, with expiry" answers IO-31 and overrides `006-approval-grants/spec.md:204`: one bot and one action kind, any target, and every grant expires. The 24-hour cap is the orchestrator's default and is revisable. "Approve as listed (Recommended)" approves 009's key-map delta. The sixth line is the operator's own message, and the three that follow were chosen through AskUserQuestion: the architecture child is 018's first step and every later child keeps it current, Fable 5.2 high writes it and Opus high reviews it, and its diagrams are ASCII and one HTML map. "ASCII and HTML" was the operator's own answer, in place of a Mermaid option.
+
+### Q041
+<!-- source: two operator messages and AskUserQuestion answers of 2026-11-29, passed in the orchestrator task message. The questions below paraphrase the placement, depth and planner questions and the setup plan's open decisions OD-1 to OD-9. The answers are quoted as given, and the full option lists were not passed to this record. 018-channel-setup and 019-first-run-setup carry it -->
+
+Question:
+```text
+Where does guided setup live, how deep does it go and who plans it? Then the setup plan's nine open decisions: one child or two (OD-1), how the terminal app arrives (OD-2), the Signal daemon job (OD-3), the WhatsApp tunnel (OD-4), what --remove uninstalls (OD-5), git hooks (OD-6), --check inside a bot run (OD-7), when identity is written (OD-8) and whether setup runs the first bot (OD-9).
+```
+
+Options:
+```text
+Not passed to this record
+```
+
+Answer:
+```text
+Make sure all messasging clients are as preinstalled and configured as much as possible
+Everything needs to be as pre installed configured as much as possible so liitoe repo user effort is needed
+New 018 child
+Install tools after a yes
+Ship ready app configs
+Walk secrets, probe, link
+Start the listener job
+Fable high plans it
+Accept all five (Recommended)
+Build from source after a yes (Recommended)
+Install both jobs; named tunnel (Recommended)
+Only when no remote resolves (Recommended)
+```
+
+The first two lines are the operator's own messages. "New 018 child" places setup in 018, the four depth answers set what it does and "Fable high plans it" names the planner. "Accept all five (Recommended)" answers OD-1, OD-5, OD-6, OD-7 and OD-9: two children, `--remove` undoes only what setup installed with a yes per tool, the commit trigger sets the key and prints `/doctor:git setup`, `--check` is refused inside a bot run, and setup never runs the first bot. "Build from source after a yes (Recommended)" answers OD-2. "Install both jobs; named tunnel (Recommended)" answers OD-3 and OD-4: the `daemon:signal` and `tunnel:whatsapp` jobs, a named tunnel recommended, and a quick tunnel or the operator's own URL allowed with a warning. "Only when no remote resolves (Recommended)" answers OD-8.
+
+### Q042
+<!-- source: two operator messages and three AskUserQuestion answers of 2026-11-29, passed in the orchestrator task message. The questions below paraphrase where the research lives, who runs it and how it is approved. The answers are quoted as given, and the full option lists were not passed to this record. 016-improvement-research and 018-improvements-build carry it -->
+
+Question:
+```text
+Should the terminal app use numbered choices like Claude Code's question prompt and mimic Claude Code where it can? Where does the parity research live, who runs it and how is its result approved?
+```
+
+Options:
+```text
+Not passed to this record
+```
+
+Answer:
+```text
+Cant we use 1,2 or 3 like claude code's ststem where it displays ask question tool like ui? Id prefer our terminal app to mimic claude code closely where possible
+Maybe we should review all current design app terminal stuff and do 5 nee fable iters focused on researching to get that claude code ui/ux parity
+New child of 016 research
+Fable 5.2 medium (Recommended)
+Spec, review, then your approval (Recommended)
+```
+
+The first two lines are the operator's own messages. The three that follow were chosen through AskUserQuestion: the research is a new child of 016, `004-claude-code-ui-parity`, it runs on Fable 5.2 medium, and its interaction spec and key map are reviewed and then approved by the operator. The screen children 001, 003, 009 and 013 wait for that approval. 013's grant becomes a numbered option in the approval prompt, so no letter key is needed.
 
 <!-- /ANCHOR:operator-answers-verbatim -->

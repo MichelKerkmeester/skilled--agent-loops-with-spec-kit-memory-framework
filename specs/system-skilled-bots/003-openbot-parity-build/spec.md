@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Build OpenBot parity for skilled bots from the 002 research: activity, routines, terminal screen, workspace, memory, approvals, apps, vault, skills and chat"
-description: "Seventeen phases that close the OpenBot parity gaps the 002 research ranked, from the activity view and actor field through routines, a Rust terminal screen, memory, approvals, apps, vault, skills, conversations and messaging channels, then a folder architecture pass, the operator scenario corpus, the skills and doc alignment and one deep review, then one improvement research run and the install and user guides."
+description: "Eighteen phases that close the OpenBot parity gaps the 002 research ranked, from the activity view and actor field through routines, a Rust terminal screen, memory, approvals, apps, vault, skills, conversations and messaging channels, then a folder architecture pass, the operator scenario corpus, the skills and doc alignment and one deep review, then one improvement research run, the install and user guides and the build of the research's 57 ranked rows and a guided setup."
 trigger_phrases:
   - "openbot parity build phase parent spec"
 importance_tier: "important"
@@ -9,7 +9,7 @@ _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build"
     last_updated_at: "2026-04-11T00:00:00Z"
-    last_updated_by: "template-author"
+    last_updated_by: "018-plan-writer"
     recent_action: "Phase parent created, child phases own continuity"
     next_safe_action: "Plan or resume a child phase folder"
     blockers: []
@@ -52,7 +52,7 @@ _memory:
 | **Parent Packet** | system-skilled-bots/003-openbot-parity-build |
 | **Predecessor** | `002-openbot-parity-research` |
 | **Successor** | None |
-| **Handoff Criteria** | Each child passes `validate.sh --strict` before any child that depends on it starts, in the waves of BUILD ORCHESTRATION. 015-deep-review closes the review, 016-improvement-research follows it and 017-user-and-install-guides closes the program |
+| **Handoff Criteria** | Each child passes `validate.sh --strict` before any child that depends on it starts, in the waves of BUILD ORCHESTRATION. 015-deep-review closes the review, 016-improvement-research follows it, 017-user-and-install-guides documents the reviewed surface and 018-improvements-build closes the program |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -101,7 +101,7 @@ Close each gap the 002 research ranked, one child phase per gap, so a small team
 - **Recording a skill from a demonstration** (§8, open question 6): no counterpart and no design.
 
 ### Files to Change
-Per-phase detail lives in each child's `plan.md`. This table is the audit trail of the surfaces the sixteen file-changing phases touch. 016 changes no file.
+Per-phase detail lives in each child's `plan.md`. This table is the audit trail of the surfaces the seventeen file-changing phases touch. 016 changes no file.
 
 | File Path | Change Type | Phase | Description |
 |-----------|-------------|-------|-------------|
@@ -125,6 +125,10 @@ Per-phase detail lives in each child's `plan.md`. This table is the audit trail 
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/` | Create | 001-014 | The shared shapes every phase reads: `records.md`, `cli-json.md`, `versioning.md`, `refusals.md`, `prompt-sections.md`, `answer-seam.md`, `runtime-architecture.md`, `decisions.md` and one golden per record in `fixtures/` |
 | `.skilled/bin/bots.cjs`, `runtime/lib/` and the phase docs | Modify | 015 | The fix for every P0 and P1 the review reports, and the re-run of the affected tests |
 | `.skilled/skills/system-skilled-bots/INSTALL-GUIDE.md`, `USER-GUIDE.md`, `README.md` and `SKILL.md` | Create/Modify | 017 | The two operator guides at the skill root, and one link line to each in the skill `README.md` and `SKILL.md` |
+| `.skilled/bin/bots.cjs`, `runtime/lib/`, `runtime/tests/`, `scripts/bot-check.cjs`, `assets/recipes/`, `assets/channels/` and `.skilled/crates/bots-tui/` | Create/Modify | 018 | The 57 ranked improvement rows and the guided setup by child: the verbs `runs`, `workflow check`, `workflow approve`, `intake listen`, `schedule preview`, `channel setup` and `setup`, the modules `workflow.ts`, `run-history.ts`, `event-intake.ts`, `event-adapters.ts`, `chain.ts`, `setup-steps.ts`, `channel-setup.ts`, `host-tools.ts` and `first-run-setup.ts`, a recipe gallery, the channel step sheets and the screen changes |
+| `.skilled/commands/bots/`, `.skilled/skills/system-skilled-bots/bots-create/` and the hub routing, advisor and mirror files | Move/Modify | 018 | The clean rename of the author mode to `create` by child 015 (Q040) |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `assets/architecture-map.html` and `.skilled/commands/doctor/` | Create/Modify | 018 | The architecture map child 017 writes and every later child keeps current, and the `/doctor:install` step and `/doctor:bots` check leg of child 019 |
+| `.skilled/skills/system-skilled-bots/INSTALL-GUIDE.md` and `USER-GUIDE.md` | Modify | 018 | The refresh by child 016 for everything 018 built |
 
 > **State root:** the state root is the unit of backup, and `bots status --rebuild` is the only repair.
 
@@ -154,7 +158,7 @@ One owner per record more than one phase writes. The owner fixes the shape and e
 
 > This spec uses phased decomposition. Each phase is an independently executable child spec folder. All implementation details (plan, tasks, checklist, decisions, continuity) live inside the phase children.
 
-The packet has seventeen phases. Phases 001 to 011 build the parity slices the 002 research ranked, 012 gives the files they touched a clearer layout, 013 proves them with an operator scenario corpus, 014 aligns the skills and docs that describe them and 015 reviews the built surface and fixes what it finds. 016 then researches what to improve next over the reviewed surface. 017 then writes the install guide and the user guide over the reviewed surface.
+The packet has eighteen phases. Phases 001 to 011 build the parity slices the 002 research ranked, 012 gives the files they touched a clearer layout, 013 proves them with an operator scenario corpus, 014 aligns the skills and docs that describe them and 015 reviews the built surface and fixes what it finds. 016 then researches what to improve next over the reviewed surface. 017 then writes the install guide and the user guide over the reviewed surface. 018 then maps the architecture, builds the 57 ranked rows of 016's synthesis and a guided setup as nineteen themed children, and refreshes both guides.
 
 | Phase | Folder | Focus | Depends on | Status |
 |-------|--------|-------|------------|--------|
@@ -173,8 +177,9 @@ The packet has seventeen phases. Phases 001 to 011 build the parity slices the 0
 | 13 | `013-manual-testing-scenarios/` | 33 operator scenarios in ten new category folders, `BOT-026` to `BOT-058`, the root index's sections and counts, and one recorded execution of all 58 scenarios with the three system-deep-loop scenarios that cover the executor audit | 001 to 011, whose verbs and records every scenario asserts, and 012, whose layout the scenarios name. This is the phase that proves an operator can drive them | Pending |
 | 14 | `014-skilled-and-doc-alignment/` | The `system-skilled-bots` topic in `topics.json`, one `/local-skilled-alignment` run and one `/local-doc-alignment` run over the packet's change set, and the fix for every finding either report names | 001 to 013, whose `.skilled` change set and docs the two runs read | Pending |
 | 15 | `015-deep-review/` | One expanded `/deep:review` run over the code and docs 001 to 014 built, the merged findings registry, and the fix for every P0 and P1 it reports | 014, which must be clean first so the review reads a checked surface rather than an assumed one | Pending |
-| 16 | `016-improvement-research/` | A phase parent with three children. 001 researches app UI, UX and bot logic improvements and 002 workflow triggers and authoring, with a ClickUp code review status loop as the worked case, each as one expansive `/deep:research:auto` fan-out of Fable 5.2 medium beside Vibe deepseek-flash, 15 and 20 iterations. 003 writes the Fable 5.2 high synthesis across all 35 and has it peer-reviewed by a fresh Opus high agent. It builds nothing | 015, merged into `system-skilled-bots` with its registry at `0 0` for P0 and P1 and its strict validation passing, so the research reads the final reviewed code | Pending |
+| 16 | `016-improvement-research/` | A phase parent with four children. 001 researches app UI, UX and bot logic improvements and 002 workflow triggers and authoring, with a ClickUp code review status loop as the worked case, each as one expansive `/deep:research:auto` fan-out of Fable 5.2 medium beside Vibe deepseek-flash, 15 and 20 iterations. 003 writes the Fable 5.2 high synthesis across all 35 and has it peer-reviewed by a fresh Opus high agent. It builds nothing. 004 reviews the current terminal app design and researches Claude Code UI and UX parity in five Fable 5.2 medium iterations, then writes an interaction spec and a key map that the operator approves (Q042) | 015, merged into `system-skilled-bots` with its registry at `0 0` for P0 and P1 and its strict validation passing, so the research reads the final reviewed code | Pending |
 | 17 | `017-user-and-install-guides/` | An `INSTALL-GUIDE.md` and a task-led `USER-GUIDE.md` at the root of `.skilled/skills/system-skilled-bots/`, each linked from the skill `README.md` and `SKILL.md`. They cover the install, the bots CLI, the terminal screen, the four messaging clients and five loop and workflow recipes, with every non-channel example run in a scratch world. It changes no runtime file | 015 and 016, both merged into `system-skilled-bots`: 015's registry at `0 0`, so the guides describe the reviewed code, and 016's `research/research.md`, so the guides explain the friction it found | Complete |
+| 18 | `018-improvements-build/` | A phase parent with nineteen children that map the architecture first, then build the 57 ranked rows of 016's synthesis and a guided setup as themed phases in value order: trust gates, CLI clarity, screen fixes, the routine clock, a recipe gallery, declared workflows, channel health, record provenance, screen commands, the event intake, the declared chain, channel messages, grants and skills, trigger extensions, a clean rename of the author mode to `create`, a channel setup and a first-run setup, and a last child that refreshes both guides. No bot run starts, queues, schedules or answers a run of any bot | 016 and 017, both merged into `system-skilled-bots`, 017 first: 016's `research/research.md` supplies every row and 017's two guides are the files the last child refreshes. The screen children also wait for 016's fourth child's approved key map | Pending |
 
 ### Phase Transition Rules
 
@@ -222,8 +227,9 @@ Every phase's build is dispatched, not hand-run. The hub owns the routing and ea
 | 015 | `cli-mistral-vibe` | `deepseek-flash` | `max (fixed)` | 5 | Its `tasks.md` §Waves: wave 1 is a five-lineage fan-out, one per executor, so the Vibe lineage sits beside four other executor groups. Wave 3 fixes with at most 3 workers and wave 4 with at most 4 |
 | 016 | `cli-mistral-vibe` and `cli-claude-code` | `deepseek-flash` and `claude-fable-5-2` | `max (fixed)` and `medium` | 4 | Decision Q038. Children 001 and 002 are each one expansive fan-out of two lineages, 35 iterations in all: 001 runs Fable x5 beside Vibe x10 and 002 runs Vibe x15 beside Fable x5, and the two runs may start together. A dropped Vibe lineage re-runs on Vibe first, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017`. Child 003's synthesis is a Fable 5.2 high agent and its peer review a fresh `opus-high` agent, both dispatched by the top orchestrator. It writes no product file |
 | 017 | `cli-mistral-vibe` | `deepseek-flash` | `max (fixed)` | 3 | Its `tasks.md` §Waves: wave 1's three scratch notes set the bound. The two guides are two workers with sequential section briefs, the example runs are one serial worker because they share launchd and one stub receipt folder, and the claim and voice review is a Fable medium pass under Q034 |
+| 018 | `cli-mistral-vibe` | `deepseek-flash` | `max (fixed)` | 9 | Decisions Q039 to Q042. Nineteen children, whose worker counts are in `018-improvements-build/spec.md`. W21 runs 002 at 3, 003 at 2 and 005 at 4, which sets the bound. Child 017's two architecture files are written by Fable 5.2 high and reviewed by Opus high. Each child gets one Fable 5.2 medium review before it merges and one per fix commit, under Q034 |
 
-**Fallback order.** When a CLI runs out of usage, the phase moves down this ladder and keeps its task ids, its files and its verify step: `cli-mistral-vibe`, then `cli-pi`, then `cli-opencode`, then `cli-devin`, then `cli-codex`. A Vibe run that fails with `429` or `402 API budget exhausted` counts as a rung out of usage, so the wave drops to `cli-pi` rather than retrying Vibe [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:138]. `cli-devin` is probed with a trivial read-only call before a phase spends it, because a quota banner alone is not a refusal [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:237]. `cli-codex` is last because it is the hardest-task row and the one a build should not spend on a mechanical edit. A phase that reaches the end of the ladder without a working executor stops and reports the phase, its task ids and the last refusal rather than authoring a file by hand outside the dispatch contract.
+**Fallback order.** When a CLI runs out of usage, the phase moves down this ladder and keeps its task ids, its files and its verify step: `cli-mistral-vibe`, then `cli-pi`, then `cli-opencode`, then `cli-devin`, then `cli-codex`. A Vibe run that fails with `429` or `402 API budget exhausted` counts as a rung out of usage, so the wave drops to `cli-pi` rather than retrying Vibe [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:138]. `cli-devin` is probed with a trivial read-only call before a phase spends it, because a quota banner alone is not a refusal [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:237]. `cli-codex` is last because it is the hardest-task row and the one a build should not spend on a mechanical edit. A phase that reaches the end of the ladder without a working executor stops and reports the phase, its task ids and the last refusal rather than authoring a file by hand outside the dispatch contract. 018's units use a shorter ladder, by decision Q039: a failed Vibe worker is re-run once on `cli-mistral-vibe` at `deepseek-flash`, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, and a unit that fails both is held. No 018 unit falls to `cli-opencode`, `cli-devin` or `cli-codex`.
 
 A phase's own wave table may name a different order for its own waves and says why. 014's two lane waves walk the alignment commands' `--lanes` presets, `vibe-deepseek` first and `deepseek` second, because a lane preset is a flag on the command rather than a dispatch. 015's Wave 1 is a fan-out with one lineage per executor, so its ladder only picks which executor takes a dropped lineage's place, and Vibe never runs there without a second executor group beside it [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:190].
 <!-- /ANCHOR:external-orchestration -->
@@ -235,7 +241,7 @@ A phase's own wave table may name a different order for its own waves and says w
 
 This section turns the phase map and the per-phase table above into one dispatch plan for the whole build. It keeps the roster, the tier rule, the worker rule, the per-phase table and the fallback ladder as they are. It extends the worker rule across phases: no two workers in one wave touch one file, whichever phase they work for. An orchestrator that follows this section makes no scheduling choice, and a build worker meets no design choice that its own phase plan has not already made.
 
-**Units.** A unit is a phase with no children or one child of 003, 010 or 011. There are 29: 001, 002, 004 to 009, 012 to 015 and 017, the six children of 003, the three of 010 and the seven of 011. 016 is not a build unit: it runs once after 015 merges, through the command its own `plan.md` names. A child is written as its phase and child numbers, so 011.003 is `011-messaging-channels/003-link-roster-and-answer-gate/`.
+**Units.** A unit is a phase with no children or one child of 003, 010, 011 or 018. There are 48: 001, 002, 004 to 009, 012 to 015 and 017, the six children of 003, the three of 010, the seven of 011 and the nineteen of 018. 016 is not a build unit: it runs once after 015 merges, through the command its own `plan.md` names. A child is written as its phase and child numbers, so 011.003 is `011-messaging-channels/003-link-roster-and-answer-gate/`.
 
 **The file view.** A unit's write set is every file its open `tasks.md` task lines name for writing. Read-only tasks (Record, Read, Confirm, Run, Prove, Type-check) are left out. Two false hits were removed by hand: 003.006 T033 writes a `.skilled/bin/bots.cjs` shim inside a temporary tree and never the repository file, and the `tsconfig.json` lines in 010 and 011 are type-check runs. A file two or more units write is a shared file, and the owner table below lists every one. Each unit also writes its own spec folder, which no other unit writes.
 
@@ -276,8 +282,29 @@ Each row is a unit, the units it waits for and the exact output it needs. Merged
 | 014 | 013 | The packet's whole `.skilled` change set and its docs [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/plan.md:45] |
 | 015 | 014 | A clean 014, so the review reads a checked surface [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/plan.md:134] |
 | 017 | 015 and 016 | The merged, reviewed code and 016's synthesis, `016-improvement-research/003-synthesis-and-peer-review/research/research.md` |
+| 018.017 | 017 | The merged guides phase and the code it documents |
+| 018.015 | 018.017 and 017 | The architecture map and the two guides, which the rename edits |
+| 018.001 | 018.017 and 017. **Operator gate:** the approved key map of `016-improvement-research/004-claude-code-ui-parity` | The architecture map. The parity key map and interaction spec the screen work follows |
+| 018.002 | 018.017 and 017 | The architecture map |
+| 018.003 | 018.017 and 018.001. **Operator gate:** the approved parity key map | `view/overlay.rs`, `keys.rs` and `channel-whatsapp.ts` as 018.001 leaves them. The edge is file order |
+| 018.005 | 018.017, 017 and 018.015 | The command, mode and folder already named `create` |
+| 018.006 | 018.017, 018.001, 018.002 and 018.005 | A single failed invariant leads the refusal line, so a `workflow.*` id reaches the operator by name. `request-record.ts` and `bot-definition.md` in file order |
+| 018.004 | 018.017, 018.002, 018.003 and 018.006 | `repo-config.ts` with `skilledTree`, the crate after the fixes, `routine.ts` and `bots.cjs` after 018.006. All file order |
+| 018.007 | 018.017, 018.001, 018.002 and 018.004 | The roster gate in `channel-link.ts` and the transports. `installer.ts`, the crate and `bots.cjs` in file order |
+| 018.008 | 018.017, 018.004 and 018.007 | `status.ts` and `runner.ts` after 018.004, `bots.cjs` after 018.007 |
+| 018.009 | 018.017, 018.007 and 018.008. **Operator gate:** the approved parity key map | The crate after the header change and `bots.cjs` after 018.008 |
+| 018.010 | 018.017, 018.001, 018.006, 018.007, 018.008 and 018.009 | The untrusted label and `renderEventFields`. The event start. The kept-alive job renderer and the lease read. The quarantine read. `bots.cjs` after 018.009 |
+| 018.011 | 018.017, 018.006, 018.008 and 018.010 | The workflow file with `needs` and the `workflow.*` checks. The run record's `workflow` group. `bots.cjs`, `installer.ts` and `bot-check.cjs` in file order |
+| 018.012 | 018.017, 018.007, 018.008 and 018.011 | `channel.ts` and the transports, `channel-approval.ts`, and `bots.cjs` in file order |
+| 018.013 | 018.017, 018.001, 018.008, 018.009 and 018.012. **Operator gate:** the approved parity key map | The overlay that shows the whole question, and the numbered approval prompt the grant joins. `answer.ts`, `needs-you.ts`, the crate and `bots.cjs` in file order |
+| 018.014 | 018.017, 018.010, 018.011 and 018.013 | `event-intake.ts` and the adapter table. `installer.ts`, `bot-check.cjs` and `state-root.ts` in file order |
+| 018.018 | 018.017, 018.001, 018.002, 018.007, 018.012, 018.013 and 018.014 | The roster gate. The `--json` error object. The kept-alive job and listener health. The transports after the message work. `bots.cjs`, `installer.ts` and `state-root.ts` in file order |
+| 018.019 | 018.017, 018.002, 018.005, 018.006, 018.009, 018.015 and 018.018 | The `skilledTree` key. The recipes. The doctor bots files after the workflow section. The first-run page. The `create` names. The engine, the bar, `confirmChange` and `setupChannel` |
+| 018.016 | 018.001 to 018.015 and 018.017 to 018.019, each merged or closed `Waived`, and 017 | The final surface and the two guides 017 wrote |
 
 **Critical path.** The edges alone give a longest chain of 14 waves: 001, 004, 005, 006, 011.003, 011.004, 011.005, 011.006, 011.007, 012, 013, 014, 015 and 017. The file rule makes it 18. The runtime lane holds 14 units. Eleven of them write `bots.cjs` and nine write `runner.ts`, so they cannot share a wave. Only 007 can share a wave with another runtime unit, and only with 011.003. Every other file-disjoint pair is joined by a chain of edges, such as 004 and 011.003 through 005 and 006. The runtime lane therefore takes 13 waves, and 012, 013, 014, 015 and 017 add five. The realised path is 001, 002, 004, 005, 006, 007, 008, 011.004, 009, 010.002, 011.005, 011.006, 011.007, 012, 013, 014, 015 and 017, which is 18 waves. 002 takes W2 because it shares `runner.ts` with 004. 008 must merge before 011.004 and 011.005, and 010.002 before 011.005. 009 shares a file with every runtime unit, so it takes a wave of its own.
+
+018 adds sixteen waves, W19 to W34. Thirteen of its nineteen units write `bots.cjs`, so they take one wave each. 018.017 runs alone in W19, ahead of every other 018 unit, because each later unit keeps its map current. 018.006 opens in W22, ahead of 018.004, because 018.004 also writes the crate and must wait for 018.003.
 
 ### Wave schedule
 
@@ -303,6 +330,22 @@ A wave is a round. It lasts as long as its slowest unit, and a unit may open ins
 | W16 | 014 at 4 | Every file a fix touches, the hub `SKILL.md` and `bots.cjs` among them | Runs alone, because a fix can land anywhere |
 | W17 | 015 at 5 | Every file a fix touches | Runs alone. Its wave 1 replaces a lineage whose executor is out with `--count=2` on the next one, by its own rule, and stops rather than run Vibe as the only executor group [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/tasks.md:127] |
 | W18 | 017 at 3 | The hub `README.md` and `SKILL.md` | Runs alone, after 015 and 016 have merged |
+| W19 | 018.017 at 2 | `ARCHITECTURE.md`, `assets/architecture-map.html` and one link line each in the hub `README.md` and `SKILL.md` | Opens once 017 has merged. Fable 5.2 high writes the two files and Opus high reviews them |
+| W20 | 018.015 at 3, 018.001 at 3. 6 workers | 018.015: the registry, router, `command-metadata.json`, the advisor files, the hub `SKILL.md`, `README.md` and `ROUTER.md`, the command and its assets, the mode folder, the mirrors, the compiled routes and both guides. 018.001: the channel transports, `channel-link.ts`, `dispatch.ts`, `request-record.ts`, the crate and `contracts/prompt-sections.md` | 018.001's screen work opens on the approved parity key map. Its Z1 waits for 018.015, because both write catalog, playbook and `runtime/lib/README.md` pages |
+| W21 | 018.002 at 3, 018.003 at 2, 018.005 at 4. 9 workers | 018.002: `bots.cjs`, `installer.ts`, `repo-config.ts`, `runner.ts`, `contracts/cli-json.md` and `contracts/refusals.md`. 018.003: the crate and `channel-whatsapp.ts`. 018.005: the registry, router, advisor corpus, the create command and `feature-catalog.md` | 018.003 opens on the approved parity key map |
+| W22 | 018.006 at 3 | `bots.cjs`, `definition.ts`, `routine.ts`, `request-record.ts`, `bot-check.cjs`, the template and three contracts | None |
+| W23 | 018.004 at 4 | `bots.cjs`, `runner.ts`, `routine.ts`, `routine-state.ts`, `status.ts`, `repo-config.ts`, `delivery.ts`, the slot modules, the crate and both `routines.json` copies | None |
+| W24 | 018.007 at 4 | `bots.cjs`, `installer.ts`, `plist-render.ts`, `channel.ts`, `channel-link.ts`, the transports, `status.ts`, the crate and both `status.json` copies | None |
+| W25 | 018.008 at 4 | `bots.cjs`, `runner.ts`, `answer.ts`, `needs-you.ts`, `run-record.ts`, `status.ts`, `status-index.ts`, `request-queue.ts`, `memory.ts` and `channel-approval.ts` | None |
+| W26 | 018.009 at 2 | `bots.cjs`, `conversation.ts` and the crate | Opens on the approved parity key map |
+| W27 | 018.010 at 4 | `bots.cjs`, `request-record.ts`, `request-queue.ts`, `repo-config.ts`, `plist-render.ts` and `state-root.ts` | None |
+| W28 | 018.011 at 3 | `bots.cjs`, `request-drain.ts`, `installer.ts`, `state-root.ts`, `run-record.ts` and `bot-check.cjs` | None |
+| W29 | 018.012 at 3 | `bots.cjs`, `channel.ts`, `channel-queue.ts`, `channel-approval.ts` and three transports | None |
+| W30 | 018.013 at 3 | `bots.cjs`, `answer.ts`, `needs-you.ts`, `approval-ladder.ts`, `state-root.ts`, the skill modules and the crate | Opens on the approved parity key map |
+| W31 | 018.014 at 3 | `runner.ts`, `definition.ts`, `routine.ts`, `installer.ts`, `event-intake.ts`, `state-root.ts`, `bot-check.cjs` and the slot modules | None |
+| W32 | 018.018 at 4 | `bots.cjs`, `installer.ts`, `plist-render.ts`, `state-root.ts`, `setup-steps.ts`, `channel-setup.ts`, `host-tools.ts`, `assets/channels/` and three contracts | None |
+| W33 | 018.019 at 4 | `bots.cjs`, `setup-bootstrap.cjs`, `first-run-setup.ts`, `host-tools.ts`, `setup-steps.ts`, the crate, the doctor files and three contracts | None |
+| W34 | 018.016 at 3 | `INSTALL-GUIDE.md` and `USER-GUIDE.md` | Runs alone, last |
 
 **The slip rule.** Two crate units own a file in the runtime lane's chain. 003.002 owns `bots.cjs` in W3, ahead of 005. 003.006 owns the hub `SKILL.md` in W7, ahead of 010.002. Neither may stall that lane. When 004 opens, the orchestrator runs `rg -n '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/key-map.md`. If it prints no line, 003.002 leaves W3 and opens in W13 beside 011.007, the next wave whose units leave `bots.cjs` free. Every later crate unit then moves ten waves: 003.003 to W14, 003.004 to W15, 003.005 to W16, 003.006 to W17 and 010.003 to W18. 012, 013, 014 and 015 take W19, W20, W21 and W22, and 017 takes W23. A held 003.002 or 003.006 is handled the same way. Its branch stays unmerged as evidence, its shared file passes to the next owner and it reopens after the operator's repair from a fresh worktree, in the next wave whose units leave that file free, with its tasks dispatched again. It then edits on top of every owner that went before it.
 
@@ -360,6 +403,47 @@ The wave order is the owner order. A unit holds every shared file it writes from
 
 `runtime/` is `.skilled/skills/system-skilled-bots/runtime/`, and the skill doc paths sit under `.skilled/skills/system-skilled-bots/`. No unit writes a file at the parent level except the `contracts/` files this table names. The parent's generated `description.json` and `graph-metadata.json` are rebuilt on `main` after a merge and never in a worktree.
 
+#### Owners in W19 to W34
+
+| File | Owners in wave order | Note |
+|------|----------------------|------|
+| `.skilled/bin/bots.cjs` | 018.002 (W21) > 018.006 (W22) > 018.004 (W23) > 018.007 (W24) > 018.008 (W25) > 018.009 (W26) > 018.010 (W27) > 018.011 (W28) > 018.012 (W29) > 018.013 (W30) > 018.014 (W31) > 018.018 (W32) > 018.019 (W33) | 018.001, 018.003, 018.005, 018.015, 018.016 and 018.017 never write it |
+| `runtime/lib/runner.ts` | 018.002 > 018.004 > 018.008 > 018.014 | None |
+| `runtime/lib/installer.ts` | 018.002 > 018.007 > 018.011 > 018.014 > 018.018 | None |
+| `runtime/lib/repo-config.ts` | 018.002 > 018.004 > 018.010 | One key per owner |
+| `runtime/lib/routine.ts` | 018.006 > 018.004 > 018.014 | 018.006 adds the event start, 018.014 lifts the one-start rule |
+| `runtime/lib/definition.ts` and `scripts/bot-check.cjs` | 018.006 > 018.011 (checker only) > 018.014 | One fixture folder per owner |
+| `runtime/lib/request-record.ts` | 018.001 > 018.006 > 018.010 | None |
+| `runtime/lib/request-queue.ts` | 018.008 > 018.010 | None |
+| `runtime/lib/status.ts` | 018.004 > 018.007 > 018.008 | None |
+| `runtime/lib/run-record.ts` | 018.008 > 018.011 | Every field is additive |
+| `runtime/lib/answer.ts` and `needs-you.ts` | 018.008 > 018.013 | None |
+| `runtime/lib/state-root.ts` | 018.010 > 018.011 > 018.013 > 018.014 > 018.018 | One folder per owner |
+| `runtime/lib/plist-render.ts` | 018.007 > 018.010 > 018.018 | 018.010 reuses the kept-alive job |
+| `runtime/lib/setup-steps.ts` and `host-tools.ts` | 018.018 > 018.019 | 018.018 creates both |
+| `runtime/lib/channel.ts`, `channel-telegram.ts` and `channel-slack.ts` | 018.001 (transports only) > 018.007 > 018.012 | None |
+| `runtime/lib/channel-whatsapp.ts` | 018.001 > 018.003 > 018.007 > 018.012 | 018.003 changes one comment |
+| `runtime/lib/channel-link.ts` and `channel-signal.ts` | 018.001 > 018.007 | None |
+| `runtime/lib/channel-approval.ts` | 018.008 > 018.012 | None |
+| The slot modules | 018.004 > 018.014 | `slot-accounting.ts`, `slot-lister.ts`, `cron-translator.ts` |
+| `runtime/lib/event-intake.ts` | 018.010 > 018.014 | 018.010 creates it |
+| `runtime/lib/README.md` | 018.006 > 018.008 > 018.010 > 018.011 > 018.018 > 018.019 | One module row per new module |
+| `assets/bot-template.txt` and `bots-create/references/bot-definition.md` | 018.005 (reference only) > 018.006 > 018.014 | None |
+| `assets/recipes/` and `scripts/recipe-instantiate.cjs` | 018.005 > 018.010 > 018.019 | 018.010 adds one folder |
+| The registry, router, `command-metadata.json` and the three advisor files | 018.015 > 018.005 | Each owner recaptures the baseline |
+| The hub `SKILL.md` and `README.md` | 017 (W18) > 018.017 (W19) > 018.015 (W20) | 018.017 adds one link line to each |
+| `ARCHITECTURE.md` and `assets/architecture-map.html` | 018.017 (W19), then every child that changes a connection, in wave order, through 018.019 (W33) | Each child moves its connections from planned to built in the commit that builds them |
+| `INSTALL-GUIDE.md` and `USER-GUIDE.md` | 017 (W18) > 018.015 (W20) > 018.016 (W34) | 018.015 makes only the mechanical rename |
+| `.skilled/commands/doctor/bots.md` and `doctor-bots-presentation.txt` | 018.015 (W20) > 018.006 (W22) > 018.019 (W33) | The other doctor files 018.019 changes have no other owner |
+| `.skilled/crates/bots-tui/src/` and `tests/` | 018.001 (W20) > 018.003 (W21) > 018.004 (W23) > 018.007 (W24) > 018.009 (W26) > 018.013 (W30) > 018.019 (W33) | One crate unit per wave |
+| The crate payload fixtures and their copies in `003-terminal-screen/002-architecture-and-contracts/design/payloads/` | 018.004 (`routines.json`) > 018.007 (`status.json`) | Both copies change in one commit, because CI diffs them |
+| The crate `design/` mockups and their copies in 003 and 010 | 018.003 > 018.004 > 018.007 > 018.009 | Only when a frame changes, and both copies together |
+| `contracts/cli-json.md` | 018.002 > 018.006 > 018.004 > 018.007 > 018.008 > 018.009 > 018.010 > 018.018 > 018.019 | None |
+| `contracts/records.md` | 018.006 > 018.004 > 018.008 > 018.010 > 018.011 > 018.013 > 018.014 > 018.018 > 018.019 | One section per owner |
+| `contracts/refusals.md` | 018.002 > 018.006 > 018.007 > 018.010 > 018.011 > 018.012 > 018.013 > 018.018 > 018.019 | None |
+| `contracts/prompt-sections.md` | 018.001 | None |
+| Each `runtime/tests/<module>.vitest.ts` | The owner order of its module | None |
+
 ### Isolation and merge
 
 - **The workspace choice is the operator's.** sk-git forbids an AI from choosing between a worktree and the current branch [SOURCE: .skilled/skills/sk-git/SKILL.md:58], so the orchestrator asks once before W1 and waits. This schedule needs answer A, a worktree. Under answer B one unit runs at a time in wave order, which is the serial build.
@@ -412,10 +496,10 @@ Every unit's primary is `cli-mistral-vibe` at `deepseek-flash`. The mode's `SKIL
 
 | Measure | One unit after another | This schedule |
 |---------|------------------------|---------------|
-| Rounds | 29, one per unit | 18 waves |
-| Units at once | 1 | 3 by the table, in W1, W2 and W6 |
+| Rounds | 48, one per unit | 34 waves |
+| Units at once | 1 | 3 by the table, in W1, W2, W6 and W21 |
 | Workers at once | 5, in 003.002, 011.002 or 015 | 10, in W6 |
-| Critical path | 29 units | 18 waves. The edges alone would allow 14, and a late 003.001 approval makes it 23 |
+| Critical path | 48 units | 34 waves. The edges alone would allow 14, and a late 003.001 approval makes it 23. The sixteen waves W19 to W34 follow from thirteen owners of bots.cjs |
 
 The four waves between 14 and 18 are the price of the file rule, not of the schedule. Only a change to the phase plans could buy them back, for example by moving each phase's `bots.cjs` verb entry and `runner.ts` hook into one integration unit per file. That is a plan amendment for the operator, and nothing in this section assumes it.
 <!-- /ANCHOR:build-orchestration -->

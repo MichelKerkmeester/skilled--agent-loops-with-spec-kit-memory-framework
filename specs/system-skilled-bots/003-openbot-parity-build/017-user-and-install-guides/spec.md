@@ -25,9 +25,9 @@ contextType: "general"
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 17 of 17 |
+| **Phase** | 17 of 18 |
 | **Predecessor** | 016-improvement-research |
-| **Successor** | None |
+| **Successor** | `018-improvements-build` |
 | **Handoff Criteria** | Every row in `acceptance-criteria.md` is Met, both guides exist at the skill root and pass their validator class, every `bash` block outside MESSAGING CLIENTS has a recorded run and `validate.sh --strict` prints `RESULT: PASSED` for this folder. |
 <!-- /ANCHOR:metadata -->
 

@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/012-channel-messages",
+  "description": "Phase 12: channel-messages",
+  "keywords": [
+    "phase",
+    "channel-messages"
+  ],
+  "lastUpdated": "2026-11-29T18:41:07.181Z",
+  "specId": "012",
+  "folderSlug": "channel-messages",
+  "parentChain": [
+    "system-skilled-bots",
+    "003-openbot-parity-build",
+    "018-improvements-build"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "3"
+}

@@ -1,0 +1,308 @@
+---
+title: "Tasks: Phase 8: record-provenance"
+description: "Twelve tasks in six waves: one setup task, seven build tasks in waves W1 to W3 and four tail tasks in waves W4 to W6."
+trigger_phrases:
+  - "record provenance tasks"
+importance_tier: "normal"
+contextType: "general"
+packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/008-record-provenance"
+last_updated_by: "018-plan-writer"
+---
+<!-- SPECKIT_TEMPLATE_SOURCE: tasks-core | v2.4 -->
+# Tasks: Phase 8: record-provenance
+
+<!-- SPECKIT_LEVEL: 3 -->
+
+---
+
+<!-- ANCHOR:notation -->
+## Task Notation
+
+| Prefix | Meaning |
+|--------|---------|
+| `[ ]` | Pending |
+| `[x]` | Completed |
+| `[P]` | Parallelizable |
+| `[B]` | Blocked |
+
+**Task Format**: `T### [W#] [P?] Description (file paths). Verify: the command prints the expected output`
+
+Every command runs from the repository root. Paste this block once:
+
+```bash
+P=specs/system-skilled-bots/003-openbot-parity-build; N=$P/018-improvements-build
+SK=.skilled/skills/system-skilled-bots; RT=$SK/runtime; CR=.skilled/crates/bots-tui; B=.skilled/bin/bots.cjs
+vt() { (cd "$RT" && NO_COLOR=1 npx vitest run "tests/$1" -t "^$2 " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'); }
+ct() { out=$(cargo test --locked --manifest-path "$CR/Cargo.toml" "$1" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed'; }
+rows_tested() { for r in "$@"; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" "$RT/tests" "$CR/tests" "$CR/src" || echo "no test for $r"; done; }
+F=$N/008-record-provenance
+```
+
+`vt <file> <ROW>` prints `1` when at least one test named `<ROW> ...` passes and none in the filter fails, `ct <prefix>` prints at least `1`, and `rows_tested` prints `no test for <row>` for a row with no test and nothing when every row has one.
+<!-- /ANCHOR:notation -->
+
+## AI Execution Protocol
+
+### Pre-Task Checklist
+Before starting any task, verify:
+1. [ ] spec.md scope unchanged
+2. [ ] The task's wave is the current wave in the Waves table
+3. [ ] Every task the wave depends on is marked `[x]` with its verify output read
+4. [ ] No other live worker writes any file this task names
+5. [ ] The child-write bar check (S4) still prints its count
+
+### Execution Rules
+| Rule | Description |
+|------|-------------|
+| TASK-SEQ | Complete waves in table order, and tasks that share a file one after another |
+| TASK-SCOPE | Write only the files the task names |
+| TASK-VERIFY | Run the task's verify yourself and read its output and exit status |
+| TASK-DOC | Mark a task `[x]` only after its verify passed |
+| TASK-SYNC | Start the next wave only when every task of this one is verified |
+
+### Status Reporting Format
+Each worker reports: the task id, the files changed, each verify command with its full output and
+exit status, and any open question.
+
+### Blocked Task Protocol
+A failed verify gets one retry on the same task, files and verify, on `cli-pi` at
+`llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`. A second failure marks the task `[B]`
+BLOCKED with its output, holds the unit and stops the wave.
+
+---
+
+<!-- ANCHOR:phase-1 -->
+## Phase 1: Setup
+
+- [ ] T000 Confirm every unit in Depends on, 018.017, 018.004 and 018.007, has merged into `system-skilled-bots`, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+<!-- /ANCHOR:phase-1 -->
+
+---
+
+<!-- ANCHOR:phase-2 -->
+## Phase 2: Implementation
+
+- [ ] T001 [W1] [P] `needs-you.ts`, `answer.ts`, `channel-approval.ts` (IO-14), in `$RT/lib/needs-you.ts`, `$RT/lib/answer.ts`, `$RT/lib/channel-approval.ts` and `$RT/tests/answer.vitest.ts`. Verify: REQ-001 `vt answer.vitest.ts IO-14` prints `1`.
+- [ ] T002 [W1] [P] `run-record.ts`, `status-index.ts`, `runner.ts` (WF-14, IO-34, IO-22), in `$RT/lib/run-record.ts`, `$RT/lib/status-index.ts`, `$RT/lib/runner.ts`, `$RT/tests/run-record.vitest.ts` and `$RT/tests/status-index.vitest.ts`. Verify: REQ-006 `vt run-record.vitest.ts WF-14` prints `1`, and REQ-007 `vt status-index.vitest.ts IO-34` prints `1`.
+- [ ] T003 [W1] [P] `memory.ts` (IO-22), in `$RT/lib/memory.ts` and `$RT/tests/memory.vitest.ts`. Verify: REQ-004 `vt memory.vitest.ts IO-22` prints `1`.
+- [ ] T004 [W1] [P] `run-history.ts` and `request-queue.ts` (IO-15, WF-11), in `$RT/lib/run-history.ts`, `$RT/lib/request-queue.ts`, `$RT/tests/run-history.vitest.ts` and `$RT/tests/request-queue.vitest.ts`. Verify: REQ-002 `vt run-history.vitest.ts IO-15` prints `1`.
+- [ ] T005 [W2] [P] `status.ts` (WF-11, IO-23), in `$RT/lib/status.ts` and `$RT/tests/status.vitest.ts`. Verify: REQ-003 `vt status.vitest.ts WF-11` prints `1`, and REQ-005 `vt status.vitest.ts IO-23` prints `1`.
+- [ ] T006 [W2] [P] `bots.cjs`, five briefs (IO-15), in `$B`. Verify: REQ-008 `SKILLED_BOT_RUN_ID=x node $B runs 2>&1 | head -1 | rg -c -e 'unknown verb' -e 'child-write-refused'` prints nothing.
+- [ ] T007 [W3] [P] Contracts and `lib/README.md` (D1, D2, D4, D6), in `$P/contracts/records.md` sections 2, 4 and 7, `$P/contracts/cli-json.md` and `$RT/lib/README.md`. Verify: `rg -c 'surface' $P/contracts/records.md` prints at least `1`.
+<!-- /ANCHOR:phase-2 -->
+
+---
+
+<!-- ANCHOR:phase-3 -->
+## Phase 3: Verification
+
+- [ ] Z1 [W3] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: record-provenance]` to `[built: record-provenance]`. Verify: `rg -c -F '[planned: record-provenance]' $SK/ARCHITECTURE.md` prints nothing.
+- [ ] Z2 [W4 to W6] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, D1 to D6 and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: record-provenance]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [ ] Z3 [W4 to W6] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [ ] Z4 [W4 to W6] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `validate.sh $F --strict` prints `RESULT: PASSED`.
+<!-- /ANCHOR:phase-3 -->
+
+---
+
+## Waves
+
+| Wave | Workers | Tasks | Verify |
+|---|---|---|---|
+| W1 | 4 | T001 `needs-you.ts`, `answer.ts`, `channel-approval.ts`. T002 `run-record.ts`, `status-index.ts`, `runner.ts`. T003 `memory.ts`. T004 `run-history.ts` and `request-queue.ts` | REQ-001, REQ-004, REQ-006 |
+| W2 | 2 | T005 `status.ts`. T006 `bots.cjs`, five briefs | REQ-002, REQ-003, REQ-005, REQ-007, REQ-008 |
+| W3 | 2 | T007 contracts and `lib/README.md`. Z1 | `rg -c 'surface' $P/contracts/records.md` prints at least `1` |
+| W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
+
+The executor is Vibe `deepseek-flash` at max, and a failed worker re-runs once on Vibe, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, and a unit that fails both is held. No two live workers ever write the same file. Tasks that share a file run one after another in one worker slot.
+
+---
+
+<!-- ANCHOR:completion -->
+## Completion Criteria
+
+The criteria in goal.md decide done. In helper form they are:
+
+- [ ] **S1** `rows_tested IO-14 IO-15 WF-11 IO-22 IO-23 WF-14 IO-34` prints nothing, and `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-14|IO-15|WF-11|IO-22|IO-23|WF-14|IO-34) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`.
+- [ ] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
+- [ ] **S4** `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
+- [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [ ] **S7** `validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] **REQ-008** `SKILLED_BOT_RUN_ID=x node $B runs 2>&1 | head -1 | rg -c -e 'unknown verb' -e 'child-write-refused'` prints nothing.
+<!-- /ANCHOR:completion -->
+
+---
+
+<!-- ANCHOR:cross-refs -->
+## Cross-References
+
+- **Specification**: `spec.md` holds the problem, the rows table, D1 to D7, REQ-001 to REQ-008 and the Measured Behavior block.
+- **Plan**: `plan.md` holds the architecture, the wave table, the testing strategy, the rollback plan and ADR-001.
+- **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-014, the rows that decide whether this phase may close.
+- **Goal**: `goal.md` holds the seven completion criteria that decide done.
+- **Parent packet**: `../spec.md` holds the 018 improvements build, its nineteen children and the build waves W19 to W34.
+- **Build spec**: `../../spec.md` holds the 003 openbot parity build, the phase parent that holds this packet.
+<!-- /ANCHOR:cross-refs -->
+
+---
+
+## Verification Checklist
+
+<!-- ANCHOR:protocol -->
+## Verification Protocol
+
+| Priority | Handling | Completion Impact |
+|----------|----------|-------------------|
+| **[P0]** | HARD BLOCKER | Cannot claim done until complete |
+| **[P1]** | Required | Must complete OR get user approval |
+| **[P2]** | Optional | Can defer with documented reason |
+
+A task that fails its verify twice is marked `[B]` BLOCKED with its output, and the wave stops until the orchestrator clears it.
+
+- [ ] CHK-001 [P0] No task is left `[B]` at close: `rg -c '^- \[B\]' $F/tasks.md` prints nothing.
+- [ ] CHK-002 [P1] Every task is marked `[x]` only after its verify passed: `rg -c '^- \[ \] T[0-9]{3}' $F/tasks.md` prints nothing.
+<!-- /ANCHOR:protocol -->
+
+---
+
+<!-- ANCHOR:pre-impl -->
+## Pre-Implementation
+
+- [ ] CHK-003 [P0] T000 wrote the base sha: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
+- [ ] CHK-004 [P0] Both Measured Behavior checks still show the gap on the merged code: `rg -c quarantin $RT/lib/status.ts` and `rg -c surface $RT/lib/needs-you.ts` each exit 1.
+- [ ] CHK-005 [P1] The Waves table holds the four rows the plan gives: `rg -c '^\| W[0-9]' $F/tasks.md` prints `4`.
+<!-- /ANCHOR:pre-impl -->
+
+---
+
+<!-- ANCHOR:code-quality -->
+## Code Quality
+
+- [ ] CHK-006 [P0] S2: `cd $RT && npm test && npm run typecheck` exits 0.
+- [ ] CHK-007 [P0] D2: `bots runs` is a pure read over `run-history.ts`: `rg -c 'run-history' $B` prints at least `1`.
+- [ ] CHK-008 [P1] D6 keeps the new fields additive, so the crate still deserialises the run record: `rg deny_unknown_fields $CR/src` prints nothing.
+<!-- /ANCHOR:code-quality -->
+
+---
+
+<!-- ANCHOR:testing -->
+## Testing Checklist
+
+- [ ] CHK-009 [P0] S1: `rows_tested IO-14 IO-15 WF-11 IO-22 IO-23 WF-14 IO-34` prints nothing.
+- [ ] CHK-010 [P0] S1: `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-14|IO-15|WF-11|IO-22|IO-23|WF-14|IO-34) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`.
+- [ ] CHK-011 [P0] REQ-001 to REQ-007 each pass: `vt answer.vitest.ts IO-14`, `vt run-history.vitest.ts IO-15`, `vt status.vitest.ts WF-11`, `vt memory.vitest.ts IO-22`, `vt status.vitest.ts IO-23`, `vt run-record.vitest.ts WF-14` and `vt status-index.vitest.ts IO-34` each print `1`.
+- [ ] CHK-012 [P1] Every acceptance row reads `Met` or `Waived`: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+<!-- /ANCHOR:testing -->
+
+---
+
+<!-- ANCHOR:fix-completeness -->
+## FIX ADDENDUM: FIX COMPLETENESS
+
+- [ ] CHK-013 [P0] Z2 wrote one row per finding: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1`.
+- [ ] CHK-036 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: record-provenance]' $SK/ARCHITECTURE.md` prints nothing
+- [ ] CHK-014 [P0] Z3 gave every finding one commit with a test that fails when the fix is reverted: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [ ] CHK-015 [P1] D4 keeps a five-field memory line readable, so the same-class inventory covers it: `vt memory.vitest.ts IO-22` prints `1`.
+<!-- /ANCHOR:fix-completeness -->
+
+---
+
+<!-- ANCHOR:security -->
+## Security
+
+- [ ] CHK-016 [P0] S4: `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
+- [ ] CHK-017 [P0] REQ-008: `SKILLED_BOT_RUN_ID=x node $B runs 2>&1 | head -1 | rg -c -e 'unknown verb' -e 'child-write-refused'` prints nothing.
+- [ ] CHK-018 [P1] No D row of this child touches trust, a signature or a loopback address, so the child-write bar is the whole security surface: `rg -c '^\| D[0-9] \|' $F/spec.md` prints `7`.
+<!-- /ANCHOR:security -->
+
+---
+
+<!-- ANCHOR:docs -->
+## Documentation
+
+- [ ] CHK-019 [P0] Z1: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] CHK-020 [P0] T007's contracts check: `rg -c 'surface' $P/contracts/records.md` prints at least `1`.
+- [ ] CHK-021 [P1] `cli-json.md` names the `runs` verb: `rg -c 'runs' $P/contracts/cli-json.md` prints at least `1`.
+<!-- /ANCHOR:docs -->
+
+---
+
+<!-- ANCHOR:file-org -->
+## File Organization
+
+- [ ] CHK-022 [P1] Only the paths of `spec.md`'s Files to Change table changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `git diff --name-only $(sed -n 's/^Base: //p' $F/implementation-summary.md)..HEAD` lists no other path.
+- [ ] CHK-023 [P1] The new read and its test sit where the Files list puts them: `ls $RT/lib/run-history.ts $RT/tests/run-history.vitest.ts` exits 0.
+<!-- /ANCHOR:file-org -->
+
+---
+
+<!-- ANCHOR:summary -->
+## Verification Summary
+
+| Category | Total | Verified |
+|----------|-------|----------|
+| Tasks | 12 | 0 of 12 done |
+| REQ rows | 8 | 0 of 8 done |
+| Acceptance rows | 14 | 0 of 14 done |
+
+**Verification Date**: 2026-11-29
+<!-- /ANCHOR:summary -->
+
+---
+
+<!-- ANCHOR:arch-verify -->
+## L3+: Architecture Verification
+
+- [ ] CHK-024 [P0] ADR-001 is followed by T001: `rg -c '^### ADR-001' $F/plan.md` prints `1`.
+- [ ] CHK-025 [P1] ADR-001 reads `Accepted`: `rg -c '^\*\*Status\*\*: Accepted' $F/plan.md` prints `1`.
+<!-- /ANCHOR:arch-verify -->
+
+---
+
+<!-- ANCHOR:perf-verify -->
+## L3+: Performance Verification
+
+- [ ] CHK-026 [P1] NFR-P01 reads N/A because the plan holds no latency limit for the `runs` read: `rg -c 'NFR-P01.*N/A' $F/spec.md` prints `1`.
+- [ ] CHK-027 [P2] D2: `bots runs` is a pure read, so a listing writes nothing: `vt run-history.vitest.ts IO-15` prints `1`.
+<!-- /ANCHOR:perf-verify -->
+
+---
+
+<!-- ANCHOR:deploy-ready -->
+## L3+: Deployment Readiness
+
+- [ ] CHK-028 [P0] The rollback plan names the revert and why it is safe: `rg -c '^## 7. ROLLBACK PLAN' $F/plan.md` prints `1`.
+- [ ] CHK-029 [P1] D6 keeps the new fields additive, so a revert needs no contract bump: `rg -c 'PAYLOAD_CONTRACT = 1' $RT/lib/contract.ts` prints `1`.
+<!-- /ANCHOR:deploy-ready -->
+
+---
+
+<!-- ANCHOR:compliance-verify -->
+## L3+: Compliance Verification
+
+- [ ] CHK-030 [P1] No dependency is added, so no license changes: `git diff --stat $(sed -n 's/^Base: //p' $F/implementation-summary.md)..HEAD -- '*/package.json' '*/package-lock.json'` prints nothing.
+- [ ] CHK-031 [P1] The crate still deserialises the run record, because 018 D6 keeps the fields additive: `rg deny_unknown_fields $CR/src` prints nothing.
+<!-- /ANCHOR:compliance-verify -->
+
+---
+
+<!-- ANCHOR:docs-verify -->
+## L3+: Documentation Verification
+
+- [ ] CHK-032 [P1] `spec.md` and `tasks.md` agree on the seven rows: `rg -c '^\| (IO|WF)-[0-9]{2} \|' $F/spec.md` prints `7` and the same search over `$F/tasks.md` prints nothing.
+- [ ] CHK-033 [P1] Both contracts hold the shapes the REQ rows name: `rg -c 'surface' $P/contracts/records.md` prints at least `1` and `rg -c 'runs' $P/contracts/cli-json.md` prints at least `1`.
+<!-- /ANCHOR:docs-verify -->
+
+---
+
+<!-- ANCHOR:sign-off -->
+## L3+: Sign-Off
+
+| Approver | Role | Status | Date |
+|----------|------|--------|------|
+| Operator | Merges the child into `system-skilled-bots` | [ ] Approved | |
+
+- [ ] CHK-034 [P0] D5: one Fable 5.2 medium review records a pass: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`.
+- [ ] CHK-035 [P1] Every acceptance row reads `Met` or `Waived`: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+<!-- /ANCHOR:sign-off -->

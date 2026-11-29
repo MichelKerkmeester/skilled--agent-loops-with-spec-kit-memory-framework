@@ -1,0 +1,99 @@
+---
+title: "Goal: Phase 18: channel-setup"
+description: "The durable directive this packet executes against and the criteria that decide when it is done."
+trigger_phrases:
+  - "channel setup goal"
+importance_tier: "important"
+contextType: "planning"
+_memory:
+  continuity:
+    packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup"
+    last_updated_at: "2026-11-29T19:53:05Z"
+    last_updated_by: "018-plan-writer"
+    recent_action: "Authored the durable directive"
+    next_safe_action: "Execute against the completion criteria"
+    blockers: []
+    key_files: []
+    session_dedup:
+      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      session_id: "018-plan-goal-018"
+      parent_session_id: null
+    completion_pct: 0
+    open_questions: []
+    answered_questions: []
+---
+<!-- SPECKIT_TEMPLATE_SOURCE: goal | v2.2 -->
+# Goal: Phase 18: channel-setup
+
+<!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
+<!-- GOAL_AUTHORING: .skilled/skills/sk-doc/sk-create-goal/SKILL.md -->
+
+---
+
+<!-- ANCHOR:directive -->
+## 1. DURABLE DIRECTIVE
+
+**Objective:** One command per channel takes an operator from nothing to a linked chat with a kept-alive listener, doing everything a program may do after a typed yes and printing the exact manual step for the rest, as phase 18 of the 018 improvements build.
+
+### Decisions
+
+Frozen choices. Changing one is an amendment.
+
+| ID | Decision |
+|----|----------|
+| D1 | `setupBarRefusal(argv, env)` runs in `main` and in `runChannelVerb` before `parseArgs`. It scans the leading words leniently and refuses every form, `--check` included. An unknown option that swallows the verb still ends in a usage refusal with nothing run. |
+| D2 | **Record.** `<state root>/<identity key>/setup.json`, written through `writeStateFile` at 0600 under a `setup.lock` beside it. Shape: `{schemaVersion:1, scopes:{"channel:telegram":{startedAt, updatedAt, steps:{<id>:{state, by, at, detail, undo}}}}}`. It holds secret names, never values. |
+| D3 | **Resume.** Each step is `{id, check(), apply(), undo}`. Every run re-checks every step from the top with a live `check()` and applies only the first that fails. The record never makes a step done; it holds who did it (`by: setup` or `by: found`), a manual wait, and the undo. |
+| D4 | **Consent.** One `confirmChange` in `bots.cjs` prints the exact commands, asks `Type yes to run them:` and accepts only `yes`. There is no `--yes` flag. It gates every brew install, every launchd job and the first roster owner. Any other answer stops with `setup-waiting`. |
+| D5 | **No tty.** Without `--check`, the verb prints every pending command, then `bots: setup-needs-tty: nothing changed`, and exits 4. It writes nothing, the record included. |
+| D6 | **Host tools.** `signal-cli` and `cloudflared` are looked up on the shell's `PATH`. A missing tool plans `brew install <formula>`. With no brew, it prints the formula page and stops as `manual`. Never sudo, never a piped installer. |
+| D7 | **Shipped configs.** The Slack manifest sets `socket_mode_enabled: true`, `interactivity.is_enabled: true`, the Messages tab on, bot scopes `chat:write` and `im:history`, and bot event `message.im` [3][8][9]. A test pins those to the methods the transport calls. The step sheets are the text setup prints. |
+| D8 | **Secrets.** Names come from the transport's own constants. Each value is read by the existing echo-off prompt (`bots.cjs:1660`) and stored by `setSecret`. A name already in the index is not asked again. |
+| D9 | **Verify token.** Setup generates 32 random bytes as hex, stores them, and shows the value once on the terminal, because Meta's panel needs it [17]. It is never logged. |
+| D10 | **Probe.** `transport.probe()` is called unchanged and each kind maps to one line naming the secret or address to fix. WhatsApp adds a handshake self-test with `hub.mode`, `hub.verify_token` and `hub.challenge` [17]. |
+| D11 | **Link.** `startLink`, then a poll of `readLinks` on the injected clock until a link for the channel appears or the code's five minutes end. Expiry exits 5, and the rerun resumes at the link step. |
+| D12 | **Jobs.** `listen:<channel>` reuses 007's job. `daemon:signal` runs `signal-cli daemon --http 127.0.0.1:8080` with no `-a` [11][12]. `tunnel:whatsapp` runs `cloudflared tunnel --url http://127.0.0.1:8787` [16] or `cloudflared tunnel run <name>` [20]. Never `--token`. Each binary path is pinned at install. |
+| D13 | **`--check`.** Local reads only: no provider call, no prompt, no write. Exit 0 when every step is `done` or `skipped`, else 1. |
+| D14 | **`--remove`.** Reverse order, only steps recorded `by: setup`, one plan and a typed yes. It uninstalls the jobs, calls `unlinkChannel` and `forgetSecret`, then deletes the scope. It prints the manual lines for what it cannot undo: the Signal linked device and the provider app. |
+| D15 | No playbook scenario is added (018's D7). |
+
+<!-- /ANCHOR:directive -->
+
+---
+
+<!-- ANCHOR:completion -->
+## 3. COMPLETION CRITERIA
+
+- [ ] `for r in CS-01 CS-02 CS-03 CS-04 CS-05 CS-06 CS-07 CS-08 CS-09 CS-10 CS-11; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(CS-01|CS-02|CS-03|CS-04|CS-05|CS-06|CS-07|CS-08|CS-09|CS-10|CS-11) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`.
+- [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
+- [ ] `bash -c 'for v in "run x" drain "channel setup telegram" "channel setup telegram --remove"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
+- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/evidence/review.md` prints nothing.
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/acceptance-criteria.md` prints nothing.
+- [ ] `rg -c -e 'socket_mode_enabled: true' -e 'chat:write' -e 'im:history' -e 'message.im' .skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml` prints `4`, and `rg -c '0\.0\.0\.0' .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` prints nothing.
+<!-- /ANCHOR:completion -->
+
+---
+
+<!-- ANCHOR:log -->
+## 4. LOG
+
+Everything below is VOLATILE. It is not part of the directive, it is not copied
+into the objective, and it is expected to grow. Progress, evidence, deviations
+and findings belong here.
+
+### Progress
+
+| Item | State | Evidence |
+|------|-------|----------|
+| Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup` prints `RESULT: PASSED (5/5 checks)` |
+| Depends on | Pending | 018.017, 018.001, 018.002, 018.007, 018.012, 018.013 and 018.014 have not merged |
+| Build | Pending | Nothing is built at `ba5e43cfd1b`, so every criterion fails today |
+| Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
+
+### Deviations and findings
+
+| Item | Note |
+|------|------|
+| Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines |
+<!-- /ANCHOR:log -->
