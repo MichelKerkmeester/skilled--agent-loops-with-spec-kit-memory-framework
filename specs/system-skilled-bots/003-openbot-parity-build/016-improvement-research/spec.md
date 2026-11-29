@@ -115,11 +115,11 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | ID | Requirement |
 |----|-------------|
 | REQ-001 | The run starts only after phase 015 has merged into `system-skilled-bots`: 015's findings registry reads `0 0` for P0 and P1, and `validate.sh --strict` prints `RESULT: PASSED` for `015-deep-review`. |
-| REQ-002 | The run is the one command in `plan.md` section 3, so its config records executor `native`, 5 iterations and stop policy `max-iterations`, and the top orchestrator dispatches every iteration as `@deep-research` on model `fable` at effort `medium`. |
+| REQ-002 | The run is the one command in `plan.md` section 3, so its config records executor `native`, 5 iterations and stop policy `max-iterations`, and the top orchestrator dispatches every iteration as `@deep-research` on model `fable` at effort `medium`, passing them as the Agent tool's own `model` and `effort` parameters, and `implementation-summary.md` holds one row per dispatch with the model and effort as passed. |
 | REQ-003 | The run records exactly five iterations: five distinct iteration records in `research/deep-research-state.jsonl`, five iteration files and a config status of `complete`. |
-| REQ-004 | `research/research.md` holds one ranked table in its Ranked Recommendations section, under the header row `\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|`, with ids `IO-01` upward in rank order and every row filled. |
+| REQ-004 | `research/research.md` holds one ranked table in its Recommendations section, under the header row `\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|`, with ids `IO-01` upward in rank order and every row filled. |
 | REQ-005 | Every table row has a Value of High, Medium or Low, a Cost of S, M or L, at least one citation in its Evidence cell and a plan seed that names the phase scope, the files it touches and its first acceptance check. A product claim cites `[SOURCE: path:line]` and a web claim cites its URL. |
-| REQ-006 | The research is read-only on the product: after the run, `git status --porcelain` lists no path under `.skilled/` or `.github/`. |
+| REQ-006 | The research is read-only on the product: after the run, `git status --porcelain` lists no path outside `016-improvement-research/` apart from the parent's generated `graph-metadata.json` and `description.json`. |
 | REQ-007 | `validate.sh --strict` prints `RESULT: PASSED` for this folder after the run. |
 
 ### P1 - Required (complete OR user-approved deferral)
@@ -140,7 +140,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 - **SC-001**: The operator reads one ranked table of improvement opportunities in `research/research.md`, and every row carries value, cost, evidence and a plan seed.
 - **SC-002**: The run's state records five iterations and its config reads `complete`.
-- **SC-003**: No file under `.skilled/` or `.github/` changes.
+- **SC-003**: No file outside `016-improvement-research/` changes, apart from the parent's generated metadata.
 <!-- /ANCHOR:success-criteria -->
 
 ---

@@ -35,7 +35,7 @@ Every command runs from the repository root. Export the two variables once: `P=s
 ## Phase 1: Setup
 
 - [ ] T001 Confirm phase 015 has merged into `system-skilled-bots` (`$P/015-deep-review/review/deep-review-findings-registry.json`). Verify: `node -e "const s=require('./$P/015-deep-review/review/deep-review-findings-registry.json').findingsBySeverity;console.log(s.P0,s.P1)"` prints `0 0`, and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $P/015-deep-review --strict` prints `RESULT: PASSED`. If either fails, stop: the run does not start.
-- [ ] T002 Check that the top orchestrator's Agent dispatch on model `fable` returns (`plan.md` section 3). Verify: an Agent dispatch with model `fable` and the prompt `Reply with OK` returns `OK`, and `implementation-summary.md` records the reply. If it does not return, stop: the run does not start.
+- [ ] T002 Check that an Agent dispatch with `model: fable, effort: medium` returns (`plan.md` section 3). Verify: an Agent dispatch with the tool parameters `model: fable` and `effort: medium` and the prompt `Reply with OK` returns `OK`, and `implementation-summary.md` records the reply and the two parameters as passed. If the dispatch does not return or the tool refuses either parameter, stop: the run does not start.
 - [ ] T003 [P] Confirm the three sources are readable (`specs/system-skilled-bots/context/OpenBot-main/`, `$P/013-manual-testing-scenarios/scratch/`, `$P/015-deep-review/review/`). Verify: `ls specs/system-skilled-bots/context/OpenBot-main/docs/how-openbot-works.md $P/013-manual-testing-scenarios/scratch/results.csv $P/013-manual-testing-scenarios/scratch/failures.md $P/015-deep-review/review/review-report.md` prints four paths and exits 0.
 - [ ] T004 [P] Confirm the run starts fresh in a flat `research/` folder (`$R`). Verify: `ls $R` exits 1, and `node -e "const {resolveArtifactRoot}=require('./.skilled/skills/system-spec-kit/shared/review-research-paths.cjs');console.log(resolveArtifactRoot('$P/016-improvement-research','research').artifactDir.endsWith('016-improvement-research/research'))"` prints `true`.
 - [ ] T005 [P] Confirm the native route's agent definition carries web search (`.claude/agents/deep-research.md`). Verify: `rg -c '^tools: .*WebSearch' .claude/agents/deep-research.md` prints `1`.
@@ -46,7 +46,7 @@ Every command runs from the repository root. Export the two variables once: `P=s
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Run
 
-- [ ] T006 Run the one command in `plan.md` section 3, Run command, from the repository root (`$R/`). Verify: `node -e "const f=require('fs');console.log(new Set(f.readFileSync('$R/deep-research-state.jsonl','utf8').split('\n').filter(Boolean).map(JSON.parse).filter(r=>r.type==='iteration').map(r=>r.run??r.iteration)).size)"` prints `5`, and `node -e "const c=require('./$R/deep-research-config.json');console.log(c.status,c.executor.kind,c.maxIterations,c.stopPolicy)"` prints `complete native 5 max-iterations`, and `implementation-summary.md` records model `fable` and effort `medium` for each dispatch. When the count is below five, extend the run as `plan.md` section 7 says and run this verify again.
+- [ ] T006 Run the one command in `plan.md` section 3, Run command, from the repository root (`$R/`). Verify: `node -e "const f=require('fs');console.log(new Set(f.readFileSync('$R/deep-research-state.jsonl','utf8').split('\n').filter(Boolean).map(JSON.parse).filter(r=>r.type==='iteration').map(r=>r.run??r.iteration)).size)"` prints `5`, and `node -e "const c=require('./$R/deep-research-config.json');console.log(c.status,c.executor.kind,c.maxIterations,c.stopPolicy)"` prints `complete native 5 max-iterations`. Under `## How It Was Delivered` in `implementation-summary.md`, add a `### Dispatches` table with the header `| Iteration | Model | Effort | Returned |` and one row per iteration, each naming the model and effort exactly as passed to the Agent tool: `rg -c '^\| [1-5] \| fable \| medium \|' $P/016-improvement-research/implementation-summary.md` prints `5`. When the count is below five, extend the run as `plan.md` section 7 says and run this verify again.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -54,11 +54,11 @@ Every command runs from the repository root. Export the two variables once: `P=s
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Synthesis and Close
 
-- [ ] T007 Check the ranked table in the synthesis (`$R/research.md`). Verify: `rg -c '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' $R/research.md` prints `1`, `rg -c '^\| IO-[0-9]{2} \|' $R/research.md` prints at least `1`, and `rg -c '^\| IO-[0-9]{2} \|([^|]+\|){6}$' $R/research.md` prints the same number.
+- [ ] T007 Check the ranked table in the synthesis (`$R/research.md`). Verify: `rg -c '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' $R/research.md` prints `1`, `rg -c '^\| IO-[0-9]{2} \|' $R/research.md` prints at least `1`, and `rg -c '^\| IO-[0-9]{2} \|([^|]*[^| ][^|]*\|){6}$' $R/research.md` prints the same number.
 - [ ] T008 Check each row's value, cost and evidence (`$R/research.md`). Verify: `rg -c '^\| IO-[0-9]{2} \|([^|]+\|){2} (High|Medium|Low) \| (S|M|L) \|' $R/research.md` and `rg -c '^\| IO-[0-9]{2} \|([^|]+\|){4}[^|]*(SOURCE: [^|]+:[0-9]|https?://)' $R/research.md` each print the row count T007 printed.
 - [ ] T009 [P] Check the three sources are cited (`$R/research.md`). Verify: `rg -c 'context/OpenBot-main/' $R/research.md`, `rg -c 'https?://' $R/research.md`, `rg -c '013-manual-testing-scenarios/' $R/research.md` and `rg -c '015-deep-review/' $R/research.md` each print at least `1`.
 - [ ] T010 [P] Check no row reopens the frozen decisions D1 to D6 (`$R/research.md`). Verify: `rg -c --include-zero -i '^\| IO-[0-9]{2} \|.*(desktop app|skip list|browser computer)' $R/research.md` prints `0`.
-- [ ] T011 [P] Check the research stayed read-only on the product (the working tree). Verify: `git status --porcelain | rg -c --include-zero '^.. (\.skilled|\.github)/'` prints `0`.
+- [ ] T011 [P] Check the research wrote nothing outside this folder apart from the parent's generated metadata (the working tree). Verify: `ls $R/research.md` exits 0, and `git status --porcelain | rg -c --include-zero -v -e '^.. specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/graph-metadata\.json$' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/description\.json$'` prints `0`.
 - [ ] T012 Close the phase (`acceptance-criteria.md`, `implementation-summary.md`, `tasks.md`). Mark each acceptance row `Met` with its evidence, name the top three opportunities by id in `implementation-summary.md` and tick each task whose verify passed. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $P/016-improvement-research --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $P/016-improvement-research/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:phase-3 -->
 
@@ -115,7 +115,7 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-010 [P0] The phase writes no code: T011 prints `0`
+- [ ] CHK-010 [P0] The phase writes no code and nothing outside this folder: T011 prints `0`
 - [ ] CHK-011 [P1] Every `[SOURCE: path:line]` tag in `research/` resolves, because the `SOURCE_TAGS` rule passes in T012's validation
 <!-- /ANCHOR:code-quality -->
 
