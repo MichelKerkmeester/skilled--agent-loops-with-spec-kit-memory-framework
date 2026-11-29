@@ -199,6 +199,24 @@ describe('bots answer', () => {
     expect(seen).toBe('answered');
   }, 60_000);
 
+  it('queues one resume when the same answer is sent twice', () => {
+    const world = botWorld();
+    const item = writeItem(world, 'manual-ok');
+    const calls: string[] = [];
+    const enqueue = (_stateRoot: string, request: { id: string }) => {
+      calls.push(request.id);
+      return { ok: true as const, value: { status: 'enqueued' as const, requestId: request.id, path: null } };
+    };
+
+    const first = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', env: world.env, surface: 'terminal', actor: 'ada', enqueue });
+    if (!first.ok) throw new Error(first.reason);
+    expect(first.value.status).toBe('enqueued');
+
+    const second = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', env: world.env, surface: 'terminal', actor: 'ada', enqueue });
+    expect(second).toMatchObject({ ok: true, value: { status: 'duplicate', requestId: first.value.requestId, itemId: item.id } });
+    expect(calls).toEqual([first.value.requestId]);
+  }, 60_000);
+
   it('refuses a different answer, an unknown item, a missing text and a secret named by key', async () => {
     const secret = 'Zx9-deploy-token-value-42';
     const world = botWorld({ DEPLOY_TOKEN: secret });

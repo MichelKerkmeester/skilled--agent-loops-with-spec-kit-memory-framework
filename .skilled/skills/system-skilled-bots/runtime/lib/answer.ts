@@ -406,6 +406,12 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
     return { ok: true, value: { status: 'reviewed', requestId, itemId: item.id, kind: null } };
   }
 
+  // An item that already names a resume request has had it queued, so a re-sent answer names that request instead of queueing a second one.
+  if (item.resumeRequestId !== null) {
+    if (changed) writeGenerationStamp(stateRoot, identity, now);
+    return { ok: true, value: { status: 'duplicate', requestId: item.resumeRequestId, itemId: item.id, kind: null } };
+  }
+
   const request = buildRequest({
     kind: 'resume',
     workflowId: item.botId,
