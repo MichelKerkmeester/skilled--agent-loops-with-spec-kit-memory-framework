@@ -116,7 +116,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Parent goal authored | Done | `node .skilled/hooks/goal/bin/goal.cjs packet specs/system-skilled-bots/003-openbot-parity-build --workspace "$PWD"` reports `packet_budget=ok` |
-| Fourteen binding rows | Done | `find specs/system-skilled-bots/003-openbot-parity-build -mindepth 1 -maxdepth 1 -type d -name '[0-9][0-9][0-9]-*' | wc -l` prints 14 |
+| Fourteen binding rows | Done | The binding-row count below printed 14 |
 | Child goals authored | Done | Every phase holds its own `goal.md`, and `check-goal.cjs` passes on this parent and on `003-terminal-screen` |
 | Final plan gap F-032 closed and plan ready for green light | Done | validate.sh --strict --recursive prints RESULT: PASSED 15 of 15 at d686cfdad8f |
 | Build orchestration written and D2 amended | Done | `spec.md` BUILD ORCHESTRATION holds 16 waves for the 27 units. D2 now gates a phase on the phases it depends on rather than on the phase before it by number. `goal.cjs packet` reports `packet_durable_chars=3928` and `packet_budget=ok` |
@@ -126,6 +126,12 @@ and findings belong here.
 | User and install guides phase added, operator decision Q037 of 2026-11-29 | Done | `017-user-and-install-guides` joins the binding table, criteria 1 and 2 count seventeen, the two map-row criteria are one and criterion 7 reads 017's acceptance rows. `goal.cjs packet` reports `packet_durable_chars=3998` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
 | Improvement research split into two fan-out runs, operator decision Q038 of 2026-11-29 | Done | `016-improvement-research` is now a phase parent with children 001, 002 and 003. Criterion 6 reads both research children's merged registries, which must print `15,20`, and child 003's peer review. Criterion 1 now reads "every child" in place of "seventeen children" and the objective drops the word "further", both to hold the budget. The recursive run validates the seventeen direct children only, so 016's three nested children validate through 016's own `--recursive --strict` run. `goal.cjs packet` reports `packet_durable_chars=4000` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
 | Improvements build added and the closed phases folded into one ledger check, operator decisions Q039 to Q042 of 2026-11-29 | Done | `018-improvements-build` joins the binding table, and criterion 2 counts eighteen phases and nineteen children of 018. Criterion 1 also validates 018 with its children, because a recursive run stops at direct children. Criteria 5, 6 and 7, written for 015, 016 and 017, give way to criterion 5, which fails while any `acceptance-criteria.md` in the packet holds an `Unmet` row, and criterion 6 runs the crate tests. Phases 001 to 017 are closed: none holds an `Unmet` row at `d90d0bcfd1f`. The operator resends the session goal from the new chat slice. `goal.cjs packet` prints `packet_durable_chars=3863` and `packet_budget=ok` |
+
+**Binding-row count.** It counts the numbered phase folders of the parent.
+
+```bash
+find specs/system-skilled-bots/003-openbot-parity-build -mindepth 1 -maxdepth 1 -type d -name '[0-9][0-9][0-9]-*' | wc -l
+```
 
 ### Deviations and findings
 
