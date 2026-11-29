@@ -137,7 +137,7 @@ None taken. Both lineages succeeded on their first run, so neither fallback step
 
 1. **The lineages disagree on GitHub's dedupe key.** Fable reads `X-GitHub-Delivery` as unchanged on redelivery and Vibe reads it as changing. The phase that builds WF-09 should read GitHub's redelivery docs before it fixes that key.
 2. **Two Vibe web claims rest on secondary sources.** Their numbers should be re-checked before a plan seed relies on them.
-3. **The research folder is large.** The Fable lineage kept its raw web captures under `lineages/fable/work/web`, about 10 MB, and the workflow stages the whole artifact folder.
+3. **The raw web captures were dropped.** The Fable lineage's raw web captures under `lineages/fable/work/web`, about 10 MB, were removed from the branch before the merge, at the operator's request. The research's web citations carry their URLs, so the pages can be fetched again.
 <!-- /ANCHOR:limitations -->
 
 ---
