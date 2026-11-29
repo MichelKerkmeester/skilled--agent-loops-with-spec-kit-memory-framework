@@ -1,0 +1,240 @@
+---
+title: "Decision Record: Rename system-skill-advisor to system-skilled-advisor"
+description: "Operator decisions and their verbatim answers for this packet, plus the decisions that are still open before the rename build starts."
+trigger_phrases:
+  - "005-rename-to-system-skilled-advisor operator decisions"
+importance_tier: "normal"
+contextType: "implementation"
+_memory:
+  continuity:
+    packet_pointer: "system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor"
+    last_updated_at: "2026-11-29T08:59:10.932Z"
+    last_updated_by: "decision-record-writer"
+    recent_action: "Recorded operator decisions"
+    next_safe_action: "Review the recorded operator decisions"
+    blockers: []
+    key_files: []
+    session_dedup:
+      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      session_id: "decision-record-writer"
+      parent_session_id: null
+    completion_pct: 0
+    open_questions: []
+    answered_questions: []
+---
+# Decision Record: Rename system-skill-advisor to system-skilled-advisor
+
+<!-- SPECKIT_TEMPLATE_SOURCE: decision-record | v2.2 -->
+<!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
+
+---
+
+<!-- ANCHOR:operator-decisions -->
+## Operator Decisions
+
+| ID | Decided | Why | Supersedes | Carried by |
+|----|---------|-----|------------|------------|
+| Q001 | Recorded automatically: :auto (Recommended) | The operator asked for a 10-iteration run and chose :auto, so the loop runs every iteration without per-iteration approval. | None | Not linked to a requirement yet. |
+| D-001 | Rename with compat window (Option B) | Operator choice: the protocol identifiers get the new id too, with a window in which code accepts both names. | The plan's Option A default | Phase 001 T011, T015; phase 002 T008, T013 plus a new first inventory task; phase 003 T005, T006; phase 004 T016 |
+| D-002 | Git worktree (Option A) | Operator choice: keeps the primary checkout and its daemon untouched until the merge. | None | Phase 001 T002 |
+| D-003 | Build executor: cli-mistral-vibe on DeepSeek Flash at max, as a swarm | Operator instruction for how the build runs. | None | All phases |
+| D-004 | Compat window: permanent fallback | Operator choice: old protocol names stay accepted as aliases indefinitely; no removal packet. | Option B's open window length | Phase 001 T011, T015; phase 002 T008, T013; phase 004 T016 |
+| D-005 | Commit the packet on main before the worktree | Operator choice: one docs commit of the packet on main (not pushed), then the worktree branches from it. | None | Phase 001 T002 |
+| D-006 | Fallback on 429 or 402: cli-pi on DeepSeek V4.1 Flash at max | Operator choice: same model family, the ladder the bots build uses. | None | All phases |
+| D-007 | Swarm size: 4 parallel workers | Operator choice: parallel within a phase on non-overlapping file sets; phases stay in order. | None | All phases |
+<!-- /ANCHOR:operator-decisions -->
+
+---
+
+<!-- ANCHOR:open-decisions -->
+## Open Decisions
+
+These decisions span the phases, so they live here and not in a child. Both were answered on 2026-11-29: D-001 Option B, D-002 Option A. When the operator answers, change the status to `Decided`, add the answer to the Operator Decisions table above and record it verbatim in the appendix.
+
+| ID | Status | Question | Recommended | Blocks |
+|----|--------|----------|-------------|--------|
+| D-001 | Decided | Are the long-name runtime-protocol identifiers kept as legacy names, or renamed with a compatibility window? | Option A, keep | Phase 001 task T001 |
+| D-002 | Decided | Does the build run in a git worktree or on the current branch? | Option A, worktree | Phase 001 task T002 |
+
+### D-001: protocol identifiers that embed the long name
+
+Four identifier families embed `system-skill-advisor` and are how a running client finds or configures the daemon, so they are a protocol and not a path:
+
+1. The daemon service name: `serviceName: 'system-skill-advisor'` at `.skilled/bin/system-skill-advisor-launcher.cjs:936`, accepted at `.skilled/bin/lib/launcher-ipc-bridge.cjs:92` and `:102`.
+2. The socket directory `/tmp/system-skill-advisor`: `.skilled/skills/system-spec-kit/shared/ipc/socket-server.ts:32`, `.skilled/bin/lib/launcher-ipc-bridge.cjs:24`, `.skilled/bin/skill-advisor.cjs:25` and `hooks/lib/skill-advisor-cli-fallback.ts:92` in the skill folder.
+3. The environment variable names: 26 names with the prefix `SYSTEM_SKILL_ADVISOR_`, in 118 live tracked files.
+4. The OpenCode plugin tool and status ids: `PLUGIN_ID` at `.opencode/plugins/system-skill-advisor.js:39`, `definePlugin('system-skill-advisor', ...)` at line 1715 and the user config file `~/.config/opencode/plugin/system-skill-advisor.json` at line 168.
+
+The planning pass found a fifth form in the same family that the research did not list: the token `system_skill_advisor` (16 live tracked files), used as the internal server token in `.skilled/hooks/mcp-route-guard/lib/mcp-route-guard.cjs:51`. The plan treats it like the other four. The operator's answer should say whether it is included.
+
+**Option A, keep as legacy names (recommended by the parent session).** The folder, the files and the skill id change; the four families stay as they are. The rename then changes no protocol. A client on a pre-rename checkout and a daemon on a post-rename checkout still find each other, and no operator has to rename an environment variable or a plugin config file. Cost: the old id stays visible in these literals, recorded as keep classes K1 to K4 in `plan.md` section 5.
+
+**Option B, rename with a compatibility window.** The four families get the new id, and for a stated window the code accepts both names. Cost: the uppercase and underscore forms do not match the hyphen search the research used, so 46 files are in no scope list yet and need an inventory first; every reader of a socket path, service id or environment name needs a both-names branch and a test for it; and each runtime is checked twice in phase 004. The window's length and its removal are a further decision.
+
+The plan is written for Option A. Under Option B these tasks change: phase 001 tasks T011 and T015, phase 002 tasks T008 and T013 plus a new first inventory task, phase 003 tasks T005 and T006, and phase 004 task T016. `plan.md` section 4 and each child's `plan.md` say how.
+
+### D-002: workspace for the build
+
+`AGENTS.md` leaves this choice to the operator: "ask the operator to choose **A) Create a git worktree** or **B) Work on current branch**, and wait."
+
+**Option A, git worktree (recommended).** The research's cutover order starts in a worktree. The primary checkout, its running daemon and its graph database stay untouched until the merge, and the pre-merge rollback is to discard the worktree.
+
+**Option B, current branch.** No second checkout to provision. The primary checkout's daemon must be stopped for the whole build, and the tree does not build between phase 001 and phase 004.
+
+### Defaults the planning pass took
+
+These are not operator decisions. They are recorded so the operator can overrule one.
+
+| Default | Why | Where |
+|---------|-----|-------|
+| Five phase children, not the helper's suggested three | The cutover has five gates with different checks: static path checks, silent-consumer checks, prose residue, rebuilds with runtime proof, and the linked project after a commit exists | `spec.md` phase map |
+| Three files named after the plugin are renamed with it: the plugin's two test files and the OpenCode playbook page | Their names mirror the plugin file name; leaving them keeps the old id in three tracked paths. The research listed only the folder, the launcher and the plugin as moved files | Phase 001 T008, phase 002 T015, phase 003 T007 |
+| The redirect row may land on the rename branch; the Barter repin waits for the merge | The row is a tracked file; the pin should name a commit on `main` | Phase 005 |
+| The parent keeps `plan.md` and `tasks.md` | The phase-parent template says heavy docs belong in children; `phase-definitions.md` section 4 says cross-phase dependencies go in the parent `plan.md`. This packet follows section 4 and keeps the parent plan to what spans the phases | `plan.md` |
+| The planning workflow's four explorer dispatches and its context save were not run | The 10-iteration research already answers the explorers' questions; the planning pass was limited to writing inside this folder | `plan.md` section 1 |
+<!-- /ANCHOR:open-decisions -->
+
+---
+
+<!-- ANCHOR:operator-answers-verbatim -->
+## Appendix: Verbatim Operator Answers
+
+Each appendix item uses the same id as its operator decision. The options are included so the record preserves the full offered choice set.
+
+### Q001
+<!-- source: claude:a565bb64-0939-42ea-b5b2-90a3ff61b149:toolu_017w2P8U6gY5VgybG1vekF4V:1 -->
+
+Question:
+```text
+Run mode for /deep:research (10 iterations, cli-codex, Luna, xhigh, fast)?
+```
+
+Options:
+```text
+:auto (Recommended)
+:confirm
+```
+
+Answer:
+```text
+:auto (Recommended)
+```
+
+### D-001
+
+Question:
+```text
+Should the runtime identifiers that contain the long name keep their old names after the rename? They are how running clients find and configure the advisor daemon: the service name, the /tmp/system-skill-advisor socket directory, about 120 files using SYSTEM_SKILL_ADVISOR_* variables, the OpenCode plugin ids and the system_skill_advisor token.
+```
+
+Options:
+```text
+Keep legacy names (Recommended)
+Rename with compat window
+```
+
+Answer:
+```text
+Rename with compat window
+```
+
+### D-002
+
+Question:
+```text
+Where should the rename build run? (AGENTS.md: the operator chooses the git workspace.)
+```
+
+Options:
+```text
+Git worktree (Recommended)
+Current branch (main)
+```
+
+Answer:
+```text
+Git worktree (Recommended)
+```
+
+### D-003
+
+Answer:
+```text
+use cli vibe, with deepseek flash max swarm
+```
+
+### D-004
+
+Question:
+```text
+Renaming the identifiers means the code accepts both the old and new names for a while. How long should that period last before the old names are removed?
+```
+
+Options:
+```text
+Until next release (Recommended)
+Permanent fallback
+No window
+```
+
+Answer:
+```text
+Permanent fallback
+```
+
+### D-005
+
+Question:
+```text
+The packet (research, plan, five phases) is only staged on main. A worktree branches from a commit, so it won't see these files. How should the packet reach the worktree?
+```
+
+Options:
+```text
+Commit packet on main (Recommended)
+Copy into worktree
+```
+
+Answer:
+```text
+Commit packet on main (Recommended)
+```
+
+### D-006
+
+Question:
+```text
+If a Vibe worker hits a rate limit (429) or budget refusal (402), what should the swarm do?
+```
+
+Options:
+```text
+Fall back to cli-pi (Recommended)
+Vibe only, pause
+```
+
+Answer:
+```text
+Fall back to cli-pi (Recommended)
+```
+
+### D-007
+
+Question:
+```text
+How many Vibe workers should run in parallel?
+```
+
+Options:
+```text
+4 workers (Recommended)
+2 workers
+8 workers
+```
+
+Answer:
+```text
+4 workers (Recommended)
+```
+
+<!-- /ANCHOR:operator-answers-verbatim -->
