@@ -1,7 +1,7 @@
 ---
 title: "BOT-036 -- A cron start fires at the slot computed from the current clock"
-description: "This scenario proves that a cron start two minutes from now parses into a summary, installs as a launchd job held disabled until it is enabled, fires once at that slot and writes a run record, and that a cron whose shortest period is under 900 seconds is refused by the checker with `routine-floor-15-minutes` and by the install's preflight with `checker-failed`."
-version: 1.0.3.0
+description: "This scenario proves that a cron start two minutes from now parses into a summary, installs as a launchd job held disabled until it is enabled, fires once at that slot and writes a run record, and that a cron whose shortest period is under 900 seconds is refused by the checker with `routine-floor-15-minutes` and by the install's preflight with `routine-floor-15-minutes`."
+version: 1.0.4.0
 ---
 
 # BOT-036 -- A cron start fires at the slot computed from the current clock
@@ -26,7 +26,7 @@ A cron start that parses but never fires is a routine the operator believes is r
 - Real user request: `Set my bot to run two minutes from now, wait for it, and show me it actually ran. Then show me why a one-minute schedule is rejected.`
 - Prompt: `Set my bot to run two minutes from now, wait for it, and show me it actually ran. Then show me why a one-minute schedule is rejected.`
 - Expected execution process: build the world, compute the slot from the clock, write the bot, read the summary, install the schedule, read the next fire, wait for the slot, read the record, try a one-minute cron, then uninstall and clean up.
-- Expected signals: the summary names the computed hour and minute, the install holds the job disabled and prints a next-fire line reading `UNKNOWN`, one run record exists after the slot and the one-minute cron is refused by the checker with `routine-floor-15-minutes` and exit 1 and by the install with `checker-failed` and exit 4.
+- Expected signals: the summary names the computed hour and minute, the install holds the job disabled and prints a next-fire line reading `UNKNOWN`, one run record exists after the slot and the one-minute cron is refused by the checker with `routine-floor-15-minutes` and exit 1 and by the install with `routine-floor-15-minutes` and exit 4.
 - Desired user-visible outcome: the operator sees the slot they asked for, sees it fire and sees the too-frequent schedule rejected.
 - Pass/fail: PASS if the summary names the computed slot, a record exists after it and the sub-floor cron is refused by both the checker and the install. FAIL if the summary names another slot, no record appears, the sub-floor cron installs or the job is left behind.
 
@@ -154,7 +154,7 @@ The computed slot line, the JSON row, the whole install output with its exit, th
 
 1. `bots: unknown verb: routines`: phase 002 has not landed. Read the verb table in `.skilled/bin/bots.cjs`.
 2. The summary names another slot: the parser reads the expression in another timezone. Read the cron parser and confirm it uses local time.
-3. The install refuses with `checker-failed` and a `routine-floor-15-minutes` line for a daily cron: the period is computed from the wrong field. Read the period calculation.
+3. The install refuses a daily cron with `routine-floor-15-minutes`: the period is computed from the wrong field. Read the period calculation.
 4. No record after the slot: the job did not fire. Read `launchctl print` for the label and the plist's `StartCalendarInterval`.
 5. The record exists but its `dispatchedAt` is outside the minute: the job fired late because the machine was asleep. Read the slot snapshot and confirm the skip is recorded rather than caught up.
 6. The plist survives the uninstall: read the uninstall branch and confirm it removes the file before it clears the override.
