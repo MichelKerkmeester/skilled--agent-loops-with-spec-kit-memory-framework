@@ -1062,6 +1062,68 @@ describe('transport terminal', () => {
     expect(existsSync(approvalsFile(world.stateRoot, IDENTITY))).toBe(false);
   }, 120_000);
 
+  it('answers the newest prompt it printed', async () => {
+    const world = botWorld();
+    const osUser = userInfo().username;
+    // The terminal answers on the channel surface, so the roster must name the OS user.
+    const added = rosterAdd(world.stateRoot, IDENTITY, osUser, 'owner');
+    if (!added.ok) throw new Error(added.reason);
+
+    // A prompt with no options is a yes/no prompt, so a bare "yes" is a valid answer to it.
+    const { itemId: printedId } = await parked(world, 'ask-term', null, 'STUB:decide=Which channel?\n');
+
+    // The list is newest first, so the first entry is the newest prompt.
+    const listOpen = (): TerminalPrompt[] =>
+      listNeedsYouItems(world.stateRoot, IDENTITY)
+        .items.filter((listing) => listing.state === 'open')
+        .reverse()
+        .map((listing) => ({
+          itemId: listing.item.id,
+          botId: listing.item.botId,
+          options: listing.item.options,
+          expiresAt: listing.item.expiresAt,
+          text: `Needs-you item ${listing.item.id}: ${listing.item.question}`,
+        }));
+
+    const out = collect();
+    const terminal = createTerminalTransport({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      checkoutRoot: world.checkoutRoot,
+      env: world.env,
+      resolveEnv: world.env,
+      osUser,
+      input: Readable.from([]),
+      output: out,
+      listOpen,
+      knownSecrets: () => ({ ok: false, reason: 'unused' }),
+      drainRequest: async () => null,
+    });
+
+    terminal.refresh();
+    expect(out.text()).toContain(`Needs-you item ${printedId}: Which channel?`);
+
+    // A second prompt arrives after that refresh, so the person has read the first one and not this one.
+    const { itemId: unreadId } = await parked(
+      world,
+      'ask-term-late',
+      null,
+      'STUB:decide=Which region?\nSTUB:option=eu\nSTUB:option=us\n',
+    );
+    expect(listOpen()[0]?.itemId).toBe(unreadId);
+
+    await terminal.handleLine('yes');
+
+    const read = readNeedsYouItem(world.stateRoot, IDENTITY, printedId);
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.answer).toMatchObject({ text: 'yes', by: osUser });
+    const unread = readNeedsYouItem(world.stateRoot, IDENTITY, unreadId);
+    if (!unread.ok) throw new Error(unread.reason);
+    expect(unread.value.answer).toBeNull();
+    // The refresh after the answer prints the prompt that arrived since the last one.
+    expect(out.text()).toContain(`Needs-you item ${unreadId}: Which region?`);
+  }, 120_000);
+
   it('appends a chat message through the chat path', async () => {
     const world = temporaryStateRoot();
     mkdirSync(join(world.checkoutRoot, 'bots', 'digest'), { recursive: true });
