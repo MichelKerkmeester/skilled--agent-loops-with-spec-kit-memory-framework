@@ -76,6 +76,8 @@ export interface AnswerInput {
   now?: Date;
   /** The name to record as the answer's by, as --as or a channel gives it. Absent means the OS user. */
   actor?: string | null;
+  /** True when the call runs under a scheduled fire, so the pinned operator may be the actor. */
+  scheduled?: boolean;
   /**
    * The surface the answer came from, required with no default. On channel an absent, unreadable or empty roster
    * refuses the answer, and on terminal it refuses nothing. A present roster must name the actor on both.
@@ -277,7 +279,7 @@ export function answerItem(input: AnswerInput): Result<AnswerResult> {
   const surface: AnswerSurface = input.surface;
   // A NO records deny even when once was given, so a refusal is never recorded as an approval.
   const scope = grantScopeFor(input.text, input.scope ?? null);
-  const actor = resolveActor({ as: input.actor ?? null, env, scheduled: false });
+  const actor = resolveActor({ as: input.actor ?? null, env, scheduled: input.scheduled === true });
   if (!actor.ok) return actor;
 
   const context = queueContext(input.checkoutRoot, input.resolveEnv ?? env);

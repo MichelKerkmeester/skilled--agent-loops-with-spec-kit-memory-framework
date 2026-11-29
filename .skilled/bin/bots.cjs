@@ -664,6 +664,7 @@ function answerVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
     resolveEnv,
     surface: 'terminal',
     actor: parsed.options.as === undefined ? undefined : parsed.options.as.trim(),
+    scheduled: process.env[SCHEDULED_FIRE_ENV] === '1',
     scope: parsed.options.scope,
   });
   if (!result.ok) {
