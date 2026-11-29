@@ -38,7 +38,7 @@ P=specs/system-skilled-bots/003-openbot-parity-build; R=$P/015-deep-review/revie
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T001 Confirm phase 014 is clean and phases 001 to 014 are committed before the review reads anything (`$P/014-skilled-and-doc-alignment/acceptance-criteria.md`). Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $P/014-skilled-and-doc-alignment --strict` prints `RESULT: PASSED`, `rg -c '\| Met \| - \|$' $P/014-skilled-and-doc-alignment/acceptance-criteria.md` prints the same number as `rg -c '^\| AC-[0-9]' $P/014-skilled-and-doc-alignment/acceptance-criteria.md`, and `git status --porcelain` prints nothing. The commit `HEAD` names is recorded in `$R/preflight.json` as `baseCommit`, so the fix pass diffs against a fixed point rather than a moving branch.
+- [ ] T001 Confirm phase 014 is clean, every row of its acceptance criteria reading `Met` or `Waived` by a recorded decision such as Q033, and phases 001 to 014 are committed before the review reads anything (`$P/014-skilled-and-doc-alignment/acceptance-criteria.md`). Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $P/014-skilled-and-doc-alignment --strict` prints `RESULT: PASSED`, `rg -c '\| (Met \| - |Waived \| ADR-[0-9]{3}[^|]*)\|$' $P/014-skilled-and-doc-alignment/acceptance-criteria.md` prints the same number as `rg -c '^\| AC-[0-9]' $P/014-skilled-and-doc-alignment/acceptance-criteria.md`, and `git status --porcelain` prints nothing. The commit `HEAD` names is recorded in `$R/preflight.json` as `baseCommit`, so the fix pass diffs against a fixed point rather than a moving branch.
 - [ ] T002 Capture the runtime suite baseline the fix pass must not regress, recording the `Test Files` and `Tests` counts the run prints into `$R/preflight.json` as `suiteBaseline` with the shape `design/records.md` section 11.3 fixes (`.skilled/skills/system-skilled-bots/runtime/package.json`). Verify: `cd .skilled/skills/system-skilled-bots/runtime && npm test` exits 0, and `node -e "const p=require('./$R/preflight.json'); console.log(p.suiteBaseline.tests > 0, p.suiteBaseline.testFiles > 0)"` prints `true true`. The task records the number it measured and asserts no number of its own, because a count written before phase 001 landed passes a build that deleted a phase's tests.
 - [ ] T003 Probe the five executor binaries and their versions before any lineage spawns, and record which are present in `$R/preflight.json` with the shape `design/records.md` section 11 fixes (`.skilled/commands/assets/local-skilled-alignment/executors.json`). Verify: `node -e "const p=require('./$R/preflight.json'); console.log(p.binaries.length, p.presentCount, p.fallbackUsed)"` prints `5 4 true` on the golden and `5 5 false` on a host with all five, and `node -e "const p=require('./$R/preflight.json'); console.log(p.binaries.filter(b=>b.present).length >= 1)"` prints `true`. At least one binary must be present. An absent one, or one outside the pin its mode names, drops that lineage before spawn and the run re-runs the matrix with `--count=2` on the next executor in `plan.md` §8.3, so T005 still reads five lineages. A host with none refuses `review-no-executor` and writes no lineage folder.
 - [ ] T004 Preview the fan-out matrix without spawning a lineage (`$R`). Verify: the `--dry-run` run prints five lineage lines and one `dry_run_halt` line naming `step_fanout_spawn`, and `ls $R 2>/dev/null | wc -l` prints `0`.
@@ -55,10 +55,12 @@ P=specs/system-skilled-bots/003-openbot-parity-build; R=$P/015-deep-review/revie
 - [ ] T006 Confirm the run recorded expansive depth and the four canonical dimension ids (`$R/deep-review-config.json`). Verify: `node -e "const c=require('./$R/deep-review-config.json'); console.log(c.antiConvergence.depthMode, c.reviewDimensions.join(','))"` prints `expansive correctness,security,traceability,maintainability`.
 - [ ] T007 Confirm the merge kept all five lineages and orphaned none (`$R/orchestration-summary.json`). Verify: `node -e "const s=require('./$R/orchestration-summary.json'); console.log(s.total_cli_lineages, s.orphaned_lineages.length)"` prints `5 0`.
 - [ ] T008 Confirm the synthesized report carries its nine core sections and exactly one verdict line (`$R/review-report.md`). Verify: `rg -c '^## (Executive Summary|Planning Trigger|Active Finding Registry|Remediation Workstreams|Spec Seed|Plan Seed|Traceability Status|Deferred Items|Audit Appendix)$' $R/review-report.md` prints `9` and `rg -c '^Review verdict: ' $R/review-report.md` prints `1`.
-- [ ] T009 Triage the merged registry into one file group per worker and write the fix ledger with the header `| Finding | File | Fix | Verify | Revert proof | Status |` (`$R/fix-ledger.md`). Verify: `rg -c '^\| Finding \| File \| Fix \| Verify \| Revert proof \| Status \|$' $R/fix-ledger.md` prints `1`, and `rg -c '^\| F[0-9]' $R/fix-ledger.md` prints the same number as `node -e "const r=require('./$R/deep-review-findings-registry.json'); console.log(r.openFindings.length)"`.
+- [ ] T020 Take the merged registry at the terminal transition, assign the `F` ids, and have the Fable medium verifier read every P0 and P1 once, seeded ones included, before any fix worker is dispatched and before T009 writes the ledger, recording one verdict per finding with the shape `design/records.md` section 13 fixes (`$R/fable-verification.json`). The verifier is a Claude `review` agent on model `fable` at effort `medium`, read-only and single-pass, per `plan.md` §8.7. A `refuted` finding moves to `resolvedFindings` with the verifier's evidence, a `downgraded` one takes its `severityAfter`, and only a `confirmed` P0 or P1, or a P0 downgraded to P1, goes to Wave 3 or Wave 4. A finding added later, such as a row the Q027 bridge adds at T009 or a scenario re-run `FAIL`, gets its row before its fix worker is dispatched. Verify: `node -e "const v=require('./$R/fable-verification.json'); const ids=v.rows.map(x=>x.findingId); console.log(ids.length===new Set(ids).size)"` prints `true`, and `node -e "const v=require('./$R/fable-verification.json'); const r=require('./$R/deep-review-findings-registry.json'); const ids=new Set(v.rows.map(x=>x.findingId)); console.log(r.openFindings.filter(f=>['P0','P1'].includes(f.severity)).every(f=>ids.has(f.findingId)))"` prints `true`.
+- [ ] T009 Add the Q027 bridge rows to `openFindings`, have the Fable verifier read each bridged P0 and P1 once in a second T020 pass that appends its rows to `$R/fable-verification.json`, then triage the merged registry into one file group per worker and write the fix ledger with the header `| Finding | File | Fix | Verify | Revert proof | Fable review | Status |` (`$R/fix-ledger.md`). Verify: `rg -c '^\| Finding \| File \| Fix \| Verify \| Revert proof \| Fable review \| Status \|$' $R/fix-ledger.md` prints `1`, and `rg -c '^\| F[0-9]' $R/fix-ledger.md` prints the same number as `node -e "const r=require('./$R/deep-review-findings-registry.json'); console.log(r.openFindings.length)"`.
 - [ ] T010 Fix every P0 finding, one worker per file group, each fix naming its finding id and its proving command (`$R/fix-ledger.md`). Verify: `node -e "const r=require('./$R/deep-review-findings-registry.json'); console.log(r.findingsBySeverity.P0)"` prints `0`.
 - [ ] T011 Fix every P1 finding, or record its deferral with the reason that blocks it (`$R/fix-ledger.md`). Verify: `node -e "const r=require('./$R/deep-review-findings-registry.json'); console.log(r.findingsBySeverity.P1)"` prints `0`.
-- [ ] T012 Re-run the suite covering each fixed module and mark its ledger row `pass` or `deferred` (`$R/fix-ledger.md`). A fix to `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` reruns the deep-loop executor audit tests with `cd .skilled/skills/system-deep-loop/runtime && npx vitest run executor-audit dispatch-receipts`, which must print a `Test Files` line with no `failed`. A fix to `.github/workflows/bots-runtime.yml` reruns `bash .github/scripts/check-gate-inputs.sh`, which must print `RESULT: PASSED`. Verify: `rg -c '^\| F[0-9].*\| (pass|deferred) \|$' $R/fix-ledger.md` prints the same number as `rg -c '^\| F[0-9]' $R/fix-ledger.md`.
+- [ ] T012 Re-run the suite covering each fixed module and mark its ledger row `pass`, once T021's Fable review of the fix commit reads clean, or `deferred` (`$R/fix-ledger.md`). A fix to `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` reruns the deep-loop executor audit tests with `cd .skilled/skills/system-deep-loop/runtime && npx vitest run executor-audit dispatch-receipts`, which must print a `Test Files` line with no `failed`. A fix to `.github/workflows/bots-runtime.yml` reruns `bash .github/scripts/check-gate-inputs.sh`, which must print `RESULT: PASSED`. Verify: `rg -c '^\| F[0-9].*\| (pass|deferred) \|$' $R/fix-ledger.md` prints the same number as `rg -c '^\| F[0-9]' $R/fix-ledger.md`.
+- [ ] T021 Have the Fable medium reviewer read each fix commit once, read-only, before its fix-ledger row may read `pass`, and record the outcome in the row's `Fable review` cell (`$R/fix-ledger.md`). A reviewer P0 or P1 on the fix sends it back to its Vibe worker, and the row stays out of `pass` until a re-review of the new commit reads clean. The cell reads `clean`, or `raised <severity>: <how it was settled>`, and `-` on a `deferred` row. D10's revert proof is unchanged. Verify: `rg -c '^\| F[0-9].*\| (clean|raised P[0-2]: [^|]+) \| pass \|$' $R/fix-ledger.md` prints the same number as `rg -c '^\| F[0-9].*\| pass \|$' $R/fix-ledger.md`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -127,23 +129,35 @@ A contract-changing fix is one worker across group M, the golden under `contract
 | Orchestrator verify | `node -e "const s=require('./$R/orchestration-summary.json'); console.log(s.total_cli_lineages, s.orphaned_lineages.length)"` prints `5 0`, and `node -e "const c=require('./$R/deep-review-config.json'); console.log(c.antiConvergence.depthMode)"` prints `expansive` |
 | Fallback order | `vibe` then `pi` then `opencode` then `devin` then `codex`, the parent's ladder. A dropped lineage is replaced by `--count=2` on the first executor in that order that is still up, so the fan-out keeps five lineages and five independent reads. Vibe runs only as a fan-out lineage beside a second executor group, so the matrix always keeps a group that is not Vibe, and if only Vibe would remain the wave stops and reports [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:190] |
 
-### Wave 2 - Synthesis and triage
+### Wave 2 - Synthesis
 
 | Field | Value |
 |---|---|
-| Task ids | T008, T009 |
+| Task ids | T008 |
 | Executor | None. The loop's synthesis step and the orchestrator own this wave |
 | Model | Not applicable |
 | Effort | Not applicable |
 | Parallel workers | 0 |
-| Orchestrator verify | `rg -c '^## (Executive Summary\|Planning Trigger\|Active Finding Registry\|Remediation Workstreams\|Spec Seed\|Plan Seed\|Traceability Status\|Deferred Items\|Audit Appendix)$' $R/review-report.md` prints `9`, `rg -c '^Review verdict: ' $R/review-report.md` prints `1`, and every row in `$R/fix-ledger.md` names a finding id, a file and a verify command |
+| Orchestrator verify | `rg -c '^## (Executive Summary\|Planning Trigger\|Active Finding Registry\|Remediation Workstreams\|Spec Seed\|Plan Seed\|Traceability Status\|Deferred Items\|Audit Appendix)$' $R/review-report.md` prints `9`, `rg -c '^Review verdict: ' $R/review-report.md` prints `1` |
 | Fallback order | None. A report missing a section or a verdict line is a synthesis failure, so the run resumes with `--lineage-mode=resume` rather than dispatching a worker |
+
+### Wave 2b - Fable verify and triage
+
+| Field | Value |
+|---|---|
+| Task ids | T020, then T009. T020 runs after the registry is taken and its `F` ids are assigned. T009 adds the Q027 bridge rows, has the verifier read each bridged P0 and P1 in a second T020 pass, then writes the ledger over what both passes left |
+| Executor | One Claude `review` agent, read-only and single-pass, per `plan.md` §8.7. It is not a `cli-*` executor and never writes a fix. The orchestrator owns T009 |
+| Model | `fable` |
+| Effort | `medium` |
+| Parallel workers | 1 |
+| Orchestrator verify | the two T020 verify commands each print `true`, `rg -c '^\| Finding \| File \| Fix \| Verify \| Revert proof \| Fable review \| Status \|$' $R/fix-ledger.md` prints `1`, and every row in `$R/fix-ledger.md` names a finding id, a file and a verify command |
+| Fallback order | None. Fable is the one verifier the operator named, so a Fable outage holds this wave and no fix worker is dispatched until it returns |
 
 ### Wave 3 - P0 fixes
 
 | Field | Value |
 |---|---|
-| Task ids | T010, T012. T012 re-runs each fixed module's suite before Wave 4 starts, so no unverified fix stacks under the next wave |
+| Task ids | T010, T012, T021. T012 re-runs each fixed module's suite and T021 has the Fable reviewer read each fix commit before Wave 4 starts, so no unverified fix stacks under the next wave |
 | Executor | `cli-mistral-vibe` |
 | Model | `deepseek-flash` |
 | Effort | `max (fixed)`. Fallback tier `max`, because a P0 fix reconciles two contracts and is the design case, not the mechanical one |
@@ -155,7 +169,7 @@ A contract-changing fix is one worker across group M, the golden under `contract
 
 | Field | Value |
 |---|---|
-| Task ids | T011, T012 |
+| Task ids | T011, T012, T021 |
 | Executor | `cli-mistral-vibe` |
 | Model | `deepseek-flash` |
 | Effort | `max (fixed)`. Fallback tier `high` for a mechanical fix such as a one-line doc correction or a test that mirrors an existing one. `max` for a fix that crosses modules or touches a shared record |
@@ -168,7 +182,7 @@ A contract-changing fix is one worker across group M, the golden under `contract
 | Field | Value |
 |---|---|
 | Task ids | T013, T014, T015, T016, T018 |
-| Executor | None for the gates, and none for T018, which is an orchestrator-run plain-shell step because the playbook forbids a scenario run from inside an AI runtime session. One `cli-mistral-vibe` worker for a residual fix, which walks the ladder down to `cli-codex` when the finding needs the hardest tier |
+| Executor | None for the gates, and none for T018, which is an orchestrator-run plain-shell step because the playbook forbids a scenario run from inside an AI runtime session. One `cli-mistral-vibe` worker for a residual fix, which walks the ladder down to `cli-codex` when the finding needs the hardest tier. A residual finding gets its Fable verdict under T020 before that worker starts, and its fix commit gets its Fable review under T021 |
 | Model | `deepseek-flash` for that one worker, and no model for the gates |
 | Effort | `max (fixed)` for that one worker with fallback tier `max`. `xhigh` with `service_tier="fast"` if it reaches `cli-codex` |
 | Parallel workers | 0 for the gates, 1 for a residual fix. The gates run in sequence because each reads the state the one before it left, and T018 runs after T013 because a scenario re-run on a suite that does not pass proves nothing |
@@ -217,7 +231,7 @@ A blocked task is marked `[B]` with the finding id that blocks it. A P0 blocks t
 <!-- ANCHOR:pre-impl -->
 ## Pre-Implementation
 
-- [ ] CHK-001 [P0] Requirements documented in spec.md. Verify: `rg -c '^\| REQ-' $P/015-deep-review/spec.md` prints `12`.
+- [ ] CHK-001 [P0] Requirements documented in spec.md. Verify: `rg -c '^\| REQ-' $P/015-deep-review/spec.md` prints `13`.
 - [ ] CHK-002 [P0] Technical approach defined in plan.md. Verify: `rg -c '^## 8\. External orchestration' $P/015-deep-review/plan.md` prints `1`.
 - [ ] CHK-003 [P1] Dependencies identified and available. Verify: `node -e "const p=require('./$R/preflight.json'); console.log(p.binaries.length, p.binaries.filter(b=>b.present).length >= 1)"` prints `5 true`, because at least one of the five binaries must be present and the fallback covers the rest.
 <!-- /ANCHOR:pre-impl -->
@@ -238,10 +252,12 @@ A blocked task is marked `[B]` with the finding id that blocks it. A P0 blocks t
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] All acceptance criteria met. Verify: `rg -c '\| Met \| - \|$' $P/015-deep-review/acceptance-criteria.md` prints `12`, which is one `Met` row per criterion. It prints `0` today, because no row is observed passing yet.
+- [ ] CHK-020 [P0] All acceptance criteria met. Verify: `rg -c '\| Met \| - \|$' $P/015-deep-review/acceptance-criteria.md` prints `14`, which is one `Met` row per criterion. It prints `0` today, because no row is observed passing yet.
 - [ ] CHK-021 [P0] The whole runtime suite passes from the final state. Verify: `cd .skilled/skills/system-skilled-bots/runtime && npm test` exits 0 and prints at least the `suiteBaseline.tests` count `node -e "const p=require('./$R/preflight.json'); console.log(p.suiteBaseline.tests)"` prints.
 - [ ] CHK-022 [P1] The post-commit hook harness still passes. Verify: `bash .skilled/skills/system-skilled-bots/runtime/tests/post-commit-leg.test.sh` exits 0.
 - [ ] CHK-023 [P1] Every deferred finding names its reason. Verify: `rg -c '\| deferred \|$' $R/fix-ledger.md` prints the same number as `node -e "const r=require('./$R/deep-review-findings-registry.json'); console.log(r.openFindings.filter(f=>f.status==='deferred').length)"`. The pattern anchors on the Status cell, because the word also appears in the ledger's own intro and in a `Fix` cell that carries a reason.
+- [ ] CHK-024 [P0] Every P0 and P1 the registry held has exactly one Fable verdict, recorded before any fix worker ran on it. Verify: `node -e "const v=require('./$R/fable-verification.json'); const r=require('./$R/deep-review-findings-registry.json'); const ids=v.rows.map(x=>x.findingId); const s=new Set(ids); console.log(ids.length===s.size, r.openFindings.filter(f=>['P0','P1'].includes(f.severity)).every(f=>s.has(f.findingId)))"` prints `true true`.
+- [ ] CHK-025 [P1] Every `pass` ledger row carries a non-empty Fable review of its fix commit. Verify: `rg -c '^\| F[0-9].*\| (clean|raised P[0-2]: [^|]+) \| pass \|$' $R/fix-ledger.md` prints the same number as `rg -c '^\| F[0-9].*\| pass \|$' $R/fix-ledger.md`.
 <!-- /ANCHOR:testing -->
 
 ---
@@ -273,7 +289,7 @@ A blocked task is marked `[B]` with the finding id that blocks it. A P0 blocks t
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-040 [P1] Spec, plan, tasks and acceptance criteria agree on the requirement ids. Verify: `rg -o 'REQ-0[0-9][0-9]' $P/015-deep-review/spec.md $P/015-deep-review/acceptance-criteria.md | sort -u | wc -l` prints `24`, which is twelve requirement ids named in each of the two files.
+- [ ] CHK-040 [P1] Spec, plan, tasks and acceptance criteria agree on the requirement ids. Verify: `rg -o 'REQ-0[0-9][0-9]' $P/015-deep-review/spec.md $P/015-deep-review/acceptance-criteria.md | sort -u | wc -l` prints `26`, which is thirteen requirement ids named in each of the two files.
 - [ ] CHK-041 [P1] Every doc line a docs-truth finding named is corrected. Verify: `rg -c 'docs-truth' $R/fix-ledger.md` prints at least `1`.
 - [ ] CHK-042 [P2] The skill README and the runtime README still describe the modules a fix changed. Verify: `rg -n '<changedModule>' .skilled/skills/system-skilled-bots/runtime/lib/README.md` prints one line per changed module.
 <!-- /ANCHOR:docs -->
@@ -294,8 +310,8 @@ A blocked task is marked `[B]` with the finding id that blocks it. A P0 blocks t
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 12 | 0/12 |
-| P1 Items | 13 | 0/13 |
+| P0 Items | 13 | 0/13 |
+| P1 Items | 14 | 0/14 |
 | P2 Items | 1 | 0/1 |
 
 **Verification Date**: 2026-11-25

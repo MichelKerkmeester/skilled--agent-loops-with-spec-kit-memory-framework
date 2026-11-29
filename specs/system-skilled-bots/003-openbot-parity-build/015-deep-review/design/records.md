@@ -13,7 +13,7 @@ version: 1.0.0.0
 
 # The review packet's records
 
-This file fixes the shape of every record phase 015 writes. It does not restate the loop's own records, which `.skilled/skills/system-deep-loop/deep-review/references/state/state-format.md` owns. It fixes the four records the loop does not write, the three keys this phase adds to the merged registry, and the two handoff files it reads.
+This file fixes the shape of every record phase 015 writes. It does not restate the loop's own records, which `.skilled/skills/system-deep-loop/deep-review/references/state/state-format.md` owns. It fixes the five records the loop does not write, the three keys this phase adds to the merged registry, and the two handoff files it reads.
 
 The packet-level contracts are frozen and this file agrees with them. Where a shape is a shared record, this file cites the contract section instead of copying it. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/README.md, section "The rule"]
 
@@ -21,7 +21,7 @@ The packet-level contracts are frozen and this file agrees with them. Where a sh
 
 ## 1. THE FILE SET
 
-The loop writes nine files under `review/` and an expansive run adds two more. [SOURCE: .skilled/skills/system-deep-loop/deep-review/references/state/state-format.md:34] This phase adds four of its own and writes no file the loop owns before the loop's terminal transition.
+The loop writes nine files under `review/` and an expansive run adds two more. [SOURCE: .skilled/skills/system-deep-loop/deep-review/references/state/state-format.md:34] This phase adds five of its own and writes no file the loop owns before the loop's terminal transition.
 
 | File | Owner | Mutability | This phase's rule |
 |------|-------|------------|-------------------|
@@ -36,6 +36,7 @@ The loop writes nine files under `review/` and an expansive run adds two more. [
 | `review/review-report.md` | synthesis | mutable | written once at synthesis and once more after the last fix wave. Section 9 |
 | `review/orchestration-summary.json` | `fanout-run.cjs` | written once | read only. Section 5 |
 | `review/seeded-findings.json` | this phase | written once | created at setup, before any lineage spawns. Section 7 |
+| `review/fable-verification.json` | this phase | append only | created after synthesis and before any fix worker is dispatched, one row per P0 and P1. A finding added later, such as a row the Q027 bridge adds at T009 or a scenario re-run `FAIL`, appends its row before its fix. Section 13 |
 | `review/preflight.json` | this phase | written once | created at setup, before the seeded intake. Section 11 |
 | `review/fix-ledger.md` | this phase | mutable | one row per finding, updated after each wave. Section 6 |
 | `review/scenario-rerun.json` | this phase | written once | created after the last fix wave. Section 8 |
@@ -119,8 +120,8 @@ The reducer writes this file while the loop runs. [SOURCE: .skilled/skills/syste
 | `lineageMode` | string | no | `new` | the reducer |
 | `mergedFrom` | array of string | no | the five lineage labels, sorted | the merge [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs:1309] |
 | `mergedVerdict` | string | no | `PASS`, `CONDITIONAL` or `FAIL` | the merge, strongest restriction |
-| `openFindings` | array | no | one entry per finding the fix pass owns, in ledger order. Section 4.2 | the merge, then this phase |
-| `resolvedFindings` | array | no | findings closed during synthesis, each with `status` `resolved` | the merge |
+| `openFindings` | array | no | one entry per finding the fix pass owns, in registry order. Section 4.2 | the merge, then this phase |
+| `resolvedFindings` | array | no | findings closed during synthesis, and findings the Fable verifier refutes at T020, each with `status` `resolved` and a `closedReason`. A refuted finding's `closedReason` is the verifier's evidence | the merge, then this phase at T020 |
 | `findingsBySeverity` | object | no | `{"P0": 0, "P1": 0, "P2": 0}` at close | derived, section 4.3 |
 | `openFindingsCount` | integer | no | `openFindings.length` | the merge |
 | `resolvedFindingsCount` | integer | no | `resolvedFindings.length` | the merge |
@@ -137,7 +138,7 @@ The reducer writes this file while the loop runs. [SOURCE: .skilled/skills/syste
 
 | Key | Type | Null | Value | Written by |
 |-----|------|------|-------|------------|
-| `findingId` | string | no | `F001`, `F002` and so on, in ledger order | this phase |
+| `findingId` | string | no | `F001`, `F002` and so on, assigned at T020 in registry order before the Fable verify, so a refuted finding keeps its id and has no ledger row | this phase |
 | `title` | string | no | one line naming the defect | the lineage, then this phase |
 | `severity` | string | no | `P0`, `P1` or `P2` | the lineage, then this phase on a regrade |
 | `status` | string | no | `active`, `fixed` or `deferred` | this phase |
@@ -209,7 +210,7 @@ A `deferred` P1 therefore leaves `findingsBySeverity.P1` at `0` and still blocks
 One table, one row per finding the fix pass owns, in `openFindings` order. The header is literal, because T009 counts it.
 
 ```text
-| Finding | File | Fix | Verify | Revert proof | Status |
+| Finding | File | Fix | Verify | Revert proof | Fable review | Status |
 ```
 
 | Column | Holds | Rule |
@@ -219,9 +220,10 @@ One table, one row per finding the fix pass owns, in `openFindings` order. The h
 | `Fix` | one sentence naming the change and the finding class | no command, no pipe |
 | `Verify` | the command whose output proved the fix, in backticks | no pipe, because a pipe would split the cell |
 | `Revert proof` | the regression test command run while the fix was reverted, in backticks, then `printed` and the failing line it printed, in backticks. `-` on a `deferred` row | no pipe. The fix is reverted with `git stash push -- <file>` and restored with `git stash pop` before the row is written |
+| `Fable review` | the Fable medium reviewer's read of the fix commit: `clean`, or `raised <severity>: <how it was settled>` when it raised a finding. `-` on a `deferred` row | no pipe. A reviewer P0 or P1 sends the fix back to its Vibe worker, and the row cannot read `pass` until a re-review of the new commit reads clean. Section 13 and `plan.md` §8.7 |
 | `Status` | `pass` or `deferred` | the last cell, so the row ends `| pass |` or `| deferred |` |
 
-A row reads `pass` when the fix landed, its verify command printed what the row says and its `Revert proof` cell shows the regression test failing with the fix reverted. The regression test imports the module the fix changed and never only a helper of the suite. When that module is `bots.cjs`, the test runs it instead. A row reads `deferred` when the fix did not land, and then the `Fix` cell carries the reason that blocks it and names the finding id.
+A row reads `pass` when the fix landed, its verify command printed what the row says, its `Revert proof` cell shows the regression test failing with the fix reverted and its `Fable review` cell reads `clean` or a settled `raised` entry. The regression test imports the module the fix changed and never only a helper of the suite. When that module is `bots.cjs`, the test runs it instead. A row reads `deferred` when the fix did not land, and then the `Fix` cell carries the reason that blocks it and names the finding id.
 
 The ledger is the phase's own record and no contract owns it. Its two counts are the ones AC-004 and AC-005 read.
 
@@ -456,3 +458,39 @@ A later run whose `tests` count is below `suiteBaseline.tests` refuses `review-s
 | The suite floor is measured at setup and not quoted from a plan | The 381-test figure was measured before phase 001 landed, so a build that deleted a phase's tests would still clear it. The setup run records the count and every later gate compares against that record |
 | A `SKIP` for a missing verb or field makes the verdict `CONDITIONAL` | Phases 001 to 011 are closed before the corpus runs, so a missing verb at that point is a defect the build was supposed to close. A `SKIP` for a prerequisite the build does not own stays a recorded outcome |
 | The probe result is a file and not a log line | D3 makes the fallback the normal path, so a reader has to see which five were tried and which one ran twice. A log line is read once and a file is read by the check that proves the fallback happened [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/decisions.md, D3] |
+
+---
+
+## 13. `fable-verification.json`
+
+The verdict record the Fable medium verifier writes. It is written after synthesis and before any fix worker is dispatched, and a finding added later, such as a row the Q027 bridge adds at T009 or a scenario re-run `FAIL`, gets its row before its own fix. The verifier is a Claude `review` agent on model `fable` at effort `medium`, read-only and single-pass, per `plan.md` §8.7. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md, Q034]
+
+### 13.1 The document
+
+| Key | Type | Null | Value |
+|-----|------|------|-------|
+| `version` | integer | no | `1` |
+| `createdAt` | string | no | the instant the first verdict was written, ISO 8601 UTC with a `Z` |
+| `rows` | array | no | one entry per P0 and P1 the registry held, seeded ones included. Section 13.2 |
+
+### 13.2 One row
+
+| Key | Type | Null | Value |
+|-----|------|------|-------|
+| `findingId` | string | no | the `F` id, so each id appears once |
+| `severityBefore` | string | no | `P0` or `P1`, the severity the finding had when the verifier read it |
+| `verdict` | string | no | `confirmed`, `downgraded P1`, `downgraded P2` or `refuted` |
+| `severityAfter` | string | yes | `severityBefore` on `confirmed`, the new severity on `downgraded`, `null` on `refuted` |
+| `evidence` | string | no | the file:line the verifier read and what it showed, in one sentence |
+| `verifiedAt` | string | no | the verdict instant, ISO 8601 UTC with a `Z` |
+
+### 13.3 What each verdict does
+
+| Verdict | Effect |
+|---------|--------|
+| `confirmed` | the finding keeps its severity and goes to Wave 3 as a P0 or Wave 4 as a P1 |
+| `downgraded P1` | a P0 becomes a P1 in the registry and goes to Wave 4 as one, because the close reads zero active P1 |
+| `downgraded P2` | the finding becomes a P2 and stays open as an advisory under goal D6. No fix worker takes it |
+| `refuted` | the finding is closed as a false positive. It moves to `resolvedFindings` with the verifier's evidence as its reason, and no ledger row is written for it |
+
+The ledger's `Fable review` cell, section 6, is the second Fable read and lives in the ledger rather than here, because it reads a fix commit and not a finding.

@@ -65,6 +65,7 @@ _memory:
 | Q031 | Review finding RB-069 is a P0. The child bar in `bots.cjs` refused only `answer`, `enable` and `skill`, so a bot child could still run `chat`, `run`, `schedule install` and `uninstall`, `resume`, `disable`, `pause`, `enqueue`, `drain` and `status --unregister` or `--rebuild`. A manual run and a reinstall both write the definition approval that `enable` is barred for. Per Q026 it holds 013 until a follow-up fix unit of phase 001 merges. | The operator answered on 2026-11-28 to fix it before 013. A child that edited its own BOT.md could reinstall the bot and so approve its own drift. | RB-069's P1 severity in the review store | A follow-up fix unit of 001-activity-and-actor, which fixed it by refusing every write verb and write form for a bot child, and the top orchestrator's entry check before 013 opens |
 | Q032 | The crate's design folder keeps only the two frame fixtures the tests read, `mockups.md` and `chat-mockups.md`, beside a `README.md`. The five design docs no code or test reads leave the crate for one product-voice status-mode reference, `bots-status/references/terminal-screen.md`, and the CI guard keeps only the two fixture diffs. The spec-folder design files stay unchanged as the build's history. | The operator asked whether `.skilled/crates/bots-tui/design/` needed a proper template or should become a skill reference, asked what the files are for, was told that only the two mockup files are read by anything and the other five are byte copies of packet design docs a CI step keeps equal, and accepted the recommendation. | The crate's seven-file design copy and the guard's lines for the five files | 014-skilled-and-doc-alignment REQ-011, AC-011, T026 to T031, CHK-052 to CHK-057 and goal D7 |
 | Q033 | The 014 clean criterion is waived, and a Fable medium single-pass verify decides the close instead of more rounds of alignment runs. | The criterion stayed unmet after five pairs of runs, with skilled and doc counts of 52 and 42, 35 and 26, 28 and 9, 28 and 14, then 37 and 9, and every open finding of the fifth runs was fixed after the run. The verify B-014 found no P0 and held the close only on record items 014 then made. | The 014 clean criterion `- Open findings: 0` for the fifth runs | 014-skilled-and-doc-alignment AC-005, AC-009, T017, T018, T021 and goal criteria 2 and 4, with the residual handoffs carried by 015 |
+| Q034 | 015's review is checked by Claude Fable at medium effort. A Fable medium single-pass verifier reads every P0 and P1 once before any fix worker is dispatched, and a Fable medium reviewer reads each fix commit once before its ledger row reads `pass`, while the five CLI review lineages and the Vibe fix workers stay as planned. 015's D1 accepts a 014 row `Met` or `Waived` by a recorded decision. | The operator's standing order of 2026-11-28 keeps Fable medium for reviews of the build's work beside the Vibe DeepSeek Flash implementer swarm and rules out a Fable deep loop. 014 closed with AC-005 and AC-009 `Waived` under Q033, which 015's D1 as written could not accept. Store rows still reach 015 through the bridge at triage, because the operator re-confirmed Q027 on 2026-11-29. | 015's D1 wording that accepted `Met` only | 015-deep-review goal D11 and the amended D1, REQ-001, REQ-013, AC-001, AC-013, AC-014, T001, T020, T021, CHK-024, CHK-025, plan.md §8.7 and design/records.md sections 6 and 13 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -667,5 +668,28 @@ Answer:
 ```text
 Use fable medium
 ```
+
+### Q034
+<!-- source: operator answers of 2026-11-28 on Fable reviews and of 2026-11-29 on the 014 clean criterion, passed in the orchestrator task message. The question below paraphrases that exchange, the answers are quoted in the order given and the tool-use ids were not passed to this record. 015-deep-review carries it as goal D11 and the amended D1 -->
+
+Question:
+```text
+How is 015's review checked?
+```
+
+Options:
+```text
+Not passed to this record
+```
+
+Answer:
+```text
+make sure we keep using fable mediums for reviews of stuff
+alongside cli vibe deepseek flash max implementer swarm
+Nah fable doesnt do actual deep loops
+Use fable medium
+```
+
+The operator re-confirmed Q027 on 2026-11-29 through AskUserQuestion, choosing "Keep Q027: bridge", so review-store rows reach 015 through the top orchestrator's bridge at triage and Q034 adds no 015 intake.
 
 <!-- /ANCHOR:operator-answers-verbatim -->

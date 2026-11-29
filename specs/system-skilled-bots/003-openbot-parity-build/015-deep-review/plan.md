@@ -27,7 +27,7 @@ contextType: "implementation"
 | **Testing** | Vitest, run as `npm test` in `.skilled/skills/system-skilled-bots/runtime`. The floor is the count the setup run records, not a number written before phase 001 landed |
 
 ### Overview
-Run one `/deep:review:auto` with `--depth-mode=expansive` over everything phases 001 to 014 built, as a five-lineage fan-out on the roster in `executors.json`, then merge the lineages into one findings registry and one report. Fix every P0 and P1 the report names, one worker per file, and prove each fix with the suite that covers it. Prove the whole phase with `npm test` and `validate.sh --strict`.
+Run one `/deep:review:auto` with `--depth-mode=expansive` over everything phases 001 to 014 built, as a five-lineage fan-out on the roster in `executors.json`, then merge the lineages into one findings registry and one report. Have a Fable medium verifier read every P0 and P1 once, then fix every confirmed P0 and P1, one worker per file, with each fix commit read once by a Fable medium reviewer, and prove each fix with the suite that covers it. Prove the whole phase with `npm test` and `validate.sh --strict`.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -62,13 +62,14 @@ Fan-out review, then serialized fix waves. The review is one loop with five inde
 ### Key Components
 - **The review loop** (`.skilled/commands/deep/review.md`): owns setup, the fan-out spawn, the reducer, convergence and synthesis. It dispatches the `deep-review` leaf once per iteration and never edits the target.
 - **The fan-out runner** (`.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`): builds each lineage's command, gives it its own packet under `review/lineages/<label>/`, and merges the results.
-- **The review packet** (`review/`): `deep-review-config.json`, `deep-review-state.jsonl`, `deep-review-findings-registry.json`, `deep-review-strategy.md`, `deep-review-dashboard.md`, `iterations/iteration-NNN.md`, `frontier-nodes.jsonl` and the synthesized `review-report.md`. This phase adds `preflight.json`, `seeded-findings.json`, `fix-ledger.md` and `scenario-rerun.json`.
+- **The review packet** (`review/`): `deep-review-config.json`, `deep-review-state.jsonl`, `deep-review-findings-registry.json`, `deep-review-strategy.md`, `deep-review-dashboard.md`, `iterations/iteration-NNN.md`, `frontier-nodes.jsonl` and the synthesized `review-report.md`. This phase adds `preflight.json`, `seeded-findings.json`, `fable-verification.json`, `fix-ledger.md` and `scenario-rerun.json`.
 - **The design artifacts** (`design/`): the record shapes, the four state machines and five sequences, the refusal catalogue, the goldens and the operator-facing frames. They are written before the run, so the run copies a shape rather than choosing one.
 - **The fix waves** (`tasks.md`): one worker per file, each fix carrying the finding id and the command that proved it.
+- **The Fable verifier and fix reviewer** (§8.7): a Claude `review` agent on model `fable` at effort `medium`, read-only and single-pass. It reads every P0 and P1 once before the fix waves and every fix commit once before its ledger row reads `pass`. It never runs a lineage and never writes a fix.
 - **The gates**: `npm test` for the runtime, `validate.sh --strict` for the packet and `git status --porcelain` for the diff boundary.
 
 ### Data Flow
-`/deep:review:auto` resolves setup, probes the five binaries and writes `preflight.json`, reads the three review inputs and writes `seeded-findings.json`, discovers the review scope once at the fan-out root, seeds the depth-1 frontier, then spawns five lineages. Each lineage runs the full loop in its own packet and reviews the canonical four dimensions. The merge consolidates the registries and applies strongest-restriction to the verdict. Synthesis writes `review-report.md` and the orchestrator writes `fix-ledger.md`, one row per finding. The orchestrator then reads the registry, groups the P0 and P1 findings by file, and dispatches one fix worker per file group. Each fix re-runs its own suite. After the last wave the orchestrator re-runs every 013 scenario whose owning phase a fix touched and writes `scenario-rerun.json`, then runs the whole suite and the validator, then rewrites the report so its verdict describes the final state.
+`/deep:review:auto` resolves setup, probes the five binaries and writes `preflight.json`, reads the three review inputs and writes `seeded-findings.json`, discovers the review scope once at the fan-out root, seeds the depth-1 frontier, then spawns five lineages. Each lineage runs the full loop in its own packet and reviews the canonical four dimensions. The merge consolidates the registries and applies strongest-restriction to the verdict. Synthesis writes `review-report.md`. The orchestrator takes the registry, assigns the `F` ids and hands every P0 and P1 to the Fable verifier, which writes `review/fable-verification.json`: a `refuted` finding moves to `resolvedFindings` with its evidence and a `downgraded` one takes its new severity. The orchestrator then adds the Q027 bridge rows, has the verifier read each bridged P0 and P1 in a second pass, and writes `fix-ledger.md`, one row per finding, groups the confirmed P0 and P1 findings by file, and dispatches one fix worker per file group. Each fix re-runs its own suite, and the Fable reviewer reads each fix commit before its row reads `pass`. After the last wave the orchestrator re-runs every 013 scenario whose owning phase a fix touched and writes `scenario-rerun.json`, then runs the whole suite and the validator, then rewrites the report so its verdict describes the final state.
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -105,7 +106,7 @@ Required inventories:
 
 Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Verification phase checkboxes, the task state and the wave grouping.
 
-Setup reads phase 014's validator line, the runtime suite baseline and the five executor probes, writes `preflight.json` with which are present, reads the three review inputs and writes `seeded-findings.json`, and previews the fan-out with `--dry-run`. Implementation runs the five-lineage review, synthesizes the report, writes the ledger and fixes every P0 and P1 one worker per file. Verification re-runs the affected suites, re-runs every 013 scenario whose owning phase a fix touched, runs the whole runtime suite and `validate.sh --strict`, and confirms the diff stayed inside the surfaces the review named.
+Setup reads phase 014's validator line, the runtime suite baseline and the five executor probes, writes `preflight.json` with which are present, reads the three review inputs and writes `seeded-findings.json`, and previews the fan-out with `--dry-run`. Implementation runs the five-lineage review, synthesizes the report, has the Fable verifier read every P0 and P1, writes the ledger and fixes every confirmed P0 and P1 one worker per file, with a Fable review of each fix commit. Verification re-runs the affected suites, re-runs every 013 scenario whose owning phase a fix touched, runs the whole runtime suite and `validate.sh --strict`, and confirms the diff stayed inside the surfaces the review named.
 <!-- /ANCHOR:phases -->
 
 ---
@@ -241,13 +242,27 @@ rg -c 'runtime/lib/(memory|skills|conversation|channel)\.ts' specs/system-skille
 
 That prints at least `1`. A scope file that holds none of them refuses `review-scope-stale` before any lineage spawns. The fan-out therefore keeps five lineages on a host with fewer than five binaries, and the label set records which executor ran twice. A run that loses every lineage exits non-zero and writes no verdict line, because a review with no reader is not a clean review. That is D3: the fallback wins over a setup that demands all five. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/decisions.md, D3]
 
+### 8.7 The Fable verifier
+
+Fable is the build's reviewer and never a reader in a loop. The operator's standing order of 2026-11-28 keeps Claude Fable at medium effort for reviews of the build's work and rules out a Fable deep loop, so Fable runs two single-pass reads and nothing else [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md, Q034].
+
+| Read | When | What it reads | What it writes |
+|---|---|---|---|
+| P0/P1 verify | after Synthesis, before any fix worker is dispatched, plus a second pass at T009 for each P0 and P1 the Q027 bridge adds | every P0 and P1 in the merged registry once, seeded and bridged ones included | one row per finding in `review/fable-verification.json`, with the shape `design/records.md` section 13 fixes |
+| Fix-commit review | after each fix commit, before its ledger row reads `pass` | that one commit's diff and the finding it answers | the row's `Fable review` cell in `review/fix-ledger.md` |
+
+- **The agent.** A Claude `review` agent on model `fable` at effort `medium`, read-only. It is not a `cli-*` executor, so it is not in the roster in §8.1 and never a fan-out lineage, and it never writes a fix. Fix workers stay `cli-mistral-vibe` at `deepseek-flash`.
+- **The verdicts.** The verifier returns `confirmed`, `downgraded <severity>` or `refuted`, each with file:line evidence. A `refuted` finding is closed as a false positive with that evidence and moves to `resolvedFindings`. A `downgraded` one moves to its new severity. Only a `confirmed` P0 or P1, or a P0 downgraded to P1, goes to the fix waves, and a finding downgraded to P2 stays open as an advisory. A finding added later, such as a row the Q027 bridge adds at T009 or a scenario re-run `FAIL`, is verified the same way before its fix worker is dispatched.
+- **The fix-commit review.** A reviewer P0 or P1 on a fix sends it back to its Vibe worker, and the row stays out of `pass` until a re-review of the new commit reads clean. The cell reads `clean`, or `raised <severity>: <how it was settled>`, and `-` on a `deferred` row. D10's revert proof is unchanged and still decides `pass` beside it.
+- **Unchanged.** The five CLI lineages, the `/deep:review:auto --depth-mode=expansive` fan-out, the roster in §8.1, the effort policy in §8.2 and the fallback order in §8.3 stay exactly as planned.
+
 ---
 
 <!-- ANCHOR:phase-deps -->
 ## L2: PHASE DEPENDENCIES
 
 ```
-Setup ──► Seeded intake ──► Review fan-out ──► Synthesis ──► P0 fixes ──► P1 fixes ──► Verification ──► Scenario re-run
+Setup ──► Seeded intake ──► Review fan-out ──► Synthesis ──► Fable verify ──► P0 fixes ──► P1 fixes ──► Verification ──► Scenario re-run
 ```
 
 | Phase | Depends On | Blocks |
@@ -255,8 +270,9 @@ Setup ──► Seeded intake ──► Review fan-out ──► Synthesis ─�
 | Setup | Phase 014 clean, at least one of the five binaries on PATH | Seeded intake |
 | Seeded intake | Setup, the three handoff inputs readable | Review fan-out |
 | Review fan-out | Seeded intake | Synthesis |
-| Synthesis | Review fan-out | P0 fixes |
-| P0 fixes | Synthesis | P1 fixes |
+| Synthesis | Review fan-out | Fable verify |
+| Fable verify | Synthesis, the registry's `F` ids | P0 fixes |
+| P0 fixes | Fable verify | P1 fixes |
 | P1 fixes | P0 fixes | Verification |
 | Verification | P1 fixes | Scenario re-run |
 | Scenario re-run | Verification, the fix ledger's touched phases | Packet close |

@@ -39,7 +39,7 @@ The `bots-review:` prefix is this phase's own. It is not a `bots:` line, because
 
 | Name | Layer | Exit | Raised when | On disk when it stops |
 |------|-------|------|-------------|-----------------------|
-| `review-013-not-clean` | Gate | 1 | `validate.sh --strict` on `014-skilled-and-doc-alignment` does not print `RESULT: PASSED`, or a row in its `acceptance-criteria.md` is not `Met` | nothing. `review/` is not created |
+| `review-013-not-clean` | Gate | 1 | `validate.sh --strict` on `014-skilled-and-doc-alignment` does not print `RESULT: PASSED`, or a row in its `acceptance-criteria.md` is neither `Met` nor `Waived` by a recorded decision | nothing. `review/` is not created |
 | `review-baseline-missing` | Gate | 1 | `npm test` in the runtime folder exits non-zero, so no `suiteBaseline` can be recorded | nothing |
 | `review-no-executor` | Orchestrator | 2 | all five binaries are absent, every present one fails its version probe, or `vibe` is the only one that passes | `preflight.json` with `presentCount` `0`, and nothing else. The probe table is printed to stderr as well, so the operator sees which five were tried |
 | `review-scope-empty` | Orchestrator | 2 | the scope discovery found no file, so `fanout-review-scope.txt` is empty | the empty scope file, and nothing else |
@@ -73,6 +73,7 @@ A report that carries two verdict lines is refused for the same reason as one th
 
 | Name | Layer | Exit | Raised when | On disk when it stops |
 |------|-------|------|-------------|-----------------------|
+| `review-fable-verification-missing` | Record | 1 | at the entry to the first fix wave, `review/fable-verification.json` is missing or does not parse, a row lacks `findingId`, `severityBefore`, `verdict`, `evidence` or `verifiedAt`, an id appears twice, or a P0 or P1 in `openFindings` has no row | the registry and the ledger as written, and no fix worker is dispatched |
 | `review-fix-outside-surface` | Gate | 1 | `git status --porcelain` lists a path outside the surfaces the review named and outside this phase's own outputs | the fix, and the finding stays `active` |
 | `review-p1-unrouted` | Orchestrator | 1 | a P1 has no route left in the fallback order and no deferral reason | the finding stays `active`, and the close is blocked |
 | `review-scenario-rerun-missing` | Record | 1 | a touched phase's scenarios have no entry in `scenario-rerun.json` | the re-run record as written, and no close |
@@ -102,7 +103,7 @@ A `CONDITIONAL` verdict does not refuse the close. It closes the packet and name
 | A lineage is replaced by the fallback | D3 says the fallback wins | the label set changes and the count stays five |
 | A scenario re-run reads `SKIP` for a prerequisite the build does not own | a missing channel account or a host without a tty is not a defect the build can fix | records it with its reason and does not block the close |
 | A scenario re-run reads `SKIP` for a missing verb or a missing field | phases 001 to 011 are closed before the corpus runs, so the verb or the field was supposed to exist | the verdict reads `CONDITIONAL` and the row is named in Deferred Items. It blocks a `PASS` |
-| A finding is withdrawn as a false positive | the orchestrator re-read it and the evidence did not hold | moves it to `resolvedFindings` with `status` `resolved` and names it in the Audit Appendix |
+| A finding is withdrawn as a false positive | the Fable medium verifier read it at T020 and its file:line evidence did not hold | moves it to `resolvedFindings` with `status` `resolved` and the verifier's evidence as its `closedReason`, and names it in the Audit Appendix |
 
 The last row is the one that keeps the evidence gate honest. A P0 that a lineage inferred rather than observed is withdrawn before any fix, and the withdrawal is recorded, because a fix for a defect that does not exist is a change to a surface nobody asked to change.
 

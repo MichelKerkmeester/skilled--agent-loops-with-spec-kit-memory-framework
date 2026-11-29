@@ -23,8 +23,9 @@ A golden here is a **shape** sample, not a run's output. The run writes its own 
 | `deep-review-findings-registry.json` | records 4 | T010, T011, AC-004, AC-005 | `0` for `P0`, `0` for `P1`, `4` for `openFindings.length` |
 | `seeded-findings.json` | records 7 | T017, and the verdict rule's step 3 | `3 2 2` for `sources.length`, `seededCount` and `rows.length` |
 | `scenario-rerun.json` | records 8 | T018, and AC-012 | `9 0` for `rerunCount` and `failedCount` |
-| `fix-ledger.md` | records 6 | T009, T012, AC-004, AC-005 | `4` rows, all reading `pass` or `deferred` |
+| `fix-ledger.md` | records 6 | T009, T012, T021, AC-004, AC-005, AC-014 and CHK-025 | `4` rows, all reading `pass` or `deferred`, `1` header with the `Fable review` column, and `3` `pass` rows that each carry a Fable review |
 | `review-report.md` | records 9 | T008, and AC-008 | `9` sections and `1` verdict line |
+| `fable-verification.json` | records 13 | T020, AC-013 and CHK-024 | `4 true true true` for `rows.length`, unique ids, every open P0 and P1 covered and every refuted row in `resolvedFindings` |
 
 `preflight.json` is the one golden that shows a degraded host rather than a clean one: `devin` is absent, so `presentCount` reads `4` and `fallbackUsed` reads `true`. That is the case D3 makes normal, and a golden that showed five present binaries would leave the fallback unproven. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/decisions.md, D3] It also carries the two measurements every later gate compares against, `suiteBaseline` and `baseCommit`, so the golden shows the shape a run records rather than a number a plan asserts.
 
@@ -42,10 +43,14 @@ node -e "const j=require('./seeded-findings.json'); console.log(j.sources.length
 node -e "const j=require('./scenario-rerun.json'); console.log(j.rerunCount, j.failedCount)"
 rg -c '^\| F[0-9]' fix-ledger.md
 rg -c '^\| F[0-9].*\| (pass|deferred) \|$' fix-ledger.md
+rg -c '^\| Finding \| File \| Fix \| Verify \| Revert proof \| Fable review \| Status \|$' fix-ledger.md
+rg -c '^\| F[0-9].*\| (clean|raised P[0-2]: [^|]+) \| pass \|$' fix-ledger.md
+rg -c '^\| F[0-9].*\| pass \|$' fix-ledger.md
 rg -c '^## (Executive Summary|Planning Trigger|Active Finding Registry|Remediation Workstreams|Spec Seed|Plan Seed|Traceability Status|Deferred Items|Audit Appendix)$' review-report.md
 rg -c '^Review verdict: ' review-report.md
+node -e "const v=require('./fable-verification.json'); const r=require('./deep-review-findings-registry.json'); const ids=v.rows.map(x=>x.findingId); const s=new Set(ids); const res=new Set(r.resolvedFindings.map(f=>f.findingId)); console.log(ids.length, ids.length===s.size, r.openFindings.filter(f=>['P0','P1'].includes(f.severity)).every(f=>s.has(f.findingId)), v.rows.filter(x=>x.verdict==='refuted').every(x=>res.has(x.findingId)))"
 ```
 
-The expected output is `expansive correctness,security,traceability,maintainability 0.1 2`, then `5 4 true`, then `true true`, then `5 0`, then `0 0 4`, then `3 2 2`, then `9 0`, then `4`, then `4`, then `9`, then `1`.
+The expected output is `expansive correctness,security,traceability,maintainability 0.1 2`, then `5 4 true`, then `true true`, then `5 0`, then `0 0 4`, then `3 2 2`, then `9 0`, then `4`, then `4`, then `1`, then `3`, then `3`, then `9`, then `1`, then `4 true true true`.
 
 Two values are illustrative and a test compares their type only: the `provider_cost_usd` figures and the `Reviewed commit` sha. Every other value is a shape the run produces.
