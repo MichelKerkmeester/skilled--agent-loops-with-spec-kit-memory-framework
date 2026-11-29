@@ -111,7 +111,7 @@ interface BridgeProbeResult {
 }
 
 interface BridgeModule {
-  readonly getIpcSocketPath: (serviceName: string, options?: { dbDir?: string }) => string;
+  readonly getIpcSocketPath: (serviceName: string, options?: { dbDir?: string; preferExisting?: boolean }) => string;
   readonly maybeBridgeLeaseHolder: (options: unknown) => unknown;
   readonly probeDaemon: (socketPath: string, options?: { timeoutMs?: number; deepProbe?: boolean }) => Promise<BridgeProbeResult>;
   readonly checkIpcSocketOwnership: (socketPath: string) => string | null;
@@ -1368,7 +1368,12 @@ async function callTool(toolName: string, args: Record<string, unknown>, timeout
   ensureSocketEnvironment();
   const paths = findRepoPaths();
   const bridge = loadBridge(paths);
-  const socketPath = bridge.getIpcSocketPath('system-skilled-advisor', { dbDir: paths.dbDir });
+  // A daemon started before the rename still answers on the old socket directory, so
+  // prefer that live socket over starting a second daemon beside it.
+  const socketPath = bridge.getIpcSocketPath('system-skilled-advisor', {
+    dbDir: paths.dbDir,
+    preferExisting: true,
+  });
   if (socketPathTooLong(socketPath)) {
     throw new CliProtocolError(`IPC socket path exceeds the Darwin sun_path limit: ${socketPath}`);
   }

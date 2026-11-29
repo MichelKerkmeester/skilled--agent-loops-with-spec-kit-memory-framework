@@ -43,8 +43,8 @@ build_pkg() {
 echo "== Building package dists =="
 # spec-kit runtime engine: builds @spec-kit/shared too via TS project references.
 build_pkg "spec-kit" ".skilled/skills/system-spec-kit/runtime"
-# system-skill-advisor MCP daemon: build if it ships a build script.
-build_pkg "advisor" ".skilled/skills/system-skill-advisor/runtime"
+# system-skilled-advisor MCP daemon: build if it ships a build script.
+build_pkg "advisor" ".skilled/skills/system-skilled-advisor/runtime"
 
 if [[ "$FAIL" -ne 0 ]]; then
   echo "!! One or more builds failed. Fix builds first." >&2

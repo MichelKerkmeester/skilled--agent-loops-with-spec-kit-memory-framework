@@ -44,7 +44,7 @@ const { createSessionProxy, __testing } = require(proxyModulePath) as {
 // The proxy deliberately owns no tool set: only the server behind it knows which of its tools are
 // safe to repeat. The skill-advisor launcher is the caller that supplies one, so its real sets are
 // read from the launcher rather than copied here, where they would drift out of sync silently.
-const advisorLauncherPath = join(repoRoot, '.skilled/bin/system-skill-advisor-launcher.cjs');
+const advisorLauncherPath = join(repoRoot, '.skilled/bin/system-skilled-advisor-launcher.cjs');
 const {
   classifySkillAdvisorFrame,
   SKILL_ADVISOR_REPLAYABLE_TOOL_NAMES,

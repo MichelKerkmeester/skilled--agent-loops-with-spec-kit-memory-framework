@@ -91,14 +91,14 @@ def build_clean_fixture(root: Path) -> None:
     )
 
     _write(
-        skills / 'system-skill-advisor' / 'feature-catalog' / 'feature-catalog.md',
+        skills / 'system-skilled-advisor' / 'feature-catalog' / 'feature-catalog.md',
         '# Skill Advisor: Feature Catalog\n\n'
         '## 1. ROUTING\n\n'
         '| Feature | Link |\n|---|---|\n'
         '| Routing A | [routing-category/routing-a.md](./routing-category/routing-a.md) |\n',
     )
     _write(
-        skills / 'system-skill-advisor' / 'feature-catalog' / 'routing-category' / 'routing-a.md',
+        skills / 'system-skilled-advisor' / 'feature-catalog' / 'routing-category' / 'routing-a.md',
         '# Routing A\n\n## 3. SOURCE FILES\n\n### Validation And Tests\n\n'
         '| File | Type | Role |\n|---|---|---|\n'
         '| `tests/routing-a.vitest.ts` | Automated test | Coverage |\n',
@@ -210,13 +210,13 @@ def run() -> int:
     # ---- Negative: seeded missing root catalog (package-existence half of bijection). ----
     def _missing_root_catalog(tmp: Path):
         skills = tmp / '.skilled' / 'skills'
-        (skills / 'system-skill-advisor' / 'feature-catalog' / 'feature-catalog.md').unlink()
+        (skills / 'system-skilled-advisor' / 'feature-catalog' / 'feature-catalog.md').unlink()
         return check_root_catalog_bijection(skills)
     violations = _in_temp_fixture(_missing_root_catalog)
     missing_root = [v for v in violations if v['type'] == 'missing_root_catalog']
     check('seeded missing root catalog is caught exactly once', len(missing_root) == 1)
     check('seeded missing root catalog names the advisor-central package',
-          bool(missing_root) and missing_root[0]['package'] == 'system-skill-advisor')
+          bool(missing_root) and missing_root[0]['package'] == 'system-skilled-advisor')
 
     # ---- Negative-adjacent: a dangling symlink whose target is gitignored is a legitimate link. ----
     dangling_link = '.skilled/skills/fake-hub-alpha/lib/linked-build-output.ts'

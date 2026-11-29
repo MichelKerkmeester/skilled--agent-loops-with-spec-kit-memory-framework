@@ -1,0 +1,113 @@
+# Residue after phase 002 over the scope list minus the four regenerated retrieval files. One row per line, with its keep class.
+# K1 legacy socket dir fallback, K2 legacy service id, K4 legacy env name fallback, KS slug-derived kill switch (kept), F1 frozen history row, M process matcher for older daemons (accepts both).
+K2 .skilled/bin/lib/launcher-ipc-bridge.cjs:30:const LEGACY_SKILL_ADVISOR_SERVICE_ID = 'system-skill-advisor';
+K1 .skilled/bin/lib/launcher-ipc-bridge.cjs:34:const LEGACY_SKILL_ADVISOR_SOCKET_DIR = '/tmp/system-skill-advisor';
+M .skilled/scripts/orphan-mcp-sweeper.sh:216:    *"system-skill-advisor-launcher.cjs"*|*"system-skilled-advisor-launcher.cjs"*)
+M .skilled/scripts/orphan-mcp-sweeper.sh:221:    *"system-skill-advisor/runtime/dist/"*"advisor-server.js"*|*"system-skilled-advisor/runtime/dist/"*"advisor-server.js"*)
+M .skilled/scripts/orphan-mcp-sweeper.sh:513:        if [[ "$parent_cmd" = *"system-skill-advisor-launcher.cjs"* ]] || [[ "$parent_cmd" = *"system-skilled-advisor-launcher.
+M .skilled/scripts/session-cleanup.sh:111:    *"system-skill-advisor-launcher.cjs"*|*"system-skilled-advisor-launcher.cjs"*|\
+M .skilled/scripts/session-cleanup.sh:113:    *"system-skill-advisor/runtime/dist/"*"advisor-server.js"*|*"system-skilled-advisor/runtime/dist/"*"advisor-server.js"*|\
+F1 .skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json:12479:      "file": "specs/system-skill-advisor/host-integrations/001-mcp-decommission-cli-
+F1 .skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json:12505:      "file": "specs/system-skill-advisor/routing-and-scoring/002-routing-perfection-
+F1 .skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json:12531:      "file": "specs/system-skill-advisor/z_archive/004-skill-graph/002-skill-graph-d
+F1 .skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json:12557:      "file": "specs/system-skill-advisor/z_archive/004-skill-graph/README.md",
+F1 .skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json:12583:      "file": "specs/system-skill-advisor/z_archive/005-skill-advisor-scoring-engine/
+F1 .skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json:12609:      "file": "specs/system-skill-advisor/z_archive/006-skill-advisor-routing-engine/
+F1 .skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json:12635:      "file": "specs/system-skill-advisor/z_archive/007-skill-advisor-production-hard
+F1 .skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json:12661:      "file": "specs/system-skill-advisor/z_archive/008-skill-advisor-documentation/R
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl:3:{"id": "live-03", "doc": ".skilled/skills/sk-code/sk-code-opencode/references/python/quality-standards.md"
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl:7:{"id": "live-07", "doc": ".skilled/skills/system-skill-advisor/references/scoring/advisor-scorer.md", "doc
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl:14:{"id": "live-14", "doc": ".skilled/skills/system-skill-advisor/references/scoring/advisor-scorer.md", "do
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl:24:{"id": "constructed-04", "doc": ".skilled/skills/system-skill-advisor/feature-catalog/cli-surface/advisor
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl:30:{"id": "constructed-10", "doc": ".skilled/skills/system-skill-advisor/references/scoring/advisor-scorer.m
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl:36:{"id": "constructed-16", "doc": ".skilled/skills/system-skill-advisor/references/scoring/advisor-scorer.m
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl:37:{"id": "constructed-17", "doc": ".skilled/skills/sk-code/sk-code-opencode/references/python/style-guide.m
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:432:      "from": ".opencode/skills/system-skill-advisor/mcp-server/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:433:      "to": ".opencode/skills/system-skill-advisor/runtime/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:438:      "from": ".opencode/skills/system-skill-advisor/mcp_server/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:439:      "to": ".opencode/skills/system-skill-advisor/mcp-server/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:469:      "to": ".opencode/skills/system-skill-advisor/mcp_server/lib/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:475:      "to": ".opencode/skills/system-skill-advisor/mcp_server/tests/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:1303:      "to": ".opencode/specs/system-skill-advisor/002-skill-advisor-reindex-and-stress-test/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2118:      "from": ".opencode/specs/system-skill-advisor/001-skill-advisor-tuning/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2119:      "to": ".opencode/specs/system-skill-advisor/012-skill-advisor-tuning/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2124:      "from": ".opencode/specs/system-skill-advisor/001-skill-graph/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2125:      "to": ".opencode/specs/system-skill-advisor/004-skill-graph/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2130:      "from": ".opencode/specs/system-skill-advisor/002-skill-advisor-reindex-and-stress-test/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2131:      "to": ".opencode/specs/system-skill-advisor/z_archive/002-skill-advisor-reindex-and-stress-test
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2136:      "from": ".opencode/specs/system-skill-advisor/002-skill-advisor-runtime/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2137:      "to": ".opencode/specs/system-skill-advisor/001-skill-advisor-tuning/002-skill-advisor-runtime/
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2142:      "from": ".opencode/specs/system-skill-advisor/002-skill-advisor-scoring-engine/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2143:      "to": ".opencode/specs/system-skill-advisor/005-skill-advisor-scoring-engine/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2148:      "from": ".opencode/specs/system-skill-advisor/003-skill-advisor-routing-engine/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2149:      "to": ".opencode/specs/system-skill-advisor/006-skill-advisor-routing-engine/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2154:      "from": ".opencode/specs/system-skill-advisor/004-skill-advisor-production-hardening/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2155:      "to": ".opencode/specs/system-skill-advisor/007-skill-advisor-production-hardening/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2160:      "from": ".opencode/specs/system-skill-advisor/004-skill-graph/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2161:      "to": ".opencode/specs/system-skill-advisor/z_archive/004-skill-graph/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2166:      "from": ".opencode/specs/system-skill-advisor/005-skill-advisor-documentation/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2167:      "to": ".opencode/specs/system-skill-advisor/008-skill-advisor-documentation/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2172:      "from": ".opencode/specs/system-skill-advisor/005-skill-advisor-scoring-engine/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2173:      "to": ".opencode/specs/system-skill-advisor/z_archive/005-skill-advisor-scoring-engine/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2178:      "from": ".opencode/specs/system-skill-advisor/006-playbook-run-and-remediation/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2179:      "to": ".opencode/specs/system-skill-advisor/009-playbook-run-and-remediation/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2184:      "from": ".opencode/specs/system-skill-advisor/006-skill-advisor-routing-engine/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2185:      "to": ".opencode/specs/system-skill-advisor/z_archive/006-skill-advisor-routing-engine/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2190:      "from": ".opencode/specs/system-skill-advisor/007-skill-advisor-embedder-stack/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2191:      "to": ".opencode/specs/system-skill-advisor/010-skill-advisor-embedder-stack/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2196:      "from": ".opencode/specs/system-skill-advisor/007-skill-advisor-production-hardening/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2197:      "to": ".opencode/specs/system-skill-advisor/z_archive/007-skill-advisor-production-hardening/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2202:      "from": ".opencode/specs/system-skill-advisor/008-skill-advisor-cli/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2203:      "to": ".opencode/specs/system-skill-advisor/011-skill-advisor-cli/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2208:      "from": ".opencode/specs/system-skill-advisor/008-skill-advisor-documentation/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2209:      "to": ".opencode/specs/system-skill-advisor/z_archive/008-skill-advisor-documentation/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2214:      "from": ".opencode/specs/system-skill-advisor/009-advisor-and-codegraph-migrated-items/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2215:      "to": ".opencode/specs/system-skill-advisor/013-advisor-and-codegraph-migrated-items/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2220:      "from": ".opencode/specs/system-skill-advisor/009-playbook-run-and-remediation/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2221:      "to": ".opencode/specs/system-skill-advisor/z_archive/009-playbook-run-and-remediation/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2226:      "from": ".opencode/specs/system-skill-advisor/010-skill-advisor-embedder-stack/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2227:      "to": ".opencode/specs/system-skill-advisor/z_archive/010-skill-advisor-embedder-stack/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2232:      "from": ".opencode/specs/system-skill-advisor/011-skill-advisor-cli/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2233:      "to": ".opencode/specs/system-skill-advisor/z_archive/011-skill-advisor-cli/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2238:      "from": ".opencode/specs/system-skill-advisor/011-skill-advisor-phase-parent/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2239:      "to": ".opencode/specs/system-skill-advisor/015-skill-advisor-phase-parent/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2244:      "from": ".opencode/specs/system-skill-advisor/012-skill-advisor-tuning/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2245:      "to": ".opencode/specs/system-skill-advisor/016-skill-advisor-tuning/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2250:      "from": ".opencode/specs/system-skill-advisor/013-advisor-and-codegraph-migrated-items/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2251:      "to": ".opencode/specs/system-skill-advisor/z_archive/013-advisor-and-codegraph-migrated-items/
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2256:      "from": ".opencode/specs/system-skill-advisor/015-skill-advisor-phase-parent/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2257:      "to": ".opencode/specs/system-skill-advisor/z_archive/015-skill-advisor-phase-parent/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2262:      "from": ".opencode/specs/system-skill-advisor/016-skill-advisor-tuning/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2263:      "to": ".opencode/specs/system-skill-advisor/z_archive/016-skill-advisor-tuning/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2796:      "from": ".opencode/specs/system-spec-kit/026-graph-and-context-optimization/006-skill-advisor/0
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2797:      "to": ".opencode/specs/system-spec-kit/026-graph-and-context-optimization/006-skill-advisor/001
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2952:      "from": ".opencode/specs/system-spec-kit/026-graph-and-context-optimization/008-skill-advisor/0
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:2953:      "to": ".opencode/specs/system-spec-kit/026-graph-and-context-optimization/008-skill-advisor/001
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:3030:      "from": ".opencode/specs/system-spec-kit/026-graph-and-context-optimization/008-skill-advisor/0
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:3031:      "to": ".opencode/specs/system-spec-kit/026-graph-and-context-optimization/008-skill-advisor/022
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:3036:      "from": ".opencode/specs/system-spec-kit/026-graph-and-context-optimization/008-skill-advisor/0
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:3037:      "to": ".opencode/specs/system-spec-kit/026-graph-and-context-optimization/008-skill-advisor/001
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4806:      "from": "specs/system-skill-advisor/023-routing-perfection-research/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4807:      "to": "specs/system-skill-advisor/routing-and-scoring/002-routing-perfection-research/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4812:      "from": "specs/system-skill-advisor/024-mcp-decommission-cli-front-door/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4813:      "to": "specs/system-skill-advisor/host-integrations/001-mcp-decommission-cli-front-door/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4818:      "from": "specs/system-skill-advisor/024-routing-perfection-research/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4819:      "to": "specs/system-skill-advisor/023-routing-perfection-research/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4824:      "from": "specs/system-skill-advisor/025-mcp-decommission-cli-front-door/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4825:      "to": "specs/system-skill-advisor/024-mcp-decommission-cli-front-door/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4830:      "from": "specs/system-skill-advisor/027-pi-skill-orchestrator-based-research-refinement/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4831:      "to": "specs/system-skill-advisor/host-integrations/003-pi-skill-orchestrator-based-research-re
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4836:      "from": "specs/system-skill-advisor/030-doctor-command-surfacing/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4837:      "to": "specs/system-skill-advisor/routing-and-scoring/003-doctor-command-surfacing/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4842:      "from": "specs/system-skill-advisor/030-pi-skill-orchestrator-based-research-refinement/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4843:      "to": "specs/system-skill-advisor/027-pi-skill-orchestrator-based-research-refinement/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4848:      "from": "specs/system-skill-advisor/034-doctor-command-guidance/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4849:      "to": "specs/system-skill-advisor/030-doctor-command-surfacing/001-doctor-command-guidance/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4854:      "from": "specs/system-skill-advisor/035-doctor-command-routing/",
+F1 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json:4855:      "to": "specs/system-skill-advisor/030-doctor-command-surfacing/002-doctor-command-routing/",
+F1 .skilled/skills/sk-doc/shared/scripts/relocation-ledger.json:160:          "from": "system-skill-advisor/host-integrations/002-pi-advisor-bridge",
+F1 .skilled/skills/system-deep-loop/runtime/tests/unit/synthesis-closeout-refinements.vitest.ts:130:      file: 'specs/system-skill-advisor/acceptance-criteria.md:1', (a spec-track path, and the spec track keeps its name)
+F1 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/index.json:138:    "specs_system-skill-advisor_z_archive_004-skill-graph_006-system-skill-
+F1 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/index.json:139:      "source": "specs/system-skill-advisor/z_archive/004-skill-graph/006-s
+F1 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/index.json:142:    "specs_system-skill-advisor_z_archive_015-skill-advisor-phase-parent_00
+F1 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/index.json:143:      "source": "specs/system-skill-advisor/z_archive/015-skill-advisor-pha

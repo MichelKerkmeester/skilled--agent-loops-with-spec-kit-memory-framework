@@ -21,7 +21,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { appendRecords, toolSourceKey } from '../../decision-capture/lib/capture-core.mjs';
-import { ADVISOR_RUNTIME, buildAdvisorPart } from '../../../skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs';
+import { ADVISOR_RUNTIME, buildAdvisorPart } from '../../../skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs';
 import { PARTS, buildSaveNudgePart, composeTurnStart, handoverWithdrawPart } from './turn-start.mjs';
 
 const hookFlags = createRequire(import.meta.url)('../../shared/hook-flags.cjs');

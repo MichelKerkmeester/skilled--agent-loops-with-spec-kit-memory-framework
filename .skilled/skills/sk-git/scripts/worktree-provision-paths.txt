@@ -42,7 +42,7 @@
 
 # The advisor daemon and CLI front door. The spec-gate hook core imports its
 # built policy plan directly.
-.skilled/skills/system-skill-advisor/runtime  dist/runtime/lib/policy-plan.js  .skilled/skills/system-skill-advisor/hooks  .skilled/skills/system-spec-kit/shared
+.skilled/skills/system-skilled-advisor/runtime  dist/runtime/lib/policy-plan.js  .skilled/skills/system-skilled-advisor/hooks  .skilled/skills/system-spec-kit/shared
 
 # The deep-loop skill root, whose only dependency links the spec-kit shared
 # package for the mode packets' scripts outside runtime/. The agent-mirror commit

@@ -38,7 +38,7 @@ _memory:
 
 **Packet:** system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/002-outside-path-consumers
 **Level:** 2
-**Status:** Draft
+**Status:** Complete
 **Date:** 2026-11-29
 <!-- /ANCHOR:metadata -->
 
@@ -51,12 +51,12 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 | ------- | ----- | --------------------- | -------------- | -------- | -------- |
-| AC-001 | REQ-001 | Given the phase scope without the four regenerated files, When the residue command runs, Then every printed line is recorded with a keep class | T017 verify output and `scratch/kept-lines.txt` | Unmet | - |
-| AC-002 | REQ-002 | Given the new runtime paths, When `git check-ignore -q` runs on a dist file and the graph database, Then it exits 0 | T019 verify output | Unmet | - |
-| AC-003 | REQ-003 | Given the six workflows, the setup action and the move drill, When each is counted for the old id, Then each prints 0 | T007 verify output | Unmet | - |
-| AC-004 | REQ-004 | Given both cleanup scripts, When each is searched for the new launcher name, Then it is found and `bash -n` exits 0 | T006 verify output | Unmet | - |
-| AC-005 | REQ-005 | Given the two open research items, When Setup ends, Then each has a non-empty record naming the reader or the searches that found none | T003 and T004 verify output | Unmet | - |
-| AC-006 | REQ-006 | Given the short-token paths, When they are listed after the phase, Then all three exist and the route name occurs once in `_routes.yaml` | T011 and T018 verify output | Unmet | - |
+| AC-001 | REQ-001 | Given the phase scope without the four regenerated files, When the residue command runs, Then every printed line is recorded with a keep class | T017 verify output and `scratch/kept-lines.txt` | Met | - |
+| AC-002 | REQ-002 | Given the new runtime paths, When `git check-ignore -q` runs on a dist file and the graph database, Then it exits 0 | T019 verify output | Met | - |
+| AC-003 | REQ-003 | Given the six workflows, the setup action and the move drill, When each is counted for the old id, Then each prints 0 | T007 verify output | Met | - |
+| AC-004 | REQ-004 | Given both cleanup scripts, When each is searched for the new launcher name, Then it is found and `bash -n` exits 0 | T006 verify output | Met | - |
+| AC-005 | REQ-005 | Given the two open research items, When Setup ends, Then each has a non-empty record naming the reader or the searches that found none | T003 and T004 verify output | Met | - |
+| AC-006 | REQ-006 | Given the short-token paths, When they are listed after the phase, Then all three exist and the route name occurs once in `_routes.yaml` | T011 and T018 verify output | Met | - |
 
 ### Status values
 
@@ -81,7 +81,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-The phase is planned and not built, so every criterion is unmet.
+All six criteria were verified on 2026-11-29 with the evidence named in `tasks.md`.
 <!-- /ANCHOR:closure -->

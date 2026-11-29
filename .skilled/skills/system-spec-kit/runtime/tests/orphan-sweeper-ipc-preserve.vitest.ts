@@ -78,7 +78,7 @@ function runSourcedHarness(lines: string[], env: NodeJS.ProcessEnv = {}): string
 }
 
 const advisorCommand =
-  '/usr/local/bin/node /repo/.skilled/skills/system-skill-advisor/runtime/dist/advisor-server.js';
+  '/usr/local/bin/node /repo/.skilled/skills/system-skilled-advisor/runtime/dist/advisor-server.js';
 
 type TerminationOptions = {
   currentCommand: string;

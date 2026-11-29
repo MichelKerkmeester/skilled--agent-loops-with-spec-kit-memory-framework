@@ -155,7 +155,7 @@ const DIST_TARGETS: DistTarget[] = [
     sourceRoot: path.join('runtime', 'lib'),
   },
   {
-    label: 'system-skill-advisor/runtime',
+    label: 'system-skilled-advisor/runtime',
     distRoot: path.join('runtime', 'dist', 'skill_advisor'),
     sourceRoot: path.join('runtime', 'skill_advisor'),
   },

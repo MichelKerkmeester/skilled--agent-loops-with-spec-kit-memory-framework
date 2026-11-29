@@ -17,9 +17,9 @@
 // otherwise copies:
 //
 // 1. toClaudeShape() alone omits `prompt`, and the target shim
-//    (user-prompt-submit.js -> system-skill-advisor's advisor brief builder)
+//    (user-prompt-submit.js -> system-skilled-advisor's advisor brief builder)
 //    fails open to `{}` with NO advisory content whenever `input.prompt` is
-//    missing (see system-skill-advisor/hooks/claude/user-prompt-submit.ts
+//    missing (see system-skilled-advisor/hooks/claude/user-prompt-submit.ts
 //    normalizePrompt()). Wiring this with toClaudeShape() verbatim would
 //    compile and run but never actually produce an advisor brief -- a
 //    silently-dead wire, not a working one. The payload below adds `prompt`

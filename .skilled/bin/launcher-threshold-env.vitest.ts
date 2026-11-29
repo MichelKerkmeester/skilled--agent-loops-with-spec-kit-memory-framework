@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 
 const requireCjs = createRequire(import.meta.url);
 const HERE = dirname(fileURLToPath(import.meta.url));
-const launcher = requireCjs(join(HERE, 'system-skill-advisor-launcher.cjs'));
+const launcher = requireCjs(join(HERE, 'system-skilled-advisor-launcher.cjs'));
 
 describe('routing thresholds through the launcher child-env allowlist', () => {
   it.each([
@@ -21,27 +21,27 @@ describe('routing thresholds through the launcher child-env allowlist', () => {
 
   it('tells the daemon child its launcher pid, ignoring an inherited value', () => {
     const childEnv = launcher.createChildEnv({
-      SYSTEM_SKILL_ADVISOR_LAUNCHER_PID: '1',
+      SYSTEM_SKILLED_ADVISOR_LAUNCHER_PID: '1',
       PATH: '/usr/bin',
     });
 
-    expect(childEnv.SYSTEM_SKILL_ADVISOR_LAUNCHER_PID).toBe(String(process.pid));
+    expect(childEnv.SYSTEM_SKILLED_ADVISOR_LAUNCHER_PID).toBe(String(process.pid));
   });
 
   it('sets the advisor database directory when the source environment has none', () => {
     const expectedDbDir = dirname(launcher.ownerLeasePath());
     const childEnv = launcher.createChildEnv({ PATH: '/usr/bin' });
 
-    expect(childEnv.SYSTEM_SKILL_ADVISOR_DB_DIR).toBe(expectedDbDir);
+    expect(childEnv.SYSTEM_SKILLED_ADVISOR_DB_DIR).toBe(expectedDbDir);
   });
 
   it('keeps an explicit advisor database directory from the source environment', () => {
     const explicitDbDir = '/tmp/explicit-advisor-db';
     const childEnv = launcher.createChildEnv({
-      SYSTEM_SKILL_ADVISOR_DB_DIR: explicitDbDir,
+      SYSTEM_SKILLED_ADVISOR_DB_DIR: explicitDbDir,
       PATH: '/usr/bin',
     });
 
-    expect(childEnv.SYSTEM_SKILL_ADVISOR_DB_DIR).toBe(explicitDbDir);
+    expect(childEnv.SYSTEM_SKILLED_ADVISOR_DB_DIR).toBe(explicitDbDir);
   });
 });

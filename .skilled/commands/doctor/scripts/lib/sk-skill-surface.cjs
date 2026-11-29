@@ -59,7 +59,7 @@ function pathsFor(repoRoot) {
     repoRoot, '.skilled', 'skills', 'sk-code', 'sk-code-skilled', 'assets', 'scripts',
   );
   const advisorScripts = path.join(
-    repoRoot, '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'scripts',
+    repoRoot, '.skilled', 'skills', 'system-skilled-advisor', 'runtime', 'scripts',
   );
   const runtimeCli = path.join(repoRoot, '.skilled', 'skills', 'system-spec-kit', 'runtime', 'cli');
   return {

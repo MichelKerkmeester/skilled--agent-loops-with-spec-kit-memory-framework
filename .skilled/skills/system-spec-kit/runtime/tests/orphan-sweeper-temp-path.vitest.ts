@@ -163,7 +163,7 @@ describe('orphan sweeper session tree', () => {
 describe('orphan sweeper advisor daemon', () => {
   it('preserves the launcher, which is legitimately clientless between prompts', () => {
     const results = runHarness([
-      `preserve_reason 4242 system-skill-advisor-launcher ${SIX_HOURS} "node system-skill-advisor-launcher.cjs" || echo none`,
+      `preserve_reason 4242 system-skilled-advisor-launcher ${SIX_HOURS} "node system-skilled-advisor-launcher.cjs" || echo none`,
     ]);
     expect(results).toEqual(['advisor-self-idle-timeout']);
   });
@@ -173,7 +173,7 @@ describe('orphan sweeper advisor daemon', () => {
       'ps() {',
       '  case "$*" in',
       '    "-p 4242 -o ppid=") printf "80911\\n" ;;',
-      '    "-p 80911 -o command=") printf "node /Users/tester/.skilled/system-skill-advisor-launcher.cjs\\n" ;;',
+      '    "-p 80911 -o command=") printf "node /Users/tester/.skilled/system-skilled-advisor-launcher.cjs\\n" ;;',
       '    *) printf "501\\n" ;;',
       '  esac',
       '}',
@@ -237,7 +237,7 @@ describe('orphan sweeper pre-signal recheck', () => {
   });
 
   it('keeps an MCP server that its command alone classifies', () => {
-    const cmd = 'node /repo/.skilled/skills/system-skill-advisor/runtime/dist/advisor-server.js';
+    const cmd = 'node /repo/.skilled/skills/system-skilled-advisor/runtime/dist/advisor-server.js';
     const results = runHarness(recheck(cmd, 'skill-advisor-server', '1 06:00:00 S'));
     expect(results).toEqual(['skill-advisor-server']);
   });

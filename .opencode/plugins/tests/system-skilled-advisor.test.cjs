@@ -1,5 +1,5 @@
 // ╔══════════════════════════════════════════════════════════════════════════╗
-// ║ COMPONENT: system-skill-advisor Regression Tests                            ║
+// ║ COMPONENT: system-skilled-advisor Regression Tests                            ║
 // ╠══════════════════════════════════════════════════════════════════════════╣
 // ║ PURPOSE: Exercise cache freshness, bounded subprocess behavior,          ║
 // ║          lifecycle races, and cross-runtime directive parity.            ║
@@ -16,7 +16,7 @@ const test = require('node:test');
 const { pathToFileURL } = require('node:url');
 
 const WORKSPACE_ROOT = path.resolve(__dirname, '..', '..', '..');
-const PLUGIN_PATH = path.join(WORKSPACE_ROOT, '.opencode', 'plugins', 'system-skill-advisor.js');
+const PLUGIN_PATH = path.join(WORKSPACE_ROOT, '.opencode', 'plugins', 'system-skilled-advisor.js');
 const MESSAGE_IDENTITY_PATH = path.join(
   WORKSPACE_ROOT,
   '.opencode',
@@ -35,7 +35,7 @@ const RENDERER_PATH = path.join(
   WORKSPACE_ROOT,
   '.skilled',
   'skills',
-  'system-skill-advisor',
+  'system-skilled-advisor',
   'runtime',
   'lib',
   'render.ts',
@@ -44,7 +44,7 @@ const CLAUDE_HOOK_PATH = path.join(
   WORKSPACE_ROOT,
   '.skilled',
   'skills',
-  'system-skill-advisor',
+  'system-skilled-advisor',
   'hooks',
   'claude',
   'user-prompt-submit.ts',
@@ -265,10 +265,10 @@ function makeAdvisorFixture(sourceName = '.skilled') {
   // cleared only for this fixture's lifetime and restored by the caller's teardown, so the
   // mutation never reaches the tests that follow.
   const previousDbDirs = {
-    SYSTEM_SKILL_ADVISOR_DB_DIR: process.env.SYSTEM_SKILL_ADVISOR_DB_DIR,
+    SYSTEM_SKILLED_ADVISOR_DB_DIR: process.env.SYSTEM_SKILLED_ADVISOR_DB_DIR,
     MK_SKILL_ADVISOR_DB_DIR: process.env.MK_SKILL_ADVISOR_DB_DIR,
   };
-  delete process.env.SYSTEM_SKILL_ADVISOR_DB_DIR;
+  delete process.env.SYSTEM_SKILLED_ADVISOR_DB_DIR;
   delete process.env.MK_SKILL_ADVISOR_DB_DIR;
   const restoreDbDirEnv = () => {
     for (const [name, value] of Object.entries(previousDbDirs)) {
@@ -276,11 +276,11 @@ function makeAdvisorFixture(sourceName = '.skilled') {
       else process.env[name] = value;
     }
   };
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'system-skill-advisor-signature-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'system-skilled-advisor-signature-'));
   writeFixtureFile(path.join(root, sourceName, 'skills', 'system-spec-kit', 'SKILL.md'), '# Sentinel\n');
   writeFixtureFile(path.join(root, sourceName, 'skills', 'demo', 'SKILL.md'), '# Demo\n');
   writeFixtureFile(path.join(root, sourceName, 'skills', 'demo', 'graph-metadata.json'), '{"name":"demo"}\n');
-  const advisorRoot = path.join(root, sourceName, 'skills', 'system-skill-advisor', 'runtime');
+  const advisorRoot = path.join(root, sourceName, 'skills', 'system-skilled-advisor', 'runtime');
   writeFixtureFile(path.join(advisorRoot, 'scripts', 'skill_advisor.py'), 'print("advisor")\n');
   writeFixtureFile(path.join(advisorRoot, 'scripts', 'skill_advisor_runtime.py'), 'RUNTIME = 1\n');
   writeFixtureFile(path.join(advisorRoot, 'scripts', 'skill_graph_compiler.py'), 'COMPILER = 1\n');
@@ -340,9 +340,9 @@ function legacyCompiledRouteSummaryLine(summary) {
 
 test('malformed optional configuration is reported with a prompt-safe code', async () => {
   const originalHome = process.env.HOME;
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'system-skill-advisor-home-'));
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'system-skilled-advisor-home-'));
   writeFixtureFile(
-    path.join(home, '.config', 'opencode', 'plugin', 'system-skill-advisor.json'),
+    path.join(home, '.config', 'opencode', 'plugin', 'system-skilled-advisor.json'),
     '{not-json',
   );
   process.env.HOME = home;
@@ -762,7 +762,7 @@ test('the signature follows skills held only under the legacy source-root name',
 });
 
 test('a workspace without a source root is never served from cache', async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'system-skill-advisor-no-source-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'system-skilled-advisor-no-source-'));
   try {
     const children = [fakeChild({ stdout: cliEnvelope({ freshness: 'live' }) }), fakeChild({ stdout: cliEnvelope({ freshness: 'live' }) })];
     const calls = [];
@@ -1113,8 +1113,8 @@ test('same-message advisor contributions are suppressed only after the first del
     transform: entry.transform,
     outcome: entry.outcome,
   })), [
-    { transform: 'system-skill-advisor', outcome: 'delivered' },
-    { transform: 'system-skill-advisor', outcome: 'suppressed_duplicate' },
+    { transform: 'system-skilled-advisor', outcome: 'delivered' },
+    { transform: 'system-skilled-advisor', outcome: 'suppressed_duplicate' },
   ]);
 });
 
@@ -1256,11 +1256,11 @@ test('multi-transform receipts record both transform fires and their outcomes', 
     identity,
     blockId,
     contentHash,
-    transform: 'system-skill-advisor',
+    transform: 'system-skilled-advisor',
     state,
   }).shouldDeliver, true);
   identityModule.commitTransformDelivery(identity, blockId, contentHash, {
-    transform: 'system-skill-advisor',
+    transform: 'system-skilled-advisor',
     state,
   });
   assert.equal(identityModule.recordTransformContribution({
@@ -1281,7 +1281,7 @@ test('multi-transform receipts record both transform fires and their outcomes', 
     blockId: entry.blockId,
     outcome: entry.outcome,
   })), [
-    { transform: 'system-skill-advisor', blockId, outcome: 'delivered' },
+    { transform: 'system-skilled-advisor', blockId, outcome: 'delivered' },
     { transform: 'second-transform', blockId, outcome: 'suppressed_duplicate' },
   ]);
 });
@@ -1328,7 +1328,7 @@ test('concurrent transforms reserve delivery before commit so only one may deliv
     identity,
     blockId,
     contentHash,
-    transform: 'system-skill-advisor',
+    transform: 'system-skilled-advisor',
     state,
   });
   const second = identityModule.recordTransformContribution({
@@ -1343,7 +1343,7 @@ test('concurrent transforms reserve delivery before commit so only one may deliv
   assert.equal(second.contended, true);
 
   identityModule.commitTransformDelivery(identity, blockId, contentHash, {
-    transform: 'system-skill-advisor',
+    transform: 'system-skilled-advisor',
     state,
   });
   const third = identityModule.recordTransformContribution({

@@ -15,13 +15,23 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 const { StringDecoder } = require('string_decoder');
+const { applyLegacyAdvisorEnvAliases } = require('./legacy-advisor-env.cjs');
+
+// Older shells and checkouts still export the pre-rename advisor names. Alias them
+// before the first read so a legacy-only export still configures this process.
+applyLegacyAdvisorEnvAliases(process.env);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
 // ─────────────────────────────────────────────────────────────────────────────
 
 const SOCKET_FILE_NAME = 'daemon-ipc.sock';
-const DEFAULT_SKILL_ADVISOR_SOCKET_DIR = '/tmp/system-skill-advisor';
+const SKILL_ADVISOR_SERVICE_ID = 'system-skilled-advisor';
+const LEGACY_SKILL_ADVISOR_SERVICE_ID = 'system-skill-advisor';
+const DEFAULT_SKILL_ADVISOR_SOCKET_DIR = '/tmp/system-skilled-advisor';
+// An older daemon bound its socket here and keeps serving until it exits, so a client
+// that only knew the new directory would start a second daemon beside it.
+const LEGACY_SKILL_ADVISOR_SOCKET_DIR = '/tmp/system-skill-advisor';
 // A unix domain socket address is bounded by sockaddr_un.sun_path: 104 bytes on
 // macOS, 108 on Linux. Take the smaller so one machine's socket path is every
 // machine's socket path. A service whose socket sits beside its database inherits
@@ -87,23 +97,28 @@ function repoRoot() {
   return path.resolve(__dirname, '..', '..', '..');
 }
 
+function isSkillAdvisorService(serviceName) {
+  return serviceName === SKILL_ADVISOR_SERVICE_ID || serviceName === LEGACY_SKILL_ADVISOR_SERVICE_ID;
+}
+
 function defaultDbDirForService(serviceName) {
   const root = repoRoot();
-  if (serviceName === 'system-skill-advisor') {
-    const advisorOverride = process.env.SYSTEM_SKILL_ADVISOR_DB_DIR;
+  if (isSkillAdvisorService(serviceName)) {
+    const advisorOverride = process.env.SYSTEM_SKILLED_ADVISOR_DB_DIR;
     return advisorOverride
       ? path.resolve(advisorOverride)
-      : path.join(root, '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'database');
+      : path.join(root, '.skilled', 'skills', 'system-skilled-advisor', 'runtime', 'database');
   }
   throw new Error(`Unknown MCP service name: ${serviceName}`);
 }
 
 function shouldScopeIpcSocket(serviceName, socketDir = process.env.SPECKIT_IPC_SOCKET_DIR, env = process.env) {
-  if (serviceName !== 'system-skill-advisor') return false;
+  if (!isSkillAdvisorService(serviceName)) return false;
   if (String(socketDir ?? '').startsWith('tcp://')) return false;
   if (env.SPECKIT_IPC_SOCKET_SCOPE === 'database') return true;
-  return path.resolve(socketDir ?? DEFAULT_SKILL_ADVISOR_SOCKET_DIR)
-    === path.resolve(DEFAULT_SKILL_ADVISOR_SOCKET_DIR);
+  const resolved = path.resolve(socketDir ?? DEFAULT_SKILL_ADVISOR_SOCKET_DIR);
+  return resolved === path.resolve(DEFAULT_SKILL_ADVISOR_SOCKET_DIR)
+    || resolved === path.resolve(LEGACY_SKILL_ADVISOR_SOCKET_DIR);
 }
 
 function withinSunPathLimit(socketPath) {
@@ -161,8 +176,37 @@ function getIpcSocketPath(serviceName, options = {}) {
   if (process.env.SPECKIT_IPC_SOCKET_DIR?.startsWith('tcp://')) {
     return process.env.SPECKIT_IPC_SOCKET_DIR;
   }
-  const socketDir = resolveIpcSocketDir(serviceName, options);
-  return path.join(socketDir, SOCKET_FILE_NAME);
+  const socketPath = path.join(resolveIpcSocketDir(serviceName, options), SOCKET_FILE_NAME);
+  if (options.preferExisting !== true) return socketPath;
+  return preferExistingSocketPath(serviceName, socketPath, options);
+}
+
+/**
+ * Prefer a socket an older daemon already bound under the pre-rename directory.
+ *
+ * A daemon started before the rename keeps serving on its old address until it exits,
+ * so a client that only looked at the new directory would start a second daemon beside
+ * it. Only an unconfigured or default socket directory is redirected: an operator who
+ * named a directory gets exactly that one.
+ */
+function preferExistingSocketPath(serviceName, socketPath, options) {
+  const env = options.env ?? process.env;
+  const defaultSocketDir = options.defaultSocketDir ?? DEFAULT_SKILL_ADVISOR_SOCKET_DIR;
+  const legacySocketDir = options.legacySocketDir ?? LEGACY_SKILL_ADVISOR_SOCKET_DIR;
+  const configuredDir = String(env.SPECKIT_IPC_SOCKET_DIR ?? '').trim();
+  if (configuredDir !== '' && path.resolve(configuredDir) !== path.resolve(defaultSocketDir)) {
+    return socketPath;
+  }
+  if (fs.existsSync(socketPath)) return socketPath;
+  // Drop the configured directory so the legacy base is the one that resolves, then
+  // scope it by the same database directory the new path used.
+  const legacyEnv = { ...env };
+  delete legacyEnv.SPECKIT_IPC_SOCKET_DIR;
+  const legacySocketPath = path.join(
+    resolveIpcSocketDir(serviceName, { ...options, env: legacyEnv, socketDir: legacySocketDir }),
+    SOCKET_FILE_NAME,
+  );
+  return fs.existsSync(legacySocketPath) ? legacySocketPath : socketPath;
 }
 
 function toConnectionOptions(socketPath) {
@@ -215,6 +259,7 @@ function checkIpcSocketOwnership(socketPath) {
   const trustedParentDirs = new Set([
     configuredSocketDir,
     path.resolve(DEFAULT_SKILL_ADVISOR_SOCKET_DIR),
+    path.resolve(LEGACY_SKILL_ADVISOR_SOCKET_DIR),
   ]);
   const folders = trustedParentDirs.has(parentDir) ? [parentDir, socketDir] : [socketDir];
 
@@ -522,6 +567,7 @@ module.exports = {
   bridgeStdioToSocket,
   checkIpcSocketOwnership,
   getIpcSocketPath,
+  LEGACY_SKILL_ADVISOR_SOCKET_DIR,
   resolveIpcSocketDir,
   maybeBridgeLeaseHolder,
   normalizeExistingServiceProbeResult,

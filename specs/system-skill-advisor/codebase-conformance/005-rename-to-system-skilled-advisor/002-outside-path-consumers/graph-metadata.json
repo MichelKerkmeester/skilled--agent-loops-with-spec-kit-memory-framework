@@ -33,28 +33,28 @@
       "imports"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "implementation-summary.md",
-      "scratch/scope-files.txt",
-      ".opencode/plugins/tests/system-skill-advisor.test.cjs",
+      ".skilled/bin/lib/launcher-ipc-bridge.cjs",
+      ".skilled/bin/skill-advisor.cjs",
+      ".skilled/bin/launcher-ipc-bridge-legacy-names.vitest.ts",
+      ".skilled/hooks/shared/hook-flags.cjs",
       ".skilled/scripts/orphan-mcp-sweeper.sh",
+      ".opencode/plugins/tests/system-skilled-advisor.test.cjs",
+      "scratch/kept-lines.txt",
+      "scratch/scope-files.txt",
+      "scratch/drift-guard-reader.txt",
+      "scratch/snapshot-refresh.txt",
       ".github/actions/setup/action.yml",
       ".github/scripts/tests/broken-move-drill.sh",
-      ".skilled/bin/skill-advisor.cjs",
-      ".skilled/bin/lib/launcher-ipc-bridge.cjs",
       ".skilled/skills/system-deep-loop/mode-registry.json",
       "runtime/package.json",
-      ".skilled/scripts/session-cleanup.sh",
-      ".skilled/skills/system-spec-kit/runtime/cli/lib/dist-freshness.cjs",
-      ".opencode/plugins/lib/opencode-message-identity.js",
-      ".pi/extensions/prompt-advisor.ts",
-      ".skilled/commands/doctor/_routes.yaml",
-      ".skilled/skills/sk-code/graph-metadata.json"
+      "scratch/env-token-inventory.txt"
     ],
     "entities": [
       {
@@ -88,21 +88,63 @@
         "source": "derived"
       },
       {
-        "name": "scope-files.txt",
+        "name": "launcher-ipc-bridge.cjs",
         "kind": "file",
-        "path": "scratch/scope-files.txt",
+        "path": ".skilled/bin/lib/launcher-ipc-bridge.cjs",
         "source": "derived"
       },
       {
-        "name": "system-skill-advisor.test.cjs",
+        "name": "skill-advisor.cjs",
         "kind": "file",
-        "path": ".opencode/plugins/tests/system-skill-advisor.test.cjs",
+        "path": ".skilled/bin/skill-advisor.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "launcher-ipc-bridge-legacy-names.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/bin/launcher-ipc-bridge-legacy-names.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "hook-flags.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/shared/hook-flags.cjs",
         "source": "derived"
       },
       {
         "name": "orphan-mcp-sweeper.sh",
         "kind": "script",
         "path": ".skilled/scripts/orphan-mcp-sweeper.sh",
+        "source": "derived"
+      },
+      {
+        "name": "system-skilled-advisor.test.cjs",
+        "kind": "file",
+        "path": ".opencode/plugins/tests/system-skilled-advisor.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "kept-lines.txt",
+        "kind": "file",
+        "path": "scratch/kept-lines.txt",
+        "source": "derived"
+      },
+      {
+        "name": "scope-files.txt",
+        "kind": "file",
+        "path": "scratch/scope-files.txt",
+        "source": "derived"
+      },
+      {
+        "name": "drift-guard-reader.txt",
+        "kind": "file",
+        "path": "scratch/drift-guard-reader.txt",
+        "source": "derived"
+      },
+      {
+        "name": "snapshot-refresh.txt",
+        "kind": "file",
+        "path": "scratch/snapshot-refresh.txt",
         "source": "derived"
       },
       {
@@ -118,18 +160,6 @@
         "source": "derived"
       },
       {
-        "name": "skill-advisor.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/skill-advisor.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "launcher-ipc-bridge.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/lib/launcher-ipc-bridge.cjs",
-        "source": "derived"
-      },
-      {
         "name": "mode-registry.json",
         "kind": "config",
         "path": ".skilled/skills/system-deep-loop/mode-registry.json",
@@ -142,39 +172,9 @@
         "source": "derived"
       },
       {
-        "name": "session-cleanup.sh",
-        "kind": "script",
-        "path": ".skilled/scripts/session-cleanup.sh",
-        "source": "derived"
-      },
-      {
-        "name": "dist-freshness.cjs",
+        "name": "env-token-inventory.txt",
         "kind": "file",
-        "path": ".skilled/skills/system-spec-kit/runtime/cli/lib/dist-freshness.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "opencode-message-identity.js",
-        "kind": "code",
-        "path": ".opencode/plugins/lib/opencode-message-identity.js",
-        "source": "derived"
-      },
-      {
-        "name": "prompt-advisor.ts",
-        "kind": "code",
-        "path": ".pi/extensions/prompt-advisor.ts",
-        "source": "derived"
-      },
-      {
-        "name": "_routes.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/doctor/_routes.yaml",
-        "source": "derived"
-      },
-      {
-        "name": "graph-metadata.json",
-        "kind": "config",
-        "path": ".skilled/skills/sk-code/graph-metadata.json",
+        "path": "scratch/env-token-inventory.txt",
         "source": "derived"
       },
       {
@@ -204,7 +204,7 @@
     ],
     "causal_summary": "After phase 001 the launcher imports, the build freshness registry, the hook entry paths of each runtime and the doctor commands point at a folder that no longer exists, so they error",
     "created_at": "2026-11-29T11:38:25Z",
-    "last_save_at": "2026-11-29T12:38:32.512Z",
+    "last_save_at": "2026-11-29T13:23:07.310Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,13 +214,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:48fae0b3f1a654eeef659406a1ba22f538df33a724e6333fb6b8a5569348847c",
+    "source_fingerprint": "sha256:10bace424011c51566e25c2d0980234c581476460a0f396cda3af17c73a7ba74",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9c98ea3eeb83fbbd8a2e91e9247e2f1927bfcf298c5c79409fdcc4ce56cacacc",
+      "spec.md": "0fb1592d273494cd6f4571ddec16e00ee27ee37588517fea36aa5f7fb0cbec36",
       "plan.md": "8d6cb6719a9bfccb51b1198a83b2772fc1586bf9277ed751b6e64620de5157fd",
-      "tasks.md": "ea1e899d508147b5dbcccf0583ca4e0148f37c0fb52ef5085d2b80f4853c99b7",
-      "implementation-summary.md": "e9619e850cf7138bd5f1d01a0f6e86e100e9ff516114867620fc7e9c14f423ed"
+      "tasks.md": "93cbc7ae3472dd225c1b77d5607c1cee51fa8bcddab9faad62ac849d8f944608",
+      "implementation-summary.md": "4edb4f396c350a4f1e583874f34301d9eddbc9632707ce8fc6072c12caf9ecc2"
     },
     "last_active_at": null
   }

@@ -24,7 +24,7 @@
 #   /doctor:bots            .skilled/commands/doctor/bots.md
 # A command that owns one route needs no positional target.
 # Validated by: .skilled/commands/doctor/scripts/route-validate.sh
-# Consumed by: .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs
+# Consumed by: .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs
 #   turns every route, every standalone command and every mcp_subroutes
 #   entry into one advisor command bridge, copies its trigger_phrases into
 #   the TypeScript scorer and its runnable command into the Python slash
@@ -52,12 +52,12 @@
 #                              several targets, and never on a mutating route.
 #   lead_phrases:     list   — optional subset of trigger_phrases that puts this bridge ahead of a passing skill when the prompt contains the phrase. Use it only where the doctor command must lead the skill.
 #
-# Skill-advisor recommendation tools are registered through system-skill-advisor.
+# Skill-advisor recommendation tools are registered through system-skilled-advisor.
 # To add a new target:
 #   1. Append the route here with its owning command and trigger_phrases of three or more words. Add lead_phrases only for a phrase where the doctor command must rank above a passing skill.
 #   2. List the target in that command's router and presentation, and add its row to the /doctor:setup target list in .skilled/commands/doctor/assets/doctor-setup-presentation.txt.
-#   3. To let the advisor suggest it, add its activation entry to both the "typescript" and "python" lists in .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/scoring-compatibility.json. A bridge without one stays inactive.
-#   4. Rerun node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs, then bash .skilled/commands/doctor/scripts/route-validate.sh and node .skilled/commands/doctor/scripts/doctor-phrase-reach.cjs.
+#   3. To let the advisor suggest it, add its activation entry to both the "typescript" and "python" lists in .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/scoring-compatibility.json. A bridge without one stays inactive.
+#   4. Rerun node .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs, then bash .skilled/commands/doctor/scripts/route-validate.sh and node .skilled/commands/doctor/scripts/doctor-phrase-reach.cjs.
 #   5. /doctor:helper needs no edit: it ranks this manifest at run time, and its contract test fails until the new route is reachable and listed in the /doctor:setup target list.
 # To remove a target: delete the route AND its corresponding assets/doctor-<target>.yaml.
 # ─────────────────────────────────────────────────────────────────
@@ -117,7 +117,7 @@ routes:
     setup_vars: [execution_mode, scope, skip_tests, dry_run]
     allowed_flags: ["--skip-tests", "--dry-run", "--scope=all|explicit|derived|lexical"]
     mutating: mutates
-    gate3_location: ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts + .skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/lexical.ts + .skilled/skills/*/graph-metadata.json"
+    gate3_location: ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts + .skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/lexical.ts + .skilled/skills/*/graph-metadata.json"
     cli_commands:
       - 'node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "<prompt>" --format json --warm-only'
       - 'node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root "$PWD" --format json --warm-only'
@@ -129,7 +129,7 @@ routes:
       - 'node .skilled/bin/skill-advisor.cjs skill_graph_status --format json --warm-only'
     mcp_tools: []   # CLI front door only, no MCP calls
     script_invocations:
-      - 'Warm-only: probe the existing system-skill-advisor IPC socket first. Only when it answers, run node .skilled/bin/skill-advisor.cjs skill_graph_status --format json --warm-only. The flag guarantees no daemon start. Exit 75 means backend unavailable and retryable.'
+      - 'Warm-only: probe the existing system-skilled-advisor IPC socket first. Only when it answers, run node .skilled/bin/skill-advisor.cjs skill_graph_status --format json --warm-only. The flag guarantees no daemon start. Exit 75 means backend unavailable and retryable.'
     trigger_phrases:
       - "skill advisor scoring"
       - "advisor recommendation tuning"
@@ -141,7 +141,7 @@ routes:
     setup_vars: [execution_mode, dry_run]
     allowed_flags: ["--dry-run"]
     mutating: mutates
-    gate3_location: ".skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite (backed up beside itself before the rebuild)"
+    gate3_location: ".skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite (backed up beside itself before the rebuild)"
     cli_commands:
       - 'node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root "$PWD" --format json --warm-only'
       - 'node .skilled/bin/skill-advisor.cjs advisor_rebuild --trusted --force true --format json'
@@ -165,7 +165,7 @@ routes:
     mcp_tools: []   # script-only audit; no MCP calls
     script_invocations:
       - 'python3 .skilled/commands/doctor/scripts/audit_descriptions.py --repo-root "$PWD"  # description-budget audit. The workflow adds --json, --top-n, --fail-over, and --project-ceiling from the resolved flags'
-      - 'Warm-only: probe the existing system-skill-advisor IPC socket first; only when it answers, run node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root "$PWD" --format json --timeout-ms 500 --warm-only (the flag guarantees no daemon start; exit 75 = backend unavailable, retryable)'
+      - 'Warm-only: probe the existing system-skilled-advisor IPC socket first; only when it answers, run node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root "$PWD" --format json --timeout-ms 500 --warm-only (the flag guarantees no daemon start; exit 75 = backend unavailable, retryable)'
     trigger_phrases:
       - "skill budget audit"
       - "description budget check"
@@ -485,7 +485,7 @@ routes:
     setup_vars: [execution_mode, skill_target, dry_run, scratch_dir]
     allowed_flags: ["--dry-run"]
     mutating: mutates
-    gate3_location: "the staged or converted skill folder .skilled/skills/<name>/ (its SKILL.md, ROUTER.md, graph-metadata.json, leaf-manifest.config.json, scaffold files and renamed resources, or an in-place SKILL.md rewrite beside a new sibling ROUTER.md and the approved edge in its own graph-metadata.json), its backups under .skilled/skills/.state/doctor-sk-skill/<name>/<timestamp>/, the one scratch root the plain-skill path uses beside them at .skilled/skills/.state/doctor-sk-skill/<name>/scratch/ and deletes, the skill's changelog folder with its .skilled/changelog/<name> link, and the integration targets the plan records: the advisor graph .skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite, the compiled skill-graph.json and the advisor cases file"
+    gate3_location: "the staged or converted skill folder .skilled/skills/<name>/ (its SKILL.md, ROUTER.md, graph-metadata.json, leaf-manifest.config.json, scaffold files and renamed resources, or an in-place SKILL.md rewrite beside a new sibling ROUTER.md and the approved edge in its own graph-metadata.json), its backups under .skilled/skills/.state/doctor-sk-skill/<name>/<timestamp>/, the one scratch root the plain-skill path uses beside them at .skilled/skills/.state/doctor-sk-skill/<name>/scratch/ and deletes, the skill's changelog folder with its .skilled/changelog/<name> link, and the integration targets the plan records: the advisor graph .skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite, the compiled skill-graph.json and the advisor cases file"
     mcp_tools: []   # script-only; no MCP calls
     script_invocations:
       - 'node .skilled/commands/doctor/scripts/sk-skill-convert.cjs plan "{skill_target}"  # read-only: resolves the target, classifies the input and prints the plan, the follow-ups and the backup folder; a plain skill refuses here until its intent phrases are approved'

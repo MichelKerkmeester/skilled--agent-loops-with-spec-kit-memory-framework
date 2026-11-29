@@ -43,8 +43,8 @@ const PLUGINS = [
     ],
   },
   {
-    name: 'system-skill-advisor',
-    file: 'system-skill-advisor.js',
+    name: 'system-skilled-advisor',
+    file: 'system-skilled-advisor.js',
     registrations: [
       ['event', 'subscribe'],
       ['session', 'hook', 'context'],
@@ -638,7 +638,7 @@ test('opencode-goal records v2 assistant evidence and token usage from session e
   }
 });
 
-test('system-skill-advisor clears session transform dedup after compaction', async () => {
+test('system-skilled-advisor clears session transform dedup after compaction', async () => {
   const projectDir = makeProjectDirectory('skill-advisor');
   const sessionID = 'advisor-compaction-session';
   const fixture = createV2Context({ directory: projectDir });
@@ -677,8 +677,8 @@ test('system-skill-advisor clears session transform dedup after compaction', asy
         true,
       );
 
-      const plugin = await loadPlugin('system-skill-advisor.js');
-      assertPluginDefinition(plugin, 'system-skill-advisor');
+      const plugin = await loadPlugin('system-skilled-advisor.js');
+      assertPluginDefinition(plugin, 'system-skilled-advisor');
       cleanup = await plugin.setup(fixture.context);
       await fixture.publishEvent(v2Event(
         'session.compaction.ended',

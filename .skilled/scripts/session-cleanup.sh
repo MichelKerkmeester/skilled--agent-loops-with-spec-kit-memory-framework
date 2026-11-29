@@ -105,10 +105,12 @@ EOF
 
 is_target_command() {
   local cmd="$1"
+  # The advisor was renamed, and daemons started from older checkouts still run
+  # under the pre-rename path, so both spellings are targets.
   case "$cmd" in
-    *"system-skill-advisor-launcher.cjs"*|\
+    *"system-skill-advisor-launcher.cjs"*|*"system-skilled-advisor-launcher.cjs"*|\
     *"mcp-code-mode-launcher.cjs"*|\
-    *"system-skill-advisor/runtime/dist/"*"advisor-server.js"*|\
+    *"system-skill-advisor/runtime/dist/"*"advisor-server.js"*|*"system-skilled-advisor/runtime/dist/"*"advisor-server.js"*|\
     *"mcp-code-mode/mcp-server/dist/index.js"*|\
     *"@modelcontextprotocol/server-sequential-thinking"*|\
     *"server-sequential-thinking"*|\

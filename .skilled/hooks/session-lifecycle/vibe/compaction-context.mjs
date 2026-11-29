@@ -54,7 +54,7 @@ const COMPACTION_HEADING = 'Context restored after a compaction.';
 let directiveSupport = null;
 try {
   const module = await import(
-    '../../../skills/system-skill-advisor/runtime/dist/hooks/lib/directive-lifecycle.js'
+    '../../../skills/system-skilled-advisor/runtime/dist/hooks/lib/directive-lifecycle.js'
   );
   if (typeof module.advanceDirectiveLifecycleBoundary === 'function'
     && typeof module.defaultDirectiveLifecycleStore === 'function') {

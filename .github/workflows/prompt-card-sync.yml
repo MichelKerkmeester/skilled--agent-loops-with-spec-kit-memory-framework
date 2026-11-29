@@ -25,14 +25,14 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             /.opencode/skills
-            /.skilled/skills/system-skill-advisor/runtime/scripts/
+            /.skilled/skills/system-skilled-advisor/runtime/scripts/
             /.skilled/skills/sk-prompt/
             /.skilled/skills/cli-external-orchestration/
           sparse-checkout-cone-mode: false
       - name: Run prompt-quality card-sync guard
         run: |
           set -euo pipefail
-          GUARD=".opencode/skills/system-skill-advisor/runtime/scripts/check-prompt-quality-card-sync.sh"
+          GUARD=".opencode/skills/system-skilled-advisor/runtime/scripts/check-prompt-quality-card-sync.sh"
           # Fail closed in CI: a required guard must exist. A PR that deletes or
           # moves the checker must not silently disable its own gate.
           if [ ! -f "$GUARD" ]; then

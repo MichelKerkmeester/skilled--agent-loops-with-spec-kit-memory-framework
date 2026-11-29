@@ -157,8 +157,8 @@ run_pre_commit "$H/pre-commit" "$SKIP_ALL SPECKIT_SKIP_MIRROR_PARITY=0"; RC=$?
 expect "pre-commit blocks on missing mirror parity scripts" 1 "$RC" present "BLOCKED [gate:mirror-parity]: script is missing"
 unstage_all; restore_input
 
-break_input skills/system-skill-advisor/runtime/scripts/check-prompt-quality-card-sync.sh
-check_names "a missing card-sync guard" ".opencode/skills/system-skill-advisor/runtime/scripts/check-prompt-quality-card-sync.sh resolves nowhere"
+break_input skills/system-skilled-advisor/runtime/scripts/check-prompt-quality-card-sync.sh
+check_names "a missing card-sync guard" ".opencode/skills/system-skilled-advisor/runtime/scripts/check-prompt-quality-card-sync.sh resolves nowhere"
 stage .skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md
 run_pre_commit "$H/pre-commit" "$SKIP_ALL SPECKIT_SKIP_CARD_SYNC=0"; RC=$?
 expect "pre-commit blocks on a missing card-sync guard" 1 "$RC" present "BLOCKED [gate:prompt-card-sync]: drift guard is missing"
@@ -235,7 +235,7 @@ run_pre_commit "$PRE_HOOKS/pre-commit" "$SKIP_ALL SPECKIT_SKIP_MIRROR_PARITY=0";
 expect "earlier pre-commit passes missing parity scripts in silence" 0 "$RC" absent "gate:"
 unstage_all; restore_input
 
-break_input skills/system-skill-advisor/runtime/scripts/check-prompt-quality-card-sync.sh
+break_input skills/system-skilled-advisor/runtime/scripts/check-prompt-quality-card-sync.sh
 stage .skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md
 run_pre_commit "$PRE_HOOKS/pre-commit" "$SKIP_ALL SPECKIT_SKIP_CARD_SYNC=0"; RC=$?
 expect "earlier pre-commit passes a missing card-sync guard in silence" 0 "$RC" absent "gate:"

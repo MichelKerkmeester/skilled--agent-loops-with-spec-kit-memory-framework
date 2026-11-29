@@ -149,7 +149,7 @@ describe('launcher IPC bridge liveness probe', () => {
     process.env.SPECKIT_IPC_SOCKET_DIR = 'tcp://127.0.0.1:65535';
     const bridge = vi.fn();
     const decision = await maybeBridgeLeaseHolder({
-      serviceName: 'system-skill-advisor',
+      serviceName: 'system-skilled-advisor',
       leaseResult: { ownerPid: 123, startedAt: '2026-05-28T00:00:00.000Z' },
       loggerPrefix: 'test-launcher',
       connect: createAliveConnect(),
@@ -165,7 +165,7 @@ describe('launcher IPC bridge liveness probe', () => {
     process.env.SPECKIT_IPC_SOCKET_DIR = 'tcp://127.0.0.1:65535';
     const bridge = vi.fn();
     await maybeBridgeLeaseHolder({
-      serviceName: 'system-skill-advisor',
+      serviceName: 'system-skilled-advisor',
       leaseResult: { ownerPid: 123, startedAt: '2026-05-28T00:00:00.000Z' },
       loggerPrefix: 'test-launcher',
       connect: createAliveConnect(),
@@ -192,7 +192,7 @@ describe('launcher IPC bridge liveness probe', () => {
     });
 
     const decision = maybeBridgeLeaseHolder({
-      serviceName: 'system-skill-advisor',
+      serviceName: 'system-skilled-advisor',
       leaseResult: { ownerPid: 123, startedAt: '2026-05-28T00:00:00.000Z' },
       loggerPrefix: 'test-launcher',
       connect: createAliveConnect(),
@@ -265,7 +265,7 @@ describe('launcher IPC bridge liveness probe', () => {
     const bridge = vi.fn();
 
     const decision = maybeBridgeLeaseHolder({
-      serviceName: 'system-skill-advisor',
+      serviceName: 'system-skilled-advisor',
       leaseResult: { ownerPid: 123, startedAt: '2026-05-28T00:00:00.000Z' },
       loggerPrefix: 'test-launcher',
       connect: createNeverConnect(),
@@ -309,13 +309,13 @@ describe('lease socketPath: stored owner path preferred over recomputed', () => 
   it('scopes advisor sockets by database under the shared default socket directory', () => {
     const firstDbDir = tempDir('lease-scope-first-');
     const secondDbDir = tempDir('lease-scope-second-');
-    process.env.SPECKIT_IPC_SOCKET_DIR = '/tmp/system-skill-advisor';
+    process.env.SPECKIT_IPC_SOCKET_DIR = '/tmp/system-skilled-advisor';
     delete process.env.SPECKIT_IPC_SOCKET_SCOPE;
 
-    const firstSocket = getIpcSocketPath('system-skill-advisor', { dbDir: firstDbDir });
-    const secondSocket = getIpcSocketPath('system-skill-advisor', { dbDir: secondDbDir });
+    const firstSocket = getIpcSocketPath('system-skilled-advisor', { dbDir: firstDbDir });
+    const secondSocket = getIpcSocketPath('system-skilled-advisor', { dbDir: secondDbDir });
 
-    expect(firstSocket).toMatch(/^\/tmp\/system-skill-advisor\/[0-9a-f]{12}\/daemon-ipc\.sock$/);
+    expect(firstSocket).toMatch(/^\/tmp\/system-skilled-advisor\/[0-9a-f]{12}\/daemon-ipc\.sock$/);
     expect(secondSocket).not.toBe(firstSocket);
   });
 
@@ -337,7 +337,7 @@ describe('lease socketPath: stored owner path preferred over recomputed', () => 
 
     const bridged: string[] = [];
     const decision = await maybeBridgeLeaseHolder({
-      serviceName: 'system-skill-advisor',
+      serviceName: 'system-skilled-advisor',
       leaseResult: { ownerPid: 123, startedAt: '2026-05-28T00:00:00.000Z', socketPath: storedSocket },
       loggerPrefix: 'test-launcher',
       dbDir: divergentDir,
@@ -360,12 +360,12 @@ describe('lease socketPath: stored owner path preferred over recomputed', () => 
     const foreignSocket = join(foreignDir, 'daemon-ipc.sock');
     writeFileSync(foreignSocket, '');
     const dbDir = tempDir('lease-scoped-db-');
-    process.env.SPECKIT_IPC_SOCKET_DIR = '/tmp/system-skill-advisor';
+    process.env.SPECKIT_IPC_SOCKET_DIR = '/tmp/system-skilled-advisor';
     delete process.env.SPECKIT_IPC_SOCKET_SCOPE;
 
     const bridged: string[] = [];
     const decision = await maybeBridgeLeaseHolder({
-      serviceName: 'system-skill-advisor',
+      serviceName: 'system-skilled-advisor',
       leaseResult: { ownerPid: 123, startedAt: '2026-05-28T00:00:00.000Z', socketPath: foreignSocket },
       loggerPrefix: 'test-launcher',
       dbDir,
@@ -377,7 +377,7 @@ describe('lease socketPath: stored owner path preferred over recomputed', () => 
     });
 
     expect(decision).toMatchObject({ action: 'report', reason: 'no-bridge-socket' });
-    expect(decision.socketPath).toMatch(/^\/tmp\/system-skill-advisor\/[0-9a-f]{12}\/daemon-ipc\.sock$/);
+    expect(decision.socketPath).toMatch(/^\/tmp\/system-skilled-advisor\/[0-9a-f]{12}\/daemon-ipc\.sock$/);
     expect(bridged).toEqual([]);
   });
 
@@ -393,7 +393,7 @@ describe('lease socketPath: stored owner path preferred over recomputed', () => 
 
     const bridged: string[] = [];
     const decision = await maybeBridgeLeaseHolder({
-      serviceName: 'system-skill-advisor',
+      serviceName: 'system-skilled-advisor',
       leaseResult: { ownerPid: 123, startedAt: '2026-05-28T00:00:00.000Z' },
       loggerPrefix: 'test-launcher',
       dbDir: ownerDir,
@@ -416,7 +416,7 @@ describe('lease socketPath: stored owner path preferred over recomputed', () => 
 
     const bridged: string[] = [];
     const decision = await maybeBridgeLeaseHolder({
-      serviceName: 'system-skill-advisor',
+      serviceName: 'system-skilled-advisor',
       leaseResult: { ownerPid: 123, startedAt: '2026-05-28T00:00:00.000Z' },
       loggerPrefix: 'test-launcher',
       dbDir: divergentDir,
@@ -440,7 +440,7 @@ describe('lease socketPath: stored owner path preferred over recomputed', () => 
     const bridge = vi.fn();
 
     const decision = await maybeBridgeLeaseHolder({
-      serviceName: 'system-skill-advisor',
+      serviceName: 'system-skilled-advisor',
       leaseResult: { ownerPid: 123, startedAt: '2026-05-28T00:00:00.000Z', socketPath },
       loggerPrefix: 'test-launcher',
       connect,
@@ -486,7 +486,7 @@ describe('checkIpcSocketOwnership', () => {
   }
 
   it('refuses a scope directory owned by another uid', () => {
-    const sharedDir = '/tmp/system-skill-advisor';
+    const sharedDir = '/tmp/system-skilled-advisor';
     const scopeDir = join(sharedDir, 'abcdef012345');
     const socketPath = join(scopeDir, 'daemon-ipc.sock');
     process.env.SPECKIT_IPC_SOCKET_DIR = sharedDir;
@@ -501,7 +501,7 @@ describe('checkIpcSocketOwnership', () => {
   });
 
   it('checks ownership of the shared parent before the scoped directory', () => {
-    const sharedDir = '/tmp/system-skill-advisor';
+    const sharedDir = '/tmp/system-skilled-advisor';
     const scopeDir = join(sharedDir, 'abcdef012345');
     const socketPath = join(scopeDir, 'daemon-ipc.sock');
     process.env.SPECKIT_IPC_SOCKET_DIR = sharedDir;
@@ -530,7 +530,7 @@ describe('checkIpcSocketOwnership', () => {
     const bridge = vi.fn();
 
     const decision = await maybeBridgeLeaseHolder({
-      serviceName: 'system-skill-advisor',
+      serviceName: 'system-skilled-advisor',
       leaseResult: { ownerPid: 123, startedAt: '2026-05-28T00:00:00.000Z', socketPath },
       loggerPrefix: 'test-launcher',
       connect,
@@ -559,7 +559,7 @@ describe('checkIpcSocketOwnership', () => {
     const bridge = vi.fn();
 
     const decision = await maybeBridgeLeaseHolder({
-      serviceName: 'system-skill-advisor',
+      serviceName: 'system-skilled-advisor',
       leaseResult: { ownerPid: 123, startedAt: '2026-05-28T00:00:00.000Z', socketPath },
       loggerPrefix: 'test-launcher',
       connect,
@@ -623,7 +623,7 @@ describe('checkIpcSocketOwnership', () => {
   });
 
   it('checks the shared parent and scope without walking higher directories', () => {
-    const sharedDir = '/tmp/system-skill-advisor';
+    const sharedDir = '/tmp/system-skilled-advisor';
     const scopeDir = join(sharedDir, 'abcdef012345');
     const socketPath = join(scopeDir, 'daemon-ipc.sock');
     const fakeHome = '/tmp/fake-home';
@@ -655,7 +655,7 @@ describe('checkIpcSocketOwnership', () => {
     const lstat = vi.spyOn(fs, 'lstatSync');
     Object.defineProperty(process, 'getuid', { configurable: true, value: undefined });
 
-    expect(checkIpcSocketOwnership('/tmp/system-skill-advisor/daemon-ipc.sock')).toBeNull();
+    expect(checkIpcSocketOwnership('/tmp/system-skilled-advisor/daemon-ipc.sock')).toBeNull();
     expect(lstat).not.toHaveBeenCalled();
   });
 
@@ -675,28 +675,28 @@ describe('socket addresses stay inside the platform limit', () => {
   const SUN_PATH_LIMIT = 104;
 
   it('keeps the service socket short enough to bind', () => {
-    const socketPath = getIpcSocketPath('system-skill-advisor', {});
+    const socketPath = getIpcSocketPath('system-skilled-advisor', {});
     expect(Buffer.byteLength(socketPath, 'utf8')).toBeLessThan(SUN_PATH_LIMIT);
   });
 
   it('relocates a directory that would overflow, and leaves a short one alone', () => {
     const longDir = `/tmp/${'d'.repeat(140)}`;
-    const relocated = resolveIpcSocketDir('system-skill-advisor', { socketDir: longDir, env: {} });
+    const relocated = resolveIpcSocketDir('system-skilled-advisor', { socketDir: longDir, env: {} });
     expect(relocated).not.toBe(longDir);
     expect(Buffer.byteLength(join(relocated, 'daemon-ipc.sock'), 'utf8')).toBeLessThan(SUN_PATH_LIMIT);
 
     const shortDir = '/tmp/fits-fine';
-    expect(resolveIpcSocketDir('system-skill-advisor', { socketDir: shortDir, env: {} })).toBe(shortDir);
+    expect(resolveIpcSocketDir('system-skilled-advisor', { socketDir: shortDir, env: {} })).toBe(shortDir);
   });
 
   it('resolves to the same address when its own answer is fed back in', () => {
-    const first = resolveIpcSocketDir('system-skill-advisor', { env: {} });
-    const second = resolveIpcSocketDir('system-skill-advisor', { env: { SPECKIT_IPC_SOCKET_DIR: first } });
+    const first = resolveIpcSocketDir('system-skilled-advisor', { env: {} });
+    const second = resolveIpcSocketDir('system-skilled-advisor', { env: { SPECKIT_IPC_SOCKET_DIR: first } });
     expect(second).toBe(first);
   });
 
   it('actually binds at the address it hands out', async () => {
-    const socketPath = getIpcSocketPath('system-skill-advisor', {});
+    const socketPath = getIpcSocketPath('system-skilled-advisor', {});
     mkdirSync(dirname(socketPath), { recursive: true });
     try { unlinkSync(socketPath); } catch { /* absent is the normal case */ }
     const server = net.createServer();
