@@ -35,3 +35,9 @@ Operator ruling (decision-record Q011): fix the roster check in this PR; CodeQL 
 race-coverage assertion stay as recorded above. Fix commit 4e1ffdb4aee replaces the save line's built-writer
 path with /speckit:save in all seven orchestrate copies. Local: sync-agent-roster --check "agent-roster: OK"
 with and without the dist folder present; check-agent-mirror-sync --all OK; dsh, vibe and runtime mirror syncs PASS.
+
+Rerun on head 06a6a22bfb7 (gh pr checks 109): 53 pass, 1 fail, 2 skipping.
+advisory-checks 46289381391, prompt-card-sync 46289381071, routing-registry-drift 46289381212,
+skill-advisor-stress 46289381370, skill-doc-frontmatter 46289381343, spec-kit-check 46289381100: success.
+agent-mirror-sync 46289381318: success (roster fix). Bots runtime 46289381347: success (the race flake did not recur).
+CodeQL: fail, the pre-existing py/bad-tag-filter alert, accepted in Q011.

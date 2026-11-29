@@ -54,6 +54,8 @@ _memory:
 | Q010 | Recorded automatically: Open a draft PR to main (Recommended) | The six workflows AC-005 needs run only on a push to main or skilled/** or on a pull request, so a draft PR to main (marked do not merge) triggers them without touching main. | None | AC-005 |
 | Q011 | Fix roster in this PR | The agent-roster check failed on main too, because orchestrate.md cited the gitignored built writer path. The save line now names `/speckit:save` in all seven orchestrate copies. CodeQL alert #15 and the bots race-coverage assertion stay as recorded in phase 004 `scratch/ci-run.txt`. | One small change outside the rename's own scope | AC-005 |
 | Q012 | You run for cli pi, opencode and vibe and codex | AC-003 is checked by live headless sessions on Pi, OpenCode, Vibe and Codex, which this session dispatches from the worktree. Claude and the other runtimes are not part of this check. | AC-003 covers four of six runtimes | AC-003 |
+| Q013 | Cursor we skip | AC-003 drops the Cursor live session. Claude Code was also checked live; DSH's dispatch shape skips the brief by design, so its live check is open. | Cursor's host loader is not live-checked | AC-003 |
+| Q014 | Accept the hook check (Recommended) | DSH counts for AC-003 through its passing headless hook check, because a dispatched DSH run is a fan-out leaf whose advisor hook skips the brief by design. | No live DSH session | AC-003 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -463,6 +465,44 @@ Defer to follow-up
 Answer:
 ```text
 You run for cli pi, opencode and vibe and codex
+```
+
+### Q013
+<!-- source: claude:76b1c47b-e35c-453b-a643-426e724fa7bd:chat -->
+
+Question:
+```text
+Whether Claude Code, Cursor and DSH get live sessions after the merge.
+```
+
+Options:
+```text
+(free-form chat reply)
+```
+
+Answer:
+```text
+Cursor we skip
+```
+
+### Q014
+<!-- source: claude:76b1c47b-e35c-453b-a643-426e724fa7bd:AskUserQuestion -->
+
+Question:
+```text
+AC-003: Claude Code, OpenCode, Pi and Vibe (plus Codex) now show the renamed advisor's brief in live sessions, and Cursor is skipped. A dispatched DSH run never shows the brief because the required lineage patch marks it as a fan-out leaf, and the dispatch guard refuses a run without that patch. DSH's advisor hook does pass the earlier headless hook check. How should DSH count?
+```
+
+Options:
+```text
+Accept the hook check (Recommended)
+You run DSH after merge
+Skip DSH like Cursor
+```
+
+Answer:
+```text
+Accept the hook check (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

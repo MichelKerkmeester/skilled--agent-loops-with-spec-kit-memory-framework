@@ -20,4 +20,9 @@ host=vibe     vibe -p deepseek-flash, fresh VIBE_HOME with rendered hooks, scrat
 # Vibe with AI_SESSION_CHILD=1 replied NO-ADVISOR-LINE: prompt-advisor.mjs isChildSession() skips the brief for a dispatched child by design, so the live Vibe check ran without that flag (a read-only prompt, no writes).
 # Source check: the same prompt through the worktree CLI gives sk-code 0.86, system-spec-kit 0.86, system-skilled-advisor 0.83;
 # through the primary checkout it gives sk-code 0.87, system-spec-kit 0.86, system-skill-advisor 0.83. The briefs match the worktree.
-# Not live-checked here: Claude Code, Cursor and DSH (AC-003's six are Claude Code, OpenCode, Pi, Cursor, Vibe, DSH; Codex is extra).
+host=claude    claude -p claude-sonnet-5-5 from the worktree root, exit 0 | brief: yes | Advisor: live; ambiguous: sk-code 0.86/0.16 vs system-spec-kit 0.86/0.16 pass.
+host=dsh      dsh --profile headless, llmgateway route + lineage + guards patches, scratch cwd, exit 0, final reason completed | brief: no (by design) | NO-ADVISOR-LINE
+# The dispatch shape must carry lineage.patch.yml, which marks the run a fan-out leaf; hooks/dsh/prompt-advisor.mjs returns before the brief when isLeaf() is true.
+# A run without that patch is refused by the cli-deepseek-harness dispatch guard, so an operator-shaped DSH session is not reachable headlessly here.
+# The DSH advisor path itself is covered by the headless hook check above (runAdvisor new: brief | legacy-env: brief).
+# Cursor: skipped by the operator (decision-record Q013).

@@ -213,7 +213,7 @@
     ],
     "causal_summary": "The advisor skill is named `system-skill-advisor`, while its siblings are `system-skilled-bots` and `system-skilled-doctor`",
     "created_at": "2026-11-29T07:42:19Z",
-    "last_save_at": "2026-11-29T17:23:25.556Z",
+    "last_save_at": "2026-11-29T17:42:31.638Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -224,13 +224,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:68d753c1e30886802f1c4910fb26c1c4256069347c1463baa6573dda5e06c494",
+    "source_fingerprint": "sha256:51f5c76fe8823ca49bb0a867cc0e920eecf2b4930a7105c15b9b43c5158c2d2a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "e76c5bd3521f507c777bb4562b42183645b6892f3a63177291bfcf3072617134",
       "plan.md": "f1b14d19d7cc49044a134bdb68afb5c8a306105251775e84d7940e34a46b6fee",
       "tasks.md": "1555958c6062ece1e34d66a700fc7f0d31d09a67711593f7668484e13c0d7f05",
-      "decision-record.md": "1cadcada1b0eee7fc26538b2ce189ada9304e6f7d11eb49258c8010cf330acba",
+      "decision-record.md": "0567a70e9e9bc93f1f15786908f445c7e4c9da1bec537e372c366835f34058eb",
       "implementation-summary.md": "94b25b36accb00d38e66c1050a47a4f14f7876185a742b4aa858bdf1f0dc3ac2",
       "research/research.md": "b1bcef166d29b32f37b2f49564fe156bf1c21d3f786dd768b0885e053b8ab0ea"
     },

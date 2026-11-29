@@ -89,7 +89,7 @@ The orchestrator ran the rebuilds in the planned order, then the five suites aga
 |----------|-----|
 | Re-capture the command-routing baseline instead of keeping it frozen | The test compares live routing to it, and the only rows that moved are the renamed ones |
 | Rebuild the spec-kit runtime as well | Its compiled shims carry the advisor path, and a stale dist would silence the brief on four hosts |
-| Phase stays In Progress | Live sessions, the push and the primary daemon need the operator, so AC-003 and AC-005 stay Unmet |
+| Phase stays In Progress | AC-003 and AC-005 are Met with operator rulings Q011, Q013 and Q014; the primary daemon stop and the merge are still the operator's |
 <!-- /ANCHOR:decisions -->
 
 ---

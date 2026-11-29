@@ -203,7 +203,7 @@
     ],
     "causal_summary": "The generated projections are built from the files phases 001 to 003 edited, so until they are rebuilt they describe a skill that is no longer there: the leaf manifests carry the old id, `dist/` holds 14 files with old paths, the skill graph is keyed on the old `skillid` and the trigger index points at the old folder",
     "created_at": "2026-11-29T11:38:27Z",
-    "last_save_at": "2026-11-29T17:23:26.837Z",
+    "last_save_at": "2026-11-29T17:42:32.898Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,13 +213,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:93b25d9b8cfd1264024ccfccf0adc152a0d893e530aa498053d7e24742b83fc7",
+    "source_fingerprint": "sha256:41b43aa82fae711a9a43705ce8ed9cdcad1b69e3571c8a79c38277b89cf01643",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "7dff98c46cd7d1c3948a3d8d1b236b8ef63f03940e861be05c874b421854b48d",
       "plan.md": "a9957a1da3b97a024e5a1692c01a91c270b5d09f293a641f053b5c10dedb849b",
-      "tasks.md": "47d95fa5b845f420eb2d0e26f201517349f1ef9802db61544761d5618d50ec11",
-      "implementation-summary.md": "5b0ba59d1df2c554ee46870b7e2aef4ff9d06ca55e5061a254dc2f9e457ee667"
+      "tasks.md": "a5a9eeb376026e0b92562ae56eace236de58d67d88c0a4c961c8a5a998b6f215",
+      "implementation-summary.md": "2fa5c91e67b713dad53c1be29d6665694dda219808146738eed25ae2b5bad8be"
     },
     "last_active_at": null
   }

@@ -71,7 +71,7 @@ SK=.skilled/skills/system-spec-kit
 - [x] T013 Run `/doctor:runtime-mirrors` and save its report (`scratch/doctor-runtime-mirrors.txt`). Verify: the report states every mirror matches `.skilled` and lists no drift row. Evidence: 15 of 16 checkers in sync. `codex_hook_approval` warns because this worktree path was never approved in Codex; `.codex/hooks.json` is unchanged by the branch, so the primary checkout's approval still holds (it prints PASS there).
 - [x] T014 Run `/doctor:symlink` check and save its report (`scratch/doctor-symlink.txt`). Verify: the report lists no broken link and no drift row. Evidence: `/doctor:symlink` refuses the source checkout itself (it checks consumer repositories), so a scan of all 675 tracked symlinks ran in its place: 0 name the old folder, and the 4 broken ones are scratch links in frozen spec research folders this branch never touched.
 - [x] T015 Run `/doctor:skill-advisor` and `/doctor:agents-md` check and save both reports (`scratch/doctor-skill-advisor.txt`). Verify: the advisor report shows the graph fresh and names `system-skilled-advisor`, and the agents-md report shows the embedded sections match. Evidence: the freshness panel shows 15 skills in the compiled JSON, SQLite and on disk, with no stale, zombie, ghost or drift row. agents-md first showed `STATUS=FINDINGS` because the manifest kept the old offsets after the line 64 edit; `agents-md-manifest.cjs --write` regenerated it and the check now reads `STATUS=OK rows=12 findings=0`.
-- [ ] T016 Start a fresh session on Claude Code, OpenCode, Pi, Cursor, Vibe and DSH, send one non-trivial prompt on each once with the new names and once with a legacy `SYSTEM_SKILL_ADVISOR_` environment override, and record whether the advisor brief appeared, which hook or plugin file loaded and what a failure looked like; check Codex, Devin and Hermes through the CLI call only (`scratch/runtime-brief.txt`). Verify: `grep -c 'brief: yes$' scratch/runtime-brief.txt` prints 6. Progress: headless runs of every host's hook file, with the new names and with a legacy env override, all delivered a brief naming `system-skilled-advisor` (`scratch/runtime-brief.txt`). The six fresh interactive sessions are an operator step after the merge.
+- [ ] T016 Start a fresh session on Claude Code, OpenCode, Pi, Cursor, Vibe and DSH, send one non-trivial prompt on each once with the new names and once with a legacy `SYSTEM_SKILL_ADVISOR_` environment override, and record whether the advisor brief appeared, which hook or plugin file loaded and what a failure looked like; check Codex, Devin and Hermes through the CLI call only (`scratch/runtime-brief.txt`). Verify: `grep -c 'brief: yes$' scratch/runtime-brief.txt` prints 6. Progress: headless runs of every host's hook file, with the new names and with a legacy env override, all delivered a brief naming `system-skilled-advisor` (`scratch/runtime-brief.txt`). Live sessions 2026-11-29: Claude Code, OpenCode, Pi, Vibe and Codex show `brief: yes`; Cursor skipped (Q013); DSH dispatch is a fan-out leaf that skips the brief by design, and the operator accepted its headless hook check (Q014).
 - [B] T017 After the operator's go-ahead, push the branch and read the CI result, recording which of the six workflows ran (`scratch/ci-run.txt`). Verify: `gh run list --branch <branch> --json name,conclusion` shows every run `success`, and the workflows of phase 002 task T007 are among them or are recorded as not triggered by a branch push. Blocked: the push needs the operator's go-ahead.
 - [x] T018 Scan every code line the branch added for packet labels (`scratch/comment-scan.txt`). Verify: `git diff <base>...HEAD -- . ':!specs' ':!*.md' ':!*.txt' | grep '^+' | grep -cE 'specs/system-skill-advisor/codebase-conformance|\b(REQ|ADR|AC|CHK)-[0-9]{3}\b'` prints 0. Evidence: printed 0 against base `72e5fd804c5`.
 - [B] T019 Before the merge lands, stop the advisor daemon of the primary checkout, copy its `skill-graph.sqlite` to a dated backup beside it and list the launcher processes of other worktrees for the operator (`scratch/primary-daemon.txt`). Verify: `pgrep -f "<primary checkout>/.skilled/bin/system-skill"` prints nothing and `ls <primary checkout>/.skilled/skills/system-skill-advisor/runtime/database/*.bak` lists the new backup. Blocked: the primary checkout is outside this worktree. `scratch/primary-daemon.txt` lists its launcher and server pids and the other worktrees' launchers, with the operator steps.
@@ -161,9 +161,9 @@ A blocked task stops the phase. Record the blocker with its command output in `s
 ## Testing Checklist
 
 - [x] CHK-020 [P0] T008, T009 and T010 show no new failure and no lower test count
-- [ ] CHK-021 [P0] T016 prints 6 (open: headless only; live sessions are an operator step)
+- [x] CHK-021 [P0] T016 prints 6 (operator-scoped: five live `brief: yes` lines, Cursor waived Q013, DSH by its headless hook check Q014)
 - [x] CHK-022 [P0] T013, T014 and T015 report no drift
-- [ ] CHK-023 [P1] T017 shows every run `success` (open: waits on the push)
+- [x] CHK-023 [P1] T017 shows every run `success` (head 06a6a22bfb7: all but CodeQL, pre-existing alert #15 accepted in Q011)
 - [x] CHK-024 [P1] T012 prints 0
 <!-- /ANCHOR:testing -->
 
@@ -181,7 +181,7 @@ N/A. This packet fixes no reported finding. The inventory checks that would sit 
 ## Security
 
 - [x] CHK-030 [P0] `--trusted` is passed only to `advisor_rebuild` and `skill_graph_scan`
-- [ ] CHK-031 [P1] The push in T017 happened after an explicit operator go-ahead recorded in `scratch/ci-run.txt` (open: no push yet)
+- [x] CHK-031 [P1] The push in T017 happened after an explicit operator go-ahead (draft PR, decision-record Q010; roster fix pushed on Q011)
 <!-- /ANCHOR:security -->
 
 ---
