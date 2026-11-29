@@ -186,6 +186,7 @@ Deep research ran for this topic through `/deep:research:auto`. `research/resear
 | 3 | 003-prose-path-citations/ | 290 prose files, `AGENTS.md:64` first | complete |
 | 4 | 004-rebuilds-and-runtime-verification/ | The five rebuilds in order, then the per-runtime brief check, the doctor checks, CI on a pushed branch and the untracked-file check | in progress |
 | 5 | 005-barter-overlay-and-cite-redirect/ | Redirect row for the moved root, Barter overlay manifest rebase and repin | in progress |
+| 6 | 006-spec-track-rename/ | Move `specs/system-skill-advisor/` to `specs/system-skilled-advisor/`, rewrite its path locators, re-derive its metadata and regenerate the indexes that name it | in progress |
 
 ### Phase Transition Rules
 
@@ -203,4 +204,5 @@ Deep research ran for this topic through `/deep:research:auto`. `research/resear
 | 002-outside-path-consumers | 003-prose-path-citations | Every machine-read file outside the folder points at the new root, generated files excepted | The 002 residue command prints only allowlisted lines and the four regenerated files |
 | 003-prose-path-citations | 004-rebuilds-and-runtime-verification | No prose file cites the old root | The 003 residue command prints only allowlisted lines |
 | 004-rebuilds-and-runtime-verification | 005-barter-overlay-and-cite-redirect | The rebuilds ran in order, the suites match their baselines and every runtime shows the brief | The 004 `acceptance-criteria.md` rows are all `Met` and a commit that contains the rename exists |
+| 005-barter-overlay-and-cite-redirect | 006-spec-track-rename | The skill rename is on `main`, so the track name can follow it | `git log --oneline -1 4e9db2e0a1b` prints the merge |
 <!-- /ANCHOR:phase-map -->
