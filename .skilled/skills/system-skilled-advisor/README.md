@@ -7,7 +7,7 @@ trigger_phrases:
   - "advisor_recommend"
   - "which skill should handle this"
   - "route this request"
-version: 0.12.31.0
+version: 0.12.32.0
 ---
 
 # system-skilled-advisor
@@ -75,6 +75,8 @@ node .skilled/bin/skill-advisor.cjs advisor_rebuild --trusted --force true --for
 Expected output: freshness and generation values from before and after the rebuild, the skill count, an indexing summary and any warnings. A live index is skipped unless `--force true` is present.
 
 Mutating commands require `--trusted` or `SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1`. Read commands never need either.
+
+The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, the /tmp/system-skill-advisor socket directory and the system-skill-advisor.json plugin config) are still accepted. The kill switch `SYSTEM_SKILL_ADVISOR_DISABLED` stays the canonical name, and `SYSTEM_SKILLED_ADVISOR_DISABLED`, `SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED` and `SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED` work as aliases.
 
 ---
 

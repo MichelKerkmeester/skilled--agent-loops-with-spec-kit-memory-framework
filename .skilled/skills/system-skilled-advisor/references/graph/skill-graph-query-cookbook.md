@@ -7,7 +7,7 @@ trigger_phrases:
   - "advisor graph traversal"
 importance_tier: "normal"
 contextType: "implementation"
-version: 0.8.3.0
+version: 0.8.4.0
 ---
 
 # Skill Graph Query Cookbook
@@ -250,7 +250,7 @@ Query examples should reflect live advisor semantics and remain tied to the pack
 
 **Worked example**: The advisor enhances sk-code directly. Path length is 1 hop. For deeper skills the path may include multiple edges of different types.
 
-**Gotcha**: If no path exists the response returns `path: []`. BFS depth is capped at the runtime configured limit (typically 4 hops). Beyond that the query returns `path: []` even when a longer chain exists.
+**Gotcha**: If no path exists the response returns `path: []`. BFS depth is capped at the runtime configured limit (typically 8 hops). Beyond that the query returns `path: []` even when a longer chain exists.
 
 ---
 

@@ -6,7 +6,7 @@ trigger_phrases:
   - "opencode plugin bridge"
   - "opencode plugin"
   - "opencode"
-version: 0.8.3.0
+version: 0.8.4.0
 id: CL-005
 category: cli_hooks_and_plugin
 stage: routing
@@ -78,7 +78,7 @@ grep -n 'spec_kit_skill_advisor_status' /tmp/skill-advisor-playbook/cl-005.stdou
 - The payload's `effectiveThresholds` report the 014 threshold pair: `confidenceThreshold: 0.8`, `uncertaintyThreshold: 0.35`, `confidenceOnly: false`.
 - The plugin spawns `.skilled/bin/skill-advisor.cjs` and never private handler paths.
 - Step 3 passes when the whole plugin suite is green: `Test Files  1 passed (1)` and a `Tests` line where every test passed and none failed. The test count grows as tests are added, so it is not a pass criterion. A count that differs from the recorded evidence is not a mismatch. The same holds for the skipped count in the `-t opt-out` selection, which must still report 3 passed.
-- `SYSTEM_SKILL_ADVISOR_HOOK_DISABLED=1` (or `SYSTEM_SKILL_ADVISOR_PLUGIN_DISABLED=1` for the plugin alone) yields a disabled brief without spawning the advisor. The legacy `SPECKIT_`-prefixed names still work.
+- `SYSTEM_SKILL_ADVISOR_HOOK_DISABLED=1` or `SYSTEM_SKILL_ADVISOR_PLUGIN_DISABLED=1` yields a disabled brief without spawning the advisor. Either name disables the advisor for every runtime, not just the plugin. The legacy `SPECKIT_`-prefixed names still work.
 - Step 4 exits `0`. The log has no `failed to load plugin` line naming `system-skilled-advisor.js`, so the first `grep` prints nothing. The model's answer lists `spec_kit_skill_advisor_status`, so the second `grep` prints a match. A unit-test pass without this live load is not a PASS.
 
 ### Failure Modes

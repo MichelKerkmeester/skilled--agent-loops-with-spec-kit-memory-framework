@@ -45,7 +45,7 @@ parity/
 Run from the repository root.
 
 ```bash
-cd .skilled/skills/system-spec-kit/runtime && npx vitest run skill_advisor/tests/parity
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run test -- tests/parity
 ```
 
 Expected result: parity and ablation assertions pass.

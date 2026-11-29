@@ -12,7 +12,7 @@ trigger_phrases:
 
 ## 1. OVERVIEW
 
-`skill_advisor/data/` stores tracked JSON inputs copied into advisor dist during build. Shadow delta JSONL logs may appear here only when shadow-delta recording is explicitly enabled, and they are ignored runtime state.
+`runtime/data/` stores tracked JSON inputs copied into advisor dist during build. Shadow delta JSONL logs may appear here only when shadow-delta recording is explicitly enabled, and they are ignored runtime state.
 
 Current state:
 

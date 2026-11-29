@@ -6,7 +6,7 @@ trigger_phrases:
   - "shadow delta sink"
   - "shadow delta opt-in"
   - "advisor shadow recording"
-version: 0.8.3.0
+version: 0.8.4.0
 id: NC-010
 category: native_cli_tools
 stage: routing
@@ -51,7 +51,7 @@ node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "build a typescri
 3. Enable the sink at a scratch path under the workspace root and re-run:
 
 ```bash
-SPECKIT_ADVISOR_SHADOW_DELTA_PATH=/tmp/skill-advisor-playbook/shadow-deltas.jsonl node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "build a typescript handler with vitest coverage" --options '{"topK":3}' --format json
+SPECKIT_ADVISOR_SHADOW_DELTA_PATH=./.tmp/shadow-deltas.jsonl node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "build a typescript handler with vitest coverage" --options '{"topK":3}' --format json
 ```
 
 4. Read the scratch JSONL file and inspect each record's `prompt` field.

@@ -1,7 +1,7 @@
 ---
 title: "DOC-391 -- Doctor setup umbrella run"
 description: "Manual scenario validating that /doctor:setup lists every doctor target with what it checks, runs the six read-only legs once, names the repair command for each failing leg and leaves the working tree unchanged."
-version: 1.0.11.0
+version: 1.0.12.0
 id: doctor-commands-doctor-setup-run
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -15,7 +15,7 @@ This scenario validates `/doctor:setup`, the umbrella diagnostic that lists ever
 
 The run writes nothing in the repository. The advisor leg's CLI creates its socket directory, `/tmp/system-skilled-advisor` by default, when that directory is absent, and the working-tree comparison cannot see that write. The scenario records the working tree before and after, and it checks that an unexpected argument fails with the documented wording.
 
-The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
+The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted. The kill switch SYSTEM_SKILL_ADVISOR_DISABLED stays the canonical name, and SYSTEM_SKILLED_ADVISOR_DISABLED, SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED and SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED work as aliases.
 
 ---
 

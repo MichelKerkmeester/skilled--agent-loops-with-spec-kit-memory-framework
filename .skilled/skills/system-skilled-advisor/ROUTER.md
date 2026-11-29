@@ -1,17 +1,17 @@
 ---
-title: "System Skill Advisor Router"
+title: "System Skilled Advisor Router"
 description: "Sibling router for system-skilled-advisor: the intent signals, the resource map and the no-match checklist a reader parses first."
 trigger_phrases:
   - "system-skilled-advisor router"
   - "system-skilled-advisor routing"
 importance_tier: normal
 contextType: general
-version: 1.0.8.0
+version: 1.0.9.0
 router_state: active
 skill_pointer: SKILL.md
 ---
 
-# System Skill Advisor Router
+# System Skilled Advisor Router
 
 The machine router for [`SKILL.md`](./SKILL.md). `SKILL.md` keeps the short routing prose and the
 link that points here; this file holds the declaration a reader parses to decide what loads.

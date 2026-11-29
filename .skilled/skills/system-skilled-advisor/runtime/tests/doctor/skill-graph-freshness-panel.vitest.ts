@@ -93,11 +93,24 @@ interface PanelRun {
   readonly stdout: string;
 }
 
-function runPanel(root: string, dbDir: string, args: readonly string[] = []): PanelRun {
-  const result = spawnSync(process.execPath, [SCRIPT_PATH, ...args], {
-    encoding: 'utf8',
-    env: { ...process.env, SKILL_GRAPH_FRESHNESS_ROOT: root, SYSTEM_SKILLED_ADVISOR_DB_DIR: dbDir },
-  });
+function runPanel(
+  root: string,
+  dbDir: string,
+  args: readonly string[] = [],
+  envOverrides: Readonly<Record<string, string | undefined>> = {},
+): PanelRun {
+  const env: Record<string, string | undefined> = {
+    ...process.env,
+    SKILL_GRAPH_FRESHNESS_ROOT: root,
+    SYSTEM_SKILLED_ADVISOR_DB_DIR: dbDir,
+    ...envOverrides,
+  };
+  // An override set to undefined removes the variable, so a case can prove the
+  // panel still resolves a name it no longer prefers.
+  for (const [name, value] of Object.entries(envOverrides)) {
+    if (value === undefined) delete env[name];
+  }
+  const result = spawnSync(process.execPath, [SCRIPT_PATH, ...args], { encoding: 'utf8', env });
   const stdout = result.stdout ?? '';
   return { status: result.status, output: `${stdout}${result.stderr ?? ''}`, stdout };
 }
@@ -142,6 +155,26 @@ describe('skill-graph freshness panel', () => {
     expect(output).toContain('GHOST (in compiled json, not on disk): none');
     expect(output).toContain('FAMILY MISMATCH compiled vs disk: none');
     expect(output).toContain('NULL derived timestamp: none');
+  });
+
+  it('reads the database through the pre-rename DB_DIR name', () => {
+    const root = tempRoot();
+    const dbDir = join(root, 'db');
+    writeSkill(root, 'alpha', 'hub', { last_updated_at: OLD_STAMP });
+    writeSkill(root, 'beta', 'hub', { last_updated_at: OLD_STAMP });
+    writeCompiled(root, NEW_STAMP, { hub: ['alpha', 'beta'] });
+    writeDb(dbDir, [['alpha', 'hub'], ['beta', 'hub']]);
+
+    const { status, output } = runPanel(root, dbDir, [], {
+      SYSTEM_SKILLED_ADVISOR_DB_DIR: undefined,
+      SYSTEM_SKILL_ADVISOR_DB_DIR: dbDir,
+    });
+
+    expect(status, output).toBe(0);
+    expect(output).toContain('  SQLite skill-graph.sqlite : 2 nodes');
+    expect(output).not.toContain('SQLite skill-graph.sqlite : absent');
+    expect(output).toContain('ZOMBIE (in SQLite, not on disk): none');
+    expect(output).toContain('MISSING (on disk, not in SQLite): none');
   });
 
   it('stale compiled graph names both timestamps and the newest source skill', () => {

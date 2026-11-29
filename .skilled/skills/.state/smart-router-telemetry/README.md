@@ -5,7 +5,7 @@ trigger_phrases:
   - "smart router telemetry"
   - "router compliance records"
   - "compliance jsonl"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Smart Router Telemetry
@@ -80,7 +80,7 @@ The full-path override takes precedence over the directory override. Without eit
 
 [`system-skilled-advisor`](../../system-skilled-advisor/SKILL.md) provides Gate 2 routing for non-trivial requests. Its runtime flow separates skill selection from skill-local resource loading:
 
-1. The standalone `system_skill_advisor` MCP scores the prompt and returns recommendations with confidence and uncertainty values.
+1. The `.skilled/bin/skill-advisor.cjs` CLI over the `runtime/` daemon scores the prompt and returns recommendations with confidence and uncertainty values.
 2. Prompt-time hooks or the OpenCode plugin render recommendations that pass their thresholds as a compact advisor brief.
 3. The agent invokes the selected skill. That skill's own Smart Router logic determines which local documentation resources are always required, conditionally relevant or available on demand.
 5. Finalization writes one compliance record for the prompt. Analysis tools later aggregate those records by selected skill.

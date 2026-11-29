@@ -9,7 +9,7 @@ trigger_phrases:
   - "five field frontmatter block"
 importance_tier: important
 contextType: general
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # YAML Frontmatter Templates - Document Type Reference
@@ -628,7 +628,7 @@ permission:
   task: deny
   patch: deny
 mcpServers:
-  - system_skill_advisor
+  - code_mode
 ---
 ```
 

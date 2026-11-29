@@ -2,8 +2,9 @@
 // MODULE: Launcher Bootstrap Tests
 // ───────────────────────────────────────────────────────────────
 
+import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -28,6 +29,8 @@ const launcher = require('../../../../bin/system-skilled-advisor-launcher.cjs') 
   configureLauncherPathsForTesting: (paths: { runtimeDir: string; dbDir: string; lockDir: string; stateFile: string }) => void;
   createChildEnv: (sourceEnv?: NodeJS.ProcessEnv) => Record<string, string>;
 };
+const launcherSourcePath = require.resolve('../../../../bin/system-skilled-advisor-launcher.cjs');
+const legacyEnvHelperPath = require.resolve('../../../../bin/lib/legacy-advisor-env.cjs');
 
 // The child's socket directory is resolved by the shared IPC bridge, which since the
 // memory decommission no longer derives it from the database directory. The test
@@ -201,6 +204,40 @@ describe('system-skilled-advisor launcher bootstrap', () => {
     expect(childEnv).not.toHaveProperty('MEMORY_DB_PATH');
     expect(childEnv).not.toHaveProperty('SYSTEM_SKILLED_ADVISOR_MEMORY_DB_PATH');
     expect(childEnv).not.toHaveProperty('SPECKIT_SKILL_ADVISOR_MODEL_SERVER_ENABLED');
+  });
+
+  it('aliases a legacy name loaded from .env before the repo defaults apply', () => {
+    const tempRoot = mkdtempSync(join(tmpdir(), 'system-skilled-advisor-legacy-env-'));
+    try {
+      const binDir = join(tempRoot, '.skilled', 'bin');
+      mkdirSync(join(binDir, 'lib'), { recursive: true });
+      copyFileSync(launcherSourcePath, join(binDir, 'system-skilled-advisor-launcher.cjs'));
+      copyFileSync(legacyEnvHelperPath, join(binDir, 'lib', 'legacy-advisor-env.cjs'));
+      writeFileSync(join(tempRoot, '.env'), 'SYSTEM_SKILL_ADVISOR_TRUST_DEFAULT=untrusted\n', 'utf8');
+
+      // The env file is read after the first aliasing pass, so a legacy name that
+      // only the file carries must be aliased again before the repo defaults fill
+      // the slot. Otherwise the default wins and the operator's file is ignored.
+      const env: NodeJS.ProcessEnv = {};
+      for (const [key, value] of Object.entries(process.env)) {
+        if (key.startsWith('SYSTEM_SKILL_ADVISOR_') || key.startsWith('SYSTEM_SKILLED_ADVISOR_')) continue;
+        env[key] = value;
+      }
+
+      const result = spawnSync(
+        process.execPath,
+        [
+          '-e',
+          "require(process.argv[1]); process.stdout.write(String(process.env.SYSTEM_SKILLED_ADVISOR_TRUST_DEFAULT))",
+          join(binDir, 'system-skilled-advisor-launcher.cjs'),
+        ],
+        { env, encoding: 'utf8' },
+      );
+
+      expect(result.stdout).toBe('untrusted');
+    } finally {
+      rmSync(tempRoot, { recursive: true, force: true });
+    }
   });
 });
 

@@ -195,6 +195,13 @@ test('classify keeps live advisor and live-follow daemons unlisted', () => {
   );
 });
 
+test('classifies a pre-rename launcher from a removed checkout as stale', () => {
+  assert.equal(
+    classify('node /missing/checkout/.skilled/bin/system-skill-advisor-launcher.cjs', pathExists),
+    'stale-advisor-launcher',
+  );
+});
+
 test('classify ignores shell command text and app arguments that resemble helpers', () => {
   assert.equal(classify("bash -lc 'node --test /tmp/wrapped.test.cjs'"), null);
   assert.equal(

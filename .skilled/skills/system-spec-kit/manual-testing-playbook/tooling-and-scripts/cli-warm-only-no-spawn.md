@@ -1,7 +1,7 @@
 ---
 title: "428 -- CLI Warm-Only No-Spawn Behavior"
 description: "Manual check that a --warm-only CLI call against an absent daemon socket exits 75 with a backend-unavailable error and never cold-spawns a launcher or daemon."
-version: 2.0.2.0
+version: 2.0.3.0
 id: tooling-and-scripts-cli-warm-only-no-spawn
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -47,7 +47,7 @@ BEFORE=$(pgrep -f "system-skilled-advisor-launcher" | wc -l)
 
 node .skilled/bin/skill-advisor.cjs advisor_status --workspaceRoot . --warm-only --timeout-ms 3000 --format json; echo "skill-advisor exit=$?"
 
-AFTER=$(pgrep -f "mk-skill-advisor-launcher" | wc -l)
+AFTER=$(pgrep -f "system-skilled-advisor-launcher" | wc -l)
 echo "launchers before=$BEFORE after=$AFTER"
 ls -la "$SANDBOX/sock" 2>/dev/null || echo "no socket dir contents"
 rm -rf "$SANDBOX"

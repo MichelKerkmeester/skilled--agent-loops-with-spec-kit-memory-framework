@@ -76,8 +76,8 @@ Allowed direction:
 
 ```text
 tests -> fixtures
-tests -> skill_advisor/lib
-tests -> skill_advisor/handlers
+tests -> lib
+tests -> handlers
 ```
 
 Disallowed direction:

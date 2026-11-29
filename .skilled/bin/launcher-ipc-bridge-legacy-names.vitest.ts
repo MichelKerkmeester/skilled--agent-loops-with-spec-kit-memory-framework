@@ -5,6 +5,7 @@
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
@@ -15,7 +16,9 @@ const bridge = requireCjs(join(HERE, 'lib', 'launcher-ipc-bridge.cjs'));
 const CURRENT_SERVICE_ID = 'system-skilled-advisor';
 const LEGACY_SERVICE_ID = 'system-skill-advisor';
 const CURRENT_DEFAULT_SOCKET_DIR = '/tmp/system-skilled-advisor';
+const LEGACY_DEFAULT_SOCKET_DIR = '/tmp/system-skill-advisor';
 const SOCKET_FILE_NAME = 'daemon-ipc.sock';
+const LEGACY_LAUNCHER_LEASE_FILE_NAME = '.system-skill-advisor-launcher.json';
 
 describe('legacy advisor names in the launcher IPC bridge', () => {
   let root: string;
@@ -63,7 +66,10 @@ describe('legacy advisor names in the launcher IPC bridge', () => {
   it('prefers the legacy socket when only it exists', () => {
     writeFileSync(join(legacySocketDir, SOCKET_FILE_NAME), '');
 
-    const socketPath = bridge.getIpcSocketPath(CURRENT_SERVICE_ID, injectedOptions({ preferExisting: true }));
+    const socketPath = bridge.getIpcSocketPath(
+      CURRENT_SERVICE_ID,
+      injectedOptions({ preferExisting: true, legacyOwnerAlive: () => true }),
+    );
 
     expect(socketPath).toBe(join(legacySocketDir, SOCKET_FILE_NAME));
   });
@@ -89,5 +95,54 @@ describe('legacy advisor names in the launcher IPC bridge', () => {
     const socketPath = bridge.getIpcSocketPath(CURRENT_SERVICE_ID, injectedOptions());
 
     expect(socketPath).toBe(join(currentSocketDir, SOCKET_FILE_NAME));
+  });
+
+  // The old daemon scoped its socket by the old default database directory, so a probe
+  // scoped by the new one hashes a path no old daemon ever hashed and never finds it.
+  it('scopes the legacy probe by the old default database directory', () => {
+    const repoRoot = join(HERE, '..', '..');
+    const legacyDbDir = join(repoRoot, '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'database');
+    const scope = createHash('sha256').update(legacyDbDir).digest('hex').slice(0, 12);
+    const expected = join(LEGACY_DEFAULT_SOCKET_DIR, scope, SOCKET_FILE_NAME);
+
+    const socketPath = bridge.getIpcSocketPath(CURRENT_SERVICE_ID, {
+      env: {},
+      preferExisting: true,
+      legacyOwnerAlive: () => true,
+      socketExists: (candidate: string) => candidate === expected,
+    });
+
+    expect(socketPath).toBe(expected);
+  });
+
+  it('ignores a legacy socket whose owner is gone', () => {
+    const repoRoot = join(HERE, '..', '..');
+    const legacyDbDir = join(repoRoot, '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'database');
+    const scope = createHash('sha256').update(legacyDbDir).digest('hex').slice(0, 12);
+    const expected = join(LEGACY_DEFAULT_SOCKET_DIR, scope, SOCKET_FILE_NAME);
+
+    const socketPath = bridge.getIpcSocketPath(CURRENT_SERVICE_ID, {
+      env: {},
+      preferExisting: true,
+      legacyOwnerAlive: () => false,
+      socketExists: (candidate: string) => candidate === expected,
+    });
+
+    expect(socketPath.startsWith(`${CURRENT_DEFAULT_SOCKET_DIR}/`)).toBe(true);
+  });
+
+  it('reports a legacy owner alive only while its lease names a live process', () => {
+    const leaseDir = mkdtempSync(join(tmpdir(), 'adv-lease-'));
+    try {
+      expect(bridge.legacyOwnerAlive(leaseDir)).toBe(false);
+
+      writeFileSync(join(leaseDir, LEGACY_LAUNCHER_LEASE_FILE_NAME), JSON.stringify({ pid: process.pid }));
+      expect(bridge.legacyOwnerAlive(leaseDir)).toBe(true);
+
+      writeFileSync(join(leaseDir, LEGACY_LAUNCHER_LEASE_FILE_NAME), JSON.stringify({ pid: 2147483646 }));
+      expect(bridge.legacyOwnerAlive(leaseDir)).toBe(false);
+    } finally {
+      rmSync(leaseDir, { recursive: true, force: true });
+    }
   });
 });

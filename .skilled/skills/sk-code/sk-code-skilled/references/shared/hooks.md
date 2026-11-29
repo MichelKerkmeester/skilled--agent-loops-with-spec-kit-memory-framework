@@ -8,7 +8,7 @@ trigger_phrases:
   - "claude cursor opencode copilot hooks"
 importance_tier: normal
 contextType: implementation
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # Runtime Hooks - Entrypoint Authoring, Wiring, and Maintenance
@@ -209,7 +209,7 @@ Do not copy the Claude nested hook block into GitHub/Copilot-facing files. `hook
 ```
 □ Read the source file before editing
 □ Verify the registered command, plugin bridge, or wrapper path still resolves
-□ Run the per-runtime smoke test from `.skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook.md §4`
+□ Run the per-runtime smoke test from `.skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook.md §7`
 □ Confirm fail-open behavior: errors must return `{}` or empty `additionalContext`, never throw to the runtime
 □ If TypeScript sources feed compiled runtime entrypoints, rebuild the owning package so dist-freshness checks do not report stale output
 ```

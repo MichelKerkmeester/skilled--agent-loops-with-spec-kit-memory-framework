@@ -7,7 +7,7 @@ trigger_phrases:
   - "single writer lease"
 importance_tier: "important"
 contextType: "implementation"
-version: 0.8.5.0
+version: 0.8.6.0
 ---
 
 # Daemon Lease Contract
@@ -130,7 +130,7 @@ During the Phase 006 compatibility window, launcher startup also probes the old 
 
 `SYSTEM_SKILLED_ADVISOR_DB_DIR` overrides the skill graph database directory. The daemon lease database is co-located with that canonical directory, so two workspaces pointing at the same SQLite directory through different symlinks or path aliases share the same single-writer boundary.
 
-The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
+A daemon started before the rename keeps its lease and socket under the old names, and a client reuses its socket while that lease names a live process.
 
 This keeps "same SQLite file" and "same lease owner" aligned:
 

@@ -115,7 +115,7 @@ The 1,977 is the count of matching lines in the 508 live files once the five reg
 |----|-------------|---------------------|
 | REQ-002 | Every listed hit carries one of the four classes | No row in the inventory lacks a class |
 | REQ-003 | The synthesis names a cutover order, the rebuilds and a rollback | `research/research.md` has one section for each |
-| REQ-006 | The short `skill-advisor` token and frozen history are unchanged | `git diff --stat <base>..HEAD -- specs '**/changelog/**' '**/benchmark/**'` prints nothing, and `ls .skilled/bin/skill-advisor.cjs` prints the path |
+| REQ-006 | The short `skill-advisor` token and frozen history are unchanged | `git diff --stat <base>..HEAD -- specs ':!specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor' '**/changelog/**' '**/benchmark/**'` prints only 0-line renames, the `.skilled/changelog` symlink retarget, and the two activation manifests recorded in 004 T020, and `ls .skilled/bin/skill-advisor.cjs` prints the path |
 | REQ-007 | The Barter overlay and the redirect follow the rename | Phase 005 closes with both checks in its `tasks.md` passing |
 <!-- /ANCHOR:requirements -->
 

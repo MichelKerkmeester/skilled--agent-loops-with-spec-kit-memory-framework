@@ -45,7 +45,7 @@ schemas/
 Run from the repository root.
 
 ```bash
-cd .skilled/skills/system-spec-kit/runtime && npx vitest run skill_advisor/tests/schemas
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run test -- tests/schemas
 ```
 
 Expected result: schema parsing and workspace root bounds checks pass.

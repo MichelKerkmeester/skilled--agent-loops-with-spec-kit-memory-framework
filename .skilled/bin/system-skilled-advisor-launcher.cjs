@@ -10,16 +10,19 @@
 // first environment read so every downstream lookup sees one spelling. The launcher
 // also runs copied on its own, without lib/, so a missing helper falls back to the
 // same rule inline: the new name wins and a legacy key only fills an unset slot.
-try {
-  require('./lib/legacy-advisor-env.cjs').applyLegacyAdvisorEnvAliases(process.env);
-} catch (error) {
-  if (error.code !== 'MODULE_NOT_FOUND') throw error;
-  for (const key of Object.keys(process.env)) {
-    if (!key.startsWith('SYSTEM_SKILL_ADVISOR_')) continue;
-    const aliasKey = `SYSTEM_SKILLED_ADVISOR_${key.slice('SYSTEM_SKILL_ADVISOR_'.length)}`;
-    if (process.env[aliasKey] === undefined) process.env[aliasKey] = process.env[key];
+function applyLegacyAdvisorEnv() {
+  try {
+    require('./lib/legacy-advisor-env.cjs').applyLegacyAdvisorEnvAliases(process.env);
+  } catch (error) {
+    if (error.code !== 'MODULE_NOT_FOUND') throw error;
+    for (const key of Object.keys(process.env)) {
+      if (!key.startsWith('SYSTEM_SKILL_ADVISOR_')) continue;
+      const aliasKey = `SYSTEM_SKILLED_ADVISOR_${key.slice('SYSTEM_SKILL_ADVISOR_'.length)}`;
+      if (process.env[aliasKey] === undefined) process.env[aliasKey] = process.env[key];
+    }
   }
 }
+applyLegacyAdvisorEnv();
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -78,6 +81,9 @@ for (const fname of ['.env.local', '.env']) {
     if (n > 0) process.stderr.write(`[system-skilled-advisor-launcher] loaded ${n} env(s) from ${fname}\n`);
   }
 }
+
+// Values loaded from the env files can carry the old names too.
+applyLegacyAdvisorEnv();
 
 // Repo policy defaults, applied only when the environment stays silent. These
 // are repo policy, not code policy: the advisor's code defaults are deliberately

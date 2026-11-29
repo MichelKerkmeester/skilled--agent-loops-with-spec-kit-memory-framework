@@ -362,6 +362,51 @@ test('malformed optional configuration is reported with a prompt-safe code', asy
   }
 });
 
+test('names the post-rename kill switch as the disabled reason', async () => {
+  const originalDisabled = process.env.SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED;
+  process.env.SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED = '1';
+  try {
+    const hooks = await makePlugin({ enabled: false });
+    assert.match(await status(hooks), /^disabled_reason=SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED$/m);
+  } finally {
+    if (originalDisabled === undefined) {
+      delete process.env.SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED;
+    } else {
+      process.env.SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED = originalDisabled;
+    }
+  }
+});
+
+test('reads the pre-rename config file when the new one is absent', async () => {
+  const originalHome = process.env.HOME;
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'system-skilled-advisor-home-'));
+  writeFixtureFile(
+    path.join(home, '.config', 'opencode', 'plugin', 'system-skill-advisor.json'),
+    '{not-json',
+  );
+  process.env.HOME = home;
+  try {
+    // The config file is read once per module instance, so this case needs its own
+    // instance to observe the fixture home.
+    const pluginModule = await import(`${pathToFileURL(PLUGIN_PATH).href}?legacy-config-name`);
+    const hooks = await pluginModule.default.factory({ directory: WORKSPACE_ROOT }, {
+      enabled: false,
+      sourceSignatureProvider: () => 'stable-test-signature',
+    });
+    const pluginStatus = await status(hooks);
+    assert.match(pluginStatus, /^config_status=error$/m);
+    assert.match(pluginStatus, /^config_error_code=CONFIG_PARSE_ERROR$/m);
+    assert.doesNotMatch(pluginStatus, /not-json/);
+  } finally {
+    if (originalHome === undefined) {
+      delete process.env.HOME;
+    } else {
+      process.env.HOME = originalHome;
+    }
+    fs.rmSync(home, { recursive: true, force: true });
+  }
+});
+
 test('plugin module exports a loader-compatible dual-plugin object as its default', async () => {
   const pluginModule = await loadPlugin();
   assert.deepEqual(Object.keys(pluginModule), ['default']);

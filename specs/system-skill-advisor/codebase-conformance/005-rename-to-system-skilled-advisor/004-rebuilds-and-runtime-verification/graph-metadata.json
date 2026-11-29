@@ -50,7 +50,8 @@
       ".codex/hooks.json",
       "scratch/doctor-symlink.txt",
       "scratch/doctor-skill-advisor.txt",
-      "scratch/comment-scan.txt"
+      "scratch/comment-scan.txt",
+      ".skilled/bin/lib/launcher-ipc-bridge.cjs"
     ],
     "entities": [
       {
@@ -150,6 +151,12 @@
         "source": "derived"
       },
       {
+        "name": "launcher-ipc-bridge.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/lib/launcher-ipc-bridge.cjs",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -190,17 +197,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The generated projections are built from the files phases 001 to 003 edited, so until they are rebuilt they describe a skill that is no longer there: the leaf manifests carry the old id, `dist/` holds 14 files with old paths, the skill graph is keyed on the old `skillid` and the trigger index points at the old folder",
     "created_at": "2026-11-29T11:38:27Z",
-    "last_save_at": "2026-11-29T14:00:40.891Z",
+    "last_save_at": "2026-11-29T15:55:53.734Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,12 +211,12 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b77a99e0b98343fb84d315c9b00a233b531bdc8a7d81dbf9be4b56b9a01ef403",
+    "source_fingerprint": "sha256:48eb999d87e094f359a891d8ec547180ce1e0c0b88b5d373c7f75aa13341ef0b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "7dff98c46cd7d1c3948a3d8d1b236b8ef63f03940e861be05c874b421854b48d",
       "plan.md": "a9957a1da3b97a024e5a1692c01a91c270b5d09f293a641f053b5c10dedb849b",
-      "tasks.md": "fd811baa5f7a6c72b74c5bfafb50202b33e88e17bdb77b637842f915f09f7f3f",
+      "tasks.md": "47d95fa5b845f420eb2d0e26f201517349f1ef9802db61544761d5618d50ec11",
       "implementation-summary.md": "5b0ba59d1df2c554ee46870b7e2aef4ff9d06ca55e5061a254dc2f9e457ee667"
     },
     "last_active_at": null

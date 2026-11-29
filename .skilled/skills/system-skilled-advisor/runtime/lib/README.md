@@ -107,6 +107,7 @@ lib/
 +-- error-diagnostics.ts
 +-- freshness.ts
 +-- generation.ts
++-- legacy-env-aliases.ts
 +-- metrics.ts
 +-- normalize-adapter-output.ts
 +-- policy-plan.ts

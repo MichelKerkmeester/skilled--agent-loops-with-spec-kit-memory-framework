@@ -211,7 +211,7 @@ Flags resolve from the live environment and from an optional config file at `.sk
 - **Environment**: set a flag inline (`SYSTEM_SKILL_ADVISOR_DISABLED=1 <command>`), for a session, or in your shell profile.
 - **Config file**: copy `hook-flags.env.example` to `hook-flags.env` beside it and uncomment the switches you want. The file is gitignored, uses the same `KEY=value` names, and a comment may follow a value after a space or tab, so the example's lines work as soon as you uncomment them. Re-enable a file-disabled hook for one session with e.g. `SYSTEM_SKILL_ADVISOR_DISABLED=0`.
 
-The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
+The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted. The kill switch SYSTEM_SKILL_ADVISOR_DISABLED stays the canonical name, and SYSTEM_SKILLED_ADVISOR_DISABLED, SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED and SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED work as aliases.
 
 A missing or unreadable file leaves every hook as the environment decides, so a broken file never switches a hook off by accident. Running `/doctor:env` shows where each switch is set and writes a config file here after your yes.
 

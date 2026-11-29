@@ -1,5 +1,5 @@
 ---
-title: "System Skill Advisor DB Path Policy"
+title: "System Skilled Advisor DB Path Policy"
 description: "Policy for the package-local skill graph SQLite database path required by ADR-001 constraint A."
 trigger_phrases:
   - "system skill advisor db path"
@@ -7,10 +7,10 @@ trigger_phrases:
   - "advisor database policy"
 importance_tier: "important"
 contextType: "implementation"
-version: 0.8.4.0
+version: 0.8.5.0
 ---
 
-# System Skill Advisor DB Path Policy
+# System Skilled Advisor DB Path Policy
 
 Open this when you need to confirm where `skill-graph.sqlite` must live, or when a launcher change or an override proposal puts that location in question.
 
@@ -79,9 +79,9 @@ This separation gives cleaner mutation scope:
 
 - `SYSTEM_SKILLED_ADVISOR_DB_DIR` is allowed for tests and disposable CI runs only.
 - The retired `MK_SKILL_ADVISOR_DB_DIR` name has no read site of its own.
-- The retired name reaches this variable only in a process that runs the env alias bridge (`.skilled/hooks/shared/env-aliases.cjs`) before the read, and only while `SYSTEM_SKILLED_ADVISOR_DB_DIR` is unset.
+- The retired name reaches this variable only in a process that runs both env alias bridges before the read: `.skilled/hooks/shared/env-aliases.cjs` rewrites `MK_SKILL_ADVISOR_DB_DIR` to `SYSTEM_SKILL_ADVISOR_DB_DIR`, and `.skilled/bin/lib/legacy-advisor-env.cjs` rewrites that to `SYSTEM_SKILLED_ADVISOR_DB_DIR`. Each hop applies only while its own target name is unset.
 
-The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
+The pre-rename `SYSTEM_SKILL_ADVISOR_DB_DIR` is still read while `SYSTEM_SKILLED_ADVISOR_DB_DIR` is unset.
 
 The override moves these advisor state files with the database, so a test or CI run keeps them out of the workspace and does not disturb the live advisor:
 

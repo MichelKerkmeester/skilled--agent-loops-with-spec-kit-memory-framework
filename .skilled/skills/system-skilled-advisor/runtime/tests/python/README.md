@@ -16,7 +16,7 @@ trigger_phrases:
 
 Current state:
 
-- Loads Python modules from `skill_advisor/scripts/` by file path.
+- Loads Python modules from `runtime/scripts/` by file path.
 - Exercises `analyze_prompt`, `analyze_batch`, `health_check`, `get_skills` and helper modules.
 - Reports pass and fail counts through a standalone Python test harness.
 

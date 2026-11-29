@@ -1,5 +1,5 @@
 // ───────────────────────────────────────────────────────────────
-// MODULE: System Skill Advisor Stress Vitest Config
+// MODULE: System Skilled Advisor Stress Vitest Config
 // ───────────────────────────────────────────────────────────────
 
 import { defineConfig } from 'vitest/config';

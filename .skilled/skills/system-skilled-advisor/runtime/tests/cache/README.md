@@ -13,7 +13,7 @@ trigger_phrases:
 
 ## 1. OVERVIEW
 
-`skill_advisor/tests/cache/` contains focused Vitest coverage for prompt-cache invalidation listener registration. The test verifies that importing the advisor brief module registers one listener per process and does not double-register through repeated imports.
+`tests/cache/` contains focused Vitest coverage for prompt-cache invalidation listener registration. The test verifies that importing the advisor brief module registers one listener per process and does not double-register through repeated imports.
 
 Current state:
 

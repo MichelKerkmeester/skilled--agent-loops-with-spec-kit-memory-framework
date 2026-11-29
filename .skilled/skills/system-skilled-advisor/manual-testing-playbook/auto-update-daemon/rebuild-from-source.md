@@ -6,7 +6,7 @@ trigger_phrases:
   - "rebuild from source"
   - "corrupt sqlite advisor"
   - "daemon recovery rebuild"
-version: 0.8.1.0
+version: 0.8.2.0
 id: AU-005
 category: auto_update_daemon
 stage: routing
@@ -59,10 +59,10 @@ printf 'corrupt' > /tmp/path-to-copy/.opencode/skills/system-skilled-advisor/run
 node .skilled/bin/skill-advisor.cjs advisor_status --workspace-root /tmp/path-to-copy --format json
 ```
 
-3. Trigger rebuild via scan:
+3. Trigger rebuild for the copy:
 
 ```text
-node .skilled/bin/skill-advisor.cjs skill_graph_scan --trusted --format json
+node .skilled/bin/skill-advisor.cjs advisor_rebuild --workspace-root /tmp/path-to-copy --trusted --format json
 ```
 
 4. Re-check status and call `advisor_recommend` for a known-routable prompt.
@@ -70,7 +70,7 @@ node .skilled/bin/skill-advisor.cjs skill_graph_scan --trusted --format json
 ### Expected Signals
 
 - Step 2 status shows `freshness: "unavailable"` or an explicit trust reason citing DB failure.
-- Step 3 scan completes without uncaught exceptions.
+- Step 3 rebuild completes without uncaught exceptions.
 - Step 4 post-rebuild status is `live` or `stale` and `advisor_recommend` returns recommendations for the touchstone prompt.
 - No stack trace in stderr and no prompt leakage in diagnostics.
 

@@ -1,7 +1,7 @@
 ---
 title: "Skill Advisor: Manual Testing Playbook"
 description: "Canonical sk-doc manual testing playbook for the Skill Advisor manual scenario corpus across the native command surface, runtime hooks, compatibility, daemon state, indexing, lifecycle, scorer and Python compatibility workflows."
-version: 0.8.21.0
+version: 0.8.22.0
 ---
 
 # Skill Advisor: Manual Testing Playbook
@@ -33,9 +33,9 @@ A scenario run is complete only after its `PASS`, `FAIL` or `SKIP` outcome, its 
 
 ## 1. OVERVIEW
 
-This playbook provides 53 scenario files across 9 categories, one of them a live conversation scenario, validating the Skill Advisor surface. Scenario IDs use a multi-prefix scheme: `NC` for the native command surface, `CL` for CLI hooks plus plugin behavior, `CP` for compatibility plus disable controls, `OP` for operator H5 states, `AU` for auto-update daemon behavior, `AI` for auto-indexing, `LC` for lifecycle routing, `SC` for scorer fusion and `PC` for Python compatibility.
+This playbook provides 54 scenario files across 9 categories, one of them a live conversation scenario, validating the Skill Advisor surface. Scenario IDs use a multi-prefix scheme: `NC` for the native command surface, `CL` for CLI hooks plus plugin behavior, `CP` for compatibility plus disable controls, `OP` for operator H5 states, `AU` for auto-update daemon behavior, `AI` for auto-indexing, `LC` for lifecycle routing, `SC` for scorer fusion and `PC` for Python compatibility.
 
-Coverage note (2026-05-07): the prior operator scenario corpus now lives under `manual-testing-playbook/` as the canonical manual validation package. Former `SAD-NNN` IDs are deprecated plus mapped to current feature files in section 18. The source root index describes 42 scenarios. The category tree holds 53 scenario files named by feature, none of them `NNN-*.md`, and still no `CL-002`. This root playbook reflects the live file inventory.
+Coverage note (2026-05-07): the prior operator scenario corpus now lives under `manual-testing-playbook/` as the canonical manual validation package. Former `SAD-NNN` IDs are deprecated plus mapped to current feature files in section 18. The source root index describes 42 scenarios. The category tree holds 54 scenario files named by feature, none of them `NNN-*.md`, and still no `CL-002`. This root playbook reflects the live file inventory.
 
 ### Realistic Test Model
 
@@ -127,7 +127,7 @@ Scenario verdict:
 
 ### Release Readiness Rule
 
-Release is `READY` only when all 53 scenario files are `PASS` or have an approved `SKIP` with a real blocker and no prompt-safety, rebuild, daemon, indexing, lifecycle, scorer or compatibility failure remains unresolved.
+Release is `READY` only when all 54 scenario files are `PASS` or have an approved `SKIP` with a real blocker and no prompt-safety, rebuild, daemon, indexing, lifecycle, scorer or compatibility failure remains unresolved.
 
 ---
 
@@ -150,7 +150,7 @@ This section records wave planning for the canonical Skill Advisor manual test p
 
 - **Wave 1**: `NC-001..NC-012` native command-surface behavior.
 - **Wave 2**: `CL-001`, `CL-005..CL-011` runtime hooks, the OpenCode plugin, CLI fallback and the goal plugin.
-- **Wave 3**: `CP-001..CP-004` compatibility and disable controls.
+- **Wave 3**: `CP-001..CP-005` compatibility and disable controls.
 - **Wave 4**: `OP-001..OP-003` H5 operator states.
 - **Wave 5**: `AU-001..AU-005` auto-update daemon behavior.
 - **Wave 6**: `AI-001..AI-007` auto-indexing behavior.
@@ -201,7 +201,7 @@ This category validates cli hooks and plugin scenarios `CL-001`, `CL-005..CL-011
 
 ## 9. COMPAT AND DISABLE
 
-This category validates compat and disable scenarios `CP-001..CP-004`.
+This category validates compat and disable scenarios `CP-001..CP-005`.
 
 | ID | Scenario | File |
 |---|---|---|
@@ -209,6 +209,7 @@ This category validates compat and disable scenarios `CP-001..CP-004`.
 | CP-002 | Force Local And Force Native Toggles | [002-force-local-force-native.md](compat-and-disable/force-local-force-native.md) |
 | CP-003 | Global Disable Flag | [003-global-disable-flag.md](compat-and-disable/global-disable-flag.md) |
 | CP-004 | Daemon Absent Fallback | [004-daemon-absent-fallback.md](compat-and-disable/daemon-absent-fallback.md) |
+| CP-005 | Legacy Name Acceptance | [005-legacy-name-acceptance.md](compat-and-disable/legacy-name-acceptance.md) |
 
 ---
 

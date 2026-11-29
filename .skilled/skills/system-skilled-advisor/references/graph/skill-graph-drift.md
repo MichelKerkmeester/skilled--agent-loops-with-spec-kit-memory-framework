@@ -7,7 +7,7 @@ trigger_phrases:
   - "skill graph rebuild"
 importance_tier: "normal"
 contextType: "implementation"
-version: 0.8.6.0
+version: 0.8.7.0
 ---
 
 # Skill Graph Drift Reconciliation
@@ -142,7 +142,7 @@ After hard reset, verify with `advisor_status` plus `skill_graph_validate` befor
 | Hash signature corruption | Daemon refuses to detect drift (signature unreadable) | Delete `.skill-graph.sig`. Daemon regenerates on next scan |
 | New skill added but never indexed | `skill_graph_query` returns empty for the new skill | Run `skill_graph_scan` manually. If still missing, verify the new graph-metadata.json passes JSON validation |
 | Drift after `git pull` brings new graph-metadata.json files | Common after upstream sync | Run `advisor_rebuild --force` once after `git pull` to re-sync |
-| Watcher fires repeatedly on the same file | Some editor saves trigger multiple change events | Daemon debounces (configurable). If debounce is too short, increase via `SYSTEM_SKILLED_ADVISOR_WATCH_DEBOUNCE_MS` env var |
+| Watcher fires repeatedly on the same file | Some editor saves trigger multiple change events | Daemon debounces (configurable). If debounce is too short, increase via `SPECKIT_SKILL_GRAPH_DEBOUNCE_MS` env var |
 
 ---
 

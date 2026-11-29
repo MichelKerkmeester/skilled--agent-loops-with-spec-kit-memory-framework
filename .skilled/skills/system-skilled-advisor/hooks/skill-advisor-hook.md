@@ -33,7 +33,7 @@ trigger_phrases:
   - "vibe advisor adapter"
 importance_tier: normal
 contextType: reference
-version: 3.6.26.0
+version: 3.6.27.0
 ---
 
 # Skill Advisor: Prompt Routing Context
@@ -46,7 +46,7 @@ version: 3.6.26.0
 
 The shared handler is the [Claude prompt handler](claude/user-prompt-submit.ts). It builds and renders the brief for the native prompt adapters. OpenCode uses its own prompt transform.
 
-The concern key is `skill-advisor`. Its switch is `SYSTEM_SKILL_ADVISOR_DISABLED`. `SYSTEM_HOOKS_DISABLED` disables all repository hooks.
+The concern key is `skill-advisor`. Its switch is `SYSTEM_SKILL_ADVISOR_DISABLED`. `SYSTEM_SKILLED_ADVISOR_DISABLED`, `SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED` and `SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED` work as aliases. `SYSTEM_HOOKS_DISABLED` disables all repository hooks.
 
 ---
 
@@ -130,6 +130,9 @@ The advisor is enabled by default. Set one of these switches to disable it.
 | Switch | Effect |
 |---|---|
 | `SYSTEM_SKILL_ADVISOR_DISABLED=1` | Disables the skill advisor across runtimes. |
+| `SYSTEM_SKILLED_ADVISOR_DISABLED=1` | Disables the skill advisor through a supported alias. |
+| `SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED=1` | Disables the skill advisor through a supported alias. |
+| `SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED=1` | Disables the skill advisor through a supported alias. |
 | `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1` | Disables the shared handler through a supported alias. |
 | `SYSTEM_HOOKS_DISABLED=1` | Disables all repository hooks. |
 

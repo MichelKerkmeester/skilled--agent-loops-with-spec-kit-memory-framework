@@ -66,6 +66,11 @@
   },
   {
     "workflowMode": "system-skilled-advisor",
+    "leafResourceId": "feature-catalog/cli-surface/legacy-name-compat.md",
+    "diskPath": "feature-catalog/cli-surface/legacy-name-compat.md"
+  },
+  {
+    "workflowMode": "system-skilled-advisor",
     "leafResourceId": "feature-catalog/cli-surface/skill-advisor-cli.md",
     "diskPath": "feature-catalog/cli-surface/skill-advisor-cli.md"
   },
@@ -363,6 +368,11 @@
     "workflowMode": "system-skilled-advisor",
     "leafResourceId": "manual-testing-playbook/compat-and-disable/global-disable-flag.md",
     "diskPath": "manual-testing-playbook/compat-and-disable/global-disable-flag.md"
+  },
+  {
+    "workflowMode": "system-skilled-advisor",
+    "leafResourceId": "manual-testing-playbook/compat-and-disable/legacy-name-acceptance.md",
+    "diskPath": "manual-testing-playbook/compat-and-disable/legacy-name-acceptance.md"
   },
   {
     "workflowMode": "system-skilled-advisor",

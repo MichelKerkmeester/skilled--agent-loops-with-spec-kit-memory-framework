@@ -42,6 +42,7 @@ _memory:
 | D-005 | Commit the packet on main before the worktree | Operator choice: one docs commit of the packet on main (not pushed), then the worktree branches from it. | None | Phase 001 T002 |
 | D-006 | Fallback on 429 or 402: cli-pi on DeepSeek V4.1 Flash at max | Operator choice: same model family, the ladder the bots build uses. | None | All phases |
 | D-007 | Swarm size: 4 parallel workers | Operator choice: parallel within a phase on non-overlapping file sets; phases stay in order. | None | All phases |
+| D-010 | Skill version: system-skilled-advisor goes to v2.1.0.0 (minor), not v3.0.0.0 | Operator choice: the aliases keep the old env names, socket and service id working, and the path consumers are internal, so the rename is not breaking. The operator sets `SKILL.md`'s version and writes the skill changelog with the v4.3.0.0 release notes. | The v3.0.0.0 (major) recommendation | The v4.3.0.0 changelog, outside this packet |
 <!-- /ANCHOR:operator-decisions -->
 
 ---

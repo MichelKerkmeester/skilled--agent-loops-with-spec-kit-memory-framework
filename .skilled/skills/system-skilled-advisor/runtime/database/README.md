@@ -22,7 +22,7 @@ The default database path is `.skilled/skills/system-skilled-advisor/runtime/dat
 
 Runtime state belongs to the standalone advisor package. Tests may override the directory with `SYSTEM_SKILLED_ADVISOR_DB_DIR`. The retired `MK_SKILL_ADVISOR_DB_DIR` name reaches it only through the env alias bridge. Operator documentation should treat the package-local path as canonical.
 
-The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
+The pre-rename `SYSTEM_SKILL_ADVISOR_DB_DIR` is still read while `SYSTEM_SKILLED_ADVISOR_DB_DIR` is unset.
 
 The override moves the launcher state file and bootstrap lock with the database. A test launcher then never overwrites the workspace launcher's state or contends for its lock. The same override moves the generation file and quarantine store out of `.skilled/skills/.state/advisor/`. [`db-path-policy.md`](../../references/config/db-path-policy.md) lists each file the override moves.
 

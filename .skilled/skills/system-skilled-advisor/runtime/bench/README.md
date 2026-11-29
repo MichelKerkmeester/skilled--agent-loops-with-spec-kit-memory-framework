@@ -13,7 +13,7 @@ trigger_phrases:
 
 ## 1. OVERVIEW
 
-`skill_advisor/bench/` contains benchmark suites and baseline data for advisor latency, scorer calibration, watcher behavior, hook brief signal quality, plus a recorded code-graph query latency baseline. These files are measurement assets, not production runtime modules.
+`runtime/bench/` contains benchmark suites and baseline data for advisor latency, scorer calibration, watcher behavior, hook brief signal quality, plus a recorded code-graph query latency baseline. These files are measurement assets, not production runtime modules.
 
 Current state:
 

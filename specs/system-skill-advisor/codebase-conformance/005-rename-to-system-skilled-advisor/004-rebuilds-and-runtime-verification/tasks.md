@@ -78,6 +78,25 @@ SK=.skilled/skills/system-spec-kit
 - [x] T020 Check frozen history has no diff (`../spec.md`). Verify: `git diff --stat <base>...HEAD -- specs ':!specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor' | wc -l` prints 0, and `git diff -M --stat <base>...HEAD -- '**/changelog/**' '**/benchmark/**' | grep -c '|  *[1-9]'` prints 0. Evidence: the specs check lists two files, both compiled-routing activation pointers under `specs/sk-doc/z_archive/.../013-live-activation/activation/` that the commit hook re-mints when hub docs change; they are live state, not authored history. The changelog check lists only the planned symlink rename of `.skilled/changelog/system-skill-advisor`. No authored history line changed.
 - [x] T021 Validate this packet (`spec.md`). Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $PKT/004-rebuilds-and-runtime-verification --strict --quiet` prints `RESULT: PASSED` on its first line. Evidence: validate printed `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
+---
+
+## Phase 4: Alignment Remediation
+
+The doc-alignment run (49 findings) and the Skilled-alignment run (38 findings) both checked this branch, and an earlier review found four more code defects. Every finding below was checked against the code before it was fixed.
+
+- [x] T022 Apply the literal fixes with the alignment command's own `apply-fixes.cjs`. Evidence: the doc run applied 28 of 28; the Skilled run applied 6 and skipped 1 already applied. E-03 was left out of the apply, because its suggested text makes `SYSTEM_SKILLED_ADVISOR_DISABLED` the primary switch while the code keeps `SYSTEM_SKILL_ADVISOR_DISABLED` canonical, and it was fixed by hand.
+- [x] T023 Fix the 21 judgment findings of the doc run with two Vibe workers. Evidence: every finding fixed and reviewed against the code; the four Copilot lines one worker reported as the same defect were removed too.
+- [x] T024 Scope the legacy socket probe by the old default database directory and prefer it only while the old launcher's lease names a live pid (`.skilled/bin/lib/launcher-ipc-bridge.cjs`). Evidence: the primary checkout's live old socket is `/tmp/system-skill-advisor/6e66e914176b/`, the hash of the old default directory, while the probe hashed the new one. The new tests fail without the fix and pass with it (8/8), and `legacyOwnerAlive` reads the primary's real old lease as alive.
+- [x] T025 Alias legacy env names again after the local env files load, before the repo defaults (`.skilled/bin/system-skilled-advisor-launcher.cjs`). Evidence: the new test, an env file holding `SYSTEM_SKILL_ADVISOR_TRUST_DEFAULT=untrusted`, fails without the fix and passes with it.
+- [x] T026 Point `replay-helpers.mjs` at the new folder, re-add the old-path ignore rules as a legacy block in `.gitignore`, read the legacy DB_DIR in the freshness doctor, name the new kill-switch spellings in the plugin's disabled reason, classify the old launcher name as stale in the orphan check, and test each one. Evidence: `loadCensus()` imports; all 17 ignored paths under the primary's old folder stay ignored; the plugin, orphan, freshness and Python tests pass.
+- [x] T027 Make every doc that lists the pre-rename forms say the kill switch keeps its name and list the three aliases. Evidence: every such sentence carries the clause, and no doc calls `SYSTEM_SKILL_ADVISOR_DISABLED` pre-rename or legacy.
+- [x] T028 Add the legacy-name catalog entry and playbook scenario CP-005, and move the counts with them. Evidence: catalog validator PASS, 0 violations; playbook validator PASS with 54 scenarios, 0 violations; the playbook inventory test moved from 53 to 54.
+- [x] T029 Rebuild the spec-kit CLI dist locally. Evidence: `npm run check` in `runtime/cli` exits 0.
+- [x] T030 Run probes P10 and P11 against the primary checkout. Evidence: both route to nothing on main (`72e5fd804c5`) as on the branch, so they predate the rename and are not fixed here.
+- [x] T031 Rerun the five suites and the alignment battery. Evidence: `scratch/alignment-remediation.txt`.
+
+Left as outside scope: S6 release coverage and the release-notes path (the operator writes the v4.3.0.0 notes), the skill version and changelog (D-010), `shadow-diff.md` (B-05, BAT-02), the gitignored `access-telemetry.json` reference (D-04, BAT-04), the ten pre-existing env tokens (ENV-01 to ENV-10), and probes P10, P11 and D-05.
+
 
 ---
 

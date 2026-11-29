@@ -1,7 +1,7 @@
 ---
 title: "Skill Advisor Install + Setup Guide"
 description: "Bootstrap, verification, runtime hooks, local scorer, rollback, operator notes and reference commands for the daemon-backed skill advisor CLI."
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # Skill Advisor Install + Setup Guide
@@ -175,7 +175,7 @@ Use rollback only long enough to diagnose or recover the daemon path.
 | `--force-local` | Python scorer flag: bypass the advisor and score locally. |
 | `--force-native` | Python scorer flag: require the advisor and fail prompt-safely. |
 
-The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, `/tmp/system-skill-advisor` and `system-skill-advisor.json`) are still accepted.
+The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, `/tmp/system-skill-advisor` and `system-skill-advisor.json`) are still accepted. The kill switch `SYSTEM_SKILL_ADVISOR_DISABLED` stays the canonical name, and `SYSTEM_SKILLED_ADVISOR_DISABLED`, `SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED` and `SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED` work as aliases.
 
 ```bash
 # Disable prompt-time advisor surfaces and native recommendation output.

@@ -6,7 +6,7 @@ trigger_phrases:
   - "plugin bridge"
   - "system-skilled-advisor plugin"
   - "skill advisor plugin"
-version: 0.8.4.0
+version: 0.8.5.0
 ---
 
 # OpenCode Plugin
@@ -21,7 +21,7 @@ Give OpenCode a first-class plugin that surfaces advisor output at prompt time w
 
 ### Core Behavior
 
-`.opencode/plugins/system-skilled-advisor.js` exports the plugin. It spawns `.skilled/bin/skill-advisor.cjs` for each advisor call, bounded at a 64 KiB stdin request, a 256 KiB stdout cap and a 2 KiB brief cap. The request carries at most the first 10,000 prompt characters, the most `advisor_recommend` accepts. A budget too small for any prompt spawns nothing. Cache TTL is 5 minutes. The live threshold pair is `confidenceThreshold: 0.8` and `uncertaintyThreshold: 0.35`. The CLI call times out after 2500 ms with SIGKILL escalation. Opt-out via `SYSTEM_SKILL_ADVISOR_HOOK_DISABLED=1` or `SYSTEM_SKILL_ADVISOR_PLUGIN_DISABLED=1` (with legacy `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1` and `SPECKIT_SKILL_ADVISOR_PLUGIN_DISABLED=1` aliases) or `enabled: false` in plugin config. The plugin renders through the shared `renderAdvisorBrief` contract loaded from the compiled package instead of pinning private handler paths. A degraded CLI answer, returned when the daemon is unreachable, is labeled `route: "cli-local-scorer"` and otherwise renders like any other recommendation.
+`.opencode/plugins/system-skilled-advisor.js` exports the plugin. It spawns `.skilled/bin/skill-advisor.cjs` for each advisor call, bounded at a 64 KiB stdin request, a 256 KiB stdout cap and a 2 KiB brief cap. The request carries at most the first 10,000 prompt characters, the most `advisor_recommend` accepts. A budget too small for any prompt spawns nothing. Cache TTL is 5 minutes. The live threshold pair is `confidenceThreshold: 0.8` and `uncertaintyThreshold: 0.35`. The CLI call times out after 2500 ms with SIGKILL escalation. Opt-out via `SYSTEM_SKILL_ADVISOR_DISABLED=1`, the canonical kill switch, or `enabled: false` in plugin config. The `SYSTEM_SKILLED_ADVISOR_*`, `SYSTEM_SKILL_ADVISOR_HOOK_DISABLED`, `SYSTEM_SKILL_ADVISOR_PLUGIN_DISABLED`, `SPECKIT_SKILL_ADVISOR_*` and `MK_SKILL_ADVISOR_*` forms are aliases, and any of them disables the whole advisor hook and plugin. The plugin renders through the shared `renderAdvisorBrief` contract loaded from the compiled package instead of pinning private handler paths. A degraded CLI answer, returned when the daemon is unreachable, is labeled `route: "cli-local-scorer"` and otherwise renders like any other recommendation.
 
 ### Fallback Directive
 

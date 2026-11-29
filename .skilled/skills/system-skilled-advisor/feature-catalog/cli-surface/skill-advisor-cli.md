@@ -6,7 +6,7 @@ trigger_phrases:
   - "advisor cli fallback"
   - "trusted mutation gate"
   - "SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED"
-version: 0.8.4.0
+version: 0.8.5.0
 ---
 
 # Daemon-backed skill-advisor CLI
@@ -27,7 +27,7 @@ Calls are untrusted by default. The mutation set is `advisor_rebuild`, `skill_gr
 
 `.skilled/bin/skill-advisor.cjs` defaults the socket dir to `/tmp/system-skilled-advisor`, walks the TypeScript source tree for mtimes and refuses stale dist with exit 69 (`SYSTEM_SKILLED_ADVISOR_CLI_DEV_ALLOW_STALE=1` or `SPECKIT_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE=1` override in development), and maps spawn failure to 75. The entrypoint shares the program taxonomy: 0 success, 1 runtime, 64 usage/validation/trust refusal, 69 protocol, 75 retryable. `--warm-only` (default via `SYSTEM_SKILLED_ADVISOR_CLI_WARM_ONLY` / `SPECKIT_SKILL_ADVISOR_CLI_WARM_ONLY`, or when any prompt-time marker is set: `SYSTEM_SKILLED_ADVISOR_CLI_PROMPT_TIME`, `SPECKIT_SKILL_ADVISOR_CLI_PROMPT_TIME`, `SPECKIT_CLI_PROMPT_TIME`, `OPENCODE_PROMPT_TIME`, `CLAUDE_CODE_PROMPT_TIME`) probes the socket and exits 75 instead of auto-spawning.
 
-The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, `/tmp/system-skill-advisor` and `system-skill-advisor.json`) are still accepted.
+The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, `/tmp/system-skill-advisor` and `system-skill-advisor.json`) are still accepted. The kill switch `SYSTEM_SKILL_ADVISOR_DISABLED` stays the canonical name, and `SYSTEM_SKILLED_ADVISOR_DISABLED`, `SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED` and `SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED` work as aliases.
 
 ### Stale-daemon compatibility retry
 

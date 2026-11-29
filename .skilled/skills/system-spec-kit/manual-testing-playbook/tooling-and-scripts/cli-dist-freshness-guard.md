@@ -1,7 +1,7 @@
 ---
 title: "429 -- CLI Dist-Freshness Guard Trip"
 description: "Manual check that a CLI shim refuses a stale dist entrypoint with exit 69 and a rebuild instruction, that the per-system dev-override env restores pass-through, and that the trip is fully reversible via content restore."
-version: 2.0.1.0
+version: 2.0.2.0
 id: tooling-and-scripts-cli-dist-freshness-guard
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -76,7 +76,7 @@ Capture, for every step in the Commands sequence above:
 
 ### Failure Triage
 
-A restored run that still exits 69 means the restore was not byte-exact — confirm `git diff` on the source file is empty — or another tracked source in the advisor's watched set genuinely changed and is newer than the compiled dist output; rebuild instead of restoring. If the diff is clean but the restored run still refuses, the on-disk hash cache next to the dist entry has no matching entry for the restored content yet; `touch` the dist entry (e.g. `dist/skill-advisor-cli.js`) so its mtime is newer than the restored source and re-run — no rebuild required. An untripped first run means the content append did not land (source unchanged) or the override env leaked into the shell.
+A restored run that still exits 69 means the restore was not byte-exact — confirm `git diff` on the source file is empty — or another tracked source in the advisor's watched set genuinely changed and is newer than the compiled dist output; rebuild instead of restoring. If the diff is clean but the restored run still refuses, the on-disk hash cache next to the dist entry has no matching entry for the restored content yet; `touch` the dist entry (e.g. `dist/runtime/skill-advisor-cli.js`) so its mtime is newer than the restored source and re-run — no rebuild required. An untripped first run means the content append did not land (source unchanged) or the override env leaked into the shell.
 
 ---
 
@@ -95,7 +95,6 @@ A restored run that still exits 69 means the restore was not byte-exact — conf
 |---|---|
 | `.skilled/skills/system-spec-kit/runtime/cli/lib/dist-freshness.cjs` | Shared `checkPackageFreshness()` module: mtime comparison, lazy same-session hash cache, `DIST_PACKAGES` registry (7 watched packages) |
 | `.skilled/bin/skill-advisor.cjs` | `ensureFreshDist` guard, exit 69, `SYSTEM_SKILLED_ADVISOR_CLI_DEV_ALLOW_STALE` |
-| `.skilled/bin/skill-advisor.cjs` | Same guard for skill-advisor, `SYSTEM_SKILLED_ADVISOR_CLI_DEV_ALLOW_STALE` |
 
 Provenance: manual only - git diff
 

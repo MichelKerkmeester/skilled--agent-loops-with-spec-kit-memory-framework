@@ -1,5 +1,5 @@
 ---
-title: "System Skill Advisor Runtime"
+title: "System Skilled Advisor Runtime"
 description: "Standalone package home for skill-advisor handlers, libraries, schemas, scripts, tests, benchmarks and database ownership."
 trigger_phrases:
   - "system skill advisor runtime"
@@ -7,7 +7,7 @@ trigger_phrases:
   - "advisor standalone package"
 ---
 
-# System Skill Advisor Runtime
+# System Skilled Advisor Runtime
 
 > Standalone advisor runtime for skill recommendation routing, freshness tracking and skill graph relationship queries.
 

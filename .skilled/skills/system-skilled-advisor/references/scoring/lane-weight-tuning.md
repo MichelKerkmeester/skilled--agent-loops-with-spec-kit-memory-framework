@@ -1,6 +1,6 @@
 ---
 title: "Lane Weight Tuning Guide"
-description: "Process, measurement methodology, decision framework, approval gates plus rollback criteria for changing scorer lane weights in system_skill_advisor."
+description: "Process, measurement methodology, decision framework, approval gates plus rollback criteria for changing scorer lane weights in system-skilled-advisor."
 trigger_phrases:
   - "lane weight tuning"
   - "scorer weight change"
@@ -8,7 +8,7 @@ trigger_phrases:
   - "lane ablation"
 importance_tier: "normal"
 contextType: "implementation"
-version: 0.8.6.0
+version: 0.8.7.0
 ---
 
 # Lane Weight Tuning Guide
@@ -112,7 +112,7 @@ Any "Defer" condition blocks the change. If improvements on some axes come with 
 
 Lane weight changes are governed work. The checklist:
 
-1. Open a spec packet under `.opencode/specs/` documenting the trigger condition, baseline measurement, proposed weights, plus expected impact.
+1. Open a spec packet under `specs/` documenting the trigger condition, baseline measurement, proposed weights, plus expected impact.
 2. Run the measurement chain in §3. Attach baseline + comparison JSON to the packet.
 3. Apply the §4 decision rubric. If any "Defer" condition fires, halt or document the tradeoff.
 4. Update synchronized docs in one commit:

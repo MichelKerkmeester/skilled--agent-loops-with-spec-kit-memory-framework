@@ -8,7 +8,7 @@ trigger_phrases:
   - "cross-runtime hook smoke"
 importance_tier: normal
 contextType: implementation
-version: 3.6.4.0
+version: 3.6.5.0
 ---
 
 # Skill Advisor Hook Validation Playbook
@@ -105,7 +105,7 @@ ls -la "${TMPDIR:-/tmp}"/speckit-skill-advisor-metrics/*.jsonl
 head -3 "${TMPDIR:-/tmp}"/speckit-skill-advisor-metrics/*.jsonl
 ```
 
-Then drive a prompt through any runtime hook (e.g. the Copilot deterministic smoke in Step 5), and confirm a fresh line appears in the sink and is reflected in the next `advisor_validate` telemetry rollup.
+Then drive a prompt through any runtime hook (e.g. the Claude hook in Step 5), and confirm a fresh line appears in the sink and is reflected in the next `advisor_validate` telemetry rollup.
 
 Pass condition: sinks are bounded (rotation/truncation visible), contain closed-label fields only, and are picked up by `advisor_validate` telemetry rollups.
 
@@ -130,21 +130,9 @@ One known work-intent prompt: `implement a TypeScript hook`
 | Runtime | Smoke |
 |---------|-------|
 | Claude | Start a prompt with the hook registered and confirm an advisor brief or documented no-op path |
-| Copilot | Trigger `userPromptSubmitted` with `SPECKIT_COPILOT_INSTRUCTIONS_PATH` pointed at a temp file; confirm stdout is `{}` and the file contains the managed advisor block |
 | OpenCode | Use native `UserPromptSubmit` (enable `[features].opencode_hooks` + `~/.opencode/hooks.json`) or the documented prompt-wrapper fallback, then confirm `additionalContext` |
 
-Copilot deterministic smoke:
-
-```bash
-export SPECKIT_COPILOT_INSTRUCTIONS_PATH="$(mktemp -d)/copilot-instructions.md"
-printf '%s' '{"prompt":"implement a TypeScript hook","cwd":"'"$PWD"'"}' | \
-  node .skilled/skills/system-spec-kit/runtime/dist/hooks/copilot/user-prompt-submit.js
-rg -n "SPEC-KIT-COPILOT-CONTEXT|Active Advisor Brief|Advisor:" "$SPECKIT_COPILOT_INSTRUCTIONS_PATH"
-```
-
-Expected: hook prints `{}` and the managed custom-instructions block carries the advisor brief.
-
-Pass condition: every runtime shows the same brief when the advisor is live, or a documented no-brief state. The shared render contract means OpenCode and OpenCode produce byte-identical brief bodies for equivalent input.
+Pass condition: every runtime shows the same brief when the advisor is live, or a documented no-brief state. The shared render contract means Claude and OpenCode produce byte-identical brief bodies for equivalent input.
 
 ### Step 6: Disable-Flag Verification
 
@@ -209,10 +197,10 @@ Pass condition: only closed labels appear in the metrics contract and the durabl
 ### Step 9: Rollback Drill
 
 1. Enable runtime hook registration.
-2. Confirm an advisor brief appears for a work-intent prompt; for Copilot confirm the managed custom-instructions block is refreshed.
+2. Confirm an advisor brief appears for a work-intent prompt.
 3. Set `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1`.
 4. Repeat the prompt.
-5. Confirm no advisor brief appears, no producer call occurs, and no new JSONL lines are written. For Copilot, also confirm the managed custom-instructions block is not rewritten while the flag is set.
+5. Confirm no advisor brief appears, no producer call occurs, and no new JSONL lines are written.
 6. Unset the flag.
 7. Repeat the prompt and confirm normal behavior returns.
 
@@ -226,11 +214,10 @@ Pass condition: rollback and re-enable need no state cleanup.
 |---------|------------|-----|
 | `workspaceRoot` missing from `advisor_recommend` / `advisor_validate` output | Handler not rebuilt or `workspaceRoot` resolver returning undefined | Rebuild the advisor runtime, confirm the request includes `workspaceRoot`, check the resolver in `.skilled/skills/system-skilled-advisor/runtime/lib/` |
 | `thresholdSemantics` absent from `advisor_validate` | Validator on a stale build or unified-builder path bypassed | Check `.skilled/skills/system-skilled-advisor/runtime/handlers/advisor-validate.ts` and confirm it imports the shared threshold contract |
-| Different brief bodies from OpenCode vs OpenCode for equivalent input | One path still routes through a custom formatter | Run Step 7 grep; any `formatAdvisorBrief`/`legacyAdvisorRender` hit is drift to fix |
+| Different brief bodies from Claude vs OpenCode for equivalent input | One path still routes through a custom formatter | Run Step 7 grep; any `formatAdvisorBrief`/`legacyAdvisorRender` hit is drift to fix |
 | No brief appears in any runtime | Disable flag set, advisor script missing, or prompt policy skipped | Unset `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED`, check `skill_advisor.py`, use a work-intent prompt |
-| Brief appears in Claude but not Copilot | Runtime registration drift or Copilot custom-instructions target mismatch | Check `.github/hooks/*.json`, `SPECKIT_COPILOT_INSTRUCTIONS_PATH`, and the managed block in `$HOME/.copilot/copilot-instructions.md` |
 | JSONL sink empty or unbounded | Metrics root misconfigured, no prompt hook ran in this checkout or rotation disabled | Check `TMPDIR`, run one prompt through the hook, confirm `.skilled/skills/system-skilled-advisor/runtime/lib/metrics.ts` sink wiring, and verify rotation bounds |
-| `freshness: "unavailable"` persists | Probe failure, missing graph, or corrupt generation counter | Check `.skilled/skills/.state/advisor/generation.json`, `skill-graph.sqlite`, and JSONL `errorCode` |
+| `freshness: "unavailable"` persists | Probe failure, missing graph, or corrupt generation counter | Check `.skilled/skills/.state/advisor/skill-graph-generation.json`, `skill-graph.sqlite`, and JSONL `errorCode` |
 | Fail-open rate exceeds 5% | Python missing, timeout, invalid JSON, SQLite busy or script missing | Inspect `speckit_advisor_hook_fail_open_total` by `errorCode`, then fix the top code |
 
 ---
@@ -245,7 +232,7 @@ Advisor hook validation evidence:
 - advisor_validate contract: PASS — workspaceRoot + thresholdSemantics + accepted/corrected/ignored totals present
 - durable JSONL diagnostics: PASS — bounded sinks, read back by advisor_validate across processes
 - opencode bridge smoke: PASS — shared renderAdvisorBrief path, 0.8 / 0.35 threshold contract
-- cross-runtime smoke: PASS or documented no-op for Claude, Copilot, OpenCode
+- cross-runtime smoke: PASS or documented no-op for Claude and OpenCode
 - disable flag: PASS — producer not called, no JSONL lines written
 - cross-consistency grep: PASS — no drift to legacy formatters
 - observability: PASS — metric labels closed, no prompt-bearing fields

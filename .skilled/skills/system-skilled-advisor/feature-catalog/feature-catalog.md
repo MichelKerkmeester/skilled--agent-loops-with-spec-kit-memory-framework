@@ -6,7 +6,7 @@ trigger_phrases:
   - "advisor feature catalog"
   - "native advisor features"
   - "skill advisor inventory"
-version: 0.8.10.0
+version: 0.8.11.0
 ---
 
 # Skill Advisor: Feature Catalog
@@ -17,7 +17,7 @@ This catalog is the current inventory for the skill advisor. The package source 
 
 ## 1. OVERVIEW
 
-The catalog covers 44 features across 7 groups. Group 01 owns daemon correctness. Groups 02-03 own the index and lifecycle surface that feeds the scorer. Group 04 owns scoring. Group 06 owns the command surface: the nine CLI commands plus the stable compat entrypoint. Groups 07-08 cover runtime integrations, OpenCode plugins and Python compatibility.
+The catalog covers 45 features across 7 groups. Group 01 owns daemon correctness. Groups 02-03 own the index and lifecycle surface that feeds the scorer. Group 04 owns scoring. Group 06 owns the command surface: the nine CLI commands, the stable compat entrypoint and legacy name compatibility. Groups 07-08 cover runtime integrations, OpenCode plugins and Python compatibility.
 
 > **Numbering note (gap-05).** The directory layout skips slot `05--*` between `scorer-fusion` and `cli-surface`. This is an intentional historical reservation from initial scaffold design that marked the boundary between the core scoring pipeline (groups 01-04) and the integration layer (groups 06-08). The gap is preserved to keep spec-folder cross-reference stability across packets. Do not renumber.
 
@@ -27,7 +27,7 @@ The catalog covers 44 features across 7 groups. Group 01 owns daemon correctness
 | [auto-indexing](../feature-catalog/auto-indexing) | 8 | Derived extraction, sanitizer, provenance, sync, anti-stuffing, DF/IDF corpus, doc-frontmatter harvest, private skill containment |
 | [lifecycle-routing](../feature-catalog/lifecycle-routing) | 2 | Age haircut, archive handling |
 | [scorer-fusion](../feature-catalog/scorer-fusion) | 9 | Lane fusion, projection, ambiguity, attribution, ablation, weights config, doctor command routing, executor delegation, pasted-reply stripping |
-| [cli-surface](../feature-catalog/cli-surface) | 10 | `advisor_recommend`, `advisor_rebuild`, `advisor_status`, `advisor_validate`, stable compat entrypoint, `skill_graph_scan`, `skill_graph_query`, `skill_graph_status`, `skill_graph_validate`, daemon-backed `skill-advisor` CLI |
+| [cli-surface](../feature-catalog/cli-surface) | 11 | `advisor_recommend`, `advisor_rebuild`, `advisor_status`, `advisor_validate`, stable compat entrypoint, legacy name compatibility, `skill_graph_scan`, `skill_graph_query`, `skill_graph_status`, `skill_graph_validate`, daemon-backed `skill-advisor` CLI |
 | [hooks-and-plugin](../feature-catalog/hooks-and-plugin) | 5 | The Claude hook, the OpenCode plugin, the `/goal` plugin, the Pi prompt advisor and the weak follow-up route-receipt guard |
 | [python-compat](../feature-catalog/python-compat) | 3 | Python CLI shim, regression suite, bench runner |
 
@@ -109,6 +109,7 @@ Baseline numbers (remediation SHA `97a318d83`):
 | `advisor_status` command | [cli-surface/advisor-status.md](../feature-catalog/cli-surface/advisor-status.md) |
 | `advisor_validate` command | [cli-surface/advisor-validate.md](../feature-catalog/cli-surface/advisor-validate.md) |
 | Stable `compat/index.ts` entrypoint | [cli-surface/compat-entrypoint.md](../feature-catalog/cli-surface/compat-entrypoint.md) |
+| Legacy name compatibility | [cli-surface/legacy-name-compat.md](../feature-catalog/cli-surface/legacy-name-compat.md) |
 | `skill_graph_scan` command | [cli-surface/skill-graph-scan.md](../feature-catalog/cli-surface/skill-graph-scan.md) |
 | `skill_graph_query` command | [cli-surface/skill-graph-query.md](../feature-catalog/cli-surface/skill-graph-query.md) |
 | `skill_graph_status` command | [cli-surface/skill-graph-status.md](../feature-catalog/cli-surface/skill-graph-status.md) |

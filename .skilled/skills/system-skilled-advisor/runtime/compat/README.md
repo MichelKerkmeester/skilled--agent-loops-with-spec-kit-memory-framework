@@ -12,7 +12,7 @@ trigger_phrases:
 
 ## 1. OVERVIEW
 
-`skill_advisor/compat/` provides the package-level compatibility export surface. It is separate from `lib/compat/`, which contains the lower-level status, contract and daemon probe helpers.
+`runtime/compat/` provides the package-level compatibility export surface. It is separate from `lib/compat/`, which contains the lower-level status, contract and daemon probe helpers.
 
 Current state:
 

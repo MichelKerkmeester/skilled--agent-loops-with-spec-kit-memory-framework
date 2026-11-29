@@ -52,7 +52,7 @@ legacy/
 Run from the repository root.
 
 ```bash
-cd .skilled/skills/system-spec-kit/runtime && npx vitest run skill_advisor/tests/legacy
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run test -- tests/legacy
 ```
 
 Expected result: all legacy advisor regression tests pass.

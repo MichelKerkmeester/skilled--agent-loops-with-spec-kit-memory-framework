@@ -1,5 +1,5 @@
 // ───────────────────────────────────────────────────────────────
-// MODULE: System Skill Advisor Vitest Config
+// MODULE: System Skilled Advisor Vitest Config
 // ───────────────────────────────────────────────────────────────
 
 import { mkdtempSync, rmSync } from 'node:fs';

@@ -68,8 +68,8 @@ skill-advisor/
 Allowed direction:
 
 ```text
-stress suites -> skill_advisor/handlers
-stress suites -> skill_advisor/lib
+stress suites -> handlers
+stress suites -> lib
 stress suites -> script and compatibility paths under test
 ```
 

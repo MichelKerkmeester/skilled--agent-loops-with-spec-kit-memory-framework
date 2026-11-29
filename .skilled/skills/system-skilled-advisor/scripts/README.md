@@ -1,10 +1,10 @@
 ---
-title: "Scripts: System Skill Advisor Doctor"
+title: "Scripts: System Skilled Advisor Doctor"
 description: "Read-only health check script for the system-skilled-advisor runtime build and its native runtime dependencies."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
-# Scripts: System Skill Advisor Doctor
+# Scripts: System Skilled Advisor Doctor
 
 ---
 

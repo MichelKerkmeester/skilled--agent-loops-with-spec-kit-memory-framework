@@ -22,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from unittest.mock import patch
 
 # ───────────────────────────────────────────────────────────────
 # 1. MODULE LOADING
@@ -3083,6 +3084,43 @@ def test_deep_loop_served_head():
         fail_test(name, f"wrong={wrong}")
 
 
+def test_legacy_env_alias_copy():
+    """The module copies a pre-rename env name onto its current name."""
+    legacy_name = "SYSTEM_SKILL_ADVISOR_PROBE_ALIAS"
+    current_name = "SYSTEM_SKILLED_ADVISOR_PROBE_ALIAS"
+
+    copied_label = "ENV-ALIAS-COPY: a pre-rename env name is copied to the current name"
+    with patch.dict(os.environ, {legacy_name: "legacy"}, clear=False):
+        os.environ.pop(current_name, None)
+        try:
+            load_module("skill_advisor_legacy_env_alias", "skill_advisor.py")
+            copied = os.environ.get(current_name)
+        except Exception as exc:
+            fail_test(copied_label, str(exc))
+            copied = None
+        else:
+            if copied == "legacy":
+                ok(copied_label, f"value={copied}")
+            else:
+                fail_test(copied_label, f"value={copied!r}")
+        assert copied == "legacy", f"{current_name}={copied!r}"
+
+    kept_label = "ENV-ALIAS-KEPT: the current env name wins when both names are set"
+    with patch.dict(os.environ, {legacy_name: "legacy", current_name: "current"}, clear=False):
+        try:
+            load_module("skill_advisor_legacy_env_alias_kept", "skill_advisor.py")
+            kept = os.environ.get(current_name)
+        except Exception as exc:
+            fail_test(kept_label, str(exc))
+            kept = None
+        else:
+            if kept == "current":
+                ok(kept_label, f"value={kept}")
+            else:
+                fail_test(kept_label, f"value={kept!r}")
+        assert kept == "current", f"{current_name}={kept!r}"
+
+
 def main():
     print("=" * 60)
     print("  SKILL ADVISOR AUTOMATED TEST SUITE (T243/T246)")
@@ -3112,6 +3150,7 @@ def main():
 
     test_deep_loop_gate_reads_prompt_head()
     test_deep_loop_served_head()
+    test_legacy_env_alias_copy()
 
     print(f"\nSummary: pass={passed}, fail={failed}")
     return 0 if failed == 0 else 1

@@ -30,7 +30,7 @@ intent_signals:
 
 <!-- Keywords: system-skilled-advisor, skill-advisor, advisor_recommend, advisor_status, advisor_rebuild, advisor_validate, skill_graph_scan, skill_graph_query, skill_graph_status, skill_graph_validate, skill_graph_propagate_enhances, cross-skill-edges, gate-2-routing, cli-front-door, daemon-cli, legacy-tool-bridge, skill-graph, pi prompt advisor, prompt-time brief, skill advice before the agent handles my prompt, advisor skipped my prompt, advisor skip my prompt -->
 
-# System Skill Advisor
+# System Skilled Advisor
 
 Routes non-trivial user requests to the right skill through the standalone Skill Advisor package and its CLI front door.
 
@@ -98,7 +98,7 @@ Exit codes:
 - When the daemon is unreachable, the CLI answers from the local Python scorer and marks the result degraded instead of failing the call.
 - `--format jsonl` renders one complete JSON payload on one stdout line. It is not streaming JSON Lines.
 - The CLI refuses a mutation unless `--trusted` or `SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED=1` is supplied, so mutation commands require the maintainer path. The daemon trusts what a caller asserts. A caller that asserts nothing gets `SYSTEM_SKILLED_ADVISOR_TRUST_DEFAULT`, which the launcher sets to trusted when it starts the daemon.
-- The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, `/tmp/system-skill-advisor` and `system-skill-advisor.json`) are still accepted.
+- The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, `/tmp/system-skill-advisor` and `system-skill-advisor.json`) are still accepted. The kill switch `SYSTEM_SKILL_ADVISOR_DISABLED` stays the canonical name, and `SYSTEM_SKILLED_ADVISOR_DISABLED`, `SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED` and `SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED` work as aliases.
 
 **Routing phrases come from `graph-metadata.json`.** The daemon routes from each skill's `graph-metadata.json` using `intent_signals` and `derived.trigger_phrases`.
 

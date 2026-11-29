@@ -9,7 +9,7 @@ trigger_phrases:
   - "cli vs mcp transport"
 importance_tier: important
 contextType: implementation
-version: 1.6.2.0
+version: 1.6.3.0
 ---
 
 # Daemon CLI Reference
@@ -131,7 +131,7 @@ The shim refuses a stale or missing dist entrypoint with exit `69`. Rebuild befo
 
 | CLI | Shim stale/missing message | Build recovery |
 | --- | --- | --- |
-| `skill-advisor.cjs` | `Run the skill-advisor TypeScript build.` | `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build` |
+| `skill-advisor.cjs` | `@spec-kit/system-skilled-advisor dist is stale. Rebuild with: cd .skilled/skills/system-skilled-advisor/runtime && npm run build` | `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build` |
 
 A development-only stale override exists for local loops, but should not be used in normal recovery: `SYSTEM_SKILLED_ADVISOR_CLI_DEV_ALLOW_STALE=1` or `SPECKIT_SKILL_ADVISOR_CLI_DEV_ALLOW_STALE=1`.
 

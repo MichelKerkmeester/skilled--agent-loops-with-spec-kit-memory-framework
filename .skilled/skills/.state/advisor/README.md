@@ -5,7 +5,7 @@ trigger_phrases:
   - "skill advisor runtime state"
   - "advisor generation metadata"
   - "skill graph daemon lease"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Skill Advisor Runtime State
@@ -55,7 +55,7 @@ The raw runtime data in this folder is git-ignored. Only this `README.md` is tra
 
 The layout above holds when `SYSTEM_SKILLED_ADVISOR_DB_DIR` is unset. When it is set, `skill-graph-generation.json` and its `.tmp` and `.lock` companions live in that directory, and the quarantine table lives in `skill-graph-quarantine.sqlite` there. Freshness pairs the generation counter with the database it describes. A sandboxed daemon that published into this folder would mark the live advisor `unavailable` when it shut down.
 
-The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
+The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted. The kill switch SYSTEM_SKILL_ADVISOR_DISABLED stays the canonical name, and SYSTEM_SKILLED_ADVISOR_DISABLED, SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED and SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED work as aliases.
 
 Example generation metadata:
 
