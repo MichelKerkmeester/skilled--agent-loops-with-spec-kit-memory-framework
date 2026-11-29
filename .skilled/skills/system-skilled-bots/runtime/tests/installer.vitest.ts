@@ -419,6 +419,15 @@ describe('preflight', () => {
     expectRefusal(world, world.input('digest', { seams: realChecker }), 'checker-failed');
   }, 60_000);
 
+  it('refuses a cron start under the floor at the real checker as the floor refusal', () => {
+    const world = installWorld();
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *'));
+    const { checker: _stub, ...realChecker } = world.seams;
+    const input = world.input('digest', { seams: realChecker });
+    expectRefusal(world, input, 'routine-floor-15-minutes');
+    expect(installSchedule(input)).toMatchObject({ detail: expect.stringMatching(/^bots\/digest\/BOT\.md: /) });
+  }, 60_000);
+
   it('refuses a posture the runner would refuse at the real checker, naming it', () => {
     const world = installWorld();
     writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'native'));

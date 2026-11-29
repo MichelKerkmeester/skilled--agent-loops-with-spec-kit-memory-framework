@@ -239,7 +239,13 @@ A rejected credential exits 1 and carries no name, as 011 chose. The secret reso
 
 ### 3.11 Phases 013 to 015
 
-These phases test, align and review. They add no refusal.
+These phases test, align and review. They add no refusal. 015 narrows one existing install refusal, so its row is here.
+
+| Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
+|------|-------|-------|------|------------------|--------|
+| `checker-failed` | Verb refusal | - | 4 `bots install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:602] |
+
+`bots install` returns `checker-failed` for a checker FAIL other than this bot's own floor line, which returns `routine-floor-15-minutes` as section 3.2 says.
 
 ---
 

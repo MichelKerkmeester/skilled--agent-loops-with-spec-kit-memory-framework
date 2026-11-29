@@ -592,6 +592,13 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
   const checked = seams.checker(checkoutRoot, env);
   if (checked.exitCode !== 0) {
     const failures = checked.lines.filter((line) => line.startsWith('FAIL:'));
+    // The checker's floor line for this bot is the refusal the floor branch below returns, so it is
+    // named here rather than folded into checker-failed.
+    const floorName = 'FAIL: routine-floor-15-minutes: ';
+    const ownFloor = `${floorName}bots/${input.botId}/BOT.md: `;
+    if (failures.length > 0 && failures.every((line) => line.startsWith(ownFloor))) {
+      return { ok: false, reason: 'routine-floor-15-minutes', detail: failures.map((line) => line.slice(floorName.length)).join('; ') };
+    }
     return { ok: false, reason: 'checker-failed', detail: failures.join('; ') || `exit ${checked.exitCode}` };
   }
   let bytes: Buffer;
