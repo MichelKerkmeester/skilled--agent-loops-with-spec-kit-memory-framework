@@ -163,9 +163,9 @@ The primary executor is `cli-mistral-vibe` on `deepseek-flash`, and a wave that 
 <!-- ANCHOR:pre-impl -->
 ## Pre-Implementation
 
-- [ ] CHK-001 [P0] T001 printed `0 0` and its `ls` exited 0 before any build wave started
-- [ ] CHK-002 [P0] T003 settled all seven inferred items, each with a `file:line`
-- [ ] CHK-003 [P1] T002's `scratch/surface.md` holds the full `bots --help` text
+- [x] CHK-001 [P0] T001 printed `0 0` and its `ls` exited 0 before any build wave started
+- [x] CHK-002 [P0] T003 settled all seven inferred items, each with a `file:line`
+- [x] CHK-003 [P1] T002's `scratch/surface.md` holds the full `bots --help` text
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -174,7 +174,7 @@ The primary executor is `cli-mistral-vibe` on `deepseek-flash`, and a wave that 
 ## Code Quality
 
 - [ ] CHK-010 [P0] The phase changes no runtime, CLI, crate, playbook, catalog, router or registry file: AC-013's diff check prints `0`
-- [ ] CHK-011 [P0] Every refusal name and `--flag` in the guides exists in the code: V-005's third number is `0`
+- [x] CHK-011 [P0] Every refusal name and `--flag` in the guides exists in the code: V-005's third number is `0`
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -183,9 +183,9 @@ The primary executor is `cli-mistral-vibe` on `deepseek-flash`, and a wave that 
 ## Testing Checklist
 
 - [ ] CHK-020 [P0] Every row in `acceptance-criteria.md` reads `Met` or `Waived`
-- [ ] CHK-021 [P0] V-007 prints `0 true true`
-- [ ] CHK-022 [P0] V-008 prints `clean` and no `loaded` or `file` line
-- [ ] CHK-023 [P1] `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` ends with `test result: ok`
+- [x] CHK-021 [P0] V-007 prints `0 true true`
+- [x] CHK-022 [P0] V-008 prints `clean` and no `loaded` or `file` line
+- [x] CHK-023 [P1] `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` ends with `test result: ok`
 <!-- /ANCHOR:testing -->
 
 ---
@@ -201,8 +201,8 @@ N/A: this phase fixes no finding.
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-030 [P0] No transcript names the real state root or `--store keychain`: AC-008's `rg` prints `0` for every file
-- [ ] CHK-031 [P1] No guide or evidence file holds a key or a token: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md $E` prints nothing
+- [x] CHK-030 [P0] No transcript names the real state root or `--store keychain`: AC-008's `rg` prints `0` for every file
+- [x] CHK-031 [P1] No guide or evidence file holds a key or a token: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md $E` prints nothing
 <!-- /ANCHOR:security -->
 
 ---
@@ -210,9 +210,9 @@ N/A: this phase fixes no finding.
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-040 [P0] Neither guide holds a spec id, a `specs/` path or phase talk: AC-004 prints `0` for each file
-- [ ] CHK-041 [P1] `evidence/claim-review.md` reads `0` wrong and `evidence/voice.md` reads `publish` for both guides
-- [ ] CHK-042 [P1] `README.md` and `SKILL.md` each link both guides
+- [x] CHK-040 [P0] Neither guide holds a spec id, a `specs/` path or phase talk: AC-004 prints `0` for each file
+- [x] CHK-041 [P1] `evidence/claim-review.md` reads `0` wrong and `evidence/voice.md` reads `publish` for both guides
+- [x] CHK-042 [P1] `README.md` and `SKILL.md` each link both guides
 <!-- /ANCHOR:docs -->
 
 ---
@@ -220,8 +220,8 @@ N/A: this phase fixes no finding.
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-050 [P1] The guides sit at the skill root, outside every mode's `references/`, and `leaf-manifest.json` is unchanged
-- [ ] CHK-051 [P1] `scratch/` holds only working notes and the harness, and no guide links into it
+- [x] CHK-050 [P1] The guides sit at the skill root, outside every mode's `references/`, and `leaf-manifest.json` is unchanged
+- [x] CHK-051 [P1] `scratch/` holds only working notes and the harness, and no guide links into it
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -231,9 +231,9 @@ N/A: this phase fixes no finding.
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 9 | [ ]/9 |
-| P1 Items | 7 | [ ]/7 |
-| P2 Items | 0 | [ ]/0 |
+| P0 Items | 9 | 7/9 |
+| P1 Items | 7 | 7/7 |
+| P2 Items | 0 | 0/0 |
 
 **Verification Date**: 2026-11-29
 <!-- /ANCHOR:summary -->
