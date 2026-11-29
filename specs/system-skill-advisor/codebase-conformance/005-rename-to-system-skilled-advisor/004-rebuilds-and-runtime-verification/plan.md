@@ -95,7 +95,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 - **Entry condition**: the phase 003 check passes and dependencies are installed in the workspace.
 - **Observable check**: T003 to T007 exit 0 in order, `scratch/suite-results.txt` shows no new failure, the four doctor checks report no drift, `scratch/runtime-brief.txt` holds six `brief: yes` lines, CI is green and T012 prints 0.
-- **If decision D-001 is answered "rename"**: T016 checks each runtime twice, once with a client that still uses the old socket directory, service name, plugin id and environment names and once with the new ones, and both must show the brief while the compatibility window is open.
+- **Because D-001 was answered "rename" (D-004 permanent fallback)**: T016 checks each runtime twice, once with a client that still uses the old socket directory, service name, plugin id and environment names and once with the new ones, and both must show the brief while the compatibility window is open.
 - **Comment rule**: no spec path, packet or phase number, task id, requirement id or decision id goes into a code comment. A comment keeps the durable reason only.
 <!-- /ANCHOR:phases -->
 

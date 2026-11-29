@@ -95,7 +95,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 - **Entry condition**: D-001 and D-002 are answered, the workspace is clean, no launcher process runs from it and `scratch/baseline.txt` exists.
 - **Observable check**: `test ! -e .skilled/skills/system-skill-advisor` exits 0, the T017 loop prints 11 `ok` lines, the three identity commands print the new id and the T016 residue is KEEP lines only.
-- **If decision D-001 is answered "rename"**: T011 and T015 also rename the socket directory default in `hooks/lib/skill-advisor-cli-fallback.ts:92`, the `serviceName` at launcher line 936 and the plugin ids at plugin lines 39, 168 and 1715, and K1 to K3 leave the KEEP classes for this phase.
+- **Because D-001 was answered "rename" (D-004 permanent fallback)**: T011 and T015 also rename the socket directory default in `hooks/lib/skill-advisor-cli-fallback.ts:92`, the `serviceName` at launcher line 936 and the plugin ids at plugin lines 39, 168 and 1715, and K1 to K3 leave the KEEP classes for this phase.
 - **Comment rule**: no spec path, packet or phase number, task id, requirement id or decision id goes into a code comment. A comment keeps the durable reason only.
 <!-- /ANCHOR:phases -->
 

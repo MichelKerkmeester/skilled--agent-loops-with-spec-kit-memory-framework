@@ -94,7 +94,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 - **Entry condition**: the phase 002 check passes.
 - **Observable check**: the T008 residue is KEEP lines only, T003 prints 1, T009 shows no difference and T010 prints the baseline counts.
-- **If decision D-001 is answered "rename"**: T005 and T006 also update the prose that names the socket directory, the service name, the plugin ids and the environment variables, and a note on the compatibility window is added to `SKILL.md` and `INSTALL-GUIDE.md`.
+- **Because D-001 was answered "rename" (D-004 permanent fallback)**: T005 and T006 also update the prose that names the socket directory, the service name, the plugin ids and the environment variables, and a note on the compatibility window is added to `SKILL.md` and `INSTALL-GUIDE.md`.
 - **Comment rule**: no spec path, packet or phase number, task id, requirement id or decision id goes into a code comment. A comment keeps the durable reason only.
 <!-- /ANCHOR:phases -->
 

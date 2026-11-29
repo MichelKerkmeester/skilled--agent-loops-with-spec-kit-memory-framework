@@ -195,7 +195,7 @@
     ],
     "causal_summary": "The folder name, the `SKILL.md` `name` and the graph-metadata `skillid` must match, and sk-doc's `validatenamematchesfolder` rejects a mismatch",
     "created_at": "2026-11-29T11:38:16Z",
-    "last_save_at": "2026-11-29T11:52:47.102Z",
+    "last_save_at": "2026-11-29T12:38:29.306Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,12 +205,12 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:31a6938de93535486ed5fb3a173a4b1e1ffee9f1600a979c2ea145620ac52f16",
+    "source_fingerprint": "sha256:f7588e221a35f41ee742a1367eb22cc07347d31e0d430ef54e6f94512c6f9d18",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "04589058e410d83352acf4ffcec327eaf6d1a142de8483dc96a28a339d0719fe",
-      "plan.md": "3749a72762483e2b5beb10c323b71d371dd21ac15fcb3e89a804756bbe7e29ae",
-      "tasks.md": "ca0f5928682aae129d8d3d1ff90da669939e3bad5b51d01c2b1969a6c0197192",
+      "spec.md": "ddceb693590417724b1644317f0001f23779c1ee93c6f842bf7941fc6b4377c8",
+      "plan.md": "24bcf484230442a788bc3a4ab7e9cd726aef19f8d32a71b616471cdd016fde84",
+      "tasks.md": "a8a519c0f4a5a4d78616fb30132ab551a9f55161f4f868e30f19c38a52a855c2",
       "implementation-summary.md": "f4cae3fc91d1f85189da81587c042ba3466cb50fece10fdeb9d380f5d3b713b3"
     },
     "last_active_at": null

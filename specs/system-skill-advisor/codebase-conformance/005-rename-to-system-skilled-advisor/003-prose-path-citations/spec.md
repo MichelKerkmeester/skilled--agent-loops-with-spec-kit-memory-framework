@@ -196,7 +196,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:questions -->
 ## 10. OPEN QUESTIONS
 
-- Should prose that describes the K1 to K4 identifiers say they are legacy names? The plan leaves that prose unchanged; adding the explanation is a separate change the operator may ask for.
+- Prose that describes the protocol identifiers names the new form and says the old form is still accepted, per D-001 and D-004.
 - None other. The file list is complete as of 2026-11-29 and T002 regenerates it.
 <!-- /ANCHOR:questions -->
 

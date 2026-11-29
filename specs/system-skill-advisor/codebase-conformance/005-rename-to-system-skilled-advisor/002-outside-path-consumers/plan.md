@@ -37,7 +37,7 @@ The 115 files are edited by class, silent failures first because nothing will re
 ### Definition of Ready
 - [ ] The phase 001 check passes: `test ! -e .skilled/skills/system-skill-advisor; echo $?` prints 0
 - [ ] `scratch/scope-files.txt` is regenerated
-- [ ] D-001 carries an answer
+- [x] D-001 carries an answer
 
 ### Definition of Done
 - [ ] Every row of `acceptance-criteria.md` is `Met`
@@ -97,7 +97,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 - **Entry condition**: the phase 001 check passes and D-001 is answered.
 - **Observable check**: the T017 residue is KEEP lines and the four regenerated files only, T018 exits 0 for every edited shell, JavaScript and workflow file, and T019 prints 0.
-- **If decision D-001 is answered "rename"**: T008 and T013 also rename the socket default and the service id in `launcher-ipc-bridge.cjs`, `skill-advisor.cjs:25`, `socket-server.ts:32` and `sweep-lane-residue.mjs`, each accepting both names for the compatibility window. A new first task inventories `SYSTEM_SKILL_ADVISOR_*` (118 files) and `system_skill_advisor` (16 files), because 46 of those files are in no scope list.
+- **Because D-001 was answered "rename" (D-004 permanent fallback)**: T008 and T013 also rename the socket default and the service id in `launcher-ipc-bridge.cjs`, `skill-advisor.cjs:25`, `socket-server.ts:32` and `sweep-lane-residue.mjs`, each accepting both names for the compatibility window. A new first task inventories `SYSTEM_SKILL_ADVISOR_*` (118 files) and `system_skill_advisor` (16 files), because 46 of those files are in no scope list.
 - **Comment rule**: no spec path, packet or phase number, task id, requirement id or decision id goes into a code comment. A comment keeps the durable reason only.
 <!-- /ANCHOR:phases -->
 

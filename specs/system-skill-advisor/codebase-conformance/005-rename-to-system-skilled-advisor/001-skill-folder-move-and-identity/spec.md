@@ -105,7 +105,7 @@ $ jq -r .name .skilled/skills/system-skill-advisor/runtime/package.json
 - Hand edits to `leaf-manifest.json`, `leaf-aliases.json`, `runtime/scripts/skill-graph.json` and `runtime/dist/` - phase 004 regenerates them
 - `runtime/scripts/routing-accuracy/command-routing-baseline.json`, `changelog/` and `benchmark/` - captured history
 - Prose inside the folder - phase 003
-- The protocol identifiers of D-001 - kept unless the operator answers "rename"
+- Removing the legacy protocol names: D-001 "rename" with D-004 keeps them as permanent fallbacks
 
 ### Files to Change
 

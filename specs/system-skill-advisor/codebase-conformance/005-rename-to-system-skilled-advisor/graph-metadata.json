@@ -54,7 +54,6 @@
       ".skilled/bin/system-skill-advisor-launcher.cjs",
       ".opencode/plugins/system-skill-advisor.js",
       "001-skill-folder-move-and-identity/scratch/scope-symlinks.txt",
-      "barter/ai-speckit/overlays/overlay-manifest.json",
       "runtime/package.json",
       "001-skill-folder-move-and-identity/scratch/scope-files.txt",
       "002-outside-path-consumers/scratch/scope-files.txt",
@@ -63,7 +62,8 @@
       ".opencode/plugins/tests/system-skill-advisor.test.cjs",
       "research/deep-research-config.json",
       "001-skill-folder-move-and-identity/tasks.md",
-      "002-outside-path-consumers/tasks.md"
+      "002-outside-path-consumers/tasks.md",
+      "003-prose-path-citations/tasks.md"
     ],
     "entities": [
       {
@@ -124,12 +124,6 @@
         "name": "scope-symlinks.txt",
         "kind": "file",
         "path": "001-skill-folder-move-and-identity/scratch/scope-symlinks.txt",
-        "source": "derived"
-      },
-      {
-        "name": "overlay-manifest.json",
-        "kind": "config",
-        "path": "barter/ai-speckit/overlays/overlay-manifest.json",
         "source": "derived"
       },
       {
@@ -209,11 +203,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The advisor skill is named `system-skill-advisor`, while its siblings are `system-skilled-bots` and `system-skilled-doctor`",
     "created_at": "2026-11-29T07:42:19Z",
-    "last_save_at": "2026-11-29T12:34:55.250Z",
+    "last_save_at": "2026-11-29T12:39:22.039Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -224,12 +224,12 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:4c35114c28cae102ebc0eda315429aa4b0f2058a91dff133e2625e53a01b826a",
+    "source_fingerprint": "sha256:932a5a4beb5894678a97adc43e433c9a2a999c1f2164bd741a3e1f63fd6254f2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "c8c3db40ddb55c5b2144d66bd197a0b5561d7781211b327517618aa866c9246c",
-      "plan.md": "5b897a72f21f56f52b62e1b2df7997a1b2b570b2852779827e336f7e12839005",
-      "tasks.md": "67f45966b8f21ede817e105ca1b9e4776e11c07c24c56e7940d8ed2a17ae6deb",
+      "spec.md": "ec1cd0cf49c9d2e6a6740bf08d85b3f48a4c3c467d1a7e2cda204bdbfb0ffb5c",
+      "plan.md": "89079d10bb74b686ce8094787c9e1d002519e96e654df0adedb3dfc3e86c7b6c",
+      "tasks.md": "1555958c6062ece1e34d66a700fc7f0d31d09a67711593f7668484e13c0d7f05",
       "decision-record.md": "0ff463ae326f24c2f958fd6154d1a6cea1aeb833af290259461d7c847164465f",
       "implementation-summary.md": "4413b2c20f4040919df6b69df562097466e0b93174096f5fa956c34ba2a31d75",
       "research/research.md": "b1bcef166d29b32f37b2f49564fe156bf1c21d3f786dd768b0885e053b8ab0ea"

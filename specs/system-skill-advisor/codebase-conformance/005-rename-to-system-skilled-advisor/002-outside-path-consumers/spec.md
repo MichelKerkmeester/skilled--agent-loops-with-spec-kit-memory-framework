@@ -98,7 +98,7 @@ $ grep -E '^\.github/' scratch/scope-files.txt
 ### Out of Scope
 - `trigger-index.json`, `corpus-manifest.json`, `generation-diagnostics.json` and `phrase-variants.json` - phase 004 regenerates them
 - Existing rows of `cite-drift-redirects.json` and `relocation-ledger.json`, historical rows of the two sk-doc snapshots and the `anchor-repair-sample` fixtures - captured history
-- Environment variable names and the `system_skill_advisor` token - class K4, kept
+- Removing the legacy environment names and the `system_skill_advisor` token: under D-001 and D-004 they are renamed and the old forms stay accepted as K4 fallbacks
 
 ### Files to Change
 

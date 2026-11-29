@@ -81,7 +81,7 @@ The 1,977 is the count of matching lines in the 508 live files once the five reg
 ### Out of Scope
 - The short `skill-advisor` token - `.skilled/bin/skill-advisor.cjs`, `/doctor:skill-advisor`, `skill-advisor-hook.md`, the `.skilled/hooks/skill-advisor/` directory and the `Bash(node .skilled/bin/skill-advisor.cjs *)` permission rule keep their names.
 - Frozen history - `specs/` (15,629 files), changelog contents, benchmark reports and captured baselines record what was true at the time and stay unchanged.
-- The runtime-protocol identifiers under decision D-001 - the plan keeps them as legacy names until the operator answers.
+- Removing the legacy protocol names: under D-001 "rename" and D-004 "permanent fallback" the new names are canonical and the old ones stay accepted forever.
 
 ### Files to Change
 
@@ -148,7 +148,7 @@ The 1,977 is the count of matching lines in the 508 live files once the five reg
 <!-- ANCHOR:questions -->
 ## 7. OPEN QUESTIONS
 
-- D-001, open: are the long-name runtime-protocol identifiers kept as legacy names or renamed with a compatibility window? See `decision-record.md`. Blocks phase 001.
+- D-001, decided: the protocol identifiers are renamed, and D-004 keeps the old names as a permanent fallback. See `decision-record.md` and `plan.md` section 4.1.
 - D-002, open: does the build run in a git worktree or on the current branch? See `decision-record.md`. Blocks phase 001.
 - Which code reads the deep-loop `driftGuard` field at run time? Carried as phase 002 task T003.
 - Which command refreshes the sk-doc code-folder snapshots? Carried as phase 002 task T004.

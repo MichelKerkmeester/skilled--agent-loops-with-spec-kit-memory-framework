@@ -39,7 +39,7 @@ T001 to T010 are the research run and are done. T011 to T020 are the rename prog
 - [x] T002 Initialize the research state (`research/deep-research-config.json`). Verify: `ls research/deep-research-state.jsonl` prints the path.
 - [x] T003 Confirm the executor is present (`codex`). Verify: `codex --version` prints `codex-cli 0.170.0`.
 - [x] T011 Plan the rename as five phase children with a scope list each (`plan.md`). Verify: `ls -d 00?-*/ | wc -l` prints 5.
-- [ ] T012 Record the operator's answer to D-001, keep or rename the protocol identifiers (`decision-record.md`). Verify: `rg -c '^\| D-001 \| Open' decision-record.md` prints nothing and exits 1.
+- [x] T012 Record the operator's answer to D-001, keep or rename the protocol identifiers (`decision-record.md`). Verify: `rg -c '^\| D-001 \| Open' decision-record.md` prints nothing and exits 1.
 - [ ] T013 Record the operator's answer to D-002, worktree or current branch (`decision-record.md`). Verify: `rg -c '^\| D-002 \| Open' decision-record.md` prints nothing and exits 1.
 <!-- /ANCHOR:phase-1 -->
 
