@@ -1,3 +1,14 @@
+---
+title: "Archive Note [system-skilled-advisor/z_archive/007-skill-advisor-production-hardening/README]"
+description: "Archived phase parent for advisor plugin hardening and safety: deferred remediation, telemetry, plugin hardening, standards alignment."
+trigger_phrases:
+  - "advisor production hardening archive"
+  - "advisor plugin hardening"
+  - "advisor telemetry remediation history"
+importance_tier: "normal"
+contextType: "general"
+---
+
 # 006-skill-advisor / 007-skill-advisor-production-hardening: Plugin hardening + safety
 
 Deferred remediation, telemetry, plugin hardening, standards alignment.

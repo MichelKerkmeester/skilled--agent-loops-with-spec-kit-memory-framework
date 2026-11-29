@@ -1,3 +1,14 @@
+---
+title: "Archive Note [system-skilled-advisor/z_archive/004-skill-graph/README]"
+description: "Archived phase parent for the skill graph infrastructure: metadata, structural migration, daemon and advisor unification, extraction."
+trigger_phrases:
+  - "skill graph infrastructure archive"
+  - "skill graph metadata migration"
+  - "advisor package extraction history"
+importance_tier: "normal"
+contextType: "general"
+---
+
 # 006-skill-advisor / 004-skill-graph: Skill graph infrastructure
 
 Metadata, structural migration, daemon/advisor unification, extraction.
