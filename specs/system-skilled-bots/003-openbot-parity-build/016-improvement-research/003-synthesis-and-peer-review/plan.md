@@ -90,14 +90,14 @@ The dispatch starts with no prior context and is told to do this.
 - Check that no child row was dropped without a stated reason.
 - Check that no row reopens D1 to D6 and no row lets a bot drive another bot.
 - Write only `research/peer-review.md`, and stay read-only on every other file.
-- Record a findings table `| ID | Severity | Location | Finding | Fix |` with ids `PR-01` upward, then one line `Verdict: PASS` or `Verdict: REVISE`.
+- Record a findings table `| ID | Severity | Location | Finding | Fix |` with ids `PR-01` upward, then one line `Verdict: PASS` or `Verdict: REVISE`. On `Verdict: PASS`, end the record with the line `Final verdict: PASS`. On `Verdict: REVISE`, write no `Final verdict:` line; the re-check writes it.
 
 ### Record formats
 
 Three records carry this phase.
 
 - **The synthesis**, `research/research.md`. Its `## Recommendations` section holds one table under the header row `| ID | Opportunity | Area | Value | Cost | Evidence | Plan seed |`. Each row keeps the id of the child row it came from, `IO-nn` from child 001 or `WF-nn` from child 002, ranked by value against cost across both runs. Two child rows that propose the same change merge into one row that keeps the higher-ranked id and names the other in its Evidence cell.
-- **The peer review**, `research/peer-review.md`. A findings table `| ID | Severity | Location | Finding | Fix |` with ids `PR-01` upward, then one line `Verdict: PASS` or `Verdict: REVISE`. After a revision pass the re-check appends `Re-check verdict: PASS` or `Re-check verdict: FAIL`. The record ends with exactly one line `Final verdict: PASS` or `Final verdict: FAIL`. A `FAIL` holds this child for the operator.
+- **The peer review**, `research/peer-review.md`. A findings table `| ID | Severity | Location | Finding | Fix |` with ids `PR-01` upward, then one line `Verdict: PASS` or `Verdict: REVISE`. After a revision pass the re-check appends `Re-check verdict: PASS` or `Re-check verdict: FAIL`. The record ends with exactly one line `Final verdict: PASS` or `Final verdict: FAIL`. A `FAIL` holds this child for the operator. On `Verdict: PASS`, end the record with the line `Final verdict: PASS`. On `Verdict: REVISE`, write no `Final verdict:` line; the re-check writes it.
 - **The dispatch record**, `### Dispatches` in `implementation-summary.md`. Header `| Step | Agent | Model | Effort | Returned |`, rows `synthesis`, `review` and, when they ran, `revision` and `re-check`, each with the model and effort exactly as passed. The synthesis agent's model is `fable` at `high`. The reviewer is the `opus-high` agent, model `opus` at `high`, the short name of the `claude-opus-5-5` its definition pins.
 <!-- /ANCHOR:architecture -->
 

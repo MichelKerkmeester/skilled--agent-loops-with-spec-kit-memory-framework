@@ -103,7 +103,7 @@ Child 001 preview, `topic_digest` `9ed7813494413629d76a873ec06dea333be74a1577a27
 | Lineage | Kind | Command | Iterations | Model | Effort | Sandbox | Permission | sandboxEnforcement | effortApplied |
 |---|---|---|---|---|---|---|---|---|---|
 | fable | cli-claude-code | `claude -p <prompt digest> --model claude-fable-5-2 --permission-mode bypassPermissions --output-format stream-json --verbose --effort medium` | 5 | claude-fable-5-2 | medium | danger-full-access | bypassPermissions | none | flag |
-| vibe | cli-mistral-vibe | not built by the preview, by design | 10, from the budget table (`vibe=10`) | deepseek-flash, from the matrix | max, the roster row | none passed | none | none: `--auto-approve`, post-hoc containment only | none |
+| vibe | cli-mistral-vibe | not built by the preview, by design | 10, from the `aggregate_budget.upper_bound.per_lineage` entry for `vibe`, whose `base_cost_units` reads 10 | deepseek-flash, from the matrix | max, the roster row | none passed | none | none: `--auto-approve`, post-hoc containment only | none |
 
 Both previews warned "2 lineages share 0 open seed nodes, so 2 lineages get no seed share": the frontier is seeded after the preview, so every frontier scope is empty there [SOURCE: .skilled/commands/deep/research.md:147].
 

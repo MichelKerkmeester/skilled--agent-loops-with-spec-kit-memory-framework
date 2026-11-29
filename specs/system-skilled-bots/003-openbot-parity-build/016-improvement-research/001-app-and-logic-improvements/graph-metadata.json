@@ -196,7 +196,7 @@
     ],
     "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but no phase looks across the finished surface for what an operator would still want improved",
     "created_at": "2026-11-29T14:31:23Z",
-    "last_save_at": "2026-11-29T15:57:00.642Z",
+    "last_save_at": "2026-11-29T16:10:45.330Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,12 +207,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:040638dea14c6b73d7f7e3018d986ad4449a762768d755826fe38ce69ee15e84",
+    "source_fingerprint": "sha256:68d8ae08d0f3b9808a431d21f1478e78ff4f64ae128ab4e3e5d2957b4daefc88",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "3995b72a541bbdcd43174c0cec2bb61b28b758183ab3006e10e3aff3063e1345",
-      "plan.md": "3049169adb7c8dca2308b1a7c644450726b818738ecebacfbea09888affb4f9d",
-      "tasks.md": "65955b428afa38dbb7910cd97e143e9ae06b4b37bf5b0f25f4190f334169d97a",
+      "plan.md": "430eb3f4a66d50d9f8ef2976597cd138866cb56373df77fee6c94b894306740f",
+      "tasks.md": "c3fb9c80f950c0e6c60b0e56734244ecfdcf26ae2157a71bb1dc072f055bf9ad",
       "implementation-summary.md": "f2dac38fcd48c000fbceb63c7d9a7dd68036e94bfaa0f4455ec394c7a4f91ff1"
     },
     "last_active_at": null

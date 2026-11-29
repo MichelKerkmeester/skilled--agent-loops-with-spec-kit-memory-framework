@@ -195,7 +195,7 @@
     ],
     "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but the runtime has no external-event trigger, no multi-bot workflow file and no create-workflow command, so a loop such as a ClickUp code review status loop needs hand-written glue",
     "created_at": "2026-11-29T14:31:25Z",
-    "last_save_at": "2026-11-29T15:57:04.013Z",
+    "last_save_at": "2026-11-29T16:09:28.861Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,12 +206,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:a4bbfcf11361fb4cd46015c16a976c94ff729fd4dfa51f84a2269b5c9b3a1354",
+    "source_fingerprint": "sha256:9c90706a1e028e454a07fdd5062cb4b60941da0ffcac812b03fdfb5da1f5336a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "1d9089434a8b0f355f4bf85624fad20258b47ee85cc4fdd82fb5b53b2be36b6e",
-      "plan.md": "1ffb2f56ceff3221b9729382861014cfd0493ae3ceeac2df60141f46d7b6c30f",
-      "tasks.md": "08c490a3fc1d59a443966c15f3a3fc79e2b91e5e31458598a4e1a25ae92c11a0",
+      "plan.md": "6f85192915b46556cd61105dbac575a384b7acf8727fbe6730e4eb5a55ea9c38",
+      "tasks.md": "3426290305bc7483475a5647ac2753398893427d400df3c769a968dc46dd4ddb",
       "implementation-summary.md": "43e8c404147ba172e89202bbebe0280b057eaa2f523258e4cd3ebc3bf5965145"
     },
     "last_active_at": null

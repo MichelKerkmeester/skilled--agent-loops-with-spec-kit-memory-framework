@@ -191,7 +191,7 @@
     ],
     "causal_summary": "The two research children give two ranked tables, `IO-` and `WF-` ids, from two executors and thirty-five iterations",
     "created_at": "2026-11-29T14:31:27Z",
-    "last_save_at": "2026-11-29T14:48:39.180Z",
+    "last_save_at": "2026-11-29T16:08:58.372Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -202,12 +202,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:60a02d7a10b2caa0bf22e3cb4049beaaaab4d935213d27d4df46102d5d6bcd25",
+    "source_fingerprint": "sha256:e2a909b742f06822e6c2ee9dbb210f7ffaa12d1f39cb94a8a1090776b69a51bf",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "82a528fcddb96f307e8f84cdbdc0b68b0da7ac30bbc23ceb06645cfbbd19d318",
-      "plan.md": "00661fbcd604bca5d8e2b3f2ea4a692ead418d4b81458ee2ba376e7d317f9a1e",
-      "tasks.md": "8f33b20378083c6e9e2d347a721754e7ae9b930e6ec2a8ce68fc75a01f58aac5",
+      "plan.md": "de8ed53ff8423e3599fe8999e63cc95b00b27b139b6ca3ccefbcb6080a89a743",
+      "tasks.md": "759b62533bc1df0fb5cac7377ae1ea53604e684c76c6a292195105f99596c500",
       "implementation-summary.md": "80017cb45c96d76f325a4f544b94e4d1a6db7911b143aec1b438c55ab015dfa2"
     },
     "last_active_at": null
