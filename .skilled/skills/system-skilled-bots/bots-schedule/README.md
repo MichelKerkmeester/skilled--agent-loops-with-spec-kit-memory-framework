@@ -1,7 +1,7 @@
 ---
 title: "bots-schedule"
 description: "Schedule mode of system-skilled-bots: install or remove a cron bot's launchd schedule, and enable, disable, pause or resume a bot."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # bots-schedule
@@ -27,10 +27,10 @@ Every schedule request reaches this mode through the hub's `schedule` signal, or
 
 ## 2. VERBS
 
-Each verb takes `--repo <path>` for the consumer checkout.
+Each verb takes `--repo <path>` for the consumer checkout. `bots schedule install` also takes `--full-access`.
 
 ```text
-bots schedule install <id> --repo <path>
+bots schedule install <id> --repo <path> [--full-access]
 bots enable <id> --repo <path>
 bots disable <id> --repo <path>
 bots pause <id> --repo <path>
@@ -38,7 +38,7 @@ bots resume <id> --repo <path>
 bots schedule uninstall <id> --repo <path>
 ```
 
-`bots schedule install` installs a cron bot's schedule held disabled. The id `drain` installs the repository's queue-drain job. `bots enable` lifts a disable and rechecks an installed schedule. `bots disable` stops every run of a bot until it is enabled. `bots pause` and `bots resume` hold and release a bot's runs after the lease. `bots schedule uninstall` removes a schedule and sweeps this repository's orphaned ones.
+`bots schedule install` installs a cron bot's schedule held disabled. The id `drain` installs the repository's queue-drain job. `--full-access` is the only way a definition's `danger-full-access` sandbox is honored, because without it the installer caps that sandbox to `workspace-write`. The flag needs a tty, and `bots schedule uninstall` refuses it. `bots enable` lifts a disable and rechecks an installed schedule. `bots disable` stops every run of a bot until it is enabled. `bots pause` and `bots resume` hold and release a bot's runs after the lease. `bots schedule uninstall` removes a schedule and sweeps this repository's orphaned ones.
 
 ---
 
@@ -53,7 +53,7 @@ After any verb, read `bots status` and report the bot's row. An install whose re
 ## 4. HOW TO USE
 
 1. Confirm the bot id and the repository.
-2. Run the one verb the request names, with `--repo <path>`.
+2. Run the one verb the request names, with `--repo <path>`. Add `--full-access` to an install that must keep a declared `danger-full-access` sandbox.
 3. Read `bots status` afterwards and report the bot's row.
 4. Name the next step: a first install needs `bots enable` before anything fires.
 

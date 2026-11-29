@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots drain"
   - "drain the bot queue"
   - "bot request quarantine"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Queue drain (bots drain)
@@ -23,11 +23,11 @@ Claims every queued request once, runs it and routes the outcome to done, retry 
 
 ### Routing
 
-Each request is claimed by rename and handed to the bot runner. A completed run or a run parked on a question is done. A refusal is quarantined with its cause, because running it again would be refused the same way. The exceptions are `lease-held` and `awaiting-resume-hold`, "not now" refusals that count an attempt and go back to the inbox until the retry bound. The second means an answered question of the same bot still waits for its resume, and it lifts once that resume runs. A request for a bot whose definition nobody approved, or whose `BOT.md` or `bots/config.json` changed since approval, is quarantined as `definition-unapproved` or `definition-drifted`. A request for a paused bot or for a bot held by an open question is quarantined too, with the reason `held-needs-you` for the hold, and it is not replayed when the pause lifts or the question is answered. A request whose target repository does not match the drain's is quarantined as `target-mismatch`.
+Each request is claimed by rename and handed to the bot runner. A completed run or a run parked on a question is done. A refusal is quarantined with its cause, because running it again would be refused the same way. The exceptions are `lease-held` and `awaiting-resume-hold`, "not now" refusals that count an attempt and go back to the inbox until the retry bound, unless the request came from a chat, which is never retried. The second means an answered question of the same bot still waits for its resume, and it lifts once that resume runs. A request for a bot whose definition nobody approved, or whose `BOT.md` or `bots/config.json` changed since approval, is quarantined as `definition-unapproved` or `definition-drifted`. A request for a paused bot or for a bot held by an open question is quarantined too, with the reason `held-needs-you` for the hold, and it is not replayed when the pause lifts or the question is answered. A request whose target repository does not match the drain's is quarantined as `target-mismatch`.
 
 ### Retry Bound
 
-A run failure goes back to the inbox until the retry bound, then to quarantine with the reason `retry-bound` and a reason file. Two failures skip the retry and are quarantined at once under their own reason. `result-event-unrecorded` means the run already ran and its work is on disk, so a second dispatch would do the work twice. `decision-marker-empty` is the definition's own error and repeats on every attempt. A pass handles only what was in the inbox when it started, so a request retried in this pass waits for the next one. A malformed request is quarantined as `malformed-request`.
+A run failure goes back to the inbox until the retry bound, then to quarantine with the reason `retry-bound` and a reason file. A request that came from a chat is never retried, because a second dispatch would answer the conversation twice, so one that would retry is quarantined at once under its own cause and never reaches `retry-bound`. Two failure reasons skip the retry as well and are quarantined at once under their own reason. `result-event-unrecorded` means the run already ran and its work is on disk, so a second dispatch would do the work twice. `decision-marker-empty` is the definition's own error and repeats on every attempt. A pass handles only what was in the inbox when it started, so a request retried in this pass waits for the next one. A malformed request is quarantined as `malformed-request`.
 
 ### Setup Failures And Backoff
 

@@ -7,7 +7,7 @@ trigger_phrases:
   - "grant scope"
 importance_tier: normal
 contextType: reference
-version: 1.0.0.0
+version: 1.0.2.0
 ---
 
 # Bot Runs: The Approval Ladder
@@ -16,7 +16,21 @@ A bot asks the operator before it acts when the ladder says the action is worth 
 
 ---
 
-## 1. THE ORDER
+## 1. OVERVIEW
+
+### Purpose
+
+Give the run mode one place that names why a bot asks before it acts, so a reader can tell which rung decided a question and what an answer may grant.
+
+### When to Use
+
+- Reading why a bot parked a question instead of acting.
+- Checking which kind of action a question names.
+- Reading the two scopes an answer may grant.
+
+---
+
+## 2. THE ORDER
 
 The first answer wins: a kind beats a rule and a rule beats auto-review. A later rung never overrides an earlier one, so a rule that allows an action cannot silence a kind that asks about it.
 
@@ -27,7 +41,7 @@ The first answer wins: a kind beats a rule and a rule beats auto-review. A later
 
 ---
 
-## 2. RUNG 1, KINDS OF ACTION
+## 3. RUNG 1, KINDS OF ACTION
 
 A kind asks in every edition, so no setting turns rung 1 off. The kinds are tested in table order over the whole question, and the first kind found wins.
 
@@ -44,23 +58,23 @@ A payment that also deletes reads as `pay`. A benign first sentence cannot hide 
 
 ---
 
-## 3. RUNGS 2 TO 4
+## 4. RUNGS 2 TO 4
 
-- **Rule.** A stored rule matches the action and answers allow or deny. It is not implemented in this phase.
-- **Auto-review.** A reviewer reads the action and answers before it runs. It is not implemented in this phase.
-- **Extra vigilant.** The bot asks about everything it would otherwise do. It is not implemented in this phase.
+- **Rule.** A stored rule matches the action and answers allow or deny. It is not implemented, because no rule store supplies one.
+- **Auto-review.** A reviewer reads the action and answers before it runs. It is not implemented, because no store supplies an auto-review switch.
+- **Extra vigilant.** The bot asks about everything it would otherwise do. It is not implemented, because no store supplies an extra-vigilant switch.
 
 No store supplies these three rungs, so they are never recorded. A grant names rung 1 or the fallback and nothing else.
 
 ---
 
-## 4. THE FALLBACK
+## 5. THE FALLBACK
 
 When no kind of action is found, the bot asks at the `bot` rung. It is where the ladder ends rather than a fifth rung, so a question with no recognizable kind still asks and still records a grant.
 
 ---
 
-## 5. THE TWO SCOPES
+## 6. THE TWO SCOPES
 
 An answer grants one of two scopes.
 
@@ -69,19 +83,19 @@ An answer grants one of two scopes.
 
 A NO records `deny`. A text of `deny`, `no`, `n` or `reject`, trimmed and in any case, records `deny` even when the answer asks for `once`, so a refusal is never recorded as an approval. On a memory-proposal review item, `reject` records `deny` and `confirm` records `once` whatever the answer asks for.
 
-`always` and `conversation` are refused `grant-scope-unsupported`, because no rule store lands in this phase. Any other value is refused as a scope that takes `once` or `deny`.
+`always` and `conversation` are refused `grant-scope-unsupported`, because no rule store supplies them. Any other value is refused as a scope that takes `once` or `deny`.
 
 ---
 
-## 6. THE STRICTEST RULE WITHIN RUNG 2
+## 7. THE STRICTEST RULE WITHIN RUNG 2
 
-Rung 2 is not implemented in this phase. The rule is written now so the order is complete.
+Rung 2 is not implemented, because no rule store supplies a rule. The rule is written so the order is complete.
 
 When more than one rule matches one action, the strictest rule wins, so a deny rule beats an allow rule. A standing allow attaches to a kind of action and never to a phrase, so the same words in another context do not inherit it. A standing allow on an action whose kind is `other` would be refused `grant-kind-unknown`, because there is no kind to attach it to.
 
 ---
 
-## 7. WHAT A BOT MAY DECLARE
+## 8. WHAT A BOT MAY DECLARE
 
 A bot may put one `[ACTION: <kind>]` token in its question, naming one of the seven kinds. The seven are the six kinds of action and `other`. The grammar is one token holding one kind, and the first token wins while the rest are ignored.
 

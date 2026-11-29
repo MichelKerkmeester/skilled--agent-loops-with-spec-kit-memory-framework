@@ -1,7 +1,7 @@
 ---
 title: "bots-author"
 description: "Author mode of system-skilled-bots: write or edit a BOT.md from the shipped template. /doctor:bots runs the definition check."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # bots-author
@@ -35,7 +35,7 @@ A consumer repository holds only its `bots/` folder. The author mode writes insi
   <id>/BOT.md        one bot: YAML frontmatter and the standing instructions in the body
 ```
 
-The id is lowercase letters, digits and hyphens. The template at `../assets/bot-template.txt` names every field and its default: `id`, `trigger`, `runtime`, `budget`, `enabled`, `delivery`, `isolation`, `sandbox`, `secrets`, `precheck`, `spec_folder` and `version`. Run folders and control state never live in the consumer checkout, so an author request never touches them.
+The id is lowercase letters, digits and hyphens. The template at `../assets/bot-template.txt` names every field and its default: `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and `version`. Run folders and control state never live in the consumer checkout, so an author request never touches them.
 
 ---
 

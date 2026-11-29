@@ -25,7 +25,8 @@
     },
     {
       "leaves": [
-        "references/status-and-inbox.md"
+        "references/status-and-inbox.md",
+        "references/terminal-screen.md"
       ],
       "packet": "bots-status",
       "workflowMode": "status"

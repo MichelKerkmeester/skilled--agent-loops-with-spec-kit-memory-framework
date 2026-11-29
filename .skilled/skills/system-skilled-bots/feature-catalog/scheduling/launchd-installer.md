@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots schedule install"
   - "install a bot schedule"
   - "/bots:schedule"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # launchd installer (bots schedule install)
@@ -33,6 +33,10 @@ A first install is held disabled through launchd's own disable override, set bef
 
 A label carries the repository identity, the bot id and the schedule index under the `com.skilled.bots.` prefix, and it parses back so status and the uninstall sweep can tell whose job a file is. The id `drain` is reserved for the one queue-drain job per identity, which watches the request inbox, throttles its fires and backs off after repeated failures. The job environment is built in one place, and an install refuses when the installing shell and that environment would resolve a different identity or state root. Every job pins the state root in `SKILLED_BOTS_STATE_ROOT` and the identity in `SKILLED_BOTS_IDENTITY`. Both outrank `bots/config.json`, which a run could edit, and the read-back checks that the installed file carries them. A bot job also sets `SKILLED_BOTS_SCHEDULED_FIRE=1`, the marker without which `bots run --schedule-index` exits 2. A job file installed before these values existed exits 2 when it fires, and `bots schedule install <id>` rewrites it.
 
+### Full Access Grant
+
+A definition cannot grant itself full access. `bots schedule install <id> --full-access` is the only way a declared `danger-full-access` sandbox is honored, and without the grant the installer caps that sandbox to `workspace-write` before it renders a job. The command line refuses the flag without a tty (`bots: --full-access needs a tty`), and `bots schedule uninstall` takes no `--full-access`. The grant is recorded in the install record as `fullAccess`, and a bot's job file carries `SKILLED_BOTS_FULL_ACCESS=1` on a scheduled fire. A run reads the grant from the install record, so a record that does not read, or one written before the field existed, grants nothing. A reinstall records the grant from the command line it is given, so a bot installed with the flag is reinstalled with the flag again. The drain job never carries the grant, which belongs to one bot. A bot whose trigger is not cron has no job file to write, so an install with the grant records it and stops, and without the grant that install is refused `trigger-not-cron`.
+
 ### Approval
 
 An install approves the exact `BOT.md` bytes its preflight vetted and the current `bots/config.json`. `bots enable` approves the files as they are now, and for a bot with no installed schedule it only writes that approval and lifts the disable switch, so the bot's queued requests may run.
@@ -49,7 +53,7 @@ Each install writes a record under the user-level state root naming what the job
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Shared | Preflight, install transaction, hold, enable, disable, uninstall sweep, install records and the drain job |
+| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Shared | Preflight, install transaction, hold, enable, disable, uninstall sweep, install records, the full-access grant and the drain job |
 | `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Shared | Renders bot and drain job files with absolute paths, the pinned values and the fire marker, and reads a schedule and the pins back |
 | `.skilled/skills/system-skilled-bots/runtime/lib/approval.ts` | Shared | The approval install and enable write |
 | `.skilled/skills/system-skilled-bots/runtime/lib/label.ts` | Shared | Label grammar, the reserved drain id and label parsing |
@@ -60,7 +64,7 @@ Each install writes a record under the user-level state root naming what the job
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts` | Vitest | Install transaction, disabled default, preflight refusals with `registered-roots-unreadable`, pinned state root and identity and the approval install and enable write |
+| `.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts` | Vitest | Install transaction, disabled default, preflight refusals with `registered-roots-unreadable`, pinned state root and identity, the full-access grant and the approval install and enable write |
 | `.skilled/skills/system-skilled-bots/runtime/tests/label.vitest.ts` | Vitest | Bot labels, drain labels and foreign labels |
 | `.skilled/skills/system-skilled-bots/bots-schedule/references/schedule-lifecycle.md` | Reference | The schedule lifecycle verbs and their safety notes |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/schedule-weekday-bot.md` | Manual playbook | Routes a schedule request to the schedule mode |

@@ -7,7 +7,7 @@ trigger_phrases:
   - "bots inbox"
   - "/bots:status"
   - "which bots are installed"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Status and inbox report (bots status, bots inbox)
@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 Joins the status index, the install records and launchctl print into one bots status report and the needs-you inbox.
 
-Run records alone miss a bot that is installed and never ran, and launchd alone says nothing about what ran or whether it was delivered. Status joins the two. The status mode runs `bots status`, `bots status --json` and `bots inbox`, all read-only for the consumer checkout.
+Run records alone miss a bot that is installed and never ran, and launchd alone says nothing about what ran or whether it was delivered. Status joins the two. The status mode runs `bots status`, `bots status --json`, `bots activity`, `bots inbox` and `bots routines`, all read-only for the consumer checkout. `bots activity` sorts what every bot is doing into seven groups: needs you, working, scheduled, done, stopped, failed and recurring.
 
 ---
 
@@ -24,7 +24,9 @@ Run records alone miss a bot that is installed and never ran, and launchd alone 
 
 ### Bot Rows
 
-Each installed bot gets a row with its last run and delivery and one state: `ok`, `never-run`, `held`, `launchd-failed`, `needs-reinstall`, `run-folder-gone`, `missing`, `unreadable`, `retired` or `unknown`. `needs-reinstall` comes from the installer's own install-record check. Status never opens a run folder. It only asks whether the folder's path still exists, so a folder lost to a re-pin shows as gone instead of crashing.
+Each installed bot gets a row with its last run and delivery and one state: `ok`, `never-run`, `held`, `completed`, `launchd-failed`, `needs-reinstall`, `run-folder-gone`, `missing`, `unreadable`, `retired` or `unknown`. `needs-reinstall` comes from the installer's own install-record check. `completed` comes from the bot's completed switch, which a routine sets when its until check exits 0. Status never opens a run folder. It only asks whether the folder's path still exists, so a folder lost to a re-pin shows as gone instead of crashing.
+
+A row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, after every part the row already shows. A run on a detached HEAD records no branch, so its row shows neither part. `bots status --json` carries the same two facts as `lastRun.branch` and `lastRun.worktreePath`, each a string or null.
 
 ### launchctl print
 
@@ -48,7 +50,7 @@ A checkout path is judged present, missing or unreadable. An unreadable path jud
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Shared | Row states, path judgment, relink rule, report build and formatting |
 | `.skilled/skills/system-skilled-bots/runtime/lib/launchctl-print.ts` | Shared | Reads three fields from `launchctl print` and answers unknown otherwise |
-| `.skilled/bin/bots.cjs` | Handler | The `status` and `inbox` verbs |
+| `.skilled/bin/bots.cjs` | Handler | The `status`, `activity`, `inbox` and `routines` verbs |
 | `.skilled/commands/bots/status.md` | Handler | The `/bots:status` command router |
 
 ### Validation And Tests

@@ -1,13 +1,13 @@
 ---
 title: "Bot Runs: Run, Queue, Drain and Answer"
-description: "The bots CLI verbs that start a run: run one bot, queue a request, drain the queue, and answer a needs-you item so its run continues."
+description: "The bots CLI verbs the run mode covers: run one bot, queue a request, drain the queue, answer a needs-you item, chat with a bot, remember a fact, propose a skill from a finished run and record full access, with the exit codes each returns."
 trigger_phrases:
   - "run the bot"
   - "drain the bot queue"
   - "answer the bot"
 importance_tier: normal
 contextType: reference
-version: 1.0.5.0
+version: 1.0.7.0
 ---
 
 # Bot Runs: Run, Queue, Drain and Answer
@@ -20,13 +20,17 @@ Every way a bot run starts goes through `.skilled/bin/bots.cjs`. This reference 
 
 ### Purpose
 
-Give the run mode the four verbs that start or continue a run, and the exit codes that tell a refused run from a broken one and from one waiting on the operator.
+Give the run mode every verb this reference covers, `run`, `enqueue`, `drain`, `answer`, `chat`, `remember`, `skill propose` and `schedule install`, and the exit codes that tell a refused run from a broken one and from one waiting on the operator.
 
 ### When to Use
 
-- Running one bot.
+- Running one bot, and recording who started it with `--as`.
 - Queueing a run request from an event and draining the queue.
 - Answering a needs-you item so the parked run continues.
+- Sending a bot one chat message, or opening the chat loop.
+- Adding a fact to the shared memory file or to one bot's own.
+- Proposing a skill from a finished run, and answering that proposal's review.
+- Recording a bot's `danger-full-access` grant, which only `bots schedule install <id> --full-access` does.
 
 ---
 
@@ -35,16 +39,19 @@ Give the run mode the four verbs that start or continue a run, and the exit code
 | Verb | Does |
 |------|------|
 | `bots run <id>` | Runs one bot now: in the shared checkout, or in its own worktree for a bot whose isolation is `worktree`. It approves the bot's current `BOT.md` and `bots/config.json` for its unattended runs |
+| `bots run <id> --as <name>` | Records who started the run as the run record's `actor`, which `bots activity` prints. Without it the run records the OS user. `--as` follows the same tty rule and name pattern as `bots answer`, so outside a tty the CLI refuses a name that is not the OS user with `bots: --as needs a tty` |
 | `bots enqueue <id> --source <name> (--event-id <id> \| --key <key>)` | Queues one run request. An event sent twice is a duplicate |
 | `bots drain` | Claims every queued request once, runs it and routes the outcome. A request for a bot whose definition is unapproved or changed since approval is quarantined as `definition-unapproved` or `definition-drifted` |
 | `bots answer <item-id> <text>` | Answers a needs-you item and queues the run that continues it |
 | `bots answer <item-id> <text> --as <name>` | Records who answered as the answer's `by`. Without it the answer records the OS user. A name is letters, digits, dot, dash and underscore, at most 64 characters, starting with a letter or digit. Outside a tty the CLI refuses a name that is not the OS user with `bots: --as needs a tty`, so a script cannot answer under another person's name. Two names match only exactly, so `Ada` and `ada` are two people |
 | `bots answer <item-id> <text> --scope once\|deny` | Records the answer's scope on the item's grant in the same write as the answer, so `grants.scope`, `grants.grantedBy` and `grants.grantedAt` cannot disagree with `answer.scope`, `answer.by` and `answer.answeredAt`. With no `--scope` the answer records `once`, except a NO: a text of `deny`, `no`, `n` or `reject` (trimmed, any case) records `deny` even when `--scope once` is given, so a refusal is never recorded as an approval. `--scope always` and `--scope conversation` are refused `bots: grant-scope-unsupported: no rule store lands in this phase`, and any other value `bots: --scope takes once or deny`, both exit 2. The answer's identity is its text and its scope together, so a second answer with another text or another scope is refused `bots: item-answered-differently: answered at <instant>` and the recorded answer stands. The write takes an exclusive lock beside the item, and a lock held by a live process is waited on for up to 2,000 ms before the answer is refused `bots: item-busy: held by pid <pid> since <instant>`, where retrying the same answer is safe |
 | `bots answer <item-id> confirm` or `reject` | On a `memory-proposal` item, `confirm` appends the fact to the proposing bot's memory file with the answering operator as its actor and `bot:<botId> (run <runId>)` as its source, and `reject` appends nothing. A NO (`deny`, `no` or `n`) reads as `reject`. Both close the item, queue no run and print `bots: item <id> answered; memory-proposal review recorded`. Any other text exits 4 with `bots: review-answer-invalid: <text>`, and a confirm into a full file exits 4 with `bots: memory-full` and leaves the item open |
+| `bots answer <run-id> confirm` or `reject` | On a `skill-proposal` item, whose id is the run the proposal came from, `confirm` or a NO records the decision in `answer.json` beside the proposal, queues no run and prints `bots: item <id> answered; skill-proposal review recorded`. A NO (`deny`, `no`, `n` or `reject`) reads as `reject`. Any other text exits 4 with `bots: review-answer-invalid: <text>`. The pin is checked before the answer is written, so a target whose bytes changed since the proposal read it, a target that appeared where none was read and a target that vanished all exit 4 with `bots: proposal-stale: <name>` and leave the item open. A proposal file that does not read settles nothing, and the answer still lands |
 | `bots chat <id> [--message <text> \| --transcript [--json]] [--conversation <name>]` | Sends one message to a bot as one queued run and appends the message and the bot's reply to a conversation file under the state root, named `<id>` unless `--conversation` names another. `@<bot-id>` at the start of the message sends it to that bot instead. With neither option it opens a loop with readline history and tab completion that sends each typed line as one message and a bracketed paste as one message, and `/exit` or `/quit` leaves with exit 0. `--message -` reads the text from stdin. `--transcript` prints the conversation and `--json` prints `{"version": 1, "conversationId": "<id>", "messages": [...]}`. A bot it cannot route exits 4 with `bots: bot-unknown: <id>` and a message holding a stored secret exits 4 with `body-secret`, and nothing is appended. The exit of `--message` is the run's own: 0 completed, 1 failed and 5 parked on a question |
 | `bots remember <fact> [--bot <id>] [--type <type>] [--as <name>]` | Appends one fact to the shared memory file, or to the bot's own file with `--bot`, and prints its index and the file path. `--type` is `user`, `general`, `feedback` or `reference`, default `general`, and `--as` follows the same tty rule as `bots answer`. A fact over 400 characters exits 2 with `bots: memory-entry-too-long: <n>`, a full file exits 4 with `bots: memory-full` and a fact holding a known secret exits 4 with `bots: memory-secret: <key>`. Inside a bot run it exits 2 with `bots: child-write-refused: remember runs no write inside a bot run` |
-| `bots remember --list [--bot <id>] [--json]` | Prints each entry with its 8-hex id, type, date, actor, source and text, then the path with its entry and byte counts, and writes nothing. `--json` prints one document. A bot run may read it |
+| `bots remember --list [--bot <id>] [--json]` | Prints the path with its entry and byte counts, then each entry with its 8-hex id, type, date, actor, source and text, and writes nothing. `--json` prints one document. A bot run may read it |
 | `bots remember --forget <entry-id> [--bot <id>]` | Removes the entry whose id `--list` printed. An id that is not eight lowercase hex characters exits 2 with `bots: --forget takes an entry id`, and an id that names no entry exits 2 with `bots: memory-entry-unknown: <entry-id>` |
+| `bots skill propose <run-id> [--name <skill-name>]` | Turns one finished run into a draft skill with no model call. It reads the run record, writes `SKILL.md` and `proposal.json` into the identity's `proposals/<run-id>` folder under the state root, then raises one `skill-proposal` item whose id is the run id and whose bot id is `skill-proposals`, and prints `bots: proposal for skill <name> written at proposals/<run-id>`. `--name` defaults to the run's bot id and takes lowercase letters, digits and dashes, starting with a letter or digit. `proposal.json` pins the target's revision as the SHA-256 of `.skilled/skills/<name>/SKILL.md` under the skilled tree, or `null` when no such file exists. Nothing lands in the skills tree, so the operator moves a confirmed draft. Every check runs before the first write, so a refusal leaves the state root unchanged. A `--name` that is not a skill name exits 2 with `bots: --name takes a skill name`. An unknown run id exits 4 with `bots: run-record-missing`, a name the runtime refuses exits 4 with `bots: skills-name-invalid`, a draft holding a stored secret exits 4 with `bots: proposal-secret`, a draft holding a character a terminal does not show exits 4 with `bots: proposal-hidden-character`, a run that already holds a review item exits 4 with `bots: review-already-exists`, a target that cannot be read exits 4 with `bots: target-unreadable` and a write that fails exits 4 with `bots: proposal-unwritten` |
 | `bots schedule install <id> --full-access` | The only way a definition's `danger-full-access` sandbox is honored. Without it a declared `danger-full-access` runs at `workspace-write`. It needs a tty (`bots: --full-access needs a tty`). For a bot whose trigger is not cron it records the grant in the install record and installs no schedule, printing `bots: <id> has a <kind> trigger, so full access is recorded and no schedule is installed`. Without the flag such a bot is still refused `trigger-not-cron` |
 
 Each verb takes `--repo <path>` for the consumer checkout. Read the item id for `bots answer` from `bots inbox`, which the status mode owns.
@@ -53,7 +60,7 @@ The grant records why the bot asked and what the answer allowed: [approval-ladde
 
 A queued request runs only once the bot is approved: a hand-typed `bots run <id>`, `bots enable <id>` or an install approves it. Only the installed schedule passes `--schedule-index`, so a hand-typed `bots run <id> --schedule-index <n>` exits 2.
 
-`answer` and `enable` are refused `bots: child-write-refused` (exit 2) when a bot child's run marker (`SKILLED_BOT_RUN_ID` or `AI_SESSION_CHILD=1`) is in the environment. It is a bar against the ordinary case and not an authentication.
+`answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain` and `schedule` are refused `bots: child-write-refused` (exit 2) when a bot child's run marker (`SKILLED_BOT_RUN_ID` or `AI_SESSION_CHILD=1`) is in the environment. It is a bar against the ordinary case and not an authentication.
 
 ---
 
@@ -67,6 +74,7 @@ A queued request runs only once the bot is approved: a hand-typed `bots run <id>
 | 3 | Recursion guard |
 | 4 | Refused before dispatch |
 | 5 | Awaiting decision: the run parked a needs-you item |
+| 0, 2 or 4 | `bots skill propose`: 0 when the draft and its review item are written, 2 for a usage refusal or a bot child's run marker, 4 when the run record, the name, the target or the review refuses |
 
 A run that ends at exit 5 holds every later run of that bot until its item is answered. After the answer, the bot's scheduled and queued runs keep waiting until the queued resume has run.
 

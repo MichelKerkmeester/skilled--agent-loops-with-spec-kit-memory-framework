@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot delivery targets"
   - "bot desktop notice"
   - "delivery at most once"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Run delivery
@@ -23,9 +23,9 @@ An unattended run that fails is silent until someone reads the state root, so ev
 
 A bot with `delivery: local-only` sends nothing. Otherwise its targets receive the notice, and a failed run uses the separate failure targets when the definition names them. A refusal that is not a failure (a held lease, a skipped precheck or a disabled bot) tells nobody. A run that parked a question sends a notice for its needs-you item. A target on an unknown channel is recorded `not-attempted` with the evidence `channel-unsupported`.
 
-The shipped channels are `local-only` and the macOS desktop notice. Nothing acknowledges a desktop notice, so it can claim `attempted` and never `delivered`. A message carries the bot id, run id, outcome, evidence pointers, a kept worktree's path and branch and a parked run's question. It never carries a command line or an environment value, and a body that holds a known secret literal is withheld rather than sent.
+The shipped channels are `desktop`, `telegram`, `slack`, `signal` and `whatsapp`. `local-only` is a delivery mode that sends nothing, not a channel. Only the desktop channel sends from here, and nothing acknowledges its notice, so it can claim `attempted` and never `delivered`. A chat channel queues its notice on the send queue that `bots channel drain` sends, so a bot can reach a linked chat. A message carries the bot id, run id, outcome, evidence pointers, a kept worktree's path and branch and a parked run's question. It never carries a command line or an environment value, and a body that holds a known secret literal is withheld rather than sent.
 
-A send is claimed before it is made, by creating a claim file exclusively and recording the entry as claimed, so no pass sends the same notice twice. An uncertain result is recorded `unknown`. Delivery starts only after the run's terminal record exists and only ever changes the record's delivery entries, so a failed send never changes the run's outcome.
+A desktop send is claimed before it is made, by creating a claim file exclusively and recording the entry as claimed, so no pass sends the same notice twice. A chat notice is keyed by its run and channel, so one run queues at most one notice per chat channel. An uncertain result is recorded `unknown`. Delivery starts only after the run's terminal record exists and only ever changes the record's delivery entries, so a failed send never changes the run's outcome.
 
 ---
 

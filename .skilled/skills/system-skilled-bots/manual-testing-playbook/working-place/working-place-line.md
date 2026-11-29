@@ -1,7 +1,7 @@
 ---
 title: "BOT-046 -- The prompt names the working place, its branch and the run folder"
 description: "This scenario proves that `buildBotPrompt` emits one working-place line naming the directory the child starts in, its branch and the run folder, that a worktree run names the tree rather than the checkout, that a detached HEAD drops the branch clause, and that the record's `evidence.branch` agrees with the line."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-046 -- The prompt names the working place, its branch and the run folder
@@ -136,7 +136,7 @@ All three run lines with their exits, the three prompt lines, the three record l
 1. No line starts with `Your working place is `: the line is missing from the prompt builder. Read `buildBotPrompt` and the exported prefix constant.
 2. The shared line names a tree: the runner passes the wrong directory. Read the dispatch call and confirm it passes the checkout for a shared run.
 3. The worktree line names the checkout: the same call passes the root rather than the tree.
-4. The detached line names `HEAD`: `checkoutBranch` does not map the literal to null. Read the four null cases.
+4. The detached line names `HEAD`: `checkoutBranch` does not map the literal to null. Read the three null cases: a failed `git rev-parse`, an empty name and the literal `HEAD`.
 5. The line and the record disagree: the line and `evidence.branch` come from two calls. Read the runner and make them read one value.
 6. A run folder is missing: the line names a folder the runner never created. Read the folder creation and the line builder.
 
@@ -157,7 +157,7 @@ All three run lines with their exits, the three prompt lines, the three record l
 |---|---|
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts` | Owns `workingPlaceLine` and the prefix constant |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Passes the directory and the branch it resolved |
-| `.skilled/skills/system-skilled-bots/runtime/lib/isolation.ts` | Owns `checkoutBranch` and its four null cases |
+| `.skilled/skills/system-skilled-bots/runtime/lib/isolation.ts` | Owns `checkoutBranch` and its three null cases |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | Writes the prompt it received to a receipt |
 
 The line and its prefix constant are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md:143]. The tree-versus-checkout rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md:144]. The resumed-run rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md:149].

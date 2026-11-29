@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-bots"
   - "skilled bots hub"
   - "headless bots"
-version: 1.0.3.0
+version: 1.0.5.0
 ---
 
 # system-skilled-bots
@@ -20,7 +20,7 @@ version: 1.0.3.0
 
 | Aspect | What it delivers |
 |---|---|
-| **Use it for** | File-defined headless bots: writing a `BOT.md`, running a bot, putting it on a launchd schedule and reading what it did |
+| **Use it for** | File-defined headless bots: writing a `BOT.md`, running a bot, putting it on a launchd schedule and reading what it did and what it needs. The runtime also ships the terminal screen, routines, the activity report, shared and per-bot memory, the vault, per-bot apps, per-bot skills, skill proposals, conversations and the messaging channels |
 | **Invoke with** | A request that names a bot, or `/bots:author`, `/bots:run`, `/bots:schedule` and `/bots:status` |
 | **Routes to** | Four workflow packets through `mode-registry.json` and `hub-router.json` |
 | **Produces** | The selected mode's result, or a disambiguation question when the request names no mode |
@@ -33,16 +33,29 @@ A bot whose isolation is `worktree` runs in a numbered sk-git worktree. A tree t
 
 Every routing signal names a bot or the bot-only term needs-you, so a request to run tests, schedule a meeting or read a build status never reaches the hub.
 
+The runtime ships more than the four verbs the modes are named for. Each surface below belongs to one mode, and that mode's packet holds its contract, apart from the vault, which no mode runs.
+
+- **Status** opens the terminal screen with `bots ui`, a live surface over the same reads that can also answer a needs-you item.
+- **Status** reads the activity report with `bots activity`, which groups every bot as needs you, working, scheduled, done, stopped, failed or recurring.
+- **Status** lists routines with `bots routines`: each bot's start, what it does, its outcome, the switch it reads as and its failure streak.
+- **Run** writes memory with `bots remember`, one fact at a time to the shared file or to a bot's own.
+- **Run** turns a finished run into a skill proposal with `bots skill propose`, a draft `SKILL.md` the operator confirms or rejects through one needs-you item.
+- **Run** keeps a conversation with `bots chat`, one append-only file per thread, where each message is one run.
+- **Run** links a chat with `bots channel` on Telegram, Slack, Signal or WhatsApp, so a needs-you item is answered from the chat where it was asked. `bots channel listen` also runs a terminal transport, which answers items without a link.
+- **Author** declares per-bot apps in the `apps` field, so a run reaches only the connector servers the bot names.
+- **Author** names skill folders in the `skills` field, and each one's `SKILL.md` reaches the bot prompt whole, inside its own labelled block.
+- **Author** names a vault entry in the `secrets` field. The operator runs `bots secret set`, `bots secret list` and `bots secret forget` directly in a terminal, because `set` reads the value from a prompt with echo off, and no mode or command runs them.
+
 ---
 
 ## 2. MODES AND PACKETS
 
 | Packet | Kind | Use it for | Pointer |
 |---|---|---|---|
-| `bots-author/` | workflow | Write or edit a `BOT.md` from the template. The check runs under `/doctor:bots` | [`README.md`](./bots-author/README.md) |
-| `bots-run/` | workflow | Run a bot, queue or drain runs, and answer a needs-you item | [`README.md`](./bots-run/README.md) |
+| `bots-author/` | workflow | Write or edit a `BOT.md` from the template, including its routine block, its `apps` list, its `skills` list and its `secrets` names. The check runs under `/doctor:bots` | [`README.md`](./bots-author/README.md) |
+| `bots-run/` | workflow | Run a bot, queue or drain runs, answer a needs-you item, write memory, propose a skill, hold a conversation and link a chat channel | [`README.md`](./bots-run/README.md) |
 | `bots-schedule/` | workflow | Install or remove a schedule, and enable, disable, pause or resume a bot | [`README.md`](./bots-schedule/README.md) |
-| `bots-status/` | workflow | Read status, last runs, deliveries and the needs-you inbox | [`README.md`](./bots-status/README.md) |
+| `bots-status/` | workflow | Read status, the activity report, routines, last runs, deliveries and the needs-you inbox, then open the terminal screen | [`README.md`](./bots-status/README.md) |
 
 The tie-break order is status, author, schedule, then run, so a request that names two modes reads before it acts.
 
@@ -59,6 +72,11 @@ The tie-break order is status, author, schedule, then run, so a request that nam
 | [`assets/bot-template.txt`](./assets/bot-template.txt) | The `BOT.md` template | Start a new bot from it |
 | [`scripts/bot-check.cjs`](./scripts/bot-check.cjs) | The read-only definition checker | Prove a `bots/` folder before anything installs it |
 | [`feature-catalog/feature-catalog.md`](./feature-catalog/feature-catalog.md) | The current-state feature inventory with source and test anchors | Find which module and test back a bot capability |
+| [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) | Every file in this skill that lifts code or rules from a third-party project, with its source path, its licence and what changed | Check what is lifted and under which licence before you reuse or redistribute it |
+
+### Code standards
+
+The `.skilled/crates/bots-tui` Rust crate is written and reviewed against `sk-code` through its `sk-code-skilled` surface, so its rules are [`references/rust/`](../sk-code/sk-code-skilled/references/rust/) and [`assets/checklists/rust-checklist/`](../sk-code/sk-code-skilled/assets/checklists/rust-checklist/). That surface holds no rendering or terminal-state rules for ratatui or crossterm yet, so read [`bots-status/references/terminal-screen.md`](bots-status/references/terminal-screen.md) for how the screen draws and holds its state.
 
 ---
 

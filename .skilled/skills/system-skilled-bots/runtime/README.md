@@ -72,6 +72,10 @@ The `node_modules/` folder is the installed dependency root and is not part of t
 | `vitest.config.ts` | Node environment, a 30 second test timeout and an include pattern that collects only the .vitest.ts files under `tests/`. |
 | `package-lock.json` | Locks the dependency tree for reproducible installs. |
 
+<!-- readme-check
+allow-count two scripts | the two scripts are named in the same sentence, typecheck and test, and live in package.json rather than in this folder
+-->
+
 ---
 
 ## 5. ENTRYPOINTS
@@ -82,7 +86,7 @@ The `node_modules/` folder is the installed dependency root and is not part of t
 | `../scripts/bot-check.cjs` | CLI | Audits a checkout's bots folder with the same predicates the runner and installer use. It only reads. |
 | `lib/runner.ts` | Module | `runBot` runs one bot once. Every verb that starts a run ends here. |
 | `lib/request-drain.ts` | Module | `drainQueue` claims queued requests and routes each outcome. |
-| `lib/installer.ts` | Module | The only module that writes a launchd job file or calls `launchctl`. |
+| `lib/installer.ts` | Module | The only module that writes a launchd job file. `lib/launchctl-print.ts` also calls `launchctl`, read-only, through this module's seam. |
 | `lib/status.ts` | Module | `statusReport` joins the status index with install records and `launchctl print`. |
 
 The domain grouping of every module is in [`lib/README.md`](lib/README.md).
@@ -93,7 +97,7 @@ The domain grouping of every module is in [`lib/README.md`](lib/README.md).
 
 | Boundary | Rule |
 |---|---|
-| Imports | `lib/` may import `../../system-deep-loop/runtime/lib/` (atomic state, executor config and audit, loop lock, append gateway) and `../../sk-code/shared/scripts/lib/repository-identity.cjs`. It never imports the CLI or the scripts. |
+| Imports | `lib/` may import `../../../system-deep-loop/runtime/lib/` (atomic state, executor config and audit, loop lock, append gateway) and `../../../sk-code/shared/scripts/lib/repository-identity.cjs`. It never imports the CLI or the scripts. |
 | State | Control state lives under a user-level state root outside every checkout. Only run evidence a child may read lives in the Skilled tree under the `.state` folder. |
 | Scheduler | Only `lib/installer.ts` touches launchd. Status reads `launchctl print` through `lib/launchctl-print.ts` and never writes. |
 | Tests | Every suite works in temp folders with stub executors and a stand-in for `launchctl`. No test reaches a real model, a real scheduler or the operator's state root. |

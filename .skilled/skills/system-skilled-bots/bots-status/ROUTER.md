@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots-status routing"
 importance_tier: normal
 contextType: general
-version: 1.0.1.0
+version: 1.0.3.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -22,7 +22,7 @@ link that points here. This file holds the declaration a reader parses to decide
 
 ### Purpose
 
-A request reaches this packet when the `system-skilled-bots` hub's `status` signal selects it, or through `/bots:status`. The router selects from one reference leaf under `references/`: `references/status-and-inbox.md`.
+A request reaches this packet when the `system-skilled-bots` hub's `status` signal selects it, or through `/bots:status`. The router selects from two reference leaves under `references/`: `references/status-and-inbox.md` and `references/terminal-screen.md`.
 
 The router answers one question: given a request, which packet-local resources load, in what order, and
 what happens when nothing matches. Every path below stays inside this packet folder, and no resource
@@ -37,8 +37,11 @@ loads before an intent selects it.
 
 ## 2. INTENT MODEL
 
-- **`STATUS`** fires on bot status, bots status, last bot run, which bots are installed, bot runs and bot's schedule needs at weight 4. It loads `references/status-and-inbox.md`.
-- **`INBOX`** fires on bot inbox, bots inbox, needs-you inbox, what do the bots need from me, bot needs-you, open needs-you items and bot needs me at weight 4. It loads `references/status-and-inbox.md`.
+- **`STATUS`** fires on bot status, bots status, last bot run, which bots are installed, bot runs, bot's schedule needs, status of my bots, where the bot ran and `~installed bots` at weight 4. It loads `references/status-and-inbox.md`.
+- **`INBOX`** fires on bot inbox, bots inbox, needs-you inbox, what do the bots need from me, bot needs-you, open bot needs-you items and bot needs me at weight 4. It loads `references/status-and-inbox.md`.
+- **`SCREEN`** fires on bots ui, bots terminal screen, terminal screen for the bots, bots ui key bindings, bots ui glyphs and bots ui too small at weight 4. It loads `references/terminal-screen.md`.
+- **`ACTIVITY`** fires on bots activity, bot activity, bot activity feed, what the bot did, what is every bot doing, what every bot is doing, what did the bots do and `~bot doing` at weight 4. It loads `references/status-and-inbox.md`.
+- **`ROUTINES`** fires on bots routines, bot routines, routine bots, routine bots with their failure streak, which bot routines are enabled and bot routine failure streak at weight 4. It loads `references/status-and-inbox.md`.
 
 A request that fires no intent returns `UNKNOWN_FALLBACK` with the checklist below.
 
@@ -60,18 +63,24 @@ DEFAULT_RESOURCE_SEMANTICS = "fallback-only"
 
 UNKNOWN_FALLBACK_CHECKLIST = [
     "Name the repository the status is for, or ask for every identity",
-    "Say whether the reader wants installed bots, the last run, or the needs-you inbox",
+    "Say whether the reader wants installed bots, the last run, the activity groups, the routine bots, the needs-you inbox or the terminal screen",
     "Confirm the request only reads: status never writes",
 ]
 
 INTENT_SIGNALS = {
-    "STATUS": {"weight": 4, "keywords": ["bot status", "bots status", "last bot run", "which bots are installed", "bot runs", "bot's schedule needs"]},
-    "INBOX": {"weight": 4, "keywords": ["bot inbox", "bots inbox", "needs-you inbox", "what do the bots need from me", "bot needs-you", "open needs-you items", "bot needs me"]},
+    "STATUS": {"weight": 4, "keywords": ["bot status", "bots status", "last bot run", "which bots are installed", "bot runs", "bot's schedule needs", "status of my bots", "where the bot ran", "~installed bots"]},
+    "INBOX": {"weight": 4, "keywords": ["bot inbox", "bots inbox", "needs-you inbox", "what do the bots need from me", "bot needs-you", "open bot needs-you items", "bot needs me"]},
+    "SCREEN": {"weight": 4, "keywords": ["bots ui", "bots terminal screen", "terminal screen for the bots", "bots ui key bindings", "bots ui glyphs", "bots ui too small"]},
+    "ACTIVITY": {"weight": 4, "keywords": ["bots activity", "bot activity", "bot activity feed", "what the bot did", "what is every bot doing", "what every bot is doing", "what did the bots do", "~bot doing"]},
+    "ROUTINES": {"weight": 4, "keywords": ["bots routines", "bot routines", "routine bots", "routine bots with their failure streak", "which bot routines are enabled", "bot routine failure streak"]},
 }
 
 RESOURCE_MAP = {
     "STATUS": ["references/status-and-inbox.md"],
     "INBOX": ["references/status-and-inbox.md"],
+    "SCREEN": ["references/terminal-screen.md"],
+    "ACTIVITY": ["references/status-and-inbox.md"],
+    "ROUTINES": ["references/status-and-inbox.md"],
 }
 
 def discover_markdown_resources() -> set[str]:

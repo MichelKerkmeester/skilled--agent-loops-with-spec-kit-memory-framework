@@ -1,7 +1,7 @@
 ---
 title: "BOT-045 -- Every bound key is drawn in the frame that binds it"
 description: "This scenario proves that the footer names `Alt+1..4`, `[` `]`, `Ctrl+P` and `Ctrl+D`, that the inbox footer names `Enter open`, that the decision overlay names `t`, `n`, `y` and `Esc` with `n deny` drawn before any approve key, that the choice overlay names `1-9`, `n` and `Esc`, and that the tab bar holds the four tabs."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-045 -- Every bound key is drawn in the frame that binds it
@@ -12,17 +12,17 @@ This document is the execution contract for `BOT-045`. It names the verbs, the r
 
 ## 1. OVERVIEW
 
-The operator runs the crate's render-keys test, which draws each frame into a test backend and asserts that every bound key appears in it, at 67 columns and narrower. The operator runs the panes test, which asserts the four tabs. The operator then searches the source for the footer strings the tests assert.
+The operator runs the crate's render-keys test, which draws each frame into a test backend and asserts that every bound key appears in it. The test draws every row of the key table at 80x24, draws the too-small row at 30x7 and asserts each chat footer line fits inside 67 columns. The operator runs the panes test, which asserts the four tabs. The operator then searches the source for the footer strings the tests assert.
 
 ### Why This Matters
 
-A key the operator cannot see is a key they will not press, and a key they find by accident is one they press without knowing what it does. Drawing `n deny` before any approve key is the difference between a refusal the operator can find and one they discover after approving something. The narrower width matters because a footer that drops a key at 60 columns drops it exactly when the operator has the least room to read it.
+A key the operator cannot see is a key they will not press, and a key they find by accident is one they press without knowing what it does. Drawing `n deny` before any approve key is the difference between a refusal the operator can find and one they discover after approving something. The width bound matters because the footer drops a whole label when the line does not fit, and it drops it exactly when the operator has the least room to read it.
 
 ---
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove every bound key is drawn in its frame at both widths and the tab bar holds four tabs.
+- Objective: Prove every bound key is drawn in its frame at 80x24 and at the too-small size, and the tab bar holds four tabs.
 - Real user request: `Show me every key the screen binds is on the screen, and that the four tabs are there.`
 - Prompt: `Show me every key the screen binds is on the screen, and that the four tabs are there.`
 - Expected execution process: run the render-keys test, run the panes test, then search the source for the footer and overlay strings.
@@ -70,7 +70,7 @@ rm -rf "$W"
 
 ### Turn 1 -- every bound key is drawn
 
-- Expected: `test result: ok` for `render_keys` and `exit=0`, with one passing case per frame at 67 columns and one at a narrower width.
+- Expected: `test result: ok` for `render_keys` and `exit=0`, with every row of the key table drawn at 80x24, the too-small row drawn at 30x7 and each chat footer line inside 67 columns.
 
 ### Turn 2 -- the four tabs are drawn
 
@@ -110,10 +110,11 @@ Both `cargo test` outputs with their exits, both `diff` exits with their empty o
 
 1. `error: manifest path ... does not exist`: phase 003 has not landed. Read the crate list in the phase 003 spec.
 2. `no test target named render_keys`: the test file is missing. Read the phase 003 file table.
-3. The test fails at 67 columns: a footer label is missing. Read the footer builder and add the label.
-4. The test fails at the narrower width: the footer drops a label rather than shortening it. Read the narrow branch.
-5. `n deny` is absent: the overlay draws the approve keys only. Read the overlay builder and draw the refusal first.
-6. The tab order differs: the tab list is built from a map. Read the tab constant and make it a fixed list.
+3. The test fails at 80x24: a key-table row's label is not drawn in its frame. Read the view that draws that row's context and add the label.
+4. The test fails at 30x7: the too-small frame draws more than the resize line. Read the too-small branch and draw the resize line alone.
+5. A chat footer line is wider than 67 columns: the chat footer draws a label the footer cannot hold. Read the chat footer labels and shorten the line.
+6. `n deny` is absent: the overlay draws the approve keys only. Read the overlay builder and draw the refusal first.
+7. The tab order differs: the tab list is built from a map. Read the tab constant and make it a fixed list.
 
 ---
 

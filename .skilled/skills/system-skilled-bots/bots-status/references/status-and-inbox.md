@@ -1,18 +1,18 @@
 ---
 title: "Bot Status and Inbox"
-description: "How to read installed bots, last runs, deliveries and the needs-you inbox through the bots CLI, and which status flags only the operator runs."
+description: "How to read installed bots, last runs, deliveries, activity, routines and the needs-you inbox through the bots CLI, and which status flags only the operator runs."
 trigger_phrases:
   - "bot status"
   - "bot inbox"
   - "which bots are installed"
 importance_tier: normal
 contextType: reference
-version: 1.0.3.1
+version: 1.0.3.2
 ---
 
 # Bot Status and Inbox
 
-`bots status` and `bots inbox` answer what the bots did and what they need. This reference names both verbs and their flags.
+`bots status`, `bots activity`, `bots inbox` and `bots routines` answer what the bots did, what they are doing and what they need. This reference names all four verbs, their flags and their exit codes.
 
 ---
 
@@ -20,11 +20,13 @@ version: 1.0.3.1
 
 ### Purpose
 
-Give the status mode the two read verbs and the flags that change what they show, so a status answer never needs a write.
+Give the status mode the four read verbs and the flags that change what they show, so a status answer never needs a write.
 
 ### When to Use
 
 - Listing installed bots, their last run and its delivery.
+- Reading what every bot is doing now, grouped by state.
+- Reading each routine bot's start, outcome, switch and failure streak.
 - Reading open and expired needs-you items.
 - Naming the rebuild step when the status index looks stale.
 
@@ -43,6 +45,9 @@ Give the status mode the two read verbs and the flags that change what they show
 | `bots status --all` | Also shows identities hidden with `--unregister` | Yes, read only |
 | `bots activity` | What every bot is doing in seven groups (needs you, working, scheduled, done, stopped, failed and recurring), from the status index brought up to date on read, live leases, queued requests and installed schedules | Yes |
 | `bots activity --json` | The same groups as one JSON document | Yes |
+| `bots routines` | Every bot with a routine block: its start, what it does, its outcome, the switch it reads as and its failure streak | Yes |
+| `bots routines --json` | The same rows as one JSON document | Yes |
+| `bots ui` | The interactive terminal screen, drawn from the four read verbs' payloads | No: the operator runs it in a terminal |
 
 Each verb takes `--repo <path>` for the consumer checkout. A row can also report a missing checkout, a changed runner path that needs a reinstall, or a run folder that vanished. `bots status` and `bots activity` bring the index up to date on every read with no retention, so a run that ended after the build shows without `--rebuild`.
 
@@ -56,8 +61,37 @@ open	20261125T211204Z-7c1e9a40	hello	post	kind	-	created 2026-11-25T21:12:04.000
 
 `bots inbox --json` carries the same object as a `grants` key on each item row, or `null` when the item has no grant. `grants.kind` is the kind of action the question asks about, not the item's review `kind`.
 
+### The Routines Row
+
+`bots routines` reads each bot's definition under `bots/<id>/BOT.md` and prints one tab-separated line per bot that carries a routine block. The columns are the bot id, the start phrase, `does`, the `until` outcome or `-`, the time that outcome was met or `-`, the switch and `streak <n>`.
+
+The start phrase is the first start's summary. A cron start reads `every 6h`, `every 15m`, `daily 09:00` or `weekdays 09:00`. It reads `-` when the table cannot phrase its expression. A git-hook start reads `on commit`, a queue start reads `on queue <name>` and a manual start reads `by hand`.
+
+The switch is one of five words, the first that applies: `fatigued` when ten failed runs in a row switched the bot off, `disabled` when the operator switched it off, `completed` when the `until` outcome was met, `paused` when the operator paused it and `enabled` otherwise.
+
+`bots routines --json` prints one document with `version` and a `routines` array. Each row carries `botId`, `what`, `starts`, `does`, `until`, `untilMetAt`, `failureStreak` and `switch`. Each entry in `starts` carries `kind` and `summary`, plus `expression` on a cron start or `name` on a queue start. `summary` is the phrase the row prints. It is `null` when the table cannot phrase a cron expression.
+
+The verb reads the state root and never creates one, so a bot with no state yet is a bot whose routine has not run, which is a row and not an error. A routine state file that does not read prints `bots: routine state <id> did not read` on stderr, and that row's `untilMetAt` reads `-` with its switch taken from the switches alone, so it never claims an outcome was reached.
+
+### Exit Codes
+
+Every read verb exits 0 when it printed its rows and 2 when the argv is wrong. Beyond those two:
+
+| Verb | 1 | 4 |
+|------|---|---|
+| `bots status` | A status module did not load, or the index could not be read or built | The repository config or identity was refused |
+| `bots activity` | A status module did not load, or the activity report failed | The repository config or identity was refused |
+| `bots inbox` | The needs-you folder could not be listed | The repository config or identity was refused |
+| `bots routines` | A routine module did not load | The repository config or identity was refused |
+
+An inbox that cannot be listed is not an empty inbox, so that read exits 1 rather than printing the empty line. The empty lines are `no bots and no open needs-you items` for `bots status`, `bots: no activity` for `bots activity`, `bots: no open or expired needs-you items` for `bots inbox` and `bots: no routines` for `bots routines`, each at exit 0.
+
+### The Terminal Screen
+
+`bots ui` opens the interactive screen. It is the operator's verb and never the status mode's, because it takes over the terminal and answers items from the Inbox tab. It exits 4 when the crate is absent, the binary is not built or the binary speaks another payload contract, 1 when the binary does not start, and otherwise the screen's own exit code. It passes `--mono` when `NO_COLOR` is set and `--ascii` when `--ascii` is given. [`terminal-screen.md`](./terminal-screen.md) carries its keys, glyphs, panes, payloads and size floor.
+
 ---
 
 ## 3. BOUNDARY
 
-Status only reads the consumer checkout. `--rebuild` rewrites the status index under the user-level state root, and `--unregister <owner/name>` hides an identity's rows and deletes nothing. Neither flag is run from the status mode. Answering an inbox item is a run action: use `bots answer` through the run mode.
+The four read verbs read the consumer checkout and the state root, and none of them writes. `--rebuild` rewrites the status index under the user-level state root, and `--unregister <owner/name>` hides an identity's rows and deletes nothing. Neither flag is run from the status mode. Answering an inbox item is a run action: use `bots answer` through the run mode.

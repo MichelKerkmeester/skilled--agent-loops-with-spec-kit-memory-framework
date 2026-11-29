@@ -1,13 +1,13 @@
 ---
 name: bots-status
-description: "Status mode of system-skilled-bots: read installed bots, last runs and deliveries, and the needs-you inbox. Read-only."
+description: "Status mode of system-skilled-bots: read installed bots, last runs, deliveries, activity, routines and needs-you items. Read-only."
 allowed-tools: [Read, Bash, Grep, Glob]
 version: 1.0.0.0
 ---
 
 # Bots Status
 
-The status mode of the `system-skilled-bots` hub. It reads what the bots did and what they need through `bots status`, `bots activity`, `bots inbox` and `bots routines`, and nothing else. It writes nothing in the consumer checkout. `bots inbox` lives here because reading the inbox is a status read, and `bots routines` lists each routine bot with its start, its outcome and whether it is enabled, completed or switched off after ten failed runs.
+The status mode of the `system-skilled-bots` hub. It reads what the bots did and what they need through four read verbs, `bots status`, `bots activity`, `bots inbox` and `bots routines`, and runs no other Bash command. It writes nothing in the consumer checkout. `bots inbox` lives here because reading the inbox is a status read. `bots activity` groups every bot as needs you, working, scheduled, done, stopped, failed or recurring. `bots routines` lists each routine bot with its start, what it does, its outcome, the switch it reads as and its failure streak. The switch reads as fatigued, disabled, completed, paused or enabled, the first that applies, and fatigued means ten failed runs in a row switched the bot off. `bots ui` belongs to this mode too: it opens the interactive terminal screen, which this mode names and points the operator at but never runs, because the screen needs a terminal.
 
 ---
 
@@ -17,7 +17,10 @@ Use this packet when the `system-skilled-bots` hub selects the `status` mode, or
 
 - A request to list installed bots, their last run or its delivery.
 - A request to read the needs-you inbox.
+- A request to see what every bot is doing right now, grouped by state.
+- A request to list the routine bots with their start, outcome, switch and failure streak.
 - A request to check whether a schedule needs a reinstall or a run folder vanished.
+- A request to open the terminal screen. This mode names `bots ui` and the operator runs it, because the screen needs a terminal.
 
 ### When NOT to Use
 
@@ -46,9 +49,10 @@ The machine router, its intent signals and its resource map live in
 
 ## 3. HOW IT WORKS
 
-1. Confirm the repository, or read every identity with `--all`.
-2. Run `node .skilled/bin/bots.cjs status` or `node .skilled/bin/bots.cjs inbox` with `--repo <path>`, adding `--json` when the reader wants rows as data. These two commands are the only Bash this mode runs.
+1. Confirm the repository with `--repo <path>`, or add `--all` to `status` or `inbox` to include retired identities and answered items.
+2. Run one of the four read verbs with `--repo <path>`, adding `--json` when the reader wants rows as data: `node .skilled/bin/bots.cjs status`, `node .skilled/bin/bots.cjs activity`, `node .skilled/bin/bots.cjs inbox` or `node .skilled/bin/bots.cjs routines`. These four commands are the only Bash this mode runs.
 3. Report the rows as printed, and name the mode that acts on any row that needs action.
+4. Name `bots ui` when the reader wants the live screen, and leave it to the operator to run in a terminal. This mode never runs it.
 
 ---
 
@@ -63,7 +67,7 @@ The machine router, its intent signals and its resource map live in
 
 - Never write in the consumer checkout from this mode.
 - Never run `--rebuild` or `--unregister`. Both write, so name them as the operator's next step.
-- Never run any Bash command other than the four read verbs the opening paragraph names.
+- Never run any Bash command other than the four read verbs the opening paragraph names. `bots ui` is named for the operator and never run from this mode, because the screen needs a terminal.
 - Never answer, enqueue or install from this mode.
 
 ### ESCALATE IF
@@ -77,6 +81,7 @@ The machine router, its intent signals and its resource map live in
 
 - [`ROUTER.md`](./ROUTER.md): this packet's machine router.
 - [`references/status-and-inbox.md`](./references/status-and-inbox.md): the status verbs and their contract.
+- [`references/terminal-screen.md`](./references/terminal-screen.md): the bots ui terminal screen, its keys, glyphs, panes, payloads and size floor.
 - [`README.md`](./README.md): packet overview.
 - `../mode-registry.json`: authoritative packet registration.
 - `../hub-router.json`: parent routing policy.
@@ -85,7 +90,7 @@ The machine router, its intent signals and its resource map live in
 
 ## 6. SUCCESS CRITERIA
 
-- The status or inbox rows are reported as printed, with the next mode named for each row that needs action.
+- The rows of the verb that ran are reported as printed, with the next mode named for each row that needs action.
 
 ---
 

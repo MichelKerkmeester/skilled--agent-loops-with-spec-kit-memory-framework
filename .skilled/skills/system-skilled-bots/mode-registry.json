@@ -33,7 +33,7 @@
       "packetSkillName": "bots-author",
       "grandfatheredFolderMismatch": false,
       "command": "/bots:author",
-      "aliases": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot"],
+      "aliases": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot", "apps a bot may reach"],
       "advisorRouting": {
         "routingClass": "metadata",
         "packetSkillName": "bots-author"
@@ -53,7 +53,7 @@
       "packetSkillName": "bots-run",
       "grandfatheredFolderMismatch": false,
       "command": "/bots:run",
-      "aliases": ["run the bot", "run a bot", "drain the bot queue", "enqueue a bot run", "answer the bot", "bots answer"],
+      "aliases": ["run the bot", "run a bot", "drain the bot queue", "drain the bot", "enqueue a bot run", "answer the bot", "bots answer", "bot's pending request", "bots chat", "chat with my bot", "bot conversation", "bots channel", "bot messaging channel", "bot channel roster", "bot answers on", "bots remember", "bot memory", "bots skill propose", "bot skill proposal", "manage bot channels", "remember for the bot", "propose a bot skill", "bot's memory", "in the bot's memory", "keep the bot thread", "bot once now", "run the bot once", "bot once", "skill from the finished bot run", "skill from the bot run"],
       "advisorRouting": {
         "routingClass": "metadata",
         "packetSkillName": "bots-run"
@@ -87,13 +87,13 @@
         "allowed": ["Read", "Bash", "Grep", "Glob"],
         "forbidden": ["Write", "Edit", "Task"],
         "mutatesWorkspace": false,
-        "bashAllowlist": ["node .skilled/bin/bots.cjs status", "node .skilled/bin/bots.cjs inbox"]
+        "bashAllowlist": ["node .skilled/bin/bots.cjs status", "node .skilled/bin/bots.cjs inbox", "node .skilled/bin/bots.cjs activity", "node .skilled/bin/bots.cjs routines"]
       },
       "packet": "bots-status",
       "packetSkillName": "bots-status",
       "grandfatheredFolderMismatch": false,
       "command": "/bots:status",
-      "aliases": ["bot status", "bots status", "last bot run", "which bots are installed", "bot inbox", "bots inbox", "what do the bots need from me"],
+      "aliases": ["bot status", "bots status", "last bot run", "which bots are installed", "bot inbox", "bots inbox", "what do the bots need from me", "open bot needs-you items", "bots activity", "bot activity", "bots routines", "bot routines", "which bot routines are enabled", "bots ui", "bots terminal screen", "terminal screen for the bots", "what every bot is doing", "routine bots with their failure streak", "where the bot ran"],
       "advisorRouting": {
         "routingClass": "metadata",
         "packetSkillName": "bots-status"

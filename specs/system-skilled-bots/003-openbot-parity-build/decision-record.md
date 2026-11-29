@@ -64,6 +64,7 @@ _memory:
 | Q030 | Phase 012 fixes the CI design guard inside its own scope. The guard step in `.github/workflows/bots-runtime.yml` excludes `chat-mockups.md` from its first `diff -r`, diffs `010-conversations/001-chat-ux-and-pane-map/design/mockups.md` against the crate's `design/chat-mockups.md` and the push filter names that design folder. | The guard failed before 012 opened, because commit `44216a6ad13` added the chat copy without teaching the guard about it. The operator chose a named amendment to 012 over a supersede record that would send the fix to the deep review. | 012's scope line that let it touch the workflow only for a path a move changes | 012-folder-architecture REQ-007, Files to Change, T008, AC-007 and implementation-summary.md |
 | Q031 | Review finding RB-069 is a P0. The child bar in `bots.cjs` refused only `answer`, `enable` and `skill`, so a bot child could still run `chat`, `run`, `schedule install` and `uninstall`, `resume`, `disable`, `pause`, `enqueue`, `drain` and `status --unregister` or `--rebuild`. A manual run and a reinstall both write the definition approval that `enable` is barred for. Per Q026 it holds 013 until a follow-up fix unit of phase 001 merges. | The operator answered on 2026-11-28 to fix it before 013. A child that edited its own BOT.md could reinstall the bot and so approve its own drift. | RB-069's P1 severity in the review store | A follow-up fix unit of 001-activity-and-actor, which fixed it by refusing every write verb and write form for a bot child, and the top orchestrator's entry check before 013 opens |
 | Q032 | The crate's design folder keeps only the two frame fixtures the tests read, `mockups.md` and `chat-mockups.md`, beside a `README.md`. The five design docs no code or test reads leave the crate for one product-voice status-mode reference, `bots-status/references/terminal-screen.md`, and the CI guard keeps only the two fixture diffs. The spec-folder design files stay unchanged as the build's history. | The operator asked whether `.skilled/crates/bots-tui/design/` needed a proper template or should become a skill reference, asked what the files are for, was told that only the two mockup files are read by anything and the other five are byte copies of packet design docs a CI step keeps equal, and accepted the recommendation. | The crate's seven-file design copy and the guard's lines for the five files | 014-skilled-and-doc-alignment REQ-011, AC-011, T026 to T031, CHK-052 to CHK-057 and goal D7 |
+| Q033 | The 014 clean criterion is waived, and a Fable medium single-pass verify decides the close instead of more rounds of alignment runs. | The criterion stayed unmet after five pairs of runs, with skilled and doc counts of 52 and 42, 35 and 26, 28 and 9, 28 and 14, then 37 and 9, and every open finding of the fifth runs was fixed after the run. The verify B-014 found no P0 and held the close only on record items 014 then made. | The 014 clean criterion `- Open findings: 0` for the fifth runs | 014-skilled-and-doc-alignment AC-005, AC-009, T017, T018, T021 and goal criteria 2 and 4, with the residual handoffs carried by 015 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -647,6 +648,24 @@ Answer:
 ```text
 What is their use actually?
 Do as recced for those docs
+```
+
+### Q033
+<!-- source: operator answer of 2026-11-29 on the 014 clean criterion, passed in the orchestrator task message. The question below paraphrases that message and the tool-use id was not passed to this record. Outcome: the Fable medium single-pass verify B-014 ran read-only on 36b6042430e and found 17 of the 18 fifth-run open findings fixed and D-02 partly fixed, with no P0 and one P1 on the D-02 record, and its close verdict held only on record items 014 then made. 014-skilled-and-doc-alignment carries it as AC-005 and AC-009 Waived, and 015 carries the residual handoffs -->
+
+Question:
+```text
+The 014 clean criterion is unmet after five pairs of alignment runs. The skilled and doc finding counts were 52 and 42, 35 and 26, 28 and 9, 28 and 14, then 37 and 9, and the fifth reports read 13 and 5 open, all fixed after the run. More rounds, or a different close?
+```
+
+Options:
+```text
+Not passed to this record
+```
+
+Answer:
+```text
+Use fable medium
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

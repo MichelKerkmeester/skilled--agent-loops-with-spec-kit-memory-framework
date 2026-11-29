@@ -67,11 +67,15 @@
       "command": "/bots:run",
       "skillId": "system-skilled-bots",
       "ownerMode": "run",
-      "description": "Start a bot run, queue or drain bot run requests, or answer a needs-you item. :auto/:confirm.",
+      "description": "Run, queue or drain runs, answer an item, chat, manage channels, remember or propose a skill. :auto/:confirm.",
       "ownedSignals": [
         "run the bot",
         "drain the bot queue",
-        "answer the bot"
+        "answer the bot",
+        "chat with the bot",
+        "manage bot channels",
+        "remember for the bot",
+        "propose a bot skill"
       ],
       "standalone": false,
       "mutating": "mutates",
@@ -177,11 +181,13 @@
       "command": "/bots:status",
       "skillId": "system-skilled-bots",
       "ownerMode": "status",
-      "description": "Read installed bots, last runs, deliveries and the needs-you inbox. Read-only. :auto/:confirm.",
+      "description": "Read installed bots, last runs, deliveries, activity, routines and needs-you items. Read-only. :auto/:confirm.",
       "ownedSignals": [
         "bot status",
         "bot inbox",
-        "which bots are installed"
+        "which bots are installed",
+        "bot activity",
+        "bot routines"
       ],
       "standalone": false,
       "mutating": "read-only",

@@ -1,6 +1,8 @@
 # Third-Party Notices
 
-This file lists every file in the `system-skilled-bots` skill that lifts code or rules from a third-party project, with its source path, its licence and what changed. A later addition appends one section of its own.
+## 1. OVERVIEW
+
+This file lists the third-party sources the `system-skilled-bots` skill adapts, with the path each one came from, the licence it carries and what changed on the way in. Each later section names one source, and a section that lifts nothing says so. The full licence text is copied verbatim where a source first appears, and a later section that shares a licence points back to that copy.
 
 ## Activity and actor
 

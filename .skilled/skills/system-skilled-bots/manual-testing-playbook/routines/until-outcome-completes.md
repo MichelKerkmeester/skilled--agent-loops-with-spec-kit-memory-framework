@@ -1,7 +1,7 @@
 ---
 title: "BOT-037 -- An until check sets completed only when it exits zero"
-description: "This scenario proves that a completed run runs `until_check`, that a non-zero check records `met: false` and leaves the bot enabled, that a zero check records `untilMetAt` and sets the `completed` switch, that a later run is refused `routine-completed`, and that the three malformed until blocks are refused by name."
-version: 1.0.2.0
+description: "This scenario proves that a completed run runs `until_check`, that a non-zero check records `met: false` and leaves the bot enabled, that a zero check records `untilMetAt` and sets the `completed` switch, that a later run is refused `routine-completed`. It also proves that two malformed until blocks are refused by name and that an until with no check runs and never completes."
+version: 1.0.3.0
 ---
 
 # BOT-037 -- An until check sets completed only when it exits zero
@@ -12,23 +12,23 @@ This document is the execution contract for `BOT-037`. It names the verbs, the r
 
 ## 1. OVERVIEW
 
-The operator writes a bot whose routine names an outcome and a shell check for it. A short loop runs the bot three times, creating the file the check looks for before the second run. The first run records `met: false` and leaves the bot enabled. The second records `met: true`, stamps `untilMetAt` and sets the `completed` switch. The third is refused `routine-completed`. Three more bots each break one until rule and are refused by name.
+The operator writes a bot whose routine names an outcome and a shell check for it. A short loop runs the bot three times, creating the file the check looks for before the second run. The first run records `met: false` and leaves the bot enabled. The second records `met: true`, stamps `untilMetAt` and sets the `completed` switch. The third is refused `routine-completed`. Two more bots each break one until rule and are refused by name, and a third carries prose with no check, which runs and never completes.
 
 ### Why This Matters
 
-An outcome that never completes is a routine that runs forever, and an outcome that completes on a failed check is a routine that stops before its work is done. The three malformed blocks matter because prose in `until` is the operator's sentence, and a sentence that reaches a shell is a command nobody wrote on purpose.
+An outcome that never completes is a routine that runs forever, and an outcome that completes on a failed check is a routine that stops before its work is done. The two malformed blocks matter because prose in `until` is the operator's sentence, and a sentence that reaches a shell is a command nobody wrote on purpose. The prose-only bot matters because it shows the other half of the rule, where an outcome with no check is never measured and the bot stays enabled forever.
 
 ---
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove the until check decides the completed switch, the refusal that follows it and the three malformed until blocks.
+- Objective: Prove the until check decides the completed switch, the refusal that follows it, the two malformed until blocks and the prose-only bot that never completes.
 - Real user request: `My bot should stop once its summary exists. Run it until that happens, then show me it refuses to run again.`
 - Prompt: `My bot should stop once its summary exists. Run it until that happens, then show me it refuses to run again.`
-- Expected execution process: build the world with a bot carrying an until and a check, run a short loop that creates the file before the second run, read the records and the routine row, run once more, then add the three malformed bots and run each.
-- Expected signals: the first record carries `until.met` false, the second carries true with `untilMetAt` stamped, the routine row reads `completed`, the next run exits 4 with `routine-completed` and the three malformed bots exit 4 with `definition-malformed` naming their own reason.
-- Desired user-visible outcome: the operator sees the bot stop exactly when its outcome is met and sees each malformed block rejected with a name.
-- Pass/fail: PASS if the check decides the switch, the completed refusal follows and all three malformed blocks are refused. FAIL if the switch is set on a failed check, the refusal is missing or a malformed block runs.
+- Expected execution process: build the world with a bot carrying an until and a check, run a short loop that creates the file before the second run, read the records and the routine row, run once more, then add the prose-only bot and the two malformed bots and run each.
+- Expected signals: the first record carries `until.met` false, the second carries true with `untilMetAt` stamped, the routine row reads `completed`, the next run exits 4 with `routine-completed`, the prose-only bot exits 0 and stays enabled and the two malformed bots exit 4 with `definition-malformed` naming their own reason.
+- Desired user-visible outcome: the operator sees the bot stop exactly when its outcome is met, sees the prose-only bot stay enabled and sees each malformed block rejected with a name.
+- Pass/fail: PASS if the check decides the switch, the completed refusal follows, the prose-only bot stays enabled and both malformed blocks are refused. FAIL if the switch is set on a failed check, the refusal is missing, a malformed block runs or a prose-only routine completes.
 
 ---
 
@@ -133,11 +133,11 @@ rm -rf "$W" && unset -f pbots records
 
 ### Evidence
 
-The three loop lines with their exits, the three record lines, both routine JSON outputs, the completed refusal with its exit and both malformed refusals with their exits. The `untilMetAt` instant must fall after the second run and before the third.
+The three loop lines with their exits, the three record lines, both routine JSON outputs, the completed refusal with its exit, the prose-only run with its exit and both malformed refusals with their exits. The `untilMetAt` instant must fall after the second run and before the third.
 
 ### Pass / Fail
 
-- **Pass**: the check decides the switch, the completed refusal follows and all three malformed blocks are refused by name.
+- **Pass**: the check decides the switch, the completed refusal follows, the prose-only bot stays enabled and both malformed blocks are refused by name.
 - **Fail**: the switch is set on a failed check, the refusal is missing, a malformed block runs or a prose-only routine completes.
 - **Skip**: only when `node` or `git` is unavailable, or when the `until_check` key is missing from the routine parser, naming the missing key and phase 002 as the blocker.
 
@@ -167,10 +167,10 @@ The three loop lines with their exits, the three record lines, both routine JSON
 |---|---|
 | `.skilled/bin/bots.cjs` | Owns the run and routines verbs |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Runs the check after a completed run |
-| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Owns the switch, `untilMetAt` and the three refusals |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Owns the switch, `untilMetAt` and the two until refusals |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
-The check and the record shape are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:174]. The three until rules are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:186].
+The check and the record shape are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:174]. The two until rules are the metacharacter scan and the check-without-outcome refusal.
 
 ---
 

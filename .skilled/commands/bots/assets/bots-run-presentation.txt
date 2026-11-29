@@ -12,10 +12,17 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 
 | Field | Required | Resolution |
 |-------|----------|------------|
-| `verb` | Yes | Required. run (the default when the first token is a bot id), enqueue, drain or answer. |
-| `bot_id` | Yes | Required for run and enqueue. |
+| `verb` | Yes | Required. run (the default when the first token is a bot id), enqueue, drain, answer, chat, channel, remember or skill propose. |
+| `bot_id` | Yes | Required for run, enqueue and chat. |
 | `item_id` | Yes | Required for answer, read from bots inbox. |
 | `answer_text` | Yes | Required for answer. |
+| `source` | Yes | Required for enqueue. The event source name, passed as --source <name>. |
+| `key` | Yes | Required for enqueue. The dedupe key, passed as --key <key>. The CLI also accepts --event-id <id> in its place. |
+| `message` | Yes | Required for chat, passed as --message <text>. A value of - reads the text from stdin. |
+| `channel_args` | Yes | Required for channel. The subverb and its operands, passed after channel: link, unlink, roster, list, send, drain or listen. |
+| `fact` | Yes | Required for remember. The fact to add, passed as the first argument. |
+| `run_id` | Yes | Required for skill propose. The finished run id, passed after propose. |
+| `as` | No | Optional for run, passed as --as <name>. Records who started the run as the run record's actor. Without it the run records the OS user. |
 | `repo` | No | Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory. |
 
 ### Consolidated Prompt Template
@@ -26,6 +33,13 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 - bot_id: [value or default]
 - item_id: [value or default]
 - answer_text: [value or default]
+- source: [value or default]
+- key: [value or default]
+- message: [value or default]
+- channel_args: [value or default]
+- fact: [value or default]
+- run_id: [value or default]
+- as: [value or default]
 - repo: [value or default]
 
 Reply with the missing value, or "go" to proceed.
@@ -35,19 +49,20 @@ Reply with the missing value, or "go" to proceed.
 
 ```text
 /bots:run needs a missing input: [field].
-Usage: /bots:run <bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer <item-id> <text>> [--repo <path>] [:auto|:confirm]
+Usage: /bots:run <bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer <item-id> <text>|chat <bot-id> --message <text>|channel <subverb>|remember <fact>|skill propose <run-id>> [--as <name>] [--repo <path>] [:auto|:confirm]
 
 STATUS=FAIL ERROR="Missing required input: [field]"
 ```
 
 ## 2. CHECKPOINT LAYOUT
 
-The confirm workflow stops once, after the verb and its arguments are resolved and before the verb runs, since a run dispatches a real executor:
+The confirm workflow stops once, after the verb and its arguments are resolved and before the verb runs, since a verb may dispatch a real executor or write state:
 
 ```text
 /bots:run checkpoint
 - Verb: {verb}
-- Bot or item: {bot_id}{item_id}
+- Bot, item or run: {bot_id}{item_id}{run_id}
+- Input: {answer_text}{message}{channel_args}{fact}
 
 Proceed, Change or Cancel?
 ```
@@ -59,7 +74,8 @@ Proceed, Change or Cancel?
 ```text
 /bots:run complete
 - Verb: {verb}
-- Bot or item: {bot_id}{item_id}
+- Bot, item or run: {bot_id}{item_id}{run_id}
+- Input: {answer_text}{message}{channel_args}{fact}
 - Exit: [code] [meaning]
 
 STATUS=OK

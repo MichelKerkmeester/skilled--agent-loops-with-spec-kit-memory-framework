@@ -52,3 +52,4 @@ execution:
 output: |
   STATUS=OK when every step above completes. Render the success template from the presentation contract.
   STATUS=FAIL when a step ends the run. Quote the step and render the failure template.
+  STATUS=CANCELLED when the operator cancels at the checkpoint.

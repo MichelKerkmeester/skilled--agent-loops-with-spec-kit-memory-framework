@@ -1,0 +1,228 @@
+[
+  {
+    "id": "L4-2",
+    "source_id": "L4-2",
+    "lane": "L4",
+    "surface": "runtime-lib",
+    "standard": null,
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+    "line": "47",
+    "issue": "The FILES table is the doc's per-module inventory (\"File | Group | Responsibility\") but omits two modules that exist in the folder. `apps.ts` is the Per-Bot Apps module: `readUtcpServerNames`, `resolveApps`, `writeRunUtcpConfig` and `restoreTreeUtcpConfig`, the only reader of the checkout's `.utcp_config.json` and the only writer of a run's filtered `utcp.json`, which the hub README advertises as a shipped surface (\"Author declares per-bot apps in the `apps` field\"). `contract.ts` holds `PAYLOAD_CONTRACT = 1`, the version every `--json` read verb prints and the `ui` verb checks. Neither appears in the table or in the PACKAGE TOPOLOGY block, so a reader of the inventory cannot find the module that owns per-bot apps or the payload contract.",
+    "evidence": {
+      "cmd": "cd .skilled/skills/system-skilled-bots/runtime/lib && for f in $(ls -1 *.ts); do grep -q \"^| \\`$f\\`\" README.md || echo \"MISSING: $f\"; done",
+      "exit": 0,
+      "out": "MISSING: apps.ts\nMISSING: contract.ts"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the FILES table has no apps.ts or contract.ts row"
+    }
+  },
+  {
+    "id": "L4-3",
+    "source_id": "L4-3",
+    "lane": "L4",
+    "surface": "runtime-lib",
+    "standard": null,
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+    "line": "74",
+    "issue": "The `delivery.ts` row says \"The one channel is `desktop`, sent through `osascript`.\" The module declares five channels, `DELIVERY_CHANNELS = ['desktop', 'telegram', 'slack', 'signal', 'whatsapp']`, and `deliverRecord` handles the four chat channels in the same loop: it enqueues their notice through `enqueueChannel` and records `queued`, `delivered`, `failed` or `unknown` instead of sending it here. Only `desktop` goes through `osascript`.",
+    "evidence": {
+      "cmd": "cd .skilled/skills/system-skilled-bots/runtime/lib && rg -n \"export const DELIVERY_CHANNELS|export const CHAT_CHANNELS\" delivery.ts",
+      "exit": 0,
+      "out": "49:export const DELIVERY_CHANNELS = ['desktop', 'telegram', 'slack', 'signal', 'whatsapp'] as const;\n54:export const CHAT_CHANNELS = ['telegram', 'slack', 'signal', 'whatsapp'] as const;"
+    },
+    "fix": {
+      "old": "The one channel is `desktop`, sent through `osascript`.",
+      "new": "The channels are `desktop`, sent through `osascript`, and the four chat channels `telegram`, `slack`, `signal` and `whatsapp`, whose notice is queued for the channel drain instead of sent here."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the delivery row still says desktop is the one channel"
+    }
+  },
+  {
+    "id": "C1",
+    "source_id": "C1",
+    "lane": "critic",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/feature-catalog/foundations/state-layout.md",
+    "line": "24",
+    "issue": "The identity-folder enumeration names ten things and omits seven folders that `identityStatePaths` and its siblings actually create under the identity base: `routines/`, `memory/`, `secrets/`, `proposals/`, `conversations/`, `deliveries/` and `agent-logs/`. A reader of the state-layout feature doc cannot find where a bot's memory, the vault, a skill proposal, a conversation or a routine state file lives, even though each is a shipped surface with its own feature doc.",
+    "evidence": {
+      "cmd": "rg -n \"join\\(base, '\" .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts; rg -n \"base, 'deliveries'|base, 'slots'|base, 'agent-logs'\" .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+      "exit": 0,
+      "out": "133:  const requestsRoot = join(base, 'requests');\n139:    leases: join(base, 'leases'),\n140:    switches: join(base, 'switches'),\n141:    needsYou: join(base, 'needs-you'),\n142:    records: join(base, 'records'),\n143:    installs: join(base, 'installs'),\n144:    receipts: join(base, 'receipts'),\n145:    routines: join(base, 'routines'),\n146:    memory: join(base, 'memory'),\n147:    secrets: join(base, 'secrets'),\n148:    proposals: join(base, 'proposals'),\n149:    conversations: join(base, 'conversations'),\n---\n295:  return join(identityStatePaths(stateRoot, identity).base, 'deliveries');\n318:  return join(identityStatePaths(stateRoot, identity).base, 'slots', `${segmentOrThrow('bot-id', botId)}.${scheduleIndex}.json`);\n336:  return join(identityStatePaths(stateRoot, identity).base, 'agent-logs', `${segmentOrThrow('label', label)}.log`);"
+    },
+    "fix": {
+      "old": "requests, leases, switches, needs-you items, run records, install records, definition approvals under `approvals/`, dispatch receipts, per-schedule fire records and the drain backoff",
+      "new": "requests, leases, switches, needs-you items, run records, install records, definition approvals under `approvals/`, dispatch receipts, per-schedule fire records under `slots/`, delivery entries under `deliveries/`, routine state under `routines/`, memory under `memory/`, the vault under `secrets/`, skill proposals under `proposals/`, conversations under `conversations/`, agent logs under `agent-logs/` and the drain backoff"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "C2",
+    "source_id": "C2",
+    "lane": "critic",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/feature-catalog/activity/activity-report.md",
+    "line": "39",
+    "issue": "The group-source table says `done` is \"A run record with no exit class\", which overlaps the `stopped` row directly below it (\"A run record whose refusal carries no exit class\"). `runGroup` sends a record with a refusal and no exit class to `stopped` and only a record with no refusal and no exit class to `done`, so as written the table puts one record in two groups and a reader implementing from it mis-groups every refused run that carries no exit class.",
+    "evidence": {
+      "cmd": "sed -n '146,152p' .skilled/skills/system-skilled-bots/runtime/lib/activity.ts",
+      "exit": 0,
+      "out": "function runGroup(summary: SummaryWithActor): ActivityGroupId | null {\n  if (summary.exitReason === 'awaiting-decision') return null;\n  const refusal = summary.refusalCause ?? null;\n  const exitClass = summary.exitClass ?? null;\n  if (refusal !== null) return exitClass === null ? 'stopped' : 'failed';\n  return exitClass === null ? 'done' : 'failed';\n}"
+    },
+    "fix": {
+      "old": "| `done` | A run record with no exit class |",
+      "new": "| `done` | A run record with no refusal and no exit class |"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-1",
+    "source_id": "L1-1",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/crates/bots-tui/design/mockups.md",
+    "line": "50",
+    "issue": "The state index still lists state 4 as \"Shell, Chat tab, placeholder\" and the frame at line 311 still draws \"The chat pane lands with phase 010 (`bots chat <id>`). This tab holds no state until then.\" The chat pane has landed: the crate draws a real Chat tab (13 states in design/chat-mockups.md), and tests/panes/chat.rs asserts the body draws no placeholder (\"the body draws no placeholder at {cols}x{rows}\"). The frame is a removed screen state, so the doc's claim of \"one frame per screen state\" no longer holds for this entry.",
+    "evidence": {
+      "cmd": "rg -n \"placeholder\" .skilled/crates/bots-tui/tests/panes/chat.rs .skilled/crates/bots-tui/design/mockups.md",
+      "exit": 0,
+      "out": ".skilled/crates/bots-tui/tests/panes/chat.rs:29:            \"the body draws no placeholder at {cols}x{rows}: {body}\"\n.skilled/crates/bots-tui/design/mockups.md:50:| 4 | Shell, Chat tab, placeholder | Header, tab bar, chat | One line naming phase 010, no state |\n.skilled/crates/bots-tui/design/mockups.md:311:### Shell, Chat tab, placeholder\n.skilled/crates/bots-tui/design/mockups.md:321:  The chat pane lands with phase 010 (`bots chat <id>`).\n.skilled/crates/bots-tui/design/mockups.md:322:  This tab holds no state until then."
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "the crate mockups.md frame must stay byte-equal to its spec-folder source, which the CI design guard diffs and this phase keeps unchanged, so 015 changes the frame and its source together"
+    }
+  },
+  {
+    "id": "L2-1",
+    "source_id": "L2-1",
+    "lane": "L2",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/feature-catalog/conversations/bot-conversations.md",
+    "line": "38",
+    "issue": "The doc says an address with nothing after it is refused as an empty message, which conflates two distinct refusals. `parseAddress` returns `message-empty` only for text that trims to nothing (conversation.ts:422); an `@<bot-id>` with no text after it returns the separate reason `address-without-message` with detail `@<token>` (conversation.ts:428), and the CLI prints `bots: chat needs a message after @<bot>` at exit 2 (bots.cjs:876-882) rather than the `chat needs a message` line that `message-empty` produces.",
+    "evidence": {
+      "cmd": "rg -n \"address-without-message|message-empty\" .skilled/skills/system-skilled-bots/runtime/lib/conversation.ts .skilled/bin/bots.cjs",
+      "exit": 0,
+      "out": ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:422:  if (text.trim() === '') return { ok: false, reason: 'message-empty' };\n.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:428:    if (rest.trim() === '') return { ok: false, reason: 'address-without-message', detail: `@${token}` };\n.skilled/bin/bots.cjs:876:    if (prepared.reason === 'address-without-message') {\n.skilled/bin/bots.cjs:877:      const line = `chat needs a message after ${prepared.detail}`;"
+    },
+    "fix": {
+      "old": "and an address with nothing after it is refused as an empty message.",
+      "new": "and an address with nothing after it is refused `address-without-message` with exit 2 and appends nothing."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L3-1",
+    "source_id": "L3-1",
+    "lane": "L3",
+    "surface": "Memory",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/memory/remember-appends-and-lists.md",
+    "line": "164",
+    "issue": "The anchor table says the CLI owns \"the remember verb and its four flags\", but the verb takes six: REMEMBER_OPTIONS in .skilled/bin/bots.cjs:137 is ['bot','type','as','list','json','forget'], and the USAGE block at lines 68-73 documents all six. The doc's own command block already uses five of them (--bot, --type, --list, --json, --forget), so the count is stale.",
+    "evidence": {
+      "cmd": "rg -n 'REMEMBER_OPTIONS = ' .skilled/bin/bots.cjs",
+      "exit": 0,
+      "out": "137:const REMEMBER_OPTIONS = ['bot', 'type', 'as', 'list', 'json', 'forget'];"
+    },
+    "fix": {
+      "old": "| `.skilled/bin/bots.cjs` | Owns the remember verb and its four flags |",
+      "new": "| `.skilled/bin/bots.cjs` | Owns the remember verb and its six flags |"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L4-4",
+    "source_id": "L4-4",
+    "lane": "L4",
+    "surface": "playbook-skills",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/skills/skills-over-budget.md",
+    "line": "28",
+    "issue": "The scenario contract says the operator builds \"four bodies at exact byte counts and five bots\". The bash block builds five bodies (`pb-exact`, `pb-over`, `pb-sum-a`, `pb-sum-b`, `pb-sum-c`), and both the OVERVIEW (\"builds five bodies at known byte counts\") and step 1 (\"five bodies at exact byte counts and five bots\") say five. An operator following the contract line would expect one fewer body than the block creates.",
+    "evidence": {
+      "cmd": "rg -n 'four bodies|^mkbody \"' .skilled/skills/system-skilled-bots/manual-testing-playbook/skills/skills-over-budget.md",
+      "exit": 0,
+      "out": "28:- Expected execution process: build four bodies at exact byte counts and five bots, run the bot at each cap, run the bot one byte over each cap, run the duplicate and the bad name, then run the checker.\n66:mkbody \"$W/skilled/.skilled/skills/pb-exact/SKILL.md\" 16384 pb-exact\n67:mkbody \"$W/skilled/.skilled/skills/pb-over/SKILL.md\" 16385 pb-over\n68:mkbody \"$W/skilled/.skilled/skills/pb-sum-a/SKILL.md\" 10240 pb-sum-a\n69:mkbody \"$W/skilled/.skilled/skills/pb-sum-b/SKILL.md\" 10241 pb-sum-b\n70:mkbody \"$W/skilled/.skilled/skills/pb-sum-c/SKILL.md\" 10240 pb-sum-c"
+    },
+    "fix": {
+      "old": "build four bodies at exact byte counts and five bots",
+      "new": "build five bodies at exact byte counts and five bots"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L4-1",
+    "source_id": "L4-1",
+    "lane": "L4",
+    "surface": "runtime-lib",
+    "standard": null,
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+    "line": "15",
+    "issue": "The overview says the folder holds \"32 flat modules\". The folder holds 51 `.ts` files: 50 modules plus `better-sqlite3.d.ts`, and the doc's own FILES table lists 49 rows. The count is stale by 18 modules.",
+    "evidence": {
+      "cmd": "rg -n '32 flat modules' .skilled/skills/system-skilled-bots/runtime/lib/README.md; ls -1 .skilled/skills/system-skilled-bots/runtime/lib/*.ts | wc -l",
+      "exit": 0,
+      "out": "15:This folder holds the bots domain logic as 32 flat modules, one concern per file. The front door CLI and the definition checker load these files through the runtime's own `tsx` and hold no rules themselves. A defect in a definition, a config or a request comes back as a refusal with a named reason, not a throw, so a caller can report it and keep going.\n      51"
+    },
+    "fix": {
+      "old": "32 flat modules",
+      "new": "50 flat modules"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the overview still counts 32 modules"
+    }
+  }
+]

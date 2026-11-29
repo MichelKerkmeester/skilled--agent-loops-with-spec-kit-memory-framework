@@ -130,7 +130,7 @@ The value of the item's `grants` key. Every item writer fills it from 006 on: th
 Sample, born open:
 
 ```json
-{ "kind": "send", "action": "Ship the release?", "rung": "kind", "scope": null, "grantedBy": null, "grantedAt": null }
+{ "kind": "post", "action": "Ship the release?", "rung": "kind", "scope": null, "grantedBy": null, "grantedAt": null }
 ```
 
 The grant's lifecycle (born open, granted, denied, expired with its item) is `answer-seam.md`.
@@ -148,13 +148,15 @@ File: `<identity>/records/<runId>.json`. [SOURCE: .skilled/skills/system-skilled
 | `until` | object `{met}` with `met` a boolean and no other key | absent on a run with no `until_check` | 002 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-004] | 002 | no observation |
 | `evidence.branch` | string | yes, only on a detached HEAD or when git does not answer | 004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md, REQ-003] | today, 004 widens the fill from worktree runs to every dispatched run [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:155-156] | `null` |
 | `evidence.worktreePath` | string, absolute | yes, a shared run | today | today | `null` |
-| `posture.apps` | string array, the honored server names, `[]` when none declared | no | 007 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md, REQ-004] | 007 | `[]` |
+| `posture.apps` | string array, the honored server names, `[]` when none declared or when the refusal lands before the apps step | no | 007 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md, REQ-004] | 007 | `[]` |
 | `posture.secretsUsed` | string array, secret names, never values | no | 008 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-008] | 008 | `[]` |
 | `posture.skills` | array of `{name, digest}`, `digest` the SHA-256 hex of the loaded body | no | 009 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-011] | 009 | `[]` |
 | `request.grant` | object `{itemId, kind, scope, by}` | absent or `null` on every run that is not a resume of a granted item | 006 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-005] | 006 | `null`. Name decided below |
 | `postRunCauses` | array of `{cause, names, detail}`. `cause` is a post-run cause name from `refusals.md` (`secret-in-output`, `memory-proposal-secret`, `remember-type-invalid`, `remember-fact-too-long`), `names` lists secret names, or the known-secret map key for an environment or dotenv value, and never values, `detail` is a string or `null` | no, `[]` when nothing was found | 005, which lands the field and its three causes [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011], then 008 for `secret-in-output` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-014], reused by 010 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-014] | 005 | `[]`. Name decided below |
 | `delivery[].state` value `unknown` | existing enum value | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-013] | today, `unknown` is already in `DELIVERY_STATES` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:55] | not applicable |
 | `delivery[].channel` values `telegram`, `slack`, `signal`, `whatsapp` | string | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-016] | 011, on `DELIVERY_CHANNELS` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:45] | not applicable |
+
+A refusal record carries the posture the seed held when the refusal was written. A refusal that lands before the apps step records `posture.apps` as `[]`, and a refusal that lands after it records the honored names. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:854] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1341] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:454]
 
 011 adds no state value: an uncertain send writes the `unknown` that already exists. The status index carries `actor`, `branch` and `worktreePath` inside each run row's `summary` JSON, so `SCHEMA_VERSION` stays `'2'`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:55] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-007] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md, REQ-006]
 
@@ -166,7 +168,7 @@ Sample of the added keys on one resumed run (`fixtures/run-record.additions.json
   "answeredBy": "ada",
   "until": { "met": false },
   "posture": { "apps": [], "secretsUsed": ["demo"], "skills": [{ "name": "sk-doc", "digest": "3b1f0c4e9a2d7b6e5f8c1a0d9e4b7c2f6a3d8e1b0c5f9a2e7d4b6c1f8a3e0d5b" }] },
-  "request": { "grant": { "itemId": "20261125T211204Z-7c1e9a40", "kind": "send", "scope": "deny", "by": "ada" } },
+  "request": { "grant": { "itemId": "20261125T211204Z-7c1e9a40", "kind": "post", "scope": "deny", "by": "ada" } },
   "postRunCauses": []
 }
 ```
@@ -339,6 +341,34 @@ Sample (`fixtures/proposal.json`):
 }
 ```
 
+### `answer.json`
+
+File: `<identity>/proposals/<runId>/answer.json`, written by `settleProposalAnswer` after the answer lands and the pin still matches. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts:477] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts:496] A second settle that would write the same bytes writes nothing.
+
+| Key | Type | Null | Owner | Lands | Absent reads as |
+|-----|------|------|-------|-------|-----------------|
+| `schemaVersion` | integer `1` | no | 009 | 009 | `1` |
+| `decision` | string: `confirm`, `reject` | no | 009 | 009 | required |
+| `text` | string, the answer as the operator typed it | no | 009 | 009 | required |
+| `by` | string, the answering actor, or the literal `unknown` when no actor resolved | no | 009 | 009 | required |
+| `scope` | string: `once`, `deny` | no | 009 | 009 | required |
+| `answeredAt` | string, ISO 8601 UTC | no | 009 | 009 | required |
+| `revisionRead` | string, the SHA-256 hex of the target body the proposal read, or `null` when the target did not exist | yes, the target did not exist | 009 | 009 | required |
+
+Sample:
+
+```json
+{
+  "schemaVersion": 1,
+  "decision": "confirm",
+  "text": "confirm",
+  "by": "ada",
+  "scope": "once",
+  "answeredAt": "2026-11-25T21:13:40.000Z",
+  "revisionRead": null
+}
+```
+
 ---
 
 ## 10. CONVERSATION MESSAGE
@@ -414,10 +444,10 @@ File: `<identity>/channels/links.json`, written only by `channel-link.ts`. [SOUR
 | `links` | object keyed `<channel>:<chatId>` | no | 011 | 011 | `{}` |
 | `links.<key>.channel`, `.chatId`, `.senderId`, `.actor` | string | no | 011 | 011 | required |
 | `links.<key>.linkedAt` | string, ISO 8601 UTC | no | 011 | 011 | required |
-| `codes` | object keyed by channel name, each `{code, actor, expiresAt}`, `code` six digits | no | 011 | 011 | `{}` |
+| `codes` | object keyed by channel name, each `{code, actor, expiresAt, failures}`, `code` six digits | no | 011 | 011 | `{}` |
 | `lockouts` | object keyed `<channel>:<chatId>`, each `{failures, lockedUntil}` | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, REQ-004] | 011 | `{}` |
 
-A code expires five minutes after it is issued and is removed on first use. Five failures from one chat set `lockedUntil` to 300 s ahead. Failures counted per actor after a link (`answer-not-approver`) live in the approval index, not here.
+A code expires five minutes after it is issued and is removed on first use. Five failures from one chat set `lockedUntil` to 300 s ahead. Failures counted per actor after a link (`answer-not-approver`) live in the approval index, not here. `codes.<channel>.failures` counts the wrong codes sent against that pending code from every chat of the channel, and the code is removed when the count reaches five. A missing or invalid count reads as `0`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:206] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:617]
 
 Sample: `fixtures/channel-links.json`.
 
@@ -459,11 +489,35 @@ File: one JSON file per outbound message under `<identity>/channels/queue/`, wri
 | `enqueuedAt`, `updatedAt` | string, ISO 8601 UTC | no | 011 | 011 | required |
 | `error` | object `{kind, message, unsupported, retryable, sentBeforeError}`, the send-error shape [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, REQ-002] | yes, no failure yet | 011 | 011 | `null` |
 
-`unknown` and `failed` with `retryable: false` are terminal and never retried. An error with `sentBeforeError: true` makes the entry `unknown` whatever `retryable` says, because one entry covers every chunk and a retry would send a landed chunk twice. A retryable failure waits by attempt from `BACKOFF_MS = [0, 5000, 25000, 120000, 600000]`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/tasks.md, T008] No token appears in `text` or `error.message`, and every URL renders the token as `bot<redacted>`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md, REQ-014]
+`unknown` and `failed` are terminal and never retried. `delivered` is final until the platform's own later failure report moves the entry to `failed` with the error kind `platform-failed`, which is the one move out of `delivered`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:646] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:682] An error with `sentBeforeError: true` makes the entry `unknown` whatever `retryable` says, because one entry covers every chunk and a retry would send a landed chunk twice. A retryable failure waits by attempt from `BACKOFF_MS = [0, 5000, 25000, 120000, 600000]`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/tasks.md, T008] No token appears in `text` or `error.message`, and every URL renders the token as `bot<redacted>`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md, REQ-014]
 
 The literal check always runs over the title, the body and the text choice block, whichever form is queued. The capability is `channel.ts`'s table, which `delivery.ts` reads through `channel-queue.ts`, the one channels module it imports. A channel whose capability says `buttons: no` queues the text form, so a transport never has to build a choice block of its own.
 
 Sample: `fixtures/channel-queue-entry.json`. Its `text` is the M02 golden of `011-messaging-channels/001-channel-ux-and-message-map/design/golden/M02-prompt-options-buttons.txt` without the file's final line feed.
+
+### Sent record
+
+File: `<identity>/channels/sent/<channel>/<sha256 of the platform message id>.json`, written by `writeSentRecord` before the next chunk is sent, so a platform's later failure report for that id finds its queue entry. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:607] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:617] The provider id is hashed, so no provider id reaches a path. Only the WhatsApp transport writes one, once per chunk. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:973]
+
+| Key | Type | Null | Owner | Lands | Absent reads as |
+|-----|------|------|-------|-------|-----------------|
+| `schemaVersion` | integer `1` | no | 011 | 011 | `1` |
+| `channel` | string, a channel name | no | 011 | 011 | required |
+| `platformMessageId` | string, the provider's message id | no | 011 | 011 | required |
+| `idempotencyKey` | string, the queue entry's key | no | 011 | 011 | required |
+| `sentAt` | string, ISO 8601 UTC | no | 011 | 011 | required |
+
+Sample:
+
+```json
+{
+  "schemaVersion": 1,
+  "channel": "whatsapp",
+  "platformMessageId": "wamid.HBgMNTU5MDAwMDAwMDAwFQIAEhgg",
+  "idempotencyKey": "notice-20261125T210504Z-3f9d2b11-whatsapp",
+  "sentAt": "2026-11-25T21:05:05.000Z"
+}
+```
 
 ---
 
