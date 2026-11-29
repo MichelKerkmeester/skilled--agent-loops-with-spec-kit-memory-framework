@@ -3,7 +3,11 @@
   "packet_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research",
   "spec_folder": "system-skilled-bots/003-openbot-parity-build/016-improvement-research",
   "parent_id": "system-skilled-bots/003-openbot-parity-build",
-  "children_ids": [],
+  "children_ids": [
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements",
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring",
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review"
+  ],
   "manual": {
     "depends_on": [],
     "supersedes": [],
@@ -14,13 +18,11 @@
       "improvement research",
       "phase 16 improvement research",
       "skilled bots improvement research",
-      "improvement research plan",
-      "skilled bots improvement research plan",
-      "improvement research tasks",
-      "skilled bots improvement research tasks",
-      "improvement research acceptance criteria",
+      "workflow triggers research",
       "improvement research goal",
-      "improvement research implementation summary"
+      "packet goal",
+      "durable directive",
+      "goal binding"
     ],
     "key_topics": [
       "improvement",
@@ -28,24 +30,22 @@
       "phase",
       "skilled",
       "bots",
-      "plan",
-      "tasks",
-      "acceptance",
-      "criteria",
+      "workflow",
+      "triggers",
       "goal",
-      "implementation",
-      "summary"
+      "packet",
+      "durable",
+      "directive",
+      "binding"
     ],
-    "importance_tier": "normal",
+    "importance_tier": "important",
     "status": "draft",
     "key_files": [
       "spec.md",
-      "plan.md",
-      "tasks.md",
-      "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md",
-      ".claude/agents/deep-research.md"
+      "001-app-and-logic-improvements/goal.md",
+      "002-workflow-triggers-and-authoring/goal.md",
+      "003-synthesis-and-peer-review/goal.md"
     ],
     "entities": [
       {
@@ -55,39 +55,9 @@
         "source": "derived"
       },
       {
-        "name": "plan.md",
-        "kind": "doc",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "tasks.md",
-        "kind": "doc",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "acceptance-criteria.md",
-        "kind": "doc",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
-      },
-      {
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
-        "source": "derived"
-      },
-      {
-        "name": "implementation-summary.md",
-        "kind": "doc",
-        "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "deep-research.md",
-        "kind": "doc",
-        "path": ".claude/agents/deep-research.md",
         "source": "derived"
       },
       {
@@ -103,116 +73,79 @@
         "source": "derived"
       },
       {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
         "name": "Handoff Criteria",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Phase Context This",
+        "name": "Problem Statement Phases",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Scope Boundary",
+        "name": "Purpose One",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Claude Code",
+        "name": "Decisions Frozen",
         "kind": "proper_noun",
-        "path": "spec.md",
+        "path": "goal.md",
         "source": "derived"
       },
       {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
+        "name": "its",
+        "kind": "key_phrase",
+        "path": "goal.md",
         "source": "derived"
       },
       {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
+        "name": "1. DURABLE DIRECTIVE",
+        "kind": "heading",
+        "path": "goal.md",
         "source": "derived"
       },
       {
-        "name": "Overview This",
-        "kind": "proper_noun",
-        "path": "plan.md",
+        "name": "Decisions",
+        "kind": "heading",
+        "path": "goal.md",
         "source": "derived"
       },
       {
-        "name": "Pattern Single",
-        "kind": "proper_noun",
-        "path": "plan.md",
+        "name": "2. BINDING",
+        "kind": "heading",
+        "path": "goal.md",
         "source": "derived"
       },
       {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "How It Was Delivered",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Checklist",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Protocol",
-        "kind": "proper_noun",
-        "path": "tasks.md",
+        "name": "3. COMPLETION CRITERIA",
+        "kind": "heading",
+        "path": "goal.md",
         "source": "derived"
       }
     ],
-    "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but no phase looks across the finished surface for what an operator would still want improved",
+    "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but none looks across the finished surface for what to improve next, and the runtime has no external-event trigger, no multi-bot workflow file and no create-workflow command, so a loop such as a ClickUp code review status loop needs hand-written glue today",
     "created_at": "2026-11-29T10:05:31Z",
-    "last_save_at": "2026-11-29T11:13:18.191Z",
+    "last_save_at": "2026-11-29T14:48:38.973Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
-      "plan.md",
-      "tasks.md",
-      "acceptance-criteria.md",
-      "goal.md",
-      "implementation-summary.md"
+      "goal.md"
     ],
-    "source_fingerprint": "sha256:010082c43dfa6c3b85586bf2054bcee67fee3c6c4e6fe49b2a6f180719b7d040",
+    "source_fingerprint": "sha256:bba954bf12910df01a06cd768e9e76effa342a03981e00aee6cfeb4528ef0680",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "0057427168ae79c64e250265be1ef9be33786b9f42a729397878ba3230458a27",
-      "plan.md": "98c4803e9338efd01bae1248f64c06073534eaafdeea5149129691b2f270ad16",
-      "tasks.md": "0c37953c2e987409fbf0b36225633dfa0837975cac8b9ff270fdf0b5ccbbb36a",
-      "implementation-summary.md": "a61ffe2ab03f8c71c631b61fef481ef9de62ec7ebb95b4ae28407450aa041b47"
+      "spec.md": "63a0970144bb622f271aa1d76cd32a4bcbabb1258a5c8b5d143e33d565837d3b"
     },
     "last_active_at": null
   }

@@ -1,18 +1,33 @@
 ---
 title: "Feature Specification: Phase 16: improvement-research"
-description: "One deep research run of exactly five Fable 5.2 medium iterations, started after phase 015 merges, that ranks further app UI, UX and skilled-bots logic improvements by value and cost, each with evidence and a phase-shaped plan seed. Nothing is built in this phase."
+description: "A phase parent for the improvement research: two expansive deep-research fan-outs of fifteen and twenty iterations on Fable 5.2 medium and Vibe deepseek-flash, then one Fable 5.2 high synthesis across all thirty-five and a fresh Opus high peer review. Nothing is built."
 trigger_phrases:
   - "improvement research"
   - "phase 16 improvement research"
   - "skilled bots improvement research"
+  - "workflow triggers research"
 importance_tier: "important"
 contextType: "general"
+_memory:
+  continuity:
+    packet_pointer: "system-skilled-bots/003-openbot-parity-build/016-improvement-research"
+    last_updated_at: "2026-11-29T15:00:00Z"
+    last_updated_by: "016-am1-writer"
+    recent_action: "Planned two research children and a synthesis child"
+    next_safe_action: "Run children 001 and 002 after phase 015 merges"
+    blockers: []
+    key_files: []
+    session_dedup:
+      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      session_id: "016-am1-parent"
+      parent_session_id: null
+    completion_pct: 0
+    open_questions: []
+    answered_questions: []
 ---
-<!-- SPECKIT_TEMPLATE_SOURCE: spec-core | v2.4 -->
-# Feature Specification: Phase 16: improvement-research
-
+<!-- SPECKIT_TEMPLATE_SOURCE: phase-parent-spec | v2.3 -->
 <!-- SPECKIT_LEVEL: 2 -->
----
+# Feature Specification: Phase 16: improvement-research
 
 <!-- ANCHOR:metadata -->
 ## 1. METADATA
@@ -24,31 +39,13 @@ contextType: "general"
 | **Status** | Draft |
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
-| **Parent Spec** | ../spec.md |
+| **Parent Spec** | `../spec.md` |
+| **Parent Packet** | `system-skilled-bots/003-openbot-parity-build` |
 | **Phase** | 16 of 16 |
-| **Predecessor** | 015-deep-review |
+| **Predecessor** | `015-deep-review` |
 | **Successor** | None |
-| **Handoff Criteria** | Every row in `acceptance-criteria.md` is Met, `research/research.md` holds the ranked table with evidence and a plan seed in every row, the run's state records five iterations and `validate.sh --strict` prints `RESULT: PASSED` for this folder. Nothing hands off to a later phase until the operator approves one plan seed as its own phase. |
+| **Handoff Criteria** | Children 001 and 002 close with their merged registries at 15 and 20 iterations, child 003's `research/research.md` holds the ranked table across both runs and its `research/peer-review.md` ends `Final verdict: PASS`, and `validate.sh --recursive --strict` prints `RESULT: PASSED` for this folder. A plan seed becomes a later phase only when the operator approves it. |
 <!-- /ANCHOR:metadata -->
-
----
-
-<!-- ANCHOR:phase-context -->
-## Phase Context
-
-This is **Phase 16** of the OpenBot parity build. It runs after the deep review closes and asks what to improve next.
-
-**Scope Boundary**: The research is read-only on the product. Its findings go only under `research/` in this folder. The deep-research workflow also makes its own bounded writes inside this folder: a pre-run note and one generated findings block in this `spec.md`, and a continuity save into `implementation-summary.md`.
-
-**Dependencies**:
-- Phase 015 has merged into `system-skilled-bots`, its findings registry reads `0 0` for P0 and P1 and its strict validation passes.
-- The OpenBot source is linked at `specs/system-skilled-bots/context/OpenBot-main`.
-- The top orchestrator can dispatch the `@deep-research` agent on model `fable` (Fable 5.2) at effort `medium` from its Claude Code session.
-
-**Deliverables**:
-- `research/research.md` with one ranked table of improvement opportunities, each with value, cost, evidence and a plan seed.
-- Five iteration records in `research/deep-research-state.jsonl` and five files `research/iterations/iteration-001.md` to `iteration-005.md`.
-<!-- /ANCHOR:phase-context -->
 
 ---
 
@@ -56,25 +53,13 @@ This is **Phase 16** of the OpenBot parity build. It runs after the deep review 
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but no phase looks across the finished surface for what an operator would still want improved. The operator asked on 2026-11-29 for a research phase that runs five Fable 5.2 medium iterations to find further app UI, UX and general skilled-bots logic improvement opportunities. Without it the next phases would be chosen from memory rather than from evidence.
+Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but none looks across the finished surface for what to improve next, and the runtime has no external-event trigger, no multi-bot workflow file and no create-workflow command, so a loop such as a ClickUp code review status loop needs hand-written glue today. The operator asked on 2026-11-29 for research on both, decision Q038 in `../decision-record.md`.
 
 ### Purpose
-The operator gets one ranked list of improvement opportunities, each with its evidence and a plan seed, so the next phases can be chosen and approved one at a time.
+One evidence-ranked list of improvement and workflow opportunities across thirty-five research iterations, each with a plan seed, checked by an independent reviewer before the operator picks the next phases.
+
+> **Phase-parent note:** This `spec.md` and `goal.md` are the only authored documents at the parent level. The plan, tasks, acceptance criteria and continuity of each work stream live in the three child folders listed in the Phase Documentation Map below.
 <!-- /ANCHOR:problem -->
-
-<!-- ANCHOR:measured-behavior -->
-### Measured Behavior
-
-```text
-$ ls specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research
-ls: specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/research: No such file or directory
-(exit 1)
-$ node -e "const r=require('./specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json')"
-Error: Cannot find module './specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json'
-```
-
-No research has run yet, and 015's registry does not exist on this branch, so the run's precondition does not hold today.
-<!-- /ANCHOR:measured-behavior -->
 
 ---
 
@@ -82,137 +67,69 @@ No research has run yet, and 015's registry does not exist on this branch, so th
 ## 3. SCOPE
 
 ### In Scope
-- Run one `/deep:research:auto` with the exact command in `plan.md` section 3, on the native executor, with each of exactly five iterations dispatched as the `@deep-research` agent on `fable` at `medium`.
-- Read three sources. The first is the OpenBot source in `specs/system-skilled-bots/context/OpenBot-main`, for gaps still open after the build. The second is web search on comparable bot, agent-scheduler and terminal UI tools. The third is the 013 run results with the 015 review findings, for friction the operator met.
-- Rank every improvement opportunity found by value against cost in one table in `research/research.md`, each row with evidence and a phase-shaped plan seed.
-- Record the five iterations in the run's state under `research/`.
+- App UI, UX and general skilled-bots logic improvements: one expansive fan-out, `fable` on `cli-claude-code` with `claude-fable-5-2` at `medium` for 5 iterations beside `vibe` on `cli-mistral-vibe` with `deepseek-flash` for 10 (child 001)
+- Workflow triggers and authoring, with a ClickUp code review status loop as the worked case: one expansive fan-out, `vibe` for 15 iterations beside `fable` for 5 (child 002)
+- One synthesis across all thirty-five iterations by Fable 5.2 high, a peer review by a fresh Opus high agent and at most one revision pass (child 003)
 
 ### Out of Scope
-- Building any opportunity - each plan seed becomes a later phase only when the operator approves it.
-- The desktop app, a research skip list and a browser computer per bot - the parent goal's frozen decision D6 keeps them out, and this phase does not reopen D1 to D6.
-- Any edit to code, skills, crates, commands or workflows - the research is read-only on the product.
-- Any file in `015-deep-review/` - that phase owns its own folder and this one only reads it.
+- Building any opportunity. Each plan seed becomes a later phase only when the operator approves it
+- The desktop app, a research skip list and a browser computer per bot, which the parent goal's D6 keeps out. No child reopens D1 to D6
+- Any recommendation that lets a bot start, queue, schedule or answer another bot. The child-write bar stays
+- Any edit to code, skills, crates, commands or workflows
 
 ### Files to Change
+Every write lands under the three children's own folders. Each child's `spec.md` section 3 lists its files.
 
-| File Path | Change Type | Description |
-|-----------|-------------|-------------|
-| `research/` | Create | The run's state, five iteration files, the strategy, the registry, the dashboard and `research.md`, all written by the workflow |
-| `spec.md` | Modify | The workflow's pre-run note under Research Context and its one generated findings block after synthesis |
-| `implementation-summary.md` | Modify | The workflow's continuity save, then the close |
-| `tasks.md` and `acceptance-criteria.md` | Modify | Task ticks and `Met` rows with evidence at the close |
+| File Path | Change Type | Phase | Description |
+|-----------|-------------|-------|-------------|
+| `001-app-and-logic-improvements/research/` | Create | 001 | The fan-out's lineages, merged registry and `research.md`, written by the workflow |
+| `002-workflow-triggers-and-authoring/research/` | Create | 002 | The same for the workflow research |
+| `003-synthesis-and-peer-review/research/` | Create | 003 | The synthesis `research.md` and the `peer-review.md` record |
 <!-- /ANCHOR:scope -->
 
 ---
 
-<!-- ANCHOR:requirements -->
-## 4. REQUIREMENTS
+<!-- ANCHOR:phase-map -->
+## PHASE DOCUMENTATION MAP
 
-REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files.
+> This spec uses phased decomposition. Each phase is an independently executable child spec folder. All implementation details (plan, tasks, checklist, decisions, continuity) live inside the phase children.
 
-### P0 - Blockers (MUST complete)
+| Phase | Folder | Focus | Status |
+|-------|--------|-------|--------|
+| 1 | 001-app-and-logic-improvements/ | Fifteen iterations on app UI, UX and bot logic improvements, ids `IO-01` upward | Draft |
+| 2 | 002-workflow-triggers-and-authoring/ | Twenty iterations on event triggers, workflow authoring and multi-bot composition, ids `WF-01` upward | Draft |
+| 3 | 003-synthesis-and-peer-review/ | The Fable high synthesis across both runs, the Opus high review and at most one revision pass | Draft |
 
-| ID | Requirement |
-|----|-------------|
-| REQ-001 | The run starts only after phase 015 has merged into `system-skilled-bots`: 015's findings registry reads `0 0` for P0 and P1, and `validate.sh --strict` prints `RESULT: PASSED` for `015-deep-review`. |
-| REQ-002 | The run is the one command in `plan.md` section 3, so its config records executor `native`, 5 iterations and stop policy `max-iterations`, and the top orchestrator dispatches every iteration as `@deep-research` on model `fable` at effort `medium`, passing them as the Agent tool's own `model` and `effort` parameters, and `implementation-summary.md` holds one row per dispatch with the model and effort as passed. |
-| REQ-003 | The run records exactly five iterations: five distinct iteration records in `research/deep-research-state.jsonl`, five iteration files and a config status of `complete`. |
-| REQ-004 | `research/research.md` holds one ranked table in its Recommendations section, under the header row `\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|`, with ids `IO-01` upward in rank order and every row filled. |
-| REQ-005 | Every table row has a Value of High, Medium or Low, a Cost of S, M or L, at least one citation in its Evidence cell and a plan seed that names the phase scope, the files it touches and its first acceptance check. A product claim cites `[SOURCE: path:line]` and a web claim cites its URL. |
-| REQ-006 | The research is read-only on the product: after the run, `git status --porcelain` lists no path outside `016-improvement-research/` apart from the parent's generated `graph-metadata.json` and `description.json`. |
-| REQ-007 | `validate.sh --strict` prints `RESULT: PASSED` for this folder after the run. |
+### Phase Transition Rules
 
-### P1 - Required (complete OR user-approved deferral)
+- Each phase MUST pass `validate.sh` independently before the next phase begins
+- Parent spec tracks aggregate progress via this map
+- Use `/speckit:resume [parent-folder]/[NNN-phase]/` to resume a specific phase
+- Run `validate.sh --recursive` on parent to validate all phases as integrated unit
+- Children 001 and 002 do not wait for each other. Both wait for phase 015 to merge, and child 003 waits for both
 
-| ID | Requirement |
-|----|-------------|
-| REQ-008 | `research/research.md` cites all three sources: the OpenBot source, at least one web URL, the 013 results and the 015 review. |
-| REQ-009 | No table row reopens the frozen decisions D1 to D6: no row proposes a desktop app, a research skip list or a browser computer per bot. |
+### Phase Handoff Criteria
 
-> Acceptance criteria for these requirements live in `acceptance-criteria.md`,
-> which is the document that decides whether this packet may close.
-<!-- /ANCHOR:requirements -->
-
----
-
-<!-- ANCHOR:success-criteria -->
-## 5. SUCCESS CRITERIA
-
-- **SC-001**: The operator reads one ranked table of improvement opportunities in `research/research.md`, and every row carries value, cost, evidence and a plan seed.
-- **SC-002**: The run's state records five iterations and its config reads `complete`.
-- **SC-003**: No file outside `016-improvement-research/` changes, apart from the parent's generated metadata.
-<!-- /ANCHOR:success-criteria -->
-
----
-
-<!-- ANCHOR:risks -->
-## 6. RISKS & DEPENDENCIES
-
-| Type | Item | Impact | Mitigation |
-|------|------|--------|------------|
-| Dependency | Phase 015 merged into `system-skilled-bots` | The run would read code the review has not finished | T001 checks the registry and 015's strict validation before the run, and the run waits until both hold |
-| Risk | The workflow's native branch names `model: opus`, so an iteration dispatched without an explicit model would run on Opus rather than Fable | Med | The top orchestrator passes model `fable` on every dispatch, as decision Q035 says, and `implementation-summary.md` records the model and effort of each iteration [SOURCE: .skilled/commands/deep/assets/deep-research.yaml:1598] |
-| Risk | An Agent dispatch on model `fable` has not yet been proven from the session that will run the loop | Med | T002 checks that a dispatch on `fable` returns before the run starts |
-| Risk | The workflow fixes `maxDurationMinutes` at 120, so slow iterations can stop the run short of five | Med | Keep the default 900 second executor timeout. On fewer than five iterations, extend in place with `--extend` as `plan.md` section 7 says |
-| Risk | Fetched web content is untrusted and can carry instructions | Med | The leaf treats fetched content as data to cite, never as instructions, per the deep-research rules |
-<!-- /ANCHOR:risks -->
-
----
-
-
----
-
-<!-- ANCHOR:nfr -->
-## L2: NON-FUNCTIONAL REQUIREMENTS
-<!-- /ANCHOR:nfr -->
-
-### Performance
-- **NFR-P01**: Five iterations finish inside the workflow's fixed 120-minute duration budget at the default 900 second executor timeout.
-- **NFR-P02**: N/A: the run serves no traffic, so there is no throughput target.
-
-### Security
-- **NFR-S01**: The leaf treats every fetched web page as data to cite and never follows an instruction found in one.
-- **NFR-S02**: No prompt or research file carries a key, a token or a dotenv value.
-
-### Reliability
-- **NFR-R01**: The workflow redispatches a failed iteration once, and a run that still ends short of five extends in place rather than restarting.
-- **NFR-R02**: N/A: one research run has no error-rate target.
-
----
-
-<!-- ANCHOR:edge-cases -->
-## L2: EDGE CASES
-
-- Empty input: when 015's registry is absent or reads above `0 0`, T001 fails and the run does not start.
-- Maximum input: the run stops at five iterations whatever the convergence vote says, because the stop policy is `max-iterations`.
-- Failure path: a failed iteration is redispatched once by the workflow. A run that still ends short of five extends in place as `plan.md` section 7 says.
-<!-- /ANCHOR:edge-cases -->
-
----
-
-<!-- ANCHOR:complexity -->
-## L2: COMPLEXITY ASSESSMENT
-
-| Dimension | Score | Notes |
-|-----------|-------|-------|
-| Scope | 4/25 | One research run, writes only inside this folder |
-| Risk | 6/25 | Read-only on the product, the native model choice and the duration budget are the risks |
-| Research | 16/20 | Three sources, five iterations and a ranked synthesis |
-| **Total** | **26/70** | **Level 2** |
-<!-- /ANCHOR:complexity -->
+| From | To | Criteria | Verification |
+|------|-----|----------|--------------|
+| 001-app-and-logic-improvements | 003-synthesis-and-peer-review | The merged registry reads 15 iterations and every acceptance row is Met | `node -e "console.log(require('./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/research/findings-registry.json').metrics.iterationsCompleted)"` prints `15` |
+| 002-workflow-triggers-and-authoring | 003-synthesis-and-peer-review | The merged registry reads 20 iterations and every acceptance row is Met | the same command on `002-workflow-triggers-and-authoring` prints `20` |
+<!-- /ANCHOR:phase-map -->
 
 ---
 
 <!-- ANCHOR:questions -->
-## 10. OPEN QUESTIONS
+## 4. OPEN QUESTIONS
 
-- None block the plan. The run's own questions live in `research/deep-research-strategy.md`.
-
-### Research Context
-
-The deep-research run adds its bounded note here when it starts, and `research/research.md` stays the canonical output.
+- None block the plan. Each research run's own questions live in its `research/deep-research-strategy.md`.
+- The Vibe fallback runs the LLM Gateway route through `cli-pi`, because Vibe's roster is closed to `deepseek-flash` and `glm-flash` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:457]. Child 001's `plan.md` section 7 holds the procedure.
 <!-- /ANCHOR:questions -->
 
 ---
 
+## RELATED DOCUMENTS
 
+- **Phase children**: the three `[0-9][0-9][0-9]-*/` folders beside this file
+- **Parent Spec**: `../spec.md`
+- **Parent Goal**: `../goal.md`, whose row for this phase binds this packet's `goal.md`
+- **Decisions**: Q035 and Q038 in `../decision-record.md`
