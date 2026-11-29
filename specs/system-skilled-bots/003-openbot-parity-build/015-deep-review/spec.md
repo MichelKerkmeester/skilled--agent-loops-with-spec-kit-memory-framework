@@ -28,7 +28,7 @@ contextType: "implementation"
 | **Phase** | 15 of 15 |
 | **Predecessor** | 014-skilled-and-doc-alignment |
 | **Successor** | None |
-| **Handoff Criteria** | Every row in `acceptance-criteria.md` is `Met`, the findings registry holds zero active P0 and zero active P1, every row of the three review inputs is a seeded finding at the severity `design/records.md` section 7.4 assigns, every scenario whose owning phase a fix touched was re-run and recorded, `npm test` exits 0 in the runtime folder, and `validate.sh --strict` prints `RESULT: PASSED` for this folder. |
+| **Handoff Criteria** | Every row in `acceptance-criteria.md` is `Met`, the findings registry holds zero active P0 and zero active P1, every row of the four review inputs is a seeded finding at the severity `design/records.md` section 7.4 assigns, every P0 and P1 carries a Fable medium verdict in `review/fable-verification.json`, every scenario whose owning phase a fix touched was re-run and recorded, `npm test` exits 0 in the runtime folder, and `validate.sh --strict` prints `RESULT: PASSED` for this folder. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -41,25 +41,27 @@ This is **Phase 15** of the OpenBot parity build. Phases 001 to 014 change `.ski
 **Scope Boundary**: One expanded `/deep:review` run over the code and docs phases 001 to 014 built, including the deep-loop executor audit `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` and the CI workflow `.github/workflows/bots-runtime.yml`, the synthesis of its findings, the fix for every P0 and P1 it reports and the re-run of the affected tests. New feature work, a change to the parity research, a rewrite of a phase document's scope and any fix to a P2 finding are out of scope.
 
 **Dependencies**:
-- Phase 014 is clean first: every row in its `acceptance-criteria.md` is `Met` and `validate.sh --strict` prints `RESULT: PASSED` for its folder, so the review reads a checked surface rather than an assumed one [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/spec.md, section "1. METADATA"]
+- Phase 014 is clean first: every row in its `acceptance-criteria.md` is `Met`, or `Waived` by a recorded decision as AC-005 and AC-009 are by the operator's decision Q033, and `validate.sh --strict` prints `RESULT: PASSED` for its folder, so the review reads a checked surface rather than an assumed one [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/spec.md, section "1. METADATA"] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md, Q033]
 - The parent map fixes this phase last and names 014 as its predecessor, so no later phase can move the surface under the review [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "PHASE DOCUMENTATION MAP", row 14]
 - The review loop is `/deep:review`, whose `--depth-mode=expansive` seeds depth-1 sub-target nodes and vetoes a stop while any node stays open [SOURCE: .skilled/commands/deep/review.md:101]
 - The fan-out matrix names only `cli-*` executors, because a native lineage is refused before any lineage spawns [SOURCE: .skilled/commands/deep/assets/deep-review-presentation.txt:146]
 - The five executors this packet's build may use are the roster in `executors.json`, so a review lineage and a build worker share one roster [SOURCE: .skilled/commands/assets/local-skilled-alignment/executors.json:9]
 
-**Review inputs.** Three handoff files are read at setup, before any lineage spawns, and each row of the first two becomes a seeded finding. The paths are fixed by the plan-depth research, so this phase does not choose them [SOURCE: specs/system-skilled-bots/002-openbot-parity-research/003-plan-depth-research/research/research.md:298].
+**Review inputs.** Four inputs are read at setup, before any lineage spawns, and each row of the first two and each line of the fourth becomes a seeded finding. The first three paths are fixed by the plan-depth research [SOURCE: specs/system-skilled-bots/002-openbot-parity-research/003-plan-depth-research/research/research.md:298], and the fourth, the build's own review store, was added by the operator's decision Q034 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md, Q034], so this phase chooses none of them.
 
 | Input | What one row is | What this phase does with it |
 |-------|-----------------|------------------------------|
 | `specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md` | one filed product failure, carrying the scenario id, the phase, the requirement, the observed line and the evidence path [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/tasks.md:144] | seeds one finding, at the severity `design/records.md` section 7.4 assigns |
 | `specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/scratch/rebuttals.md` | one `## <finding-id>` heading and the six bullet fields under it, including `- Phase: <NNN>` and `- Status: handed_off` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/design/records.md, section 11] | seeds one finding when the row's `Status` is `handed_off`, and nothing when it is `rebutted` |
 | `specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/evidence/` | one finding in `skilled-alignment/findings.json` or `doc-alignment/findings.json` | seeds one finding per finding that is not fixed |
+| `specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/scratch/build-review-store.jsonl` | one JSON line, a row of the build review store whose `route` is `015` and whose `status` is not `fixed`, copied unchanged from the gitignored store before this phase opened [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/design/records.md, section 7.2] | seeds one finding per line, at the row's own `severity`, and at `P2` when the row carries none |
 
 A missing input is recorded in `review/seeded-findings.json` with its reason and does not stop the run, because a phase that filed nothing has nothing to hand over. An input that exists and holds a row this phase cannot read is refused `review-seed-unreadable`, per `design/refusals.md` section 2.1.
 
 **Deliverables**:
 - One `/deep:review:auto` run with `--depth-mode=expansive`, `--spec-folder` bound to this packet and a five-lineage fan-out, writing its packet under `review/`
 - The synthesized `review/review-report.md` with one verdict line, and the merged findings registry
+- `review/fable-verification.json`, one Fable medium verdict per P0 and P1 before the fix waves, and a `Fable review` cell on every fix-ledger row
 - A fix for every P0 and P1 finding, each with the verification step that proved it
 - The re-run of the affected tests, the re-run of every 013 scenario whose owning phase a fix touched, and the whole runtime suite once at the end
 - The review outcome, the finding count by severity and the fix list recorded in `implementation-summary.md`
@@ -105,6 +107,7 @@ Exit status 0. The suite was 35 files and 381 tests when this block was captured
 - Run that review as a five-lineage fan-out, one lineage per roster executor, so five independent reads of the same surface are merged
 - Synthesize the lineages into one findings registry and one `review-report.md` with a single verdict
 - Fix every P0 and P1 finding, each with the verification step that proved the fix
+- Verify every P0 and P1 with a Fable medium single-pass read before the fix waves, and review each fix commit with Fable medium before its ledger row reads `pass`
 - Re-run the affected tests after each fix wave and the whole runtime suite once at the end
 
 ### Out of Scope
@@ -117,7 +120,7 @@ Exit status 0. The suite was 35 files and 381 tests when this block was captured
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/` | Create | The review packet: config, state log, findings registry, strategy, dashboard, iterations, `review-report.md`, `orchestration-summary.json`, `preflight.json`, `seeded-findings.json`, `fix-ledger.md`, `scenario-rerun.json` |
+| `specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/` | Create | The review packet: config, state log, findings registry, strategy, dashboard, iterations, `review-report.md`, `orchestration-summary.json`, `preflight.json`, `seeded-findings.json`, `fable-verification.json`, `fix-ledger.md`, `scenario-rerun.json` |
 | `specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/design/` | Create | The record shapes, the state machines and sequences, the refusal catalogue, the goldens and the operator-facing frames. Written before the run, so the run copies a shape rather than choosing one |
 | `.skilled/skills/system-skilled-bots/runtime/lib/*.ts` | Modify | Only the modules a P0 or P1 finding names |
 | `.skilled/skills/system-skilled-bots/runtime/tests/*.vitest.ts` | Modify | Only the suites covering a fixed module, plus one regression test per fixed defect |
@@ -139,7 +142,7 @@ The design work is done before the run, so the run copies a shape rather than ch
 
 | File | What it fixes |
 |------|---------------|
-| `design/records.md` | every field of every record this phase writes, the probe record, the seeded-finding intake, the fix ledger row, the scenario re-run record and the nine report sections |
+| `design/records.md` | every field of every record this phase writes, the probe record, the seeded-finding intake, the fix ledger row, the scenario re-run record, the Fable verification record and the nine report sections |
 | `design/state-machines.md` | the run, the lineage, the finding and the fix wave as four state machines, five sequences in Mermaid and the seven ordered tests that produce the verdict |
 | `design/refusals.md` | every way the run stops before it writes a verdict, with its layer, its exit code and what is on disk when it stops, plus what is not a refusal |
 | `design/fixtures/` | one golden per record, on one data set, with the command that reads each and the count it must print |
@@ -183,13 +186,14 @@ Hitting `maxIterations` 7 without a false-positive STOP is a legal stop, and the
 
 | ID | Requirement |
 |----|-------------|
-| REQ-001 | The review starts only after phase 014 is clean: every row in `014-skilled-and-doc-alignment/acceptance-criteria.md` is `Met`, and `validate.sh --strict` prints `RESULT: PASSED` for that folder. |
+| REQ-001 | The review starts only after phase 014 is clean: every row in `014-skilled-and-doc-alignment/acceptance-criteria.md` is `Met`, or `Waived` by a recorded decision such as Q033, and `validate.sh --strict` prints `RESULT: PASSED` for that folder. |
 | REQ-002 | The review runs as `/deep:review:auto` with `--depth-mode=expansive` and `--spec-folder` bound to this packet, over the code and docs phases 001 to 014 built, and its config records `depthMode` `expansive` with the four canonical dimension ids. |
 | REQ-003 | The review runs as a fan-out of five lineages, one per roster executor, with `--concurrency=5`, and `review/orchestration-summary.json` lists all five labels with no partition gap. A lineage whose binary is absent is replaced in the fallback order, so the count reads five after the fallback and not before it. |
 | REQ-004 | Every P0 finding is fixed, and each fix names the finding id, the file and the command whose output proved it. |
 | REQ-005 | Every P1 finding is fixed and verified, or deferred with a recorded reason that names the finding id and what blocks it. |
 | REQ-006 | The affected tests are re-run after the last fix and pass: `npm test` in the runtime folder exits 0 with at least the `suiteBaseline.tests` count `review/preflight.json` recorded at setup. |
-| REQ-011 | Every row of the three review inputs becomes a seeded finding before any lineage spawns, at the severity `design/records.md` section 7.4 assigns, and `review/seeded-findings.json` records each row with its source, its phase and its disposition. A missing input is recorded with its reason and does not stop the run. |
+| REQ-011 | Every row of the four review inputs becomes a seeded finding before any lineage spawns, at the severity `design/records.md` section 7.4 assigns, and `review/seeded-findings.json` records each row with its source, its phase and its disposition. A missing input is recorded with its reason and does not stop the run. |
+| REQ-013 | Before any fix worker is dispatched, every P0 and P1 in the merged registry, seeded ones included, is read once by a Fable medium single-pass verifier, a read-only Claude `review` agent on model `fable` at effort `medium`, which returns `confirmed`, `downgraded <severity>` or `refuted` with file:line evidence. `review/fable-verification.json` holds one row per finding. A `refuted` finding is closed as a false positive with that evidence, a `downgraded` one moves to its new severity, and only a `confirmed` P0 or P1, or a P0 downgraded to P1, goes to the fix waves. Each fix commit is then read once by a Fable medium reviewer, read-only, before its fix-ledger row may read `pass`. A reviewer P0 or P1 on the fix sends it back to its Vibe worker, and the row's `Fable review` cell records the outcome. Fable never runs a review lineage or a fix. |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -227,7 +231,7 @@ The verdict cannot read `PASS` while a filed product failure from `013-manual-te
 - **SC-003**: The merged findings registry holds zero active P0 and zero active P1 at close.
 - **SC-004**: `cd .skilled/skills/system-skilled-bots/runtime && npm test` exits 0 and prints at least the `suiteBaseline.tests` count `review/preflight.json` recorded at setup.
 - **SC-005**: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/015-deep-review --strict` prints `RESULT: PASSED`.
-- **SC-006**: `review/seeded-findings.json` holds one row per row of the three review inputs, each with its source, its phase and its severity, and `seededCount` equals `rows.length`.
+- **SC-006**: `review/seeded-findings.json` holds one row per row of the four review inputs, each with its source, its phase and its severity, and `seededCount` equals `rows.length`.
 - **SC-007**: `review/scenario-rerun.json` holds one entry per scenario whose owning phase a fix touched, each with its result and its evidence path, and `failedCount` is `0` or every failure is a finding with a disposition.
 <!-- /ANCHOR:success-criteria -->
 
@@ -240,9 +244,9 @@ The verdict cannot read `PASS` while a filed product failure from `013-manual-te
 |------|------|--------|------------|
 | Dependency | Phase 014 clean, phases 001 to 014 committed and the tree clean | The review reads a moving surface and its findings go stale mid-run | REQ-001 gates the start on 014's validator line, the setup records the base commit in `preflight.json` and refuses a dirty tree, and the report quotes that commit on its `Reviewed commit:` line |
 | Dependency | Five CLI binaries and their provider credentials | A missing binary or an exhausted plan drops a lineage | Preflight probes every binary and records which are present. At least one must be, and an absent one is replaced in the fallback order in `plan.md` §8.3, so the fan-out keeps five lineages |
-| Dependency | The three review inputs | A filed product failure or a handed-on finding that nobody reads is a defect the build closes over | REQ-011 seeds every row before any lineage spawns, and the verdict rule reads a filed product failure |
+| Dependency | The four review inputs | A filed product failure or a handed-on finding that nobody reads is a defect the build closes over | REQ-011 seeds every row before any lineage spawns, and the verdict rule reads a filed product failure |
 | Risk | A fix pass widens into a rewrite | The diff leaves the reviewed surface and the verdict no longer describes it | REQ-009 caps the diff to the named surfaces and exempts this phase's own outputs, and a fix that needs a new surface is deferred as a finding |
-| Risk | A lineage reports a finding it inferred rather than observed | A P0 is fixed for a defect that does not exist | The evidence quality gate requires file:line evidence on every active finding, and the orchestrator re-reads each P0 before fixing it. A finding that does not hold is withdrawn into `resolvedFindings` with its reason |
+| Risk | A lineage reports a finding it inferred rather than observed | A P0 is fixed for a defect that does not exist | The evidence quality gate requires file:line evidence on every active finding, and a Fable medium verifier reads every P0 and P1 once before any fix worker is dispatched, per REQ-013. A finding that does not hold is withdrawn into `resolvedFindings` with its reason |
 | Risk | Two fix workers edit one file | A lost edit and a failing suite | Parallelism follows file overlap: one worker per file per wave, and a fix that needs another worker's file waits for the next wave |
 | Risk | A fix breaks a scenario 013 already recorded as passing | The build closes on a suite that passes and an operator flow that does not | REQ-012 re-runs every scenario whose owning phase a fix touched, and a `FAIL` there is a new finding that blocks the close |
 <!-- /ANCHOR:risks -->

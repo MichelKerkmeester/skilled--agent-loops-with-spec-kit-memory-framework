@@ -13,7 +13,7 @@ version: 1.0.0.0
 
 # The review packet's records
 
-This file fixes the shape of every record phase 015 writes. It does not restate the loop's own records, which `.skilled/skills/system-deep-loop/deep-review/references/state/state-format.md` owns. It fixes the four records the loop does not write, the three keys this phase adds to the merged registry, and the two handoff files it reads.
+This file fixes the shape of every record phase 015 writes. It does not restate the loop's own records, which `.skilled/skills/system-deep-loop/deep-review/references/state/state-format.md` owns. It fixes the five records the loop does not write, the three keys this phase adds to the merged registry, and the four review inputs it reads.
 
 The packet-level contracts are frozen and this file agrees with them. Where a shape is a shared record, this file cites the contract section instead of copying it. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/README.md, section "The rule"]
 
@@ -21,7 +21,7 @@ The packet-level contracts are frozen and this file agrees with them. Where a sh
 
 ## 1. THE FILE SET
 
-The loop writes nine files under `review/` and an expansive run adds two more. [SOURCE: .skilled/skills/system-deep-loop/deep-review/references/state/state-format.md:34] This phase adds four of its own and writes no file the loop owns before the loop's terminal transition.
+The loop writes nine files under `review/` and an expansive run adds two more. [SOURCE: .skilled/skills/system-deep-loop/deep-review/references/state/state-format.md:34] This phase adds five of its own and writes no file the loop owns before the loop's terminal transition.
 
 | File | Owner | Mutability | This phase's rule |
 |------|-------|------------|-------------------|
@@ -36,6 +36,7 @@ The loop writes nine files under `review/` and an expansive run adds two more. [
 | `review/review-report.md` | synthesis | mutable | written once at synthesis and once more after the last fix wave. Section 9 |
 | `review/orchestration-summary.json` | `fanout-run.cjs` | written once | read only. Section 5 |
 | `review/seeded-findings.json` | this phase | written once | created at setup, before any lineage spawns. Section 7 |
+| `review/fable-verification.json` | this phase | append only | created after synthesis and before any fix worker is dispatched, one row per P0 and P1. A finding added later, such as a scenario re-run `FAIL`, appends its row before its fix. Section 13 |
 | `review/preflight.json` | this phase | written once | created at setup, before the seeded intake. Section 11 |
 | `review/fix-ledger.md` | this phase | mutable | one row per finding, updated after each wave. Section 6 |
 | `review/scenario-rerun.json` | this phase | written once | created after the last fix wave. Section 8 |
@@ -148,8 +149,8 @@ The reducer writes this file while the loop runs. [SOURCE: .skilled/skills/syste
 | `findingClass` | string | no | `instance-only`, `class-of-bug`, `cross-consumer`, `algorithmic`, `matrix/evidence` or `test-isolation` | this phase at triage |
 | `scopeProof` | string | no | the search that proves the class, as a command and its hit count | this phase at triage |
 | `affectedSurfaceHints` | array of string | no | the surfaces the fix may touch | the lineage |
-| `source` | string | no | `review`, `012-failures`, `013-rebuttals` or `013-evidence` | this phase |
-| `sourceRef` | string | yes | the row, heading or finding id the seed came from. `null` for `review` | this phase |
+| `source` | string | no | `review`, `012-failures`, `013-rebuttals`, `013-evidence` or `review-store` | this phase |
+| `sourceRef` | string | yes | the row, heading, finding id or review-store `id` the seed came from. `null` for `review` | this phase |
 | `fixWave` | integer | yes | the wave that fixed it, `null` while `active` | this phase |
 | `verifyCommand` | string | yes | the command whose output proved the fix, `null` while `active` | this phase |
 | `deferReason` | string | yes | the reason that blocks the fix, `null` unless `deferred` | this phase |
@@ -209,7 +210,7 @@ A `deferred` P1 therefore leaves `findingsBySeverity.P1` at `0` and still blocks
 One table, one row per finding the fix pass owns, in `openFindings` order. The header is literal, because T009 counts it.
 
 ```text
-| Finding | File | Fix | Verify | Revert proof | Status |
+| Finding | File | Fix | Verify | Revert proof | Fable review | Status |
 ```
 
 | Column | Holds | Rule |
@@ -219,9 +220,10 @@ One table, one row per finding the fix pass owns, in `openFindings` order. The h
 | `Fix` | one sentence naming the change and the finding class | no command, no pipe |
 | `Verify` | the command whose output proved the fix, in backticks | no pipe, because a pipe would split the cell |
 | `Revert proof` | the regression test command run while the fix was reverted, in backticks, then `printed` and the failing line it printed, in backticks. `-` on a `deferred` row | no pipe. The fix is reverted with `git stash push -- <file>` and restored with `git stash pop` before the row is written |
+| `Fable review` | the Fable medium reviewer's read of the fix commit: `clean`, or `raised <severity>: <how it was settled>` when it raised a finding. `-` on a `deferred` row | no pipe. A reviewer P0 or P1 sends the fix back to its Vibe worker, and the row cannot read `pass` until a re-review of the new commit reads clean. Section 13 and `plan.md` §8.7 |
 | `Status` | `pass` or `deferred` | the last cell, so the row ends `| pass |` or `| deferred |` |
 
-A row reads `pass` when the fix landed, its verify command printed what the row says and its `Revert proof` cell shows the regression test failing with the fix reverted. The regression test imports the module the fix changed and never only a helper of the suite. When that module is `bots.cjs`, the test runs it instead. A row reads `deferred` when the fix did not land, and then the `Fix` cell carries the reason that blocks it and names the finding id.
+A row reads `pass` when the fix landed, its verify command printed what the row says, its `Revert proof` cell shows the regression test failing with the fix reverted and its `Fable review` cell reads `clean` or a settled `raised` entry. The regression test imports the module the fix changed and never only a helper of the suite. When that module is `bots.cjs`, the test runs it instead. A row reads `deferred` when the fix did not land, and then the `Fix` cell carries the reason that blocks it and names the finding id.
 
 The ledger is the phase's own record and no contract owns it. Its two counts are the ones AC-004 and AC-005 read.
 
@@ -240,25 +242,28 @@ The intake record. It is written at setup, before any lineage spawns, so a seede
 | `sources` | array | no | one entry per handoff file. Section 7.2 |
 | `rows` | array | no | one entry per seeded finding. Section 7.3 |
 | `seededCount` | integer | no | `rows.length` |
-| `missingSources` | array of string | no | the handoff paths that did not exist, each with the reason. Empty when all three exist |
+| `missingSources` | array of string | no | the handoff paths that did not exist, each with the reason. Empty when all four exist |
 
 ### 7.2 One source
 
 | Key | Type | Null | Value |
 |-----|------|------|-------|
 | `path` | string | no | the handoff path, repository relative |
-| `kind` | string | no | `failures-table`, `rebuttals-headings` or `evidence-findings` |
+| `kind` | string | no | `failures-table`, `rebuttals-headings`, `evidence-findings` or `review-store` |
 | `present` | boolean | no | whether the path exists |
 | `rowCount` | integer | no | the rows, headings or findings the file holds |
 | `seededCount` | integer | no | how many of them became a finding |
 
-The three paths are fixed by the plan-depth research, so this phase does not choose them. [SOURCE: specs/system-skilled-bots/002-openbot-parity-research/003-plan-depth-research/research/research.md:298]
+The first three paths are fixed by the plan-depth research, and the fourth was added by the operator's decision Q034, so this phase chooses none of them. [SOURCE: specs/system-skilled-bots/002-openbot-parity-research/003-plan-depth-research/research/research.md:298] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md, Q034]
 
 | Path | Kind | What one row is |
 |------|------|-----------------|
 | `specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md` | `failures-table` | one table row carrying the scenario id, the phase, the requirement, the observed line and the evidence path [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/tasks.md:144] |
 | `specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/scratch/rebuttals.md` | `rebuttals-headings` | one `## <finding-id>` heading and the six bullet fields under it, `- Phase: <NNN>`, `- Requirement: <REQ id>`, `- Status: handed_off` or `- Status: rebutted`, `- Reason:`, `- Evidence:` and `- Owner:` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/design/records.md, section 11] |
 | `specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/evidence/` | `evidence-findings` | one finding in `skilled-alignment/findings.json` or `doc-alignment/findings.json` |
+| `specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/scratch/build-review-store.jsonl` | `review-store` | one JSON line, one row of the build review store whose `route` is `015` and whose `status` is not `fixed`, copied unchanged from the gitignored `findings.jsonl` before this phase opened |
+
+The fourth source is a committed copy, because the store itself lives outside the repository and is gitignored. The copy holds only rows routed here and not fixed, so every line becomes a seeded finding and its `rowCount` equals its `seededCount`.
 
 A missing source is not a refusal. It is recorded in `missingSources` with the reason, and the run continues, because a phase that filed nothing has nothing to hand over. A source that exists and holds a row this phase cannot read is a refusal, `review-seed-unreadable`, in `design/refusals.md`.
 
@@ -267,15 +272,17 @@ A missing source is not a refusal. It is recorded in `missingSources` with the r
 | Key | Type | Null | Value |
 |-----|------|------|-------|
 | `findingId` | string | no | the `F` id the row takes |
-| `source` | string | no | `012-failures`, `013-rebuttals` or `013-evidence` |
-| `sourceRef` | string | no | the scenario id, the rebuttal heading or the evidence finding id |
-| `phase` | string | no | the phase the row names, as `001` to `014` |
+| `source` | string | no | `012-failures`, `013-rebuttals`, `013-evidence` or `review-store` |
+| `sourceRef` | string | no | the scenario id, the rebuttal heading, the evidence finding id or the review-store row's `id` |
+| `phase` | string | no | the phase the row names, as `001` to `014`, or `000` for a review-store row that names no phase |
 | `requirement` | string | yes | the `REQ` id the row names, `null` when it names none |
 | `observed` | string | no | the observed line, verbatim |
 | `evidencePath` | string | yes | the evidence the row names, `null` when it names none |
 | `severity` | string | no | assigned by the table in section 7.4 |
 | `title` | string | no | one line, derived from `observed` |
 | `registryId` | string | yes | the loop's own id for the same finding when the review also found it, else `null` |
+
+A review-store line maps onto these keys by one rule, so no builder chooses. `sourceRef` is its `id`. `phase` is its own `phase`, else the first `from NNN` in its `text` or `title`, else `000`. `requirement` is its own `requirement`, and `null` when it is absent or `none`. `observed` is its `text`, else its `evidence`, else its `title`. `evidencePath` is its `file`, and `null` when it has none. `title` is its own `title`. `registryId` is its own `registryId`. `severity` follows section 7.4.
 
 ### 7.4 The severity a seeded row takes
 
@@ -290,6 +297,8 @@ The orchestrator assigns the severity, so no builder decides it.
 | `013-rebuttals` | the row's `Status` is `rebutted` | not seeded, because 014 declined it with a reason of its own |
 | `013-evidence` | the finding's own `severity` is `P0` | `P0` |
 | `013-evidence` | the finding's own `severity` is `P1` or `P2`, or it carries none | `P1` |
+| `review-store` | the row carries a `severity` | the row's own `severity`, unchanged |
+| `review-store` | the row's `severity` is `null` or absent | `P2`, and the seeded row's `title` ends with ` (no severity in the store, seeded as P2)` |
 
 A seeded `P0` or `P1` enters `openFindings` with `status` `active` before the first lineage spawns. That is what makes the verdict rule in `design/state-machines.md` section 5 able to read a filed product failure.
 
@@ -456,3 +465,39 @@ A later run whose `tests` count is below `suiteBaseline.tests` refuses `review-s
 | The suite floor is measured at setup and not quoted from a plan | The 381-test figure was measured before phase 001 landed, so a build that deleted a phase's tests would still clear it. The setup run records the count and every later gate compares against that record |
 | A `SKIP` for a missing verb or field makes the verdict `CONDITIONAL` | Phases 001 to 011 are closed before the corpus runs, so a missing verb at that point is a defect the build was supposed to close. A `SKIP` for a prerequisite the build does not own stays a recorded outcome |
 | The probe result is a file and not a log line | D3 makes the fallback the normal path, so a reader has to see which five were tried and which one ran twice. A log line is read once and a file is read by the check that proves the fallback happened [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/decisions.md, D3] |
+
+---
+
+## 13. `fable-verification.json`
+
+The verdict record the Fable medium verifier writes. It is written after synthesis and before any fix worker is dispatched, and a finding added later, such as a scenario re-run `FAIL`, gets its row before its own fix. The verifier is a Claude `review` agent on model `fable` at effort `medium`, read-only and single-pass, per `plan.md` §8.7. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md, Q034]
+
+### 13.1 The document
+
+| Key | Type | Null | Value |
+|-----|------|------|-------|
+| `version` | integer | no | `1` |
+| `createdAt` | string | no | the instant the first verdict was written, ISO 8601 UTC with a `Z` |
+| `rows` | array | no | one entry per P0 and P1 the registry held, seeded ones included. Section 13.2 |
+
+### 13.2 One row
+
+| Key | Type | Null | Value |
+|-----|------|------|-------|
+| `findingId` | string | no | the `F` id, so each id appears once |
+| `severityBefore` | string | no | `P0` or `P1`, the severity the finding had when the verifier read it |
+| `verdict` | string | no | `confirmed`, `downgraded P1`, `downgraded P2` or `refuted` |
+| `severityAfter` | string | yes | `severityBefore` on `confirmed`, the new severity on `downgraded`, `null` on `refuted` |
+| `evidence` | string | no | the file:line the verifier read and what it showed, in one sentence |
+| `verifiedAt` | string | no | the verdict instant, ISO 8601 UTC with a `Z` |
+
+### 13.3 What each verdict does
+
+| Verdict | Effect |
+|---------|--------|
+| `confirmed` | the finding keeps its severity and goes to Wave 3 as a P0 or Wave 4 as a P1 |
+| `downgraded P1` | a P0 becomes a P1 in the registry and goes to Wave 4 as one, because the close reads zero active P1 |
+| `downgraded P2` | the finding becomes a P2 and stays open as an advisory under goal D6. No fix worker takes it |
+| `refuted` | the finding is closed as a false positive. It moves to `resolvedFindings` with the verifier's evidence as its reason, and no ledger row is written for it |
+
+The ledger's `Fable review` cell, section 6, is the second Fable read and lives in the ledger rather than here, because it reads a fix commit and not a finding.

@@ -33,7 +33,7 @@ stateDiagram-v2
     FanOut --> Refused: every lineage was lost
     Merged --> Synthesized: the report carries nine sections and one verdict line
     Merged --> Refused: the report is missing a section or a verdict line
-    Synthesized --> Fixing: the ledger holds one row per finding
+    Synthesized --> Fixing: the Fable verify gave every P0 and P1 a verdict, and the ledger holds one row per finding
     Fixing --> Fixing: a wave landed and its suites passed
     Fixing --> Verified: no finding reads active
     Verified --> Closed: the suite, the validator and the scoped diff all pass
@@ -45,7 +45,7 @@ stateDiagram-v2
 | State | Entered when | The evidence it leaves | The refusal if it cannot be entered |
 |-------|--------------|------------------------|-------------------------------------|
 | `Preflight` | the run starts | the five probes, the 014 validator line, the suite baseline | `review-no-executor`, `review-scope-empty` |
-| `Seeded` | the three handoff paths were read | `seeded-findings.json` | `review-seed-unreadable` |
+| `Seeded` | the four review inputs were read | `seeded-findings.json` | `review-seed-unreadable` |
 | `FanOut` | the dry run halted at `step_fanout_spawn` | `review/lineages/<label>/` for each lineage | `review-lineage-orphaned` |
 | `Merged` | the merge wrote `orchestration-summary.json` | the merged registry and the summary | `review-merge-incomplete` |
 | `Synthesized` | the report was written | `review-report.md` | `review-report-incomplete`, `review-verdict-missing` |
@@ -220,7 +220,7 @@ sequenceDiagram
   participant Va as validate.sh
   participant Su as runtime suite
   participant Bi as five binaries
-  participant Hf as the three handoff paths
+  participant Hf as the four review inputs
   participant Pk as review/
   Or->>Va: validate 014 with --strict
   Va-->>Or: RESULT: PASSED, or the run stops
