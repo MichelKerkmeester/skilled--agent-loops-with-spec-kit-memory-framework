@@ -74,7 +74,7 @@ When your session runs `cd` into a subfolder and then hands over, the receiver u
 ## How It Was Delivered
 <!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-The two regression files were written first and run red against the old code: the relaunch case saw `records[1].cwd` end in `checkout/nested/deeper` instead of `checkout`, and the Vitest file had 2 failed and 9 passed. Then the wrapper and renderer changed. The registry sync rewrote `.claude/settings.json` and the suites ran green. The user-level sync ran last. Every file was written by a Vibe deepseek-flash worker, one worker per file.
+The two regression files were written first and run red against the old code: the relaunch case saw `records[1].cwd` end in `checkout/nested/deeper` instead of `checkout`, and the Vitest file had 2 failed and 9 passed. Then the wrapper and renderer changed. The registry sync rewrote `.claude/settings.json` and the suites ran green. The user-level sync ran last. The code, test and prose files were written by Vibe deepseek-flash workers, one worker per file. The registry sync wrote `.claude/settings.json`, `create.sh` and `repair-derived.cjs` wrote the metadata JSON files, and the orchestrator made the bookkeeping edits by hand: the task and goal ticks, the goal progress row and frontmatter, and the spec Status.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -103,10 +103,11 @@ The two regression files were written first and run red against the old code: th
 | Hook registration Vitest file | PASS, 11 of 11 (baseline 10 of 10, red run 2 failed) |
 | Spec-kit CLI package `npm test` | PASS, Vitest 2727 passed and 20 skipped, legacy and validation legs passed, exit 0 |
 | `.skilled/bin/tests/*.test.cjs` including `sync-claude-user-hooks.test.cjs` | 218 of 222, the same 4 compiled-route hub registry failures as the baseline. The sync test alone passed 8 of 8 |
-| Skill advisor runtime `npm test` | 3565 passed and 1 failed, `command-bridges-drift-guard` reporting the skill name `system-skill-advisor`, which no file in this change touches. The parity file passed 41 of 41 |
+| Skill advisor runtime `npm test` | 3565 passed and 1 failed, `command-bridges-drift-guard` reporting the skill name `system-skill-advisor`. A leftover untracked `.skilled/skills/system-skill-advisor/` folder from the advisor rename holds no `SKILL.md`, and that test reads skill folders, not the settings files. No baseline run of this package exists. The parity file passed 41 of 41 |
 | `sync-hook-registrations.cjs --check` | PASS, 4 registration files match the 36-hook registry |
 | `sync-claude-user-hooks.mjs --check` | OK |
 | jq proof on both settings files | owned=36 with_new_guard=36 without_new_guard=0 for each |
+| Session-handover Vitest files (`vitest run --config .skilled/hooks/vitest.config.ts .skilled/hooks/session-handover/`) | PASS, 69 of 69, including the Pi adapter file |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -117,6 +118,7 @@ The two regression files were written first and run red against the old code: th
 
 1. **A nested git checkout without its own tree goes quiet.** A subfolder that is the top of a different git repository with no `.skilled/hooks` still exits 0, because the guard moves only to the nearest top level. Open the session at the Skilled root instead.
 2. **Codex and Devin commands are unchanged.** They carry no tree guard, so a session opened in a subfolder still runs their commands from that subfolder.
+3. **The relaunch and the guard treat a nested checkout differently.** `barter/ai-speckit/skilled` holds a `.skilled/hooks` tree, while its git top level is `barter/ai-speckit`. The guard keeps a session there on its own folder, but a relaunch recorded there starts one level up. That folder's `.skilled` links to `skilled/.skilled`, so the same hooks run and only the start folder differs.
 <!-- /ANCHOR:limitations -->
 
 ---

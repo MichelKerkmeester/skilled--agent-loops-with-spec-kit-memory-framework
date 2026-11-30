@@ -200,7 +200,7 @@
     ],
     "causal_summary": "Claude Code keeps a Bash `cd` between tool calls, so a session that runs `cd .skilled/skills/.state/openbot-build` drifts its working folder into that subfolder",
     "created_at": "2026-11-30T05:28:51Z",
-    "last_save_at": "2026-11-30T05:54:56.795Z",
+    "last_save_at": "2026-11-30T06:01:33.922Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,13 +210,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0e53887cc3ad3f15af9ae1868e2a474e456cc35339a565daf1c17f001daba511",
+    "source_fingerprint": "sha256:c73aff4905e9c4b36c556801706d2b05c41dd15764773876d13433b83048edf3",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "8dcf9c9d7380a9dd8d9b4a8a23c440d74b598300be95b88d39c02bcdad899199",
       "plan.md": "24129efcb3b39ebac5c6a2af3839e2385eecd3d51730f25f9fcb04ea21ec712f",
       "tasks.md": "a0629c8c11e1fe44a2d33d18bab4e65d72b7532bbe40e4d7e89e947bb8b495e6",
-      "implementation-summary.md": "2c006170480a256a28a4533bd66d38da9dda510ee57a167dbf33f1b1269cc4d9"
+      "implementation-summary.md": "0a75e33c32d37aaae21be5e452d7fb9e9c3d91ef224f9268e0985ff61781c858"
     },
     "last_active_at": null
   }
