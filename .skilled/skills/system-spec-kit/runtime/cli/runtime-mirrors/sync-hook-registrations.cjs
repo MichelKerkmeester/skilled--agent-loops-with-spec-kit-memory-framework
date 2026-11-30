@@ -111,7 +111,14 @@ function renderProjectDirCommand(runtime, runtimeConfig, binding) {
   // one only a Skilled checkout holds: a home folder can keep an unrelated
   // .skilled data directory, and a guard on that name alone lets every copied
   // hook run there and fail.
-  const guard = runtimeConfig.requireTree ? `{ [ -e ${runtimeConfig.requireTree} ] || exit 0; } && ` : '';
+  // A session can also start in a subfolder of a checkout, where the tree is not
+  // beside it. The guard then moves to the git top level and tests again, so the
+  // hooks still run there. It tests the project folder first, so a project that
+  // holds its own tree inside another git checkout keeps the hooks it runs today.
+  const tree = runtimeConfig.requireTree;
+  const guard = tree
+    ? `{ [ -e ${tree} ] || { cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" && [ -e ${tree} ]; } || exit 0; } && `
+    : '';
   return `bash -c 'cd "\${${runtimeConfig.projectDirEnv}:-$PWD}" && ${guard}${inner}'`;
 }
 

@@ -1381,7 +1381,14 @@ while true; do
         print_manual_command "$handoff_path" "$spec_folder" || true
         exit 1
       fi
-      if ! cd -- "$relaunch_cwd"; then
+      # A session's shell can wander into a subfolder, and the record keeps the folder it
+      # ended in. The receiver starts at the top of that folder's git checkout so its hooks
+      # and relative paths resolve from the repository root. A folder outside git is kept.
+      relaunch_root=$(git -C "$relaunch_cwd" rev-parse --show-toplevel 2>/dev/null) || relaunch_root=''
+      if [[ -z "$relaunch_root" ]] || has_line_break "$relaunch_root"; then
+        relaunch_root="$relaunch_cwd"
+      fi
+      if ! cd -- "$relaunch_root"; then
         consume_record
         if consumed_withdrawn; then
           decline_withdrawn "$handoff_path"

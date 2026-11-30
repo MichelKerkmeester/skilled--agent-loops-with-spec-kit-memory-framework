@@ -197,8 +197,9 @@ describe('settings-driven invocation parity (F23.1 / F25 / F46 / F56)', () => {
           // Bare `node` (relying on PATH) running the relative adapter path —
           // not a pinned absolute node binary.
           expect(cmd).toMatch(/&& node \.skilled\/skills\/system-spec-kit\/runtime\/dist\/hooks\/claude\//);
-          expect(cmd).not.toContain('git rev-parse');
-          expect(cmd).not.toContain('|| pwd');
+          // The project folder is the anchor and its tree is tested first. The git top
+          // level is only a fallback inside that folder, never the anchor itself.
+          expect(cmd.startsWith('bash -c \'cd "${CLAUDE_PROJECT_DIR:-$PWD}" && { [ -e .skilled/hooks ] || ')).toBe(true);
         });
 
         it('command terminates in a .js script reference', () => {

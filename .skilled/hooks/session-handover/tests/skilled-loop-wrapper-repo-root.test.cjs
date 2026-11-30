@@ -10,6 +10,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const {
@@ -79,4 +80,24 @@ test('a note outside the pinned root is named, with a claim command for its own 
     result.stdout.split('\n').find((line) => line.includes('skilled-loop ')),
     `SESSION_HANDOVER_REPO_ROOT=${otherRoot} ${expectedClaudeManualCommand(outsideNote, '')}`,
   );
+});
+
+// A session shell can wander into a subfolder, and the receiver should still start at the root.
+test('a relaunch from a recorded subfolder starts the receiver at the git top level', (t) => {
+  const sandbox = createSandbox(t);
+  for (const key of Object.keys(sandbox.env)) {
+    if (key.startsWith('GIT_')) delete sandbox.env[key];
+  }
+  const checkout = path.join(sandbox.root, 'checkout');
+  const subfolder = path.join(checkout, 'nested', 'deeper');
+  fs.mkdirSync(subfolder, { recursive: true });
+  execFileSync('git', ['init', '-q', checkout], { env: sandbox.env, stdio: 'pipe' });
+  const { recordPath } = installRuntimeStub(sandbox, { markers: '1', RECORDED_CWD: subfolder });
+
+  const result = runWrapper(sandbox, ['claude']);
+
+  assert.equal(result.status, 0, result.stderr);
+  const records = readRecords(recordPath);
+  assert.equal(records.length, 2);
+  assert.equal(records[1].cwd, fs.realpathSync(checkout));
 });
