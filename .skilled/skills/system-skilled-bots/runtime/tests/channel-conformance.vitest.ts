@@ -286,8 +286,7 @@ describe('IO-02 every chat transport asks the roster gate before it queues a run
       expect(address, name).toBeGreaterThan(gate);
       expect(enqueue, name).toBeGreaterThan(gate);
       expect(source.split('enqueueFromCheckout(\n').length - 1, name).toBe(1);
-      expect(source.slice(gate, enqueue), name).toContain('REPLIES.M24({ actor })');
-      expect(source.slice(gate, enqueue), name).toContain('REPLIES.M17()');
+      expect(source.slice(gate, enqueue), name).toContain("replyText = start === 'roster-missing' ? REPLIES.M17() : REPLIES.M24({ actor });");
     }
 
     const terminal = readFileSync(resolve(import.meta.dirname, '..', 'lib', 'channel-terminal.ts'), 'utf8');
