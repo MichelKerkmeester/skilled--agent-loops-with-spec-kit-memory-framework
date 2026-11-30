@@ -166,6 +166,36 @@ describe('IO-03 one failure notice per streak', () => {
     expect(recordOf(world, third.runId).delivery).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
   }, 60_000);
 
+  it('queues one chat notice over three failed runs before any drain', async () => {
+    const world = botWorld();
+    writeBot(world, 'chat-crash', bot('chat-crash', '{targets: [telegram:42]}', 'STUB:exit=4\n'));
+    const first = await runBot(world.input('chat-crash'));
+    const second = await runBot(world.input('chat-crash'));
+    const third = await runBot(world.input('chat-crash'));
+    for (const outcome of [first, second, third]) expect(outcome.kind).toBe('failed');
+    // No drain runs, so the first notice still reads queued, and it already counts as told.
+    expect(recordOf(world, first.runId).delivery).toHaveLength(1);
+    expect(recordOf(world, first.runId).delivery[0]).toMatchObject({ channel: 'telegram', state: 'queued' });
+    expect(recordOf(world, second.runId).delivery).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+    expect(recordOf(world, third.runId).delivery).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+  }, 60_000);
+
+  it('never sends again after an uncertain first notice', async () => {
+    const world = botWorld();
+    writeBot(world, 'notify-crash', bot('notify-crash', '{targets: [desktop:team], onFailure: [desktop:oncall]}', 'STUB:exit=4\n'));
+    let calls = 0;
+    const { messages, senders } = stubSender(() => {
+      calls += 1;
+      return calls === 1 ? { outcome: 'uncertain', evidence: 'osascript ended by SIGTERM' } : { outcome: 'attempted', evidence: null };
+    });
+    const first = await runBot(world.input('notify-crash', { senders }));
+    const second = await runBot(world.input('notify-crash', { senders }));
+    const third = await runBot(world.input('notify-crash', { senders }));
+    for (const outcome of [first, second, third]) expect(outcome.kind).toBe('failed');
+    // An uncertain send may have reached the operator, so the streak counts as told.
+    expect(messages).toHaveLength(1);
+  }, 60_000);
+
   it('raises one inbox notice for a local-only bot and keeps it running', async () => {
     const world = botWorld();
     writeBot(world, 'local-crash', bot('local-crash', 'local-only', 'STUB:exit=4\n'));
