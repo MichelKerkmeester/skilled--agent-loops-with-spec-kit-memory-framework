@@ -12,12 +12,13 @@ import path from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { readDecisionRows, splitCells } from '../rules/check-decision-carried-by-helper.mjs';
+import { readDecisionRows, splitCells, UNLINKED_MARKER } from '../rules/check-decision-carried-by-helper.mjs';
 
 const CLI_ROOT = path.resolve(import.meta.dirname, '..');
 const RULE = path.join(CLI_ROOT, 'rules', 'check-decision-carried-by.sh');
 const HELPER = path.join(CLI_ROOT, 'rules', 'check-decision-carried-by-helper.mjs');
 const REGISTRY = path.join(CLI_ROOT, 'lib', 'validator-registry.json');
+const SESSION_STOP_HOOK = path.resolve(CLI_ROOT, '..', 'hooks', 'claude', 'session-stop.ts');
 
 const HEADER = '| ID | Decided | Why | Supersedes | Carried by |';
 const roots: string[] = [];
@@ -187,6 +188,96 @@ describe('DECISION_CARRIED_BY shell rule', () => {
     const registry = JSON.parse(readFileSync(REGISTRY, 'utf8')) as Array<{ rule_id: string; severity: string; script_path: string }>;
     expect(registry.find((item) => item.rule_id === 'DECISION_CARRIED_BY'))
       .toMatchObject({ severity: 'warn', script_path: 'rules/check-decision-carried-by.sh' });
+  });
+});
+
+interface CellCase {
+  name: string;
+  cell: (root: string) => string;
+  files?: Record<string, string>;
+  rel?: string;
+  setup?: (root: string, folder: string) => void;
+  status: 'pass' | 'warn';
+  detail?: string;
+}
+
+const TASKS_1_TO_3 = '- [ ] T001 One\n- [ ] T002 Two\n- [ ] T003 Three\n';
+
+const CELL_CASES: CellCase[] = [
+  { name: 'a task range joined by a hyphen', cell: () => 'T001-T003', files: { 'tasks.md': TASKS_1_TO_3 }, status: 'pass' },
+  { name: 'two task ids joined by a slash', cell: () => 'T001/T002', files: { 'tasks.md': TASKS_1_TO_3 }, status: 'pass' },
+  { name: 'a joined range whose far end is missing', cell: () => 'T001-T009', files: { 'tasks.md': TASKS_1_TO_3 }, status: 'warn', detail: 'unresolved: T009' },
+  { name: 'a slash word in prose beside a task that resolves', cell: () => 'T001 (read/write split), and/or T002', files: { 'tasks.md': TASKS_1_TO_3 }, status: 'pass' },
+  { name: 'a slash word alone', cell: () => 'N/A', status: 'warn', detail: 'no-referent' },
+  { name: 'a slash path whose first segment exists', cell: () => 'scratch/gone', files: { 'scratch/kept.md': '# Kept\n' }, status: 'warn', detail: 'unresolved: scratch/gone' },
+  { name: 'an SC id in spec.md', cell: () => 'SC-001', files: { 'spec.md': '| SC-001 | It holds |\n' }, status: 'pass' },
+  { name: 'a requirement in the bold-list form', cell: () => 'REQ-004', files: { 'spec.md': '- **REQ-004** It holds.\n' }, status: 'pass' },
+  {
+    name: 'an ADR id found by its anchor',
+    cell: () => 'ADR-002',
+    setup: (_root, folder) => writeFileSync(path.join(folder, 'decision-record.md'),
+      `${record([row('Q001', 'ADR-002')])}\n<!-- ANCHOR:adr-002 -->\nThe decision.\n`),
+    status: 'pass',
+  },
+  { name: 'an absolute path', cell: (root) => path.join(root, 'outside.md'), setup: (root) => writeFileSync(path.join(root, 'outside.md'), '# Out\n'), status: 'pass' },
+  { name: 'a URL', cell: () => 'https://example.com/guide.md', status: 'warn', detail: 'no-referent' },
+  {
+    name: 'a repository-root path when .git is a file, as in a linked worktree',
+    cell: () => 'docs/guide.md',
+    rel: 'specs/demo/001-packet',
+    setup: (root) => {
+      writeFileSync(path.join(root, '.git'), 'gitdir: /elsewhere\n');
+      mkdirSync(path.join(root, 'docs'));
+      writeFileSync(path.join(root, 'docs', 'guide.md'), '# Guide\n');
+    },
+    status: 'pass',
+  },
+  {
+    name: 'a phase parent whose children lack the id',
+    cell: () => 'T005',
+    files: { 'spec.md': '# Parent\n', '001-child/spec.md': '# Child\n', '001-child/tasks.md': '- [ ] T001 Only\n' },
+    status: 'warn',
+    detail: 'unresolved: T005',
+  },
+  {
+    name: 'a phase parent citing a doc that lives in a child',
+    cell: () => 'plan.md',
+    files: { 'spec.md': '# Parent\n', '001-child/spec.md': '# Child\n', '001-child/plan.md': '# Plan\n' },
+    status: 'pass',
+  },
+  {
+    name: 'a child folder named by its bare slug',
+    cell: () => '001-child',
+    files: { 'spec.md': '# Parent\n', '001-child/spec.md': '# Child\n' },
+    status: 'pass',
+  },
+  {
+    name: 'a sibling folder named by its bare slug',
+    cell: () => '002-sibling',
+    rel: 'specs/demo/001-packet',
+    setup: (root) => mkdirSync(path.join(root, 'specs', 'demo', '002-sibling')),
+    status: 'pass',
+  },
+];
+
+describe('DECISION_CARRIED_BY cell forms', () => {
+  it.each(CELL_CASES)('$name', (testCase) => {
+    const { root, folder } = packet({ 'decision-record.md': record([row('Q001', 'placeholder')]), ...testCase.files }, testCase.rel);
+    writeFileSync(path.join(folder, 'decision-record.md'), record([row('Q001', testCase.cell(root))]));
+    testCase.setup?.(root, folder);
+    const result = runRule(folder);
+    expect(result.status).toBe(testCase.status);
+    if (testCase.detail) expect(result.details[0]).toContain(testCase.detail);
+  });
+
+  it('skips a table without a Carried by column through the wrapper', () => {
+    const header = '| ID | Decided | Why | Supersedes |';
+    const result = runRule(packet({ 'decision-record.md': record(['| Q001 | A choice | Not stated. | None |'], header) }).folder);
+    expect(result).toEqual({ status: 'pass', message: 'Not applicable: the operator-decisions table has no Carried by column', details: [] });
+  });
+
+  it('matches the unlinked marker the session-stop hook writes', () => {
+    expect(readFileSync(SESSION_STOP_HOOK, 'utf8')).toContain(`'${UNLINKED_MARKER}'`);
   });
 });
 

@@ -37,9 +37,16 @@ const ROW_ID_RE = /^Q\d{3,}$/;
 const SEPARATOR_CELL_RE = /^:?-{3,}:?$/;
 const TASK_ID_RE = /(?<![\w-])T\d{3,}(?![\w-])/g;
 const REQUIREMENT_ID_RE = /(?<![\w-])(REQ|SC|AC|ADR)-\d{3,}(?![\w-])/g;
+// Two or more ids joined by a hyphen or slash, as in a task range or a pair of
+// task ids. The id guards above reject an id beside a hyphen, so a joined word
+// is split into its ids before they apply.
+const ONE_ID = '(?:T\\d{3,}|(?:REQ|SC|AC|ADR)-\\d{3,})';
+const JOINED_IDS_RE = new RegExp(`^${ONE_ID}(?:[-/]${ONE_ID})+$`);
+const JOINED_ID_PART_RE = new RegExp(ONE_ID, 'g');
 const PATH_EXTENSION_RE = /\.(md|json|jsonc|ya?ml|toml|txt|ts|tsx|js|mjs|cjs|sh|py|rs|html|css)$/i;
 const TOKEN_SPLIT_RE = /[\s,;()[\]`'"<>]+/;
 const PHASE_CHILD_RE = /^[0-9]{3}-[a-z0-9][a-z0-9-]*$/;
+const PHASE_FOLDER_WORD_RE = /^[0-9]{3}-[a-z0-9][a-z0-9-]*\/?$/;
 
 /** The doc each requirement prefix is defined in, and the line shapes that define it. */
 const REQUIREMENT_HOMES = {
@@ -141,36 +148,88 @@ export function readDecisionRows(text) {
 // ───────────────────────────────────────────────────────────────
 
 /**
- * A word that names a file: it ends in a doc or code extension or holds a
+ * A word that may name a file: it ends in a doc or code extension or holds a
  * slash, once a trailing `:line`, `::anchor` or `#anchor` is cut. A URL names
  * no file in the repository and is not a path here.
  * @param {string} word
- * @returns {string|null} The bare path, or null when the word is not one.
+ * @returns {{ bare: string, hasExtension: boolean }|null} The bare path, or null when the word is not one.
  */
-export function pathOf(word) {
+function pathOf(word) {
   if (word.includes('://')) return null;
   const trimmed = word.replace(/[.,:;!?]+$/, '');
   const bare = trimmed.replace(/::.*$/, '').replace(/#.*$/, '').replace(/:\d+(-\d+)?$/, '');
   if (bare === '' || bare === '/') return null;
-  if (PATH_EXTENSION_RE.test(bare) || bare.includes('/')) return bare;
+  const hasExtension = PATH_EXTENSION_RE.test(bare);
+  if (hasExtension || bare.includes('/')) return { bare, hasExtension };
   return null;
+}
+
+function isDirectory(target) {
+  try {
+    return fs.statSync(target).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Whether a slash word with no extension starts where a path could: its first
+ * segment exists under the packet, a phase child, the repository root, or the
+ * file-system root for an absolute word. Prose such as `read/write`, `N/A` or
+ * `origin/main` fails this and stays prose instead of warning as a lost file.
+ * @param {string} bare
+ * @param {{ folder: string, repoRoot: string|null, children: string[] }} context
+ * @returns {boolean}
+ */
+function startsLikePath(bare, context) {
+  const [first] = bare.split('/').filter((segment) => segment !== '');
+  if (first === undefined) return false;
+  if (path.isAbsolute(bare)) return fs.existsSync(path.join(path.sep, first));
+  return [context.folder, ...context.children, context.repoRoot]
+    .some((base) => base !== null && fs.existsSync(path.join(base, first)));
+}
+
+/**
+ * Whether a bare `NNN-slug` word names a phase folder: a direct child of the
+ * packet or a sibling beside it.
+ * @param {string} name
+ * @param {{ folder: string }} context
+ * @returns {boolean}
+ */
+function namesPhaseFolder(name, context) {
+  return isDirectory(path.join(context.folder, name)) || isDirectory(path.join(path.dirname(context.folder), name));
 }
 
 /**
  * The referents one Carried by cell names. Paths are taken out of the text
- * before ids are read, so an id inside a path is not counted twice.
+ * before ids are read, so an id inside a path is not counted twice. A word that
+ * only might be a path, a slash word with no extension or a bare `NNN-slug`,
+ * counts as one only when it starts somewhere real, so prose does not warn.
  * @param {string} cell
- * @returns {{ marker: boolean, tokens: Array<{ kind: 'task'|'requirement'|'path', value: string, prefix?: string }> }}
+ * @param {{ folder: string, repoRoot: string|null, children: string[] }} context
+ * @returns {{ marker: boolean, tokens: Array<{ kind: 'task'|'requirement'|'path'|'folder', value: string, prefix?: string }> }}
  */
-export function referentsOf(cell) {
+function referentsOf(cell, context) {
   if (cell.trim().toLowerCase() === UNLINKED_MARKER.toLowerCase()) return { marker: true, tokens: [] };
   const tokens = [];
   const rest = [];
   for (const word of cell.split(TOKEN_SPLIT_RE)) {
     if (word === '') continue;
-    const bare = pathOf(word);
-    if (bare === null) rest.push(word);
-    else tokens.push({ kind: 'path', value: bare });
+    const trimmed = word.replace(/[.,:;!?]+$/, '');
+    if (JOINED_IDS_RE.test(trimmed)) {
+      rest.push(...trimmed.match(JOINED_ID_PART_RE));
+      continue;
+    }
+    if (PHASE_FOLDER_WORD_RE.test(trimmed) && namesPhaseFolder(trimmed.replace(/\/$/, ''), context)) {
+      tokens.push({ kind: 'folder', value: trimmed.replace(/\/$/, '') });
+      continue;
+    }
+    const candidate = pathOf(word);
+    if (candidate !== null && (candidate.hasExtension || startsLikePath(candidate.bare, context))) {
+      tokens.push({ kind: 'path', value: candidate.bare });
+    } else {
+      rest.push(word);
+    }
   }
   const prose = rest.join(' ');
   for (const match of prose.matchAll(TASK_ID_RE)) tokens.push({ kind: 'task', value: match[0] });
@@ -189,7 +248,7 @@ export function referentsOf(cell) {
  * @param {string} folder
  * @returns {string|null}
  */
-export function repositoryRoot(folder) {
+function repositoryRoot(folder) {
   let current = path.resolve(folder);
   for (;;) {
     if (fs.existsSync(path.join(current, '.git'))) return current;
@@ -242,7 +301,7 @@ function definesId(folder, token, cache) {
  * @param {string} folder
  * @returns {string[]}
  */
-export function phaseChildren(folder) {
+function phaseChildren(folder) {
   let entries;
   try {
     entries = fs.readdirSync(folder, { withFileTypes: true });
@@ -258,18 +317,20 @@ export function phaseChildren(folder) {
 
 /**
  * Whether one referent resolves. A path resolves against the packet folder,
- * then the repository root. An id resolves in the packet's own docs, then, in
- * a phase parent, in each direct child, because cross-phase decisions land in
- * the parent's record.
+ * then, in a phase parent, each direct child, then the repository root. An id
+ * resolves in the packet's own docs, then in each direct child, because
+ * cross-phase decisions land in the parent's record. A phase folder resolves
+ * as a child or a sibling.
  * @param {{ kind: string, value: string, prefix?: string }} token
  * @param {{ folder: string, repoRoot: string|null, children: string[], cache: Map<string, string|null> }} context
  * @returns {boolean}
  */
-export function resolves(token, context) {
+function resolves(token, context) {
+  if (token.kind === 'folder') return namesPhaseFolder(token.value, context);
   if (token.kind === 'path') {
     if (path.isAbsolute(token.value)) return fs.existsSync(token.value);
-    if (fs.existsSync(path.join(context.folder, token.value))) return true;
-    return context.repoRoot !== null && fs.existsSync(path.join(context.repoRoot, token.value));
+    return [context.folder, ...context.children, context.repoRoot]
+      .some((base) => base !== null && fs.existsSync(path.join(base, token.value)));
   }
   if (definesId(context.folder, token, context.cache)) return true;
   return context.children.some((child) => definesId(child, token, context.cache));
@@ -281,8 +342,8 @@ export function resolves(token, context) {
  * @param {{ folder: string, repoRoot: string|null, children: string[], cache: Map<string, string|null> }} context
  * @returns {{ verdict: 'resolved'|'unlinked'|'no-referent'|'unresolved', referent: string }}
  */
-export function verdictFor(cell, context) {
-  const { marker, tokens } = referentsOf(cell);
+function verdictFor(cell, context) {
+  const { marker, tokens } = referentsOf(cell, context);
   if (marker) return { verdict: 'unlinked', referent: cell };
   if (tokens.length === 0) return { verdict: 'no-referent', referent: cell };
   const missing = tokens.find((token) => !resolves(token, context));
@@ -301,12 +362,11 @@ function field(value) {
 
 /**
  * @param {string[]} argv
- * @param {{ out?: (line: string) => void, err?: (line: string) => void }} [deps]
  * @returns {number}
  */
-export function main(argv, deps = {}) {
-  const out = deps.out ?? ((line) => process.stdout.write(`${line}\n`));
-  const err = deps.err ?? ((line) => process.stderr.write(`${line}\n`));
+function main(argv) {
+  const out = (line) => process.stdout.write(`${line}\n`);
+  const err = (line) => process.stderr.write(`${line}\n`);
   const folder = argv[0];
   if (argv.length !== 1 || folder.startsWith('-') || !fs.existsSync(folder)) {
     err('usage: node check-decision-carried-by-helper.mjs <packet-folder>');
