@@ -5,7 +5,7 @@
 // These tests prove the workflow file shape, the cross-file step check and that a
 // step whose bot's precheck fails starts no run.
 
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -137,6 +137,8 @@ describe('WF-03 workflow file shape', () => {
     expect(read.value.id).toBe('review-chain');
     expect(readWorkflow(join(dir, 'missing.workflow.yaml'))).toMatchObject({ ok: false, reason: 'file-invalid' });
     expect(workflowIdOf('review-chain.workflow.yaml')).toBe('review-chain');
+    execFileSync('mkfifo', [join(dir, 'pipe.workflow.yaml')]);
+    expect(readWorkflow(join(dir, 'pipe.workflow.yaml'))).toEqual({ ok: false, reason: 'file-invalid', detail: 'not a regular file' });
     expect(workflowIdOf('.workflow.yaml')).toBeNull();
   });
 

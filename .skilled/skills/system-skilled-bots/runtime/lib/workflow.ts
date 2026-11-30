@@ -261,7 +261,10 @@ export function readWorkflow(path: string): Result<Workflow> {
   let text: string;
   try {
     // A link could point anywhere, so only a plain file is read.
-    if (lstatSync(path).isSymbolicLink()) return { ok: false, reason: 'file-invalid', detail: 'symlink' };
+    const stat = lstatSync(path);
+    if (stat.isSymbolicLink()) return { ok: false, reason: 'file-invalid', detail: 'symlink' };
+    // A FIFO or device blocks the read, so only a regular file is read.
+    if (!stat.isFile()) return { ok: false, reason: 'file-invalid', detail: 'not a regular file' };
     text = readFileSync(path, 'utf8');
   } catch (error: unknown) {
     const code = (error as NodeJS.ErrnoException | null)?.code;
