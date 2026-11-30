@@ -225,6 +225,29 @@ The sample is what `buildRequest` returns for this answer at `2026-11-25T21:13:1
 
 **schemaVersion rule.** Stays `1`. Adding `conversationId` breaks an older runtime's read, which `versioning.md` table row 010 covers.
 
+### Event start in `routine.starts`
+
+An entry of `routine.starts` in a BOT.md, or the bot's `trigger` itself, may be an event start. It is a declaration and not a file of its own: the definition parser reads it, and nothing in this phase writes a request from it. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:186]
+
+| Key | Type | Null | Owner | Lands | Absent reads as |
+|-----|------|------|-------|-------|-----------------|
+| `kind` | string `event` | no | 018.006 | 018.006 | required |
+| `source` | string, one of `EVENT_SOURCES`, today `clickup` | no | 018.006 | 018.006 | refused `routine-event-source-unknown` |
+| `events` | array of 1 to 20 event type names, each a letter then letters, digits, `_`, `.`, `:` or `-` | no | 018.006 | 018.006 | refused `trigger-events-invalid` |
+| `field` | object `{path, equals}`: a dotted path of one to eight segments and a non-empty string of at most 256 characters | yes | 018.006 | 018.006 | `null`, so every listed event type matches |
+
+A matched event reaches a run only as a request of this section, built by `buildRequest` with the start's `source` as its source and the event's own id as its event id, so the key reads `<source>:<event id>`, such as `clickup:<event id>`. `eventMatchesStart` is the one rule for whether an event matches a start. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:330]
+
+Sample:
+
+```yaml
+routine:
+  what: review a task once it moves to code review
+  starts:
+    - {kind: event, source: clickup, events: [taskStatusUpdated], field: {path: history_items.0.after.status, equals: "code review"}}
+  does: act
+```
+
 ---
 
 ## 6. ROUTINE STATE

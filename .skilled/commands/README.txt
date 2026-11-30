@@ -137,7 +137,7 @@ Drive the `system-skilled-bots` hub, one command per mode. Each supports `:auto`
 
 | Command | Invocation | Purpose |
 |---------|------------|---------|
-| Create | `/bots:create <bot-id> [--repo <path>] [:auto\|:confirm]` | Write or edit a bot's `BOT.md` from the template, then hand the check to `/doctor:bots` |
+| Create | `/bots:create <bot-id> [--repo <path>] [--recipe <name>] [:auto\|:confirm]` | Write or edit a bot's `BOT.md` from the template or a recipe, then hand the check to `/doctor:bots` |
 | Run | `/bots:run <bot-id\|drain\|enqueue <bot-id> --source <name> --key <key>\|answer\|chat\|channel\|remember\|skill propose> [--repo <path>] [:auto\|:confirm]` | Run a bot now, queue or drain bot run requests, answer a needs-you item, chat with a bot, link a chat on Telegram, Slack, Signal or WhatsApp, or listen on the terminal, write a bot's memory or propose a skill from a finished run |
 | Schedule | `/bots:schedule <install\|uninstall\|enable\|disable\|pause\|resume> <bot-id> [--repo <path>] [--full-access] [:auto\|:confirm]` | Install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot |
 | Status | `/bots:status [status\|activity\|inbox\|routines] [--json] [--all] [--repo <path>] [:auto\|:confirm]` | Read installed bots, last runs, deliveries, the activity groups, the needs-you inbox and the routine bots, read-only. Names `bots ui` for the terminal screen |
@@ -165,7 +165,7 @@ Eighteen command files cover the diagnostic surface, one per area, with one entr
 | Agents Instruction File | `/doctor:agents-md [check\|embed\|restore] [--json] [--root <dir>] [--dry-run] [--plan-digest <digest>]` | Report what the root `AGENTS.md` holds against the shipped template row by row, embed the template plus the repository block after a plan and its digest, and restore one recorded run |
 | Symlink | `/doctor:symlink [check\|link\|unlink] [--root <dir>] [--runtimes <list>] [--mode <shape>] [--ignore <where>] [--plan-digest <digest>] [--run <dir>] [--yes] [--dry-run]` | Report, create or remove the links that put `.skilled` and the chosen runtime folders into another project repo, as a whole-folder link or a real folder holding one link per entry, and write only against the plan digest the operator approved |
 | Install Guide | `/doctor:install [--root <dir>] [--runtimes <list>] [--json]` | Check the two builds, ask for the target repo, runtimes, link shape and instruction choice in one prompt, run the symlink check and print the ordered setup commands, naming each writing command without ever running one |
-| Bots | `/doctor:bots [--root <dir>] [--strict]` | Check a repository's `bots/` folder with the bot definition checker, read-only, naming each failed invariant |
+| Bots | `/doctor:bots [--root <dir>] [--strict]` | Check a repository's `bots/` folder and its workflow files with the bot definition checker, read-only, naming each failed invariant |
 | Overlay | `/doctor:overlay [status\|apply\|repin] [--json] [--audit] [--root <dir>] [--capture\|--adopt <path>\|--relayout] [--upstream\|--to\|--rollback <value>]` | Report which overlay destinations in a vendored Skilled tree are out of sync and why, then put the overlays back, capture one live edit into its overlay source, adopt one unowned vendored path as a new overlay, move each overlay source kept off its layout path onto it, or re-pin the tree to a newer upstream commit over a staged plan with a rollback, after one yes |
 
 ### Deep Commands

@@ -8,9 +8,9 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery"
-    last_updated_at: "2026-11-29T18:41:01Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Authored the durable directive"
+    last_updated_at: "2026-11-30T19:20:00Z"
+    last_updated_by: "018-005-unit-orchestrator"
+    recent_action: "Met every completion criterion at the close"
     next_safe_action: "Execute against the completion criteria"
     blockers: []
     key_files: []
@@ -18,7 +18,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "018-plan-goal-005"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -59,7 +59,7 @@ Frozen choices. Changing one is an amendment.
 - [ ] `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make a workflow that reviews code when a ClickUp task moves to code review" | rg -c '"workflowMode":"skilled-bot-creation"'` prints `1`, `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `4`, and `cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts` exits 0.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/evidence/review.md` prints nothing.
+- [ ] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/evidence/review.md` prints nothing.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/acceptance-criteria.md` prints nothing.
 - [ ] `BASE=$(sed -n 's/^Base: //p' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE" HEAD -- .skilled/skills/system-skilled-bots/runtime/lib .skilled/bin/bots.cjs | rg -c --include-zero .` prints `0`.
 <!-- /ANCHOR:completion -->
@@ -78,9 +78,9 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017 and 018.015 have not merged. 017 merged as `e96dc2fa237`. |
-| Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
-| Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
+| Depends on | Done | 018.017 merged as `e96dc2fa237` and 018.003 as `e85ab8a0a19` |
+| Build | Done | Built, reviewed twice and fixed. `evidence/review.md` holds every finding with its commit |
+| Acceptance criteria | Done | Every row of `acceptance-criteria.md` reads `Met` |
 
 ### Deviations and findings
 
@@ -88,4 +88,5 @@ and findings belong here.
 |------|------|
 | Criteria are folded to seven | The plan listed nine, and `check-goal.cjs` allows three to seven |
 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
+| The review criterion accepts an Opus high row | Operator decision Q049 of 2026-11-30: Opus 5.5 high stands in for Fable when Fable usage runs out, and that review's rows read `opus \| high`. The r1 and r2 rows stay `fable \| medium` |
 <!-- /ANCHOR:log -->

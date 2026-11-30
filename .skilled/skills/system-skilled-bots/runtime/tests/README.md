@@ -50,7 +50,7 @@ tests/
 
 | File | Responsibility |
 |---|---|
-| `definition.vitest.ts` | Worked BOT.md shapes, rejected definitions, isolation resolution, the author template and executor bounds. |
+| `definition.vitest.ts` | Worked BOT.md shapes, rejected definitions, isolation resolution, the author template, executor bounds and the event start. |
 | `repo-config.vitest.ts` | `readRepoConfig` defaults and named refusals. |
 | `identity.vitest.ts` | The shared resolver shape, `identityGuard`, two checkouts of one origin and `identityKey`. |
 | `identity-refusal.vitest.ts` | A repository with no remote and no declared identity cannot enqueue and writes nothing. |
@@ -99,7 +99,7 @@ tests/
 | `installer.vitest.ts` | The install transaction, the disabled default, preflight with its `registered-roots-unreadable` refusal, uninstall, the drain job, the pinned state root and identity, the approval install and enable write, and job environments resolved from other shells. |
 | `status-index.vitest.ts` | Index build and rebuild parity, retention bounds and what retention never deletes. |
 | `status.vitest.ts` | Reading `launchctl print`, every row state, needs-you rows, the reinstall flag and unregister. |
-| `bot-check.vitest.ts` | Runs `../../scripts/bot-check.cjs` on a temp copy of every fixture under `../../scripts/fixtures/` and checks one defect per hard invariant, a folder that differs from its bot id included. |
+| `bot-check.vitest.ts` | Runs `../../scripts/bot-check.cjs` on a temp copy of every fixture under `../../scripts/fixtures/` and checks one defect per hard invariant, a folder that differs from its bot id included, and the workflow fixtures with their seven hard ids and two advisories. |
 | `post-commit-leg.test.sh` | Commits through the real post-commit hook in temp repositories and counts what lands in the watched folder of a temp state root. Vitest does not collect it. |
 
 ### Channels
@@ -146,8 +146,9 @@ tests/
 | File | Responsibility |
 |---|---|
 | `apps.vitest.ts` | The apps declaration and its refusals, resolution against the UTCP config, the filtered file written into the run folder and the worktree root with its restore, the record, the child environment and the `apps-refused` and `apps-unenforceable` refusals. |
-| `routine.vitest.ts` | The routine block, the trigger rendered from the first start, the fifteen-minute floor, the `does` to delivery mapping and each parse refusal by name. |
+| `routine.vitest.ts` | The routine block, the trigger rendered from the first start, the fifteen-minute floor, the `does` to delivery mapping and each parse refusal by name and the event start. |
 | `routine-state.vitest.ts` | The state file at mode 0600, the `until` outcome, the fatigue streak and its one item, a refusal with no failure class, runs counted only after `enabledAt` and the repair of an interrupted write. |
+| `workflow.vitest.ts` | The workflow file shape and its refusals, the cross-file step check, the `bots workflow check` verb with its exit codes and `--json` document, and the precheck gate that starts no run. |
 | `cli-ui.vitest.ts` | `bots ui` handing the screen binary the resolved repo and the Skilled tree, passing its exit code through, `--mono` under `NO_COLOR`, `--ascii`, the `ui-unavailable`, `ui-not-built` and `ui-contract-mismatch` refusals and the unknown-option exit. |
 
 ---

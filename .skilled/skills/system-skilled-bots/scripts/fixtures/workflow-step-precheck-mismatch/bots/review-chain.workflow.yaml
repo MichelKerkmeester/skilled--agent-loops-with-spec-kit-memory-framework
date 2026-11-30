@@ -1,0 +1,13 @@
+what: sort the open issues, then review them
+start:
+  kind: event
+  source: clickup
+  events: [taskStatusUpdated]
+  field: {path: history_items.0.after.status, equals: "code review"}
+steps:
+  - id: sort
+    bot: triage
+  - id: check
+    bot: review
+    precheck: "test -f notes/done.md"
+    needs: [sort]

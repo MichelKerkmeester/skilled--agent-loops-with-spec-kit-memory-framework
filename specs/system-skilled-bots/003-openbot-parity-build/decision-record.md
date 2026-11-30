@@ -80,6 +80,7 @@ _memory:
 | Q046 | The 018 build runs in parallel. D2 now reads: a phase starts only after each phase in its BUILD ORCHESTRATION Waits for cell has passed strict validation and merged, and a file two phases write has one owner at a time in that section's order. The 13 serial waves W22 to W34 become five opening waves: W22 006, 004, 007 and 008; W23 009 and 018; W24 010 to 013; W25 014 and 019; W26 016, last. 018.018 moves ahead of 009 to 014 as the first owner of `state-root.ts`, `installer.ts`, `plist-render.ts` and `label.ts` after 007. Live workers are capped at 15. W22 opens at once, and tasks on files 018.003 holds are parked until it merges. | A Fable 5.2 high planner found that 21 of the 33 dependency rows on unmerged children were file order, not behaviour. An Opus high peer review checked all 153 edits by exact match and added 8 fixes and 19 corrections. The operator answered four AskUserQuestion questions on 2026-11-30: 'Approve, peer-review first', 'Move 018 up', '15' and 'Open now, park held files'. | D2's wave-order clause, the 018 BUILD ORCHESTRATION waves W22 to W34, the 10-worker cap and the file-order dependency rows of the 13 children | goal.md D2, spec.md and 018-improvements-build/spec.md BUILD ORCHESTRATION, and the dependency rows of 004, 006 to 014, 016, 018 and 019 |
 | Q047 | 018.004 keeps D1's local-only inbox notice with a new inbox item kind, `failure-notice`, that holds no bot, names the bot and the failure reason, and can be dismissed. 018.004 gains `needs-you.ts` and `answer.ts` for that kind. 018.008, which also edits `needs-you.ts`, takes 004's change after 004 merges, since both edits add to lists. | The only inbox kind a bot raises today is a decision, and an open decision holds the bot, so a decision notice would stop a local-only bot after its first failure. The two proposal kinds already hold nothing, so a third non-holding kind fits the existing rule. The operator chose 'New notice kind' over amending D1 or moving the notice to the activity feed. | 018.004 D1's inbox notice, held by the unit at its surface stop | 018.004 files to change (`needs-you.ts`, `answer.ts`), and the needs-you owner order for 018.008 |
 | Q048 | 018.007 keeps the group link warning latent: groups stay refused before pairing, as today, and the warning is wired end to end, with the transports passing `isGroup` and queueing the warning after the link reply, so it fires the day a group link is allowed. AC-004 reads that pairing returns the warning. | The pre-review found REQ-004 and D3 contradict each other: D3's trigger, a link completed from a group, cannot happen under D3's own 'no pairing rule changes', because every transport drops a group's code before pairing. The operator chose 'Keep latent, wire it' over allowing group links or dropping the warning. | 018.007 REQ-004, AC-004 and D3 | 018.007 acceptance-criteria.md AC-004 and the four chat transports |
+| Q049 | When Fable 5.2 is out of usage, Opus 5.5 high takes every review Fable held in the 018 build: pre-reviews, Z2 reviews and re-reviews. Its evidence row reads `opus \| high`, and every 018 child's review criterion accepts a `fable \| medium` or an `opus \| high` pass row. | The operator expects Fable usage to run out soon. Each 018 child goal greps its review evidence for a `fable \| medium \| pass` row, so a stand-in review would fail every close without the wider criterion. | 018 D5, the parent's Parallel units Review rule, and the review criterion in each 018 child goal | 018 `goal.md` D5 and D4, the parent `spec.md` Review bullet, the goals of 010 to 014, 016, 018 and 019 now; 004 to 009 at their own close |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1035,6 +1036,14 @@ Keep latent, wire it (Recommended) | Allow group links + warn | Drop the warning
 Answer:
 ```text
 Keep latent, wire it (Recommended)
+```
+
+### Q049
+<!-- source: operator chat message of 2026-11-30, not an AskUserQuestion answer -->
+
+Message:
+```text
+Fable will be out if usage soon, if it happens switch to opus high for those
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

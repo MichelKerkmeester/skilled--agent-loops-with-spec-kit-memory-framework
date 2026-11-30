@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.10.0
+version: 1.0.13.0
 ---
 
 # Architecture: system-skilled-bots
@@ -73,7 +73,7 @@ Two parts live outside the skill folder: the CLI at `.skilled/bin/bots.cjs` and 
 
 ### The CLI and its verbs
 
-The CLI has 19 verbs (`.skilled/bin/bots.cjs:177`). `main` parses the arguments, starts the screen or the channel group, runs the child refusals, loads the runtime and dispatches (`.skilled/bin/bots.cjs:2096`). `bots ui` and `bots channel` leave `main` before the refusals. The screen reads no bot state, and the channel group carries its own refusal (`.skilled/bin/bots.cjs:2105`, `.skilled/bin/bots.cjs:2106`).
+The CLI has 20 verbs (`.skilled/bin/bots.cjs:177`). `main` parses the arguments, starts the screen or the channel group, runs the child refusals, loads the runtime and dispatches (`.skilled/bin/bots.cjs:2096`). `bots ui`, `bots workflow` and `bots channel` leave `main` before the refusals. The screen reads no bot state, and the channel group carries its own refusal (`.skilled/bin/bots.cjs:2105`, `.skilled/bin/bots.cjs:2106`).
 
 | Verb | What it does | Inside a bot run | Handler |
 |---|---|---|---|
@@ -107,7 +107,7 @@ Three facts hold for every verb:
 | `bots setup [--check [--json]] [--remove]` | First-run setup of a repository: dependencies, state, a first bot, the drain job and a channel | Refused in every form | `[planned: first-run-setup]` |
 | `bots channel setup <channel>` | Guided setup of one channel: the secret, the link, the outside tool and the launchd jobs | Refused in every form | `[planned: channel-setup]` |
 | `bots runs` | Lists run records, newest first, with bot, exit, duration and cost | Open, a read | `[planned: record-provenance]` |
-| `bots workflow check` | Checks a declared workflow file | Open, a read | `[planned: declared-workflows]` |
+| `bots workflow check` | Checks the workflow files with the definition checker and prints only their lines | Open, a read | `[built: declared-workflows]` |
 | `bots workflow approve <workflow-id>` | Stores the hash of the workflow file an operator approved | Refused | `[planned: declared-chain]` |
 | `bots intake listen <provider>` | Runs the loopback listener that turns a provider event into one queued request | Refused | `[planned: event-intake]` |
 | `bots grants list`, `bots grants revoke <grant-id>`, `bots answer --scope always --expires <hours>` | A standing answer for one bot and one kind of action, with an expiry | Refused | `[planned: grants-and-skills]` |
@@ -269,13 +269,14 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 | `runtime/lib/first-run-setup.ts` | The first-run step table | The CLI's `setup` verb | `[planned: first-run-setup]` |
 | `scripts/setup-bootstrap.cjs` | Stage one of the two-stage start | The CLI's `setup` verb, before the runtime loads | `[planned: first-run-setup]` |
 | `assets/channels/` | The step sheets setup prints and the Slack app manifest | `channel-setup.ts` | `[planned: channel-setup]` |
-| `assets/recipes/` and `scripts/recipe-instantiate.cjs` | Ready bot definitions, copied when a bot is created | `/bots:create --recipe`, `first-run-setup.ts` | `[planned: recipe-gallery]` |
-| `runtime/lib/workflow.ts` | Reads a workflow file and owns its shape | `bots workflow check`, `scripts/bot-check.cjs` | `[planned: declared-workflows]` |
+| `runtime/lib/workflow.ts` | Reads a workflow file and owns its shape | `bots workflow check`, `scripts/bot-check.cjs` | `[built: declared-workflows]` |
 | `runtime/lib/chain.ts` | Plans the steps of a workflow whose needs are complete. It holds no enqueue call | `request-drain.ts` | `[planned: declared-chain]` |
 | `runtime/lib/event-intake.ts` and `runtime/lib/event-adapters.ts` | The loopback event listener and one adapter row per provider | `bots intake listen` | `[planned: event-intake]` |
 | `runtime/lib/run-history.ts` | Reads run records for the run list | `bots runs` | `[planned: record-provenance]` |
 
 **Calls the trust gates added.** The Telegram, Slack, WhatsApp and Signal transports call `mayStartFromChat` first, before the address check and before their one `enqueueFromCheckout(` call, so a chat line from an actor the roster does not name queues nothing and gets reply `M24`, or `M17` when the host has no roster, whatever bot it names (`runtime/lib/channel-telegram.ts:541`, `runtime/lib/channel-link.ts:121`). `dispatch.ts` wraps the request text of every queued request whose source is not `answer` in a request block, the label `REQUEST_UNTRUSTED_LABEL` and the escaped text (`runtime/lib/dispatch.ts:544`). `renderEventFields` is the only path from an event field to a prompt (`runtime/lib/request-record.ts:256`) `[built: trust-gates]`.
+
+**Files the recipe gallery added.** `assets/recipes/` holds five ready bot definitions, each a `BOT.md` and a `recipe.json`. `scripts/recipe-instantiate.cjs` fills one into `bots/<id>/BOT.md` or, with `--check`, runs `scripts/bot-check.cjs` on every recipe filled with its sample values. `/bots:create --recipe` copies one recipe and prints its operator commands without running them `[built: recipe-gallery]`. `first-run-setup.ts` reaching the folder through the recipe script stays planned, as the list below says.
 
 **Planned calls between modules.**
 
@@ -363,7 +364,7 @@ A run folder is the one piece of bot state inside the Skilled tree: `.skilled/sk
 | One more scope in `setup.json` for the first run | `first-run-setup.ts` | `[planned: first-run-setup]` |
 | A grant store under the state root | `state-root.ts` names the path and `approval-ladder.ts` reads it | `[planned: grants-and-skills]` |
 | The approved hash of a workflow file | `installer.ts` stores it and `state-root.ts` names the path | `[planned: declared-chain]` |
-| The workflow file `bots/<workflow-id>.workflow.yaml`. It lives in the repository, beside the bots | `workflow.ts` reads it | `[planned: declared-workflows]` |
+| The workflow file `bots/<workflow-id>.workflow.yaml`. It lives in the repository, beside the bots | `workflow.ts` reads it | `[built: declared-workflows]` |
 | New fields on the run record for the workflow and the event key, and the surface an answer came from | `run-record.ts`, `answer.ts` | `[planned: record-provenance]` |
 | The last run and its outcome in `routines/<bot>.json` | `routine-state.ts` | `[planned: routine-clock]` |
 | A stored cursor per polling bot | `state-root.ts` names the path | `[planned: trigger-extensions]` |
@@ -389,7 +390,7 @@ The skill is a parent hub: one advisor identity over four modes. `mode-registry.
 **Planned hub changes.**
 
 - Each mode's folder and mode id share one `skilled-bot-` name: `skilled-bot-creation/`, `skilled-bot-execution/`, `skilled-bot-scheduling/` and `skilled-bot-status/`. The commands stay `/bots:create`, `/bots:run`, `/bots:schedule` and `/bots:status`, and the CLI, the runtime and the crate did not change `[built: create-mode-rename]`.
-- `/bots:create` gains an optional `--recipe` that copies a ready definition, and the create aliases gain workflow, loop, recipe and trigger words `[planned: recipe-gallery]`.
+- `/bots:create` takes an optional `--recipe` that copies a ready definition, and the create aliases include workflow, loop, recipe and trigger words `[built: recipe-gallery]`.
 - Setup adds no mode and no slash command. An AI session has no tty, so it can run only the check form and name the command for the operator to type `[planned: first-run-setup]`.
 
 ---
@@ -423,7 +424,7 @@ Five paths carry almost everything the system does. Each one starts outside a bo
 
 **Three sources feed the queue today.** The `bots enqueue` verb, the commit hook through `bots enqueue --git-commit` and a chat message through a transport or `bots chat` (`runtime/lib/request-record.ts:38`, `runtime/lib/conversation.ts:32`). An answer adds the fourth source: one `resume` request (`runtime/lib/request-record.ts:35`).
 
-**Planned sources.** An event listener turns a signed provider event into one request and queues it through the same seen marker `[planned: event-intake]`. After a completed run, the drain asks the chain planner which steps of a declared workflow are ready and queues each with the source `chain` `[planned: declared-chain]`. A routine may declare an event start, which renders no launchd job and is fed by the queue `[planned: declared-workflows]`.
+**Planned sources.** An event listener turns a signed provider event into one request and queues it through the same seen marker `[planned: event-intake]`. After a completed run, the drain asks the chain planner which steps of a declared workflow are ready and queues each with the source `chain` `[planned: declared-chain]`. A routine may declare an event start, which renders no launchd job `[built: declared-workflows]`. The queue feeds it once the event listener exists `[planned: event-intake]`.
 
 ### One run inside the runner
 
@@ -725,7 +726,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 **Planned integration.**
 
 - `/doctor:install` runs `/doctor:bots`, which runs `bots setup --check --json`. The chain reads and never writes `[planned: first-run-setup]`.
-- `/doctor:bots` gains a findings block for workflow files `[planned: declared-workflows]`.
+- `/doctor:bots` shows the workflow file findings in their own block `[built: declared-workflows]`.
 - Three event providers reach the intake listener: ClickUp, GitHub and Linear. The listener binds loopback only, so a provider reaches it through a route the operator supplies `[planned: event-intake]`. The user guide gains a section on that route `[planned: guide-refresh]`.
 - Setup calls five outside tools, each behind the consent function: `brew`, `npm`, `cargo`, `signal-cli` and `cloudflared` `[planned: channel-setup]`.
 
@@ -751,7 +752,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 | 2. The check in `runChannelVerb` | Every `bots channel` form: link, unlink, roster add, roster remove, send, drain, listen | `channel list`, `channel roster list` | `.skilled/bin/bots.cjs:1574`, `.skilled/bin/bots.cjs:1575` |
 | The post-commit hook | The enqueue for a commit made inside a bot run, so a bot that commits cannot queue itself | A commit by a dispatched session that is not a bot run | `.skilled/scripts/git-hooks/post-commit:136` |
 
-Every refusal prints `bots: child-write-refused`, with the verb named in most cases, and exits 2 before the runtime loads. The pure reads stay open on purpose: `bots inbox`, `bots activity`, `bots routines` and `bots ui`.
+Every refusal prints `bots: child-write-refused`, with the verb named in most cases, and exits 2 before the runtime loads. The pure reads stay open on purpose: `bots inbox`, `bots activity`, `bots routines`, `bots workflow check` and `bots ui`.
 
 **What the bar is not.** It is a bar against the ordinary case and not an authentication. A child runs as the same OS user as the operator, so a child that clears the markers is not stopped by it (`.skilled/bin/bots.cjs:257`). The check lives in the CLI. No module in `runtime/lib/` refuses on the markers, so code that imports the library directly is outside the bar. Both checks also run after the arguments are parsed, so a malformed command from a child ends in a usage error before it reaches the bar (`.skilled/bin/bots.cjs:2102`). Nothing runs either way.
 
@@ -764,11 +765,11 @@ Every refusal prints `bots: child-write-refused`, with the verb named in most ca
 - `bots grants list`, `bots grants revoke` and the standing answer are refused `[planned: grants-and-skills]`.
 - The screen's new run, pause, resume, enable and disable commands go through the CLI, so the ten-verb check already covers them `[planned: screen-commands]`.
 - A workflow chain does not weaken the rule. The drain process queues the next step, and the drain is not a bot's child `[planned: declared-chain]`.
-- `bots runs` and `bots workflow check` are reads and stay open `[planned: record-provenance]` `[planned: declared-workflows]`.
+- `bots runs` and `bots workflow check` are reads and stay open `[planned: record-provenance]` `[built: declared-workflows]`.
 
 ### Other gates
 
-**Definition checker.** `scripts/bot-check.cjs` checks every `BOT.md` and `bots/config.json` against named invariants, using the runtime's own parsers. `/doctor:bots` runs it by hand and every schedule install runs it as part of the preflight (`scripts/bot-check.cjs:115`, `runtime/lib/installer.ts:610`). Command: `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>`.
+**Definition checker.** `scripts/bot-check.cjs` checks every `BOT.md`, every `bots/<workflow-id>.workflow.yaml` and `bots/config.json` against named invariants, using the runtime's own parsers. `/doctor:bots` runs it by hand and every schedule install runs it as part of the preflight (`scripts/bot-check.cjs:115`, `runtime/lib/installer.ts:610`). Command: `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>`.
 
 **Definition approval.** An unattended run refuses a definition or a config whose hash no operator approved (`runtime/lib/approval.ts:129`).
 

@@ -365,7 +365,7 @@
     <div class="diagram-container">
 <svg viewBox="0 1600 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-records-title map-records-desc">
 <title id="map-records-title">Memory, skills, the vault and the run record</title>
-<desc id="map-records-desc">The runner reads memory files, skill bodies, vault secrets and the bot definition, then writes one run record. Planned: a grant store the ladder reads, a run list verb and a workflow file beside the bots.</desc>
+<desc id="map-records-desc">The runner reads memory files, skill bodies, vault secrets and the bot definition, then writes one run record. Planned: a grant store the ladder reads and a run list verb. A workflow file sits beside the bots and the definition checker reads it.</desc>
 <defs>
 <pattern id="map-records-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
 <marker id="map-records-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
@@ -379,7 +379,7 @@
 <path class="connector planned" d="M 216,1840 H 412" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-records-arrow)"/>
 <path class="connector" d="M 460,1872 V 1904 Q 460,1912 452,1912 H 136 Q 128,1912 128,1920 V 1952" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-records-arrow)"/>
 <path class="connector planned" d="M 216,1984 H 412" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-records-arrow)"/>
-<path class="connector planned" d="M 872,1872 V 1952" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-records-arrow)"/>
+<path class="connector" d="M 872,1872 V 1952" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-records-arrow)"/>
 <rect x="508" y="1736" width="44" height="12" rx="2" fill="#f5f5f5"/>
 <text x="530.0" y="1745" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PINNED</text>
 <rect x="276" y="1748" width="80" height="12" rx="2" fill="#f5f5f5"/>
@@ -445,11 +445,11 @@
 <text x="500.0" y="1990" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">bots runs</text>
 <text x="500.0" y="2006" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[planned: record-provenance]</text>
 <rect x="784" y="1952" width="176" height="64" rx="6" fill="#f5f5f5"/>
-<rect x="784" y="1952" width="176" height="64" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-<rect x="792" y="1960" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
-<text x="816.0" y="1969" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PLANNED</text>
+<rect x="784" y="1952" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="792" y="1960" width="60" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="822.0" y="1969" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REPOSITORY</text>
 <text x="872.0" y="1990" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Workflow file</text>
-<text x="872.0" y="2006" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[planned: declared-workflows]</text>
+<text x="872.0" y="2006" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: declared-workflows]</text>
 <line x1="40" y1="2104" x2="960" y2="2104" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
 <text class="legend" x="40" y="2120" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
 <rect class="legend-swatch" x="40" y="2132" width="16" height="8" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
@@ -470,6 +470,7 @@
         <ul>
           <li>Memory holds at most 60 entries per file. A bot proposes a fact and an operator confirms it.</li>
           <li>Only <code>secrets.ts</code> returns a stored value, and a run receives a secret by name.</li>
+          <li>A workflow file <code>bots/&lt;workflow-id&gt;.workflow.yaml</code> sits beside the bots and is checked by the one definition checker <span class="tag">[built: declared-workflows]</span>.</li>
         </ul>
       </section>
       <section class="planned">
@@ -477,7 +478,6 @@
         <ul>
           <li>A standing answer with an expiry is stored as a grant. The approval ladder reads it before an item asks <span class="tag">[planned: grants-and-skills]</span>.</li>
           <li><code>bots runs</code> lists run records, newest first, and the record gains the workflow and the event key <span class="tag">[planned: record-provenance]</span>.</li>
-          <li>A workflow file <code>bots/&lt;workflow-id&gt;.workflow.yaml</code> sits beside the bots and is checked by the one definition checker <span class="tag">[planned: declared-workflows]</span>.</li>
         </ul>
       </section>
     </div>
@@ -980,7 +980,7 @@
           <li>The engine in <code>setup-steps.ts</code> serves both step tables, <code>first-run-setup.ts</code> and <code>channel-setup.ts</code>, and records each step in <code>setup.json</code> <span class="tag">[planned: channel-setup]</span>.</li>
           <li>One consent function stands in front of brew, npm, cargo, signal-cli and cloudflared. It accepts only a typed yes <span class="tag">[planned: channel-setup]</span>.</li>
           <li>The doctor chain and the first-run page only read and name the command. An AI session has no tty, so it can check a setup and cannot run one <span class="tag">[planned: first-run-setup]</span>.</li>
-          <li>A first bot comes from a ready recipe <span class="tag">[planned: recipe-gallery]</span>.</li>
+          <li>A first bot can come from a ready recipe: <code>/bots:create --recipe</code> copies one <span class="tag">[built: recipe-gallery]</span>.</li>
         </ul>
       </section>
     </div>
@@ -1096,7 +1096,7 @@
         <h3>Planned</h3>
         <ul>
           <li>The create mode has its folder <code>skilled-bot-creation/</code> and its command <code>/bots:create</code> <span class="tag">[built: create-mode-rename]</span>.</li>
-          <li><code>/bots:create</code> gains a recipe option <span class="tag">[planned: recipe-gallery]</span>.</li>
+          <li><code>/bots:create</code> takes a recipe option, <code>--recipe</code> <span class="tag">[built: recipe-gallery]</span>.</li>
           <li>Setup adds no mode and no slash command <span class="tag">[planned: first-run-setup]</span>.</li>
         </ul>
       </section>
@@ -1157,8 +1157,8 @@
         <tr><td><span class="tag">[built: cli-clarity]</span></td><td>Refusals as one JSON object, failed reads told from empty lists and a Skilled tree key in the repository config</td><td>None</td></tr>
         <tr><td><span class="tag">[built: screen-fixes]</span></td><td>A payload without its envelope key is an error and a read cancelled at quit is not a timeout. Mono comes from two environment variables. The title and bell bytes join the frame.</td><td>None</td></tr>
         <tr><td><span class="tag">[planned: routine-clock]</span></td><td>Next fire, last run and missed slots on a routine, and a schedule preview</td><td>None</td></tr>
-        <tr><td><span class="tag">[planned: recipe-gallery]</span></td><td>Ready bot definitions copied when a bot is created</td><td>7, 8</td></tr>
-        <tr><td><span class="tag">[planned: declared-workflows]</span></td><td>The workflow file and its check through the one definition checker</td><td>3</td></tr>
+        <tr><td><span class="tag">[built: recipe-gallery]</span></td><td>Ready bot definitions copied when a bot is created, and the gate that checks every one</td><td>7, 8</td></tr>
+        <tr><td><span class="tag">[built: declared-workflows]</span></td><td>The workflow file, its check through the one definition checker and <code>bots workflow check</code>, and the event start a routine may declare</td><td>3</td></tr>
         <tr><td><span class="tag">[planned: channel-health]</span></td><td>Kept-alive listener jobs and listener state in the reads</td><td>4, 5</td></tr>
         <tr><td><span class="tag">[planned: record-provenance]</span></td><td>The bots runs list and where a run and an answer came from</td><td>3</td></tr>
         <tr><td><span class="tag">[planned: screen-commands]</span></td><td>A command menu, a conversation picker and a first-run page in the terminal app</td><td>1, 7</td></tr>

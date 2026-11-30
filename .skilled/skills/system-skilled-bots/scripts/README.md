@@ -4,7 +4,7 @@ description: "Read-only BOT.md definition checker that audits a repository's bot
 trigger_phrases:
   - "bot-check.cjs"
   - "bots definition checker"
-version: 1.0.4.0
+version: 1.0.6.0
 ---
 
 # system-skilled-bots / scripts
@@ -23,8 +23,9 @@ The checker only reads. It writes no state, installs nothing and never dispatche
 
 ```text
 scripts/
-├── bot-check.cjs   # The definition checker CLI
-└── fixtures/       # Three clean bots folders plus one folder per hard invariant
+├── bot-check.cjs            # The definition checker CLI
+├── recipe-instantiate.cjs   # Fills a recipe into a new bot, and its --check gate runs the checker on every shipped recipe
+└── fixtures/                # Three clean bots folders plus one folder per hard invariant
 ```
 
 ---
@@ -33,7 +34,8 @@ scripts/
 
 | File | Responsibility |
 |---|---|
-| `bot-check.cjs` | Audits every BOT.md under the target checkout's bots folder and the repository config beside them. Exports `HARD_INVARIANTS` and `ADVISORY_INVARIANTS` for the test suite. The advisory list is empty. |
+| `bot-check.cjs` | Audits every BOT.md under the target checkout's bots folder and the repository config beside them. Exports `HARD_INVARIANTS` and `ADVISORY_INVARIANTS` for the test suite. The advisory list holds `workflow.quarantined-events` and `workflow.seen-folder-large`. It also checks the workflow files beside the bot folders. |
+| `recipe-instantiate.cjs` | Copies one recipe from `../assets/recipes/` into `bots/<id>/BOT.md` with its parameters filled and prints the recipe's operator commands. `--check` fills every shipped recipe with its samples in a temp checkout and runs `bot-check.cjs` on each. Exports `RECIPES_DIR`, `BOT_ID_PATTERN`, `loadRecipe`, `fillRecipe` and `checkRecipes`. |
 | `fixtures/` | Defect fixtures, one per hard invariant, described in [`fixtures/README.md`](fixtures/README.md). |
 
 ---
@@ -46,13 +48,13 @@ node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root> [
 
 | Part | Contract |
 |---|---|
-| Output | One `PASS`, `FAIL` or `INFO` line per finding, in the form `<status>: <id>: <message>`. `WARN` is kept for an advisory finding, and none is defined, so no `WARN` line prints. |
+| Output | One `PASS`, `FAIL`, `WARN` or `INFO` line per finding, in the form `<status>: <id>: <message>`. `WARN` marks an advisory finding. |
 | Exit 0 | Every hard invariant passes. |
 | Exit 1 | At least one hard invariant fails. |
 | Exit 2 | The target is missing or the audit cannot finish. |
-| `--strict` | Accepted and changes nothing, because no advisory invariant is defined. It would turn an advisory `WARN` into `FAIL` and never changes a hard failure. |
+| `--strict` | Turns an advisory `WARN` into `FAIL`. It never changes a hard failure. |
 
-The hard invariants are `definition.missing-id`, `duplicate-id`, `definition.missing-trigger`, `definition.trigger-kind-invalid`, `definition.empty-body`, `runtime-kind-unknown`, `definition.budget.maxIterations-invalid`, `budget.timeoutSeconds-out-of-bounds`, `cron-reboot`, `identity-missing`, `config.identity-invalid`, `isolation-undeclared`, `definition.isolation-invalid`, `worktree-shared-paths-unresolved`, `delivery-channel-unknown`, `reserved-id`, `executor-kind-native`, `posture-unhonorable`, `apps-unknown-server`, `definition.routine-trigger-conflict`, `definition.routine-tell-with-targets`, `definition.routine-starts-empty`, `definition.routine-starts-multiple-cron`, `definition.routine-starts-cron-not-first`, `definition.routine-starts-multiple`, `definition.routine-until-check-without-outcome`, `definition.routine-until-shell-metacharacters`, `routine-floor-15-minutes`, `skills-unknown`, `skills-too-large` and `skills-over-budget`. `executor-kind-native` and `posture-unhonorable` come from the runner's own posture check, so a bot the runner would refuse before dispatch never passes here. A refusal outside this list still reports under its own named reason, such as `definition.<reason>` for a parse refusal, `config.<reason>` for a config refusal or the translator's own id for a cron refusal. An unreadable skill file reports as `skills-unreadable`. A folder whose name differs from its bot id fails as `folder-id-mismatch`, because the runner and the installer refuse that definition.
+The hard invariants are `definition.missing-id`, `duplicate-id`, `definition.missing-trigger`, `definition.trigger-kind-invalid`, `definition.empty-body`, `runtime-kind-unknown`, `definition.budget.maxIterations-invalid`, `budget.timeoutSeconds-out-of-bounds`, `cron-reboot`, `identity-missing`, `config.identity-invalid`, `isolation-undeclared`, `definition.isolation-invalid`, `worktree-shared-paths-unresolved`, `delivery-channel-unknown`, `reserved-id`, `executor-kind-native`, `posture-unhonorable`, `apps-unknown-server`, `definition.routine-trigger-conflict`, `definition.routine-tell-with-targets`, `definition.routine-starts-empty`, `definition.routine-starts-multiple-cron`, `definition.routine-starts-cron-not-first`, `definition.routine-starts-multiple`, `definition.routine-until-check-without-outcome`, `definition.routine-until-shell-metacharacters`, `routine-floor-15-minutes`, `skills-unknown`, `skills-too-large`, `skills-over-budget`, `workflow.file-invalid`, `workflow.duplicate-id`, `workflow.step-bot-unknown`, `workflow.step-precheck-mismatch`, `workflow.needs-unknown`, `workflow.needs-cycle` and `workflow.event-source-unknown`. `executor-kind-native` and `posture-unhonorable` come from the runner's own posture check, so a bot the runner would refuse before dispatch never passes here. A refusal outside this list still reports under its own named reason, such as `definition.<reason>` for a parse refusal, `config.<reason>` for a config refusal or the translator's own id for a cron refusal. An unreadable skill file reports as `skills-unreadable`. A folder whose name differs from its bot id fails as `folder-id-mismatch`, because the runner and the installer refuse that definition.
 
 ---
 

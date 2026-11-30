@@ -47,8 +47,8 @@ Frozen choices. Changing one is an amendment.
 | D1 | No child builds before parent phase 017 merges, nor a screen child before 016.004's key map is approved. |
 | D2 | The build goal's D1 to D6 bind each child. |
 | D3 | A bot run never starts, queues, schedules or answers a run, and is refused each new write verb. |
-| D4 | Builds run on Vibe `deepseek-flash`, retried there once, then on `cli-pi` `deepseek-v4.1-flash-1017` at max. GPT only via `cli-codex`. |
-| D5 | Fable 5.2 medium reviews each child before merge and each fix commit, with a test that fails when reverted. A changed connection updates the architecture map in that commit. |
+| D4 | Builds run on DeepSeek flash max via Vibe, `cli-devin` or `cli-pi`. GPT only via `cli-codex`. |
+| D5 | Fable 5.2 medium (Opus 5.5 high if out, Q049) reviews each child before merge and each fix commit, with a test that fails when reverted. A changed connection updates the architecture map in that commit. |
 | D6 | New JSON fields are additive: `PAYLOAD_CONTRACT` stays 1 and `schemaVersion` stays `'2'`. |
 | D7 | The playbook keeps 58 scenarios. |
 | D8 | 016's guide checks replace parent phase 017's on merge. |
@@ -135,5 +135,6 @@ and findings belong here.
 | The objective names a guided setup, D9 drops its restatement of child 015 and criterion 4 adds `setup` and prints `5` | Q041 and the setup plan's goal edits. `"channel setup x"` stays in child 018's own criterion, because adding it here measured 4,009 |
 | D1 also waits for 016.004's approved key map | Q042: the screen children 001, 003, 009 and 013 build to the Claude Code parity key map |
 | D1, D3, D4, D5, D8 and criterion 1 shortened, keeping each choice | With every Q041 and Q042 edit the slice measured 4,048. The cut order of `sk-create-goal`'s budget rules allows shorter decision prose. The final slice measures 3,997 |
+| D4 and D5 amended by Q049, 2026-11-30 | D4 names the executor pool the operator widened to `cli-devin` and `cli-pi` (Vibe out of budget); a failed brief is retried on another executor, per the unit brief. D5 lets Opus 5.5 high stand in for Fable 5.2 medium when Fable is out of usage, and each child's review criterion accepts either row. The slice measured 4,005 with the retry clause, so it moved here |
 | Criterion 5 exits 0 today, before the refresh | It is a regression gate for the guides' classes. Criterion 2's zero-`Unmet` count and child 016's own criteria prove the refresh. A `rg -q 'bots setup'` tail does not fit, because the slice measures 3,997 |
 <!-- /ANCHOR:log -->

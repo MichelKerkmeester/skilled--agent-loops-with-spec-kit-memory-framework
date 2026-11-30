@@ -35,7 +35,7 @@
       "goal"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -43,6 +43,8 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/workflow.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts",
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
       ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
@@ -53,10 +55,8 @@
       ".skilled/commands/doctor/assets/doctor-bots-presentation.txt",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-      ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/definition.vitest.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/routine.vitest.ts"
+      "evidence/review.md",
+      "lib/README.md"
     ],
     "entities": [
       {
@@ -93,6 +93,18 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "workflow.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/workflow.ts",
+        "source": "derived"
+      },
+      {
+        "name": "workflow.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts",
         "source": "derived"
       },
       {
@@ -156,27 +168,9 @@
         "source": "derived"
       },
       {
-        "name": "routine.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
-        "source": "derived"
-      },
-      {
-        "name": "request-record.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
-        "source": "derived"
-      },
-      {
-        "name": "definition.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/definition.vitest.ts",
-        "source": "derived"
-      },
-      {
-        "name": "routine.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/routine.vitest.ts",
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
         "source": "derived"
       },
       {
@@ -202,11 +196,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "An operator cannot declare a workflow today",
     "created_at": "2026-11-29T18:41:01Z",
-    "last_save_at": "2026-11-30T16:10:39.264Z",
+    "last_save_at": "2026-11-30T20:22:29.060Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d5a018b82d2c0bd7648d7dbfa9b4705ce50a3a4ae2ed091679ed54c6945a7f5a",
+    "source_fingerprint": "sha256:4523fb009a6b62ee45f0936462aa5c93029f3ff5d2a4bd17fa77c0416c084f2a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e17be4af4bee82d5a5677e5567fb9fb0f74a0e6b4b56861d81abb1699d560cd0",
+      "spec.md": "c2ffc626cd9f0ba397b75e6d7d5916e979591ed170568d1cf0ac09255ea5b8df",
       "plan.md": "43229fcff98ca68fd05d83feb3712de25ea4fbbc8039e57f60470a2343f3e84d",
-      "tasks.md": "a8bbb4db1b0b0f8e080b132e0e43222444490a1936bae35e2ac8d9a9cf4be777",
-      "implementation-summary.md": "fb9844a4221f393785b206340b3144b5ca4318204f8313c27239975a7e96d480"
+      "tasks.md": "6684042c5af30753b887b01324f112e03763e3602fc92eae3b22ec0a9855c8e7",
+      "implementation-summary.md": "79f9fb38739f594cf630d406960efcf1ce4e383a2c3dfce4a3eb8a594b750571"
     },
     "last_active_at": null
   }
