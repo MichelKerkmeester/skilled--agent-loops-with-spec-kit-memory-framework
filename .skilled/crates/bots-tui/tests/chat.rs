@@ -342,6 +342,7 @@ fn ui_22_an_empty_draft_draws_the_hint_until_a_character_is_typed() {
     state.chat_view.sending = Some(ChatSending {
         bot: support::hello(),
         text: "is the release ready?".to_string(),
+        removed: 0,
         started_at: support::now(),
     });
     let (rows, _) = draw_cells(&state);

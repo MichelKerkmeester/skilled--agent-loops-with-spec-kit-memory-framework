@@ -18,8 +18,8 @@ use bots_tui::cli::{chat_send, chat_transcript};
 use bots_tui::keys::{self, FooterLine, Key};
 use bots_tui::model::{Message, Role, Transcript};
 use bots_tui::state::{
-    cond, context_stack, elapsed_label, update, ChatMode, ChatSending, Effect, Msg, Payload, Size,
-    Source, State, StatusLine, Surface, Tab,
+    cond, context_stack, elapsed_label, update, ChatMode, ChatOk, ChatSending, Effect, Msg,
+    Payload, Size, Source, State, StatusLine, Surface, Tab,
 };
 use bots_tui::view::footer;
 use bots_tui::Options;
@@ -82,6 +82,7 @@ fn sent(name: &str, scenario: &str) -> (State, Vec<Effect>) {
     state.chat_view.sending = Some(ChatSending {
         bot: hello(),
         text: "is the release ready?".to_string(),
+        removed: 0,
         started_at: now(),
     });
     state.chat_view.draft = String::new();
@@ -241,6 +242,7 @@ fn keys_sending_lines() {
     state.chat_view.sending = Some(ChatSending {
         bot: hello(),
         text: "hi".to_string(),
+        removed: 0,
         started_at: now(),
     });
     let one = footer::key_line(&state, FooterLine::One, 80);
@@ -521,6 +523,66 @@ fn ui_13_enter_removes_a_zero_width_space_and_names_the_count() {
         frame[21].trim(),
         "Removed 1 hidden character before sending."
     );
+
+    // The reply of the send that drew the notice does not clear it, so the count stays readable.
+    let effects = update(
+        &mut state,
+        Msg::ChatSent {
+            bot: hello(),
+            text: "hithere".to_string(),
+            outcome: Ok(ChatOk {
+                code: 0,
+                warning: None,
+            }),
+        },
+    );
+    assert_eq!(
+        effects,
+        vec![Effect::Fetch {
+            surface: Surface::Chat,
+            bot: Some(hello()),
+            generation: 2,
+        }]
+    );
+    assert_eq!(state.chat_view.sending, None);
+    assert_eq!(
+        state.last_error,
+        Some(StatusLine {
+            source: Source::ChatSend,
+            text: "Removed 1 hidden character before sending.".to_string(),
+        })
+    );
+
+    // The next send removes nothing, so its own reply clears the notice.
+    assert!(update(&mut state, Msg::Paste("plain".to_string())).is_empty());
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        effects,
+        vec![Effect::ChatSend {
+            bot: hello(),
+            text: "plain".to_string(),
+        }]
+    );
+    assert_eq!(
+        state.last_error,
+        Some(StatusLine {
+            source: Source::ChatSend,
+            text: "Removed 1 hidden character before sending.".to_string(),
+        })
+    );
+    update(
+        &mut state,
+        Msg::ChatSent {
+            bot: hello(),
+            text: "plain".to_string(),
+            outcome: Ok(ChatOk {
+                code: 0,
+                warning: None,
+            }),
+        },
+    );
+    assert_eq!(state.chat_view.sending, None);
+    assert_eq!(state.last_error, None);
 
     // A draft of hidden characters only sends nothing, and the count is still drawn.
     let mut state = chat_state(80, 24);

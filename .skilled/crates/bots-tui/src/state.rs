@@ -189,13 +189,16 @@ pub struct Palette {
     pub scroll: usize,
 }
 
-/// The send in flight: the bot it was addressed to, the text it carries and when it started.
+/// The send in flight: the bot it was addressed to, the text it carries, the hidden characters it
+/// removed and when it started.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ChatSending {
     /// The bot the send went to, which is the conversation it belongs to.
     pub bot: BotId,
     /// The text the send carries.
     pub text: String,
+    /// The hidden characters the send removed from the draft, 0 when it removed none.
+    pub removed: usize,
     /// The tick time the send started at, which the elapsed label counts from.
     pub started_at: EpochMs,
 }
@@ -1592,6 +1595,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 state.chat_view.sending = Some(ChatSending {
                     bot: bot.clone(),
                     text: text.clone(),
+                    removed,
                     started_at: state.now,
                 });
                 vec![Effect::ChatSend { bot, text }]
@@ -2248,12 +2252,21 @@ pub fn is_notice(line: &StatusLine) -> bool {
 }
 
 /// Ends the send in flight: a send that appended re-reads the transcript, a refused one puts its draft back.
+///
+/// The notice a send drew for the hidden characters it removed outlives that send's own reply, so
+/// the count stays readable. The next send that removes nothing clears it.
 pub fn on_chat_sent(
     state: &mut State,
     bot: BotId,
     text: String,
     outcome: Result<ChatOk, ChatError>,
 ) -> Vec<Effect> {
+    // The count is read before the send in flight is cleared, so the reply of the send that drew
+    // the notice does not clear it.
+    let removed = match &state.chat_view.sending {
+        Some(sending) => sending.removed,
+        None => 0,
+    };
     state.chat_view.sending = None;
     match outcome {
         Ok(ok) => {
@@ -2265,7 +2278,11 @@ pub fn on_chat_sent(
                     });
                 }
                 None => {
-                    if matches!(&state.last_error, Some(line) if line.source == Source::ChatSend) {
+                    let kept =
+                        removed > 0 && matches!(&state.last_error, Some(line) if is_notice(line));
+                    if !kept
+                        && matches!(&state.last_error, Some(line) if line.source == Source::ChatSend)
+                    {
                         state.last_error = None;
                     }
                 }
@@ -4226,6 +4243,7 @@ mod on_chat_action {
             Some(ChatSending {
                 bot: BotId("hello".to_string()),
                 text: "hi".to_string(),
+                removed: 0,
                 started_at: 0,
             })
         );
@@ -4441,6 +4459,7 @@ mod on_chat_action {
         state.chat_view.sending = Some(ChatSending {
             bot: BotId("hello".to_string()),
             text: "m4".to_string(),
+            removed: 0,
             started_at: 0,
         });
 

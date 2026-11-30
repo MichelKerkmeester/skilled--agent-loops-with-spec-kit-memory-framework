@@ -292,6 +292,7 @@ fn chat_footer_draws_the_four_lines() {
         state.chat_view.sending = sending.map(|text| ChatSending {
             bot: BotId("hello".to_string()),
             text: text.to_string(),
+            removed: 0,
             started_at: state.now,
         });
         let drawn = draw(&state, 80, 24);

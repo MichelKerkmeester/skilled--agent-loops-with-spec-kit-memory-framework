@@ -183,6 +183,7 @@ pub fn frame_state(heading: &str, cols: u16, rows: u16) -> State {
             state.chat_view.sending = Some(ChatSending {
                 bot: hello(),
                 text: "is the release ready?".to_string(),
+                removed: 0,
                 started_at: now() - 3_000,
             });
             state
