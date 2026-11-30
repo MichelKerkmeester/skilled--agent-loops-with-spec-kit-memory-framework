@@ -12,8 +12,8 @@ use ratatui::Terminal;
 
 use bots_tui::model::{parse_utc, InboxItem, InboxPayload, StatusPayload, Transcript};
 use bots_tui::state::{
-    on_fetched, BotId, ChatMode, FailKind, Payload, Read, ReadError, Size, Source, State,
-    StatusLine, Surface, Tab,
+    on_fetched, BotId, ChatMode, ChatSending, FailKind, Payload, Read, ReadError, Size, Source,
+    State, StatusLine, Surface, Tab,
 };
 use bots_tui::view;
 use bots_tui::Options;
@@ -180,7 +180,12 @@ pub fn frame_state(heading: &str, cols: u16, rows: u16) -> State {
             land_chat(&mut state, "chat-sending.json");
             state.chat_view.mode = ChatMode::Typing;
             state.chat_view.draft = String::new();
-            state.chat_view.sending = Some("is the release ready?".to_string());
+            state.chat_view.sending = Some(ChatSending {
+                bot: hello(),
+                text: "is the release ready?".to_string(),
+                removed: 0,
+                started_at: now() - 3_000,
+            });
             state
         }
         "Chat, reply arrived" => {
@@ -229,7 +234,7 @@ pub fn frame_state(heading: &str, cols: u16, rows: u16) -> State {
             let mut state = base(cols, rows);
             land_chat(&mut state, "chat-transcript.json");
             state.chat_view.mode = ChatMode::Picking;
-            state.chat_view.picker_selected = 2;
+            state.chat_view.picker_selected = Some(hello());
             state
         }
         other => panic!("no chat frame state is built for {other}"),

@@ -24,11 +24,14 @@ The bands are the screen's seven, unchanged: header, tab bar, rule, body, banner
 
 | Body row | 80x24 | 120x40 | Content |
 |----------|-------|--------|---------|
-| Title | 1 | 1 | `Chat · <conversation> · <n> messages`, then `· sending…` while a send is out, or `· stale <n>m` after a failed read |
+| Title | 1 | 1 | `Chat · <conversation> · <n> messages`, then `· sending… <t>` while a send is out, or `· stale <n>m` after a failed read |
 | Blank | 2 | 2 | Nothing |
-| Transcript window | 3 to 15 | 3 to 31 | The newest messages that fit, bottom aligned, so the newest line sits just above the composer |
-| Blank | 16 | 32 | Nothing |
-| Composer | 17 | 33 | `[<bot>] > ` and the draft, or `(Enter to type)` while the pane is not in text entry |
+| Transcript window | 3 to 14 | 3 to 30 | The newest messages that fit, bottom aligned, so the newest line sits just above the top rule |
+| Top rule | 15 | 31 | `── <bot> ───` filled to the column width, titled with the conversation's bot id |
+| Composer | 16 | 32 | `> ` and the draft, or `(Enter to type)` while the pane is not in text entry |
+| Bottom rule | 17 | 33 | `──` filled to the column width |
+
+A body under 6 rows keeps the bare `[<bot>] > ` row with no rules.
 
 At 120 columns the body splits as the screen's does: 72 columns on the left, a `│` rule and 47 columns of detail on the right. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:33] The transcript and the composer live in the left 72 columns. The detail column draws facts about the conversation and its newest bot message, because the transcript has no selected row.
 
@@ -46,7 +49,7 @@ A message is a label line, then its text on lines indented four columns and wrap
 |---------|------------|-------|--------------------|
 | Human message with a later bot message | `  <by> → <botId> · <HH:MM>` | none, two blank gutter columns | `role` is `human` |
 | Human message with no later bot message, no send in flight | `  <by> → <botId> · <HH:MM> · no reply yet` | none | `role` is `human` and no bot message follows it in file order, which is the unanswered rule of `contracts/cli-json.md` section 3.1 |
-| Human message whose send is in flight | as the first row, then one line `· <botId> · working…` under it | `·` on the working line | The pane sent it and its `ChatSent` result has not landed |
+| Human message whose send is in flight | as the first row, then one line `· <botId> · working… <t>` under it | `·` on the working line | The pane sent it and its `ChatSent` result has not landed |
 | Bot message, a reply | `✓ <botId> · <HH:MM>` | `✓` | `role` is `bot` and `text` starts with neither fixed form below |
 | Bot message, a parked question | `! <botId> · <HH:MM>` | `!` | `text` starts with `needs you: `, the fixed form of `contracts/records.md` section 10 |
 | Bot message, a failed run | `✗ <botId> · <HH:MM>` | `✗` | `text` starts with `failed: `, the same section's second fixed form |
@@ -68,7 +71,7 @@ The composer shows the tail of a draft that is wider than its row, so the newest
 | C2 | Chat, empty | `main` | A conversation file that does not exist or holds no line. The composer is ready |
 | C3 | Chat, loaded | `main` | Four messages, two bots, the human label with its arrow and the reply glyph |
 | C4 | Chat, composing | `chat`, typing | The draft in the composer and the typing footer |
-| C5 | Chat, sending | `chat`, typing | The human message already appended, the `working…` line, `sending…` in the title and `Enter send` gone from the footer |
+| C5 | Chat, sending | `chat`, typing | The human message already appended, the `working… 3s` line, `sending… 3s` in the title and `Enter send` gone from the footer |
 | C6 | Chat, reply arrived | `main` | The new reply under the human message, the count at 6, the detail column naming the run |
 | C7 | Chat, parked with its item id | `main` | The `!` glyph, the item id inside the text and the detail column pointing to the inbox |
 | C8 | Chat, failed with its reason | `main` | The `✗` glyph, the reason inside the text and the status row line |
@@ -184,9 +187,9 @@ Chat · hello · 0 messages
 
 
 
-
-
-[hello] > (Enter to type)
+── hello ───────────────────────────────────────────────────────────────────────
+> (Enter to type)
+────────────────────────────────────────────────────────────────────────────────
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -229,9 +232,9 @@ Chat · hello · 0 messages                                               │Det
                                                                         │
                                                                         │
                                                                         │
-                                                                        │
-                                                                        │
-[hello] > (Enter to type)                                               │
+── hello ───────────────────────────────────────────────────────────────│
+> (Enter to type)                                                       │
+────────────────────────────────────────────────────────────────────────│
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -249,7 +252,6 @@ bots · 4 bots · index 12s ago
 Chat · hello · 4 messages
 
 
-
   ada → hello · 21:02
     what changed on main since yesterday?
 
@@ -261,8 +263,9 @@ Chat · hello · 4 messages
 
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
-
-[hello] > (Enter to type)
+── hello ───────────────────────────────────────────────────────────────────────
+> (Enter to type)
+────────────────────────────────────────────────────────────────────────────────
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -294,7 +297,6 @@ Chat · hello · 4 messages                                               │Det
                                                                         │
                                                                         │
                                                                         │
-                                                                        │
   ada → hello · 21:02                                                   │
     what changed on main since yesterday?                               │
                                                                         │
@@ -306,8 +308,9 @@ Chat · hello · 4 messages                                               │Det
                                                                         │
 ✓ digest · 21:04                                                        │
     Two threads wait on you: the release notes and the cache key.       │
-                                                                        │
-[hello] > (Enter to type)                                               │
+── hello ───────────────────────────────────────────────────────────────│
+> (Enter to type)                                                       │
+────────────────────────────────────────────────────────────────────────│
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -325,7 +328,6 @@ bots · 4 bots · index 12s ago
 Chat · hello · 4 messages
 
 
-
   ada → hello · 21:02
     what changed on main since yesterday?
 
@@ -337,8 +339,9 @@ Chat · hello · 4 messages
 
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
-
-[hello] > is the release ready?
+── hello ───────────────────────────────────────────────────────────────────────
+> is the release ready?
+────────────────────────────────────────────────────────────────────────────────
 ! 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave
@@ -370,7 +373,6 @@ Chat · hello · 4 messages                                               │Det
                                                                         │
                                                                         │
                                                                         │
-                                                                        │
   ada → hello · 21:02                                                   │
     what changed on main since yesterday?                               │
                                                                         │
@@ -382,8 +384,9 @@ Chat · hello · 4 messages                                               │Det
                                                                         │
 ✓ digest · 21:04                                                        │
     Two threads wait on you: the release notes and the cache key.       │
-                                                                        │
-[hello] > is the release ready?                                         │
+── hello ───────────────────────────────────────────────────────────────│
+> is the release ready?                                                 │
+────────────────────────────────────────────────────────────────────────│
 ! 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave
@@ -398,8 +401,7 @@ Ctrl+C leave · Ctrl+D exit
 bots · 4 bots · index 12s ago
   1 Activity   2 Inbox   3 Routines  [4 Chat]
 ────────────────────────────────────────────────────────────────────────────────
-Chat · hello · 5 messages · sending…
-
+Chat · hello · 5 messages · sending… 3s
 
   ↑ 2 earlier messages · PgUp
 
@@ -412,9 +414,10 @@ Chat · hello · 5 messages · sending…
   ada → hello · 21:12
     is the release ready?
 
-· hello · working…
-
-[hello] >
+· hello · working… 3s
+── hello ───────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────────────
 ! 2 pending approvals · Alt+2 → inbox
 
 type message · ↑↓ history · Bksp delete · Esc leave
@@ -427,14 +430,13 @@ Ctrl+C leave · Ctrl+D exit
 bots · 4 bots · index 12s ago
   1 Activity   2 Inbox   3 Routines  [4 Chat]
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-Chat · hello · 5 messages · sending…                                    │Detail
+Chat · hello · 5 messages · sending… 3s                                 │Detail
                                                                         │
                                                                         │conversation  hello
                                                                         │default bot   hello
                                                                         │messages      5
                                                                         │sending       to hello, since 21:12
                                                                         │file          conversations/hello.jsonl
-                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -457,9 +459,10 @@ Chat · hello · 5 messages · sending…                                    │
   ada → hello · 21:12                                                   │
     is the release ready?                                               │
                                                                         │
-· hello · working…                                                      │
-                                                                        │
-[hello] >                                                               │
+· hello · working… 3s                                                   │
+── hello ───────────────────────────────────────────────────────────────│
+>                                                                       │
+────────────────────────────────────────────────────────────────────────│
 ! 2 pending approvals · Alt+2 → inbox
 
 type message · ↑↓ history · Bksp delete · Esc leave
@@ -476,10 +479,9 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────
 Chat · hello · 6 messages
 
-  ↑ 2 earlier messages · PgUp
 
-  ada → digest · 21:04
-    @digest summarize the open review threads
+
+  ↑ 3 earlier messages · PgUp
 
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
@@ -489,8 +491,9 @@ Chat · hello · 6 messages
 
 ✓ hello · 21:14
     Yes. CI is green and the changelog is merged.
-
-[hello] > (Enter to type)
+── hello ───────────────────────────────────────────────────────────────────────
+> (Enter to type)
+────────────────────────────────────────────────────────────────────────────────
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -516,7 +519,6 @@ Chat · hello · 6 messages                                               │Det
                                                                         │
                                                                         │
                                                                         │
-                                                                        │
   ada → hello · 21:02                                                   │
     what changed on main since yesterday?                               │
                                                                         │
@@ -534,8 +536,9 @@ Chat · hello · 6 messages                                               │Det
                                                                         │
 ✓ hello · 21:14                                                         │
     Yes. CI is green and the changelog is merged.                       │
-                                                                        │
-[hello] > (Enter to type)                                               │
+── hello ───────────────────────────────────────────────────────────────│
+> (Enter to type)                                                       │
+────────────────────────────────────────────────────────────────────────│
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -552,10 +555,9 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────
 Chat · hello · 6 messages
 
-  ↑ 2 earlier messages · PgUp
 
-  ada → digest · 21:04
-    @digest summarize the open review threads
+
+  ↑ 3 earlier messages · PgUp
 
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
@@ -565,8 +567,9 @@ Chat · hello · 6 messages
 
 ! hello · 21:12
     needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)
-
-[hello] > (Enter to type)
+── hello ───────────────────────────────────────────────────────────────────────
+> (Enter to type)
+────────────────────────────────────────────────────────────────────────────────
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -592,7 +595,6 @@ Chat · hello · 6 messages                                               │Det
                                                                         │
                                                                         │
                                                                         │
-                                                                        │
   ada → hello · 21:02                                                   │
     what changed on main since yesterday?                               │
                                                                         │
@@ -610,8 +612,9 @@ Chat · hello · 6 messages                                               │Det
                                                                         │
 ! hello · 21:12                                                         │
     needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)       │
-                                                                        │
-[hello] > (Enter to type)                                               │
+── hello ───────────────────────────────────────────────────────────────│
+> (Enter to type)                                                       │
+────────────────────────────────────────────────────────────────────────│
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -628,10 +631,9 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────
 Chat · hello · 6 messages
 
-  ↑ 2 earlier messages · PgUp
 
-  ada → digest · 21:04
-    @digest summarize the open review threads
+
+  ↑ 3 earlier messages · PgUp
 
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
@@ -641,8 +643,9 @@ Chat · hello · 6 messages
 
 ✗ hello · 21:12
     failed: executor exited 1
-
-[hello] > (Enter to type)
+── hello ───────────────────────────────────────────────────────────────────────
+> (Enter to type)
+────────────────────────────────────────────────────────────────────────────────
 ! 2 pending approvals · Alt+2 → inbox
 bots: chat --message exited 1: executor exited 1
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -668,7 +671,6 @@ Chat · hello · 6 messages                                               │Det
                                                                         │
                                                                         │
                                                                         │
-                                                                        │
   ada → hello · 21:02                                                   │
     what changed on main since yesterday?                               │
                                                                         │
@@ -686,8 +688,9 @@ Chat · hello · 6 messages                                               │Det
                                                                         │
 ✗ hello · 21:12                                                         │
     failed: executor exited 1                                           │
-                                                                        │
-[hello] > (Enter to type)                                               │
+── hello ───────────────────────────────────────────────────────────────│
+> (Enter to type)                                                       │
+────────────────────────────────────────────────────────────────────────│
 ! 2 pending approvals · Alt+2 → inbox
 bots: chat --message exited 1: executor exited 1
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -704,10 +707,9 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────
 Chat · hello · 6 messages
 
-  ↑ 2 earlier messages · PgUp
 
-  ada → digest · 21:04
-    @digest summarize the open review threads
+
+  ↑ 3 earlier messages · PgUp
 
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
@@ -717,8 +719,9 @@ Chat · hello · 6 messages
 
 ✓ hello · 21:13
     It is [redacted: release-token], kept in the vault.
-
-[hello] > (Enter to type)
+── hello ───────────────────────────────────────────────────────────────────────
+> (Enter to type)
+────────────────────────────────────────────────────────────────────────────────
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -744,7 +747,6 @@ Chat · hello · 6 messages                                               │Det
                                                                         │
                                                                         │
                                                                         │
-                                                                        │
   ada → hello · 21:02                                                   │
     what changed on main since yesterday?                               │
                                                                         │
@@ -762,8 +764,9 @@ Chat · hello · 6 messages                                               │Det
                                                                         │
 ✓ hello · 21:13                                                         │
     It is [redacted: release-token], kept in the vault.                 │
-                                                                        │
-[hello] > (Enter to type)                                               │
+── hello ───────────────────────────────────────────────────────────────│
+> (Enter to type)                                                       │
+────────────────────────────────────────────────────────────────────────│
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -780,10 +783,9 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────
 Chat · hello · 5 messages
 
-  ↑ 1 earlier message · PgUp
 
-✓ hello · 21:03
-    Three merges: the lint fix, the changelog and the CI cache bump.
+
+  ↑ 2 earlier messages · PgUp
 
   ada → digest · 21:04
     @digest summarize the open review threads
@@ -793,8 +795,9 @@ Chat · hello · 5 messages
 
   ada → hello · 21:12 · no reply yet
     is the release ready?
-
-[hello] > (Enter to type)
+── hello ───────────────────────────────────────────────────────────────────────
+> (Enter to type)
+────────────────────────────────────────────────────────────────────────────────
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -823,7 +826,6 @@ Chat · hello · 5 messages                                               │Det
                                                                         │
                                                                         │
                                                                         │
-                                                                        │
   ada → hello · 21:02                                                   │
     what changed on main since yesterday?                               │
                                                                         │
@@ -838,8 +840,9 @@ Chat · hello · 5 messages                                               │Det
                                                                         │
   ada → hello · 21:12 · no reply yet                                    │
     is the release ready?                                               │
-                                                                        │
-[hello] > (Enter to type)                                               │
+── hello ───────────────────────────────────────────────────────────────│
+> (Enter to type)                                                       │
+────────────────────────────────────────────────────────────────────────│
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -856,8 +859,7 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────
 Chat · hello · 4 messages · stale 2m
 
-  ada → hello · 21:02
-    what changed on main since yesterday?
+  ↑ 1 earlier message · PgUp
 
 ✓ hello · 21:03
     Three merges: the lint fix, the changelog and the CI cache bump.
@@ -869,8 +871,9 @@ Chat · hello · 4 messages · stale 2m
     Two threads wait on you: the release notes and the cache key.
 
   Messages from the last successful read stay on screen.
-
-[hello] > (Enter to type)
+── hello ───────────────────────────────────────────────────────────────────────
+> (Enter to type)
+────────────────────────────────────────────────────────────────────────────────
 ! 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
@@ -900,7 +903,6 @@ Chat · hello · 4 messages · stale 2m                                    │De
                                                                         │
                                                                         │
                                                                         │
-                                                                        │
   ada → hello · 21:02                                                   │
     what changed on main since yesterday?                               │
                                                                         │
@@ -914,8 +916,9 @@ Chat · hello · 4 messages · stale 2m                                    │De
     Two threads wait on you: the release notes and the cache key.       │
                                                                         │
   Messages from the last successful read stay on screen.                │
-                                                                        │
-[hello] > (Enter to type)                                               │
+── hello ───────────────────────────────────────────────────────────────│
+> (Enter to type)                                                       │
+────────────────────────────────────────────────────────────────────────│
 ! 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type

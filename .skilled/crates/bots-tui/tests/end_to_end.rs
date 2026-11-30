@@ -7,6 +7,7 @@ mod common;
 #[path = "panes/support.rs"]
 mod support;
 
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use ratatui::backend::TestBackend;
@@ -14,7 +15,8 @@ use ratatui::Terminal;
 
 use bots_tui::app::App;
 use bots_tui::keys::Key;
-use bots_tui::state::Msg;
+use bots_tui::model::{InboxItem, ItemState};
+use bots_tui::state::{ItemId, Msg, Payload, Read, Surface};
 use bots_tui::Options;
 
 /// The rows a terminal's buffer holds, each row's cell symbols joined.
@@ -103,5 +105,132 @@ fn scripted_answer_draws_frame_27() {
                 "frame 27 at {cols}x{rows} row {row}"
             );
         }
+    }
+}
+
+/// A writer that keeps every byte the screen writes outside the frame.
+struct Sink(Arc<Mutex<Vec<u8>>>);
+
+impl std::io::Write for Sink {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        self.0
+            .lock()
+            .expect("the sink lock is not poisoned")
+            .extend_from_slice(buf);
+        Ok(buf.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+/// One inbox item in the open state, so the banner counts it.
+fn open_item(id: &str) -> InboxItem {
+    InboxItem {
+        id: ItemId(id.to_string()),
+        bot_id: "hello".to_string(),
+        question: "Ship it?".to_string(),
+        state: ItemState::Open,
+        ..InboxItem::default()
+    }
+}
+
+/// Lands one inbox read at the generation the app holds, as a refresh would.
+fn land_inbox(app: &mut App<'_, TestBackend>, items: Vec<InboxItem>) {
+    let generation = app.state.inbox.generation;
+    assert_eq!(
+        app.handle(Msg::Fetched {
+            surface: Surface::Inbox,
+            generation,
+            outcome: Ok(Read {
+                payload: Payload::Inbox(items),
+                warning: None,
+            }),
+        }),
+        None
+    );
+}
+
+/// The bell bytes a sink holds.
+fn bells(bytes: &Arc<Mutex<Vec<u8>>>) -> usize {
+    bytes
+        .lock()
+        .expect("the sink lock is not poisoned")
+        .iter()
+        .filter(|byte| **byte == 0x07)
+        .count()
+}
+
+/// Every byte a sink holds, as text.
+fn written(bytes: &Arc<Mutex<Vec<u8>>>) -> String {
+    let held = bytes.lock().expect("the sink lock is not poisoned").clone();
+    String::from_utf8(held).expect("the title is ASCII")
+}
+
+/// Proves the bell rings once per rise in the open count and never without the flag.
+#[test]
+fn ui_10_bell_rings_once_when_the_open_count_rises() {
+    let fx = common::fixture::fixture("ui-10-bell", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    {
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        app.set_bell(true);
+        app.set_out(Box::new(Sink(Arc::clone(&bytes))));
+
+        land_inbox(&mut app, vec![open_item("a")]);
+        assert_eq!(bells(&bytes), 0, "the first read sets the count");
+
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+        assert_eq!(bells(&bytes), 1, "the rise rings once");
+
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+        assert_eq!(bells(&bytes), 1, "a level count rings nothing");
+    }
+
+    let quiet = Arc::new(Mutex::new(Vec::new()));
+    {
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        app.set_out(Box::new(Sink(Arc::clone(&quiet))));
+
+        land_inbox(&mut app, vec![open_item("a")]);
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+        assert_eq!(bells(&quiet), 0, "the flag is off by default");
+    }
+}
+
+/// Proves the title reads "bots" from the moment the screen starts, before any inbox read lands.
+#[test]
+fn ui_16_the_title_reads_bots_before_any_read() {
+    let fx = common::fixture::fixture("ui-16-title-before-read", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    {
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        app.set_out(Box::new(Sink(Arc::clone(&bytes))));
+
+        app.write_title(0);
+        assert_eq!(
+            written(&bytes),
+            "\x1b]2;bots\x1b\\",
+            "the start write names the screen before any read"
+        );
+
+        land_inbox(&mut app, Vec::new());
+        assert_eq!(
+            written(&bytes),
+            "\x1b]2;bots\x1b\\",
+            "a first read that finds nothing open writes nothing new"
+        );
+
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+        assert_eq!(
+            written(&bytes),
+            "\x1b]2;bots\x1b\\\x1b]2;! 2 waiting - bots\x1b\\",
+            "a rise in the open count rewrites the title"
+        );
     }
 }
