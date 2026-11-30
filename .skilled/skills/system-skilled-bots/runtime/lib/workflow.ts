@@ -10,7 +10,7 @@
 // as a refusal with a named reason, never a throw, and the checker prints
 // each reason as `workflow.<reason>`.
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 
 import { parse as parseYaml } from 'yaml';
@@ -26,6 +26,9 @@ import type { Result } from './repo-config.js';
 
 /** The suffix a workflow file name carries. The id is the name without it. */
 export const WORKFLOW_FILE_SUFFIX = '.workflow.yaml';
+
+/** The names the lister takes. A .yml name is listed so it is refused by name, never skipped. */
+const LISTED_SUFFIXES = [WORKFLOW_FILE_SUFFIX, '.workflow.yml'];
 
 /** The keys a workflow file may carry. */
 export const WORKFLOW_KEYS = ['what', 'start', 'steps'] as const;
@@ -257,6 +260,8 @@ export function parseWorkflow(text: string, workflowId: string): Result<Workflow
 export function readWorkflow(path: string): Result<Workflow> {
   let text: string;
   try {
+    // A link could point anywhere, so only a plain file is read.
+    if (lstatSync(path).isSymbolicLink()) return { ok: false, reason: 'file-invalid', detail: 'symlink' };
     text = readFileSync(path, 'utf8');
   } catch (error: unknown) {
     const code = (error as NodeJS.ErrnoException | null)?.code;
@@ -270,7 +275,7 @@ export function readWorkflow(path: string): Result<Workflow> {
 }
 
 /**
- * List the workflow files directly in a bots folder.
+ * List the workflow files directly in a bots folder, every entry but a folder, so a link or a .yml name is refused rather than skipped.
  *
  * @param botsDir - The folder holding the bot folders and the workflow files.
  * @returns The file names, sorted. A missing or unreadable folder gives an empty list.
@@ -278,7 +283,7 @@ export function readWorkflow(path: string): Result<Workflow> {
 export function listWorkflowFiles(botsDir: string): string[] {
   try {
     return readdirSync(botsDir, { withFileTypes: true })
-      .filter((entry) => entry.isFile() && entry.name.endsWith(WORKFLOW_FILE_SUFFIX))
+      .filter((entry) => !entry.isDirectory() && LISTED_SUFFIXES.some((suffix) => entry.name.endsWith(suffix)))
       .map((entry) => entry.name)
       .sort();
   } catch {

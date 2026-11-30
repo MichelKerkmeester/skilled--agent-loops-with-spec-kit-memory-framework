@@ -5,7 +5,7 @@
 // These tests prove the workflow file shape, the cross-file step check and that a
 // step whose bot's precheck fails starts no run.
 
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -110,7 +110,11 @@ describe('WF-03 workflow file shape', () => {
     writeFileSync(join(dir, 'review-chain.workflow.yaml'), VALID);
     writeFileSync(join(dir, 'notes.yaml'), 'x: 1');
     mkdirSync(join(dir, 'nested.workflow.yaml'));
-    expect(listWorkflowFiles(dir)).toEqual(['review-chain.workflow.yaml']);
+    writeFileSync(join(dir, 'other.workflow.yml'), VALID);
+    symlinkSync(join(dir, 'review-chain.workflow.yaml'), join(dir, 'linked.workflow.yaml'));
+    expect(listWorkflowFiles(dir)).toEqual(['linked.workflow.yaml', 'other.workflow.yml', 'review-chain.workflow.yaml']);
+    expect(readWorkflow(join(dir, 'linked.workflow.yaml'))).toEqual({ ok: false, reason: 'file-invalid', detail: 'symlink' });
+    expect(readWorkflow(join(dir, 'other.workflow.yml'))).toMatchObject({ ok: false, reason: 'file-invalid' });
     expect(listWorkflowFiles(join(dir, 'absent'))).toEqual([]);
     const read = readWorkflow(join(dir, 'review-chain.workflow.yaml'));
     if (!read.ok) throw new Error(read.reason);
