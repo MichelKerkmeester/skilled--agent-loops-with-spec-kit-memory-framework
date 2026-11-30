@@ -215,7 +215,21 @@ const SKILL_PROPOSAL_REVIEW: ReviewKind = {
   },
 };
 
-const REVIEW_KINDS: readonly ReviewKind[] = [MEMORY_PROPOSAL_REVIEW, SKILL_PROPOSAL_REVIEW];
+/**
+ * A failure notice: dismiss records that the operator has seen it, and settles nothing. It names a
+ * failed run that is already closed, so no answer resumes anything.
+ */
+const FAILURE_NOTICE_REVIEW: ReviewKind = {
+  kind: 'failure-notice',
+  claim(_item, text) {
+    if (text.trim().toLowerCase() === 'dismiss') return { ok: true, value: { verdict: 'confirm', scope: 'once' } };
+    return { ok: false, reason: 'review-answer-invalid', detail: text };
+  },
+  precheck() { return { ok: true, value: null }; },
+  settle() { return { ok: true, value: null }; },
+};
+
+const REVIEW_KINDS: readonly ReviewKind[] = [MEMORY_PROPOSAL_REVIEW, SKILL_PROPOSAL_REVIEW, FAILURE_NOTICE_REVIEW];
 
 /** The review kind that claims an item by its kind, asked in order, or null for a plain decision. */
 function reviewFor(item: NeedsYouItem): ReviewKind | null {

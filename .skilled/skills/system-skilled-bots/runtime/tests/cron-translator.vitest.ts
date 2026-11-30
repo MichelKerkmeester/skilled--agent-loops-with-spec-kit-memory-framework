@@ -194,4 +194,24 @@ describe('IO-18 schedule preview', () => {
     if (!feb30.ok) throw new Error(`0 0 30 2 * refused: ${feb30.reason}`);
     expect(nextSlots(feb30.value, new Date(2026, 10, 30, 12, 0), 5)).toEqual({ ok: true, value: [] });
   });
+
+  it('crosses a 31-day window without skipping a slot', () => {
+    const preview = previewCron('0 0 1 * *', new Date(2026, 10, 30, 12, 0));
+    if (!preview.ok) throw new Error(`0 0 1 * * refused: ${preview.reason}`);
+
+    expect(preview.value.slots.map(formatSlot)).toEqual([
+      '2026-12-01 Tue 00:00',
+      '2027-01-01 Fri 00:00',
+      '2027-02-01 Mon 00:00',
+      '2027-03-01 Mon 00:00',
+      '2027-04-01 Thu 00:00',
+    ]);
+  });
+
+  it('never lists a slot at the start instant', () => {
+    const preview = previewCron('0 9 * * 1-5', new Date(2026, 11, 1, 9, 0), 1);
+    if (!preview.ok) throw new Error(`0 9 * * 1-5 refused: ${preview.reason}`);
+
+    expect(preview.value.slots.map(formatSlot)).toEqual(['2026-12-02 Wed 09:00']);
+  });
 });

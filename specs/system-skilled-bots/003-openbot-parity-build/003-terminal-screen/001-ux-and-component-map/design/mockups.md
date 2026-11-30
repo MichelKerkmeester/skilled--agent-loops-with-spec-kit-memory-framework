@@ -244,11 +244,11 @@ Routines · 2 routines
 
   › digest
     starts  every 6h · does tell · until "the digest is sent"
-    state   enabled · streak 0
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed
 
     nightly-report
     starts  daily 02:00 · does act · until "the report is filed"
-    state   enabled · streak 1
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed
 
 
 
@@ -273,16 +273,16 @@ Routines · 2 routines                                                   │Deta
                                                                         │
   › digest                                                              │botId     digest
     starts  every 6h · does tell · until "the digest is sent"           │what      the morning digest
-    state   enabled · streak 0                                          │starts    every 6h
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last compl…│starts    every 6h
                                                                         │does      tell
     nightly-report                                                      │until     the digest is sent
     starts  daily 02:00 · does act · until "the report is filed"        │untilMetAt -
-    state   enabled · streak 1                                          │streak    0
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed│streak    0
+                                                                        │nextFire  2026-12-01T00:15:00Z
+                                                                        │lastRun   20261130T181500Z-digest completed
+                                                                        │lastFire  2026-11-30T18:15:00Z on-time
+                                                                        │missed    0
                                                                         │switch    enabled
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -1156,11 +1156,11 @@ Routines · stale 2m
 
   › digest
     starts  every 6h · does tell · until "the digest is sent"
-    state   enabled · streak 0
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed
 
     nightly-report
     starts  daily 02:00 · does act · until "the report is filed"
-    state   enabled · streak 1
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed
 
 
 
@@ -1185,16 +1185,16 @@ Routines · stale 2m                                                     │Deta
                                                                         │
   › digest                                                              │botId     digest
     starts  every 6h · does tell · until "the digest is sent"           │what      the morning digest
-    state   enabled · streak 0                                          │starts    every 6h
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last compl…│starts    every 6h
                                                                         │does      tell
     nightly-report                                                      │until     the digest is sent
     starts  daily 02:00 · does act · until "the report is filed"        │untilMetAt -
-    state   enabled · streak 1                                          │streak    0
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed│streak    0
+                                                                        │nextFire  2026-12-01T00:15:00Z
+                                                                        │lastRun   20261130T181500Z-digest completed
+                                                                        │lastFire  2026-11-30T18:15:00Z on-time
+                                                                        │missed    0
                                                                         │switch    enabled
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
                                                                         │
                                                                         │
                                                                         │

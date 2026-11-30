@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An operator cannot see when a routine will fire or what its last run did, because the routines payload carries neither",
     "created_at": "2026-11-29T18:40:59Z",
-    "last_save_at": "2026-11-30T17:17:51.086Z",
+    "last_save_at": "2026-11-30T18:16:28.545Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0918d61cf356fa866cfa1ac50fb8de6aa50a68d44bff237dec2a408241609613",
+    "source_fingerprint": "sha256:04af45130e793bb7ca32feaf0eb2c0ae93bb59807a6e86ae05945814eb9b0f37",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "5112636a6c2ac9494cf088221d708db545ca1e806e433953e39dd03f35615ec6",
+      "spec.md": "b7465c191ebd7bdcf2f8399d3031a30f3713f119775e5ff69a2985985e742104",
       "plan.md": "c2176b13ebce8526375433230a813596f3298c2d50cfb5aa89f996e5419a9eeb",
-      "tasks.md": "dda3699dbeedb5b3cc9a1ad1f77ce382281f332658301f31a0f26c55920fcec8",
-      "implementation-summary.md": "674947cd7c23733a840a112aa1e6b6c4dcab240e2098682b5f8fddb74fae9739"
+      "tasks.md": "2bf9a1a59c58099dfc9f53e7e19a51cb2c64ffebddc26875779d8ebd42c81140",
+      "implementation-summary.md": "da686eae514b974b87296264e51ecb98192d1845e5b8e8003894f03b8526c5c1"
     },
     "last_active_at": null
   }

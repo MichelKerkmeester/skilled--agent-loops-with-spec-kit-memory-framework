@@ -82,7 +82,7 @@ import { SCHEDULED_FIRE_ENV } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
 import { openResultLedger, resultEventKey, sendResultEvent } from './result-ledger.js';
-import { disabledCause, evaluateFatigue, failureStreak, readRoutineState, recordLastRun, recordUntilOutcome } from './routine-state.js';
+import { disabledCause, evaluateFatigue, failureStreak, raiseFailureNotice, readRoutineState, recordLastRun, recordUntilOutcome, streakWasTold } from './routine-state.js';
 import { AWAITING_DECISION, readRunRecord, RESULT_EVENT_UNRECORDED, writeRunRecord } from './run-record.js';
 import { createSecretMatcher } from './secret-matcher.js';
 import { resolveSecret, secretEnvKey } from './secrets.js';
@@ -1111,8 +1111,6 @@ export async function runBot(input: RunBotInput): Promise<RunOutcome> {
     evidence,
     delivery: definition?.delivery ?? null,
     replyTarget: request.kind === 'queued' ? request.delivery ?? null : null,
-    // Counted from the records on disk before dispatch, so a failure of this run is the next one in the streak.
-    failureStreak: failureStreak(context.stateRoot, context.identity, input.botId, context.config.fatigueThreshold) + 1,
     actor: resolvedActor.ok ? resolvedActor.value : null,
     answeredBy: null,
   };
@@ -1796,6 +1794,14 @@ async function runSeeded(
       }
       observe(seed, 'until-check', met ? 'met' : 'not-met', checked !== null && !met ? { detail: checked.detail } : {});
     }
+    // The streak is read only for a failed run, so a fire that completes or is refused never lists the records.
+    let failureCount = 0;
+    if (result.kind === 'failed') {
+      failureCount = failureStreak(context.stateRoot, context.identity, input.botId, context.config.fatigueThreshold) + 1;
+      // A first notice that never went out leaves the streak untold, so this failure tells its targets again.
+      const told = failureCount > 1 && streakWasTold(context.stateRoot, context.identity, input.botId, context.config.fatigueThreshold);
+      seed.failureStreak = told ? failureCount : 1;
+    }
     observe(seed, 'terminal', 'stopped', {
       reason: exit.reason,
       duration_ms: outcome.elapsedMs,
@@ -1827,6 +1833,22 @@ async function runSeeded(
       if (fatigue.ok && fatigue.value !== null) {
         writeGenerationStamp(context.stateRoot, context.identity);
         observe(seed, 'fatigue', 'disabled', { item: fatigue.value });
+      }
+      // A local-only bot has no channel, so its first failure in a row is told once in the inbox.
+      if (failureCount === 1 && definition.delivery.mode === 'local-only') {
+        const notice = raiseFailureNotice({
+          stateRoot: context.stateRoot,
+          identity: context.identity,
+          botId: input.botId,
+          runId,
+          reason: exit.reason,
+          prompt,
+          expiryDays: context.config.needsYou.expiryDays,
+        });
+        if (notice.ok && notice.value !== null) {
+          writeGenerationStamp(context.stateRoot, context.identity);
+          observe(seed, 'failure-notice', 'raised', { item: notice.value });
+        }
       }
     }
     return { ...result, recordPath };

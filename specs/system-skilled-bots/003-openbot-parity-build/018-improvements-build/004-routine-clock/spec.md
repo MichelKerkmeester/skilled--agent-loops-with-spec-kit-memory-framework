@@ -159,6 +159,10 @@ $ rg -n "FATIGUE_THRESHOLD = 10" $RT/lib/routine-state.ts
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` | Modify | The contract holds the additive routine fields (D3) |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Modify | Section 6 records the last run id, instant and outcome (D2) |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when Z5 finds a connection this child changed |
+| `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` and `runtime/tests/needs-you.vitest.ts` | Modify | `ITEM_KINDS` gains `failure-notice`, which holds no bot (D1, Q047) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` and `runtime/tests/answer.vitest.ts` | Modify | A `failure-notice` is answered by `dismiss` and queues no run (D1, Q047) |
+| `.skilled/crates/bots-tui/tests/panes/routines.rs` | Modify | The one state-line assertion the new next fire and last run change (REQ-004) |
+| `.skilled/crates/bots-tui/design/mockups.md` and `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md` | Modify | The Routines frames the fixture now draws, the two copies byte for byte (REQ-004) |
 <!-- /ANCHOR:scope -->
 
 ---

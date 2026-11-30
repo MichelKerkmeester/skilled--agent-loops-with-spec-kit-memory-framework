@@ -8,16 +8,18 @@ import { chmodSync, existsSync, readdirSync, statSync, writeFileSync } from 'nod
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { listNeedsYouItems, needsYouExpiry, writeNeedsYouItem } from '../lib/needs-you.js';
+import { holdForBot, listNeedsYouItems, needsYouExpiry, writeNeedsYouItem } from '../lib/needs-you.js';
 import {
   disabledCause,
   EMPTY_ROUTINE_STATE,
   evaluateFatigue,
+  failureNoticeQuestion,
   failureStreak,
   failureStreaks,
   FATIGUE_QUESTION,
   fatigueQuestion,
   isFatigueQuestion,
+  raiseFailureNotice,
   readRoutineState,
   recordEnable,
   recordLastRun,
@@ -25,6 +27,7 @@ import {
   routineStateFile,
   routineSwitch,
   runOutcomeOf,
+  streakWasTold,
   writeRoutineState,
 } from '../lib/routine-state.js';
 import { identityStatePaths } from '../lib/state-root.js';
@@ -34,7 +37,7 @@ import { cleanupTemp, tempDir } from './support.js';
 
 import type { NeedsYouItem } from '../lib/needs-you.js';
 import type { RoutineState } from '../lib/routine-state.js';
-import type { FailureClass } from '../lib/run-record.js';
+import type { FailureClass, RunRecord } from '../lib/run-record.js';
 
 // The streak suites count how often the records folder is listed, so the real
 // readdirSync is wrapped rather than replaced and every other test still reads
@@ -72,8 +75,8 @@ function failed(stateRoot: string, runId: string, dispatchedAt: string): void {
 }
 
 /** A run refused before dispatch, with the cause and class given. */
-function refused(stateRoot: string, runId: string, dispatchedAt: string, cause: string, failureClass: FailureClass | null): void {
-  writeRecord(stateRoot, {
+function refused(stateRoot: string, runId: string, dispatchedAt: string, cause: string, failureClass: FailureClass | null): RunRecord {
+  return writeRecord(stateRoot, {
     identity: IDENTITY,
     botId: BOT,
     runId,
@@ -84,8 +87,8 @@ function refused(stateRoot: string, runId: string, dispatchedAt: string, cause: 
 }
 
 /** A run that reached its outcome, so the streak stops there. */
-function completed(stateRoot: string, runId: string, dispatchedAt: string): void {
-  writeRecord(stateRoot, {
+function completed(stateRoot: string, runId: string, dispatchedAt: string): RunRecord {
+  return writeRecord(stateRoot, {
     identity: IDENTITY,
     botId: BOT,
     runId,
@@ -297,6 +300,79 @@ describe('routine state', () => {
   });
 });
 
+describe('IO-03 failure streak told', () => {
+  it('reads a failed notice that never sent as untold', () => {
+    const stateRoot = tempDir('bots-state-');
+    writeRecord(stateRoot, {
+      identity: IDENTITY,
+      botId: BOT,
+      runId: 'r01',
+      dispatchedAt: failureAt(1),
+      repositoryPath: tempDir('bots-repo-'),
+      exit: { reason: 'error', class: 'environment', needsYouItemId: null, refusal: null },
+      delivery: [{ channel: 'desktop', target: 'desktop', state: 'failed', evidence: null }],
+    });
+
+    expect(streakWasTold(stateRoot, IDENTITY, BOT)).toBe(false);
+  });
+
+  it('reads an attempted notice on the first failed run as told', () => {
+    const stateRoot = tempDir('bots-state-');
+    writeRecord(stateRoot, {
+      identity: IDENTITY,
+      botId: BOT,
+      runId: 'r01',
+      dispatchedAt: failureAt(1),
+      repositoryPath: tempDir('bots-repo-'),
+      exit: { reason: 'error', class: 'environment', needsYouItemId: null, refusal: null },
+      delivery: [{ channel: 'desktop', target: 'desktop', state: 'attempted', evidence: null }],
+    });
+    writeRecord(stateRoot, {
+      identity: IDENTITY,
+      botId: BOT,
+      runId: 'r02',
+      dispatchedAt: failureAt(2),
+      repositoryPath: tempDir('bots-repo-'),
+      exit: { reason: 'error', class: 'environment', needsYouItemId: null, refusal: null },
+      delivery: [{ channel: 'desktop', target: 'desktop', state: 'failed', evidence: null }],
+    });
+
+    expect(streakWasTold(stateRoot, IDENTITY, BOT)).toBe(true);
+  });
+
+  it('reads a local-only notice as untold', () => {
+    const stateRoot = tempDir('bots-state-');
+    writeRecord(stateRoot, {
+      identity: IDENTITY,
+      botId: BOT,
+      runId: 'r01',
+      dispatchedAt: failureAt(1),
+      repositoryPath: tempDir('bots-repo-'),
+      exit: { reason: 'error', class: 'environment', needsYouItemId: null, refusal: null },
+      delivery: [{ channel: 'local-only', target: 'local', state: 'not-attempted', evidence: null }],
+    });
+
+    expect(streakWasTold(stateRoot, IDENTITY, BOT)).toBe(false);
+  });
+
+  it('raises one failure notice that holds no bot', () => {
+    const stateRoot = tempDir('bots-state-');
+    const now = new Date('2026-11-25T02:00:00Z');
+    const input = { stateRoot, identity: IDENTITY, botId: BOT, runId: 'r01', reason: 'error', prompt: 'Write the report.', expiryDays: 7, now };
+
+    expect(raiseFailureNotice(input)).toEqual({ ok: true, value: 'r01' });
+    const items = listNeedsYouItems(stateRoot, IDENTITY, now).items;
+    expect(items).toHaveLength(1);
+    expect(items[0]?.item).toMatchObject({ kind: 'failure-notice', question: failureNoticeQuestion(BOT, 'error', 'r01') });
+    expect(items[0]?.state).toBe('open');
+    expect(holdForBot(stateRoot, IDENTITY, BOT, now)).toBeNull();
+
+    // A retried raise leaves the one notice the first call wrote.
+    expect(raiseFailureNotice(input)).toEqual({ ok: true, value: null });
+    expect(listNeedsYouItems(stateRoot, IDENTITY, now).items).toHaveLength(1);
+  });
+});
+
 describe('IO-11 routine clock state', () => {
   it('records the last run after a failed record', () => {
     const stateRoot = tempDir('bots-state-');
@@ -345,6 +421,19 @@ describe('IO-11 routine clock state', () => {
     expect(readRoutineState(stateRoot, IDENTITY, BOT).state).toEqual(replaced);
   });
 
+  it('keeps the completed run when a refusal with no class was dispatched later', () => {
+    const stateRoot = tempDir('bots-state-');
+    const refusal = refused(stateRoot, 'r02', failureAt(2), 'lease-held', null);
+    const done = completed(stateRoot, 'r01', failureAt(1));
+
+    expect(recordLastRun(stateRoot, IDENTITY, BOT, refusal)).toEqual({ ok: true, value: null });
+    expect(recordLastRun(stateRoot, IDENTITY, BOT, done)).toEqual({ ok: true, value: routineStateFile(stateRoot, IDENTITY, BOT) });
+
+    const state = readRoutineState(stateRoot, IDENTITY, BOT).state;
+    expect(state.lastRunId).toBe('r01');
+    expect(state.lastRunOutcome).toBe('completed');
+  });
+
   it('maps a refusal and a parked run to their outcomes', () => {
     const stateRoot = tempDir('bots-state-');
     const refusal = writeRecord(stateRoot, {
@@ -384,17 +473,45 @@ describe('IO-21 fatigue threshold', () => {
     const now = new Date('2026-11-25T02:00:00Z');
 
     failedWith(stateRoot, 'r01', failureAt(1), 'timeout');
-    failedWith(stateRoot, 'r02', failureAt(2), 'error');
+    failedWith(stateRoot, 'r02', failureAt(2), 'timeout');
     expect(fatigue(stateRoot, 'r02', now, 3)).toEqual({ ok: true, value: null });
     expect(listNeedsYouItems(stateRoot, IDENTITY, now).items).toEqual([]);
 
-    failedWith(stateRoot, 'r03', failureAt(3), 'timeout');
+    failedWith(stateRoot, 'r03', failureAt(3), 'error');
     expect(fatigue(stateRoot, 'r03', now, 3)).toEqual({ ok: true, value: 'r03' });
 
     const items = listNeedsYouItems(stateRoot, IDENTITY, now).items;
     expect(items).toHaveLength(1);
     expect(items[0]?.item.question).toBe('This bot failed 3 runs in a row, most often timeout. Enable it again?');
     expect(readSwitch(stateRoot, IDENTITY, BOT, 'disabled')).not.toBeNull();
+  });
+
+  it('finds an open notice whose question names a reason and raises no second one', () => {
+    const stateRoot = tempDir('bots-state-');
+    const now = new Date('2026-11-25T02:00:00Z');
+    failedWith(stateRoot, 'r01', failureAt(1), 'timeout');
+    failedWith(stateRoot, 'r02', failureAt(2), 'timeout');
+    failedWith(stateRoot, 'r03', failureAt(3), 'error');
+
+    expect(writeNeedsYouItem(stateRoot, {
+      id: 'r02',
+      runId: 'r02',
+      botId: BOT,
+      identity: IDENTITY,
+      question: fatigueQuestion(3, 'timeout'),
+      options: null,
+      createdAt: now.toISOString(),
+      expiresAt: needsYouExpiry(now, 7),
+      evidence: [],
+      prompt: 'Write the report.',
+      specFolder: null,
+      answer: null,
+      resumeRequestId: null,
+    }).ok).toBe(true);
+    expect(readRoutineState(stateRoot, IDENTITY, BOT).state.fatigueItemId).toBeNull();
+
+    expect(fatigue(stateRoot, 'r03', now, 3)).toEqual({ ok: true, value: 'r02' });
+    expect(listNeedsYouItems(stateRoot, IDENTITY, now).items).toHaveLength(1);
   });
 
   it('stops the streak at the threshold and recognises both question forms', () => {

@@ -168,7 +168,8 @@ export function resolveDeliveryEntries(delivery: Delivery | null, exit: RunExit,
   if (exit.refusal !== undefined && exit.refusal !== null && exit.class === null) return [{ ...NO_SEND_ENTRY }];
   const parked = exit.reason === AWAITING_DECISION && exit.needsYouItemId !== null;
   const failed = exit.class !== null && !parked;
-  const quiet = failed && failureStreak !== null && failureStreak > 1;
+  // A refusal is not part of the streak, so a classed one always tells its targets.
+  const quiet = failed && (exit.refusal === undefined || exit.refusal === null) && failureStreak !== null && failureStreak > 1;
   const declared = delivery === null || delivery.mode === 'local-only' || quiet ? [] : (failed && delivery.onFailure !== null ? delivery.onFailure : delivery.targets);
   const asked = replyTarget === null ? [] : [replyTarget];
   const targets = [...new Set([...asked, ...declared].map((target) => target.trim()).filter((target) => target !== ''))];

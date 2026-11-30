@@ -8,20 +8,35 @@
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { noticeKey, readQueueEntry } from '../lib/channel-queue.js';
 import { createDesktopSender, deliverRecord, NO_SEND_ENTRY, QUIET_FAILURE_EVIDENCE, resolveDeliveryEntries } from '../lib/delivery.js';
+import { holdForBot, listNeedsYouItems } from '../lib/needs-you.js';
 import { readRunRecord, writeRunRecord } from '../lib/run-record.js';
-import { readRoutineState } from '../lib/routine-state.js';
+import { failureNoticeQuestion, readRoutineState } from '../lib/routine-state.js';
 import { runBot } from '../lib/runner.js';
-import { deliveryClaimFolder, generationStampFile, recordFile } from '../lib/state-root.js';
+import { deliveryClaimFolder, generationStampFile, identityStatePaths, recordFile } from '../lib/state-root.js';
+import { readSwitch, setSwitch } from '../lib/switches.js';
 import { cleanupTemp, tempDir, writeConfig } from './support.js';
 import { approveBots, botWorld, IDENTITY, writeBot } from './runner-support.js';
 
 import type { DeliveryMessage, DeliverySenders, SendResult } from '../lib/delivery.js';
 import type { RunExit, RunRecord } from '../lib/run-record.js';
 import type { BotWorld } from './runner-support.js';
+
+// A pass-through wrapper: the real readdirSync still runs, and the spy only
+// counts how often a folder was listed.
+vi.mock('node:fs', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('node:fs')>();
+  return { ...actual, readdirSync: vi.fn(actual.readdirSync) };
+});
+
+/** How many times the records folder of the world's identity was listed since the last clear. */
+function recordListings(world: BotWorld): number {
+  const folder = identityStatePaths(world.stateRoot, IDENTITY).records;
+  return vi.mocked(readdirSync).mock.calls.filter((call) => call[0] === folder).length;
+}
 
 afterEach(cleanupTemp);
 
@@ -82,6 +97,13 @@ describe('IO-03 one failure notice per streak', () => {
     expect(runs[2]).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
   });
 
+  it('never quiets a refusal that carries a class', () => {
+    const refusedExit: RunExit = { reason: 'posture-refused', class: 'author', needsYouItemId: null, refusal: { cause: 'posture-refused', itemId: null, detail: null } };
+    expect(resolveDeliveryEntries({ mode: 'targets', targets: ['desktop:team'], onFailure: ['desktop:oncall'] }, refusedExit, null, 3)).toEqual([
+      { channel: 'desktop', target: 'desktop:oncall', state: 'queued', evidence: null },
+    ]);
+  });
+
   it('keeps the asking chat, every success send and a null streak', () => {
     const delivery = { mode: 'targets' as const, targets: ['desktop:team'], onFailure: ['desktop:oncall'] };
     const asked = resolveDeliveryEntries(delivery, failed, 'telegram:42', 3);
@@ -106,6 +128,78 @@ describe('IO-03 one failure notice per streak', () => {
     const state = readRoutineState(world.stateRoot, IDENTITY, 'notify-crash').state;
     expect(state.lastRunId).toBe(third.runId);
     expect(state.lastRunOutcome).toBe('failed');
+  }, 60_000);
+
+  it('lists the records folder zero times for a completed run and a paused refusal', async () => {
+    const world = botWorld();
+    writeBot(world, 'notify-ok', bot('notify-ok', '{targets: [desktop]}'));
+    const { senders } = stubSender(() => ({ outcome: 'attempted', evidence: null }));
+    vi.mocked(readdirSync).mockClear();
+    const done = await runBot(world.input('notify-ok', { senders }));
+    expect(done.kind).toBe('completed');
+    expect(recordListings(world)).toBe(0);
+
+    // A paused run is refused before dispatch, so no streak is read for it either.
+    setSwitch(world.stateRoot, IDENTITY, 'notify-ok', 'paused');
+    vi.mocked(readdirSync).mockClear();
+    const paused = await runBot(world.input('notify-ok', { senders }));
+    expect(paused.kind).toBe('refused');
+    expect(recordListings(world)).toBe(0);
+  }, 60_000);
+
+  it('tells the second failure when the first notice failed to send', async () => {
+    const world = botWorld();
+    writeBot(world, 'notify-crash', bot('notify-crash', '{targets: [desktop:team], onFailure: [desktop:oncall]}', 'STUB:exit=4\n'));
+    let calls = 0;
+    const { messages, senders } = stubSender(() => {
+      calls += 1;
+      return calls === 1 ? { outcome: 'failed', evidence: 'stub down' } : { outcome: 'attempted', evidence: null };
+    });
+    const first = await runBot(world.input('notify-crash', { senders }));
+    const second = await runBot(world.input('notify-crash', { senders }));
+    const third = await runBot(world.input('notify-crash', { senders }));
+    for (const outcome of [first, second, third]) expect(outcome.kind).toBe('failed');
+
+    // The first notice never reached anyone, so the streak counts as untold and the second failure tells again.
+    expect(messages).toHaveLength(2);
+    expect(recordOf(world, second.runId).delivery).toEqual([{ channel: 'desktop', target: 'desktop:oncall', state: 'attempted', evidence: null }]);
+    expect(recordOf(world, third.runId).delivery).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+  }, 60_000);
+
+  it('raises one inbox notice for a local-only bot and keeps it running', async () => {
+    const world = botWorld();
+    writeBot(world, 'local-crash', bot('local-crash', 'local-only', 'STUB:exit=4\n'));
+    const first = await runBot(world.input('local-crash'));
+    const second = await runBot(world.input('local-crash'));
+    expect(first.kind).toBe('failed');
+    expect(second.kind).toBe('failed');
+
+    const firstRunId = first.runId as string;
+    const items = listNeedsYouItems(world.stateRoot, IDENTITY).items;
+    expect(items).toHaveLength(1);
+    const notice = items[0]?.item;
+    expect(notice?.kind).toBe('failure-notice');
+    expect(notice?.id).toBe(firstRunId);
+    expect(notice?.question).toBe(failureNoticeQuestion('local-crash', recordOf(world, firstRunId).exit.reason, firstRunId));
+    // A failure notice asks for a look and never for an answer, so it holds no bot.
+    expect(holdForBot(world.stateRoot, IDENTITY, 'local-crash')).toBeNull();
+  }, 60_000);
+});
+
+describe('IO-21 fatigue threshold through the runner', () => {
+  it('switches a bot off at the repository threshold', async () => {
+    const world = botWorld();
+    writeConfig(world.checkoutRoot, { identity: IDENTITY, fatigueThreshold: 2 });
+    writeBot(world, 'notify-crash', bot('notify-crash', '{targets: [desktop:team], onFailure: [desktop:oncall]}', 'STUB:exit=4\n'));
+    const { senders } = stubSender(() => ({ outcome: 'attempted', evidence: null }));
+    const first = await runBot(world.input('notify-crash', { senders }));
+    const second = await runBot(world.input('notify-crash', { senders }));
+    for (const outcome of [first, second]) expect(outcome.kind).toBe('failed');
+
+    expect(readSwitch(world.stateRoot, IDENTITY, 'notify-crash', 'disabled')).not.toBeNull();
+    const open = listNeedsYouItems(world.stateRoot, IDENTITY).items.filter((listing) => listing.state === 'open');
+    expect(open).toHaveLength(1);
+    expect(open[0]?.item.question.startsWith('This bot failed 2 runs')).toBe(true);
   }, 60_000);
 });
 

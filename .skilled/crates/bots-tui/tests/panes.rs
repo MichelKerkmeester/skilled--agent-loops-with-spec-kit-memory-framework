@@ -349,3 +349,33 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
         "a body of one row keeps a cell of the pane title beside the composer"
     );
 }
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Routines Tab
+// ───────────────────────────────────────────────────────────────────
+
+// The Routines tab draws each routine's next fire and its last run.
+
+/// The state line names the next fire and the last run, and the detail column repeats both.
+#[test]
+fn io_11_routines_tab_draws_next_fire_and_last_run() {
+    let mut state = base(120, 40, Tab::Routines);
+    land(&mut state, Payload::Routines(routines_fixture()));
+
+    // The wide body cuts the first routine's state line at the detail rule, so its tail is read
+    // from the narrow body, which draws the same line whole.
+    let (narrow, _) = draw_body(&state, 80, 24, Options::default());
+    let narrow = narrow.join("\n");
+    assert!(narrow.contains("next 2026-12-01T00:15:00Z"), "{narrow}");
+    assert!(narrow.contains("last completed"), "{narrow}");
+    assert!(narrow.contains("last failed"), "{narrow}");
+
+    let (drawn, _) = draw_body(&state, 120, 40, Options::default());
+    let wide = drawn.join("\n");
+    assert!(wide.contains("next 2026-12-01T00:15:00Z"), "{wide}");
+    assert!(wide.contains("nextFire  2026-12-01T00:15:00Z"), "{wide}");
+    assert!(
+        wide.contains("lastRun   20261130T181500Z-digest completed"),
+        "{wide}"
+    );
+}

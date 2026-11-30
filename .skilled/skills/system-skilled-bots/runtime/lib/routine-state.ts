@@ -15,6 +15,7 @@ import { dirname, join } from 'node:path';
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
 import { classifyAction, clipAction } from './action-kind.js';
 import { decideApproval } from './approval-ladder.js';
+import { LOCAL_ONLY } from './definition.js';
 import { listNeedsYouItems, needsYouExpiry, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
 import { AWAITING_DECISION, readRunRecord } from './run-record.js';
 import { identityStatePaths, isSafeSegment, STATE_DIR_MODE } from './state-root.js';
@@ -248,11 +249,15 @@ export function runOutcomeOf(record: RunRecord): LastRunOutcome {
  *
  * An older run that closed late never replaces a newer last run, so a
  * retried or out-of-order write leaves the newer record in place. The
- * comparison is on the dispatched instant, which every record carries.
+ * comparison is on the dispatched instant, which every record carries. A
+ * refusal with no failure class is skipped, because it never ran.
  *
- * @returns The state file path, or null when the record is older than the last run.
+ * @returns The state file path, or null when the record is older than the last run or a refusal with no failure class was skipped.
  */
 export function recordLastRun(stateRoot: string, identity: string, botId: string, record: RunRecord): Result<string | null> {
+  // A fire refused before dispatch ran nothing, so it never replaces the run the bot last made.
+  const refusal = record.exit.refusal;
+  if (refusal !== undefined && refusal !== null && record.exit.class === null) return { ok: true, value: null };
   const { state } = readRoutineState(stateRoot, identity, botId);
   if (state.lastRunAt !== null && Date.parse(record.dispatch.dispatchedAt) < Date.parse(state.lastRunAt)) {
     return { ok: true, value: null };
@@ -357,6 +362,18 @@ export function failureStreaks(stateRoot: string, identity: string, botIds: read
   const streaks = new Map<string, number>();
   for (const [botId, records] of counted) streaks.set(botId, records.length);
   return streaks;
+}
+
+/**
+ * Whether an earlier failed run of the bot's current streak told someone: one of its delivery
+ * entries is on a channel other than local-only and reached `delivered` or `attempted`. A first
+ * notice that failed to send leaves this false, so the next failure tries again.
+ */
+export function streakWasTold(stateRoot: string, identity: string, botId: string, threshold: number = FATIGUE_THRESHOLD): boolean {
+  const records = streakRunsByBot(stateRoot, identity, [botId], threshold).get(botId) ?? [];
+  return records.some((record) => record.delivery.some(
+    (entry) => entry.channel !== LOCAL_ONLY && (entry.state === 'delivered' || entry.state === 'attempted'),
+  ));
 }
 
 /**
@@ -524,4 +541,80 @@ export function evaluateFatigue(input: FatigueInput): Result<string | null> {
   if (!switched.ok) return switched;
 
   return { ok: true, value: itemId };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 7. FAILURE NOTICE
+// ───────────────────────────────────────────────────────────────────
+
+/** The sentence a local-only bot's failure notice shows, naming the bot, the reason and the run. */
+export function failureNoticeQuestion(botId: string, reason: string, runId: string): string {
+  return `Bot ${botId} failed with ${reason} in run ${runId}. Reply dismiss once you have looked.`;
+}
+
+/** The inputs raiseFailureNotice reads to write the notice. */
+export interface FailureNoticeInput {
+  /** The user-level state root every identity folder lives under. */
+  stateRoot: string;
+  /** The identity whose inbox the notice lands in. */
+  identity: string;
+  /** The bot whose run failed. */
+  botId: string;
+  /** The failed run, whose id the notice carries so one run writes at most one notice. */
+  runId: string;
+  /** Why the run failed, as the exit reason names it. */
+  reason: string;
+  /** The prompt that run was dispatched with. */
+  prompt: string;
+  /** The repository's needs-you expiry, in days. */
+  expiryDays: number;
+  now?: Date;
+}
+
+/**
+ * Tell the operator once, in the inbox, that a local-only bot started failing. A local-only bot
+ * has no channel, so the first failure in a row is told here. The item's kind is failure-notice,
+ * which holds no bot and needs no resume, so the bot keeps running until the fatigue stop.
+ * A notice already written for the run is left alone, so a retried call never doubles it.
+ *
+ * @returns The notice's id, or null when the run already has one.
+ */
+export function raiseFailureNotice(input: FailureNoticeInput): Result<string | null> {
+  const { stateRoot, identity, botId } = input;
+
+  // The run id is the notice's id, so a file already there means this run is told.
+  if (readNeedsYouItem(stateRoot, identity, input.runId).ok) return { ok: true, value: null };
+
+  const now = input.now ?? new Date();
+  const question = failureNoticeQuestion(botId, input.reason, input.runId);
+  // A refusal here means the question cannot be classified, so it fails loudly.
+  const classified = classifyAction(question);
+  if (!classified.ok) return classified;
+  const item = {
+    id: input.runId,
+    runId: input.runId,
+    botId,
+    identity,
+    question,
+    options: null,
+    createdAt: now.toISOString(),
+    expiresAt: needsYouExpiry(now, input.expiryDays),
+    evidence: [],
+    prompt: input.prompt,
+    specFolder: null,
+    answer: null,
+    resumeRequestId: null,
+    kind: 'failure-notice',
+    grants: {
+      kind: classified.value,
+      action: clipAction(question),
+      rung: decideApproval({ kind: classified.value }).rung,
+      scope: null,
+      grantedBy: null,
+      grantedAt: null,
+    },
+  } satisfies NeedsYouItem;
+  const written = writeNeedsYouItem(stateRoot, item);
+  if (!written.ok) return written;
+  return { ok: true, value: input.runId };
 }
