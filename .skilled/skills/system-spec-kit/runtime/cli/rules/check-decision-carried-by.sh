@@ -10,9 +10,11 @@ set -euo pipefail
 # Severity: warn
 # Description: Checks the Carried by cell of every row in the operator-decisions
 #   table of decision-record.md. A row warns when the cell is the unlinked
-#   marker, names no task id, requirement id or doc path, or names one that
-#   does not exist. A pass means each referent exists, not that it carries the
-#   decision. The rule never errors, so a strict run stays green on old records.
+#   marker, names no task id, requirement id, doc path, pull request or commit,
+#   or names one that does not exist. A pass means each referent exists, not
+#   that it carries the decision. The rule never errors, so a strict run stays
+#   green on old records. A record with many open rows shows the first ten, and
+#   the decision worklist lists them all.
 
 run_check() {
     local folder="$1"
@@ -26,6 +28,7 @@ run_check() {
     RULE_DETAILS=()
     RULE_REMEDIATION=""
 
+    local -r max_details=10
     local output
     if ! output=$(node "$rule_dir/check-decision-carried-by-helper.mjs" "$folder" 2>&1); then
         RULE_STATUS="warn"
@@ -43,8 +46,8 @@ run_check() {
             ROW)
                 case "$field3" in
                     unlinked) warnings+=("$field2 unlinked: the cell still reads '$field4'") ;;
-                    no-referent) warnings+=("$field2 no-referent: '$field4' names no task id, requirement id or doc path") ;;
-                    unresolved) warnings+=("$field2 unresolved: $field4 is not a task, requirement or file this packet can find") ;;
+                    no-referent) warnings+=("$field2 no-referent: '$field4' names no task id, requirement id, doc path, pull request or commit") ;;
+                    unresolved) warnings+=("$field2 unresolved: $field4 is not a task, requirement, file or merged pull request this packet can find") ;;
                 esac
                 ;;
         esac
@@ -58,8 +61,11 @@ run_check() {
     if [[ ${#warnings[@]} -gt 0 ]]; then
         RULE_STATUS="warn"
         RULE_MESSAGE="${#warnings[@]} of $checked operator decision(s) have no Carried by referent that resolves"
-        RULE_DETAILS=("${warnings[@]}")
-        RULE_REMEDIATION="Name what carries each decision in its Carried by cell: a task id from tasks.md, a REQ, SC, AC or ADR id, or a doc path that exists. The unlinked marker is honest until a task or doc takes the decision."
+        RULE_DETAILS=("${warnings[@]:0:max_details}")
+        if [[ ${#warnings[@]} -gt $max_details ]]; then
+            RULE_DETAILS+=("$(( ${#warnings[@]} - max_details )) more not shown: node .skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs $folder lists every open row")
+        fi
+        RULE_REMEDIATION="Name what carries each decision in its Carried by cell: a task id from tasks.md, a REQ, SC, AC or ADR id, a doc path that exists, PR #N for a merged pull request or a commit hash. The unlinked marker is honest until a task or doc takes the decision."
         return 0
     fi
 

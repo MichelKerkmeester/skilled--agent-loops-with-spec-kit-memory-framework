@@ -6,7 +6,7 @@ trigger_phrases:
   - "DECISION_CARRIED_BY"
   - "operator decision carried by"
   - "unlinked operator decision"
-version: 1.0.2.0
+version: 1.1.0.0
 ---
 
 # Decision carried by rule
@@ -25,7 +25,7 @@ The rule exists so a recorded decision that no task or doc picked up shows in th
 
 The rule reads `decision-record.md` in the validated folder. A folder with no decision record, no `operator-decisions` anchor, no Q rows or no `Carried by` column passes as not applicable. Lines inside a fenced block are skipped, the Carried by column is found by its header, and an escaped pipe (`\|`) stays inside its cell.
 
-A later header inside the anchor that has an `ID` cell and no `Carried by` cell starts another table, such as an answer log, and its Q rows are not read as decisions. A Q row below it still counts as a decision when it has as many cells as the `Carried by` header and not as many as the other header, because the decision-record writer appends new decisions after the last table line. When both headers have the same number of cells, that row is not read.
+A later header inside the anchor that has an `ID` cell and no `Carried by` cell starts another table, such as an answer log, and neither its Q rows nor any Q row below it are read as decisions. The decision-record writer adds each new decision right after the last row of the `Carried by` table, so decisions stay above any answer log.
 
 ### What Resolves
 
@@ -34,9 +34,11 @@ A later header inside the anchor that has an `ID` cell and no `Carried by` cell 
 | A task id such as `T004` | `tasks.md` has a task line for it, checked, unchecked or blocked |
 | `REQ-###` or `SC-###` | `spec.md` has a table row or bold list item for it |
 | `AC-###` | `acceptance-criteria.md` has a table row or bold list item for it |
-| `ADR-###` | `decision-record.md` has a heading or an `adr-` anchor for it |
+| `ADR-###` | `decision-record.md` or `plan.md` has a heading, an `adr-` anchor, a table row or a bold list item for it |
+| `PR #N` or `#N` | A local merge commit reads `Merge pull request #N` |
+| A word of 7 to 40 lowercase hex characters with a digit in it | The repository has that commit. Otherwise the word is prose |
 | Ids joined by a hyphen or slash, such as `T001-T003` or `T001/T002` | Each id resolves on its own. A range checks its two ends |
-| A word ending in a doc or code extension, other than a URL | The file exists under the packet folder, a direct phase child or the repository root, after a trailing `:line`, `::anchor` or `#anchor` is cut |
+| A word ending in a doc or code extension, other than a URL | The file exists under the packet folder, a direct phase child or the repository root, after a trailing `:line`, `::anchor` or `#anchor` is cut, or exactly one tracked file has it as its name or as the end of its path |
 | A word holding a `/` with no extension | Its first segment exists under one of those folders, and then the whole path does. Prose such as `read/write` or `origin/main` is not a path |
 | A bare `NNN-slug` word | A child or sibling folder has that name |
 
@@ -44,9 +46,9 @@ In a phase parent, an id the parent's own docs lack also resolves in a direct ph
 
 ### Verdicts And Severity
 
-Each row gets one verdict: `resolved`, `unlinked` for the `Not linked to a requirement yet.` marker the session-stop hook writes, `no-referent` for a cell that names no id or path, or `unresolved`, which names the first referent that failed. Any row other than `resolved` makes the rule a `warn` entry with one detail line per row. The rule never reports a failure, and a helper that cannot run warns as well.
+Each row gets one verdict: `resolved`, `unlinked` for the `Not linked to a requirement yet.` marker the session-stop hook writes, `no-referent` for a cell that names no id, path, pull request or commit, or `unresolved`, which names the first referent that failed. Any row other than `resolved` makes the rule a `warn` entry with one detail line per row, up to 10. A record with more open rows gets one more line naming how many are not shown and the decision worklist command that lists them. The rule never reports a failure, and a helper that cannot run warns as well.
 
-The helper prints the same verdicts as tab-separated `ROW` lines with a final `CHECKED` count, so another tool can list unresolved decisions without parsing the table again.
+The helper prints the same verdicts as tab-separated `ROW` lines with a final `CHECKED` count, and exports `checkPacket` for a tool that imports it, as the decision worklist does. Its git reads, of merge commits, commit objects and tracked files, run once per repository with the file-system monitor turned off, and a git that fails or is missing leaves those referents unresolved.
 
 ---
 
@@ -64,7 +66,7 @@ The helper prints the same verdicts as tab-separated `ROW` lines with a final `C
 
 | File | Type | Role |
 |------|------|------|
-| `.skilled/skills/system-spec-kit/runtime/cli/tests/decision-carried-by-rule.vitest.ts` | Vitest | Drives each verdict, the column and pipe handling, the phase-child lookup and the helper's line output |
+| `.skilled/skills/system-spec-kit/runtime/cli/tests/decision-carried-by-rule.vitest.ts` | Vitest | Drives each verdict, the column and pipe handling, the phase-child lookup, the git-backed referents, the detail cap and the helper's line output |
 | `.skilled/skills/system-spec-kit/manual-testing-playbook/template-authoring/decision-carried-by-warns-unlinked.md` | Manual playbook | Scenario 496, the warning on a record with unlinked and missing referents |
 
 ---

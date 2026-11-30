@@ -245,7 +245,7 @@
     ],
     "causal_summary": "A user who chats without typing a command gets an improvised approach from the model, even where a slash command already owns a complete workflow for the task",
     "created_at": "2026-11-12T12:27:33Z",
-    "last_save_at": "2026-11-29T20:03:35.498Z",
+    "last_save_at": "2026-11-30T21:55:39.401Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -253,11 +253,11 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:ca72190953e72aff6e7875e90b19770823386d2ae84b7202d92c738555b06d16",
+    "source_fingerprint": "sha256:8bac1335ed2d10370c79a19ee03508d977dca1615762eeeb0fb7f7e6360a6a0d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "92fb1544ecd9204613e7d652af7ecc250c80820b912452fb6a6a85df8e591157",
-      "decision-record.md": "5ec006571b66840acd4a385a06e1794c52cc6e145647a01ad5b270523ff9bae3"
+      "decision-record.md": "f2963cc58ce5676d2fa2bd2c4bf6d4d32c6658b7f1d97e5324dff66842e1f755"
     },
     "last_active_child_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/019-workflow-outcome-measure",
     "last_active_at": "2026-11-19T17:48:40.572Z"

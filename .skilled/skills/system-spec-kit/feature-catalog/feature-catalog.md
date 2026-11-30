@@ -8,7 +8,7 @@ trigger_phrases:
   - "what does spec kit do"
   - "spec kit capability inventory"
 last_updated: "2026-11-15"
-version: 2.1.49.0
+version: 2.1.50.0
 ---
 
 # Spec Kit: Feature Catalog
@@ -383,7 +383,7 @@ Warns when an operator decision's Carried by cell is unlinked, names nothing it 
 
 #### Current Reality
 
-`DECISION_CARRIED_BY` reads the `operator-decisions` table of `decision-record.md` and resolves each Carried by cell: a task id in `tasks.md`, a requirement id in its home doc, or a doc path under the packet, a direct phase child or the repository root. In a phase parent, an id the parent docs lack also resolves in a direct phase child. An unlinked, empty or missing referent warns with one line per row. It is a warning, so strict JSON still reports `passed: true`.
+`DECISION_CARRIED_BY` reads the `operator-decisions` table of `decision-record.md` and resolves each Carried by cell: a task id in `tasks.md`, a requirement id in its home doc, a doc path under the packet, a direct phase child or the repository root or naming exactly one tracked file, `PR #N` for a local merge commit, or a commit hash the repository has. In a phase parent, an id the parent docs lack also resolves in a direct phase child. An unlinked, empty or missing referent warns with one line per row, up to 10. It is a warning, so strict JSON still reports `passed: true`.
 
 #### Source Files
 
@@ -399,7 +399,7 @@ Lists every operator decision across a specs tree whose Carried by cell is unlin
 
 #### Current Reality
 
-`decision-worklist.mjs` walks a folder, `specs` by default, runs the `DECISION_CARRIED_BY` helper on each decision record that holds the `operator-decisions` anchor and prints one tab-separated `ROW` line per open decision with its packet. Per-verdict `COUNT` lines, a `CHECKED` line and a `NOTE` naming `match-decision-table.js --scan-orphans` follow. It exits 0 with or without rows.
+`decision-worklist.mjs` lists the tracked and not-ignored decision records under a folder, `specs` by default, runs the `DECISION_CARRIED_BY` helper check in-process on each record that holds the `operator-decisions` anchor and prints one tab-separated `ROW` line per open decision with its packet. Per-verdict `COUNT` lines, a `CHECKED` line and a `NOTE` naming `match-decision-table.js --scan-orphans` follow. It exits 0 with or without rows.
 
 #### Source Files
 

@@ -106,21 +106,13 @@ describe('DECISION_CARRIED_BY table reading', () => {
     expect(readDecisionRows(text)).toEqual({ status: 'ok', rows: [{ id: 'Q001', carriedBy: 'T001' }] });
   });
 
-  it('reads a decision row appended below an answer log when it has the decision table width', () => {
-    // The decision-record writer appends each new decision after the last table
-    // line in the anchor, so a decision can land below an answer log with no
-    // header of its own.
+  it('does not read a Q row below a later table, even one with the decision table width', () => {
+    // The decision-record writer keeps new decisions inside the Carried by
+    // table, so a Q row below another table belongs to that table.
     const text = ['<!-- ANCHOR:operator-decisions -->', HEADER, '|---|---|---|---|---|', row('Q001', 'T001'), '',
       '| ID | Date | Topic | Question | Options | Answer |', '|---|---|---|---|---|---|',
       '| Q001 | 2026-11-30 | Scope | Which one? | A; B | A |', row('Q002', 'missing.md'),
       '<!-- /ANCHOR:operator-decisions -->'].join('\n');
-    expect(readDecisionRows(text)).toEqual({ status: 'ok', rows: [{ id: 'Q001', carriedBy: 'T001' }, { id: 'Q002', carriedBy: 'missing.md' }] });
-  });
-
-  it('still skips a Q row below another table that has the same width as the decision table', () => {
-    const text = ['<!-- ANCHOR:operator-decisions -->', HEADER, '|---|---|---|---|---|', row('Q001', 'T001'), '',
-      '| ID | Date | Question | Options | Answer |', '|---|---|---|---|---|',
-      '| Q002 | 2026-11-30 | Which one? | A; B | A |', '<!-- /ANCHOR:operator-decisions -->'].join('\n');
     expect(readDecisionRows(text)).toEqual({ status: 'ok', rows: [{ id: 'Q001', carriedBy: 'T001' }] });
   });
 });
@@ -214,6 +206,17 @@ describe('DECISION_CARRIED_BY shell rule', () => {
     expect(result.message).toBe('Carried by check skipped: the helper could not read the packet');
   });
 
+  it('shows at most 10 details and names how many more and the worklist command', () => {
+    const marker = 'Not linked to a requirement yet.';
+    const rows = Array.from({ length: 12 }, (_unused, index) => row(`Q${String(index + 1).padStart(3, '0')}`, marker));
+    const result = runRule(packet({ 'decision-record.md': record(rows) }).folder);
+    expect(result.message.startsWith('12 of 12')).toBe(true);
+    expect(result.details).toHaveLength(11);
+    expect(result.details[9]).toContain('Q010');
+    expect(result.details[10]).toContain('2 more');
+    expect(result.details[10]).toContain('decision-worklist.mjs');
+  });
+
   it('keeps the rule at warn severity in the registry', () => {
     const registry = JSON.parse(readFileSync(REGISTRY, 'utf8')) as Array<{ rule_id: string; severity: string; script_path: string }>;
     expect(registry.find((item) => item.rule_id === 'DECISION_CARRIED_BY'))
@@ -281,6 +284,16 @@ const CELL_CASES: CellCase[] = [
     files: { 'spec.md': '# Parent\n', '001-child/spec.md': '# Child\n' },
     status: 'pass',
   },
+  { name: 'an ADR heading in plan.md', cell: () => 'ADR-003', files: { 'plan.md': '## ADR-003: Keep the cache\n' }, status: 'pass' },
+  { name: 'an ADR in the bold-list form in plan.md', cell: () => 'ADR-005', files: { 'plan.md': '- **ADR-005** Keep the cache.\n' }, status: 'pass' },
+  {
+    name: 'an ADR in a table row of decision-record.md',
+    cell: () => 'ADR-004',
+    setup: (_root, folder) => writeFileSync(path.join(folder, 'decision-record.md'),
+      `${record([row('Q001', 'ADR-004')])}\n| ADR-004 | Keep the cache | Accepted |\n`),
+    status: 'pass',
+  },
+  { name: 'an ADR named only in plan.md prose', cell: () => 'ADR-006', files: { 'plan.md': 'See ADR-006 later.\n' }, status: 'warn', detail: 'unresolved: ADR-006' },
   {
     name: 'a sibling folder named by its bare slug',
     cell: () => '002-sibling',
@@ -308,6 +321,50 @@ describe('DECISION_CARRIED_BY cell forms', () => {
 
   it('matches the unlinked marker the session-stop hook writes', () => {
     expect(readFileSync(SESSION_STOP_HOOK, 'utf8')).toContain(`'${UNLINKED_MARKER}'`);
+  });
+});
+
+/** Runs git in a throwaway repository with no user config, hooks, signing or monitor. */
+function git(root: string, ...args: string[]): string {
+  return execFileSync('git', ['-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgsign=false',
+    '-c', 'user.name=Test', '-c', 'user.email=test@example.com', ...args], { cwd: root, encoding: 'utf8' }).trim();
+}
+
+/** Commits everything under root as one commit and returns its hash. */
+function commitAll(root: string, message: string): string {
+  git(root, 'init', '-q');
+  git(root, 'add', '-A');
+  git(root, 'commit', '-q', '-m', message);
+  return git(root, 'rev-parse', 'HEAD');
+}
+
+describe('DECISION_CARRIED_BY referents backed by git', () => {
+  it('resolves PR #N and #N only when a local merge commit names that pull request', () => {
+    const { root, folder } = packet({ 'decision-record.md': record([row('Q001', 'PR #42, merged'), row('Q002', '#42'), row('Q003', 'PR #43')]) });
+    commitAll(root, 'Merge pull request #42 from someone/branch');
+    const result = runRule(folder);
+    expect(result.details).toEqual([expect.stringContaining('Q003 unresolved: #43')]);
+  });
+
+  it('resolves a commit hash in the object store and leaves an unknown hex word as prose', () => {
+    const { root, folder } = packet({ 'spec.md': '# Spec\n' });
+    const head = commitAll(root, 'First commit');
+    writeFileSync(path.join(folder, 'decision-record.md'), record([row('Q001', `merged as ${head.slice(0, 11)}`), row('Q002', 'merged as abc1234')]));
+    const result = runRule(folder);
+    expect(result.details).toEqual([expect.stringContaining('Q002 no-referent')]);
+  });
+
+  it('resolves a bare file name or a path suffix that matches exactly one tracked file', () => {
+    const { root, folder } = packet({
+      'decision-record.md': record([row('Q001', 'unique-tool.mjs'), row('Q002', 'deep/unique-tool.mjs'), row('Q003', 'twin.md')]),
+    });
+    for (const name of ['tools/deep/unique-tool.mjs', 'a/twin.md', 'b/twin.md']) {
+      mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
+      writeFileSync(path.join(root, name), '// tracked\n');
+    }
+    commitAll(root, 'Tracked files');
+    const result = runRule(folder);
+    expect(result.details).toEqual([expect.stringContaining('Q003 unresolved: twin.md')]);
   });
 });
 
