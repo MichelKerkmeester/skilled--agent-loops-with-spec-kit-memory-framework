@@ -279,14 +279,15 @@ describe('IO-02 every chat transport asks the roster gate before it queues a run
     // The terminal's actor is the OS user, who is the operator, so only the four chat transports take the gate.
     for (const name of ['telegram', 'slack', 'whatsapp', 'signal']) {
       const source = readFileSync(resolve(import.meta.dirname, '..', 'lib', `channel-${name}.ts`), 'utf8');
-      const gate = source.indexOf('if (!mayStartFromChat(options.stateRoot, options.identity, actor))');
+      const gate = source.indexOf('mayStartFromChat(options.stateRoot, options.identity, actor)');
       const enqueue = source.indexOf('enqueueFromCheckout(\n');
       const address = source.indexOf('botDefined(');
       expect(gate, name).toBeGreaterThan(-1);
       expect(address, name).toBeGreaterThan(gate);
       expect(enqueue, name).toBeGreaterThan(gate);
       expect(source.split('enqueueFromCheckout(\n').length - 1, name).toBe(1);
-      expect(source.slice(gate, enqueue), name).toContain('replyText = REPLIES.M14({ actor });');
+      expect(source.slice(gate, enqueue), name).toContain('REPLIES.M24({ actor })');
+      expect(source.slice(gate, enqueue), name).toContain('REPLIES.M17()');
     }
 
     const terminal = readFileSync(resolve(import.meta.dirname, '..', 'lib', 'channel-terminal.ts'), 'utf8');

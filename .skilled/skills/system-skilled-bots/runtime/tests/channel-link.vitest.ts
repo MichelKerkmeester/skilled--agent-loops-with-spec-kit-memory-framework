@@ -13,6 +13,7 @@ import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { answerItem } from '../lib/answer.js';
+import { actionIdFor, answerFromChat } from '../lib/channel-approval.js';
 import { pairChat, readLinks, readRoster, resolveLink, rosterAdd, rosterRemove, startLink, unlinkChannel } from '../lib/channel-link.js';
 import { drainQueue } from '../lib/channel-queue.js';
 import { channelLockFile, REPLIES, withStateLock } from '../lib/channel.js';
@@ -283,7 +284,7 @@ describe('bots channel link', () => {
 });
 
 describe('IO-02 roster gate refuses a chat run from an actor off the roster', () => {
-  it('queues no request and replies M14, and a roster actor still starts a run', async () => {
+  it('queues no request and replies M24, and a roster actor still starts a run', async () => {
     const world = botWorld();
     writeBot(world, 'digest', '---\nid: digest\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\n---\nReport on the notes folder.\n');
     const conformance = { stateRoot: world.stateRoot, identity: IDENTITY, checkoutRoot: world.checkoutRoot, env: world.env };
@@ -315,7 +316,7 @@ describe('IO-02 roster gate refuses a chat run from an actor off the roster', ()
 
     await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: keyedAdapter(transport, platform) } });
     const texts = platform.requests.filter((call) => call.url.endsWith('/sendMessage')).map((call) => String((JSON.parse(call.body) as { text: unknown }).text));
-    expect(texts).toEqual([REPLIES.M14({ actor: 'bob' })]);
+    expect(texts).toEqual([REPLIES.M24({ actor: 'bob' })]);
 
     // The same chat starts a run once the roster names its actor again.
     expect(rosterAdd(world.stateRoot, IDENTITY, 'bob', 'member').ok).toBe(true);
@@ -361,7 +362,79 @@ describe('IO-02 roster gate refuses a chat run from an actor off the roster', ()
 
     await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: keyedAdapter(transport, platform) } });
     const texts = platform.requests.filter((call) => call.url.endsWith('/sendMessage')).map((call) => String((JSON.parse(call.body) as { text: unknown }).text));
-    expect(texts).toEqual([REPLIES.M14({ actor: 'bob' }), REPLIES.M14({ actor: 'bob' })]);
+    expect(texts).toEqual([REPLIES.M24({ actor: 'bob' }), REPLIES.M24({ actor: 'bob' })]);
+  }, 120_000);
+
+  it('gives a host with no roster the no-roster reply on a run start', async () => {
+    const world = botWorld();
+    writeBot(world, 'digest', '---\nid: digest\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\n---\nReport on the notes folder.\n');
+    const conformance = { stateRoot: world.stateRoot, identity: IDENTITY, checkoutRoot: world.checkoutRoot, env: world.env };
+    storeConformanceSecrets(conformance);
+
+    expect(rosterAdd(world.stateRoot, IDENTITY, 'ada', 'owner').ok).toBe(true);
+    expect(rosterAdd(world.stateRoot, IDENTITY, 'bob', 'member').ok).toBe(true);
+
+    const started = startLink({ stateRoot: world.stateRoot, identity: IDENTITY, channel: 'telegram', actor: 'bob' });
+    expect(started.ok).toBe(true);
+    if (!started.ok) throw new Error(started.reason);
+    const paired = pairChat({ stateRoot: world.stateRoot, identity: IDENTITY, channel: 'telegram', chatId: '81234567', senderId: '81234567', text: started.value.code });
+    expect(paired).toMatchObject({ ok: true, value: { kind: 'linked' } });
+
+    // The link still names bob, so the absent roster alone is what refuses the run.
+    rmSync(operatorsFile(world.stateRoot, IDENTITY));
+
+    const platform = fakePlatform('telegram');
+    const transport = telegramConformanceTransport(conformance, platform);
+    const typed = (updateId: number, text: string): unknown => ({ update_id: updateId, message: { message_id: 500 + updateId, date: 1764104700, chat: { id: 81234567, type: 'private' }, from: { id: 81234567, is_bot: false, first_name: 'Bob' }, text } });
+    const inboxRequests = (): string[] => {
+      const inbox = queuePaths(world.stateRoot, IDENTITY).inbox;
+      return existsSync(inbox) ? readdirSync(inbox).filter((name) => name.endsWith('.json')) : [];
+    };
+
+    platform.telegramUpdates.push([typed(80, '@digest summarise the notes')]);
+    expect(await transport.pollOnce()).toMatchObject({ ok: true, updates: 1 });
+    expect(inboxRequests()).toEqual([]);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: keyedAdapter(transport, platform) } });
+    const texts = platform.requests.filter((call) => call.url.endsWith('/sendMessage')).map((call) => String((JSON.parse(call.body) as { text: unknown }).text));
+    expect(texts).toEqual([REPLIES.M17()]);
+  }, 120_000);
+
+  it('still answers an answer from an actor off the roster with M14', () => {
+    const world = temporaryStateRoot();
+    expect(rosterAdd(world.stateRoot, world.identity, 'ada', 'owner').ok).toBe(true);
+    expect(rosterAdd(world.stateRoot, world.identity, 'bob', 'member').ok).toBe(true);
+
+    const started = startLink({ stateRoot: world.stateRoot, identity: world.identity, channel: 'telegram', actor: 'bob' });
+    expect(started.ok).toBe(true);
+    if (!started.ok) throw new Error(started.reason);
+    const paired = pairChat({ stateRoot: world.stateRoot, identity: world.identity, channel: 'telegram', chatId: '5550001', senderId: '5550001', text: started.value.code });
+    expect(paired).toMatchObject({ ok: true, value: { kind: 'linked' } });
+
+    expect(rosterRemove(world.stateRoot, world.identity, 'bob').ok).toBe(true);
+    const item = openItem(world);
+
+    const link = resolveLink(world.stateRoot, world.identity, 'telegram', '5550001', '5550001');
+    expect(link.ok).toBe(true);
+    if (!link.ok) throw new Error(link.reason);
+
+    // A press takes the answer path the four chat transports reach, and the link record alone names the actor.
+    const outcome = answerFromChat({
+      stateRoot: world.stateRoot,
+      identity: world.identity,
+      channel: 'telegram',
+      conversation: { id: '5550001', isGroup: false },
+      actor: link.value.actor,
+      actionId: actionIdFor(item.id, 1),
+      text: '',
+      delivered: () => true,
+      answer: ({ itemId, text }) =>
+        answerItem({ checkoutRoot: world.checkoutRoot, itemId, text, env: world.env, actor: link.value.actor, surface: 'channel' }),
+    });
+    expect(outcome).toMatchObject({ ok: true, value: { kind: 'reply', reason: 'answer-not-approver' } });
+    if (!outcome.ok || outcome.value.kind !== 'reply') throw new Error('the press reached no reply');
+    expect(outcome.value.text).toBe(REPLIES.M14({ actor: 'bob' }));
+    expect(outcome.value.text).not.toBe(REPLIES.M24({ actor: 'bob' }));
   }, 120_000);
 });
 

@@ -104,19 +104,22 @@ export function isApprover(stateRoot: string, identity: string, actor: string | 
 }
 
 /**
- * Whether a linked chat may start a run for the actor its link names.
+ * The roster's verdict on whether a linked chat may start a run for the actor
+ * its link names.
  *
- * Only an actor the roster names may start a run from a chat, the same rule
- * that decides who may answer from one. A missing or damaged roster starts
- * nothing, because a chat has no other authority to fall back on.
+ * Only an `approver` may start a run from a chat, the same rule that decides
+ * who may answer from one. `not-approver` and `roster-missing` start nothing,
+ * and the kind is returned so the transport can send the reply that names why.
+ * A missing or damaged roster starts nothing, because a chat has no other
+ * authority to fall back on.
  *
  * @param stateRoot - The resolved user-level state root.
  * @param identity - An `owner/name` identity.
  * @param actor - The actor the chat's link record names.
- * @returns True only when the roster names the actor.
+ * @returns The roster's verdict on the actor.
  */
-export function mayStartFromChat(stateRoot: string, identity: string, actor: string): boolean {
-  return isApprover(stateRoot, identity, actor) === 'approver';
+export function mayStartFromChat(stateRoot: string, identity: string, actor: string): ApproverCheck {
+  return isApprover(stateRoot, identity, actor);
 }
 
 /**

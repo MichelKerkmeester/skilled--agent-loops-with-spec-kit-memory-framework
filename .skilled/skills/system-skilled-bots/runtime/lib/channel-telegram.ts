@@ -538,10 +538,11 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
 
       // An empty message reaches no bot, so it leaves the request and the reply both null.
       if (text.trim() !== '') {
-        if (!mayStartFromChat(options.stateRoot, options.identity, actor)) {
+        const start = mayStartFromChat(options.stateRoot, options.identity, actor);
+        if (start !== 'approver') {
           // An actor the roster no longer names starts no run, so nothing is queued and the chat is told why.
           // The gate runs before the address check, so the reply is the same for any address.
-          replyText = REPLIES.M14({ actor });
+          replyText = start === 'roster-missing' ? REPLIES.M17() : REPLIES.M24({ actor });
         } else if (!addressed || token === '' || !botDefined(options.checkoutRoot, token) || rest.trim() === '') {
           // The reply names neither the address tried nor the bots this host runs.
           replyText = BOT_UNKNOWN_REPLY;
