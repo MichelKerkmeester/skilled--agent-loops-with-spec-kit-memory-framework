@@ -12,8 +12,8 @@
 // names the request that is already queued. An event's fields reach a prompt
 // only through renderEventFields, which renders the fields an allow-list
 // names and drops every other one. An event start's filter is read here too,
-// by eventMatchesStart, so the intake and the checker share one rule for
-// which event a start takes.
+// by eventMatchesStart, so every producer that takes an event uses one rule
+// for which event a start takes.
 
 import { createHash } from 'node:crypto';
 import { isAbsolute } from 'node:path';
