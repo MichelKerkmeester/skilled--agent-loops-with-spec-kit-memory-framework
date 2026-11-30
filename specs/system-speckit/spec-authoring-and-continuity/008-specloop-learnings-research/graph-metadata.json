@@ -18,6 +18,7 @@
       "research what system spec kit can learn",
       "specloop learnings research plan",
       "specloop learnings research tasks",
+      "008-specloop-learnings-research operator decisions",
       "specloop learnings research implementation summary"
     ],
     "key_topics": [
@@ -30,9 +31,9 @@
       "learn",
       "plan",
       "tasks",
-      "implementation",
-      "summary",
-      "keeps"
+      "008-specloop-learnings-research",
+      "operator",
+      "decisions"
     ],
     "importance_tier": "normal",
     "status": "in_progress",
@@ -40,9 +41,12 @@
       "spec.md",
       "plan.md",
       "tasks.md",
+      "decision-record.md",
       "implementation-summary.md",
       "research/research.md",
       "001-carried-by-rule/spec.md",
+      "002-decision-worklist/spec.md",
+      "002-decision-worklist/tasks.md",
       "research/inbox.jsonl",
       "templates/core/spec.md.tmpl",
       "templates/addons/acceptance-criteria.md.tmpl",
@@ -53,10 +57,7 @@
       "runtime/cli/utils/input-normalizer.ts",
       "runtime/cli/continuity/generate-context.ts",
       "references/memory/memory-system.md",
-      "references/structure/folder-routing.md",
-      "references/structure/folder-structure.md",
-      "research/iterations/iteration-001.md",
-      "research/deltas/iter-001.jsonl"
+      "references/structure/folder-routing.md"
     ],
     "entities": [
       {
@@ -75,6 +76,12 @@
         "name": "tasks.md",
         "kind": "doc",
         "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
         "source": "derived"
       },
       {
@@ -156,24 +163,6 @@
         "source": "derived"
       },
       {
-        "name": "folder-structure.md",
-        "kind": "doc",
-        "path": "references/structure/folder-structure.md",
-        "source": "derived"
-      },
-      {
-        "name": "iteration-001.md",
-        "kind": "doc",
-        "path": "research/iterations/iteration-001.md",
-        "source": "derived"
-      },
-      {
-        "name": "iter-001.jsonl",
-        "kind": "file",
-        "path": "research/deltas/iter-001.jsonl",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -202,26 +191,40 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Change Type",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "specloop keeps a living product spec with checked links and a review loop, and the spec kit had no evidence-cited answer to which of its ideas would improve the kit and which would break it",
     "created_at": "2026-11-30T06:45:58Z",
-    "last_save_at": "2026-11-30T13:39:37.227Z",
+    "last_save_at": "2026-11-30T13:46:23.402Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "decision-record.md",
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:aafc99a9a49ea54637e5b809c0ba9517a3386a694a7f4bb5190f13896972c8a6",
+    "source_fingerprint": "sha256:54b020feb590b0e562884bdaafd9fcf4b38b439a4d0363ed5027cb8716e697c2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "a3b9fd85e7aa5f1ab6fcf0d86430ea40d7791176a7c48efb0a78ff6e199f2a05",
       "plan.md": "db7caa54bee6cbf494772ea5de864e418f69e2b9eba8dcc396916507de2df30d",
       "tasks.md": "71bfa6723f3e6a3d6eae3fccec0c9b2b8fa9a9934c5f80e916049915fba9f0aa",
+      "decision-record.md": "d86c48afa90f87b950505f81e3d8c51979eb0c560767813dcd80e0ecfdc75497",
       "implementation-summary.md": "f918ab002c6f822f5e5d0ee575010480e52bd9326fcbddc318af197305b50d4a",
       "research/research.md": "2b890cc55f38a62346971a9190a0767225965fa32bd956433880e04499ad113b"
     },
