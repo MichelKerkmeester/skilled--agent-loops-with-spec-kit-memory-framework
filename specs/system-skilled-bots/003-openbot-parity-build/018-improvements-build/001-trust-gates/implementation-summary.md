@@ -93,7 +93,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Decision | Why |
 |----------|-----|
-| `mayStartFromChat` in `channel-link.ts` gates every chat transport | Every `enqueueFromCheckout(` call in Telegram, Slack, WhatsApp and Signal calls it first, and a refusal queues nothing and sends `M14`. The terminal transport stays ungated because its actor is the OS user, which is the operator |
+| `mayStartFromChat` in `channel-link.ts` gates every chat transport | Every `enqueueFromCheckout(` call in Telegram, Slack, WhatsApp and Signal calls it first, and a refusal queues nothing and sends `M24`, or `M17` when the host has no roster. The terminal transport stays ungated because its actor is the OS user, which is the operator |
 | `unlinkChannel` drops the channel's pending link code | The pending code is the only thing unlink drops, because a lockout stays |
 | Roster writes hold the lock that `links.json` writes hold | Two roster writes at once both land |
 | `REQUEST_UNTRUSTED_LABEL` in `dispatch.ts` wraps the request text of every queued request whose `source` is not `answer` | Its wording copies the second sentence of `MEMORY_LABEL` |

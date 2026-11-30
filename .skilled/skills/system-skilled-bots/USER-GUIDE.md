@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # Skilled Bots User Guide
@@ -957,9 +957,9 @@ Without a roster, `bots channel link` refuses before it writes anything:
 bots: channel-roster-missing: add an owner first
 ```
 
-That line exits 4. A chat answer meets two more refusals. An actor the roster does not name reads `<actor> is not an owner or member of this host's roster, so the answer was not recorded.` A host with no roster at all reads `The host has no roster, so answers from a chat are refused. The operator runs bots channel roster add <name> --role owner.`
+That line exits 4. A chat answer meets two more refusals. An actor the roster does not name reads `<actor> is not an owner or member of this host's roster, so the answer was not recorded.` A host with no roster at all reads `The host has no roster, so answers from a chat are refused. The operator runs bots channel roster add <name> --role owner.` A chat line that tries to start a run from such an actor reads `<actor> is not an owner or member of this host's roster, so no run was started.` With no roster a run start gets the same no-roster line as an answer.
 
-The roster decides who may answer and who may start a run. The link decides which chats may speak, and the two are separate. Removing a member stops their answers and their runs and leaves their chat linked, so a message from that chat queues nothing and gets the reply above. `bots channel unlink <channel>` is the verb that removes a channel's chats.
+The roster decides who may answer and who may start a run. The link decides which chats may speak, and the two are separate. Removing a member stops their answers and their runs and leaves their chat linked, so a message from that chat queues nothing and gets the run-start reply above. `bots channel unlink <channel>` is the verb that removes a channel's chats.
 
 ### 7.2 Link and unlink
 

@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Architecture: system-skilled-bots
@@ -275,7 +275,7 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 | `runtime/lib/event-intake.ts` and `runtime/lib/event-adapters.ts` | The loopback event listener and one adapter row per provider | `bots intake listen` | `[planned: event-intake]` |
 | `runtime/lib/run-history.ts` | Reads run records for the run list | `bots runs` | `[planned: record-provenance]` |
 
-**Calls the trust gates added.** The Telegram, Slack, WhatsApp and Signal transports call `mayStartFromChat` first, before the address check and before their one `enqueueFromCheckout(` call, so a chat line from an actor the roster does not name queues nothing and gets reply `M14` whatever bot it names (`runtime/lib/channel-telegram.ts:541`, `runtime/lib/channel-link.ts:118`). `dispatch.ts` wraps the request text of every queued request whose source is not `answer` in a request block, the label `REQUEST_UNTRUSTED_LABEL` and the escaped text (`runtime/lib/dispatch.ts:544`). `renderEventFields` is the only path from an event field to a prompt (`runtime/lib/request-record.ts:256`) `[built: trust-gates]`.
+**Calls the trust gates added.** The Telegram, Slack, WhatsApp and Signal transports call `mayStartFromChat` first, before the address check and before their one `enqueueFromCheckout(` call, so a chat line from an actor the roster does not name queues nothing and gets reply `M24`, or `M17` when the host has no roster, whatever bot it names (`runtime/lib/channel-telegram.ts:541`, `runtime/lib/channel-link.ts:121`). `dispatch.ts` wraps the request text of every queued request whose source is not `answer` in a request block, the label `REQUEST_UNTRUSTED_LABEL` and the escaped text (`runtime/lib/dispatch.ts:544`). `renderEventFields` is the only path from an event field to a prompt (`runtime/lib/request-record.ts:256`) `[built: trust-gates]`.
 
 **Planned calls between modules.**
 
@@ -346,7 +346,7 @@ A run folder is the one piece of bot state inside the Skilled tree: `.skilled/sk
 | `receipts/<run id>/` | `runner.ts`, for the dispatch receipts | `runtime/lib/state-root.ts:285` |
 | `deliveries/` | `delivery.ts` | `runtime/lib/state-root.ts:295` |
 | `channels/config.json`, `channels/seen/`, `channels/listen-<channel>.lease` | `channel.ts` | `runtime/lib/channel.ts:664` |
-| `channels/links.json` and `operators.json` | `channel-link.ts` | `runtime/lib/channel-link.ts:395`, `runtime/lib/channel-link.ts:136` |
+| `channels/links.json` and `operators.json` | `channel-link.ts` | `runtime/lib/channel-link.ts:398`, `runtime/lib/channel-link.ts:139` |
 | `channels/approvals.json` | `channel-approval.ts` | `runtime/lib/channel-approval.ts:306` |
 | `channels/queue/` and `channels/sent/` | `channel-queue.ts` | `runtime/lib/channel-queue.ts:305` |
 | `drain-backoff.json` and `agent-logs/` | `installer.ts` | `runtime/lib/state-root.ts:327`, `runtime/lib/state-root.ts:336` |
@@ -508,14 +508,14 @@ Five paths carry almost everything the system does. Each one starts outside a bo
                                    answerItem         mayStartFromChat: is the actor on the roster?
                                    (surface channel)  │ yes                       │ no
                                                       ▼                           ▼
-                                              append to the conversation,         reply M14, no run
+                                              append to the conversation,         reply M24 (M17 with no roster), no run
                                               queue one run with source chat
                                                                │
                                                                ▼
                                               the reply is queued to the same chat
 ```
 
-**Inbound path (`bots channel listen`):** a transport reads a message, resolves its link, then either answers a held prompt or queues one run (`runtime/lib/channel-telegram.ts:442`, `runtime/lib/channel-telegram.ts:491`, `runtime/lib/channel-telegram.ts:553`). A linked actor the roster no longer names gets reply `M14` and starts nothing (`runtime/lib/channel-telegram.ts:541`). The event id is the channel name and the message id, so a redelivered message is a duplicate (`runtime/lib/channel-telegram.ts:559`).
+**Inbound path (`bots channel listen`):** a transport reads a message, resolves its link, then either answers a held prompt or queues one run (`runtime/lib/channel-telegram.ts:442`, `runtime/lib/channel-telegram.ts:491`, `runtime/lib/channel-telegram.ts:554`). A linked actor the roster no longer names gets reply `M24`, or `M17` when the host has no roster, and starts nothing (`runtime/lib/channel-telegram.ts:541`). The event id is the channel name and the message id, so a redelivered message is a duplicate (`runtime/lib/channel-telegram.ts:560`).
 
 **Outbound path:** `delivery.ts` and the transports put each message into the send queue, and a drain sends every due entry once. An entry that may have landed is never resent (`runtime/lib/channel-queue.ts:305`, `runtime/lib/channel-queue.ts:597`).
 
@@ -618,12 +618,12 @@ A channel is a chat network a conversation can travel over. `channel.ts` defines
 | `channel-telegram.ts` | Long polling of the Bot API | Outbound only | `runtime/lib/channel-telegram.ts:49`, `runtime/lib/channel-telegram.ts:267` |
 | `channel-slack.ts` | Socket Mode over one outbound socket, with an app token and a bot token | Outbound only | `runtime/lib/channel-slack.ts:48`, `runtime/lib/channel-slack.ts:255` |
 | `channel-signal.ts` | A local `signal-cli` daemon | Loopback, `127.0.0.1:8080` | `runtime/lib/channel-signal.ts:59`, `runtime/lib/channel-signal.ts:194` |
-| `channel-whatsapp.ts` | A webhook listener that checks the signature header of each request | Loopback bind, `127.0.0.1:8787`. The operator supplies the public route today | `runtime/lib/channel-whatsapp.ts:54`, `runtime/lib/channel-whatsapp.ts:57`, `runtime/lib/channel-whatsapp.ts:785` |
+| `channel-whatsapp.ts` | A webhook listener that checks the signature header of each request | Loopback bind, `127.0.0.1:8787`. The operator supplies the public route today | `runtime/lib/channel-whatsapp.ts:54`, `runtime/lib/channel-whatsapp.ts:57`, `runtime/lib/channel-whatsapp.ts:786` |
 | `channel-terminal.ts` | Lines on stdin | None | `runtime/lib/channel-terminal.ts:180` |
 
 - **Listeners.** `bots channel listen <channel>` takes the listen lease, probes the transport, starts it and drains the send queue on a 60-second tick. One listener per channel can hold the lease (`.skilled/bin/bots.cjs:1446`, `.skilled/bin/bots.cjs:1509`, `.skilled/bin/bots.cjs:1493`).
-- **Links.** `bots channel link` prints a one-time code. A chat that sends the code back is linked to an actor, and a limited number of wrong codes locks the chat out (`runtime/lib/channel-link.ts:395`, `runtime/lib/channel-link.ts:593`, `runtime/lib/channel-link.ts:549`).
-- **The roster.** `operators.json` names one owner and its members. `bots channel roster` is the only way to write it (`runtime/lib/channel-link.ts:136`, `runtime/lib/channel-link.ts:54`).
+- **Links.** `bots channel link` prints a one-time code. A chat that sends the code back is linked to an actor, and a limited number of wrong codes locks the chat out (`runtime/lib/channel-link.ts:398`, `runtime/lib/channel-link.ts:596`, `runtime/lib/channel-link.ts:552`).
+- **The roster.** `operators.json` names one owner and its members. `bots channel roster` is the only way to write it (`runtime/lib/channel-link.ts:139`, `runtime/lib/channel-link.ts:54`).
 - **Prompts in a chat.** A parked question sent to a chat is indexed, so a short reply can be matched to the item it answers (`runtime/lib/channel-approval.ts:306`, `runtime/lib/channel-approval.ts:538`).
 - **The send queue.** Every outbound message is a file with a state: queued, sending, delivered, failed or unknown. A message whose send may have landed is never sent again (`runtime/lib/channel-queue.ts:305`, `runtime/lib/channel-queue.ts:48`).
 
@@ -641,7 +641,7 @@ A channel is a chat network a conversation can travel over. `channel.ts` defines
 
 The tunnel and the daemon jobs are `[planned: channel-setup]`. Neither setup module binds a public address. The event listener binds `127.0.0.1` as well and answers a health request `[planned: event-intake]`.
 
-A chat may start a run only when `mayStartFromChat` allows the actor, and an unlink drops the channel's pending link code (`runtime/lib/channel-link.ts:118`, `runtime/lib/channel-link.ts:466`) `[built: trust-gates]`. Other planned channel changes: `bots channel list` reports whether each listener is up, the prompts a chat holds and the actors a chat refused `[planned: channel-health]`. An answered prompt is edited in place on Slack and Telegram, and Slack replies stay in one thread per run `[planned: channel-messages]`.
+A chat may start a run only when `mayStartFromChat` allows the actor, and an unlink drops the channel's pending link code (`runtime/lib/channel-link.ts:121`, `runtime/lib/channel-link.ts:469`) `[built: trust-gates]`. Other planned channel changes: `bots channel list` reports whether each listener is up, the prompts a chat holds and the actors a chat refused `[planned: channel-health]`. An answered prompt is edited in place on Slack and Telegram, and Slack replies stay in one thread per run `[planned: channel-messages]`.
 
 ### The terminal app and its CLI boundary
 
@@ -710,7 +710,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 | `/doctor:bots` | `scripts/bot-check.cjs` | Read a repository's `bots/` folder and name each failed invariant. Exit 0 passes, 1 names a failed invariant, 2 is a usage or setup fault | Read-only, so a failure changes nothing | `.skilled/commands/doctor/bots.md:33`, `scripts/bot-check.cjs:115` |
 | launchd | The two job kinds in section 4 | Start `bots run` or `bots drain --scheduled` with a pinned environment | A job that dies before the runner writes a record still leaves its output in `agent-logs/` | `runtime/lib/state-root.ts:336` |
 | The terminal app | Seven CLI calls, listed in section 4 | Read four payloads and a transcript, answer an item and send a chat message | A failed read shows its first stderr line. A read times out after 10 seconds and a write after 30 | `.skilled/crates/bots-tui/src/cli.rs:69` |
-| A chat network | A transport inside `bots channel listen` | Link a chat, answer a prompt the chat holds or start one run | A direct chat with no link can only pair by sending back the one-time code. Anything else from it is dropped | `runtime/lib/channel-link.ts:528` |
+| A chat network | A transport inside `bots channel listen` | Link a chat, answer a prompt the chat holds or start one run | A direct chat with no link can only pair by sending back the one-time code. Anything else from it is dropped | `runtime/lib/channel-link.ts:531` |
 
 **What the runtime calls out to.**
 

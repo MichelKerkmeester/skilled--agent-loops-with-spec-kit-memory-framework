@@ -7,7 +7,7 @@ trigger_phrases:
   - "approval prompt text"
 importance_tier: "important"
 contextType: "implementation"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Channel message catalog
@@ -63,6 +63,7 @@ The samples use the screen's data set: identity `skilled-scratch/hello`, operato
 | M21 | Uncertain delivery | host stderr of `bots channel drain` | `bots.cjs` | None | channel, key | `golden/M21-delivery-unknown.txt` |
 | M22 | A message that names no bot this host runs | the chat that sent it | `channel.ts` table | None | none | `golden/M22-bot-unknown.txt` |
 | M23 | A bare reply while two prompts are open | a linked chat | `channel.ts` table | None | the open item ids | `golden/M23-reply-ambiguous.txt` |
+| M24 | A run start refused by the roster | a linked chat | `channel.ts` table | None | actor | `golden/M24-run-not-approver.txt` |
 
 The refusal rows are every refusal `contracts/refusals.md` section 3.10 lists that a person in a chat can cause, plus every `answerItem` refusal the `channel` surface can reach in `contracts/answer-seam.md` section 1: `item-answered-differently` and `item-busy`. `channel-signature`, `channel-daemon-unreachable`, `channel-listening` and `unsupported` have no chat row, because no person in a chat causes them. The first answers an HTTP request and the other three are host lines `refusals.md` already fixes as `bots: <reason>`.
 
@@ -144,7 +145,7 @@ Reason: maxDurationReached
 Record: <bots state>/skilled-scratch%2Fhello/records/20261125T193000Z-5e6f7a8b.json
 ```
 
-**M07** to **M23**, one line each:
+**M07** to **M24**, one line each:
 
 | ID | Text |
 |----|------|
@@ -165,6 +166,7 @@ Record: <bots state>/skilled-scratch%2Fhello/records/20261125T193000Z-5e6f7a8b.j
 | M21 | `bots: channel telegram: notice-20261125T210504Z-3f9d2b11-telegram is unknown: the send may have landed, so it is not retried` |
 | M22 | `This message names no bot this host runs. Start it with @ and the bot id, for example @digest Which channel?` |
 | M23 | `Two prompts are open in this chat, 20261125T210504Z-3f9d2b11 and 20261125T211204Z-7c1e9a40, so a bare reply answers neither. Answer on the host.` |
+| M24 | `mallory is not an owner or member of this host's roster, so no run was started.` |
 
 Rules for the varying fields:
 
@@ -172,6 +174,7 @@ Rules for the varying fields:
 - M12 counts down from 4 to 1. The fifth wrong code sends M13 instead, with 300 seconds.
 - M13 rounds the seconds left up to a whole number, so it never prints 0.
 - M14 names the linked actor, never the chat's display name, so a chat cannot claim another person's name in the reply either.
+- M24 answers a run start where M14 answers an answer, and a run start on a host with no roster gets M17.
 - M20 names the highest choice number of the newest open prompt in that conversation. On a prompt with no options every reply `reply-grammar.md` accepts is a choice, so M20 is never sent there.
 - M22 is sent for a message with no `@<bot-id>` address and for one whose address names no bot definition. It names neither, and it lists no bot, so a stranger learns nothing about the host.
 - M23 names the open item ids in the order their prompts were delivered, oldest first. It is sent when more than one delivered prompt is open in the conversation and the reply is a bare number, `YES` or `NO`, because none of the three says which prompt it means.
@@ -191,4 +194,4 @@ for r in channel-unlinked channel-locked answer-not-approver item-expired channe
 for f in $D/golden/*.txt; do id=$(basename "$f" | cut -c1-3); t=$(sed -n '1p' "$f"); rg -qF -- "$t" $D/message-catalog.md || echo "DRIFT $id"; done
 ```
 
-The first prints 40: 23 catalog rows and 17 one-line rows. The second prints 23. The two loops print nothing.
+The first prints 42: 24 catalog rows and 18 one-line rows. The second prints 24. The two loops print nothing.

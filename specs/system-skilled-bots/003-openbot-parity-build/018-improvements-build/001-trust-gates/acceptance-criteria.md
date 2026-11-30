@@ -64,7 +64,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given a chat line from an actor removed from the roster, When it arrives, Then no request is queued and the reply is `M14` | `vt channel-link.vitest.ts IO-02` prints `1` | Unmet | - |
+| AC-001 | REQ-001 | Given a chat line from an actor removed from the roster, When it arrives, Then no request is queued and the reply is `M24`, or `M17` when the host has no roster | `vt channel-link.vitest.ts IO-02` prints `1` | Unmet | - |
 | AC-002 | REQ-002 | Given every transport that queues a chat run, When it queues one, Then it calls the gate | `vt channel-conformance.vitest.ts IO-02` prints `1` | Unmet | - |
 | AC-003 | REQ-003 | Given a channel with a pending link code and two roster writes at once, When the channel is unlinked and both writes run, Then the pending code is dropped and both writes land | `vt channel-link.vitest.ts "IO-02 unlink"` and `vt channel-link.vitest.ts "IO-02 roster lock"` each print `1` | Unmet | - |
 | AC-004 | REQ-004 | Given a queued request with source `clickup` and one with source `answer`, When their prompts are composed, Then the `clickup` prompt holds the label around the request text and the `answer` prompt does not | `vt dispatch.vitest.ts WF-01` prints `1` | Unmet | - |

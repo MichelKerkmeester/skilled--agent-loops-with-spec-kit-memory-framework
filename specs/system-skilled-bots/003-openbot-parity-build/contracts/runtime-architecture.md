@@ -301,7 +301,7 @@ sequenceDiagram
     Tr->>Ap: resolve the action id or the reply through approvals.json
     Ap->>An: answerItem with the linked actor and the surface channel
   else any other text
-    Tr->>Lk: mayStartFromChat, refuse an actor the roster does not name with M14
+    Tr->>Lk: mayStartFromChat, refuse an actor the roster does not name with M24, or M17 when the host has no roster
     Tr->>Qu: enqueue a run request with the provider message id as event id
     Qu->>Dr: drained later with the untrusted conversation block as request prompt
     Dr->>Sq: delivery writes the reply or the approval prompt to the send queue

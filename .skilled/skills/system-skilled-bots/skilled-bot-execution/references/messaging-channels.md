@@ -10,7 +10,7 @@ trigger_phrases:
   - "whatsapp webhook channel"
 importance_tier: normal
 contextType: reference
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Bot Runs: Messaging Channels
@@ -50,7 +50,7 @@ $ bots channel link telegram --as grace
 bots: telegram link code 731406, valid for 5 minutes
 ```
 
-Then grace sends `731406` from her own chat, and `links.json` records `actor: "grace"` with her sender id. A member who cannot reach the host's state root cannot link until the shared-host packet lands the 0770 mode, and the roster row is what makes their chat an approver once they can. The same row is what lets the chat start a run, so a linked actor the roster no longer names queues nothing and is answered `M14`. The terminal is not gated this way, because its actor is the OS user.
+Then grace sends `731406` from her own chat, and `links.json` records `actor: "grace"` with her sender id. A member who cannot reach the host's state root cannot link until the shared-host packet lands the 0770 mode, and the roster row is what makes their chat an approver once they can. The same row is what lets the chat start a run, so a linked actor the roster no longer names queues nothing and is answered `M24`, or `M17` when the host has no roster. The terminal is not gated this way, because its actor is the OS user.
 
 A delivery target in a bot's definition names the chat a parked prompt goes to: `delivery.targets: ["telegram:81234567"]`, in the `<channel>:<address>` form `delivery.ts` already parses.
 

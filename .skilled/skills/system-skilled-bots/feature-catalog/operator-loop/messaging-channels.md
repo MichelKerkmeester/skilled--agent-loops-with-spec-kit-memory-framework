@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots channel"
   - "chat channel transports"
   - "answer a bot from chat"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Messaging channels
@@ -21,7 +21,7 @@ A team that works in a chat client answers where the question was asked instead 
 
 ## 2. HOW IT WORKS
 
-`bots channel link <channel>` prints a one-time code on the host that lasts five minutes. Sending it from the chat links that chat to the actor who ran the verb, and `bots channel roster` names the owner and the members. A message whose sender is not the person the chat linked is dropped in silence, and a line from a linked actor the roster does not name queues nothing and is answered `M14`.
+`bots channel link <channel>` prints a one-time code on the host that lasts five minutes. Sending it from the chat links that chat to the actor who ran the verb, and `bots channel roster` names the owner and the members. A message whose sender is not the person the chat linked is dropped in silence, and a line from a linked actor the roster does not name queues nothing, and it is answered `M24` when it tries to start a run or `M14` when it answers.
 
 Every prompt gets an approval index entry before it is sent, so a restart cannot lose the question a chat holds. Telegram and Slack show buttons and Signal, WhatsApp and the terminal take a numbered or YES or NO reply. A prompt holding a stored secret literal is withheld and never sent.
 

@@ -115,7 +115,7 @@ The parity rows this child builds, in the order section 8 step 1 of `016.004`'s 
 
 | D | Decision |
 |---|---|
-| D1 | `mayStartFromChat` in `channel-link.ts` decides whether a linked chat may start a run. Every `enqueueFromCheckout(` call in the four chat transports, Telegram, Slack, WhatsApp and Signal, calls it first. A refusal queues nothing and sends reply `M14`. `channel-terminal.ts:357` also calls `enqueueFromCheckout(`, and it is not gated, because its actor is the OS user, which is the operator |
+| D1 | `mayStartFromChat` in `channel-link.ts` decides whether a linked chat may start a run. Every `enqueueFromCheckout(` call in the four chat transports, Telegram, Slack, WhatsApp and Signal, calls it first. A refusal queues nothing and sends `M24`, or `M17` when the host has no roster. `channel-terminal.ts:357` also calls `enqueueFromCheckout(`, and it is not gated, because its actor is the OS user, which is the operator. Amended 2026-11-30 by the operator's answer recorded as Q044 in the parent decision-record: a refused run start sends the start-specific `M24` instead of `M14`, which stays for answers, and a host with no roster sends `M17`. |
 | D2 | `unlinkChannel` removes the channel's pending link code. A lockout stays |
 | D3 | Roster writes hold the lock that `links.json` writes hold |
 | D4 | `REQUEST_UNTRUSTED_LABEL` in `dispatch.ts` wraps the request text of every queued request whose `source` is not `answer`. Its wording copies the second sentence of `MEMORY_LABEL` |
@@ -163,7 +163,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | IO-02 | A chat line from an actor removed from the roster queues no request and is answered with `M14` | `vt channel-link.vitest.ts IO-02` prints `1` |
+| REQ-001 | IO-02 | A chat line from an actor removed from the roster queues no request and is answered with `M24`, or `M17` when the host has no roster | `vt channel-link.vitest.ts IO-02` prints `1` |
 | REQ-002 | IO-02 | Every transport that queues a chat run calls the gate | `vt channel-conformance.vitest.ts IO-02` prints `1` |
 | REQ-003 | IO-02 | Unlink drops the pending code, and two roster writes at once both land | `vt channel-link.vitest.ts "IO-02 unlink"` and `vt channel-link.vitest.ts "IO-02 roster lock"` each print `1` |
 | REQ-004 | WF-01 | The composed prompt of a queued request with source `clickup` holds the label around the request text, and one with source `answer` does not | `vt dispatch.vitest.ts WF-01` prints `1` |
@@ -222,7 +222,7 @@ None. Every requirement above is P0.
 - **NFR-P01**: A 400-character question draws every word at 80 by 24, because the overlay wraps to the panel width and the last option stays reachable.
 
 ### Security
-- **NFR-S01**: A chat line from an actor removed from the roster queues no request and is answered with `M14`, and the `enqueueFromCheckout(` call at `channel-terminal.ts:357` stays ungated because its actor is the OS user.
+- **NFR-S01**: A chat line from an actor removed from the roster queues no request and is answered with `M24`, or `M17` when the host has no roster, and the `enqueueFromCheckout(` call at `channel-terminal.ts:357` stays ungated because its actor is the OS user.
 
 ### Reliability
 - **NFR-R01**: Two roster writes at once both land, because roster writes hold the lock that `links.json` writes hold.
@@ -234,7 +234,7 @@ None. Every requirement above is P0.
 
 - Empty input: REQ-005, an event whose fields are all off the allow-list renders no field text, so the prompt holds only the label and the request text.
 - Maximum input: REQ-006, a 400-character question draws every word at 80 by 24, long options wrap and the last option is reachable.
-- Failure path: REQ-001, a chat line from an actor removed from the roster queues no request and is answered with `M14`.
+- Failure path: REQ-001, a chat line from an actor removed from the roster queues no request and is answered with `M24`, or `M17` when the host has no roster.
 <!-- /ANCHOR:edge-cases -->
 
 ---

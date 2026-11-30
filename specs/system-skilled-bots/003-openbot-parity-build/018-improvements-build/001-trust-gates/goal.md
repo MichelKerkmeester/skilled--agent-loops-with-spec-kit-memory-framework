@@ -41,7 +41,7 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | `mayStartFromChat` in `channel-link.ts` decides whether a linked chat may start a run. Every `enqueueFromCheckout(` call in the four chat transports, Telegram, Slack, WhatsApp and Signal, calls it first. A refusal queues nothing and sends reply `M14`. `channel-terminal.ts:357` also calls `enqueueFromCheckout(`, and it is not gated, because its actor is the OS user, which is the operator. |
+| D1 | `mayStartFromChat` in `channel-link.ts` decides whether a linked chat may start a run. Every `enqueueFromCheckout(` call in the four chat transports, Telegram, Slack, WhatsApp and Signal, calls it first. A refusal queues nothing and sends `M24`, or `M17` when the host has no roster. `channel-terminal.ts:357` also calls `enqueueFromCheckout(`, and it is not gated, because its actor is the OS user, which is the operator. Amended 2026-11-30 by the operator's answer recorded as Q044 in the parent decision-record: a refused run start sends the start-specific `M24` instead of `M14`, which stays for answers, and a host with no roster sends `M17`. |
 | D2 | `unlinkChannel` removes the channel's pending link code. A lockout stays. |
 | D3 | Roster writes hold the lock that `links.json` writes hold. |
 | D4 | `REQUEST_UNTRUSTED_LABEL` in `dispatch.ts` wraps the request text of every queued request whose `source` is not `answer`. Its wording copies the second sentence of `MEMORY_LABEL`. |

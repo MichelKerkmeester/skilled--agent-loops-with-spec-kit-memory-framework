@@ -198,7 +198,7 @@ Some checks below pass before the build by design. A doc guard reads this folder
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-017 [P0] D1's gate refuses a chat line from an actor off the roster and answers `M14`: `vt channel-link.vitest.ts IO-02` prints `1`
+- [ ] CHK-017 [P0] D1's gate refuses a chat line from an actor off the roster and answers `M24`, or `M17` when the host has no roster: `vt channel-link.vitest.ts IO-02` prints `1`
 - [ ] CHK-018 [P0] D4's label wraps the request text of a queued request whose source is not `answer`: `vt dispatch.vitest.ts WF-01` prints `1`
 - [ ] CHK-019 [P0] The child-write bar refuses every write verb inside a bot run (S4): `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`
 - [ ] CHK-020 [P1] D1 leaves `channel-terminal.ts:357` ungated, because its actor is the OS user. This is a regression guard that passes today and must still pass: `rg -n 'enqueueFromCheckout\(' $RT/lib/channel-terminal.ts` prints one line
