@@ -159,3 +159,21 @@ describe('WF-13 refuses a bot id that is not a valid id', () => {
     expect(existsSync(planted)).toBe(false);
   }, 120_000);
 });
+
+describe('WF-13 refuses a value that could change the frontmatter', () => {
+  it('refuses a value holding a line feed and writes nothing', () => {
+    const checkout = tempDir();
+    const result = run('commit-reviewer', checkout, '--param', 'bot_id=review-bot', '--param', 'branch=main\nsandbox: none');
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('FAIL: commit-reviewer: value-invalid: branch');
+    expect(existsSync(join(checkout, 'bots'))).toBe(false);
+  }, 120_000);
+
+  it('refuses a value holding a carriage return and writes nothing', () => {
+    const checkout = tempDir();
+    const result = run('commit-reviewer', checkout, '--param', 'bot_id=review-bot', '--param', 'branch=main\rsandbox: none');
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('FAIL: commit-reviewer: value-invalid: branch');
+    expect(existsSync(join(checkout, 'bots'))).toBe(false);
+  }, 120_000);
+});
