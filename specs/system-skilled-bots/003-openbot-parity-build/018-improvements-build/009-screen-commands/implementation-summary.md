@@ -50,7 +50,7 @@ Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
 
 ### Phase 9: screen-commands
 
-The screen runs operator verbs from its palette, filters and drills into lists, and greets a new repository with a check page. It becomes a place to act: a palette that runs those verbs, lists you can drive, a first-run page and a conversation picker.
+The screen runs operator verbs from its command menu, filters its lists and greets a new repository with a check page. It becomes a place to act: a palette that runs those verbs, lists you can drive, a first-run page and a conversation picker.
 
 ### Files Changed
 

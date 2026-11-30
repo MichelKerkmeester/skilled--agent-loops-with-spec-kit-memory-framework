@@ -33,7 +33,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** The screen runs operator verbs from its palette, filters and drills into lists, and greets a new repository with a check page, as phase 9 of the 018 improvements build.
+**Objective:** The screen runs operator verbs from its command menu, filters its lists and greets a new repository with a check page, as phase 9 of the 018 improvements build.
 
 ### Decisions
 

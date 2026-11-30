@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 9: screen-commands"
-description: "The screen runs operator verbs from its palette, filters and drills into lists, and greets a new repository with a check page."
+description: "The screen runs operator verbs from its command menu, filters its lists and greets a new repository with a check page."
 trigger_phrases:
   - "screen commands"
   - "phase 9 screen commands"
@@ -80,7 +80,7 @@ This is **Phase 9** of the 018 improvements build, a phase parent with nineteen 
 An operator watching the screen can read state but cannot act on it, because the palette is not a command surface with run now, pause, resume, enable, disable, open item and go to bot. Lists on every tab cannot be filtered, drilled into, refreshed or moved through with the keyboard, and `?` opens no help view. A new repository gets no check page naming what is installed and what is missing, and the chat tab cannot list a bot's conversations or pick one.
 
 ### Purpose
-The screen runs operator verbs from its palette, filters and drills into lists, and greets a new repository with a check page.
+The screen runs operator verbs from its command menu, filters its lists and greets a new repository with a check page.
 <!-- /ANCHOR:problem -->
 
 <!-- ANCHOR:measured-behavior -->
@@ -109,8 +109,8 @@ The key-map line was re-run on 2026-11-30, after 016.004 merged as `7abc37ddf0d`
 ## 3. SCOPE
 
 ### In Scope
-- IO-12: Turn the palette into a command surface with operator verbs: run now, pause, resume, enable, disable, open item, go to bot
-- IO-25: List ergonomics on every tab: `/` filter, `Enter` drill-in from Activity and Routines, `r` refresh, `j` and `k`, and `?` as a help view
+- IO-12: Turn the palette into a command menu of the five operator verbs, run, pause, resume, enable and disable, each behind a confirm line
+- IO-25: List ergonomics on every tab: `j` and `k` move a list, `?` opens help and the menu command `filter <text>` filters it
 - IO-30: Add a first-run check page to the screen that names what is installed and what is missing
 - IO-33: List a bot's conversations and pick one on the chat tab
 - The eleven parity rows of section 8 step 3 of `016.004`'s `design/interaction-spec.md`, in the order it lands them: UI-02, UI-07, UI-17, UI-09, UI-26, UI-27, UI-32, UI-20, UI-19, UI-15 and UI-18. Under the parity key map `r` and `Enter` on Activity and Routines are not bound. The row filter of IO-25 is the menu command `filter <text>`, and the menu of IO-12 holds `filter` and the five verbs, so an item still opens with `Enter` in the inbox and a bot is still chosen with `b`
