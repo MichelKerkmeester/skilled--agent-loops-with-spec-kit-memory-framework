@@ -104,6 +104,30 @@ fn ui_05_enter_twice_sends_nothing_and_a_digit_picks_the_shown_row() {
     });
 }
 
+/// A digit on a row the view hides moves the cursor there and sends nothing.
+#[test]
+fn ui_05_a_digit_on_a_hidden_row_moves_the_cursor_and_sends_nothing() {
+    flow("ui-05-digit-hidden", "ok", |app, fx| {
+        let options: Vec<String> = (1..=12).map(|n| format!("option {n}")).collect();
+        land(app, long_item(options));
+        open(app, LONG);
+
+        assert_eq!(press(app, Key::Char('9')), None, "the digit sends no quit");
+        assert!(app.settle(SETTLE), "the digit sends nothing");
+        assert!(answers(fx).is_empty(), "{:?}", answers(fx));
+        assert_eq!(app.state.overlay_view.cursor, Some(8));
+        assert_eq!(phase(app), Some(Phase::Idle));
+
+        assert_eq!(
+            press(app, Key::Char('9')),
+            None,
+            "the second digit sends no quit"
+        );
+        assert!(app.settle(SETTLE), "the second digit lands");
+        assert_eq!(answers(fx), vec![answer_line(fx, "once", LONG, "option 9")]);
+    });
+}
+
 /// A choice list ends with the typed-answer row, and t opens it from either shape.
 #[test]
 fn ui_03_a_choice_list_ends_with_type_an_answer_and_t_sends_a_typed_line_once() {
@@ -154,11 +178,18 @@ fn ui_04_a_long_question_with_twelve_options_pages_and_picks_the_last_option() {
             assert!(text.contains(word), "{word} is not drawn");
         }
         assert!(!first[3].contains('↑'), "{}", first[3]);
-        assert!(first[19].contains('↓'), "{}", first[19]);
+        assert!(first[19].contains("↓9"), "{}", first[19]);
 
         press(app, Key::PageDown);
         let paged = draw(app);
-        assert!(paged[3].contains('↑'), "{}", paged[3]);
+        assert!(paged[3].contains("↑9"), "{}", paged[3]);
+        assert!(!paged[19].contains('↓'), "{}", paged[19]);
+
+        press(app, Key::PageUp);
+        assert_eq!(app.state.overlay_view.top, 0);
+        let back = draw(app);
+        assert!(back[19].contains("↓9"), "{}", back[19]);
+        assert!(!back[3].contains('↑'), "{}", back[3]);
 
         press(app, Key::Up);
         press(app, Key::Up);
@@ -176,6 +207,68 @@ fn ui_04_a_long_question_with_twelve_options_pages_and_picks_the_last_option() {
             answers(fx),
             vec![answer_line(fx, "once", LONG, "option 12")]
         );
+    });
+}
+
+/// Enter on a row only partly in view pages toward it and sends nothing.
+#[test]
+fn ui_04_enter_on_a_partly_shown_row_pages_and_sends_nothing() {
+    flow("ui-04-partly-shown", "ok", |app, fx| {
+        let long_option = format!(
+            "the long option {}",
+            (0..20)
+                .map(|index| format!("tail{index:02}"))
+                .collect::<Vec<String>>()
+                .join(" ")
+        );
+        let mut options: Vec<String> = (1..=12).map(|n| format!("option {n}")).collect();
+        options[4] = long_option;
+        land(app, long_item(options));
+        open(app, LONG);
+
+        for _ in 0..5 {
+            press(app, Key::Down);
+        }
+        assert_eq!(app.state.overlay_view.cursor, Some(4));
+        press(app, Key::PageUp);
+        assert_eq!(
+            app.state.overlay_view.cursor,
+            Some(4),
+            "the page keeps a row it still partly shows"
+        );
+
+        let top = app.state.overlay_view.top;
+        assert_eq!(press(app, Key::Enter), None, "the Enter sends no quit");
+        assert!(app.settle(SETTLE), "the Enter sends nothing");
+        assert!(answers(fx).is_empty(), "{:?}", answers(fx));
+        assert_ne!(
+            app.state.overlay_view.top, top,
+            "the view pages toward the row"
+        );
+    });
+}
+
+/// Paging a cursor's row out of view drops the cursor, and Enter then sends nothing.
+#[test]
+fn ui_04_paging_a_cursor_row_out_of_view_drops_the_cursor() {
+    flow("ui-04-page-drops-cursor", "ok", |app, fx| {
+        let options: Vec<String> = (1..=13).map(|n| format!("option {n}")).collect();
+        land(app, long_item(options));
+        open(app, LONG);
+
+        press(app, Key::Down);
+        assert_eq!(app.state.overlay_view.cursor, Some(0));
+        for _ in 0..3 {
+            if app.state.overlay_view.cursor.is_none() {
+                break;
+            }
+            press(app, Key::PageDown);
+        }
+        assert_eq!(app.state.overlay_view.cursor, None);
+
+        assert_eq!(press(app, Key::Enter), None, "the Enter sends no quit");
+        assert!(app.settle(SETTLE), "the Enter sends nothing");
+        assert!(answers(fx).is_empty(), "{:?}", answers(fx));
     });
 }
 

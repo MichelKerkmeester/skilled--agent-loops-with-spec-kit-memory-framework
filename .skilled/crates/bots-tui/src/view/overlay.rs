@@ -320,7 +320,7 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. TESTS
+// 5. TESTS
 // ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
@@ -746,10 +746,11 @@ mod tests {
             );
         }
         assert!(!drawn[3].contains('\u{2191}'), "{}", drawn[3]);
-        assert!(drawn[19].contains('\u{2193}'), "{}", drawn[19]);
+        assert!(drawn[19].contains("\u{2193}9"), "{}", drawn[19]);
 
         crate::state::on_key(&mut state, Key::PageDown);
         let drawn = rows_with(&state, 80, 24);
-        assert!(drawn[3].contains('\u{2191}'), "{}", drawn[3]);
+        assert!(drawn[3].contains("\u{2191}9"), "{}", drawn[3]);
+        assert!(!drawn[19].contains('\u{2193}'), "{}", drawn[19]);
     }
 }
