@@ -486,7 +486,13 @@ export function buildBotPrompt(input: {
   skillBlocks?: readonly string[];
   /** A queued request's own text, joined under REQUEST_PROMPT_HEADER after the body. */
   requestPrompt?: string | null;
-  /** The queued request's source. Every source but answer has its text wrapped as untrusted data, and an absent source counts as not answer. */
+  /**
+   * The queued request's source. Every source but answer has its text wrapped
+   * as untrusted data, and an absent source counts as not answer. Only a
+   * caller composing an answer's own text may pass answer. The runner never
+   * passes a queued run request's own source, because any producer can name
+   * its source answer and its text would then skip the untrusted label.
+   */
   requestSource?: string | null;
   /** True for a request that carries a conversation block, which is the only prompt the budget may cut. */
   conversation?: boolean;
