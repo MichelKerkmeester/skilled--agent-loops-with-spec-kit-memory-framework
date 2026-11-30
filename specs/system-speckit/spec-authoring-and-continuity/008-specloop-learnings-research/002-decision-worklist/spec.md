@@ -22,7 +22,7 @@ contextType: "planning"
 |-------|-------|
 | **Level** | 1 |
 | **Priority** | P2 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-11-30 |
 | **Branch** | `worktrees/612-decision-worklist-plan` |
 | **Parent Spec** | ../spec.md |

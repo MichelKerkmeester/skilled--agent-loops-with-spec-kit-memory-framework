@@ -128,7 +128,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
 | 1 | 001-carried-by-rule/ | Warn-tier `DECISION_CARRIED_BY` rule: each operator decision's Carried by cell must name a real task id, requirement id or packet doc | Complete |
-| 2 | 002-decision-worklist/ | Read-only worklist of recorded operator decisions whose referent is unlinked or unresolved, built on phase 1's helper | Draft |
+| 2 | 002-decision-worklist/ | Read-only worklist of recorded operator decisions whose referent is unlinked or unresolved, built on phase 1's helper | Complete |
 
 ### Phase Transition Rules
 

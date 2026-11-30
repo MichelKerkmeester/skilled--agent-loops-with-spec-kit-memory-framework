@@ -17,6 +17,7 @@
       "list unlinked operator decisions",
       "decision worklist plan",
       "decision worklist tasks",
+      "002-decision-worklist operator decisions",
       "decision worklist implementation summary"
     ],
     "key_topics": [
@@ -29,26 +30,33 @@
       "decisions",
       "plan",
       "tasks",
+      "002-decision-worklist",
       "implementation",
-      "summary",
-      "decisioncarriedby"
+      "summary"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "decision-record.md",
       "implementation-summary.md",
-      "runtime/cli/rules/check-decision-carried-by-helper.mjs",
-      "runtime/cli/tests/decision-carried-by-rule.vitest.ts",
+      ".skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs",
+      ".skilled/skills/system-spec-kit/runtime/cli/tests/decision-worklist.vitest.ts",
+      ".skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by-helper.mjs",
+      ".skilled/skills/system-spec-kit/runtime/cli/tests/decision-carried-by-rule.vitest.ts",
       "runtime/cli/spec/README.md",
       "references/validation/validation-rules.md",
+      "feature-catalog/tooling-and-scripts/decision-worklist.md",
       "feature-catalog/feature-catalog.md",
+      "manual-testing-playbook/tooling-and-scripts/decision-worklist.md",
       "manual-testing-playbook/manual-testing-playbook.md",
-      ".skilled/skills/system-spec-kit/vitest.config.ts",
-      "runtime/cli/spec/suggest-subtracks.mjs",
-      ".skilled/commands/speckit/save.md"
+      "changelog/v2.16.0.0.md",
+      "runtime/cli/rules/check-decision-carried-by-helper.mjs",
+      "runtime/cli/spec/decision-worklist.mjs",
+      "runtime/cli/tests/decision-worklist.vitest.ts",
+      "runtime/cli/tests/decision-carried-by-rule.vitest.ts"
     ],
     "entities": [
       {
@@ -70,21 +78,39 @@
         "source": "derived"
       },
       {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
         "source": "derived"
       },
       {
+        "name": "decision-worklist.mjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "decision-worklist.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/tests/decision-worklist.vitest.ts",
+        "source": "derived"
+      },
+      {
         "name": "check-decision-carried-by-helper.mjs",
         "kind": "file",
-        "path": "runtime/cli/rules/check-decision-carried-by-helper.mjs",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by-helper.mjs",
         "source": "derived"
       },
       {
         "name": "decision-carried-by-rule.vitest.ts",
         "kind": "test",
-        "path": "runtime/cli/tests/decision-carried-by-rule.vitest.ts",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/tests/decision-carried-by-rule.vitest.ts",
         "source": "derived"
       },
       {
@@ -100,6 +126,12 @@
         "source": "derived"
       },
       {
+        "name": "decision-worklist.md",
+        "kind": "doc",
+        "path": "feature-catalog/tooling-and-scripts/decision-worklist.md",
+        "source": "derived"
+      },
+      {
         "name": "feature-catalog.md",
         "kind": "doc",
         "path": "feature-catalog/feature-catalog.md",
@@ -112,21 +144,9 @@
         "source": "derived"
       },
       {
-        "name": "vitest.config.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-spec-kit/vitest.config.ts",
-        "source": "derived"
-      },
-      {
-        "name": "suggest-subtracks.mjs",
-        "kind": "file",
-        "path": "runtime/cli/spec/suggest-subtracks.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "save.md",
+        "name": "v2.16.0.0.md",
         "kind": "doc",
-        "path": ".skilled/commands/speckit/save.md",
+        "path": "changelog/v2.16.0.0.md",
         "source": "derived"
       },
       {
@@ -182,38 +202,28 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Test Files",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Pattern Read",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The `DECISIONCARRIEDBY` rule warns inside one packet's validation run, so an operator who wants every decision that no task or doc carries has to loop the helper over 968 decision records by hand",
     "created_at": "2026-11-30T07:32:16Z",
-    "last_save_at": "2026-11-30T12:58:30.974Z",
+    "last_save_at": "2026-11-30T15:27:05.662Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "plan.md",
       "tasks.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:54357e90b30d6a2324513016ce3429c6995c12e00c81b3e96d06465829dfde07",
+    "source_fingerprint": "sha256:da73a413062cf39e5a10294a09448be4eda41b3764758f2291725c794cc9fb15",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "fb43b4a21109df3ccc927ef31ccc3e166ad40a4396bdb365d55d8a670a6cd4ef",
+      "spec.md": "8182933d72f46c428750b69861490c19fde6f6a4d2c79e588ea2fdf2c5084d31",
       "plan.md": "a263bd5b04ef57ca8324e9e39bcc8d08130394f79633d7e723a7910cf55ced30",
-      "tasks.md": "f3df4cb9c9e3ededd7e2ff08fee76c618d9b8adeacec7b6c08333811814bf273",
-      "implementation-summary.md": "72df7a6842cfe260cd79fe9120603c4d8b2d38b3769c772b4610f2e3aae334e0"
+      "tasks.md": "2d7827faa0b6138f22f38e64a0b55681a97ada2964abe54144a91db65b079d3a",
+      "decision-record.md": "89ae8cc4c39341935c1eb012c764d966c787c1b4b30c8e3ae053df419afcbcb1",
+      "implementation-summary.md": "158ac057bbe0bd374466525d238366fe298b8f3cf0f13563c47a356bf4f817bb"
     },
     "last_active_at": null
   }
