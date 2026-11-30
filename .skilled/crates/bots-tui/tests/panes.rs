@@ -282,3 +282,70 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
         drawn[row]
     );
 }
+
+/// The composer's rules start at a body of six rows, so a body of five keeps the bare row.
+#[test]
+fn ui_25_the_rules_start_at_a_body_of_six_rows() {
+    // The body is the terminal's rows less the seven the bands take.
+    let state = composer_state(80, 12);
+    assert_eq!(state.body_rows(), 5, "80x12 leaves a body of five rows");
+    let drawn = draw_frame(&state, 80, 12, Options::default());
+    let row = draft_row(&drawn);
+    assert!(
+        drawn[row].starts_with("[hello] > "),
+        "a body of five rows does not keep the bare composer row: {:?}",
+        drawn[row]
+    );
+
+    let state = composer_state(80, 13);
+    assert_eq!(state.body_rows(), 6, "80x13 leaves a body of six rows");
+    let drawn = draw_frame(&state, 80, 13, Options::default());
+    let row = draft_row(&drawn);
+    assert!(
+        drawn[row].starts_with("> zq7"),
+        "a body of six rows does not frame the composer: {:?}",
+        drawn[row]
+    );
+    assert!(
+        drawn[row - 1].starts_with("\u{2500}\u{2500} hello "),
+        "the row above the composer is not the titled top rule: {:?}",
+        drawn[row - 1]
+    );
+}
+
+/// A body of one row holds the composer alone, so the pane title gives way to it.
+#[test]
+fn io_32_f113_a_one_row_body_draws_no_pane_title() {
+    let mut state = base(24, 8, Tab::Chat);
+    land(&mut state, Payload::Inbox(inbox_fixture()));
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    land(&mut state, Payload::Chat(chat_fixture()));
+    assert_eq!(state.body_rows(), 1, "24x8 leaves a body of one row");
+    assert_eq!(
+        state.chat_view.mode,
+        ChatMode::Main,
+        "the pane draws its transcript, not the composer's typing state"
+    );
+
+    let drawn = draw_frame(&state, 24, 8, Options::default());
+    let body = &drawn[3];
+    assert!(
+        !body.contains("Chat"),
+        "a body of one row draws the pane title: {body:?}"
+    );
+    assert!(
+        body.contains("[hello] >"),
+        "a body of one row does not draw the composer: {body:?}"
+    );
+
+    // A 24-wide composer row fills its row, so the title's tail is read where the title is longer
+    // than the composer row: a stale pane names its age, and no cell of that name may show.
+    land_stale(&mut state, Payload::Chat(chat_fixture()));
+    state.size = Size { cols: 80, rows: 8 };
+    let drawn = draw_frame(&state, 80, 8, Options::default());
+    assert_eq!(
+        drawn[3].trim_end(),
+        "[hello] > (Enter to type)",
+        "a body of one row keeps a cell of the pane title beside the composer"
+    );
+}

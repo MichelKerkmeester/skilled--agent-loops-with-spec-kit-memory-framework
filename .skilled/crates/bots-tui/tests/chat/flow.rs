@@ -484,6 +484,30 @@ fn ui_06_a_long_draft_draws_5_rows_and_counts_the_rest() {
     assert!(row.contains("omegaword"), "{row:?}");
 }
 
+/// A draft past the composer's rows takes them from the transcript window only while the window
+/// keeps three rows, so a body of eight rows still draws three transcript rows.
+#[test]
+fn ui_06_a_long_draft_leaves_three_transcript_rows() {
+    let mut state = base(80, 15);
+    land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = draft_of(700, "alphaword", "omegaword");
+    assert_eq!(state.body_rows(), 8, "80x15 leaves a body of eight rows");
+
+    let frame = draw_frame(&state, 80, 15);
+    let title = frame
+        .iter()
+        .position(|row| row.starts_with("Chat \u{b7} hello"))
+        .expect("the chat title is drawn");
+    let top = top_rule_row(&frame);
+    let transcript = &frame[title + 2..top];
+    assert_eq!(
+        transcript.len(),
+        3,
+        "the window keeps three transcript rows: {frame:#?}"
+    );
+}
+
 /// A paste joins its lines into the draft with one space each and never sends.
 #[test]
 fn paste_joins_lines_into_the_draft() {
