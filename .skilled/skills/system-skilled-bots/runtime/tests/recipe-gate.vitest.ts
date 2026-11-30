@@ -7,7 +7,7 @@
 // here rather than in an operator's repository.
 
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 
@@ -121,5 +121,41 @@ describe('WF-13 refuses a bot id that is not a valid id', () => {
   it('uses the same id rule as the runtime parser', () => {
     const helper = createRequire(import.meta.url)(HELPER) as { BOT_ID_PATTERN: RegExp };
     expect(String(helper.BOT_ID_PATTERN)).toBe(String(BOT_ID_PATTERN));
+  }, 120_000);
+
+  it('refuses a bots folder that is a link and writes nothing through it', () => {
+    const checkout = tempDir();
+    const away = tempDir();
+    symlinkSync(away, join(checkout, 'bots'));
+
+    const result = run('commit-reviewer', checkout, '--param', 'bot_id=review-bot');
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('FAIL: commit-reviewer: bot-path-outside');
+    expect(existsSync(join(away, 'review-bot'))).toBe(false);
+  }, 120_000);
+
+  it('refuses a bot folder that is a link and writes nothing through it', () => {
+    const checkout = tempDir();
+    const away = tempDir();
+    mkdirSync(join(checkout, 'bots'));
+    symlinkSync(away, join(checkout, 'bots', 'review-bot'));
+
+    const result = run('commit-reviewer', checkout, '--param', 'bot_id=review-bot');
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('FAIL: commit-reviewer: bot-path-outside');
+    expect(existsSync(join(away, 'BOT.md'))).toBe(false);
+  }, 120_000);
+
+  it('refuses a dangling BOT.md link and writes nothing at its target', () => {
+    const checkout = tempDir();
+    const away = tempDir();
+    const planted = join(away, 'planted.md');
+    mkdirSync(join(checkout, 'bots', 'review-bot'), { recursive: true });
+    symlinkSync(planted, join(checkout, 'bots', 'review-bot', 'BOT.md'));
+
+    const result = run('commit-reviewer', checkout, '--param', 'bot_id=review-bot');
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('FAIL: commit-reviewer: bot-path-outside');
+    expect(existsSync(planted)).toBe(false);
   }, 120_000);
 });

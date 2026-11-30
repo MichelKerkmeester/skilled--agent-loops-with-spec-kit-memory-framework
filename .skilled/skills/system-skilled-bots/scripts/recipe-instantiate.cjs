@@ -24,7 +24,7 @@
 'use strict';
 
 const { spawnSync } = require('node:child_process');
-const { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } = require('node:fs');
+const { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } = require('node:fs');
 const { tmpdir } = require('node:os');
 const { dirname, isAbsolute, join, relative, resolve } = require('node:path');
 
@@ -389,10 +389,21 @@ function main(argv) {
   if (fromBots.startsWith('..') || isAbsolute(fromBots)) {
     return refuseLine(recipeName, { reason: 'bot-path-outside', detail: target });
   }
+  // A link at any of these three steps would carry the write out of the checkout's bots folder.
+  for (const step of [botsDir, dirname(target), target]) {
+    let stats;
+    try {
+      stats = lstatSync(step);
+    } catch (error) {
+      if (error && error.code === 'ENOENT') continue;
+      throw error;
+    }
+    if (stats.isSymbolicLink()) return refuseLine(recipeName, { reason: 'bot-path-outside', detail: step });
+  }
   if (existsSync(target)) return refuseLine(recipeName, { reason: 'bot-exists', detail: target });
 
   mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, filled.value.text);
+  writeFileSync(target, filled.value.text, { flag: 'wx' });
   console.log(`WROTE: ${target}`);
   for (const command of filled.value.commands) console.log(`COMMAND: ${command}`);
   return 0;
