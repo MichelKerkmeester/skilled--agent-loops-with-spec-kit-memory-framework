@@ -15,10 +15,12 @@ import { parse as parseYaml } from 'yaml';
 import { EXECUTOR_KINDS, executorConfigSchema } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
 
 import { ISOLATION_VALUES } from './repo-config.js';
+import { EVENT_FIELD_PATH_PATTERN } from './request-record.js';
 import { parseRoutine, renderTrigger, routineDelivery } from './routine.js';
 import { parseSkillList } from './skills.js';
 
 import type { Isolation, RepoConfig, Result } from './repo-config.js';
+import type { EventField } from './request-record.js';
 import type { Routine } from './routine.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -26,17 +28,27 @@ import type { Routine } from './routine.js';
 // ───────────────────────────────────────────────────────────────────
 
 /** The trigger kinds a definition may declare. */
-export const TRIGGER_KINDS = ['cron', 'queue', 'git-hook', 'manual'] as const;
+export const TRIGGER_KINDS = ['cron', 'queue', 'git-hook', 'manual', 'event'] as const;
 
 /** One of the trigger kinds a definition may declare. */
 export type TriggerKind = (typeof TRIGGER_KINDS)[number];
+
+/** The sources an event start may name. A source outside this list is refused by name. */
+export const EVENT_SOURCES = ['clickup'] as const;
+
+/** One of the sources an event start may name. */
+export type EventSource = (typeof EVENT_SOURCES)[number];
+
+/** The most event types one event start may list. */
+export const EVENT_TYPES_MAX = 20;
 
 /** A trigger block, narrowed to the fields its kind carries. */
 export type Trigger =
   | { kind: 'cron'; expression: string }
   | { kind: 'queue'; name: string }
   | { kind: 'git-hook' }
-  | { kind: 'manual' };
+  | { kind: 'manual' }
+  | { kind: 'event'; source: EventSource; events: string[]; field: EventField | null };
 
 /** The deep-loop executor block. Keys past `kind` belong to the executor and pass through. */
 export interface RuntimeBlock {
@@ -108,6 +120,8 @@ export const SECRET_NAME_MAX = 64;
 
 const QUEUE_NAME_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const DOC_VERSION_PATTERN = /^\d+\.\d+\.\d+\.\d+$/;
+const EVENT_TYPE_MAX_LENGTH = 128;
+const EVENT_EQUALS_MAX_LENGTH = 256;
 
 const FRONTMATTER_KEYS = new Set([
   'id',
@@ -135,6 +149,7 @@ const TRIGGER_KEYS: Record<TriggerKind, readonly string[]> = {
   queue: ['kind', 'name'],
   'git-hook': ['kind'],
   manual: ['kind'],
+  event: ['kind', 'source', 'events', 'field'],
 };
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)([\s\S]*)$/;
@@ -162,6 +177,41 @@ export function isTriggerKind(value: unknown): value is TriggerKind {
   return TRIGGER_KINDS.includes(value as TriggerKind);
 }
 
+/**
+ * Validate an event start: a listed source, the event types it takes and at
+ * most one field that must equal a value. An event start renders no schedule,
+ * because the queue feeds it.
+ */
+function parseEventStart(raw: Record<string, unknown>): Result<Trigger> {
+  if (typeof raw.source !== 'string' || !(EVENT_SOURCES as readonly string[]).includes(raw.source)) {
+    return { ok: false, reason: 'routine-event-source-unknown', detail: `${String(raw.source)} is not one of ${EVENT_SOURCES.join(', ')}` };
+  }
+  const events = raw.events;
+  if (
+    !Array.isArray(events) ||
+    events.length === 0 ||
+    events.length > EVENT_TYPES_MAX ||
+    !events.every((type: unknown) => nonEmptyString(type) && type.length <= EVENT_TYPE_MAX_LENGTH)
+  ) {
+    return { ok: false, reason: 'trigger-events-invalid', detail: `expected 1 to ${EVENT_TYPES_MAX} event type names` };
+  }
+  let field: EventField | null = null;
+  if (raw.field !== undefined && raw.field !== null) {
+    if (!isPlainObject(raw.field)) return { ok: false, reason: 'trigger-field-invalid', detail: 'expected {path, equals}' };
+    const unknown = Object.keys(raw.field).find((key) => key !== 'path' && key !== 'equals');
+    if (unknown !== undefined) return { ok: false, reason: 'unknown-key', detail: `trigger.field.${unknown}` };
+    const { path, equals } = raw.field;
+    if (typeof path !== 'string' || !EVENT_FIELD_PATH_PATTERN.test(path)) {
+      return { ok: false, reason: 'trigger-field-invalid', detail: 'path: expected one to eight dotted segments of letters, digits, underscores or hyphens' };
+    }
+    if (!nonEmptyString(equals) || equals.length > EVENT_EQUALS_MAX_LENGTH) {
+      return { ok: false, reason: 'trigger-field-invalid', detail: `equals: expected a non-empty string of at most ${EVENT_EQUALS_MAX_LENGTH} characters` };
+    }
+    field = { path, equals };
+  }
+  return { ok: true, value: { kind: 'event', source: raw.source as EventSource, events: [...(events as string[])], field } };
+}
+
 /** Validate a trigger block against its kind's fields. */
 export function parseTrigger(raw: unknown): Result<Trigger> {
   if (raw === undefined || raw === null) return { ok: false, reason: 'missing-trigger' };
@@ -186,6 +236,8 @@ export function parseTrigger(raw: unknown): Result<Trigger> {
       return { ok: true, value: { kind: 'git-hook' } };
     case 'manual':
       return { ok: true, value: { kind: 'manual' } };
+    case 'event':
+      return parseEventStart(raw);
   }
 }
 

@@ -72,6 +72,17 @@ This phase lets you declare a workflow file, its steps and an event start, and c
 
 Not delivered yet. Z4 fills this section after the build.
 
+Base: afe33607c635d14e5f25215c5c313c38866d63d3
+
+T000 confirmed `018.017` (`aa8a3bbb016`), `018.001` (`9cf3ad843fa`) and `018.002` (`ba90ffa9651`) merged into `system-skilled-bots` before W1. On the base, `node .skilled/bin/bots.cjs workflow check` still prints `bots: unknown verb: workflow` and `TRIGGER_KINDS` still holds `cron`, `queue`, `git-hook` and `manual`, so the Measured Behavior gap shows.
+
+| Parked task | What frees it |
+|-------------|---------------|
+| The `bot-definition.md` brief of T003 | `018.005` merged |
+| T006, the `bots.cjs` verb | The surface set reaching this unit |
+| T008, the contracts and `lib/README.md` | The surface set reaching this unit |
+| Z1 and Z5 | The surface set reaching this unit |
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
@@ -81,6 +92,21 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 1 | `bot-definition.md` is `$SK/skilled-bot-creation/references/bot-definition.md` | The plan's bare name sat after `$SK/assets/`, but the file lives in the packet's `references/` folder: `ls $SK/bots-author/references/bot-definition.md` exits 0 at `ba5e43cfd1b` |
 | 2 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 3 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
+| 4 | T000 was run by the orchestrator, not a Vibe worker | It is a merge check and one `Base:` line, and the merge state is the orchestrator's to read |
+| 5 | `scripts/fixtures/README.md` gained the `workflow-clean` checkout and the seven defect rows | The README states the folder rule `bot-check.vitest.ts` enforces, so leaving it at three clean checkouts would make it false. The file is outside the surface set |
+| 6 | T004 ran as three briefs on `bot-check.cjs`: the workflow scan, the step checks and the two advisories | `workflow.event-source-unknown`, `workflow.needs-unknown` and `workflow.needs-cycle` come from `parseWorkflow`, so they print from the scan brief. The third brief holds the queue advisories |
+| 7 | The `WF-03` tests so far prove the file shape through `parseWorkflow` and `readWorkflow` | The exit 0 and exit 1 of `bots workflow check` need the verb, which T006 adds in the surface turn together with its CLI tests in `workflow.vitest.ts` |
+| 8 | `runCheck` takes an optional `seenLimit`, and the seen-folder test passes 2 with three markers through a child `node -e` call | The first version wrote 5001 markers. On this machine 5001 empty files take 28.6 s to create and 16.3 s to delete, so the shared cleanup hook timed out at 10 s. The command line takes no such flag, and the default stays `SEEN_FOLDER_ADVISORY_LIMIT`, 5000, which the test asserts. The fix ran on cli-pi as T005's one retry |
+
+### Shapes the briefs fixed
+
+| Item | Shape |
+|------|-------|
+| Workflow file | `bots/<workflow-id>.workflow.yaml`. The id is the file name without the suffix. Keys `what` (required prose), `start` (optional, one event start) and `steps` (a non-empty list) |
+| Step | `id` and `bot` in the bot id grammar, `precheck` compared for equality with the bot's `BOT.md` precheck, `needs` a list of step ids |
+| Event start | `{kind: event, source, events, field}`. `source` is one of `EVENT_SOURCES`, today `clickup`. `events` holds 1 to 20 names. `field` is optional, `{path, equals}`, with a path of one to eight dotted segments |
+| Filter and enqueue path | `eventMatchesStart` and `readEventPath` in `request-record.ts`. A matched event becomes a request through `buildRequest` with the start's source, so the key reads `clickup:<webhook_id>:<history_item_id>` |
+| Advisories | `workflow.quarantined-events` counts quarantined requests whose source is listed. `workflow.seen-folder-large` fires past `SEEN_FOLDER_ADVISORY_LIMIT`, 5000 markers. Both only read |
 
 <!-- /ANCHOR:how-delivered -->
 

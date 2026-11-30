@@ -76,7 +76,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit this child waits for by behaviour, `018.017`, `018.001` and `018.002`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [x] T000 Confirm every unit this child waits for by behaviour, `018.017`, `018.001` and `018.002`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -84,13 +84,13 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] `workflow.ts` reader and tests (`$RT/lib/workflow.ts`, `$RT/tests/workflow.vitest.ts`). Verify: `ls $RT/lib/workflow.ts $RT/tests/workflow.vitest.ts` exits 0, and `(cd $RT && npm run typecheck)` exits 0.
-- [ ] T002 [W1] [P] `definition.ts`, `routine.ts`, `request-record.ts` event start and tests (`$RT/lib/definition.ts`, `$RT/lib/routine.ts`, `$RT/lib/request-record.ts`, `$RT/tests/definition.vitest.ts`, `$RT/tests/routine.vitest.ts`). Verify: REQ-004 `vt definition.vitest.ts WF-07` prints `1` and `vt routine.vitest.ts WF-07` prints `1`.
-- [ ] T003 [W1] [P] `bot-template.txt` and `bot-definition.md` (`$SK/assets/bot-template.txt`, `$SK/skilled-bot-creation/references/bot-definition.md`). Verify: `rg -c -i 'workflow' $SK/assets/bot-template.txt` prints at least `1`, and `rg -c -i 'workflow' $SK/skilled-bot-creation/references/bot-definition.md` prints at least `1`.
-- [ ] T004 [W2] [P] `bot-check.cjs`, three briefs: workflow scan, step and needs checks, event checks (`$SK/scripts/bot-check.cjs`). Verify: REQ-005 `vt bot-check.vitest.ts WF-08` prints `1`.
-- [ ] T005 [W2] [P] Fixtures and `bot-check` tests (`$SK/scripts/fixtures/workflow-*`, `$RT/tests/bot-check.vitest.ts`). Verify: REQ-006 `ls -d $SK/scripts/fixtures/workflow-*/ | rg -c .` prints at least `7`.
+- [x] T001 [W1] [P] `workflow.ts` reader and tests (`$RT/lib/workflow.ts`, `$RT/tests/workflow.vitest.ts`). Verify: `ls $RT/lib/workflow.ts $RT/tests/workflow.vitest.ts` exits 0, and `(cd $RT && npm run typecheck)` exits 0.
+- [x] T002 [W1] [P] `definition.ts`, `routine.ts`, `request-record.ts` event start and tests (`$RT/lib/definition.ts`, `$RT/lib/routine.ts`, `$RT/lib/request-record.ts`, `$RT/tests/definition.vitest.ts`, `$RT/tests/routine.vitest.ts`). Verify: REQ-004 `vt definition.vitest.ts WF-07` prints `1` and `vt routine.vitest.ts WF-07` prints `1`.
+- [ ] T003 [W1] [P] `bot-template.txt` and `bot-definition.md` (`$SK/assets/bot-template.txt`, `$SK/skilled-bot-creation/references/bot-definition.md`). Verify: `rg -c -i 'workflow' $SK/assets/bot-template.txt` prints at least `1`, and `rg -c -i 'workflow' $SK/skilled-bot-creation/references/bot-definition.md` prints at least `1`. The `bot-template.txt` brief landed and its grep prints `1`. The `bot-definition.md` brief is parked until `018.005` merges, so the task stays open.
+- [x] T004 [W2] [P] `bot-check.cjs`, three briefs: workflow scan, step and needs checks, event checks (`$SK/scripts/bot-check.cjs`). Verify: REQ-005 `vt bot-check.vitest.ts WF-08` prints `1`.
+- [x] T005 [W2] [P] Fixtures and `bot-check` tests (`$SK/scripts/fixtures/workflow-*`, `$RT/tests/bot-check.vitest.ts`). Verify: REQ-006 `ls -d $SK/scripts/fixtures/workflow-*/ | rg -c .` prints at least `7`.
 - [ ] T006 [W3] [P] `bots.cjs` verb (`$B`). Verify: REQ-001 `vt workflow.vitest.ts WF-03` prints `1`, REQ-002 `vt workflow.vitest.ts WF-05` prints `1`, REQ-003 `vt workflow.vitest.ts "WF-05 precheck gate"` prints `1`, and REQ-008 `SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 | rg -c 'child-write-refused'` prints nothing while its first line is not `bots: unknown verb: workflow`.
-- [ ] T007 [W3] [P] Doctor presentation and router line (`.skilled/commands/doctor/bots.md`, `.skilled/commands/doctor/assets/doctor-bots-presentation.txt`). Verify: REQ-007 `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1`.
+- [x] T007 [W3] [P] Doctor presentation and router line (`.skilled/commands/doctor/bots.md`, `.skilled/commands/doctor/assets/doctor-bots-presentation.txt`). Verify: REQ-007 `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1`.
 - [ ] T008 [W3] [P] Contracts and `lib/README.md` (`$P/contracts/records.md`, `$P/contracts/cli-json.md`, `$P/contracts/refusals.md`, `$RT/lib/README.md`). Verify: `rg -c 'routine-event-source-unknown' $P/contracts/refusals.md` prints at least `1`, and `rg -c 'workflow check' $P/contracts/cli-json.md` prints at least `1`.
 <!-- /ANCHOR:phase-2 -->
 
@@ -171,10 +171,10 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:pre-impl -->
 ## Pre-Implementation
 
-- [ ] CHK-001 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
-- [ ] CHK-002 [P0] The Measured Behavior gap still shows on the merged code: `node $B workflow check 2>&1 | head -1` prints `bots: unknown verb: workflow`
-- [ ] CHK-003 [P0] `018.017`, `018.001` and `018.002` have merged into `system-skilled-bots` before W1 starts, and `018.005` before the first task that writes a file it owns
-- [ ] CHK-004 [P1] `rg -n "TRIGGER_KINDS" $RT/lib/*.ts | head -3` prints the four kinds `cron`, `queue`, `git-hook` and `manual` before T002 adds `event`
+- [x] CHK-001 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
+- [x] CHK-002 [P0] The Measured Behavior gap still shows on the merged code: `node $B workflow check 2>&1 | head -1` prints `bots: unknown verb: workflow`
+- [x] CHK-003 [P0] `018.017`, `018.001` and `018.002` have merged into `system-skilled-bots` before W1 starts, and `018.005` before the first task that writes a file it owns
+- [x] CHK-004 [P1] `rg -n "TRIGGER_KINDS" $RT/lib/*.ts | head -3` prints the four kinds `cron`, `queue`, `git-hook` and `manual` before T002 adds `event`
 <!-- /ANCHOR:pre-impl -->
 
 ---

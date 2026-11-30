@@ -50,6 +50,17 @@ Proceed, Change or Cancel?
 
 Show every finding line exactly as the checker prints it, one `PASS`, `FAIL`, `WARN` or `INFO` line each, with its invariant id.
 
+### Workflow Findings
+
+Show the lines whose invariant id starts with `workflow.` in their own block, directly under the bot findings, in the order the checker printed them. A workflow file is `bots/<workflow-id>.workflow.yaml`, and each of its lines names the file and, for a step, the step. When no line starts with `workflow.`, show `Workflow findings: none`.
+
+```text
+Workflow findings
+- [each PASS, FAIL, WARN or INFO line whose invariant id starts with workflow.]
+```
+
+To re-check the workflow files alone, run `bots workflow check`. It is read-only and runs the same checker.
+
 ### Success (checker exit 0)
 
 ```text
@@ -85,6 +96,7 @@ STATUS=FAIL ERROR="[named cause]"
 | Condition | Suggested Command | Reason |
 |-----------|-------------------|--------|
 | A FAIL line names a field | `/bots:create` | Edit the BOT.md field the invariant names |
+| A FAIL line names a `workflow.` invariant | `bots workflow check` | Fix the workflow file or the BOT.md the step names, then re-check the workflows alone |
 | The bots folder is clean | `/bots:status` | Read what the installed bots did |
 
 End interactive presentations with a single next-step prompt.

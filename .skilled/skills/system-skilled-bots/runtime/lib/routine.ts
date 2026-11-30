@@ -87,6 +87,10 @@ export function parseRoutine(raw: unknown, parseTrigger: TriggerParser): Result<
   for (const [index, entry] of rawStarts.entries()) {
     const parsed = parseTrigger(entry);
     if (!parsed.ok) {
+      // An unknown event source keeps its own name, so the author reads which source is not listed.
+      if (parsed.reason === 'routine-event-source-unknown') {
+        return { ok: false, reason: parsed.reason, detail: `starts[${index}]: ${parsed.detail ?? ''}` };
+      }
       return { ok: false, reason: 'routine-field-invalid', detail: `starts[${index}]: ${parsed.reason}` };
     }
     starts.push(parsed.value);
@@ -174,6 +178,7 @@ export function describeStart(start: Trigger): string | null {
   if (start.kind === 'manual') return 'by hand';
   if (start.kind === 'git-hook') return 'on commit';
   if (start.kind === 'queue') return `on queue ${start.name}`;
+  if (start.kind === 'event') return `on ${start.source} ${start.events.join(', ')}`;
 
   const fields = start.expression.trim().split(/\s+/);
   if (fields.length !== 5) return null;

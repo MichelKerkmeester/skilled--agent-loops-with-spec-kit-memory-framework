@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { executorConfigSchema } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
-import { DEFAULT_BUDGET, DEFAULT_RUNTIME, checkExecutorBounds, parseDefinition, readDefinition, resolveIsolation } from '../lib/definition.js';
+import { DEFAULT_BUDGET, DEFAULT_RUNTIME, EVENT_SOURCES, TRIGGER_KINDS, checkExecutorBounds, parseDefinition, parseTrigger, readDefinition, resolveIsolation } from '../lib/definition.js';
 import { defaultRepoConfig } from '../lib/repo-config.js';
 
 const FIXTURES = join(import.meta.dirname, 'fixtures');
@@ -249,5 +249,53 @@ describe('parseDefinition', () => {
     });
     expect(parseDefinition(bot('skills: [sk-code, sk-code]'))).toMatchObject({ ok: false, reason: 'skills-duplicate' });
     expect(parseDefinition(bot('skills: [Sk-Code]'))).toMatchObject({ ok: false, reason: 'skills-name-invalid' });
+  });
+});
+
+describe('WF-07 event start', () => {
+  const START = '{kind: event, source: clickup, events: [taskStatusUpdated], field: {path: history_items.0.after.status, equals: "code review"}}';
+
+  function eventBot(start: string): string {
+    return [
+      '---',
+      'id: review-on-status',
+      'routine:',
+      '  what: review a task once it moves to code review',
+      '  starts:',
+      `    - ${start}`,
+      '  does: act',
+      'runtime: {kind: cli-codex}',
+      'isolation: shared',
+      '---',
+      'Review the task the event names.',
+    ].join('\n');
+  }
+
+  it('parses a ClickUp taskStatusUpdated start on the after status', () => {
+    const result = parseDefinition(eventBot(START));
+    if (!result.ok) throw new Error(result.reason);
+    const start = { kind: 'event', source: 'clickup', events: ['taskStatusUpdated'], field: { path: 'history_items.0.after.status', equals: 'code review' } };
+    expect(result.value.trigger).toEqual(start);
+    expect(result.value.routine?.starts).toEqual([start]);
+  });
+
+  it('refuses an unknown source by name', () => {
+    expect(parseDefinition(eventBot(START.replace('clickup', 'jira')))).toMatchObject({ ok: false, reason: 'routine-event-source-unknown' });
+    expect(parseTrigger({ kind: 'event', events: ['taskStatusUpdated'] })).toMatchObject({ ok: false, reason: 'routine-event-source-unknown' });
+  });
+
+  it('checks the event types and the one field', () => {
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: [] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: [''] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a..b', equals: 'x' } })).toMatchObject({ ok: false, reason: 'trigger-field-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a', equals: '' } })).toMatchObject({ ok: false, reason: 'trigger-field-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a', equals: 'x', extra: 1 } })).toEqual({ ok: false, reason: 'unknown-key', detail: 'trigger.field.extra' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], name: 'x' })).toEqual({ ok: false, reason: 'unknown-key', detail: 'trigger.name' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'] })).toEqual({ ok: true, value: { kind: 'event', source: 'clickup', events: ['a'], field: null } });
+  });
+
+  it('lists event among the trigger kinds and clickup as the one source', () => {
+    expect(TRIGGER_KINDS).toContain('event');
+    expect(EVENT_SOURCES).toEqual(['clickup']);
   });
 });
