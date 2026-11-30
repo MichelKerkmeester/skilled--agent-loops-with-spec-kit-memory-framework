@@ -2529,9 +2529,9 @@ fn chat_marker_rows(rows: usize) -> usize {
 /// no message is drawn without its label. While the window is scrolled up the marker for the
 /// messages below it takes its last row, under a blank row when there is room for one. A window
 /// that does not fit its lines and is either short, three rows or fewer for messages, or scrolled
-/// ends on a message text line, so it never draws a label or a blank without text. The scroll
-/// stops where the first line reaches the top of the window, and a transcript that fits its window
-/// whole does not scroll at all.
+/// ends on a message text line, a working line or a stale note, so it never ends on a label or a
+/// blank. The scroll stops where the first line reaches the top of the window, and a transcript
+/// that fits its window whole does not scroll at all.
 pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     let lines = chat_lines(state, width);
     let len = lines.len();
@@ -2546,13 +2546,17 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     let room = rows - tail;
     let mut end = len - scroll;
     if len > rows && (room <= 3 || scroll > 0) {
-        let first = lines
-            .iter()
-            .position(|line| matches!(line, ChatLine::Text(_)));
+        let keeps = |line: &ChatLine| {
+            matches!(
+                line,
+                ChatLine::Text(_) | ChatLine::Working | ChatLine::StaleNote
+            )
+        };
+        let first = lines.iter().position(keeps);
         if let Some(first) = first {
             end = lines[..end]
                 .iter()
-                .rposition(|line| matches!(line, ChatLine::Text(_)))
+                .rposition(keeps)
                 .map_or(first + 1, |at| at + 1);
         }
     }

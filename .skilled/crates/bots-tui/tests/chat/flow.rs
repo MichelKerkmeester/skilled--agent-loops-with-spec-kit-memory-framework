@@ -749,6 +749,41 @@ fn ui_12_the_working_line_counts_the_seconds_since_the_send() {
     assert_eq!(elapsed_label(75_000), "1m 15s");
 }
 
+/// A three-row window keeps the working line while a send is in flight, rather than spending its
+/// last row on the message text above it.
+#[test]
+fn ui_12_a_short_window_keeps_the_working_line() {
+    let mut state = chat_state(80, 15);
+    assert_eq!(
+        state.chat.rows.messages.len(),
+        4,
+        "the transcript holds four messages"
+    );
+    state.chat_view.mode = ChatMode::Typing;
+    for c in "ping".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(
+        effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::ChatSend { .. })),
+        "the send is out: {effects:?}"
+    );
+    assert!(state.chat_view.sending.is_some(), "the send is in flight");
+    assert_eq!(
+        bots_tui::state::chat_window_rows(&state),
+        3,
+        "80x15 gives the transcript a three-row window"
+    );
+
+    let drawn = draw_frame(&state, 80, 15);
+    assert!(
+        drawn.iter().any(|row| row.contains("working")),
+        "no row draws the working line: {drawn:#?}"
+    );
+}
+
 /// A transcript of ten messages, alternating human and bot, each with its own short text.
 fn ten_messages() -> Transcript {
     let messages = (1..=10)
