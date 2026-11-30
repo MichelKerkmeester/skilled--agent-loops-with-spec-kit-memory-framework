@@ -53,9 +53,9 @@
       "feature-catalog/feature-catalog.md",
       ".skilled/skills/system-spec-kit/manual-testing-playbook/template-authoring/decision-carried-by-warns-unlinked.md",
       "manual-testing-playbook/manual-testing-playbook.md",
-      "runtime/cli/rules/README.md",
-      "runtime/lib/continuity/decision-record-writer.ts",
-      ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh"
+      "feature-catalog/tooling-and-scripts/decision-carried-by-rule.md",
+      ".skilled/commands/speckit/implement.md",
+      ".skilled/skills/system-spec-kit/changelog/v2.15.0.0.md"
     ],
     "entities": [
       {
@@ -155,15 +155,15 @@
         "source": "derived"
       },
       {
-        "name": "decision-record-writer.ts",
-        "kind": "code",
-        "path": "runtime/lib/continuity/decision-record-writer.ts",
+        "name": "implement.md",
+        "kind": "doc",
+        "path": ".skilled/commands/speckit/implement.md",
         "source": "derived"
       },
       {
-        "name": "validate.sh",
-        "kind": "script",
-        "path": ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
+        "name": "v2.15.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-spec-kit/changelog/v2.15.0.0.md",
         "source": "derived"
       },
       {
@@ -205,7 +205,7 @@
     ],
     "causal_summary": "Every operator decision row carries a required, non-empty `carriedBy` value, but no rule checks what it names, so a decision that no task or doc carries passes `validate.sh --strict`",
     "created_at": "2026-11-30T07:32:16Z",
-    "last_save_at": "2026-11-30T08:21:25.576Z",
+    "last_save_at": "2026-11-30T09:47:12.833Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,13 +214,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9887b95349a8873761972d5a808136a32887ec07c669645e54d13503fefe1fcf",
+    "source_fingerprint": "sha256:e17acc58f725995888623d5b833d5540a9550c972f2bc0c0373a2bb4e8bfe9ad",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ef7bc349c25f514998318f7ce41bd155dcedc4787e50b568ddd24de2fed4e118",
+      "spec.md": "a967bbc6397e2aba2d6c9d89470ea7d77a07e87b0ac1af663678a28173d472e1",
       "plan.md": "7a485543ffba050b1ad94add75ee070222a7a1ac236d74ff24b2dab956b2ddb9",
-      "tasks.md": "5b8b6acb9a74e49da76b7320a20104f865c5fc12fa63eb67731afc90f026f6a9",
-      "implementation-summary.md": "3d72f157cd88e7d2f5e7343aa816bd487417a5a3af4838ec12aaf1243a6de8d3"
+      "tasks.md": "af7e90ffeaaa0627bf0235d1d4e2738d668f26333b4a27f0640c10a426304ce0",
+      "implementation-summary.md": "4a55786697ccad9406465f1415bbffb538186017d0f2452ce0b8088f2d7715e8"
     },
     "last_active_at": null
   }
