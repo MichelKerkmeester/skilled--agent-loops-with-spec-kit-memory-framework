@@ -29,6 +29,7 @@ use ratatui::backend::TestBackend;
 use ratatui::Terminal;
 
 use bots_tui::cli::{answer, chat_transcript, read, Program};
+use bots_tui::keys::Key;
 use bots_tui::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, StatusPayload, StatusRow};
 use bots_tui::state::{
     on_answered, update, BotId, Effect, FailKind, ItemId, Msg, Overlay, Payload, Phase, Read,
@@ -48,6 +49,14 @@ fn fetch_generation(effects: &[Effect], surface: Surface) -> Option<u64> {
         } if *issued == surface => Some(*generation),
         _ => None,
     })
+}
+
+/// Presses `t` and types one line, so the prompt is in text mode with that line on it.
+fn type_answer(state: &mut State, text: &str) {
+    update(state, Msg::Key(Key::Char('t')));
+    for c in text.chars() {
+        update(state, Msg::Key(Key::Char(c)));
+    }
 }
 
 /// A write that passes its deadline names the exact command that re-runs it, and the prompt draws
@@ -149,6 +158,43 @@ fn io_16_f105_a_timed_out_answer_names_the_command_to_re_run() {
         .collect::<Vec<String>>()
         .join(" ");
     assert!(joined.contains(&command), "{joined}");
+
+    // The typed line is the last content line, so the cursor lands on it and not on the command.
+    let mut narrow = state.clone();
+    type_answer(&mut state, "hold");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| view::draw(frame, &state, &Options::default()))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer();
+    let rows: Vec<String> = (0..24)
+        .map(|y| (0..80).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect();
+    let typed = rows
+        .iter()
+        .position(|row| row.contains("answer") && row.contains("> hold"))
+        .unwrap_or_else(|| panic!("the typed line draws: {rows:#?}"));
+    assert_eq!(
+        usize::from(terminal.backend().cursor_position().y),
+        typed,
+        "the cursor sits on the typed line: {rows:#?}"
+    );
+
+    // The narrow screen scrolls to the typed line, so the row the operator types on is drawn.
+    update(&mut narrow, Msg::Resize { cols: 60, rows: 14 });
+    type_answer(&mut narrow, "hold");
+    let mut terminal = Terminal::new(TestBackend::new(60, 14)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| view::draw(frame, &narrow, &Options::default()))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer();
+    let rows: Vec<String> = (0..14)
+        .map(|y| (0..60).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect();
+    assert!(
+        rows.iter().any(|row| row.contains("> hold")),
+        "the typed line draws at 60x14: {rows:#?}"
+    );
 }
 
 /// A read the quit flag stops is reported as cancelled, so the screen never calls a quit a timeout.
