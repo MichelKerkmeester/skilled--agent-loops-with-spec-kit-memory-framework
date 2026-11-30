@@ -94,8 +94,9 @@ When it writes spec docs, it follows `.skilled/skills/system-spec-kit/references
 
 Its `validate.sh --strict` calls also run warn-only rules.
 Those rules never fail the run, with one exception: under `--strict`, a SOURCE_TAGS check that cannot run is an error.
-Three rules check authoring.
+Four rules check authoring.
 `FRONTMATTER_VALUES` checks each doc's `contextType` and `importance_tier` against sk-create-frontmatter's `assets/frontmatter-values.json`.
 `SOURCE_TAGS` resolves the `[SOURCE: path:line]` tags in research and review artifacts of packets created after 2026-10-04.
 `MEASURED_BEHAVIOR` warns when a `spec.md` stamped v2.4 or later has a `measured-behavior` anchor holding neither command output nor a reasoned `N/A:`.
+`DECISION_CARRIED_BY` warns on each operator decision whose Carried by cell still reads `Not linked to a requirement yet.` or names no task, requirement or doc that exists, so replace each such cell with the task id or doc path that carries the decision.
 The command also runs `bash .skilled/skills/system-spec-kit/runtime/cli/spec/check-example-drift.sh` and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/check-card-sync.sh` after each strict validation when both files exist.

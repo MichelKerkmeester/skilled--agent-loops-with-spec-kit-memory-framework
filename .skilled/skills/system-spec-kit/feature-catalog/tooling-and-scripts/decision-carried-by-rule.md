@@ -6,7 +6,7 @@ trigger_phrases:
   - "DECISION_CARRIED_BY"
   - "operator decision carried by"
   - "unlinked operator decision"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Decision carried by rule
@@ -33,9 +33,12 @@ The rule reads `decision-record.md` in the validated folder. A folder with no de
 | `REQ-###` or `SC-###` | `spec.md` has a table row or bold list item for it |
 | `AC-###` | `acceptance-criteria.md` has a table row for it |
 | `ADR-###` | `decision-record.md` has a heading or an `adr-` anchor for it |
-| A word ending in a doc or code extension, or holding a `/` | The file exists under the packet folder or the repository root, after a trailing `:line`, `::anchor` or `#anchor` is cut |
+| Ids joined by a hyphen or slash, such as `T001-T003` or `T001/T002` | Each id resolves on its own. A range checks its two ends |
+| A word ending in a doc or code extension | The file exists under the packet folder, a direct phase child or the repository root, after a trailing `:line`, `::anchor` or `#anchor` is cut |
+| A word holding a `/` with no extension | Its first segment exists under one of those folders, and then the whole path does. Prose such as `read/write` or `origin/main` is not a path |
+| A bare `NNN-slug` word | A child or sibling folder has that name |
 
-In a phase parent, an id the parent's own docs lack also resolves in a direct phase child, because cross-phase decisions land in the parent's record. A row passes only when it names at least one referent and every referent resolves. The check proves the referent exists, not that it carries the decision.
+In a phase parent, an id the parent's own docs lack also resolves in a direct phase child, because cross-phase decisions land in the parent's record. Every scaffolded child starts at `T001`, so a parent row citing a low task id passes whenever any child has that task. A row passes only when it names at least one referent and every referent resolves. The check proves the referent exists, not that it carries the decision.
 
 ### Verdicts And Severity
 
