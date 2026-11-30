@@ -597,6 +597,9 @@ describe('IO-18 schedule preview', () => {
     const refused = runCli(world, ['schedule', 'preview', 'manual-ok']);
     expect(refused.status).toBe(4);
     expect(firstLine(refused.stderr).startsWith('bots: schedule-not-cron: manual-ok has a manual start')).toBe(true);
+    const drain = runCli(world, ['schedule', 'preview', 'drain']);
+    expect(drain.status).toBe(4);
+    expect(firstLine(drain.stderr)).toBe('bots: schedule-not-cron: drain has no bot schedule');
   }, 60_000);
 });
 
@@ -810,6 +813,7 @@ describe('bots answer', () => {
       [['drain'], bare],
       [['schedule', 'install', 'manual-ok'], bare],
       [['schedule', 'uninstall', 'manual-ok'], bare],
+      [['schedule', 'preview', 'manual-ok'], bare],
       [['chat', 'manual-ok', '--message', 'hi'], 'bots: child-write-refused: chat runs no write inside a bot run'],
       [['status', '--rebuild'], 'bots: child-write-refused: status runs no write inside a bot run'],
       [['status', '--unregister', IDENTITY], 'bots: child-write-refused: status runs no write inside a bot run'],
