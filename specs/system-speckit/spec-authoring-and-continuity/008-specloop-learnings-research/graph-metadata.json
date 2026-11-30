@@ -5,7 +5,8 @@
   "parent_id": "system-speckit/spec-authoring-and-continuity",
   "children_ids": [
     "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule",
-    "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist"
+    "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist",
+    "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/003-worklist-signal-quality"
   ],
   "manual": {
     "depends_on": [],
@@ -207,7 +208,7 @@
     ],
     "causal_summary": "specloop keeps a living product spec with checked links and a review loop, and the spec kit had no evidence-cited answer to which of its ideas would improve the kit and which would break it",
     "created_at": "2026-11-30T06:45:58Z",
-    "last_save_at": "2026-11-30T15:26:46.801Z",
+    "last_save_at": "2026-11-30T22:00:06.168Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,10 +219,10 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:8709120f724af1f06c99dcea92f22474f39227a488ec4c3b6c0b7b4bdba48831",
+    "source_fingerprint": "sha256:887756ad5a15f5a7072ada679b06b1f017b36261dfb339db02f8c816e25f8b77",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "7846549004d1f60f00977ac44fc83610d8aeb71a00318706f96b8f8d4815a592",
+      "spec.md": "15ddbb27726bf13878aafc7f78a4487fc27c441b507386cf9fa8f56dd18d8c90",
       "plan.md": "db7caa54bee6cbf494772ea5de864e418f69e2b9eba8dcc396916507de2df30d",
       "tasks.md": "71bfa6723f3e6a3d6eae3fccec0c9b2b8fa9a9934c5f80e916049915fba9f0aa",
       "decision-record.md": "d86c48afa90f87b950505f81e3d8c51979eb0c560767813dcd80e0ecfdc75497",
