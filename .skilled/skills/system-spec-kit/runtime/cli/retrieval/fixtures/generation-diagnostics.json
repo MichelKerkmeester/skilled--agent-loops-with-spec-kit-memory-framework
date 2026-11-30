@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7461,
-    "ok": 21069,
+    "ok": 21077,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 30160,
+  "documentsScanned": 30168,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "c38c3f42c4dc2c74d270e501d41c21bdbc5a0f66f8b0c154159ad5fce30dd90f",
+  "manifestHash": "0c42e3971ad7a206efb1b78cd217542bd9978498e4eb623cfafa418cc22b721e",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 47271,
+      "ok": 47283,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -69709,6 +69709,14 @@
     },
     {
       "path": "specs/system-speckit/spec-authoring-and-continuity/007-speckit-command-gates-step-order-drift/011-prerequisites-bound-folder-override/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/scratch",
       "reason": "excluded directory"
     },
     {
