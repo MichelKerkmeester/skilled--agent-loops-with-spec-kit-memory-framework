@@ -2529,15 +2529,18 @@ fn chat_marker_rows(rows: usize) -> usize {
 /// no message is drawn without its label. While the window is scrolled up the marker for the
 /// messages below it takes its last row, under a blank row when there is room for one. A window
 /// too short to hold the marker beside a message line spends its rows on messages instead. The
-/// scroll stops where the first line reaches the top of the window.
+/// scroll stops where the first line reaches the top of the window, and a transcript that fits its
+/// window whole does not scroll at all.
 pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     let lines = chat_lines(state, width);
     let len = lines.len();
     let marker = chat_marker_rows(rows);
-    let scroll = state
-        .chat_view
-        .scroll_from_bottom
-        .min(len.saturating_sub(rows.saturating_sub(marker)));
+    let limit = if len <= rows {
+        0
+    } else {
+        len.saturating_sub(rows.saturating_sub(marker))
+    };
+    let scroll = state.chat_view.scroll_from_bottom.min(limit);
     let end = len - scroll;
     let tail = if scroll > 0 { marker } else { 0 };
     let room = rows - tail;
@@ -2575,12 +2578,16 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
 }
 
 /// The largest scroll the window takes: the display lines that do not fit above it, less the rows
-/// the marker for the messages below it takes, so the last step still reaches the first line.
+/// the marker for the messages below it takes, so the last step still reaches the first line. A
+/// transcript that fits its window whole takes no scroll.
 pub fn chat_max_scroll(state: &State) -> usize {
     let rows = chat_window_rows(state);
-    chat_lines(state, chat_width(state))
-        .len()
-        .saturating_sub(rows.saturating_sub(chat_marker_rows(rows)))
+    let len = chat_lines(state, chat_width(state)).len();
+    if len <= rows {
+        0
+    } else {
+        len.saturating_sub(rows.saturating_sub(chat_marker_rows(rows)))
+    }
 }
 
 /// Whether the message at this index is a human message with no bot message after it.

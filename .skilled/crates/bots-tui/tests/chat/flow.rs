@@ -983,3 +983,38 @@ fn ui_11_a_five_row_window_shows_every_message_text_while_scrolling() {
         );
     }
 }
+
+/// A transcript that fits its window whole does not scroll, so Up leaves the newest text in place
+/// rather than trading it for a marker that counts nothing.
+#[test]
+fn ui_11_a_transcript_that_fits_does_not_scroll() {
+    let mut state = base(80, 24);
+    land(
+        &mut state,
+        Surface::Chat,
+        Payload::Chat(transcript_of(&[
+            (Role::Human, "first line"),
+            (Role::Bot, "reply"),
+            (Role::Human, "second line"),
+            (Role::Bot, "second reply"),
+        ])),
+    );
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+    assert_eq!(
+        bots_tui::state::chat_window_rows(&state),
+        12,
+        "80x24 gives the transcript a twelve-row window"
+    );
+
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "a transcript that fits its window has nothing above it to scroll to"
+    );
+
+    let frame = draw_frame(&state, 80, 24);
+    assert!(
+        !frame.iter().any(|row| row.contains("newer")),
+        "no row counts newer messages over a transcript that fits: {frame:#?}"
+    );
+}
