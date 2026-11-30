@@ -13,15 +13,15 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/016-improvement-research"
     last_updated_at: "2026-11-30T05:40:00Z"
     last_updated_by: "016-005"
-    recent_action: "Added child 005, the living memory research"
-    next_safe_action: "Run child 005's research command"
+    recent_action: "Closed child 005, the living memory research"
+    next_safe_action: "Await the operator's pick of an LM row for an 018 build child"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "016-am1-parent"
       parent_session_id: null
-    completion_pct: 80
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | `../spec.md` |
@@ -104,7 +104,7 @@ Every write lands under the five children's own folders. Each child's `spec.md` 
 | 2 | 002-workflow-triggers-and-authoring/ | Twenty iterations on event triggers, workflow authoring and multi-bot composition, ids `WF-01` upward | Complete |
 | 3 | 003-synthesis-and-peer-review/ | The Fable high synthesis across both runs, the Opus high review and at most one revision pass | Complete |
 | 4 | 004-claude-code-ui-parity/ | Five Fable 5.2 medium iterations on Claude Code UI and UX parity for the terminal app, ids `UI-01` upward, then a Fable high interaction spec and key map, an Opus high review and the operator's approval | Complete |
-| 5 | 005-living-memory/ | Three Fable 5.2 medium and three Devin deepseek-v4-1-flash-1017-max iterations on living memory across every repo in the context folder, ids `LM-01` upward, then a Fable high synthesis and an Opus high review | In Progress |
+| 5 | 005-living-memory/ | Three Fable 5.2 medium and three Devin deepseek-v4-1-flash-1017-max iterations on living memory across every repo in the context folder, ids `LM-01` upward, then a Fable high synthesis and an Opus high review | Complete |
 
 ### Phase Transition Rules
 

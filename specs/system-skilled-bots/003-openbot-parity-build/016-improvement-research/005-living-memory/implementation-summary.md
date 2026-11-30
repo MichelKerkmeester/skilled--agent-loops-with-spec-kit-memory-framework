@@ -10,8 +10,8 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/016-improvement-research/005-living-memory"
     last_updated_at: "2026-11-30T06:11:05Z"
     last_updated_by: "generate-context"
-    recent_action: "Deep research finished after 6 iterations across two lineages"
-    next_safe_action: "Await the Fable high synthesis into design/synthesis.md at HANDOFF SYNTHESIS"
+    recent_action: "Closed the child after the synthesis and review passed"
+    next_safe_action: "Await the operator's pick of an LM row for an 018 build child"
     packet_purpose: "Purpose: The operator gets one evidence-ranked list of living memory rows, each naming the source repo and pattern, our current behaviour, the target, the 018 build child it extends or a new one and whether it touches a frozen decision or the operator confirmation bar, checked by a Fable 5.2 high synthesi..."
     blockers: []
     key_files:
@@ -20,7 +20,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-005-living-memory"
       parent_session_id: null
-    completion_pct: 50
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -38,7 +38,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 005-living-memory |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Date** | 2026-11-30 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -48,7 +48,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The research ran. Two lineages read every repo in the context folder, three iterations each, and `research/research.md` compares nine repo rows and ranks 16 living memory rows, LM-01 to LM-16, 8 of them High value. The top three are LM-01, a protocol line that teaches a bot when to propose one lasting fact, LM-02, a bounded declined list so a rejected fact is not proposed again, and LM-03, a crowded warning at 80 percent of either bound. The synthesis and the review are still to run.
+The research ran. Two lineages read every repo in the context folder, three iterations each, and `research/research.md` compares nine repo rows and ranks 16 living memory rows, LM-01 to LM-16, 8 of them High value. The top three are LM-01, a protocol line that teaches a bot when to propose one lasting fact, LM-02, a bounded declined list so a rejected fact is not proposed again, and LM-03, a crowded warning at 80 percent of either bound. A Fable high synthesis then turned them into `design/synthesis.md`, 13 ranked LM rows and 3 decision rows, DR-01 for LM-10, which names D4, DR-02 for LM-11, the shared file and DR-03 for LM-12, the tidy confirm. A fresh Opus high review passed it after one revision.
 
 ### Phase 5: living-memory
 
@@ -59,6 +59,8 @@ This child gives you one evidence-ranked list of living memory rows for skilled 
 | File | Action | Purpose |
 |------|--------|---------|
 | `research/` | Created | The root config, frontier seed, merged registry, attribution, resource map, compiled `research.md` and the two lineage folders |
+| `design/synthesis.md` | Created | The ranked living memory target, written by the Fable high agent |
+| `design/review.md` | Created | The findings and the verdicts, written by the opus-high agent |
 | `spec.md` | Created | The problem, the scope, REQ-001 to REQ-013 and the success criteria |
 | `plan.md` | Created | The one research command with its flag table, the dry-run preview, the synthesis and review briefs and the rollback |
 | `tasks.md` | Created | The setup, run, research check, synthesis and close tasks with their check commands |
@@ -74,9 +76,11 @@ This child gives you one evidence-ranked list of living memory rows for skilled 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-The setup ran before the research. Both probes replied `OK` on the model each lineage will use. The dry run bound the two lineages in memory and halted at its first state boundary with the working tree unchanged. The synthesis and the review have not run.
+The setup ran before the research. Both probes replied `OK` on the model each lineage will use. The dry run bound the two lineages in memory and halted at its first state boundary with the working tree unchanged. The synthesis and the review ran after the research.
 
 The run was the plan's one `/deep:research:auto` command, run step by step from its workflow: the six-node frontier seed, the root config, the fan-out spawn, the merge, the resource map, the compile, the closeout and the spec write-back. Both lineages started at 05:41Z. Devin finished its three iterations at 05:47Z and Fable at 05:56Z, with a provider cost of 12.48 USD for Fable. No lineage retried, and nothing was written outside this folder. A Vibe worker compiled `research/research.md` from the two lineage reports: it merged two pairs of rows that named the same change, entry expiry and the change journal, and rewrote the start of Devin's plan seeds, such as `018: new child 018-020.`, to the grammar the topic fixed, `018: new child.`
+
+The top orchestrator then dispatched a Fable high agent, which wrote `design/synthesis.md`, and a fresh Opus high agent, which reviewed it. The review returned REVISE with one P1, LR-01 and five P2 findings. One Fable high revision fixed all six, and the re-check returned PASS, so the record ends `Final verdict: PASS`.
 
 ### Probes
 
@@ -93,8 +97,10 @@ The run was the plan's one `/deep:research:auto` command, run step by step from 
 | research | cli-claude-code | claude-fable-5-2 | medium | 3 iterations, maxIterationsReached |
 | research | cli-devin | deepseek-v4-1-flash-1017-max | max | 3 iterations, maxIterationsReached |
 | compile | cli-mistral-vibe | deepseek-flash | max | `research/research.md`, 16 LM rows and 9 repo rows |
-
-Rows for the synthesis, the review and any revision and re-check are added as each returns.
+| synthesis | agent | fable | high | `design/synthesis.md`, 13 LM rows and 3 DR rows |
+| review | opus-high | opus | high | Verdict: REVISE, 1 P1 and 5 P2 |
+| revision 1 | agent | fable | high | All 6 findings fixed |
+| re-check 1 | opus-high | opus | high | Re-check 1 verdict: PASS, Final verdict: PASS |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -133,9 +139,10 @@ Rows for the synthesis, the review and any revision and re-check are added as ea
 | K8, the exclusions | Prints 0 |
 | K11, the frontier seed covers every repo | Prints `6 0` |
 | SOURCE tags | Every SOURCE tag in `research/research.md`, 303 of them, names a file that exists and a line inside it |
-| Synthesis (K9) | Not run yet |
-| Review (K10) | Not run yet |
-| Outside phase 16 and strict validation (K12, K13) | Not run yet |
+| K9, the synthesis | The headings print 5, the headers 3, both LM counts 13 and the decision row check 0 |
+| K10, the review | Both verdict counts 1 and both dispatch rows 1 |
+| K12, nothing written outside phase 16 | Prints 0 |
+| K13, close | Strict validation prints `RESULT: FAILED` on two generated-metadata errors that name `description.json` and `graph-metadata.json`, not this file. The Unmet row check prints nothing |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -143,7 +150,7 @@ Rows for the synthesis, the review and any revision and re-check are added as ea
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. The synthesis and the review have not run. The compiled rows are the lineages' own judgement of value and cost, and two merged rows carry Devin's sentence after their Target.
+1. The values and costs are the synthesis's judgement, checked by one review round. Nothing is built: each row becomes a build child only when the operator picks it.
 2. **The Devin lineage runs with permission mode `dangerous`.** Its writes are fenced only by the lineage prompt and the fan-out's post-hoc containment guard, which reports an out-of-scope write rather than preventing it.
 <!-- /ANCHOR:limitations -->
 

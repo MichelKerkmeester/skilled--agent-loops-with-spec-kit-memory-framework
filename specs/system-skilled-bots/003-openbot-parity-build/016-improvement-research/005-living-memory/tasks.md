@@ -71,9 +71,9 @@ Every command runs from the repository root. Export the four variables once: `P=
 <!-- ANCHOR:phase-4 -->
 ## Phase 4: Synthesis and review
 
-- [ ] T013 Stop at `HANDOFF SYNTHESIS`. The top orchestrator dispatches the synthesis brief of `plan.md` section 3. Then add the `synthesis` row to `### Dispatches`. Verify: `ls $D/synthesis.md` exits 0 and `rg -c '^\| synthesis \| agent \| fable \| high \|' $C/implementation-summary.md` prints `1`.
-- [ ] T014 Check the synthesis (`$D/synthesis.md`). Verify: `rg -c '^## [1-5]\. (What living memory means for skilled bots|Repo comparison|Recommendations|Decision rows needed|Not recommended)$' $D/synthesis.md` prints `5`, `rg -c -e '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' -e '^\| Repo \| Memory kept \| Writer \| Bounding and tidying \| Recall \| User modelling \| Secrets and privacy \|$' -e '^\| DR \| Row \| Decision needed \| Why \|$' $D/synthesis.md` prints `3`, `rg -c '^\| LM-[0-9]{2} \|([^|]+\|){5} 018: (new child|extends [0-9]{3})\. Frozen: (none|D[1-6])\. Confirmation: (kept|needs decision row)\.' $D/synthesis.md` prints the same number of at least `1` as `rg -c '^\| LM-[0-9]{2} \|' $D/synthesis.md`, and `node -e "const t=require('fs').readFileSync('$D/synthesis.md','utf8'),dr=new Set([...t.matchAll(/^\| DR-[0-9]{2} \| (LM-[0-9]{2}) \|/gm)].map(m=>m[1]));console.log([...t.matchAll(/^\| (LM-[0-9]{2}) \|.*(Frozen: D[1-6]|Confirmation: needs decision row)/gm)].map(m=>m[1]).filter(i=>!dr.has(i)).length)"` prints `0`.
-- [ ] T015 The top orchestrator dispatches the review brief of `plan.md` section 3, then on `Verdict: REVISE` a fresh Fable high revision and a fresh opus-high re-check, repeated until the record ends `Final verdict: PASS`. Add the review, revision and re-check rows. Verify: `rg -c '^Final verdict: PASS$' $D/review.md` prints `1` and `rg -c '^Final verdict: ' $D/review.md` prints `1`, and `rg -c '^\| synthesis \| agent \| fable \| high \|' $C/implementation-summary.md` and `rg -c '^\| review \| opus-high \| opus \| high \|' $C/implementation-summary.md` each print `1`.
+- [x] T013 Stop at `HANDOFF SYNTHESIS`. The top orchestrator dispatches the synthesis brief of `plan.md` section 3. Then add the `synthesis` row to `### Dispatches`. Verify: `ls $D/synthesis.md` exits 0 and `rg -c '^\| synthesis \| agent \| fable \| high \|' $C/implementation-summary.md` prints `1`.
+- [x] T014 Check the synthesis (`$D/synthesis.md`). Verify: `rg -c '^## [1-5]\. (What living memory means for skilled bots|Repo comparison|Recommendations|Decision rows needed|Not recommended)$' $D/synthesis.md` prints `5`, `rg -c -e '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' -e '^\| Repo \| Memory kept \| Writer \| Bounding and tidying \| Recall \| User modelling \| Secrets and privacy \|$' -e '^\| DR \| Row \| Decision needed \| Why \|$' $D/synthesis.md` prints `3`, `rg -c '^\| LM-[0-9]{2} \|([^|]+\|){5} 018: (new child|extends [0-9]{3})\. Frozen: (none|D[1-6])\. Confirmation: (kept|needs decision row)\.' $D/synthesis.md` prints the same number of at least `1` as `rg -c '^\| LM-[0-9]{2} \|' $D/synthesis.md`, and `node -e "const t=require('fs').readFileSync('$D/synthesis.md','utf8'),dr=new Set([...t.matchAll(/^\| DR-[0-9]{2} \| (LM-[0-9]{2}) \|/gm)].map(m=>m[1]));console.log([...t.matchAll(/^\| (LM-[0-9]{2}) \|.*(Frozen: D[1-6]|Confirmation: needs decision row)/gm)].map(m=>m[1]).filter(i=>!dr.has(i)).length)"` prints `0`.
+- [x] T015 The top orchestrator dispatches the review brief of `plan.md` section 3, then on `Verdict: REVISE` a fresh Fable high revision and a fresh opus-high re-check, repeated until the record ends `Final verdict: PASS`. Add the review, revision and re-check rows. Verify: `rg -c '^Final verdict: PASS$' $D/review.md` prints `1` and `rg -c '^Final verdict: ' $D/review.md` prints `1`, and `rg -c '^\| synthesis \| agent \| fable \| high \|' $C/implementation-summary.md` and `rg -c '^\| review \| opus-high \| opus \| high \|' $C/implementation-summary.md` each print `1`.
 <!-- /ANCHOR:phase-4 -->
 
 ---
@@ -81,8 +81,8 @@ Every command runs from the repository root. Export the four variables once: `P=
 <!-- ANCHOR:phase-5 -->
 ## Phase 5: Close
 
-- [ ] T016 [P] Check nothing changed outside phase 16. Verify: `git status --porcelain | rg -c --include-zero -v '^.. specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/'` prints `0`.
-- [ ] T017 Close the phase: mark each acceptance row `Met` with its evidence, fill `implementation-summary.md`, tick each task whose verify passed and set this child's row in `../spec.md` to Complete. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED`, `rg -c '\| Unmet \|' $C/acceptance-criteria.md` prints nothing, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $P/016-improvement-research --recursive --strict` prints `RESULT: PASSED`, and `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs` prints `RESULT: PASSED` for `$P/016-improvement-research` and for `$C`. The validation's `SOURCE_TAGS` rule resolves every `[SOURCE: path:line]` tag under `$R/`.
+- [x] T016 [P] Check nothing changed outside phase 16. Verify: `git status --porcelain | rg -c --include-zero -v '^.. specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/'` prints `0`.
+- [x] T017 Close the phase: mark each acceptance row `Met` with its evidence, fill `implementation-summary.md`, tick each task whose verify passed and set this child's row in `../spec.md` to Complete. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED`, `rg -c '\| Unmet \|' $C/acceptance-criteria.md` prints nothing, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $P/016-improvement-research --recursive --strict` prints `RESULT: PASSED`, and `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs` prints `RESULT: PASSED` for `$P/016-improvement-research` and for `$C`. The validation's `SOURCE_TAGS` rule resolves every `[SOURCE: path:line]` tag under `$R/`.
 <!-- /ANCHOR:phase-5 -->
 
 ---
@@ -90,10 +90,10 @@ Every command runs from the repository root. Export the four variables once: `P=
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] The manual reads are done
-- [ ] The registries read 6, 3 and 3 and the review reads `Final verdict: PASS`
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] The manual reads are done
+- [x] The registries read 6, 3 and 3 and the review reads `Final verdict: PASS`
 <!-- /ANCHOR:completion -->
 
 ---
@@ -138,7 +138,7 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-010 [P0] No product file changes: T016 prints `0`
+- [x] CHK-010 [P0] No product file changes: T016 prints `0`
 - [x] CHK-011 [P1] Every `[SOURCE: path:line]` tag under `research/` resolves, per the `SOURCE_TAGS` rule in T017's validation
 <!-- /ANCHOR:code-quality -->
 
@@ -147,7 +147,7 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] Every row in `acceptance-criteria.md` reads `Met`
+- [x] CHK-020 [P0] Every row in `acceptance-criteria.md` reads `Met`
 - [x] CHK-021 [P0] T007's count prints `6 3 3 3 3`
 - [x] CHK-022 [P1] The five K5 counts equal the K4 row count
 - [x] CHK-023 [P1] T011 prints `9` repos
@@ -166,8 +166,8 @@ N/A: this phase fixes no finding.
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-030 [P0] No key or token appears in any file this child writes, read by hand
-- [ ] CHK-031 [P1] No row lets a bot's own memory write go around the operator's confirmation without a decision row, read by hand
+- [x] CHK-030 [P0] No key or token appears in any file this child writes, read by hand
+- [x] CHK-031 [P1] No row lets a bot's own memory write go around the operator's confirmation without a decision row, read by hand
 <!-- /ANCHOR:security -->
 
 ---
@@ -175,8 +175,8 @@ N/A: this phase fixes no finding.
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-040 [P1] `spec.md`, `plan.md`, `tasks.md` and `acceptance-criteria.md` name the same models: `rg -c 'deepseek-v4-1-flash-1017-max' $C/spec.md $C/plan.md $C/tasks.md $C/acceptance-criteria.md` prints a count for each file
-- [ ] CHK-041 [P1] `implementation-summary.md` names the top three rows by id
+- [x] CHK-040 [P1] `spec.md`, `plan.md`, `tasks.md` and `acceptance-criteria.md` name the same models: `rg -c 'deepseek-v4-1-flash-1017-max' $C/spec.md $C/plan.md $C/tasks.md $C/acceptance-criteria.md` prints a count for each file
+- [x] CHK-041 [P1] `implementation-summary.md` names the top three rows by id
 <!-- /ANCHOR:docs -->
 
 ---
@@ -184,8 +184,8 @@ N/A: this phase fixes no finding.
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-050 [P1] The run writes only inside `$C` apart from the 016 parent rows
-- [ ] CHK-051 [P1] `scratch/` holds only `.gitkeep` at the close
+- [x] CHK-050 [P1] The run writes only inside `$C` apart from the 016 parent rows
+- [x] CHK-051 [P1] `scratch/` holds only `.gitkeep` at the close
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -195,8 +195,8 @@ N/A: this phase fixes no finding.
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 6 | 0/6 |
-| P1 Items | 9 | 0/9 |
+| P0 Items | 6 | 6/6 |
+| P1 Items | 9 | 9/9 |
 | P2 Items | 0 | 0/0 |
 
 **Verification Date**: 2026-11-30

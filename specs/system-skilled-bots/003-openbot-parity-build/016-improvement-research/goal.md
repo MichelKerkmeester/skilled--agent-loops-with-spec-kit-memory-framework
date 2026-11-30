@@ -13,15 +13,15 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/016-improvement-research"
     last_updated_at: "2026-11-30T05:40:00Z"
     last_updated_by: "016-005"
-    recent_action: "Bound child 005, the living memory research"
-    next_safe_action: "Run child 005's research command"
+    recent_action: "Closed child 005"
+    next_safe_action: "Await the operator's pick of an LM row for an 018 build child"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "016-am1-parent-goal"
       parent_session_id: null
-    completion_pct: 80
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -88,7 +88,7 @@ string, not these files.
 - [x] `node -e "const g=p=>require('./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/'+p+'/findings-registry.json').metrics.iterationsCompleted,a='001-app-and-logic-improvements/research',b='002-workflow-triggers-and-authoring/research',f='/lineages/fable';console.log(g(a),g(a+f),g(b),g(b+f))"` prints `15 5 20 5`.
 - [x] `rg -c -e '"stopPolicy": "max-iterations"' -e '"depthMode": "expansive"' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/00[12]-*/research/deep-research-config.json | rg -c ':2$'` prints `2`.
 - [x] `rg -c -e '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' -e '^Final verdict: PASS$' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/research | rg -c ':1$'` prints `2`.
-- [ ] `cd specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research && node -e "const g=p=>require('./00'+p+'/findings-registry.json').metrics.iterationsCompleted,m='5-living-memory/research',l='/lineages/';console.log(g('4-claude-code-ui-parity/research'),g(m),g(m+l+'fable'),g(m+l+'devin'))" && rg -cH '^Final verdict: PASS$' 00[45]-*/design/review.md | rg -c ':1$'` prints `5 6 3 3` and then `2`.
+- [x] `cd specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research && node -e "const g=p=>require('./00'+p+'/findings-registry.json').metrics.iterationsCompleted,m='5-living-memory/research',l='/lineages/';console.log(g('4-claude-code-ui-parity/research'),g(m),g(m+l+'fable'),g(m+l+'devin'))" && rg -cH '^Final verdict: PASS$' 00[45]-*/design/review.md | rg -c ':1$'` prints `5 6 3 3` and then `2`.
 - [x] `git status --porcelain | rg -c --include-zero -v '^.. specs/system-skilled-bots/003-openbot-parity-build/(016-[^/]+/|[^/]+[.]json$)'` prints `0`.
 - [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research --recursive --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
@@ -111,7 +111,7 @@ and findings belong here.
 | Child 003 | Done | 57 ranked rows; the review returned `Verdict: REVISE`, one revision and one re-check ran, and the record ends `Final verdict: PASS` |
 | Two-step Vibe fallback, operator answer of 2026-11-29 in Q038 | Done | Vibe's `deepseek-flash` is the same model, so a dropped Vibe lineage re-runs on Vibe first and on the LLM Gateway route through `cli-pi` only when that fails or the failure is a Mistral quota or provider error. D5 and both children's `plan.md` section 7 say so |
 | Child 004, added 2026-11-29 at the operator's request | Done | Criterion 5 prints `5` and `1`. 32 ranked UI rows, the spec passed after two revisions, and the key map is approved as an auto-decision for the operator to confirm |
-| Child 005, added 2026-11-30 at the operator's request | In progress | Three Fable 5.2 medium and three Devin deepseek-v4-1-flash-1017-max iterations on living memory across every repo in the context folder. Criterion 5 reads its counts and its review verdict beside child 004's |
+| Child 005, added 2026-11-30 at the operator's request | Done | Criterion 5 prints `5 6 3 3` and then `2`. 16 compiled rows became 13 ranked LM rows and 3 decision rows, and the review passed after one revision |
 
 ### Deviations and findings
 

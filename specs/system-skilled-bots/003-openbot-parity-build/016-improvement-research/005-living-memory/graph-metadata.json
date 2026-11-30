@@ -36,7 +36,7 @@
       "implementation"
     ],
     "importance_tier": "normal",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -45,6 +45,8 @@
       "goal.md",
       "implementation-summary.md",
       "research/research.md",
+      "design/synthesis.md",
+      "design/review.md",
       "research/findings-registry.json",
       "research/deep-research-config.json",
       "research/frontier-seed.json",
@@ -55,9 +57,7 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/memory.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts"
     ],
     "entities": [
       {
@@ -100,6 +100,18 @@
         "name": "research.md",
         "kind": "doc",
         "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "synthesis.md",
+        "kind": "doc",
+        "path": "design/synthesis.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "design/review.md",
         "source": "derived"
       },
       {
@@ -151,25 +163,7 @@
         "source": "derived"
       },
       {
-        "name": "needs-you.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
-        "source": "derived"
-      },
-      {
-        "name": "definition.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -199,6 +193,12 @@
         "source": "derived"
       },
       {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "A skilled bot remembers only what sits in two bounded files, the shared file and its own, each at most 60 entries and 3,600 bytes, injected whole into its prompt",
     "created_at": "2026-11-30T05:26:15Z",
-    "last_save_at": "2026-11-30T06:12:48.644Z",
+    "last_save_at": "2026-11-30T06:56:42.290Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,13 +219,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:f3fb7d33799cd5fb2d2bb3cc21de67e93319c5cd5e9b86292fbaeb5be5cf4a4b",
+    "source_fingerprint": "sha256:d08f6a03187f6543e722437cb25336fde79bf010958000c0833965403eb6ab7b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "67d9a8536c9ebf4b40411a26772c9faf26823f178b126556889d4c4f46e1823d",
+      "spec.md": "d9513cf098e62963722853c16857c9969022da0d42868d6259052a9d3cea5d09",
       "plan.md": "d24199afd6e6fd60f1652e54bfabbb975e8ed8b0ace651a45e13d4c46107fac9",
-      "tasks.md": "77115b5d0191b32b00e29b26e15b752a72ead8f6f288c930e5205bf3a2cf3322",
-      "implementation-summary.md": "85440bbcdefd852bff0d2c8a223dccbe6ae0ea6573d28c7fbf86a9559a4bd224",
+      "tasks.md": "d6d28c2b125f82dc66b72afef6c0447e8646d6e43f66e3ae29380f509a7e1c6b",
+      "implementation-summary.md": "7741ba863072ee19d37647cf677c65b524f404199ea73a79dc2f63c75783f0ce",
       "research/research.md": "d665abc0da9fe4a1b0994ca2e4e164b6970e90c3f9ba4d9c8ae174e19e34d74f"
     },
     "last_active_at": null
