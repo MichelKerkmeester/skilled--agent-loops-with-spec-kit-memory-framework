@@ -101,3 +101,73 @@ test('a relaunch from a recorded subfolder starts the receiver at the git top le
   assert.equal(records.length, 2);
   assert.equal(records[1].cwd, fs.realpathSync(checkout));
 });
+
+// A shell can wander into another repository vendored inside the project, and the hand-over
+// still belongs to the project.
+test('a relaunch from a checkout nested in the start checkout starts at the start checkout\'s top level', (t) => {
+  const sandbox = createSandbox(t);
+  for (const key of Object.keys(sandbox.env)) {
+    if (key.startsWith('GIT_')) delete sandbox.env[key];
+  }
+  execFileSync('git', ['init', '-q', sandbox.repoRoot], { env: sandbox.env, stdio: 'pipe' });
+  const vendored = path.join(sandbox.repoRoot, 'vendored');
+  const subfolder = path.join(vendored, 'nested');
+  fs.mkdirSync(subfolder, { recursive: true });
+  execFileSync('git', ['init', '-q', vendored], { env: sandbox.env, stdio: 'pipe' });
+  const { recordPath } = installRuntimeStub(sandbox, { markers: '1', RECORDED_CWD: subfolder });
+
+  const result = runWrapper(sandbox, ['claude']);
+
+  assert.equal(result.status, 0, result.stderr);
+  const records = readRecords(recordPath);
+  assert.equal(records.length, 2);
+  assert.equal(records[1].cwd, fs.realpathSync(sandbox.repoRoot));
+});
+
+// A project can vendor its Skilled tree in a subfolder, so the handoff root is not the
+// checkout root.
+test('a relaunch starts at the start checkout\'s top level even when the handoff root is a subfolder of it', (t) => {
+  const sandbox = createSandbox(t);
+  for (const key of Object.keys(sandbox.env)) {
+    if (key.startsWith('GIT_')) delete sandbox.env[key];
+  }
+  execFileSync('git', ['init', '-q', sandbox.repoRoot], { env: sandbox.env, stdio: 'pipe' });
+  const innerRoot = path.join(sandbox.repoRoot, 'inner-root');
+  const work = path.join(innerRoot, 'work');
+  fs.mkdirSync(work, { recursive: true });
+  const innerNote = path.join(
+    innerRoot, '.skilled', 'skills', '.state', 'session-handover', 'handoffs', 'handoff.md',
+  );
+  fs.mkdirSync(path.dirname(innerNote), { recursive: true });
+  fs.writeFileSync(innerNote, OPEN_NOTE);
+  sandbox.env.SESSION_HANDOVER_REPO_ROOT = innerRoot;
+  const { recordPath } = installRuntimeStub(sandbox, {
+    markers: '1', RECORDED_CWD: work, HANDOFF_PATH: innerNote,
+  });
+
+  const result = runWrapper(sandbox, ['claude']);
+
+  assert.equal(result.status, 0, result.stderr);
+  const records = readRecords(recordPath);
+  assert.equal(records.length, 2);
+  assert.equal(records[1].cwd, fs.realpathSync(sandbox.repoRoot));
+});
+
+// a project can vendor a Skilled tree in a subfolder, and a session working there hands over to that tree.
+test('a relaunch from a folder that holds its own Skilled tree stays in that folder', (t) => {
+  const sandbox = createSandbox(t);
+  for (const key of Object.keys(sandbox.env)) {
+    if (key.startsWith('GIT_')) delete sandbox.env[key];
+  }
+  execFileSync('git', ['init', '-q', sandbox.repoRoot], { env: sandbox.env, stdio: 'pipe' });
+  const vendoredTree = path.join(sandbox.repoRoot, 'vendor', 'skilled');
+  fs.mkdirSync(path.join(vendoredTree, '.skilled', 'hooks'), { recursive: true });
+  const { recordPath } = installRuntimeStub(sandbox, { markers: '1', RECORDED_CWD: vendoredTree });
+
+  const result = runWrapper(sandbox, ['claude']);
+
+  assert.equal(result.status, 0, result.stderr);
+  const records = readRecords(recordPath);
+  assert.equal(records.length, 2);
+  assert.equal(records[1].cwd, fs.realpathSync(vendoredTree));
+});

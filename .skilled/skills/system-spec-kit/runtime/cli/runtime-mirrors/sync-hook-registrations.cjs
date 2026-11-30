@@ -115,9 +115,13 @@ function renderProjectDirCommand(runtime, runtimeConfig, binding) {
   // beside it. The guard then moves to the git top level and tests again, so the
   // hooks still run there. It tests the project folder first, so a project that
   // holds its own tree inside another git checkout keeps the hooks it runs today.
+  // The fallback also exports the project-dir variable as the top level, since
+  // some hook scripts read that variable before the payload cwd and would
+  // otherwise resolve their files from the subfolder. Only the fallback exports,
+  // so a project folder that holds its own tree hands its scripts the value as is.
   const tree = runtimeConfig.requireTree;
   const guard = tree
-    ? `{ [ -e ${tree} ] || { cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" && [ -e ${tree} ]; } || exit 0; } && `
+    ? `{ [ -e ${tree} ] || { cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" && [ -e ${tree} ] && export ${runtimeConfig.projectDirEnv}="$PWD"; } || exit 0; } && `
     : '';
   return `bash -c 'cd "\${${runtimeConfig.projectDirEnv}:-$PWD}" && ${guard}${inner}'`;
 }

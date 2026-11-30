@@ -51,20 +51,20 @@ A hand-over now starts its receiver at the repository root even when the sending
 
 ### Relaunch from repo root and subfolder-safe Claude hook guard
 
-When your session runs `cd` into a subfolder and then hands over, the receiver used to open in that subfolder, and every Skilled hook there exited 0 without running. Now the wrapper starts the receiver at the git top level of the recorded folder, and the hook guard looks for `.skilled/hooks` at the git top level when the project folder does not hold it.
+When your session runs `cd` into a subfolder and then hands over, the receiver used to open in that subfolder, and every Skilled hook there exited 0 without running. Now the wrapper keeps a recorded folder that holds its own `.skilled/hooks`, and otherwise starts the receiver at the top level of the checkout the loop started in, or of the folder's own checkout. The hook guard looks for `.skilled/hooks` at the git top level when the project folder does not hold it, and then hands the script that top level as `CLAUDE_PROJECT_DIR`.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/bin/skilled-loop` | Modified | Starts the relaunched runtime at the git top level of the recorded cwd |
-| `.skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-hook-registrations.cjs` | Modified | Renders the guard with a second test at the git top level |
+| `.skilled/bin/skilled-loop` | Modified | Keeps a cwd with its own tree, else starts at the start checkout's top level or the cwd's git top level |
+| `.skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-hook-registrations.cjs` | Modified | Renders the guard with a second test at the git top level that exports `CLAUDE_PROJECT_DIR` there |
 | `.claude/settings.json` | Modified | Regenerated, all 36 Skilled commands carry the new guard |
-| `.skilled/hooks/session-handover/tests/skilled-loop-wrapper-repo-root.test.cjs` | Modified | Relaunch-from-subfolder regression case |
-| `.skilled/skills/system-spec-kit/runtime/cli/tests/hook-registration-sync.vitest.ts` | Modified | Guard subfolder and other-checkout cases, updated guard literal |
+| `.skilled/hooks/session-handover/tests/skilled-loop-wrapper-repo-root.test.cjs` | Modified | Relaunch from a subfolder, from a nested checkout, under a subfolder handoff root and from a folder with its own tree |
+| `.skilled/skills/system-spec-kit/runtime/cli/tests/hook-registration-sync.vitest.ts` | Modified | Guard subfolder, other-checkout and exported-variable cases, updated guard literal |
 | `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/settings-driven-invocation-parity.vitest.ts` | Modified | Ban on git as the anchor restated as a prefix check |
 | `.skilled/bin/README.md` | Modified | Names the receiver's start folder |
-| `.skilled/hooks/mcp-route-guard/claude/README.md` and `.skilled/hooks/decision-capture/claude/README.md` | Modified | Describe the new guard |
+| `.skilled/hooks/mcp-route-guard/claude/README.md` and `.skilled/hooks/decision-capture/claude/README.md` | Modified | Describe the new guard and the exported variable |
 | `~/.claude/settings.json` (outside the repository) | Modified | Resynced by `sync-claude-user-hooks.mjs`, 36 owned hooks replaced and 16 others kept |
 <!-- /ANCHOR:what-built -->
 
@@ -75,6 +75,8 @@ When your session runs `cd` into a subfolder and then hands over, the receiver u
 <!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
 The two regression files were written first and run red against the old code: the relaunch case saw `records[1].cwd` end in `checkout/nested/deeper` instead of `checkout`, and the Vitest file had 2 failed and 9 passed. Then the wrapper and renderer changed. The registry sync rewrote `.claude/settings.json` and the suites ran green. The user-level sync ran last. The code, test and prose files were written by Vibe deepseek-flash workers, one worker per file. The registry sync wrote `.claude/settings.json`, `create.sh` and `repair-derived.cjs` wrote the metadata JSON files, and the orchestrator made the bookkeeping edits by hand: the task and goal ticks, the goal progress row and frontmatter, and the spec Status.
+
+A review then found three gaps, and each fix was again tested red first. The exported-variable Vitest case read `/var/folders/.../sub/deeper` where it expected the checkout root. The nested-checkout wrapper case landed in `repo/vendored` instead of `repo`, and the own-tree case landed in `repo` instead of `repo/vendor/skilled`. Before the fix, the registered `dispatch-preflight-lint` command returned `permissionDecision: deny` for one dsh payload at the root and nothing, with exit 0, from `.skilled/skills/.state/openbot-build`. After it, both returned deny.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -85,10 +87,11 @@ The two regression files were written first and run red against the old code: th
 
 | Decision | Why |
 |----------|-----|
-| The guard tests the project folder before the git top level | `barter/ai-speckit/skilled` holds its own `.skilled/hooks` while its git top level is `barter/ai-speckit`. Moving first would change which tree runs there, and testing first leaves every session that works today on the same path with no git call. |
-| The relaunch always moves to the git top level | The operator named that rule. A folder outside git keeps the recorded cwd. |
+| The guard tests the project folder before the git top level | `barter/ai-speckit/skilled` holds its own `.skilled/hooks` while its git top level is `barter/ai-speckit`. Testing first keeps that folder on its own tree and costs no git call for a session at the root. |
+| The guard exports `CLAUDE_PROJECT_DIR` in its fallback only | `session-stop.ts`, `dispatch-preflight-lint.mjs` and `decision-capture-posttooluse.mjs` read the variable before the payload cwd. From a subfolder they resolved their files there: the dispatch guard allowed a payload it denies at the root, and the Stop hook built its `capture-core.mjs` import from a folder where that file does not exist. A folder with its own tree keeps the value it was given. |
+| The relaunch keeps a folder with its own tree | The operator approved the D1 amendment through AskUserQuestion on 2026-11-30 with "Yes, amend D1 (Recommended)", relayed by the coordinator. It is the same order the guard uses. |
+| The relaunch prefers the start checkout's top level over `SESSION_HANDOVER_REPO_ROOT` | The coordinator asked for the handoff root. For a barter launch that root resolves to `barter/ai-speckit/skilled` through the `.skilled` link, so a session started at `barter/ai-speckit` that drifted under `skilled/` would have changed project. The start checkout's top level gives the reviewer's case the Skilled root and leaves the barter cases where they were. |
 | The advisor parity test keeps its intent | It banned `git rev-parse` and `\|\| pwd` to stop the old form that anchored on git instead of the project folder. The new check asserts the command starts with the project-folder `cd` and its tree test, which that old form fails. |
-| Hook scripts keep reading `CLAUDE_PROJECT_DIR` as before | Most read the payload cwd first, so re-exporting the variable would change little and is outside this fix. |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -99,15 +102,17 @@ The two regression files were written first and run red against the old code: th
 
 | Check | Result |
 |-------|--------|
-| Session-handover suite `node --test .skilled/hooks/session-handover/tests/*.test.cjs` | PASS, 1080 of 1080 (baseline 1079 of 1079) |
-| Hook registration Vitest file | PASS, 11 of 11 (baseline 10 of 10, red run 2 failed) |
-| Spec-kit CLI package `npm test` | PASS, Vitest 2727 passed and 20 skipped, legacy and validation legs passed, exit 0 |
+| Session-handover suite `node --test .skilled/hooks/session-handover/tests/*.test.cjs` | PASS, 1083 of 1083 (baseline 1079 of 1079) |
+| Hook registration Vitest file | PASS, 12 of 12 (baseline 10 of 10, red runs captured before each fix) |
+| Spec-kit CLI package `npm test` | PASS, Vitest 2728 passed and 20 skipped, legacy and validation legs passed, exit 0 |
 | `.skilled/bin/tests/*.test.cjs` including `sync-claude-user-hooks.test.cjs` | 218 of 222, the same 4 compiled-route hub registry failures as the baseline. The sync test alone passed 8 of 8 |
 | Skill advisor runtime `npm test` | 3565 passed and 1 failed, `command-bridges-drift-guard` reporting the skill name `system-skill-advisor`. A leftover untracked `.skilled/skills/system-skill-advisor/` folder from the advisor rename holds no `SKILL.md`, and that test reads skill folders, not the settings files. No baseline run of this package exists. The parity file passed 41 of 41 |
 | `sync-hook-registrations.cjs --check` | PASS, 4 registration files match the 36-hook registry |
 | `sync-claude-user-hooks.mjs --check` | OK |
-| jq proof on both settings files | owned=36 with_new_guard=36 without_new_guard=0 for each |
+| jq proof on both settings files, three guard forms | owned=36 export_form=36 without_export_form=0 fallback_no_export_form=0 original_form=0 for each |
 | Session-handover Vitest files (`vitest run --config .skilled/hooks/vitest.config.ts .skilled/hooks/session-handover/`) | PASS, 69 of 69, including the Pi adapter file |
+| Wrapper repo-root file `skilled-loop-wrapper-repo-root.test.cjs` | PASS, 8 of 8 |
+| `dispatch-preflight-lint` probe with one dsh payload | deny at the root and deny from `.skilled/skills/.state/openbot-build`, where it returned nothing before the fix |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -118,7 +123,8 @@ The two regression files were written first and run red against the old code: th
 
 1. **A nested git checkout without its own tree goes quiet.** A subfolder that is the top of a different git repository with no `.skilled/hooks` still exits 0, because the guard moves only to the nearest top level. Open the session at the Skilled root instead.
 2. **Codex and Devin commands are unchanged.** They carry no tree guard, so a session opened in a subfolder still runs their commands from that subfolder.
-3. **The relaunch and the guard treat a nested checkout differently.** `barter/ai-speckit/skilled` holds a `.skilled/hooks` tree, while its git top level is `barter/ai-speckit`. The guard keeps a session there on its own folder, but a relaunch recorded there starts one level up. That folder's `.skilled` links to `skilled/.skilled`, so the same hooks run and only the start folder differs.
+3. **Scripts that read the payload cwd first are unverified from a subfolder.** `task-dispatch-guard`, `mcp-route-guard`, `spec-gate-enforce`, `spec-gate-classify`, `overlay-guard` and `dispatch-audit` read the cwd Claude sends, which the guard cannot change. A follow-up owns them.
+4. **The Stop hook fix is derived, not run.** Running `session-stop.js` writes session state, so its import path was checked instead: `capture-core.mjs` exists under the root and not under the subfolder.
 <!-- /ANCHOR:limitations -->
 
 ---

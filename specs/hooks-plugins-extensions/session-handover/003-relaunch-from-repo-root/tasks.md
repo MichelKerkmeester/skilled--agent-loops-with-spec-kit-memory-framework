@@ -52,6 +52,10 @@ contextType: "general"
 - [x] T007 Regenerate the registration files (`.claude/settings.json`). Verify: `node G --check` prints PASS.
 - [x] T008 [P] Update the three docs (`.skilled/bin/README.md`, `.skilled/hooks/mcp-route-guard/claude/README.md`, `.skilled/hooks/decision-capture/claude/README.md`). Verify: `rg -n 'git top level' <doc>` prints a line in each.
 - [x] T013 Restate the advisor parity test's ban on git as the anchor (`.skilled/skills/system-skilled-advisor/runtime/tests/hooks/settings-driven-invocation-parity.vitest.ts`). Verify: the file passes 41 of 41.
+- [x] T014 Export `CLAUDE_PROJECT_DIR` in the guard's fallback branch (`sync-hook-registrations.cjs`). Verify: the exported-variable Vitest case passes and the subfolder `dispatch-preflight-lint` probe returns deny.
+- [x] T015 Start a relaunch from a nested checkout at the start checkout's top level (`.skilled/bin/skilled-loop`). Verify: the nested-checkout wrapper case passes.
+- [x] T016 Keep a recorded cwd that holds its own tree (`.skilled/bin/skilled-loop`). Verify: the own-tree wrapper case passes.
+- [x] T017 Amend D1 and D2 in `goal.md`. Verify: `check-goal.cjs` prints RESULT: PASSED.
 <!-- /ANCHOR:phase-2 -->
 
 ---

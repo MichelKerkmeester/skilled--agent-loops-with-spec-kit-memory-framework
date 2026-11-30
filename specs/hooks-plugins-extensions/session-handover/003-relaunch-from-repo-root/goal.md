@@ -45,8 +45,8 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | The `skilled-loop` wrapper starts every relaunched runtime at `git -C <recorded cwd> rev-parse --show-toplevel`, and in the recorded cwd when that prints nothing. |
-| D2 | The Claude guard tests `.skilled/hooks` in the project folder first, then at the git top level, and exits 0 only when both miss. |
+| D1 | The `skilled-loop` wrapper keeps a recorded cwd that holds its own `.skilled/hooks`. Otherwise it starts the receiver at the top level of the git checkout the loop started in when the cwd lies inside it, then at `git -C <recorded cwd> rev-parse --show-toplevel`, and in the recorded cwd when that prints nothing. |
+| D2 | The Claude guard tests `.skilled/hooks` in the project folder first, then at the git top level, where it exports `CLAUDE_PROJECT_DIR` as that top level, and exits 0 only when both miss. |
 | D3 | The guard is changed in its renderer, `sync-hook-registrations.cjs`, and the settings files are regenerated from it, never edited by hand. |
 
 <!-- /ANCHOR:directive -->
@@ -59,6 +59,7 @@ Frozen choices. Changing one is an amendment.
 
 - [x] `node --test .skilled/hooks/session-handover/tests/*.test.cjs` reports fail 0, including the case 'a relaunch from a recorded subfolder starts the receiver at the git top level'.
 - [x] The hook registration Vitest file reports fail 0, including its subfolder and other-checkout guard case.
+- [x] `skilled-loop-wrapper-repo-root.test.cjs` reports fail 0, including its nested-checkout and own-tree cases.
 - [x] `node .skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-hook-registrations.cjs --check` prints PASS.
 - [x] A `jq` count of Skilled hook commands without the new guard prints 0 for `.claude/settings.json` and for `~/.claude/settings.json`.
 - [x] `validate.sh` on this packet with `--strict` prints RESULT: PASSED.
@@ -78,11 +79,14 @@ and findings belong here.
 
 | Item | State | Evidence |
 |------|-------|----------|
-| Build | Done | Red runs captured before the code change, suites green after it, jq proof 36 of 36 in both settings files, validate.sh --strict RESULT: PASSED |
+| Build | Done | Review fixes built red first, suites green, dispatch probe deny from the subfolder, jq proof 36 of 36 export form in both settings files |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
 | Goal kind | Authored as a top-level goal because the folder above this packet is a track with no spec.md, so the packet has no phase parent. |
+| D1 amended | The operator approved through AskUserQuestion on 2026-11-30, relayed by the coordinator, with the answer "Yes, amend D1 (Recommended)". A recorded cwd that holds its own tree now keeps the receiver there. |
+| Start checkout over handoff root | The coordinator asked to prefer `SESSION_HANDOVER_REPO_ROOT` when the cwd lies under it. For a barter launch that root resolves to `barter/ai-speckit/skilled` through the `.skilled` link, so the top level of the folder the loop started in is used instead. |
+| D2 extended | A review found that scripts reading `CLAUDE_PROJECT_DIR` first still saw the subfolder, so `dispatch-preflight-lint` allowed a payload it denies at the root. The fallback now exports the variable. |
 <!-- /ANCHOR:log -->

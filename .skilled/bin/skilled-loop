@@ -940,6 +940,13 @@ if [[ ! -f "$relaunch_cli" ]]; then
 fi
 
 start_directory=$(pwd -P)
+# The top of the checkout the loop started in, spelled with its links resolved. A shell can
+# wander into another repository vendored inside that checkout, and its hand-over still
+# belongs to the checkout the loop started in.
+start_top=$(git -C "$start_directory" rev-parse --show-toplevel 2>/dev/null) || start_top=''
+if [[ -n "$start_top" ]]; then
+  start_top=$(cd -P -- "$start_top" 2>/dev/null && pwd) || start_top=''
+fi
 runtime=claude
 runtime_command=claude
 if [[ $# -gt 0 ]]; then
@@ -1384,7 +1391,22 @@ while true; do
       # A session's shell can wander into a subfolder, and the record keeps the folder it
       # ended in. The receiver starts at the top of that folder's git checkout so its hooks
       # and relative paths resolve from the repository root. A folder outside git is kept.
-      relaunch_root=$(git -C "$relaunch_cwd" rev-parse --show-toplevel 2>/dev/null) || relaunch_root=''
+      # A folder inside the checkout the loop started in starts at that checkout's top.
+      relaunch_root=''
+      # A folder that holds its own tree is a Skilled project of its own, so the receiver
+      # starts there, the same order the hook guard uses.
+      if [[ -e "$relaunch_cwd/.skilled/hooks" ]]; then
+        relaunch_root="$relaunch_cwd"
+      fi
+      relaunch_physical=$(cd -P -- "$relaunch_cwd" 2>/dev/null && pwd) || relaunch_physical=''
+      if [[ -z "$relaunch_root" && -n "$start_top" && -n "$relaunch_physical" ]] && ! has_line_break "$start_top"; then
+        case "$relaunch_physical/" in
+          "$start_top/"*) relaunch_root="$start_top" ;;
+        esac
+      fi
+      if [[ -z "$relaunch_root" ]]; then
+        relaunch_root=$(git -C "$relaunch_cwd" rev-parse --show-toplevel 2>/dev/null) || relaunch_root=''
+      fi
       if [[ -z "$relaunch_root" ]] || has_line_break "$relaunch_root"; then
         relaunch_root="$relaunch_cwd"
       fi

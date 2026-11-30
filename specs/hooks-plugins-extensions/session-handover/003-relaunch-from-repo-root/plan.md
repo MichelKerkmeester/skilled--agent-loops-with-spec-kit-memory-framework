@@ -27,7 +27,7 @@ contextType: "general"
 | **Testing** | node:test and Vitest |
 
 ### Overview
-Two small changes fix one symptom chain. The `skilled-loop` wrapper resolves the git top level of the recorded cwd before it starts a receiver, and the hook registry renderer gives the Claude guard a second test at the git top level before it exits 0. Two regression suites prove both and the registry sync rewrites the settings files.
+Three small changes fix one symptom chain. The `skilled-loop` wrapper keeps a recorded cwd that holds its own tree and otherwise starts the receiver at the top level of the start checkout or of the cwd's own checkout. The hook registry renderer gives the Claude guard a second test at the git top level and exports `CLAUDE_PROJECT_DIR` there, so scripts that read the variable see the root. Regression suites prove each change and the registry sync rewrites the settings files.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -57,11 +57,11 @@ Two small changes fix one symptom chain. The `skilled-loop` wrapper resolves the
 Fall back to top level.
 
 ### Key Components
-- **`.skilled/bin/skilled-loop`**: the one wrapper every runtime relaunches through. It now runs `git -C "$relaunch_cwd" rev-parse --show-toplevel` and changes into that folder, or into the recorded cwd when the lookup prints nothing.
-- **`sync-hook-registrations.cjs` `renderProjectDirCommand`**: renders each Claude command with the guard `{ [ -e .skilled/hooks ] || { cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" && [ -e .skilled/hooks ]; } || exit 0; }`.
+- **`.skilled/bin/skilled-loop`**: the one wrapper every runtime relaunches through. It keeps a recorded cwd that holds `.skilled/hooks`. Otherwise it starts at the git top level of the folder the loop started in when the cwd lies inside it, then at `git -C "$relaunch_cwd" rev-parse --show-toplevel`, and in the recorded cwd when the lookup prints nothing.
+- **`sync-hook-registrations.cjs` `renderProjectDirCommand`**: renders each Claude command with the guard `{ [ -e .skilled/hooks ] || { cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" && [ -e .skilled/hooks ] && export CLAUDE_PROJECT_DIR="$PWD"; } || exit 0; }`.
 
 ### Data Flow
-The sender records its live cwd in the relaunch record. The wrapper reads it after the runtime exits, resolves the top level and starts the receiver there. Claude then passes that folder as `CLAUDE_PROJECT_DIR` to each hook command, whose guard runs the hook at the root it finds.
+The sender records its live cwd in the relaunch record. The wrapper reads it after the runtime exits, resolves the top level and starts the receiver there. Claude passes the receiver's folder as `CLAUDE_PROJECT_DIR` to each hook command, whose guard runs the hook at the root it finds and, when it had to move, hands the script that root in the same variable.
 <!-- /ANCHOR:architecture -->
 
 

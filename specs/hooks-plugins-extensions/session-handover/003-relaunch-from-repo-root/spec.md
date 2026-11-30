@@ -58,8 +58,8 @@ exit=0
 <!-- FILL: List three to five things this change does, each starting with a verb. Before you list a new file, module, option, layer or dependency, name what fails today without it, or drop it. GOOD: Add a `--keep <n>` option that deletes all but the newest n archives in `logs/archive/`. WEAK: Update the script and docs. -->
 
 ### In Scope
-- Start every relaunched receiver, on every runtime the wrapper launches, at `git -C <recorded cwd> rev-parse --show-toplevel`, falling back to the recorded cwd when it is not in a git checkout.
-- Change the Claude guard renderer so a project folder without `.skilled/hooks` moves to its git top level and tests again before it exits 0.
+- Start every relaunched receiver, on every runtime the wrapper launches, in the recorded cwd when it holds its own `.skilled/hooks`, else at the top level of the git checkout the loop started in when the cwd lies inside it, else at `git -C <recorded cwd> rev-parse --show-toplevel`, and in the recorded cwd when that folder is outside git. The first branch is the D1 amendment the operator approved through AskUserQuestion on 2026-11-30 with the answer "Yes, amend D1 (Recommended)".
+- Change the Claude guard renderer so a project folder without `.skilled/hooks` moves to its git top level, tests again and exports `CLAUDE_PROJECT_DIR` as that top level before the script runs, and exits 0 only when both tests miss.
 - Regenerate `.claude/settings.json` from the hook registry and resync the user-level copy in `~/.claude/settings.json`.
 - Add regression tests for the relaunch from a subfolder, the guard in a Skilled subfolder and the guard in a subfolder of another checkout. Restate the advisor parity test's ban on git as the anchor so the fallback inside the project folder passes it.
 - Update the three docs whose sentences describe the old guard or the old start folder.
@@ -67,17 +67,17 @@ exit=0
 ### Out of Scope
 - The hand-over note's recorded `cwd` field - it stays the truthful sender folder, and the history lookup and goal search still read it.
 - Codex and Devin hook commands - they carry no tree guard, so they never went silent this way.
-- Hook scripts that read `CLAUDE_PROJECT_DIR` before the payload cwd - they are separate code and this change does not alter what they read.
+- Hook scripts that read the payload cwd before `CLAUDE_PROJECT_DIR` - the guard does not change the payload, so whether they work from a subfolder is a separate follow-up.
 
 ### Files to Change
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.skilled/bin/skilled-loop` | Modify | Resolve the git top level of the recorded cwd before the relaunch `cd` |
-| `.skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-hook-registrations.cjs` | Modify | Guard falls back to the git top level before it exits 0 |
+| `.skilled/bin/skilled-loop` | Modify | Keep a cwd with its own tree, else start at the start checkout's or the cwd's git top level |
+| `.skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-hook-registrations.cjs` | Modify | Guard falls back to the git top level and exports `CLAUDE_PROJECT_DIR` there before it exits 0 |
 | `.claude/settings.json` | Modify | Regenerated hook commands carrying the new guard |
-| `.skilled/hooks/session-handover/tests/skilled-loop-wrapper-repo-root.test.cjs` | Modify | Relaunch-from-subfolder regression test |
-| `.skilled/skills/system-spec-kit/runtime/cli/tests/hook-registration-sync.vitest.ts` | Modify | Guard subfolder and other-checkout regression tests |
+| `.skilled/hooks/session-handover/tests/skilled-loop-wrapper-repo-root.test.cjs` | Modify | Relaunch from a subfolder, from a nested checkout, under a subfolder handoff root and from a folder with its own tree |
+| `.skilled/skills/system-spec-kit/runtime/cli/tests/hook-registration-sync.vitest.ts` | Modify | Guard subfolder, other-checkout and exported-variable regression tests |
 | `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/settings-driven-invocation-parity.vitest.ts` | Modify | Restate its ban on git as the anchor as a check that the command starts with the project-folder `cd` and its tree test |
 | `.skilled/bin/README.md` | Modify | Name the receiver's start folder |
 | `.skilled/hooks/mcp-route-guard/claude/README.md` | Modify | Describe the new guard |
@@ -105,6 +105,9 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 |----|-------------|---------------------|
 | REQ-004 | Every Skilled hook command in `.claude/settings.json` and `~/.claude/settings.json` carries the new guard. | A `jq` count of owned commands without the new guard prints 0 for both files. |
 | REQ-005 | A recorded cwd outside any git checkout still starts the receiver in that folder. | The existing wrapper cases that assert `records[1].cwd` equals the recorded cwd still pass. |
+| REQ-006 | A guarded Claude hook run from a subfolder of a Skilled checkout sees `CLAUDE_PROJECT_DIR` as the checkout root, and one run from a folder with its own tree sees the folder unchanged. | The exported-variable case in `hook-registration-sync.vitest.ts` passes, and `dispatch-preflight-lint` returns `permissionDecision: deny` for the same dsh payload from the root and from `.skilled/skills/.state/openbot-build`. |
+| REQ-007 | A relaunch whose cwd lies in a separate checkout nested inside the start checkout starts at the start checkout's top level. | The wrapper case 'a relaunch from a checkout nested in the start checkout starts at the start checkout's top level' passes. |
+| REQ-008 | A relaunch whose cwd holds its own `.skilled/hooks` stays in that cwd. | The wrapper case 'a relaunch from a folder that holds its own Skilled tree stays in that folder' passes. |
 <!-- /ANCHOR:requirements -->
 
 ---
