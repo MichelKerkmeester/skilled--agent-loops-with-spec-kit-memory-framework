@@ -541,6 +541,20 @@ describe('IO-21 fatigue threshold', () => {
     expect(readSwitch(stateRoot, IDENTITY, BOT, 'disabled')).not.toBeNull();
   });
 
+  it('names the newest reason when two reasons tie', () => {
+    const stateRoot = tempDir('bots-state-');
+    const now = new Date('2026-11-25T02:00:00Z');
+    failedWith(stateRoot, 'r01', failureAt(1), 'error');
+    failedWith(stateRoot, 'r02', failureAt(2), 'timeout');
+    failedWith(stateRoot, 'r03', failureAt(3), 'timeout');
+    failedWith(stateRoot, 'r04', failureAt(4), 'error');
+    expect(fatigue(stateRoot, 'r04', now, 4)).toEqual({ ok: true, value: 'r04' });
+
+    const items = listNeedsYouItems(stateRoot, IDENTITY, now).items;
+    expect(items).toHaveLength(1);
+    expect(items[0]?.item.question).toBe('This bot failed 4 runs in a row, most often error. Enable it again?');
+  });
+
   it('finds an open notice whose question names a reason and raises no second one', () => {
     const stateRoot = tempDir('bots-state-');
     const now = new Date('2026-11-25T02:00:00Z');

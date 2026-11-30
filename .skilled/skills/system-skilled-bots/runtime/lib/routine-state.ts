@@ -405,12 +405,11 @@ export function failureStreak(stateRoot: string, identity: string, botId: string
  */
 export function dominantFailureReason(records: readonly RunRecord[]): string | null {
   const counts = new Map<string, number>();
+  for (const record of records) counts.set(record.exit.reason, (counts.get(record.exit.reason) ?? 0) + 1);
+  // A Map keeps insertion order, so a tie goes to the reason seen first in the newest-first list.
   let dominant: string | null = null;
   let best = 0;
-  for (const record of records) {
-    const reason = record.exit.reason;
-    const count = (counts.get(reason) ?? 0) + 1;
-    counts.set(reason, count);
+  for (const [reason, count] of counts) {
     if (count > best) {
       dominant = reason;
       best = count;
