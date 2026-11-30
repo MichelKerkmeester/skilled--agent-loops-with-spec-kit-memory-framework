@@ -8,6 +8,7 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use std::io::Write as _;
 use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
 use std::sync::{Arc, Mutex, Once};
 
@@ -41,6 +42,8 @@ pub enum Mode {
     BracketedPaste,
     /// The hidden cursor.
     CursorHidden,
+    /// The terminal's own title, saved on entry and restored on exit.
+    Title,
 }
 
 /// The terminal mode calls the guard makes.
@@ -85,6 +88,17 @@ impl Modes for CrosstermModes {
             (Mode::CursorHidden, false) => {
                 crossterm::execute!(std::io::stdout(), crossterm::cursor::Show)
             }
+            // The terminal keeps the title stack itself, so the two sequences are written raw.
+            (Mode::Title, true) => {
+                let mut out = std::io::stdout();
+                out.write_all(b"\x1b[22;0t")?;
+                out.flush()
+            }
+            (Mode::Title, false) => {
+                let mut out = std::io::stdout();
+                out.write_all(b"\x1b[23;0t")?;
+                out.flush()
+            }
         }
     }
 }
@@ -93,6 +107,7 @@ impl Modes for CrosstermModes {
 /// one failure cannot skip the rest.
 fn leave_all(modes: &dyn Modes) {
     for mode in [
+        Mode::Title,
         Mode::CursorHidden,
         Mode::BracketedPaste,
         Mode::AlternateScreen,
@@ -129,6 +144,7 @@ impl Guard {
             Mode::AlternateScreen,
             Mode::BracketedPaste,
             Mode::CursorHidden,
+            Mode::Title,
         ] {
             if let Err(error) = modes.set(mode, true) {
                 leave_all(modes.as_ref());
@@ -290,8 +306,9 @@ mod tests {
         *active = None;
     }
 
-    fn four_offs() -> Vec<(Mode, bool)> {
+    fn five_offs() -> Vec<(Mode, bool)> {
         vec![
+            (Mode::Title, false),
             (Mode::CursorHidden, false),
             (Mode::BracketedPaste, false),
             (Mode::AlternateScreen, false),
@@ -314,6 +331,8 @@ mod tests {
                 (Mode::AlternateScreen, true),
                 (Mode::BracketedPaste, true),
                 (Mode::CursorHidden, true),
+                (Mode::Title, true),
+                (Mode::Title, false),
                 (Mode::CursorHidden, false),
                 (Mode::BracketedPaste, false),
                 (Mode::AlternateScreen, false),
@@ -331,9 +350,9 @@ mod tests {
         let guard = Guard::install(dyn_modes).unwrap();
         let result = std::panic::catch_unwind(|| panic!("guard test panic"));
         assert!(result.is_err());
-        assert_eq!(modes.offs(), four_offs());
+        assert_eq!(modes.offs(), five_offs());
         drop(guard);
-        assert_eq!(modes.offs().len(), 4);
+        assert_eq!(modes.offs().len(), 5);
     }
 
     #[test]
@@ -346,7 +365,7 @@ mod tests {
         guard.restore();
         guard.restore();
         drop(guard);
-        assert_eq!(modes.offs().len(), 4);
+        assert_eq!(modes.offs().len(), 5);
     }
 
     #[test]
@@ -363,6 +382,7 @@ mod tests {
                 (Mode::Raw, true),
                 (Mode::AlternateScreen, true),
                 (Mode::BracketedPaste, true),
+                (Mode::Title, false),
                 (Mode::CursorHidden, false),
                 (Mode::BracketedPaste, false),
                 (Mode::AlternateScreen, false),
@@ -399,6 +419,7 @@ mod tests {
             Box::new(crate::event::ScriptedEvents::new(vec![message.unwrap()])),
             crate::cli::test_program(&log, "ok"),
             crate::Options::default(),
+            false,
         );
         assert_eq!(code, 128 + libc::SIGTERM);
     }

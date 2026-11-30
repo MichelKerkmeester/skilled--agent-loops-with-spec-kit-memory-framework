@@ -8,6 +8,7 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use std::io::Write;
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::time::{Duration, Instant};
 
@@ -34,11 +35,24 @@ pub struct App<'t, B: Backend> {
     worker: Option<Worker>,
     chat: Option<ChatWorker>,
     opts: Options,
+    bell: bool,
+    /// The open count the title last named, so a count that did not change writes nothing.
+    title: Option<usize>,
+    out: Box<dyn std::io::Write + Send>,
 }
 
 // ───────────────────────────────────────────────────────────────────
 // 3. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
+
+/// The terminal title for a count of open items.
+pub fn title_text(open: usize) -> String {
+    if open == 0 {
+        "bots".to_string()
+    } else {
+        format!("! {open} waiting - bots")
+    }
+}
 
 impl<'t, B: Backend> App<'t, B> {
     /// Builds the loop and starts its worker.
@@ -61,6 +75,9 @@ impl<'t, B: Backend> App<'t, B> {
             worker: Some(worker),
             chat: Some(chat),
             opts,
+            bell: false,
+            title: None,
+            out: Box::new(std::io::stdout()),
         }
     }
 
@@ -69,9 +86,33 @@ impl<'t, B: Backend> App<'t, B> {
         self.tx.clone()
     }
 
+    /// Turns the bell on or off.
+    pub fn set_bell(&mut self, on: bool) {
+        self.bell = on;
+    }
+
+    /// Replaces the sink the screen writes outside the frame.
+    pub fn set_out(&mut self, out: Box<dyn std::io::Write + Send>) {
+        self.out = out;
+    }
+
+    /// Writes the terminal title for a count of open items and remembers the count it named.
+    ///
+    /// The title goes through the sink, so a test can read it, and a write that fails is dropped,
+    /// so a screen whose reader has gone never turns a title into a failure.
+    pub fn write_title(&mut self, open: usize) {
+        let _ = write!(self.out, "\x1b]2;{}\x1b\\", title_text(open));
+        let _ = self.out.flush();
+        self.title = Some(open);
+    }
+
     /// Reduces one message, hands off its effects and reports a quit.
     pub fn handle(&mut self, msg: Msg) -> Option<i32> {
-        for effect in crate::state::update(&mut self.state, msg) {
+        let before = self.state.open_count;
+        let effects = crate::state::update(&mut self.state, msg);
+        self.ring_on_rise(before);
+        self.retitle();
+        for effect in effects {
             match effect {
                 // A quit ends the loop at once, so nothing queued behind it is sent.
                 Effect::Quit { code } => {
@@ -91,6 +132,38 @@ impl<'t, B: Backend> App<'t, B> {
             }
         }
         None
+    }
+
+    /// Rings the terminal bell once when a read found more open items than the read before.
+    ///
+    /// A write that fails is dropped, so a screen whose reader has gone never turns a bell into a
+    /// failure.
+    fn ring_on_rise(&mut self, before: Option<usize>) {
+        if !self.bell {
+            return;
+        }
+        let (Some(before), Some(after)) = (before, self.state.open_count) else {
+            return;
+        };
+        if after <= before {
+            return;
+        }
+        let _ = self.out.write_all(&[0x07]);
+        let _ = self.out.flush();
+    }
+
+    /// Rewrites the terminal title when the count of open items changed.
+    ///
+    /// The count is compared with the one the title already names, so the start write of `bots`
+    /// is not repeated by a first read that finds nothing open.
+    fn retitle(&mut self) {
+        let Some(after) = self.state.open_count else {
+            return;
+        };
+        if self.title == Some(after) {
+            return;
+        }
+        self.write_title(after);
     }
 
     /// Handles worker replies, a Msg::ChatSent from the chat worker included, until nothing is in flight, false on timeout.
@@ -166,8 +239,12 @@ pub fn run<B: Backend>(
     events: Box<dyn EventSource>,
     program: Program,
     opts: Options,
+    bell: bool,
 ) -> i32 {
     let mut app = App::new(terminal, program, opts);
+    app.set_bell(bell);
+    // The guard has entered title mode, so the screen names itself before the first read lands.
+    app.write_title(0);
     let tx = app.sender();
     // The input thread ends with the process, so it is never joined.
     let input = std::thread::Builder::new()
@@ -279,7 +356,10 @@ mod tests {
                 now: 1_795_641_244_000,
             },
         ]));
-        assert_eq!(run(&mut terminal, events, program, Options::default()), 0);
+        assert_eq!(
+            run(&mut terminal, events, program, Options::default(), false),
+            0
+        );
         let calls = logged(&log);
         assert!(
             !calls.lines().any(|line| line.starts_with("answer")),
@@ -328,14 +408,20 @@ mod tests {
         let program = test_program(&log, "ok");
         let mut terminal = test_terminal();
         let events = Box::new(ScriptedEvents::new(vec![Msg::Terminate { signal: 15 }]));
-        assert_eq!(run(&mut terminal, events, program, Options::default()), 143);
+        assert_eq!(
+            run(&mut terminal, events, program, Options::default(), false),
+            143
+        );
 
         let program = test_program(&log, "ok");
         let mut terminal = test_terminal();
         let events = Box::new(ScriptedEvents::new(vec![Msg::ThreadLost {
             thread: "input",
         }]));
-        assert_eq!(run(&mut terminal, events, program, Options::default()), 1);
+        assert_eq!(
+            run(&mut terminal, events, program, Options::default(), false),
+            1
+        );
     }
 
     #[test]
@@ -367,5 +453,18 @@ mod tests {
         }
         let calls = logged(&log);
         assert!(calls.contains("fixture-chat-done"), "{calls}");
+    }
+
+    #[test]
+    fn ui_16_title_text_reads_bots_or_the_waiting_count() {
+        assert_eq!(title_text(0), "bots");
+        assert_eq!(title_text(1), "! 1 waiting - bots");
+        for open in [0, 1, 12] {
+            let text = title_text(open);
+            assert!(
+                text.bytes().all(|byte| byte < 0x80),
+                "{text} holds a byte at or above 0x80"
+            );
+        }
     }
 }

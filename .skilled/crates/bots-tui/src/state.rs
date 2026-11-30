@@ -150,6 +150,8 @@ pub struct Overlay {
     pub phase: Phase,
     /// The typed line, kept through a refusal so a retry does not retype it.
     pub buffer: String,
+    /// The command that re-runs the write, kept when the failure left the outcome unknown.
+    pub rerun: Option<String>,
 }
 
 /// Where the prompt's cursor rests, kept beside the overlay so the overlay's own fields stay as they are.
@@ -187,6 +189,20 @@ pub struct Palette {
     pub scroll: usize,
 }
 
+/// The send in flight: the bot it was addressed to, the text it carries, the hidden characters it
+/// removed and when it started.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ChatSending {
+    /// The bot the send went to, which is the conversation it belongs to.
+    pub bot: BotId,
+    /// The text the send carries.
+    pub text: String,
+    /// The hidden characters the send removed from the draft, 0 when it removed none.
+    pub removed: usize,
+    /// The tick time the send started at, which the elapsed label counts from.
+    pub started_at: EpochMs,
+}
+
 /// The chat pane's own state, kept across tab switches.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ChatView {
@@ -202,12 +218,23 @@ pub struct ChatView {
     pub history: Vec<String>,
     /// The recalled line, absent while the draft is being edited.
     pub history_index: Option<usize>,
+    /// The bot whose conversation last set the history.
+    pub history_bot: Option<BotId>,
     /// How many display lines the transcript window sits above its bottom, 0 at the bottom.
     pub scroll_from_bottom: usize,
-    /// The text of the send in flight, absent when none is out.
-    pub sending: Option<String>,
-    /// The picker's selected row.
-    pub picker_selected: usize,
+    /// The send in flight, absent when none is out.
+    pub sending: Option<ChatSending>,
+    /// The highlighted bot, by id, absent when no bot is listed.
+    pub picker_selected: Option<BotId>,
+}
+
+impl ChatView {
+    /// The send in flight to the chosen bot, absent when the send out belongs to another conversation.
+    pub fn sending_to_chosen(&self) -> Option<&ChatSending> {
+        self.sending
+            .as_ref()
+            .filter(|sending| self.bot.as_ref() == Some(&sending.bot))
+    }
 }
 
 /// Where the chat pane is: the main context, or one of the chat context's two modes.
@@ -249,7 +276,7 @@ pub struct State {
     pub routines_view: PaneView<BotId>,
     /// The chosen bot's conversation, read by the chat pane.
     pub chat: Remote<Transcript>,
-    /// The chat pane's bot, mode, draft, history, scroll, send in flight and picker row.
+    /// The chat pane's bot, mode, draft, history, scroll, send in flight and picker highlight.
     pub chat_view: ChatView,
     /// The decision or choice overlay, when open.
     pub overlay: Option<Overlay>,
@@ -269,6 +296,8 @@ pub struct State {
     pub own_identity: Option<String>,
     /// The needs-you items the last status read lists under another identity.
     pub foreign_items: Vec<ItemId>,
+    /// The open inbox items the last good inbox read counted, absent before the first one.
+    pub open_count: Option<usize>,
 }
 
 /// One status row message and the call it came from.
@@ -424,6 +453,8 @@ pub struct AnswerError {
     pub kind: FailKind,
     /// The refusal name, when stderr named one.
     pub refusal: Option<String>,
+    /// The command that re-runs the write, when the failure left the outcome unknown.
+    pub rerun: Option<String>,
     /// The composed failure line.
     pub line: String,
 }
@@ -455,6 +486,8 @@ pub enum FailKind {
     Spawn,
     /// The call ran past its timeout.
     Timeout,
+    /// The screen quit while the call ran.
+    Cancelled,
     /// The call exited 0 and its output did not parse.
     Parse,
 }
@@ -514,6 +547,8 @@ pub trait RowCount {
 pub enum ChatLine {
     /// The marker for the messages above the window, holding how many there are.
     Earlier(usize),
+    /// The marker for the messages below the window, holding how many there are.
+    Newer(usize),
     /// The label line of the message at this index of the transcript.
     Label(usize),
     /// One line of a message's text, already indented four columns.
@@ -609,6 +644,12 @@ impl Tab {
 }
 
 impl State {
+    /// Whether the screen names a checkout and no status read has landed yet, so no other read can
+    /// be filtered to its own rows.
+    pub fn identity_pending(&self) -> bool {
+        self.checkout.is_some() && self.status.last_ok_at.is_none()
+    }
+
     /// Whether the terminal is too small to draw the screen.
     pub fn too_small(&self) -> bool {
         self.size.cols < 24 || self.size.rows < 8
@@ -652,15 +693,37 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             generation,
             outcome,
         } => {
+            let pending = state.identity_pending();
             on_fetched(state, surface, generation, outcome);
+            let mut effects = Vec::new();
             // The first status read names the bots, so the chat pane can choose one and read it.
             if surface == Surface::Status && chat_first_choice(state) {
-                issue_fetch(&mut state.chat, Surface::Chat, state.chat_view.bot.clone())
-                    .into_iter()
-                    .collect()
-            } else {
-                Vec::new()
+                effects.extend(issue_fetch(
+                    &mut state.chat,
+                    Surface::Chat,
+                    state.chat_view.bot.clone(),
+                ));
             }
+            // A status read that ends the pending state is the first one that can filter the other
+            // reads, so the panes' own reads are issued now instead of at the next poll.
+            if surface == Surface::Status && pending && !state.identity_pending() {
+                effects.extend(issue_fetch(&mut state.inbox, Surface::Inbox, None));
+                match state.active_tab {
+                    Tab::Activity => {
+                        effects.extend(issue_fetch(&mut state.activity, Surface::Activity, None));
+                    }
+                    Tab::Routines => {
+                        effects.extend(issue_fetch(&mut state.routines, Surface::Routines, None));
+                    }
+                    Tab::Chat => {
+                        if let Some(bot) = state.chat_view.bot.clone() {
+                            effects.extend(issue_fetch(&mut state.chat, Surface::Chat, Some(bot)));
+                        }
+                    }
+                    Tab::Inbox => {}
+                }
+            }
+            effects
         }
         Msg::Answered {
             id,
@@ -686,34 +749,43 @@ pub fn on_tick(state: &mut State, now: EpochMs) -> Vec<Effect> {
     }
 }
 
-/// Issues a fetch for every surface that is due and not already in flight.
+/// Issues a fetch for every surface that is due and not already in flight, the status read alone
+/// until one names the own identity.
 pub fn refresh(state: &mut State) -> Vec<Effect> {
     let mut effects = Vec::new();
-    if let Some(effect) = issue_fetch(&mut state.inbox, Surface::Inbox, None) {
-        effects.push(effect);
-    }
-    match state.active_tab {
-        Tab::Activity => {
-            if let Some(effect) = issue_fetch(&mut state.activity, Surface::Activity, None) {
-                effects.push(effect);
-            }
+    // A status read is the only one that names the own identity, so every other read would draw
+    // another checkout's rows until one lands.
+    if state.identity_pending() {
+        if let Some(effect) = issue_fetch(&mut state.status, Surface::Status, None) {
+            effects.push(effect);
         }
-        Tab::Routines => {
-            if let Some(effect) = issue_fetch(&mut state.routines, Surface::Routines, None) {
-                effects.push(effect);
-            }
+    } else {
+        if let Some(effect) = issue_fetch(&mut state.inbox, Surface::Inbox, None) {
+            effects.push(effect);
         }
-        Tab::Chat => {
-            if let Some(bot) = state.chat_view.bot.clone() {
-                if let Some(effect) = issue_fetch(&mut state.chat, Surface::Chat, Some(bot)) {
+        match state.active_tab {
+            Tab::Activity => {
+                if let Some(effect) = issue_fetch(&mut state.activity, Surface::Activity, None) {
                     effects.push(effect);
                 }
             }
+            Tab::Routines => {
+                if let Some(effect) = issue_fetch(&mut state.routines, Surface::Routines, None) {
+                    effects.push(effect);
+                }
+            }
+            Tab::Chat => {
+                if let Some(bot) = state.chat_view.bot.clone() {
+                    if let Some(effect) = issue_fetch(&mut state.chat, Surface::Chat, Some(bot)) {
+                        effects.push(effect);
+                    }
+                }
+            }
+            Tab::Inbox => {}
         }
-        Tab::Inbox => {}
-    }
-    if let Some(effect) = issue_fetch(&mut state.status, Surface::Status, None) {
-        effects.push(effect);
+        if let Some(effect) = issue_fetch(&mut state.status, Surface::Status, None) {
+            effects.push(effect);
+        }
     }
     state.next_poll_at = state.now + 5000;
     effects
@@ -754,6 +826,11 @@ pub fn on_fetched(
                 Vec::new()
             };
             store_read(state, surface, read.payload);
+            // The first read of a conversation sets the history from its own human lines, so Up
+            // recalls what was said rather than only what this session sent.
+            if surface == Surface::Chat {
+                seed_history(state);
+            }
             match read.warning {
                 Some(text) => {
                     state.last_error = Some(StatusLine {
@@ -776,6 +853,11 @@ pub fn on_fetched(
                 learn_identity(state);
             }
             keep_own_rows(state);
+            // The banner, the bell and the title count the same rows, so the count is taken once
+            // the read's rows are final.
+            if surface == Surface::Inbox {
+                state.open_count = Some(crate::view::banner::open_count(state));
+            }
         }
         Err(error) => {
             mark_read_failed(state, surface, error.line.clone());
@@ -800,7 +882,33 @@ pub fn on_fetched(
         reconcile_selection(state, Surface::Activity);
         reconcile_selection(state, Surface::Inbox);
         reconcile_overlay(state);
+        // The picker's rows come from the same read, so its highlight follows the bot it names.
+        reconcile_picker(state);
     }
+}
+
+/// Sets the history from the conversation's own human lines the first time a bot's read lands.
+///
+/// A line equal to the one before it is stored once, so a repeated line does not fill the history.
+/// A later read of the same bot leaves the history alone, so the lines sent since stay in it.
+fn seed_history(state: &mut State) {
+    let bot = state.chat_view.bot.clone();
+    if state.chat_view.history_bot == bot {
+        return;
+    }
+    let mut history: Vec<String> = Vec::new();
+    for message in &state.chat.rows.messages {
+        if message.role != Role::Human {
+            continue;
+        }
+        if history.last() == Some(&message.text) {
+            continue;
+        }
+        history.push(message.text.clone());
+    }
+    state.chat_view.history = history;
+    state.chat_view.history_bot = bot;
+    state.chat_view.history_index = None;
 }
 
 /// Stores one write's reply and marks the answered row.
@@ -858,13 +966,23 @@ pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
 
 /// The context stack the key map resolves against.
 pub fn context_stack(state: &State) -> Vec<Context> {
+    stack_with(state, state.palette.is_some())
+}
+
+/// The context stack the palette was opened from, which is the stack with the palette closed.
+fn opening_stack(state: &State) -> Vec<Context> {
+    stack_with(state, false)
+}
+
+/// The context stack, counting the palette as open or closed.
+fn stack_with(state: &State, palette_open: bool) -> Vec<Context> {
     if state.too_small() {
         return vec![Context::TooSmall];
     }
     if state.overlay.is_some() {
         return vec![Context::Overlay];
     }
-    if state.palette.is_some() {
+    if palette_open {
         return vec![Context::Palette];
     }
     match state.active_tab {
@@ -879,9 +997,19 @@ pub fn context_stack(state: &State) -> Vec<Context> {
 
 /// The facts a row's conditions read.
 pub fn cond(state: &State) -> Cond {
+    cond_with(state, state.palette.is_some())
+}
+
+/// The facts the palette was opened under, which are the facts with the palette closed.
+fn opening_cond(state: &State) -> Cond {
+    cond_with(state, false)
+}
+
+/// The facts a row's conditions read, counting the palette as open or closed.
+fn cond_with(state: &State, palette_open: bool) -> Cond {
     let overlay = state.overlay.as_ref();
     // The chat pane's own modes count only while no overlay and no palette hold the keys.
-    let chat = state.overlay.is_none() && state.palette.is_none() && state.active_tab == Tab::Chat;
+    let chat = state.overlay.is_none() && !palette_open && state.active_tab == Tab::Chat;
     Cond {
         inbox_tab: state.active_tab == Tab::Inbox,
         has_options: overlay.is_some_and(|open| !open.options.is_empty()),
@@ -893,6 +1021,25 @@ pub fn cond(state: &State) -> Cond {
         chat_tab: state.active_tab == Tab::Chat,
         picking: chat && state.chat_view.mode == ChatMode::Picking,
     }
+}
+
+/// The palette's entries that run where it was opened, so the panel lists only what the opening context binds.
+pub fn palette_listed(state: &State) -> Vec<&'static keys::Row> {
+    let filter = state
+        .palette
+        .as_ref()
+        .map_or("", |palette| palette.filter.as_str());
+    let stack = opening_stack(state);
+    let facts = opening_cond(state);
+    keys::palette_filtered(filter)
+        .into_iter()
+        .filter(|row| keys::palette_action(row.label, &stack, &facts).is_some())
+        .collect()
+}
+
+/// The entry rows the palette panel draws at the state's size: the body less the two borders, the filter line and the blank row under it.
+pub fn palette_visible(state: &State) -> usize {
+    state.body_rows().saturating_sub(4)
 }
 
 /// Routes one action to the arm that owns it.
@@ -1139,9 +1286,31 @@ fn chat_first_choice(state: &mut State) -> bool {
         }
         _ => {
             state.chat_view.mode = ChatMode::Picking;
-            state.chat_view.picker_selected = 0;
+            state.chat_view.picker_selected = bots.first().cloned();
             false
         }
+    }
+}
+
+/// The highlighted bot's row in the picker's list, absent when the list no longer holds it.
+fn picker_position(state: &State, bots: &[BotId]) -> Option<usize> {
+    let selected = state.chat_view.picker_selected.as_ref()?;
+    bots.iter().position(|bot| bot == selected)
+}
+
+/// Keeps the picker's highlight on a listed bot, falling to the first listed one when it is gone.
+fn reconcile_picker(state: &mut State) {
+    if state.chat_view.mode != ChatMode::Picking {
+        return;
+    }
+    let bots = chat_bots(state);
+    let listed = state
+        .chat_view
+        .picker_selected
+        .as_ref()
+        .is_some_and(|selected| bots.contains(selected));
+    if !listed {
+        state.chat_view.picker_selected = bots.first().cloned();
     }
 }
 
@@ -1177,13 +1346,14 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
             Vec::new()
         }
         Action::PaletteDown => {
+            let count = palette_listed(state).len();
+            let visible = palette_visible(state);
             if let Some(palette) = state.palette.as_mut() {
-                let count = keys::palette_filtered(&palette.filter).len();
                 if palette.selected + 1 < count {
                     palette.selected += 1;
                 }
-                if palette.selected >= palette.scroll + keys::PALETTE_LINES {
-                    palette.scroll = palette.selected + 1 - keys::PALETTE_LINES;
+                if palette.selected >= palette.scroll + visible {
+                    palette.scroll = palette.selected + 1 - visible;
                 }
             }
             Vec::new()
@@ -1205,10 +1375,10 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
             Vec::new()
         }
         Action::PaletteRun => {
+            let entries = palette_listed(state);
             let Some(palette) = state.palette.take() else {
                 return Vec::new();
             };
-            let entries = keys::palette_filtered(&palette.filter);
             let Some(row) = entries.get(palette.selected) else {
                 return Vec::new();
             };
@@ -1346,9 +1516,9 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 state.chat_view.picker_selected = state
                     .chat_view
                     .bot
-                    .as_ref()
-                    .and_then(|bot| bots.iter().position(|listed| listed == bot))
-                    .unwrap_or(0);
+                    .clone()
+                    .filter(|bot| bots.contains(bot))
+                    .or_else(|| bots.first().cloned());
                 Vec::new()
             }
             _ => Vec::new(),
@@ -1398,6 +1568,16 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 Vec::new()
             }
             Action::SendText => {
+                // The hidden characters leave the draft before the send, so the line that goes out
+                // and the line the history keeps are the one the reader can see.
+                let (cleaned, removed) = crate::theme::strip_hidden(&state.chat_view.draft);
+                state.chat_view.draft = cleaned;
+                if removed > 0 {
+                    state.last_error = Some(StatusLine {
+                        source: Source::ChatSend,
+                        text: removed_notice(removed),
+                    });
+                }
                 let text = state.chat_view.draft.trim().to_string();
                 let Some(bot) = state.chat_view.bot.clone() else {
                     return Vec::new();
@@ -1412,7 +1592,12 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 state.chat_view.history_index = None;
                 state.chat_view.saved_draft.clear();
                 state.chat_view.draft.clear();
-                state.chat_view.sending = Some(text.clone());
+                state.chat_view.sending = Some(ChatSending {
+                    bot: bot.clone(),
+                    text: text.clone(),
+                    removed,
+                    started_at: state.now,
+                });
                 vec![Effect::ChatSend { bot, text }]
             }
             Action::Close => {
@@ -1426,18 +1611,28 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             let bots = chat_bots(state);
             match action {
                 Action::MoveUp => {
-                    state.chat_view.picker_selected =
-                        state.chat_view.picker_selected.saturating_sub(1);
+                    let previous = match picker_position(state, &bots) {
+                        Some(index) => index.saturating_sub(1),
+                        None => 0,
+                    };
+                    state.chat_view.picker_selected = bots.get(previous).cloned();
                     Vec::new()
                 }
                 Action::MoveDown => {
-                    if state.chat_view.picker_selected + 1 < bots.len() {
-                        state.chat_view.picker_selected += 1;
-                    }
+                    let next = match picker_position(state, &bots) {
+                        Some(index) => (index + 1).min(bots.len().saturating_sub(1)),
+                        None => 0,
+                    };
+                    state.chat_view.picker_selected = bots.get(next).cloned();
                     Vec::new()
                 }
                 Action::ChatChoose => {
-                    let Some(bot) = bots.get(state.chat_view.picker_selected).cloned() else {
+                    let Some(bot) = state
+                        .chat_view
+                        .picker_selected
+                        .clone()
+                        .filter(|selected| bots.contains(selected))
+                    else {
                         return Vec::new();
                     };
                     if state.chat_view.bot.as_ref() != Some(&bot) {
@@ -1741,6 +1936,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                 item,
                 phase,
                 buffer: String::new(),
+                rerun: None,
             });
             Vec::new()
         }
@@ -1994,6 +2190,9 @@ pub fn overlay_on_answered(
             return;
         }
         Err(error) => {
+            // The command outlives the phase, because a write that may have landed is worth
+            // re-running even once the item it answered has left the list.
+            overlay.rerun = error.rerun.clone();
             let gone_class = matches!(
                 error.refusal.as_deref(),
                 Some("item-unknown") | Some("item-expired") | Some("item-answered-differently")
@@ -2033,13 +2232,41 @@ fn overlay_on_paste(state: &mut State, text: &str) {
     }
 }
 
+/// The status line a send draws when it removed hidden characters from the draft.
+fn removed_notice(count: usize) -> String {
+    if count == 1 {
+        "Removed 1 hidden character before sending.".to_string()
+    } else {
+        format!("Removed {count} hidden characters before sending.")
+    }
+}
+
+/// Whether a status line is the notice a send draws when it removed hidden characters.
+///
+/// The line carries no severity of its own, so the shape of the text is what marks it as a notice
+/// rather than a failure.
+pub fn is_notice(line: &StatusLine) -> bool {
+    line.source == Source::ChatSend
+        && line.text.starts_with("Removed ")
+        && line.text.ends_with(" before sending.")
+}
+
 /// Ends the send in flight: a send that appended re-reads the transcript, a refused one puts its draft back.
+///
+/// The notice a send drew for the hidden characters it removed outlives that send's own reply, so
+/// the count stays readable. The next send that removes nothing clears it.
 pub fn on_chat_sent(
     state: &mut State,
     bot: BotId,
     text: String,
     outcome: Result<ChatOk, ChatError>,
 ) -> Vec<Effect> {
+    // The count is read before the send in flight is cleared, so the reply of the send that drew
+    // the notice does not clear it.
+    let removed = match &state.chat_view.sending {
+        Some(sending) => sending.removed,
+        None => 0,
+    };
     state.chat_view.sending = None;
     match outcome {
         Ok(ok) => {
@@ -2051,7 +2278,11 @@ pub fn on_chat_sent(
                     });
                 }
                 None => {
-                    if matches!(&state.last_error, Some(line) if line.source == Source::ChatSend) {
+                    let kept =
+                        removed > 0 && matches!(&state.last_error, Some(line) if is_notice(line));
+                    if !kept
+                        && matches!(&state.last_error, Some(line) if line.source == Source::ChatSend)
+                    {
                         state.last_error = None;
                     }
                 }
@@ -2065,11 +2296,14 @@ pub fn on_chat_sent(
             }
         }
         Err(error) => {
-            // Nothing was appended, so the text goes back to be edited and sent again.
-            if state.chat_view.draft.trim().is_empty() {
-                state.chat_view.draft = text;
-            } else {
-                state.chat_view.draft = format!("{text} {}", state.chat_view.draft);
+            // Nothing was appended, so the text goes back to be edited and sent again, but only
+            // into the conversation it was written for.
+            if state.chat_view.bot.as_ref() == Some(&bot) {
+                if state.chat_view.draft.trim().is_empty() {
+                    state.chat_view.draft = text;
+                } else {
+                    state.chat_view.draft = format!("{text} {}", state.chat_view.draft);
+                }
             }
             state.chat_view.history_index = None;
             state.last_error = Some(StatusLine {
@@ -2107,9 +2341,89 @@ pub fn chat_width(state: &State) -> usize {
     }
 }
 
-/// The transcript window's rows: the body less its title, the two blank rows and the composer.
+/// Whether the chat composer draws its two rules: a body of six rows or more with a bot chosen.
+pub fn chat_composer_framed(state: &State) -> bool {
+    state.body_rows() >= 6
+        && state.chat_view.bot.is_some()
+        && state.chat_view.mode != ChatMode::Picking
+        && !matches!(
+            state.chat.pane_state(),
+            PaneState::Loading | PaneState::Error
+        )
+}
+
+/// The transcript window's rows: the body less its title, the two blank rows and the composer,
+/// and one row less again for each draft row the composer draws past its first.
 pub fn chat_window_rows(state: &State) -> usize {
-    state.body_rows().saturating_sub(4).max(1)
+    chat_window_rows_one_row(state)
+        .saturating_sub(chat_draft_drawn_rows(state).saturating_sub(1))
+        .max(1)
+}
+
+/// The transcript window's rows with a one-row composer, which is what the draft rows come out of.
+fn chat_window_rows_one_row(state: &State) -> usize {
+    let taken = if chat_composer_framed(state) { 5 } else { 4 };
+    state.body_rows().saturating_sub(taken).max(1)
+}
+
+/// The columns one draft row holds: the composer width less the two the prompt takes.
+pub fn chat_draft_width(state: &State) -> usize {
+    chat_width(state).saturating_sub(2).max(1)
+}
+
+/// The draft's rows at the composer width, top first.
+pub fn chat_draft_rows(state: &State) -> Vec<String> {
+    wrap_draft(&state.chat_view.draft, chat_draft_width(state))
+}
+
+/// The draft rows the composer draws: at most five, and only while the transcript keeps three rows.
+pub fn chat_draft_drawn_rows(state: &State) -> usize {
+    if !chat_composer_framed(state) {
+        return 1;
+    }
+    let room = 1 + chat_window_rows_one_row(state).saturating_sub(3);
+    chat_draft_rows(state).len().min(5).min(room).max(1)
+}
+
+/// Wraps a draft at a display width, breaking at each line feed and at the last space that fits.
+///
+/// A space at a break is dropped, so no row starts with one. A word wider than the width is broken
+/// hard at the column, and a wide cell is never split across two rows.
+pub fn wrap_draft(text: &str, width: usize) -> Vec<String> {
+    let width = width.max(1);
+    let mut rows = Vec::new();
+    for piece in text.split('\n') {
+        let piece = piece.strip_suffix('\r').unwrap_or(piece);
+        let mut row = String::new();
+        let mut used = 0usize;
+        let mut space: Option<usize> = None;
+        for c in piece.chars() {
+            let step = UnicodeWidthChar::width(c).unwrap_or(0);
+            if used.saturating_add(step) > width && !row.is_empty() {
+                match space {
+                    Some(at) => {
+                        let rest = row[at + 1..].to_string();
+                        row.truncate(at);
+                        rows.push(std::mem::take(&mut row));
+                        row = rest;
+                    }
+                    None => rows.push(std::mem::take(&mut row)),
+                }
+                used = UnicodeWidthStr::width(row.as_str());
+                space = row.rfind(' ');
+            }
+            if c == ' ' && row.is_empty() {
+                continue;
+            }
+            row.push(c);
+            used = used.saturating_add(step);
+            if c == ' ' {
+                space = Some(row.len() - 1);
+            }
+        }
+        rows.push(row);
+    }
+    rows
 }
 
 /// A message's text as drawn lines: split on each line feed, made printable, wrapped and indented four columns.
@@ -2155,6 +2469,19 @@ pub fn wrap(text: &str, width: usize) -> Vec<String> {
     lines
 }
 
+/// How long a send has been out, in whole seconds, as the chat title and the working line draw it.
+///
+/// A negative span counts as no time at all, so a clock that steps back never draws a negative
+/// label. From a minute on the seconds are two digits, so the label keeps one width per minute.
+pub fn elapsed_label(ms: i64) -> String {
+    let s = ms.max(0) / 1000;
+    if s < 60 {
+        format!("{s}s")
+    } else {
+        format!("{}m {:02}s", s / 60, s % 60)
+    }
+}
+
 /// Every display line of the transcript in file order, with the working line and the stale note after it.
 pub fn chat_lines(state: &State, width: usize) -> Vec<ChatLine> {
     let mut lines = Vec::new();
@@ -2167,7 +2494,7 @@ pub fn chat_lines(state: &State, width: usize) -> Vec<ChatLine> {
             lines.push(ChatLine::Text(line));
         }
     }
-    if state.chat_view.sending.is_some() {
+    if state.chat_view.sending_to_chosen().is_some() {
         if !lines.is_empty() {
             lines.push(ChatLine::Blank);
         }
@@ -2182,50 +2509,114 @@ pub fn chat_lines(state: &State, width: usize) -> Vec<ChatLine> {
     lines
 }
 
+/// The rows the marker for the messages below the window takes. A window of four rows or more
+/// gives it its own row and the blank above it, except a five-row window, which gives it the
+/// marker alone. A three-row window gives it the marker alone too. A shorter window gives it
+/// nothing, so its rows stay with the messages. The rows left for messages are therefore never
+/// exactly three, which is too few to hold the earlier marker, a blank and one message line.
+fn chat_marker_rows(rows: usize) -> usize {
+    match rows {
+        0..=2 => 0,
+        3 | 5 => 1,
+        _ => 2,
+    }
+}
+
 /// The lines the transcript window draws, top first, never more than its rows.
 ///
 /// Scroll counts display lines up from the bottom. When the lines above the window's end do not
 /// fit, whole messages are dropped from the top and the marker and a blank take their place, so
-/// no message is drawn without its label.
+/// no message is drawn without its label. While the window is scrolled up the marker for the
+/// messages below it takes its last row, under a blank row when there is room for one. A window
+/// that does not fit its lines and is either short, three rows or fewer for messages, or scrolled
+/// ends on a message text line, a working line or a stale note, so it never ends on a label or a
+/// blank. A window whose cut would drop only status lines draws its last lines instead. The scroll
+/// stops where the first line reaches the top of the window, and a transcript that fits its window
+/// whole does not scroll at all.
 pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     let lines = chat_lines(state, width);
     let len = lines.len();
-    let scroll = state
-        .chat_view
-        .scroll_from_bottom
-        .min(len.saturating_sub(rows));
-    let end = len - scroll;
-    if end <= rows {
-        return lines[..end].to_vec();
+    let marker = chat_marker_rows(rows);
+    let limit = if len <= rows {
+        0
+    } else {
+        len.saturating_sub(rows.saturating_sub(marker))
+    };
+    let scroll = state.chat_view.scroll_from_bottom.min(limit);
+    let tail = if scroll > 0 { marker } else { 0 };
+    let room = rows - tail;
+    let mut end = len - scroll;
+    if len > rows && (room <= 3 || scroll > 0) {
+        let keeps = |line: &ChatLine| {
+            matches!(
+                line,
+                ChatLine::Text(_) | ChatLine::Working | ChatLine::StaleNote
+            )
+        };
+        let first = lines.iter().position(keeps);
+        if let Some(first) = first {
+            end = lines[..end]
+                .iter()
+                .rposition(keeps)
+                .map_or(first + 1, |at| at + 1);
+        }
     }
-    if rows < 3 {
-        return lines[end - rows..end].to_vec();
-    }
-    let labels: Vec<usize> = lines[..end]
+    let labels: Vec<usize> = lines
         .iter()
         .enumerate()
         .filter(|(_, line)| matches!(line, ChatLine::Label(_)))
         .map(|(index, _)| index)
         .collect();
-    let dropped = |at: usize| labels.iter().filter(|label| **label < at).count();
-    if let Some(at) = labels.iter().copied().find(|at| 2 + (end - at) <= rows) {
+    let before: Vec<usize> = labels.iter().copied().filter(|at| *at < end).collect();
+    let dropped = |at: usize| before.iter().filter(|label| **label < at).count();
+    let (mut window, stop) = if room <= 3 && len > rows {
+        (lines[end.saturating_sub(room)..end].to_vec(), end)
+    } else if end <= room {
+        (lines[..end].to_vec(), end)
+    } else if let Some(at) = before.iter().copied().find(|at| 2 + (end - at) <= room) {
         let mut window = vec![ChatLine::Earlier(dropped(at)), ChatLine::Blank];
         window.extend(lines[at..end].iter().cloned());
-        return window;
-    }
-    let Some(at) = labels.last().copied() else {
-        return lines[end - rows..end].to_vec();
+        (window, end)
+    } else if before
+        .last()
+        .copied()
+        .filter(|at| {
+            end - room <= *at
+                && !lines[at + room - 2..end]
+                    .iter()
+                    .any(|line| matches!(line, ChatLine::Text(_)))
+        })
+        .is_some()
+    {
+        (lines[end - room..end].to_vec(), end)
+    } else if let Some(at) = before.last().copied() {
+        let mut window = vec![ChatLine::Earlier(dropped(at)), ChatLine::Blank];
+        window.extend(lines[at..at + room - 2].iter().cloned());
+        (window, at + room - 2)
+    } else {
+        (lines[end - room..end].to_vec(), end)
     };
-    let mut window = vec![ChatLine::Earlier(dropped(at)), ChatLine::Blank];
-    window.extend(lines[at..at + rows - 2].iter().cloned());
+    if tail > 0 {
+        let newer = labels.iter().filter(|at| **at >= stop).count();
+        if tail > 1 {
+            window.push(ChatLine::Blank);
+        }
+        window.push(ChatLine::Newer(newer));
+    }
     window
 }
 
-/// The largest scroll the window takes: the display lines that do not fit above it.
+/// The largest scroll the window takes: the display lines that do not fit above it, less the rows
+/// the marker for the messages below it takes, so the last step still reaches the first line. A
+/// transcript that fits its window whole takes no scroll.
 pub fn chat_max_scroll(state: &State) -> usize {
-    chat_lines(state, chat_width(state))
-        .len()
-        .saturating_sub(chat_window_rows(state))
+    let rows = chat_window_rows(state);
+    let len = chat_lines(state, chat_width(state)).len();
+    if len <= rows {
+        0
+    } else {
+        len.saturating_sub(rows.saturating_sub(chat_marker_rows(rows)))
+    }
 }
 
 /// Whether the message at this index is a human message with no bot message after it.
@@ -2246,7 +2637,7 @@ pub fn chat_unanswered(state: &State, index: usize) -> bool {
     {
         return false;
     }
-    if state.chat_view.sending.is_some() {
+    if state.chat_view.sending_to_chosen().is_some() {
         let newest = messages.iter().rposition(|later| later.role == Role::Human);
         if newest == Some(index) {
             return false;
@@ -2286,6 +2677,7 @@ mod tests {
             item: item("x"),
             phase,
             buffer: String::new(),
+            rerun: None,
         }
     }
 
@@ -3044,9 +3436,9 @@ mod on_shell_action {
             update(&mut state, Msg::Key(Key::Down));
         }
         let palette = state.palette.as_ref().expect("the palette is open");
-        assert_eq!(palette.selected, keys::palette_filtered("").len() - 1);
+        assert_eq!(palette.selected, palette_listed(&state).len() - 1);
         assert!(palette.selected >= palette.scroll);
-        assert!(palette.selected < palette.scroll + keys::PALETTE_LINES);
+        assert!(palette.selected < palette.scroll + palette_visible(&state));
 
         for _ in 0..10 {
             update(&mut state, Msg::Key(Key::Up));
@@ -3097,6 +3489,7 @@ mod on_overlay_action {
             item: item("i1", ItemState::Open, &[]),
             phase,
             buffer: String::new(),
+            rerun: None,
         });
         state
     }
@@ -3494,6 +3887,7 @@ mod on_overlay_action {
                 item: item("i1", ItemState::Open, options),
                 phase: phase.clone(),
                 buffer: buffer.to_string(),
+                rerun: None,
             });
 
             let effects = update(&mut state, Msg::Key(key));
@@ -3536,6 +3930,7 @@ mod on_overlay_action {
                 outcome: Err(AnswerError {
                     kind: FailKind::Exit(4),
                     refusal: Some("answer-not-approver".to_string()),
+                    rerun: None,
                     line: "bots: answer-not-approver".to_string(),
                 }),
             },
@@ -3672,6 +4067,7 @@ mod on_overlay_action {
                 Err(AnswerError {
                     kind: FailKind::Exit(4),
                     refusal: Some("item-answered-differently".to_string()),
+                    rerun: None,
                     line: "bots: item-answered-differently".to_string(),
                 }),
             ),
@@ -3686,6 +4082,7 @@ mod on_overlay_action {
                 Err(AnswerError {
                     kind: FailKind::Exit(4),
                     refusal: Some("item-busy".to_string()),
+                    rerun: None,
                     line: "bots: item-busy".to_string(),
                 }),
             ),
@@ -3703,6 +4100,7 @@ mod on_overlay_action {
                 Err(AnswerError {
                     kind: FailKind::Exit(4),
                     refusal: Some("item-busy".to_string()),
+                    rerun: None,
                     line: "bots: item-busy".to_string(),
                 }),
             ),
@@ -3717,6 +4115,7 @@ mod on_overlay_action {
                 Err(AnswerError {
                     kind: FailKind::Timeout,
                     refusal: None,
+                    rerun: None,
                     line: "bots-ui: answer timed out after 30s, it may have landed".to_string(),
                 }),
             ),
@@ -3877,7 +4276,15 @@ mod on_chat_action {
                 text: "hi".to_string(),
             }]
         );
-        assert_eq!(state.chat_view.sending, Some("hi".to_string()));
+        assert_eq!(
+            state.chat_view.sending,
+            Some(ChatSending {
+                bot: BotId("hello".to_string()),
+                text: "hi".to_string(),
+                removed: 0,
+                started_at: 0,
+            })
+        );
         assert!(state.chat_view.draft.is_empty());
         assert!(update(&mut state, Msg::Key(Key::Enter)).is_empty());
     }
@@ -4008,10 +4415,16 @@ mod on_chat_action {
         let mut state = state_on_chat();
         update(&mut state, Msg::Key(Key::Char('b')));
         assert_eq!(state.chat_view.mode, ChatMode::Picking);
-        assert_eq!(state.chat_view.picker_selected, 2);
+        assert_eq!(
+            state.chat_view.picker_selected,
+            Some(BotId("hello".to_string()))
+        );
 
         update(&mut state, Msg::Key(Key::Up));
-        assert_eq!(state.chat_view.picker_selected, 1);
+        assert_eq!(
+            state.chat_view.picker_selected,
+            Some(BotId("digest".to_string()))
+        );
 
         let effects = update(&mut state, Msg::Key(Key::Enter));
         assert_eq!(state.chat_view.bot, Some(BotId("digest".to_string())));
@@ -4038,7 +4451,10 @@ mod on_chat_action {
         update(&mut state, Msg::Key(Key::Alt('4')));
         assert_eq!(state.active_tab, Tab::Chat);
         assert_eq!(state.chat_view.mode, ChatMode::Picking);
-        assert_eq!(state.chat_view.picker_selected, 0);
+        assert_eq!(
+            state.chat_view.picker_selected,
+            Some(BotId("archive".to_string()))
+        );
 
         let mut state = State {
             size: Size { cols: 80, rows: 24 },
@@ -4078,7 +4494,12 @@ mod on_chat_action {
         state.chat.rows.messages = (0..5)
             .map(|index| message(Role::Human, &format!("m{index}")))
             .collect();
-        state.chat_view.sending = Some("m4".to_string());
+        state.chat_view.sending = Some(ChatSending {
+            bot: BotId("hello".to_string()),
+            text: "m4".to_string(),
+            removed: 0,
+            started_at: 0,
+        });
 
         let rows = chat_window_rows(&state);
         assert_eq!(rows, 13);
