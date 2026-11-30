@@ -87,6 +87,11 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 4 | Criteria are folded to seven | The plan listed nine, and `check-goal.cjs` allows three to seven |
 | 5 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 6 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
+| 7 | The hub's activation manifest and its authored twin under `specs/sk-doc/z_archive/` changed, though no task's Files list names them | The compiled route printed `"servingAuthority":"legacy"` for the WF-12 prompt until `compiled-route-manifest.cjs refresh` re-minted the hash, which covers `SKILL.md`, the router and the registry |
+| 8 | The trigger index and its three retrieval fixtures were regenerated and then restored, left for the regeneration at merge | T007's Files list does not name them, and the stale base index made the regeneration a 91k-line diff |
+| 9 | `scripts/README.md` lists `recipe-instantiate.cjs` in its tree and key files, though no task's Files list names it | It is a sync of the file this child added, so the README no longer omits a script that ships in its folder |
+| 10 | The helper refuses a `bot_id` outside the bot id rule and any write path outside `bots/` | A value such as `../x` or an absolute path wrote outside the checkout's `bots/` folder. The new `WF-13 refuses a bot id` tests fail with the guard removed |
+| 11 | `evidence/author-recipe-run.txt` was recorded again after the first commit | The commit hook added `version: 1.0.0.0` to each recipe `BOT.md`, so the first record no longer matched the recipe |
 <!-- /ANCHOR:how-delivered -->
 
 ---

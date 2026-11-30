@@ -8,10 +8,12 @@
 
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { BOT_ID_PATTERN } from '../lib/definition.js';
 import { cleanupTemp, isolatedEnv, tempDir } from './support.js';
 
 const SCRIPTS = resolve(import.meta.dirname, '..', '..', 'scripts');
@@ -85,5 +87,39 @@ describe('WF-13 unknown key fails the gate and names the recipe', () => {
     for (const name of SHIPPED.filter((entry) => entry !== 'artifact-hand-off')) {
       expect(result.lines, name).toContain(`PASS: ${name}`);
     }
+  }, 120_000);
+});
+
+describe('WF-13 refuses a bot id that is not a valid id', () => {
+  it('refuses a parent-relative id and writes nothing', () => {
+    const checkout = tempDir();
+    const result = run('commit-reviewer', checkout, '--param', 'bot_id=../x');
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('FAIL: commit-reviewer: bot-id-invalid: ../x');
+    expect(existsSync(join(checkout, 'x'))).toBe(false);
+    expect(existsSync(join(checkout, 'bots'))).toBe(false);
+  }, 120_000);
+
+  it('refuses an absolute id and writes nothing', () => {
+    const checkout = tempDir();
+    const target = join(tempDir(), 'escape');
+    const result = run('commit-reviewer', checkout, '--param', `bot_id=${target}`);
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('bot-id-invalid');
+    expect(existsSync(target)).toBe(false);
+    expect(existsSync(join(checkout, 'bots'))).toBe(false);
+  }, 120_000);
+
+  it('refuses an id the definition checker would reject', () => {
+    const checkout = tempDir();
+    const result = run('commit-reviewer', checkout, '--param', 'bot_id=Bad_ID');
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('FAIL: commit-reviewer: bot-id-invalid: Bad_ID');
+    expect(existsSync(join(checkout, 'bots'))).toBe(false);
+  }, 120_000);
+
+  it('uses the same id rule as the runtime parser', () => {
+    const helper = createRequire(import.meta.url)(HELPER) as { BOT_ID_PATTERN: RegExp };
+    expect(String(helper.BOT_ID_PATTERN)).toBe(String(BOT_ID_PATTERN));
   }, 120_000);
 });

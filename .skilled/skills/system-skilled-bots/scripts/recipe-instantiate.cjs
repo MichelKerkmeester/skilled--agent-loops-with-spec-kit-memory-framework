@@ -26,7 +26,7 @@
 const { spawnSync } = require('node:child_process');
 const { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } = require('node:fs');
 const { tmpdir } = require('node:os');
-const { dirname, join, resolve } = require('node:path');
+const { dirname, isAbsolute, join, relative, resolve } = require('node:path');
 
 // ───────────────────────────────────────────────────────────────────
 // 1. CONSTANTS
@@ -39,6 +39,10 @@ const DEFINITION_FILE = 'BOT.md';
 const RECIPE_KEYS = Object.freeze(['name', 'version', 'summary', 'parameters', 'defaults', 'samples', 'commands']);
 const PARAMETER_KEYS = Object.freeze(['name', 'prompt', 'required']);
 const VERSION_PATTERN = /^\d+\.\d+\.\d+\.\d+$/;
+// The bot id rule, copied from BOT_ID_PATTERN in runtime/lib/definition.ts, which
+// scripts/bot-check.cjs enforces through the runtime's definition parser. The gate
+// test holds the two patterns equal, so the copy cannot drift.
+const BOT_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const PARAMETER_NAME_PATTERN = /^[a-z][a-z0-9_]*$/;
 const TOKEN_PATTERN = /\{\{([a-z][a-z0-9_]*)\}\}/g;
 const ORIGIN_PREFIX = '# Origin: recipe ';
@@ -214,6 +218,8 @@ function fillRecipe(recipe, values) {
     filled[parameter.name] = value;
   }
 
+  if (!BOT_ID_PATTERN.test(filled.bot_id)) return refuse('bot-id-invalid', filled.bot_id);
+
   const fill = (text) => text.replace(TOKEN_PATTERN, (match, name) => (
     Object.prototype.hasOwnProperty.call(filled, name) ? filled[name] : match
   ));
@@ -377,7 +383,12 @@ function main(argv) {
   const filled = fillRecipe(loaded.value, values);
   if (!filled.ok) return refuseLine(recipeName, filled);
 
-  const target = resolve(checkoutRoot, 'bots', filled.value.botId, DEFINITION_FILE);
+  const botsDir = resolve(checkoutRoot, 'bots');
+  const target = resolve(botsDir, filled.value.botId, DEFINITION_FILE);
+  const fromBots = relative(botsDir, target);
+  if (fromBots.startsWith('..') || isAbsolute(fromBots)) {
+    return refuseLine(recipeName, { reason: 'bot-path-outside', detail: target });
+  }
   if (existsSync(target)) return refuseLine(recipeName, { reason: 'bot-exists', detail: target });
 
   mkdirSync(dirname(target), { recursive: true });
@@ -391,4 +402,4 @@ if (require.main === module) {
   process.exitCode = main(process.argv.slice(2));
 }
 
-module.exports = { RECIPES_DIR, loadRecipe, fillRecipe, checkRecipes };
+module.exports = { RECIPES_DIR, BOT_ID_PATTERN, loadRecipe, fillRecipe, checkRecipes };
