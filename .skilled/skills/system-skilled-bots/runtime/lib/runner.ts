@@ -1202,7 +1202,7 @@ async function runSeeded(
     seed.firedSlot = scheduledAt;
   }
 
-  // A bot ten failed runs switched off reads as fatigued rather than disabled, decided here because
+  // A bot the fatigue threshold switched off reads as fatigued rather than disabled, decided here because
   // this check refuses before anything else could name it. Disabled is read first, so a bot that is
   // both fatigued and completed reports the state the operator has to act on.
   if (readSwitch(context.stateRoot, context.identity, input.botId, 'disabled') !== null) {
