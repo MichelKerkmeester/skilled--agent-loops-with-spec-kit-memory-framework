@@ -1,5 +1,5 @@
 {
-  "manifestHash": "a4724bc6b6e52c7cf51ab19f90db021ab951b0fee274e5a8c6ce94296b876e19",
+  "manifestHash": "d56244a692d399e25d88b136be33c9a13ac66e21bfa3a5d3d655124d9f8fe6cc",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -12775,6 +12775,9 @@
     ],
     "answer flow tasks": [
       "answer flow tasks"
+    ],
+    "answer log cutoff fix": [
+      "answer log cutoff fix"
     ],
     "answer log table carried by fix": [
       "answer log table carried by fix"
@@ -37169,6 +37172,9 @@
     ],
     "decision routing vocabulary tasks": [
       "decision routing vocabulary tasks"
+    ],
+    "decision row below answer log": [
+      "decision row below answer log"
     ],
     "decision tests evidence": [
       "decision tests evidence"
@@ -131842,6 +131848,9 @@
     "system spec kit 2 16 0 0": [
       "system-spec-kit 2.16.0.0"
     ],
+    "system spec kit 2 16 1 0": [
+      "system-spec-kit 2.16.1.0"
+    ],
     "system spec kit 2 6 1 0": [
       "system-spec-kit 2.6.1.0"
     ],
@@ -132513,6 +132522,9 @@
     ],
     "system spec kit v2 16 0 0": [
       "system-spec-kit v2.16.0.0"
+    ],
+    "system spec kit v2 16 1 0": [
+      "system-spec-kit v2.16.1.0"
     ],
     "system spec kit v2 2 0 0": [
       "system-spec-kit v2.2.0.0"
