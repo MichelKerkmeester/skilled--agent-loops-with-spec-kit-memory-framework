@@ -12,6 +12,7 @@ import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
+import { parse as parseYaml } from 'yaml';
 
 import { BOT_ID_PATTERN } from '../lib/definition.js';
 import { cleanupTemp, isolatedEnv, tempDir } from './support.js';
@@ -184,6 +185,26 @@ describe('WF-13 refuses a value that could change the frontmatter', () => {
     expect(result.stdout).toContain('FAIL: artifact-hand-off: value-invalid: artifact_path');
     expect(existsSync(join(checkout, 'bots'))).toBe(false);
   }, 120_000);
+
+  it('keeps a queue name with a comma inside the trigger name', () => {
+    const checkout = tempDir();
+    const result = run('ci-queue-worker', checkout, '--param', 'bot_id=q-bot', '--param', 'queue_name=ci, extra');
+    expect(result.status).toBe(0);
+
+    const bot = readFileSync(join(checkout, 'bots', 'q-bot', 'BOT.md'), 'utf8');
+    const frontmatter = parseYaml(bot.split('\n---\n')[0].replace(/^---\n/, '')) as { trigger: Record<string, unknown> };
+    expect(Object.keys(frontmatter.trigger).sort()).toEqual(['kind', 'name']);
+    expect(frontmatter.trigger.name).toBe('ci, extra');
+  }, 120_000);
+
+  it('quotes an artifact path that holds a space in the precheck', () => {
+    const checkout = tempDir();
+    const result = run('artifact-hand-off', checkout, '--param', 'bot_id=hand-bot', '--param', 'artifact_path=notes/a b.md');
+    expect(result.status).toBe(0);
+
+    const bot = readFileSync(join(checkout, 'bots', 'hand-bot', 'BOT.md'), 'utf8');
+    expect(bot).toContain('precheck: test -f "notes/a b.md"');
+  }, 120_000);
 });
 
 describe('WF-13 guards refuse a bad fill or a broken recipe', () => {
@@ -252,5 +273,13 @@ describe('WF-13 guards refuse a bad fill or a broken recipe', () => {
     const result = run('--check', '--recipes-dir', copy);
     expect(result.status).toBe(1);
     expect(result.stdout).toMatch(/^FAIL: nightly-report: token-unknown/m);
+  }, 120_000);
+
+  it('refuses a recipe name that reaches another recipe folder', () => {
+    const checkout = tempDir();
+    const result = run('../recipes/commit-reviewer', checkout, '--param', 'bot_id=review-bot');
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('recipe-name-mismatch');
+    expect(existsSync(join(checkout, 'bots'))).toBe(false);
   }, 120_000);
 });

@@ -1,7 +1,7 @@
 ---
 # Origin: recipe ci-queue-worker 1.0.0.0 from the system-skilled-bots recipe gallery. This file is a copy made when the bot was created, so a later change to the recipe never reaches it.
 id: {{bot_id}}
-trigger: {kind: queue, name: {{queue_name}}}
+trigger: {kind: queue, name: "{{queue_name}}"}
 runtime: {kind: cli-codex}
 budget: {maxIterations: 4, timeoutSeconds: 600}
 isolation: shared

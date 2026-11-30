@@ -45,7 +45,7 @@ const VERSION_PATTERN = /^\d+\.\d+\.\d+\.\d+$/;
 const BOT_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const PARAMETER_NAME_PATTERN = /^[a-z][a-z0-9_]*$/;
 const TOKEN_PATTERN = /\{\{([a-z][a-z0-9_]*)\}\}/g;
-// A value lands inside YAML flow mappings and a shell precheck, so it may hold only characters that mean nothing to either.
+// A value lands inside a quoted YAML scalar or a quoted shell word, so it may hold no quote, backslash or expansion character.
 const VALUE_PATTERN = /^[A-Za-z0-9 ._\/*,@+-]+$/;
 const ORIGIN_PREFIX = '# Origin: recipe ';
 const GATE_IDENTITY = '{"identity": "local/recipes"}';
