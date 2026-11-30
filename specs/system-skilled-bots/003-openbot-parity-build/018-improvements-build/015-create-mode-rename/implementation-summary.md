@@ -8,17 +8,29 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename"
-    last_updated_at: "2026-11-30T04:10:00Z"
-    last_updated_by: "unit-018-015-orchestrator"
-    recent_action: "Built pass 2, fixed its three review findings and ran the close gates"
-    next_safe_action: "Merge into system-skilled-bots"
-    blockers: []
-    key_files: []
+    last_updated_at: "2026-11-30T07:19:49Z"
+    last_updated_by: "generate-context"
+    recent_action: "Merged rename pass 2 and living-memory research into system-skilled-bots"
+    next_safe_action: "Resume 018 builds once the operator lifts the pause on 001 and 002"
+    packet_purpose: "Purpose: Rename the hub's author mode to `create` cleanly, so `/bots:create`, the `bots-create/` packet and every reference carry the new name with no alias left, and close WF-06 `Waived` because no fifth hub mode is built."
+    blockers:
+      - "018 builds paused by operator"
+      - "17 unbuilt 018 children"
+    key_files:
+      - "specs/system-skilled-bots/003-openbot-parity-build/spec.md"
+      - "specs/system-skilled-bots/003-openbot-parity-build/goal.md"
     session_dedup:
-      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      fingerprint: "sha256:4b4bc3a55e4f37386eae1ded33a49bdc245ec1e19e1595f54c5f022d1b82285c"
       session_id: "scaffold-015-create-mode-rename"
       parent_session_id: null
-    completion_pct: 100
+    session_ref:
+      runtime: "claude"
+      sessionId: "c75c86e4-c1f9-4a22-a408-ba40dca84175"
+      workspace: "/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration"
+      savedAt: "2026-11-30T07:19:49Z"
+      locatorKind: "transcript_path"
+      version: 1
+    completion_pct: 0
     open_questions: []
     answered_questions: []
 ---
