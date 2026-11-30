@@ -123,9 +123,11 @@ const USAGE = [
   '  routines [--json]',
   '                 every bot with a routine block: its start, what it does, its',
   '                 outcome, the switch it reads as and its failure streak',
-  '  ui [--ascii]   open the terminal screen; the binary is built from .skilled/crates/bots-tui',
+  '  ui [--ascii] [--bell]',
+  '                 open the terminal screen; the binary is built from .skilled/crates/bots-tui',
   '                 with cargo build --release, NO_COLOR draws it without colour and',
   '                 --ascii draws plain ASCII glyphs',
+  '                 --bell rings the terminal bell when more items wait',
   '',
   'exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision',
   '',
@@ -137,7 +139,7 @@ const USAGE = [
 
 const COMMON_OPTIONS = ['repo', 'skilled-tree'];
 // Options that are switches and take no value.
-const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'list', 'transcript']);
+const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'list', 'transcript']);
 const SCHEDULE_ACTIONS = ['install', 'uninstall'];
 const SKILL_ACTIONS = ['propose'];
 // The name grammar a skill folder must match, mirroring SKILL_NAME_PATTERN in the runtime's skills
@@ -193,7 +195,7 @@ const VERB_SPECS = {
   status: { ids: 0, options: STATUS_OPTIONS },
   activity: { ids: 0, options: ['json'] },
   routines: { ids: 0, options: ['json'] },
-  ui: { ids: 0, options: ['ascii'] },
+  ui: { ids: 0, options: ['ascii', 'bell'] },
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume']);
@@ -2063,6 +2065,7 @@ async function uiVerb(parsed) {
   const noColor = process.env.NO_COLOR;
   if (typeof noColor === 'string' && noColor !== '') args.push('--mono');
   if (parsed.options.ascii === true) args.push('--ascii');
+  if (parsed.options.bell === true) args.push('--bell');
   const run = spawnSync(bin, args, { stdio: 'inherit' });
   if (run.error) {
     process.stderr.write(`bots: ui did not start: ${run.error.message}\n`);
