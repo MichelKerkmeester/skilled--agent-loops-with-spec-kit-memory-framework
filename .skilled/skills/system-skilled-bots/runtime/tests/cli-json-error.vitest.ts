@@ -78,4 +78,59 @@ describe('IO-26 json refusal object', () => {
     expect(Object.prototype.hasOwnProperty.call(REFUSAL_CAUSES, object.reason)).toBe(false);
     expect(object.class).toBeNull();
   }, 60_000);
+
+  it('writes the object for activity', () => {
+    const world = botWorld();
+    // A config that does not parse is refused before the activity index is read.
+    writeFileSync(join(world.checkoutRoot, 'bots', 'config.json'), '{bad\n');
+
+    const prose = runCli(world, ['activity']);
+    const json = runCli(world, ['activity', '--json']);
+    const reason = proseReason(prose.stderr);
+
+    expect(prose.status).toBe(4);
+    expect(json.status).toBe(prose.status);
+    expect(reason).toBe('config-invalid');
+    expect(json.stdout).toBe('');
+
+    const object = refusalObject(json.stderr, 'activity');
+    expect(object.reason).toBe(reason);
+    expect(object.class).toBeNull();
+  }, 60_000);
+
+  it('writes the object for channel list', () => {
+    const world = botWorld();
+    // An empty config declares no identity, and the temp checkout has no origin remote to fall back on.
+    writeFileSync(join(world.checkoutRoot, 'bots', 'config.json'), '{}\n');
+
+    const prose = runCli(world, ['channel', 'list']);
+    const json = runCli(world, ['channel', 'list', '--json']);
+    const reason = proseReason(prose.stderr);
+
+    expect(prose.status).toBe(4);
+    expect(json.status).toBe(prose.status);
+    expect(reason).toBe('identity-unknown');
+    expect(json.stdout).toBe('');
+
+    const object = refusalObject(json.stderr, 'channel list');
+    expect(object.reason).toBe(reason);
+    expect(object.class).toBe(REFUSAL_CAUSES['identity-unknown'].class);
+  }, 60_000);
+
+  it('writes the object for a chat transcript', () => {
+    const world = botWorld();
+
+    const prose = runCli(world, ['chat', 'nobody', '--transcript']);
+    const json = runCli(world, ['chat', 'nobody', '--transcript', '--json']);
+    const reason = proseReason(prose.stderr);
+
+    expect(prose.status).toBe(4);
+    expect(json.status).toBe(prose.status);
+    expect(reason).toBe('bot-unknown');
+    expect(json.stdout).toBe('');
+
+    const object = refusalObject(json.stderr, 'chat transcript');
+    expect(object.reason).toBe(reason);
+    expect(object.class).toBeNull();
+  }, 60_000);
 });
