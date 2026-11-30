@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Terminal screen
@@ -31,7 +31,7 @@ The verb passes `--repo` and `--skilled-tree` to the binary, adds `--mono` when 
 
 Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`. `Alt+1` to `Alt+4` select one and `[` and `]` cycle, wrapping at either end. The active tab is bracketed and reversed, so the bar still reads with colour and reverse video both off. The Routines tab draws each routine's state line as `state   <switch> · streak <n> · next <instant|-> · last <outcome|->`, and its detail column names `nextFire`, `lastRun`, `lastFire` and `missed` beside the fields it already shows.
 
-Each data pane draws one of five states: loading, error, empty, rows and stale. A failed read never blanks a pane that holds rows, because a screen that empties itself on a transient failure tells the operator their bots vanished. The header reads `bots · <n> bots · index <age>` and carries the stale or failed flag on the right. The banner counts the items waiting on an answer and names the inbox key it reads from the key table.
+Each data pane draws one of five states: loading, error, empty, rows and stale. A failed read never blanks a pane that holds rows, because a screen that empties itself on a transient failure tells the operator their bots vanished. The header reads `bots · <n> bots · index <age>` and carries one flag on the right, in priority order: `status failed` when the read failed, the stale label `stale <age>` when the index is behind, then `listener down: <channels>` naming each channel whose listener is down in sorted order. The listener flag draws in the error colour and draws nothing while every listener is up. The banner counts the items waiting on an answer and names the inbox key it reads from the key table.
 
 The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, the active tab's surface and then the status payload, and the chat surface only when a bot is chosen. The input thread sends a tick each second and the reducer issues the reads every 5 seconds, so the header's index age moves in whole seconds.
 
@@ -91,7 +91,7 @@ A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the bi
 | File | Type | Role |
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts` | Vitest | The `ui` verb: the argv it passes, the three refusals and the exit code passthrough |
-| `.skilled/crates/bots-tui/tests/render_keys.rs` | Integration | Every bound key drawn in its frame at both widths and the shell bands |
+| `.skilled/crates/bots-tui/tests/render_keys.rs` | Integration | Every bound key drawn in its frame at both widths and the shell bands, with the header's listener flag |
 | `.skilled/crates/bots-tui/tests/panes.rs` | Integration | The pane bodies, their five states and the frames they must match |
 | `.skilled/crates/bots-tui/tests/answer_flow.rs` | Integration | The answer path from the fake CLI's argv log: the two scopes, the in-flight lock, the refusals and the quit |
 | `.skilled/crates/bots-tui/tests/chat.rs` | Integration | The chat tab's frames and the send's exit routing |

@@ -1,7 +1,7 @@
 ---
 title: "skilled-bot-status"
 description: "Status mode of system-skilled-bots: read installed bots, last runs, deliveries, activity, routines and needs-you items. Read-only."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # skilled-bot-status
@@ -16,7 +16,7 @@ The status mode answers what the bots did and what they need. Every read goes th
 
 | Aspect | What it gives you |
 |---|---|
-| **Use it for** | A request to list installed bots, their last run or its delivery. A request to read the needs-you inbox. A request to see what every bot is doing right now. A request to list the routine bots with their start, outcome, switch and failure streak. A request to check whether a schedule needs a reinstall or a run folder vanished. A request to open the terminal screen, which this mode names and the operator runs |
+| **Use it for** | A request to list installed bots, their last run or its delivery. A request to read the needs-you inbox. A request to see what every bot is doing right now. A request to list the routine bots with their start, outcome, switch and failure streak. A request to check whether a schedule needs a reinstall, a run folder vanished or a channel's listener is up. A request to open the terminal screen, which this mode names and the operator runs |
 | **Command** | `/bots:status` |
 | **Tools** | Read, Bash (only the four read verbs), Grep, Glob. No write or edit tool |
 | **Hands off** | Answering an inbox item, which the run mode owns through `bots answer`. Changing a schedule, which the schedule mode owns. Opening the terminal screen, which the operator runs in a terminal |
@@ -39,7 +39,7 @@ node .skilled/bin/bots.cjs routines --repo <path>
 node .skilled/bin/bots.cjs routines --repo <path> --json
 ```
 
-`bots status` lists every installed bot with its last run and delivery, and the open needs-you items, read from the status index. `--json` returns the same rows as data. `bots activity` groups every bot as needs you, working, scheduled, done, stopped, failed or recurring, and `--json` returns the groups as one document. `bots inbox` lists open and expired needs-you items. `bots routines` lists every bot with a routine block: its start, what it does, its outcome, the switch it reads as and its failure streak, and `--json` returns the rows as one document. The switch reads as fatigued, disabled, completed, paused or enabled, the first that applies, and fatigued means the failure stop switched the bot off after `fatigueThreshold` failed runs in a row.
+`bots status` lists every installed bot with its last run and delivery, and the open needs-you items, read from the status index, then one `listener <identity> <channel>` line per configured channel, up since its lease start or down. `--json` returns the same rows as data, with a last top-level `listeners` array. `bots activity` groups every bot as needs you, working, scheduled, done, stopped, failed or recurring, and `--json` returns the groups as one document. `bots inbox` lists open and expired needs-you items. `bots routines` lists every bot with a routine block: its start, what it does, its outcome, the switch it reads as and its failure streak, and `--json` returns the rows as one document. The switch reads as fatigued, disabled, completed, paused or enabled, the first that applies, and fatigued means the failure stop switched the bot off after `fatigueThreshold` failed runs in a row.
 
 `--rebuild` and `--unregister` write, so this mode never runs them. When the index looks stale, name `bots status --rebuild` as the operator's next step. `--unregister` hides an identity's rows without deleting anything, and it is the operator's call too.
 

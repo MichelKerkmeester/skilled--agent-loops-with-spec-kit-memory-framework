@@ -5,20 +5,24 @@
 // bots channel link, unlink and roster: the pairing code, the link record and
 // the operators.json roster.
 
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { userInfo } from 'node:os';
+import { dirname } from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { readChannelConfig, writeChannelConfig } from '../lib/channel.js';
-import { countNotApprover } from '../lib/channel-approval.js';
+import { listenLeaseFile, readChannelConfig, writeChannelConfig } from '../lib/channel.js';
+import { countNotApprover, writePromptEntry } from '../lib/channel-approval.js';
 import { pairChat, readLinks, resolveLink, rosterAdd, startLink } from '../lib/channel-link.js';
 import { enqueueChannel, listQueueEntries, readQueueEntry, sendKey } from '../lib/channel-queue.js';
+import { needsYouExpiry, writeNeedsYouItem } from '../lib/needs-you.js';
+import { newRunId } from '../lib/runner.js';
 import { identityStatePaths, operatorsFile } from '../lib/state-root.js';
 import { CHANNEL_BOTS_CLI, fakeTransport, runBots, temporaryStateRoot } from './channel-support.js';
 import { cleanupTemp } from './support.js';
 
+import type { NeedsYouItem } from '../lib/needs-you.js';
 import type { TemporaryStateRoot } from './channel-support.js';
 
 /**
@@ -388,11 +392,11 @@ describe('bots channel list', () => {
     expect(JSON.parse(json.stdout)).toEqual({
       version: 1,
       channels: [
-        { name: 'slack', enabled: false, secret: 'slack-app-token', linkedChats: 0, queueDepth: 0 },
-        { name: 'telegram', enabled: true, secret: 'telegram', linkedChats: 1, queueDepth: 1 },
+        { name: 'slack', enabled: false, secret: 'slack-app-token', linkedChats: 0, queueDepth: 0, held: 0, listener: 'down', listenerSince: null },
+        { name: 'telegram', enabled: true, secret: 'telegram', linkedChats: 1, queueDepth: 1, held: 0, listener: 'down', listenerSince: null },
       ],
+      notApprover: [{ actor: 'mallory', failures: 2, lastAttemptAt: expect.any(String) }],
     });
-    expect(json.stdout).not.toContain('notApprover');
     expect(json.stdout.trimEnd().split('\n')).toHaveLength(1);
 
     const text = await verb(world, ['list']);
@@ -400,6 +404,7 @@ describe('bots channel list', () => {
     const lines = text.stdout.split('\n');
     expect(lines).toContain('slack disabled secret slack-app-token linked 0 queued 0');
     expect(lines).toContain('telegram enabled secret telegram linked 1 queued 1');
+    expect(lines).toContain('listener telegram down');
     expect(lines).toContain('notApprover mallory 2');
   }, 120_000);
 });
@@ -543,7 +548,144 @@ describe('IO-09 channel list empty state teaches', () => {
 
     const json = await verb(world, ['list', '--json']);
     expect(json.code).toBe(0);
-    expect(JSON.parse(json.stdout)).toEqual({ version: 1, channels: [] });
+    expect(JSON.parse(json.stdout)).toEqual({ version: 1, channels: [], notApprover: [] });
     expect(json.stderr).not.toContain('A channel appears here');
+  }, 120_000);
+});
+
+/** Write one open needs-you item for a world's identity, straight to its state root. */
+function writeOpenItem(world: TemporaryStateRoot): NeedsYouItem {
+  const created = new Date();
+  const id = newRunId(created);
+  const item: NeedsYouItem = {
+    id,
+    runId: id,
+    botId: 'ops',
+    identity: world.identity,
+    question: 'Merge or open a PR?',
+    options: ['merge', 'open a PR'],
+    createdAt: created.toISOString(),
+    expiresAt: needsYouExpiry(created, 7),
+    evidence: [],
+    prompt: 'The parked prompt.',
+    specFolder: null,
+    answer: null,
+    resumeRequestId: null,
+  };
+  const written = writeNeedsYouItem(world.stateRoot, item);
+  if (!written.ok) throw new Error(written.reason);
+  return item;
+}
+
+describe('IO-13 channel list shows each listener', () => {
+  it('reports a listener down with no lease, and up since its lease start', async () => {
+    const world = temporaryStateRoot();
+    writeChannelConfig(world.stateRoot, world.identity, {
+      schemaVersion: 1,
+      channels: {
+        telegram: { secret: 'telegram', enabled: true },
+      },
+    });
+
+    const downJson = await verb(world, ['list', '--json']);
+    expect(downJson.code).toBe(0);
+    expect(JSON.parse(downJson.stdout).channels[0]).toMatchObject({ name: 'telegram', listener: 'down', listenerSince: null });
+
+    const down = await verb(world, ['list']);
+    expect(down.code).toBe(0);
+    expect(down.stdout.split('\n')).toContain('listener telegram down');
+
+    // A listener running now holds a lease naming its own pid, so a planted one reads as live.
+    const startedAt = new Date().toISOString();
+    const leaseFile = listenLeaseFile(world.stateRoot, world.identity, 'telegram');
+    mkdirSync(dirname(leaseFile), { recursive: true });
+    writeFileSync(leaseFile, `${JSON.stringify({ schemaVersion: 1, pid: process.pid, nonce: 'planted0', startedAt })}\n`);
+
+    const upJson = await verb(world, ['list', '--json']);
+    expect(upJson.code).toBe(0);
+    expect(JSON.parse(upJson.stdout).channels[0]).toMatchObject({ name: 'telegram', listener: 'up', listenerSince: startedAt });
+
+    const up = await verb(world, ['list']);
+    expect(up.code).toBe(0);
+    expect(up.stdout.split('\n')).toContain(`listener telegram up since ${startedAt}`);
+  }, 120_000);
+
+  it('routes enable and disable of a listener id to its job, and names the install when none is installed', () => {
+    const world = temporaryStateRoot();
+
+    const enabled = runBots(world, ['enable', 'listen:telegram']);
+    expect(enabled.status).toBe(4);
+    expect(enabled.stderr).toContain('bots: no listen:telegram job is installed; run bots schedule install listen:telegram');
+    expect(enabled.stderr).not.toContain('no bot listen:telegram');
+
+    const disabled = runBots(world, ['disable', 'listen:telegram']);
+    expect(disabled.status).toBe(4);
+    expect(disabled.stderr).toContain('bots: no listen:telegram job is installed; run bots schedule install listen:telegram');
+    expect(disabled.stderr).not.toContain('no bot listen:telegram');
+  }, 120_000);
+});
+
+describe('IO-10 channel list counts the prompts a chat holds', () => {
+  it('prints a held line and a held count for a chat with one open prompt', async () => {
+    const world = temporaryStateRoot();
+    linkChat(world, '81234567');
+    // The link writes the telegram entry, so the config is written last.
+    writeChannelConfig(world.stateRoot, world.identity, {
+      schemaVersion: 1,
+      channels: {
+        telegram: { secret: 'telegram', enabled: true },
+      },
+    });
+    const item = writeOpenItem(world);
+    const prompted = writePromptEntry({
+      stateRoot: world.stateRoot,
+      identity: world.identity,
+      itemId: item.id,
+      channel: 'telegram',
+      conversation: '81234567',
+    });
+    if (!prompted.ok) throw new Error(prompted.reason);
+
+    const json = await verb(world, ['list', '--json']);
+    expect(json.code).toBe(0);
+    expect(JSON.parse(json.stdout).channels[0].held).toBe(1);
+
+    const text = await verb(world, ['list']);
+    expect(text.code).toBe(0);
+    expect(text.stdout.split('\n')).toContain('held telegram 81234567 1');
+
+    const quiet = temporaryStateRoot();
+    writeChannelConfig(quiet.stateRoot, quiet.identity, {
+      schemaVersion: 1,
+      channels: {
+        telegram: { secret: 'telegram', enabled: true },
+      },
+    });
+    const quietJson = await verb(quiet, ['list', '--json']);
+    expect(quietJson.code).toBe(0);
+    expect(JSON.parse(quietJson.stdout).channels[0].held).toBe(0);
+    const quietText = await verb(quiet, ['list']);
+    expect(quietText.code).toBe(0);
+    expect(quietText.stdout.split('\n').filter((line) => line.startsWith('held '))).toEqual([]);
+  }, 120_000);
+});
+
+describe('IO-35 channel list carries who keeps trying to answer', () => {
+  it('holds an actor refused twice with count 2 and the last attempt time', async () => {
+    const world = temporaryStateRoot();
+    writeChannelConfig(world.stateRoot, world.identity, {
+      schemaVersion: 1,
+      channels: {
+        telegram: { secret: 'telegram', enabled: true },
+      },
+    });
+    countNotApprover(world.stateRoot, world.identity, 'mallory', new Date('2026-11-30T10:00:00.000Z'));
+    countNotApprover(world.stateRoot, world.identity, 'mallory', new Date('2026-11-30T10:05:00.000Z'));
+
+    const json = await verb(world, ['list', '--json']);
+    expect(json.code).toBe(0);
+    expect(JSON.parse(json.stdout).notApprover).toEqual([
+      { actor: 'mallory', failures: 2, lastAttemptAt: '2026-11-30T10:05:00.000Z' },
+    ]);
   }, 120_000);
 });

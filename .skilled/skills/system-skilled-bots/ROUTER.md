@@ -6,7 +6,7 @@ trigger_phrases:
   - "system-skilled-bots routing"
 importance_tier: normal
 contextType: general
-version: 1.0.8.0
+version: 1.0.9.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -31,8 +31,8 @@ Every keyword names a bot or the bot-only term needs-you, so a bare verb like ru
 
 - **Create leaves.** Writing or editing a `BOT.md` loads the bot definition reference: the layout, the template, the `apps` list a bot may reach and the check command that `/doctor:bots` runs.
 - **Run leaves.** Starting a bot run, queueing or draining runs, or answering a bot's needs-you item loads the run reference. Chat, channels, remember and skill proposals route here too. `bots answer` routes here. `~chat bot` covers a chat request that names a bot without the word the.
-- **Schedule leaves.** Installing or removing a bot's schedule, or enabling, disabling, pausing or resuming a bot, loads the schedule lifecycle reference. `schedule the bot` and `~schedule bot` cover a schedule request that names a bot between the verb and the noun.
-- **Status leaves.** Reading bot status, the last bot run, the needs-you inbox or whether a bot's schedule needs a reinstall loads the status and inbox reference. Activity, routines, where a run happened and the bots ui screen route here too. `bots inbox` routes here. `installed bots` names the installed set.
+- **Schedule leaves.** Installing or removing a bot's schedule or one bot channel's kept-alive listener job, or enabling, disabling, pausing or resuming a bot, loads the schedule lifecycle reference. `schedule the bot` and `~schedule bot` cover a schedule request that names a bot between the verb and the noun.
+- **Status leaves.** Reading bot status, the last bot run, a channel listener's state, the needs-you inbox or whether a bot's schedule needs a reinstall loads the status and inbox reference. Activity, routines, where a run happened and the bots ui screen route here too. `bots inbox` routes here. `installed bots` names the installed set.
 
 ---
 

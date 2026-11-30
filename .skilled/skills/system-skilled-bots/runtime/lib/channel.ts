@@ -10,6 +10,7 @@
 
 import { createHash, randomBytes } from 'node:crypto';
 import { closeSync, linkSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
+import { uptime } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 
 import { channelFolder, ensureChannelState, STATE_DIR_MODE, STATE_FILE_MODE, writeStateFile } from './state-root.js';
@@ -656,6 +657,22 @@ function readLease(path: string): ListenLease | null {
 }
 
 /**
+ * Whether a listen lease belongs to a listener running now. A lease left by
+ * a hard stop names a pid the system may have handed to another process
+ * since boot, so a lease started before boot, or one with no positive pid,
+ * is never live whatever process now holds its pid.
+ */
+function leaseLive(lease: ListenLease): boolean {
+  if (!Number.isInteger(lease.pid) || lease.pid <= 0) return false;
+  if (typeof lease.startedAt !== 'string') return false;
+  const started = Date.parse(lease.startedAt);
+  if (Number.isNaN(started)) return false;
+  const bootedAt = Date.now() - uptime() * 1000;
+  if (started < bootedAt - 1000) return false;
+  return pidAlive(lease.pid);
+}
+
+/**
  * Take the listen lease of one channel.
  *
  * One listener per channel. A second listener is refused while the first is
@@ -688,7 +705,7 @@ export function acquireListenLease(
     }
 
     const held = readLease(leaseFile);
-    if (held !== null && pidAlive(held.pid)) {
+    if (held !== null && leaseLive(held)) {
       return { ok: false, reason: 'channel-listening', detail: `held by pid ${held.pid}` };
     }
     const aside = `${leaseFile}.${lease.nonce}.stale`;
@@ -726,6 +743,20 @@ export function releaseListenLease(stateRoot: string, identity: string, channel:
   }
 }
 
+/** Whether one channel's listener is up, read from its listen lease. */
+export type ListenerHealth = { state: 'up'; since: string; pid: number } | { state: 'down' };
+
+/**
+ * Read one channel listener's health from its listen lease, which is up only while the lease is live.
+ * A lease whose process is gone reads as down and is left in place, because the next
+ * listener reclaims it. Reads one file and writes nothing.
+ */
+export function readListenerHealth(stateRoot: string, identity: string, channel: ChannelName): ListenerHealth {
+  const held = readLease(listenLeaseFile(stateRoot, identity, channel));
+  if (held === null || !leaseLive(held)) return { state: 'down' };
+  return { state: 'up', since: held.startedAt, pid: held.pid };
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 8. REPLY TABLE
 // ───────────────────────────────────────────────────────────────────
@@ -758,3 +789,10 @@ export const REPLIES = Object.freeze({
 
 /** The id of one reply in the table. */
 export type ReplyId = keyof typeof REPLIES;
+
+/**
+ * The line a chat is sent once its message is queued as a run, so the
+ * person knows it arrived before the run's own reply. It names neither the
+ * bot nor the request.
+ */
+export const RUN_RECEIPT_REPLY = 'Received, run started.';
