@@ -76,6 +76,7 @@ _memory:
 | Q042 | The terminal app follows Claude Code's interaction model as closely as it can. A new research child, `016-improvement-research/004-claude-code-ui-parity`, reviews the current terminal design and runs five Fable 5.2 medium iterations, then writes an interaction spec and a key map that the operator approves. The screen children 001, 003, 009 and 013 depend on that approved key map and build to the spec. 013's grant becomes an option in a numbered approval prompt, for example `2. Approve and don't ask again for <kind> from <bot> until <time>`, with no letter key. 009's own key-map delta is kept as a record and superseded by the parity key map. | The operator asked on 2026-11-29 for numbered choices like Claude Code's question prompt and for the terminal app to mimic Claude Code closely, then answered three questions on where the research lives, who runs it and how it is approved. | 009's `design/key-map-delta.md` as the screen's key map, and the open question of a letter key for 013's grant | 016-improvement-research with its fourth child, 018-improvements-build goal D1, and children 001, 003, 009, 013 and 017 |
 | Q043 | 018.001 trust-gates and 018.002 cli-clarity resume, lifting the operator's 2026-11-30 'Stay paused' hold. 001 restarts from integration HEAD `91571882eb4` in WT 605. 002 keeps its green commits in WT 604 and takes that HEAD by merge. The two run at once on disjoint code files, 002 holds before its surface sync until 001 merges, and they merge in wave order, 001 then 002. | Every remaining 018 child waits behind W20 and W21, so the goal's Unmet criterion cannot move while both are paused. The operator answered through AskUserQuestion on 2026-11-30. | The 2026-11-30 pause of 018.001 and 018.002 | 018-improvements-build children 001 and 002, spec.md BUILD ORCHESTRATION W20 and W21 |
 | Q044 | A chat request that tries to start a run and is refused by the roster gets a start-specific reply ending "so no run was started.", not M14. M14 stays for answers, and a host with no roster gets the existing no-roster reply on a run start too. | 018.001's Fable review found that M14 told a refused run starter "the answer was not recorded", and that a host with no roster sent M14 instead of its own reply. The code matched D1 as written, so the fix amends D1. The operator answered through AskUserQuestion on 2026-11-30. | 018.001 D1's use of M14 for a refused run start | 018-improvements-build/001-trust-gates spec.md D1, its tests and the reply catalogue |
+| Q045 | Two ways to more parallel work in the 018 build. Each unit spreads its file-disjoint tasks across three DeepSeek V4.1 Flash max executors, Vibe, cli-devin and cli-pi, through tested launchers. Across children, a Fable 5.2 high planner sorts every dependency of the 13 waiting children into behavioural, file-order or doc-only and proposes a parallel wave plan. That plan changes nothing until the operator approves it as a D2 amendment, and the current chain keeps building meanwhile. | The operator asked to "increase parallel if possible" and to use cli-devin or cli-pi DeepSeek Flash max as needed, then chose "Analyze, then re-plan" through AskUserQuestion on 2026-11-30. The 13 waiting children form a strict dependency chain, and D2 binds the build to the plan's waves. | None yet. A later approval would amend D2 and the dependency rows | unit-brief executor pool, and the pending 018 BUILD ORCHESTRATION amendment |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -950,6 +951,27 @@ Defer to a later child
 Answer:
 ```text
 Start-specific reply (Recommended)
+```
+
+### Q045
+<!-- source: operator message and AskUserQuestion of 2026-11-30 on parallel building -->
+
+Question:
+```text
+increase parallel if possible, also use cli devin deepseek flash max or cli pi llmgateway deepseek flash max as needed
+Can more 018 children build in parallel? The 13 waiting children form a strict chain in their own specs, and frozen D2 binds the build to the plan's waves. What should I do?
+```
+
+Options:
+```text
+Analyze, then re-plan (Recommended)
+Pipeline only, no amendment
+Keep the chain as is
+```
+
+Answer:
+```text
+Analyze, then re-plan (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
