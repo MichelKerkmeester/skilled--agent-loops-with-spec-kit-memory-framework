@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # Architecture: system-skilled-bots
@@ -155,7 +155,7 @@ Allowed dependency direction:
 - `.skilled/bin/bots.cjs ──▶ runtime/lib/` through a `tsx` import (`.skilled/bin/bots.cjs:529`).
 - `scripts/bot-check.cjs ──▶ runtime/lib/` for twelve predicate modules, so the checker and the runtime read a definition the same way (`scripts/bot-check.cjs:115`).
 - `runtime/lib/ ──▶ system-deep-loop/runtime/` for atomic file writes, the loop lock, the executor config, the audited executor command and the append gateway (`runtime/lib/runner.ts:48`, `runtime/lib/dispatch.ts:19`, `runtime/lib/result-ledger.ts:35`).
-- `runtime/lib/repo-config.ts ──▶ sk-code` for the shared repository identity resolver (`runtime/lib/repo-config.ts:76`).
+- `runtime/lib/repo-config.ts ──▶ sk-code` for the shared repository identity resolver (`runtime/lib/repo-config.ts:78`).
 - `runtime/lib/isolation.ts ──▶ sk-git` for the worktree numbering script (`runtime/lib/isolation.ts:47`).
 - `.skilled/crates/bots-tui/ ──▶ .skilled/bin/bots.cjs` as a child process only. The crate imports no runtime code (`.skilled/crates/bots-tui/src/cli.rs:69`).
 - The hub files and the mode folders import no code. A mode names CLI commands for an operator or an AI session to run.
@@ -716,7 +716,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 
 - **The deep-loop runtime.** The lease, atomic writes, the executor config, the audited executor command and the append gateway come from `system-deep-loop/runtime/` (`runtime/lib/dispatch.ts:19`). The audited command passes both run markers to the child (`.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:172`).
 - **sk-git.** A worktree bot's tree is numbered by the sk-git naming script, so bot trees and human trees share one sequence (`runtime/lib/isolation.ts:47`).
-- **sk-code.** The repository identity resolver is shared, so a bot and a human session agree on which repository they are in (`runtime/lib/repo-config.ts:76`).
+- **sk-code.** The repository identity resolver is shared, so a bot and a human session agree on which repository they are in (`runtime/lib/repo-config.ts:78`).
 - **Connectors.** A run that names apps gets a connector config filtered to those apps (`runtime/lib/apps.ts:26`).
 - **The host.** `launchctl` and `plutil` through the installer's seams, the keychain through the vault and the desktop notifier through delivery (`runtime/lib/installer.ts:343`, `runtime/lib/secrets.ts:239`, `runtime/lib/delivery.ts:245`).
 
