@@ -490,6 +490,8 @@ describe('IO-11 routines show their clock', () => {
     writeBot(world, 'ticket-triage', ['---', 'id: ticket-triage', 'routine:', '  what: the ticket triage', '  starts:', '    - {kind: event, source: clickup, events: [taskCreated]}', '  does: act', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Triage the ticket the event names.', ''].join('\n'));
     writeBot(world, 'nightly-report', ['---', 'id: nightly-report', 'routine:', '  what: the nightly report', '  starts:', '    - {kind: cron, expression: "0 2 * * *"}', '  does: act', '  until: the report is filed', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Write the nightly report.', ''].join('\n'));
 
+    // A bot moved from a cron trigger to an event routine keeps its old install record, and still has no next fire.
+    writeInstall(world.stateRoot, IDENTITY, 'ticket-triage', '0 2 * * *');
     const listed = runCli(world, ['routines', '--json']);
     expect(listed.status).toBe(0);
     expect(listed.stderr).not.toContain('read failed');
