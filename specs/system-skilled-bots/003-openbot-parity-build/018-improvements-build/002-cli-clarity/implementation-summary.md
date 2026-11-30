@@ -88,6 +88,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 5 | T003 ran five code briefs, not six. The IO-04 CLI line needed no edit, because the CLI already prints the installer's reason through `describeRefusal`, so REQ-002 is met by its test alone | `vt cli-run.vitest.ts IO-04` prints `1` with no edit to the refusal path |
 | 6 | D4 is applied to `bots inbox` as well as `bots routines`. Its unreadable item and unlistable folder lines read `bots: read failed: ...`, and an inbox with an unreadable item prints no empty line | D4 binds every failed read, and the inbox printed its empty line beside an unreadable item before |
 | 7 | One old line stays quoted in the screen contract: the REQ-003 amendment recipe for packet 001 (section 13.1, inside a fenced block) still names `bots: item <id> did not read` | That fence records the text an earlier amendment told packet 001 to write. It is history, not a description of today's CLI |
+| 8 | D2 now covers `bots ui` too. The screen verb loads no runtime, so it reads `skilledTree` from `bots/config.json` itself and uses a non-empty string, resolved against the checkout, when no flag is given | The Z2 review found `bots ui` ignored the key, and the coordinator ruled the fix in. Two `IO-05 ui reads the skilledTree key` cases in `cli-ui.vitest.ts` cover it |
+| 9 | The `skilled-tree-missing` detail at `installer.ts:580` has no test | `checkRunFolder` refuses a missing tree first (`state-root.ts:528`), and a broken link fails `existsSync` the same way, so the `realpathSync` refusal after it is reached only if the tree vanishes between the two calls |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -124,6 +126,16 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 1. **The Level 3 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
 2. **The W21 bound of 3 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
 3. **The screen shows a refused `--json` read as raw JSON.** The terminal screen draws the first stderr line of a failed read as text (`.skilled/crates/bots-tui/src/cli.rs:631`), so a refusal now reaches its status row as the error object, for example `bots: status --json exited 4: {"version":1,"reason":"config-invalid",...}`. The plan keeps the crate unchanged in this phase and accepts this.
+4. **The key can steer one run folder write before approval.** In `runner.ts`, `resolveRunFolder` runs before `checkApproval`. So after `skilledTree` is added to `bots/config.json`, a hand-typed `bots drain` with no flag quarantines the request as `definition-drifted` and starts no child, yet leaves a run folder holding `ledger` and `observability.jsonl` in the keyed tree. That folder is the runtime's own evidence in a git-ignored path, and `stateRoot` already steers `ensureIdentityState` the same way. This phase does not own `runner.ts`. A later unit that does can move the non-manual `checkApproval` call above `resolveRunFolder`.
+5. **Handed to 018.003 (screen fixes).** The crate's stand-in CLI `.skilled/crates/bots-tui/tests/fixtures/bots:153` still prints `bots: item 20261124T090000Z-0badf00d did not read`, and `.skilled/crates/bots-tui/src/cli.rs:823` asserts that line. Both become `bots: read failed: item 20261124T090000Z-0badf00d` in 018.003's Z1, because this phase keeps the crate unchanged. The screen treats the line as opaque text, so nothing breaks meanwhile.
+6. **Handed to 016-guide-refresh.** The 018 spec gives both guides to that child, so these seven places describe the old output until it lands:
+   - `INSTALL-GUIDE.md:301` says the tree path is not in `bots/config.json` and that `skilled-tree-refused` names the reason and never the path it tried, and it quotes the two old refusal lines.
+   - `INSTALL-GUIDE.md:414` gives only the `--skilled-tree` flag as the fix, not the `skilledTree` key.
+   - `INSTALL-GUIDE.md:222` quotes `ui-not-built` without the sentence naming the four reads.
+   - `INSTALL-GUIDE.md:267` calls the empty inbox "that one line", with no teaching line.
+   - `USER-GUIDE.md:699` quotes a `ui` refusal without the sentence naming the four reads.
+   - `USER-GUIDE.md:916` and `USER-GUIDE.md:917` quote the two `ui` refusals without that sentence.
+   - `USER-GUIDE.md:985` gives the empty `channel list` line with no teaching line.
 <!-- /ANCHOR:limitations -->
 
 ---
