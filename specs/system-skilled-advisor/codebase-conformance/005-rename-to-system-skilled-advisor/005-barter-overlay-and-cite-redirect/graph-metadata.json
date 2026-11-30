@@ -190,7 +190,7 @@
     ],
     "causal_summary": "Frozen docs under `specs/` keep citing `.skilled/skills/system-skill-advisor/...` on purpose, and none of the 43 redirect rows that mention the old id maps the live root, so those citations stop resolving after the move",
     "created_at": "2026-11-29T11:38:28Z",
-    "last_save_at": "2026-11-29T21:26:08.660Z",
+    "last_save_at": "2026-11-30T05:05:21.845Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,13 +199,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:08159aa16ee394dbe3c0a001d96267fb9784b8402a57b42ac85e734301512a95",
+    "source_fingerprint": "sha256:0d8d9855c778e7488a563805116a23c559cf81176cdf8b28d9310694d7dee192",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "ebd70e0501be3f47675170cd1cdb38b3c91b2024d1367b6f12a1702f6066031d",
       "plan.md": "84802d215a46dbc7616bfd693a9b738b370d131861cf326aff6cd8972209f723",
       "tasks.md": "6905fa9e7dd7f4f3bc95afbc61d70dd26108196b47205fdcabd38c4dc30b7d86",
-      "implementation-summary.md": "1a7da35e3e3b3db1d9f98c7ff2a38a1d0c2dcf99117740f75e23370aa59b6777"
+      "implementation-summary.md": "af4b6d255f2ae0a406f91bf7115ee774cc726b99011765860e171059aeffbe2d"
     },
     "last_active_at": null
   }

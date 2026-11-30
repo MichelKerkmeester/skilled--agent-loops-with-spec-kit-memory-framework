@@ -54,6 +54,8 @@ The row carries the values the table's own derivation computed: 703 rename recor
 
 The Barter repin needed an engine change first: the overlay engine had no path for an overlay whose destination moved upstream. It gained `repin --move <old>/=<new>/`, and the staged and live repins ran with the advisor move.
 
+A follow-up fixed the two Barter golden rows that already failed before the re-pin. `golden-sk-code-bartender` and `golden-sk-code-terraform` got no recommendation, because nothing in either prompt matched a sk-code intent signal and the lexical score alone fell under the confidence floor. Barter's sk-code router overlays (`ROUTER.md` and `assets/router-source.json`) gained `openapi spec parser` and `nested $ref schemas` for Bartender and `terraform module` for Terraform. That moved the scorer ratchet's full-corpus top-1 from 161 to 162, so the re-captured `scorer-eval-baseline.json` is now a Barter `file` overlay. The adopted command-prompts entry id was renamed to the new advisor name.
+
 ### Files Changed
 
 | File | Action | Purpose |
@@ -94,6 +96,10 @@ The derivation ran into a temporary file. Its row for the moved root was copied 
 | Barter staged repin | `RESULT: STAGED`, copy 1955, delete 713 |
 | Barter live repin | `run-id: 20261129T205807Z-06866f`, `RESULT: PASSED` |
 | Barter overlay status | `checked=174 ok=174 miss=0`, `RESULT: PASSED` |
+| Barter overlay status after the follow-up | `checked=175 ok=175 miss=0`, `RESULT: PASSED` |
+| Barter advisor golden, command-slice and divergence suites | 76/76, against 74 passed and 2 failed before |
+| Barter advisor `tests/hooks tests/parity tests/handlers` | 443 passed, 1 skipped, 0 failed |
+| Barter `tests/run-all.sh` | 10/10 PASS |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -101,8 +107,7 @@ The derivation ran into a temporary file. Its row for the moved root was copied 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **One manifest id keeps the old name.** `adopted-skilled-skills-system-skill-advisor-runtime-…` is an entry id, and the move rewrites paths only, so a plain `grep -c system-skill-advisor` on the manifest prints 1.
-2. **The redirect table is behind its derivation.** A full rebuild would pick up 18 rules from other renames. That is a separate refresh.
+1. **The redirect table is behind its derivation.** A full rebuild would pick up 18 rules from other renames. That is a separate refresh.
 <!-- /ANCHOR:limitations -->
 
 ---
