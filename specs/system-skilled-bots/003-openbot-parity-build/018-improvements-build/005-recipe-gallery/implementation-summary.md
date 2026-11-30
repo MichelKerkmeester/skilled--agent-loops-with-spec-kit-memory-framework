@@ -92,6 +92,9 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 9 | `scripts/README.md` lists `recipe-instantiate.cjs` in its tree and key files, though no task's Files list names it | It is a sync of the file this child added, so the README no longer omits a script that ships in its folder |
 | 10 | The helper refuses a `bot_id` outside the bot id rule and any write path outside `bots/` | A value such as `../x` or an absolute path wrote outside the checkout's `bots/` folder. The new `WF-13 refuses a bot id` tests fail with the guard removed |
 | 11 | `evidence/author-recipe-run.txt` was recorded again after the first commit | The commit hook added `version: 1.0.0.0` to each recipe `BOT.md`, so the first record no longer matched the recipe |
+| 12 | The hub's own `.skilled/skills/system-skilled-bots/graph-metadata.json` was committed with the alias fix | The pre-commit skill-authoring gate blocked the commit until `generate-router-intent-signals.cjs --write --hub system-skilled-bots` added the nine surviving create phrases to it. It is the skill's metadata, not a spec folder's |
+| 13 | The unit orchestrator ran the manifest refresh, the twin copy and the intent-signal generator itself, not through a worker | Each is a generator the commit hook runs or names as its fix, and the orchestrator also needed the refresh to replay the canary cases before the commit |
+| 14 | The alias fix and the hub router keyword change landed in one commit | The activation manifest hash covers the hub's `SKILL.md`, and the commit hook re-mints from the working tree, so two commits would have minted a hash over a file the first did not hold |
 <!-- /ANCHOR:how-delivered -->
 
 ---
