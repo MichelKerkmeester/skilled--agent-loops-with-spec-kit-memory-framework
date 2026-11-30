@@ -296,6 +296,17 @@ Both names this phase adds sit on a read or on the repository config, so neither
 
 `schedule-not-cron` is also the reason `recordScheduledFire` gives when the trigger a fire reads is no longer cron. That fire records it as the detail of the existing `schedule-stale` refusal, so the preview and the fire spell one condition one way. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:213] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1198]
 
+### 3.15 The channel health phase of the improvements build
+
+Neither name is a run refusal, so neither joins `REFUSAL_CAUSES`.
+
+| Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
+|------|-------|-------|------|------------------|--------|
+| `listen-channel-invalid` | Verb refusal (`schedule install`, `schedule uninstall`), the id `listen:<channel>` names a channel no listener job runs | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:135] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:656] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1473-1474] |
+| `throttle-invalid` | Render refusal, a listener or drain job given a restart throttle that is not a positive integer. The installer always passes its fixed value, so no verb reaches it today | - | 4 where a verb returns it | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:319] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:359] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1074] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1087] |
+
+The warning a chat link made from a group gets is a reply line beside the link reply, not a refusal, so the refusal rules do not change. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:562]
+
 ---
 
 ## 4. THE REGISTRY AFTER THE PACKET

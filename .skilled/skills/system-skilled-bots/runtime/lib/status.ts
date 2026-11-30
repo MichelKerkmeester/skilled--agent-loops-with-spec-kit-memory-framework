@@ -25,9 +25,10 @@ import { join } from 'node:path';
 
 import { processAlive } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
 import { buildActivity } from './activity.js';
+import { CONFIGURED_CHANNELS, readChannelConfig, readListenerHealth } from './channel.js';
 import { translateCron } from './cron-translator.js';
 import { identityGuard, identityKey } from './identity.js';
-import { checkInstalls, checkInstallsFor, defaultSeams, DRAIN_ID, jobCheckout, jobEnv, readInstallRecord } from './installer.js';
+import { checkInstalls, checkInstallsFor, defaultSeams, DRAIN_ID, jobCheckout, jobEnv, listenChannel, readInstallRecord } from './installer.js';
 import { printLabel, UNKNOWN } from './launchctl-print.js';
 import { parseLabel } from './label.js';
 import { DEFAULT_RETENTION, IDENTITY_PATTERN } from './repo-config.js';
@@ -52,6 +53,7 @@ import {
 } from './status-index.js';
 
 import type { ActivityPayload, DescribeStart, LiveRun, QueuedRequest as ActivityQueuedRequest, ScheduleFire } from './activity.js';
+import type { ConfiguredChannel } from './channel.js';
 import type { InstallCheck, InstallerSeams, InstallRecord } from './installer.js';
 import type { LaunchdPrint } from './launchctl-print.js';
 import type { Result } from './repo-config.js';
@@ -135,6 +137,15 @@ export interface ItemStatusRow {
 /** A row of the status report: a bot row or a needs-you item row. */
 export type StatusRow = BotStatusRow | ItemStatusRow;
 
+/** One configured channel's listener, as its listen lease shows it. */
+export interface ListenerStatusRow {
+  identity: string;
+  channel: ConfiguredChannel;
+  state: 'up' | 'down';
+  /** When the live listener took its lease, or null while it is down. */
+  since: string | null;
+}
+
 /** The status payload: the index state, the rows and the notes a read produced. */
 export interface StatusReport {
   /** The payload version, so a reader can refuse a shape it does not know. */
@@ -151,6 +162,8 @@ export interface StatusReport {
   duplicateRoots: Array<{ identity: string; paths: string[] }>;
   /** Install checks that could not run, and why. */
   notes: string[];
+  /** Each configured channel's listener per identity, up since its lease start or down. */
+  listeners: ListenerStatusRow[];
 }
 
 /** What a status read takes: the state root, the caller's environment and the seams. */
@@ -506,6 +519,7 @@ export function statusReport(input: StatusInput): Result<StatusReport> {
   const rows: StatusRow[] = [];
   const duplicateRoots: StatusReport['duplicateRoots'] = [];
   const staleIdentities: string[] = [];
+  const listeners: ListenerStatusRow[] = [];
 
   for (const key of keys) {
     const identity = identityForKey(snapshot, key);
@@ -521,10 +535,22 @@ export function statusReport(input: StatusInput): Result<StatusReport> {
 
     const installed = installedFor(input, identity, agentsDir, notes);
     const botIds = new Set<string>(snapshot.runs.filter((run) => run.identityKey === key).map((run) => run.botId));
-    for (const check of installed.checks) if (check.botId !== DRAIN_ID) botIds.add(check.botId);
+    // A listener job is a channel's, not a bot's, so it is shown as a listener and never as a bot row.
+    for (const check of installed.checks) if (check.botId !== DRAIN_ID && listenChannel(check.botId) === null) botIds.add(check.botId);
     const context = { key, identity, retired, roots, snapshot, installed, now };
     for (const botId of [...botIds].sort()) rows.push(botRow(input, context, botId));
     rows.push(...itemRows(snapshot, key, identity, now));
+
+    const config = readChannelConfig(input.stateRoot, identity);
+    if (!config.ok) {
+      notes.push(`channel config for ${identity} did not read: ${config.reason}`);
+    } else {
+      for (const channel of CONFIGURED_CHANNELS) {
+        if (config.value.channels[channel] === undefined) continue;
+        const health = readListenerHealth(input.stateRoot, identity, channel);
+        listeners.push({ identity, channel, state: health.state, since: health.state === 'up' ? health.since : null });
+      }
+    }
   }
 
   return {
@@ -539,6 +565,7 @@ export function statusReport(input: StatusInput): Result<StatusReport> {
       rows,
       duplicateRoots,
       notes,
+      listeners,
     },
   };
 }
@@ -837,6 +864,9 @@ export function formatStatus(report: StatusReport): string[] {
     lines.push(parts.join('\t'));
   }
   for (const duplicate of report.duplicateRoots) lines.push(`two checkouts for ${duplicate.identity}: ${duplicate.paths.join(' and ')}; no row was moved`);
+  for (const listener of report.listeners) {
+    lines.push(`listener ${listener.identity} ${listener.channel} ${listener.state === 'up' ? `up since ${listener.since ?? '?'}` : 'down'}`);
+  }
   for (const note of report.notes) lines.push(`note: ${note}`);
   return lines;
 }

@@ -9,7 +9,7 @@ trigger_phrases:
   - "feature catalog"
   - "recipe gallery"
 last_updated: "2026-11-28"
-version: 1.0.13.0
+version: 1.0.14.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -130,11 +130,11 @@ See [`scheduling/cron-translation.md`](scheduling/cron-translation.md) for the e
 
 #### Description
 
-Installs a cron bot or the queue-drain job as a launchd agent through one preflighted transaction, held disabled on first install.
+Installs a cron bot, the queue-drain job or a channel's kept-alive listener as a launchd agent through one preflighted transaction, held disabled on first install.
 
 #### Current Reality
 
-Every install reruns its preflight, then renders, lints, boots out, moves, bootstraps and reads back the job in one transaction. Every job pins the state root and identity, and a bot job carries the scheduled-fire marker. The install record pins the bot's executor path, which a scheduled fire puts first on its otherwise bare PATH; the drain job pins every executor the shell resolves for the queued runs it starts. Install and enable approve the bot's definition. A first install stays disabled until `bots enable`. Labels carry the identity, bot id and schedule index. The id `drain` is the per-identity queue-drain job. Install records let status name a stale install that needs a reinstall. `bots schedule preview <id>` is a pure read that prints the phrase, the cron, the local zone and the next five fire times, and it refuses `schedule-not-cron` for a start that is not cron or for `drain`.
+Every install reruns its preflight, then renders, lints, boots out, moves, bootstraps and reads back the job in one transaction. Every job pins the state root and identity, and a bot job carries the scheduled-fire marker. The install record pins the bot's executor path, which a scheduled fire puts first on its otherwise bare PATH. The drain job pins every executor the shell resolves for the queued runs it starts. Install and enable approve the bot's definition. A first install stays disabled until `bots enable`. Labels carry the identity, bot id and schedule index. The id `drain` is the per-identity queue-drain job. The id `listen:<channel>` is one channel's kept-alive listener job, which runs `bots channel listen <channel>` under the label `com.skilled.bots.<identity key>.listen-<channel>` with `RunAtLoad` and `KeepAlive` true and a 60-second restart throttle, and a channel no listener job runs is refused `listen-channel-invalid`. Install records let status name a stale install that needs a reinstall. `bots schedule preview <id>` is a pure read that prints the phrase, the cron, the local zone and the next five fire times, and it refuses `schedule-not-cron` for a start that is not cron or for `drain`.
 
 #### Source Files
 
@@ -344,11 +344,11 @@ See [`operator-loop/run-delivery.md`](operator-loop/run-delivery.md) for targets
 
 #### Description
 
-Lets a roster member answer a bot's needs-you question from Telegram, Slack, Signal, WhatsApp or the terminal, with every prompt indexed and every send queued before it goes out.
+Lets a roster member answer a bot's needs-you question from Telegram, Slack, Signal, WhatsApp or the terminal, with every prompt indexed, every send queued before it goes out and each channel's listener kept alive and shown as up or down.
 
 #### Current Reality
 
-`bots channel link` pairs a chat to an actor by a one-time code and `bots channel roster` names who may answer. Every prompt has an approval index entry before it is sent and every outbound message is a queue file before it is sent. An uncertain send is `unknown` and never retried, and an operation a transport does not declare reaches no provider.
+`bots channel link` pairs a chat to an actor by a one-time code and `bots channel roster` names who may answer. Every prompt has an approval index entry before it is sent and every outbound message is a queue file before it is sent. An uncertain send is `unknown` and never retried, and an operation a transport does not declare reaches no provider. `bots schedule install listen:<channel>` keeps each channel's listener alive, and `bots channel list` and `bots status` say whether it is up, both reading that state from the channel's listen lease. `bots channel list` also prints one `held <channel> <conversation> <count>` line per chat holding a prompt and one `notApprover <actor> <count>` line per actor a chat refused, and `--json` carries `held`, `listener`, `listenerSince` and a top-level `notApprover` list. A message that starts a run gets one `Received, run started.` line before the run's reply, with a typing action on Telegram and a typing notice on Signal. A link made from a group can carry one warning line, a path each chat transport is wired for and no reply carries today because a group message is dropped before pairing.
 
 #### Source Files
 
@@ -398,7 +398,7 @@ Joins the status index, the install records and launchctl print into one bots st
 
 #### Current Reality
 
-`bots status` shows every installed bot with its last run, delivery and one row state such as `ok`, `never-run`, `held`, `completed`, `needs-reinstall` or `run-folder-gone`. A row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, and `bots status --json` carries both as `lastRun.branch` and `lastRun.worktreePath`. It reads three fields from `launchctl print` and answers `unknown` otherwise. `bots inbox` lists open and expired needs-you items. Neither opens a run folder. The status mode's other read, `bots activity`, groups what every bot is doing and has its own entry.
+`bots status` shows every installed bot with its last run, delivery and one row state such as `ok`, `never-run`, `held`, `completed`, `needs-reinstall` or `run-folder-gone`. A row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, and `bots status --json` carries both as `lastRun.branch` and `lastRun.worktreePath`. `bots status` also prints one line per configured channel, `listener <identity> <channel> up since <instant>` or `listener <identity> <channel> down`, and `--json` carries them as a last top-level key `listeners`, while a listener job never draws a bot row. Status reads three fields from `launchctl print` and answers `unknown` otherwise. `bots inbox` lists open and expired needs-you items. Neither opens a run folder. The status mode's other read, `bots activity`, groups what every bot is doing and has its own entry.
 
 #### Source Files
 
@@ -488,7 +488,7 @@ Draws the bots runtime as one terminal screen with four tabs, reads the CLI's JS
 
 #### Current Reality
 
-`bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` and refuses `ui-unavailable`, `ui-not-built` or `ui-contract-mismatch` before it touches the terminal. The screen reads `status`, `activity`, `inbox` and `routines` through `--json` and opens no state file of its own. Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`, and each data pane draws one of five states: loading, error, empty, rows and stale. The Routines tab's state line reads `state   <switch> · streak <n> · next <instant|-> · last <outcome|->`, and its detail column names `nextFire`, `lastRun`, `lastFire` and `missed`. `Enter` on the Inbox tab opens an overlay that captures the item id, so a refresh that reorders rows cannot retarget the answer, and the answer is recorded through `bots answer`. The screen draws in a terminal of at least 24 columns and 8 rows, and below either bound it draws one line naming the exit key and nothing else.
+`bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` and refuses `ui-unavailable`, `ui-not-built` or `ui-contract-mismatch` before it touches the terminal. The screen reads `status`, `activity`, `inbox` and `routines` through `--json` and opens no state file of its own. The header carries one flag on the right, `status failed`, then the stale label, then `listener down: <channels>` in the error colour, and it draws no listener flag while every listener is up. Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`, and each data pane draws one of five states: loading, error, empty, rows and stale. The Routines tab's state line reads `state   <switch> · streak <n> · next <instant|-> · last <outcome|->`, and its detail column names `nextFire`, `lastRun`, `lastFire` and `missed`. `Enter` on the Inbox tab opens an overlay that captures the item id, so a refresh that reorders rows cannot retarget the answer, and the answer is recorded through `bots answer`. The screen draws in a terminal of at least 24 columns and 8 rows, and below either bound it draws one line naming the exit key and nothing else.
 
 #### Source Files
 

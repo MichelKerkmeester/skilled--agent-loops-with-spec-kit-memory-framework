@@ -96,9 +96,9 @@ tests/
 
 | File | Responsibility |
 |---|---|
-| `installer.vitest.ts` | The install transaction, the disabled default, preflight with its `registered-roots-unreadable` refusal, uninstall, the drain job, the pinned state root and identity, the approval install and enable write, and job environments resolved from other shells. |
+| `installer.vitest.ts` | The install transaction, the disabled default, preflight with its `registered-roots-unreadable` refusal, uninstall, the drain job, the pinned state root and identity, the approval install and enable write, and job environments resolved from other shells. Also a channel listener's kept-alive job, its `listen.<channel>` record key and its refusal of a channel no listener job runs. |
 | `status-index.vitest.ts` | Index build and rebuild parity, retention bounds and what retention never deletes. |
-| `status.vitest.ts` | Reading `launchctl print`, every row state, needs-you rows, the routine next fire, the reinstall flag and unregister. |
+| `status.vitest.ts` | Reading `launchctl print`, every row state, needs-you rows, the routine next fire, the reinstall flag and unregister. Each configured channel's listener in the report and its text line. The rule that a listener job draws no bot row. |
 | `bot-check.vitest.ts` | Runs `../../scripts/bot-check.cjs` on a temp copy of every fixture under `../../scripts/fixtures/` and checks one defect per hard invariant, a folder that differs from its bot id included, and the workflow fixtures with their seven hard ids and two advisories. |
 | `post-commit-leg.test.sh` | Commits through the real post-commit hook in temp repositories and counts what lands in the watched folder of a temp state root. Vitest does not collect it. |
 
@@ -106,13 +106,13 @@ tests/
 
 | File | Responsibility |
 |---|---|
-| `channel.vitest.ts` | The undeclared-operation refusal, the message model, the config entry, every reply golden and a token redacted in a URL. |
+| `channel.vitest.ts` | The undeclared-operation refusal, the message model, the config entry, every reply golden and a token redacted in a URL. Listener health read from the listen lease, up while the lease's process is alive and started since boot. |
 | `channel-approval.vitest.ts` | A press resolved after a restart, refused past `expiresAt` and refused from a group, the fall-through to `answerItem`, the reply grammar and the rule that answers only a delivered prompt. |
-| `channel-conformance.vitest.ts` | The capability matrix walked one case per transport and operation, an undeclared operation returning the unsupported result without reaching a platform, a declared operation returning one receipt under one key, and the hardening rows. |
-| `channel-link.vitest.ts` | A chat locked after five wrong codes and a chat whose actor is off the roster refused. |
+| `channel-conformance.vitest.ts` | The capability matrix walked one case per transport and operation, an undeclared operation returning the unsupported result without reaching a platform, a declared operation returning one receipt under one key, and the hardening rows. Every transport queues the receipt line before a started run's own reply. Telegram and Signal also send their typing action once. |
+| `channel-link.vitest.ts` | A chat locked after five wrong codes and a chat whose actor is off the roster refused. A link completed from a group carrying one warning line. |
 | `channel-queue.vitest.ts` | An uncertain send recorded as unknown, the backoff ladder, a prompt holding a secret withheld, the button and text forms and the reply target. |
-| `channel-transports.vitest.ts` | The Telegram, Slack, terminal, Signal and WhatsApp transports against their wire tables, the credential probe before the first poll, the shared send rules and the golden set. |
-| `cli-channel.vitest.ts` | `bots channel link`, `unlink`, `roster`, `list`, `send` and `drain` with their exit codes. |
+| `channel-transports.vitest.ts` | The Telegram, Slack, terminal, Signal and WhatsApp transports against their wire tables, the credential probe before the first poll, the shared send rules and the golden set. The receipt line a started run gets and the Signal typing notice. |
+| `cli-channel.vitest.ts` | `bots channel link`, `unlink`, `roster`, `list`, `send` and `drain` with their exit codes. In `list`, the listener line, the held counts and the `notApprover` document, plus enable and disable of a listener id. |
 | `cli-json-error.vitest.ts` | A refusal under `--json` is one object on stderr with the prose reason, its class from `REFUSAL_CAUSES` and the same exit code. |
 
 ### Conversation and Chat

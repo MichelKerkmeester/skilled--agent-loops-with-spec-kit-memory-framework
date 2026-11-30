@@ -11,25 +11,30 @@
 
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { listenLeaseFile, writeChannelConfig } from '../lib/channel.js';
 import { identityKey } from '../lib/identity.js';
+import { detectSkilledTree } from '../lib/installer.js';
+import { buildListenLabel } from '../lib/label.js';
 import { parseLaunchctlPrint, printLabel } from '../lib/launchctl-print.js';
 import { writeRunRecord } from '../lib/run-record.js';
 import { identityStatePaths, installFile, needsYouFile, registerRoot, runRoot, statusIndexFile, writeGenerationStamp } from '../lib/state-root.js';
 import { checkPath, formatStatus, routineNextFire, statusReport, unregisterIdentity } from '../lib/status.js';
 import { rebuildIndex } from '../lib/status-index.js';
 import { setSwitch } from '../lib/switches.js';
+import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
 import { BOTS_CLI, filesUnder } from './runner-support.js';
 import { fakeInstall, linkedCheckout, printOutput, skilledTreeWithRunner, statusCheckout, statusWorld, writeRecord, writeStatusItem } from './status-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
 import type BetterSqlite3 from 'better-sqlite3';
 
+import type { InstallRecord } from '../lib/installer.js';
 import type { RunRecord } from '../lib/run-record.js';
 import type { BotStatusRow, ItemStatusRow, LastRun, StatusReport } from '../lib/status.js';
 import type { StatusWorld } from './status-support.js';
@@ -653,6 +658,7 @@ describe('working place', () => {
       ],
       duplicateRoots: [],
       notes: [],
+      listeners: [],
     };
     // The header names the index, so the seven row lines are what the golden holds.
     expect(formatStatus(value).slice(1)).toEqual(goldenRows);
@@ -766,5 +772,74 @@ describe('IO-11 routine next fire', () => {
     fakeInstall(world, 'acme/tool', 'tick', checkout);
     writeHold(world, 'acme/tool', 'tick', 'operator');
     expect(routineNextFire(world.stateRoot, 'acme/tool', 'tick', new Date(2026, 10, 20, 10, 30))).toBeNull();
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Listeners
+// ───────────────────────────────────────────────────────────────────
+
+describe('IO-13 status shows each listener and no bot row for it', () => {
+  it('draws no bot row for an installed listener job', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const tree = detectSkilledTree(checkout);
+    if (!tree.ok) throw new Error(tree.reason);
+    const label = buildListenLabel('acme/tool', 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+    // A listener job is recorded like a bot job, so status must not draw a bot row for it.
+    const record: InstallRecord = {
+      schemaVersion: 1,
+      agent: 'listen',
+      botId: 'listen:telegram',
+      identity: 'acme/tool',
+      labels: [label.value],
+      plistPaths: [],
+      checkoutRoot: realpathSync(checkout),
+      interpreter: process.execPath,
+      plistRunnerPath: tree.value.repoRunnerRealPath,
+      repoRunnerPath: tree.value.repoRunnerPath,
+      repoRunnerRealPath: tree.value.repoRunnerRealPath,
+      treeRoot: tree.value.treeRoot,
+      skilledTree: world.skilledTree,
+      skilledKind: tree.value.kind,
+      pinCommit: tree.value.pinCommit,
+      schedule: null,
+      hold: 'first-install',
+      installedAt: '2026-11-20T09:00:00.000Z',
+      enabledAt: null,
+    };
+    writeStateAtomic(installFile(world.stateRoot, 'acme/tool', 'listen.telegram'), record);
+    rebuild(world);
+    expect(bots(report(world)).map((row) => row.botId)).toEqual(['tick']);
+  });
+
+  it('lists each configured channel listener as down with no lease, and up since its lease start', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    writeChannelConfig(world.stateRoot, 'acme/tool', {
+      schemaVersion: 1,
+      channels: { telegram: { secret: 'telegram', enabled: true }, slack: { secret: 'slack-app-token', enabled: false } },
+    });
+    rebuild(world);
+    const before = report(world);
+    expect(before.listeners).toEqual([
+      { identity: 'acme/tool', channel: 'telegram', state: 'down', since: null },
+      { identity: 'acme/tool', channel: 'slack', state: 'down', since: null },
+    ]);
+
+    const startedAt = new Date().toISOString();
+    const leaseFile = listenLeaseFile(world.stateRoot, 'acme/tool', 'telegram');
+    mkdirSync(dirname(leaseFile), { recursive: true });
+    writeFileSync(leaseFile, `${JSON.stringify({ schemaVersion: 1, pid: process.pid, nonce: 'planted0', startedAt })}\n`);
+    const value = report(world);
+    expect(value.listeners).toEqual([
+      { identity: 'acme/tool', channel: 'telegram', state: 'up', since: startedAt },
+      { identity: 'acme/tool', channel: 'slack', state: 'down', since: null },
+    ]);
+    expect(formatStatus(value)).toContain(`listener acme/tool telegram up since ${startedAt}`);
+    expect(formatStatus(value)).toContain('listener acme/tool slack down');
   });
 });

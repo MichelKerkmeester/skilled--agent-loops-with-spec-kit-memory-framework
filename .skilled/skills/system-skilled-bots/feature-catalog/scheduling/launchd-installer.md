@@ -1,19 +1,19 @@
 ---
 title: "launchd installer"
-description: "Installs a cron bot or the queue-drain job as a launchd agent through one preflighted transaction, held disabled on first install."
+description: "Installs a cron bot, the queue-drain job or a channel's kept-alive listener as a launchd agent through one preflighted transaction, held disabled on first install."
 trigger_phrases:
   - "launchd installer"
   - "bots schedule install"
   - "install a bot schedule"
   - "/bots:schedule"
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # launchd installer (bots schedule install)
 
 ## 1. OVERVIEW
 
-Installs a cron bot or the queue-drain job as a launchd agent through one preflighted transaction, held disabled on first install.
+Installs a cron bot, the queue-drain job or a channel's kept-alive listener as a launchd agent through one preflighted transaction, held disabled on first install.
 
 The installer is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl`. A schedule is the moment an unattended agent gains a trigger, so every install reruns its preflight and refuses before it writes anything. The schedule mode drives it through `bots schedule install`, `bots schedule preview`, `bots schedule uninstall`, `bots enable` and `bots disable`. `bots schedule preview <id>` is a pure read: it prints `bots: <id> fires <phrase> (<cron>) in <zone>`, then the next five fire times as `  YYYY-MM-DD Ddd HH:MM` in the local zone, and it writes nothing and touches no launchd. When fewer than five fire times exist it prints `bots: only <n> fire time(s) in the next five years`, and `bots: no fire time in the next five years` when none does. A start that is not cron, or `drain`, is refused `schedule-not-cron` with exit 4. `bots schedule` stays refused inside a bot run.
 
@@ -27,11 +27,11 @@ Every install checks the runner, the stop switches, the repository identity, the
 
 ### Held First Install
 
-A first install is held disabled through launchd's own disable override, set before the job file lands, so a login that loads every file in the folder still skips it. The install record says whether a hold came from a first install, from the definition or from an operator, because launchd's disabled list shows them the same way. `bots enable` rechecks the schedule and lifts the hold, and no path uses the `load` subcommand, whose flags can override or ignore a disable.
+A first install is held disabled through launchd's own disable override, set before the job file lands, so a login that loads every file in the folder still skips it. The install record says whether a hold came from a first install, from the definition or from an operator, because launchd's disabled list shows them the same way. `bots enable` rechecks the schedule and lifts the hold, and no path uses the `load` subcommand, whose flags can override or ignore a disable. A listener job's first install is held the same way, and `bots enable listen:<channel>` lifts it.
 
 ### Labels And Job Environment
 
-A label carries the repository identity, the bot id and the schedule index under the `com.skilled.bots.` prefix, and it parses back so status and the uninstall sweep can tell whose job a file is. The id `drain` is reserved for the one queue-drain job per identity, which watches the request inbox, throttles its fires and backs off after repeated failures. The job environment is built in one place, and an install refuses when the installing shell and that environment would resolve a different identity or state root. Every job pins the state root in `SKILLED_BOTS_STATE_ROOT` and the identity in `SKILLED_BOTS_IDENTITY`. Both outrank `bots/config.json`, which a run could edit, and the read-back checks that the installed file carries them. A bot job also sets `SKILLED_BOTS_SCHEDULED_FIRE=1`, the marker without which `bots run --schedule-index` exits 2. A job file installed before these values existed exits 2 when it fires, and `bots schedule install <id>` rewrites it.
+A label carries the repository identity, the bot id and the schedule index under the `com.skilled.bots.` prefix, and it parses back so status and the uninstall sweep can tell whose job a file is. The id `drain` is reserved for the one queue-drain job per identity, which watches the request inbox, throttles its fires and backs off after repeated failures. The id `listen:<channel>` is one channel's kept-alive listener job, which runs `bots channel listen <channel>` for telegram, slack, signal or whatsapp under the label `com.skilled.bots.<identity key>.listen-<channel>`. Its job carries `RunAtLoad` and `KeepAlive` true and a 60-second restart throttle, so a listener that exits at once is relaunched at most once a minute and one that dies survives a crash and a reboot. The label parses back as its own kind, so the uninstall sweep never takes it for a bot whose definition is gone, and a channel no listener job runs is refused `listen-channel-invalid` by the label grammar. The job environment is built in one place, and an install refuses when the installing shell and that environment would resolve a different identity or state root. Every job pins the state root in `SKILLED_BOTS_STATE_ROOT` and the identity in `SKILLED_BOTS_IDENTITY`. Both outrank `bots/config.json`, which a run could edit, and the read-back checks that the installed file carries them. A bot job also sets `SKILLED_BOTS_SCHEDULED_FIRE=1`, the marker without which `bots run --schedule-index` exits 2. A job file installed before these values existed exits 2 when it fires, and `bots schedule install <id>` rewrites it.
 
 ### Full Access Grant
 
@@ -43,7 +43,7 @@ An install approves the exact `BOT.md` bytes its preflight vetted and the curren
 
 ### Install Records And Uninstall
 
-Each install writes a record under the user-level state root naming what the job runs, the real path it resolved to, the kind of `.skilled` tree and a vendored tree's pin. It also pins the bot's executor: the absolute path a plain `/bin/sh` resolves for the executor binary in the installing shell, or null when none resolves. launchd starts a job with a bare PATH, so a scheduled fire runs with the pinned executor's folder and the interpreter's folder put first on its PATH, as long as the definition still names that kind. The drain job's record pins every executor the shell resolves, and a scheduled drain pass puts all their folders first on the PATH its runs get, so a bot that is only enabled still finds its executor. The job file itself carries no PATH. A read-only check compares each record with the tree as it is now and names a reinstall reason such as a missing or retargeted runner, a pinned executor that is gone, a changed kind or pin and a changed identity or state root. `bots schedule uninstall` removes a schedule and sweeps this identity's orphaned jobs.
+Each install writes a record under the user-level state root naming what the job runs, the real path it resolved to, the kind of `.skilled` tree and a vendored tree's pin. It also pins the bot's executor: the absolute path a plain `/bin/sh` resolves for the executor binary in the installing shell, or null when none resolves. launchd starts a job with a bare PATH, so a scheduled fire runs with the pinned executor's folder and the interpreter's folder put first on its PATH, as long as the definition still names that kind. The drain job's record pins every executor the shell resolves, and a scheduled drain pass puts all their folders first on the PATH its runs get, so a bot that is only enabled still finds its executor. The job file itself carries no PATH. A read-only check compares each record with the tree as it is now and names a reinstall reason such as a missing or retargeted runner, a pinned executor that is gone, a changed kind or pin and a changed identity or state root. A listener job's record sits under the key `listen.<channel>`, which no bot id can take, and it names the agent `listen` with a null executor and a null schedule, because a listener runs no bot definition. `bots schedule uninstall` removes a schedule and sweeps this identity's orphaned jobs, and `bots schedule uninstall listen:<channel>` removes that one listener job.
 
 ---
 
@@ -53,10 +53,10 @@ Each install writes a record under the user-level state root naming what the job
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Shared | Preflight, install transaction, hold, enable, disable, uninstall sweep, install records, the full-access grant and the drain job |
-| `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Shared | Renders bot and drain job files with absolute paths, the pinned values and the fire marker, and reads a schedule and the pins back |
+| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Shared | Preflight, install transaction, hold, enable, disable, uninstall sweep, install records, the full-access grant, the drain job and each channel's kept-alive listener job |
+| `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Shared | Renders bot, drain and listener job files with absolute paths, the pinned values and the fire marker, and reads a schedule and the pins back |
 | `.skilled/skills/system-skilled-bots/runtime/lib/approval.ts` | Shared | The approval install and enable write |
-| `.skilled/skills/system-skilled-bots/runtime/lib/label.ts` | Shared | Label grammar, the reserved drain id and label parsing |
+| `.skilled/skills/system-skilled-bots/runtime/lib/label.ts` | Shared | Label grammar, the reserved drain id, the listener label and label parsing |
 | `.skilled/bin/bots.cjs` | Handler | The `schedule`, `enable` and `disable` verbs |
 | `.skilled/commands/bots/schedule.md` | Handler | The `/bots:schedule` command router |
 
@@ -64,8 +64,8 @@ Each install writes a record under the user-level state root naming what the job
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts` | Vitest | Install transaction, disabled default, preflight refusals with `registered-roots-unreadable`, pinned state root and identity, the full-access grant and the approval install and enable write |
-| `.skilled/skills/system-skilled-bots/runtime/tests/label.vitest.ts` | Vitest | Bot labels, drain labels and foreign labels |
+| `.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts` | Vitest | Install transaction, disabled default, preflight refusals with `registered-roots-unreadable`, pinned state root and identity, the full-access grant, the approval install and enable write and the kept-alive listener job |
+| `.skilled/skills/system-skilled-bots/runtime/tests/label.vitest.ts` | Vitest | Bot labels, drain labels, listener labels and foreign labels |
 | `.skilled/skills/system-skilled-bots/skilled-bot-scheduling/references/schedule-lifecycle.md` | Reference | The schedule lifecycle verbs and their safety notes |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/schedule-weekday-bot.md` | Manual playbook | Routes a schedule request to the schedule mode |
 

@@ -1,19 +1,19 @@
 ---
 title: "Messaging channels"
-description: "Lets a roster member answer a bot's needs-you question from Telegram, Slack, Signal, WhatsApp or the terminal, with every prompt indexed and every send queued before it goes out."
+description: "Lets a roster member answer a bot's needs-you question from Telegram, Slack, Signal, WhatsApp or the terminal, with every prompt indexed, every send queued before it goes out and each channel's listener kept alive and shown as up or down."
 trigger_phrases:
   - "messaging channels"
   - "bots channel"
   - "chat channel transports"
   - "answer a bot from chat"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Messaging channels
 
 ## 1. OVERVIEW
 
-Lets a roster member answer a bot's needs-you question from Telegram, Slack, Signal, WhatsApp or the terminal, with every prompt indexed and every send queued before it goes out.
+Lets a roster member answer a bot's needs-you question from Telegram, Slack, Signal, WhatsApp or the terminal, with every prompt indexed, every send queued before it goes out and each channel's listener kept alive and shown as up or down.
 
 A team that works in a chat client answers where the question was asked instead of walking to the host, and only a person the roster names may answer or start a run from a chat.
 
@@ -22,6 +22,14 @@ A team that works in a chat client answers where the question was asked instead 
 ## 2. HOW IT WORKS
 
 `bots channel link <channel>` prints a one-time code on the host that lasts five minutes. Sending it from the chat links that chat to the actor who ran the verb, and `bots channel roster` names the owner and the members. A message whose sender is not the person the chat linked is dropped in silence, and a line from a linked actor the roster does not name queues nothing, and it is answered `M24` when it tries to start a run or `M14` when it answers.
+
+A link completed from a group can carry one warning line beside the link reply, so the chat hears at link time that a prompt sent to a group cannot be answered there. Each of the four chat transports passes whether its chat is a group and sends the line after the link reply. A group message is still dropped before pairing, so today no reply carries it: the path is wired and latent.
+
+`bots schedule install listen:<channel>` installs a kept-alive launchd job that runs `bots channel listen <channel>` for telegram, slack, signal or whatsapp, with `RunAtLoad` and `KeepAlive` true and a 60-second restart throttle. The label is `com.skilled.bots.<identity key>.listen-<channel>` and the install record is `installs/listen.<channel>.json`. As with a bot schedule, the first install is held disabled until `bots enable listen:<channel>`, and `bots disable listen:<channel>` and `bots schedule uninstall listen:<channel>` act on the job as they do on the drain job. A channel no listener job runs is refused `listen-channel-invalid`.
+
+A listener's state comes from that channel's listen lease, which is up only while the lease's process is alive and started since boot, otherwise down. `bots channel list` prints `listener <channel> up since <instant>` or `listener <channel> down` after each channel row, then one `held <channel> <conversation> <count>` line per chat holding a prompt and one `notApprover <actor> <count>` line per actor a chat refused. `--json` rows carry `held`, `listener` and `listenerSince`, and the document carries a top-level `notApprover` list of `{actor, failures, lastAttemptAt}`.
+
+A message that starts a run is answered once with `Received, run started.` before the run's own reply, so the person knows it arrived. Telegram also shows its typing action once and Signal sends one typing notice in a direct chat. Slack has no bot typing method and WhatsApp's would mark the message read, so those two send none.
 
 Every prompt gets an approval index entry before it is sent, so a restart cannot lose the question a chat holds. Telegram and Slack show buttons and Signal, WhatsApp and the terminal take a numbered or YES or NO reply. A prompt holding a stored secret literal is withheld and never sent.
 
@@ -36,27 +44,27 @@ Every outbound message is a file in the send queue before it is sent, and `bots 
 | File | Layer | Role |
 |---|---|---|
 | `.skilled/bin/bots.cjs` | Script | The `channel` verb group: link, unlink, roster, list, send, drain and listen |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel.ts` | Shared | The adapter contract, the capability matrix and the config entry |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts` | Shared | The pairing code, the link record and the operators.json roster |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel.ts` | Shared | The adapter contract, the capability matrix, the config entry, the listen lease, its health read and the run receipt line |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts` | Shared | The pairing code, the link record, the operators.json roster and the group link warning |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts` | Shared | The approval index and the reply grammar a press or a typed line resolves |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts` | Shared | The send queue, its idempotency keys and the forward-only state moves |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts` | Shared | The terminal transport, a line on stdin as the whole inbound path |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts` | Shared | The Telegram transport over a long poll |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts` | Shared | The Telegram transport over a long poll, with its typing action |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts` | Shared | The Slack transport over Socket Mode |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts` | Shared | The Signal transport over a local signal-cli daemon |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts` | Shared | The Signal transport over a local signal-cli daemon, with its typing notice |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts` | Shared | The WhatsApp transport over the Cloud API webhook |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/tests/channel.vitest.ts` | Vitest | The adapter contract, the config entry, the reply table and token redaction |
-| `.skilled/skills/system-skilled-bots/runtime/tests/channel-link.vitest.ts` | Vitest | The pairing code lockout and the actor a chat answers as |
+| `.skilled/skills/system-skilled-bots/runtime/tests/channel.vitest.ts` | Vitest | The adapter contract, the config entry, the reply table and token redaction, with the listen lease and its health read |
+| `.skilled/skills/system-skilled-bots/runtime/tests/channel-link.vitest.ts` | Vitest | The pairing code lockout, the actor a chat answers as and the group link warning |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-approval.vitest.ts` | Vitest | The approval index and the reply grammar against a temp state root |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-queue.vitest.ts` | Vitest | The send queue against a temp state root and a fake transport |
-| `.skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts` | Vitest | The link, unlink and roster verbs through the CLI |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts` | Vitest | The link, unlink, roster and list verbs through the CLI, with each listener, held count and refused actor |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-transports.vitest.ts` | Vitest | The transports against recorded wire fixtures and loopback servers |
-| `.skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts` | Vitest | The conformance rules over every transport and operation |
+| `.skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts` | Vitest | The conformance rules over every transport and operation, with the run receipt and the typing action |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-support.ts` | Test harness | The temp state root, the scripted fake transport and the capability-matrix driver |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/channels/` | Fixture | The recorded wire exchanges each transport replays |
 
@@ -69,5 +77,6 @@ Every outbound message is a file in the send queue before it is sent, and `bots 
 - Feature file path: `operator-loop/messaging-channels.md`
 
 Related references:
+- [../scheduling/launchd-installer.md](../scheduling/launchd-installer.md) - the install that writes a channel's kept-alive listener job
 - [run-delivery.md](run-delivery.md) - the delivery that queues a chat prompt
 - [needs-you-answer.md](needs-you-answer.md) - the answer a chat records

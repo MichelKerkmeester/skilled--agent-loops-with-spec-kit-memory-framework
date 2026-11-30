@@ -13,7 +13,7 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 | Field | Required | Resolution |
 |-------|----------|------------|
 | `action` | Yes | Required. preview, install, uninstall, enable, disable, pause or resume. A preview prints the next fire times and writes nothing. |
-| `bot_id` | Yes | Required. The bot the action applies to. The reserved id `drain` installs this repository's queue-drain job instead of a bot. |
+| `bot_id` | Yes | Required. The bot the action applies to. The reserved id `drain` installs this repository's queue-drain job instead of a bot. The id `listen:<channel>` names one bot channel's kept-alive listener job, on install, uninstall, enable and disable. |
 | `repo` | No | Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory. |
 | `full_access` | No | Optional. Pass --full-access on schedule install only, when the request asks for it. Without it a definition's danger-full-access sandbox is capped to workspace-write. The flag needs a tty. |
 
@@ -45,7 +45,7 @@ The confirm workflow stops once, after the action and bot id are resolved and be
 ```text
 /bots:schedule checkpoint
 - Action: {action}
-- Bot: {bot_id}
+- Bot or listener: {bot_id}
 - Full access: {full_access}
 - Note: a first install is held disabled until enable
 
@@ -59,10 +59,10 @@ Proceed, Change or Cancel?
 ```text
 /bots:schedule complete
 - Action: {action}
-- Bot: {bot_id}
+- Bot or listener: {bot_id}
 - Held disabled: [yes|no]
 - Full access: [yes|no]
-- Status row: [quoted from bots status]
+- Status row or listener line: [quoted from bots status]
 
 STATUS=OK
 ```
@@ -81,7 +81,7 @@ STATUS=FAIL ERROR="[named cause]"
 
 | Condition | Suggested Command | Reason |
 |-----------|-------------------|--------|
-| A first install completed | `/bots:schedule enable <bot-id>` | Lift the hold when the operator wants the schedule to fire |
+| A first install completed | `/bots:schedule enable <bot-id\|listen:<channel>>` | Lift the hold when the operator wants the schedule or the listener to start |
 | The status row needs a reinstall | `/bots:status` | Read the full status before changing anything |
 
 End interactive presentations with a single next-step prompt.

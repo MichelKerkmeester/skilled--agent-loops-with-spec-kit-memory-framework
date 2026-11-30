@@ -49,7 +49,7 @@ tests/
 | `end_to_end` | The scripted loop, from the fake CLI to a drawn frame, compared cell for cell with the design at 80x24 and 120x40. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test end_to_end` |
 | `panes` | The pane bodies, their states and the frames they must match, plus the row budget, the display-width cut and the control characters that must never reach the buffer. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes` |
 | `pty_smoke` | The built binary answering one inbox item on a real pseudo-terminal, with the answer written to the fake CLI's log and a clean exit on `Ctrl+D`. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --release --test pty_smoke` |
-| `render_keys` | Every bound key drawn in the context it binds, and the shell bands at both sizes, with the body rows left to the panes. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test render_keys` |
+| `render_keys` | Every bound key drawn in the context it binds, and the shell bands at both sizes, the header's failed, stale and listener flags included, with the body rows left to the panes. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test render_keys` |
 
 `pty_smoke` opens a pseudo-terminal with `posix_openpt`, sets it to 80x24 with `TIOCSWINSZ` and starts `CARGO_BIN_EXE_bots-ui` with the slave as its controlling terminal. It writes a shim at `<tree>/.skilled/bin/bots.cjs` that hands every call to the fake CLI, presses `]`, `Enter` and `y`, then checks the log holds one `answer --scope once` line before pressing `Ctrl+D` and checking exit code 0.
 

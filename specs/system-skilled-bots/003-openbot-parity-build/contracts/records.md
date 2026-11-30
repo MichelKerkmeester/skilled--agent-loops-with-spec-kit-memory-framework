@@ -177,7 +177,7 @@ Sample of the added keys on one resumed run (`fixtures/run-record.additions.json
 
 ### Install record addition
 
-File: `<identity>/installs/<botId>.json`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:212-213] Its reader checks `schemaVersion` and the labels and keeps any other key, so an added key needs no version. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:641-651] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:182-199]
+File: `<identity>/installs/<key>.json`, where the key is a bot id, `drain` for the queue-drain job or `listen.<channel>` for a channel listener's kept-alive job. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:109-117] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:307-310] Its reader checks `schemaVersion` and the labels and keeps any other key, so an added key needs no version. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:765-775] The record's `agent` key says which of the three it is, `bot`, `drain` or `listen`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:236-238]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
