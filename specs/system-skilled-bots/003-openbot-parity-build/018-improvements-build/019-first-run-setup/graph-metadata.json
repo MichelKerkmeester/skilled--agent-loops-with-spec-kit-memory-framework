@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/019-first-run-setup",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/019-first-run-setup",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "first run setup",
+      "phase 19 first run setup",
+      "one guided setup command",
+      "first run setup plan",
+      "first run setup tasks",
+      "first run setup acceptance criteria",
+      "first run setup goal",
+      "first run setup implementation summary"
+    ],
+    "key_topics": [
+      "first",
+      "run",
+      "setup",
+      "phase",
+      "one",
+      "guided",
+      "command",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      ".skilled/crates/bots-tui/src/view/mod.rs",
+      ".skilled/commands/doctor/bots.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
+      ".skilled/commands/doctor/install.md",
+      ".skilled/commands/doctor/_routes.yaml",
+      ".skilled/commands/doctor/assets/doctor-bots-auto.yaml",
+      ".skilled/commands/doctor/assets/doctor-bots-confirm.yaml",
+      ".skilled/commands/doctor/assets/doctor-bots-presentation.txt",
+      ".skilled/commands/doctor/assets/doctor-install.yaml",
+      ".skilled/commands/doctor/assets/doctor-install-presentation.txt",
+      ".skilled/commands/doctor/assets/doctor-setup-presentation.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "cli-ui.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "mod.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/view/mod.rs",
+        "source": "derived"
+      },
+      {
+        "name": "bots.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/bots.md",
+        "source": "derived"
+      },
+      {
+        "name": "refusals.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
+        "source": "derived"
+      },
+      {
+        "name": "install.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/install.md",
+        "source": "derived"
+      },
+      {
+        "name": "_routes.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/_routes.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-bots-auto.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/assets/doctor-bots-auto.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-bots-confirm.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/assets/doctor-bots-confirm.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-bots-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/assets/doctor-bots-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-install.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/assets/doctor-install.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-install-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/assets/doctor-install-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-setup-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/assets/doctor-setup-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "An operator who wants skilled bots working in a repo has no single command to run",
+    "created_at": "2026-11-29T20:36:27Z",
+    "last_save_at": "2026-11-30T01:14:22.812Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7f1b6adf6312165549f200c04e79424c1cac042c45a7037efb2d9a4ef5d97cda",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "dfb500d28c909cbf32e4a2c564be247aaedded7c911ff78dff41d9941e9aa232",
+      "plan.md": "0a2628b71121471cc7c56b2f3e27ffd7f25bbb677319e1d56f654295d0c6c0d8",
+      "tasks.md": "ace64dce21bc28869a408df4e4818440f2845395e51e9cb95e966ea29f9e004c",
+      "implementation-summary.md": "7c24d1f47b6d714733c9f1a8f49e4797c9dbfb485702569509478061f6cc31ea"
+    },
+    "last_active_at": null
+  }
+}

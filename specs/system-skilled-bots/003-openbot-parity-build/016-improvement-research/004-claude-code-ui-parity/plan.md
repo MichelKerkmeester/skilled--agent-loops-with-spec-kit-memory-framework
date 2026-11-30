@@ -126,9 +126,9 @@ The 018 facts, read from the Fable plan at `/Users/michelkerkmeester/MEGA/Develo
 - Phase 018, `018-improvements-build`, is not on this branch. It sits uncommitted in another unit's worktree, which this unit does not read.
 - 001 trust gates: the overlay wraps to the panel width and scrolls with keys its context already binds. No key is added.
 - 003 screen fixes: no key is added.
-- 009 screen commands: plans `design/key-map-delta.md` with new keys `/`, `r`, `j`, `k`, `?` and `Enter` on Activity and Routines. Its crate wave opens only when that file holds `| **Approved** | Met |`. It is planned and not yet approved.
+- 009 screen commands: plans `design/key-map-delta.md` with new keys `/`, `r`, `j`, `k`, `?` and `Enter` on Activity and Routines. Its crate wave opens only when that file holds `| **Approved** | Met |`. It was approved by the operator on 2026-11-29 (Q040); `design/key-map.md` supersedes it, and keeps every key it approved.
 - 013 grants and skills: a standing grant overlay key that names kind, bot and expiry, written only if the operator says yes to grants.
-- 009's delta was planned and never approved. `design/key-map.md` replaces it.
+- 009's delta was approved by the operator on 2026-11-29 (Q040); `design/key-map.md` supersedes it, and keeps every key it approved.
 
 ### Spec brief
 

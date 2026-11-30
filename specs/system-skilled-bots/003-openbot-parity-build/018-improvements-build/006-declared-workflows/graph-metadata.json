@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "declared workflows",
+      "phase 6 declared workflows",
+      "workflow file and event start",
+      "declared workflows plan",
+      "declared workflows tasks",
+      "declared workflows acceptance criteria",
+      "declared workflows goal",
+      "declared workflows implementation summary"
+    ],
+    "key_topics": [
+      "declared",
+      "workflows",
+      "phase",
+      "workflow",
+      "file",
+      "event",
+      "start",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
+      ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts",
+      ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
+      ".skilled/commands/doctor/bots.md",
+      ".skilled/commands/doctor/assets/doctor-bots-presentation.txt",
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/definition.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/routine.vitest.ts",
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "definition.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bot-check.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "bot-check.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bot-template.txt",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
+        "source": "derived"
+      },
+      {
+        "name": "bots.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/bots.md",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-bots-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/assets/doctor-bots-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "records.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "routine.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
+        "source": "derived"
+      },
+      {
+        "name": "request-record.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
+        "source": "derived"
+      },
+      {
+        "name": "definition.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/definition.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "routine.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/routine.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "cli-json.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "An operator cannot declare a workflow today",
+    "created_at": "2026-11-29T18:41:01Z",
+    "last_save_at": "2026-11-30T01:25:41.209Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:489075ef42303a694379be03b7364b491f62e60ce96ae4d2c301d6244449febe",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "7890f60b91eb6acda13bd087a119f0d3b3a7e4d1bdb4db876cba4c79e027efb2",
+      "plan.md": "95f1d9f748ab4673d329d76dc8952b4bd10baf8aeae0984fe373d5c8583f59fb",
+      "tasks.md": "6906cc2bd3bef12541f8d1262d77e826bb1959c000ce11e7391b685c38733934",
+      "implementation-summary.md": "5d91359a5b7757c2cfc013ed64170eb7341f044766bc50e7d1cf59d4be3c8ec2"
+    },
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/007-channel-health",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/007-channel-health",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "channel health",
+      "phase 7 channel health",
+      "listener health and channel signals",
+      "channel health plan",
+      "channel health tasks",
+      "channel health acceptance criteria",
+      "channel health goal",
+      "channel health implementation summary"
+    ],
+    "key_topics": [
+      "channel",
+      "health",
+      "phase",
+      "listener",
+      "signals",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+      ".skilled/bin/bots.cjs",
+      ".skilled/crates/bots-tui/src/view/header.rs",
+      ".skilled/crates/bots-tui/tests/render_keys.rs",
+      ".skilled/crates/bots-tui/tests/fixtures/payloads/status.json",
+      "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json",
+      ".skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts",
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
+      ".skilled/crates/bots-tui/src/model.rs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "installer.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "header.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/view/header.rs",
+        "source": "derived"
+      },
+      {
+        "name": "render_keys.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/render_keys.rs",
+        "source": "derived"
+      },
+      {
+        "name": "status.json",
+        "kind": "config",
+        "path": ".skilled/crates/bots-tui/tests/fixtures/payloads/status.json",
+        "source": "derived"
+      },
+      {
+        "name": "installer.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "cli-json.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
+        "source": "derived"
+      },
+      {
+        "name": "plist-render.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-link.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-slack.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
+        "source": "derived"
+      },
+      {
+        "name": "status.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
+        "source": "derived"
+      },
+      {
+        "name": "model.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/model.rs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A channel listener dies with the machine it runs on, and nothing says whether it is up",
+    "created_at": "2026-11-29T18:41:02Z",
+    "last_save_at": "2026-11-30T01:25:44.516Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:61ad48bc76d114c0100e292316c5a0c6b17b9a93a1a28ddbc31a59c6c975fc34",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "6712c2f9854f86dea089c550a5f864de0bec693a6b2b91212510d74371e166c4",
+      "plan.md": "e7e8d72a5e3cb9f6e672010ed7416d5f416b053c794cbc5aa5e390a7b21df3c7",
+      "tasks.md": "b98b5523ce0d0bcd5efe72077ab09ae3defcc931f0bad3deb487fd9d8f88fbb7",
+      "implementation-summary.md": "8a66f9091b30ea6b5adb408242849578e902fa2c9e7a19ca91062a4d22e4558a"
+    },
+    "last_active_at": null
+  }
+}

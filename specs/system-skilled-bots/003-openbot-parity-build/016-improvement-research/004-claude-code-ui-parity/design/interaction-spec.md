@@ -337,11 +337,13 @@ At 24 columns the bare row leaves 10 columns for the draft once four are kept fo
 | `resume` | Sends `resume -- <bot>` | The opening tab names a bot | Yes |
 | `enable` | Sends `enable -- <bot>` | The opening tab names a bot | Yes |
 | `disable` | Sends `disable -- <bot>` | The opening tab names a bot | Yes |
+| `open` | Opens the selected item's prompt, as `Enter` does in the inbox list. It is the open item of 009's approved delta (Q040) | The opening tab is Inbox and an item is selected | No |
+| `bot` | Sets the named bot as the chosen bot, as `Enter` in the Chat tab's picker does, and only then selects the Chat tab, so the tab opens on that bot and not on the picker. On the Chat tab it re-reads the conversation the tab already shows. It is the go to bot of 009's approved delta (Q040) | The opening tab names a bot that is in the picker's list | No |
 | `filter` | Keeps the rows of the opening list whose bot id contains the argument. With no argument it clears the filter | The opening tab is Activity, Inbox or Routines | No |
 
 - **The bot.** A tab names a bot through its selected row on Activity, Inbox and Routines and through the chosen bot on Chat. The entry line shows the exact command, so the operator reads the bot id before picking.
 - **The filter line.** The first line draws `/` and what was typed. The text up to the first space filters the entries. The text after it is the argument of the command that runs.
-- **Confirm line.** `Enter` on a write verb sends nothing. It draws a `confirm` line that names the exact command. A second `Enter` sends it, and `Esc` goes back to the list. Opening the confirm line brings all of it into view. In the compact form it takes the whole view and drops its `confirm` label, and the title rule counts the lines above it. `Enter` sends only while the confirm line is shown, as section 1 defines it. A refusal draws its first stderr line in the status row, as every failed call does today. [SOURCE: .skilled/crates/bots-tui/src/view/footer.rs:75]
+- **Confirm line.** `Enter` on a write verb sends nothing. It draws a `confirm` line that names the exact command. A second `Enter` sends it, and so does `y`, kept from 009's approved delta (Q040). `Esc` goes back to the list. Opening the confirm line brings all of it into view. In the compact form it takes the whole view and drops its `confirm` label, and the title rule counts the lines above it. `Enter` or `y` sends only while the confirm line is shown, as section 1 defines it. A refusal draws its first stderr line in the status row, as every failed call does today. [SOURCE: .skilled/crates/bots-tui/src/view/footer.rs:75]
 - **Ranking.** An entry whose name, or a word of whose label, starts with the filter ranks first. An entry that holds the filter only inside a word follows. The top row is armed when the filter is empty or at least one entry matches at a word start. Otherwise no row is armed and `Enter` does nothing, until `Up` or `Down` arms the first row.
 - **Size and count.** The bordered menu is as tall as the body, so it draws 13 entries at 80x24. The top border carries the position as `<armed> of <matches>`. While no row is armed it reads `<n> matches`.
 - **No match.** A filter that matches nothing draws `Nothing matches <filter>.`
@@ -355,7 +357,7 @@ Frame: Command menu, opened on Routines with digest selected at 80x24
 bots · 4 bots · index 12s ago
   1 Activity   2 Inbox  [3 Routines]  4 Chat
 ────────────────────────────────────────────────────────────────────────────────
- ┌ Commands ────────────────────────────────────────────────────────── 1 of 6 ┐
+ ┌ Commands ────────────────────────────────────────────────────────── 1 of 7 ┐
  │ /                                                                          │
  │                                                                            │
  │ › run      bots run -- digest                                              │
@@ -363,8 +365,8 @@ bots · 4 bots · index 12s ago
  │   resume   bots resume -- digest                                           │
  │   enable   bots enable -- digest                                           │
  │   disable  bots disable -- digest                                          │
+ │   bot      go to digest on the Chat tab                                    │
  │   filter   rows whose bot id contains <text>                               │
- │                                                                            │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -389,7 +391,7 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │ › pause    bots pause -- digest                                            │
  │                                                                            │
- │ confirm  Send bots pause -- digest? Nothing is sent before Enter.          │
+ │ confirm  Send bots pause -- digest? Nothing is sent before Enter or y.     │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -474,7 +476,7 @@ bots · 4 bots · index 12
 ─ Commands ─ 1 of 1 ↑2 ─
 Send bots pause --
 digest? Nothing is sent
-before Enter.
+before Enter or y.
 Enter confirm · Esc back
 Ctrl+D exit
 ```
@@ -490,7 +492,7 @@ Ctrl+D exit
 - **Content.** One entry per distinct label. A group lists the labels of footer line 1, then those of footer line 2, each in the line's own order as `design/key-map.md` section 5 gives it, then the help-only labels in the order of the key map's table. A group with more than one mode takes its modes in turn and lists a label once. The first group is the context the panel was opened from, and its name is in the title. Then comes one headed group for each context or mode that is entered from there and cannot open help: the typed message and the bot picker on the Chat tab, the prompt on the Inbox tab and the command menu on every tab. `Ctrl+D`, `Ctrl+L` and `Ctrl+Z` are listed once, in the first group.
 - **Layout.** Entries are indented two columns and laid out left to right in cells of 24 columns, as many across as the panel holds: three at 80 columns and one at 24.
 - **It runs nothing.** `Enter` is unbound. `?`, `Esc` and `Ctrl+C` close the panel. `Up`, `Down`, `PgUp` and `PgDn` scroll it, and the hidden rows are counted as in every panel.
-- **Every key has a label.** A key with no footer label, `Ctrl+P`, `Ctrl+L` or `Ctrl+Z`, still has a label and is listed here. A key is drawn in its footer or listed in help, and most are both.
+- **Every key has a label.** A key with no footer label still has a label and is listed here: `Ctrl+P`, `Ctrl+L`, `Ctrl+Z`, `r`, `Enter` on Activity and Routines and `y` on a menu confirm line. A key is drawn in its footer or listed in help, and most are both.
 - **The footer stays.** Its two lines are still generated from the key table. A narrow line now keeps its labels by priority.
 
 | Priority | Labels |
@@ -512,8 +514,8 @@ bots · 4 bots · index 12s ago
  │   Alt+1..4 tabs           [ ] cycle               ↑↓ scroll                │
  │   PgUp/PgDn page          Enter type              / commands               │
  │   ? help                  b bot                   Ctrl+C exit              │
- │   Ctrl+D exit             Ctrl+P commands         Ctrl+L redraw            │
- │   Ctrl+Z suspend                                                           │
+ │   Ctrl+D exit             Ctrl+P commands         r refresh                │
+ │   Ctrl+L redraw           Ctrl+Z suspend                                   │
  │ Typing a message                                                           │
  │   type message            Enter send              ↑↓ history               │
  │   Bksp delete             Esc leave               Ctrl+U clear             │
@@ -531,14 +533,14 @@ bots · 4 bots · index 12s ago
 Ctrl+C close · Ctrl+D exit
 ```
 
-The panel above holds 16 rows and shows 15. The row out of view lists `Enter confirm` and `Esc back`.
+The panel above holds 16 rows and shows 15. The row out of view lists `Enter confirm`, `Esc back` and `y run`.
 
 Frame: Help panel, compact form opened on the Chat tab at 24x8
 
 ```text
 bots · 4 bots · index 12
   1 Activity   2 Inbox
-─ Keys · Chat tab  ↓34 ─
+─ Keys · Chat tab  ↓36 ─
   Alt+1..4 tabs
   [ ] cycle
   ↑↓ scroll
@@ -811,8 +813,8 @@ One row per UI row of `research/research.md`. The Key map column names the rows 
 | UI-04 | Prompt text wraps at word breaks to the panel width, and no line is cut or dropped. The view starts at the top and, after `Up` or `Down`, moves only as far as shows the whole row under the cursor. A row taller than the view puts its first line at the top of the view. `PgUp` and `PgDn` move the view by its own height, and the cursor goes back to no row when no line of its row is left in view. Lines out of view are counted as `↑n` and `↓n`. A row past the ninth is reached with the cursor, so the last of twelve options can be picked. Builds in child 001 after UI-05, whose cursor the view follows. | changes: new `PgUp`, `PgDn` in `overlay` | 001 |
 | UI-05 | Both shapes draw one numbered list: `Approve once`, the grant row of UI-30, `Deny` and `Type an answer…` for a decision, and each option, `Deny` and `Type an answer…` for a choice. `Up` and `Down` move a `❯` cursor that starts on no row. `Enter` picks the row under the cursor and does nothing while the cursor is on no row, so `Enter` pressed twice from the inbox sends no answer. `1` to `9` pick the row at that position in both shapes. `y`, `n` and `t` stay as shortcuts for their rows. `Enter` and a digit act only on a row that is shown, as section 1 defines it. On a row that is not shown the press brings it into view and sends nothing. A digit now sends approve once on row 1 of a decision item and deny on the `Deny` row, as `Enter` on that row does. That replaces two rules of today's key map: with no options `1` is unbound, at its line 84, and only `n` denies, at its line 96. Builds first in child 001, and UI-03, UI-04 and UI-30 build on it. | changes: new `Up`, `Down`, `Enter` in `overlay`, list mode. `1` to `9` now pick in both shapes | 001. Seed: new crate task |
 | UI-06 | The draft wraps at the composer width and at each line feed and draws at most 5 rows. Each row past the first is taken from the transcript window, and only while the window keeps 3 rows. A longer draft draws the rows around the caret and counts the hidden rows as `↑n` on the top rule and `↓n` on the bottom rule. In a body under 6 rows the composer is one bare row that draws the caret's row and keeps its last four columns for `+n`, the count of rows not drawn. Until UI-19 and UI-20 land, a draft holds no line feed and the caret is its end, so the rows drawn are the last ones and only `↑n` is counted. Builds after UI-25, whose rules carry the counts. | unchanged | 003. Seed: new crate task |
-| UI-07 | `/` and `Ctrl+P` in `main` and `inbox` open the command menu of section 3. Its entries are `filter` and the five verbs `run`, `pause`, `resume`, `enable` and `disable`, which act on the bot the opening tab names. `Enter` on one of the five verbs sends nothing: it draws a confirm line that names the exact command, a second `Enter` sends it through the write worker and `Esc` goes back. The text after the first space is the command's argument. `filter <text>` keeps the rows of the opening list whose bot id contains the text, and `filter` alone clears it. A command runs only on the operator's own `Enter`, never from a bot run, a timer or a payload. Opening the confirm line brings all of it into view, and in the compact form it takes the whole view. The second `Enter` sends only while the confirm line is shown, as section 1 defines it. | changes: new `/` in `main` and `inbox`. `Ctrl+P` and `Enter` in `palette` change. New confirm mode in `palette` with `Enter`, `Esc` | 009 |
-| UI-08 | The menu lists an entry only when it can run where the menu was opened. Until child 009 lands, that is a palette entry whose action resolves for the opening context and conditions, so the palette opened on Activity does not list `Enter open`. After it, a verb is listed only while the opening tab names a bot, and `filter` only on Activity, Inbox and Routines. A filter that matches nothing draws the one line `Nothing matches <filter>.` | unchanged | 003 |
+| UI-07 | `/` and `Ctrl+P` in `main` and `inbox` open the command menu of section 3. Its entries are `filter`, the five verbs `run`, `pause`, `resume`, `enable` and `disable`, which act on the bot the opening tab names, and the read commands `open` and `bot` of 009's approved delta (Q040), which act at once. `Enter` on one of the five verbs sends nothing: it draws a confirm line that names the exact command, a second `Enter` or `y` sends it through the write worker and `Esc` goes back. The text after the first space is the command's argument. `filter <text>` keeps the rows of the opening list whose bot id contains the text, and `filter` alone clears it. A command runs only on the operator's own `Enter`, never from a bot run, a timer or a payload. Opening the confirm line brings all of it into view, and in the compact form it takes the whole view. The second `Enter` or `y` sends only while the confirm line is shown, as section 1 defines it. | changes: `/` in `main` and `inbox`, from 009's approved delta, opens the menu. `Ctrl+P` and `Enter` in `palette` change. New confirm mode in `palette` with `Enter`, `Esc` | 009 |
+| UI-08 | The menu lists an entry only when it can run where the menu was opened. Until child 009 lands, that is a palette entry whose action resolves for the opening context and conditions, so the palette opened on Activity does not list `Enter open`. After it, a verb is listed only while the opening tab names a bot, `filter` only on Activity, Inbox and Routines, `open` only on Inbox with an item selected and `bot` only while the opening tab names a bot that is in the picker's list. A filter that matches nothing draws the one line `Nothing matches <filter>.` | unchanged | 003 |
 | UI-09 | `Ctrl+C` in `main` and `inbox`, and `Ctrl+D` in every context except `too-small`, no longer quit on one press. The first press draws the exit hint of section 5 on the status row and quits nothing. A second press of a key that exits in the current context, while the hint is drawn, quits with code 0. The hint clears on any other key and on the second one-second tick after the press, so the window is between one and two seconds. The hint names an unsent chat draft when the draft is not blank. `too-small` keeps its single `Ctrl+D`. | changes: `Ctrl+C` in `main` and `inbox`, `Ctrl+D` in every context except `too-small` | 009 |
 | UI-10 | The flag `--bell` is off by default. With it set, a good inbox read whose count of open items is higher than the count of the read before it writes one bell byte, 0x07. The first good read sets the count and rings nothing. A read with the same or a lower count rings nothing. The bell starts, queues, schedules and answers nothing. | unchanged | 003. Seed: new crate task |
 | UI-11 | While the transcript window is scrolled up, its last row draws `  ↓ <n> newer messages · PgDn` and the row above it is blank. `<n>` counts the messages whose label line lies below the window. A line too wide for the frame shortens to `  ↓ <n> newer · PgDn` and then to `  ↓ <n>`. It never wraps. At the bottom of the transcript the marker is not drawn. | unchanged | 003. Seed: new crate task |
@@ -830,7 +832,7 @@ One row per UI row of `research/research.md`. The Key map column names the rows 
 | UI-23 | A bordered menu is as tall as the body, so at 80x24 it draws 13 entries where today's draws 4. The top border carries the position as `<armed> of <matches>`, as does the title rule in a short frame, and reads `<n> matches` while no row is armed. Until UI-17 lands, a row is armed whenever an entry matches, so the count reads `<armed> of <matches>`, and `0 matches` when the filter matches nothing. | unchanged | 003 |
 | UI-24 | Each footer label has one of four priorities: 1 for `Ctrl+D exit`, 2 for `? help`, 3 for the other ways out and 4 for every other label. A footer line takes its labels in priority order, and in the line's own order inside one priority, keeps each whole label that still fits and passes over one that does not. It draws the kept labels in the line's own order. Until UI-02 lands the priority-2 label is `Ctrl+P/? commands`, and at 40 columns line 2 of the Chat tab reads `Ctrl+P/? commands · b bot · Ctrl+D exit`. From then on, at 30 columns it reads `? help · b bot · Ctrl+D exit`. | unchanged | 003 |
 | UI-25 | In a body of 6 rows or more the composer sits between two full-width rules. The top rule carries the bot id as its title, `── <bot> ───`, and the draft rows start with `> `. The rules draw in the accent colour while typing and dim otherwise, in the reset colour under `--mono` and with `-` under `--ascii`, so every byte is below 0x80. In a body under 6 rows the composer is today's bare row and no rule is drawn. | unchanged | 003. Seed: new crate task |
-| UI-26 | `j` moves the selection down one row and `k` up one row on the Activity, Inbox and Routines lists, as `Down` and `Up` do. The four keys share the label `↑↓ jk select`. In the command menu, a typed answer and a chat draft `j` and `k` are text. | changes: new `j`, `k` in `list` | 009 |
+| UI-26 | `j` moves the selection down one row and `k` up one row on the Activity, Inbox and Routines lists, as `Down` and `Up` do. The four keys share the label `↑↓ jk select`. In the command menu, a typed answer and a chat draft `j` and `k` are text. | changes: `j`, `k` in `list`, from 009's approved delta, take the label `↑↓ jk select` | 009 |
 | UI-27 | `Ctrl+L` in every context except `too-small` clears the terminal and draws the whole frame again. It changes no state: the tab, the mode, the draft, the cursor, the filter and every scroll stay. It has no footer label and one entry in help. Builds after UI-02, which draws its help entry. | changes: new `Ctrl+L` | 009 |
 | UI-28 | At start the binary draws mono in three cases: `--mono` is given, `NO_COLOR` is set to a value that is not empty or `TERM` is `dumb`. The environment can only add mono. It never undoes a flag given on argv, and `--ascii` stays a flag. | unchanged | 003 |
 | UI-29 | With no exit hint and no failure or notice to show, the status row draws `<n> working · read <age> ago` in the text colour. `<n>` is the number of rows in state working in the last good Activity read and `<age>` is the age of that read. Before the first good Activity read the row is blank. A failure still takes the row, in the error colour. | unchanged | 003. Seed: new crate task |
@@ -841,7 +843,7 @@ One row per UI row of `research/research.md`. The Key map column names the rows 
 **Where the rules differ from the 018 plan.** The plan was written before this file, so five of its lines change.
 
 - Child 001's D6 says the prompt scrolls with keys its context already binds and that no key is added. [SOURCE: /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/plan-018-fable.md:175] The prompt's context binds no movement key today, so UI-04 adds `PgUp` and `PgDn`. [SOURCE: .skilled/crates/bots-tui/src/keys.rs:298]
-- Child 009's D1 lists `/`, `r`, `j`, `k`, `?` and `Enter` on Activity and Routines as new keys. [SOURCE: /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/plan-018-fable.md:459] `/`, `j`, `k` and `?` are in the key map. `r` and `Enter` on Activity and Routines are not, because no UI row gives them a target. `?` is a changed key and not a new one.
+- Child 009's D1 lists `/`, `r`, `j`, `k`, `?` and `Enter` on Activity and Routines as new keys. [SOURCE: /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/plan-018-fable.md:459] `/`, `j`, `k` and `?` are in the key map. `r` and `Enter` on Activity and Routines are in it too, kept from 009's approved delta (Q040), though no UI row of this file draws them. `?` is a changed key and not a new one.
 - Child 009's check for the row filter types `/pb-`. [SOURCE: /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/plan-018-fable.md:467] Under UI-07 it types `/filter pb-` and presses `Enter`.
 - Child 013's D4 names an overlay key for the standing grant. [SOURCE: /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/plan-018-fable.md:599] Under UI-30 the grant is a list row with a confirm line and has no key of its own, as the operator set on 2026-11-29.
 - Child 001's rows are IO-02, WF-01 and IO-01, and its one screen decision is the wrap and scroll of D6. [SOURCE: /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/plan-018-fable.md:164] Under section 8 it also builds the numbered list of UI-05 and the typed-answer row of UI-03, a decision taken on 2026-11-29 after the review in `design/review.md`. Its crate unit now adds keys. The 018 plan already holds children 001, 003, 009 and 013 until the key map is approved. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/spec.md:140]

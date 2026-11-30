@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "create mode rename",
+      "phase 15 create mode rename",
+      "create mode clean rename",
+      "create mode rename plan",
+      "create mode rename tasks",
+      "create mode rename acceptance criteria",
+      "create mode rename goal",
+      "015-create-mode-rename operator decisions",
+      "create mode rename implementation summary"
+    ],
+    "key_topics": [
+      "mode",
+      "rename",
+      "phase",
+      "clean",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "015-create-mode-rename",
+      "operator",
+      "decisions"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/commands/bots/author.md",
+      ".skilled/commands/bots/assets/bots-author-auto.yaml",
+      ".skilled/skills/system-skilled-bots/mode-registry.json",
+      ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
+      ".skilled/skills/system-skilled-bots/changelog/v1.0.0.0.md",
+      ".skilled/commands/doctor/bots.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      ".skilled/skills/system-skilled-bots/scripts/README.md",
+      ".skilled/commands/README.txt",
+      ".skilled/skills/README.txt",
+      ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+      ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl",
+      ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "author.md",
+        "kind": "doc",
+        "path": ".skilled/commands/bots/author.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots-author-auto.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/bots/assets/bots-author-auto.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "mode-registry.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-bots/mode-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "feature-catalog.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "v1.0.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/changelog/v1.0.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/bots.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.txt",
+        "kind": "file",
+        "path": ".skilled/commands/README.txt",
+        "source": "derived"
+      },
+      {
+        "name": "INSTALL-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "command-prompts.jsonl",
+        "kind": "file",
+        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "command-bridges.generated.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The hub's authoring mode is named `author`, so an operator who wants to create a bot does not reach for the name the hub offers",
+    "created_at": "2026-11-29T18:41:10Z",
+    "last_save_at": "2026-11-30T00:55:32.526Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:5348f974f673dc720153cb0d4d72163f2eff3d1a3d7ce245327b052caf44fc27",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e2fbb52fb2d980dc7d94e5e8dae859cc6348485cca82e0e7478b437c80fcb328",
+      "plan.md": "53a309cc32cdd78b1f8dccb80e80f68c20fc42ad3d766a572ebc7567afea71eb",
+      "tasks.md": "0a7ee28fce87f1188c2d6d50a89fa397684ec3aa5277d657ba20cb0104155c92",
+      "decision-record.md": "ba5ff2359525adae9a21a612fbca44dfc133dc777baa0ef37725977c6fe5bd40",
+      "implementation-summary.md": "63f13d8ed8bbf33c9399889144a468ac7580ceefec562e47494f2657dd24d958"
+    },
+    "last_active_at": null
+  }
+}

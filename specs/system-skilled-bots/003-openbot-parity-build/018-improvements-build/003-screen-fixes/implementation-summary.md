@@ -1,0 +1,116 @@
+---
+title: "Implementation Summary"
+description: "Planned state of phase 3: nothing is built yet."
+trigger_phrases:
+  - "screen fixes implementation summary"
+importance_tier: "normal"
+contextType: "general"
+_memory:
+  continuity:
+    packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes"
+    last_updated_at: "2026-11-29T18:40:58Z"
+    last_updated_by: "018-plan-writer"
+    recent_action: "Planned the phase"
+    next_safe_action: "Build from tasks.md T000 once 018.017 and 018.001 have merged. 016.004 has merged"
+    blockers: []
+    key_files: []
+    session_dedup:
+      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      session_id: "scaffold-003-screen-fixes"
+      parent_session_id: null
+    completion_pct: 0
+    open_questions: []
+    answered_questions: []
+---
+<!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
+# Implementation Summary
+
+<!-- SPECKIT_LEVEL: 2 -->
+<!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
+
+---
+
+<!-- ANCHOR:metadata -->
+## Metadata
+
+| Field | Value |
+|-------|-------|
+| **Spec Folder** | 003-screen-fixes |
+| **Status** | Draft |
+| **Completed** | Not yet |
+| **Level** | 2 |
+<!-- /ANCHOR:metadata -->
+
+---
+
+<!-- ANCHOR:what-built -->
+## What Was Built
+
+Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+
+### Phase 3: screen-fixes
+
+This phase closes the eleven deferred screen findings, so the chat tab holds its place and the screen never draws wrong data. The caret, the picker window, the picker's bot id and the send's conversation are fixed, a screen failure gives the operator a next step, and a small or plain terminal keeps every frame part.
+
+### Files Changed
+
+| File | Action | Purpose |
+|------|--------|---------|
+| `.skilled/crates/bots-tui/src/state.rs`, `cli.rs`, `model.rs`, `theme.rs`, `view/panes.rs`, `view/overlay.rs`, `view/mod.rs`, `view/footer.rs` | Planned | Picker, payload error, `--ascii` bytes and frame parts |
+| `.skilled/crates/bots-tui/tests/chat.rs`, `answer_flow.rs`, `panes.rs` | Planned | One named test per row |
+| `.skilled/crates/bots-tui/src/keys.rs`, `lib.rs`, `main.rs`, `app.rs`, `terminal.rs`, the two mockups with their packet copies and the `ui_` test files | Planned | The sixteen parity rows |
+| `.skilled/crates/bots-tui/README.md` | Planned | The flags table lists all six flags, `--bell` among them |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts` | Planned | The stale comment goes |
+<!-- /ANCHOR:what-built -->
+
+---
+
+<!-- ANCHOR:how-delivered -->
+## How It Was Delivered
+
+Not delivered yet. Z4 fills this section after the build.
+
+### Deviations
+
+The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
+
+| # | Deviation | Evidence |
+|---|-----------|----------|
+| 1 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
+| 2 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
+<!-- /ANCHOR:how-delivered -->
+
+---
+
+<!-- ANCHOR:decisions -->
+## Key Decisions
+
+| Decision | Why |
+|----------|-----|
+| No key is added. It follows the approved parity key map and interaction spec of `016.004` | Every finding fixes what the screen already draws, and section 7 of `016.004`'s `design/interaction-spec.md` gives this child only rows that add no key |
+| The picker selects by bot id, and an in-flight send stays bound to its bot and conversation | Reordering status rows moves the highlight, so a picker keyed by position chooses the wrong bot, and a send that follows the highlight lands in the wrong conversation |
+| A payload without its envelope key is an error, a cancelled read is not a timeout, and the first poll draws no foreign rows | An empty list hides a broken payload, a cancelled read is not a failure, and another checkout's rows are not this screen's data |
+| `--ascii` draws only bytes below 0x80 | The flag is named `--ascii`, so it draws only the bytes an ASCII terminal can show |
+| A frame fixture changes only when a finding or a parity rule requires it, and then the packet copy changes in the same commit | The CI design guard diffs the crate fixtures against their packet copies, so both copies change in one commit |
+<!-- /ANCHOR:decisions -->
+
+---
+
+<!-- ANCHOR:verification -->
+## Verification
+
+| Check | Result |
+|-------|--------|
+| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+<!-- /ANCHOR:verification -->
+
+---
+
+<!-- ANCHOR:limitations -->
+## Known Limitations
+
+1. **The Level 2 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
+2. **The W21 bound of 2 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
+<!-- /ANCHOR:limitations -->
+
+---
