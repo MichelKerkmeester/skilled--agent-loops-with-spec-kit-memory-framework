@@ -146,6 +146,15 @@ describe('WF-05 step precheck', () => {
       ['review', { precheck: 'test -f notes/ready.md' }],
     ]);
     expect(checkWorkflowSteps(parsed.value, withPrecheck)).toEqual([]);
+    const omitted = parseWorkflow(VALID.replace('    precheck: "test -f notes/ready.md"\n', ''), 'review-chain');
+    if (!omitted.ok) throw new Error(omitted.reason);
+    expect(checkWorkflowSteps(omitted.value, withPrecheck)).toEqual([
+      {
+        reason: 'step-precheck-mismatch',
+        step: 'check',
+        detail: 'step check names precheck none but bots/review/BOT.md declares "test -f notes/ready.md"',
+      },
+    ]);
   });
 
   it('fails a step naming a bot with no parsed BOT.md', () => {
