@@ -1,5 +1,5 @@
 {
-  "corpusHash": "ea7f86b0ada66f577722fa7a5e83286fc821958b7f9e2e1147f728dc95beb50b",
+  "corpusHash": "a736b7b9b5fc4ac42f9b9a50cd7017e15cf19f3b71e12a7f256a5e73b76f1cf4",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30177,
+  "includedPathCount": 30183,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -9056,6 +9056,7 @@
     ".skilled/skills/system-spec-kit/changelog/v2.15.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.16.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.16.1.0.md",
+    ".skilled/skills/system-spec-kit/changelog/v2.17.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.2.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.3.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.4.0.0.md",
@@ -29721,6 +29722,11 @@
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/plan.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/spec.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/tasks.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/003-worklist-signal-quality/decision-record.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/003-worklist-signal-quality/implementation-summary.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/003-worklist-signal-quality/plan.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/003-worklist-signal-quality/spec.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/003-worklist-signal-quality/tasks.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/decision-record.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/implementation-summary.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/plan.md",
@@ -30209,7 +30215,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "6b9ca90408f1a839630e5d4405c9ad37695cff996afbef2b711eabeb9b0e87b6",
+  "manifestHash": "7bae3d3c8f3753f1f702eddf6aef7e311afde150307cbcc4461bb6f14d5ff046",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -43705,6 +43711,10 @@
     },
     {
       "path": "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/003-worklist-signal-quality/scratch",
       "reason": "excluded directory"
     },
     {

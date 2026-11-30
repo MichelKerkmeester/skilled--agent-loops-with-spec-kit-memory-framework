@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7463,
-    "ok": 21084,
+    "ok": 21090,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 30177,
+  "documentsScanned": 30183,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "6b9ca90408f1a839630e5d4405c9ad37695cff996afbef2b711eabeb9b0e87b6",
+  "manifestHash": "7bae3d3c8f3753f1f702eddf6aef7e311afde150307cbcc4461bb6f14d5ff046",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 47306,
+      "ok": 47315,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -69729,6 +69729,10 @@
     },
     {
       "path": "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/003-worklist-signal-quality/scratch",
       "reason": "excluded directory"
     },
     {

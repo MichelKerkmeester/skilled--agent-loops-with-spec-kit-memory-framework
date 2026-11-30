@@ -1,5 +1,5 @@
 {
-  "manifestHash": "6b9ca90408f1a839630e5d4405c9ad37695cff996afbef2b711eabeb9b0e87b6",
+  "manifestHash": "7bae3d3c8f3753f1f702eddf6aef7e311afde150307cbcc4461bb6f14d5ff046",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -996,6 +996,9 @@
     ],
     "003 terminal screen operator decisions": [
       "003-terminal-screen operator decisions"
+    ],
+    "003 worklist signal quality operator decisions": [
+      "003-worklist-signal-quality operator decisions"
     ],
     "004": [
       "004"
@@ -18809,6 +18812,9 @@
     ],
     "cargo verification baseline": [
       "cargo verification baseline"
+    ],
+    "carried by referent forms": [
+      "carried by referent forms"
     ],
     "carried by rule": [
       "carried by rule"
@@ -88534,6 +88540,9 @@
     "phase 3 versioned placeholder gate": [
       "phase 3 versioned placeholder gate"
     ],
+    "phase 3 worklist signal quality": [
+      "phase 3 worklist signal quality"
+    ],
     "phase 30 epic deep review": [
       "phase 30 epic deep review"
     ],
@@ -131851,6 +131860,9 @@
     "system spec kit 2 16 1 0": [
       "system-spec-kit 2.16.1.0"
     ],
+    "system spec kit 2 17 0 0": [
+      "system-spec-kit 2.17.0.0"
+    ],
     "system spec kit 2 6 1 0": [
       "system-spec-kit 2.6.1.0"
     ],
@@ -132525,6 +132537,9 @@
     ],
     "system spec kit v2 16 1 0": [
       "system-spec-kit v2.16.1.0"
+    ],
+    "system spec kit v2 17 0 0": [
+      "system-spec-kit v2.17.0.0"
     ],
     "system spec kit v2 2 0 0": [
       "system-spec-kit v2.2.0.0"
@@ -141936,6 +141951,18 @@
     ],
     "workingplaceline builder export": [
       "workingPlaceLine builder export"
+    ],
+    "worklist signal quality": [
+      "worklist signal quality"
+    ],
+    "worklist signal quality implementation summary": [
+      "worklist signal quality implementation summary"
+    ],
+    "worklist signal quality plan": [
+      "worklist signal quality plan"
+    ],
+    "worklist signal quality tasks": [
+      "worklist signal quality tasks"
     ],
     "workspace default": [
       "workspace default"
