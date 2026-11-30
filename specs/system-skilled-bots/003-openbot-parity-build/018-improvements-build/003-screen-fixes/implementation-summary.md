@@ -85,6 +85,9 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 5 | The pty title test asserts the waiting count the fixture lists, which is 2 | The fixture prints the same inbox payload on every read, so no read lists one open item. The unit test of `title_text` covers the `1` case |
 | 6 | The compact panel form of the parity design is not built | No compact form exists in the crate yet, so the palette stays bordered at every height and its border carries the count |
 | 7 | The palette frame and the chat frame grammar in the design files were redrawn by a docs-only worker, and the palette now blanks the whole body behind it | No test read either part, so both still showed the old screen, and the taller palette let the pane title leak beside its border |
+| 8 | `tests/chat/README.md` and `tests/answer_flow/README.md` changed, outside the Files list | Both list each test file's test names, so Z1 added the new `io_` and `ui_` tests and a row for each crate root file |
+| 9 | `tests/fixtures/bots` and one unit test in `src/cli.rs` changed for the cli clarity phase | The stand-in CLI printed the old item warning, so both now read `bots: read failed: item <id>` as `bots.cjs` prints it |
+| 10 | `USER-GUIDE.md` changed, outside the Z1 search list | Its terminal screen section said a timed-out answer names no command and gave the old composer row, both false after this phase |
 <!-- /ANCHOR:how-delivered -->
 
 ---

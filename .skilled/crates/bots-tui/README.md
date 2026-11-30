@@ -18,7 +18,7 @@ version: 1.2.0.0
 
 Current state:
 
-- The binary opens no state file and reads no environment variable of its own, so every flag comes from argv.
+- The binary opens no state file. It reads `NO_COLOR` and `TERM` to decide whether to draw mono, and every other choice comes from argv.
 - The `ui` verb finds the built binary, checks that it reads the same payload contract and passes `--repo`, `--skilled-tree` and the display flags.
 - Licence MIT.
 
@@ -111,7 +111,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | `--repo <path>` | The checkout the screen reads. Required unless `--version` is given. |
 | `--skilled-tree <path>` | The skilled tree the screen runs `bots` from. Required unless `--version` is given. |
 | `--mono` | Draws with the Mono palette and no colour. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or `TERM` is `dumb`. |
-| `--ascii` | Draws every glyph from the ASCII set. |
+| `--ascii` | Draws every cell from the ASCII set. |
 | `--bell` | Rings the terminal bell once when a read finds more open inbox items than the read before. Off by default. |
 | `--version` | Prints `bots-ui <version> contract <n>` and exits. |
 

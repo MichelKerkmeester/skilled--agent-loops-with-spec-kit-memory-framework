@@ -853,7 +853,7 @@ mod tests {
         let outcome = read(&program, Surface::Inbox, &cancel).expect("the fixture answers");
         assert_eq!(
             outcome.warning,
-            Some("bots: item 20261124T090000Z-0badf00d did not read".to_string())
+            Some("bots: read failed: item 20261124T090000Z-0badf00d".to_string())
         );
         match outcome.payload {
             Payload::Inbox(items) => assert_eq!(items.len(), 3),

@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # Architecture: system-skilled-bots
@@ -662,7 +662,9 @@ The boundary is the CLI and nothing else. The crate reads no state file and impo
 
 The answer overlay draws one numbered list with a `❯` cursor, picks a row with Up, Down, Enter or the digits in both list shapes, ends every list with `Type an answer…` that `t` opens in both shapes, wraps its text to the panel width and pages with PgUp and PgDn, counting hidden lines as `↑n` and `↓n` (`.skilled/crates/bots-tui/src/state.rs:1688`, `.skilled/crates/bots-tui/src/view/overlay.rs:212`, `.skilled/crates/bots-tui/src/keys.rs:298`) `[built: trust-gates]`.
 
-Planned: the screen gains a command menu whose run, pause, resume, enable and disable commands each call the matching CLI verb behind a confirm line, a conversation picker fed by `bots chat <id> --list --json` and a first-run page shown when the repository has no bot `[planned: screen-commands]`. The first-run page names `bots setup` as text and starts nothing `[planned: first-run-setup]`. The answer overlay then gains a standing-answer row with a confirm line `[planned: grants-and-skills]`. A payload that lacks its envelope key becomes an error instead of an empty view, and a read cancelled at quit is no longer shown as a timeout `[planned: screen-fixes]`. The Routines tab shows the next fire and the last run `[planned: routine-clock]`, and the header shows listener state `[planned: channel-health]`. No planned change moves the contract number or lets the crate read a file.
+A payload that lacks its envelope key is a parse error, not an empty view, because the four payload structs carry no container-level default (`.skilled/crates/bots-tui/src/model.rs:22`, `.skilled/crates/bots-tui/src/model.rs:60`, `.skilled/crates/bots-tui/src/model.rs:103`, `.skilled/crates/bots-tui/src/model.rs:149`). A read cancelled at quit is `FailKind::Cancelled` and its line says the read stopped at quit, so it is never shown as a timeout (`.skilled/crates/bots-tui/src/cli.rs:309`, `.skilled/crates/bots-tui/src/state.rs:483`). The binary reads two environment variables, `NO_COLOR` and `TERM`, and only to draw mono, so it still reads no state file (`.skilled/crates/bots-tui/src/main.rs:9`, `.skilled/crates/bots-tui/src/lib.rs:101`). Besides the frame it writes two kinds of bytes to the terminal: the title, saved on entry, set to `bots` or `! <n> waiting - bots` and restored on exit, and, with `--bell`, one bell byte when the open inbox count rises (`.skilled/crates/bots-tui/src/terminal.rs:92`, `.skilled/crates/bots-tui/src/terminal.rs:97`, `.skilled/crates/bots-tui/src/app.rs:47`, `.skilled/crates/bots-tui/src/app.rs:138`). Neither starts, queues or answers anything. A timed-out answer's line names the `bots answer` command that re-runs it (`.skilled/crates/bots-tui/src/cli.rs:428`) `[built: screen-fixes]`.
+
+Planned: the screen gains a command menu whose run, pause, resume, enable and disable commands each call the matching CLI verb behind a confirm line, a conversation picker fed by `bots chat <id> --list --json` and a first-run page shown when the repository has no bot `[planned: screen-commands]`. The first-run page names `bots setup` as text and starts nothing `[planned: first-run-setup]`. The answer overlay then gains a standing-answer row with a confirm line `[planned: grants-and-skills]`. The Routines tab shows the next fire and the last run `[planned: routine-clock]`, and the header shows listener state `[planned: channel-health]`. No planned change moves the contract number or lets the crate read a file.
 
 ### Setup
 
