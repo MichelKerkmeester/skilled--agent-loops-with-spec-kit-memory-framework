@@ -621,7 +621,7 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
     // One invariant on this bot's own definition, named either way the checker names the bot, is
     // the refusal, and every line it printed is the detail. Two or more invariants keep the joined list.
     const botId = escapeRegExp(input.botId);
-    const ownPattern = new RegExp(`^FAIL: ([a-z0-9][a-z0-9.-]*): (?:bots/${botId}/BOT\\.md|${botId}): `);
+    const ownPattern = new RegExp(`^FAIL: ([A-Za-z0-9][A-Za-z0-9_.-]*): (?:bots/${botId}/BOT\\.md|${botId}): `);
     const own = failures.filter((line) => ownPattern.test(line));
     const ids = [...new Set(own.map((line) => (ownPattern.exec(line) as RegExpExecArray)[1] as string))];
     if (ids.length === 1) {

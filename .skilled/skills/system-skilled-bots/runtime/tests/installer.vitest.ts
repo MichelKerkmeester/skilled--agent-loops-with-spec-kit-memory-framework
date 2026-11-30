@@ -1601,6 +1601,18 @@ describe('IO-04 named checker refusal', () => {
     ]);
     expect(result).toMatchObject({ ok: false, reason: 'apps-unknown-server', detail: 'bots/digest/BOT.md: notse; bots/digest/BOT.md: serach' });
   });
+
+  it('names an invariant whose id holds a capital letter', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: budget.timeoutSeconds-out-of-bounds: bots/digest/BOT.md: too big']);
+    expect(result).toMatchObject({ ok: false, reason: 'budget.timeoutSeconds-out-of-bounds', detail: 'bots/digest/BOT.md: too big' });
+  });
+
+  it('names an invariant whose id holds an underscore', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: definition.spec_folder-invalid: bots/digest/BOT.md: spec_folder-invalid (expected a non-empty string)']);
+    expect(result).toMatchObject({ ok: false, reason: 'definition.spec_folder-invalid', detail: 'bots/digest/BOT.md: spec_folder-invalid (expected a non-empty string)' });
+  });
 });
 
 describe('IO-05 skilled tree resolution', () => {
