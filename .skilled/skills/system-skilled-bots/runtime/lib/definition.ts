@@ -121,6 +121,7 @@ export const SECRET_NAME_MAX = 64;
 const QUEUE_NAME_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const DOC_VERSION_PATTERN = /^\d+\.\d+\.\d+\.\d+$/;
 const EVENT_TYPE_MAX_LENGTH = 128;
+const EVENT_TYPE_PATTERN = /^[A-Za-z][A-Za-z0-9_.:-]*$/;
 const EVENT_EQUALS_MAX_LENGTH = 256;
 
 const FRONTMATTER_KEYS = new Set([
@@ -191,7 +192,7 @@ function parseEventStart(raw: Record<string, unknown>): Result<Trigger> {
     !Array.isArray(events) ||
     events.length === 0 ||
     events.length > EVENT_TYPES_MAX ||
-    !events.every((type: unknown) => nonEmptyString(type) && type.length <= EVENT_TYPE_MAX_LENGTH)
+    !events.every((type: unknown) => typeof type === 'string' && type.length <= EVENT_TYPE_MAX_LENGTH && EVENT_TYPE_PATTERN.test(type))
   ) {
     return { ok: false, reason: 'trigger-events-invalid', detail: `expected 1 to ${EVENT_TYPES_MAX} event type names` };
   }

@@ -287,6 +287,9 @@ describe('WF-07 event start', () => {
   it('checks the event types and the one field', () => {
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: [] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: [''] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a\tb'] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a\nb'] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['taskStatusUpdated '] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a..b', equals: 'x' } })).toMatchObject({ ok: false, reason: 'trigger-field-invalid' });
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a', equals: '' } })).toMatchObject({ ok: false, reason: 'trigger-field-invalid' });
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a', equals: 'x', extra: 1 } })).toEqual({ ok: false, reason: 'unknown-key', detail: 'trigger.field.extra' });
