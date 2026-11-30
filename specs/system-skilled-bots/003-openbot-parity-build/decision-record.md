@@ -75,6 +75,7 @@ _memory:
 | Q041 | Two setup children join 018: `018-channel-setup`, a guided `bots channel setup <channel>` that installs host tools after a typed yes, ships the app configs, walks the secrets, the probe and the link and installs the listener, daemon and tunnel jobs, and `019-first-run-setup`, a guided `bots setup` with a check form, an undo and a pointer from `/doctor:install`. Fable 5.2 high planned both. `--remove` undoes only what setup installed, with a yes per tool. The commit trigger sets the key and prints `/doctor:git setup`. `--check` is refused inside a bot run. Setup never runs the first bot. The terminal app is built from source after a yes. Both the `daemon:signal` and `tunnel:whatsapp` jobs are installed, a named tunnel is recommended and a quick tunnel or the operator's own URL is allowed with a warning. `identity` is written only when no remote resolves. | The operator asked on 2026-11-29 for every messaging client and the whole system to arrive as preinstalled and configured as possible, then answered the placement, depth and planner questions and the setup plan's nine open decisions through AskUserQuestion. | The 018 goal's sixteen-phase objective and criterion 4 at four verbs | 018-improvements-build goal objective, binding table and criteria 2 and 4, children 016, 017, 018 and 019, and spec.md BUILD ORCHESTRATION W32 to W34 |
 | Q042 | The terminal app follows Claude Code's interaction model as closely as it can. A new research child, `016-improvement-research/004-claude-code-ui-parity`, reviews the current terminal design and runs five Fable 5.2 medium iterations, then writes an interaction spec and a key map that the operator approves. The screen children 001, 003, 009 and 013 depend on that approved key map and build to the spec. 013's grant becomes an option in a numbered approval prompt, for example `2. Approve and don't ask again for <kind> from <bot> until <time>`, with no letter key. 009's own key-map delta is kept as a record and superseded by the parity key map. | The operator asked on 2026-11-29 for numbered choices like Claude Code's question prompt and for the terminal app to mimic Claude Code closely, then answered three questions on where the research lives, who runs it and how it is approved. | 009's `design/key-map-delta.md` as the screen's key map, and the open question of a letter key for 013's grant | 016-improvement-research with its fourth child, 018-improvements-build goal D1, and children 001, 003, 009, 013 and 017 |
 | Q043 | 018.001 trust-gates and 018.002 cli-clarity resume, lifting the operator's 2026-11-30 'Stay paused' hold. 001 restarts from integration HEAD `91571882eb4` in WT 605. 002 keeps its green commits in WT 604 and takes that HEAD by merge. The two run at once on disjoint code files, 002 holds before its surface sync until 001 merges, and they merge in wave order, 001 then 002. | Every remaining 018 child waits behind W20 and W21, so the goal's Unmet criterion cannot move while both are paused. The operator answered through AskUserQuestion on 2026-11-30. | The 2026-11-30 pause of 018.001 and 018.002 | 018-improvements-build children 001 and 002, spec.md BUILD ORCHESTRATION W20 and W21 |
+| Q044 | A chat request that tries to start a run and is refused by the roster gets a start-specific reply ending "so no run was started.", not M14. M14 stays for answers, and a host with no roster gets the existing no-roster reply on a run start too. | 018.001's Fable review found that M14 told a refused run starter "the answer was not recorded", and that a host with no roster sent M14 instead of its own reply. The code matched D1 as written, so the fix amends D1. The operator answered through AskUserQuestion on 2026-11-30. | 018.001 D1's use of M14 for a refused run start | 018-improvements-build/001-trust-gates spec.md D1, its tests and the reply catalogue |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -929,6 +930,26 @@ Keep both paused
 Answer:
 ```text
 Resume 001 and 002 (Recommended)
+```
+
+### Q044
+<!-- source: claude:1ed3ca5d-6d97-42c8-b3c2-e789672b340c AskUserQuestion of 2026-11-30 on the M14 reply -->
+
+Question:
+```text
+018.001's review found a wording problem in a chat reply. When someone who isn't on the host's roster (owner or members) tries to start a bot run from chat, the run is refused and they get reply M14: "<actor> is not an owner or member of this host's roster, so the answer was not recorded." But nothing was being answered, a run was being started. The same reply also goes out when the host has no roster at all, though answers have their own no-roster reply. The code matches decision D1 as written, so fixing it is a D1 amendment. What should happen?
+```
+
+Options:
+```text
+Start-specific reply (Recommended)
+Keep M14 as built
+Defer to a later child
+```
+
+Answer:
+```text
+Start-specific reply (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
