@@ -246,6 +246,14 @@
     "description": "Warns when a spec.md stamped from spec-core at v2.4 or later has no measured-behavior block, or a block with neither a non-empty fenced output line nor an N/A: line that gives a reason. Older stamps are not applicable. Never an error."
   },
   {
+    "rule_id": "DECISION_CARRIED_BY",
+    "aliases": [],
+    "script_path": "rules/check-decision-carried-by.sh",
+    "severity": "warn",
+    "category": "authored_template",
+    "description": "Warns when a row of the operator-decisions table in decision-record.md has a Carried by cell that is the unlinked marker, names no task id, requirement id or doc path, or names one that does not exist. A pass means the referent exists, not that it carries the decision. Never an error."
+  },
+  {
     "rule_id": "GREP_CONVENTION",
     "aliases": [
       "GREP",

@@ -62,6 +62,7 @@ rules/
 +-- check-graph-metadata.sh     # Graph metadata checks
 +-- check-metadata-disk-consistency-helper.cjs  # Node helper for metadata/disk-path checks
 +-- check-grep-convention-helper.mjs            # Node helper for the grep-convention rule
++-- check-decision-carried-by-helper.mjs       # Node helper that resolves each operator decision's Carried by cell
 +-- check-links.sh              # Wikilink scan over this skill; LINKS_VALID row, also runs by hand
 +-- check-*.sh                  # Additional focused rule modules
 `-- README.md
@@ -69,9 +70,9 @@ rules/
 
 The rule list is the set of rows in `../lib/validator-registry.json`; every row names one
 `check-*.sh` file here. `check-links.sh` doubles as a hand-run scan over any skill tree, while its
-`LINKS_VALID` row always scans this skill regardless of the packet being validated. Three Node helpers back the `.sh` rules that need logic bash cannot express directly:
-`check-canonical-save-shared.cjs` behind the five canonical-save modules, `check-metadata-disk-consistency-helper.cjs` and
-`check-grep-convention-helper.mjs`.
+`LINKS_VALID` row always scans this skill regardless of the packet being validated. Node helpers back the `.sh` rules that need logic bash cannot express directly, among them
+`check-canonical-save-shared.cjs` behind the five canonical-save modules, `check-metadata-disk-consistency-helper.cjs`,
+`check-grep-convention-helper.mjs` and `check-decision-carried-by-helper.mjs`.
 
 ---
 

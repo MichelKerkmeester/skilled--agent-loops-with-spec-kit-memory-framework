@@ -8,7 +8,7 @@ trigger_phrases:
   - "what does spec kit do"
   - "spec kit capability inventory"
 last_updated: "2026-11-15"
-version: 2.1.46.0
+version: 2.1.47.0
 ---
 
 # Spec Kit: Feature Catalog
@@ -372,6 +372,22 @@ Warns when a spec.md stamped v2.4 or later leaves its measured-behavior block wi
 #### Source Files
 
 See [`tooling-and-scripts/measured-behavior-block.md`](tooling-and-scripts/measured-behavior-block.md) for full implementation and test file listings.
+
+---
+
+### Decision carried by rule
+
+#### Description
+
+Warns when an operator decision's Carried by cell is unlinked, names nothing it can check, or names a task, requirement or doc that does not exist, and never fails a strict run.
+
+#### Current Reality
+
+`DECISION_CARRIED_BY` reads the `operator-decisions` table of `decision-record.md` and resolves each Carried by cell: a task id in `tasks.md`, a requirement id in its home doc, or a doc path under the packet or the repository root. An unlinked, empty or missing referent warns with one line per row. It is a warning, so strict JSON still reports `passed: true`.
+
+#### Source Files
+
+See [`tooling-and-scripts/decision-carried-by-rule.md`](tooling-and-scripts/decision-carried-by-rule.md) for full implementation and test file listings.
 
 ---
 
