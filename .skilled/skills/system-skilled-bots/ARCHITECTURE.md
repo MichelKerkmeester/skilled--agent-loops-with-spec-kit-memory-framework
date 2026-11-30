@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.19.0
+version: 1.0.20.0
 ---
 
 # Architecture: system-skilled-bots
@@ -530,7 +530,7 @@ launchd starts `bots run <id> --schedule-index <n>` with a pinned environment. T
 
 ### The launchd jobs
 
-`installer.ts` is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl` (`runtime/lib/installer.ts:5`, `runtime/lib/installer.ts:389`). Every install reruns a preflight and refuses before it writes anything: the definition checker, the posture check, the stop switches and a run folder test (`runtime/lib/installer.ts:528`). A first install is held disabled until `bots enable` lifts the hold (`runtime/lib/installer.ts:12`, `runtime/lib/installer.ts:1287`).
+`installer.ts` is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl` (`runtime/lib/installer.ts:5`, `runtime/lib/installer.ts:389`). Every install reruns a preflight and refuses before it writes anything: the definition checker, the posture check, the stop switches and a run folder test (`runtime/lib/installer.ts:528`). The drain and listener jobs have no definition, so they skip the checker and the posture check. A first install is held disabled until `bots enable` lifts the hold (`runtime/lib/installer.ts:12`, `runtime/lib/installer.ts:1287`).
 
 There are exactly three kinds of job today, and `parseLabel` accepts only these three label shapes (`runtime/lib/label.ts:150`).
 
@@ -773,7 +773,7 @@ Every refusal prints `bots: child-write-refused`, with the verb named in most ca
 
 ### Other gates
 
-**Definition checker.** `scripts/bot-check.cjs` checks every `BOT.md`, every `bots/<workflow-id>.workflow.yaml` and `bots/config.json` against named invariants, using the runtime's own parsers. `/doctor:bots` runs it by hand and every schedule install runs it as part of the preflight (`scripts/bot-check.cjs:115`, `runtime/lib/installer.ts:661`). Command: `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>`.
+**Definition checker.** `scripts/bot-check.cjs` checks every `BOT.md`, every `bots/<workflow-id>.workflow.yaml` and `bots/config.json` against named invariants, using the runtime's own parsers. `/doctor:bots` runs it by hand and every bot schedule install runs it as part of the preflight (`scripts/bot-check.cjs:115`, `runtime/lib/installer.ts:661`). Command: `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>`.
 
 **Definition approval.** An unattended run refuses a definition or a config whose hash no operator approved (`runtime/lib/approval.ts:129`).
 

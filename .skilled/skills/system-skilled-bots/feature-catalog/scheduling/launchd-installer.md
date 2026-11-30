@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots schedule install"
   - "install a bot schedule"
   - "/bots:schedule"
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # launchd installer (bots schedule install)
@@ -23,7 +23,7 @@ The installer is the one module that writes a job file into `~/Library/LaunchAge
 
 ### Preflight And Transaction
 
-Every install checks the runner, the stop switches, the repository identity, the registered-roots file, the definition checker and the bot's posture first. A registered-roots file that does not read is refused as `registered-roots-unreadable` before anything is written, because the transaction registers the checkout only after the job is in place. The write is one transaction: render the job to a private temp file, lint it, boot out the old job, move the file into place, bootstrap, print and read back. Every path in a rendered job is absolute and resolved at install time, the interpreter included, because launchd starts a job with a bare `PATH` and no home expansion.
+Every install checks the runner, the stop switches, the repository identity, the registered-roots file, the definition checker and the bot's posture first, and a drain or listener install, which has no definition, skips those two. A registered-roots file that does not read is refused as `registered-roots-unreadable` before anything is written, because the transaction registers the checkout only after the job is in place. The write is one transaction: render the job to a private temp file, lint it, boot out the old job, move the file into place, bootstrap, print and read back. Every path in a rendered job is absolute and resolved at install time, the interpreter included, because launchd starts a job with a bare `PATH` and no home expansion.
 
 ### Held First Install
 

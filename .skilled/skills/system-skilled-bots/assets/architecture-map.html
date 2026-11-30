@@ -591,7 +591,7 @@
       <section class="built">
         <h3>Built today</h3>
         <ul>
-          <li>A first install is held disabled until <code>bots enable</code>. Every install reruns the definition checker first.</li>
+          <li>A first install is held disabled until <code>bots enable</code>. Every bot install reruns the definition checker first. The drain and listener jobs have no definition, so their preflight skips it.</li>
           <li>A listener runs in the foreground with <code>bots channel listen</code>.</li>
           <li><code>bots schedule install listen:&lt;channel&gt;</code> installs a kept-alive job for one listener, and that job starts the same <code>bots channel listen</code> command. A first install is held disabled until <code>bots enable listen:&lt;channel&gt;</code> <span class="tag">[built: channel-health]</span>.</li>
         </ul>
