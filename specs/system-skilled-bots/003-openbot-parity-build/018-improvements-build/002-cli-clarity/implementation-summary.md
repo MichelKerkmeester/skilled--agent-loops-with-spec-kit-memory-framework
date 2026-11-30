@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 2: nothing is built yet."
+description: "Phase 2 names the one checker invariant in an install refusal, remembers the Skilled tree in a skilledTree key, tells a failed read from an empty list, teaches four empty states and gives a --json refusal one object on stderr. Three Fable medium review rounds ended in a pass."
 trigger_phrases:
   - "cli clarity implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/002-cli-clarity"
-    last_updated_at: "2026-11-29T18:40:57Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017 and Depends on have merged"
+    last_updated_at: "2026-11-30T12:30:00Z"
+    last_updated_by: "018-002-unit-orchestrator"
+    recent_action: "Closed the phase: every acceptance row Met, the third review round passed"
+    next_safe_action: "Merge into system-skilled-bots, then set the 018 map row to Done"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-002-cli-clarity"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 002-cli-clarity |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-11-30 |
 | **Level** | 3 |
 
 Base: bd3433033eecb576ba3edd9bc6aa927480fd0431
@@ -49,23 +49,32 @@ Base: bd3433033eecb576ba3edd9bc6aa927480fd0431
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+An operator whose bot failed the checker read `checker-failed`, the tree had to be passed on every call, a failed read looked like an empty list and a `--json` failure was prose. After this phase each of those says what it is.
 
 ### Phase 2: cli-clarity
 
-This phase makes a checker refusal name its invariant, turns a `--json` failure into one object, remembers the Skilled tree and lets the CLI tell a failed read from an empty list. Refusals name themselves and reach scripts, the tree is remembered and reads tell failure from empty.
+- **The named checker refusal.** When the checker fails this bot on exactly one invariant, `installSchedule` returns that id as the reason. The bot can be named as `bots/<id>/BOT.md` or by its bare id, and an id may hold a dot, a capital or an underscore. Every line of that one invariant joins into the detail with `; `. Two or more keep `checker-failed`, and the exit stays 4.
+- **The remembered tree.** `bots/config.json` takes an optional `skilledTree` string, refused `skilledTree-invalid` when it is not a non-empty string. Every verb, `bots ui` included, takes the tree from the flag, then the key resolved against the checkout, then the default. `skilled-tree-refused` and `runner-unresolved` name the path tried and the fix.
+- **Failed reads.** `bots routines` and `bots inbox` print `bots: read failed: <what>` for a definition, a routine state file, an item or a needs-you folder that does not read, and never their empty line beside it. A routine row built from a damaged state file shows `unknown` where the time the outcome was met would be.
+- **Teaching lines.** The empty `routines`, `inbox`, `status` and `channel list` each print one line under the empty line. The routines and inbox lines copy the screen's pane copy.
+- **The error object.** Under `--json` a refusal in `status`, `activity`, `routines`, `inbox`, `channel list`, `remember --list` or `chat --transcript` writes `{"version":1,"reason":...,"class":...,"detail":...}` on stderr and no prose line. The class comes from `REFUSAL_CAUSES`, and the exit code is the prose form's.
+- **The ui fallback.** `ui-unavailable` and `ui-not-built` name `bots status`, `bots activity`, `bots inbox` and `bots routines`.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/bin/bots.cjs` | Planned | Refusal lines, empty states and the JSON error |
-| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Planned | Refusal reason and tree resolution |
-| `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Planned | The `skilledTree` key |
-| `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Planned | The error class reads the existing `REFUSAL_CAUSES` export |
-| `.skilled/skills/system-skilled-bots/runtime/tests/` | Planned | Row tests, including new `cli-json-error.vitest.ts` |
-| `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` | Planned | The error object section |
-| `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md` | Planned | The new refusal details |
+| `.skilled/bin/bots.cjs` | Modified | The tree resolution, the failed-read lines, the teaching lines, the error object and the ui key and fallback |
+| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Modified | The named checker refusal and the path-and-fix details |
+| `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Modified | The `skilledTree` key |
+| `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Unchanged | `REFUSAL_CAUSES` already held every class the error object needs |
+| `.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts`, `repo-config.vitest.ts`, `cli-run.vitest.ts`, `cli-channel.vitest.ts`, `cli-ui.vitest.ts` | Modified | The row tests and the review regression tests |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-json-error.vitest.ts` | Created | The `IO-26 json refusal object` tests |
+| `.skilled/skills/system-skilled-bots/runtime/tests/README.md` | Modified | The inventory row for the new test file |
+| `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md`, `refusals.md` | Modified | The error object section, the named checker refusal and the two refusal details |
+| `specs/system-skilled-bots/003-openbot-parity-build/contracts/versioning.md`, `003-terminal-screen/002-architecture-and-contracts/design/contracts.md` | Modified | Surface sync of the changed lines |
+| `.skilled/skills/system-skilled-bots/feature-catalog/` (three pages), `skilled-bot-status/references/status-and-inbox.md` | Modified | Surface sync of the changed lines and the key |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `assets/architecture-map.html` | Modified | The cli-clarity tags moved to built, and 68 citations re-pointed |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -73,11 +82,11 @@ This phase makes a checker refusal name its invariant, turns a `--json` failure 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. Z4 fills this section after the build.
+Every build task ran on a Vibe `deepseek-flash` worker, and none fell back to `cli-pi`. W1 built T001 and T002 (`62a17aae432`). W2 ran T003 as five sequential `bots.cjs` briefs beside the T004 and T005 test briefs, in four stages so each test landed after the code it reads. Three of its briefs had landed before an operator pause (`91bd6240918`, `15701b437f7`, `5a5af4057e7`), and the rest landed as `2d958851e1b`. W3 wrote both contracts (`d6ac441113a`). After 018.001 merged, Z1 ran seven page workers and Z5 two, in `6a295122689`. The first Fable medium review returned `revise` with 3 P1 and 8 P2. Z3 fixed them in ten commits from `224e04d1693` to `47ed69785d7`. The second round returned 1 P1 and 3 P2, fixed in `2ab9e0a9371` to `5109ddc3485`, and the third round passed with no finding. Each behavioural fix was shown to fail its test with the fix reverted, and `evidence/review.md` holds one row per finding.
 
 ### Deviations
 
-The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
+The plan unit recorded deviations 1 and 2. The build added 3 to 12.
 
 | # | Deviation | Evidence |
 |---|-----------|----------|
@@ -91,6 +100,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 8 | D2 now covers `bots ui` too. The screen verb loads no runtime, so it reads `skilledTree` from `bots/config.json` itself and uses a non-empty string, resolved against the checkout, when no flag is given | The Z2 review found `bots ui` ignored the key, and the coordinator ruled the fix in. Two `IO-05 ui reads the skilledTree key` cases in `cli-ui.vitest.ts` cover it |
 | 9 | The `skilled-tree-missing` detail at `installer.ts:580` has no test | `checkRunFolder` refuses a missing tree first (`state-root.ts:528`), and a broken link fails `existsSync` the same way, so the `realpathSync` refusal after it is reached only if the tree vanishes between the two calls |
 | 10 | The checker id class in the install refusal is `[A-Za-z0-9][A-Za-z0-9_.-]*`, one character wider than the `[A-Za-z0-9.-]` the second review ruling named | An inventory of every id the checker can print found `definition.spec_folder-invalid`, which `definition.ts` builds from the `spec_folder` key, and the real checker prints it for `spec_folder: 5`. Without the underscore a bot failing only that line would still be refused `checker-failed`. The case `names an invariant whose id holds an underscore` fails with the ruled class |
+| 11 | T000, the record-keeping of Z3 and Z4 ran in the orchestrator, not on a worker. The orchestrator also wrote the citation map, the id inventory and the revert-proof scripts, and stopped one hung worker | T000 wrote one `Base:` line, and Z4 is the orchestrator's by tasks.md. `evidence/review.md`, this summary and the acceptance rows are records of what ran. The `ARCHITECTURE.md` re-point worker hung after its edit, which was checked byte for byte before it was stopped, because a second run of its script would have moved line 81 twice |
+| 12 | CHK-021 names only the twelve paths of `spec.md` and the two architecture files, and the unit changed seven more, outside this folder. Surface sync inside Z1's search list (5): the three feature-catalog pages `foundations/repository-config-and-identity.md`, `routines/routine-layer.md` and `terminal-screen/terminal-screen.md`, `skilled-bot-status/references/status-and-inbox.md` and `contracts/versioning.md`. The screen contract `003-terminal-screen/002-architecture-and-contracts/design/contracts.md` (1), which deviation 3 records. The test inventory `runtime/tests/README.md` (1), which the review asked for as P2-9 | `git diff-tree --name-only` over the unit's own commits lists these seven beside the fourteen named paths and this folder |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -114,9 +125,24 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 <!-- ANCHOR:verification -->
 ## Verification
 
+Every check ran from the repository root on `5109ddc3485` with the helpers tasks.md defines.
+
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| `vt installer.vitest.ts IO-04`, `vt cli-run.vitest.ts IO-04` | Each printed `1` (AC-001, AC-002) |
+| `vt repo-config.vitest.ts IO-05`, `vt installer.vitest.ts IO-05` | Each printed `1` (AC-003, AC-004) |
+| `vt cli-run.vitest.ts IO-17` | Printed `1` (AC-005) |
+| `vt cli-run.vitest.ts IO-09`, `vt cli-channel.vitest.ts IO-09` | Each printed `1` (AC-006) |
+| `vt cli-json-error.vitest.ts IO-26`, `vt cli-ui.vitest.ts IO-07` | Each printed `1` (AC-007, AC-008) |
+| `rg -c -i '^## .*error object' $P/contracts/cli-json.md` and `rg -c "'skilledTree'" $RT/lib/repo-config.ts` | Printed `1`, then `3` (AC-009, AC-010) |
+| V-S1: `rows_tested IO-04 IO-05 IO-17 IO-09 IO-26 IO-07` and the filtered vitest run | Printed nothing, then `1` (AC-011) |
+| `cd $RT && npm test && npm run typecheck` | `Test Files 58 passed (58)`, `Tests 884 passed (884)`, exit 0, against 57 files and 841 tests at the resume and 867 after 018.001 merged (AC-012) |
+| V-S4 child-write loop | Printed `2` (AC-013) |
+| `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` | `PASS ... scenarios=58 ... violations=0` (AC-014) |
+| `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` and `rg -c '\| fail \|$' $F/evidence/review.md` | Printed `1`, then nothing (AC-015) |
+| `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` | `RESULT: PASSED` with 0 warnings, then nothing (AC-016) |
+| `node .skilled/hooks/goal/bin/goal.cjs packet $F` and `check-goal.cjs $F` | `packet_durable_chars=3436`, then `RESULT: PASSED (5/5 checks)` |
+| Revert proofs | Each review fix's test failed with its fix reverted or the review's mutation applied, and passed once the file was restored and matched by `cmp`. `evidence/review.md` names each one |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -124,8 +150,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The Level 3 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
-2. **The W21 bound of 3 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
+1. **The Level 3 sizing held.** The plan estimated about 750 lines. The unit's own commits added 802 lines and removed 119 outside this folder, 679 and 41 of them in code and tests.
+2. **The wave's elapsed time was not measured.** W2 ran as up to three Vibe workers at once in four stages, and an operator pause split the unit, so no wall-clock figure for the wave stands on its own.
 3. **The screen shows a refused `--json` read as raw JSON.** The terminal screen draws the first stderr line of a failed read as text (`.skilled/crates/bots-tui/src/cli.rs:631`), so a refusal now reaches its status row as the error object, for example `bots: status --json exited 4: {"version":1,"reason":"config-invalid",...}`. The plan keeps the crate unchanged in this phase and accepts this.
 4. **The key can steer one run folder write before approval.** In `runner.ts`, `resolveRunFolder` runs before `checkApproval`. So after `skilledTree` is added to `bots/config.json`, a hand-typed `bots drain` with no flag quarantines the request as `definition-drifted` and starts no child, yet leaves a run folder holding `ledger` and `observability.jsonl` in the keyed tree. That folder is the runtime's own evidence in a git-ignored path, and `stateRoot` already steers `ensureIdentityState` the same way. This phase does not own `runner.ts`. A later unit that does can move the non-manual `checkApproval` call above `resolveRunFolder`.
 5. **Handed to 018.003 (screen fixes).** The crate's stand-in CLI `.skilled/crates/bots-tui/tests/fixtures/bots:153` still prints `bots: item 20261124T090000Z-0badf00d did not read`, and `.skilled/crates/bots-tui/src/cli.rs:823` asserts that line. Both become `bots: read failed: item 20261124T090000Z-0badf00d` in 018.003's Z1, because this phase keeps the crate unchanged. The screen treats the line as opaque text, so nothing breaks meanwhile.
@@ -137,6 +163,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
    - `USER-GUIDE.md:699` quotes a `ui` refusal without the sentence naming the four reads.
    - `USER-GUIDE.md:916` and `USER-GUIDE.md:917` quote the two `ui` refusals without that sentence.
    - `USER-GUIDE.md:985` gives the empty `channel list` line with no teaching line.
+7. **Two duplicate-id cases predate this unit.** The checker prints `duplicate-id` as `bots/<id>/BOT.md reuses id ...`, with no colon after the path, so it never counts as this bot's own line and the install refusal stays `checker-failed`. And the skills line names a bot by its parsed id, so a second folder that reuses this bot's id and fails a skill check would read as this bot's own. That second case is inferred from `scripts/bot-check.cjs:275` and was not reproduced. Both need a duplicate id in the checkout, and neither depends on the id class this unit widened.
 <!-- /ANCHOR:limitations -->
 
 ---

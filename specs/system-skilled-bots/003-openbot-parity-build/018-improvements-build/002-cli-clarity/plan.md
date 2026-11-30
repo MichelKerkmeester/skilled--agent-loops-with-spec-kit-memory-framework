@@ -37,19 +37,19 @@ Refusals that name themselves and reach scripts, a tree the CLI remembers, and r
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
-- [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
-- [ ] `Base: <sha>` is written in `implementation-summary.md`
+- [x] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [x] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
+- [x] `Base: <sha>` is written in `implementation-summary.md`
 
 ### Definition of Done
-- [ ] Each of IO-04, IO-05, IO-17, IO-09, IO-26 and IO-07 has a named test and the filtered run reports passing tests
-- [ ] The runtime test suite and the type check pass
-- [ ] Each write verb is refused `child-write-refused` inside a bot run marker
-- [ ] The manual testing playbook validator passes with 58 scenarios and no violation
-- [ ] One Fable medium review records a pass and no open failure
-- [ ] Strict validation passes and no acceptance row reads `Unmet`
-- [ ] The repository config module names the `skilledTree` key
-- [ ] Every acceptance row reads `Met`, or `Waived` against a decision record
+- [x] Each of IO-04, IO-05, IO-17, IO-09, IO-26 and IO-07 has a named test and the filtered run reports passing tests
+- [x] The runtime test suite and the type check pass
+- [x] Each write verb is refused `child-write-refused` inside a bot run marker
+- [x] The manual testing playbook validator passes with 58 scenarios and no violation
+- [x] One Fable medium review records a pass and no open failure
+- [x] Strict validation passes and no acceptance row reads `Unmet`
+- [x] The repository config module names the `skilledTree` key
+- [x] Every acceptance row reads `Met`, or `Waived` against a decision record
 <!-- /ANCHOR:quality-gates -->
 
 ---
