@@ -492,7 +492,7 @@ Ctrl+D exit
 - **Content.** One entry per distinct label. A group lists the labels of footer line 1, then those of footer line 2, each in the line's own order as `design/key-map.md` section 5 gives it, then the help-only labels in the order of the key map's table. A group with more than one mode takes its modes in turn and lists a label once. The first group is the context the panel was opened from, and its name is in the title. Then comes one headed group for each context or mode that is entered from there and cannot open help: the typed message and the bot picker on the Chat tab, the prompt on the Inbox tab and the command menu on every tab. `Ctrl+D`, `Ctrl+L` and `Ctrl+Z` are listed once, in the first group.
 - **Layout.** Entries are indented two columns and laid out left to right in cells of 24 columns, as many across as the panel holds: three at 80 columns and one at 24.
 - **It runs nothing.** `Enter` is unbound. `?`, `Esc` and `Ctrl+C` close the panel. `Up`, `Down`, `PgUp` and `PgDn` scroll it, and the hidden rows are counted as in every panel.
-- **Every key has a label.** A key with no footer label, `Ctrl+P`, `Ctrl+L` or `Ctrl+Z`, still has a label and is listed here. A key is drawn in its footer or listed in help, and most are both.
+- **Every key has a label.** A key with no footer label still has a label and is listed here: `Ctrl+P`, `Ctrl+L`, `Ctrl+Z`, `r`, `Enter` on Activity and Routines and `y` on a menu confirm line. A key is drawn in its footer or listed in help, and most are both.
 - **The footer stays.** Its two lines are still generated from the key table. A narrow line now keeps its labels by priority.
 
 | Priority | Labels |
