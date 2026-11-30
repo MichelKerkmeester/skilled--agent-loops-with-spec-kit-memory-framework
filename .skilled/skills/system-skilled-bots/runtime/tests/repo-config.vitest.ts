@@ -140,6 +140,8 @@ describe('IO-05 skilledTree key', () => {
 
   it('refuses a non-string value by name', () => {
     expect(reason({ skilledTree: 42 })).toBe('skilledTree-invalid');
+    expect(reason({ skilledTree: '' })).toBe('skilledTree-invalid');
+    expect(reason({ skilledTree: '   ' })).toBe('skilledTree-invalid');
   });
 
   it('leaves skilledTree undefined when the key is absent', () => {

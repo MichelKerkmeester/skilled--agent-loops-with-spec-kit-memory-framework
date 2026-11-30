@@ -1388,6 +1388,20 @@ describe('IO-17 failed read is not an empty list', () => {
     expect(run.stderr).toContain('bots: read failed: item ');
     expect(run.stdout).not.toContain('bots: no open or expired needs-you items');
   }, 60_000);
+
+  it('prints the failed-read line when the needs-you folder cannot be listed', () => {
+    const world = botWorld();
+    const folder = identityStatePaths(world.stateRoot, IDENTITY).needsYou;
+    // A plain file where the folder belongs makes the listing fail, so the inbox is not empty.
+    mkdirSync(dirname(folder), { recursive: true });
+    writeFileSync(folder, 'not a folder');
+
+    const run = runCli(world, ['inbox']);
+    expect(run.status).toBe(1);
+    expect(run.stderr).toContain('bots: read failed: the needs-you folder (');
+    expect(run.stderr).toContain('open items may be hidden');
+    expect(run.stdout).not.toContain('bots: no open or expired needs-you items');
+  }, 60_000);
 });
 
 describe('IO-09 empty states teach', () => {

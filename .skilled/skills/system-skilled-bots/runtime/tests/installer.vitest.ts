@@ -1654,4 +1654,15 @@ describe('IO-05 skilled tree resolution', () => {
     expect(filesUnder(runRoot(world.skilledTree)).length).toBeGreaterThan(0);
     expect(filesUnder(runRoot(keyed))).toEqual([]);
   }, 120_000);
+
+  it('refuses an unresolved runner with the path tried and the fix', () => {
+    const checkoutRoot = tempRepo();
+    // A checkout that already holds .skilled keeps the world from building a runner tree.
+    mkdirSync(join(checkoutRoot, '.skilled'), { recursive: true });
+    const world = installWorld({ checkoutRoot });
+    const result = installSchedule(world.input('digest'));
+    expect(result).toMatchObject({ ok: false, reason: 'runner-unresolved' });
+    expect(!result.ok && result.detail).toContain(join(checkoutRoot, '.skilled', 'bin', 'bots.cjs'));
+    expect(!result.ok && result.detail).toContain('--repo <checkout>');
+  });
 });
