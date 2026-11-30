@@ -2510,12 +2510,14 @@ pub fn chat_lines(state: &State, width: usize) -> Vec<ChatLine> {
 }
 
 /// The rows the marker for the messages below the window takes. A window of four rows or more
-/// gives it its own row and the blank above it. A three-row window gives it the marker alone. A
-/// shorter window gives it nothing, so its rows stay with the messages.
+/// gives it its own row and the blank above it, except a five-row window, which gives it the
+/// marker alone. A three-row window gives it the marker alone too. A shorter window gives it
+/// nothing, so its rows stay with the messages. The rows left for messages are therefore never
+/// exactly three, which is too few to hold the earlier marker, a blank and one message line.
 fn chat_marker_rows(rows: usize) -> usize {
     match rows {
         0..=2 => 0,
-        3 => 1,
+        3 | 5 => 1,
         _ => 2,
     }
 }

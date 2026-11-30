@@ -949,3 +949,37 @@ fn ui_11_a_short_scrolled_window_keeps_a_message_line() {
         "the window keeps a message line, which names the bot: {frame:#?}"
     );
 }
+
+/// Walking a five-row window up to its limit draws the text of every message, so no message is
+/// left readable only by its label.
+#[test]
+fn ui_11_a_five_row_window_shows_every_message_text_while_scrolling() {
+    let mut state = base(80, 17);
+    land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+    assert_eq!(
+        bots_tui::state::chat_window_rows(&state),
+        5,
+        "80x17 gives the transcript a five-row window"
+    );
+
+    let mut frames = vec![draw_frame(&state, 80, 17)];
+    loop {
+        let before = state.chat_view.scroll_from_bottom;
+        update(&mut state, Msg::Key(Key::Up));
+        if state.chat_view.scroll_from_bottom == before {
+            break;
+        }
+        frames.push(draw_frame(&state, 80, 17));
+    }
+
+    for index in 1..=10 {
+        let text = format!("msg-{index:02}");
+        assert!(
+            frames
+                .iter()
+                .any(|frame| frame.iter().any(|row| row.contains(&text))),
+            "{text} is never drawn while the window scrolls up: {frames:#?}"
+        );
+    }
+}
