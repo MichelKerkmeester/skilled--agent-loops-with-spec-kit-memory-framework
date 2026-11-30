@@ -9,7 +9,7 @@ trigger_phrases:
   - "continuity freshness fix"
 importance_tier: important
 contextType: implementation
-version: 2.7.18.0
+version: 2.7.19.0
 ---
 
 # Validation Rules Reference - Complete Rule Reference
@@ -174,6 +174,10 @@ CLI taxonomy: `0` = success, `1` = user error, `2` = validation error, and `3` =
 | `warn`, unresolved | A referent does not exist; the detail names the first one that failed |
 
 **How to fix:** write the task id, requirement id or doc path that carries the decision into its Carried by cell. The unlinked marker is the honest state until one does.
+
+**Other tables in the anchor:** a table header inside the `operator-decisions` anchor that has an `ID` cell and no `Carried by` cell starts another table, such as an answer log. Its Q rows are not decisions, and the rule does not read them.
+
+**Across packets:** `node .skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs [<folder>]` runs this check on every decision record under a folder, `specs` by default, and lists each open decision with its packet, unlinked first. It is read-only.
 
 The rule's helper, `runtime/cli/rules/check-decision-carried-by-helper.mjs`, prints one tab-separated `ROW` line per decision and a final `CHECKED` count, so other tools can read the same verdicts.
 

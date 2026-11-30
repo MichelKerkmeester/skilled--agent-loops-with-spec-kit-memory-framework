@@ -93,6 +93,18 @@ describe('DECISION_CARRIED_BY table reading', () => {
     const noHeader = ['<!-- ANCHOR:operator-decisions -->', row('Q001', 'T001'), '<!-- /ANCHOR:operator-decisions -->'].join('\n');
     expect(readDecisionRows(noHeader)).toEqual({ status: 'skip', reason: 'the operator-decisions table has no Carried by column' });
   });
+
+  it('keeps a decision row whose Decided cell reads ID', () => {
+    const rows = [row('Q001', 'T001'), '| Q002 | ID | Not stated. | None | T002 |'];
+    expect(readDecisionRows(record(rows))).toEqual({ status: 'ok', rows: [{ id: 'Q001', carriedBy: 'T001' }, { id: 'Q002', carriedBy: 'T002' }] });
+  });
+
+  it('stops reading Q rows at a later table header that has no Carried by column', () => {
+    const text = ['<!-- ANCHOR:operator-decisions -->', HEADER, '|---|---|---|---|---|', row('Q001', 'T001'), '',
+      '| ID | Date | Topic | Question | Options | Answer |', '|---|---|---|---|---|---|',
+      '| Q001 | 2026-11-30 | Scope | Which one? | A; B | A |', '<!-- /ANCHOR:operator-decisions -->'].join('\n');
+    expect(readDecisionRows(text)).toEqual({ status: 'ok', rows: [{ id: 'Q001', carriedBy: 'T001' }] });
+  });
 });
 
 describe('DECISION_CARRIED_BY shell rule', () => {

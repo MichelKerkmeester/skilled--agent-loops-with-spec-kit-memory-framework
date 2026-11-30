@@ -10,8 +10,8 @@ _memory:
     packet_pointer: "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist"
     last_updated_at: "2026-11-30T07:32:17Z"
     last_updated_by: "template-author"
-    recent_action: "Initialize continuity block"
-    next_safe_action: "Replace template defaults on first save"
+    recent_action: "Built the decision worklist and the answer-log fix, gate review APPROVED"
+    next_safe_action: "Land the build by PR"
     blockers: []
     key_files: []
     session_dedup:
@@ -45,60 +45,75 @@ _memory:
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-<!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
 
-[YOUR_VALUE_HERE: Opening hook: 2-3 sentences on what changed and why it matters. Lead with impact.]
+One command now lists every operator decision in the repository that no task or doc carries yet, with the packet each one lives in. Over the real `specs` tree it lists 443 open decisions, unlinked first, in about 10 seconds, and changes no file.
 
 ### Phase 2: decision-worklist
 
-[What this feature does and why it exists. 1-2 paragraphs. Use direct address.
-Explain what the user gains, not what files you touched.]
+Run `node .skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs` and you get one tab-separated `ROW` line per open decision: verdict, packet, row id and the Carried by text. Unlinked rows come first, then rows that point at something missing, then rows that name nothing checkable. `COUNT`, `CHECKED` and `NOTE` lines close the list, and the note names `--scan-orphans` for answers not recorded yet.
+
+The phase 1 helper also stopped reading answer-log tables as decisions. A table header with an `ID` cell and no `Carried by` cell now ends the decision table, so 33 answer-log rows no longer count, 22 of which were false warnings. A decision row whose text reads `ID` is still read as a decision.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| [YOUR_VALUE_HERE: path] | [YOUR_VALUE_HERE: Created/Modified/Deleted] | [YOUR_VALUE_HERE: What this change accomplishes] |
+| `.skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs` | Created | The read-only worklist script |
+| `.skilled/skills/system-spec-kit/runtime/cli/tests/decision-worklist.vitest.ts` | Created | Five tests: order, id order, scope, usage, read-only |
+| `.skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by-helper.mjs` | Modified | Ends the decision table at an answer-log header |
+| `.skilled/skills/system-spec-kit/runtime/cli/tests/decision-carried-by-rule.vitest.ts` | Modified | Answer-log and `ID`-text fixtures |
+| `runtime/cli/spec/README.md`, `references/validation/validation-rules.md` | Modified | Tree line, key-files row and two rule-doc paragraphs |
+| `feature-catalog/tooling-and-scripts/decision-worklist.md`, `feature-catalog/feature-catalog.md` | Created, Modified | Catalog entry and index section |
+| `manual-testing-playbook/tooling-and-scripts/decision-worklist.md`, `manual-testing-playbook/manual-testing-playbook.md` | Created, Modified | Scenario 497 and its index row |
+| `changelog/v2.16.0.0.md`, `SKILL.md` | Created, Modified | Release entry, version 2.15.0.0 to 2.16.0.0 |
+| `decision-record.md` (this packet) | Created | The hook-recorded model choice, with its reason |
 <!-- /ANCHOR:what-built -->
 
 ---
 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
-<!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-[YOUR_VALUE_HERE: How was this tested, verified and shipped? What was the rollout approach?]
+The code ran on Mistral Vibe (`deepseek-flash`) in three print-mode briefs, each ending with `export.json` exit code 0 and outcome `finished`: the helper fix with its failing test first, the script, then its suite. Every result was checked again in this session. Docs were written directly. The new answer-log test failed on the unfixed helper (1 failed, 32 passed) and passed after. Breaking the script's sort and its scratch skip on purpose each failed one test. A read-only `@review` gate returned APPROVED, 93 of 100, with three P2 suggestions. Two were fixed here (an `ID`-text row read as a header, and no test of id order), and the third is this summary.
 <!-- /ANCHOR:how-delivered -->
 
 ---
 
 <!-- ANCHOR:decisions -->
 ## Key Decisions
-<!-- FILL: Write one decision per row. Give the reason, not the label. GOOD: Option over environment variable: one run can pick a different count without editing config. WEAK: Used the best approach. -->
 
 | Decision | Why |
 |----------|-----|
-| [YOUR_VALUE_HERE: What was decided] | [YOUR_VALUE_HERE: Active-voice rationale with specific reasoning] |
+| The build ran on `deepseek-flash` | The operator chose it, as decision-record Q001 records: it is the alias the cli-mistral-vibe dispatch shape uses by default |
+| The review fixes were made directly, not by a fourth Vibe brief | Each was a few lines, and Vibe had built every planned task |
+| The doc tasks were written in this session, not by Vibe | The implement workflow routes skill docs to the main agent with sk-doc, never to a code executor |
 <!-- /ANCHOR:decisions -->
 
 ---
 
 <!-- ANCHOR:verification -->
 ## Verification
-<!-- FILL: Write one check per row with the exact output. GOOD: `ls logs/archive | wc -l` after `--keep 3`: 3. After a plain run: 10. Suite: PASSED. WEAK: All tests pass. -->
 
 | Check | Result |
 |-------|--------|
-| [YOUR_VALUE_HERE: Validation, lint, tests, manual check] | [YOUR_VALUE_HERE: PASS/FAIL with specifics] |
+| T001 baseline, helper loop over 256 anchored records | resolved 1110, unresolved 263, no-referent 171, unlinked 31 |
+| T017 after the fix | resolved 1099, unresolved 254, no-referent 158, unlinked 31: exactly 11, 9 and 13 fewer, 0 unlinked, the 33 answer-log rows |
+| T014 worklist over `specs` | 443 `ROW` lines, equal to the loop's 443 open rows. `COUNT` lines 31, 254 and 158 sum to 443. `CHECKED 1542 239` |
+| T015 order and read-only | unlinked, unresolved, no-referent once each in that order. `git status --short` identical before and after. 10.15 s real |
+| T016 and the phase 1 suites | 6 files, 43 tests passed before the review fixes. After them, the two changed suites pass 39 of 39 |
+| `test-validation-system.cjs` | Passed 102, Failed 0 |
+| `quality-gate.cjs --worktree` | `NO_BLOCKER_FOUND` |
+| Catalog, playbook, links, changelog shape | Catalog 0 fail, same 1 warn. Playbook PASS, 126 scenarios, same 2 warnings. 0 broken links. Changelog PASS |
 <!-- /ANCHOR:verification -->
 
 ---
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-<!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **[YOUR_VALUE_HERE: Limitation]** [YOUR_VALUE_HERE: Specific detail with workaround if one exists.]
+1. **Many unresolved rows are naming slips.** A bare file name such as `research.md` resolves only under the packet, a phase child or the repository root, and paths written before a track rename no longer resolve. Fix the cell, or treat those rows as lower priority.
+2. **Phase parents hide some rows.** Any child's task id satisfies a parent row, so those rows read as resolved and never reach the list.
+3. **A row shows the Carried by text, not the decision.** Open the record to read what was decided.
 <!-- /ANCHOR:limitations -->
 
 ---
