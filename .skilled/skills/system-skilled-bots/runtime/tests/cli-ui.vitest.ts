@@ -173,3 +173,33 @@ describe('IO-07 ui refusal fallback', () => {
     expect(run.stderr).toContain(FALLBACK);
   });
 });
+
+// The key is the second place the tree can come from, so a repository that sets
+// it once does not have to repeat the flag on every screen launch.
+describe('IO-05 ui reads the skilledTree key', () => {
+  it('uses the key when no flag is given', () => {
+    const keyed = tempDir('bots-tree-');
+    mkdirSync(join(keyed, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    const repo = tempDir('bots-repo-');
+    mkdirSync(join(repo, 'bots'), { recursive: true });
+    writeFileSync(join(repo, 'bots', 'config.json'), JSON.stringify({ skilledTree: keyed }));
+    const run = runUi(['--repo', repo]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toContain(
+      `bots: ui-not-built: no bots-ui binary at ${join(keyed, '.skilled', 'crates', 'bots-tui', 'target', 'release', 'bots-ui')}.`,
+    );
+  });
+
+  it('takes the flag over the key', () => {
+    const keyed = tempDir('bots-tree-');
+    mkdirSync(join(keyed, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    const repo = tempDir('bots-repo-');
+    mkdirSync(join(repo, 'bots'), { recursive: true });
+    writeFileSync(join(repo, 'bots', 'config.json'), JSON.stringify({ skilledTree: keyed }));
+    const flagged = tempDir('bots-tree-');
+    const run = runUi(['--repo', repo, '--skilled-tree', flagged]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toContain(`bots: ui-unavailable: no .skilled/crates/bots-tui in ${flagged}.`);
+    expect(run.stderr).not.toContain(keyed);
+  });
+});

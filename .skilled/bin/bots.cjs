@@ -2010,6 +2010,19 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
   return 0;
 }
 
+// The screen verb loads no runtime, so it reads the skilledTree key straight from the repository
+// config. A config that does not read or a key that is not a non-empty string leaves the default,
+// because every verb that loads the runtime refuses such a config by name.
+function configuredSkilledTree(checkoutRoot) {
+  try {
+    const raw = JSON.parse(require('node:fs').readFileSync(path.join(checkoutRoot, 'bots', 'config.json'), 'utf8'));
+    const tree = raw !== null && typeof raw === 'object' ? raw.skilledTree : undefined;
+    return typeof tree === 'string' && tree.trim() !== '' ? path.resolve(checkoutRoot, tree) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 // The screen is a separate binary, so this verb resolves it, refuses when it is
 // missing or speaks another payload contract, and only then hands over the
 // terminal. It never loads the runtime: a screen that cannot start must not
@@ -2017,7 +2030,7 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
 async function uiVerb(parsed) {
   const fs = require('node:fs');
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
-  const skilledTree = path.resolve(parsed.options['skilled-tree'] || DEFAULT_SKILLED_TREE);
+  const skilledTree = path.resolve(parsed.options['skilled-tree'] || configuredSkilledTree(checkoutRoot) || DEFAULT_SKILLED_TREE);
   // A test seam only: the shipped path resolves the binary from the skilled tree.
   const override = process.env.BOTS_UI_BIN;
   let bin;
