@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule",
+  "spec_folder": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule",
+  "parent_id": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "carried by rule",
+      "phase 1 carried by rule",
+      "decision carried by referent",
+      "operator decision carried by check",
+      "carried by rule plan",
+      "carried by rule tasks",
+      "carried by rule implementation summary"
+    ],
+    "key_topics": [
+      "carried",
+      "rule",
+      "phase",
+      "decision",
+      "referent",
+      "operator",
+      "check",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "every"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "runtime/lib/continuity/decision-record-writer.ts",
+      ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
+      "runtime/cli/lib/validator-registry.json",
+      "references/validation/validation-rules.md",
+      ".skilled/commands/speckit/plan.md",
+      "runtime/cli/rules/README.md",
+      "references/validation/decision-format.md",
+      "feature-catalog/feature-catalog.md",
+      "manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/system-spec-kit/vitest.config.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record-writer.ts",
+        "kind": "code",
+        "path": "runtime/lib/continuity/decision-record-writer.ts",
+        "source": "derived"
+      },
+      {
+        "name": "validate.sh",
+        "kind": "script",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
+        "source": "derived"
+      },
+      {
+        "name": "validator-registry.json",
+        "kind": "config",
+        "path": "runtime/cli/lib/validator-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "validation-rules.md",
+        "kind": "doc",
+        "path": "references/validation/validation-rules.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/cli/rules/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-format.md",
+        "kind": "doc",
+        "path": "references/validation/decision-format.md",
+        "source": "derived"
+      },
+      {
+        "name": "feature-catalog.md",
+        "kind": "doc",
+        "path": "feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": "manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "vitest.config.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-spec-kit/vitest.config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Every",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Add",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Test Files",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Shell",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Every operator decision row carries a required, non-empty `carriedBy` value, but no rule checks what it names, so a decision that no task or doc carries passes `validate.sh --strict`",
+    "created_at": "2026-11-30T07:32:16Z",
+    "last_save_at": "2026-11-30T07:42:44.714Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:deac01494643ca156cd2d6e342bd2038c23ac87345b3f7286f2aa97e93b6d2f3",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "3c28a56952248ab74739d397b154a0d50c737791fa61cc6ddb5759ec116b11c2",
+      "plan.md": "054cb96dc79adedaa457eb06f2b8578b2d0745d42e3875e2239a219aacc67b3a",
+      "tasks.md": "7df1f3f0a72b3165cfd79eac47dfaea1f8d90275fc4cdbf16f35e584c8af83d0",
+      "implementation-summary.md": "a71a01fc8ae2496ea6a1f29087d1b4cec74a67253e0640d66ca3f2fc14033a93"
+    },
+    "last_active_at": null
+  }
+}
