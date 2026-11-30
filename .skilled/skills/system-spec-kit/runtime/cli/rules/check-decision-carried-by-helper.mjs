@@ -128,6 +128,14 @@ export function readDecisionRows(text) {
       idColumn = id === -1 ? 0 : id;
       continue;
     }
+    const rowId = cells[idColumn === -1 ? 0 : idColumn] ?? '';
+    if (!ROW_ID_RE.test(rowId) && cells.some((cell) => cell.toLowerCase() === 'id')) {
+      // A header with an ID cell and no Carried by cell starts another table,
+      // such as an answer log, whose Q rows are not decisions. A Q row whose
+      // text happens to read ID is still a decision, so it is not a header.
+      carriedColumn = -1;
+      continue;
+    }
     if (cells.every((cell) => SEPARATOR_CELL_RE.test(cell))) continue;
     const id = cells[idColumn === -1 ? 0 : idColumn] ?? '';
     if (!ROW_ID_RE.test(id)) continue;
