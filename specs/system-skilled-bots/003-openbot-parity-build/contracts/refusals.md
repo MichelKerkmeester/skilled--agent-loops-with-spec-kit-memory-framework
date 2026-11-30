@@ -215,7 +215,7 @@ The checker names are plural (`skills-unknown`) and the run names singular (`ski
 | `channel-roster-owner` | Verb refusal (`channel roster remove`) | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, REQ-020] |
 | `channel-group-approval` | Inbound answer refusal for a group chat | - | 4 where a verb returns it | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-006] |
 | `channel-signature` | Inbound refusal on the WhatsApp webhook before any parse | - | None, the webhook answers the HTTP request | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/spec.md, REQ-012] |
-| `HTTP 400 on a signed body that is not JSON`, no refusal name | Inbound, on the WhatsApp webhook after the signature check | - | None, the webhook answers the HTTP request | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:721] |
+| `HTTP 400 on a signed body that is not JSON`, no refusal name | Inbound, on the WhatsApp webhook after the signature check | - | None, the webhook answers the HTTP request | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:726] |
 | `channel-daemon-unreachable` | Send refusal on the Signal transport, and the start probe refusal of `channel listen` on Signal. The queue keeps the entry | - | 4 on `channel send`, `channel drain` and `channel listen` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts:230] [SOURCE: .skilled/bin/bots.cjs:1415] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/spec.md, section "6. RISKS & DEPENDENCIES"] |
 | `channel-listening` | Verb refusal (`channel listen`), the per-channel lease is held | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md, REQ-024] |
 | `bots: <channel> rejected the credential`, no refusal name | Failure line of `channel listen` when the provider rejects the credential on the start probe, as a `401` from Telegram's `getMe`. The lease is released | - | 1 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md, REQ-024 and REQ-025] |
@@ -223,7 +223,7 @@ The checker names are plural (`skills-unknown`) and the run names singular (`ski
 | `channel-config-invalid` | Verb refusal (`channel list`, `channel send`, `channel drain`, `channel listen`, `channel link`, `channel unlink`), the channel config cannot be trusted | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:290] |
 | `channel-links-invalid` | Verb refusal (`channel list`, `channel send`, `channel link`, `channel unlink`), the link record cannot be trusted | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:296] |
 | `channel-approvals-invalid` | Verb refusal (`channel list`), the approval index cannot be trusted | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:113] |
-| `channel-busy` | Verb refusal (`channel list`, `channel link`, `channel unlink`), a state lock is still held past the wait. It is thrown, so the CLI catch prints it and exits 1 | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:498] [SOURCE: .skilled/bin/bots.cjs:1517] |
+| `channel-busy` | Verb refusal (`channel list`, `channel link`, `channel unlink`), a state lock is still held past the wait. It is thrown, so the CLI catch prints it and exits 1 | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:499] [SOURCE: .skilled/bin/bots.cjs:1517] |
 | `channel-send-secret` | Verb refusal (`channel send`), the text holds a literal of a known secret | - | 4 | No | [SOURCE: .skilled/bin/bots.cjs:1185] |
 | `queue-key-invalid` | Verb refusal (`channel send`), the idempotency key is not a safe queue key | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:280] |
 | `queue-entry-invalid` | Verb refusal (`channel send`), a queued entry under the same key is malformed | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:127] |
@@ -244,7 +244,7 @@ These phases test, align and review. They add no refusal. 015 narrows one existi
 
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
-| `checker-failed` | Verb refusal | - | 4 `bots install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:631] |
+| `checker-failed` | Verb refusal | - | 4 `bots install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:682] |
 
 `bots install` returns `routine-floor-15-minutes` whenever the checker prints this bot's own floor line, as section 3.2 says. When the checker fails this bot, named as `bots/<id>/BOT.md` or by its bare id, on exactly one other invariant, that invariant's id is the reason and the text after `FAIL: <id>: ` of each of its lines, joined with `; `, is the detail. Two or more invariants on this bot, or failures that name only other bots, keep `checker-failed`. The exit stays 4 in every case. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:620-631]
 
@@ -254,8 +254,8 @@ This phase adds no refusal. It names the path tried and the fix in the details o
 
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
-| `skilled-tree-refused` | Verb refusal | - | 4 `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:574] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:580] |
-| `runner-unresolved` | Verb refusal | - | 4 `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:427] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:496] |
+| `skilled-tree-refused` | Verb refusal | - | 4 `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:620] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:626] |
+| `runner-unresolved` | Verb refusal | - | 4 `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:473] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:542] |
 
 The details read:
 

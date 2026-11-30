@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.17.0
+version: 1.0.18.0
 ---
 
 # Architecture: system-skilled-bots
@@ -96,7 +96,7 @@ The CLI has 20 verbs (`.skilled/bin/bots.cjs:187`). `main` parses the arguments,
 
 Three facts hold for every verb:
 
-- **One environment decides the state root.** Every verb except `bots schedule` resolves the identity and the state root under the environment launchd gives the job, never the shell's, so a switch written from a shell is the switch the job reads (`.skilled/bin/bots.cjs:2305`, `runtime/lib/installer.ts:863`). A run still executes under the shell's environment.
+- **One environment decides the state root.** Every verb except `bots schedule` resolves the identity and the state root under the environment launchd gives the job, never the shell's, so a switch written from a shell is the switch the job reads (`.skilled/bin/bots.cjs:2305`, `runtime/lib/installer.ts:914`). A run still executes under the shell's environment.
 - **The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:550`, `.skilled/bin/bots.cjs:556`). A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:546`).
 - **Six exit codes.** 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision (`.skilled/bin/bots.cjs:140`, `runtime/lib/runner.ts:134`).
 
@@ -227,12 +227,12 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 
 | Module | What it owns | Calls into | Called by | Evidence |
 |---|---|---|---|---|
-| `channel.ts` | The adapter contract of every transport, the channel config, the locks, the seen records and the listen lease | `state-root` | `channel-approval`, `channel-link`, `channel-queue`, `channel-signal`, `channel-slack`, `channel-telegram`, `channel-terminal`, `channel-whatsapp` | `runtime/lib/channel.ts:15` |
+| `channel.ts` | The adapter contract of every transport, the channel config, the locks, the seen records and the listen lease | `state-root` | `channel-approval`, `channel-link`, `channel-queue`, `channel-signal`, `channel-slack`, `channel-telegram`, `channel-terminal`, `channel-whatsapp` | `runtime/lib/channel.ts:16` |
 | `channel-link.ts` | The link records and the roster of who may answer from a chat | `actor`, `channel`, `state-root` | `answer`, `channel-signal`, `channel-slack`, `channel-telegram`, `channel-whatsapp` | `runtime/lib/channel-link.ts:16-20` |
 | `channel-approval.ts` | The file-backed index of every prompt a chat holds | `channel`, `needs-you`, `state-root` | `channel-signal`, `channel-slack`, `channel-telegram`, `channel-terminal`, `channel-whatsapp` | `runtime/lib/channel-approval.ts:15-20` |
 | `channel-queue.ts` | The durable outbound send queue and its drain | `channel`, `run-record`, `state-root` | `channel-signal`, `channel-slack`, `channel-telegram`, `channel-whatsapp`, `delivery` | `runtime/lib/channel-queue.ts:18-22` |
 | `channel-terminal.ts` | The terminal transport: a stdin line answers a prompt or sends a chat message | `answer`, `channel`, `channel-approval`, `conversation`, `request-queue` | no sibling | `runtime/lib/channel-terminal.ts:21-37` |
-| `channel-telegram.ts` | The Telegram transport: long polling, no public URL | `answer`, `channel`, `channel-approval`, `channel-link`, `channel-queue`, `conversation`, `request-queue`, `secrets` | no sibling | `runtime/lib/channel-telegram.ts:21-42` |
+| `channel-telegram.ts` | The Telegram transport: long polling, no public URL | `answer`, `channel`, `channel-approval`, `channel-link`, `channel-queue`, `conversation`, `request-queue`, `secrets` | no sibling | `runtime/lib/channel-telegram.ts:24-45` |
 | `channel-slack.ts` | The Slack transport: Socket Mode over one outbound socket | `answer`, `channel`, `channel-approval`, `channel-link`, `channel-queue`, `conversation`, `request-queue`, `secrets` | no sibling | `runtime/lib/channel-slack.ts:20-41` |
 | `channel-signal.ts` | The Signal transport: a local signal-cli daemon on loopback | `answer`, `channel`, `channel-approval`, `channel-link`, `channel-queue`, `conversation`, `request-queue`, `secrets` | no sibling | `runtime/lib/channel-signal.ts:30-52` |
 | `channel-whatsapp.ts` | The WhatsApp transport: a webhook listener bound to loopback | `answer`, `channel`, `channel-approval`, `channel-link`, `channel-queue`, `conversation`, `request-queue`, `secrets` | no sibling | `runtime/lib/channel-whatsapp.ts:25-47` |
@@ -241,8 +241,8 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 
 | Module | What it owns | Calls into | Called by | Evidence |
 |---|---|---|---|---|
-| `installer.ts` | The only module that writes a job file or calls `launchctl` | `actor`, `approval`, `cron-translator`, `definition`, `identity`, `label`, `plist-render`, `posture`, `repo-config`, `request-drain`, `routine`, `runner`, `skills`, `slot-accounting`, `state-root`, `switches`. Outside the library: `system-deep-loop` | `launchctl-print`, `status` | `runtime/lib/installer.ts:44-81` |
-| `plist-render.ts` | Renders a job file as text with absolute paths and pinned values | `actor`, `identity`, `state-root`. Types only: `cron-translator`, `repo-config` | `installer`, `runner` | `runtime/lib/plist-render.ts:24-29` |
+| `installer.ts` | The only module that writes a job file or calls `launchctl` | `actor`, `approval`, `cron-translator`, `definition`, `identity`, `label`, `plist-render`, `posture`, `repo-config`, `request-drain`, `routine`, `runner`, `skills`, `slot-accounting`, `state-root`, `switches`. Outside the library: `system-deep-loop` | `launchctl-print`, `status` | `runtime/lib/installer.ts:49-86` |
+| `plist-render.ts` | Renders a job file as text with absolute paths and pinned values | `actor`, `identity`, `state-root`. Types only: `cron-translator`, `repo-config` | `installer`, `runner` | `runtime/lib/plist-render.ts:26-31` |
 | `label.ts` | Builds and parses job labels and holds the reserved bot ids | `definition`, `repo-config` | `installer`, `runner`, `skill-proposal`, `status` | `runtime/lib/label.ts:12-15` |
 | `launchctl-print.ts` | Reads three fields from `launchctl print` and answers unknown for the rest | `installer` | `status` | `runtime/lib/launchctl-print.ts:16-18` |
 
@@ -272,7 +272,7 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 | `runtime/lib/event-intake.ts` and `runtime/lib/event-adapters.ts` | The loopback event listener and one adapter row per provider | `bots intake listen` | `[planned: event-intake]` |
 | `runtime/lib/run-history.ts` | Reads run records for the run list | `bots runs` | `[planned: record-provenance]` |
 
-**Calls the trust gates added.** The Telegram, Slack, WhatsApp and Signal transports call `mayStartFromChat` first, before the address check and before their one `enqueueFromCheckout(` call, so a chat line from an actor the roster does not name queues nothing and gets reply `M24`, or `M17` when the host has no roster, whatever bot it names (`runtime/lib/channel-telegram.ts:541`, `runtime/lib/channel-link.ts:121`). `dispatch.ts` wraps the request text of every queued request whose source is not `answer` in a request block, the label `REQUEST_UNTRUSTED_LABEL` and the escaped text (`runtime/lib/dispatch.ts:544`). `renderEventFields` is the only path from an event field to a prompt (`runtime/lib/request-record.ts:256`) `[built: trust-gates]`.
+**Calls the trust gates added.** The Telegram, Slack, WhatsApp and Signal transports call `mayStartFromChat` first, before the address check and before their one `enqueueFromCheckout(` call, so a chat line from an actor the roster does not name queues nothing and gets reply `M24`, or `M17` when the host has no roster, whatever bot it names (`runtime/lib/channel-telegram.ts:547`, `runtime/lib/channel-link.ts:121`). `dispatch.ts` wraps the request text of every queued request whose source is not `answer` in a request block, the label `REQUEST_UNTRUSTED_LABEL` and the escaped text (`runtime/lib/dispatch.ts:544`). `renderEventFields` is the only path from an event field to a prompt (`runtime/lib/request-record.ts:256`) `[built: trust-gates]`.
 
 **Files the recipe gallery added.** `assets/recipes/` holds five ready bot definitions, each a `BOT.md` and a `recipe.json`. `scripts/recipe-instantiate.cjs` fills one into `bots/<id>/BOT.md` or, with `--check`, runs `scripts/bot-check.cjs` on every recipe filled with its sample values. `/bots:create --recipe` copies one recipe and prints its operator commands without running them `[built: recipe-gallery]`. `first-run-setup.ts` reaching the folder through the recipe script stays planned, as the list below says.
 
@@ -346,7 +346,7 @@ A run folder is the one piece of bot state inside the Skilled tree: `.skilled/sk
 | `conversations/<id>.jsonl` | `conversation.ts` | `runtime/lib/conversation.ts:101` |
 | `receipts/<run id>/` | `runner.ts`, for the dispatch receipts | `runtime/lib/state-root.ts:285` |
 | `deliveries/` | `delivery.ts` | `runtime/lib/state-root.ts:295` |
-| `channels/config.json`, `channels/seen/`, `channels/listen-<channel>.lease` | `channel.ts` | `runtime/lib/channel.ts:664` |
+| `channels/config.json`, `channels/seen/`, `channels/listen-<channel>.lease` | `channel.ts` | `runtime/lib/channel.ts:681` |
 | `channels/links.json` and `operators.json` | `channel-link.ts` | `runtime/lib/channel-link.ts:398`, `runtime/lib/channel-link.ts:139` |
 | `channels/approvals.json` | `channel-approval.ts` | `runtime/lib/channel-approval.ts:306` |
 | `channels/queue/` and `channels/sent/` | `channel-queue.ts` | `runtime/lib/channel-queue.ts:305` |
@@ -492,7 +492,7 @@ Five paths carry almost everything the system does. Each one starts outside a bo
                               the drain runs it as a resumed run
 ```
 
-**Answer path (`bots answer`):** `answerVerb` calls `answerItem` with the surface `terminal` (`.skilled/bin/bots.cjs:704`). A transport calls the same function with the surface `channel` (`runtime/lib/channel-telegram.ts:515`). The answer is written before the resume is queued, so by the time a drain claims the request the item no longer holds the bot (`runtime/lib/answer.ts:269`, `runtime/lib/answer.ts:5`). The resume request is keyed by the item id, so answering twice stores it once (`runtime/lib/answer.ts:11`).
+**Answer path (`bots answer`):** `answerVerb` calls `answerItem` with the surface `terminal` (`.skilled/bin/bots.cjs:704`). A transport calls the same function with the surface `channel` (`runtime/lib/channel-telegram.ts:521`). The answer is written before the resume is queued, so by the time a drain claims the request the item no longer holds the bot (`runtime/lib/answer.ts:269`, `runtime/lib/answer.ts:5`). The resume request is keyed by the item id, so answering twice stores it once (`runtime/lib/answer.ts:11`).
 
 ### A message from a chat
 
@@ -516,13 +516,13 @@ Five paths carry almost everything the system does. Each one starts outside a bo
                                               the reply is queued to the same chat
 ```
 
-**Inbound path (`bots channel listen`):** a transport reads a message, resolves its link, then either answers a held prompt or queues one run (`runtime/lib/channel-telegram.ts:442`, `runtime/lib/channel-telegram.ts:491`, `runtime/lib/channel-telegram.ts:554`). A linked actor the roster no longer names gets reply `M24`, or `M17` when the host has no roster, and starts nothing (`runtime/lib/channel-telegram.ts:541`). The event id is the channel name and the message id, so a redelivered message is a duplicate (`runtime/lib/channel-telegram.ts:560`).
+**Inbound path (`bots channel listen`):** a transport reads a message, resolves its link, then either answers a held prompt or queues one run (`runtime/lib/channel-telegram.ts:446`, `runtime/lib/channel-telegram.ts:497`, `runtime/lib/channel-telegram.ts:560`). A linked actor the roster no longer names gets reply `M24`, or `M17` when the host has no roster, and starts nothing (`runtime/lib/channel-telegram.ts:547`). The event id is the channel name and the message id, so a redelivered message is a duplicate (`runtime/lib/channel-telegram.ts:566`).
 
 **Outbound path:** `delivery.ts` and the transports put each message into the send queue, and a drain sends every due entry once. An entry that may have landed is never resent (`runtime/lib/channel-queue.ts:305`, `runtime/lib/channel-queue.ts:597`).
 
 ### A scheduled fire
 
-launchd starts `bots run <id> --schedule-index <n>` with a pinned environment. The CLI accepts `--schedule-index` only when the job's fire marker is set (`.skilled/bin/bots.cjs:2280`). The runner names the slot the fire stood for, records it and then follows the fixed order above (`runtime/lib/slot-accounting.ts:149`, `runtime/lib/plist-render.ts:106`).
+launchd starts `bots run <id> --schedule-index <n>` with a pinned environment. The CLI accepts `--schedule-index` only when the job's fire marker is set (`.skilled/bin/bots.cjs:2280`). The runner names the slot the fire stood for, records it and then follows the fixed order above (`runtime/lib/slot-accounting.ts:149`, `runtime/lib/plist-render.ts:124`).
 
 ---
 
@@ -530,20 +530,20 @@ launchd starts `bots run <id> --schedule-index <n>` with a pinned environment. T
 
 ### The launchd jobs
 
-`installer.ts` is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl` (`runtime/lib/installer.ts:5`, `runtime/lib/installer.ts:343`). Every install reruns a preflight and refuses before it writes anything: the definition checker, the posture check, the stop switches and a run folder test (`runtime/lib/installer.ts:482`). A first install is held disabled until `bots enable` lifts the hold (`runtime/lib/installer.ts:12`, `runtime/lib/installer.ts:1223`).
+`installer.ts` is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl` (`runtime/lib/installer.ts:5`, `runtime/lib/installer.ts:389`). Every install reruns a preflight and refuses before it writes anything: the definition checker, the posture check, the stop switches and a run folder test (`runtime/lib/installer.ts:528`). A first install is held disabled until `bots enable` lifts the hold (`runtime/lib/installer.ts:12`, `runtime/lib/installer.ts:1287`).
 
 There are exactly three kinds of job today, and `parseLabel` accepts only these three label shapes (`runtime/lib/label.ts:150`).
 
 | Job | Label | Process it starts | When it starts | Evidence |
 |---|---|---|---|---|
-| Schedule job, one per schedule of a bot | `com.skilled.bots.<identity slug>.<bot id>.<index>` | `bots run <id> --schedule-index <n> --repo <path> --skilled-tree <path>` | On an interval or on calendar entries translated from the bot's cron string. Never at load | `runtime/lib/label.ts:102`, `runtime/lib/plist-render.ts:106`, `runtime/lib/plist-render.ts:233` |
-| Drain job, one per repository | `com.skilled.bots.<identity slug>.drain` | `bots drain --scheduled` | When a file lands in `requests/inbox/`, at most once every 60 seconds | `runtime/lib/label.ts:112`, `runtime/lib/plist-render.ts:122`, `runtime/lib/plist-render.ts:270`, `runtime/lib/installer.ts:91` |
+| Schedule job, one per schedule of a bot | `com.skilled.bots.<identity slug>.<bot id>.<index>` | `bots run <id> --schedule-index <n> --repo <path> --skilled-tree <path>` | On an interval or on calendar entries translated from the bot's cron string. Never at load | `runtime/lib/label.ts:110`, `runtime/lib/plist-render.ts:124`, `runtime/lib/plist-render.ts:266` |
+| Drain job, one per repository | `com.skilled.bots.<identity slug>.drain` | `bots drain --scheduled` | When a file lands in `requests/inbox/`, at most once every 60 seconds | `runtime/lib/label.ts:120`, `runtime/lib/plist-render.ts:140`, `runtime/lib/plist-render.ts:303`, `runtime/lib/installer.ts:134` |
 | Listener job, one per channel whose listener is installed | `com.skilled.bots.<identity slug>.listen-<channel>` | `bots channel listen <channel>` | Whenever the job loads, at login among others, and again after any exit, at most once every 60 seconds. A first install is held disabled | `runtime/lib/label.ts:131`, `runtime/lib/plist-render.ts:344`, `runtime/lib/plist-render.ts:364`, `runtime/lib/installer.ts:137` |
 
-- **Pinned environment.** A job file carries the state root, the identity and the operator name as fixed values, so a job never depends on a login shell (`runtime/lib/state-root.ts:44`, `runtime/lib/identity.ts:29`, `runtime/lib/actor.ts:31`). A schedule job also carries the fire marker that lets `--schedule-index` through (`runtime/lib/plist-render.ts:36`).
+- **Pinned environment.** A job file carries the state root, the identity and the operator name as fixed values, so a job never depends on a login shell (`runtime/lib/state-root.ts:44`, `runtime/lib/identity.ts:29`, `runtime/lib/actor.ts:31`). A schedule job also carries the fire marker that lets `--schedule-index` through (`runtime/lib/plist-render.ts:38`).
 - **Cron.** `cron-translator.ts` is the only cron reader. It turns a cron string into launchd calendar entries or an interval (`runtime/lib/cron-translator.ts:271`). A routine may not fire more often than every 900 seconds (`runtime/lib/routine.ts:45`).
-- **Reserved ids.** `drain`, `memory-proposals` and `skill-proposals` are not bot ids (`runtime/lib/label.ts:34`).
-- **Reads.** `bots status` joins the install records with three fields of `launchctl print` and answers unknown for the rest (`runtime/lib/launchctl-print.ts:108`, `runtime/lib/status.ts:491`).
+- **Reserved ids.** `drain`, `memory-proposals` and `skill-proposals` are not bot ids (`runtime/lib/label.ts:41`).
+- **Reads.** `bots status` joins the install records with three fields of `launchctl print` and answers unknown for the rest (`runtime/lib/launchctl-print.ts:108`, `runtime/lib/status.ts:504`).
 - **One listener job per channel.** `bots schedule install listen:<channel>` writes `installs/listen.<channel>.json` and a job that starts `bots channel listen <channel>`, the same command an operator runs in the foreground (`.skilled/bin/bots.cjs:1420`, `runtime/lib/installer.ts:113`) `[built: channel-health]`.
 
 **Planned jobs.** Each needs a label shape `parseLabel` does not accept today.
@@ -564,7 +564,7 @@ The queue is a set of sibling folders, and every state change is one rename (`ru
 - **Commit trigger.** `enqueueCommit` queues one request for each bot with a git-hook trigger, and only when `bots/config.json` sets `gitHookTrigger` (`runtime/lib/request-queue.ts:228`, `runtime/lib/definition.ts:29`).
 - **Orphans.** A claimed request with no live drain is quarantined at the start of the next pass, never run again (`runtime/lib/request-drain.ts:227`).
 - **Held bots.** A request for a bot with an open question is quarantined with the reason `held-needs-you`. It is not replayed when the question is answered. The answer's own resume request continues the work (`runtime/lib/request-drain.ts:101`).
-- **Back-off.** The scheduled drain backs off after a setup fault, so a broken setup does not spin (`runtime/lib/installer.ts:1640`).
+- **Back-off.** The scheduled drain backs off after a setup fault, so a broken setup does not spin (`runtime/lib/installer.ts:1705`).
 
 Planned: the drain gains the chain hook described in section 3 `[planned: declared-chain]`. A chain run is capped at eight steps and a step runs at most once. The drain process queues the next step. The bot child never does, because `bots enqueue` and `bots drain` stay refused inside a bot run.
 
@@ -614,18 +614,18 @@ Planned: a confirmed skill draft lands in its skill folder without the manual mo
 
 A conversation is an append-only file that belongs to the identity, so several bots can share one thread (`runtime/lib/conversation.ts:101`). Each human message is one run, and the drain appends exactly one bot message when that run is done or quarantined (`.skilled/bin/bots.cjs:972`, `runtime/lib/request-drain.ts:213`). The prompt carries at most the last 40 messages (`runtime/lib/conversation.ts:35`).
 
-A channel is a chat network a conversation can travel over. `channel.ts` defines the contract every transport fills and holds the channel config, the locks, the seen records and the listen lease (`runtime/lib/channel.ts:114`, `runtime/lib/channel.ts:664`).
+A channel is a chat network a conversation can travel over. `channel.ts` defines the contract every transport fills and holds the channel config, the locks, the seen records and the listen lease (`runtime/lib/channel.ts:115`, `runtime/lib/channel.ts:681`).
 
 | Transport | How it connects | Network side | Evidence |
 |---|---|---|---|
-| `channel-telegram.ts` | Long polling of the Bot API | Outbound only | `runtime/lib/channel-telegram.ts:49`, `runtime/lib/channel-telegram.ts:267` |
+| `channel-telegram.ts` | Long polling of the Bot API | Outbound only | `runtime/lib/channel-telegram.ts:52`, `runtime/lib/channel-telegram.ts:270` |
 | `channel-slack.ts` | Socket Mode over one outbound socket, with an app token and a bot token | Outbound only | `runtime/lib/channel-slack.ts:48`, `runtime/lib/channel-slack.ts:255` |
 | `channel-signal.ts` | A local `signal-cli` daemon | Loopback, `127.0.0.1:8080` | `runtime/lib/channel-signal.ts:59`, `runtime/lib/channel-signal.ts:194` |
-| `channel-whatsapp.ts` | A webhook listener that checks the signature header of each request | Loopback bind, `127.0.0.1:8787`. The operator supplies the public route today | `runtime/lib/channel-whatsapp.ts:54`, `runtime/lib/channel-whatsapp.ts:57`, `runtime/lib/channel-whatsapp.ts:786` |
+| `channel-whatsapp.ts` | A webhook listener that checks the signature header of each request | Loopback bind, `127.0.0.1:8787`. The operator supplies the public route today | `runtime/lib/channel-whatsapp.ts:54`, `runtime/lib/channel-whatsapp.ts:57`, `runtime/lib/channel-whatsapp.ts:791` |
 | `channel-terminal.ts` | Lines on stdin | None | `runtime/lib/channel-terminal.ts:180` |
 
 - **Listeners.** `bots channel listen <channel>` takes the listen lease, probes the transport, starts it and drains the send queue on a 60-second tick. One listener per channel can hold the lease (`.skilled/bin/bots.cjs:1509`, `.skilled/bin/bots.cjs:1572`, `.skilled/bin/bots.cjs:1556`).
-- **Links.** `bots channel link` prints a one-time code. A chat that sends the code back is linked to an actor, and a limited number of wrong codes locks the chat out (`runtime/lib/channel-link.ts:398`, `runtime/lib/channel-link.ts:596`, `runtime/lib/channel-link.ts:552`).
+- **Links.** `bots channel link` prints a one-time code. A chat that sends the code back is linked to an actor, and a limited number of wrong codes locks the chat out (`runtime/lib/channel-link.ts:398`, `runtime/lib/channel-link.ts:605`, `runtime/lib/channel-link.ts:552`).
 - **The roster.** `operators.json` names one owner and its members. `bots channel roster` is the only way to write it (`runtime/lib/channel-link.ts:139`, `runtime/lib/channel-link.ts:54`).
 - **Prompts in a chat.** A parked question sent to a chat is indexed, so a short reply can be matched to the item it answers (`runtime/lib/channel-approval.ts:306`, `runtime/lib/channel-approval.ts:538`).
 - **The send queue.** Every outbound message is a file with a state: queued, sending, delivered, failed or unknown. A message whose send may have landed is never sent again (`runtime/lib/channel-queue.ts:305`, `runtime/lib/channel-queue.ts:48`).
@@ -725,7 +725,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 - **sk-git.** A worktree bot's tree is numbered by the sk-git naming script, so bot trees and human trees share one sequence (`runtime/lib/isolation.ts:47`).
 - **sk-code.** The repository identity resolver is shared, so a bot and a human session agree on which repository they are in (`runtime/lib/repo-config.ts:78`).
 - **Connectors.** A run that names apps gets a connector config filtered to those apps (`runtime/lib/apps.ts:26`).
-- **The host.** `launchctl` and `plutil` through the installer's seams, the keychain through the vault and the desktop notifier through delivery (`runtime/lib/installer.ts:343`, `runtime/lib/secrets.ts:239`, `runtime/lib/delivery.ts:245`).
+- **The host.** `launchctl` and `plutil` through the installer's seams, the keychain through the vault and the desktop notifier through delivery (`runtime/lib/installer.ts:389`, `runtime/lib/secrets.ts:239`, `runtime/lib/delivery.ts:245`).
 
 **Planned integration.**
 
@@ -773,7 +773,7 @@ Every refusal prints `bots: child-write-refused`, with the verb named in most ca
 
 ### Other gates
 
-**Definition checker.** `scripts/bot-check.cjs` checks every `BOT.md`, every `bots/<workflow-id>.workflow.yaml` and `bots/config.json` against named invariants, using the runtime's own parsers. `/doctor:bots` runs it by hand and every schedule install runs it as part of the preflight (`scripts/bot-check.cjs:115`, `runtime/lib/installer.ts:610`). Command: `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>`.
+**Definition checker.** `scripts/bot-check.cjs` checks every `BOT.md`, every `bots/<workflow-id>.workflow.yaml` and `bots/config.json` against named invariants, using the runtime's own parsers. `/doctor:bots` runs it by hand and every schedule install runs it as part of the preflight (`scripts/bot-check.cjs:115`, `runtime/lib/installer.ts:661`). Command: `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>`.
 
 **Definition approval.** An unattended run refuses a definition or a config whose hash no operator approved (`runtime/lib/approval.ts:129`).
 

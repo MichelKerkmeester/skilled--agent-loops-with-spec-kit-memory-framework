@@ -281,7 +281,7 @@ The screen draws groups, rows, items and routines in payload order, and never re
 
 ### Fields
 
-"Today" in the producer column means the key ships now, read from `StatusReport`, `BotStatusRow`, `ListenerStatusRow`, `LastRun`, `ItemStatusRow` and `LaunchdPrint`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:42-114] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:140-148] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/launchctl-print.ts:30-39] The real payload is pretty-printed with two-space indent. [SOURCE: .skilled/bin/bots.cjs:386-388]
+"Today" in the producer column means the key ships now, read from `StatusReport`, `BotStatusRow`, `ListenerStatusRow`, `LastRun`, `ItemStatusRow` and `LaunchdPrint`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:43-116] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:151-159] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/launchctl-print.ts:30-39] The real payload is pretty-printed with two-space indent. [SOURCE: .skilled/bin/bots.cjs:386-388]
 
 | Key | Type | Null | Format | Producer | Drawn by |
 |-----|------|------|--------|----------|----------|
@@ -319,7 +319,7 @@ Bot row (`kind` is `bot`):
 | `lastRun.delivery` | array of `{channel, state}` | no | | today | not drawn |
 | `lastRun.branch`, `.worktreePath` | string | yes | | packet 004 | not drawn [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md:55] |
 
-Item row (`kind` is `needs-you`): `kind`, `identity`, `itemId`, `botId`, `runId`, `state` (`needs-you` or `expired`), `createdAt`, `expiresAt`. All are non-null strings, the two times ISO 8601 UTC. None is drawn. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:90-99]
+Item row (`kind` is `needs-you`): `kind`, `identity`, `itemId`, `botId`, `runId`, `state` (`needs-you` or `expired`), `createdAt`, `expiresAt`. All are non-null strings, the two times ISO 8601 UTC. None is drawn. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:92-101]
 
 ### Derived strings
 
@@ -692,7 +692,7 @@ What each exit means, from the code for `status` and `inbox`, and from packet 00
 |------|------|--------------|--------|
 | 0 | a good read | empty | [SOURCE: .skilled/bin/bots.cjs:386-391] |
 | 0 | inbox read with an unreadable item file | one `bots: read failed: item <id>` line per item, the good items still printed | [SOURCE: .skilled/bin/bots.cjs:2258] |
-| 1 | the status index cannot be opened, read or built | under `--json`, the one-line error object of `contracts/cli-json.md` section 5. Without `--json`, `bots: <reason>: <detail>` followed by the rebuild hint `run bots status --rebuild` | [SOURCE: .skilled/bin/bots.cjs:1852] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:323] |
+| 1 | the status index cannot be opened, read or built | under `--json`, the one-line error object of `contracts/cli-json.md` section 5. Without `--json`, `bots: <reason>: <detail>` followed by the rebuild hint `run bots status --rebuild` | [SOURCE: .skilled/bin/bots.cjs:1852] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:336] |
 | 1 | the status modules failed to load | `bots: the status modules did not load: <message>` | [SOURCE: .skilled/bin/bots.cjs:352-354] |
 | 1 | the needs-you folder cannot be listed | `bots: read failed: the needs-you folder (<error>); open items may be hidden` | [SOURCE: .skilled/bin/bots.cjs:2210] |
 | 1 | an uncaught error | `bots: <message>` | [SOURCE: .skilled/bin/bots.cjs:541-546] |
@@ -715,7 +715,7 @@ The frames' `index locked` line is the fixture's `fail-<verb>` text for every ve
 
 Decision A2: the runtime brings the status index up to date on every read the screen polls, the screen never rebuilds, and it draws no refresh key. Packet phase 001-activity-and-actor owns the runtime half.
 
-**Why it is needed.** An existing index is never rebuilt by `status`: its run rows stay as they are, and only a stale identity's item rows are refreshed. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:363-366] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:335-338] So a run that finishes while the screen is open would never appear in Activity at a 5-second poll.
+**Why it is needed.** An existing index is never rebuilt by `status`: its run rows stay as they are, and only a stale identity's item rows are refreshed. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:376-379] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:348-351] So a run that finishes while the screen is open would never appear in Activity at a 5-second poll.
 
 **Which verbs it touches.** Only two of the four read the index.
 
@@ -736,7 +736,7 @@ Decision A2: the runtime brings the status index up to date on every read the sc
 4. Record the stamp read in step 1 with `recordGeneration`, and write `updatedAt`. Every step after the stamp read, steps 2 to 4, runs in one transaction, so two verbs polling together cannot record a generation whose rows the other has not written. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:349-350]
 5. Never apply retention and never rebuild on this path. A successful refresh writes nothing to stderr, or the screen would draw it in the status row (section 9).
 
-An identity whose stamp did not move costs one stamp read, which status already pays. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:326-332] The runner writes the stamp each time it writes a terminal record. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:409-412] After the rule, `stale` is true only when a refresh could not complete, for example a locked index, and `bots status --rebuild` stays the one full rebuild.
+An identity whose stamp did not move costs one stamp read, which status already pays. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:339-345] The runner writes the stamp each time it writes a terminal record. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:409-412] After the rule, `stale` is true only when a refresh could not complete, for example a locked index, and `bots status --rebuild` stays the one full rebuild.
 
 The rewrite gap is closed by packet 001 (`001-activity-and-actor/design/data-model.md` section 6). A record is rewritten under the same id after its terminal write, by delivery and by the answer's `answeredBy` stamp, and neither rewrite changes a summary field. `indexRunRecord` keeps an existing run row and replaces its delivery rows, so step 2 passes every listed record through it and needs no insert-or-replace.
 
@@ -762,7 +762,7 @@ Two rules belong here because they decide what the screen reads next.
 | Every payload is an object with a top-level `version`, and `routines` becomes `{"version", "routines"}` instead of a bare array | A bare array has no place for a version or a later sibling key, and the other three verbs are already objects. Packet 002's criteria test a bare array today, so section 13.2 changes them |
 | An absent `version` reads as `1` | `status` ships without it, and a screen built today must read it |
 | `updatedAt` on the status report, and the header ages it, not `builtAt` | With refresh on read `builtAt` stays at the last full build, so `index 9h ago` would be drawn over an index that is current. `builtAt` keeps its meaning |
-| Packet 001 names a source for `working`, `scheduled` and `recurring` rows, and computes a next fire | The runner writes a record only at its terminal write and the installer never computes a next fire, so the index cannot hold an in-flight run or a future fire [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:409-412] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:93-94] |
+| Packet 001 names a source for `working`, `scheduled` and `recurring` rows, and computes a next fire | The runner writes a record only at its terminal write and the installer never computes a next fire, so the index cannot hold an in-flight run or a future fire [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:409-412] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:139-140] |
 | `schedule` on every activity row, a string or null | `every 6h` on a `recurring` row had no source key. The six row keys carry no period [SOURCE: research/fable-review-1.md:37]. A phrase rendered by the runtime keeps cron parsing out of the screen (A6) |
 | A future `at` on `scheduled` and `recurring` rows, and no new key for `in 3h` | `at` already exists, and a row that has not run has no past event to report |
 | A null `runId` on `scheduled` and `recurring` rows, a nullable `actor` on every row | A lined-up row has no run yet, and a record written before packet 001 has no actor [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, section "6. RISKS & DEPENDENCIES"] |
@@ -805,7 +805,7 @@ Line numbers are from the tree at commit `69ecfd0b1f9`. Paths are relative to `s
 | REQ-011 | `bots status --json` and `bots activity --json` bring the status index up to date before they answer. For each identity whose generation stamp is ahead of the one the index consumed, the read reads the stamp, then passes every run record of the identity through `indexRunRecord`, which inserts the ones not yet in the index and refreshes the delivery rows of the rest, replaces the identity's item rows through `refreshItemRows`, records the stamp it read and writes `updatedAt`, every step after the stamp read in one transaction. The read never applies retention, never rebuilds the whole index and writes nothing to stderr when it succeeds. `bots status --json` also carries `version` and `updatedAt`. The rule is `003-terminal-screen/002-architecture-and-contracts/design/contracts.md` section 10 |
 ```
 
-**4. `spec.md`, a second new P0 row, after the REQ-011 row.** The index holds terminal run records and needs-you items only, so three of the seven groups have no index source today. The runner writes a run record only at its terminal write [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:409-412], and the installer computes no next fire: "The next fire time is never computed: no launchd surface reports it." [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:93-94] Insert:
+**4. `spec.md`, a second new P0 row, after the REQ-011 row.** The index holds terminal run records and needs-you items only, so three of the seven groups have no index source today. The runner writes a run record only at its terminal write [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:409-412], and the installer computes no next fire: "The next fire time is never computed: no launchd surface reports it." [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:139-140] Insert:
 
 ```text
 | REQ-012 | `bots activity` names the source of each group's rows. `needs_you`, `done`, `stopped` and `failed` come from the status index. `working` comes from a run in flight, read from the bot's held lease or the run's liveness evidence, never from the index, which holds terminal records only. `scheduled` comes from a queued run request not yet claimed, and from an installed cron schedule's next fire. `recurring` comes from each installed cron schedule. A next fire is computed from the cron expression in the machine's local time and written as an ISO 8601 UTC instant, because no launchd surface reports one |

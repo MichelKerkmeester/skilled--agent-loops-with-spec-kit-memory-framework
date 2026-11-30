@@ -473,7 +473,7 @@ File: `<identity>/channels/links.json`, written only by `channel-link.ts`. [SOUR
 | `codes` | object keyed by channel name, each `{code, actor, expiresAt, failures}`, `code` six digits | no | 011 | 011 | `{}` |
 | `lockouts` | object keyed `<channel>:<chatId>`, each `{failures, lockedUntil}` | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, REQ-004] | 011 | `{}` |
 
-A code expires five minutes after it is issued and is removed on first use, and `bots channel unlink` drops the channel's pending code while a lockout stays. Five failures from one chat set `lockedUntil` to 300 s ahead. Failures counted per actor after a link (`answer-not-approver`) live in the approval index, not here. `codes.<channel>.failures` counts the wrong codes sent against that pending code from every chat of the channel, and the code is removed when the count reaches five. A missing or invalid count reads as `0`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:237] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:654]
+A code expires five minutes after it is issued and is removed on first use, and `bots channel unlink` drops the channel's pending code while a lockout stays. Five failures from one chat set `lockedUntil` to 300 s ahead. Failures counted per actor after a link (`answer-not-approver`) live in the approval index, not here. `codes.<channel>.failures` counts the wrong codes sent against that pending code from every chat of the channel, and the code is removed when the count reaches five. A missing or invalid count reads as `0`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:237] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:663]
 
 Sample: `fixtures/channel-links.json`.
 
@@ -523,7 +523,7 @@ Sample: `fixtures/channel-queue-entry.json`. Its `text` is the M02 golden of `01
 
 ### Sent record
 
-File: `<identity>/channels/sent/<channel>/<sha256 of the platform message id>.json`, written by `writeSentRecord` before the next chunk is sent, so a platform's later failure report for that id finds its queue entry. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:607] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:617] The provider id is hashed, so no provider id reaches a path. Only the WhatsApp transport writes one, once per chunk. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:981]
+File: `<identity>/channels/sent/<channel>/<sha256 of the platform message id>.json`, written by `writeSentRecord` before the next chunk is sent, so a platform's later failure report for that id finds its queue entry. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:607] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:617] The provider id is hashed, so no provider id reaches a path. Only the WhatsApp transport writes one, once per chunk. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:986]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
