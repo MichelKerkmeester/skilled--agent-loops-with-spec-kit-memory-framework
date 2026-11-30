@@ -35,7 +35,7 @@
       "goal"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -55,8 +55,8 @@
       ".skilled/commands/doctor/assets/doctor-bots-presentation.txt",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-      "lib/README.md",
-      ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts"
+      "evidence/review.md",
+      "lib/README.md"
     ],
     "entities": [
       {
@@ -168,9 +168,9 @@
         "source": "derived"
       },
       {
-        "name": "routine.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
         "source": "derived"
       },
       {
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An operator cannot declare a workflow today",
     "created_at": "2026-11-29T18:41:01Z",
-    "last_save_at": "2026-11-30T19:34:35.603Z",
+    "last_save_at": "2026-11-30T20:06:31.976Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f238be60705f8eb8ddb322854c4b0d18ddd1144cf0f12555ff385aa09ee2e047",
+    "source_fingerprint": "sha256:843306ef71250e64a4b32c54910050ab286cc9f8b802a60adacf79dc2d90462f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e17be4af4bee82d5a5677e5567fb9fb0f74a0e6b4b56861d81abb1699d560cd0",
+      "spec.md": "c2ffc626cd9f0ba397b75e6d7d5916e979591ed170568d1cf0ac09255ea5b8df",
       "plan.md": "43229fcff98ca68fd05d83feb3712de25ea4fbbc8039e57f60470a2343f3e84d",
-      "tasks.md": "779103f794503d1044042f1db2f5281ac26ef8a0c113d8e85d4f2c38a3f25411",
-      "implementation-summary.md": "4a6c79d36092028b4592316e74cc82cc490e6b7ef716a24308234f40da634b20"
+      "tasks.md": "6684042c5af30753b887b01324f112e03763e3602fc92eae3b22ec0a9855c8e7",
+      "implementation-summary.md": "4c6db338c36a0d6277cbbbdf0493350be48a4e0966136abad72f85a21de4e7d0"
     },
     "last_active_at": null
   }

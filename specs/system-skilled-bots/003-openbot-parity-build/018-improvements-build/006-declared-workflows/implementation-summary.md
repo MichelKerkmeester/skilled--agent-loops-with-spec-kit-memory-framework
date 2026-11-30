@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 6: nothing is built yet."
+description: "What phase 6 built: the workflow file, its check through the one checker, the bots workflow check verb and the event start."
 trigger_phrases:
   - "declared workflows implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows"
-    last_updated_at: "2026-11-29T18:41:02Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017 and Depends on have merged"
+    last_updated_at: "2026-11-30T21:30:00Z"
+    last_updated_by: "018-006-unit-orchestrator"
+    recent_action: "Fixed every r1 finding and closed the phase"
+    next_safe_action: "Narrow r2 re-review of the r1 fix commits"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-006-declared-workflows"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 006-declared-workflows |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-11-30 |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+The phase is built. A repository may now hold `bots/<workflow-id>.workflow.yaml` files beside its bots, the definition checker reads them under seven hard ids and two advisories, `bots workflow check` prints only their lines, and a bot may declare a ClickUp event start. No step starts a run.
 
 ### Phase 6: declared-workflows
 
@@ -56,13 +56,13 @@ This phase lets you declare a workflow file, its steps and an event start, and c
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/runtime/lib/workflow.ts`, `.skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts` | Planned | The workflow file reader and its tests |
-| `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts`, `routine.ts`, `request-record.ts` | Planned | The read verb, the `event` trigger kind and the event start |
-| `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs`, `fixtures/workflow-*`, `.skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts`, `definition.vitest.ts`, `routine.vitest.ts` | Planned | The `workflow.*` checks, one fixture per hard id and the row tests |
-| `.skilled/skills/system-skilled-bots/assets/bot-template.txt`, `.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md` | Planned | The step and its precheck |
-| `.skilled/commands/doctor/bots.md`, `.skilled/commands/doctor/assets/doctor-bots-presentation.txt` | Planned | The workflow findings block |
-| `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `cli-json.md`, `refusals.md` | Planned | The event start fields, the verb's output and its refusal |
-| `.skilled/skills/system-skilled-bots/runtime/lib/README.md` | Planned | The new `workflow.ts` |
+| `.skilled/skills/system-skilled-bots/runtime/lib/workflow.ts`, `.skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts` | Built | The workflow file reader and its tests |
+| `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts`, `routine.ts`, `request-record.ts` | Built | The read verb, the `event` trigger kind and the event start |
+| `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs`, `fixtures/workflow-*`, `.skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts`, `definition.vitest.ts`, `routine.vitest.ts` | Built | The `workflow.*` checks, one fixture per hard id and the row tests |
+| `.skilled/skills/system-skilled-bots/assets/bot-template.txt`, `.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md` | Built | The step and its precheck |
+| `.skilled/commands/doctor/bots.md`, `.skilled/commands/doctor/assets/doctor-bots-presentation.txt` | Built | The workflow findings block |
+| `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `cli-json.md`, `refusals.md` | Built | The event start fields, the verb's output and its refusal |
+| `.skilled/skills/system-skilled-bots/runtime/lib/README.md` | Built | The new `workflow.ts` |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -70,7 +70,7 @@ This phase lets you declare a workflow file, its steps and an event start, and c
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. Z4 fills this section after the build.
+Workers on cli-devin and cli-pi wrote every code and doc change from one-change briefs, and the orchestrator verified each result before committing it. The build ran in three waves, a Fable medium pre-review fixed eight findings, the surface turn added the verb, the contracts and the page sync, and a Fable medium review round fixed eleven more. `evidence/review.md` holds each finding with its commit and its revert proof.
 
 Base: afe33607c635d14e5f25215c5c313c38866d63d3
 
@@ -100,6 +100,10 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 9 | The `lib/README.md` module count stays `32` | My brief told the worker to raise the count by one, and it wrote `33`. The table already held 48 rows and the folder holds 52 `.ts` files at `d94aef618c7`, so neither number is true. A follow-up brief restored `32`, and the drift is left as a known limitation rather than fixed outside this phase |
 | 10 | Four follow-up briefs corrected what the first surface briefs wrote | The verb block landed between `uiVerb`'s comment and `uiVerb`, because my brief said to insert it directly before the function. `bot-definition.md` said `bots schedule install` always refuses an event start, but `installer.ts:645` lets a full-access install record the grant. `records.md` and this summary named a ClickUp key shape no built producer writes. The playbook sentence named the checkout where the advisories read the state root |
 | 11 | The orchestrator updated `tasks.md` and this summary | They record the surface turn's evidence, which the orchestrator ran |
+| 12 | The `oneLine` class is written with `\u2028\u2029` escapes | The review gave the class with the two raw characters. The escapes match the same characters and keep invisible bytes out of the source |
+| 13 | `workflow.vitest.ts` was committed in three steps from staged versions | It held hunks from three findings. Each version was built in the scratchpad and staged with `git hash-object` and `update-index`, so the working tree never changed and the last commit equals the final file |
+| 14 | The surface handoff said the install preflight would not refuse a broken workflow file. That was wrong | `installer.ts:610` runs the checker and refuses on any non-zero exit, so a broken workflow file fails `bots schedule install` as `checker-failed` |
+| 15 | The orchestrator wrote `evidence/review.md`, the acceptance evidence and this close | Z4 is the orchestrator's task, and the coordinator asked for the review record from the pre-review and round one |
 
 ### Pre-review fixes
 
@@ -140,6 +144,24 @@ The merged head `d94aef618c7` passed before any surface brief: the locked runtim
 | Z1 | cli-devin and cli-pi, six briefs | Feature catalog, scripts README, creation router checklist, hub README, `SKILL.md`, commands README, the checker playbook scenario and the status reference. Playbook validator `scenarios=58 violations=0`. No keyword, trigger phrase or routing word was added |
 | Z5 | cli-devin for `ARCHITECTURE.md`, cli-pi for the map | `[planned: declared-workflows]` prints nothing in either file. The map's workflow file box, its arrow, its key item and its table row read built |
 
+### Review round one fixes
+
+Round one read `afe33607c63..0e6b7ba20e0` and returned revise with 1 P1 and 10 P2. Every finding is its own commit. Each code fix was proven by reverting it in place and running its test, then restoring the file.
+
+| Finding | Commit | Executor | Revert proof |
+|---------|--------|----------|--------------|
+| P1 a line separator hid a FAIL line | `ce7b5c32588` | cli-pi for the checker, cli-devin for the verb patterns and test | The old `oneLine` class fails `forging a line`. The old class with the two old patterns fails `fails a file whose message carries a line separator`. The patterns alone survive, a second layer behind `oneLine` |
+| P2 a FIFO hung the read | `ee791645e26` | cli-devin | Without the regular-file check the `mkfifo` test never finishes, and a 90 second alarm ends it with exit 142 |
+| P2 rule 3 of `cli-json.md` | `6e5de13e655` | cli-devin | Prose |
+| P2 the catalog overview trigger list | `4dade9f3e5d` | cli-pi | Prose |
+| P2 the routine page event phrase | `d0dc6a604e2` | cli-pi | Prose |
+| P2 the checker page sources | `c0cd0122e67` | cli-pi | Prose |
+| P2 the test README rows | `983349533a7` | cli-devin | Prose |
+| P2 the architecture verb count and two statements | `014db974da6` | cli-pi | Prose |
+| P2 the doctor bots command ids | `e65b7aa548f` | cli-devin | Prose |
+| P2 the three event start limits | `26ef2e5d32f` | cli-pi | Dropping the type length check, dropping the `equals` length check and widening the path pattern each fail `checks the event types and the one field` |
+| P2 the mapping check, the subverb check and the non-strict run | `7573ad2ebd2` | cli-devin | Dropping the mapping check, dropping the subverb check and passing `--strict` each fail their test |
+
 ### Shapes the briefs fixed
 
 | Item | Shape |
@@ -174,14 +196,17 @@ The merged head `d94aef618c7` passed before any surface brief: the locked runtim
 
 | Check | Result |
 |-------|--------|
-| Runtime suite, locked: `bash suite-lock.sh $RT npm test` | 60 files, 946 tests passed, exit 0, on the surface turn's tree |
+| Runtime suite, locked: `bash suite-lock.sh $RT npm test` | 60 files, 949 tests passed, exit 0, on the tree committed as `7573ad2ebd2` |
 | Type check: `npm run typecheck` in `$RT` | exit 0 |
 | Row filters: `vt workflow.vitest.ts WF-03`, `WF-05`, `"WF-05 precheck gate"` | each prints `1` |
 | REQ-008: `SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 \| rg -c 'child-write-refused'` | prints nothing |
 | Playbook: `validate-playbook-package.cjs --package $SK/manual-testing-playbook` | `PASS` with `scenarios=58` and `violations=0` |
 | Z5: `rg -c -F '[planned: declared-workflows]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` | prints nothing |
-| Crate suite | Not rerun after the surface turn, which touched no crate file. On the merged head every `test result` line read `ok` with 0 failed |
-| Goal criteria and acceptance rows | Z4 runs them at close |
+| Crate suite | Not rerun after the merge, because no crate file changed. On the merged head every `test result` line read `ok` with 0 failed |
+| Intent signals: `generate-router-intent-signals.cjs --check --hub system-skilled-bots` | `RESULT: PASSED`, missing 0 and orphans 0 |
+| Compiled routes: `compiled-route-sync.cjs --check` | all 9 hubs resolve and all 69 served copies match |
+| Mirrors: the seven sync checks and the two doctor mirror checks | each exits 0 |
+| Goal criteria and acceptance rows | Every completion criterion holds and all 14 acceptance rows read `Met` with the evidence in their Verification cells |
 <!-- /ANCHOR:verification -->
 
 ---
