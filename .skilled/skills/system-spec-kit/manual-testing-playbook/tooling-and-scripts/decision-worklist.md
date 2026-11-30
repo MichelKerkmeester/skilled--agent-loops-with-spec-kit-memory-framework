@@ -1,7 +1,7 @@
 ---
 title: "497 -- Decision worklist lists open decisions"
 description: "This scenario validates that the decision worklist lists the unlinked, missing and empty operator decisions of a throwaway packet in that order, leaves out the resolved one, and counts each verdict."
-version: 1.0.0.0
+version: 1.0.1.0
 id: tooling-and-scripts-decision-worklist
 ---
 
@@ -28,7 +28,7 @@ Operators scaffold a Level 3 packet with its decision record, add four operator 
 - Preconditions: A checkout with Node, bash and awk on PATH, and a built `.skilled/skills/system-spec-kit` so `create.sh` runs. The scenario needs no network.
 - Expected execution process: Scaffold one Level 3 packet with its lazy addons, add four rows to the `operator-decisions` table, run the worklist on the throwaway track, then read its `ROW`, `COUNT`, `CHECKED` and `NOTE` lines.
 - Expected signals: The scaffold prints the packet path and the scaffold's `T001` task line. The table holds four Q rows. The worklist prints three `ROW` lines in the order Q001, Q003, Q004, three `COUNT` lines of 1, `CHECKED` with 4 and 1, and a last line that starts `NOTE`.
-- Desired user-visible outcome: The operator sees the three open decisions with their packet, unlinked first, and a total for each kind.
+- Desired user-visible outcome: The operator sees the three open decisions with their packet, unlinked first, and a total for each verdict.
 - Pass/fail: PASS if the three `ROW` lines appear in that order, Q002 is absent, each count is 1 and the last line starts `NOTE`. FAIL if Q002 appears, a row is missing, the order differs or the script exits non-zero.
 
 ---
