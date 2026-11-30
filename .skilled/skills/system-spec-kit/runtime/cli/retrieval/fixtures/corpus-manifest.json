@@ -1,5 +1,5 @@
 {
-  "corpusHash": "b89ad5bde117e946ea3fb896218985f26db11795d717b918cb89eb64e9429342",
+  "corpusHash": "e8aefdb2c9d03e4cc0fd156013634d969b5cf50c0f8518150adf948e0a814d84",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30154,
+  "includedPathCount": 30155,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -13500,6 +13500,7 @@
     "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/review-archive/20261020T164213Z/fanout-attribution.md",
     "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/review-archive/20261020T164213Z/review-report.md",
     "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/spec.md",
+    "specs/hooks-plugins-extensions/session-handover/003-relaunch-from-repo-root/decision-record.md",
     "specs/hooks-plugins-extensions/session-handover/003-relaunch-from-repo-root/goal.md",
     "specs/hooks-plugins-extensions/session-handover/003-relaunch-from-repo-root/implementation-summary.md",
     "specs/hooks-plugins-extensions/session-handover/003-relaunch-from-repo-root/plan.md",
@@ -30186,7 +30187,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "ee252487ae4e6c9ab5af6e5ceed1b527888acea3a8e748df1fa6ddd205d7fec3",
+  "manifestHash": "c8572bd8ad308f94e33c5d6694b3ba54f45ab14b85617ae267947c13cf521db4",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [

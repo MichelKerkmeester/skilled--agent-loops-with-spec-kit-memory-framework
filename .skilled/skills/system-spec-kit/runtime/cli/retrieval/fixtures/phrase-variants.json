@@ -1,5 +1,5 @@
 {
-  "manifestHash": "ee252487ae4e6c9ab5af6e5ceed1b527888acea3a8e748df1fa6ddd205d7fec3",
+  "manifestHash": "c8572bd8ad308f94e33c5d6694b3ba54f45ab14b85617ae267947c13cf521db4",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -897,6 +897,9 @@
     ],
     "003 readme cluster update tasks": [
       "003 readme cluster update tasks"
+    ],
+    "003 relaunch from repo root operator decisions": [
+      "003-relaunch-from-repo-root operator decisions"
     ],
     "003 release readiness deep review audits changelog index": [
       "003-release-readiness-deep-review-audits changelog index"
