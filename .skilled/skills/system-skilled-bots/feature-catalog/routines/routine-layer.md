@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots routines"
   - "routine block"
   - "until outcome"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Routine layer
@@ -51,7 +51,7 @@ The tenth failure writes one needs-you item asking `This bot failed 10 runs in a
 
 `bots routines` lists every bot in the checkout that carries a routine block, one tab-separated row each: the bot id, the first start phrased for a person, `does`, the outcome, when the outcome was reached, the switch it reads as and its failure streak. `bots routines --json` prints the same rows as one document carrying `botId`, `what`, `starts` with their summaries, `does`, `until`, `untilMetAt`, `failureStreak` and `switch`.
 
-A start is phrased as `by hand`, `on commit`, `on queue <name>`, `every 6h`, `every 15m`, `daily 09:00` or `weekdays 09:00`, and a cron the table cannot phrase prints a dash rather than a guess. The switch reads `fatigued`, `disabled`, `completed`, `paused` or `enabled`, the first that applies. A bot with no routine block is not a row, and an empty checkout prints `bots: no routines` with one teaching line under it and exits 0. A routine state file that does not read prints `bots: read failed: routine state <id>` on stderr while its row still prints, with `unknown` where the time the outcome was met would be. When a read failed and no row prints, no empty line prints.
+A start is phrased as `by hand`, `on commit`, `on queue <name>`, `on <source> <events>` for an event start, such as `on clickup taskStatusUpdated`, `every 6h`, `every 15m`, `daily 09:00` or `weekdays 09:00`, and a cron the table cannot phrase prints a dash rather than a guess. The switch reads `fatigued`, `disabled`, `completed`, `paused` or `enabled`, the first that applies. A bot with no routine block is not a row, and an empty checkout prints `bots: no routines` with one teaching line under it and exits 0. A routine state file that does not read prints `bots: read failed: routine state <id>` on stderr while its row still prints, with `unknown` where the time the outcome was met would be. When a read failed and no row prints, no empty line prints.
 
 ---
 
