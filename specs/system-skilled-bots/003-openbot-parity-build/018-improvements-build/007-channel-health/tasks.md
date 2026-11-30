@@ -76,7 +76,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit this child waits for by behaviour, `018.017`, `018.001` and `018.002`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [x] T000 Confirm every unit this child waits for by behaviour, `018.017`, `018.001` and `018.002`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report. Done by the orchestrator: no executor is named for it. Base `afe33607c63`, `rg -c listenLeaseFile` printed `3`, `rg -c KeepAlive` printed nothing.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -84,10 +84,10 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] `installer.ts` and `plist-render.ts` (IO-13), in `$RT/lib/installer.ts`, `$RT/lib/plist-render.ts`, `$RT/lib/label.ts` and `$RT/tests/installer.vitest.ts`. Verify: REQ-002 `vt installer.vitest.ts IO-13` prints `1`.
-- [ ] T002 [W1] [P] `channel.ts` lease read and receipt line (IO-13, IO-19), in `$RT/lib/channel.ts`. Verify: REQ-006 `vt channel-conformance.vitest.ts IO-19` prints `1`, the receipt line T002 builds.
-- [ ] T003 [W1] [P] `channel-link.ts` warning (IO-20), in `$RT/lib/channel-link.ts` and `$RT/tests/channel-link.vitest.ts`. Verify: REQ-004 `vt channel-link.vitest.ts IO-20` prints `1`.
-- [ ] T004 [W1] [P] The four transports' receipt call (IO-19), in `$RT/lib/channel-slack.ts`, `$RT/lib/channel-telegram.ts`, `$RT/lib/channel-signal.ts`, `$RT/lib/channel-whatsapp.ts` and `$RT/tests/channel-conformance.vitest.ts`. Verify: REQ-006 `vt channel-conformance.vitest.ts IO-19` prints `1`, the four transports' call T004 adds.
+- [x] T001 [W1] [P] `installer.ts` and `plist-render.ts` (IO-13), in `$RT/lib/installer.ts`, `$RT/lib/plist-render.ts`, `$RT/lib/label.ts` and `$RT/tests/installer.vitest.ts`. Verify: REQ-002 `vt installer.vitest.ts IO-13` prints `1`. Printed `1` (Vibe: label.ts and installer.ts and the test, cli-devin: plist-render.ts).
+- [x] T002 [W1] [P] `channel.ts` lease read and receipt line (IO-13, IO-19), in `$RT/lib/channel.ts`. Verify: REQ-006 `vt channel-conformance.vitest.ts IO-19` prints `1`, the receipt line T002 builds. Printed `1` (cli-pi).
+- [x] T003 [W1] [P] `channel-link.ts` warning (IO-20), in `$RT/lib/channel-link.ts` and `$RT/tests/channel-link.vitest.ts`. Verify: REQ-004 `vt channel-link.vitest.ts IO-20` prints `1`. Printed `1` (Vibe).
+- [ ] T004 [W1] [P] The four transports' receipt call (IO-19), in `$RT/lib/channel-slack.ts`, `$RT/lib/channel-telegram.ts`, `$RT/lib/channel-signal.ts`, `$RT/lib/channel-whatsapp.ts` and `$RT/tests/channel-conformance.vitest.ts`. Verify: REQ-006 `vt channel-conformance.vitest.ts IO-19` prints `1`, the four transports' call T004 adds. Open: the Telegram, Slack and Signal briefs and their test are built and `vt channel-conformance.vitest.ts IO-19` prints `1` over those three. The WhatsApp brief is parked until 018.003 merges.
 - [ ] T005 [W2] [P] `status.ts` and `bots.cjs`, four briefs (IO-13, IO-10, IO-35), in `$RT/lib/status.ts` and `$B`. Verify: REQ-001 `vt cli-channel.vitest.ts IO-13` prints `1`, REQ-005 `vt cli-channel.vitest.ts IO-10` prints `1` and REQ-007 `vt cli-channel.vitest.ts IO-35` prints `1`.
 - [ ] T006 [W2] [P] `cli-channel` tests (IO-13, IO-10, IO-35), in `$RT/tests/cli-channel.vitest.ts`. Verify: REQ-001 `vt cli-channel.vitest.ts IO-13` prints `1`, REQ-005 `vt cli-channel.vitest.ts IO-10` prints `1` and REQ-007 `vt cli-channel.vitest.ts IO-35` prints `1`, the tests T006 writes.
 - [ ] T007 [W3] [P] The crate header and both `status.json` copies (IO-13), in `$CR/src/view/header.rs`, `$CR/src/model.rs`, `$CR/tests/render_keys.rs`, `$CR/tests/fixtures/payloads/status.json` and `$P/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json`. Verify: REQ-003 `ct io_13_` prints at least `1`, and `diff` of the two `status.json` copies prints nothing.

@@ -14,7 +14,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { answerItem } from '../lib/answer.js';
 import { actionIdFor, answerFromChat } from '../lib/channel-approval.js';
-import { pairChat, readLinks, readRoster, resolveLink, rosterAdd, rosterRemove, startLink, unlinkChannel } from '../lib/channel-link.js';
+import { GROUP_LINK_WARNING, pairChat, readLinks, readRoster, resolveLink, rosterAdd, rosterRemove, startLink, unlinkChannel } from '../lib/channel-link.js';
 import { drainQueue } from '../lib/channel-queue.js';
 import { channelLockFile, REPLIES, withStateLock } from '../lib/channel.js';
 import { needsYouExpiry, writeNeedsYouItem } from '../lib/needs-you.js';
@@ -520,4 +520,30 @@ describe('IO-02 roster lock lets two roster writes at once both land', () => {
     ].sort();
     expect(roster?.members.slice().sort()).toEqual(expected);
   }, 120_000);
+});
+
+describe('IO-20 a link completed from a group carries one warning line', () => {
+  it('returns the warning for a group link and none for a direct link, and pairs both the same way', () => {
+    const world = temporaryStateRoot();
+    expect(rosterAdd(world.stateRoot, world.identity, 'ada', 'owner').ok).toBe(true);
+
+    const group = startLink({ stateRoot: world.stateRoot, identity: world.identity, channel: 'telegram', actor: 'ada' });
+    if (!group.ok) throw new Error(group.reason);
+    const fromGroup = pairChat({ stateRoot: world.stateRoot, identity: world.identity, channel: 'telegram', chatId: '-1007770001', senderId: '4242', text: group.value.code, isGroup: true });
+    expect(fromGroup).toMatchObject({ ok: true, value: { kind: 'linked', link: { actor: 'ada', chatId: '-1007770001' }, warning: GROUP_LINK_WARNING } });
+
+    const direct = startLink({ stateRoot: world.stateRoot, identity: world.identity, channel: 'telegram', actor: 'ada' });
+    if (!direct.ok) throw new Error(direct.reason);
+    const fromDirect = pairChat({ stateRoot: world.stateRoot, identity: world.identity, channel: 'telegram', chatId: '5550001', senderId: '5550001', text: direct.value.code });
+    expect(fromDirect).toMatchObject({ ok: true, value: { kind: 'linked', link: { actor: 'ada', chatId: '5550001' }, warning: null } });
+
+    // The warning is the only difference: both chats are linked to the same actor.
+    expect(linksOf(world).links['telegram:-1007770001']?.actor).toBe('ada');
+    expect(linksOf(world).links['telegram:5550001']?.actor).toBe('ada');
+  });
+
+  it('is one line', () => {
+    expect(GROUP_LINK_WARNING).not.toContain('\n');
+    expect(GROUP_LINK_WARNING.trim()).toBe(GROUP_LINK_WARNING);
+  });
 });

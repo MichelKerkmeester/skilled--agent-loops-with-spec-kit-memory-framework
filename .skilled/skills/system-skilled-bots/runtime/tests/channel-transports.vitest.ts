@@ -27,7 +27,7 @@ import { BOT_UNKNOWN_REPLY as SLACK_BOT_UNKNOWN_REPLY, createSlackTransport } fr
 import { BOT_UNKNOWN_REPLY as TELEGRAM_BOT_UNKNOWN_REPLY, createTelegramTransport, TELEGRAM_CONFLICT_RETRY_MS } from '../lib/channel-telegram.js';
 import { BOT_UNKNOWN_REPLY as TERMINAL_BOT_UNKNOWN_REPLY, createTerminalTransport } from '../lib/channel-terminal.js';
 import { BOT_UNKNOWN_REPLY as WHATSAPP_BOT_UNKNOWN_REPLY, createWhatsAppTransport } from '../lib/channel-whatsapp.js';
-import { acquireListenLease, listenLeaseFile, readSeenRecord, redactToken, releaseListenLease, REPLIES } from '../lib/channel.js';
+import { acquireListenLease, listenLeaseFile, readSeenRecord, redactToken, releaseListenLease, REPLIES, RUN_RECEIPT_REPLY } from '../lib/channel.js';
 import { appendMessage, conversationFile, CONVERSATION_LABEL, humanMessage, readConversation, TRANSCRIPT_MAX_MESSAGES } from '../lib/conversation.js';
 import { listNeedsYouItems, readNeedsYouItem } from '../lib/needs-you.js';
 import { queuePaths } from '../lib/request-queue.js';
@@ -2084,7 +2084,8 @@ describe('transport shared', () => {
     expect(requests[0]?.workflowId).toBe('digest');
     expect(requests[0]?.prompt).toContain('<human> Which channel?');
     expect(requests[0]?.prompt).not.toContain('@digest');
-    expect(listQueueEntries(world.stateRoot, IDENTITY).some((entry) => entry.idempotencyKey === replyKey('telegram', '81234567', 'update:70'))).toBe(false);
+    // A message that started a run is answered at once with the receipt line, under its own reply key.
+    expect(listQueueEntries(world.stateRoot, IDENTITY).find((entry) => entry.idempotencyKey === replyKey('telegram', '81234567', 'update:70'))?.text).toBe(RUN_RECEIPT_REPLY);
   }, 120_000);
 
   it('replies to the chat that asked', async () => {

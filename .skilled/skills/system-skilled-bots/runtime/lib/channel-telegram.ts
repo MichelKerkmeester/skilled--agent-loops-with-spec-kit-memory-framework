@@ -17,12 +17,15 @@
 // that answer confirms nothing because the offset alone confirms the update. A
 // press that carries an action id then takes the same pipeline as a typed line,
 // so the link check decides whether it reaches a handler.
+//
+// A typed line that starts a run is answered with the receipt line and
+// Telegram's typing action, so the chat sees at once that it arrived.
 
 import { answerItem } from './answer.js';
 import { actionIdFor, answerFromChat } from './channel-approval.js';
 import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
 import { enqueueChannel, listQueueEntries, replyKey } from './channel-queue.js';
-import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, redactToken, REPLIES, writeSeenRecord } from './channel.js';
+import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, redactToken, REPLIES, RUN_RECEIPT_REPLY, writeSeenRecord } from './channel.js';
 import { botDefined, CHAT_SOURCE, cleanMessageText, renderChannelBlock } from './conversation.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
@@ -419,11 +422,12 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
    *
    * Every call it makes is synchronous, so the provider is acknowledged only
    * after it returns and a throw leaves the event unacknowledged for a later
-   * redelivery. The steps run in this order and no other.
+   * redelivery. The steps run in this order and no other. It also says whether
+   * the event queued a run, so the caller can show a typing action.
    */
-  const takeEvent = (event: InboundEvent, sink: ChannelSink): { emitted: boolean } => {
+  const takeEvent = (event: InboundEvent, sink: ChannelSink): { emitted: boolean; runStarted: boolean } => {
     // P1. A redelivery is dropped here, and the caller still acknowledges it, so the provider stops resending.
-    if (readSeenRecord(options.stateRoot, options.identity, CHANNEL, event.messageId) !== null) return { emitted: false };
+    if (readSeenRecord(options.stateRoot, options.identity, CHANNEL, event.messageId) !== null) return { emitted: false, runStarted: false };
 
     // P2. One normalised event, so every transport reaches the same gate.
     const inbound: ChannelInbound = {
@@ -447,7 +451,7 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
       // A sender who is not the person the chat linked, a press from an unlinked chat and a code sent from a group are all dropped in silence.
       if (link.detail === 'sender mismatch' || event.actionId !== null || event.isGroup) {
         markSeen(event.messageId, null);
-        return { emitted: false };
+        return { emitted: false, runStarted: false };
       }
 
       // A direct chat with no link pairs by the code it sends back.
@@ -483,7 +487,7 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
 
       markSeen(event.messageId, null);
       queueReply(pairReply, event);
-      return { emitted: false };
+      return { emitted: false, runStarted: false };
     }
 
     // P4. A linked chat reaches the answer path, which owns the reply grammar and the press.
@@ -568,6 +572,9 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
 
           // A duplicate means a stop between the enqueue and the seen record, so the request already exists.
           requestId = queued.value.requestId;
+
+          // The chat hears at once that its message started a run, ahead of the run's own reply.
+          replyText = RUN_RECEIPT_REPLY;
         }
       }
     }
@@ -580,7 +587,7 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
 
     // P8. Only an event that reached the answer path is emitted.
     sink.push(inbound);
-    return { emitted: true };
+    return { emitted: true, runStarted: requestId !== null };
   };
 
   // ─── the update ───
@@ -608,7 +615,10 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
         timestampUnixMs: (typeof message.date === 'number' ? message.date : 0) * 1000,
         raw: update,
       };
-      return takeEvent(event, sink);
+      const taken = takeEvent(event, sink);
+      // A chat whose message started a run sees the typing action until the reply lands. It is a courtesy, so a failed call is ignored.
+      if (taken.runStarted) void call('sendChatAction', token, { chat_id: event.chatId, action: 'typing' }).catch(() => {});
+      return { emitted: taken.emitted };
     }
 
     /**

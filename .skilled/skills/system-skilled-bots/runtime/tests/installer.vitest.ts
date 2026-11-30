@@ -15,7 +15,7 @@ import { dirname, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { osActor, PINNED_OPERATOR_ENV } from '../lib/actor.js';
-import { buildBotLabel, buildDrainLabel } from '../lib/label.js';
+import { buildBotLabel, buildDrainLabel, buildListenLabel } from '../lib/label.js';
 import {
   accountHome,
   checkInstalls,
@@ -1676,5 +1676,76 @@ describe('IO-05 skilled tree resolution', () => {
     expect(result).toMatchObject({ ok: false, reason: 'runner-unresolved' });
     expect(!result.ok && result.detail).toContain(join(checkoutRoot, '.skilled', 'bin', 'bots.cjs'));
     expect(!result.ok && result.detail).toContain('--repo <checkout>');
+  });
+});
+
+describe('IO-13 a channel listener installs as a kept-alive job', () => {
+  it('renders a held job that runs channel listen and is kept alive, records it under its own key, and uninstall removes it', () => {
+    const world = installWorld();
+    const label = buildListenLabel(IDENTITY, 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+
+    const report = mustInstall(world, 'listen:telegram');
+    expect(report.labels).toEqual([label.value]);
+    expect(report.hold).toBe('first-install');
+    expect(report.check).toMatchObject({ botId: 'listen:telegram', status: 'ok' });
+
+    const job = plistJson(report.plistPaths[0] as string);
+    expect(job.Label).toBe(label.value);
+    expect(job.KeepAlive).toBe(true);
+    expect(job.RunAtLoad).toBe(true);
+    expect(job.StartInterval).toBeUndefined();
+    expect(job.StartCalendarInterval).toBeUndefined();
+    const args = job.ProgramArguments as string[];
+    expect(args.slice(2, 5)).toEqual(['channel', 'listen', 'telegram']);
+    expect(args[args.indexOf('--repo') + 1]).toBe(world.checkoutRoot);
+    expect(args).toContain('--skilled-tree');
+
+    const record = readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram');
+    expect(record).toMatchObject({ agent: 'listen', botId: 'listen:telegram', labels: [label.value], schedule: null });
+    expect(existsSync(join(identityStatePaths(world.stateRoot, IDENTITY).installs, 'listen.telegram.json'))).toBe(true);
+
+    const removed = uninstallSchedule(world.input('listen:telegram'));
+    if (!removed.ok) throw new Error(`${removed.reason}: ${removed.detail ?? ''}`);
+    expect(removed.value.removed).toEqual([label.value]);
+    expect(existsSync(report.plistPaths[0] as string)).toBe(false);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')).toBeNull();
+  });
+
+  it('enable lifts the first-install hold and disable sets the operator hold', () => {
+    const world = installWorld();
+    const label = buildListenLabel(IDENTITY, 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+    mustInstall(world, 'listen:telegram');
+
+    const enabled = enableSchedule(world.input('listen:telegram'));
+    if (!enabled.ok) throw new Error(`${enabled.reason}: ${enabled.detail ?? ''}`);
+    expect(enabled.value).toMatchObject({ installed: true, labels: [label.value] });
+    expect(world.scheduler.disabled.get(label.value)).toBe(false);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')?.hold).toBeNull();
+
+    const disabled = disableSchedule(world.input('listen:telegram'));
+    if (!disabled.ok) throw new Error(`${disabled.reason}: ${disabled.detail ?? ''}`);
+    expect(disabled.value.installed).toBe(true);
+    expect(world.scheduler.disabled.get(label.value)).toBe(true);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')?.hold).toBe('operator');
+  });
+
+  it('keeps a listener job when a bot is uninstalled, because the bot sweep takes only bot labels', () => {
+    const world = installWorld();
+    const listener = mustInstall(world, 'listen:slack');
+    mustInstall(world);
+    const removed = uninstallSchedule(world.input());
+    if (!removed.ok) throw new Error(`${removed.reason}: ${removed.detail ?? ''}`);
+    expect(removed.value.swept).toEqual([]);
+    expect(existsSync(listener.plistPaths[0] as string)).toBe(true);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:slack')).not.toBeNull();
+  });
+
+  it('refuses a channel no listener job runs and writes no job file', () => {
+    const world = installWorld();
+    const refused = installSchedule(world.input('listen:terminal'));
+    expect(refused).toMatchObject({ ok: false, reason: 'listen-channel-invalid' });
+    expect(readdirSync(world.agentsDir)).toEqual([]);
   });
 });

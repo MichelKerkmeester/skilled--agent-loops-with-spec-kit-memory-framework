@@ -31,7 +31,7 @@ import { answerItem } from './answer.js';
 import { answerFromChat } from './channel-approval.js';
 import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
 import { enqueueChannel, listQueueEntries, replyKey } from './channel-queue.js';
-import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, redactToken, REPLIES, writeSeenRecord } from './channel.js';
+import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, redactToken, REPLIES, RUN_RECEIPT_REPLY, writeSeenRecord } from './channel.js';
 import { botDefined, CHAT_SOURCE, cleanMessageText, renderChannelBlock } from './conversation.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
@@ -475,6 +475,9 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
 
           // A duplicate means a stop between the enqueue and the seen record, so the request already exists.
           requestId = queued.value.requestId;
+
+          // The chat hears at once that its message started a run, ahead of the run's own reply.
+          replyText = RUN_RECEIPT_REPLY;
         }
       }
     }

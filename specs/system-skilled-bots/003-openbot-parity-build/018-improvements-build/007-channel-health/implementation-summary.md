@@ -70,6 +70,10 @@ This phase keeps channel listeners alive, shows whether each is up and prints th
 
 Not delivered yet. Z4 fills this section after the build.
 
+Base: afe33607c635d14e5f25215c5c313c38866d63d3
+
+T000 confirmed on that base that 018.017 (`aa8a3bbb016`), 018.001 (`9cf3ad843fa`) and 018.002 (`ba90ffa9651`) have merged into `system-skilled-bots`, and that 018.003 and 018.004 have not. Both Measured Behavior checks still show the gap: `rg -c listenLeaseFile` on `channel.ts` printed `3` and `rg -c KeepAlive` on `plist-render.ts` printed nothing (exit 1). Parked at open, per the hold table row for 018.007: the WhatsApp brief of T004 until 018.003 merges, the `status.ts` brief of T005 and T007 until 018.004 merges, and the `bots.cjs` briefs of T005, T006, T008, Z1 and Z5 until the surface set reaches this unit.
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
@@ -78,6 +82,23 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 |---|-----------|----------|
 | 1 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 2 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
+| 3 | T000 ran in the orchestrator, not a worker | T000 names no executor, and it is a read of merge state plus one `Base:` line |
+| 4 | One assertion in `runtime/tests/channel-transports.vitest.ts`, a file outside Files to Change, now expects the receipt line | Its test `starts a run for the addressed bot` asserted that a run start queues no reply, which D4 reverses. It failed after the transports changed and passes with the one-line change |
+| 5 | The receipt line is the exported constant `RUN_RECEIPT_REPLY` in `channel.ts`, not a new key in the `REPLIES` table | `runtime/tests/channel.vitest.ts`, outside Files to Change, pins the exact `REPLIES` key list and a golden file per key |
+| 6 | Only the Telegram transport sends a typing action, through `sendChatAction` | Slack's Web API gives a bot no typing method. Signal (`sendTyping` on signal-cli) and WhatsApp (a typing indicator tied to a read message) have one and send none in this build. Open for the review to rule on |
+| 7 | The group link warning rides on `pairChat`'s `linked` outcome through a new `isGroup` input, and no transport passes `isGroup` today | Each chat transport drops a code sent from a group before it calls `pairChat`, and WhatsApp cannot tell a group. Changing that drop is a rule change D3 bars, so no live link from a group reaches the warning. Open for the review to rule on |
+| 8 | `bots enable listen:<channel>` is refused by the CLI until the surface turn | `installer.ts` enables and disables a listener job (tested), but `.skilled/bin/bots.cjs` looks for a bot definition for any id but `drain`. Routing the listener id there belongs to the parked `bots.cjs` briefs |
+
+### Progress at HANDOFF SURFACE
+
+| Task | State | Executor | Verify |
+|------|-------|----------|--------|
+| T000 | Done | Orchestrator | `Base:` written, both Measured Behavior gaps shown |
+| T001 | Done | Vibe (`label.ts`, `installer.ts`, `installer.vitest.ts`), cli-devin (`plist-render.ts`) | `vt installer.vitest.ts IO-13` printed `1` |
+| T002 | Done | cli-pi | `vt channel-conformance.vitest.ts IO-19` printed `1` |
+| T003 | Done | Vibe | `vt channel-link.vitest.ts IO-20` printed `1` |
+| T004 | Open | Vibe (Telegram receipt and test, typing test), cli-devin (Slack receipt, Telegram typing), cli-pi (Signal receipt, the `channel-transports` assertion) | `vt channel-conformance.vitest.ts IO-19` printed `1` over Telegram, Slack and Signal. The WhatsApp brief waits for 018.003 |
+| T005 to T008, Z1 to Z5 | Parked | - | See the hold row above |
 
 <!-- /ANCHOR:how-delivered -->
 

@@ -726,6 +726,20 @@ export function releaseListenLease(stateRoot: string, identity: string, channel:
   }
 }
 
+/** Whether one channel's listener is up, read from its listen lease. */
+export type ListenerHealth = { state: 'up'; since: string; pid: number } | { state: 'down' };
+
+/**
+ * Read one channel listener's health from its listen lease. A lease whose
+ * process is gone reads as down and is left in place, because the next
+ * listener reclaims it. Reads one file and writes nothing.
+ */
+export function readListenerHealth(stateRoot: string, identity: string, channel: ChannelName): ListenerHealth {
+  const held = readLease(listenLeaseFile(stateRoot, identity, channel));
+  if (held === null || typeof held.startedAt !== 'string' || !pidAlive(held.pid)) return { state: 'down' };
+  return { state: 'up', since: held.startedAt, pid: held.pid };
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 8. REPLY TABLE
 // ───────────────────────────────────────────────────────────────────
@@ -758,3 +772,10 @@ export const REPLIES = Object.freeze({
 
 /** The id of one reply in the table. */
 export type ReplyId = keyof typeof REPLIES;
+
+/**
+ * The line a chat is sent once its message is queued as a run, so the
+ * person knows it arrived before the run's own reply. It names neither the
+ * bot nor the request.
+ */
+export const RUN_RECEIPT_REPLY = 'Received, run started.';

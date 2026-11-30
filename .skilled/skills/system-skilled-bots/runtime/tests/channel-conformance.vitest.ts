@@ -11,7 +11,7 @@
 // key. An undeclared one must return the explicit unsupported result and reach
 // no platform at all. No test opens a socket and no provider is called.
 
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -31,17 +31,20 @@ import {
 import { botWorld, IDENTITY, writeBot } from './runner-support.js';
 import { cleanupTemp } from './support.js';
 import { readApprovalIndex, writePromptEntry } from '../lib/channel-approval.js';
-import { CHANNEL_NAMES } from '../lib/channel.js';
+import { CHANNEL_NAMES, RUN_RECEIPT_REPLY } from '../lib/channel.js';
 import { pairChat, resolveLink, rosterAdd, startLink } from '../lib/channel-link.js';
 import { drainQueue, enqueueChannel, listQueueEntries, readQueueEntry, replyKey } from '../lib/channel-queue.js';
 import { deliverRecord } from '../lib/delivery.js';
 import { readNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
+import { queuePaths } from '../lib/request-queue.js';
 import { readRunRecord, writeRunRecord } from '../lib/run-record.js';
 import { runBot } from '../lib/runner.js';
 import { setSecret } from '../lib/secrets.js';
 
 import type { DrainHooks } from '../lib/channel-queue.js';
-import type { ConformanceWorld } from './channel-support.js';
+import type { SignalTransport } from '../lib/channel-signal.js';
+import type { SlackTransport } from '../lib/channel-slack.js';
+import type { ConformanceWorld, FakePlatform } from './channel-support.js';
 import type { BotWorld } from './runner-support.js';
 
 afterEach(cleanupTemp);
@@ -293,4 +296,88 @@ describe('IO-02 every chat transport asks the roster gate before it queues a run
     expect(terminal).not.toContain('mayStartFromChat');
     expect(terminal.split('enqueueFromCheckout(\n').length - 1).toBe(1);
   });
+});
+
+/** One typed chat line per transport, with the chat, the sender and the inbound message id it arrives under. */
+const TYPED_RUN = {
+  telegram: { chatId: '81234567', senderId: '81234567', messageId: 'update:70' },
+  slack: { chatId: 'D07ADA0001', senderId: 'U07ADA0001', messageId: 'envelope:env-io19-1' },
+  signal: { chatId: '+15550111', senderId: '+15550111', messageId: '+15550111:1764104700000' },
+} as const;
+
+/** The chat transports this check drives, each by the inbound path its own loop uses. */
+type TypedChannel = keyof typeof TYPED_RUN;
+
+/** Deliver one typed line to the real transport over the fake platform, the way its own inbound loop would. */
+async function deliverTyped(channel: TypedChannel, world: ConformanceWorld, platform: FakePlatform, text: string): Promise<void> {
+  if (channel === 'telegram') {
+    const transport = telegramConformanceTransport(world, platform);
+    platform.telegramUpdates.push([{ update_id: 70, message: { message_id: 570, date: 1764104700, chat: { id: 81234567, type: 'private' }, from: { id: 81234567, is_bot: false, first_name: 'Ada' }, text } }]);
+    await transport.pollOnce();
+    return;
+  }
+  if (channel === 'slack') {
+    const transport = conformanceTransport(world, 'slack', platform) as SlackTransport;
+    transport.receive(JSON.stringify({ envelope_id: 'env-io19-1', type: 'events_api', accepts_response_payload: false, payload: { type: 'event_callback', event: { type: 'message', channel: 'D07ADA0001', channel_type: 'im', user: 'U07ADA0001', text, ts: '1764104755.000200' } } }));
+    return;
+  }
+  const transport = conformanceTransport(world, 'signal', platform) as SignalTransport;
+  transport.receive(JSON.stringify({ envelope: { source: '7a1c3e00-0000-4000-8000-000000000111', sourceNumber: '+15550111', sourceName: 'Ada', timestamp: 1764104700000, dataMessage: { timestamp: 1764104700000, message: text } } }));
+}
+
+/** A bot world with the bot digest defined and one chat of the channel linked to the roster owner ada. */
+function linkedRunWorld(channel: TypedChannel): { world: BotWorld; conformance: ConformanceWorld } {
+  const world = botWorld();
+  writeBot(world, 'digest', '---\nid: digest\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\n---\nReport on the notes folder.\n');
+  const conformance = botConformanceWorld(world);
+  storeConformanceSecrets(conformance);
+  const added = rosterAdd(world.stateRoot, IDENTITY, 'ada', 'owner');
+  if (!added.ok) throw new Error(added.reason);
+  const typed = TYPED_RUN[channel];
+  const started = startLink({ stateRoot: world.stateRoot, identity: IDENTITY, channel, actor: 'ada' });
+  if (!started.ok) throw new Error(started.reason);
+  const paired = pairChat({ stateRoot: world.stateRoot, identity: IDENTITY, channel, chatId: typed.chatId, senderId: typed.senderId, text: started.value.code });
+  if (!paired.ok || paired.value.kind !== 'linked') throw new Error(`expected a linked ${channel} chat`);
+  return { world, conformance };
+}
+
+/** Every line queued to one chat of one channel, in the order the queue lists them. */
+function chatLines(world: BotWorld, channel: TypedChannel): Array<{ text: string; idempotencyKey: string }> {
+  return listQueueEntries(world.stateRoot, IDENTITY)
+    .filter((entry) => entry.channel === channel && entry.conversationId === TYPED_RUN[channel].chatId)
+    .map((entry) => ({ text: entry.text, idempotencyKey: entry.idempotencyKey }));
+}
+
+describe('IO-19 every chat transport queues the receipt line before the run reply', () => {
+  for (const channel of ['telegram', 'slack', 'signal'] as const) {
+    it(`${channel} queues one receipt line for a message that started a run`, async () => {
+      const { world, conformance } = linkedRunWorld(channel);
+      await deliverTyped(channel, conformance, fakePlatform(channel), '@digest summarise the notes');
+
+      // The run is queued and has not run, so no run reply exists yet and the receipt is the only line for this chat.
+      const inbox = queuePaths(world.stateRoot, IDENTITY).inbox;
+      expect(readdirSync(inbox).filter((name) => name.endsWith('.json'))).toHaveLength(1);
+      expect(chatLines(world, channel)).toEqual([{ text: RUN_RECEIPT_REPLY, idempotencyKey: replyKey(channel, TYPED_RUN[channel].chatId, TYPED_RUN[channel].messageId) }]);
+    }, 120_000);
+
+    it(`${channel} queues no receipt line for a message that names no bot`, async () => {
+      const { world, conformance } = linkedRunWorld(channel);
+      await deliverTyped(channel, conformance, fakePlatform(channel), 'summarise the notes');
+      expect(chatLines(world, channel).map((line) => line.text)).not.toContain(RUN_RECEIPT_REPLY);
+    }, 120_000);
+  }
+
+  it('telegram also sends its typing action for a message that started a run, and none for one that did not', async () => {
+    const started = linkedRunWorld('telegram');
+    const startedPlatform = fakePlatform('telegram');
+    await deliverTyped('telegram', started.conformance, startedPlatform, '@digest summarise the notes');
+    const typing = startedPlatform.requests.filter((call) => call.url.endsWith('/sendChatAction'));
+    expect(typing).toHaveLength(1);
+    expect(JSON.parse(typing[0]?.body ?? '{}')).toEqual({ chat_id: TYPED_RUN.telegram.chatId, action: 'typing' });
+
+    const unaddressed = linkedRunWorld('telegram');
+    const unaddressedPlatform = fakePlatform('telegram');
+    await deliverTyped('telegram', unaddressed.conformance, unaddressedPlatform, 'summarise the notes');
+    expect(unaddressedPlatform.requests.some((call) => call.url.endsWith('/sendChatAction'))).toBe(false);
+  }, 120_000);
 });

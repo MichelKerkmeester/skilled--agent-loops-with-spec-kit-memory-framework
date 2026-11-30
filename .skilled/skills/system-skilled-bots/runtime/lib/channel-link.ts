@@ -554,10 +554,17 @@ export const MAX_PAIR_ATTEMPTS = 5;
 /** How long a locked chat stays locked, in seconds. */
 export const PAIR_LOCKOUT_SECS = 300;
 
+/**
+ * The one line a link completed from a group conversation carries. An
+ * approval is never taken in a group, so a prompt sent there cannot be
+ * answered there, and the line says so at the moment the link is made.
+ */
+export const GROUP_LINK_WARNING = 'This chat link was made from a group. A prompt sent to a group cannot be answered there, so answer it in a direct chat with the bot.';
+
 /** What one message from a chat with no link did. */
 export type PairOutcome =
-  /** The chat sent the pending code and is now linked. The transport replies with the link confirmation. */
-  | { kind: 'linked'; link: LinkRecord }
+  /** The chat sent the pending code and is now linked. The transport replies with the link confirmation, and warning is the group warning line when the code came from a group, else null. */
+  | { kind: 'linked'; link: LinkRecord; warning: string | null }
   /** The chat already has a link, so nothing was paired and nothing was written. */
   | { kind: 'already-linked'; link: LinkRecord }
   /** Not six digits. Nothing was counted. The transport refuses it channel-unlinked with the not-linked reply. */
@@ -578,6 +585,8 @@ export interface PairInput {
   senderId: string;
   /** The message text as the chat sent it. */
   text: string;
+  /** True when the code was sent from a group conversation. Absent reads as false. */
+  isGroup?: boolean;
   now?: Date;
 }
 
@@ -646,7 +655,7 @@ export function pairChat(input: PairInput): ChannelResult<PairOutcome> {
         delete codes[input.channel];
         delete lockouts[key];
         writeLinks(input.stateRoot, input.identity, { schemaVersion: 1, links, codes, lockouts });
-        return { ok: true, value: { kind: 'linked', link } };
+        return { ok: true, value: { kind: 'linked', link, warning: input.isGroup === true ? GROUP_LINK_WARNING : null } };
       }
 
       const failures = (lockouts[key]?.failures ?? 0) + 1;
