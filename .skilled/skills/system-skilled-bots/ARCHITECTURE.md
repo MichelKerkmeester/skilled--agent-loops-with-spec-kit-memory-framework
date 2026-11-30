@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.5.0
+version: 1.0.8.0
 ---
 
 # Architecture: system-skilled-bots
@@ -23,7 +23,7 @@ The drawn form of this document is [assets/architecture-map.html](./assets/archi
 
 A bot is a folder in a repository: `bots/<id>/BOT.md` holds its instructions and `bots/config.json` holds the settings every bot of that repository shares. Nothing runs inside a chat session. An operator, a launchd job, a git hook or a chat message asks the `bots` CLI for a run, and the runtime starts one headless executor as a child process, writes one record and stops.
 
-The CLI is thin. It parses one verb, refuses what a bot's own child may not do, loads the TypeScript runtime through `tsx` with no build step and hands the verb to a library module (`.skilled/bin/bots.cjs:9`, `.skilled/bin/bots.cjs:519`).
+The CLI is thin. It parses one verb, refuses what a bot's own child may not do, loads the TypeScript runtime through `tsx` with no build step and hands the verb to a library module (`.skilled/bin/bots.cjs:9`, `.skilled/bin/bots.cjs:536`).
 
 The package owns five main zones:
 
@@ -73,31 +73,31 @@ Two parts live outside the skill folder: the CLI at `.skilled/bin/bots.cjs` and 
 
 ### The CLI and its verbs
 
-The CLI has 19 verbs (`.skilled/bin/bots.cjs:169`). `main` parses the arguments, starts the screen or the channel group, runs the child refusals, loads the runtime and dispatches (`.skilled/bin/bots.cjs:2039`). `bots ui` and `bots channel` leave `main` before the refusals. The screen reads no bot state, and the channel group carries its own refusal (`.skilled/bin/bots.cjs:2048`, `.skilled/bin/bots.cjs:2049`).
+The CLI has 19 verbs (`.skilled/bin/bots.cjs:177`). `main` parses the arguments, starts the screen or the channel group, runs the child refusals, loads the runtime and dispatches (`.skilled/bin/bots.cjs:2096`). `bots ui` and `bots channel` leave `main` before the refusals. The screen reads no bot state, and the channel group carries its own refusal (`.skilled/bin/bots.cjs:2105`, `.skilled/bin/bots.cjs:2106`).
 
 | Verb | What it does | Inside a bot run | Handler |
 |---|---|---|---|
-| `bots run` | Runs one bot now through the runner | Refused | `.skilled/bin/bots.cjs:2128` |
-| `bots disable`, `bots enable`, `bots pause`, `bots resume` | Set or clear a stop switch. `bots enable` also rechecks an installed schedule | Refused | `.skilled/bin/bots.cjs:2265`, `.skilled/bin/bots.cjs:2205` |
-| `bots enqueue` | Queues one run request, or one per bot with a git-hook trigger | Refused | `.skilled/bin/bots.cjs:586` |
-| `bots drain` | Claims every queued request once, runs it and routes the outcome | Refused | `.skilled/bin/bots.cjs:623` |
-| `bots schedule` | Installs or removes a launchd job | Refused | `.skilled/bin/bots.cjs:1763` |
-| `bots answer` | Answers a needs-you item and queues the run that continues it | Refused | `.skilled/bin/bots.cjs:657` |
-| `bots skill` | `skill propose` drafts a skill from one finished run | Refused | `.skilled/bin/bots.cjs:687` |
-| `bots chat` | Sends a message to a bot, where each message is one run | A send is refused. `--transcript` is a read and stays open | `.skilled/bin/bots.cjs:726` |
-| `bots remember` | Adds, lists or forgets a memory fact | A write is refused. `--list` stays open | `.skilled/bin/bots.cjs:988` |
-| `bots channel` | Links a chat, writes the roster, sends, drains and listens | Every form is refused except `channel list` and `channel roster list` | `.skilled/bin/bots.cjs:1532` |
-| `bots secret` | Sets, lists or forgets a vault secret | `set` and `forget` are refused. `list` stays open | `.skilled/bin/bots.cjs:1577` |
-| `bots status` | Shows installed bots, last runs, deliveries and open items | `--rebuild` and `--unregister` are refused. The reads stay open | `.skilled/bin/bots.cjs:1801` |
-| `bots inbox` | Lists needs-you items | Open, a read | `.skilled/bin/bots.cjs:2150` |
-| `bots activity` | Groups what every bot is doing | Open, a read | `.skilled/bin/bots.cjs:1853` |
-| `bots routines` | Lists every bot with a routine block | Open, a read | `.skilled/bin/bots.cjs:1899` |
-| `bots ui` | Starts the terminal app | Open. The screen's own writes return through the CLI and are refused there | `.skilled/bin/bots.cjs:1973` |
+| `bots run` | Runs one bot now through the runner | Refused | `.skilled/bin/bots.cjs:2185` |
+| `bots disable`, `bots enable`, `bots pause`, `bots resume` | Set or clear a stop switch. `bots enable` also rechecks an installed schedule | Refused | `.skilled/bin/bots.cjs:2325`, `.skilled/bin/bots.cjs:2265` |
+| `bots enqueue` | Queues one run request, or one per bot with a git-hook trigger | Refused | `.skilled/bin/bots.cjs:615` |
+| `bots drain` | Claims every queued request once, runs it and routes the outcome | Refused | `.skilled/bin/bots.cjs:652` |
+| `bots schedule` | Installs or removes a launchd job | Refused | `.skilled/bin/bots.cjs:1795` |
+| `bots answer` | Answers a needs-you item and queues the run that continues it | Refused | `.skilled/bin/bots.cjs:686` |
+| `bots skill` | `skill propose` drafts a skill from one finished run | Refused | `.skilled/bin/bots.cjs:716` |
+| `bots chat` | Sends a message to a bot, where each message is one run | A send is refused. `--transcript` is a read and stays open | `.skilled/bin/bots.cjs:755` |
+| `bots remember` | Adds, lists or forgets a memory fact | A write is refused. `--list` stays open | `.skilled/bin/bots.cjs:1017` |
+| `bots channel` | Links a chat, writes the roster, sends, drains and listens | Every form is refused except `channel list` and `channel roster list` | `.skilled/bin/bots.cjs:1564` |
+| `bots secret` | Sets, lists or forgets a vault secret | `set` and `forget` are refused. `list` stays open | `.skilled/bin/bots.cjs:1609` |
+| `bots status` | Shows installed bots, last runs, deliveries and open items | `--rebuild` and `--unregister` are refused. The reads stay open | `.skilled/bin/bots.cjs:1833` |
+| `bots inbox` | Lists needs-you items | Open, a read | `.skilled/bin/bots.cjs:2207` |
+| `bots activity` | Groups what every bot is doing | Open, a read | `.skilled/bin/bots.cjs:1886` |
+| `bots routines` | Lists every bot with a routine block | Open, a read | `.skilled/bin/bots.cjs:1932` |
+| `bots ui` | Starts the terminal app | Open. The screen's own writes return through the CLI and are refused there | `.skilled/bin/bots.cjs:2030` |
 
 Three facts hold for every verb:
 
-- **One environment decides the state root.** Every verb except `bots schedule` resolves the identity and the state root under the environment launchd gives the job, never the shell's, so a switch written from a shell is the switch the job reads (`.skilled/bin/bots.cjs:2110`, `runtime/lib/installer.ts:835`). A run still executes under the shell's environment.
-- **The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:516`, `.skilled/bin/bots.cjs:522`). A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:512`).
+- **One environment decides the state root.** Every verb except `bots schedule` resolves the identity and the state root under the environment launchd gives the job, never the shell's, so a switch written from a shell is the switch the job reads (`.skilled/bin/bots.cjs:2167`, `runtime/lib/installer.ts:863`). A run still executes under the shell's environment.
+- **The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:533`, `.skilled/bin/bots.cjs:539`). A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:529`).
 - **Six exit codes.** 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision (`.skilled/bin/bots.cjs:130`, `runtime/lib/runner.ts:134`).
 
 **Planned verbs and forms.** None of these exists in `VERB_SPECS` today.
@@ -118,7 +118,7 @@ Three facts hold for every verb:
 
 **The planned two-stage start.** `bots setup` is dispatched before the runtime loads, the way `bots ui` is today. Stage one is `scripts/setup-bootstrap.cjs`, a script with no dependency that checks the Node range, `npm` on `PATH` and `tsx` in both runtime roots, then installs both after a yes. Stage two loads the runtime and runs the shared setup engine `[planned: first-run-setup]`.
 
-**Planned output changes.** A refusal under `--json` becomes one JSON object on stderr, a failed read prints what failed, and `bots/config.json` gains a `skilledTree` key that the CLI reads after the `--skilled-tree` flag `[planned: cli-clarity]`.
+**Output changes the cli clarity phase built.** A refusal under `--json` is one JSON object on stderr with `version`, `reason`, `class` and `detail`, where the class comes from the runner's `REFUSAL_CAUSES`. A failed read prints `bots: read failed: <what>` and never the empty line, and each empty `routines`, `inbox`, `status` and `channel list` prints one teaching line. `bots/config.json` takes a `skilledTree` key that the CLI reads after the `--skilled-tree` flag `[built: cli-clarity]`.
 
 ---
 
@@ -152,10 +152,10 @@ Three facts hold for every verb:
 
 Allowed dependency direction:
 
-- `.skilled/bin/bots.cjs ──▶ runtime/lib/` through a `tsx` import (`.skilled/bin/bots.cjs:512`).
+- `.skilled/bin/bots.cjs ──▶ runtime/lib/` through a `tsx` import (`.skilled/bin/bots.cjs:529`).
 - `scripts/bot-check.cjs ──▶ runtime/lib/` for twelve predicate modules, so the checker and the runtime read a definition the same way (`scripts/bot-check.cjs:115`).
 - `runtime/lib/ ──▶ system-deep-loop/runtime/` for atomic file writes, the loop lock, the executor config, the audited executor command and the append gateway (`runtime/lib/runner.ts:48`, `runtime/lib/dispatch.ts:19`, `runtime/lib/result-ledger.ts:35`).
-- `runtime/lib/repo-config.ts ──▶ sk-code` for the shared repository identity resolver (`runtime/lib/repo-config.ts:76`).
+- `runtime/lib/repo-config.ts ──▶ sk-code` for the shared repository identity resolver (`runtime/lib/repo-config.ts:78`).
 - `runtime/lib/isolation.ts ──▶ sk-git` for the worktree numbering script (`runtime/lib/isolation.ts:47`).
 - `.skilled/crates/bots-tui/ ──▶ .skilled/bin/bots.cjs` as a child process only. The crate imports no runtime code (`.skilled/crates/bots-tui/src/cli.rs:69`).
 - The hub files and the mode folders import no code. A mode names CLI commands for an operator or an AI session to run.
@@ -257,7 +257,7 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 | `activity.ts` | Groups runs, items, leases, requests and fires into the activity payload. Reads no file | no sibling. Types only: `status-index` | `status` | `runtime/lib/activity.ts:20` |
 | `better-sqlite3.d.ts` | Ambient types for the part of `better-sqlite3` the index calls | no sibling | no sibling | `runtime/lib/better-sqlite3.d.ts:12` |
 
-**What the CLI loads.** `loadRuntimeOnce` imports `runner`, `switches`, `needs-you`, `request-queue`, `request-drain`, `answer`, `installer`, `memory`, `actor`, `dispatch`, `repo-config`, `state-root`, `identity`, `secrets`, `skill-proposal` and `conversation` (`.skilled/bin/bots.cjs:522`). The channel group adds `channel`, `channel-link`, `channel-queue` and `channel-approval` (`.skilled/bin/bots.cjs:1148`). Each transport module loads only when its channel is named (`.skilled/bin/bots.cjs:1131`). The read verbs add `status`, `activity`, `definition`, `routine`, `routine-state` and `contract` (`.skilled/bin/bots.cjs:1801`, `.skilled/bin/bots.cjs:1899`).
+**What the CLI loads.** `loadRuntimeOnce` imports `runner`, `switches`, `needs-you`, `request-queue`, `request-drain`, `answer`, `installer`, `memory`, `actor`, `dispatch`, `repo-config`, `state-root`, `identity`, `secrets`, `skill-proposal` and `conversation` (`.skilled/bin/bots.cjs:539`). The channel group adds `channel`, `channel-link`, `channel-queue` and `channel-approval` (`.skilled/bin/bots.cjs:1177`). Each transport module loads only when its channel is named (`.skilled/bin/bots.cjs:1160`). The read verbs add `status`, `activity`, `definition`, `routine`, `routine-state` and `contract` (`.skilled/bin/bots.cjs:1833`, `.skilled/bin/bots.cjs:1932`).
 
 **Planned modules.** None of these files exists today.
 
@@ -417,7 +417,7 @@ Five paths carry almost everything the system does. Each one starts outside a bo
         (ran or parked)    (retry, 3 times)  (refused or held)     (setup fault)
 ```
 
-**Queue path (`bots enqueue`):** a request enters `enqueueVerb`, which calls `enqueueFromCheckout` or `enqueueCommit` (`.skilled/bin/bots.cjs:605`, `.skilled/bin/bots.cjs:589`). `enqueueRequest` writes the request into `tmp/`, creates its seen marker exclusively and renames it into `inbox/`, so an event sent twice is stored once (`runtime/lib/request-queue.ts:143`). A request is a `run` or a `resume` (`runtime/lib/request-record.ts:29`).
+**Queue path (`bots enqueue`):** a request enters `enqueueVerb`, which calls `enqueueFromCheckout` or `enqueueCommit` (`.skilled/bin/bots.cjs:634`, `.skilled/bin/bots.cjs:618`). `enqueueRequest` writes the request into `tmp/`, creates its seen marker exclusively and renames it into `inbox/`, so an event sent twice is stored once (`runtime/lib/request-queue.ts:143`). A request is a `run` or a `resume` (`runtime/lib/request-record.ts:29`).
 
 **Drain path (`bots drain`):** `drainQueue` lists the inbox once, claims each request by rename, hands it to `runBot` and routes the outcome (`runtime/lib/request-drain.ts:227`, `runtime/lib/request-queue.ts:342`). A run that completed or parked on a question is done. A failure returns to the inbox until the bound of three, then goes to quarantine (`runtime/lib/request-queue.ts:43`). A refusal is quarantined with its cause and never retried. A setup fault stops the pass and puts the claimed request back, so a broken setup never burns the queue (`runtime/lib/request-drain.ts:153`, `runtime/lib/request-drain.ts:5`). A chat request is never retried, because a second dispatch would answer twice (`runtime/lib/request-drain.ts:295`).
 
@@ -491,7 +491,7 @@ Five paths carry almost everything the system does. Each one starts outside a bo
                               the drain runs it as a resumed run
 ```
 
-**Answer path (`bots answer`):** `answerVerb` calls `answerItem` with the surface `terminal` (`.skilled/bin/bots.cjs:658`). A transport calls the same function with the surface `channel` (`runtime/lib/channel-telegram.ts:515`). The answer is written before the resume is queued, so by the time a drain claims the request the item no longer holds the bot (`runtime/lib/answer.ts:269`, `runtime/lib/answer.ts:5`). The resume request is keyed by the item id, so answering twice stores it once (`runtime/lib/answer.ts:11`).
+**Answer path (`bots answer`):** `answerVerb` calls `answerItem` with the surface `terminal` (`.skilled/bin/bots.cjs:687`). A transport calls the same function with the surface `channel` (`runtime/lib/channel-telegram.ts:515`). The answer is written before the resume is queued, so by the time a drain claims the request the item no longer holds the bot (`runtime/lib/answer.ts:269`, `runtime/lib/answer.ts:5`). The resume request is keyed by the item id, so answering twice stores it once (`runtime/lib/answer.ts:11`).
 
 ### A message from a chat
 
@@ -521,7 +521,7 @@ Five paths carry almost everything the system does. Each one starts outside a bo
 
 ### A scheduled fire
 
-launchd starts `bots run <id> --schedule-index <n>` with a pinned environment. The CLI accepts `--schedule-index` only when the job's fire marker is set (`.skilled/bin/bots.cjs:2086`). The runner names the slot the fire stood for, records it and then follows the fixed order above (`runtime/lib/slot-accounting.ts:149`, `runtime/lib/plist-render.ts:106`).
+launchd starts `bots run <id> --schedule-index <n>` with a pinned environment. The CLI accepts `--schedule-index` only when the job's fire marker is set (`.skilled/bin/bots.cjs:2143`). The runner names the slot the fire stood for, records it and then follows the fixed order above (`runtime/lib/slot-accounting.ts:149`, `runtime/lib/plist-render.ts:106`).
 
 ---
 
@@ -529,7 +529,7 @@ launchd starts `bots run <id> --schedule-index <n>` with a pinned environment. T
 
 ### The launchd jobs
 
-`installer.ts` is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl` (`runtime/lib/installer.ts:5`, `runtime/lib/installer.ts:343`). Every install reruns a preflight and refuses before it writes anything: the definition checker, the posture check, the stop switches and a run folder test (`runtime/lib/installer.ts:463`). A first install is held disabled until `bots enable` lifts the hold (`runtime/lib/installer.ts:12`, `runtime/lib/installer.ts:1195`).
+`installer.ts` is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl` (`runtime/lib/installer.ts:5`, `runtime/lib/installer.ts:343`). Every install reruns a preflight and refuses before it writes anything: the definition checker, the posture check, the stop switches and a run folder test (`runtime/lib/installer.ts:482`). A first install is held disabled until `bots enable` lifts the hold (`runtime/lib/installer.ts:12`, `runtime/lib/installer.ts:1223`).
 
 There are exactly two kinds of job today, and `parseLabel` accepts only these two label shapes (`runtime/lib/label.ts:128`).
 
@@ -542,7 +542,7 @@ There are exactly two kinds of job today, and `parseLabel` accepts only these tw
 - **Cron.** `cron-translator.ts` is the only cron reader. It turns a cron string into launchd calendar entries or an interval (`runtime/lib/cron-translator.ts:271`). A routine may not fire more often than every 900 seconds (`runtime/lib/routine.ts:45`).
 - **Reserved ids.** `drain`, `memory-proposals` and `skill-proposals` are not bot ids (`runtime/lib/label.ts:34`).
 - **Reads.** `bots status` joins the install records with three fields of `launchctl print` and answers unknown for the rest (`runtime/lib/launchctl-print.ts:108`, `runtime/lib/status.ts:491`).
-- **No listener job today.** `bots channel listen <channel>` is a foreground process that holds a listen lease until it is stopped (`.skilled/bin/bots.cjs:1357`, `.skilled/bin/bots.cjs:1373`).
+- **No listener job today.** `bots channel listen <channel>` is a foreground process that holds a listen lease until it is stopped (`.skilled/bin/bots.cjs:1389`, `.skilled/bin/bots.cjs:1405`).
 
 **Planned jobs.** Each needs a label shape `parseLabel` does not accept today.
 
@@ -557,13 +557,13 @@ Setup installs the listener job through the same verb and adds the daemon and tu
 
 ### The request queue and the drain
 
-The queue is a set of sibling folders, and every state change is one rename (`runtime/lib/request-queue.ts:143`). There is no queue process. The drain job wakes because launchd watches `requests/inbox/`, and `bots drain` from a shell does the same pass by hand (`.skilled/bin/bots.cjs:639`, `.skilled/bin/bots.cjs:627`).
+The queue is a set of sibling folders, and every state change is one rename (`runtime/lib/request-queue.ts:143`). There is no queue process. The drain job wakes because launchd watches `requests/inbox/`, and `bots drain` from a shell does the same pass by hand (`.skilled/bin/bots.cjs:668`, `.skilled/bin/bots.cjs:656`).
 
 - **Idempotency.** The key comes from the source and the event id, or from an explicit key. The seen marker is created exclusively, so a duplicate is refused before it reaches the inbox (`runtime/lib/request-record.ts:119`).
 - **Commit trigger.** `enqueueCommit` queues one request for each bot with a git-hook trigger, and only when `bots/config.json` sets `gitHookTrigger` (`runtime/lib/request-queue.ts:228`, `runtime/lib/definition.ts:29`).
 - **Orphans.** A claimed request with no live drain is quarantined at the start of the next pass, never run again (`runtime/lib/request-drain.ts:227`).
 - **Held bots.** A request for a bot with an open question is quarantined with the reason `held-needs-you`. It is not replayed when the question is answered. The answer's own resume request continues the work (`runtime/lib/request-drain.ts:101`).
-- **Back-off.** The scheduled drain backs off after a setup fault, so a broken setup does not spin (`runtime/lib/installer.ts:1612`).
+- **Back-off.** The scheduled drain backs off after a setup fault, so a broken setup does not spin (`runtime/lib/installer.ts:1640`).
 
 Planned: the drain gains the chain hook described in section 3 `[planned: declared-chain]`. A chain run is capped at eight steps and a step runs at most once. The drain process queues the next step. The bot child never does, because `bots enqueue` and `bots drain` stay refused inside a bot run.
 
@@ -599,7 +599,7 @@ Planned: a standing answer. `bots answer --scope always --expires <hours>` write
 
 ### Memory, skills and the vault
 
-- **Memory.** Two bounded files feed the prompt: one shared by every bot and one per bot. Each holds at most 60 entries, 3,600 bytes and 400 characters per entry (`runtime/lib/memory.ts:25`, `runtime/lib/memory.ts:187`). `bots remember` appends or forgets an entry (`.skilled/bin/bots.cjs:1099`). A bot cannot write memory. It can only propose a fact on a marker line, and the proposal becomes a review item an operator confirms (`runtime/lib/dispatch.ts:53`).
+- **Memory.** Two bounded files feed the prompt: one shared by every bot and one per bot. Each holds at most 60 entries, 3,600 bytes and 400 characters per entry (`runtime/lib/memory.ts:25`, `runtime/lib/memory.ts:187`). `bots remember` appends or forgets an entry (`.skilled/bin/bots.cjs:1128`). A bot cannot write memory. It can only propose a fact on a marker line, and the proposal becomes a review item an operator confirms (`runtime/lib/dispatch.ts:53`).
 - **Skills.** A definition names skills by folder name. `loadSkills` reads each `SKILL.md` from the Skilled tree, limits one body to 16 KiB and all of them to 20 KiB, and refuses a body whose digest differs from the one pinned at install (`runtime/lib/skills.ts:117`, `runtime/lib/skills.ts:29`, `runtime/lib/skills.ts:232`).
 - **Skill proposals.** `bots skill propose <run-id>` writes a draft and a proposal file into the state root and raises one review item (`runtime/lib/skill-proposal.ts:334`). Confirming it records the answer. The operator moves the draft into `.skilled/skills/<name>/` by hand (`runtime/lib/skill-proposal.ts:466`).
 - **The vault.** `secrets.ts` is the only module that reads or writes a stored value. A secret lives in the host keychain or in a 0600 file, and an index beside them holds names and never values (`runtime/lib/secrets.ts:811`, `runtime/lib/secrets.ts:62`). A run receives a secret as an environment variable with the prefix `SKILLED_BOT_SECRET_` (`runtime/lib/secrets.ts:56`).
@@ -609,7 +609,7 @@ Planned: a confirmed skill draft lands in its skill folder without the manual mo
 
 ### Conversations and channels
 
-A conversation is an append-only file that belongs to the identity, so several bots can share one thread (`runtime/lib/conversation.ts:101`). Each human message is one run, and the drain appends exactly one bot message when that run is done or quarantined (`.skilled/bin/bots.cjs:926`, `runtime/lib/request-drain.ts:213`). The prompt carries at most the last 40 messages (`runtime/lib/conversation.ts:35`).
+A conversation is an append-only file that belongs to the identity, so several bots can share one thread (`runtime/lib/conversation.ts:101`). Each human message is one run, and the drain appends exactly one bot message when that run is done or quarantined (`.skilled/bin/bots.cjs:955`, `runtime/lib/request-drain.ts:213`). The prompt carries at most the last 40 messages (`runtime/lib/conversation.ts:35`).
 
 A channel is a chat network a conversation can travel over. `channel.ts` defines the contract every transport fills and holds the channel config, the locks, the seen records and the listen lease (`runtime/lib/channel.ts:114`, `runtime/lib/channel.ts:664`).
 
@@ -621,7 +621,7 @@ A channel is a chat network a conversation can travel over. `channel.ts` defines
 | `channel-whatsapp.ts` | A webhook listener that checks the signature header of each request | Loopback bind, `127.0.0.1:8787`. The operator supplies the public route today | `runtime/lib/channel-whatsapp.ts:54`, `runtime/lib/channel-whatsapp.ts:57`, `runtime/lib/channel-whatsapp.ts:786` |
 | `channel-terminal.ts` | Lines on stdin | None | `runtime/lib/channel-terminal.ts:180` |
 
-- **Listeners.** `bots channel listen <channel>` takes the listen lease, probes the transport, starts it and drains the send queue on a 60-second tick. One listener per channel can hold the lease (`.skilled/bin/bots.cjs:1446`, `.skilled/bin/bots.cjs:1509`, `.skilled/bin/bots.cjs:1493`).
+- **Listeners.** `bots channel listen <channel>` takes the listen lease, probes the transport, starts it and drains the send queue on a 60-second tick. One listener per channel can hold the lease (`.skilled/bin/bots.cjs:1478`, `.skilled/bin/bots.cjs:1541`, `.skilled/bin/bots.cjs:1525`).
 - **Links.** `bots channel link` prints a one-time code. A chat that sends the code back is linked to an actor, and a limited number of wrong codes locks the chat out (`runtime/lib/channel-link.ts:398`, `runtime/lib/channel-link.ts:596`, `runtime/lib/channel-link.ts:552`).
 - **The roster.** `operators.json` names one owner and its members. `bots channel roster` is the only way to write it (`runtime/lib/channel-link.ts:139`, `runtime/lib/channel-link.ts:54`).
 - **Prompts in a chat.** A parked question sent to a chat is indexed, so a short reply can be matched to the item it answers (`runtime/lib/channel-approval.ts:306`, `runtime/lib/channel-approval.ts:538`).
@@ -645,7 +645,7 @@ A chat may start a run only when `mayStartFromChat` allows the actor, and an unl
 
 ### The terminal app and its CLI boundary
 
-The terminal app is the binary `bots-ui`, built from the crate `.skilled/crates/bots-tui/`. `bots ui` finds the binary, compares contract numbers and starts it with the repository and the Skilled tree as arguments. It refuses with a named cause when the binary is missing or speaks another contract (`.skilled/bin/bots.cjs:1973`, `.skilled/bin/bots.cjs:2000`, `.skilled/bin/bots.cjs:2009`).
+The terminal app is the binary `bots-ui`, built from the crate `.skilled/crates/bots-tui/`. `bots ui` finds the binary, compares contract numbers and starts it with the repository and the Skilled tree as arguments. It refuses with a named cause when the binary is missing or speaks another contract (`.skilled/bin/bots.cjs:2030`, `.skilled/bin/bots.cjs:2057`, `.skilled/bin/bots.cjs:2066`).
 
 The boundary is the CLI and nothing else. The crate reads no state file and imports no runtime code. `src/cli.rs` is the only module that starts a child process, and every child is `node .skilled/bin/bots.cjs` (`.skilled/crates/bots-tui/src/cli.rs:69`).
 
@@ -716,7 +716,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 
 - **The deep-loop runtime.** The lease, atomic writes, the executor config, the audited executor command and the append gateway come from `system-deep-loop/runtime/` (`runtime/lib/dispatch.ts:19`). The audited command passes both run markers to the child (`.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:172`).
 - **sk-git.** A worktree bot's tree is numbered by the sk-git naming script, so bot trees and human trees share one sequence (`runtime/lib/isolation.ts:47`).
-- **sk-code.** The repository identity resolver is shared, so a bot and a human session agree on which repository they are in (`runtime/lib/repo-config.ts:76`).
+- **sk-code.** The repository identity resolver is shared, so a bot and a human session agree on which repository they are in (`runtime/lib/repo-config.ts:78`).
 - **Connectors.** A run that names apps gets a connector config filtered to those apps (`runtime/lib/apps.ts:26`).
 - **The host.** `launchctl` and `plutil` through the installer's seams, the keychain through the vault and the desktop notifier through delivery (`runtime/lib/installer.ts:343`, `runtime/lib/secrets.ts:239`, `runtime/lib/delivery.ts:245`).
 
@@ -735,23 +735,23 @@ Nothing calls into the runtime library except the CLI and the definition checker
 
 **The rule.** No bot may start, queue, schedule or answer a run of any bot, its own included. A run is started only by an operator, a schedule, a commit, a chat message or a drain.
 
-**How a bot run is recognised.** `buildGuardEnv` puts two markers into the child's copy of the environment: `AI_SESSION_CHILD=1` and `SKILLED_BOT_RUN_ID` with the run id (`runtime/lib/dispatch.ts:577`, `runtime/lib/dispatch.ts:44`). The parent process is not marked, which is why the drain can queue and run. `isBotChild` answers yes when the run id is a non-empty string or the child flag is `1` (`.skilled/bin/bots.cjs:251`).
+**How a bot run is recognised.** `buildGuardEnv` puts two markers into the child's copy of the environment: `AI_SESSION_CHILD=1` and `SKILLED_BOT_RUN_ID` with the run id (`runtime/lib/dispatch.ts:577`, `runtime/lib/dispatch.ts:44`). The parent process is not marked, which is why the drain can queue and run. `isBotChild` answers yes when the run id is a non-empty string or the child flag is `1` (`.skilled/bin/bots.cjs:259`).
 
 **Where it is enforced today.** There are exactly two enforcement points in the CLI, and one more in the commit hook.
 
 | Point | What it refuses inside a bot run | What stays open | Evidence |
 |---|---|---|---|
-| 1. The per-verb checks in `main` | `bots remember` writes | `--list` | `.skilled/bin/bots.cjs:2057` |
-| | `bots chat` sends | `--transcript` | `.skilled/bin/bots.cjs:2064` |
-| | `bots status --rebuild` and `--unregister` | Plain status, `--json`, `--all` | `.skilled/bin/bots.cjs:2070` |
-| | Every form of ten verbs: `answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain`, `schedule` | Nothing | `.skilled/bin/bots.cjs:211`, `.skilled/bin/bots.cjs:2075` |
-| | `bots secret set` and `bots secret forget` | `secret list` | `.skilled/bin/bots.cjs:2082` |
-| 2. The check in `runChannelVerb` | Every `bots channel` form: link, unlink, roster add, roster remove, send, drain, listen | `channel list`, `channel roster list` | `.skilled/bin/bots.cjs:1542`, `.skilled/bin/bots.cjs:1543` |
+| 1. The per-verb checks in `main` | `bots remember` writes | `--list` | `.skilled/bin/bots.cjs:2114` |
+| | `bots chat` sends | `--transcript` | `.skilled/bin/bots.cjs:2121` |
+| | `bots status --rebuild` and `--unregister` | Plain status, `--json`, `--all` | `.skilled/bin/bots.cjs:2127` |
+| | Every form of ten verbs: `answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain`, `schedule` | Nothing | `.skilled/bin/bots.cjs:219`, `.skilled/bin/bots.cjs:2132` |
+| | `bots secret set` and `bots secret forget` | `secret list` | `.skilled/bin/bots.cjs:2139` |
+| 2. The check in `runChannelVerb` | Every `bots channel` form: link, unlink, roster add, roster remove, send, drain, listen | `channel list`, `channel roster list` | `.skilled/bin/bots.cjs:1574`, `.skilled/bin/bots.cjs:1575` |
 | The post-commit hook | The enqueue for a commit made inside a bot run, so a bot that commits cannot queue itself | A commit by a dispatched session that is not a bot run | `.skilled/scripts/git-hooks/post-commit:136` |
 
 Every refusal prints `bots: child-write-refused`, with the verb named in most cases, and exits 2 before the runtime loads. The pure reads stay open on purpose: `bots inbox`, `bots activity`, `bots routines` and `bots ui`.
 
-**What the bar is not.** It is a bar against the ordinary case and not an authentication. A child runs as the same OS user as the operator, so a child that clears the markers is not stopped by it (`.skilled/bin/bots.cjs:249`). The check lives in the CLI. No module in `runtime/lib/` refuses on the markers, so code that imports the library directly is outside the bar. Both checks also run after the arguments are parsed, so a malformed command from a child ends in a usage error before it reaches the bar (`.skilled/bin/bots.cjs:2045`). Nothing runs either way.
+**What the bar is not.** It is a bar against the ordinary case and not an authentication. A child runs as the same OS user as the operator, so a child that clears the markers is not stopped by it (`.skilled/bin/bots.cjs:257`). The check lives in the CLI. No module in `runtime/lib/` refuses on the markers, so code that imports the library directly is outside the bar. Both checks also run after the arguments are parsed, so a malformed command from a child ends in a usage error before it reaches the bar (`.skilled/bin/bots.cjs:2102`). Nothing runs either way.
 
 **A second guard.** The audited executor command carries the deep-loop recursion guard. A run it refuses ends with exit code 3 (`runtime/lib/runner.ts:138`, `runtime/lib/dispatch.ts:128`).
 
@@ -766,7 +766,7 @@ Every refusal prints `bots: child-write-refused`, with the verb named in most ca
 
 ### Other gates
 
-**Definition checker.** `scripts/bot-check.cjs` checks every `BOT.md` and `bots/config.json` against named invariants, using the runtime's own parsers. `/doctor:bots` runs it by hand and every schedule install runs it as part of the preflight (`scripts/bot-check.cjs:115`, `runtime/lib/installer.ts:592`). Command: `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>`.
+**Definition checker.** `scripts/bot-check.cjs` checks every `BOT.md` and `bots/config.json` against named invariants, using the runtime's own parsers. `/doctor:bots` runs it by hand and every schedule install runs it as part of the preflight (`scripts/bot-check.cjs:115`, `runtime/lib/installer.ts:610`). Command: `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>`.
 
 **Definition approval.** An unattended run refuses a definition or a config whose hash no operator approved (`runtime/lib/approval.ts:129`).
 
@@ -778,7 +778,7 @@ Every refusal prints `bots: child-write-refused`, with the verb named in most ca
 
 **Vault.** Only `secrets.ts` returns a value, and a listing never prints one (`runtime/lib/secrets.ts:884`).
 
-**Payload contract.** `bots ui` refuses a binary whose contract number differs from the CLI's (`.skilled/bin/bots.cjs:2000`).
+**Payload contract.** `bots ui` refuses a binary whose contract number differs from the CLI's (`.skilled/bin/bots.cjs:2057`).
 
 **Test surfaces.**
 
@@ -801,7 +801,7 @@ The numbers below belong to this document. A row marked Planned is not in the co
 
 | ADR | Subject | Status |
 |---|---|---|
-| 1 | No bot starts, queues, schedules or answers a run of any bot. The CLI refuses a marked child (`.skilled/bin/bots.cjs:2074`) | Accepted |
+| 1 | No bot starts, queues, schedules or answers a run of any bot. The CLI refuses a marked child (`.skilled/bin/bots.cjs:2131`) | Accepted |
 | 2 | Bot state lives outside every checkout, in one user-level state root (`runtime/lib/state-root.ts:117`) | Accepted |
 | 3 | The CLI is thin and the runtime runs through `tsx` with no build step (`.skilled/bin/bots.cjs:9`) | Accepted |
 | 4 | The queue is files and renames. There is no queue process (`runtime/lib/request-queue.ts:143`) | Accepted |

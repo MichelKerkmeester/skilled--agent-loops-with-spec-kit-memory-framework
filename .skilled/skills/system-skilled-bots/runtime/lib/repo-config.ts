@@ -59,6 +59,8 @@ export interface RepoConfig {
    * replacing the launcher's default list. Absent when the file does not set it.
    */
   worktreeSharedPaths?: string[];
+  /** The primary Skilled checkout used when no --skilled-tree flag is passed. */
+  skilledTree?: string;
 }
 
 /** The shape of sk-code's repository-identity.cjs, imported and never copied. */
@@ -103,6 +105,7 @@ const TOP_LEVEL_KEYS = new Set([
   'needsYou',
   'retention',
   'worktreeSharedPaths',
+  'skilledTree',
 ]);
 
 // ───────────────────────────────────────────────────────────────────
@@ -222,6 +225,14 @@ export function parseRepoConfig(raw: unknown): Result<RepoConfig> {
       return invalid('worktreeSharedPaths', 'expected a list of non-empty strings');
     }
     config.worktreeSharedPaths = [...paths] as string[];
+  }
+
+  if ('skilledTree' in raw) {
+    const tree = raw.skilledTree;
+    if (typeof tree !== 'string' || tree.trim() === '') {
+      return invalid('skilledTree', 'expected a non-empty string');
+    }
+    config.skilledTree = tree;
   }
 
   return { ok: true, value: config };

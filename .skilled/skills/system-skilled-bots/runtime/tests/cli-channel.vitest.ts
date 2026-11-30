@@ -528,3 +528,22 @@ describe('bots channel drain', () => {
     expect(read.value.attempts).toBe(0);
   }, 120_000);
 });
+
+describe('IO-09 channel list empty state teaches', () => {
+  it('prints the teaching line under the empty line', async () => {
+    const world = temporaryStateRoot();
+
+    const text = await verb(world, ['list']);
+    expect(text.code).toBe(0);
+    expect(text.stdout).toBe('');
+    const lines = text.stderr.split('\n');
+    const empty = lines.indexOf('bots: no channel configured');
+    expect(empty).toBeGreaterThanOrEqual(0);
+    expect(lines[empty + 1]).toBe('A channel appears here once a chat is linked with bots channel link <channel>.');
+
+    const json = await verb(world, ['list', '--json']);
+    expect(json.code).toBe(0);
+    expect(JSON.parse(json.stdout)).toEqual({ version: 1, channels: [] });
+    expect(json.stderr).not.toContain('A channel appears here');
+  }, 120_000);
+});

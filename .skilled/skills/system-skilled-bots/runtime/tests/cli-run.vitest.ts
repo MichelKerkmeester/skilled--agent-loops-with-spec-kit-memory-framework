@@ -368,7 +368,7 @@ describe('bots routines', () => {
 
     const json = runCli(world, ['routines', '--json']);
     expect(json.status).toBe(0);
-    expect(json.stderr).not.toContain('did not read');
+    expect(json.stderr).not.toContain('read failed');
     const payload = JSON.parse(json.stdout) as { version: number; routines: Record<string, unknown>[] };
     expect(payload.version).toBe(1);
     expect(payload.routines).toHaveLength(2);
@@ -386,7 +386,7 @@ describe('bots routines', () => {
     const damagedRun = runCli(world, ['routines']);
     expect(damagedRun.status).toBe(0);
     expect(damagedRun.stdout.trimEnd().split('\n')).toHaveLength(2);
-    expect(damagedRun.stderr).toContain('bots: routine state digest did not read');
+    expect(damagedRun.stderr).toContain('bots: read failed: routine state digest');
 
     expect(runCli(world, ['routines', 'extra']).status).toBe(2);
   }, 60_000);
@@ -1294,5 +1294,154 @@ describe('bots skill propose', () => {
     const badAction = runCli(world, ['skill', 'frob', 'run-1']);
     expect(badAction.status).toBe(2);
     expect(firstLine(badAction.stderr)).toBe('bots: unknown action: frob');
+  }, 60_000);
+});
+
+describe('IO-04 named checker refusal in the CLI', () => {
+  it('prints the one invariant that failed this bot', () => {
+    const world = botWorld();
+    addRunnerTree(world.checkoutRoot);
+    // The job environment the installer compares resolves this state root only when the config names it.
+    writeFileSync(join(world.checkoutRoot, 'bots', 'config.json'), JSON.stringify({ identity: IDENTITY, stateRoot: world.stateRoot }));
+    // One server name in the checkout, so the bot's own name is the only unknown one.
+    writeFileSync(join(world.checkoutRoot, '.utcp_config.json'), JSON.stringify({ version: '1.0', manual_call_templates: [{ name: 'notes', call_template_type: 'cli' }] }));
+    writeBot(world, 'apps-typo', [
+      '---',
+      'id: apps-typo',
+      'trigger: {kind: cron, expression: "0 2 * * *"}',
+      'runtime: {kind: cli-codex}',
+      'isolation: worktree',
+      'delivery: local-only',
+      'apps: [notse]',
+      '---',
+      'Use the servers.',
+      '',
+    ].join('\n'));
+
+    const refused = runCli(world, ['schedule', 'install', 'apps-typo']);
+    expect(refused.status).toBe(4);
+    expect(firstLine(refused.stderr)).toMatch(/^bots: apps-unknown-server/);
+  }, 120_000);
+
+  it('keeps checker-failed when two invariants fail this bot', () => {
+    const world = botWorld();
+    addRunnerTree(world.checkoutRoot);
+    writeFileSync(join(world.checkoutRoot, 'bots', 'config.json'), JSON.stringify({ identity: IDENTITY, stateRoot: world.stateRoot }));
+    writeFileSync(join(world.checkoutRoot, '.utcp_config.json'), JSON.stringify({ version: '1.0', manual_call_templates: [{ name: 'notes', call_template_type: 'cli' }] }));
+    // An unknown runtime kind is a second invariant on this bot, so the refusal keeps the joined reason.
+    writeBot(world, 'apps-typo', [
+      '---',
+      'id: apps-typo',
+      'trigger: {kind: cron, expression: "0 2 * * *"}',
+      'runtime: {kind: cli-nope}',
+      'isolation: worktree',
+      'delivery: local-only',
+      'apps: [notse]',
+      '---',
+      'Use the servers.',
+      '',
+    ].join('\n'));
+
+    const refused = runCli(world, ['schedule', 'install', 'apps-typo']);
+    expect(refused.status).toBe(4);
+    expect(firstLine(refused.stderr)).toMatch(/^bots: checker-failed/);
+  }, 120_000);
+});
+
+describe('IO-17 failed read is not an empty list', () => {
+  it('marks the row of a damaged state file unknown', () => {
+    const world = botWorld();
+    writeBot(world, 'digest', ['---', 'id: digest', 'routine:', '  what: the morning digest', '  starts:', '    - {kind: cron, expression: "15 */6 * * *"}', '  does: tell', '  until: the digest is sent', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Summarize the commits.', ''].join('\n'));
+
+    const damaged = routineStateFile(world.stateRoot, IDENTITY, 'digest');
+    mkdirSync(dirname(damaged), { recursive: true });
+    writeFileSync(damaged, '{bad');
+
+    const run = runCli(world, ['routines']);
+    expect(run.status).toBe(0);
+    expect(run.stderr).toContain('bots: read failed: routine state digest');
+    expect(run.stdout).not.toContain('bots: no routines');
+    const digestLine = run.stdout.split('\n').find((line) => line.startsWith('digest\t'));
+    if (digestLine === undefined) throw new Error('the digest row did not print');
+    expect(digestLine.split('\t')[4]).toBe('unknown');
+  }, 60_000);
+
+  it('prints no empty line when a definition does not read', () => {
+    const world = botWorld();
+    // A routine block with only what: set fails the reader, so no row is built from it.
+    writeBot(world, 'broken', ['---', 'id: broken', 'routine:', '  what: the broken routine', '---', 'The body.', ''].join('\n'));
+
+    const run = runCli(world, ['routines']);
+    expect(run.status).toBe(0);
+    expect(run.stderr).toContain('bots: read failed: broken BOT.md: ');
+    expect(run.stdout).not.toContain('bots: no routines');
+  }, 60_000);
+
+  it('prints no empty inbox line when an item does not read', () => {
+    const world = botWorld();
+    const folder = identityStatePaths(world.stateRoot, IDENTITY).needsYou;
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(join(folder, 'damaged-item.json'), '{bad');
+
+    const run = runCli(world, ['inbox']);
+    expect(run.status).toBe(0);
+    expect(run.stderr).toContain('bots: read failed: item ');
+    expect(run.stdout).not.toContain('bots: no open or expired needs-you items');
+  }, 60_000);
+
+  it('prints the failed-read line when the needs-you folder cannot be listed', () => {
+    const world = botWorld();
+    const folder = identityStatePaths(world.stateRoot, IDENTITY).needsYou;
+    // A plain file where the folder belongs makes the listing fail, so the inbox is not empty.
+    mkdirSync(dirname(folder), { recursive: true });
+    writeFileSync(folder, 'not a folder');
+
+    const run = runCli(world, ['inbox']);
+    expect(run.status).toBe(1);
+    expect(run.stderr).toContain('bots: read failed: the needs-you folder (');
+    expect(run.stderr).toContain('open items may be hidden');
+    expect(run.stdout).not.toContain('bots: no open or expired needs-you items');
+  }, 60_000);
+});
+
+describe('IO-09 empty states teach', () => {
+  it('prints the routines teaching line under the empty line', () => {
+    const world = botWorld();
+
+    const run = runCli(world, ['routines']);
+    expect(run.status).toBe(0);
+    const lines = run.stdout.split('\n');
+    const empty = lines.indexOf('bots: no routines');
+    expect(empty).toBeGreaterThanOrEqual(0);
+    expect(lines[empty + 1]).toBe('A routine is the four-part block in a BOT.md: what it does, when it starts, whether it acts or tells, and when it is done.');
+
+    // The machine read stays a bare list, so a caller parsing it never meets the teaching copy.
+    const json = runCli(world, ['routines', '--json']);
+    expect(json.status).toBe(0);
+    const payload = JSON.parse(json.stdout) as { routines: unknown[] };
+    expect(payload.routines).toEqual([]);
+    expect(json.stdout).not.toContain('A routine is the four-part block');
+  }, 60_000);
+
+  it('prints the inbox teaching line under the empty line', () => {
+    const world = botWorld();
+
+    const run = runCli(world, ['inbox']);
+    expect(run.status).toBe(0);
+    const lines = run.stdout.split('\n');
+    const empty = lines.indexOf('bots: no open or expired needs-you items');
+    expect(empty).toBeGreaterThanOrEqual(0);
+    expect(lines[empty + 1]).toBe('A bot that needs an answer appears here.');
+  }, 60_000);
+
+  it('prints the status teaching line under the empty line', () => {
+    const world = botWorld();
+
+    const run = runCli(world, ['status']);
+    expect(run.status).toBe(0);
+    const lines = run.stdout.split('\n');
+    const empty = lines.indexOf('no bots and no open needs-you items');
+    expect(empty).toBeGreaterThanOrEqual(0);
+    expect(lines[empty + 1]).toBe('A bot appears here once it has run or its schedule is installed.');
   }, 60_000);
 });

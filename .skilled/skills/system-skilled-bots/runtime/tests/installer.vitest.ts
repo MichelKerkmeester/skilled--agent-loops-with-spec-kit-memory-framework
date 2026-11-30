@@ -37,6 +37,7 @@ import {
   readDrainBackoff,
   STATE_HOME_CHANGED,
   readInstallRecord,
+  resolveSkilledTree,
   scheduledDrain,
   scheduledRunEnv,
   uninstallSchedule,
@@ -431,7 +432,7 @@ describe('preflight', () => {
     const world = installWorld();
     writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-nothing'));
     const { checker: _stub, ...realChecker } = world.seams;
-    expectRefusal(world, world.input('digest', { seams: realChecker }), 'checker-failed');
+    expectRefusal(world, world.input('digest', { seams: realChecker }), 'runtime-kind-unknown');
   }, 60_000);
 
   it('refuses a cron start under the floor at the real checker as the floor refusal', () => {
@@ -461,7 +462,7 @@ describe('preflight', () => {
     writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'native'));
     const { checker: _stub, ...realChecker } = world.seams;
     const input = world.input('digest', { seams: realChecker });
-    expectRefusal(world, input, 'checker-failed');
+    expectRefusal(world, input, 'executor-kind-native');
     expect(installSchedule(input)).toMatchObject({ detail: expect.stringContaining('executor-kind-native') });
   }, 60_000);
 
@@ -1538,5 +1539,142 @@ describe('a job pins its state root and identity', () => {
     const enabled = enableSchedule(world.input());
     expect(enabled.ok).toBe(true);
     expect(readApproval(world.stateRoot, IDENTITY, 'digest')).toMatchObject({ approvedBy: 'enable', definitionDigest: digestOf(readFileSync(botPath)) });
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// NAMED CHECKER REFUSAL AND TREE RESOLUTION
+// ───────────────────────────────────────────────────────────────────
+
+describe('IO-04 named checker refusal', () => {
+  function refuse(world: InstallWorld, lines: string[]) {
+    return installSchedule(world.input('digest', { seams: { ...world.seams, checker: () => ({ exitCode: 1, lines }) } }));
+  }
+
+  it('names the one invariant that failed this bot', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: apps-unknown-server: bots/digest/BOT.md: unknown server']);
+    expect(result).toMatchObject({ ok: false, reason: 'apps-unknown-server', detail: 'bots/digest/BOT.md: unknown server' });
+  });
+
+  it('keeps checker-failed when two invariants fail this bot', () => {
+    const world = installWorld();
+    const result = refuse(world, [
+      'FAIL: apps-unknown-server: bots/digest/BOT.md: unknown server',
+      'FAIL: executor-kind-unknown: bots/digest/BOT.md: unknown kind',
+    ]);
+    expect(result).toMatchObject({ ok: false, reason: 'checker-failed' });
+  });
+
+  it('keeps checker-failed when the one failure names another bot', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: apps-unknown-server: bots/notes/BOT.md: unknown server']);
+    expect(result).toMatchObject({ ok: false, reason: 'checker-failed' });
+  });
+
+  it('names a dotted parse invariant', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: definition.unknown-key: bots/digest/BOT.md: unknown-key (bogusKey)']);
+    expect(result).toMatchObject({ ok: false, reason: 'definition.unknown-key', detail: 'bots/digest/BOT.md: unknown-key (bogusKey)' });
+  });
+
+  it('names an invariant the checker prints with the bare bot id', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: skills-unknown: digest: x']);
+    expect(result).toMatchObject({ ok: false, reason: 'skills-unknown', detail: 'digest: x' });
+  });
+
+  it('keeps checker-failed when a bare-id line is a second invariant', () => {
+    const world = installWorld();
+    const result = refuse(world, [
+      'FAIL: apps-unknown-server: bots/digest/BOT.md: unknown server',
+      'FAIL: skills-unknown: digest: x',
+    ]);
+    expect(result).toMatchObject({ ok: false, reason: 'checker-failed' });
+  });
+
+  it('joins every line of the one invariant into the detail', () => {
+    const world = installWorld();
+    const result = refuse(world, [
+      'FAIL: apps-unknown-server: bots/digest/BOT.md: notse',
+      'FAIL: apps-unknown-server: bots/digest/BOT.md: serach',
+    ]);
+    expect(result).toMatchObject({ ok: false, reason: 'apps-unknown-server', detail: 'bots/digest/BOT.md: notse; bots/digest/BOT.md: serach' });
+  });
+
+  it('names an invariant whose id holds a capital letter', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: budget.timeoutSeconds-out-of-bounds: bots/digest/BOT.md: too big']);
+    expect(result).toMatchObject({ ok: false, reason: 'budget.timeoutSeconds-out-of-bounds', detail: 'bots/digest/BOT.md: too big' });
+  });
+
+  it('names an invariant whose id holds an underscore', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: definition.spec_folder-invalid: bots/digest/BOT.md: spec_folder-invalid (expected a non-empty string)']);
+    expect(result).toMatchObject({ ok: false, reason: 'definition.spec_folder-invalid', detail: 'bots/digest/BOT.md: spec_folder-invalid (expected a non-empty string)' });
+  });
+});
+
+describe('IO-05 skilled tree resolution', () => {
+  it('takes the flag over the configured key', () => {
+    expect(resolveSkilledTree({ flag: '/trees/flag', configured: '/trees/config', fallback: '/trees/default' })).toEqual({ path: '/trees/flag', source: 'flag' });
+  });
+
+  it('takes the configured key when no flag is given', () => {
+    expect(resolveSkilledTree({ flag: null, configured: '/trees/config', fallback: '/trees/default' })).toEqual({ path: '/trees/config', source: 'config' });
+  });
+
+  it('falls back when neither is set', () => {
+    expect(resolveSkilledTree({ fallback: '/trees/default' })).toEqual({ path: '/trees/default', source: 'default' });
+  });
+
+  it('refuses a missing tree with the path tried and the fix', () => {
+    const world = installWorld();
+    const missing = join(tempDir('bots-missing-tree-'), 'gone');
+    const result = installSchedule(world.input('digest', { skilledTree: missing }));
+    expect(result).toMatchObject({ ok: false, reason: 'skilled-tree-refused' });
+    expect(!result.ok && result.detail).toContain(missing);
+    expect(!result.ok && result.detail).toContain('skilledTree');
+  });
+
+  it('runs under the keyed tree when no flag is given', () => {
+    const world = botWorld();
+    const keyed = tempSkilledTree(true);
+    writeFileSync(join(world.checkoutRoot, 'bots', 'config.json'), JSON.stringify({ identity: IDENTITY, skilledTree: keyed }));
+    const run = spawnSync(process.execPath, [BOTS_CLI, 'run', 'manual-ok', '--repo', world.checkoutRoot], {
+      cwd: world.checkoutRoot,
+      env: world.env,
+      encoding: 'utf8',
+      timeout: 60_000,
+    });
+    expect(run.status, run.stderr).toBe(0);
+    expect(filesUnder(runRoot(keyed)).length).toBeGreaterThan(0);
+    expect(filesUnder(runRoot(world.skilledTree))).toEqual([]);
+  }, 120_000);
+
+  it('runs under the flag tree when both the key and the flag are set', () => {
+    const world = botWorld();
+    const keyed = tempSkilledTree(true);
+    writeFileSync(join(world.checkoutRoot, 'bots', 'config.json'), JSON.stringify({ identity: IDENTITY, skilledTree: keyed }));
+    const run = spawnSync(process.execPath, [BOTS_CLI, 'run', 'manual-ok', '--repo', world.checkoutRoot, '--skilled-tree', world.skilledTree], {
+      cwd: world.checkoutRoot,
+      env: world.env,
+      encoding: 'utf8',
+      timeout: 60_000,
+    });
+    expect(run.status, run.stderr).toBe(0);
+    expect(filesUnder(runRoot(world.skilledTree)).length).toBeGreaterThan(0);
+    expect(filesUnder(runRoot(keyed))).toEqual([]);
+  }, 120_000);
+
+  it('refuses an unresolved runner with the path tried and the fix', () => {
+    const checkoutRoot = tempRepo();
+    // A checkout that already holds .skilled keeps the world from building a runner tree.
+    mkdirSync(join(checkoutRoot, '.skilled'), { recursive: true });
+    const world = installWorld({ checkoutRoot });
+    const result = installSchedule(world.input('digest'));
+    expect(result).toMatchObject({ ok: false, reason: 'runner-unresolved' });
+    expect(!result.ok && result.detail).toContain(join(checkoutRoot, '.skilled', 'bin', 'bots.cjs'));
+    expect(!result.ok && result.detail).toContain('--repo <checkout>');
   });
 });
