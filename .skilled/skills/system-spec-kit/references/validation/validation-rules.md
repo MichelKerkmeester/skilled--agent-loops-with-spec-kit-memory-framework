@@ -9,7 +9,7 @@ trigger_phrases:
   - "continuity freshness fix"
 importance_tier: important
 contextType: implementation
-version: 2.7.16.0
+version: 2.7.17.0
 ---
 
 # Validation Rules Reference - Complete Rule Reference
@@ -69,6 +69,7 @@ CLI taxonomy: `0` = success, `1` = user error, `2` = validation error, and `3` =
 | `FRONTMATTER_VALUES` | WARNING  | packet docs   | `contextType` or `importance_tier` outside sk-create-frontmatter's `frontmatter-values.json`; aliases are legal |
 | `SOURCE_TAGS`        | WARNING  | research/ + review/ | `[SOURCE: path:line]` tags that name a gone file, a moved file or a line past the end, in packets created after the cutoff |
 | `MEASURED_BEHAVIOR` | WARNING  | spec.md stamped v2.4+ | `measured-behavior` anchor present with the changed command's verbatim output, or an `N/A:` line with a reason |
+| `DECISION_CARRIED_BY` | WARNING | decision-record.md | Each operator decision's Carried by cell names a task id, a requirement id or a doc path that exists; the unlinked marker warns |
 
 > **Partial reference:** The table above covers the most commonly-encountered rules. The authoritative, complete rule set and their canonical severities live in [`runtime/cli/lib/validator-registry.json`](../../runtime/cli/lib/validator-registry.json).
 
@@ -152,6 +153,27 @@ CLI taxonomy: `0` = success, `1` = user error, `2` = validation error, and `3` =
 | `warn`, empty | The block holds neither a command output nor a reasoned `N/A:` |
 
 **How to fix:** paste the command the feature changes with its output into the anchor, or write an `N/A:` line carrying the reason there is nothing to measure.
+
+### DECISION_CARRIED_BY
+
+`DECISION_CARRIED_BY` checks that every recorded operator decision points at the task or doc that carries it. It is registered at WARNING severity, so it never fails a run, `--strict` included, and a helper that cannot run warns too.
+
+**Rule ID:** `DECISION_CARRIED_BY`
+
+**Scope:** the Q rows of the `operator-decisions` table in `decision-record.md`. A packet with no decision record, no `operator-decisions` anchor or no Q rows passes as not applicable. The rule finds the Carried by column by its header, reads an escaped pipe (`\|`) as part of its cell and skips fenced lines.
+
+**What resolves:** a task id `T###` resolves when `tasks.md` has a task line for it. `REQ-###` and `SC-###` resolve in `spec.md`, `AC-###` in `acceptance-criteria.md` and `ADR-###` in `decision-record.md`. A word that ends in a doc or code extension or holds a `/` is a path, and it resolves when the file exists under the packet folder or the repository root, once a trailing `:line`, `::anchor` or `#anchor` is cut. In a phase parent, an id the parent's docs lack also resolves in a direct phase child. A row passes only when every referent in its cell resolves.
+
+| Result | Meaning |
+|---|---|
+| `pass` | Every row names at least one referent and each one exists. Whether the task or doc carries the decision is not checked |
+| `warn`, unlinked | The cell is `Not linked to a requirement yet.`, the value the session-stop hook writes |
+| `warn`, no-referent | The cell names no task id, requirement id or path |
+| `warn`, unresolved | A referent does not exist; the detail names the first one that failed |
+
+**How to fix:** write the task id, requirement id or doc path that carries the decision into its Carried by cell. The unlinked marker is the honest state until one does.
+
+The rule's helper, `runtime/cli/rules/check-decision-carried-by-helper.mjs`, prints one tab-separated `ROW` line per decision and a final `CHECKED` count, so other tools can read the same verdicts.
 
 ### AC_COVERAGE
 

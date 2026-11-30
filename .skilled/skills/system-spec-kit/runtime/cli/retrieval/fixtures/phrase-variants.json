@@ -1,5 +1,5 @@
 {
-  "manifestHash": "c38c3f42c4dc2c74d270e501d41c21bdbc5a0f66f8b0c154159ad5fce30dd90f",
+  "manifestHash": "0c42e3971ad7a206efb1b78cd217542bd9978498e4eb623cfafa418cc22b721e",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -18798,6 +18798,18 @@
     "cargo verification baseline": [
       "cargo verification baseline"
     ],
+    "carried by rule": [
+      "carried by rule"
+    ],
+    "carried by rule implementation summary": [
+      "carried by rule implementation summary"
+    ],
+    "carried by rule plan": [
+      "carried by rule plan"
+    ],
+    "carried by rule tasks": [
+      "carried by rule tasks"
+    ],
     "carried forward open questions": [
       "carried-forward open questions"
     ],
@@ -37044,6 +37056,9 @@
     "decision capture timeline": [
       "decision capture timeline"
     ],
+    "decision carried by referent": [
+      "decision carried by referent"
+    ],
     "decision diamond exits": [
       "decision diamond exits"
     ],
@@ -37148,6 +37163,18 @@
     ],
     "decision tree vs approval loop": [
       "decision tree vs approval loop"
+    ],
+    "decision worklist": [
+      "decision worklist"
+    ],
+    "decision worklist implementation summary": [
+      "decision worklist implementation summary"
+    ],
+    "decision worklist plan": [
+      "decision worklist plan"
+    ],
+    "decision worklist tasks": [
+      "decision worklist tasks"
     ],
     "decisions advisor hookup": [
       "decisions advisor hookup"
@@ -82775,6 +82802,9 @@
     "operator decision capture tests": [
       "operator decision capture tests"
     ],
+    "operator decision carried by check": [
+      "operator decision carried by check"
+    ],
     "operator decision verification": [
       "operator decision verification"
     ],
@@ -86488,6 +86518,9 @@
     "phase 1 broken references": [
       "phase 1 broken references"
     ],
+    "phase 1 carried by rule": [
+      "phase 1 carried by rule"
+    ],
     "phase 1 channel ux and message map": [
       "phase 1 channel ux and message map"
     ],
@@ -87645,6 +87678,9 @@
     ],
     "phase 2 conversation runtime and chat verb": [
       "phase 2 conversation runtime and chat verb"
+    ],
+    "phase 2 decision worklist": [
+      "phase 2 decision worklist"
     ],
     "phase 2 deep ai council": [
       "phase 2 deep ai council"

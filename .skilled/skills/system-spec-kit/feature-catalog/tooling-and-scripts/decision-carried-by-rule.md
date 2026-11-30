@@ -1,0 +1,75 @@
+---
+title: "Decision carried by rule"
+description: "Warns when an operator decision's Carried by cell is unlinked, names nothing it can check, or names a task, requirement or doc that does not exist, and never fails a strict run."
+trigger_phrases:
+  - "decision carried by rule"
+  - "DECISION_CARRIED_BY"
+  - "operator decision carried by"
+  - "unlinked operator decision"
+version: 1.0.0.0
+---
+
+# Decision carried by rule
+
+## 1. OVERVIEW
+
+Every row of the `operator-decisions` table in `decision-record.md` has a Carried by cell that should name the task or doc that carries the decision. The `DECISION_CARRIED_BY` rule reads each cell and warns when it names nothing that exists.
+
+The rule exists so a recorded decision that no task or doc picked up shows in the validator output instead of passing silently. It is a warning, so an old record full of unlinked rows still leaves strict validation reporting `passed: true`.
+
+---
+
+## 2. HOW IT WORKS
+
+### Applicability
+
+The rule reads `decision-record.md` in the validated folder. A folder with no decision record, no `operator-decisions` anchor or no Q rows passes as not applicable. Lines inside a fenced block are skipped, the Carried by column is found by its header, and an escaped pipe (`\|`) stays inside its cell.
+
+### What Resolves
+
+| Referent in the cell | Resolves when |
+|----------------------|---------------|
+| A task id such as `T004` | `tasks.md` has a task line for it, checked, unchecked or blocked |
+| `REQ-###` or `SC-###` | `spec.md` has a table row or bold list item for it |
+| `AC-###` | `acceptance-criteria.md` has a table row for it |
+| `ADR-###` | `decision-record.md` has a heading or an `adr-` anchor for it |
+| A word ending in a doc or code extension, or holding a `/` | The file exists under the packet folder or the repository root, after a trailing `:line`, `::anchor` or `#anchor` is cut |
+
+In a phase parent, an id the parent's own docs lack also resolves in a direct phase child, because cross-phase decisions land in the parent's record. A row passes only when it names at least one referent and every referent resolves. The check proves the referent exists, not that it carries the decision.
+
+### Verdicts And Severity
+
+Each row gets one verdict: `resolved`, `unlinked` for the `Not linked to a requirement yet.` marker the session-stop hook writes, `no-referent` for a cell that names no id or path, or `unresolved`, which names the first referent that failed. Any row other than `resolved` makes the rule a `warn` entry with one detail line per row. The rule never reports a failure, and a helper that cannot run warns as well.
+
+The helper prints the same verdicts as tab-separated `ROW` lines with a final `CHECKED` count, so another tool can list unresolved decisions without parsing the table again.
+
+---
+
+## 3. SOURCE FILES
+
+### Implementation
+
+| File | Layer | Role |
+|------|-------|------|
+| `.skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by.sh` | Script | Runs the helper and maps its verdicts to the rule entry |
+| `.skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by-helper.mjs` | Script | Reads the table and resolves each Carried by referent |
+| `.skilled/skills/system-spec-kit/runtime/cli/lib/validator-registry.json` | Registry | Declares the rule at warn severity |
+
+### Validation And Tests
+
+| File | Type | Role |
+|------|------|------|
+| `.skilled/skills/system-spec-kit/runtime/cli/tests/decision-carried-by-rule.vitest.ts` | Vitest | Drives each verdict, the column and pipe handling, the phase-child lookup and the helper's line output |
+| `.skilled/skills/system-spec-kit/manual-testing-playbook/template-authoring/decision-carried-by-warns-unlinked.md` | Manual playbook | Scenario 496, the warning on a record with unlinked and missing referents |
+
+---
+
+## 4. SOURCE METADATA
+
+- Group: Tooling and Scripts
+- Canonical catalog source: `feature-catalog.md`
+- Feature file path: `tooling-and-scripts/decision-carried-by-rule.md`
+
+Related references:
+- [spec-validation-rule-engine.md](spec-validation-rule-engine.md) - the engine that runs the rule
+- [measured-behavior-block.md](measured-behavior-block.md) - the sibling warn-only authoring rule

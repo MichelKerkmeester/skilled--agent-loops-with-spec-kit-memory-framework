@@ -179,6 +179,7 @@ That README covers Claude and OpenCode hook folders. OpenCode uses plugin-backed
 - **Disable conditions:** Auto-repair is disabled if `CI` is set, `SPECKIT_RULES` names a subset, or `SPECKIT_DRAFT_AUTO_REPAIR` is `0`, `false` or `off`.
 - **Child validator behavior:** Child validator runs inside read-only tools set it to `0`.
 - **Measured-behavior warning:** A `spec.md` stamped v2.4 or later warns under `MEASURED_BEHAVIOR` if the `measured-behavior` anchor is missing or holds neither command output nor a reasoned `N/A:`.
+- **Decision carrier warning:** A `decision-record.md` warns under `DECISION_CARRIED_BY` for each operator decision whose Carried by cell is the unlinked marker, names no task id, requirement id or doc path, or names one that does not exist.
 
 ### OpenCode Goal Plugin
 

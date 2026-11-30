@@ -3,7 +3,10 @@
   "packet_id": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research",
   "spec_folder": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research",
   "parent_id": "system-speckit/spec-authoring-and-continuity",
-  "children_ids": [],
+  "children_ids": [
+    "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule",
+    "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist"
+  ],
   "manual": {
     "depends_on": [],
     "supersedes": [],
@@ -29,16 +32,17 @@
       "tasks",
       "implementation",
       "summary",
-      "yourvaluehere"
+      "keeps"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
       "research/research.md",
+      "001-carried-by-rule/spec.md",
       "research/inbox.jsonl",
       "templates/core/spec.md.tmpl",
       "templates/addons/acceptance-criteria.md.tmpl",
@@ -52,8 +56,7 @@
       "references/structure/folder-routing.md",
       "references/structure/folder-structure.md",
       "research/iterations/iteration-001.md",
-      "research/deltas/iter-001.jsonl",
-      "research/resource-map.md"
+      "research/deltas/iter-001.jsonl"
     ],
     "entities": [
       {
@@ -177,12 +180,6 @@
         "source": "derived"
       },
       {
-        "name": "Status Draft",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Problem Statement",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -199,11 +196,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "specloop keeps a living product spec with checked links and a review loop, and the spec kit had no evidence-cited answer to which of its ideas would improve the kit and which would break it",
     "created_at": "2026-11-30T06:45:58Z",
-    "last_save_at": "2026-11-30T07:15:42.992Z",
+    "last_save_at": "2026-11-30T08:21:41.541Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,15 +216,16 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:aea528e0f49ac47c8e2c278d98feb891d422cd8e401b0cc42653f75c5a20ef40",
+    "source_fingerprint": "sha256:7c88e9687f4ff9b0b73a7942cdf42dfa3d48fec84c8804aea163e08630b7b36f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "871bd97bc306387c8a3398f28f2f4b11051c494a86b8784cc0a5ef9efdf661ba",
+      "spec.md": "2b56ec046e2769d699700b282e100d80ae0df2dc001993175f24676013812cf5",
       "plan.md": "db7caa54bee6cbf494772ea5de864e418f69e2b9eba8dcc396916507de2df30d",
       "tasks.md": "71bfa6723f3e6a3d6eae3fccec0c9b2b8fa9a9934c5f80e916049915fba9f0aa",
       "implementation-summary.md": "f918ab002c6f822f5e5d0ee575010480e52bd9326fcbddc318af197305b50d4a",
       "research/research.md": "2b890cc55f38a62346971a9190a0767225965fa32bd956433880e04499ad113b"
     },
-    "last_active_at": null
+    "last_active_child_id": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule",
+    "last_active_at": "2026-11-30T08:21:25.593Z"
   }
 }

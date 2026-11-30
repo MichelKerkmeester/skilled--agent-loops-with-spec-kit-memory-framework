@@ -1,5 +1,5 @@
 {
-  "corpusHash": "903cb95c6c6ab8e90453ad5dff13705f202df9cbacd258470e1d95a401119107",
+  "corpusHash": "4653361460ac6fcaa8331ff0bd622b1bf62488622c1eaaa6d24c5a1f0255bda8",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30160,
+  "includedPathCount": 30168,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -29705,6 +29705,14 @@
     "specs/system-speckit/spec-authoring-and-continuity/007-speckit-command-gates-step-order-drift/011-prerequisites-bound-folder-override/tasks.md",
     "specs/system-speckit/spec-authoring-and-continuity/007-speckit-command-gates-step-order-drift/decision-record.md",
     "specs/system-speckit/spec-authoring-and-continuity/007-speckit-command-gates-step-order-drift/spec.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule/implementation-summary.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule/plan.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule/spec.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule/tasks.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/implementation-summary.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/plan.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/spec.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/tasks.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/implementation-summary.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/plan.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/research/research.md",
@@ -30192,7 +30200,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "c38c3f42c4dc2c74d270e501d41c21bdbc5a0f66f8b0c154159ad5fce30dd90f",
+  "manifestHash": "0c42e3971ad7a206efb1b78cd217542bd9978498e4eb623cfafa418cc22b721e",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -43680,6 +43688,14 @@
     },
     {
       "path": "specs/system-speckit/spec-authoring-and-continuity/007-speckit-command-gates-step-order-drift/011-prerequisites-bound-folder-override/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/scratch",
       "reason": "excluded directory"
     },
     {

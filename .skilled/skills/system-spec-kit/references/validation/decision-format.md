@@ -9,7 +9,7 @@ trigger_phrases:
   - "adr decision records"
 importance_tier: important
 contextType: general
-version: 1.6.3.0
+version: 1.6.4.0
 ---
 
 # Structured Gate Decision Format
@@ -327,6 +327,7 @@ ALTERNATIVE: N/A - P0 items cannot be skipped
 
 - **Template tables:** The template does scaffold two other tables, which a `--full-auto` save fills from captured operator answers.
 - **`operator-decisions` anchor:** The `operator-decisions` anchor holds one row per answer, with the columns ID, Decided, Why, Supersedes and Carried by.
+- **Carried by check:** `validate.sh` warns under `DECISION_CARRIED_BY` when a row's Carried by cell is the unlinked marker, names no task id, requirement id or doc path, or names one that does not exist. It never fails a run.
 - **`operator-answers-verbatim` anchor:** The `operator-answers-verbatim` anchor holds one `### Q###` item per row, with the exact question, options and answer and a `<!-- source: KEY -->` line.
 - **ADR-check exclusion:** The ADR checks read only `adr-` anchors, so neither table is required.
 - **Save-workflow source:** `references/memory/save-workflow.md` under Operator Decisions owns the payload and the write rules.
