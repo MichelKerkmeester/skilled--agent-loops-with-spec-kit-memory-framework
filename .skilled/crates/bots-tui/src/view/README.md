@@ -26,7 +26,7 @@ The folder is flat. Each module owns one region of the screen. A region module c
 `bands` places the regions in a fixed order and gives the body the rows the other regions leave. The row numbers below are for a terminal of height `h`.
 
 ```text
-row 0            header    the title on the left, the stale or failed flag on the right
+row 0            header    the title on the left, the failed, stale or listener flag on the right
 row 1            tabs      the tab labels, the active one bracketed
 row 2            rule      one horizontal rule across the width
 rows 3 .. h-5    body      the active tab's pane, then the overlay, then the palette
@@ -46,7 +46,7 @@ Below `MIN_COLS` of 24 or `MIN_ROWS` of 8 the shell draws `TOO_SMALL` on a singl
 | File | What it draws | Key functions and types |
 |---|---|---|
 | `mod.rs` | The band split, the rule, the command palette and the draw order | `draw`, `bands`, `draw_palette`, `palette_rect`, `window_start`, `Bands`, `MIN_COLS`, `MIN_ROWS`, `TOO_SMALL` |
-| `header.rs` | The title row: the bot count, the age of the index and the warning on the right | `draw`, `title`, `flag`, `age_label`, `stale_label`, `bot_count` |
+| `header.rs` | The title row: the bot count, the age of the index and the failed, stale or listener warning on the right | `draw`, `title`, `flag`, `listener_flag`, `age_label`, `stale_label`, `bot_count` |
 | `tabs.rs` | The tab bar: the labels in bar order, the active one bracketed and reversed | `draw`, `segments`, `tab_line`, `TABS` |
 | `panes.rs` | The body: the Activity, Inbox, Routines and Chat pane bodies, their detail column and the clip helpers | `draw`, `clip` |
 | `banner.rs` | The row above the status row: the count of items waiting on an answer | `draw`, `text`, `open_count`, `inbox_key` |

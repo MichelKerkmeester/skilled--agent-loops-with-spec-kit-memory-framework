@@ -21,7 +21,7 @@ import { answerItem } from './answer.js';
 import { actionIdFor, answerFromChat } from './channel-approval.js';
 import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
 import { enqueueChannel, listQueueEntries, replyKey } from './channel-queue.js';
-import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, drawnButtonLabels, readSeenRecord, redactToken, REPLIES, writeSeenRecord } from './channel.js';
+import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, drawnButtonLabels, readSeenRecord, redactToken, REPLIES, RUN_RECEIPT_REPLY, writeSeenRecord } from './channel.js';
 import { botDefined, CHAT_SOURCE, cleanMessageText, renderChannelBlock } from './conversation.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
@@ -454,6 +454,7 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
         chatId: event.chatId,
         senderId: event.senderId,
         text: event.text,
+        isGroup: event.isGroup,
         now: now(),
       });
       if (!pair.ok) throw new Error(`${pair.reason}: ${pair.detail ?? ''}`);
@@ -461,7 +462,8 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
       let pairReply: string | null = null;
       switch (pair.value.kind) {
         case 'linked':
-          pairReply = REPLIES.M10({ actor: pair.value.link.actor });
+          // A link completed from a group carries its warning line after the confirmation, in the one reply this message gets.
+          pairReply = pair.value.warning === null ? REPLIES.M10({ actor: pair.value.link.actor }) : `${REPLIES.M10({ actor: pair.value.link.actor })}\n${pair.value.warning}`;
           break;
         case 'already-linked':
           pairReply = null;
@@ -564,6 +566,9 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
 
           // A duplicate means a stop between the enqueue and the seen record, so the request already exists.
           requestId = queued.value.requestId;
+
+          // The chat hears at once that its message started a run, ahead of the run's own reply.
+          replyText = RUN_RECEIPT_REPLY;
         }
       }
     }

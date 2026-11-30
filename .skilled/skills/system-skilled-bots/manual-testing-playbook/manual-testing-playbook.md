@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.8.0
+version: 1.3.9.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -933,7 +933,7 @@ Expected signals: the body at 16,384 bytes runs, the body at 16,385 bytes exits 
 
 ## 23. CHANNELS (`BOT-058`)
 
-One scenario on the durable send queue, the `unknown` state and the channel list.
+One scenario on the durable send queue, the `unknown` state and the channel list, with the listener line the list prints.
 
 ### BOT-058 | A queued send is written before the I/O and an unknown send is never retried
 
@@ -943,7 +943,7 @@ Verify a queued send is written before the I/O and an unknown send is never retr
 #### Scenario Contract
 Prompt: `Show me a send that lands in the queue first, show me an uncertain send is never retried, and show me the queue depth in the channel list.`
 
-Expected signals: one file in `queue/`, the entry holding `unknown`, the stand-in's request log holding one line after two drain passes, the `signal` line of `channel list` holding a `1`, no token value anywhere under `queue/`, and `DELIVERY_CHANNELS` holding five names.
+Expected signals: one file in `queue/`, the entry holding `unknown`, the stand-in's request log holding one line after two drain passes, the `signal` line of `channel list` holding a `1` and a `listener signal down` line under it, no token value anywhere under `queue/` and `DELIVERY_CHANNELS` holding five names.
 
 #### Test Execution
 > **Feature File:** [BOT-058](channels/queue-unknown-not-retried.md)

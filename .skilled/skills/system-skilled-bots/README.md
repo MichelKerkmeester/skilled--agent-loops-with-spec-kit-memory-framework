@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-bots"
   - "skilled bots hub"
   - "headless bots"
-version: 1.0.12.0
+version: 1.0.13.0
 ---
 
 # system-skilled-bots
@@ -42,6 +42,7 @@ The runtime ships more than the four verbs the modes are named for. Each surface
 - **Run** turns a finished run into a skill proposal with `bots skill propose`, a draft `SKILL.md` the operator confirms or rejects through one needs-you item.
 - **Run** keeps a conversation with `bots chat`, one append-only file per thread, where each message is one run.
 - **Run** links a chat with `bots channel` on Telegram, Slack, Signal or WhatsApp, so a needs-you item is answered from the chat where it was asked. `bots channel listen` also runs a terminal transport, which answers items without a link.
+- **Schedule** keeps a channel's listener alive with `bots schedule install listen:<channel>`, a job held disabled until `bots enable listen:<channel>`.
 - **Create** declares per-bot apps in the `apps` field, so a run reaches only the connector servers the bot names.
 - **Create** names skill folders in the `skills` field, and each one's `SKILL.md` reaches the bot prompt whole, inside its own labelled block.
 - **Create** names a vault entry in the `secrets` field. The operator runs `bots secret set`, `bots secret list` and `bots secret forget` directly in a terminal, because `set` reads the value from a prompt with echo off, and no mode or command runs them.

@@ -272,13 +272,16 @@ The screen draws groups, rows, items and routines in payload order, and never re
     }
   ],
   "duplicateRoots": [],
-  "notes": []
+  "notes": [],
+  "listeners": [
+    { "identity": "skilled-scratch/hello", "channel": "telegram", "state": "up", "since": "2026-11-25T08:00:00.000Z" }
+  ]
 }
 ```
 
 ### Fields
 
-"Today" in the producer column means the key ships now, read from `StatusReport`, `BotStatusRow`, `LastRun`, `ItemStatusRow` and `LaunchdPrint`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:42-114] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/launchctl-print.ts:30-39] The real payload is pretty-printed with two-space indent. [SOURCE: .skilled/bin/bots.cjs:386-388]
+"Today" in the producer column means the key ships now, read from `StatusReport`, `BotStatusRow`, `ListenerStatusRow`, `LastRun`, `ItemStatusRow` and `LaunchdPrint`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:42-114] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:140-148] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/launchctl-print.ts:30-39] The real payload is pretty-printed with two-space indent. [SOURCE: .skilled/bin/bots.cjs:386-388]
 
 | Key | Type | Null | Format | Producer | Drawn by |
 |-----|------|------|--------|----------|----------|
@@ -291,6 +294,7 @@ The screen draws groups, rows, items and routines in payload order, and never re
 | `rows` | array of bot rows and item rows | no | tagged by `kind` | today | header bot count |
 | `duplicateRoots` | array of `{identity, paths}` | no | | today | not drawn |
 | `notes` | string array | no | free text | today | not drawn |
+| `listeners` | array of `{identity, channel, state, since}` | no | `state` is `up` or `down`, `since` an ISO 8601 UTC instant or null while down | today | header `listener down: <channels>` |
 
 Bot row (`kind` is `bot`):
 
@@ -325,6 +329,7 @@ Item row (`kind` is `needs-you`): `kind`, `identity`, `itemId`, `botId`, `runId`
 | `index 12s ago` | `updatedAt`, else `builtAt` | the age formatter. `never` when both are null |
 | `stale 2m` at the header's right | `stale` and `updatedAt` | drawn only when `stale` is true, as `stale` and then the age formatter's output for `updatedAt` |
 | `status failed` at the header's right | the last status read | drawn when the last read failed, with the last good count and age kept (frame 17) [SOURCE: 001-ux-and-component-map/design/mockups.md:1304] |
+| `listener down: <channels>` at the header's right | `listeners` | drawn when at least one listener's `state` is `down`, naming each down channel once, sorted, in the error colour. Drawn after `status failed` and the stale label in priority. Absent while every listener is up |
 
 ---
 

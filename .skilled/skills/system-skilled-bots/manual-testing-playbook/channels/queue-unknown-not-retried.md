@@ -1,7 +1,7 @@
 ---
 title: "BOT-058 -- A queued send is written before the I/O and an unknown send is never retried"
-description: "This scenario proves that every outbound message reaches the durable send queue before the I/O, that a send whose result is uncertain is recorded `unknown` and never retried, that `bots channel list` reports one linked chat and a queue depth of `0`, that the entry holds no token value, and that `delivery.ts` names the four channel names beside `desktop`."
-version: 1.0.2.0
+description: "This scenario proves that every outbound message reaches the durable send queue before the I/O, that a send whose result is uncertain is recorded `unknown` and never retried, that `bots channel list` reports one linked chat, a queue depth of `0` and a listener that is down, that the entry holds no token value, and that `delivery.ts` names the four channel names beside `desktop`."
+version: 1.0.3.0
 ---
 
 # BOT-058 -- A queued send is written before the I/O and an unknown send is never retried
@@ -26,7 +26,7 @@ A send that is retried after an uncertain result is a message the recipient may 
 - Real user request: `Show me a send that lands in the queue first, show me an uncertain send is never retried, and show me the queue depth in the channel list.`
 - Prompt: `Show me a send that lands in the queue first, show me an uncertain send is never retried, and show me the queue depth in the channel list.`
 - Expected execution process: build the world, store the token as a secret, put the OS user on the roster, link the channel, seed the link record for one chat, start a stand-in daemon that drops the RPC request, send one message, drain again, list the channels, read the entry and read the delivery constant.
-- Expected signals: one file in `queue/`, the entry holding `unknown`, the stand-in's request log holding one line after two drain passes, the `signal` line of `channel list` reading `linked 1 queued 0`, so the `1` is the linked-chat count and the queue depth is `0`, no token value anywhere under `queue/`, and `DELIVERY_CHANNELS` holding five names.
+- Expected signals: one file in `queue/`, the entry holding `unknown`, the stand-in's request log holding one line after two drain passes, the `signal` line of `channel list` reading `linked 1 queued 0`, so the `1` is the linked-chat count and the queue depth is `0`, a `listener signal down` line after that row because no listener holds this channel's lease, no token value anywhere under `queue/` and `DELIVERY_CHANNELS` holding five names.
 - Desired user-visible outcome: the operator sees the message queued before it was sent, sees it marked `unknown` and left alone, and sees one linked chat with a queue depth of `0` in the list.
 - Pass/fail: PASS if the entry exists before the request, reads `unknown`, survives a second drain with no new request, the list shows one linked chat and a queue depth of `0`, no token value is on disk and the constant holds five names. FAIL if the entry is written after the request, if a second drain re-sends, if the entry holds the token value or if the constant holds fewer than five names.
 
@@ -103,7 +103,7 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 4 -- the list reports the channel, its linked chats and its queue depth
 
-- Expected: one `signal` line whose `linked` field reads `1` and whose `queued` field reads `0`, so the `1` is the linked-chat count and the queue depth is `0`, and `exit=0`.
+- Expected: one `signal` line whose `linked` field reads `1` and whose `queued` field reads `0`, so the `1` is the linked-chat count and the queue depth is `0`. A `listener signal down` line follows that row because no listener holds this channel's lease. `exit=0`.
 
 ### Turn 5 -- no token value on disk
 
@@ -119,12 +119,13 @@ rm -rf "$W" && unset -f pbots
 - One queue entry, holding `unknown`.
 - One request in the stand-in's log after two drain passes.
 - The `signal` line of the list reading `linked 1 queued 0`.
+- A `listener signal down` line after that row.
 - Zero occurrences of the token value under `queue/`.
 - `DELIVERY_CHANNELS` holding five names.
 
 ### Evidence
 
-The secret, roster and link exits, the port line, the queue file count, the `unknown` count, the request log count before and after the second drain, the list output with its linked and queued counts, the token count and the delivery constant with its count.
+The secret, roster and link exits, the port line, the queue file count, the `unknown` count, the request log count before and after the second drain, the list output with its linked and queued counts and its listener line, the token count and the delivery constant with its count.
 
 ### Pass / Fail
 

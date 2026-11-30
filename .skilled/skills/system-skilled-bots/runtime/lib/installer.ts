@@ -33,6 +33,11 @@
 // place, the install compares what the shell and that environment resolve
 // and refuses when they differ, and every verb resolves under that built
 // environment rather than the shell's.
+//
+// A channel listener's kept-alive job, installed as `listen:<channel>`, goes
+// through the same transaction as the drain job. It has no definition, so
+// the preflight checks only what every job needs, and its install record
+// sits under a key no bot id can take.
 
 import { spawnSync } from 'node:child_process';
 import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -46,8 +51,8 @@ import { approveDefinition, digestOf } from './approval.js';
 import { translateCron } from './cron-translator.js';
 import { parseDefinition } from './definition.js';
 import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
-import { buildBotLabel, buildDrainLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
-import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDrainPlist, sameSchedule, scheduleFromPlist, stateHomeFromPlist } from './plist-render.js';
+import { buildBotLabel, buildDrainLabel, buildListenLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
+import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDrainPlist, renderListenPlist, sameSchedule, scheduleFromPlist, stateHomeFromPlist } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
 import { drainQueue } from './request-drain.js';
@@ -87,8 +92,49 @@ import type { DrainInput, DrainReport } from './request-drain.js';
 /** The id an install, enable or uninstall uses for the repository's queue-drain job. */
 export const DRAIN_ID = RESERVED_BOT_IDS[0] as string;
 
+/** The prefix of the id an install, enable or uninstall uses for one channel listener's kept-alive job, as in `listen:telegram`. */
+export const LISTEN_ID_PREFIX = 'listen:';
+
+/** The channel a `listen:<channel>` id names, or null for any other id. The listener label refuses a channel no listener job runs. */
+export function listenChannel(botId: string): string | null {
+  return botId.startsWith(LISTEN_ID_PREFIX) ? botId.slice(LISTEN_ID_PREFIX.length) : null;
+}
+
+/** Whether an id names a bot, rather than the drain job or a listener job. */
+function isBotId(botId: string): boolean {
+  return botId !== DRAIN_ID && listenChannel(botId) === null;
+}
+
+/**
+ * The install record key of an id. A listener id's colon becomes a dot,
+ * which no bot id may hold, so the key is a safe file name that never
+ * names a bot.
+ */
+function recordKey(botId: string): string {
+  const channel = listenChannel(botId);
+  return channel === null ? botId : `listen.${channel}`;
+}
+
+/** The id a parsed hub label stands for: a bot id, `drain` or `listen:<channel>`. */
+function idOfLabel(parsed: ParsedLabel): string {
+  if (parsed.kind === 'drain') return DRAIN_ID;
+  if (parsed.kind === 'listen') return `${LISTEN_ID_PREFIX}${parsed.channel}`;
+  return parsed.botId;
+}
+
+/** The label an id is installed under for one identity: a bot's first schedule, the drain job or a listener job. */
+function labelFor(identity: string, botId: string): Result<string> {
+  if (botId === DRAIN_ID) return buildDrainLabel(identity);
+  const channel = listenChannel(botId);
+  if (channel !== null) return buildListenLabel(identity, channel);
+  return buildBotLabel(identity, botId, 0);
+}
+
 /** Least seconds between two starts of the drain job. launchd's own default is 10. */
 export const DRAIN_THROTTLE_SECONDS = 60;
+
+/** Least seconds between two starts of a channel listener's job, so a listener that exits at once is relaunched at most once a minute. */
+export const LISTEN_THROTTLE_SECONDS = 60;
 
 /** A scheduled drain that stopped on a setup fault waits this long, doubling per fault, up to the cap. */
 export const DRAIN_BACKOFF_BASE_SECONDS = 300;
@@ -186,10 +232,10 @@ export interface SkilledTreeInfo {
   pinCommit: string | null;
 }
 
-/** One install record per bot, and one for the drain job. */
+/** One install record per bot, one for the drain job and one per channel listener job. */
 export interface InstallRecord {
   schemaVersion: 1;
-  agent: 'bot' | 'drain';
+  agent: 'bot' | 'drain' | 'listen';
   botId: string;
   identity: string;
   labels: string[];
@@ -248,7 +294,7 @@ export interface InstallInput {
   checkoutRoot: string;
   /** The Skilled tree the job's runs use; never a linked worktree. */
   skilledTree: string;
-  /** A bot id, or `drain` for the repository's queue-drain job. */
+  /** A bot id, `drain` for the repository's queue-drain job or `listen:<channel>` for one channel listener's kept-alive job. */
   botId: string;
   env?: NodeJS.ProcessEnv;
   /** The interpreter written into the job; defaults to this process's own. */
@@ -283,7 +329,7 @@ export interface InstallCheck {
 }
 
 interface Preflight {
-  agent: 'bot' | 'drain';
+  agent: 'bot' | 'drain' | 'listen';
   identity: string;
   stateRoot: string;
   /**
@@ -482,7 +528,7 @@ function isExecutableFile(path: string): boolean {
 function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight> {
   const env = input.env ?? process.env;
   const checkoutRoot = resolve(input.checkoutRoot);
-  const agent = input.botId === DRAIN_ID ? 'drain' : 'bot';
+  const agent: Preflight['agent'] = input.botId === DRAIN_ID ? 'drain' : listenChannel(input.botId) !== null ? 'listen' : 'bot';
 
   const config = readRepoConfig(checkoutRoot);
   if (!config.ok) return config;
@@ -606,6 +652,11 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
     if (!label.ok) return label;
     return { ok: true, value: { ...base, definition: null, definitionDigest: null, skillDigests: null, translation: null, label: label.value } };
   }
+  if (agent === 'listen') {
+    const label = buildListenLabel(identity.value.identity, listenChannel(input.botId) ?? '');
+    if (!label.ok) return label;
+    return { ok: true, value: { ...base, definition: null, definitionDigest: null, skillDigests: null, translation: null, label: label.value } };
+  }
 
   const checked = seams.checker(checkoutRoot, env);
   if (checked.exitCode !== 0) {
@@ -713,7 +764,7 @@ function plistPathFor(seams: InstallerSeams, label: string): string {
 /** Read one install record; null when there is none or it does not read. */
 export function readInstallRecord(stateRoot: string, identity: string, botId: string): InstallRecord | null {
   try {
-    const parsed = JSON.parse(readFileSync(installFile(stateRoot, identity, botId), 'utf8')) as InstallRecord;
+    const parsed = JSON.parse(readFileSync(installFile(stateRoot, identity, recordKey(botId)), 'utf8')) as InstallRecord;
     if (parsed.schemaVersion !== 1) return null;
     // The record is plain JSON on disk, and its labels name the job files that enable bootstraps and
     // uninstall deletes, so a label that is not a hub label would reach outside the agents folder.
@@ -748,7 +799,7 @@ interface CheckoutJob {
   plistPath: string;
   job: Record<string, unknown>;
   parsed: ParsedLabel;
-  /** The bot id, or `drain` for the queue-drain job. */
+  /** The bot id, `drain` for the queue-drain job or `listen:<channel>` for a listener job. */
   botId: string;
 }
 
@@ -781,7 +832,7 @@ function checkoutJobs(seams: InstallerSeams, checkoutRoot: string): CheckoutJob[
     } catch {
       continue;
     }
-    const botId = parsed.value.kind === 'drain' ? DRAIN_ID : parsed.value.botId;
+    const botId = idOfLabel(parsed.value);
     jobs.push({ label, plistPath, job, parsed: parsed.value, botId });
   }
   return jobs;
@@ -932,7 +983,7 @@ function holdingClone(seams: InstallerSeams, plistPath: string, checkoutRoot: st
 }
 
 /**
- * Install or reinstall one bot's schedule, or the repository's drain job.
+ * Install or reinstall one bot's schedule, the repository's drain job or one channel listener's kept-alive job.
  *
  * A refusal before the move leaves the agents folder exactly as it was. A
  * first install is held disabled and nothing fires until `bots enable`. A
@@ -979,7 +1030,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
       fullAccess: true,
       skillDigests: pre.skillDigests ?? {},
     };
-    writeStateAtomic(installFile(pre.stateRoot, pre.identity, input.botId), record);
+    writeStateAtomic(installFile(pre.stateRoot, pre.identity, recordKey(input.botId)), record);
     if (pre.definitionDigest !== null) {
       approveDefinition({ stateRoot: pre.stateRoot, identity: pre.identity, checkoutRoot: pre.checkoutRoot, botId: input.botId, definitionDigest: pre.definitionDigest, by: 'install', now });
     }
@@ -1021,6 +1072,19 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
       inboxPath: queue.inbox,
       logPath,
       throttleSeconds: DRAIN_THROTTLE_SECONDS,
+      stateHome: pre.stateHome,
+      pinned,
+    });
+  } else if (pre.agent === 'listen') {
+    rendered = renderListenPlist({
+      label: pre.label,
+      interpreter: pre.interpreter,
+      runnerPath,
+      channel: listenChannel(input.botId) ?? '',
+      checkoutRoot: pre.checkoutRoot,
+      skilledTree: pre.skilledTree,
+      logPath,
+      throttleSeconds: LISTEN_THROTTLE_SECONDS,
       stateHome: pre.stateHome,
       pinned,
     });
@@ -1177,7 +1241,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     fullAccess,
     ...(pre.agent === 'bot' ? { skillDigests: pre.skillDigests ?? {} } : {}),
   };
-  writeStateAtomic(installFile(pre.stateRoot, pre.identity, input.botId), record);
+  writeStateAtomic(installFile(pre.stateRoot, pre.identity, recordKey(input.botId)), record);
   if (pre.definitionDigest !== null) {
     approveDefinition({ stateRoot: pre.stateRoot, identity: pre.identity, checkoutRoot: pre.checkoutRoot, botId: input.botId, definitionDigest: pre.definitionDigest, by: 'install', now });
   }
@@ -1230,7 +1294,7 @@ export function enableSchedule(input: InstallInput): Result<SwitchReport> {
   // A record with no labels is a grant recorded for a bot with no job file, so it answers like no record at all.
   if (record === null || record.labels.length === 0) {
     // Enabling a bot with no schedule still approves its definition, so its queued requests may run.
-    if (input.botId !== DRAIN_ID) {
+    if (isBotId(input.botId)) {
       let bytes: Buffer | null = null;
       try {
         bytes = readFileSync(definitionPath(input.checkoutRoot, input.botId));
@@ -1266,7 +1330,7 @@ export function enableSchedule(input: InstallInput): Result<SwitchReport> {
     const printed = seams.launchctl(['print', `${seams.domain}/${label}`]);
     steps.push({ step: 'print', status: printed.status, detail: label });
   }
-  writeStateAtomic(installFile(context.value.stateRoot, context.value.identity, input.botId), {
+  writeStateAtomic(installFile(context.value.stateRoot, context.value.identity, recordKey(input.botId)), {
     ...record,
     hold: null,
     enabledAt: (input.now ?? new Date()).toISOString(),
@@ -1296,7 +1360,7 @@ export function disableSchedule(input: Omit<InstallInput, 'skilledTree'>): Resul
     const stopped = stopLabel(seams, label, steps, label);
     if (!stopped.ok) return stopped;
   }
-  writeStateAtomic(installFile(context.value.stateRoot, context.value.identity, input.botId), { ...record, hold: 'operator' } satisfies InstallRecord);
+  writeStateAtomic(installFile(context.value.stateRoot, context.value.identity, recordKey(input.botId)), { ...record, hold: 'operator' } satisfies InstallRecord);
   return { ok: true, value: { installed: true, labels, steps } };
 }
 
@@ -1321,7 +1385,7 @@ function stopLabel(seams: InstallerSeams, label: string, steps: StepRecord[], de
  * checkout for the bot, found by its `--repo`, whatever identity its label names.
  */
 function disableUnrecorded(seams: InstallerSeams, identity: string, botId: string, foundLabels: string[]): Result<SwitchReport> {
-  const built = botId === DRAIN_ID ? buildDrainLabel(identity) : buildBotLabel(identity, botId, 0);
+  const built = labelFor(identity, botId);
   const candidates = [...new Set([...(built.ok ? [built.value] : []), ...foundLabels])];
   let listed: Result<Map<string, boolean>> | null = null;
   let installed = false;
@@ -1387,9 +1451,10 @@ function hubJobLabels(agentsDir: string): string[] {
 }
 
 /**
- * Remove one bot's schedule, or the drain job, and sweep this identity's
- * bot labels whose definition is gone. The drain label is never swept: it
- * has no definition by design. Run folders and run records are never touched.
+ * Remove one bot's schedule, the drain job or a listener job, and sweep this
+ * identity's bot labels whose definition is gone. Neither the drain label nor
+ * a listener label is ever swept, because neither has a definition by design.
+ * Run folders and run records are never touched.
  *
  * @returns The report, `identity-unknown` or a config refusal, or `install-step-failed`.
  */
@@ -1405,7 +1470,7 @@ export function uninstallSchedule(input: Omit<InstallInput, 'skilledTree'>): Res
   const jobs = checkoutJobs(seams, input.checkoutRoot);
 
   const record = readInstallRecord(stateRoot, identity, input.botId);
-  const built = input.botId === DRAIN_ID ? buildDrainLabel(identity) : buildBotLabel(identity, input.botId, 0);
+  const built = labelFor(identity, input.botId);
   if (!built.ok) return built;
   const own = jobs.filter((job) => job.botId === input.botId);
   const labels = [...new Set([...(record?.labels ?? [built.value]), ...own.map((job) => job.label)])];
@@ -1413,13 +1478,13 @@ export function uninstallSchedule(input: Omit<InstallInput, 'skilledTree'>): Res
     const removed = removeLabel(seams, label, steps);
     if (!removed.ok) return removed;
   }
-  rmSync(installFile(stateRoot, identity, input.botId), { force: true });
-  if (input.botId !== DRAIN_ID) rmSync(slotSnapshotFile(stateRoot, identity, input.botId, 0), { force: true });
+  rmSync(installFile(stateRoot, identity, recordKey(input.botId)), { force: true });
+  if (isBotId(input.botId)) rmSync(slotSnapshotFile(stateRoot, identity, input.botId, 0), { force: true });
   // A job found under another identity or root keeps its record where it fired from.
   for (const job of own) {
     const root = jobStateRoot(seams, config.value, job.job);
-    rmSync(installFile(root, job.parsed.identity, input.botId), { force: true });
-    if (input.botId !== DRAIN_ID) rmSync(slotSnapshotFile(root, job.parsed.identity, input.botId, 0), { force: true });
+    rmSync(installFile(root, job.parsed.identity, recordKey(input.botId)), { force: true });
+    if (isBotId(input.botId)) rmSync(slotSnapshotFile(root, job.parsed.identity, input.botId, 0), { force: true });
   }
 
   // Sweep candidates: this identity's bot labels, and this checkout's bot jobs under any identity.
@@ -1447,7 +1512,7 @@ export function uninstallSchedule(input: Omit<InstallInput, 'skilledTree'>): Res
     }
     const removed = removeLabel(seams, label, steps);
     if (!removed.ok) return removed;
-    rmSync(installFile(sweptRoot, candidate.identity, candidate.botId), { force: true });
+    rmSync(installFile(sweptRoot, candidate.identity, recordKey(candidate.botId)), { force: true });
     swept.push(label);
   }
 
@@ -1553,13 +1618,13 @@ export function checkInstalls(input: { stateRoot: string; identity: string; agen
     if (record === null) continue;
     for (const label of record.labels) recorded.add(label);
     const reasons = recordReasons(record);
-    rows.push({ botId, labels: record.labels, status: reasons.length === 0 ? 'ok' : 'needs-reinstall', reasons });
+    rows.push({ botId: record.botId, labels: record.labels, status: reasons.length === 0 ? 'ok' : 'needs-reinstall', reasons });
   }
   for (const label of hubJobLabels(input.agentsDir)) {
     if (recorded.has(label)) continue;
     const parsed = parseLabel(label);
     if (!parsed.ok || identityKey(parsed.value.identity) !== identityKey(input.identity)) continue;
-    const botId = parsed.value.kind === 'drain' ? DRAIN_ID : parsed.value.botId;
+    const botId = idOfLabel(parsed.value);
     rows.push({ botId, labels: [label], status: 'needs-reinstall', reasons: ['record-missing'] });
   }
   return rows;

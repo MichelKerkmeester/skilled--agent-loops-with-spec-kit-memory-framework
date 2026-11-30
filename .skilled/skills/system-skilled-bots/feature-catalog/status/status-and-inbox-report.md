@@ -7,7 +7,7 @@ trigger_phrases:
   - "bots inbox"
   - "/bots:status"
   - "which bots are installed"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Status and inbox report (bots status, bots inbox)
@@ -16,7 +16,7 @@ version: 1.0.2.0
 
 Joins the status index, the install records and launchctl print into one bots status report and the needs-you inbox.
 
-Run records alone miss a bot that is installed and never ran, and launchd alone says nothing about what ran or whether it was delivered. Status joins the two. The status mode runs `bots status`, `bots status --json`, `bots activity`, `bots inbox` and `bots routines`, all read-only for the consumer checkout. `bots activity` sorts what every bot is doing into seven groups: needs you, working, scheduled, done, stopped, failed and recurring. `bots routines` lists each routine with its switch and failure streak, its next fire, its last fire and its last run, and `--json` carries `nextFireAt`, `lastRun`, `lastFire` and `missed` beside the row fields.
+Run records alone miss a bot that is installed and never ran, and launchd alone says nothing about what ran or whether it was delivered. Status joins the two. The status mode runs `bots status`, `bots status --json`, `bots activity`, `bots inbox` and `bots routines`, all read-only for the consumer checkout. `bots status` also says whether each configured channel's listener is up, read from that channel's listen lease, and `--json` carries the same rows under `listeners`. `bots activity` sorts what every bot is doing into seven groups: needs you, working, scheduled, done, stopped, failed and recurring. `bots routines` lists each routine with its switch and failure streak, its next fire, its last fire and its last run, and `--json` carries `nextFireAt`, `lastRun`, `lastFire` and `missed` beside the row fields.
 
 ---
 
@@ -27,6 +27,10 @@ Run records alone miss a bot that is installed and never ran, and launchd alone 
 Each installed bot gets a row with its last run and delivery and one state: `ok`, `never-run`, `held`, `completed`, `launchd-failed`, `needs-reinstall`, `run-folder-gone`, `missing`, `unreadable`, `retired` or `unknown`. `needs-reinstall` comes from the installer's own install-record check. `completed` comes from the bot's completed switch, which a routine sets when its until check exits 0. Status never opens a run folder. It only asks whether the folder's path still exists, so a folder lost to a re-pin shows as gone instead of crashing.
 
 A row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, after every part the row already shows. A run on a detached HEAD records no branch, so its row shows neither part. `bots status --json` carries the same two facts as `lastRun.branch` and `lastRun.worktreePath`, each a string or null.
+
+### Listeners
+
+`bots status` prints one line per configured channel after the bot and item rows: `listener <identity> <channel> up since <instant>` while that channel's listen lease names a process that is alive and started since boot, or `listener <identity> <channel> down`. A lease whose process is gone reads as down and is left in place, because the next listener reclaims it. `bots status --json` carries the same facts as a last top-level key `listeners`, an array of `{identity, channel, state, since}`. A listener job is a channel's, not a bot's, so it never draws a bot row.
 
 ### launchctl print
 
@@ -48,7 +52,7 @@ A checkout path is judged present, missing or unreadable. An unreadable path jud
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Shared | Row states, path judgment, relink rule, report build and formatting |
+| `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Shared | Row states, path judgment, relink rule, report build and formatting, with the listener lines from each channel's listen lease |
 | `.skilled/skills/system-skilled-bots/runtime/lib/launchctl-print.ts` | Shared | Reads three fields from `launchctl print` and answers unknown otherwise |
 | `.skilled/bin/bots.cjs` | Handler | The `status`, `activity`, `inbox` and `routines` verbs |
 | `.skilled/commands/bots/status.md` | Handler | The `/bots:status` command router |
@@ -57,7 +61,7 @@ A checkout path is judged present, missing or unreadable. An unreadable path jud
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts` | Vitest | Reading launchctl print, row states and needs-you rows |
+| `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts` | Vitest | Reading launchctl print, row states, needs-you rows and the listener rows |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/status-last-run.md` | Manual playbook | Routes a last-run question to the status mode |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/status-bot-inbox.md` | Manual playbook | Routes an inbox question to the status mode |
 

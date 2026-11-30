@@ -7,7 +7,7 @@ version: 1.0.0.0
 
 # Bots Status
 
-The status mode of the `system-skilled-bots` hub. It reads what the bots did and what they need through four read verbs, `bots status`, `bots activity`, `bots inbox` and `bots routines`, and runs no other Bash command. It writes nothing in the consumer checkout. `bots inbox` lives here because reading the inbox is a status read. `bots activity` groups every bot as needs you, working, scheduled, done, stopped, failed or recurring. `bots routines` lists each routine bot with its start, what it does, its outcome, the switch it reads as and its failure streak. The switch reads as fatigued, disabled, completed, paused or enabled, the first that applies, and fatigued means the failure stop switched the bot off after `fatigueThreshold` failed runs in a row. `bots ui` belongs to this mode too: it opens the interactive terminal screen, which this mode names and points the operator at but never runs, because the screen needs a terminal.
+The status mode of the `system-skilled-bots` hub. It reads what the bots did and what they need through four read verbs, `bots status`, `bots activity`, `bots inbox` and `bots routines`, and runs no other Bash command. It writes nothing in the consumer checkout. `bots status` also prints one `listener` line per configured channel, and `--json` carries them in a last top-level `listeners` array. `bots inbox` lives here because reading the inbox is a status read. `bots activity` groups every bot as needs you, working, scheduled, done, stopped, failed or recurring. `bots routines` lists each routine bot with its start, what it does, its outcome, the switch it reads as and its failure streak. The switch reads as fatigued, disabled, completed, paused or enabled, the first that applies, and fatigued means the failure stop switched the bot off after `fatigueThreshold` failed runs in a row. `bots ui` belongs to this mode too: it opens the interactive terminal screen, which this mode names and points the operator at but never runs, because the screen needs a terminal.
 
 ---
 
@@ -19,7 +19,7 @@ Use this packet when the `system-skilled-bots` hub selects the `skilled-bot-stat
 - A request to read the needs-you inbox.
 - A request to see what every bot is doing right now, grouped by state.
 - A request to list the routine bots with their start, outcome, switch and failure streak.
-- A request to check whether a schedule needs a reinstall or a run folder vanished.
+- A request to check whether a schedule needs a reinstall, a run folder vanished or a channel's listener is up.
 - A request to open the terminal screen. This mode names `bots ui` and the operator runs it, because the screen needs a terminal.
 
 ### When NOT to Use

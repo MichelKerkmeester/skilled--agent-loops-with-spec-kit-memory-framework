@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # Bots Terminal Screen
@@ -260,6 +260,7 @@ The System palette is the default and Mono is the one `--mono` selects. The bina
 | The focused row | Reverse video | Reverse video | The `›` mark in the gutter |
 | The active tab | Reverse video | Reverse video | The `[ ]` around the tab name |
 | The stale flag | Yellow | Reset | The words `stale 2m` |
+| The listener flag | Red | Reset | The words `listener down: telegram` |
 | A refusal | Red | Reset | The stderr line in the status row |
 
 Focus is the `›` mark plus reverse video and never reverse video alone, because a terminal that ignores the reverse attribute would otherwise show no focus at all.
@@ -276,7 +277,7 @@ The frame splits into seven bands. The body takes the rows the other six leave, 
 
 | Band | Rows | What it draws |
 |------|------|---------------|
-| Header | 1 | The bot count and the index age on the left, the stale or failed flag on the right |
+| Header | 1 | The bot count and the index age on the left, the failed, stale or listener flag on the right |
 | Tab bar | 1 | Four segments, the active one bracketed and reversed |
 | Rule | 1 | A full-width line in the theme's rule glyph, dim |
 | Body | the rest | The active tab's pane, then the banner, then the overlay, then the palette |
@@ -291,6 +292,8 @@ Nothing is drawn until the first resize arrives, so the frame before the loop kn
 The left side reads `bots · <n> bots · index <age>`, with `1 bot` in the singular. The count is the number of `rows` whose `kind` is `bot`, never the length of `rows`, which also holds needs-you rows. The age comes from `updatedAt`, else `builtAt`, and reads `never` when both are absent and `?` when the timestamp does not parse.
 
 The right side draws one flag or nothing. `status failed` draws in the error colour when the last status read failed, and the last good count and age stay on the left. Otherwise `stale <n>m` draws in the stale colour when `stale` is true and `updatedAt` parses, and the bare word `stale` draws when it is true and `updatedAt` is absent or does not parse.
+
+The listener flag comes third. When the read succeeded and the index is not stale, `listener down: <channels>` draws in the error colour if any configured channel's listener is down, naming each down channel in alphabetical order. With every listener up the right side draws nothing. A stale index keeps its stale label ahead of the listener flag.
 
 The one age formatter for a stale flag lives in `header.rs`. The header draws it on the right, and a stale pane title calls the same function, so a pane failure never puts a flag in the header and the header never carries a pane's age.
 
@@ -397,6 +400,11 @@ Each payload's envelope key, `rows`, `groups`, `items` or `routines`, is require
 | `rows[].state` | string | Read and not drawn |
 | `rows[].path` | string or null | Read and not drawn |
 | `rows[].itemId` | string or null | Read and not drawn |
+| `listeners` | array | The header's listener flag, one entry per configured channel |
+| `listeners[].channel` | string | A channel the flag names when its `state` is `down` |
+| `listeners[].state` | string | A listener is flagged only when this is `down` |
+| `listeners[].identity` | string | Read and not drawn |
+| `listeners[].since` | string or null | Read and not drawn |
 
 Every other key in the payload is ignored, `indexPath`, `staleIdentities`, `duplicateRoots`, `notes`, the launchd block and the last-run block included.
 

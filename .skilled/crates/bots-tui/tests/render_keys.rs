@@ -10,7 +10,8 @@ use ratatui::Terminal;
 
 use bots_tui::keys::{self, Action, Cond, Context, FooterLine, Key, KeyMatch, Row, When};
 use bots_tui::model::{
-    parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, RunState, StatusPayload, StatusRow,
+    parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, ListenerRow, RunState,
+    StatusPayload, StatusRow,
 };
 use bots_tui::state::{
     on_fetched, update, BotId, ChatMode, ChatSending, Effect, FailKind, ItemId, Msg, Overlay,
@@ -401,6 +402,73 @@ fn header_draws_stale_age() {
         drawn[0]
     );
     assert!(drawn[0].ends_with("stale 2m"), "{}", drawn[0]);
+}
+
+/// The header flags each channel whose listener is down, and nothing while every listener is up.
+#[test]
+fn io_13_header_flags_each_down_listener() {
+    let mut state = shell(80, 24);
+    state.status.rows.listeners = vec![
+        ListenerRow {
+            identity: "skilled-scratch/hello".to_string(),
+            channel: "telegram".to_string(),
+            state: "up".to_string(),
+            since: Some("2026-11-25T08:00:00.000Z".to_string()),
+        },
+        ListenerRow {
+            identity: "skilled-scratch/hello".to_string(),
+            channel: "slack".to_string(),
+            state: "down".to_string(),
+            since: None,
+        },
+        ListenerRow {
+            identity: "skilled-scratch/hello".to_string(),
+            channel: "signal".to_string(),
+            state: "down".to_string(),
+            since: None,
+        },
+        ListenerRow {
+            identity: "skilled-scratch/other".to_string(),
+            channel: "telegram".to_string(),
+            state: "down".to_string(),
+            since: None,
+        },
+    ];
+    let drawn = draw(&state, 80, 24);
+    assert!(
+        drawn[0].starts_with("bots · 4 bots · index 12s ago"),
+        "{}",
+        drawn[0]
+    );
+    assert!(
+        drawn[0].ends_with("listener down: signal, slack, telegram"),
+        "{}",
+        drawn[0]
+    );
+
+    let buffer = drawn_buffer(&state, 80, 24);
+    assert_eq!(
+        buffer[(79, 0)].fg,
+        Theme::new(&Options::default()).colors().error
+    );
+
+    for listener in &mut state.status.rows.listeners {
+        listener.state = "up".to_string();
+    }
+    let drawn = draw(&state, 80, 24);
+    assert_eq!(drawn[0], "bots · 4 bots · index 12s ago");
+
+    state.status.rows.listeners = vec![ListenerRow {
+        identity: "skilled-scratch/hello".to_string(),
+        channel: "slack".to_string(),
+        state: "down".to_string(),
+        since: None,
+    }];
+    state.status.rows.stale = true;
+    state.now = at("2026-11-25T21:15:52.000Z");
+    let drawn = draw(&state, 80, 24);
+    assert!(drawn[0].ends_with("stale 2m"), "{}", drawn[0]);
+    assert!(!drawn[0].contains("listener down"), "{}", drawn[0]);
 }
 
 /// A failed status read keeps the last count and draws the failure line.
