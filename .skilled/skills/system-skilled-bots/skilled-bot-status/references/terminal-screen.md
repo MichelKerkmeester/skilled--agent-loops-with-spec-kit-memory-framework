@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Bots Terminal Screen
@@ -504,7 +504,7 @@ An answer jumps ahead of queued reads. Before each job the read worker moves eve
 
 A read has a 10-second deadline and is killed at it, with the line `bots-ui: <verb> timed out after 10s`. The child leads its own process group, so the kill reaches a grandchild that still holds the pipes open. A read the quit flag stops is not a timeout and keeps its own line, `bots-ui: <verb> stopped at quit`, so a quit is never reported as a slow verb.
 
-An answer has a 30-second deadline and it is not a kill. The worker stops waiting, reports `bots-ui: answer timed out after 30s, it may have landed. Re-run: bots answer --scope <once|deny> --repo <checkout> -- <id> <text>` and leaves the child running, because a kill could land between the item write and the print and turn a landed answer into a reported failure. The re-run line names the command the overlay sent, so a second attempt does not have to be rebuilt by hand.
+An answer has a 30-second deadline and it is not a kill. The worker stops waiting, reports `bots-ui: answer timed out after 30s, it may have landed` and leaves the child running, because a kill could land between the item write and the print and turn a landed answer into a reported failure. The command travels separately. The panel draws `Re-run: <command>` wrapped to the panel width above the status line, and `PgDn` pages the view to it when the panel is too short. The status row appends ` Re-run: <command>` only when the whole line fits the row. The command is the one the overlay sent, so a second attempt does not have to be rebuilt by hand.
 
 A chat send has no deadline of its own. The chat worker waits for the child however long the run takes, because the run's own bound ends it.
 
