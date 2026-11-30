@@ -509,6 +509,15 @@ function checkoutRootFrom(repoOption) {
   return top.status === 0 ? top.stdout.trim() : start;
 }
 
+// The flag wins, then the repository's configured key, then the default. A config this cannot read
+// falls back to the default here, because the verb that needs a good config refuses a bad one itself.
+function skilledTreeFor(rt, parsed, checkoutRoot) {
+  const flag = typeof parsed.options['skilled-tree'] === 'string' ? parsed.options['skilled-tree'] : undefined;
+  const config = rt.repoConfig.readRepoConfig(checkoutRoot);
+  const configured = config.ok && typeof config.value.skilledTree === 'string' ? path.resolve(checkoutRoot, config.value.skilledTree) : undefined;
+  return rt.installer.resolveSkilledTree({ flag, configured, fallback: DEFAULT_SKILLED_TREE }).path;
+}
+
 function runtimeModule(name) {
   return import(pathToFileURL(path.join(RUNTIME, 'lib', `${name}.ts`)).href);
 }
@@ -1551,7 +1560,7 @@ async function runChannelVerb(argv, transports, io = {}) {
       env,
       stdout,
       stderr,
-      skilledTree: path.resolve(parsed.options['skilled-tree'] || DEFAULT_SKILLED_TREE),
+      skilledTree: skilledTreeFor(rt, parsed, checkoutRoot),
       fetch: io.fetch,
       socket: io.socket,
       stdin: io.stdin,
@@ -2099,7 +2108,7 @@ async function main(argv) {
   const rt = await loadRuntime();
   const { runner, switches, needsYou } = rt;
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
-  const skilledTree = path.resolve(parsed.options['skilled-tree'] || DEFAULT_SKILLED_TREE);
+  const skilledTree = skilledTreeFor(rt, parsed, checkoutRoot);
 
   // Install compares what the shell and the job's environment resolve, and refuses when they differ.
   if (parsed.verb === 'schedule') return scheduleVerb(rt, parsed, checkoutRoot, skilledTree);
