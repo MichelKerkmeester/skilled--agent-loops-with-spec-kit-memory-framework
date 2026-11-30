@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot definition fields"
   - "bot template"
   - "/bots:create"
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # BOT.md definition contract (/bots:create)
@@ -49,7 +49,7 @@ A bot declares when it runs with a `trigger` or with a `routine`. A `trigger` ha
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Shared | Routine block parser, trigger render and the `does` to delivery mapping |
 | `.skilled/skills/system-skilled-bots/runtime/lib/skills.ts` | Shared | Skill list shape check, body load, byte caps and digest pins |
 | `.skilled/skills/system-skilled-bots/assets/bot-template.txt` | Shared | The authoring template with every field and its default |
-| `.skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md` | Handler | Create mode contract: write from the template, hand the check to `/doctor:bots` |
+| `.skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md` | Handler | Create mode contract: write from the template or a recipe, hand the check to `/doctor:bots` |
 | `.skilled/commands/bots/create.md` | Handler | The `/bots:create` command router |
 
 ### Validation And Tests
