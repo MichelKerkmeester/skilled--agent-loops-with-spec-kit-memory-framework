@@ -246,7 +246,7 @@ These phases test, align and review. They add no refusal. 015 narrows one existi
 |------|-------|-------|------|------------------|--------|
 | `checker-failed` | Verb refusal | - | 4 `bots install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:631] |
 
-`bots install` returns `routine-floor-15-minutes` whenever the checker prints this bot's own floor line, as section 3.2 says. When the checker fails this bot's own `BOT.md` on exactly one other invariant, that invariant's id is the reason and the line after `FAIL: <id>: ` is the detail. Two or more invariants on this bot, or failures that name only other bots, keep `checker-failed`. The exit stays 4 in every case. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:620-631]
+`bots install` returns `routine-floor-15-minutes` whenever the checker prints this bot's own floor line, as section 3.2 says. When the checker fails this bot, named as `bots/<id>/BOT.md` or by its bare id, on exactly one other invariant, that invariant's id is the reason and the text after `FAIL: <id>: ` of each of its lines, joined with `; `, is the detail. Two or more invariants on this bot, or failures that name only other bots, keep `checker-failed`. The exit stays 4 in every case. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:620-631]
 
 ### 3.12 The cli clarity phase of the improvements build
 
