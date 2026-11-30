@@ -45,7 +45,7 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | The `skilled-loop` wrapper keeps a recorded cwd that holds its own `.skilled/hooks`. Otherwise it starts the receiver at the top level of the git checkout the loop started in when the cwd lies inside it, then at `git -C <recorded cwd> rev-parse --show-toplevel`, and in the recorded cwd when that prints nothing. |
+| D1 | The `skilled-loop` wrapper keeps a recorded cwd that holds its own `.skilled/hooks`, unless that cwd lies strictly below a start folder that holds a tree. Otherwise it starts the receiver at the top level of the git checkout the loop started in when the cwd lies inside it, then at `git -C <recorded cwd> rev-parse --show-toplevel`, and in the recorded cwd when that prints nothing. |
 | D2 | The Claude guard tests `.skilled/hooks` in the project folder first, then at the git top level, where it exports `CLAUDE_PROJECT_DIR` as that top level, and exits 0 only when both miss. |
 | D3 | The guard is changed in its renderer, `sync-hook-registrations.cjs`, and the settings files are regenerated from it, never edited by hand. |
 
@@ -89,4 +89,5 @@ and findings belong here.
 | D1 amended | The operator approved through AskUserQuestion on 2026-11-30, relayed by the coordinator, with the answer "Yes, amend D1 (Recommended)". A recorded cwd that holds its own tree now keeps the receiver there. |
 | Start checkout over handoff root | The coordinator asked to prefer `SESSION_HANDOVER_REPO_ROOT` when the cwd lies under it. For a barter launch that root resolves to `barter/ai-speckit/skilled` through the `.skilled` link, so the top level of the folder the loop started in is used instead. |
 | D2 extended | A review found that scripts reading `CLAUDE_PROJECT_DIR` first still saw the subfolder, so `dispatch-preflight-lint` allowed a payload it denies at the root. The fallback now exports the variable. |
+| D1 amended again | A second review found that a session started at the Skilled root that ran `cd barter/ai-speckit` handed over into barter, whose `.skilled` link gives it a tree. The operator answered "Fix it", relayed by the coordinator, so the own-tree rule now skips a cwd strictly below a start folder that holds a tree. |
 <!-- /ANCHOR:log -->

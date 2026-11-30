@@ -171,3 +171,43 @@ test('a relaunch from a folder that holds its own Skilled tree stays in that fol
   assert.equal(records.length, 2);
   assert.equal(records[1].cwd, fs.realpathSync(vendoredTree));
 });
+
+// A session started at a Skilled root that wanders into a vendored project hands over at the root.
+test('a relaunch from a vendored tree below a start folder that holds a tree starts at the start checkout\'s top level', (t) => {
+  const sandbox = createSandbox(t);
+  for (const key of Object.keys(sandbox.env)) {
+    if (key.startsWith('GIT_')) delete sandbox.env[key];
+  }
+  execFileSync('git', ['init', '-q', sandbox.repoRoot], { env: sandbox.env, stdio: 'pipe' });
+  fs.mkdirSync(path.join(sandbox.repoRoot, '.skilled', 'hooks'), { recursive: true });
+  const vendored = path.join(sandbox.repoRoot, 'vendor', 'project');
+  fs.mkdirSync(path.join(vendored, '.skilled', 'hooks'), { recursive: true });
+  execFileSync('git', ['init', '-q', vendored], { env: sandbox.env, stdio: 'pipe' });
+  const { recordPath } = installRuntimeStub(sandbox, { markers: '1', RECORDED_CWD: vendored });
+
+  const result = runWrapper(sandbox, ['claude']);
+
+  assert.equal(result.status, 0, result.stderr);
+  const records = readRecords(recordPath);
+  assert.equal(records.length, 2);
+  assert.equal(records[1].cwd, fs.realpathSync(sandbox.repoRoot));
+});
+
+// A session started in a vendored Skilled tree keeps handing over to that tree, not to the outer checkout.
+test('a relaunch from a start folder that holds its own tree inside an outer checkout stays in that folder', (t) => {
+  const sandbox = createSandbox(t);
+  for (const key of Object.keys(sandbox.env)) {
+    if (key.startsWith('GIT_')) delete sandbox.env[key];
+  }
+  execFileSync('git', ['init', '-q', sandbox.root], { env: sandbox.env, stdio: 'pipe' });
+  fs.mkdirSync(path.join(sandbox.root, '.skilled', 'hooks'), { recursive: true });
+  fs.mkdirSync(path.join(sandbox.repoRoot, '.skilled', 'hooks'), { recursive: true });
+  const { recordPath } = installRuntimeStub(sandbox, { markers: '1', RECORDED_CWD: sandbox.repoRoot });
+
+  const result = runWrapper(sandbox, ['claude']);
+
+  assert.equal(result.status, 0, result.stderr);
+  const records = readRecords(recordPath);
+  assert.equal(records.length, 2);
+  assert.equal(records[1].cwd, fs.realpathSync(sandbox.repoRoot));
+});

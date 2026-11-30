@@ -56,6 +56,7 @@ contextType: "general"
 - [x] T015 Start a relaunch from a nested checkout at the start checkout's top level (`.skilled/bin/skilled-loop`). Verify: the nested-checkout wrapper case passes.
 - [x] T016 Keep a recorded cwd that holds its own tree (`.skilled/bin/skilled-loop`). Verify: the own-tree wrapper case passes.
 - [x] T017 Amend D1 and D2 in `goal.md`. Verify: `check-goal.cjs` prints RESULT: PASSED.
+- [x] T018 Skip the own-tree rule for a cwd strictly below a start folder that holds a tree (`.skilled/bin/skilled-loop`). Verify: the two start-folder wrapper cases pass and the wrapper file reports 10 of 10.
 <!-- /ANCHOR:phase-2 -->
 
 ---
