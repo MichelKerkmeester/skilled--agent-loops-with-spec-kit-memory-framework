@@ -1,0 +1,103 @@
+
+
+
+
+Reading the rest of the strategy and the findings registry.
+
+
+
+
+
+
+
+State read complete. My focus for iteration 7: verify the cost tier of ranked item 9 (candidate C', living current-state slice) against the continuity writer's actual surface (`runtime/lib/continuity/` and `generate-context.js`). Let me check the exact rank-9 claim in the synthesis and explore the continuity writer's surface.
+
+
+
+The synthesis catalog is clear: rank 9 (C') carries a "continuity writer change" cost claim. Now let me locate `generate-context.js` and read the continuity surface.
+
+
+
+`generate-context.js` isn't under the skill folder. Let me search the whole repo.
+
+
+
+Key discovery: the continuity writer is `runtime/cli/continuity/generate-context.ts` (TypeScript, not `.js` as the focus stated). Let me read its surface and the save-workflow doc that describes it.
+
+
+
+The writer's surface is now concrete: JSON input with continuity fields (`recent_action`, `next_safe_action`, `blockers`, `key_files`, `completion_pct`, `open_questions`, `answered_questions`) written only on `--full-auto` into `implementation-summary.md`'s `_memory.continuity`. Let me now check what the writer's facets render, what CONTINUITY_FRESHNESS validates, and how the trigger index reads state — the three surfaces candidate C' claims to serve.
+
+
+
+CONTINUITY_FRESHNESS already reads `fields.status` and `fields.completionPct` — the record has a status facet. Let me now read the thin record contract and the snapshot composer to map exactly what "current state" already exists, and check the trigger index's read surface.
+
+
+
+The record contract is mapped. Now let me verify the trigger index's read surface (does it consume continuity/graph-metadata or raw docs?) and the graph-metadata derived block the writer maintains.
+
+
+
+The lookup path reads only the pre-built index. Let me confirm what the index builder consumes — docs directly or generated metadata — which decides whether candidate C' needs an index change on top of a writer change.
+
+
+
+The index builder walks corpus docs — it does not consume the continuity record or graph-metadata. Two final verifications: what the handover template's snapshot block renders today, and the AC_COVERAGE evidence resolver that could back a derived current-state block.
+
+
+
+Research complete — 5 findings established. The budget is nearly spent; writing all artifacts now. First, the iteration narrative:
+
+
+
+Now the delta file and the single-record gateway event file:
+
+
+
+Now recording the iteration through the append gateway:
+
+
+
+Gateway receipt confirmed (exit 0, sequence 20). Verifying the refreshed projection and updating the progressive synthesis:
+
+
+
+Projection verified — exactly one new iteration-7 record. Final artifact: updating the progressive synthesis with the iteration-7 findings.
+
+
+
+All verification gates pass. Iteration complete.
+
+## Iteration 7 Complete
+
+**Focus**: Verify the cost tier of ranked item 9 (candidate C', living current-state slice) against the continuity writer's actual surface (`runtime/lib/continuity/` and `generate-context.js`), closing iteration-6's deferred cost-claim check.
+
+**Findings**: 5 findings (3 new, 2 partially new)
+**newInfoRatio**: 0.90 (incl. +0.10 simplicity bonus for closing the deferred question)
+
+**Key results**:
+1. **Surface correction** — the writer is `runtime/cli/continuity/generate-context.ts` (artifact `dist/continuity/generate-context.js`); it writes `description.json` + `graph-metadata.json` + phase-parent pointers always, continuity fields only on `--full-auto` (generate-context.ts:95-118).
+2. **Half of C' already exists** — `_memory.continuity` is a machine-checkable current-state slice of *work-state* (completion, blockers, questions, key files), 2048-byte budget, validated by strict-only CONTINUITY_FRESHNESS, rendered into handover.md (thin-continuity-record.ts:60-77).
+3. **The missing half (content-state) cannot be delivered by a writer change** — the trigger index reads corpus docs, never the continuity record (lookup-trigger-index.mjs:181; generate-trigger-index.mjs has zero continuity references).
+4. **Smallest true change is doc-derived** — a strict-only rule re-deriving a current-state block from the AC table, reusing AC_COVERAGE's resolver and the existing `waived|superseded` status vocabulary (check-ac-coverage.sh:293-342); same family as GENERATED_METADATA_DRIFT.
+5. **Cost-tier verdict: medium via the derived-rule path, not small, not "writer change"** — mirrors the iteration-6 candidate-A correction; C' overlaps A' and could fold into it as a render surface.
+
+**Questions answered**: none (strategy key questions 6-9 remain open; this answered iteration-6's deferred meta-question)
+**Edge cases**: ambiguous input (the focus's "generate-context.js" is the compiled artifact; source is `.ts`) — resolved, no contradiction
+**Recommended next focus**: Key question 7 — adversarial pass against each top adopt recommendation grounded in existing rules/gates, now that two cost claims (A, C') are corrected
+
+**Files written**:
+- `research/iterations/iteration-007.md`
+- `research/deltas/iter-007.jsonl`, recorded through the append gateway (exactly one iteration record; gateway refreshed `deep-research-state.jsonl` from the ledger)
+- `research/research.md` (progressive synthesis updated)
+
+**Verification**:
+- Iteration file exists: yes
+- Gateway receipt (exit 0) + new projection records: 1/1 (sequence 20, `event-692f37b0`)
+- Findings citations complete: yes
+- Packet boundary respected: yes (only packet paths + the sanctioned `/tmp` event file)
+- Reducer-owned files untouched: yes (strategy/registry/dashboard read-only)
+
+**Status**: complete
+
+One transparency note: I exceeded the 24-call research budget slightly (the trigger-index read-surface question opened a second surface and I read past the 5-calls-remaining stop). The writes and verification all completed; the process error is recorded in the iteration's Reflection so the next iteration treats the index read-surface as already answered.

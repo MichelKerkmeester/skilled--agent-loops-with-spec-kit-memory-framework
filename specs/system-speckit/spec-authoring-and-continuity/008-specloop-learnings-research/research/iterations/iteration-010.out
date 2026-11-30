@@ -1,0 +1,77 @@
+
+
+
+
+State files read. Now let me read the rest of the strategy, the remaining state log, and the accumulated research.md to synthesize the final ranking.
+
+
+
+Let me read the tail of research.md and the strategy's remaining sections (next focus).
+
+
+
+State is fully loaded. This is the final synthesis iteration (10/10) for Key Question 9. The verdicts from iterations 6–9 live in the iteration files — let me read them to extract exact evidence paths for the ranked catalog.
+
+
+
+I now have the full verdict set. The final synthesis (Key Question 9) needs one last targeted verification: iteration 8 explicitly deferred confirming whether `carriedBy` is required/optional in the input-normalizer's operatorDecisions validation — that's the last named uncertainty behind the A/B verdict. Let me locate and read it.
+
+
+
+Found it. Let me read the operatorDecisions validation in input-normalizer.ts and the type definition.
+
+
+
+The deferred verification is resolved: `carriedBy` is **required** (non-empty, enforced by `collectOperatorDecisionErrors`) at the payload contract level, but no rule resolves its referent. I now have everything needed for the final synthesis. Writing the iteration narrative.
+
+
+
+Iteration narrative written. Now creating the delta file (canonical record as line 1 + structured rows) and the gateway event file.
+
+
+
+Delta written. Now the single-record event file and the gateway call.
+
+
+
+
+
+
+
+Gateway receipt confirmed (exit 0, sequence 26, projection refreshed). Now updating the progressive synthesis in research.md with the final ranked list.
+
+
+
+All artifacts written. Final verification — confirming the gateway appended exactly one new iteration record to the state log.
+
+
+
+All verifications pass. Iteration 10 is complete.
+
+## Iteration 10 Complete
+
+**Focus**: Key Question 9 — final ranked list with value, cost, evidence path, do-not-adopt counterpart, and inference-vs-observed marking; Key Question 6 residuals (landing spots) folded in.
+**Findings**: 7 findings (1 new, 5 partially new, 1 corroboration)
+**newInfoRatio**: 0.60 (incl. +0.10 simplicity bonus for closing the final question)
+**Questions answered**: 1 — "What is the final ranked list of improvements, each with value, cost, evidence path and a do-not-adopt counterpart, and which ranking claims rest on inference rather than observed evidence?"
+**Questions remaining**: 0 (all 9 key questions answered; open items are implementation-packet decisions, not research questions)
+**Edge cases**: none
+
+**Key new evidence**: closed iteration 8's deferred check — `carriedBy` is **required, non-empty, and referent-unchecked** in the operatorDecisions payload contract (input-normalizer.ts:220, 256-261), so candidate A's residual is a *rule* cost (first decision-record rule), not a key-existence question.
+
+**Final ranked list**: 1. A (worklist surface + carriedBy-reliability rule) · 2. A' behavior-to-test links with C' folded in as derived render surface · 3. B' checked glossary · 4. E nearest-packet fallback · 5. G spec-aware revision diff (inference-dominant — never adversarially tested) · 6. C rejection-label template wording · 7. F explicit `lookup --list-packets` (conditional). Dropped: B (folds into A, corroborated by specloop's own status/needs removal), D/D' (Class B).
+
+**Files written**:
+- `research/iterations/iteration-010.md`
+- `research/deltas/iter-010.jsonl` — recorded through the append gateway (exit 0, receipt sequence 26); the gateway refreshed `research/deep-research-state.jsonl` from the ledger
+- `research/research.md` — final ranked-list section appended (progressive synthesis)
+
+**Verification**:
+- Iteration file exists: yes (all required sections present, every finding cited)
+- Gateway receipt (exit 0) + new projection records: exactly 1 new `type=iteration` record, verified by parse
+- Findings citations complete: yes
+- Packet boundary respected: yes (only the three allowed targets + gateway's own writes)
+- Reducer-owned files untouched: yes
+- Tool budget: 23/24 calls
+
+**Status**: complete

@@ -1,0 +1,94 @@
+
+
+
+
+
+
+
+
+State read complete. Iteration 8 of 10, focus: Key Question 7 — build the strongest case against each top adopt recommendation (A worklist, B decision status, C rejected-options note, E nearest-packet, F repo-wide inventory). Now reading the registry, synthesis, and latest iteration to see the ranked catalog.
+
+
+
+State, strategy, registry, and synthesis are read. Focus confirmed: Key Question 7 — build the strongest case against each top adopt recommendation (A worklist, B decision status, C rejected-options note, E nearest-packet, F repo-wide inventory), grounded in existing rules, gates, and past packets. Now gathering the counter-case evidence surfaces.
+
+
+
+Template and scan-orphans surface confirmed. Key evidence: the operator-decisions table already has `Supersedes`/`Carried by` columns, and the verbatim-answers appendix already includes the full offered option set. Now checking the operator-decision-capture flow, folder-routing authority, and the Gate 1 miss contract.
+
+
+
+Strong evidence so far. Two final research actions: check whether the decision-record writer fills the "Carried by" join column (load-bearing for candidates A/B), and find past packets that implemented decision capture or the trigger index for the "past packets" grounding.
+
+
+
+Past-packet grounding found: the `decision-capture` packet lineage (001-016) and a retrieval-lessons research packet. Two final evidence checks: whether any validator rule already covers decision-record rows (matters for B), and what the past retrieval packet says about the lookup miss path (matters for F).
+
+
+
+
+
+
+
+All evidence gathered (16 calls). Now writing the iteration artifacts.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Gateway receipt confirmed (exit 0, projection refreshed). Now updating the progressive synthesis in research.md.
+
+
+
+All writes done. Verifying the refreshed projection and artifacts.
+
+
+
+
+
+
+
+All verification checks pass. Iteration 8 complete.
+
+## Iteration 8 Complete
+
+**Focus**: Key Question 7 — build the strongest case against each top adopt recommendation (A worklist, B decision status, C rejected-options note, E nearest-packet, F repo-wide inventory), grounded in system-spec-kit's existing rules, gates, and past packets, and determine which survive.
+
+**Findings**: 8 findings (5 new, 3 partially new)
+**newInfoRatio**: 0.81
+**Questions answered**: 1 — "What does the strongest case against each top adopt recommendation look like, grounded in system-spec-kit's existing rules, gates and past packets, and which recommendations survive it?"
+**Questions remaining**: 3 (Q6 residual carriedBy reliability, Q8 test_cli/controller.ts mechanisms, Q9 final ranked list)
+**Edge cases**: contradictory evidence — iteration-6's "no documented join key" vs `decision-record-writer.ts`'s `carriedBy` field; resolved in favor of the writer with value-reliability stated as the residual
+
+**Core verdicts**:
+- **A survives reduced**: half (a) already shipped as `--scan-orphans` + pending-answer nudge; the join key exists (`carriedBy`), correcting iteration 6 — the open item is reliability, a rule cost (zero validator rules touch decision-record rows)
+- **B does not survive as schema addition**: applied-state duplicates tasks.md/`_memory.continuity`; closure-warning folds into A's join question
+- **C reduces to template wording**: the verbatim appendix already preserves the full offered option set — iteration-2's "rejection invisible" is partially stale
+- **E survives as iteration-3 scoped it**: both named use cases already owned (folder-routing fallback; child-dispatch exemption, AGENTS.md:85)
+- **F does not survive as miss-behavior change**: collides with the documented no-hit contract (memory-system.md:229); honest form is a separate explicit command
+
+**Files written**:
+- `research/iterations/iteration-008.md`
+- `research/deltas/iter-008.jsonl`, recorded through the append gateway (exactly one iteration record, exit 0, receipt `event-401e2e91`); the gateway refreshed `deep-research-state.jsonl` from the ledger
+- `research/research.md` updated (progressive synthesis enabled)
+
+**Verification**:
+- Iteration file exists: yes
+- Gateway receipt (exit 0) + new projection records: 1 (type `iteration`, iteration 8, status complete, exact Q7 text in answeredQuestions)
+- Findings citations complete: yes
+- Packet boundary respected: yes (temp record written outside the repo)
+- Reducer-owned files untouched: yes
+
+**Status**: complete
+
+**Recommended next focus**: Key Question 8 — read `tests/test_cli.py` and `ui/src/lib/controller.ts` stale-proposal handling, review queue states, and conflict/concurrency rules; check whether any change the ranking (especially specloop's apply-after-accept ordering against B's closure-warning idea), leaving only the final ranked list (Q9) for iteration 9/10.

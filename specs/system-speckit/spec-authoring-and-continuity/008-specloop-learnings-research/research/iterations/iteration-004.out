@@ -1,0 +1,80 @@
+
+
+
+
+State read complete. Iteration 4 of 10, focus = Key Question 4 (validate.sh rules). Reading remaining registry findings plus the validator registry and validate.sh now.
+
+
+
+State verified: iteration 4, focus = Key Question 4 (validate.sh rule candidates + cost). The validator registry read shows the full rule list — no test-resolution rule exists; `SPEC_DOC_INTEGRITY`, `AC_COVERAGE`, `MEASURED_BEHAVIOR` are the closest analogs. Now verifying specloop's `locate()`/`check_links()` semantics and validate.sh's rule-invocation structure for the cost analysis.
+
+
+
+`locate()` and `check_links()` semantics verified — live grep resolution at read time ("At file:line"/"Not found in the tree"), and proposal-time hard block on unknown definition ids. validate.sh is a registry-driven front-end (rule = registry entry + script + optional flags). Now measuring the cost pattern of existing rule scripts.
+
+
+
+Evidence base is solid. AC_COVERAGE already resolves `path:line` citations (line-existence only, no symbol check), SPEC_DOC_INTEGRITY extracts only `.md`-target links (no collision with glossary-style ids), and validate.sh auto-lists registry rules. Checking `research.md` for progressive synthesis before writing.
+
+
+
+Full context assembled. Writing the iteration narrative now.
+
+
+
+Iteration file created. Now the canonical record + gateway call.
+
+
+
+
+
+
+
+Gateway receipt confirmed (exit 0, projection refreshed). Writing the delta file.
+
+
+
+Delta written. Updating `research.md` (progressive synthesis enabled).
+
+
+
+
+
+
+
+Final verification: confirming the gateway appended exactly one iteration record to the projection.
+
+
+
+All artifacts verified. Iteration 4 complete.
+
+## Iteration 4 Complete
+
+**Focus**: Key Question 4 — which specloop mechanisms could become new or stronger validate.sh rules (checked definitions, verified behavior-to-test links), and at what cost? Read `runtime/cli/lib/validator-registry.json` directly and mapped specloop's `check_links`/`locate`/`test` verification onto validate.sh's existing rule families.
+
+**Findings**: 6 (4 new, 2 partially new)
+1. **AC_COVERAGE already resolves Verification evidence to file:line existence** — the delta to specloop's `locate()` is symbol-level verification, not a new rule (check-ac-coverage.sh:416-457 vs cli.py:251-268).
+2. **Costed upgrade for behavior-to-test links (candidate A')**: `::test_name` convention + symbol grep in the existing resolver — small cost, warn-tier, must stay decoupled from the coverage floor (check-ac-coverage.sh:38-47).
+3. **Checked definitions (candidate B')**: new glossary concept + rule, medium cost, provably no collision with SPEC_DOC_INTEGRITY's `.md`-only link extraction (check-spec-doc-integrity.sh:93,104); backward-compatible by firing only when a definitions block exists.
+4. **Rule registration is structural and small**: one registry entry + one script; validate.sh auto-lists registry rules (validate.sh:41-58); strict-only TS tier is the low-risk landing zone.
+5. **Proposal-time hard-block timing not adoptable** — document-time warn is the fit; read-time rendering and `--test` CLI mutation are UX/state, not gates.
+6. **`testFolders` config indirection not worth adopting** — packet-folder-first resolution already covers it.
+
+**newInfoRatio**: 0.83
+**Questions answered**: 1 (Key Question 4 — exact strategy text)
+**Questions remaining**: 1 (Key Question 5)
+**Edge cases**: none
+
+**Files written**:
+- `research/iterations/iteration-004.md`
+- `research/deltas/iter-004.jsonl` (line 1 = canonical record; 6 finding rows with `sources`; 2 ruled_out rows), recorded through the append gateway
+- `research/research.md` (progressive synthesis: Q4 marked answered, iteration-4 findings section, costed A'/B' candidates, KQ5 next focus)
+
+**Verification**:
+- Iteration file exists: yes
+- Gateway receipt (exit 0) + new projection records: 1 (projection tail shows exactly one `iteration=4 status=complete ratio=0.83`)
+- Findings citations complete: yes
+- Packet boundary respected: yes (only the three allowed targets; gateway own-writes)
+- Reducer-owned files untouched: yes (strategy/registry/dashboard not edited; state log written only via gateway)
+
+**Status**: complete
