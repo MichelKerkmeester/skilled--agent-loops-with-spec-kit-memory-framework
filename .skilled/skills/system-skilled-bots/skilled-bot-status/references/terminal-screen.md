@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.2.0
+version: 1.0.4.0
 ---
 
 # Bots Terminal Screen
@@ -63,7 +63,7 @@ A key that is not in a table below is not bound, and a key that is in one is dra
 | `main` | The Activity, Routines and Chat tabs, no overlay and no palette | Tabs, list movement, palette, quit and the Chat tab's scroll, type and picker keys |
 | `inbox` | The Inbox tab, no overlay and no palette | Tabs, list movement, open, palette, quit |
 | `list` | Any pane with rows, inside `main` or `inbox` | Up, Down, PgUp, PgDn and Enter on the Inbox tab only |
-| `overlay` | The decision or choice overlay, open | `t`, `y`, `n`, `1` to `9`, typing, Enter, Backspace, Esc, Ctrl+C, Ctrl+D |
+| `overlay` | The decision or choice overlay, open | `Up`, `Down`, `t`, `y`, `n`, `1` to `9`, typing, Enter, Backspace, Esc, PgUp, PgDn, Ctrl+C, Ctrl+D |
 | `palette` | The command palette, open | Typing to filter, Backspace, Up, Down, Enter, Esc, Ctrl+C, Ctrl+D |
 | `chat` | The Chat tab, after `Enter` or `b` in `main` | Typing mode and picking mode, each with its own keys |
 | `too-small` | Below 24 columns or 8 rows | Ctrl+D only |
@@ -105,18 +105,23 @@ The selection is the pane's row key and never a row index, so the 5-second poll 
 
 | Key | Context | Action | Footer label | Line |
 |-----|---------|--------|--------------|------|
-| `t` | overlay, no options, not typing, not gone, not sending | Enter text mode | `t type` | 1 |
+| `Up` | overlay, not typing, not gone, not sending | Move the cursor up one row | `↑↓ move` | 1 |
+| `Down` | overlay, not typing, not gone, not sending | Move the cursor down one row | `↑↓ move` | 1 |
+| `1` to `9` | overlay, not typing, not gone, not sending | Pick the row at that position and answer with it | `1-9 pick` | 1 |
+| `t` | overlay, not typing, not gone, not sending | Enter text mode | `t type` | 1 |
 | `n` | overlay, not typing, not gone, not sending | Answer `deny` with `--scope deny` | `n deny` | 1 |
 | `y` | overlay, no options, not typing, not gone, not sending | Answer `approve` with `--scope once` | `y approve once` | 1 |
-| `1` to `9` | overlay, options, not typing, not gone, not sending | Pick the option at that position and answer with its text and `--scope once` | `1-9 pick` | 1 |
 | any printable character | overlay, typing | Append it to the typed line | `type answer` | 1 |
 | `Enter` | overlay, typing | Send the typed line with `--scope once`, unless it is blank after trimming | `Enter send` | 1 |
 | `Backspace` | overlay, typing | Delete the last character of the typed line | `Bksp delete` | 1 |
 | `Esc` | overlay | Close the overlay and write nothing | `Esc close` | 1 |
+| `Enter` | overlay, not typing, not gone, not sending | Pick the row under the cursor and nothing when no row is under it | `Enter pick` | 2 |
+| `PgUp` | overlay | Move the view up its own height | `PgUp/PgDn page` | 2 |
+| `PgDn` | overlay | Move the view down its own height | `PgUp/PgDn page` | 2 |
 | `Ctrl+C` | overlay | Close the overlay and write nothing | `Ctrl+C close` | 2 |
 | `Ctrl+D` | overlay | Quit with code 0 | `Ctrl+D exit` | 2 |
 
-`t` and `y` bind only on an item with no options, so a choice item offers `n deny` and `1-9 pick` and no free-text answer. `n` binds on both shapes. In text mode every single-key shortcut is paused, so an answer may begin with `y` or `n` and still be the first letter of the answer.
+Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and `Type an answer…`, and a choice lists each option, `Deny` and `Type an answer…`. The cursor starts on no row, so `Enter` does nothing until `Up` or `Down` moves it. `y` binds on a decision only, so a decision offers `y approve once` and a choice does not. `t` and `n` bind on both shapes. In text mode every single-key shortcut is paused, so an answer may begin with `y` or `n` and still be the first letter of the answer.
 
 ### The Chat Keys
 
@@ -180,10 +185,10 @@ The footer is two lines of whole labels separated by ` · `. A label is drawn on
 | Chat, typing | `type message · Enter send · ↑↓ history · Bksp delete · Esc leave` | `Ctrl+C leave · Ctrl+D exit` |
 | Chat, typing, a send in flight | `type message · ↑↓ history · Bksp delete · Esc leave` | `Ctrl+C leave · Ctrl+D exit` |
 | Chat, picking | `↑↓ select · Enter choose · Esc close` | `Ctrl+C close · Ctrl+D exit` |
-| Overlay, decision | `t type · n deny · y approve once · Esc close` | `Ctrl+C close · Ctrl+D exit` |
-| Overlay, choice | `n deny · 1-9 pick · Esc close` | `Ctrl+C close · Ctrl+D exit` |
-| Overlay, typing | `type answer · Enter send · Bksp delete · Esc close` | `Ctrl+C close · Ctrl+D exit` |
-| Overlay, sending or gone | `Esc close` | `Ctrl+C close · Ctrl+D exit` |
+| Overlay, decision | `↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close` | `Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit` |
+| Overlay, choice | `↑↓ move · 1-9 pick · t type · n deny · Esc close` | `Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit` |
+| Overlay, typing | `type answer · Enter send · Bksp delete · Esc close` | `PgUp/PgDn page · Ctrl+C close · Ctrl+D exit` |
+| Overlay, sending or gone | `Esc close` | `PgUp/PgDn page · Ctrl+C close · Ctrl+D exit` |
 | Palette | `↑↓ select · type to filter · Bksp delete · Enter select · Esc close` | `Ctrl+C close · Ctrl+D exit` |
 
 The Chat tab's line 1 is 67 columns and its line 2 is 53, so below 67 columns the chat keys drop from the right: `Enter type` first, then `PgUp/PgDn page`, then `↑↓ scroll`. The same rule drops `Enter open` from the Inbox line 1 below 67 columns.
@@ -241,7 +246,7 @@ The inbox does not use these markers. An item's `state` is `open`, `answered` or
 | Detail rule | `│` | `|` | The column between the list and the detail column at 120 columns or wider |
 | Clip ellipsis | `…` | `...` | The end of any line cut to its width |
 
-Two strings do not follow `--ascii`. The footer separator is always ` · `, and the palette and overlay panels draw their own box from the widget, so their borders stay as they are.
+These strings do not follow `--ascii`. The footer separator is always ` · `, and the palette and overlay panels draw their own box from the widget, so their borders stay as they are. The overlay draws its cursor mark `❯`, the `…` of `Type an answer…`, the `↑n` and `↓n` border counts and the `↑↓ move` footer label the same in both modes.
 
 ### Colour Is Never the Meaning
 
@@ -351,7 +356,7 @@ The status row draws the first line of the last failure or warning in the error 
 
 ### The Overlay
 
-The panel is titled ` Approval `, capped at 100 columns and 17 rows and centred in the body, and it clears the body outside itself so no pane row shows under it. Its lines are the head, the question, the options, the grant when the item carries one and the answer line while typing. The head reads `<bot> · <state> · <age>`, where the age is taken from `expiresAt` on an expired item and from `at` otherwise. The options are numbered from 1 and capped at nine, with a `more` line naming the command that answers beyond nine. An item with no options draws `options  none`.
+The panel is titled ` Approval `, capped at 100 columns and 17 rows and centred in the body, and it clears the body outside itself so no pane row shows under it. Its lines are the head, the question, the options, the grant when the item carries one and the answer line while typing. The head reads `<bot> · <state> · <age>`, where the age is taken from `expiresAt` on an expired item and from `at` otherwise. The rows are numbered from 1 and every one is drawn, so a row past the ninth is reached with the cursor. Text wraps at word breaks to the panel width and nothing is cut. `PgUp` and `PgDn` move the view by its own height, and the borders count the hidden lines as `↑n` and `↓n`. A gone item draws its options on one `options` line, or `options  none` when it has none.
 
 The last inner row is the status line, and it reads one of five things: `ready`, `typing · single-key shortcuts paused`, `sending…  keys locked`, the refusal's first stderr line or `This item is no longer open. Esc closes.` A sending overlay dims every cell inside the panel and leaves only the close key live. A refusal draws its line in the error colour and leaves the answer keys live with the typed line kept.
 
@@ -517,7 +522,8 @@ The chat pane reads a fifth payload, `bots chat --transcript --json --repo <repo
 |-----|-----------|-------|
 | `y` | `approve` | `--scope once` |
 | `n` | `deny` | `--scope deny` |
-| `1` to `9` | The option at that position | `--scope once` |
+| `1` to `9` | The row at that position, which is `approve` on `Approve once` and `deny` on `Deny` | `--scope once`, or `--scope deny` on `Deny` |
+| `Enter` on a list row | The row under the cursor, as its digit sends it | `--scope once`, or `--scope deny` on `Deny` |
 | `Enter` in typing | The typed line | `--scope once` |
 
 The call is `<program> answer --scope <once|deny> --repo <repo> -- <item-id> <text>`. The child runs with stdin null and in its own process group, and the argv never carries `--as`.
@@ -545,7 +551,7 @@ The screen draws in a terminal of at least 24 columns and 8 rows. Below either b
 | 120 columns or wider | The list and a 47-column detail column beside a `│` rule |
 | Below 24 columns or below 8 rows | The one too-small line |
 
-The detail column takes 48 columns from the body, one for the rule and 47 for the text, so a body narrower than 120 columns draws the list across its whole width. The overlay and the palette panels clip to the body when it is shorter than they are, and the overlay keeps its head line and its status line when the body cuts the lines between them.
+The detail column takes 48 columns from the body, one for the rule and 47 for the text, so a body narrower than 120 columns draws the list across its whole width. The overlay and the palette panels clip to the body when it is shorter than they are, and the overlay's view scrolls inside the panel rather than dropping a line.
 
 ---
 

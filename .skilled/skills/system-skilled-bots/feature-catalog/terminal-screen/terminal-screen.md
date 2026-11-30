@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Terminal screen
@@ -43,14 +43,14 @@ A refresh reads the inbox always, the active tab's surface and the status payloa
 |-----|-----------|-------|
 | `y` | `approve` | `--scope once` |
 | `n` | `deny` | `--scope deny` |
-| `1` to `9` | The option at that position | `--scope once` |
+| `1` to `9` | The row at that position, which is `approve` on `Approve once` and `deny` on `Deny` | `--scope once`, or `--scope deny` on `Deny` |
 | `Enter` in typing | The typed line | `--scope once` |
 
 The call is `<program> answer --scope <once|deny> --repo <repo> -- <item-id> <text>`. The overlay moves to `sending` and the item id goes on the pending list, so every answer key is a no-op until the reply lands. A landed answer closes the overlay and puts the outcome word on the row: `denied` for a deny, `approved` for an approve and `answered` for a typed line or a picked option. The row keeps its word until the next successful inbox read.
 
 A refusal keeps the overlay open with the first stderr line in the panel and in the status row, and the answer keys are live again with the typed line kept. A refusal named `item-unknown`, `item-expired` or `item-answered-differently` moves the overlay to `gone` instead.
 
-`t` and `y` bind only on an item with no options, so a choice item offers `n deny` and `1-9 pick` and no free-text answer. `n` binds on both shapes. In text mode every single-key shortcut is paused, so an answer may begin with `y` or `n`.
+Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and `Type an answer…`, and a choice lists each option, `Deny` and `Type an answer…`. `Up` and `Down` move a `❯` cursor that starts on no row, and `Enter` picks the row under it. `y` binds on a decision only, so a decision offers `y approve once` and a choice does not. `t` and `n` bind on both shapes. In text mode every single-key shortcut is paused, so an answer may begin with `y` or `n`.
 
 A read has a 10-second deadline and is killed at it. An answer has a 30-second deadline and it is not a kill: the worker stops waiting, reports that the answer may have landed and leaves the child running, because a kill could land between the item write and the print.
 

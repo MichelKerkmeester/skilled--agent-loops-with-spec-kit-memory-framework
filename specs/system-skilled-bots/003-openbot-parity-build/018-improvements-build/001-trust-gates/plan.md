@@ -76,7 +76,7 @@ Transport-edge policy gate
 
 ### Key Components
 - **`channel-link.ts`**: holds `mayStartFromChat`, the pending code drop in `unlinkChannel` and the roster lock.
-- **`channel-telegram.ts`, `channel-slack.ts`, `channel-whatsapp.ts` and `channel-signal.ts`**: each calls the gate before its `enqueueFromCheckout(` call, and a refusal queues nothing and sends reply `M14`.
+- **`channel-telegram.ts`, `channel-slack.ts`, `channel-whatsapp.ts` and `channel-signal.ts`**: each calls the gate before its `enqueueFromCheckout(` call, and a refusal queues nothing and sends `M24`, or `M17` when the host has no roster.
 - **`dispatch.ts`**: holds `REQUEST_UNTRUSTED_LABEL`, which wraps the request text of every queued request whose `source` is not `answer`.
 - **`request-record.ts`**: holds `renderEventFields(fields, allowList)`, the only way an event field reaches a prompt.
 - **`$CR/src/view/overlay.rs`**: draws the prompt's numbered list with its `❯` cursor and `Type an answer…` row, then wraps it to the panel width and scrolls it, rows UI-05, UI-03 and UI-04. It builds to the approved parity key map and interaction spec of `016.004`.
@@ -87,7 +87,7 @@ Transport-edge policy gate
 - **`$P/contracts/prompt-sections.md`**: names `REQUEST_UNTRUSTED_LABEL`.
 
 ### Data Flow
-An inbound chat line reaches a transport, which asks `mayStartFromChat` before it calls `enqueueFromCheckout(`, and a refusal queues nothing and sends reply `M14`. A queued request whose `source` is not `answer` has its request text wrapped by `REQUEST_UNTRUSTED_LABEL` in `dispatch.ts`, and any event field it carries arrives through `renderEventFields` against the allow-list. The approval overlay then draws the question and its options wrapped to the panel width, and the `PgUp` and `PgDn` keys UI-04 adds to the `overlay` context scroll the rest into view.
+An inbound chat line reaches a transport, which asks `mayStartFromChat` before it calls `enqueueFromCheckout(`, and a refusal queues nothing and sends `M24`, or `M17` when the host has no roster. A queued request whose `source` is not `answer` has its request text wrapped by `REQUEST_UNTRUSTED_LABEL` in `dispatch.ts`, and any event field it carries arrives through `renderEventFields` against the allow-list. The approval overlay then draws the question and its options wrapped to the panel width, and the `PgUp` and `PgDn` keys UI-04 adds to the `overlay` context scroll the rest into view.
 <!-- /ANCHOR:architecture -->
 
 ---

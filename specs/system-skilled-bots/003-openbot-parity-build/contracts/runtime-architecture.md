@@ -55,7 +55,7 @@ Today's group membership is the README's file table. [SOURCE: .skilled/skills/sy
 | `skill-proposal.ts` | 009 | Request pipeline | `state-root`, `run-record`, `needs-you`, `action-kind`, `approval-ladder`, `dispatch` | The proposals folder, the review item and the settle |
 | `conversation.ts` | 010 | Request pipeline | `state-root`, `dispatch`, `definition` | The message record, the append, the torn-line read, `@bot` routing, the bound and the block renderer [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/plan.md, section "Key Components"] |
 | `channel.ts` | 011 | Channels | `state-root` | The adapter contract, the message model, the capability table and `channels/config.json` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/plan.md, section "Key Components"] |
-| `channel-link.ts` | 011 | Channels | `channel`, `state-root`, `actor` | The pairing code, the link record, the lockout and the roster [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/plan.md, section "Key Components"] |
+| `channel-link.ts` | 011 | Channels | `channel`, `state-root`, `actor` | The pairing code, the link record, the lockout, the roster and the gate that lets only a roster actor start a run from a chat [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/plan.md, section "Key Components"] |
 | `channel-approval.ts` | 011 | Channels | `channel`, `needs-you`, `state-root` | The approval index and the reply grammar [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/plan.md, section "Key Components"] |
 | `channel-queue.ts` | 011 | Channels | `channel`, `state-root`, `run-record` | The durable send queue and the `unknown` state [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/plan.md, section "Key Components"] |
 | `channel-telegram.ts`, `channel-slack.ts`, `channel-signal.ts`, `channel-whatsapp.ts` | 011 | Channels | `channel`, `channel-link`, `channel-approval`, `channel-queue`, `conversation`, `secrets`, `answer`, `request-queue` | One wire protocol, one chunk limit and one approval surface each [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/plan.md, section "Key Components"] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/plan.md, section "Key Components"] |
@@ -301,6 +301,7 @@ sequenceDiagram
     Tr->>Ap: resolve the action id or the reply through approvals.json
     Ap->>An: answerItem with the linked actor and the surface channel
   else any other text
+    Tr->>Lk: mayStartFromChat, refuse an actor the roster does not name with M24, or M17 when the host has no roster
     Tr->>Qu: enqueue a run request with the provider message id as event id
     Qu->>Dr: drained later with the untrusted conversation block as request prompt
     Dr->>Sq: delivery writes the reply or the approval prompt to the send queue

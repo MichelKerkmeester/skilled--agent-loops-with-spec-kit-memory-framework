@@ -16,7 +16,7 @@ use ratatui::Frame;
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 use crate::model::{parse_utc, InboxItem, ItemState};
-use crate::state::{Overlay, Phase, State};
+use crate::state::{wrap, Overlay, Phase, State};
 use crate::theme::{self, Theme};
 use crate::view::{header, panes};
 
@@ -27,8 +27,25 @@ use crate::view::{header, panes};
 /// The columns a field's key takes, so every value in the panel starts in the same column.
 pub const LABEL_WIDTH: usize = 9;
 
+/// The two cells the cursor mark takes at the start of a content line.
+const MARK: &str = "\u{276f} ";
+
 // ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
+// 3. TYPES
+// ───────────────────────────────────────────────────────────────────
+
+/// The prompt's content as drawn lines, with the line range each list row takes.
+pub struct ListLayout {
+    /// Every content line above the status row, in draw order, the cursor mark included.
+    pub lines: Vec<String>,
+    /// The first line and one past the last line of each list row, in row order. Empty while gone.
+    pub rows: Vec<(usize, usize)>,
+    /// The content lines the view shows at once, the inner height less the status row.
+    pub room: usize,
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// One field line: a fixed key, then the value the caller already made printable.
@@ -84,31 +101,119 @@ fn tail_within(text: &str, width: usize) -> String {
     kept.iter().rev().collect()
 }
 
+/// The panel's inner width and its view height for the state's current terminal size.
+pub fn view_size(state: &State) -> (usize, usize) {
+    let body = crate::view::bands(Rect::new(0, 0, state.size.cols, state.size.rows)).body;
+    let rect = overlay_rect(body);
+    (
+        usize::from(rect.width.saturating_sub(4)),
+        usize::from(rect.height.saturating_sub(3)),
+    )
+}
+
+/// Lays out the prompt's content for the state's current size.
+pub fn layout(state: &State, overlay: &Overlay) -> ListLayout {
+    let (width, room) = view_size(state);
+    let (mut lines, rows) = content_rows(state, overlay, width);
+    let max_top = lines.len().saturating_sub(room);
+    let top = state.overlay_view.top.min(max_top);
+    if let Some(index) = state.overlay_view.cursor {
+        if let Some(&(start, end)) = rows.get(index) {
+            // The mark follows the row into the view when its first line has scrolled above.
+            let at = if start < top && end > top { top } else { start };
+            mark_line(&mut lines, at);
+        }
+    }
+    ListLayout { lines, rows, room }
+}
+
 /// The panel lines above the status line, in the order the frame draws them.
 pub fn content(state: &State, overlay: &Overlay, width: usize) -> Vec<String> {
+    let (mut lines, rows) = content_rows(state, overlay, width);
+    if let Some(index) = state.overlay_view.cursor {
+        if let Some(&(start, _)) = rows.get(index) {
+            mark_line(&mut lines, start);
+        }
+    }
+    lines
+}
+
+/// The panel's content lines and the line range each list row takes, before the view scrolls.
+fn content_rows(
+    state: &State,
+    overlay: &Overlay,
+    width: usize,
+) -> (Vec<String>, Vec<(usize, usize)>) {
     let item = &overlay.item;
-    let mut lines = vec![
-        head(state, item),
-        String::new(),
-        theme::printable(&item.question),
-        String::new(),
-    ];
-    lines.extend(option_lines(overlay));
+    let mut lines: Vec<String> = Vec::new();
+    lines.extend(wrap(&head(state, item), width));
+    lines.push(String::new());
+    lines.extend(wrap(&theme::printable(&item.question), width));
+    lines.push(String::new());
+    let mut rows: Vec<(usize, usize)> = Vec::new();
+    if overlay.phase == Phase::Gone {
+        lines.extend(wrap(&gone_options(overlay), width));
+    } else {
+        let list = crate::state::list_rows(overlay);
+        let number_width = list.len().to_string().len();
+        let indent = 2 + number_width + 2;
+        let budget = width.saturating_sub(indent).max(1);
+        for (index, row) in list.iter().enumerate() {
+            let start = lines.len();
+            let label = crate::state::row_label(overlay, *row);
+            for (at, piece) in wrap(&label, budget).into_iter().enumerate() {
+                if at == 0 {
+                    lines.push(format!("  {:>number_width$}. {piece}", index + 1));
+                } else {
+                    lines.push(format!("{}{piece}", " ".repeat(indent)));
+                }
+            }
+            rows.push((start, lines.len()));
+        }
+    }
     if let Some(grant) = item.grants.as_ref() {
-        lines.push(field(
-            "grant",
-            &format!(
-                "kind {} \u{b7} rung {}",
-                theme::printable(&grant.kind),
-                theme::printable(&grant.rung)
+        // The list sits between the question and the grant, so the grant keeps a blank row of its own.
+        if overlay.phase != Phase::Gone {
+            lines.push(String::new());
+        }
+        lines.extend(wrap(
+            &field(
+                "grant",
+                &format!(
+                    "kind {} \u{b7} rung {}",
+                    theme::printable(&grant.kind),
+                    theme::printable(&grant.rung)
+                ),
             ),
+            width,
         ));
     }
     if overlay.phase == Phase::Typing || !overlay.buffer.is_empty() {
         lines.push(String::new());
         lines.push(field("answer", &answer_value(&overlay.buffer, width)));
     }
-    lines
+    (lines, rows)
+}
+
+/// The gone panel's options line: every option on one line, or the word none.
+fn gone_options(overlay: &Overlay) -> String {
+    if overlay.options.is_empty() {
+        return field("options", "none");
+    }
+    let joined: Vec<String> = overlay
+        .options
+        .iter()
+        .map(|option| theme::printable(option))
+        .collect();
+    field("options", &joined.join(", "))
+}
+
+/// Puts the cursor mark at the start of one content line, in place of its first two cells.
+fn mark_line(lines: &mut [String], at: usize) {
+    if let Some(line) = lines.get_mut(at) {
+        let rest: String = line.chars().skip(2).collect();
+        *line = format!("{MARK}{rest}");
+    }
 }
 
 /// The item's first line: the bot, the state word and the age of the timestamp that matters.
@@ -130,38 +235,6 @@ fn head(state: &State, item: &InboxItem) -> String {
     )
 }
 
-/// The options the panel draws, numbered while a digit can still pick one.
-fn option_lines(overlay: &Overlay) -> Vec<String> {
-    if overlay.options.is_empty() {
-        return vec![field("options", "none")];
-    }
-    if overlay.phase == Phase::Gone {
-        let joined: Vec<String> = overlay
-            .options
-            .iter()
-            .map(|option| theme::printable(option))
-            .collect();
-        return vec![field("options", &joined.join(", "))];
-    }
-    let mut lines: Vec<String> = overlay
-        .options
-        .iter()
-        .take(9)
-        .enumerate()
-        .map(|(index, option)| format!("  {}  {}", index + 1, theme::printable(option)))
-        .collect();
-    if overlay.options.len() > 9 {
-        lines.push(field(
-            "more",
-            &format!(
-                "bots answer --scope once --repo <repo> -- {} <text>",
-                theme::printable(&overlay.item_id.0)
-            ),
-        ));
-    }
-    lines
-}
-
 /// Draws the panel over the body, or nothing when no overlay is open.
 pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
     let Some(overlay) = state.overlay.as_ref() else {
@@ -177,27 +250,43 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
         colors.text
     };
     let style = Style::default().fg(base);
-    let block = Block::bordered()
+    let width = view_size(state).0;
+    let layout = layout(state, overlay);
+    let max_top = layout.lines.len().saturating_sub(layout.room);
+    let top = state.overlay_view.top.min(max_top);
+    let hidden_above = top;
+    let hidden_below = layout
+        .lines
+        .len()
+        .saturating_sub(top.saturating_add(layout.room));
+    let mut block = Block::bordered()
         .title(" Approval ")
         .padding(Padding::horizontal(1))
         .style(style);
+    if hidden_above > 0 {
+        block = block.title_top(Line::from(format!(" \u{2191}{hidden_above} ")).right_aligned());
+    }
+    if hidden_below > 0 {
+        block = block.title_bottom(Line::from(format!(" \u{2193}{hidden_below} ")).right_aligned());
+    }
     let inner = block.inner(rect);
     frame.render_widget(block, rect);
     if inner.width == 0 || inner.height == 0 {
         return;
     }
-    let width = usize::from(inner.width);
-    let lines = content(state, overlay, width);
-    // The status line keeps the last inner row, so a short body cuts the lines between.
-    let room = inner.height.saturating_sub(1);
-    let drawn: Vec<Line> = lines
+    // The status line keeps the last inner row, so the view takes the rows above it.
+    let room = layout.room;
+    let rows = u16::try_from(room).unwrap_or(u16::MAX);
+    let drawn: Vec<Line> = layout
+        .lines
         .iter()
-        .take(usize::from(room))
+        .skip(top)
+        .take(room)
         .map(|line| Line::styled(panes::clip(line, width, theme.ascii), style))
         .collect();
     frame.render_widget(
         Paragraph::new(drawn).style(style),
-        Rect::new(inner.x, inner.y, inner.width, room),
+        Rect::new(inner.x, inner.y, inner.width, rows),
     );
     let status_style = if matches!(overlay.phase, Phase::Refused(_)) {
         Style::default().fg(colors.error)
@@ -206,33 +295,38 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
     };
     frame.render_widget(
         Paragraph::new(panes::clip(&status_text(overlay), width, theme.ascii)).style(status_style),
-        Rect::new(inner.x, inner.y.saturating_add(room), inner.width, 1),
+        Rect::new(inner.x, inner.y.saturating_add(rows), inner.width, 1),
     );
     if overlay.phase == Phase::Typing {
         // The cursor sits on the cell after the typed line, so the operator sees where typing lands.
-        let index = lines.len().saturating_sub(1);
-        if let Some(line) = lines.get(index).filter(|_| index < usize::from(room)) {
-            let drawn = panes::clip(line, width, theme.ascii);
-            let used = u16::try_from(UnicodeWidthStr::width(drawn.as_str())).unwrap_or(u16::MAX);
-            let x = inner.x.saturating_add(used);
-            let y = inner
-                .y
-                .saturating_add(u16::try_from(index).unwrap_or(u16::MAX));
-            if x < inner.x.saturating_add(inner.width) && y < inner.y.saturating_add(inner.height) {
-                frame.set_cursor_position((x, y));
+        let index = layout.lines.len().saturating_sub(1);
+        if index >= top && index < top.saturating_add(room) {
+            if let Some(line) = layout.lines.get(index) {
+                let drawn = panes::clip(line, width, theme.ascii);
+                let used =
+                    u16::try_from(UnicodeWidthStr::width(drawn.as_str())).unwrap_or(u16::MAX);
+                let x = inner.x.saturating_add(used);
+                let y = inner
+                    .y
+                    .saturating_add(u16::try_from(index - top).unwrap_or(u16::MAX));
+                if x < inner.x.saturating_add(inner.width)
+                    && y < inner.y.saturating_add(inner.height)
+                {
+                    frame.set_cursor_position((x, y));
+                }
             }
         }
     }
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. TESTS
+// 5. TESTS
 // ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::keys::{self, FooterLine};
+    use crate::keys::{self, FooterLine, Key};
     use crate::model::Grant;
     use crate::state::{ItemId, Size, Source, StatusLine, Tab};
     use crate::Options;
@@ -309,7 +403,7 @@ mod tests {
         let decision = rows_with(&state_with(hello_item(), Phase::Idle, "", 80, 24), 80, 24);
         assert_eq!(
             decision[22].trim(),
-            "t type \u{b7} n deny \u{b7} y approve once \u{b7} Esc close"
+            "\u{2191}\u{2193} move \u{b7} 1-9 pick \u{b7} t type \u{b7} n deny \u{b7} y approve once \u{b7} Esc close"
         );
         let deny = decision[22]
             .find("n deny")
@@ -318,7 +412,10 @@ mod tests {
             .find("y approve once")
             .expect("the approve label is drawn");
         assert!(deny < approve, "{}", decision[22]);
-        assert_eq!(decision[23].trim(), "Ctrl+C close \u{b7} Ctrl+D exit");
+        assert_eq!(
+            decision[23].trim(),
+            "Enter pick \u{b7} PgUp/PgDn page \u{b7} Ctrl+C close \u{b7} Ctrl+D exit"
+        );
         for row in &decision {
             assert!(!row.contains("always"), "{row}");
         }
@@ -333,9 +430,19 @@ mod tests {
             decision[4]
         );
         assert!(
-            decision[8].starts_with(" \u{2502} options  none"),
+            decision[8].starts_with(" \u{2502}   1. Approve once"),
             "{}",
             decision[8]
+        );
+        assert!(
+            decision[9].starts_with(" \u{2502}   2. Deny"),
+            "{}",
+            decision[9]
+        );
+        assert!(
+            decision[10].starts_with(" \u{2502}   3. Type an answer\u{2026}"),
+            "{}",
+            decision[10]
         );
         assert!(
             decision[18].starts_with(" \u{2502} status   ready"),
@@ -345,16 +452,29 @@ mod tests {
         assert!(decision[19].starts_with(" \u{2514}"), "{}", decision[19]);
 
         let choice = rows_with(&state_with(digest_item(), Phase::Idle, "", 80, 24), 80, 24);
-        assert_eq!(choice[22].trim(), "n deny \u{b7} 1-9 pick \u{b7} Esc close");
+        assert_eq!(
+            choice[22].trim(),
+            "\u{2191}\u{2193} move \u{b7} 1-9 pick \u{b7} t type \u{b7} n deny \u{b7} Esc close"
+        );
         assert!(
-            choice[8].starts_with(" \u{2502}   1  email"),
+            choice[8].starts_with(" \u{2502}   1. email"),
             "{}",
             choice[8]
         );
         assert!(
-            choice[9].starts_with(" \u{2502}   2  chat"),
+            choice[9].starts_with(" \u{2502}   2. chat"),
             "{}",
             choice[9]
+        );
+        assert!(
+            choice[10].starts_with(" \u{2502}   3. Deny"),
+            "{}",
+            choice[10]
+        );
+        assert!(
+            choice[11].starts_with(" \u{2502}   4. Type an answer\u{2026}"),
+            "{}",
+            choice[11]
         );
 
         let wide = rows_with(&state_with(hello_item(), Phase::Idle, "", 120, 40), 120, 40);
@@ -462,7 +582,7 @@ mod tests {
         assert_eq!(drawn[21].trim(), "bots: answer-not-approver");
         assert_eq!(
             drawn[22].trim(),
-            "t type \u{b7} n deny \u{b7} y approve once \u{b7} Esc close"
+            "\u{2191}\u{2193} move \u{b7} 1-9 pick \u{b7} t type \u{b7} n deny \u{b7} y approve once \u{b7} Esc close"
         );
 
         let escaped = "bots: x\u{1b}[2J\nsecond";
@@ -528,9 +648,9 @@ mod tests {
         });
         let drawn = rows_with(&state_with(item, Phase::Idle, "", 80, 24), 80, 24);
         assert!(
-            drawn[9].starts_with(" \u{2502} grant    kind send \u{b7} rung kind"),
+            drawn[12].starts_with(" \u{2502} grant    kind send \u{b7} rung kind"),
             "{}",
-            drawn[9]
+            drawn[12]
         );
 
         let drawn = rows_with(&state_with(hello_item(), Phase::Idle, "", 80, 24), 80, 24);
@@ -559,9 +679,9 @@ mod tests {
             .map(|y| (0..80u16).map(|x| buffer[(x, y)].symbol()).collect())
             .collect();
         assert!(
-            drawn[10].starts_with(" \u{2502} answer   > ship it after the freeze"),
+            drawn[12].starts_with(" \u{2502} answer   > ship it after the freeze"),
             "{}",
-            drawn[10]
+            drawn[12]
         );
         assert!(
             drawn[18].starts_with(" \u{2502} status   typing \u{b7} single-key shortcuts paused"),
@@ -578,7 +698,7 @@ mod tests {
             cursor.x,
             3 + u16::try_from(used).expect("the line fits a row")
         );
-        assert_eq!(cursor.y, 10);
+        assert_eq!(cursor.y, 12);
 
         let long = format!("{}END", "a".repeat(500));
         let drawn = rows_with(
@@ -587,9 +707,9 @@ mod tests {
             24,
         );
         assert!(
-            drawn[10].trim_end().ends_with("END \u{2502}"),
+            drawn[12].trim_end().ends_with("END \u{2502}"),
             "{}",
-            drawn[10]
+            drawn[12]
         );
     }
 
@@ -607,5 +727,30 @@ mod tests {
             drawn.iter().any(|row| row.contains("status   ready")),
             "{drawn:?}"
         );
+    }
+
+    /// A long question wraps to the panel width, and the borders count the lines the view hides.
+    #[test]
+    fn long_question_wraps_and_counts_hidden_lines() {
+        let words: Vec<String> = (0..58).map(|index| format!("word{index:02}")).collect();
+        let mut item = hello_item();
+        item.question = words.join(" ");
+        item.options = (1..=12).map(|index| format!("option {index}")).collect();
+        let mut state = state_with(item, Phase::Idle, "", 80, 24);
+
+        let drawn = rows_with(&state, 80, 24);
+        for word in &words {
+            assert!(
+                drawn.iter().any(|row| row.contains(word.as_str())),
+                "{word} is not drawn"
+            );
+        }
+        assert!(!drawn[3].contains('\u{2191}'), "{}", drawn[3]);
+        assert!(drawn[19].contains("\u{2193}9"), "{}", drawn[19]);
+
+        crate::state::on_key(&mut state, Key::PageDown);
+        let drawn = rows_with(&state, 80, 24);
+        assert!(drawn[3].contains("\u{2191}9"), "{}", drawn[3]);
+        assert!(!drawn[19].contains('\u{2193}'), "{}", drawn[19]);
     }
 }

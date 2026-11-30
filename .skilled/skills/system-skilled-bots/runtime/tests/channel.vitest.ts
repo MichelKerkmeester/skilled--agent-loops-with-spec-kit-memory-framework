@@ -225,6 +225,7 @@ describe('bots channel', () => {
       'M18',
       'M19',
       'M20',
+      'M24',
     ]);
 
     expect(REPLIES.M07({ choice: '2', itemId: item, actor: 'ada' })).toBe(read('M07-answer-recorded.txt'));
@@ -235,6 +236,7 @@ describe('bots channel', () => {
     expect(REPLIES.M12({ codesLeft: 2 })).toBe(read('M12-link-code-wrong.txt'));
     expect(REPLIES.M13({ seconds: 247 })).toBe(read('M13-channel-locked.txt'));
     expect(REPLIES.M14({ actor: 'mallory' })).toBe(read('M14-answer-not-approver.txt'));
+    expect(REPLIES.M24({ actor: 'mallory' })).toBe(read('M24-run-not-approver.txt'));
     expect(REPLIES.M15({ itemId: item, instant: '2026-11-26T21:05:04Z' })).toBe(read('M15-item-expired.txt'));
     expect(REPLIES.M16()).toBe(read('M16-channel-group-approval.txt'));
     expect(REPLIES.M17()).toBe(read('M17-channel-roster-missing.txt'));

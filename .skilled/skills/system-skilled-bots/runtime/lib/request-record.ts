@@ -9,7 +9,9 @@
 // never a hash of the body: a producer that re-sends one event with a
 // changed payload must still land on the same key, or the event runs twice.
 // The request id is derived from the bot and the key, so a re-sent event
-// names the request that is already queued.
+// names the request that is already queued. An event's fields reach a prompt
+// only through renderEventFields, which renders the fields an allow-list
+// names and drops every other one.
 
 import { createHash } from 'node:crypto';
 import { isAbsolute } from 'node:path';
@@ -230,4 +232,40 @@ export function validateRequest(raw: unknown): Result<QueuedRequest> {
   }
   if (raw.id !== requestIdFor(raw.workflowId, raw.idempotencyKey)) return { ok: false, reason: 'request-id-mismatch' };
   return { ok: true, value: raw as unknown as QueuedRequest };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. EVENT FIELDS
+// ───────────────────────────────────────────────────────────────────
+
+/** An event's fields as a provider sent them, by name. */
+export type EventFields = Readonly<Record<string, unknown>>;
+
+/**
+ * Render the event fields an allow-list names into request prompt text, the
+ * only way an event field reaches a prompt. A field the list does not name is
+ * dropped whatever its value, and so is a field whose value is not a string
+ * or a finite number or that is blank once cleaned. Every control character
+ * in a kept value is written as one space, so a value can never start a
+ * prompt line of its own.
+ *
+ * @param fields - The event's fields, as the provider sent them.
+ * @param allowList - The field names a producer may render, in the order they are written.
+ * @returns One `<name>: <value>` line per kept field, joined with a newline, or an empty string when none is kept.
+ */
+export function renderEventFields(fields: EventFields, allowList: readonly string[]): string {
+  const lines: string[] = [];
+  const seen = new Set<string>();
+  for (const name of allowList) {
+    if (seen.has(name)) continue;
+    seen.add(name);
+    // Only the event's own field counts, so a name that matches an inherited property renders nothing.
+    if (!Object.prototype.hasOwnProperty.call(fields, name)) continue;
+    const value = fields[name];
+    if (typeof value !== 'string' && !(typeof value === 'number' && Number.isFinite(value))) continue;
+    const text = String(value).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
+    if (text === '') continue;
+    lines.push(`${name}: ${text}`);
+  }
+  return lines.join('\n');
 }

@@ -10,7 +10,7 @@ trigger_phrases:
   - "whatsapp webhook channel"
 importance_tier: normal
 contextType: reference
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # Bot Runs: Messaging Channels
@@ -40,7 +40,7 @@ Give the operator the credentials to create, the secret names to set, the setup 
 | Step | Command | What it does |
 |------|---------|--------------|
 | 1 | `bots channel roster add ada --role owner` | Creates `operators.json`. `bots channel link` refuses `channel-roster-missing` until this has run |
-| 2 | `bots channel roster add grace --role member` | Adds a person who may also answer from a chat |
+| 2 | `bots channel roster add grace --role member` | Adds a person who may also answer from a chat and start a run from one |
 | 3 | `bots channel roster list` | Prints `owner ada` and `member grace` |
 
 A member links their own chat, so the link record names them and not the operator. `bots channel link <channel> --as <actor>` takes the actor, and refuses a link whose actor is neither the `owner` nor a `member` with `answer-not-approver` and exit 4. The member runs it from a terminal on the host, because the state root is owner-only:
@@ -50,7 +50,7 @@ $ bots channel link telegram --as grace
 bots: telegram link code 731406, valid for 5 minutes
 ```
 
-Then grace sends `731406` from her own chat, and `links.json` records `actor: "grace"` with her sender id. A member who cannot reach the host's state root cannot link until the shared-host packet lands the 0770 mode, and the roster row is what makes their chat an approver once they can.
+Then grace sends `731406` from her own chat, and `links.json` records `actor: "grace"` with her sender id. A member who cannot reach the host's state root cannot link until the shared-host packet lands the 0770 mode, and the roster row is what makes their chat an approver once they can. The same row is what lets the chat start a run, so a linked actor the roster no longer names queues nothing and is answered `M24`, or `M17` when the host has no roster. The terminal is not gated this way, because its actor is the OS user.
 
 A delivery target in a bot's definition names the chat a parked prompt goes to: `delivery.targets: ["telegram:81234567"]`, in the `<channel>:<address>` form `delivery.ts` already parses.
 
