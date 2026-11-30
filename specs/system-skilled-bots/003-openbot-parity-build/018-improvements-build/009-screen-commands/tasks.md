@@ -76,7 +76,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit in Depends on has merged into `system-skilled-bots`, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. It also confirms the parity key map is approved: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`, which it does today, since 016.004 merged as `7abc37ddf0d`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [ ] T000 Confirm every unit this child waits for by behaviour, `018.017` and `018.003`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. It also confirms the parity key map is approved: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`, which it does today, since 016.004 merged as `7abc37ddf0d`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -84,7 +84,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] `016.004`'s `design/key-map.md` replaces the approved delta, so this child writes no delta and `$F/design/key-map-delta.md` stays unchanged as the record of Q040 (Q042). Verify: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` (REQ-006). It passes today, because 016.004 merged as `7abc37ddf0d` and its approval is an AUTO-DECISION the operator is to confirm.
+- [ ] T001 [W1] [P] `016.004`'s `design/key-map.md` replaces the approved delta, so this child writes no delta and `$F/design/key-map-delta.md` stays unchanged as the record of Q040 (Q042). Verify: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` (REQ-006). It passes today, because 016.004 merged as `7abc37ddf0d` and its approval is an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is").
 - [ ] T002 [W1] [P] `conversation.ts`, `bots.cjs` and tests (IO-33) (`$RT/lib/conversation.ts`, `$B`, `$RT/tests/cli-chat.vitest.ts`, `$RT/tests/conversation.vitest.ts`). Verify: `vt cli-chat.vitest.ts IO-33` prints `1` (REQ-004), and REQ-007 V-012 in `acceptance-criteria.md` prints nothing.
 - [ ] T003 [W2] IO-12: Turn the palette into a command surface with operator verbs: run now, pause, resume, enable, disable, open item, go to bot (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/cli.rs`, `$CR/tests/render_keys.rs`). It follows the approved parity key map and interaction spec of `016.004`, where the menu holds `filter`, the five verbs and the read commands `open` and `bot`, and `y` or a second `Enter` sends a confirmed verb. Verify: `ct io_12_` prints at least `1` (REQ-001), and `ct io_12_read` and `ct io_12_confirm_y` each print at least `1` (REQ-019, REQ-022).
 - [ ] T004 [W2] IO-25: List ergonomics on every tab: `r` refresh, `Enter` drill-in from Activity and Routines, `j` and `k` to move, `?` for help and the menu command `filter <text>` as the filter (`$CR/src/view/panes.rs`, `$CR/src/view/footer.rs`, `$CR/tests/panes.rs`). It follows the approved parity key map and interaction spec of `016.004`, so the filter is the menu command `filter <text>`, and `r` refresh and `Enter` drill-in stay as 009's approved delta binds them (Q040). Verify: `ct io_25_` prints at least `1` (REQ-002), and `ct io_25_refresh` and `ct io_25_drill` each print at least `1` (REQ-020, REQ-021).
@@ -180,7 +180,7 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 ## Pre-Implementation
 
 - [ ] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
-- [ ] CHK-004 [P0] 018.017, 018.007 and 018.008 have merged into `system-skilled-bots`, and each Measured Behavior check of `spec.md` still shows the gap.
+- [ ] CHK-004 [P0] `018.017` and `018.003` have merged into `system-skilled-bots` before W1 starts, and `018.007` and `018.008` before the first task that writes a file they own, and each Measured Behavior check of `spec.md` still shows the gap.
 - [ ] CHK-005 [P0] The parity key map is approved, and its `design/key-map.md` replaces 009's approved delta (Q042): `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` (REQ-006). It passes today, since 016.004 merged as `7abc37ddf0d`.
 - [ ] CHK-006 [P1] `spec.md` scope is unchanged since the plan unit wrote it, so the four rows, the eleven parity rows and the twenty-two REQ rows still read as planned.
 <!-- /ANCHOR:pre-impl -->

@@ -227,7 +227,7 @@ Every phase's build is dispatched, not hand-run. The hub owns the routing and ea
 | 015 | `cli-mistral-vibe` | `deepseek-flash` | `max (fixed)` | 5 | Its `tasks.md` §Waves: wave 1 is a five-lineage fan-out, one per executor, so the Vibe lineage sits beside four other executor groups. Wave 3 fixes with at most 3 workers and wave 4 with at most 4 |
 | 016 | `cli-mistral-vibe` and `cli-claude-code` | `deepseek-flash` and `claude-fable-5-2` | `max (fixed)` and `medium` | 4 | Decision Q038. Children 001 and 002 are each one expansive fan-out of two lineages, 35 iterations in all: 001 runs Fable x5 beside Vibe x10 and 002 runs Vibe x15 beside Fable x5, and the two runs may start together. A dropped Vibe lineage re-runs on Vibe first, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017`. Child 003's synthesis is a Fable 5.2 high agent and its peer review a fresh `opus-high` agent, both dispatched by the top orchestrator. It writes no product file |
 | 017 | `cli-mistral-vibe` | `deepseek-flash` | `max (fixed)` | 3 | Its `tasks.md` §Waves: wave 1's three scratch notes set the bound. The two guides are two workers with sequential section briefs, the example runs are one serial worker because they share launchd and one stub receipt folder, and the claim and voice review is a Fable medium pass under Q034 |
-| 018 | `cli-mistral-vibe` | `deepseek-flash` | `max (fixed)` | 9 | Decisions Q039 to Q042. Nineteen children, whose worker counts are in `018-improvements-build/spec.md`. W21 runs 002 at 3, 003 at 2 and 005 at 4, which sets the bound. Child 017's two architecture files are written by Fable 5.2 high and reviewed by Opus high. Each child gets one Fable 5.2 medium review before it merges and one per fix commit, under Q034 |
+| 018 | `cli-mistral-vibe` | `deepseek-flash` | `max (fixed)` | 15 | Decisions Q039 to Q042 and the operator's cap of 15 from W22 on. Nineteen children, whose worker counts are in `018-improvements-build/spec.md`. W22 runs 006 at 3, 004 at 4, 007 at 4 and 008 at 4, which sets the bound. Child 017's two architecture files are written by Fable 5.2 high and reviewed by Opus high. Each child gets one Fable 5.2 medium review before it merges and one per fix commit, under Q034 |
 
 **Fallback order.** When a CLI runs out of usage, the phase moves down this ladder and keeps its task ids, its files and its verify step: `cli-mistral-vibe`, then `cli-pi`, then `cli-opencode`, then `cli-devin`, then `cli-codex`. A Vibe run that fails with `429` or `402 API budget exhausted` counts as a rung out of usage, so the wave drops to `cli-pi` rather than retrying Vibe [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:138]. `cli-devin` is probed with a trivial read-only call before a phase spends it, because a quota banner alone is not a refusal [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:237]. `cli-codex` is last because it is the hardest-task row and the one a build should not spend on a mechanical edit. A phase that reaches the end of the ladder without a working executor stops and reports the phase, its task ids and the last refusal rather than authoring a file by hand outside the dispatch contract. 018's units use a shorter ladder, by decision Q039: a failed Vibe worker is re-run once on `cli-mistral-vibe` at `deepseek-flash`, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, and a unit that fails both is held. No 018 unit falls to `cli-opencode`, `cli-devin` or `cli-codex`.
 
@@ -288,27 +288,27 @@ Each row is a unit, the units it waits for and the exact output it needs. Merged
 | 018.002 | 018.017 and 017 | The architecture map |
 | 018.003 | 018.017 and 018.001. **Operator gate:** the approved parity key map | `view/overlay.rs`, `keys.rs` and `channel-whatsapp.ts` as 018.001 leaves them. The edge is file order |
 | 018.005 | 018.017, 017 and 018.015 | The command, mode and folder already named `create` |
-| 018.006 | 018.017, 018.001, 018.002 and 018.005 | A single failed invariant leads the refusal line, so a `workflow.*` id reaches the operator by name. `request-record.ts` and `bot-definition.md` in file order |
-| 018.004 | 018.017, 018.002, 018.003 and 018.006 | `repo-config.ts` with `skilledTree`, the crate after the fixes, `routine.ts` and `bots.cjs` after 018.006. All file order |
-| 018.007 | 018.017, 018.001, 018.002 and 018.004 | The roster gate in `channel-link.ts` and the transports. `installer.ts`, the crate and `bots.cjs` in file order |
-| 018.008 | 018.017, 018.004 and 018.007 | `status.ts` and `runner.ts` after 018.004, `bots.cjs` after 018.007 |
-| 018.009 | 018.017, 018.003, 018.007 and 018.008. **Operator gate:** the approved parity key map | The crate after the header change and `bots.cjs` after 018.008. 018.003's multi-row draft, which UI-18 needs |
-| 018.010 | 018.017, 018.001, 018.006, 018.007, 018.008 and 018.009 | The untrusted label and `renderEventFields`. The event start. The kept-alive job renderer and the lease read. The quarantine read. `bots.cjs` after 018.009 |
-| 018.011 | 018.017, 018.006, 018.008 and 018.010 | The workflow file with `needs` and the `workflow.*` checks. The run record's `workflow` group. `bots.cjs`, `installer.ts` and `bot-check.cjs` in file order |
-| 018.012 | 018.017, 018.007, 018.008 and 018.011 | `channel.ts` and the transports, `channel-approval.ts`, and `bots.cjs` in file order |
-| 018.013 | 018.017, 018.001, 018.008, 018.009 and 018.012. **Operator gate:** the approved parity key map | The overlay that shows the whole question, and the numbered approval prompt the grant joins. `answer.ts`, `needs-you.ts`, the crate and `bots.cjs` in file order |
-| 018.014 | 018.017, 018.010, 018.011 and 018.013 | `event-intake.ts` and the adapter table. `installer.ts`, `bot-check.cjs` and `state-root.ts` in file order |
-| 018.018 | 018.017, 018.001, 018.002, 018.007, 018.012, 018.013 and 018.014 | The roster gate. The `--json` error object. The kept-alive job and listener health. The transports after the message work. `bots.cjs`, `installer.ts` and `state-root.ts` in file order |
-| 018.019 | 018.017, 018.002, 018.005, 018.006, 018.009, 018.015 and 018.018 | The `skilledTree` key. The recipes. The doctor bots files after the workflow section. The first-run page. The `create` names. The engine, the bar, `confirmChange` and `setupChannel` |
+| 018.006 | 018.017, 018.001 and 018.002 | A single failed invariant leads the refusal line, so a `workflow.*` id reaches the operator by name. 018.005 is file order on `bot-definition.md` and gates that file alone |
+| 018.004 | 018.017 and 018.002 | `repo-config.ts` with `skilledTree`. 018.003 is file order on the crate, and 018.006 on `routine.ts` and `bots.cjs`. Each gates those files alone |
+| 018.007 | 018.017, 018.001 and 018.002 | The roster gate in `channel-link.ts` and the transports. 018.004 is file order on `status.ts`, the crate and `bots.cjs` |
+| 018.008 | 018.017 | No built output. 018.004 is file order on `status.ts` and `runner.ts`, and 018.007 on the chat transports, `status.ts` and `bots.cjs` |
+| 018.009 | 018.017 and 018.003. **Operator gate:** the approved parity key map | 018.003's multi-row draft, which UI-18 needs. 018.004 and 018.007 are file order on the crate, and 018.008 on `bots.cjs` |
+| 018.010 | 018.017, 018.001, 018.006, 018.007 and 018.008 | The untrusted label and `renderEventFields`. The event start. The kept-alive job renderer and the lease read. The quarantine read and the run record's `request.eventKey` field. 018.018 is file order on `installer.ts`, `plist-render.ts`, `label.ts` and `state-root.ts`, and 018.009 on `bots.cjs` |
+| 018.011 | 018.017, 018.006 and 018.008 | The workflow file with `needs` and the `workflow.*` checks. The run record's `workflow` group. 018.010 is file order on `installer.ts`, `state-root.ts` and `bots.cjs` |
+| 018.012 | 018.017, 018.007 and 018.008 | `channel.ts` and the transports as 018.007 and 018.008 leave them. Both edges are file order. They gate the open because this unit's first waves write those files. 018.011 is file order on `bots.cjs` |
+| 018.013 | 018.017, 018.001 and 018.008. **Operator gate:** the approved parity key map | The overlay that shows the whole question, and the numbered approval prompt the grant joins. The answer record's `surface` field. 018.009 is file order on the crate, 018.011 on `state-root.ts` and 018.012 on `bots.cjs` |
+| 018.014 | 018.017 and 018.010 | `event-intake.ts` and the adapter table. 018.011 is file order on `bot-check.cjs`, `installer.ts` and `state-root.ts`, and 018.013 on `runner.ts` and `state-root.ts` |
+| 018.018 | 018.017, 018.001, 018.002 and 018.007 | The roster gate. The `--json` error object. The kept-alive job and listener health. 018.008 is file order on `bots.cjs`. 018.012, 018.013 and 018.014 now follow this unit on the files they share with it |
+| 018.019 | 018.017, 018.002, 018.005, 018.009, 018.015 and 018.018 | The `skilledTree` key. The recipes. The first-run page. The `create` names. The engine, the bar, `confirmChange` and `setupChannel`. 018.006 is file order on the doctor bots files |
 | 018.016 | 018.001 to 018.015 and 018.017 to 018.019, each merged or closed `Waived`, and 017 | The final surface and the two guides 017 wrote |
 
 **Critical path.** The edges alone give a longest chain of 14 waves: 001, 004, 005, 006, 011.003, 011.004, 011.005, 011.006, 011.007, 012, 013, 014, 015 and 017. The file rule makes it 18. The runtime lane holds 14 units. Eleven of them write `bots.cjs` and nine write `runner.ts`, so they cannot share a wave. Only 007 can share a wave with another runtime unit, and only with 011.003. Every other file-disjoint pair is joined by a chain of edges, such as 004 and 011.003 through 005 and 006. The runtime lane therefore takes 13 waves, and 012, 013, 014, 015 and 017 add five. The realised path is 001, 002, 004, 005, 006, 007, 008, 011.004, 009, 010.002, 011.005, 011.006, 011.007, 012, 013, 014, 015 and 017, which is 18 waves. 002 takes W2 because it shares `runner.ts` with 004. 008 must merge before 011.004 and 011.005, and 010.002 before 011.005. 009 shares a file with every runtime unit, so it takes a wave of its own.
 
-018 adds sixteen waves, W19 to W34. Twelve of its nineteen units write `bots.cjs`, so they take one wave each. 018.017 runs alone in W19, ahead of every other 018 unit, because each later unit keeps its map current. 018.006 opens in W22, ahead of 018.004, because 018.004 also writes the crate and must wait for 018.003.
+018 adds eight waves, W19 to W26. Eleven of the thirteen units from W22 on write `bots.cjs`, and every one of them writes a contract page, a Z1 page or the architecture map. Those files are the surface set, which one unit holds at a time. A unit from W22 on therefore opens on its behavioural edges alone, builds every task whose files are free and takes the surface set in its turn. 018.017 runs alone in W19, ahead of every other 018 unit, because each later unit keeps its map current.
 
 ### Wave schedule
 
-A wave is a round. It lasts as long as its slowest unit, and a unit may open inside an earlier wave once its entry checks in the Orchestrator loop pass. A unit's wave number is therefore the round it opens in at the latest, when every unit before it takes one round. The worker count is each unit's largest internal wave from its own wave table. Units in one row share no file, which the owner table proves.
+A wave is a round. It lasts as long as its slowest unit, and a unit may open inside an earlier wave once its entry checks in the Orchestrator loop pass. A unit's wave number is therefore the round it opens in at the latest, when every unit before it takes one round. The worker count is each unit's largest internal wave from its own wave table. Units in one row share no file, which the owner table proves. From W22 on, units in one row may share a file, and the hold table under Parallel units from W22 names its one owner at a time.
 
 | Wave | Units and workers | Shared files the wave locks | Entry notes |
 |------|-------------------|-----------------------------|-------------|
@@ -333,27 +333,53 @@ A wave is a round. It lasts as long as its slowest unit, and a unit may open ins
 | W19 | 018.017 at 2 | `ARCHITECTURE.md`, `assets/architecture-map.html` and one link line each in the hub `README.md` and `SKILL.md` | Opens once 017 has merged. Fable 5.2 high writes the two files and Opus high reviews them |
 | W20 | 018.015 at 3, 018.001 at 3. 6 workers | 018.015: the registry, router, `command-metadata.json`, the advisor files, the hub `SKILL.md`, `README.md` and `ROUTER.md`, the command and its assets, the mode folder, the mirrors, the compiled routes and both guides. 018.001: the channel transports, `channel-link.ts`, `dispatch.ts`, `request-record.ts`, the crate and `contracts/prompt-sections.md` | 018.001's screen work opens on the approved parity key map. Its Z1 waits for 018.015, because both write catalog, playbook and `runtime/lib/README.md` pages |
 | W21 | 018.002 at 3, 018.003 at 2, 018.005 at 4. 9 workers | 018.002: `bots.cjs`, `installer.ts`, `repo-config.ts`, `runner.ts`, `contracts/cli-json.md` and `contracts/refusals.md`. 018.003: the crate and `channel-whatsapp.ts`. 018.005: the registry, router, advisor corpus, the create command and `feature-catalog.md` | 018.003 opens on the approved parity key map. 018.003's Z1 and Z5 start only after 018.002 has merged, and 018.005's only after 018.003 has merged |
-| W22 | 018.006 at 3 | `bots.cjs`, `definition.ts`, `routine.ts`, `request-record.ts`, `bot-check.cjs`, the template and three contracts | None |
-| W23 | 018.004 at 4 | `bots.cjs`, `runner.ts`, `routine.ts`, `routine-state.ts`, `status.ts`, `repo-config.ts`, `delivery.ts`, the slot modules, the crate and both `routines.json` copies | None |
-| W24 | 018.007 at 4 | `bots.cjs`, `installer.ts`, `plist-render.ts`, `channel.ts`, `channel-link.ts`, the transports, `status.ts`, the crate and both `status.json` copies | None |
-| W25 | 018.008 at 4 | `bots.cjs`, `runner.ts`, `answer.ts`, `needs-you.ts`, `run-record.ts`, `status.ts`, `status-index.ts`, `request-queue.ts`, `memory.ts` and `channel-approval.ts` | None |
-| W26 | 018.009 at 2 | `bots.cjs`, `conversation.ts` and the crate | Opens on the approved parity key map |
-| W27 | 018.010 at 4 | `bots.cjs`, `request-record.ts`, `request-queue.ts`, `repo-config.ts`, `plist-render.ts` and `state-root.ts` | None |
-| W28 | 018.011 at 3 | `bots.cjs`, `request-drain.ts`, `installer.ts`, `state-root.ts`, `run-record.ts` and `bot-check.cjs` | None |
-| W29 | 018.012 at 3 | `bots.cjs`, `channel.ts`, `channel-queue.ts`, `channel-approval.ts` and three transports | None |
-| W30 | 018.013 at 3 | `bots.cjs`, `answer.ts`, `needs-you.ts`, `approval-ladder.ts`, `state-root.ts`, the skill modules and the crate | Opens on the approved parity key map |
-| W31 | 018.014 at 3 | `runner.ts`, `definition.ts`, `routine.ts`, `installer.ts`, `event-intake.ts`, `state-root.ts`, `bot-check.cjs` and the slot modules | None |
-| W32 | 018.018 at 4 | `bots.cjs`, `installer.ts`, `plist-render.ts`, `state-root.ts`, `setup-steps.ts`, `channel-setup.ts`, `host-tools.ts`, `assets/channels/` and three contracts | None |
-| W33 | 018.019 at 4 | `bots.cjs`, `setup-bootstrap.cjs`, `first-run-setup.ts`, `host-tools.ts`, `setup-steps.ts`, the crate, the doctor files and three contracts | None |
-| W34 | 018.016 at 3 | `INSTALL-GUIDE.md` and `USER-GUIDE.md` | Runs alone, last |
+| W22 | 018.006 at 3, 018.004 at 4, 018.007 at 4, 018.008 at 4. 15 workers | 018.006: `routine.ts`, `definition.ts`, `request-record.ts`, `bot-check.cjs`, the template and the doctor bots files. 018.004: `runner.ts`, `routine.ts`, `status.ts`, `repo-config.ts`, `delivery.ts`, `routine-state.ts`, the slot modules, the crate and both `routines.json` copies. 018.007: `installer.ts`, `plist-render.ts`, `label.ts`, `channel.ts`, `channel-link.ts`, the chat transports, `status.ts`, the crate and both `status.json` copies. 018.008: `answer.ts`, `needs-you.ts`, `run-record.ts`, `request-drain.ts`, `request-queue.ts`, `status-index.ts`, `memory.ts` and `channel-terminal.ts`. The surface set and the crate pass in the hold table's order | All four open at once, while 018.003 and 018.005 finish. None waits for a running unit by behaviour |
+| W23 | 018.009 at 2, 018.018 at 4. 6 workers | 018.009: `conversation.ts` and, once 018.007 has merged, the crate. 018.018: `state-root.ts`, `installer.ts`, `plist-render.ts`, `label.ts`, `setup-steps.ts`, `channel-setup.ts`, `host-tools.ts` and `assets/channels/` | 018.009 opens once 018.003 has merged and on the approved parity key map. 018.018 opens once 018.007 has merged |
+| W24 | 018.010 at 4, 018.011 at 3, 018.012 at 3, 018.013 at 3. 13 workers | 018.010: `event-intake.ts`, `event-adapters.ts`, `request-record.ts`, `request-queue.ts` and `repo-config.ts`. 018.011: `chain.ts`, `request-drain.ts`, `run-record.ts` and `bot-check.cjs`. 018.012: `channel.ts`, `channel-queue.ts`, `channel-approval.ts` and three transports. 018.013: `answer.ts`, `needs-you.ts`, `approval-ladder.ts`, `runner.ts` and the skill modules | Opens once 018.008 has merged. 018.010 and 018.011 also need 018.006, which merges earlier in the surface order. 018.013's crate task opens on the approved parity key map |
+| W25 | 018.014 at 3, 018.019 at 4. 7 workers | 018.014: `definition.ts`, `routine.ts`, `event-intake.ts` and the slot modules. 018.019: `setup-bootstrap.cjs`, `first-run-setup.ts`, `host-tools.ts`, `setup-steps.ts` and the doctor files | 018.014 opens once 018.010 has merged. 018.019 opens once 018.005, 018.009 and 018.018 have merged |
+| W26 | 018.016 at 3 | `INSTALL-GUIDE.md` and `USER-GUIDE.md` | Runs alone, last, once every other 018 unit has merged |
 
 **The slip rule.** Two crate units own a file in the runtime lane's chain. 003.002 owns `bots.cjs` in W3, ahead of 005. 003.006 owns the hub `SKILL.md` in W7, ahead of 010.002. Neither may stall that lane. When 004 opens, the orchestrator runs `rg -n '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/key-map.md`. If it prints no line, 003.002 leaves W3 and opens in W13 beside 011.007, the next wave whose units leave `bots.cjs` free. Every later crate unit then moves ten waves: 003.003 to W14, 003.004 to W15, 003.005 to W16, 003.006 to W17 and 010.003 to W18. 012, 013, 014 and 015 take W19, W20, W21 and W22, and 017 takes W23. A held 003.002 or 003.006 is handled the same way. Its branch stays unmerged as evidence, its shared file passes to the next owner and it reopens after the operator's repair from a fresh worktree, in the next wave whose units leave that file free, with its tasks dispatched again. It then edits on top of every owner that went before it.
 
 Three child tables name more workers than their phase row above. 003.002 names 5 and 003.003 names 4 against the 003 row's 3. 011.002 names 5 against the 011 row's 4. The counts here follow the child tables, because goal.md ranks child detail above a summary of it. The phase row still sets each phase's executor, model and effort.
 
+#### Parallel units from W22
+
+These rules bind every 018 unit from W22 on: 018.004, 018.006 to 018.014, 018.016, 018.018 and 018.019. 018.003 and 018.005 keep their own task files and join only the surface order. W1 to W21 keep the rules above.
+
+- **Open.** A unit opens when every unit in its Waits for cell has merged and its operator gate is met. An earlier owner of a file no longer holds the open. It holds the file.
+- **Hold.** A task that names a held file is parked whole, unless the hold table splits it by file. It runs once every earlier owner of that file has merged and the unit's worktree holds that `system-skilled-bots` head. The hold table outranks a child's TASK-SYNC rule for the tasks it names, and for no other. A changed `package-lock.json` or `Cargo.lock` fails the unit's verify and holds it.
+- **The surface set** is `.skilled/bin/bots.cjs`, the three contract pages `cli-json.md`, `records.md` and `refusals.md`, `runtime/lib/README.md`, `runtime/tests/README.md`, every page Z1 edits and the two files Z5 edits. One unit holds it at a time, from its first write to a file of the set until it merges.
+- **The surface order** is 018.003, 018.005, 018.006, 018.004, 018.007, 018.008, 018.018, 018.009, 018.010, 018.011, 018.012, 018.013, 018.014, 018.019 and 018.016. 018.018 moves ahead of 018.009 because 018.019 waits for it and 018.016 waits for 018.019.
+- **Passing.** When the set is free and the next unit in the order is not at its surface stop, the first later unit that stands there with no parked task takes the set, if the two form one of these pairs: 018.009 with 018.018, 018.010, 018.011, 018.012 or 018.014. 018.012 with 018.010, 018.011, 018.013, 018.014, 018.018 or 018.019. 018.019 with 018.010, 018.011 or 018.014. Those pairs share no file outside the set. No other unit passes.
+- **Stops.** A unit runs every free task and stops at `HANDOFF SURFACE` with its commit and the list of its parked tasks. When a hold ends, the orchestrator brings the new head into the worktree, reruns the runtime tests, the type check and the crate tests there and resumes the unit for the tasks that hold freed. When the surface set reaches the unit it runs its surface tasks, Z1 and Z5, then stops at `HANDOFF REVIEW`.
+- **Review.** Z2 stays one Fable 5.2 medium pass after Z5, over `system-skilled-bots..HEAD`. While a unit waits at `HANDOFF SURFACE`, a Fable 5.2 medium pre-review reads its code so far, and each fix lands with a test that fails when reverted before the wait ends. Z2 also checks the semantic pairs 004 with 006 (next fire on an `event` start), 007 with 012 (receipt line and `thread_ts`), 012 with 018 (`chat.update` against the manifest scopes) and 014 with 004 (merged cron slots against the slot preview).
+- **The crate** keeps one writer at a time, in the order 018.003, 018.004, 018.007, 018.009, 018.013 and 018.019.
+- **Generated files.** No unit commits the trigger index, or a `graph-metadata.json` or `description.json` outside its own folder. Command bridges, compiled routes, the advisor baseline and prompt mirrors are committed only by a unit whose own Files to Change names them, 018.005 and 018.019, in its surface turn. The orchestrator regenerates the rest on `system-skilled-bots` after each merge. When a merge into a worktree conflicts in a generated file, regenerate it from the merged sources rather than take either side.
+- **A held unit.** A unit held before its first write to the surface set gives up its turn, and the set passes on. A unit held after that write keeps the set until the operator's repair, as On a failed worker says.
+- **Wave numbers in child docs.** A child doc that names a wave from W22 to W34 names the unit's old serial wave. Read it as the unit's row in the schedule above.
+
+| Unit | Runs at open | Parked, and what frees it |
+|------|--------------|---------------------------|
+| 018.006 | T000 to T002, the `bot-template.txt` brief of T003, T004, T005 and T007 | The `bot-definition.md` brief of T003: 018.005 merged. T006, T008, Z1 and Z5: the surface set |
+| 018.004 | T000 to T002, T004 and T005. T008 once 018.003 has merged | T003, which writes `routine.ts`: 018.006 merged. T006, T007, T009, Z1 and Z5: the surface set |
+| 018.007 | T000 to T003 and the Slack, Telegram and Signal briefs of T004. The WhatsApp brief once 018.003 has merged | The `status.ts` brief of T005 and T007, which writes the crate's `model.rs`: 018.004 merged. The `bots.cjs` briefs of T005, T006, T008, Z1 and Z5: the surface set |
+| 018.008 | T000, T003, T004, the `needs-you.ts`, `answer.ts` and `channel-terminal.ts` briefs of T001 and the `run-record.ts`, `status-index.ts` and `request-drain.ts` briefs of T002 | The `runner.ts` brief of T002: 018.004 merged. The four chat transport briefs of T001, and T005, which writes `status.ts`: 018.007 merged. T006, T007, Z1 and Z5: the surface set |
+| 018.009 | T000, T001 and the `conversation.ts` brief of T002 | The crate wave, T003 to T006 and T008: 018.007 merged. The `bots.cjs` brief of T002, T007, Z1 and Z5: the surface set |
+| 018.018 | T000 to T007 | T008, T009, T010, Z1 and Z5: the surface set |
+| 018.010 | T000 to T004, T007 and the `request-queue.ts`, `repo-config.ts` and `request-record.ts` briefs of T005 | The `state-root.ts` brief of T005 and the `installer.ts`, `plist-render.ts` and `label.ts` briefs of T006: 018.018 merged. The `bots.cjs` brief of T006, T008, Z1 and Z5: the surface set |
+| 018.011 | T000, T001, T003, T004 and T005 | T002, which writes `installer.ts` and `state-root.ts`: 018.010 merged. T006, T007, Z1 and Z5: the surface set |
+| 018.012 | T000 to T004 | T005, T006, Z1 and Z5: the surface set |
+| 018.013 | T000 to T002 and the `answer.ts` brief of T003 | T004, which writes `state-root.ts`: 018.011 merged. T006, the crate task: 018.009 merged. The `bots.cjs` briefs of T003 and T005, T007, Z1 and Z5: the surface set |
+| 018.014 | T000, T001, T003, T006 and the test brief of T007 | T002, T004 and T005, which write `state-root.ts`, `runner.ts`, `installer.ts` and `bot-check.cjs`: 018.011 and 018.013 merged. The `records.md` brief of T007, Z1 and Z5: the surface set |
+| 018.019 | T000 to T004, T008 and T009 | T007, the crate line: 018.013 merged. T005, T006, T010, Z1 and Z5: the surface set |
+| 018.016 | Every task | Nothing |
+
+A verify that needs a parked brief runs when that brief lands, and the task stays open until it does.
+
 ### Shared-file serialisation
 
-The wave order is the owner order. A unit holds every shared file it writes from its first internal wave until it merges. The next owner opens only after that merge, from a worktree cut from the `main` that holds the edit, so each owner edits on top of every earlier owner and no merge ever brings two branches that changed one file. Where several owners add to one list, each adds its own entry and leaves the others alone.
+The wave order is the owner order. A unit holds every shared file it writes from its first internal wave until it merges. The next owner opens only after that merge, from a worktree cut from the `main` that holds the edit, so each owner edits on top of every earlier owner and no merge ever brings two branches that changed one file. Where several owners add to one list, each adds its own entry and leaves the others alone. From W22 on, the next owner may open before that merge. It writes the file only after the merge, once its worktree holds the `system-skilled-bots` head that carries the edit.
 
 | File | Owners in wave order | Note |
 |------|----------------------|------|
@@ -403,13 +429,13 @@ The wave order is the owner order. A unit holds every shared file it writes from
 
 `runtime/` is `.skilled/skills/system-skilled-bots/runtime/`, and the skill doc paths sit under `.skilled/skills/system-skilled-bots/`. No unit writes a file at the parent level except the `contracts/` files this table names. The parent's generated `description.json` and `graph-metadata.json` are rebuilt on `main` after a merge and never in a worktree.
 
-#### Owners in W19 to W34
+#### Owners in W19 to W26
 
 | File | Owners in wave order | Note |
 |------|----------------------|------|
-| `.skilled/bin/bots.cjs` | 018.002 (W21) > 018.006 (W22) > 018.004 (W23) > 018.007 (W24) > 018.008 (W25) > 018.009 (W26) > 018.010 (W27) > 018.011 (W28) > 018.012 (W29) > 018.013 (W30) > 018.018 (W32) > 018.019 (W33) | 018.001, 018.003, 018.005, 018.014, 018.015, 018.016 and 018.017 never write it |
-| `runtime/lib/runner.ts` | 018.002 > 018.004 > 018.008 > 018.014 | None |
-| `runtime/lib/installer.ts` | 018.002 > 018.007 > 018.011 > 018.014 > 018.018 | None |
+| `.skilled/bin/bots.cjs` | 018.002 (W21) > 018.003 (one flag) > 018.006 > 018.004 > 018.007 > 018.008 > 018.018 > 018.009 > 018.010 > 018.011 > 018.012 > 018.013 > 018.019 | The surface order. 018.001, 018.005, 018.014, 018.015, 018.016 and 018.017 never write it |
+| `runtime/lib/runner.ts` | 018.002 > 018.004 > 018.008 > 018.013 > 018.014 | 018.013's child spec names it |
+| `runtime/lib/installer.ts` | 018.002 > 018.007 > 018.018 > 018.010 > 018.011 > 018.014 | One job kind per owner. 018.010's child spec names it |
 | `runtime/lib/repo-config.ts` | 018.002 > 018.004 > 018.010 | One key per owner |
 | `runtime/lib/routine.ts` | 018.006 > 018.004 > 018.014 | 018.006 adds the event start, 018.014 lifts the one-start rule |
 | `runtime/lib/definition.ts` and `scripts/bot-check.cjs` | 018.006 > 018.011 (checker only) > 018.014 | One fixture folder per owner |
@@ -418,8 +444,8 @@ The wave order is the owner order. A unit holds every shared file it writes from
 | `runtime/lib/status.ts` | 018.004 > 018.007 > 018.008 | None |
 | `runtime/lib/run-record.ts` | 018.008 > 018.011 | Every field is additive |
 | `runtime/lib/answer.ts` and `needs-you.ts` | 018.008 > 018.013 | None |
-| `runtime/lib/state-root.ts` | 018.010 > 018.011 > 018.013 > 018.014 > 018.018 | One folder per owner |
-| `runtime/lib/plist-render.ts` | 018.007 > 018.010 > 018.018 | 018.010 reuses the kept-alive job |
+| `runtime/lib/state-root.ts` | 018.018 > 018.010 > 018.011 > 018.013 > 018.014 | One folder per owner |
+| `runtime/lib/plist-render.ts` and `label.ts` | 018.007 > 018.018 > 018.010 | 018.010 reuses the kept-alive job. One label kind per owner |
 | `runtime/lib/setup-steps.ts` and `host-tools.ts` | 018.018 > 018.019 | 018.018 creates both |
 | `runtime/lib/channel.ts`, `channel-telegram.ts` and `channel-slack.ts` | 018.001 (transports only) > 018.007 > 018.012 | None |
 | `runtime/lib/channel-whatsapp.ts` | 018.001 > 018.003 > 018.007 > 018.012 | 018.003 changes one comment |
@@ -427,21 +453,21 @@ The wave order is the owner order. A unit holds every shared file it writes from
 | `runtime/lib/channel-approval.ts` | 018.008 > 018.012 | None |
 | The slot modules | 018.004 > 018.014 | `slot-accounting.ts`, `slot-lister.ts`, `cron-translator.ts` |
 | `runtime/lib/event-intake.ts` | 018.010 > 018.014 | 018.010 creates it |
-| `runtime/lib/README.md` | 018.015 > 018.006 > 018.008 > 018.010 > 018.011 > 018.018 > 018.019 | One module row per new module |
+| `runtime/lib/README.md` | 018.015 > 018.006 > 018.008 > 018.018 > 018.010 > 018.011 > 018.019 | One module row per new module |
 | `assets/bot-template.txt` and `bots-create/references/bot-definition.md` | 018.005 (reference only) > 018.006 > 018.014 | None |
 | `assets/recipes/` and `scripts/recipe-instantiate.cjs` | 018.005 > 018.010 > 018.019 | 018.010 adds one folder |
 | The registry, router, `command-metadata.json` and the three advisor files | 018.015 > 018.005 | Each owner recaptures the baseline |
 | The hub `SKILL.md` and `README.md` | 017 (W18) > 018.017 (W19) > 018.015 (W20) | 018.017 adds one link line to each |
-| `ARCHITECTURE.md` and `assets/architecture-map.html` | 018.017 (W19), then every child that changes a connection, in wave order, through 018.019 (W33) | Each child moves its connections from planned to built in the commit that builds them |
-| `INSTALL-GUIDE.md` and `USER-GUIDE.md` | 017 (W18) > 018.015 (W20) > 018.016 (W34) | 018.015 makes only the mechanical rename |
-| `.skilled/commands/doctor/bots.md` and `doctor-bots-presentation.txt` | 018.015 (W20) > 018.006 (W22) > 018.019 (W33) | The other doctor files 018.019 changes have no other owner |
-| `.skilled/crates/bots-tui/src/` and `tests/` | 018.001 (W20) > 018.003 (W21) > 018.004 (W23) > 018.007 (W24) > 018.009 (W26) > 018.013 (W30) > 018.019 (W33) | One crate unit per wave |
-| `.skilled/crates/bots-tui/README.md` | 018.003 (W21) > 018.009 (W26) | None |
+| `ARCHITECTURE.md` and `assets/architecture-map.html` | 018.017 (W19), then every child that changes a connection, in the surface order, through 018.019 | Each child moves its connections from planned to built in the commit that builds them |
+| `INSTALL-GUIDE.md` and `USER-GUIDE.md` | 017 (W18) > 018.015 (W20) > 018.016 (W26) | 018.015 makes only the mechanical rename |
+| `.skilled/commands/doctor/bots.md` and `doctor-bots-presentation.txt` | 018.015 (W20) > 018.006 (W22) > 018.019 (W25) | The other doctor files 018.019 changes have no other owner |
+| `.skilled/crates/bots-tui/src/` and `tests/` | 018.001 (W20) > 018.003 (W21) > 018.004 (W22) > 018.007 (W22) > 018.009 (W23) > 018.013 (W24) > 018.019 (W25) | One crate unit at a time |
+| `.skilled/crates/bots-tui/README.md` | 018.003 (W21) > 018.009 (W23) | None |
 | The crate payload fixtures and their copies in `003-terminal-screen/002-architecture-and-contracts/design/payloads/` | 018.004 (`routines.json`) > 018.007 (`status.json`) | Both copies change in one commit, because CI diffs them |
 | The crate `design/` mockups and their copies in 003 and 010 | 018.003 > 018.004 > 018.007 > 018.009 > 018.019 | Only when a frame changes, and both copies together |
-| `contracts/cli-json.md` | 018.002 > 018.006 > 018.004 > 018.007 > 018.008 > 018.009 > 018.010 > 018.018 > 018.019 | None |
-| `contracts/records.md` | 018.006 > 018.004 > 018.008 > 018.010 > 018.011 > 018.012 > 018.013 > 018.014 > 018.018 > 018.019 | One section per owner |
-| `contracts/refusals.md` | 018.002 > 018.006 > 018.007 > 018.010 > 018.011 > 018.012 > 018.013 > 018.018 > 018.019 | None |
+| `contracts/cli-json.md` | 018.002 > 018.006 > 018.004 > 018.007 > 018.008 > 018.018 > 018.009 > 018.010 > 018.019 | The surface order |
+| `contracts/records.md` | 018.006 > 018.004 > 018.008 > 018.018 > 018.010 > 018.011 > 018.012 > 018.013 > 018.014 > 018.019 | One section per owner. 018.018 adds its section at the end, so no numbered section moves |
+| `contracts/refusals.md` | 018.002 > 018.006 > 018.007 > 018.018 > 018.010 > 018.011 > 018.012 > 018.013 > 018.019 | The surface order |
 | `contracts/prompt-sections.md` | 018.001 | None |
 | Each `runtime/tests/<module>.vitest.ts` | The owner order of its module | None |
 
@@ -466,7 +492,7 @@ Every unit's primary is `cli-mistral-vibe` at `deepseek-flash`. The mode's `SKIL
 - **The run line.** On one command line: `VIBE_HOME` set to the worker's own home, `AI_SESSION_CHILD=1`, `VIBE_SPEC_FOLDER` set to the unit's absolute folder in `$WT` and `SPECKIT_DIST_AUTO_REBUILD=0`, so ten sessions never race one dist build into the checkout [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/references/cli-reference.md:269]. Then `vibe -p "$PROMPT" --model deepseek-flash --add-dir "$WT" --auto-approve --output-dir "<scratch>/out" </dev/null`. No reasoning flag exists, so none is passed. `--auto-approve` is there because print mode has no human to approve a tool call, and the shared lane runner passes it for every Vibe lane as the deep-loop runner does for an unconfined lineage [SOURCE: .skilled/commands/assets/local-skilled-alignment/run-lanes.cjs:577] [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:190]. A tool call can still be denied, by a repository hook for example, and the run can still finish 0. So a wave that names files to write and leaves an empty diff counts as a failed Vibe rung: the wave drops to `cli-pi` and the drop does not spend the one retry.
 - **The outcome.** A worker is done only when `<scratch>/out/export.json` records `exit_code` 0 and `outcome` `finished`. Stdout and the exit status prove nothing, because a denied tool call can still end in exit 0 [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:88]. The wave's verify commands then decide whether the work holds.
 - **One change per brief.** A worker that holds several task ids runs them as sequential briefs in its own slot, one change each, so the worker counts in the wave tables stand [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:119].
-- **Rate limits.** W6 runs 10 Vibe workers at once, and Vibe's rate limit at that concurrency is UNKNOWN. No capture shows how a `429` surfaces in print mode, so the orchestrator reads the `error` record in `export.json` and stderr. On a `429` or a `402 API budget exhausted` the internal wave drops to `cli-pi` at the fallback tier its wave table names. It does not retry Vibe, and the drop does not spend the one retry.
+- **Rate limits.** W6 ran 10 Vibe workers at once and W22 runs up to 15, and Vibe's rate limit at 15 is UNKNOWN. No capture shows how a `429` surfaces in print mode, so the orchestrator reads the `error` record in `export.json` and stderr. On a `429` or a `402 API budget exhausted` the internal wave drops to `cli-pi` at the fallback tier its wave table names. It does not retry Vibe, and the drop does not spend the one retry.
 
 ### Orchestrator loop
 
@@ -479,8 +505,8 @@ Every unit's primary is `cli-mistral-vibe` at `deepseek-flash`. The mode's `SKIL
 
 **Each wave:**
 
-1. **Open.** Check each unit in the row, in row order. It opens when every unit in its Waits for cell has merged, every earlier owner of each file it writes has merged and its operator gate is met. A unit that passes opens at once, even while the wave before is still running. A unit that fails waits, and the rest of its row goes on.
-2. **Dispatch.** Run the unit's internal waves exactly as its own wave table names them: the task ids, the executor, the model, the effort and the worker count. Live workers across all units never pass 10, the W6 peak. A unit whose next internal wave would pass 10 waits, and waiting units go in wave order and then row order. A Vibe `429` or `402` drops that internal wave to `cli-pi`, as Vibe dispatch says. A `cli-pi` rate-limit refusal is not a failure: that internal wave reruns in batches of 3, as 013's plan does [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/plan.md:204].
+1. **Open.** Check each unit in the row, in row order. It opens when every unit in its Waits for cell has merged, every earlier owner of each file it writes has merged and its operator gate is met. From W22 on, an earlier owner of a file gates the task that writes the file and not the open, as Parallel units from W22 says. A unit that passes opens at once, even while the wave before is still running. A unit that fails waits, and the rest of its row goes on.
+2. **Dispatch.** Run the unit's internal waves exactly as its own wave table names them: the task ids, the executor, the model, the effort and the worker count. Live workers across all units never pass 15, the operator's cap from W22 on. A unit whose next internal wave would pass 15 waits, and waiting units go in wave order and then row order. A Vibe `429` or `402` drops that internal wave to `cli-pi`, as Vibe dispatch says. A `cli-pi` rate-limit refusal is not a failure: that internal wave reruns in batches of 3, as 013's plan does [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/plan.md:204].
 3. **Collect and verify.** After each internal wave, read each worker's outcome record, then run that wave's verify commands in the unit's worktree and read their output and exit status. A worker's done is a claim until those commands pass.
 4. **Gate, rebase and merge,** as Isolation and merge says.
 5. **Rerun the regression gate on `main`** after every merge: the runtime `npm test` exits 0 with no `failed` line, `npm run typecheck` exits 0, `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0 once 003.002 has merged, the merged unit's own Definition of Done commands pass and `validate.sh --strict` prints `RESULT: PASSED` for the merged unit and for this folder. Compare each result with the baseline.
@@ -497,10 +523,10 @@ Every unit's primary is `cli-mistral-vibe` at `deepseek-flash`. The mode's `SKIL
 
 | Measure | One unit after another | This schedule |
 |---------|------------------------|---------------|
-| Rounds | 48, one per unit | 34 waves |
-| Units at once | 1 | 3 by the table, in W1, W2, W6 and W21 |
-| Workers at once | 5, in 003.002, 011.002 or 015 | 10, in W6 |
-| Critical path | 48 units | 34 waves. The edges alone would allow 14, and a late 003.001 approval makes it 23. The sixteen waves W19 to W34 follow from twelve owners of bots.cjs |
+| Rounds | 48, one per unit | 26 waves |
+| Units at once | 1 | 4 by the table, in W22 and W24. Six are live at the peak, while W23 and W24 overlap |
+| Workers at once | 5, in 003.002, 011.002 or 015 | 15, in W22 |
+| Critical path | 48 units | 26 waves. The edges alone would allow 14 for W1 to W18, and a late 003.001 approval makes that 23. W22 to W26 open on behavioural edges alone, so their length is the surface set's thirteen turns, one unit at a time |
 
 The four waves between 14 and 18 are the price of the file rule, not of the schedule. Only a change to the phase plans could buy them back, for example by moving each phase's `bots.cjs` verb entry and `runner.ts` hook into one integration unit per file. That is a plan amendment for the operator, and nothing in this section assumes it.
 <!-- /ANCHOR:build-orchestration -->

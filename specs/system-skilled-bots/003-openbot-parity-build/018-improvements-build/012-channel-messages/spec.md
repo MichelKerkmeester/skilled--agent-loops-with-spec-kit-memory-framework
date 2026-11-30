@@ -24,7 +24,7 @@ An operator cannot see the WhatsApp customer service window per linked chat, an 
 
 **Key Decisions**: D1 WhatsApp window tracked per chat, D2 Slack and Telegram edit prompts, D3 First Slack `ts` threads a run
 
-**Critical Dependencies**: 018.017, 018.007, 018.008 and 018.011.
+**Critical Dependencies**: 018.017, which has merged. 018.007 and 018.008 are file order on `channel.ts` and the transports, which this child's first waves write, so it opens once both have merged. 018.011 is file order only on `bots.cjs` and two contract pages, and does not gate the start.
 
 ---
 <!-- ANCHOR:metadata -->
@@ -56,9 +56,9 @@ This is **Phase 12** of the 018 improvements build, a phase parent with nineteen
 
 **Dependencies**:
 - `018.017`: the architecture map, which builds first and shows every connection this child adds.
-- `018.007`: 018.001, 018.002 and 018.004.
-- `018.008`: 018.004 and 018.007.
-- `018.011`: 018.006, 018.008 and 018.010.
+- `018.007`: file order on `channel.ts`, the Slack, Telegram and WhatsApp transports, `channel-conformance.vitest.ts` and `cli-channel.vitest.ts`. This child's first waves write them, so it opens once this unit has merged.
+- `018.008`: file order on the Slack, Telegram and WhatsApp transports. This child's first waves write them, so it opens once this unit has merged.
+- `018.011`: file order only, on `.skilled/bin/bots.cjs`, `contracts/records.md` and `contracts/refusals.md`. This child's edits there wait for its merge, which parks T005 and T006. Nothing else waits.
 
 **Deliverables**:
 - `.skilled/skills/system-skilled-bots/runtime/lib/channel.ts`, `channel-whatsapp.ts`, `channel-slack.ts`, `channel-telegram.ts`, `channel-approval.ts` and `channel-queue.ts`.
@@ -193,9 +193,9 @@ None. Every requirement above is P0.
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | `018.017` (`017-architecture-map`), the architecture map, which builds first and shows every connection this child adds | High: this child cannot start until it merges | Held until 018.017 merges, in the wave order the 018 plan sets |
-| Dependency | `018.007` (`007-channel-health`), which needs 018.001, 018.002 and 018.004 | High: this child cannot start until it merges | Held until 018.007 merges, in the wave order the 018 plan sets |
-| Dependency | `018.008` (`008-record-provenance`), which needs 018.004 and 018.007 | High: this child cannot start until it merges | Held until 018.008 merges, in the wave order the 018 plan sets |
-| Dependency | `018.011` (`011-declared-chain`), which needs 018.006, 018.008 and 018.010 | High: this child cannot start until it merges | Held until 018.011 merges, in the wave order the 018 plan sets |
+| Dependency | `018.007` (`007-channel-health`), which needs 018.001, 018.002 and 018.004 | File order on `channel.ts`, the Slack, Telegram and WhatsApp transports, `channel-conformance.vitest.ts` and `cli-channel.vitest.ts`, which this child's first waves write | This child opens once it has merged |
+| Dependency | `018.008` (`008-record-provenance`), which needs 018.004 and 018.007 | File order on the Slack, Telegram and WhatsApp transports, which this child's first waves write | This child opens once it has merged |
+| Dependency | `018.011` (`011-declared-chain`), which needs 018.006, 018.008 and 018.010 | File order only, on `.skilled/bin/bots.cjs`, `contracts/records.md` and `contracts/refusals.md`. One owner writes at a time | This child opens before it merges and parks T005 and T006 until it has |
 | Risk | A Vibe worker invents a line or flag | Med | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | `bots.cjs` has twelve owners across W21 to W33 | Med | One wave each. A held runtime unit holds every later one |
 | Risk | CLI usage checks run before the child bar | Low | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |

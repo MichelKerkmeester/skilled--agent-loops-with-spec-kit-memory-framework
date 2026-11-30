@@ -206,7 +206,7 @@
     ],
     "causal_summary": "A polling bot has no cursor on the cron trigger, so it cannot resume from its last watermark",
     "created_at": "2026-11-29T18:41:08Z",
-    "last_save_at": "2026-11-30T06:33:33.690Z",
+    "last_save_at": "2026-11-30T16:10:53.088Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,12 +217,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:a886a4766b1065946db9e69f69c0ca1b4debf335ea13c72176499032f44a37c4",
+    "source_fingerprint": "sha256:060084ccf05d3a43efe01ed09fd1098e4a2901b79db5630d74e282f8457ba19a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e0b691bc7b5b26f72bb4c473b82d40cab7bf81e36b1656c619ea0b963db999c1",
-      "plan.md": "a5434b84595f6688d36030bd6d3c262cfe223e2dd448fa919a491f63d87abd54",
-      "tasks.md": "8a83415f5f5ef3789f4dd61c919fdb3b610256d52c1dadb99dddd84ee0de17c9",
+      "spec.md": "9202d10bd168c962252d327db4f78ed1a430a76eb7de11815b70f3ec9f63d852",
+      "plan.md": "5acdf4fd8244e563e40863c24a75df31f4cf07e49e457b14ef150575235d35c7",
+      "tasks.md": "933b893efdfaa5104e11df9ad2681452f64a33c05e0860d024e34f78afa0309c",
       "implementation-summary.md": "fbd7ad90f4ff2173de2d1757578717dea308eb885be78bf0bbb3db05f9500bc7"
     },
     "last_active_at": null

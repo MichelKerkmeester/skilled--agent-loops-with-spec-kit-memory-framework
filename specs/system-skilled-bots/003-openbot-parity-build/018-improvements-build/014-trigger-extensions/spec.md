@@ -24,7 +24,7 @@ A polling bot has no cursor on the cron trigger, the intake has no polling recon
 
 **Key Decisions**: D1 cursor stored on completed runs, D2 shared key settled before any poller, D3 poller inside the operator-side intake, D4 one-start rule lifts for cron
 
-**Critical Dependencies**: `018.017` `017-architecture-map`, `018.010` `010-event-intake`, `018.011` `011-declared-chain` and `018.013` `013-grants-and-skills`
+**Critical Dependencies**: `018.017` `017-architecture-map`, which has merged, and `018.010` `010-event-intake`, whose event key the reconcile leg shares. `018.011` `011-declared-chain` and `018.013` `013-grants-and-skills` are file order only. They gate `bot-check.cjs`, `installer.ts`, `state-root.ts` and `runner.ts`, and not this child's start
 
 ---
 <!-- ANCHOR:metadata -->
@@ -57,8 +57,8 @@ This is **Phase 14** of the 018 improvements build, a phase parent with nineteen
 **Dependencies**:
 - `018.017` `017-architecture-map`, in wave W19.
 - `018.010` `010-event-intake`, in wave W27: the key the poll leg shares (D2).
-- `018.011` `011-declared-chain`, in wave W28.
-- `018.013` `013-grants-and-skills`, in wave W30.
+- `018.011` `011-declared-chain`: file order only, on `bot-check.cjs`, `installer.ts`, `state-root.ts` and `contracts/records.md`. This child's edits there wait for its merge, which parks T002, T004, T005 and the `records.md` brief of T007. Nothing else waits.
+- `018.013` `013-grants-and-skills`: file order only, on `runner.ts`, `state-root.ts` and `contracts/records.md`. This child's edits there wait for its merge, which parks T002 and the `records.md` brief of T007. Nothing else waits.
 
 **Deliverables**:
 - The runtime library: `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts`, `state-root.ts`, `runner.ts`, `routine.ts`, `cron-translator.ts`, `slot-lister.ts`, `slot-accounting.ts`, `installer.ts` and `event-intake.ts`.
@@ -196,8 +196,8 @@ None. Every requirement above is P0.
 |------|------|--------|------------|
 | Dependency | `018.017` `017-architecture-map`, in wave W19 | The map shows no connection this child adds | The architecture map builds first and shows every connection this child adds |
 | Dependency | `018.010` `010-event-intake`, in wave W27: the key the poll leg shares (D2) | The reconcile leg has no key to share | D2's T001 settles the key before any poller, and 014 adds a second marker if 010's key cannot be rebuilt |
-| Dependency | `018.011` `011-declared-chain`, in wave W28 | W31 waits until the unit is merged | W31 runs after W28, so the unit is merged first |
-| Dependency | `018.013` `013-grants-and-skills`, in wave W30 | W31 waits until the unit is merged | W31 runs after W30, so the unit is merged first |
+| Dependency | `018.011` `011-declared-chain` | File order only, on `bot-check.cjs`, `installer.ts`, `state-root.ts` and `contracts/records.md`. One owner writes at a time | This child opens before it merges and parks T002, T004, T005 and the `records.md` brief of T007 until it has |
+| Dependency | `018.013` `013-grants-and-skills` | File order only, on `runner.ts`, `state-root.ts` and `contracts/records.md`. One owner writes at a time | This child opens before it merges and parks T002 and the `records.md` brief of T007 until it has |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | `bots.cjs` has twelve owners across W21 to W33 | Med | One wave each. A held runtime unit holds every later one |
 | Risk | CLI usage checks run before the child bar | Low | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |

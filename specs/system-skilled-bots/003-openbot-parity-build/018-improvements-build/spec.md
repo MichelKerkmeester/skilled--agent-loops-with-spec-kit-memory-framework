@@ -88,12 +88,12 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Create/Modify | 017, then 001 to 015, 018 and 019, with 016 checking it | The architecture map, kept current by each child that changes a connection |
 | `.skilled/commands/bots/` and `.skilled/skills/system-skilled-bots/skilled-bot-creation/` | Move/Modify | 015, 005 | The author mode, command and packet renamed to `create`, then the recipe input, then the packet and mode id to `skilled-bot-creation` |
 | `.skilled/skills/system-skilled-bots/` hub routing files and `.skilled/skills/system-skill-advisor/runtime/` corpus, bridges and baseline | Modify | 015, 005 | The renamed mode and the workflow, loop, recipe and trigger aliases |
-| `.skilled/bin/bots.cjs` | Modify | 002, 004, 006 to 013, 018, 019 | New verbs and lines, one owner per wave |
+| `.skilled/bin/bots.cjs` | Modify | 002, 004, 006 to 013, 018, 019 | New verbs and lines, one owner at a time |
 | `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts`, `channel-setup.ts`, `host-tools.ts` and `first-run-setup.ts` | Create | 018, 019 | The setup engine, the channel steps, the host tools and the first-run steps |
 | `.skilled/skills/system-skilled-bots/assets/channels/` and `scripts/setup-bootstrap.cjs` | Create | 018, 019 | The shipped app configs and step sheets, and the dependency-free first stage |
 | `.skilled/commands/doctor/bots.md`, `install.md`, `_routes.yaml`, their `assets/` and `scripts/tests/doctor-install-contract.test.cjs` | Modify | 019 | Step 6 of `/doctor:install` and the check leg of `/doctor:bots` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/` and `runtime/tests/` | Create/Modify | 001, 002, 004, 006 to 014, 018 and 019 | The modules and their row-named tests |
-| `.skilled/crates/bots-tui/` | Modify | 001, 003, 004, 007, 009, 013, 019 | The screen changes, one crate unit per wave |
+| `.skilled/crates/bots-tui/` | Modify | 001, 003, 004, 007, 009, 013, 019 | The screen changes, one crate unit at a time |
 | `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` and `scripts/fixtures/` | Modify | 006, 011, 014 | The `workflow.*` checks and their defect fixtures |
 | `.skilled/skills/system-skilled-bots/assets/recipes/` | Create | 005, 010, 019 | The recipe gallery and the worked ClickUp case |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/` | Modify | 001, 002, 004, 006 to 014, 018, 019 | The contract pages each change touches |
@@ -136,11 +136,11 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 - Parent spec tracks aggregate progress via this map
 - Use `/speckit:resume [parent-folder]/[NNN-phase]/` to resume a specific phase
 - Run `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive` on parent to validate all phases as integrated unit
-- Children build in the wave order below, not in number order. 017 builds first, alone in W19, because every later child keeps its map current. 015 builds next, in W20, because every later child writes `skilled-bot-creation/` paths
-- The screen children 001, 003, 009 and 013 start only once the parity key map of `016-improvement-research/004-claude-code-ui-parity` reads `| **Approved** | Met |`, and build to its interaction spec. It does, by an AUTO-DECISION the operator is to confirm. Section 8 of `016.004`'s `design/interaction-spec.md` gives 001 UI-05, UI-03 and UI-04, 003 sixteen rows, 009 eleven rows and 013 UI-30. UI-31 stays unowned until an 018 child owns the steps field of the Activity payload
+- Children build in the wave order below, not in number order. 017 builds first, alone in W19, because every later child keeps its map current. 015 builds next, in W20, because every later child writes `skilled-bot-creation/` paths. From W22 on a child opens once every child it needs by behaviour has merged. A child it only shares a file with gates that file, in the order `../spec.md` BUILD ORCHESTRATION gives
+- The screen children 001, 003, 009 and 013 start only once the parity key map of `016-improvement-research/004-claude-code-ui-parity` reads `| **Approved** | Met |`, and build to its interaction spec. It does, by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is"). Section 8 of `016.004`'s `design/interaction-spec.md` gives 001 UI-05, UI-03 and UI-04, 003 sixteen rows, 009 eleven rows and 013 UI-30. UI-31 stays unowned until an 018 child owns the steps field of the Activity payload
 - 017 starts only once `016-improvement-research/004-claude-code-ui-parity` has merged its `design/interaction-spec.md` and `design/key-map.md`, because its writer reads both. W19's wait on 016.004 is met: it merged as `7abc37ddf0d`.
-- The waves keep the crate order section 8 of that spec needs: 001 (W20) before 003 (W21), 009 (W26) and 013 (W30), and 003 before 009, because UI-18 needs UI-06. 009 lists 018.003 in its Depends on, so a later wave move cannot break the order
-- No two live workers ever write the same file, across every child of a wave
+- The waves keep the crate order section 8 of that spec needs: 001 (W20) before 003 (W21), 009 (W23) and 013 (W24), and 003 before 009, because UI-18 needs UI-06. 009 lists 018.003 in its Depends on, so a later wave move cannot break the order
+- No two live workers ever write the same file, across every child of a wave. A file with several owners has one at a time, from that owner's first write until it merges
 
 ### Build order
 
@@ -149,23 +149,17 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 | W19 | 018.017 architecture map, alone | 2 |
 | W20 | 018.015 at 3, 018.001 at 3 | 6 |
 | W21 | 018.002 at 3, 018.003 at 2, 018.005 at 4 | 9 |
-| W22 | 018.006 at 3 | 3 |
-| W23 | 018.004 at 4 | 4 |
-| W24 | 018.007 at 4 | 4 |
-| W25 | 018.008 at 4 | 4 |
-| W26 | 018.009 at 2 | 2 |
-| W27 | 018.010 at 4 | 4 |
-| W28 | 018.011 at 3 | 3 |
-| W29 | 018.012 at 3 | 3 |
-| W30 | 018.013 at 3 | 3 |
-| W31 | 018.014 at 3 | 3 |
-| W32 | 018.018 at 4 | 4 |
-| W33 | 018.019 at 4 | 4 |
-| W34 | 018.016 at 3 | 3 |
+| W22 | 018.006 at 3, 018.004 at 4, 018.007 at 4, 018.008 at 4 | 15 |
+| W23 | 018.009 at 2, 018.018 at 4 | 6 |
+| W24 | 018.010 at 4, 018.011 at 3, 018.012 at 3, 018.013 at 3 | 13 |
+| W25 | 018.014 at 3, 018.019 at 4 | 7 |
+| W26 | 018.016 at 3 | 3 |
 
-Sixteen waves. The largest is W21 at 9 workers, so the bound for 018 is 9. W19's architecture files are written by Fable 5.2 high and reviewed by Opus high, which the top orchestrator dispatches. Its 2 Vibe workers write only the link lines. Inside W20, 018.001's Z1 starts only after 018.015 has merged, because both write feature catalog, playbook and `runtime/lib/README.md` pages. Inside W21, 018.003's Z1 and Z5 start only after 018.002 has merged, and 018.005's only after 018.003 has merged, because their Z1 and Z5 write the same catalog, reference, contract and architecture pages.
+Eight waves. The largest is W22 at 15 workers, the operator's cap, so the bound for 018 is 15. W24 names 13. W19's architecture files are written by Fable 5.2 high and reviewed by Opus high, which the top orchestrator dispatches. Its 2 Vibe workers write only the link lines. Inside W20, 018.001's Z1 starts only after 018.015 has merged, because both write feature catalog, playbook and `runtime/lib/README.md` pages. Inside W21, 018.003's Z1 and Z5 start only after 018.002 has merged, and 018.005's only after 018.003 has merged, because their Z1 and Z5 write the same catalog, reference, contract and architecture pages. From W22 on, the units of a wave run at once. Each builds the tasks whose files are free, then waits at its surface stop for `bots.cjs`, the contract pages, Z1 and Z5, which pass from one unit to the next in the surface order of `../spec.md` BUILD ORCHESTRATION.
 
 ### Phase Handoff Criteria
+
+A row gates the start of a child in its To cell only where `../spec.md` BUILD ORCHESTRATION lists that child as waiting for the From child. For every other pair the row gates the files the two share, and the From child merges first.
 
 | From | To | Criteria | Verification |
 |------|-----|----------|--------------|

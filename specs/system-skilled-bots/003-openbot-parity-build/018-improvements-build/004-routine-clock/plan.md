@@ -37,7 +37,7 @@ A routine shows when it fires and what happened, fails quietly after the first n
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -167,8 +167,8 @@ Each unit merges into `system-skilled-bots` before W23, in file order.
 |------------|------|--------|-------------------|
 | 018.017 | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds |
 | 018.002 | Internal | Yellow | The additive routine fields and `fatigueThreshold` wait on its config and contract work |
-| 018.003 | Internal | Yellow | The Routines tab waits on its screen work |
-| 018.006 | Internal | Yellow | The routine clock waits on its workflow work |
+| 018.003 | Internal | Yellow | File order only, on the crate's `model.rs`, `view/panes.rs` and `tests/panes.rs`. This child's edits there wait for its merge, which parks T008 |
+| 018.006 | Internal | Yellow | File order only, on `routine.ts`, `.skilled/bin/bots.cjs`, `contracts/cli-json.md` and `contracts/records.md`. This child's edits there wait for its merge, which parks T003, T006, T007 and T009 |
 | `npm` in `.skilled/skills/system-skilled-bots/runtime` | External | Green | The runtime tests and the type check cannot run |
 | `cargo` | External | Green | The crate's format check, lint and tests cannot run |
 <!-- /ANCHOR:dependencies -->

@@ -38,7 +38,7 @@ One command per channel takes an operator from nothing to a linked chat with a k
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -176,9 +176,9 @@ Every row test is a vitest test in `$RT/tests/` whose top-level `describe` start
 | `018.001` `001-trust-gates` | The merged trust gates | W20 |
 | `018.002` `002-cli-clarity` | The merged CLI surface | W21 |
 | `018.007` `007-channel-health` | The `listen:<channel>` job that D12 reuses | W24 |
-| `018.012` `012-channel-messages` | The merged channel messages | W29 |
-| `018.013` `013-grants-and-skills` | The merged grants and skills | W30 |
-| `018.014` `014-trigger-extensions` | The merged trigger extensions | W31 |
+| `018.012` `012-channel-messages` | No gate. This child builds ahead of it and passes it `.skilled/bin/bots.cjs`, `contracts/records.md` and `contracts/refusals.md` | W29 |
+| `018.013` `013-grants-and-skills` | No gate. This child builds ahead of it and passes it `.skilled/bin/bots.cjs`, `state-root.ts`, `contracts/records.md` and `contracts/refusals.md` | W30 |
+| `018.014` `014-trigger-extensions` | No gate. This child builds ahead of it and passes it `installer.ts`, `state-root.ts` and `contracts/records.md` | W31 |
 
 | Tool | Where | Why |
 |------|-------|-----|

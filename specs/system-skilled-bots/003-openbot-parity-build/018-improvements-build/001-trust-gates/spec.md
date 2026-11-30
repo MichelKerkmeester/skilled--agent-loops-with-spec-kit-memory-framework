@@ -45,7 +45,7 @@ This is **Phase 1** of the 018 improvements build, a phase parent with nineteen 
 
 **Dependencies**:
 - 018.017, the architecture map, which builds first and shows every connection this child adds, and 017 merged.
-- 016.004, the approved Claude Code parity key map and interaction spec, which this child's screen work follows. It merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm.
+- 016.004, the approved Claude Code parity key map and interaction spec, which this child's screen work follows. It merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is").
 
 **Deliverables**:
 - `$RT/lib/channel-link.ts`, `channel-telegram.ts`, `channel-slack.ts`, `channel-whatsapp.ts`, `channel-signal.ts`, `dispatch.ts` and `request-record.ts`, the seven runtime files the gate, the label and the allow-list land in.
@@ -204,7 +204,7 @@ None. Every requirement above is P0.
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | 018.017 and 017 merged | The child cannot start, because 018.017 is the architecture map, which builds first and shows every connection this child adds, and 017 is the other dependency the 018 plan names | The child waits until 018.017 and 017 have merged |
-| Dependency | 016.004 approved | The child cannot start, because its screen work follows the approved Claude Code parity key map and interaction spec | Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm |
+| Dependency | 016.004 approved | The child cannot start, because its screen work follows the approved Claude Code parity key map and interaction spec | Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is") |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | The prompt's new keys | Med | The keys are the ones `016.004`'s `design/key-map.md` lists for UI-05, UI-03 and UI-04. A key it does not list stops the worker and is raised against that map |
 <!-- /ANCHOR:risks -->

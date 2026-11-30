@@ -37,7 +37,7 @@ This phase adds more ways to start a run without a new actor: a poll cursor, a r
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
 - [ ] The Measured Behavior checks in spec.md have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in implementation-summary.md
 
@@ -164,8 +164,8 @@ The whole-gate checks the goal names:
 |------------|------|--------|-------------------|
 | `018.017` `017-architecture-map` | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds |
 | `018.010` `010-event-intake` | Internal | Yellow | The reconcile leg has no key to share, so REQ-002 and REQ-003 wait |
-| `018.011` `011-declared-chain` | Internal | Yellow | W31 waits until the unit is merged |
-| `018.013` `013-grants-and-skills` | Internal | Yellow | W31 waits until the unit is merged |
+| `018.011` `011-declared-chain` | Internal | Yellow | File order only, on `bot-check.cjs`, `installer.ts`, `state-root.ts` and `contracts/records.md`. This child's edits there wait for its merge, which parks T002, T004, T005 and the `records.md` brief of T007 |
+| `018.013` `013-grants-and-skills` | Internal | Yellow | File order only, on `runner.ts`, `state-root.ts` and `contracts/records.md`. This child's edits there wait for its merge, which parks T002 and the `records.md` brief of T007 |
 | `npm` in `$RT` | Internal | Green | The runtime tests and the type check cannot run |
 | `cargo` | Not in scope | N/A | The crate is not in this child's Files list, so no crate gate runs |
 <!-- /ANCHOR:dependencies -->

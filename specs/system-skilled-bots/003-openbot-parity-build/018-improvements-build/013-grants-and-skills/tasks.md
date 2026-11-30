@@ -74,7 +74,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 [W1] Confirm every unit in Depends on has merged into `system-skilled-bots`, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. It also confirms the parity key map is approved: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [ ] T000 [W1] Confirm every unit this child waits for by behaviour, 018.017, 018.001 and 018.008, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. It also confirms the parity key map is approved: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -169,7 +169,7 @@ A failed verify gets one retry on the same task, files and verify. A second fail
 ## Pre-Implementation
 
 - [ ] CHK-001 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
-- [ ] CHK-002 [P0] The five units in Depends on have merged into `system-skilled-bots`, and 016.004 is approved, the Claude Code parity key map and interaction spec this child's screen work follows: `git log --oneline system-skilled-bots` lists the merges of 018.017, 018.001, 018.008, 018.009 and 018.012
+- [ ] CHK-002 [P0] 018.017, 018.001 and 018.008 have merged into `system-skilled-bots` before W1 starts, and `018.009` and `018.012` before the first task that writes a file they own, and 016.004 is approved, the Claude Code parity key map and interaction spec this child's screen work follows
 - [ ] CHK-003 [P0] The Measured Behavior gap still shows on the merged code: `node $B answer x yes --scope always 2>&1 | head -1` prints `bots: grant-scope-unsupported: stored approval rules are not supported, answer with --scope once or --scope deny`
 <!-- /ANCHOR:pre-impl -->
 

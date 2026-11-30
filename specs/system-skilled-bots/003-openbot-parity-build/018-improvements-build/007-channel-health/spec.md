@@ -24,7 +24,7 @@ A channel listener dies with the machine it runs on, and nothing says whether it
 
 **Key Decisions**: D1 kept-alive job from the lease, D2 up-since or down everywhere, D3 one group link warning, D4 receipt line before the reply, D5 additive held and notApprover.
 
-**Critical Dependencies**: `018.017`, `018.001`, `018.002` and `018.004`.
+**Critical Dependencies**: `018.017`, `018.001` and `018.002`, all merged. `018.004` is file order only. It gates `status.ts`, the crate's `model.rs` and `bots.cjs`, and not this child's start.
 
 ---
 <!-- ANCHOR:metadata -->
@@ -58,7 +58,7 @@ This is **Phase 7** of the 018 improvements build, a phase parent with nineteen 
 - `018.017`: the architecture map, which builds first and shows every connection this child adds.
 - `018.001`: the roster gate in `channel-link.ts` and the transports, in file order.
 - `018.002`: the `--json` error object and `installer.ts`, in file order.
-- `018.004`: `status.ts`, the crate and `bots.cjs` in file order.
+- `018.004`: file order only, on `status.ts`, the crate's `model.rs`, `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. This child's edits there wait for its merge, which parks T005, T006, T007 and T008. Nothing else waits.
 
 **Deliverables**:
 - `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `plist-render.ts`, `label.ts`, `channel.ts`, `channel-link.ts`, the four chat transports, `status.ts` and `.skilled/bin/bots.cjs`.
@@ -208,7 +208,7 @@ None. Every requirement above is P0.
 | Dependency | `018.017` | The architecture map, which builds first and shows every connection this child adds | It merges first, in file order |
 | Dependency | `018.001` | This child cannot start until 018.001 has merged | It merges first, in file order |
 | Dependency | `018.002` | The additive `held` and `notApprover` fields wait on its `--json` work | It merges first, in file order |
-| Dependency | `018.004` | This child cannot start until 018.004 has merged | It merges first, in file order |
+| Dependency | `018.004` | File order only, on `status.ts`, the crate's `model.rs`, `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. One owner writes at a time | This child opens before it merges and parks T005, T006, T007 and T008 until it has |
 | Risk | The CI design guard diffs the crate fixtures against their packet copies | Med | Change both `status.json` copies in one commit, because `.github/workflows/bots-runtime.yml:180-189` diffs them |
 | Risk | Additive JSON without a contract bump | High | Re-run `rg deny_unknown_fields $CR/src`, which prints nothing today, so 018 D6 holds |
 | Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each, and a held runtime unit holds every later one |

@@ -24,7 +24,7 @@ An operator has no way to turn a ClickUp, GitHub or Linear event into a bot run,
 
 **Key Decisions**: D1 loopback bind only, D2 intake is never a bot, D3 one adapter row per provider, D4 Linear tolerance 60 seconds, D5 ClickUp key from webhook and history, D6 2xx for duplicate and filtered, D7 untrusted label on prompt text, D8 healthz 200 and kept-alive job, D9 prune timestamp-signing sources only.
 
-**Critical Dependencies**: 018.017, 018.001, 018.006, 018.007, 018.008 and 018.009.
+**Critical Dependencies**: 018.017 and 018.001, both merged, and 018.006, 018.007 and 018.008, whose event start, kept-alive job and event key field this child builds on. 018.009 is file order only. It gates `bots.cjs` and `contracts/cli-json.md`, and not this child's start. 018.018 is file order only on `installer.ts`, `plist-render.ts`, `label.ts` and `state-root.ts`, and gates the briefs of T005 and T006 that write them.
 
 ---
 <!-- ANCHOR:metadata -->
@@ -60,7 +60,7 @@ This is **Phase 10** of the 018 improvements build, a phase parent with nineteen
 - `018.006`: 018.001, 018.002 and 018.005.
 - `018.007`: 018.001, 018.002 and 018.004.
 - `018.008`: 018.004 and 018.007.
-- `018.009`: 018.007 and 018.008. It waits for the approved parity key map of `016.004` (Q042).
+- `018.009`: file order only, on `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. This child's edits there wait for its merge, which parks the `bots.cjs` brief of T006 and T008. Nothing else waits.
 
 **Deliverables**:
 - New `.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts`, `event-adapters.ts`, `tests/event-intake.vitest.ts` and fixtures.
@@ -212,7 +212,7 @@ None. Every requirement above is P0.
 | Dependency | 018.006 | Blocks this phase | Lands in W22, before this phase's W27 |
 | Dependency | 018.007 | Blocks this phase | Lands in W24, before this phase's W27 |
 | Dependency | 018.008 | Blocks this phase | Lands in W25, before this phase's W27 |
-| Dependency | 018.009, which waits for the approved parity key map of `016.004` (Q042) | Blocks this phase | Lands in W26, before this phase's W27 |
+| Dependency | 018.009, which waits for the approved parity key map of `016.004` (Q042) | File order only, on `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. One owner writes at a time | This child opens before it merges and parks the `bots.cjs` brief of T006 and T008 until it has |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each. A held runtime unit holds every later one |
 | Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |

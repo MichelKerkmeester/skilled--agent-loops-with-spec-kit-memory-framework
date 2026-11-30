@@ -37,7 +37,7 @@ A message's life in a chat becomes visible: the WhatsApp customer service window
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -151,9 +151,9 @@ The whole-gate checks the goal names, run from the repository root:
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
 | 018.017 (`017-architecture-map`), which supplies the architecture map and needs 017 merged | Internal | Yellow | This child cannot start, because 018.017 must merge into `system-skilled-bots` first |
-| 018.007 (`007-channel-health`), which supplies the channel health work and needs 018.001, 018.002 and 018.004 | Internal | Yellow | This child cannot start, because 018.007 must merge into `system-skilled-bots` first |
-| 018.008 (`008-record-provenance`), which supplies the record provenance work and needs 018.004 and 018.007 | Internal | Yellow | This child cannot start, because 018.008 must merge into `system-skilled-bots` first |
-| 018.011 (`011-declared-chain`), which supplies the declared chain work and needs 018.006, 018.008 and 018.010 | Internal | Yellow | This child cannot start, because 018.011 must merge into `system-skilled-bots` first |
+| 018.007 (`007-channel-health`), which supplies the channel health work and needs 018.001, 018.002 and 018.004 | Internal | Yellow | File order on `channel.ts`, the Slack, Telegram and WhatsApp transports, `channel-conformance.vitest.ts` and `cli-channel.vitest.ts`, which this child's first waves write, so it opens once this unit has merged |
+| 018.008 (`008-record-provenance`), which supplies the record provenance work and needs 018.004 and 018.007 | Internal | Yellow | File order on the Slack, Telegram and WhatsApp transports, which this child's first waves write, so it opens once this unit has merged |
+| 018.011 (`011-declared-chain`), which supplies the declared chain work and needs 018.006, 018.008 and 018.010 | Internal | Yellow | File order only, on `.skilled/bin/bots.cjs`, `contracts/records.md` and `contracts/refusals.md`. This child's edits there wait for its merge, which parks T005 and T006 |
 | `npm` in `$RT` | Internal | Green | The runtime tests and the type check cannot run |
 <!-- /ANCHOR:dependencies -->
 

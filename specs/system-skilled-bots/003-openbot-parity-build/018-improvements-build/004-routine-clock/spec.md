@@ -24,7 +24,7 @@ An operator cannot see when a routine will fire or what its last run did, becaus
 
 **Key Decisions**: D1 one failure notice per streak, D2 state records the last run, D3 additive routine clock fields, D4 preview is a pure read, D5 fatigue threshold defaults to 10 and D6 text row prints `what`.
 
-**Critical Dependencies**: `018.017`, then `018.002`, `018.003` and `018.006`, in file order.
+**Critical Dependencies**: `018.017` and `018.002`, both merged. `018.003` and `018.006` are file order only. Each gates the files it owns and not this child's start.
 
 ---
 <!-- ANCHOR:metadata -->
@@ -57,8 +57,8 @@ This is **Phase 4** of the 018 improvements build, a phase parent with nineteen 
 **Dependencies**:
 - `018.017`, the architecture map, which builds first and shows every connection this child adds.
 - `018.002`, in file order.
-- `018.003`, in file order.
-- `018.006`, in file order.
+- `018.003`: file order only, on the crate's `model.rs`, `view/panes.rs` and `tests/panes.rs`. This child's edits there wait for its merge, which parks T008. Nothing else waits.
+- `018.006`: file order only, on `routine.ts`, `.skilled/bin/bots.cjs`, `contracts/cli-json.md` and `contracts/records.md`. This child's edits there wait for its merge, which parks T003, T006, T007 and T009. Nothing else waits.
 
 **Deliverables**:
 - `.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts`, `runner.ts`, `routine-state.ts`, `routine.ts`, `status.ts`, `slot-accounting.ts`, `slot-lister.ts`, `cron-translator.ts`, `repo-config.ts` and `.skilled/bin/bots.cjs`.
@@ -212,8 +212,8 @@ None. Every requirement above is P0.
 |------|------|--------|------------|
 | Dependency | `018.017` | The architecture map, which builds first and shows every connection this child adds | It merges first, before every other child |
 | Dependency | `018.002` | The additive routine fields and `fatigueThreshold` wait on its config and contract work | It merges first, in file order |
-| Dependency | `018.003` | The Routines tab waits on its screen work | It merges first, in file order |
-| Dependency | `018.006` | The routine clock waits on its workflow work | It merges first, in file order |
+| Dependency | `018.003` | File order only, on the crate's `model.rs`, `view/panes.rs` and `tests/panes.rs`. One owner writes at a time | This child opens before it merges and parks T008 until it has |
+| Dependency | `018.006` | File order only, on `routine.ts`, `.skilled/bin/bots.cjs`, `contracts/cli-json.md` and `contracts/records.md`. One owner writes at a time | This child opens before it merges and parks T003, T006, T007 and T009 until it has |
 | Risk | The CI design guard diffs the crate fixtures against their packet copies | Med | Change both `routines.json` copies in one commit, because `.github/workflows/bots-runtime.yml:180-189` diffs them |
 | Risk | Additive JSON without a contract bump | High | Re-run `rg deny_unknown_fields $CR/src`, which prints nothing today, so 018 D6 holds |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests, with briefs that name the exact REQ text |

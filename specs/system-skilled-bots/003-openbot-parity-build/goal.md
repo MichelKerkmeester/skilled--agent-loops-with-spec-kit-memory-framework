@@ -45,7 +45,7 @@ Frozen choices. Changing one is an amendment.
 | ID | Decision |
 |----|----------|
 | D1 | Only `spec.md` is authored at the parent level; plan, tasks, checklist and decisions live in the phase folders. |
-| D2 | A phase passes `validate.sh --strict` before any phase that depends on it starts, and phases build in the `spec.md` BUILD ORCHESTRATION waves. |
+| D2 | A phase starts only after each phase in its `spec.md` BUILD ORCHESTRATION Waits for cell has passed `validate.sh --strict` and merged. A file two phases write has one owner at a time, in that section's order. |
 | D3 | One owner per shared record fixes its shape, and every other phase reads it. |
 | D4 | The state root stays owner-only: no shared-host 0770 mode, and 011 lands only the minimal `owner`/`members` roster. |
 | D5 | Every MIT or Apache-2.0 lift keeps its notice, and `THIRD_PARTY_NOTICES.md` names each lifted file's source path. |
@@ -126,6 +126,7 @@ and findings belong here.
 | User and install guides phase added, operator decision Q037 of 2026-11-29 | Done | `017-user-and-install-guides` joins the binding table, criteria 1 and 2 count seventeen, the two map-row criteria are one and criterion 7 reads 017's acceptance rows. `goal.cjs packet` reports `packet_durable_chars=3998` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
 | Improvement research split into two fan-out runs, operator decision Q038 of 2026-11-29 | Done | `016-improvement-research` is now a phase parent with children 001, 002 and 003. Criterion 6 reads both research children's merged registries, which must print `15,20`, and child 003's peer review. Criterion 1 now reads "every child" in place of "seventeen children" and the objective drops the word "further", both to hold the budget. The recursive run validates the seventeen direct children only, so 016's three nested children validate through 016's own `--recursive --strict` run. `goal.cjs packet` reports `packet_durable_chars=4000` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
 | Improvements build added and the closed phases folded into one ledger check, operator decisions Q039 to Q042 of 2026-11-29 | Done | `018-improvements-build` joins the binding table, and criterion 2 counts eighteen phases and nineteen children of 018. Criterion 1 also validates 018 with its children, because a recursive run stops at direct children. Criteria 5, 6 and 7, written for 015, 016 and 017, give way to criterion 5, which fails while any `acceptance-criteria.md` in the packet holds an `Unmet` row, and criterion 6 runs the crate tests. Phases 001 to 017 are closed: none holds an `Unmet` row at `d90d0bcfd1f`. The operator resends the session goal from the new chat slice. `goal.cjs packet` prints `packet_durable_chars=3863` and `packet_budget=ok` |
+| D2 amended for the parallel build of 018, operator decision Q045 and its approval | Done | A phase now waits only for the phases whose behaviour it needs, and a shared file has one owner at a time in the BUILD ORCHESTRATION order. W22 to W34 become W22 to W26. `goal.cjs packet` prints `packet_durable_chars=3929` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
 
 **Binding-row count.** It counts the numbered phase folders of the parent.
 

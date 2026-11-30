@@ -45,7 +45,7 @@ This is **Phase 3** of the 018 improvements build, a phase parent with nineteen 
 
 **Dependencies**:
 - 018.017, the architecture map, which builds first and shows every connection this child adds, and 018.001, because the crate order and the `channel-whatsapp.ts` order come from it.
-- 016.004, the approved Claude Code parity key map and interaction spec, which this child's screen work follows. It merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm.
+- 016.004, the approved Claude Code parity key map and interaction spec, which this child's screen work follows. It merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is").
 
 **Deliverables**:
 - `$CR/src/state.rs`, `cli.rs`, `model.rs`, `theme.rs`, `view/panes.rs`, `view/overlay.rs`, `view/mod.rs` and `view/footer.rs`, the eight crate source files the picker, the `--ascii` bytes, the payload error and the frame parts land in, and `keys.rs`, `lib.rs`, `main.rs`, `app.rs` and `terminal.rs`, which the parity rows add.
@@ -228,7 +228,7 @@ None. Every requirement above is P0.
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | 018.017 and 018.001 merged | The child cannot start, because 018.017 is the architecture map, which builds first and shows every connection this child adds, and 018.001 owns `view/overlay.rs`, `keys.rs` and `channel-whatsapp.ts` in file order | The child waits until 018.017 and 018.001 have merged |
-| Dependency | 016.004 approved | The child cannot start, because its screen work follows the approved Claude Code parity key map and interaction spec | Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm |
+| Dependency | 016.004 approved | The child cannot start, because its screen work follows the approved Claude Code parity key map and interaction spec | Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is") |
 | Risk | The CI design guard | Med | `.github/workflows/bots-runtime.yml:180-189` diffs the crate fixtures against their packet copies, so both copies change in one commit |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 <!-- /ANCHOR:risks -->

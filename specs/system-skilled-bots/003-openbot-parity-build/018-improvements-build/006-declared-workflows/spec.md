@@ -24,7 +24,7 @@ An operator cannot declare a workflow today, because there is no workflow file f
 
 **Key Decisions**: D1 whole workflow shape owned here, D2 one checker and a pure read, D3 no step starts a run, D4 `event` trigger kind fed by the queue, D5 seven hard ids and two advisory, D6 a fixture per hard id.
 
-**Critical Dependencies**: `018.017`, `018.001`, `018.002` and `018.005`.
+**Critical Dependencies**: `018.017`, `018.001` and `018.002`, all merged. `018.005` is file order only. It gates `bot-definition.md` and not this child's start.
 
 ---
 <!-- ANCHOR:metadata -->
@@ -58,7 +58,7 @@ This is **Phase 6** of the 018 improvements build, a phase parent with nineteen 
 - `018.017`: the architecture map, which builds first and shows every connection this child adds.
 - `018.001`: the roster gate and the untrusted-event label, so a `workflow.*` finding names an actor the roster knows.
 - `018.002`: the `--json` error object and the named refusals, so a single failed invariant leads the refusal line.
-- `018.005`: the recipe gallery, and `skilled-bot-creation/references/bot-definition.md` in file order.
+- `018.005`: file order only, on `skilled-bot-creation/references/bot-definition.md`. This child's edits there wait for its merge, which parks the brief of T003 that writes it. Nothing else waits.
 
 **Deliverables**:
 - New `$RT/lib/workflow.ts` and `$RT/tests/workflow.vitest.ts`, the workflow file reader and its tests.
@@ -215,7 +215,7 @@ None. Every requirement above is P0.
 | Dependency | `018.017` | This phase cannot start until the architecture map is merged, because it builds first and shows every connection this child adds | The phase waits for 018.017 to merge before its first wave starts |
 | Dependency | `018.001` | This phase cannot start until 018.001 merges, which supplies the roster gate and the untrusted-event label, so a `workflow.*` finding names an actor the roster knows | The phase waits for 018.001 to merge before its first wave starts |
 | Dependency | `018.002` | This phase cannot start until 018.002 merges, which supplies the `--json` error object and the named refusals, so a single failed invariant leads the refusal line | The phase waits for 018.002 to merge before its first wave starts |
-| Dependency | `018.005` | This phase cannot start until 018.005 merges, which supplies the recipe gallery, and `skilled-bot-creation/references/bot-definition.md` in file order | The phase waits for 018.005 to merge before its first wave starts |
+| Dependency | `018.005` | File order only, on `skilled-bot-creation/references/bot-definition.md`. One owner writes at a time | This child opens before it merges and parks the brief of T003 that writes it until it has |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | CLI usage checks run before the child bar | Low | A new write verb checks the bar first. This phase adds a read verb only, so REQ-008 checks it stays open inside a bot run |
 <!-- /ANCHOR:risks -->

@@ -37,7 +37,7 @@ The drain follows a chain the operator approved, and no bot run touches the queu
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
 - [ ] The Measured Behavior checks in spec.md have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in implementation-summary.md
 
@@ -153,7 +153,7 @@ Each `vt` check prints `1`. The whole-gate checks the goal names:
 | 018.017 | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds |
 | `018.006` `006-declared-workflows` | Internal | Yellow | The chain has no `needs` model to read, so D1 cannot be built |
 | `018.008` `008-record-provenance` | Internal | Yellow | The drain hook has no `workflow` group to set, so D6 cannot be built |
-| `018.010` `010-event-intake` | Internal | Yellow | The phase order breaks, because the phase before this one must be merged first |
+| `018.010` `010-event-intake` | Internal | Yellow | File order only, on `installer.ts`, `state-root.ts`, `.skilled/bin/bots.cjs`, `contracts/records.md`, `contracts/refusals.md` and `lib/README.md`. This child's edits there wait for its merge, which parks T002, T006 and T007 |
 | `npm` in `$RT` | Internal | Green | The runtime tests and the type check cannot run |
 
 `cargo` is not in scope, because the Files list names no crate file.

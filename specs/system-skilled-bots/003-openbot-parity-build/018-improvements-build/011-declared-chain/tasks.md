@@ -76,7 +76,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit in Depends on has merged into `system-skilled-bots`, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [ ] T000 Confirm every unit this child waits for by behaviour, `018.017`, `018.006` and `018.008`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -175,7 +175,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 
 - [ ] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
 - [ ] CHK-004 [P0] The Measured Behavior gap still shows on the merged code: `ls $RT/lib/chain.ts` fails and `rg -c 'workflow approve' $B` prints nothing
-- [ ] CHK-005 [P0] `018.017`, `018.006`, `018.008` and `018.010` have merged into `system-skilled-bots` before W1 starts: `ls $SK/ARCHITECTURE.md` exits 0, `rg -c 'needs' $RT/lib/workflow.ts` prints at least `1`, `rg -c 'workflow' $RT/lib/run-record.ts` prints at least `1` and `rg -c 'intake' $B` prints at least `1`
+- [ ] CHK-005 [P0] `018.017`, `018.006` and `018.008` have merged into `system-skilled-bots` before W1 starts, and `018.010` before the first task that writes a file it owns: `ls $SK/ARCHITECTURE.md` exits 0, `rg -c 'needs' $RT/lib/workflow.ts` prints at least `1` and `rg -c 'workflow' $RT/lib/run-record.ts` prints at least `1`
 - [ ] CHK-006 [P1] The child-write bar still prints its count before the first write: `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`
 <!-- /ANCHOR:pre-impl -->
 

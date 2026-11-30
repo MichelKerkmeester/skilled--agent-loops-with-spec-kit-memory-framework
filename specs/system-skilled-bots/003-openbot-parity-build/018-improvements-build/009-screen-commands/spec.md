@@ -24,7 +24,7 @@ An operator watching the screen can read state but cannot act on it, because the
 
 **Key Decisions**: D1 approved parity key map gates crate wave. D2 palette verbs reuse existing write verbs. D3 first-run page only without bots. D4 chat list stays a read.
 
-**Critical Dependencies**: `018.017`, `018.003`, `018.007`, `018.008` and `016.004`
+**Critical Dependencies**: `018.017` and `016.004`, both met, and `018.003`, whose multi-row draft UI-18 needs. `018.007` and `018.008` are file order only: `018.007` gates the crate wave and both gate `bots.cjs`
 
 ---
 <!-- ANCHOR:metadata -->
@@ -56,10 +56,10 @@ This is **Phase 9** of the 018 improvements build, a phase parent with nineteen 
 
 **Dependencies**:
 - `018.017`: the architecture map, which builds first and shows every connection this child adds.
-- `018.007`: merged before this child starts.
-- `018.008`: merged before this child starts.
+- `018.007`: file order only, on the crate, `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. This child's edits there wait for its merge, which parks the crate wave W2, the `bots.cjs` brief of T002 and T007. Nothing else waits.
+- `018.008`: file order only, on `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. This child's edits there wait for its merge, which parks the `bots.cjs` brief of T002 and T007. Nothing else waits.
 - `018.003`: merged before this child starts, because UI-18 needs the multi-row draft of UI-06, which 018.003 builds.
-- `016.004`, the approved Claude Code parity key map and interaction spec, which this child's screen work follows. Its `design/key-map.md` replaces 009's approved delta (Q042). It merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm.
+- `016.004`, the approved Claude Code parity key map and interaction spec, which this child's screen work follows. Its `design/key-map.md` replaces 009's approved delta (Q042). It merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is").
 
 **Deliverables**:
 - `.skilled/crates/bots-tui/src/keys.rs`, `state.rs`, `cli.rs`, `data.rs`, `event.rs`, `app.rs`, `terminal.rs`, `view/panes.rs`, `view/footer.rs`, `view/mod.rs` and `view/overlay.rs`.
@@ -254,10 +254,10 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | `018.017` merged | This child cannot start | The wave waits for the merge |
-| Dependency | `018.007` merged | This child cannot start | The wave waits for the merge |
-| Dependency | `018.008` merged | This child cannot start | The wave waits for the merge |
+| Dependency | `018.007` merged | File order only, on the crate, `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. One owner writes at a time | This child opens before it merges and parks the crate wave W2, the `bots.cjs` brief of T002 and T007 until it has |
+| Dependency | `018.008` merged | File order only, on `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. One owner writes at a time | This child opens before it merges and parks the `bots.cjs` brief of T002 and T007 until it has |
 | Dependency | `018.003` merged | This child cannot start, because UI-18 needs the multi-row draft of UI-06, which 018.003 builds | The wave waits for the merge |
-| Dependency | `016.004` approved | This child cannot start, because its screen work follows the approved Claude Code parity key map and interaction spec | Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm |
+| Dependency | `016.004` approved | This child cannot start, because its screen work follows the approved Claude Code parity key map and interaction spec | Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is") |
 | Risk | The CI design guard | High | `.github/workflows/bots-runtime.yml:180-189` diffs the crate fixtures against their packet copies, so both copies change in one commit |
 | Risk | Additive JSON without a contract bump | Med | 018 D6 rests on `rg deny_unknown_fields $CR/src` printing nothing, which it does today. Re-run it |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |

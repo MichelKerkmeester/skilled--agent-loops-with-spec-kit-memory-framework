@@ -37,7 +37,7 @@ The screen becomes a place to act: a palette that runs operator verbs, lists you
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -178,10 +178,10 @@ The whole-gate checks the goal names, run from the repository root:
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
 | 018.017 | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds |
-| 018.007 | Internal | Yellow | This child cannot start, because 018.007 must merge into `system-skilled-bots` first. The crate wave opens only once the parity key map of `016.004` is approved (Q042) |
-| 018.008 | Internal | Yellow | This child cannot start, because 018.008 must merge into `system-skilled-bots` first. The crate wave opens only once the parity key map of `016.004` is approved (Q042) |
+| 018.007 | Internal | Yellow | File order only, on the crate, `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. This child's edits there wait for its merge, which parks the crate wave W2, the `bots.cjs` brief of T002 and T007 |
+| 018.008 | Internal | Yellow | File order only, on `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. This child's edits there wait for its merge, which parks the `bots.cjs` brief of T002 and T007 |
 | 018.003 | Internal | Yellow | This child cannot start, because 018.003 must merge into `system-skilled-bots` first. UI-18 needs the multi-row draft of UI-06, which 018.003 builds |
-| 016.004 | Internal | Green | The approved Claude Code parity key map and interaction spec, which this child's screen work follows. The child cannot start until the map is approved. Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm |
+| 016.004 | Internal | Green | The approved Claude Code parity key map and interaction spec, which this child's screen work follows. The child cannot start until the map is approved. Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is") |
 | `npm` in `$RT` | Internal | Green | The runtime tests and the type check cannot run |
 | `cargo` | Internal | Green | The crate's format check, lint and tests cannot run |
 <!-- /ANCHOR:dependencies -->
@@ -300,7 +300,7 @@ Z4 gates
 **Consequences**:
 - It rules out binding a key the parity key map does not list, so the crate keeps its current key map for every other key.
 - It rules out opening the crate wave before the operator approves the parity key map, so no new key lands first.
-- W2 opens only once the parity key map of `016.004` is approved, which it is by an AUTO-DECISION the operator is to confirm. Its `design/key-map.md` replaces 009's approved delta (Q042). The four crate rows and then the eleven parity rows run in sequence.
+- W2 opens only once the parity key map of `016.004` is approved, which it is by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is"). Its `design/key-map.md` replaces 009's approved delta (Q042). The four crate rows and then the eleven parity rows run in sequence.
 
 **Alternatives Considered**:
 - None recorded in the 018 plan.

@@ -37,7 +37,7 @@ The front half of an event-driven run: an operator-side loopback listener that v
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -174,7 +174,7 @@ Each unit merges into `system-skilled-bots` before W27, in file order.
 | 018.006 | Internal | Yellow | Supplies the event start fields in `request-record.ts` and the `event` trigger kind in `definition.ts`, so the intake has no declared event to filter and enqueue against |
 | 018.007 | Internal | Yellow | Supplies the kept-alive job that `bots schedule install intake` reuses (D8), so the intake has no job to install |
 | 018.008 | Internal | Yellow | Supplies the run record's `workflow` and `request.eventKey` fields, so the event key this child builds has no field to land in |
-| 018.009 | Internal | Yellow | Supplies the `bots.cjs` verb table and the `cli-json.md` page that the `intake` verb and its 2xx answers join |
+| 018.009 | Internal | Yellow | File order only, on `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. This child's edits there wait for its merge, which parks the `bots.cjs` brief of T006 and T008 |
 | `npm` in `.skilled/skills/system-skilled-bots/runtime` | External | Green | The runtime tests and the type check cannot run |
 <!-- /ANCHOR:dependencies -->
 
