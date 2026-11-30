@@ -6,7 +6,7 @@ trigger_phrases:
   - "decision-worklist.mjs"
   - "unlinked operator decisions across packets"
   - "list open operator decisions"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Decision worklist
@@ -33,16 +33,17 @@ Every line is tab-separated:
 |------|--------|---------|
 | `ROW` | verdict, packet, id, referent | One open decision. The verdict is `unlinked`, `unresolved` or `no-referent` |
 | `COUNT` | verdict, count | One line per verdict, zero included |
-| `CHECKED` | rows, records | Every decision row the helper read, resolved ones included, and how many records it read |
+| `CHECKED` | rows, records | Every decision row the helper read, resolved ones included, and how many records held at least one decision row |
 | `NOTE` | text | Names `match-decision-table.js --scan-orphans`, which lists answers not recorded yet |
 
-Rows come unlinked first, because the unlinked marker is the clearest sign that nothing carries a decision. Unresolved rows come next and no-referent rows last, then each group is ordered by packet path and row number. The script exits 0 with or without rows and 2 on a rejected argument.
+Rows come unlinked first, because the unlinked marker is the clearest sign that nothing carries a decision. Unresolved rows come next and no-referent rows last, then each group is ordered by packet path and row number. The script exits 0 with or without rows and 2 on a rejected argument. When the helper itself cannot run, the script stops with exit 1 and the helper error, so a broken install is never read as an empty list.
 
 ### Limits
 
 - An unresolved row is often a naming slip, not missing work. A Carried by cell that names a bare file name such as `research.md` resolves only under the packet, a phase child or the repository root. A path written before a track was renamed no longer resolves either.
 - In a phase parent, any child's task id satisfies a parent row, so some loosely linked parent rows read as resolved and never reach the list.
-- A `ROW` line carries the Carried by text, not the decision itself, so open the record to read what was decided.
+- A `ROW` line carries the referent, not the decision itself: the whole Carried by cell for `unlinked` and `no-referent`, and only the first referent that failed for `unresolved`. Open the record to read what was decided.
+- A decision row appended below another table inside the anchor, such as an answer log, is read only when its width differs from that table's header, so a same-width row is left out of the list.
 
 ---
 

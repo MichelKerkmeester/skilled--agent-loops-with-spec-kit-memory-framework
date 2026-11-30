@@ -9,7 +9,7 @@ trigger_phrases:
   - "continuity freshness fix"
 importance_tier: important
 contextType: implementation
-version: 2.7.19.0
+version: 2.7.20.0
 ---
 
 # Validation Rules Reference - Complete Rule Reference
@@ -160,9 +160,9 @@ CLI taxonomy: `0` = success, `1` = user error, `2` = validation error, and `3` =
 
 **Rule ID:** `DECISION_CARRIED_BY`
 
-**Scope:** the Q rows of the `operator-decisions` table in `decision-record.md`. A packet with no decision record, no `operator-decisions` anchor or no Q rows passes as not applicable. The rule finds the Carried by column by its header, reads an escaped pipe (`\|`) as part of its cell and skips fenced lines.
+**Scope:** the Q rows of the `operator-decisions` table in `decision-record.md`. A packet with no decision record, no `operator-decisions` anchor, no Q rows or no `Carried by` column passes as not applicable. The rule finds the Carried by column by its header, reads an escaped pipe (`\|`) as part of its cell and skips fenced lines.
 
-**What resolves:** a task id `T###` resolves when `tasks.md` has a task line for it. `REQ-###` and `SC-###` resolve in `spec.md`, `AC-###` in `acceptance-criteria.md` and `ADR-###` in `decision-record.md`. Ids joined by a hyphen or a slash, such as `T001-T003` or `T001/T002`, count as separate ids, and a range checks only its two ends. A word that ends in a doc or code extension is a path. A word that holds a `/` but has no extension is a path only when its first segment exists under the packet folder, a phase child or the repository root, so prose such as `read/write`, `N/A` or `origin/main` is not read as a lost file. A path resolves when the file exists under the packet folder, a direct phase child or the repository root, once a trailing `:line`, `::anchor` or `#anchor` is cut. A bare `NNN-slug` word that names an existing child or sibling folder resolves as that folder. In a phase parent, an id the parent's docs lack also resolves in a direct phase child. A row passes only when every referent in its cell resolves.
+**What resolves:** a task id `T###` resolves when `tasks.md` has a task line for it. `REQ-###` and `SC-###` resolve in `spec.md`, `AC-###` in `acceptance-criteria.md` and `ADR-###` in `decision-record.md`. Ids joined by a hyphen or a slash, such as `T001-T003` or `T001/T002`, count as separate ids, and a range checks only its two ends. A word that ends in a doc or code extension is a path, unless it is a URL: a word holding `://` is never a path. A word that holds a `/` but has no extension is a path only when its first segment exists under the packet folder, a phase child or the repository root, so prose such as `read/write`, `N/A` or `origin/main` is not read as a lost file. A path resolves when the file exists under the packet folder, a direct phase child or the repository root, once a trailing `:line`, `::anchor` or `#anchor` is cut. A bare `NNN-slug` word that names an existing child or sibling folder resolves as that folder. In a phase parent, an id the parent's docs lack also resolves in a direct phase child. A row passes only when every referent in its cell resolves.
 
 **Limit:** in a phase parent, any child's `tasks.md` can satisfy a task id. Every scaffolded child starts at `T001`, so a parent row citing a low task id passes whenever one child has that task, even when the decision belongs to a different child. Cite the child folder or its doc path, such as `001-child/tasks.md`, when the row needs to name one child.
 
@@ -175,9 +175,9 @@ CLI taxonomy: `0` = success, `1` = user error, `2` = validation error, and `3` =
 
 **How to fix:** write the task id, requirement id or doc path that carries the decision into its Carried by cell. The unlinked marker is the honest state until one does.
 
-**Other tables in the anchor:** a table header inside the `operator-decisions` anchor that has an `ID` cell and no `Carried by` cell starts another table, such as an answer log. Its Q rows are not decisions, and the rule does not read them.
+**Other tables in the anchor:** a table header inside the `operator-decisions` anchor that has an `ID` cell and no `Carried by` cell starts another table, such as an answer log. Its Q rows are not decisions, and the rule does not read them. A Q row below that table still counts as a decision when it has as many cells as the `Carried by` header and not as many as the other table's header, because the decision-record writer appends a new decision after the last table line in the anchor. When the two headers have the same number of cells, such a row cannot be told apart and is not read.
 
-**Across packets:** `node .skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs [<folder>]` runs this check on every decision record under a folder, `specs` by default, and lists each open decision with its packet, unlinked first. It is read-only.
+**Across packets:** `node .skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs [<folder>]` runs this check on every decision record that holds the `operator-decisions` anchor under a folder, `specs` by default, skipping any `scratch/` folder, and lists each open decision with its packet, unlinked first. It is read-only.
 
 The rule's helper, `runtime/cli/rules/check-decision-carried-by-helper.mjs`, prints one tab-separated `ROW` line per decision and a final `CHECKED` count, so other tools can read the same verdicts.
 

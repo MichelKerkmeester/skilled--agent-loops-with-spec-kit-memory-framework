@@ -6,7 +6,7 @@ trigger_phrases:
   - "DECISION_CARRIED_BY"
   - "operator decision carried by"
   - "unlinked operator decision"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Decision carried by rule
@@ -23,7 +23,9 @@ The rule exists so a recorded decision that no task or doc picked up shows in th
 
 ### Applicability
 
-The rule reads `decision-record.md` in the validated folder. A folder with no decision record, no `operator-decisions` anchor or no Q rows passes as not applicable. Lines inside a fenced block are skipped, the Carried by column is found by its header, and an escaped pipe (`\|`) stays inside its cell.
+The rule reads `decision-record.md` in the validated folder. A folder with no decision record, no `operator-decisions` anchor, no Q rows or no `Carried by` column passes as not applicable. Lines inside a fenced block are skipped, the Carried by column is found by its header, and an escaped pipe (`\|`) stays inside its cell.
+
+A later header inside the anchor that has an `ID` cell and no `Carried by` cell starts another table, such as an answer log, and its Q rows are not read as decisions. A Q row below it still counts as a decision when it has as many cells as the `Carried by` header and not as many as the other header, because the decision-record writer appends new decisions after the last table line. When both headers have the same number of cells, that row is not read.
 
 ### What Resolves
 
@@ -31,10 +33,10 @@ The rule reads `decision-record.md` in the validated folder. A folder with no de
 |----------------------|---------------|
 | A task id such as `T004` | `tasks.md` has a task line for it, checked, unchecked or blocked |
 | `REQ-###` or `SC-###` | `spec.md` has a table row or bold list item for it |
-| `AC-###` | `acceptance-criteria.md` has a table row for it |
+| `AC-###` | `acceptance-criteria.md` has a table row or bold list item for it |
 | `ADR-###` | `decision-record.md` has a heading or an `adr-` anchor for it |
 | Ids joined by a hyphen or slash, such as `T001-T003` or `T001/T002` | Each id resolves on its own. A range checks its two ends |
-| A word ending in a doc or code extension | The file exists under the packet folder, a direct phase child or the repository root, after a trailing `:line`, `::anchor` or `#anchor` is cut |
+| A word ending in a doc or code extension, other than a URL | The file exists under the packet folder, a direct phase child or the repository root, after a trailing `:line`, `::anchor` or `#anchor` is cut |
 | A word holding a `/` with no extension | Its first segment exists under one of those folders, and then the whole path does. Prose such as `read/write` or `origin/main` is not a path |
 | A bare `NNN-slug` word | A child or sibling folder has that name |
 

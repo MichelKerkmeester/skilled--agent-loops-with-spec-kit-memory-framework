@@ -8,7 +8,7 @@ trigger_phrases:
   - "what does spec kit do"
   - "spec kit capability inventory"
 last_updated: "2026-11-15"
-version: 2.1.48.0
+version: 2.1.49.0
 ---
 
 # Spec Kit: Feature Catalog
@@ -383,7 +383,7 @@ Warns when an operator decision's Carried by cell is unlinked, names nothing it 
 
 #### Current Reality
 
-`DECISION_CARRIED_BY` reads the `operator-decisions` table of `decision-record.md` and resolves each Carried by cell: a task id in `tasks.md`, a requirement id in its home doc, or a doc path under the packet or the repository root. An unlinked, empty or missing referent warns with one line per row. It is a warning, so strict JSON still reports `passed: true`.
+`DECISION_CARRIED_BY` reads the `operator-decisions` table of `decision-record.md` and resolves each Carried by cell: a task id in `tasks.md`, a requirement id in its home doc, or a doc path under the packet, a direct phase child or the repository root. In a phase parent, an id the parent docs lack also resolves in a direct phase child. An unlinked, empty or missing referent warns with one line per row. It is a warning, so strict JSON still reports `passed: true`.
 
 #### Source Files
 
