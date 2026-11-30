@@ -37,6 +37,7 @@ import {
   readDrainBackoff,
   STATE_HOME_CHANGED,
   readInstallRecord,
+  resolveSkilledTree,
   scheduledDrain,
   scheduledRunEnv,
   uninstallSchedule,
@@ -431,7 +432,7 @@ describe('preflight', () => {
     const world = installWorld();
     writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-nothing'));
     const { checker: _stub, ...realChecker } = world.seams;
-    expectRefusal(world, world.input('digest', { seams: realChecker }), 'checker-failed');
+    expectRefusal(world, world.input('digest', { seams: realChecker }), 'runtime-kind-unknown');
   }, 60_000);
 
   it('refuses a cron start under the floor at the real checker as the floor refusal', () => {
@@ -461,7 +462,7 @@ describe('preflight', () => {
     writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'native'));
     const { checker: _stub, ...realChecker } = world.seams;
     const input = world.input('digest', { seams: realChecker });
-    expectRefusal(world, input, 'checker-failed');
+    expectRefusal(world, input, 'executor-kind-native');
     expect(installSchedule(input)).toMatchObject({ detail: expect.stringContaining('executor-kind-native') });
   }, 60_000);
 
@@ -1538,5 +1539,59 @@ describe('a job pins its state root and identity', () => {
     const enabled = enableSchedule(world.input());
     expect(enabled.ok).toBe(true);
     expect(readApproval(world.stateRoot, IDENTITY, 'digest')).toMatchObject({ approvedBy: 'enable', definitionDigest: digestOf(readFileSync(botPath)) });
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// NAMED CHECKER REFUSAL AND TREE RESOLUTION
+// ───────────────────────────────────────────────────────────────────
+
+describe('IO-04 named checker refusal', () => {
+  function refuse(world: InstallWorld, lines: string[]) {
+    return installSchedule(world.input('digest', { seams: { ...world.seams, checker: () => ({ exitCode: 1, lines }) } }));
+  }
+
+  it('names the one invariant that failed this bot', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: apps-unknown-server: bots/digest/BOT.md: unknown server']);
+    expect(result).toMatchObject({ ok: false, reason: 'apps-unknown-server', detail: 'bots/digest/BOT.md: unknown server' });
+  });
+
+  it('keeps checker-failed when two invariants fail this bot', () => {
+    const world = installWorld();
+    const result = refuse(world, [
+      'FAIL: apps-unknown-server: bots/digest/BOT.md: unknown server',
+      'FAIL: executor-kind-unknown: bots/digest/BOT.md: unknown kind',
+    ]);
+    expect(result).toMatchObject({ ok: false, reason: 'checker-failed' });
+  });
+
+  it('keeps checker-failed when the one failure names another bot', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: apps-unknown-server: bots/notes/BOT.md: unknown server']);
+    expect(result).toMatchObject({ ok: false, reason: 'checker-failed' });
+  });
+});
+
+describe('IO-05 skilled tree resolution', () => {
+  it('takes the flag over the configured key', () => {
+    expect(resolveSkilledTree({ flag: '/trees/flag', configured: '/trees/config', fallback: '/trees/default' })).toEqual({ path: '/trees/flag', source: 'flag' });
+  });
+
+  it('takes the configured key when no flag is given', () => {
+    expect(resolveSkilledTree({ flag: null, configured: '/trees/config', fallback: '/trees/default' })).toEqual({ path: '/trees/config', source: 'config' });
+  });
+
+  it('falls back when neither is set', () => {
+    expect(resolveSkilledTree({ fallback: '/trees/default' })).toEqual({ path: '/trees/default', source: 'default' });
+  });
+
+  it('refuses a missing tree with the path tried and the fix', () => {
+    const world = installWorld();
+    const missing = join(tempDir('bots-missing-tree-'), 'gone');
+    const result = installSchedule(world.input('digest', { skilledTree: missing }));
+    expect(result).toMatchObject({ ok: false, reason: 'skilled-tree-refused' });
+    expect(!result.ok && result.detail).toContain(missing);
+    expect(!result.ok && result.detail).toContain('skilledTree');
   });
 });

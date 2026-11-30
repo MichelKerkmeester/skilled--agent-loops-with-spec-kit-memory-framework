@@ -129,3 +129,23 @@ describe('readRepoConfig', () => {
     expect(readRepoConfig(root)).toMatchObject({ ok: false, reason: 'config-invalid' });
   });
 });
+
+describe('IO-05 skilledTree key', () => {
+  it('accepts a string value and reads it back', () => {
+    const root = tempDir();
+    writeConfig(root, { skilledTree: '/tmp/skilled' });
+    const result = readRepoConfig(root);
+    expect(result.ok && result.value.skilledTree).toBe('/tmp/skilled');
+  });
+
+  it('refuses a non-string value by name', () => {
+    expect(reason({ skilledTree: 42 })).toBe('skilledTree-invalid');
+  });
+
+  it('leaves skilledTree undefined when the key is absent', () => {
+    const root = tempDir();
+    writeConfig(root, {});
+    const result = readRepoConfig(root);
+    expect(result.ok && result.value.skilledTree).toBeUndefined();
+  });
+});

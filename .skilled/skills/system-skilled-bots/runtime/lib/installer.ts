@@ -424,7 +424,7 @@ export function detectSkilledTree(checkoutRoot: string): Result<SkilledTreeInfo>
     repoRunnerRealPath = realpathSync(repoRunnerPath);
     repoReal = realpathSync(checkoutRoot);
   } catch {
-    return { ok: false, reason: 'runner-unresolved', detail: repoRunnerPath };
+    return { ok: false, reason: 'runner-unresolved', detail: `${repoRunnerPath} not found; run bots from a checkout that holds .skilled/bin/bots.cjs or pass --repo <checkout>` };
   }
   const treeRoot = dirname(dirname(dirname(repoRunnerRealPath)));
   if (!isWithin(repoReal, repoRunnerRealPath)) {
@@ -437,9 +437,28 @@ export function detectSkilledTree(checkoutRoot: string): Result<SkilledTreeInfo>
   return { ok: true, value: { kind: 'checkout', repoRunnerPath, repoRunnerRealPath, treeRoot, pinCommit: null } };
 }
 
+/**
+ * Resolve the Skilled tree a verb uses: the flag, then the repository's
+ * configured key, then the fallback the caller already resolves.
+ *
+ * @returns The resolved path and which of the three named it.
+ */
+export function resolveSkilledTree(input: { flag?: string | null; configured?: string | null; fallback: string }): { path: string; source: 'flag' | 'config' | 'default' } {
+  const flag = input.flag?.trim() ?? '';
+  if (flag !== '') return { path: resolve(flag), source: 'flag' };
+  const configured = input.configured?.trim() ?? '';
+  if (configured !== '') return { path: resolve(configured), source: 'config' };
+  return { path: resolve(input.fallback), source: 'default' };
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 4. PREFLIGHT
 // ───────────────────────────────────────────────────────────────────
+
+/** Escape a literal for a regular expression, so a bot id never reads as a pattern. */
+function escapeRegExp(literal: string): string {
+  return literal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 function isExecutableFile(path: string): boolean {
   try {
@@ -552,14 +571,13 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
   const stateHome = environmentVariables.XDG_STATE_HOME ?? null;
   const runFolder = checkRunFolder({ skilledTree: input.skilledTree, identity: identity.value.identity, runId: PREFLIGHT_RUN_ID });
   if (!runFolder.ok) {
-    const hint = runFolder.reason === 'skilled-tree-is-worktree' ? ' (pass --skilled-tree naming the primary checkout)' : '';
-    return { ok: false, reason: 'skilled-tree-refused', detail: `${runFolder.reason}${hint}` };
+    return { ok: false, reason: 'skilled-tree-refused', detail: `${runFolder.reason}: ${input.skilledTree}; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json` };
   }
   let skilledTree: string;
   try {
     skilledTree = realpathSync(input.skilledTree);
   } catch {
-    return { ok: false, reason: 'skilled-tree-refused', detail: 'skilled-tree-missing' };
+    return { ok: false, reason: 'skilled-tree-refused', detail: `skilled-tree-missing: ${input.skilledTree}; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json` };
   }
 
   try {
@@ -599,6 +617,15 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
     const floorLine = failures.find((line) => line.startsWith(ownFloor));
     if (floorLine !== undefined) {
       return { ok: false, reason: 'routine-floor-15-minutes', detail: floorLine.slice(floorName.length) };
+    }
+    // One invariant on this bot's own definition names the refusal, so the operator reads the
+    // invariant rather than a joined list. Two or more keep the joined detail.
+    const ownPattern = new RegExp(`^FAIL: ([a-z0-9][a-z0-9-]*): bots/${escapeRegExp(input.botId)}/BOT\\.md: `);
+    const own = failures.filter((line) => ownPattern.test(line));
+    const ids = [...new Set(own.map((line) => (ownPattern.exec(line) as RegExpExecArray)[1] as string))];
+    if (ids.length === 1) {
+      const id = ids[0] as string;
+      return { ok: false, reason: id, detail: (own[0] as string).slice(`FAIL: ${id}: `.length) };
     }
     return { ok: false, reason: 'checker-failed', detail: failures.join('; ') || `exit ${checked.exitCode}` };
   }
