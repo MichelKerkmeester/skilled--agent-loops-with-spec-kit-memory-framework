@@ -11,10 +11,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/016-improvement-research"
-    last_updated_at: "2026-11-29T21:30:00Z"
-    last_updated_by: "016-am2"
-    recent_action: "Closed child 004, the Claude Code UI parity research"
-    next_safe_action: "Operator confirms or revises child 004's auto-approved key map"
+    last_updated_at: "2026-11-30T05:40:00Z"
+    last_updated_by: "016-005"
+    recent_action: "Closed child 005, the living memory research"
+    next_safe_action: "Await the operator's pick of an LM row for an 018 build child"
     blockers: []
     key_files: []
     session_dedup:
@@ -44,7 +44,7 @@ _memory:
 | **Phase** | 16 of 17 |
 | **Predecessor** | `015-deep-review` |
 | **Successor** | `017-user-and-install-guides` |
-| **Handoff Criteria** | Children 001 and 002 close with their merged registries at 15 and 20 iterations, child 003's `research/research.md` holds the ranked table across both runs and its `research/peer-review.md` ends `Final verdict: PASS`, and `validate.sh --recursive --strict` prints `RESULT: PASSED` for this folder. Child 004's registry reads 5 iterations, its `design/review.md` ends `Final verdict: PASS` and its `design/key-map.md` ends with its Approved row reading Met. A plan seed becomes a later phase only when the operator approves it. |
+| **Handoff Criteria** | Children 001 and 002 close with their merged registries at 15 and 20 iterations, child 003's `research/research.md` holds the ranked table across both runs and its `research/peer-review.md` ends `Final verdict: PASS`, and `validate.sh --recursive --strict` prints `RESULT: PASSED` for this folder. Child 004's registry reads 5 iterations, its `design/review.md` ends `Final verdict: PASS` and its `design/key-map.md` ends with its Approved row reading Met. A plan seed becomes a later phase only when the operator approves it. Child 005's merged registry reads 6 iterations and each lineage 3, and its `design/review.md` ends `Final verdict: PASS`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -58,7 +58,7 @@ Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but
 ### Purpose
 One evidence-ranked list of improvement and workflow opportunities across thirty-five research iterations, each with a plan seed, checked by an independent reviewer before the operator picks the next phases.
 
-> **Phase-parent note:** This `spec.md` and `goal.md` are the only authored documents at the parent level. The plan, tasks, acceptance criteria and continuity of each work stream live in the four child folders listed in the Phase Documentation Map below.
+> **Phase-parent note:** This `spec.md` and `goal.md` are the only authored documents at the parent level. The plan, tasks, acceptance criteria and continuity of each work stream live in the five child folders listed in the Phase Documentation Map below.
 <!-- /ANCHOR:problem -->
 
 ---
@@ -71,6 +71,7 @@ One evidence-ranked list of improvement and workflow opportunities across thirty
 - Workflow triggers and authoring, with a ClickUp code review status loop as the worked case: one expansive fan-out, `vibe` for 15 iterations beside `fable` for 5 (child 002)
 - One synthesis across all thirty-five iterations by Fable 5.2 high, a peer review by a fresh Opus high agent and at most one revision pass (child 003)
 - Claude Code UI and UX parity for the terminal app: one `/deep:research:auto` run of five Fable 5.2 medium iterations on `cli-claude-code`, then a Fable 5.2 high interaction spec and key map, a fresh Opus high review and the operator's approval of the key map (child 004)
+- Living memory for skilled bots across every repo in the context folder: one `/deep:research:auto` fan-out of three Fable 5.2 medium iterations on `cli-claude-code` beside three `deepseek-v4-1-flash-1017-max` iterations on `cli-devin`, then a Fable 5.2 high synthesis and a fresh Opus high review that repeats until it passes (child 005)
 
 ### Out of Scope
 - Building any opportunity. Each plan seed becomes a later phase only when the operator approves it
@@ -79,7 +80,7 @@ One evidence-ranked list of improvement and workflow opportunities across thirty
 - Any edit to code, skills, crates, commands or workflows
 
 ### Files to Change
-Every write lands under the four children's own folders. Each child's `spec.md` section 3 lists its files.
+Every write lands under the five children's own folders. Each child's `spec.md` section 3 lists its files.
 
 | File Path | Change Type | Phase | Description |
 |-----------|-------------|-------|-------------|
@@ -87,6 +88,7 @@ Every write lands under the four children's own folders. Each child's `spec.md` 
 | `002-workflow-triggers-and-authoring/research/` | Create | 002 | The same for the workflow research |
 | `003-synthesis-and-peer-review/research/` | Create | 003 | The synthesis `research.md` and the `peer-review.md` record |
 | `004-claude-code-ui-parity/research/` and `004-claude-code-ui-parity/design/` | Create | 004 | The research run's state and `research.md`, then the interaction spec, the key map and the review |
+| `005-living-memory/research/` and `005-living-memory/design/` | Create | 005 | The fan-out's lineages, merged registry and `research.md`, then the synthesis and the review |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -102,6 +104,7 @@ Every write lands under the four children's own folders. Each child's `spec.md` 
 | 2 | 002-workflow-triggers-and-authoring/ | Twenty iterations on event triggers, workflow authoring and multi-bot composition, ids `WF-01` upward | Complete |
 | 3 | 003-synthesis-and-peer-review/ | The Fable high synthesis across both runs, the Opus high review and at most one revision pass | Complete |
 | 4 | 004-claude-code-ui-parity/ | Five Fable 5.2 medium iterations on Claude Code UI and UX parity for the terminal app, ids `UI-01` upward, then a Fable high interaction spec and key map, an Opus high review and the operator's approval | Complete |
+| 5 | 005-living-memory/ | Three Fable 5.2 medium and three Devin deepseek-v4-1-flash-1017-max iterations on living memory across every repo in the context folder, ids `LM-01` upward, then a Fable high synthesis and an Opus high review | Complete |
 
 ### Phase Transition Rules
 
@@ -111,6 +114,7 @@ Every write lands under the four children's own folders. Each child's `spec.md` 
 - Run `validate.sh --recursive` on parent to validate all phases as integrated unit
 - Children 001 and 002 do not wait for each other. Both wait for phase 015 to merge, and child 003 waits for both
 - Child 004 waits for no other child. It reads the terminal app's code and design docs, not the research of children 001 to 003
+- Child 005 waits for no other child. It reads the context repos and the memory phase, not the research of children 001 to 004
 
 ### Phase Handoff Criteria
 
@@ -119,6 +123,7 @@ Every write lands under the four children's own folders. Each child's `spec.md` 
 | 001-app-and-logic-improvements | 003-synthesis-and-peer-review | The merged registry reads 15 iterations and every acceptance row is Met | `node -e "console.log(require('./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/research/findings-registry.json').metrics.iterationsCompleted)"` prints `15` |
 | 002-workflow-triggers-and-authoring | 003-synthesis-and-peer-review | The merged registry reads 20 iterations and every acceptance row is Met | the same command on `002-workflow-triggers-and-authoring` prints `20` |
 | 004-claude-code-ui-parity | The planned 018 screen children 001, 003, 009 and 013 | The registry reads 5 iterations, `design/review.md` ends `Final verdict: PASS` and `design/key-map.md` ends with its Approved row reading Met | `node -e "console.log(require('./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/findings-registry.json').metrics.iterationsCompleted)"` prints `5` |
+| 005-living-memory | The 018 build children its rows name | The merged registry reads 6 iterations and each lineage 3, and `design/review.md` ends `Final verdict: PASS` | `node -e "console.log(require('./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/005-living-memory/research/findings-registry.json').metrics.iterationsCompleted)"` prints `6` |
 <!-- /ANCHOR:phase-map -->
 
 ---
@@ -134,7 +139,7 @@ Every write lands under the four children's own folders. Each child's `spec.md` 
 
 ## RELATED DOCUMENTS
 
-- **Phase children**: the four `[0-9][0-9][0-9]-*/` folders beside this file
+- **Phase children**: the five `[0-9][0-9][0-9]-*/` folders beside this file
 - **Parent Spec**: `../spec.md`
 - **Parent Goal**: `../goal.md`, whose row for this phase binds this packet's `goal.md`
 - **Decisions**: Q035 and Q038 in `../decision-record.md`
