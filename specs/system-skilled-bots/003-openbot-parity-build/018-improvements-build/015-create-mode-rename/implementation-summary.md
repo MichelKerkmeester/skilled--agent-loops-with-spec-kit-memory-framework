@@ -8,7 +8,7 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename"
-    last_updated_at: "2026-11-30T05:10:00Z"
+    last_updated_at: "2026-11-30T04:10:00Z"
     last_updated_by: "unit-018-015-orchestrator"
     recent_action: "Built the rename, fixed the four review P2 findings and ran the close gates"
     next_safe_action: "Merge into system-skilled-bots"
@@ -113,12 +113,12 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | The WF-12 prompt check stays in 005 | The hub router answers `"action":"defer"` for it until 005 adds the workflow aliases, so 015 routes the plain create prompt only |
 | `bots.cjs` is never written, and the `'author'` failure class stays | `bots.cjs` names no mode, only `runtime/lib/README.md` names the packet path, and the `'author'` failure class in `runner.ts`, `dispatch.ts` and `run-record.ts` means the bot's author |
 | The playbook file `hub-routing/author-new-bot.md` keeps its name | Its scenario prompt is "author a bot that summarizes open pull requests every morning", a request phrase a user types. D2 renames the mode id, the command, its files and the packet folder, and does not cover request phrases. The scenario title and its expected mode read `create` |
-| The user phrase "author a bot" stays an alias of the create mode | D2 covers names, not what a user types. The phrase still routes to `create`, as the compiled route shows for the BOT-001 prompt, and the clean-rename check never matches it |
+| The user phrase "author a bot" stays a request phrase that routes to the create mode | D2 covers names, not what a user types. The phrase still routes to `create`, as the compiled route shows for the BOT-001 prompt, and the clean-rename check never matches it |
 | AUTO-DECISION 1: the router classes `author-aliases` and `author-workflow` became `create-aliases` and `create-workflow` | Only `hub-router.json` names them |
 | AUTO-DECISION 2: the canary case ids and prompts stay, and only the expected mode values changed | The ids are labels, and the gold is the mode |
 | AUTO-DECISION 3: the `command-prompts.jsonl` row ids became `cmd-bots-create-*` | The clean-rename check matches `bots-author` inside the ids |
 | AUTO-DECISION 4: row 16 of the ARCHITECTURE.md decision table reads `Accepted` | That table uses `Accepted` for every row in the code |
-| AUTO-DECISION 5: the user phrase "author a bot" stays an alias | See the alias row above |
+| AUTO-DECISION 5: the user phrase "author a bot" stays a request phrase that routes to the create mode | See the request phrase row above |
 | AUTO-DECISION 6: the manifest was re-minted by hand | Deviation 8 |
 | AUTO-DECISION 7: the baseline was recaptured after the compiled routes | Deviation 7 |
 | AUTO-DECISION 8: the rename was committed before the review | The review reads `git diff <Base>..HEAD`, and the whole rename lands in one commit |
