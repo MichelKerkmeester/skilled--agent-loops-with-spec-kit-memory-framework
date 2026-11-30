@@ -1,0 +1,15 @@
+$ node $W | grep -E "^(COUNT|CHECKED)"   # this worktree, no ignored folders
+COUNT	unlinked	31
+COUNT	unresolved	263
+COUNT	no-referent	160
+CHECKED	1570	240
+$ (cd <primary checkout> && node $W | grep -E "^(COUNT|CHECKED)")   # same commit, with ignored folders
+COUNT	unlinked	36
+COUNT	unresolved	367
+COUNT	no-referent	209
+CHECKED	2042	299
+$ node $H specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research | grep -v resolved
+ROW	Q003	no-referent	PR #113, merged as 9244145bd13
+CHECKED	3
+$ node $W | awk -F"	" '$1=="ROW" && $5 ~ /^ADR-/' | wc -l
+23

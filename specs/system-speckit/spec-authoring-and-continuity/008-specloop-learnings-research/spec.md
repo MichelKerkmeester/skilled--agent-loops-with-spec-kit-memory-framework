@@ -129,6 +129,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 |-------|--------|-------|--------|
 | 1 | 001-carried-by-rule/ | Warn-tier `DECISION_CARRIED_BY` rule: each operator decision's Carried by cell must name a real task id, requirement id or packet doc | Complete |
 | 2 | 002-decision-worklist/ | Read-only worklist of recorded operator decisions whose referent is unlinked or unresolved, built on phase 1's helper | Complete |
+| 3 | 003-worklist-signal-quality/ | Worklist signal quality: wider Carried by referent forms, tracked records only, a capped rule detail list and a writer that keeps decisions in the decision table | Complete |
 
 ### Phase Transition Rules
 
@@ -142,4 +143,5 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | From | To | Criteria | Verification |
 |------|-----|----------|--------------|
 | 001-carried-by-rule | 002-decision-worklist | The helper prints one `ROW` verdict line per operator decision and a `CHECKED` count | `node runtime/cli/rules/check-decision-carried-by-helper.mjs <fixture>` prints a `ROW` line per row and `CHECKED<TAB>N` |
+| 002-decision-worklist | 003-worklist-signal-quality | The worklist prints one `ROW` line per open decision with a `COUNT` per verdict | `node runtime/cli/spec/decision-worklist.mjs` prints `COUNT` lines and a `CHECKED` total |
 <!-- /ANCHOR:phase-map -->

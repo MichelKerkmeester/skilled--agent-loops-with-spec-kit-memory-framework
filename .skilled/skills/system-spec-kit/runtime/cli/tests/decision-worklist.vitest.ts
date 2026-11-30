@@ -56,8 +56,16 @@ function tree(files: Record<string, string>): string {
   return root;
 }
 
+/**
+ * Git settings that ignore the machine's own config, so a global excludes file
+ * that happens to ignore a folder these tests use cannot change what is listed.
+ */
+function isolatedGitEnv(root: string): NodeJS.ProcessEnv {
+  return { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', XDG_CONFIG_HOME: root };
+}
+
 function run(root: string, args: string[]): { status: number | null; stdout: string; stderr: string } {
-  const result = spawnSync(process.execPath, [SCRIPT, ...args], { cwd: root, encoding: 'utf8' });
+  const result = spawnSync(process.execPath, [SCRIPT, ...args], { cwd: root, encoding: 'utf8', env: isolatedGitEnv(root) });
   return { status: result.status, stdout: result.stdout, stderr: result.stderr };
 }
 
@@ -136,6 +144,25 @@ describe('decision worklist', () => {
     expect(lines(scoped.stdout)).toContain('CHECKED\t0\t0');
     expect(defaulted.status).toBe(0);
     expect(defaulted.stdout).toBe(scoped.stdout);
+  });
+
+  it('lists tracked and untracked records but not a copy in a git-ignored folder', () => {
+    const marker = 'Not linked to a requirement yet.';
+    const root = tree({
+      '.gitignore': 'copies/\n',
+      'specs/a/001-tracked/decision-record.md': record([row('Q001', marker)]),
+      'specs/a/002-untracked/decision-record.md': record([row('Q001', marker)]),
+      'specs/a/copies/001-tracked/decision-record.md': record([row('Q001', marker)]),
+    });
+    rmSync(path.join(root, '.git'), { recursive: true, force: true });
+    for (const args of [['init', '-q'], ['add', 'specs/a/001-tracked']]) {
+      expect(spawnSync('git', ['-c', 'core.fsmonitor=false', ...args], { cwd: root, env: isolatedGitEnv(root) }).status).toBe(0);
+    }
+
+    const packets = lines(run(root, ['specs']).stdout)
+      .filter((line) => line.startsWith('ROW\t'))
+      .map((line) => line.split('\t')[2]);
+    expect(packets).toEqual(['specs/a/001-tracked', 'specs/a/002-untracked']);
   });
 
   it('rejects bad arguments with exit 2', () => {

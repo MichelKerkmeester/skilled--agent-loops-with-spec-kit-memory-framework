@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/003-worklist-signal-quality",
+  "spec_folder": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/003-worklist-signal-quality",
+  "parent_id": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "worklist signal quality",
+      "phase 3 worklist signal quality",
+      "carried by referent forms",
+      "decision row below answer log",
+      "worklist signal quality plan",
+      "worklist signal quality tasks",
+      "003-worklist-signal-quality operator decisions",
+      "worklist signal quality implementation summary"
+    ],
+    "key_topics": [
+      "worklist",
+      "signal",
+      "quality",
+      "phase",
+      "carried",
+      "referent",
+      "forms",
+      "decision",
+      "row",
+      "answer",
+      "log",
+      "plan"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-spec-kit/runtime/lib/continuity/decision-record-writer.ts",
+      ".skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by-helper.mjs",
+      ".skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs",
+      ".skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by.sh",
+      ".skilled/skills/system-spec-kit/runtime/cli/tests/snapshots/scaffold-golden-snapshots.vitest.ts.snap",
+      "specs/system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/decision-record.md",
+      "templates/addons/decision-record.md.tmpl",
+      "runtime/cli/spec/README.md",
+      ".skilled/skills/system-spec-kit/changelog/v2.17.0.0.md",
+      ".skilled/changelog/skilled/v4.3.0.0.md",
+      "runtime/cli/rules/check-decision-carried-by-helper.mjs",
+      "runtime/cli/spec/decision-worklist.mjs",
+      "scratch/measured-baseline.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record-writer.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-spec-kit/runtime/lib/continuity/decision-record-writer.ts",
+        "source": "derived"
+      },
+      {
+        "name": "check-decision-carried-by-helper.mjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by-helper.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "decision-worklist.mjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "check-decision-carried-by.sh",
+        "kind": "script",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by.sh",
+        "source": "derived"
+      },
+      {
+        "name": "scaffold-golden-snapshots.vitest.ts.snap",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/tests/snapshots/scaffold-golden-snapshots.vitest.ts.snap",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md.tmpl",
+        "kind": "file",
+        "path": "templates/addons/decision-record.md.tmpl",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/cli/spec/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "v2.17.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-spec-kit/changelog/v2.17.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "v4.3.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/changelog/skilled/v4.3.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "measured-baseline.txt",
+        "kind": "file",
+        "path": "scratch/measured-baseline.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Reads Markdown",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The worklist over a clean worktree lists 454 open rows, and the Fable review found most of them are not gaps",
+    "created_at": "2026-11-30T21:36:02Z",
+    "last_save_at": "2026-11-30T22:06:32.667Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f69ae1310d7335056c52cad43cd6e345df6f21cbab255c8469acda8238873ddf",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "54865a64e34f820618634748579b541e968c8a22220c3b447d3b9ac3cfb92b0f",
+      "plan.md": "47df1886a25e0a8b2eaae281d5c3a75dd9d43e71e2bf5558699f39a2271b14c3",
+      "tasks.md": "dfd9f3ae9b8c2cdadd07bab5b67afe09ca47027b07f680c52bbedf8b132cbd7f",
+      "decision-record.md": "f3fc66dad5d6af716997d0339222496e292d7f6eddcd0ef35c5cbe76ffa1ee05",
+      "implementation-summary.md": "c0fb90c2af1d84bd8eadea0b1b9609b20a85ca9fdd6127f28b8a762da88a4cd8"
+    },
+    "last_active_at": null
+  }
+}

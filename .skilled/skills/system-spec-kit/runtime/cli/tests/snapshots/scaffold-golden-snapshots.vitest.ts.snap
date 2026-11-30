@@ -135,7 +135,7 @@ Write in direct, active voice.]
 
 <!-- ANCHOR:operator-decisions -->
 ## Operator Decisions
-<!-- FILL: Leave the table empty: a full-auto save fills it from captured operator answers. Hand-write a row only for an answer the capture missed, with the next free id. GOOD: Q004 decides \`Keep the archive for 30 days\`, gives the stated reason and names REQ-002. WEAK: Q004 says \`Discussed retention\` and leaves the other cells empty. -->
+<!-- FILL: Leave the table empty: a full-auto save fills it from captured operator answers. Hand-write a row only for an answer the capture missed, with the next free id, as the last row of this table and above any answer log. Carried by names a task id, a REQ, SC, AC or ADR id, a doc path, a phase folder, \`PR #N\` or a commit hash. GOOD: Q004 decides \`Keep the archive for 30 days\`, gives the stated reason and names REQ-002. WEAK: Q004 says \`Discussed retention\` and leaves the other cells empty. -->
 
 | ID | Decided | Why | Supersedes | Carried by |
 |----|---------|-----|------------|------------|

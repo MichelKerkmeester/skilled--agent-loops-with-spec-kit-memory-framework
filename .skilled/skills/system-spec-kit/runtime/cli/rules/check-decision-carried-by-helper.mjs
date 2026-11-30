@@ -3,9 +3,10 @@
 // COMPONENT: CHECK-DECISION-CARRIED-BY HELPER
 // ───────────────────────────────────────────────────────────────
 // Reads the operator-decisions table of a packet's decision-record.md and
-// checks what each row's Carried by cell names: a task id, a requirement id or
-// a doc path that exists. The check says nothing about whether the named task
-// or doc actually carries the decision.
+// checks what each row's Carried by cell names: a task id, a requirement id, a
+// doc path or phase folder that exists, a merged pull request or a commit. The
+// check says nothing about whether the named task or doc actually carries the
+// decision.
 //
 // Usage: node check-decision-carried-by-helper.mjs <packet-folder>
 // Output, one record per line, tab-separated:
@@ -17,6 +18,7 @@
 // no-referent it is the cell text. Exit 0 after any of those; exit 2 on a
 // usage error.
 
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -47,13 +49,19 @@ const PATH_EXTENSION_RE = /\.(md|json|jsonc|ya?ml|toml|txt|ts|tsx|js|mjs|cjs|sh|
 const TOKEN_SPLIT_RE = /[\s,;()[\]`'"<>]+/;
 const PHASE_CHILD_RE = /^[0-9]{3}-[a-z0-9][a-z0-9-]*$/;
 const PHASE_FOLDER_WORD_RE = /^[0-9]{3}-[a-z0-9][a-z0-9-]*\/?$/;
+const PULL_REQUEST_WORD_RE = /^(?:PR)?#(\d+)$/i;
+const MERGE_SUBJECT_RE = /^Merge pull request #(\d+) /;
+// A commit hash as people cite one: 7 to 40 lowercase hex characters with at
+// least one digit, so an ordinary word made of the letters a to f is not one.
+const COMMIT_WORD_RE = /^(?=[0-9a-f]*\d)[0-9a-f]{7,40}$/;
+const GIT_MAX_BUFFER = 256 * 1024 * 1024;
 
-/** The doc each requirement prefix is defined in, and the line shapes that define it. */
+/** The docs each requirement prefix may be defined in. */
 const REQUIREMENT_HOMES = {
-  REQ: 'spec.md',
-  SC: 'spec.md',
-  AC: 'acceptance-criteria.md',
-  ADR: 'decision-record.md',
+  REQ: ['spec.md'],
+  SC: ['spec.md'],
+  AC: ['acceptance-criteria.md'],
+  ADR: ['decision-record.md', 'plan.md'],
 };
 
 // ───────────────────────────────────────────────────────────────
@@ -101,11 +109,6 @@ export function readDecisionRows(text) {
   let sawAnchor = false;
   let idColumn = -1;
   let carriedColumn = -1;
-  // The last Carried by header seen, kept while another table is open: the
-  // decision-record writer appends a new decision after the last table line in
-  // the anchor, so a decision can sit below an answer log with no header.
-  let decisionTable = null;
-  let otherTableWidth = -1;
   let rowsWithoutColumn = 0;
   const rows = [];
   for (const line of text.split(/\r?\n/)) {
@@ -131,8 +134,6 @@ export function readDecisionRows(text) {
       carriedColumn = header;
       const id = cells.findIndex((cell) => cell.toLowerCase() === 'id');
       idColumn = id === -1 ? 0 : id;
-      decisionTable = { carriedColumn, idColumn, width: cells.length };
-      otherTableWidth = -1;
       continue;
     }
     const rowId = cells[idColumn === -1 ? 0 : idColumn] ?? '';
@@ -141,23 +142,15 @@ export function readDecisionRows(text) {
       // such as an answer log, whose Q rows are not decisions. A Q row whose
       // text happens to read ID is still a decision, so it is not a header.
       carriedColumn = -1;
-      otherTableWidth = cells.length;
       continue;
     }
     if (cells.every((cell) => SEPARATOR_CELL_RE.test(cell))) continue;
-    // Below another table, a Q row with the decision table's width and not that
-    // table's is a decision appended after it. When the widths match the row
-    // cannot be told apart, so it stays unread.
-    const appended = carriedColumn === -1 && decisionTable !== null
-      && cells.length === decisionTable.width && cells.length !== otherTableWidth;
-    const table = appended ? decisionTable : { carriedColumn, idColumn };
-    const id = cells[table.idColumn === -1 ? 0 : table.idColumn] ?? '';
-    if (!ROW_ID_RE.test(id)) continue;
-    if (table.carriedColumn === -1) {
+    if (!ROW_ID_RE.test(rowId)) continue;
+    if (carriedColumn === -1) {
       rowsWithoutColumn += 1;
       continue;
     }
-    rows.push({ id, carriedBy: cells[table.carriedColumn] ?? '' });
+    rows.push({ id: rowId, carriedBy: cells[carriedColumn] ?? '' });
   }
   if (!sawAnchor) return { status: 'skip', reason: 'decision-record.md has no operator-decisions anchor' };
   if (rows.length === 0 && rowsWithoutColumn > 0) return { status: 'skip', reason: 'the operator-decisions table has no Carried by column' };
@@ -226,10 +219,13 @@ function namesPhaseFolder(name, context) {
  * The referents one Carried by cell names. Paths are taken out of the text
  * before ids are read, so an id inside a path is not counted twice. A word that
  * only might be a path, a slash word with no extension or a bare `NNN-slug`,
- * counts as one only when it starts somewhere real, so prose does not warn.
+ * counts as one only when it starts somewhere real, so prose does not warn. A
+ * hex word counts as a commit only when the repository has that commit, for
+ * the same reason. `PR #N` and `#N` always count, because they read as a
+ * pull request whether or not it was merged here.
  * @param {string} cell
  * @param {{ folder: string, repoRoot: string|null, children: string[] }} context
- * @returns {{ marker: boolean, tokens: Array<{ kind: 'task'|'requirement'|'path'|'folder', value: string, prefix?: string }> }}
+ * @returns {{ marker: boolean, tokens: Array<{ kind: 'task'|'requirement'|'path'|'folder'|'pull'|'commit', value: string, prefix?: string }> }}
  */
 function referentsOf(cell, context) {
   if (cell.trim().toLowerCase() === UNLINKED_MARKER.toLowerCase()) return { marker: true, tokens: [] };
@@ -246,6 +242,15 @@ function referentsOf(cell, context) {
       tokens.push({ kind: 'folder', value: trimmed.replace(/\/$/, '') });
       continue;
     }
+    const pull = PULL_REQUEST_WORD_RE.exec(trimmed);
+    if (pull) {
+      tokens.push({ kind: 'pull', value: `#${pull[1]}` });
+      continue;
+    }
+    if (COMMIT_WORD_RE.test(trimmed) && hasCommit(trimmed, context.repoRoot)) {
+      tokens.push({ kind: 'commit', value: trimmed });
+      continue;
+    }
     const candidate = pathOf(word);
     if (candidate !== null && (candidate.hasExtension || startsLikePath(candidate.bare, context))) {
       tokens.push({ kind: 'path', value: candidate.bare });
@@ -260,7 +265,95 @@ function referentsOf(cell, context) {
 }
 
 // ───────────────────────────────────────────────────────────────
-// 4. RESOLUTION
+// 4. GIT FACTS
+// ───────────────────────────────────────────────────────────────
+
+/** Per repository root: merged pull requests, tracked files by basename, and commit lookups. */
+const gitFacts = new Map();
+
+function factsFor(repoRoot) {
+  if (!gitFacts.has(repoRoot)) gitFacts.set(repoRoot, { merged: null, tracked: null, commits: new Map() });
+  return gitFacts.get(repoRoot);
+}
+
+/**
+ * The output of one git command in the repository, or null when git fails or
+ * is missing, so an unreadable history leaves a referent unresolved instead of
+ * stopping the check. The file-system monitor is off: a monitor daemon that
+ * never answers would otherwise hang the validator.
+ * @param {string} repoRoot
+ * @param {string[]} args
+ * @returns {string|null}
+ */
+function gitOutput(repoRoot, args) {
+  try {
+    return execFileSync('git', ['-c', 'core.fsmonitor=false', ...args], {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      maxBuffer: GIT_MAX_BUFFER,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Whether a local merge commit names this pull request number. The merge
+ * subjects are read once per repository.
+ * @param {string} number
+ * @param {string|null} repoRoot
+ * @returns {boolean}
+ */
+function isMergedPullRequest(number, repoRoot) {
+  if (repoRoot === null) return false;
+  const facts = factsFor(repoRoot);
+  if (facts.merged === null) {
+    const subjects = gitOutput(repoRoot, ['log', '--all', '--format=%s', '--grep=^Merge pull request #']) ?? '';
+    facts.merged = new Set(subjects.split('\n').map((line) => MERGE_SUBJECT_RE.exec(line)?.[1]).filter(Boolean));
+  }
+  return facts.merged.has(number);
+}
+
+/**
+ * Whether the repository holds a commit this hex word names.
+ * @param {string} word
+ * @param {string|null} repoRoot
+ * @returns {boolean}
+ */
+function hasCommit(word, repoRoot) {
+  if (repoRoot === null) return false;
+  const { commits } = factsFor(repoRoot);
+  if (!commits.has(word)) commits.set(word, gitOutput(repoRoot, ['cat-file', '-e', `${word}^{commit}`]) !== null);
+  return commits.get(word);
+}
+
+/**
+ * How many tracked files a bare name or relative path names, as the whole
+ * path or as its tail after a slash. The index is read once per repository.
+ * @param {string} value
+ * @param {string|null} repoRoot
+ * @returns {number}
+ */
+function trackedMatches(value, repoRoot) {
+  if (repoRoot === null) return 0;
+  const facts = factsFor(repoRoot);
+  if (facts.tracked === null) {
+    facts.tracked = new Map();
+    for (const file of (gitOutput(repoRoot, ['ls-files', '-z']) ?? '').split('\0')) {
+      if (file === '') continue;
+      const name = path.posix.basename(file);
+      if (!facts.tracked.has(name)) facts.tracked.set(name, []);
+      facts.tracked.get(name).push(file);
+    }
+  }
+  const wanted = value.replace(/^\.\//, '');
+  const candidates = facts.tracked.get(path.posix.basename(wanted)) ?? [];
+  return candidates.filter((file) => file === wanted || file.endsWith(`/${wanted}`)).length;
+}
+
+// ───────────────────────────────────────────────────────────────
+// 5. RESOLUTION
 // ───────────────────────────────────────────────────────────────
 
 /**
@@ -293,28 +386,28 @@ function escapeRegExp(value) {
 }
 
 /**
- * Whether a folder's own docs define one id: a task line in tasks.md, a table
- * row or bold list item in the requirement's home doc, or an ADR heading or
- * anchor in decision-record.md.
+ * Whether a folder's own docs define one id: a task line in tasks.md, or a
+ * table row or bold list item in one of the requirement's home docs. An ADR is
+ * also defined by a heading or anchor, in decision-record.md or plan.md.
  * @param {string} folder
  * @param {{ kind: string, value: string, prefix?: string }} token
  * @param {Map<string, string|null>} cache
  * @returns {boolean}
  */
 function definesId(folder, token, cache) {
-  const docName = token.kind === 'task' ? 'tasks.md' : REQUIREMENT_HOMES[token.prefix];
-  const file = path.join(folder, docName);
-  if (!cache.has(file)) cache.set(file, readText(file));
-  const text = cache.get(file);
-  if (text === null) return false;
+  const docNames = token.kind === 'task' ? ['tasks.md'] : REQUIREMENT_HOMES[token.prefix];
   const id = escapeRegExp(token.value);
-  if (token.kind === 'task') return new RegExp(`^\\s*- \\[[ xXB]\\] ${id}(?![\\w-])`, 'm').test(text);
-  if (token.prefix === 'ADR') {
-    return new RegExp(`^#+ .*${id}(?![\\w-])`, 'm').test(text)
-      || new RegExp(`ANCHOR:${escapeRegExp(token.value.toLowerCase())}(?![\\w-])`, 'i').test(text);
-  }
-  return new RegExp(`^\\s*\\|\\s*\\*{0,2}${id}\\*{0,2}\\s*\\|`, 'm').test(text)
-    || new RegExp(`^\\s*[-*] \\*\\*${id}\\*\\*`, 'm').test(text);
+  return docNames.some((docName) => {
+    const file = path.join(folder, docName);
+    if (!cache.has(file)) cache.set(file, readText(file));
+    const text = cache.get(file);
+    if (text === null) return false;
+    if (token.kind === 'task') return new RegExp(`^\\s*- \\[[ xXB]\\] ${id}(?![\\w-])`, 'm').test(text);
+    if (token.prefix === 'ADR' && (new RegExp(`^#+ .*${id}(?![\\w-])`, 'm').test(text)
+      || new RegExp(`ANCHOR:${escapeRegExp(token.value.toLowerCase())}(?![\\w-])`, 'i').test(text))) return true;
+    return new RegExp(`^\\s*\\|\\s*\\*{0,2}${id}\\*{0,2}\\s*\\|`, 'm').test(text)
+      || new RegExp(`^\\s*[-*] \\*\\*${id}\\*\\*`, 'm').test(text);
+  });
 }
 
 /**
@@ -339,20 +432,25 @@ function phaseChildren(folder) {
 
 /**
  * Whether one referent resolves. A path resolves against the packet folder,
- * then, in a phase parent, each direct child, then the repository root. An id
- * resolves in the packet's own docs, then in each direct child, because
- * cross-phase decisions land in the parent's record. A phase folder resolves
- * as a child or a sibling.
+ * then, in a phase parent, each direct child, then the repository root, and
+ * last as the one tracked file whose path ends with it. An id resolves in the
+ * packet's own docs, then in each direct child, because cross-phase decisions
+ * land in the parent's record. A phase folder resolves as a child or a
+ * sibling, a pull request when a local merge commit names it, and a commit
+ * was already checked when the cell was read.
  * @param {{ kind: string, value: string, prefix?: string }} token
  * @param {{ folder: string, repoRoot: string|null, children: string[], cache: Map<string, string|null> }} context
  * @returns {boolean}
  */
 function resolves(token, context) {
   if (token.kind === 'folder') return namesPhaseFolder(token.value, context);
+  if (token.kind === 'commit') return true;
+  if (token.kind === 'pull') return isMergedPullRequest(token.value.slice(1), context.repoRoot);
   if (token.kind === 'path') {
     if (path.isAbsolute(token.value)) return fs.existsSync(token.value);
     return [context.folder, ...context.children, context.repoRoot]
-      .some((base) => base !== null && fs.existsSync(path.join(base, token.value)));
+      .some((base) => base !== null && fs.existsSync(path.join(base, token.value)))
+      || trackedMatches(token.value, context.repoRoot) === 1;
   }
   if (definesId(context.folder, token, context.cache)) return true;
   return context.children.some((child) => definesId(child, token, context.cache));
@@ -374,12 +472,34 @@ function verdictFor(cell, context) {
 }
 
 // ───────────────────────────────────────────────────────────────
-// 5. MAIN
+// 6. MAIN
 // ───────────────────────────────────────────────────────────────
 
 /** Keeps a free-text field on its own tab-separated column. */
 function field(value) {
   return value.replace(/[\t\r\n]+/g, ' ');
+}
+
+/**
+ * The verdict for every operator decision of one packet, or why the packet has
+ * none to check. The decision worklist imports this, so the list and the rule
+ * read every record the same way.
+ * @param {string} folder
+ * @returns {{ status: 'skip', reason: string } | { status: 'ok', rows: Array<{ id: string, verdict: string, referent: string }> }}
+ */
+export function checkPacket(folder) {
+  const text = readText(path.join(folder, 'decision-record.md'));
+  if (text === null) return { status: 'skip', reason: 'no decision-record.md' };
+  const table = readDecisionRows(text);
+  if (table.status === 'skip') return table;
+
+  const context = {
+    folder: path.resolve(folder),
+    repoRoot: repositoryRoot(folder),
+    children: phaseChildren(folder),
+    cache: new Map(),
+  };
+  return { status: 'ok', rows: table.rows.map((row) => ({ id: row.id, ...verdictFor(row.carriedBy, context) })) };
 }
 
 /**
@@ -395,28 +515,13 @@ function main(argv) {
     return 2;
   }
 
-  const text = readText(path.join(folder, 'decision-record.md'));
-  if (text === null) {
-    out('SKIP\tno decision-record.md');
+  const result = checkPacket(folder);
+  if (result.status === 'skip') {
+    out(`SKIP\t${result.reason}`);
     return 0;
   }
-  const table = readDecisionRows(text);
-  if (table.status === 'skip') {
-    out(`SKIP\t${table.reason}`);
-    return 0;
-  }
-
-  const context = {
-    folder: path.resolve(folder),
-    repoRoot: repositoryRoot(folder),
-    children: phaseChildren(folder),
-    cache: new Map(),
-  };
-  for (const row of table.rows) {
-    const { verdict, referent } = verdictFor(row.carriedBy, context);
-    out(`ROW\t${row.id}\t${verdict}\t${field(referent)}`);
-  }
-  out(`CHECKED\t${table.rows.length}`);
+  for (const row of result.rows) out(`ROW\t${row.id}\t${row.verdict}\t${field(row.referent)}`);
+  out(`CHECKED\t${result.rows.length}`);
   return 0;
 }
 

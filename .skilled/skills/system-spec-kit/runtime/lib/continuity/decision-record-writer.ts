@@ -31,7 +31,12 @@ export interface OperatorDecisionEntry {
   why?: string;
   /** An earlier decision this one replaces. */
   supersedes?: string;
-  /** What carries the decision: requirements, files or anchors. */
+  /**
+   * What carries the decision, in a form the DECISION_CARRIED_BY rule can
+   * resolve: a task id from tasks.md, a REQ, SC, AC or ADR id, a doc path, a
+   * phase folder, `PR #N` for a merged pull request or a commit hash. Prose that
+   * names none of these reads as no referent.
+   */
   carriedBy: string;
   /** The question exactly as it was asked. */
   question: string;
@@ -82,6 +87,7 @@ interface VerbatimAppendixItem {
 
 const SOURCE_KEY_RE = /^[A-Za-z0-9:._-]+$/u;
 const DECISION_ROW_RE = /^\|\s*(Q\d+)\s*\|/u;
+const CARRIED_BY_HEADER_RE = /^\s*\|(?:.*\|)?\s*Carried by\s*\|/iu;
 const APPENDIX_HEADING_RE = /^###\s+(Q\d+)\s*$/u;
 const SOURCE_COMMENT_RE = /^<!--\s*source:\s*(\S+)\s*-->$/u;
 const FENCE_OPEN_RE = /^(`{3,})text$/u;
@@ -310,6 +316,29 @@ function appendSectionIfMissing(lines: string[], open: string, close: string, bl
   return [...trimmed, '', '---', '', ...block, ''];
 }
 
+/**
+ * The header line and last contiguous row of the decision table, the one whose
+ * header has a Carried by column. Other tables in the anchor, such as an answer
+ * log, also hold Q rows, and those rows are not decisions.
+ */
+function decisionTableBounds(
+  lines: string[],
+  bounds: { start: number; end: number },
+  mask: boolean[],
+): { header: number; last: number } | null {
+  for (let index = bounds.start + 1; index < bounds.end; index += 1) {
+    if (mask[index] || !CARRIED_BY_HEADER_RE.test(lines[index])) {
+      continue;
+    }
+    let last = index;
+    while (last + 1 < bounds.end && !mask[last + 1] && lines[last + 1].trim().startsWith('|')) {
+      last += 1;
+    }
+    return { header: index, last };
+  }
+  return null;
+}
+
 function insertDecisionRow(lines: string[], id: string, row: string): string[] {
   const bounds = sectionBounds(lines, DECISIONS_OPEN, DECISIONS_CLOSE);
   if (!bounds) {
@@ -317,6 +346,18 @@ function insertDecisionRow(lines: string[], id: string, row: string): string[] {
   }
 
   const mask = fencedLineMask(lines);
+  const table = decisionTableBounds(lines, bounds, mask);
+  if (table) {
+    for (let index = table.header + 1; index <= table.last; index += 1) {
+      if (DECISION_ROW_RE.exec(lines[index].trim())?.[1] === id) {
+        const next = [...lines];
+        next[index] = row;
+        return next;
+      }
+    }
+    return [...lines.slice(0, table.last + 1), row, ...lines.slice(table.last + 1)];
+  }
+
   for (let index = bounds.start + 1; index < bounds.end; index += 1) {
     if (!mask[index] && DECISION_ROW_RE.exec(lines[index].trim())?.[1] === id) {
       const next = [...lines];
