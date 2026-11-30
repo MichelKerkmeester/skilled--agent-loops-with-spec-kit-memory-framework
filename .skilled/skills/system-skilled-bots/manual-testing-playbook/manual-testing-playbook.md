@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.5.0
+version: 1.3.6.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -95,7 +95,7 @@ Route a request to write a new bot definition to create.
 #### Scenario Contract
 Prompt summary: `author a bot that summarizes open pull requests every morning`
 
-Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `create` under `skillId: "system-skilled-bots"`
+Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `skilled-bot-creation` under `skillId: "system-skilled-bots"`
 
 #### Test Execution
 > **Feature File:** [BOT-001](hub-routing/author-new-bot.md)
@@ -108,7 +108,7 @@ Route a by-name run request to run.
 #### Scenario Contract
 Prompt summary: `run the bot nightly-digest now`
 
-Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `run` under `skillId: "system-skilled-bots"`
+Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `skilled-bot-execution` under `skillId: "system-skilled-bots"`
 
 #### Test Execution
 > **Feature File:** [BOT-002](hub-routing/run-named-bot.md)
@@ -121,7 +121,7 @@ Route a recurring-timing request to schedule.
 #### Scenario Contract
 Prompt summary: `schedule a bot to run on weekdays at nine`
 
-Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `schedule` under `skillId: "system-skilled-bots"`
+Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `skilled-bot-scheduling` under `skillId: "system-skilled-bots"`
 
 #### Test Execution
 > **Feature File:** [BOT-003](hub-routing/schedule-weekday-bot.md)
@@ -134,7 +134,7 @@ Route a read-only status request to status.
 #### Scenario Contract
 Prompt summary: `show bot status and the last bot run`
 
-Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `status` under `skillId: "system-skilled-bots"`
+Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `skilled-bot-status` under `skillId: "system-skilled-bots"`
 
 #### Test Execution
 > **Feature File:** [BOT-004](hub-routing/status-last-run.md)
@@ -147,7 +147,7 @@ Route an inbox read to status.
 #### Scenario Contract
 Prompt summary: `what do the bots need from me in the bot inbox`
 
-Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `status` under `skillId: "system-skilled-bots"`
+Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `skilled-bot-status` under `skillId: "system-skilled-bots"`
 
 #### Test Execution
 > **Feature File:** [BOT-005](hub-routing/status-bot-inbox.md)
@@ -160,7 +160,7 @@ Route an answer to a bot question to run.
 #### Scenario Contract
 Prompt summary: `answer the bot's open question with yes`
 
-Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `run` under `skillId: "system-skilled-bots"`
+Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `skilled-bot-execution` under `skillId: "system-skilled-bots"`
 
 #### Test Execution
 > **Feature File:** [BOT-006](hub-routing/run-answer-question.md)

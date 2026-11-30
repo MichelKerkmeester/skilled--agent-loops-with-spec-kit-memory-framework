@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename"
     last_updated_at: "2026-11-29T18:41:10Z"
     last_updated_by: "018-plan-writer"
-    recent_action: "Wrote the task list"
-    next_safe_action: "Start W1 once 017 has merged"
+    recent_action: "Closed pass 2, every task done"
+    next_safe_action: "Merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "018-plan-tasks-015"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -85,6 +85,32 @@ F=$N/015-create-mode-rename
 - [x] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [x] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
+
+---
+
+## Pass 2: the skilled-bot names
+
+The operator chose scope B on 2026-11-30: "B) Folders and mode ids". Each packet folder and its mode id take one name, `skilled-bot-creation`, `skilled-bot-execution`, `skilled-bot-scheduling` and `skilled-bot-status`, and the `/bots:*` commands stay (D9 to D14, ADR-002). The V-ids below live in `acceptance-criteria.md`.
+
+- [x] T007 Record `Base2: <sha>` in `$F/implementation-summary.md` and re-run the pass 2 Measured Behavior block of spec.md. Verify: `sed -n 's/^Base2: //p' $F/implementation-summary.md` prints a sha, and the registry still prints `create=bots-create run=bots-run schedule=bots-schedule status=bots-status`.
+- [x] T008 [W1] Write `$F/scratch/pass-2-inventory.txt` by running the fenced regex block of section 2.1 of `scratch/pass-2-plan.md` as written. Verify: REQ-011.
+- [x] T009 [W2] Orchestrator: `git mv` the four packet folders and the eight `.dsh/skills/bots-*` and `.vibe/skills/bots-*` links. Then one Vibe worker per hub file: `mode-registry.json`, `hub-router.json`, `command-metadata.json`, `description.json`, `graph-metadata.json`, `SKILL.md` and `ROUTER.md`. Verify: V-017 prints the mapped line.
+- [x] T010 [W2] [P] One Vibe worker per packet file: each packet's `SKILL.md`, `README.md`, `ROUTER.md` and `changelog/v1.0.0.0.md`, and `skilled-bot-status/references/terminal-screen.md`. Verify: V-018 prints `4`.
+- [x] T011 [W2] [P] One Vibe worker per command file, command asset and `/doctor:bots` file, packet paths only, no file renamed. Verify: V-014 lists no file under `.skilled/commands`, and AC-003's `ls` exits 0.
+- [x] T012 [W2] [P] One Vibe worker per doc file: the hub `README.md`, both guides, `ARCHITECTURE.md`, `assets/architecture-map.html`, the feature catalog pages, the playbook pages, `runtime/lib/README.md`, `scripts/README.md`, the root `README.md`, `.skilled/skills/README.txt` and the three `bots-tui` READMEs. Verify: V-014 and V-019 list none of them, and REQ-017.
+- [x] T013 [W2] [P] One Vibe worker each for `runtime/tests/cli-run.vitest.ts`, `durable-directory-manifest.json` and the authored canary under `specs/sk-doc/z_archive/`. Verify: `(cd $RT && npm test && npm run typecheck)` exits 0 with 829 passed.
+- [x] T014 [W3] Orchestrator, generators in D12's order. Verify: V-009, V-014, V-015, V-016, V-019 and REQ-016.
+- [x] T015 [W2] [P] One Vibe worker per file for the plans of 005, 006 and 014 and the 018 parent `spec.md`, path and name text only. Verify: V-020 prints nothing.
+- [x] Z5 Fable 5.2 medium, one pass over `git diff <Base2>..HEAD`, adding rows to `evidence/review.md`. Verify: AC-022.
+- [x] Z6 Vibe fix workers, one commit per finding, as Z3. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [x] Z7 Orchestrator: gates, acceptance rows and the "Pass 2" section of `implementation-summary.md`. Verify: AC-013 and AC-023.
+
+| Wave | Workers | Tasks |
+|---|---|---|
+| W1 | orchestrator | T007, T008 |
+| W2 | one Vibe worker per file, all files disjoint | T009 to T013 and T015, after the orchestrator's `git mv` |
+| W3 | orchestrator | T014 |
+| W4 to W6 | as pass 1 | Z5, Z6, Z7 |
 
 ---
 
@@ -228,9 +254,9 @@ Some checks below pass before the build by design. A doc guard reads this folder
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 10 | 10 of 10 done |
-| REQ rows | 10 | 10 of 10 done |
-| Acceptance rows | 13 | 12 Met and 1 Waived |
+| Tasks | 22 | 10 of 10 done for pass 1, 12 of 12 done for pass 2 |
+| REQ rows | 18 | 18 of 18 done |
+| Acceptance rows | 23 | 22 Met and 1 Waived |
 
 **Verification Date**: 2026-11-30
 <!-- /ANCHOR:summary -->

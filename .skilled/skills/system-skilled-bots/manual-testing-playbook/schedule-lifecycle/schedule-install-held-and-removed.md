@@ -1,7 +1,7 @@
 ---
 title: "BOT-021 -- A schedule installs held disabled and uninstalls cleanly"
 description: "This scenario validates the launchd installer for `BOT-021`. It focuses on a first install landing a linted job file that is held disabled, showing in status, and being removed by uninstall."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-021 -- A schedule installs held disabled and uninstalls cleanly
@@ -138,7 +138,7 @@ The install output and label, the lint result, the `ProgramArguments` excerpt, t
 | `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Renders the job file |
 | `.skilled/skills/system-skilled-bots/runtime/lib/label.ts` | The label grammar |
 | `.skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts` | Turns the cron expression into calendar entries |
-| `.skilled/skills/system-skilled-bots/bots-schedule/references/schedule-lifecycle.md` | The schedule mode's lifecycle reference |
+| `.skilled/skills/system-skilled-bots/skilled-bot-scheduling/references/schedule-lifecycle.md` | The schedule mode's lifecycle reference |
 | `.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts` | Automated installer coverage |
 
 ---

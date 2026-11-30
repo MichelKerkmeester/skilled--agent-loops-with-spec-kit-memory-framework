@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename"
     last_updated_at: "2026-11-29T18:41:10Z"
     last_updated_by: "018-plan-writer"
-    recent_action: "Authored the acceptance criteria for this packet"
-    next_safe_action: "Meet, waive or supersede the open criteria"
+    recent_action: "Closed pass 2 with every row Met or Waived"
+    next_safe_action: "Merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-015-create-mode-rename"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -77,6 +77,18 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-011 | Gate | Given the manual testing playbook, When its validator runs, Then it passes with 58 scenarios and no violation | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Met | - |
 | AC-012 | Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Met | - |
 | AC-013 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Met | - |
+| AC-014 | REQ-011 | Given the base, When T008 runs, Then it lists every live file that names a mode packet | `rg -c . $F/scratch/pass-2-inventory.txt` prints at least `79` | Met | - |
+| AC-015 | REQ-012 | Given the registry and the skill root, When both are read, Then each packet folder and its mode id carry one new name | V-017 below prints the mapped line, and V-018 below prints `4` | Met | - |
+| AC-016 | REQ-013 | Given the repository, When it is searched outside the changelogs and spec history, Then no file, folder or link names an old packet or an old mode id | V-014 and V-019 below print nothing | Met | - |
+| AC-017 | REQ-014 | Given the runtime folders, When their links are tested, Then the skill links carry the new names and the command surfaces stay | V-015 below exits 0, and V-009 prints nothing | Met | - |
+| AC-018 | REQ-015 | Given a plain create request, When it is routed, Then the route names `skilled-bot-creation` as packet and mode | V-016 below prints `1` | Met | - |
+| AC-019 | REQ-016 | Given pass 1's surfaces, When their checks re-run, Then none regresses | AC-003's `ls` exits 0, AC-007's checks pass, V-008 prints `1`, `cd $RT && npm test` passes 829 of 829 and `cd $RT && npm run typecheck` exits 0 | Met | - |
+| AC-020 | REQ-017 | Given the playbook and guides, When validated, Then they pass | AC-011's validator prints `PASS` with `scenarios=58` and `violations=0`, and AC-010's guide validators exit 0 | Met | - |
+| AC-021 | REQ-018 | Given the Draft siblings and the 018 parent, When searched, Then none names an old packet path | V-020 below prints nothing | Met | - |
+| AC-022 | Gate | Given the pass 2 diff, When Fable medium reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Met | - |
+| AC-023 | Gate | Given the goal, When `check-goal.cjs` runs on this folder and on the 018 parent, Then both pass | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs $F` and `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs $N` each print `RESULT: PASSED (5/5 checks)` | Met | - |
+
+AC-002 to AC-013 were observed at `bd3433033ee`, the pass 1 merge, after its review fixes. Pass 2 renames the packet folders, the mode ids and the skill links, so AC-004's `create run schedule status` and `ls $SK/bots-create/SKILL.md`, AC-006's `"workflowMode":"create"` and AC-009's `.dsh/skills/bots-create` and `.vibe/skills/bots-create` links name pass 1 values. AC-015 to AC-018 check those surfaces now.
 
 Evidence observed on 2026-11-30 in the worktree, after the review fixes:
 
@@ -92,6 +104,19 @@ Evidence observed on 2026-11-30 in the worktree, after the review fixes:
 - AC-011: the validator prints `PASS` with `scenarios=58` and `violations=0`.
 - AC-012: `evidence/review.md` holds one `| fable | medium | pass |` row and no `| fail |` row.
 - AC-013: strict validation prints `RESULT: PASSED`, and no row reads `Unmet`.
+
+Pass 2 evidence observed on 2026-11-30 in the worktree, before the review:
+
+- AC-014: `scratch/pass-2-inventory.txt` holds 137 lines.
+- AC-015: V-017 prints `skilled-bot-creation=skilled-bot-creation=skilled-bot-creation skilled-bot-execution=skilled-bot-execution=skilled-bot-execution skilled-bot-scheduling=skilled-bot-scheduling=skilled-bot-scheduling skilled-bot-status=skilled-bot-status=skilled-bot-status`, the four packet `SKILL.md` files exist and V-018 prints `4`.
+- AC-016: V-014 and V-019 print nothing, and pass 1's V-005 still prints nothing.
+- AC-017: V-015 exits 0, and V-009 prints nothing.
+- AC-018: V-016 prints `1`.
+- AC-019: AC-003's `ls` exits 0, the corpus count prints `3`, bridges `--check` exits 0, the routing slice passes 12 of 12, V-008 prints `1`, `npm test` passes 829 of 829 in 57 files and `npm run typecheck` exits 0.
+- AC-020: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`, and both guide validators exit 0.
+- AC-021: V-020 prints nothing.
+- AC-023: `check-goal.cjs` prints `RESULT: PASSED (5/5 checks)` on this folder and on the 018 parent, which reports `packet_budget=ok` at 3997 characters.
+- AC-022: `evidence/review.md` holds 2 rows that end `| fable | medium | pass |`, pass 1's whole-diff row and the third-round re-read of `a7d70d6c04d`, and `rg -c '\| fail \|$'` on it prints nothing.
 
 **V-005.** The clean-rename check over the repository, which prints nothing when no file outside a changelog names the old mode and no file name holds `bots-author`.
 
@@ -115,6 +140,50 @@ node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK | rg -c '^OK: p
 
 ```bash
 for s in codex/sync-prompts pi/sync-prompts-pi dsh/sync-prompts-dsh vibe/sync-prompts-vibe dsh/sync-skills-dsh vibe/sync-skills-vibe runtime-mirrors/sync-runtime-mirrors; do node .skilled/skills/system-spec-kit/runtime/cli/$s.cjs --check >/dev/null 2>&1 || echo "drift $s"; done; node .skilled/bin/compiled-route-sync.cjs --check >/dev/null 2>&1 || echo 'drift compiled-routes'
+```
+
+**V-014.** The pass 2 packet clean check. It prints nothing when no live file outside a changelog names an old packet folder and no folder or link holds one. The `(?<![\w-])` lookbehind skips the canary case-id label, the slash and prompt forms skip the command mirrors, and the advisor test's synthetic `redirectFrom` fixture is globbed out (D13).
+
+```bash
+rg -l -P --hidden -e '(?<![\w-])(?<!prompts/)(?<!commands/)(?<![\s`(\["]/)bots-(create|run|schedule|status)(?![-\w]|\.md)' README.md .skilled .claude .opencode .codex .cursor .pi .devin .dsh .vibe specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/011-system-skilled-bots/fixtures --glob '!**/node_modules/**' --glob '!**/changelog/**' --glob '!**/tests/python/test_skill_advisor.py'; find .skilled/skills/system-skilled-bots .dsh/skills .vibe/skills -maxdepth 1 -name 'bots-*'
+```
+
+**V-015.** The skill links moved and the command surfaces stayed. It exits 0.
+
+```bash
+for n in skilled-bot-creation skilled-bot-execution skilled-bot-scheduling skilled-bot-status; do test -L .dsh/skills/$n && test -L .vibe/skills/$n || exit 1; done; for n in create run schedule status; do test -L .claude/commands/bots/$n.md && test -L .cursor/commands/bots-$n.md && ls .codex/prompts/bots-$n.md .pi/prompts/bots-$n.md .dsh/prompts/bots-$n.md .vibe/prompts/bots-$n.md >/dev/null || exit 1; done
+```
+
+**V-016.** The routed packet and mode for a plain create request. It prints `1`.
+
+```bash
+node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "create a new bot that summarizes my inbox" | rg -c '"packetId":"skilled-bot-creation","packetKind":"workflow","skillId":"system-skilled-bots","workflowMode":"skilled-bot-creation"'
+```
+
+**V-017.** The registry map. It prints `skilled-bot-creation=skilled-bot-creation=skilled-bot-creation skilled-bot-execution=skilled-bot-execution=skilled-bot-execution skilled-bot-scheduling=skilled-bot-scheduling=skilled-bot-scheduling skilled-bot-status=skilled-bot-status=skilled-bot-status`.
+
+```bash
+node -e "const m=require('./.skilled/skills/system-skilled-bots/mode-registry.json').modes;console.log(m.map(x=>[x.workflowMode,x.packet,x.packetSkillName].join('=')).join(' '))"
+```
+
+**V-018.** D11's changelog entries. It prints `4` when each packet's current entry names its new packet.
+
+```bash
+for n in creation execution scheduling status; do rg -l "skilled-bot-$n" .skilled/skills/system-skilled-bots/skilled-bot-$n/changelog/v1.0.0.0.md; done | rg -c .
+```
+
+**V-019.** The pass 2 mode-id clean check, keyed on structure and never on the bare word, because the bare verbs are protected (D13). The `rg` part needs `-U`, because the canary spreads its mode arrays over several lines. All three parts print nothing.
+
+```bash
+rg -l -U -P --hidden --glob '!**/node_modules/**' --glob '!**/tests/python/test_skill_advisor.py' -e '"(workflowMode|ownerMode|publicMode)"\s*:\s*"(create|run|schedule|status)"|"(expectedModes|expectedIntents)"\s*:\s*\[[^\]]*"(create|run|schedule|status)"|workflowMode` is `(create|run|schedule|status)`|(routes|lands) (to|on) `(create|run|schedule|status)`|the `(create|run|schedule|status)` mode|hub.s `(create|run|schedule|status)` signal|^(expected_intent|expected_workflow_mode):\s*(create|run|schedule|status)\s*$|^\s*-\s*workflow_mode:\s*(create|run|schedule|status)\s*$' README.md .skilled .claude .opencode .codex .cursor .pi .devin .dsh .vibe specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/011-system-skilled-bots/fixtures
+node -e "const r=require('./.skilled/skills/system-skilled-bots/hub-router.json'),d=require('./.skilled/skills/system-skilled-bots/description.json'),ids=['create','run','schedule','status'],re=/^(create|run|schedule|status)-/;const bad=[...Object.keys(r.routerSignals),...r.routerPolicy.tieBreak].filter(k=>ids.includes(k)).concat(Object.keys(r.vocabularyClasses).filter(k=>re.test(k)),(d.keywords||[]).filter(k=>ids.includes(k)).map(k=>'description:'+k));if(bad.length)console.log(bad.join(' '))"
+rg -c -U -P "'system-skilled-bots': \{\s*'(create|run|schedule|status)'" .skilled/skills/system-skill-advisor/runtime/lib/command-attach.ts
+```
+
+**V-020.** The Draft siblings and the 018 parent name no old packet path.
+
+```bash
+rg -l -P 'bots-(create|run|schedule|status)/' $N/005-recipe-gallery $N/006-declared-workflows $N/014-trigger-extensions $N/spec.md
 ```
 
 ### Status values
@@ -142,5 +211,5 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 **Closeable:** Yes
 
-Every row is `Met`, and AC-001 is `Waived` against ADR-001.
+Every row is `Met`, and AC-001 is `Waived` against ADR-001. Pass 2's review returned `revise` with 1 P1 and 1 P2, a second round found one more P1, and all three are fixed in `2b656d78758`, `18c9964c540` and `a7d70d6c04d`. The third round passed with 0 findings.
 <!-- /ANCHOR:closure -->

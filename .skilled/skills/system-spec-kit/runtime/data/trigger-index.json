@@ -1,5 +1,5 @@
 {
-  "manifestHash": "b265ddc09842f9345b3f9bee03f582ba57109bb3999cf5c5a96e541d80767292",
+  "manifestHash": "31410003a6daabd460e7fcb42bfd3c141be35ec1139b5361a41533ef6d63bc00",
   "normalization": {
     "case": "lower",
     "maxPhraseLength": 120,
@@ -3002,21 +3002,6 @@
     ".skilled/skills/system-skilled-bots/ROUTER.md",
     ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
     ".skilled/skills/system-skilled-bots/benchmark/reports/README.md",
-    ".skilled/skills/system-skilled-bots/bots-create/ROUTER.md",
-    ".skilled/skills/system-skilled-bots/bots-create/changelog/v1.0.0.0.md",
-    ".skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md",
-    ".skilled/skills/system-skilled-bots/bots-run/ROUTER.md",
-    ".skilled/skills/system-skilled-bots/bots-run/changelog/v1.0.0.0.md",
-    ".skilled/skills/system-skilled-bots/bots-run/references/approval-ladder.md",
-    ".skilled/skills/system-skilled-bots/bots-run/references/messaging-channels.md",
-    ".skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md",
-    ".skilled/skills/system-skilled-bots/bots-schedule/ROUTER.md",
-    ".skilled/skills/system-skilled-bots/bots-schedule/changelog/v1.0.0.0.md",
-    ".skilled/skills/system-skilled-bots/bots-schedule/references/schedule-lifecycle.md",
-    ".skilled/skills/system-skilled-bots/bots-status/ROUTER.md",
-    ".skilled/skills/system-skilled-bots/bots-status/changelog/v1.0.0.0.md",
-    ".skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md",
-    ".skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md",
     ".skilled/skills/system-skilled-bots/changelog/v1.0.0.0.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/activity/activity-report.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/apps/per-bot-apps.md",
@@ -3056,6 +3041,21 @@
     ".skilled/skills/system-skilled-bots/runtime/tests/README.md",
     ".skilled/skills/system-skilled-bots/scripts/README.md",
     ".skilled/skills/system-skilled-bots/shared/README.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-creation/ROUTER.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-creation/changelog/v1.0.0.0.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-execution/ROUTER.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-execution/changelog/v1.0.0.0.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/approval-ladder.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/messaging-channels.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/ROUTER.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/changelog/v1.0.0.0.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/references/schedule-lifecycle.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-status/ROUTER.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-status/changelog/v1.0.0.0.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-status/references/status-and-inbox.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
     ".skilled/skills/system-skilled-doctor/README.md",
     ".skilled/skills/system-skilled-doctor/ROUTER.md",
     ".skilled/skills/system-skilled-doctor/benchmark/README.md",
@@ -30204,7 +30204,7 @@
       13543
     ],
     "activity groups": [
-      3008
+      2993
     ],
     "activity pane": [
       13592
@@ -30222,7 +30222,7 @@
       13546
     ],
     "activity report": [
-      3008
+      2993
     ],
     "activity row sources": [
       13543
@@ -34559,10 +34559,10 @@
       1648
     ],
     "answer a bot from chat": [
-      3018
+      3003
     ],
     "answer a bot from the terminal screen": [
-      3038
+      3023
     ],
     "answer argv log": [
       13598
@@ -34611,8 +34611,8 @@
       3502
     ],
     "answer the bot": [
-      2999,
-      3019
+      3004,
+      3038
     ],
     "answerable questions tags": [
       18491,
@@ -34992,7 +34992,7 @@
       13740
     ],
     "approval ladder": [
-      2997
+      3036
     ],
     "approval ladder flow": [
       13641
@@ -35019,7 +35019,7 @@
       13921
     ],
     "approve a bot definition": [
-      3028
+      3013
     ],
     "approved chain and step cap": [
       13909
@@ -36148,7 +36148,7 @@
       13691
     ],
     "at bot routing": [
-      3010
+      2995
     ],
     "at rest wal durability": [
       16347,
@@ -36944,7 +36944,7 @@
       2820
     ],
     "awaiting decision exit": [
-      3030
+      3015
     ],
     "awesome ai plugins listing": [
       19035
@@ -38903,17 +38903,17 @@
       10140
     ],
     "bot branch and worktree": [
-      3040
+      3025
     ],
     "bot catch up fire": [
-      3034
+      3019
     ],
     "bot check cjs": [
-      3012,
-      3044
+      2997,
+      3029
     ],
     "bot connector servers": [
-      3009
+      2994
     ],
     "bot conversation": [
       13701
@@ -38922,37 +38922,37 @@
       13710
     ],
     "bot conversations": [
-      3010
+      2995
     ],
     "bot definition": [
-      2994
+      3033
     ],
     "bot definition drift": [
-      3028
+      3013
     ],
     "bot definition fields": [
-      3011
+      2996
     ],
     "bot definition fixture": [
       13773
     ],
     "bot delivery targets": [
-      3021
+      3006
     ],
     "bot desktop notice": [
-      3021
+      3006
     ],
     "bot inbox": [
-      3005
+      3044
     ],
     "bot md bots runner launchd": [
       13517
     ],
     "bot md definition contract": [
-      3011
+      2996
     ],
     "bot memory": [
-      3017
+      3002
     ],
     "bot memory files": [
       13633
@@ -38967,67 +38967,67 @@
       13634
     ],
     "bot needs a decision": [
-      3020
+      3005
     ],
     "bot posture matrix": [
-      3029
+      3014
     ],
     "bot prompt section order": [
       13967
     ],
     "bot repository identity": [
-      3014
+      2999
     ],
     "bot request dedupe": [
-      3025
+      3010
     ],
     "bot request defer": [
-      3016
+      3001
     ],
     "bot request quarantine": [
-      3024
+      3009
     ],
     "bot routing grammar": [
       13691
     ],
     "bot run exit codes": [
-      3027
+      3012
     ],
     "bot run folder": [
-      3015
+      3000
     ],
     "bot run record": [
-      3030
+      3015
     ],
     "bot run retention": [
-      3037
+      3022
     ],
     "bot runner": [
-      3027
+      3012
     ],
     "bot runner capabilities": [
-      3013
+      2998
     ],
     "bot runner kill switches": [
       13466
     ],
     "bot schedule lifecycle": [
-      3002
+      3041
     ],
     "bot secret literal check": [
-      3029
+      3014
     ],
     "bot skills": [
-      3035
+      3020
     ],
     "bot status": [
-      3005
+      3044
     ],
     "bot template": [
-      3011
+      2996
     ],
     "bot template fields": [
-      2994
+      3033
     ],
     "bot working place": [
       13621
@@ -39042,7 +39042,7 @@
       13622
     ],
     "bot worktree": [
-      3031
+      3016
     ],
     "both advisor output paths": [
       1259
@@ -39051,18 +39051,18 @@
       9182
     ],
     "bots activity": [
-      3008
+      2993
     ],
     "bots answer": [
-      3019,
+      3004,
       13482
     ],
     "bots apps key": [
-      3009
+      2994
     ],
     "bots channel": [
-      2998,
-      3018,
+      3003,
+      3037,
       13765
     ],
     "bots channel drain": [
@@ -39078,7 +39078,7 @@
       13735
     ],
     "bots chat": [
-      3010,
+      2995,
       13701,
       13710
     ],
@@ -39095,43 +39095,31 @@
       13695
     ],
     "bots cli inventory": [
-      3013
+      2998
     ],
     "bots cli runtime": [
-      3041
+      3026
     ],
     "bots config json": [
-      3014
+      2999
     ],
     "bots create": [
-      3011
-    ],
-    "bots create 1 0 0 0": [
-      2993
-    ],
-    "bots create router": [
-      2992
-    ],
-    "bots create routing": [
-      2992
-    ],
-    "bots create v1 0 0 0": [
-      2993
+      2996
     ],
     "bots definition checker": [
-      3044
+      3029
     ],
     "bots delivery channels": [
       13474
     ],
     "bots drain": [
-      3024
+      3009
     ],
     "bots enable": [
-      3022
+      3007
     ],
     "bots enqueue": [
-      3025
+      3010
     ],
     "bots exit codes": [
       13969
@@ -39143,16 +39131,16 @@
       13787
     ],
     "bots hub modes": [
-      3016
+      3001
     ],
     "bots hub shared helpers": [
-      3045
+      3030
     ],
     "bots hub wiring": [
-      3007
+      2992
     ],
     "bots inbox": [
-      3036,
+      3021,
       13466
     ],
     "bots install record": [
@@ -39174,7 +39162,7 @@
       13969
     ],
     "bots remember": [
-      3017
+      3002
     ],
     "bots remember output": [
       13625
@@ -39183,58 +39171,34 @@
       2987
     ],
     "bots routines": [
-      3026
+      3011
     ],
     "bots routines output": [
       13554
     ],
     "bots run": [
-      3027,
+      3012,
       13466
-    ],
-    "bots run 1 0 0 0": [
-      2996
-    ],
-    "bots run router": [
-      2995
-    ],
-    "bots run routing": [
-      2995
-    ],
-    "bots run v1 0 0 0": [
-      2996
     ],
     "bots runtime architecture": [
       2987,
       13970
     ],
     "bots runtime library": [
-      3042
+      3027
     ],
     "bots runtime package": [
-      3041
+      3026
     ],
     "bots schedule": [
-      3033
-    ],
-    "bots schedule 1 0 0 0": [
-      3001
+      3018
     ],
     "bots schedule install": [
-      3033,
+      3018,
       13490
     ],
-    "bots schedule router": [
-      3000
-    ],
-    "bots schedule routing": [
-      3000
-    ],
-    "bots schedule v1 0 0 0": [
-      3001
-    ],
     "bots secret": [
-      3039
+      3024
     ],
     "bots secret set": [
       13669
@@ -39243,11 +39207,11 @@
       13770
     ],
     "bots skill propose": [
-      3035,
+      3020,
       13682
     ],
     "bots state root": [
-      3015
+      3000
     ],
     "bots state root layout": [
       2987
@@ -39256,29 +39220,17 @@
       13970
     ],
     "bots status": [
-      3036,
+      3021,
       13498
-    ],
-    "bots status 1 0 0 0": [
-      3004
     ],
     "bots status index sqlite": [
       13498
     ],
     "bots status rebuild": [
-      3037
-    ],
-    "bots status router": [
-      3003
-    ],
-    "bots status routing": [
-      3003
+      3022
     ],
     "bots status row parts": [
       13617
-    ],
-    "bots status v1 0 0 0": [
-      3004
     ],
     "bots terminal app and messaging clients": [
       2990
@@ -39305,7 +39257,7 @@
       13575
     ],
     "bots ui": [
-      3038,
+      3023,
       13609
     ],
     "bots ui approval prompt list": [
@@ -39333,7 +39285,7 @@
       13606
     ],
     "bots ui glyphs": [
-      3006
+      3045
     ],
     "bots ui keys": [
       13567
@@ -39355,10 +39307,10 @@
       13830
     ],
     "bots ui payloads": [
-      3006
+      3045
     ],
     "bots ui screen": [
-      3006
+      3045
     ],
     "bots ui shell": [
       13586
@@ -39373,7 +39325,7 @@
       13587
     ],
     "bots ui tabs": [
-      3038
+      3023
     ],
     "bots ui verb": [
       13580
@@ -39382,7 +39334,7 @@
       13579
     ],
     "bots vitest suites": [
-      3043
+      3028
     ],
     "bots worktree run": [
       13474
@@ -42987,7 +42939,7 @@
       5748
     ],
     "chat channel transports": [
-      3018
+      3003
     ],
     "chat channels": [
       911
@@ -43099,7 +43051,7 @@
       912
     ],
     "chat transcript": [
-      3010
+      2995
     ],
     "chat transcript json": [
       13689,
@@ -43166,7 +43118,7 @@
       696
     ],
     "check bot definitions": [
-      3012
+      2997
     ],
     "check browser session state": [
       698
@@ -53478,7 +53430,7 @@
       9911
     ],
     "commit triggered requests": [
-      3023
+      3008
     ],
     "commit type selection": [
       2321
@@ -58417,7 +58369,7 @@
       5669
     ],
     "cron refusal id": [
-      3032
+      3017
     ],
     "cron replaced by block gate": [
       19310
@@ -58426,10 +58378,10 @@
       19311
     ],
     "cron to launchd": [
-      3032
+      3017
     ],
     "cron translation": [
-      3032
+      3017
     ],
     "cron trigger cannot block": [
       19313
@@ -65875,16 +65827,16 @@
       4870
     ],
     "definition approval": [
-      3028
+      3013
     ],
     "definition checker": [
-      3012
+      2997
     ],
     "definition drifted": [
-      3028
+      3013
     ],
     "definition unapproved": [
-      3028
+      3013
     ],
     "deflake fixture lib copy plan": [
       16165
@@ -66153,7 +66105,7 @@
       8915
     ],
     "delivery at most once": [
-      3021
+      3006
     ],
     "delivery receipt hashes injection bloat": [
       5797
@@ -68228,7 +68180,7 @@
       2330
     ],
     "disable a bot": [
-      3022
+      3007
     ],
     "disable a comment hygiene rule": [
       1362
@@ -69429,7 +69381,7 @@
       16244
     ],
     "doctor bots": [
-      3012
+      2997
     ],
     "doctor bridge inventory helper": [
       2800
@@ -71297,8 +71249,8 @@
       3314
     ],
     "drain the bot queue": [
-      2999,
-      3024
+      3009,
+      3038
     ],
     "draw io import": [
       1629
@@ -74656,7 +74608,7 @@
       2934
     ],
     "enqueue a bot run": [
-      3025
+      3010
     ],
     "enrichment cap review verdict": [
       16297
@@ -76133,7 +76085,7 @@
       11651
     ],
     "executor posture and secret guard": [
-      3029
+      3014
     ],
     "executor routing closure criteria": [
       20637
@@ -78358,7 +78310,7 @@
       1745,
       1976,
       1989,
-      3013
+      2998
     ],
     "feature catalog accuracy fixes": [
       16631
@@ -79242,7 +79194,7 @@
       876
     ],
     "filtered utcp config": [
-      3009
+      2994
     ],
     "filtered utcp config shape": [
       13650
@@ -81333,7 +81285,7 @@
       2573
     ],
     "four mode hub routing": [
-      3016
+      3001
     ],
     "four part frontmatter standard": [
       1751
@@ -83581,7 +83533,7 @@
       20135
     ],
     "git hook bot trigger": [
-      3023
+      3008
     ],
     "git hook bypass line plan": [
       20134
@@ -83814,7 +83766,7 @@
       3293
     ],
     "githooktrigger": [
-      3023
+      3008
     ],
     "github actions cost research": [
       19041,
@@ -86462,7 +86414,7 @@
       13640
     ],
     "grant scope": [
-      2997
+      3036
     ],
     "grant scope unsupported": [
       13640
@@ -88010,7 +87962,7 @@
       2988
     ],
     "headless bots features": [
-      3013
+      2998
     ],
     "headless bots first build decision record": [
       13515
@@ -90825,7 +90777,7 @@
       11502
     ],
     "identity unknown refusal": [
-      3014
+      2999
     ],
     "identity verified pid helpers": [
       15905
@@ -91945,7 +91897,7 @@
       572
     ],
     "install a bot schedule": [
-      3033
+      3018
     ],
     "install aside": [
       616,
@@ -92536,7 +92488,7 @@
       19366
     ],
     "isolation worktree": [
-      3031
+      3016
     ],
     "isotonic calibration flag gated default off": [
       17950
@@ -93580,7 +93532,7 @@
       2219
     ],
     "kept bot worktree": [
-      3031
+      3016
     ],
     "key bindings and labels": [
       13567
@@ -94320,7 +94272,7 @@
       15088
     ],
     "launchd installer": [
-      3033,
+      3018,
       13490
     ],
     "launchd installer acceptance criteria": [
@@ -102937,7 +102889,7 @@
       13625
     ],
     "memory proposal": [
-      3017
+      3002
     ],
     "memory proposal inbox row": [
       13625
@@ -103807,7 +103759,7 @@
       1675
     ],
     "messaging channels": [
-      3018,
+      3003,
       13765
     ],
     "messaging channels executor roster": [
@@ -103823,7 +103775,7 @@
       13765
     ],
     "messaging channels setup": [
-      2998
+      3037
     ],
     "meta and quality acceptance criteria": [
       9316
@@ -104345,7 +104297,7 @@
       3096
     ],
     "missed slot accounting": [
-      3034
+      3019
     ],
     "missing active vector success": [
       15995
@@ -106559,7 +106511,7 @@
       16662
     ],
     "needs decision marker": [
-      3020
+      3005
     ],
     "needs rebuild sentinel corruption class": [
       16455
@@ -106574,7 +106526,7 @@
       16456
     ],
     "needs you answer": [
-      3019
+      3004
     ],
     "needs you decision queue": [
       13466
@@ -106586,7 +106538,7 @@
       13968
     ],
     "needs you items": [
-      3020
+      3005
     ],
     "negated write criteria": [
       9298
@@ -113274,7 +113226,7 @@
       1134
     ],
     "parked bot run": [
-      3020
+      3005
     ],
     "parked record escape": [
       6960
@@ -113653,8 +113605,8 @@
       2611
     ],
     "pause the bot": [
-      3002,
-      3022
+      3007,
+      3041
     ],
     "payload count invariant memory context": [
       16499
@@ -113767,7 +113719,7 @@
       19821
     ],
     "per bot apps": [
-      3009,
+      2994,
       13656
     ],
     "per bot apps acceptance criteria": [
@@ -121749,7 +121701,7 @@
       855
     ],
     "post commit bots enqueue": [
-      3023
+      3008
     ],
     "post commit dirty paths marker": [
       18247,
@@ -122132,7 +122084,7 @@
       13675
     ],
     "posture unhonorable": [
-      3029
+      3014
     ],
     "pp 1 tc 3 expected fail flip": [
       16554
@@ -124982,7 +124934,7 @@
       12281
     ],
     "queue drain": [
-      3024
+      3009
     ],
     "queue drain agent": [
       13490
@@ -127060,7 +127012,7 @@
       19440
     ],
     "redact a secret from run output": [
-      3039
+      3024
     ],
     "redact secrets from history lookup": [
       6501
@@ -131053,7 +131005,7 @@
       1312
     ],
     "repository config and identity": [
-      3014
+      2999
     ],
     "repository config in skill": [
       8741
@@ -131196,7 +131148,7 @@
       17545
     ],
     "request queue": [
-      3025
+      3010
     ],
     "request response flow": [
       1675
@@ -132948,7 +132900,7 @@
       17819
     ],
     "resume a parked bot run": [
-      3019
+      3004
     ],
     "resume adapter forged confirmation": [
       11159
@@ -136404,7 +136356,7 @@
       16233
     ],
     "routine block": [
-      3026,
+      3011,
       13561
     ],
     "routine block plan": [
@@ -136450,7 +136402,7 @@
       13553
     ],
     "routine layer": [
-      3026,
+      3011,
       13561
     ],
     "routine layer acceptance criteria": [
@@ -137175,7 +137127,7 @@
       17074
     ],
     "run a bot manually": [
-      3027
+      3012
     ],
     "run all drift guards exit 1 review probes": [
       12864
@@ -137205,7 +137157,7 @@
       9494
     ],
     "run delivery": [
-      3021
+      3006
     ],
     "run design extraction": [
       1738
@@ -137315,7 +137267,7 @@
       13968
     ],
     "run record and result ledger": [
-      3030
+      3015
     ],
     "run recorder and validator": [
       9891
@@ -137339,7 +137291,7 @@
       11673
     ],
     "run result event": [
-      3030
+      3015
     ],
     "run spec recall gate": [
       18487,
@@ -137360,7 +137312,7 @@
       13021
     ],
     "run the bot": [
-      2999
+      3038
     ],
     "run the quality gate": [
       1273
@@ -139071,7 +139023,7 @@
       8802
     ],
     "schedule a bot": [
-      3002
+      3041
     ],
     "schedule predicates and checker": [
       13458
@@ -139104,7 +139056,7 @@
       18473
     ],
     "scheduled fire lateness": [
-      3034
+      3019
     ],
     "scheduled graph refresh": [
       34
@@ -140504,7 +140456,7 @@
       13659
     ],
     "secret vault": [
-      3039
+      3024
     ],
     "secrets and privacy review": [
       1386
@@ -142473,7 +142425,7 @@
       3455
     ],
     "shared memory file": [
-      3017
+      3002
     ],
     "shared memory spaces": [
       18
@@ -143299,7 +143251,7 @@
       13765
     ],
     "signal cli daemon channel": [
-      2998
+      3037
     ],
     "signal cli daemon transport": [
       13755
@@ -151784,7 +151736,7 @@
       3777
     ],
     "skill body in the prompt": [
-      3035
+      3020
     ],
     "skill brief is back": [
       2758
@@ -152800,6 +152752,54 @@
     "skilled and doc alignment tasks": [
       13797
     ],
+    "skilled bot creation 1 0 0 0": [
+      3032
+    ],
+    "skilled bot creation router": [
+      3031
+    ],
+    "skilled bot creation routing": [
+      3031
+    ],
+    "skilled bot creation v1 0 0 0": [
+      3032
+    ],
+    "skilled bot execution 1 0 0 0": [
+      3035
+    ],
+    "skilled bot execution router": [
+      3034
+    ],
+    "skilled bot execution routing": [
+      3034
+    ],
+    "skilled bot execution v1 0 0 0": [
+      3035
+    ],
+    "skilled bot scheduling 1 0 0 0": [
+      3040
+    ],
+    "skilled bot scheduling router": [
+      3039
+    ],
+    "skilled bot scheduling routing": [
+      3039
+    ],
+    "skilled bot scheduling v1 0 0 0": [
+      3040
+    ],
+    "skilled bot status 1 0 0 0": [
+      3043
+    ],
+    "skilled bot status router": [
+      3042
+    ],
+    "skilled bot status routing": [
+      3042
+    ],
+    "skilled bot status v1 0 0 0": [
+      3043
+    ],
     "skilled bots guides plan": [
       13841
     ],
@@ -152820,10 +152820,10 @@
       13814
     ],
     "skilled bots lib modules": [
-      3042
+      3027
     ],
     "skilled bots runtime tests": [
-      3043
+      3028
     ],
     "skilled bots user guide": [
       2990,
@@ -153558,7 +153558,7 @@
       13680
     ],
     "skills key": [
-      3035
+      3020
     ],
     "skills list acceptance criteria": [
       13671
@@ -153688,7 +153688,7 @@
       16539
     ],
     "skipped slots summary": [
-      3034
+      3019
     ],
     "skipped validation report": [
       3144,
@@ -153711,7 +153711,7 @@
       13765
     ],
     "slack socket mode channel": [
-      2998
+      3037
     ],
     "slack socket mode transport": [
       13748
@@ -157918,7 +157918,7 @@
       952
     ],
     "startcalendarinterval": [
-      3032
+      3017
     ],
     "starter guides setup": [
       666
@@ -158003,7 +158003,7 @@
       11605
     ],
     "state layout": [
-      3015
+      3000
     ],
     "state log leaf fields": [
       12292
@@ -158148,7 +158148,7 @@
       1981
     ],
     "status and inbox report": [
-      3036
+      3021
     ],
     "status audit docs leg": [
       14183
@@ -158212,7 +158212,7 @@
       18581
     ],
     "status index": [
-      3037,
+      3022,
       13498
     ],
     "status index acceptance criteria": [
@@ -158228,7 +158228,7 @@
       13497
     ],
     "status index sqlite": [
-      3037
+      3022
     ],
     "status index tasks": [
       13499
@@ -158574,7 +158574,7 @@
       4167
     ],
     "stop switches": [
-      3022
+      3007
     ],
     "stop timer": [
       885
@@ -158616,7 +158616,7 @@
       1667
     ],
     "store a bot secret": [
-      3039
+      3024
     ],
     "store coverage graph records": [
       2702
@@ -161541,7 +161541,7 @@
       2988
     ],
     "system skilled bots 1 0 0 0": [
-      3007
+      2992
     ],
     "system skilled bots architecture": [
       2987
@@ -161550,7 +161550,7 @@
       2991
     ],
     "system skilled bots feature catalog": [
-      3013
+      2998
     ],
     "system skilled bots first build": [
       13517
@@ -161566,16 +161566,16 @@
     ],
     "system skilled bots routing": [
       2989,
-      3016
+      3001
     ],
     "system skilled bots runtime": [
-      3041
+      3026
     ],
     "system skilled bots shared tier": [
-      3045
+      3030
     ],
     "system skilled bots v1 0 0 0": [
-      3007
+      2992
     ],
     "system skilled doctor 1 0 0 0": [
       3050
@@ -163408,7 +163408,7 @@
       3723
     ],
     "telegram bot channel": [
-      2998
+      3037
     ],
     "telegram inline keyboard mockup": [
       13713
@@ -164413,7 +164413,7 @@
       3880
     ],
     "terminal screen": [
-      3038,
+      3023,
       13609
     ],
     "terminal screen architecture": [
@@ -164438,13 +164438,13 @@
       13567
     ],
     "terminal screen keys": [
-      3006
+      3045
     ],
     "terminal screen mockups": [
       13568
     ],
     "terminal screen panes": [
-      3006
+      3045
     ],
     "terminal screen phase parent": [
       13609
@@ -167894,7 +167894,7 @@
       13561
     ],
     "until outcome": [
-      3026
+      3011
     ],
     "untouched resource map entries": [
       2588
@@ -168381,7 +168381,7 @@
       6185
     ],
     "user level state root": [
-      3015
+      3000
     ],
     "user onboarding flowchart": [
       1603
@@ -172304,7 +172304,7 @@
       19795
     ],
     "what every bot is doing": [
-      3008
+      2993
     ],
     "what goes in a rule": [
       2137
@@ -172385,7 +172385,7 @@
       13765
     ],
     "whatsapp webhook channel": [
-      2998
+      3037
     ],
     "whatsapp wire notes": [
       13751
@@ -172415,7 +172415,7 @@
       7397
     ],
     "where a bot run works": [
-      3040
+      3025
     ],
     "where did 026 phase go": [
       17278
@@ -172451,11 +172451,11 @@
       18945
     ],
     "which bots are installed": [
-      3005,
-      3036
+      3021,
+      3044
     ],
     "which branch a bot runs on": [
-      3040
+      3025
     ],
     "which chart type": [
       1589,
@@ -172602,7 +172602,7 @@
       20749
     ],
     "why did the bot ask": [
-      2997
+      3036
     ],
     "why did the scanner flag that": [
       2223
@@ -173005,7 +173005,7 @@
       13611
     ],
     "working place line": [
-      3040
+      3025
     ],
     "working place prompt line": [
       13612
@@ -173202,7 +173202,7 @@
       13620
     ],
     "worktree isolation": [
-      3031
+      3016
     ],
     "worktree isolation and delivery": [
       13474
@@ -173496,7 +173496,7 @@
       11624
     ],
     "write a bot md": [
-      2994
+      3033
     ],
     "write a note": [
       1126

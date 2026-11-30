@@ -23,7 +23,7 @@ last_updated_by: "018-plan-writer"
 | Aspect | Value |
 |--------|-------|
 | **Language/Stack** | TypeScript in the runtime under `.skilled/skills/system-skilled-bots/runtime`, tested by vitest |
-| **Framework** | The Node CLI `.skilled/bin/bots.cjs`, and the skill files `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs`, `assets/bot-template.txt` and `bots-create/references/bot-definition.md` |
+| **Framework** | The Node CLI `.skilled/bin/bots.cjs`, and the skill files `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs`, `assets/bot-template.txt` and `skilled-bot-creation/references/bot-definition.md` |
 | **Storage** | Files under the bots state root, holding the last `[CURSOR] <value>` line of a completed run |
 | **Testing** | vitest in the runtime, and the child-write bar through `bots.cjs` |
 
@@ -100,7 +100,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `$RT/lib/event-intake.ts` | Owns the intake legs | update | REQ-003, `vt event-intake.vitest.ts WF-17` |
 | `$SK/scripts/bot-check.cjs` and its fixtures | Check a bot definition | update | REQ-004, `vt bot-check.vitest.ts IO-37` |
 | `$SK/assets/bot-template.txt` | The template a new bot is copied from | update | REQ-001, `vt runner.vitest.ts WF-15` |
-| `$SK/bots-create/references/bot-definition.md` | The definition reference page | update | REQ-001, `vt runner.vitest.ts WF-15` |
+| `$SK/skilled-bot-creation/references/bot-definition.md` | The definition reference page | update | REQ-001, `vt runner.vitest.ts WF-15` |
 | `$P/contracts/records.md` | The record contract page that quotes the cursor and the shared key | update | REQ-001 and REQ-002 |
 | `$F/decision-record.md` | The decision record T001 writes | update | REQ-002, `rg -c -i '^\| \*\*Shared key\*\* \|' $F/decision-record.md` prints `1` |
 | The CLI JSON from `.skilled/bin/bots.cjs` | Reads the run record | unchanged | REQ-001, which proves the cursor through the runner and names no CLI change |
@@ -108,7 +108,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 
 Required inventories:
 - Same-class producers: `rg -n 'routine-starts-multiple-cron|routine-starts-cron-not-first|routine-floor-15-minutes' $RT/lib $RT/tests`.
-- Consumers of changed symbols: `rg -n 'SKILLED_BOT_CURSOR|\[CURSOR\]|cursor: true' $RT/lib $RT/tests $SK/assets $SK/bots-create/references $P/contracts`.
+- Consumers of changed symbols: `rg -n 'SKILLED_BOT_CURSOR|\[CURSOR\]|cursor: true' $RT/lib $RT/tests $SK/assets $SK/skilled-bot-creation/references $P/contracts`.
 - Matrix axes: the axes are the number of cron starts (one, two) and the start kinds (cron beside cron, one cron beside one event start). The required rows are REQ-004 and REQ-005.
 - Algorithm invariant: the invariant is that the 15-minute floor is measured over the merged slots of every cron start on one routine (D4). The adversarial case is two cron starts whose merged slots fall under 15 minutes, which must be refused `routine-floor-15-minutes` (REQ-005).
 <!-- /ANCHOR:affected-surfaces -->

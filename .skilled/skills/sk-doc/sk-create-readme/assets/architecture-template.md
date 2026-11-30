@@ -8,7 +8,7 @@ trigger_phrases:
   - "runtime architecture doc"
 importance_tier: normal
 contextType: general
-version: 1.2.1.0
+version: 1.2.2.0
 ---
 
 # Skill ARCHITECTURE.md Template
@@ -44,7 +44,7 @@ The eight sections are fixed and numbered in this order, so a reader moving betw
 
 ## 3. WRITING RULES
 
-- Describe current reality. Planned behavior goes in a spec, not here.
+- Describe current reality. Planned behavior goes in a spec, not here. The one exception is a planned connection the skill's own decision record asks to show: tag it `[planned: <slug>]`, retag it `[built: <slug>]` once it ships, and leave out any row its spec waives.
 - Name files and folders by their real paths so a reader can open them.
 - Draw the diagram with Unicode box characters inside a `text` fence, following the diagrams in `readme-code-template.md` §3.
 - Keep it evergreen: no spec paths, packet numbers, phase names or task ids. The decision table numbers its own rows.

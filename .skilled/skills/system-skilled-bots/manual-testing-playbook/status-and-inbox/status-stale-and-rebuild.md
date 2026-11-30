@@ -1,7 +1,7 @@
 ---
 title: "BOT-022 -- Status says when its index is stale and a rebuild catches up"
 description: "This scenario validates the status index for `BOT-022`. It focuses on status building its index on first read, refreshing it on a later read, saying it is stale when that refresh cannot complete and showing the newer run after a rebuild."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-022 -- Status says when its index is stale and a rebuild catches up
@@ -118,7 +118,7 @@ Both run lines and all three status outputs, with exits.
 | `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | The status report, the refresh on read, the stale check and the row format |
 | `.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts` | Builds the derived index and records the generation it consumed |
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Lists the item folder the refresh reads, whose failure leaves the identity stale |
-| `.skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md` | The status mode's verb reference |
+| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/status-and-inbox.md` | The status mode's verb reference |
 | `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts` | Automated status coverage |
 | `.skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts` | Automated index coverage |
 

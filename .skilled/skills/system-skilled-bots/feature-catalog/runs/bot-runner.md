@@ -7,7 +7,7 @@ trigger_phrases:
   - "run a bot manually"
   - "/bots:run"
   - "bot run exit codes"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Bot runner (bots run)
@@ -68,7 +68,7 @@ Dispatch goes through the deep-loop audited runner, whose recursion guard refuse
 | `.skilled/skills/system-skilled-bots/runtime/tests/resume.vitest.ts` | Vitest | Scheduled and queued runs held while an answered item waits for its resume |
 | `.skilled/skills/system-skilled-bots/runtime/tests/runner-kill.vitest.ts` | Vitest | A run killed mid-dispatch is reclaimed and closed as unknown |
 | `.skilled/skills/system-skilled-bots/runtime/tests/runner-hardening.vitest.ts` | Vitest | A throwing run ends in one record and releases its lease |
-| `.skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md` | Reference | Run verbs and exit codes for operators |
+| `.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md` | Reference | Run verbs and exit codes for operators |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/run-named-bot.md` | Manual playbook | Routes a run request to the run mode |
 
 ---

@@ -46,6 +46,7 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
       ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
       ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
+      ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
       ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
@@ -55,7 +56,7 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/slot-lister.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
-      ".skilled/bin/bots.cjs"
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
     ],
     "entities": [
       {
@@ -113,6 +114,12 @@
         "source": "derived"
       },
       {
+        "name": "bot-definition.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
+        "source": "derived"
+      },
+      {
         "name": "runner.vitest.ts",
         "kind": "test",
         "path": ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts",
@@ -167,9 +174,9 @@
         "source": "derived"
       },
       {
-        "name": "bots.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
         "source": "derived"
       },
       {
@@ -195,17 +202,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Parent Packet",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "A polling bot has no cursor on the cron trigger, so it cannot resume from its last watermark",
     "created_at": "2026-11-29T18:41:08Z",
-    "last_save_at": "2026-11-30T01:26:07.886Z",
+    "last_save_at": "2026-11-30T06:33:33.690Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:55495faac9afa2204f166a7260d9b2c2465817151102aaa085c8dcba72142ae0",
+    "source_fingerprint": "sha256:a886a4766b1065946db9e69f69c0ca1b4debf335ea13c72176499032f44a37c4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "15f081ef9aaafad88bbf4e43f7ad9aa9049570684ab8142a9aa8346710973076",
-      "plan.md": "3d264124fd3748fdb2f4b2517a528226b925ccabbd562d69b0e85326b7a47bea",
-      "tasks.md": "23a285ac2ece6b3f5faa07327b7cb8689f4dd4506aaf8bdb15a6ae98581e9549",
-      "implementation-summary.md": "a36ebdea5aef150a4563826858e5e950b0032f65ae289a2bccf3b63788e6faca"
+      "spec.md": "e0b691bc7b5b26f72bb4c473b82d40cab7bf81e36b1656c619ea0b963db999c1",
+      "plan.md": "a5434b84595f6688d36030bd6d3c262cfe223e2dd448fa919a491f63d87abd54",
+      "tasks.md": "8a83415f5f5ef3789f4dd61c919fdb3b610256d52c1dadb99dddd84ee0de17c9",
+      "implementation-summary.md": "fbd7ad90f4ff2173de2d1757578717dea308eb885be78bf0bbb3db05f9500bc7"
     },
     "last_active_at": null
   }

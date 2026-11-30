@@ -13,7 +13,7 @@
       "id": "command-bots-create",
       "command": "/bots:create",
       "skillId": "system-skilled-bots",
-      "ownerMode": "create",
+      "ownerMode": "skilled-bot-creation",
       "description": "Write or edit a bot's BOT.md from the template, then hand the check to /doctor:bots. :auto/:confirm.",
       "ownedSignals": [
         "author a bot",
@@ -66,7 +66,7 @@
       "id": "command-bots-run",
       "command": "/bots:run",
       "skillId": "system-skilled-bots",
-      "ownerMode": "run",
+      "ownerMode": "skilled-bot-execution",
       "description": "Run, queue or drain runs, answer an item, chat, manage channels, remember or propose a skill. :auto/:confirm.",
       "ownedSignals": [
         "run the bot",
@@ -127,7 +127,7 @@
       "id": "command-bots-schedule",
       "command": "/bots:schedule",
       "skillId": "system-skilled-bots",
-      "ownerMode": "schedule",
+      "ownerMode": "skilled-bot-scheduling",
       "description": "Install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot. :auto/:confirm.",
       "ownedSignals": [
         "schedule a bot",
@@ -180,7 +180,7 @@
       "id": "command-bots-status",
       "command": "/bots:status",
       "skillId": "system-skilled-bots",
-      "ownerMode": "status",
+      "ownerMode": "skilled-bot-status",
       "description": "Read installed bots, last runs, deliveries, activity, routines and needs-you items. Read-only. :auto/:confirm.",
       "ownedSignals": [
         "bot status",

@@ -1,7 +1,7 @@
 ---
 title: "BOT-012 -- A manual run completes and leaves one record"
 description: "This scenario validates the manual runner for `BOT-012`. It focuses on one dispatch, exit 0, one terminal record and a dispatch receipt under the state root."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-012 -- A manual run completes and leaves one record
@@ -117,7 +117,7 @@ The run line with its exit, the `records` line and both `ls` listings. The run i
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Runs one bot once and writes its record |
 | `.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts` | The one headless dispatch |
 | `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts` | Where records and receipts live |
-| `.skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md` | The run mode's verb and exit-code reference |
+| `.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md` | The run mode's verb and exit-code reference |
 | `.skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts` | Automated runner coverage |
 
 ---

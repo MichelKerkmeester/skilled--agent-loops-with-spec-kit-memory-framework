@@ -64,7 +64,7 @@ This is **Phase 14** of the 018 improvements build, a phase parent with nineteen
 - The runtime library: `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts`, `state-root.ts`, `runner.ts`, `routine.ts`, `cron-translator.ts`, `slot-lister.ts`, `slot-accounting.ts`, `installer.ts` and `event-intake.ts`.
 - `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` and its fixtures.
 - `.skilled/skills/system-skilled-bots/assets/bot-template.txt`.
-- `.skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md`.
+- `.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md`.
 - The runtime tests `runner`, `routine`, `cron-translator`, `installer`, `bot-check` and `event-intake`.
 - `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`.
 - The decision record `decision-record.md` in this folder.
@@ -141,7 +141,7 @@ $ rg -c 'routine-starts-multiple-cron' $RT/lib/routine.ts
 | `.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts` | Modify | The reconcile leg yields one request and one duplicate (REQ-003) |
 | `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` and its fixtures | Modify | The checker accepts two cron starts (REQ-004) |
 | `.skilled/skills/system-skilled-bots/assets/bot-template.txt` | Modify | The template carries the `cursor: true` key (D1) |
-| `.skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md` | Modify | The definition reference documents `cursor: true` (D1) |
+| `.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md` | Modify | The definition reference documents `cursor: true` (D1) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts`, `routine.vitest.ts`, `cron-translator.vitest.ts`, `installer.vitest.ts`, `bot-check.vitest.ts` and `event-intake.vitest.ts` | Modify | The row tests for REQ-001, REQ-003, REQ-004 and REQ-005 |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Modify | The cursor and the shared key in the record contract (D1, D2) |
 | `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/decision-record.md` | Create | The shared-key decision record T001 writes (D2, REQ-002) |

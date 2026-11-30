@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots chat"
   - "chat transcript"
   - "at-bot routing"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Bot conversations (bots chat)
@@ -71,7 +71,7 @@ Three refusals run before the append: the address, a stored secret literal and t
 | `.skilled/skills/system-skilled-bots/runtime/tests/runner-support.ts` | Test harness | The throwaway world, the bot writer and the stub executor a chat test runs against |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/chat-appends-one-message.md` | Manual playbook | One message appends one human and one bot message and dispatches one run |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/at-bot-routing.md` | Manual playbook | An address routes the message and an unknown bot is refused |
-| `.skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md` | Reference | The chat verb and its exit codes for operators |
+| `.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md` | Reference | The chat verb and its exit codes for operators |
 
 ---
 

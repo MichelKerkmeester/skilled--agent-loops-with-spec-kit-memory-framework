@@ -48,7 +48,6 @@
       ".skilled/skills/system-skilled-bots/mode-registry.json",
       ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
       ".skilled/skills/system-skilled-bots/changelog/v1.0.0.0.md",
-      ".skilled/skills/system-skilled-bots/bots-create/changelog/v1.0.0.0.md",
       ".skilled/commands/doctor/bots.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
       ".skilled/skills/system-skilled-bots/scripts/README.md",
@@ -57,7 +56,8 @@
       ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
       ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl",
       ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py"
+      ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
+      ".skilled/skills/system-skill-advisor/runtime/lib/command-attach.ts"
     ],
     "entities": [
       {
@@ -163,6 +163,12 @@
         "source": "derived"
       },
       {
+        "name": "command-attach.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skill-advisor/runtime/lib/command-attach.ts",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -197,18 +203,12 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The hub's authoring mode is named `author`, so an operator who wants to create a bot does not reach for the name the hub offers",
     "created_at": "2026-11-29T18:41:10Z",
-    "last_save_at": "2026-11-30T04:13:17.294Z",
-    "save_lineage": "graph_only",
+    "last_save_at": "2026-11-30T07:19:49.851Z",
+    "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
@@ -219,14 +219,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9e89beaf03e6ef77436c97e1841439f8adaa2baddc45e269f352102323ae686d",
+    "source_fingerprint": "sha256:fb4fb13c6005d445ffb556c8669e4b6f2d63d40a5e1acbef3c40179292d6fa59",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8612d40c43d7443838142176377e96ea0fe1a7a52c5976d8333aea48118e56ad",
+      "spec.md": "2c6efb59e82b2ac6c0127265b594b48f6b3dce5d3c8123c1f014da8172528f5e",
       "plan.md": "d36a380d0562936c1630da5e5edd718243a9da1815a09e939d8a2b6db1ac157f",
-      "tasks.md": "152398896346ad8fff8ea2337590852c37ea75f3d88d6c6b8ddcfb7e238f6bee",
-      "decision-record.md": "ba5ff2359525adae9a21a612fbca44dfc133dc777baa0ef37725977c6fe5bd40",
-      "implementation-summary.md": "da48ad747e8db49ba492fbc3f4ad58792d5b0859a41d64138c3500bf648cf6a4"
+      "tasks.md": "1e3c42879ea3108810adafafe6358cc496f404f97ae931f618087b173897e2a3",
+      "decision-record.md": "778febdf38676ed0078916ec280fb9d56861ab39fe0112b182fad5dc40f5f41c",
+      "implementation-summary.md": "137935bd2dd64ebe6989953f2e31ba753f120f74a05982f091aa2a510779dc04"
     },
     "last_active_at": null
   }

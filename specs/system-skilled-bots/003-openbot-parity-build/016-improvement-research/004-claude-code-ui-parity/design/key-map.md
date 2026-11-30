@@ -260,7 +260,7 @@ The key map is the operator's to approve, and the approval names the key set it 
 
 | Field | Value |
 |-------|-------|
-| **Approved by** | AUTO-DECISION by the top orchestrator under the operator's overnight standing order of 2026-11-29 ("continue autonomously based on best recommended decision"). Operator to confirm |
+| **Approved by** | The operator, on 2026-11-30, through AskUserQuestion: "Confirm as is (Recommended)". This confirms the AUTO-DECISION the top orchestrator took overnight under the standing order of 2026-11-29 |
 | **Approved on** | 2026-11-30 |
 | **Key set approved** | The 84 rows of section 3 across the eight contexts of section 2, with the rule changes listed at the top of this file. Three rows and the delta keys whose meaning changes rest on the operator's approval of 009's delta on 2026-11-29 (Q040) |
 | **Approved** | Met |

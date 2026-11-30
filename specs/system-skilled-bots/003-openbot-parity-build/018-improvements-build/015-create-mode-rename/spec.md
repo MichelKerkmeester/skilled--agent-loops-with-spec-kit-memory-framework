@@ -55,6 +55,8 @@ This is **Phase 15** of the 018 improvements build, a phase parent with nineteen
 - The four runtime mirrors and the four symlink mirrors `.claude/commands/bots/create.md`, `.cursor/commands/bots-create.md`, `.dsh/skills/bots-create` and `.vibe/skills/bots-create`, renamed through their sync scripts.
 - The architecture files: `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html`, where the mode, its command and its folder are renamed like every other file.
 - `decision-record.md` with ADR-001 and `scratch/rename-inventory.txt`.
+
+**Pass 2**: The operator reopened this child on 2026-11-30 and chose scope B, "B) Folders and mode ids". Each mode packet folder and its mode id take one `skilled-bot-` name: `skilled-bot-creation`, `skilled-bot-execution`, `skilled-bot-scheduling` and `skilled-bot-status`. The `/bots:*` commands stay. ADR-002 records it, and `scratch/pass-2-plan.md` holds the inventory and the scope options.
 <!-- /ANCHOR:phase-context -->
 
 ---
@@ -78,6 +80,15 @@ $ node -e "console.log(require('./.skilled/skills/system-skilled-bots/mode-regis
 author run schedule status
 $ rg -l 'bots:author|bots-author' .skilled | rg -c .
 45
+```
+
+Pass 2, captured on 2026-11-30 at `8081b58630f`:
+
+```text
+$ node -e "console.log(require('./.skilled/skills/system-skilled-bots/mode-registry.json').modes.map(m=>m.workflowMode+'='+m.packet).join(' '))"
+create=bots-create run=bots-run schedule=bots-schedule status=bots-status
+$ node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "create a new bot that summarizes my inbox"
+{"hubId":"system-skilled-bots","action":"route","selectionKind":"single","targets":[{"backendKind":"template-scaffold","packetId":"bots-create","packetKind":"workflow","skillId":"system-skilled-bots","workflowMode":"create"}],...}
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -107,6 +118,12 @@ $ rg -l 'bots:author|bots-author' .skilled | rg -c .
 | D6 | The guides get a mechanical name change only. No playbook scenario is added or removed, so the playbook stays at 58 |
 | D7 | The WF-12 prompt check stays in 005. The hub router answers `"action":"defer"` for it until 005 adds the workflow aliases, so 015 routes the plain create prompt only |
 | D8 | `bots.cjs` names no mode, so 015 never writes it. In `runtime/lib` only `README.md` names the packet path. The `'author'` failure class in `runner.ts`, `dispatch.ts` and `run-record.ts` means the bot's author and stays |
+| D9 | Amends D2 and D7. Pass 2 renames each packet folder and its mode id to one name, with no alias: `skilled-bot-creation`, `skilled-bot-execution`, `skilled-bot-scheduling` and `skilled-bot-status` (ADR-002) |
+| D10 | The `/bots:*` commands, their command files and assets, the prompt mirrors, the command links and the `command-bots-*` advisor ids stay |
+| D11 | Amends D4. Each packet's only changelog entry takes the rename, trigger phrases included |
+| D12 | The generators run in pass 1's order: leaf manifest, bridges, activation manifest refresh, `compiled-route-sync.cjs` and its finalize, routing baseline after the sync, the seven mirror syncs, trigger index |
+| D13 | Protected strings never change: the `bashAllowlist`, the `bots.cjs` verbs and record fields, the alias phrases, `bots/<id>/BOT.md`, `bots-tui`, the canary case-id labels, the `ROUTER.md` intent keys and the `redirectFrom` test fixture. A mode id changes only as a machine value or a backticked id in a mode context |
+| D14 | Spec history and the stale authored `compiled/*.json` under `specs/sk-doc/z_archive/` stay as written. 005, 006, 014 and the 018 parent take the new packet path in path and name text only |
 
 ### Out of Scope
 - Any change that lets a bot run start, queue, schedule or answer a run of any bot, which 018's D3 bars
@@ -147,6 +164,14 @@ $ rg -l 'bots:author|bots-author' .skilled | rg -c .
 | `.claude/commands/bots/create.md`, `.cursor/commands/bots-create.md`, `.dsh/skills/bots-create` and `.vibe/skills/bots-create` | Move | The symlink mirrors take the new name through `sync-runtime-mirrors.cjs`, `sync-skills-dsh.cjs` and `sync-skills-vibe.cjs` (D5, REQ-009) |
 | `decision-record.md` | Create | ADR-001 records that no fifth hub mode is built (D1) |
 | `scratch/rename-inventory.txt` | Create | T001's rename inventory on the merged code (REQ-002) |
+| `$SK/bots-create/`, `bots-run/`, `bots-schedule/` and `bots-status/` | Move | Pass 2: to `skilled-bot-creation/`, `skilled-bot-execution/`, `skilled-bot-scheduling/` and `skilled-bot-status/` by `git mv` (D9, D3) |
+| `$SK/mode-registry.json`, `hub-router.json`, `command-metadata.json`, `description.json`, `graph-metadata.json`, `SKILL.md`, `ROUTER.md` and each packet's `SKILL.md`, `README.md`, `ROUTER.md` and `changelog/v1.0.0.0.md` | Modify | Pass 2: the packet names and the mode ids (D9, D11, REQ-012) |
+| The command files and assets under `.skilled/commands/bots/` and `/doctor:bots` | Modify | Pass 2: the packet paths inside only, no file renamed (D10) |
+| The docs, the playbook, the feature catalog, `ARCHITECTURE.md`, `assets/architecture-map.html`, the three `bots-tui` READMEs, `runtime/tests/cli-run.vitest.ts`, `durable-directory-manifest.json` and the authored canary under `specs/sk-doc/z_archive/` | Modify | Pass 2: the packet names and the backticked mode ids (REQ-013) |
+| `.dsh/skills/bots-*` and `.vibe/skills/bots-*` | Move | Pass 2: to the new names by `git mv`, then their sync scripts (REQ-014) |
+| The leaf manifest, the bridges, `command-attach.ts`'s generated block, the activation manifest, the served canary, the routing baseline, the trigger index and the retrieval fixtures | Modify | Pass 2: from their generators (D5, D12) |
+| The plans of 005, 006 and 014 and the 018 parent `spec.md` | Modify | Pass 2: the packet path text only (D14, REQ-018) |
+| `scratch/pass-2-plan.md` and `scratch/pass-2-inventory.txt` | Create | The pass 2 plan and its inventory (REQ-011) |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -171,6 +196,15 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-009 | Rename | The runtime mirrors and the compiled routes carry the new name with no drift | The mirror check, V-009 of `acceptance-criteria.md`, prints nothing, and `/doctor:runtime-mirrors` reports every surface in sync |
 | REQ-010 | Rename | Both guides still pass their classes after the name change | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` and `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` each exit 0 |
 
+| REQ-011 | Rename 2 | T008 lists every live file that names a mode packet on the base | `rg -c . $F/scratch/pass-2-inventory.txt` prints at least `79` |
+| REQ-012 | Rename 2 | Each packet folder and its mode id carry one new name | V-017 in `acceptance-criteria.md` prints the mapped line and V-018 prints `4` |
+| REQ-013 | Rename 2 | No live file outside a changelog names an old packet or an old mode id, and no folder or link holds an old packet name | V-014 and V-019 in `acceptance-criteria.md` print nothing |
+| REQ-014 | Rename 2 | The DeepSeek Harness and Vibe skill links carry the new names, and the command surfaces stay | V-015 exits 0 and V-009 prints nothing |
+| REQ-015 | Rename 2 | A plain create request routes to the new packet and mode | V-016 prints `1` |
+| REQ-016 | Rename 2 | Nothing pass 1 built regresses | AC-003's `ls` exits 0, AC-007's checks pass, V-008 prints `1`, `npm test` passes 829 of 829 and `npm run typecheck` exits 0 |
+| REQ-017 | Rename 2 | The playbook and both guides still pass | 58 scenarios with 0 violations, and both guide validators exit 0 |
+| REQ-018 | Rename 2 | The Draft siblings name the new packet path | V-020 in `acceptance-criteria.md` prints nothing |
+
 ### P1 - Required (complete OR user-approved deferral)
 
 None. Every requirement above is P0.
@@ -191,6 +225,7 @@ None. Every requirement above is P0.
 - **SC-005**: The runtime mirrors and the compiled routes carry the new name with no drift.
 - **SC-006**: The playbook still passes with 58 scenarios and no violation, and both guides still pass their classes.
 - **SC-007**: The review records a pass with no open failure, strict validation passes and no acceptance row reads `Unmet`.
+- **SC-008**: Pass 2: each packet folder and its mode id carry one `skilled-bot-` name, no live file names an old packet or mode id, the create prompt routes to `skilled-bot-creation` and nothing pass 1 built regresses.
 <!-- /ANCHOR:success-criteria -->
 
 ---

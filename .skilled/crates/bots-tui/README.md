@@ -238,7 +238,7 @@ The last command runs the release binary in a pseudo-terminal and approves one i
 
 - [`design/mockups.md`](design/mockups.md) holds one frame per screen state at 80x24 and 120x40.
 - [`design/chat-mockups.md`](design/chat-mockups.md) holds the Chat tab's thirteen states at 80x24 and 120x40, copied from the approved chat design.
-- [`../../skills/system-skilled-bots/bots-status/references/terminal-screen.md`](../../skills/system-skilled-bots/bots-status/references/terminal-screen.md) describes the key bindings, glyphs, panes, payloads, thread model and size floor.
+- [`../../skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md`](../../skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md) describes the key bindings, glyphs, panes, payloads, thread model and size floor.
 
 ---
 

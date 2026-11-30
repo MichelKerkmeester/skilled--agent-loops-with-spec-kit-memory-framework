@@ -88,7 +88,7 @@ ls $SK/assets/recipes/*/recipe.json | rg -c .
 **V-006.** The WF-12 prompt routes to the create mode, and the count prints `1`.
 
 ```bash
-node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make a workflow that reviews code when a ClickUp task moves to code review" | rg -c '"workflowMode":"create"'
+node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make a workflow that reviews code when a ClickUp task moves to code review" | rg -c '"workflowMode":"skilled-bot-creation"'
 ```
 
 **V-RT.** No file under `runtime/lib` or `bots.cjs` changed in the phase diff, and the count prints `0`.

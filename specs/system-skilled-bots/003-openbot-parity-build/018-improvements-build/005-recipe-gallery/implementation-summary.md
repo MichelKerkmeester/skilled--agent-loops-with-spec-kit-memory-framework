@@ -60,7 +60,7 @@ Five recipes ship that run on today's runtime and a create route starts from one
 | `.skilled/skills/system-skilled-bots/assets/recipes/README.md` | Planned | The gallery index |
 | `.skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs` | Planned | The instantiate helper |
 | `.skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts` | Planned | The conformance gate test |
-| `.skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md`, `bots-create/references/bot-definition.md`, `bots-create/SKILL.md`, `mode-registry.json`, `hub-router.json` and `command-metadata.json` | Planned | The gallery index, the recipe input and the create aliases |
+| `.skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md`, `skilled-bot-creation/references/bot-definition.md`, `skilled-bot-creation/SKILL.md`, `mode-registry.json`, `hub-router.json` and `command-metadata.json` | Planned | The gallery index, the recipe input and the create aliases |
 | `.skilled/commands/bots/create.md` and its three assets | Planned | The recipe input and the printed command step |
 | `command-prompts.jsonl`, `command-routing-baseline.json` and `command-bridges.generated.json` | Planned | The new plain row, the recaptured baseline and the regenerated bridges |
 | The runtime mirrors of the create command | Planned | The mirrored create command |
@@ -80,7 +80,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | # | Deviation | Evidence |
 |---|-----------|----------|
 | 1 | Every author name reads `create`, and 005 depends on 018.015 | Operator answer of 2026-11-29, decision Q040: the rename runs first |
-| 2 | REQ-006 keeps the WF-12 prompt check, now as `"workflowMode":"create"` | The hub router prints `"action":"defer"` for that prompt today, so it can only pass after this child adds the aliases |
+| 2 | REQ-006 keeps the WF-12 prompt check, now as `"workflowMode":"skilled-bot-creation"` | The hub router prints `"action":"defer"` for that prompt today, so it can only pass after this child adds the aliases |
 | 3 | REQ-007 names the corpus path and the slice test command | The plan wrote `<command-prompts.jsonl>` and "the advisor's `command-routing-slice` test" |
 | 4 | Criteria are folded to seven | The plan listed nine, and `check-goal.cjs` allows three to seven |
 | 5 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |

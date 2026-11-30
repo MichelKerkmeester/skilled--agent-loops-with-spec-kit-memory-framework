@@ -1,0 +1,137 @@
+# PKT, packet names (live roots and the Draft siblings, base 8081b58630f)
+.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/fixtures/canary-cases.v1.json:1
+.skilled/commands/bots/assets/bots-create-auto.yaml:6
+.skilled/commands/bots/assets/bots-create-confirm.yaml:6
+.skilled/commands/bots/assets/bots-run-auto.yaml:6
+.skilled/commands/bots/assets/bots-run-confirm.yaml:6
+.skilled/commands/bots/assets/bots-schedule-auto.yaml:5
+.skilled/commands/bots/assets/bots-schedule-confirm.yaml:5
+.skilled/commands/bots/assets/bots-status-auto.yaml:5
+.skilled/commands/bots/assets/bots-status-confirm.yaml:5
+.skilled/commands/bots/create.md:3
+.skilled/commands/bots/run.md:3
+.skilled/commands/bots/schedule.md:3
+.skilled/commands/bots/status.md:3
+.skilled/commands/doctor/bots.md:1
+.skilled/crates/bots-tui/design/README.md:1
+.skilled/crates/bots-tui/README.md:1
+.skilled/crates/bots-tui/tests/fixtures/payloads/README.md:1
+.skilled/skills/README.txt:1
+.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json:4
+.skilled/skills/system-skill-advisor/runtime/tests/python/test_skill_advisor.py:2
+.skilled/skills/system-skilled-bots/ARCHITECTURE.md:15
+.skilled/skills/system-skilled-bots/assets/architecture-map.html:4
+.skilled/skills/system-skilled-bots/bots-create/changelog/v1.0.0.0.md:3
+.skilled/skills/system-skilled-bots/bots-create/README.md:2
+.skilled/skills/system-skilled-bots/bots-create/ROUTER.md:3
+.skilled/skills/system-skilled-bots/bots-create/SKILL.md:1
+.skilled/skills/system-skilled-bots/bots-run/changelog/v1.0.0.0.md:3
+.skilled/skills/system-skilled-bots/bots-run/README.md:2
+.skilled/skills/system-skilled-bots/bots-run/ROUTER.md:3
+.skilled/skills/system-skilled-bots/bots-run/SKILL.md:1
+.skilled/skills/system-skilled-bots/bots-schedule/changelog/v1.0.0.0.md:3
+.skilled/skills/system-skilled-bots/bots-schedule/README.md:2
+.skilled/skills/system-skilled-bots/bots-schedule/ROUTER.md:3
+.skilled/skills/system-skilled-bots/bots-schedule/SKILL.md:1
+.skilled/skills/system-skilled-bots/bots-status/changelog/v1.0.0.0.md:3
+.skilled/skills/system-skilled-bots/bots-status/README.md:2
+.skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md:1
+.skilled/skills/system-skilled-bots/bots-status/ROUTER.md:3
+.skilled/skills/system-skilled-bots/bots-status/SKILL.md:1
+.skilled/skills/system-skilled-bots/command-metadata.json:12
+.skilled/skills/system-skilled-bots/description.json:4
+.skilled/skills/system-skilled-bots/feature-catalog/conversations/bot-conversations.md:1
+.skilled/skills/system-skilled-bots/feature-catalog/definition/bot-definition-contract.md:2
+.skilled/skills/system-skilled-bots/feature-catalog/runs/bot-runner.md:1
+.skilled/skills/system-skilled-bots/feature-catalog/scheduling/launchd-installer.md:1
+.skilled/skills/system-skilled-bots/feature-catalog/status/status-index.md:1
+.skilled/skills/system-skilled-bots/graph-metadata.json:16
+.skilled/skills/system-skilled-bots/hub-router.json:4
+.skilled/skills/system-skilled-bots/INSTALL-GUIDE.md:4
+.skilled/skills/system-skilled-bots/leaf-manifest.json:4
+.skilled/skills/system-skilled-bots/manual-testing-playbook/bot-authoring/author-and-check-bot.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/run-answer-question.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/run-named-bot.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/schedule-weekday-bot.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/status-bot-inbox.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/status-last-run.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/answer-resumes-parked-run.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/manual-run-completes.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/needs-you-park-and-hold.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/schedule-lifecycle/pause-and-disable-switches.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/schedule-lifecycle/schedule-install-held-and-removed.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/status-json-open-item.md:1
+.skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/status-stale-and-rebuild.md:1
+.skilled/skills/system-skilled-bots/mode-registry.json:12
+.skilled/skills/system-skilled-bots/README.md:5
+.skilled/skills/system-skilled-bots/ROUTER.md:4
+.skilled/skills/system-skilled-bots/runtime/lib/README.md:1
+.skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:1
+.skilled/skills/system-skilled-bots/scripts/README.md:1
+.skilled/skills/system-skilled-bots/SKILL.md:10
+.skilled/skills/system-skilled-bots/USER-GUIDE.md:4
+.skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json:23
+.skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/generation-diagnostics.json:8
+.skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/phrase-variants.json:16
+.skilled/skills/system-spec-kit/runtime/data/trigger-index.json:15
+README.md:1
+specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/011-system-skilled-bots/fixtures/canary-cases.v1.json:1
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/implementation-summary.md:1
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/plan.md:4
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/spec.md:3
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/tasks.md:4
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows/implementation-summary.md:2
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows/plan.md:2
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows/spec.md:4
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows/tasks.md:1
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/implementation-summary.md:2
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/plan.md:3
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/spec.md:2
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/tasks.md:2
+specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/spec.md:2
+# WFM, mode ids as machine keys or backticked ids in a mode context
+  specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/011-system-skilled-bots/fixtures/canary-cases.v1.json
+  .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/fixtures/canary-cases.v1.json
+  .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json
+  .skilled/skills/system-skilled-bots/bots-create/SKILL.md
+  .skilled/skills/system-skilled-bots/bots-create/README.md
+  .skilled/skills/system-skilled-bots/bots-create/ROUTER.md
+  .skilled/skills/system-skilled-bots/bots-create/changelog/v1.0.0.0.md
+  .skilled/skills/system-skilled-bots/bots-schedule/SKILL.md
+  .skilled/skills/system-skilled-bots/bots-schedule/README.md
+  .skilled/skills/system-skilled-bots/bots-schedule/ROUTER.md
+  .skilled/skills/system-skilled-bots/bots-schedule/changelog/v1.0.0.0.md
+  .skilled/skills/system-skilled-bots/bots-run/SKILL.md
+  .skilled/skills/system-skilled-bots/bots-run/README.md
+  .skilled/skills/system-skilled-bots/bots-run/ROUTER.md
+  .skilled/skills/system-skilled-bots/bots-run/changelog/v1.0.0.0.md
+  .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md
+  .skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md
+  .skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/run-answer-question.md
+  .skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/run-named-bot.md
+  .skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/schedule-weekday-bot.md
+  .skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/status-bot-inbox.md
+  .skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/status-last-run.md
+  .skilled/skills/system-skilled-bots/leaf-manifest.json
+  .skilled/skills/system-skilled-bots/command-metadata.json
+  .skilled/skills/system-skilled-bots/bots-status/SKILL.md
+  .skilled/skills/system-skilled-bots/bots-status/README.md
+  .skilled/skills/system-skilled-bots/bots-status/ROUTER.md
+  .skilled/skills/system-skilled-bots/bots-status/changelog/v1.0.0.0.md
+  .skilled/skills/system-skilled-bots/mode-registry.json
+  create run schedule status status create schedule run create-aliases create-workflow run-aliases run-workflow schedule-aliases schedule-workflow status-aliases status-workflow description:create description:run description:schedule description:status
+  1
+# NAMES, folders and links
+.dsh/skills/bots-create
+.dsh/skills/bots-run
+.dsh/skills/bots-schedule
+.dsh/skills/bots-status
+.skilled/skills/system-skilled-bots/bots-create
+.skilled/skills/system-skilled-bots/bots-run
+.skilled/skills/system-skilled-bots/bots-schedule
+.skilled/skills/system-skilled-bots/bots-status
+.vibe/skills/bots-create
+.vibe/skills/bots-run
+.vibe/skills/bots-schedule
+.vibe/skills/bots-status
