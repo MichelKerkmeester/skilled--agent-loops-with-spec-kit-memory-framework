@@ -1,5 +1,5 @@
 {
-  "corpusHash": "f9c06a4389d472135203fa088d92e16a320ddf32f58d2aacea145249df394a45",
+  "corpusHash": "afff36bcf05b9e2db48e612989f1cd434ad4f76d5ba30289963df12672e8cbf7",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30172,
+  "includedPathCount": 30176,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -9054,6 +9054,7 @@
     ".skilled/skills/system-spec-kit/changelog/v2.13.5.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.14.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.15.0.0.md",
+    ".skilled/skills/system-spec-kit/changelog/v2.16.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.2.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.3.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.4.0.0.md",
@@ -9116,6 +9117,7 @@
     ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/core-workflow-infrastructure.md",
     ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/debug-delegation-scaffold-generator.md",
     ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/decision-carried-by-rule.md",
+    ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/decision-worklist.md",
     ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/derived-packet-repair.md",
     ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/dist-freshness-enforcement.md",
     ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/draft-auto-repair.md",
@@ -9231,6 +9233,7 @@
     ".skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/completion-verification-workflow.md",
     ".skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/core-workflow-infrastructure.md",
     ".skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/debug-delegation-scaffold-generator.md",
+    ".skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/decision-worklist.md",
     ".skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/graph-metadata-write-guard.md",
     ".skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/heal-spec-docs-anchor-repair-apply.md",
     ".skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/heal-spec-docs-anchor-repair-dry-run.md",
@@ -29712,6 +29715,7 @@
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule/plan.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule/spec.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule/tasks.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/decision-record.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/implementation-summary.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/plan.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/spec.md",
@@ -30204,7 +30208,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "7de7e58f85635b3df6ca8c20985bc3e9fec3175ddcd229d0e127b41263832bcf",
+  "manifestHash": "a4724bc6b6e52c7cf51ab19f90db021ab951b0fee274e5a8c6ce94296b876e19",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [

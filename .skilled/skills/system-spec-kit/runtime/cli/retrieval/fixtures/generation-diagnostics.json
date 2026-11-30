@@ -1,11 +1,11 @@
 {
   "counts": {
     "duplicate-phrase": 49,
-    "missing-frontmatter": 7462,
-    "ok": 21080,
+    "missing-frontmatter": 7463,
+    "ok": 21083,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 30172,
+  "documentsScanned": 30176,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "7de7e58f85635b3df6ca8c20985bc3e9fec3175ddcd229d0e127b41263832bcf",
+  "manifestHash": "a4724bc6b6e52c7cf51ab19f90db021ab951b0fee274e5a8c6ce94296b876e19",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 47294,
+      "ok": 47302,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -35578,6 +35578,12 @@
       "category": "missing-frontmatter",
       "line": 2,
       "path": ".skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/debug-delegation-scaffold-generator.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
+      "path": ".skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/decision-worklist.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
