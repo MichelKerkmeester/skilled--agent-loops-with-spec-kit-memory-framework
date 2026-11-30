@@ -197,6 +197,21 @@ fn io_06_f112_the_picker_windows_to_the_highlighted_bot() {
             "the first bot is still drawn: {row}"
         );
     }
+
+    // A body of one row gives its only row to the highlighted bot, so the bot Enter picks is the
+    // bot on screen.
+    state.size = Size { cols: 24, rows: 8 };
+    let rows = draw_frame(&state, 24, 8);
+    assert!(
+        rows[3].contains("bot12"),
+        "a body of one row does not draw the highlighted bot: {:?}",
+        rows[3]
+    );
+    assert!(
+        !rows[3].contains("choose a bot"),
+        "a body of one row draws the picker title instead of the bot: {:?}",
+        rows[3]
+    );
 }
 
 /// Typing in the composer puts the terminal cursor on the cell after the draft.

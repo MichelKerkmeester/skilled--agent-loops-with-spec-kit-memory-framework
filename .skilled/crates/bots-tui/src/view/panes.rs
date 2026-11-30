@@ -1190,6 +1190,40 @@ fn chat_title(state: &State, bot: Option<&BotId>, pane: PaneState, ellipsis: &st
     title
 }
 
+/// One picker row: the focus mark and the bot id when it is the highlighted bot, two spaces and
+/// the id otherwise.
+fn chat_picker_row(theme: &Theme, bot: &BotId, marked: bool, width: usize) -> Line<'static> {
+    let name = printable(&bot.0);
+    if marked {
+        // The reverse video marks the selected row, so the picker reads without colour.
+        return clip_spans(
+            vec![Span::styled(
+                format!("{} {name}", theme.focus_mark()),
+                Style::default().add_modifier(Modifier::REVERSED),
+            )],
+            width,
+            theme.ascii,
+        );
+    }
+    Line::from(clip(&format!("  {name}"), width, theme.ascii))
+}
+
+/// The row a body of one row gives the picker: the highlighted bot's own row, so the bot Enter
+/// picks is the bot on screen.
+fn chat_picker_row_title(state: &State, theme: &Theme, width: usize) -> Line<'static> {
+    let bots = chat_bots(state);
+    let Some(first) = bots.first() else {
+        return Line::from(clip(CHAT_NO_BOTS, width, theme.ascii));
+    };
+    let selected = state
+        .chat_view
+        .picker_selected
+        .as_ref()
+        .filter(|selected| bots.contains(*selected))
+        .unwrap_or(first);
+    chat_picker_row(theme, selected, true, width)
+}
+
 /// The picker's bot lines and the note under them, with the selected row marked.
 ///
 /// Only the window that holds the highlighted bot is built, so a list longer than the body keeps
@@ -1221,20 +1255,8 @@ fn chat_picker_lines(
     let end = start.saturating_add(visible).min(bots.len());
     let mut lines: Vec<Line<'static>> = Vec::new();
     for bot in bots.iter().take(end).skip(start) {
-        let name = printable(&bot.0);
-        if state.chat_view.picker_selected.as_ref() == Some(bot) {
-            // The reverse video marks the selected row, so the picker reads without colour.
-            lines.push(clip_spans(
-                vec![Span::styled(
-                    format!("{} {name}", theme.focus_mark()),
-                    Style::default().add_modifier(Modifier::REVERSED),
-                )],
-                width,
-                ascii,
-            ));
-        } else {
-            lines.push(Line::from(clip(&format!("  {name}"), width, ascii)));
-        }
+        let marked = state.chat_view.picker_selected.as_ref() == Some(bot);
+        lines.push(chat_picker_row(theme, bot, marked, width));
     }
     if note {
         lines.push(Line::from(""));
@@ -1684,7 +1706,17 @@ fn chat_pane(state: &State, theme: &Theme, area: Rect) -> (Body, Option<Composer
     // The composer takes the body's last rows, and its two rules take the rows around them.
     let window_rows = chat_window_rows(state);
     let drawn = chat_draft_drawn_rows(state);
-    let title = chat_title(state, bot, pane, ellipsis);
+    // A body of one row gives its only row to the picker's highlighted bot, so the bot Enter picks
+    // is the bot on screen.
+    let title = if mode == ChatMode::Picking && area.height == 1 {
+        chat_picker_row_title(state, theme, g.width)
+    } else {
+        Line::from(clip(
+            &chat_title(state, bot, pane, ellipsis),
+            g.width,
+            ascii,
+        ))
+    };
 
     let mut lines: Vec<Line<'static>> = Vec::new();
     let mut composer: Option<Composer> = None;
@@ -1752,7 +1784,7 @@ fn chat_pane(state: &State, theme: &Theme, area: Rect) -> (Body, Option<Composer
 
     (
         Body {
-            title: Line::from(clip(&title, g.width, ascii)),
+            title,
             lines,
             detail: chat_detail(state, bot, pane, DETAIL_WIDTH, ascii),
         },
