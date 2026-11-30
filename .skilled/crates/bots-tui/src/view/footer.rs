@@ -9,12 +9,13 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::style::Style;
+use ratatui::style::{Color, Style};
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
-use crate::keys::FooterLine;
+use crate::keys::{FooterLine, Row};
+use crate::model::RunState;
 use crate::state::State;
 use crate::theme::Theme;
 
@@ -29,11 +30,11 @@ pub const SEPARATOR: &str = " \u{b7} ";
 // 3. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// The labels one footer line draws, in table order so the shell's keys lead the list keys.
-pub fn labels(state: &State, line: FooterLine) -> Vec<&'static str> {
+/// The rows one footer line draws, in table order so the shell's keys lead the list keys.
+fn label_rows(state: &State, line: FooterLine) -> Vec<&'static Row> {
     let stack = crate::state::context_stack(state);
     let facts = crate::state::cond(state);
-    let mut found: Vec<&'static str> = Vec::new();
+    let mut found: Vec<&'static Row> = Vec::new();
     for row in crate::keys::rows() {
         if !stack.contains(&row.context) {
             continue;
@@ -44,38 +45,92 @@ pub fn labels(state: &State, line: FooterLine) -> Vec<&'static str> {
         if !crate::keys::row_holds(row, &facts) {
             continue;
         }
-        if found.contains(&row.label) {
+        if found.iter().any(|kept| kept.label == row.label) {
             continue;
         }
-        found.push(row.label);
+        found.push(row);
     }
     found
 }
 
-/// One footer line, holding only the whole labels that fit inside the width.
-pub fn key_line(state: &State, line: FooterLine, width: usize) -> String {
-    let mut drawn = String::new();
-    for label in labels(state, line) {
-        let candidate = if drawn.is_empty() {
-            label.to_string()
-        } else {
-            format!("{drawn}{SEPARATOR}{label}")
-        };
-        if UnicodeWidthStr::width(candidate.as_str()) > width {
-            break;
-        }
-        drawn = candidate;
-    }
-    drawn
+/// The labels one footer line draws, in table order so the shell's keys lead the list keys.
+pub fn labels(state: &State, line: FooterLine) -> Vec<&'static str> {
+    label_rows(state, line)
+        .into_iter()
+        .map(|row| row.label)
+        .collect()
 }
 
-/// The status row's text, the first stderr line with every control character made visible.
+/// The width a set of labels takes when drawn in the line's order.
+fn drawn_width(rows: &[&'static Row], kept: &[&'static str]) -> usize {
+    let text = rows
+        .iter()
+        .map(|row| row.label)
+        .filter(|label| kept.contains(label))
+        .collect::<Vec<&'static str>>()
+        .join(SEPARATOR);
+    UnicodeWidthStr::width(text.as_str())
+}
+
+/// One footer line, holding the whole labels that fit, kept by priority and drawn in the line's order.
+pub fn key_line(state: &State, line: FooterLine, width: usize) -> String {
+    let rows = label_rows(state, line);
+    let mut kept: Vec<&'static str> = Vec::new();
+    for priority in 1..=4u8 {
+        for row in &rows {
+            if crate::keys::label_priority(row) != priority {
+                continue;
+            }
+            let mut candidate = kept.clone();
+            candidate.push(row.label);
+            if drawn_width(&rows, &candidate) <= width {
+                kept = candidate;
+            }
+        }
+    }
+    rows.iter()
+        .map(|row| row.label)
+        .filter(|label| kept.contains(label))
+        .collect::<Vec<&'static str>>()
+        .join(SEPARATOR)
+}
+
+/// The rows in state working across every group of the last good Activity read.
+fn working_count(state: &State) -> usize {
+    state
+        .activity
+        .rows
+        .iter()
+        .flat_map(|group| group.rows.iter())
+        .filter(|row| row.state == RunState::Working)
+        .count()
+}
+
+/// The status row's text, the first of the failure line and the working count that applies.
 ///
 /// The row draws only the first line, so a runtime message cannot move the cursor.
 pub fn status_text(state: &State) -> String {
-    match &state.last_error {
+    if let Some(line) = &state.last_error {
+        return crate::theme::printable(line.text.lines().next().unwrap_or(""));
+    }
+    match state.activity.last_ok_at {
         None => String::new(),
-        Some(line) => crate::theme::printable(line.text.lines().next().unwrap_or("")),
+        Some(at) => format!(
+            "{} working{SEPARATOR}read {}",
+            working_count(state),
+            crate::view::header::age_label(state.now, at)
+        ),
+    }
+}
+
+/// The status row's colour, the error colour for a failure and the text colour otherwise.
+///
+/// A send's removal notice is not a failure, so it draws in the text colour.
+fn status_color(state: &State, theme: &Theme) -> Color {
+    match &state.last_error {
+        Some(line) if crate::state::is_notice(line) => theme.colors().text,
+        Some(_) => theme.colors().error,
+        None => theme.colors().text,
     }
 }
 
@@ -105,10 +160,10 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     }
 }
 
-/// Draws the status row, the newest failure or warning.
+/// Draws the status row, the newest failure or the working count with its read age.
 pub fn draw_status(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     frame.render_widget(
-        Paragraph::new(status_text(state)).style(Style::default().fg(theme.colors().error)),
+        Paragraph::new(status_text(state)).style(Style::default().fg(status_color(state, theme))),
         area,
     );
 }
@@ -166,16 +221,17 @@ mod tests {
         );
     }
 
-    /// A label that does not fit is dropped whole, and the line stops at the first one that does not.
+    /// A label that does not fit is dropped whole, and a later label still takes the room it leaves.
     #[test]
     fn key_line_drops_whole_labels() {
         let state = state_on(Tab::Activity);
         let line = |width: usize| key_line(&state, FooterLine::Two, width);
-        assert_eq!(line(16), "");
-        assert_eq!(line(24), "Ctrl+P/? commands");
-        assert_eq!(line(30), "Ctrl+P/? commands");
-        assert_eq!(line(31), "Ctrl+P/? commands \u{b7} Ctrl+C exit");
-        assert_eq!(line(44), "Ctrl+P/? commands \u{b7} Ctrl+C exit");
+        assert_eq!(line(10), "");
+        assert_eq!(line(16), "Ctrl+D exit");
+        assert_eq!(line(24), "Ctrl+D exit");
+        assert_eq!(line(30), "Ctrl+C exit \u{b7} Ctrl+D exit");
+        assert_eq!(line(31), "Ctrl+P/? commands \u{b7} Ctrl+D exit");
+        assert_eq!(line(44), "Ctrl+P/? commands \u{b7} Ctrl+D exit");
         assert_eq!(
             line(45),
             "Ctrl+P/? commands \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"

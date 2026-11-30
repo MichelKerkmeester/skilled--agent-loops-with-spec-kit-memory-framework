@@ -32,3 +32,252 @@ mod states;
 mod support;
 #[path = "panes/wide.rs"]
 mod wide;
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: ASCII Frame Sweep
+// ───────────────────────────────────────────────────────────────────
+
+// The whole frame under `--ascii`, swept for a byte at or above 0x80.
+
+use bots_tui::state::{
+    BotId, ChatMode, Overlay, Palette, Payload, Phase, Size, State, Surface, Tab,
+};
+use bots_tui::view::header;
+use bots_tui::Options;
+use unicode_width::UnicodeWidthStr;
+
+use support::*;
+
+/// The states the sweep draws, each named so a failure says which one broke.
+fn ascii_cases() -> Vec<(&'static str, State)> {
+    let mut cases: Vec<(&'static str, State)> = Vec::new();
+
+    let mut activity = base(80, 24, Tab::Activity);
+    land(&mut activity, Payload::Inbox(inbox_fixture()));
+    land(&mut activity, Payload::Activity(activity_fixture()));
+    cases.push(("activity", activity));
+
+    let mut inbox = base(80, 24, Tab::Inbox);
+    land(&mut inbox, Payload::Inbox(inbox_fixture()));
+    cases.push(("inbox", inbox));
+
+    let mut routines = base(80, 24, Tab::Routines);
+    land(&mut routines, Payload::Inbox(inbox_fixture()));
+    land(&mut routines, Payload::Routines(routines_fixture()));
+    cases.push(("routines", routines));
+
+    let mut chat = base(80, 24, Tab::Chat);
+    land(&mut chat, Payload::Inbox(inbox_fixture()));
+    chat.chat_view.bot = Some(BotId("hello".to_string()));
+    land(&mut chat, Payload::Chat(chat_fixture()));
+    // A payload carries whatever the bot wrote, so the sweep needs one that is not ASCII.
+    chat.chat.rows.messages[0].text = "caf\u{e9} \u{1f680}".to_string();
+    cases.push(("chat", chat.clone()));
+
+    let mut typing = chat;
+    typing.chat_view.mode = ChatMode::Typing;
+    typing.chat_view.draft = "caf\u{e9} \u{1f680}".to_string();
+    cases.push(("chat typing", typing));
+
+    let mut palette = base(80, 24, Tab::Activity);
+    land(&mut palette, Payload::Inbox(inbox_fixture()));
+    land(&mut palette, Payload::Activity(activity_fixture()));
+    palette.palette = Some(Palette::default());
+    cases.push(("palette", palette));
+
+    let mut prompt = base(80, 24, Tab::Inbox);
+    land(&mut prompt, Payload::Inbox(inbox_fixture()));
+    let item = inbox_fixture()
+        .into_iter()
+        .next()
+        .expect("the inbox fixture holds an item");
+    prompt.overlay = Some(Overlay {
+        item_id: item.id.clone(),
+        options: item.options.clone(),
+        item,
+        phase: Phase::Idle,
+        buffer: String::new(),
+    });
+    cases.push(("approval prompt", prompt));
+
+    cases
+}
+
+/// Asserts every byte of every drawn row is below 0x80, naming the case and the row.
+fn assert_ascii(name: &str, cols: u16, rows: u16, drawn: &[String]) {
+    for (y, row) in drawn.iter().enumerate() {
+        if let Some(bad) = row.chars().find(|c| !c.is_ascii()) {
+            panic!("{name} at {cols}x{rows} row {y} draws {bad:?} in {row:?}");
+        }
+    }
+}
+
+/// Every drawn cell of an ASCII frame is a byte below 0x80, on every tab and every panel.
+#[test]
+fn io_32_f114_every_byte_under_ascii_is_below_0x80() {
+    let ascii = Options {
+        ascii: true,
+        ..Options::default()
+    };
+    for (name, mut state) in ascii_cases() {
+        for (cols, rows) in [(80u16, 24u16), (24u16, 8u16)] {
+            state.size = Size { cols, rows };
+            let drawn = draw_frame(&state, cols, rows, ascii);
+            assert_ascii(name, cols, rows, &drawn);
+        }
+    }
+    // The too-small line holds a separator, so the sweep covers that path too.
+    let mut small = base(23, 8, Tab::Activity);
+    small.size = Size { cols: 23, rows: 8 };
+    let drawn = draw_frame(&small, 23, 8, ascii);
+    assert_ascii("too small", 23, 8, &drawn);
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Small Frame Sweep
+// ───────────────────────────────────────────────────────────────────
+
+// Between the size floor and the mockup size no frame part hides.
+
+/// The five sizes between the size floor and the mockup size.
+const SIZES: [(u16, u16); 5] = [(24, 8), (30, 10), (40, 12), (60, 16), (80, 24)];
+
+/// The four tabs and the bracketed label the tab row must hold for each.
+const TAB_LABELS: [(Tab, &str); 4] = [
+    (Tab::Activity, "[1 Activity]"),
+    (Tab::Inbox, "[2 Inbox]"),
+    (Tab::Routines, "[3 Routines]"),
+    (Tab::Chat, "[4 Chat]"),
+];
+
+/// The frame row the banner draws on, four rows above the last one.
+fn banner_row(rows: u16) -> usize {
+    usize::from(rows).saturating_sub(4)
+}
+
+/// The tab row, the header flag and the chat composer all stay drawn at every size.
+#[test]
+fn io_32_f113_no_frame_part_hides_between_24_by_8_and_80_by_24() {
+    for (cols, rows) in SIZES {
+        let size = format!("{cols}x{rows}");
+        for (tab, label) in TAB_LABELS {
+            let state = base(cols, rows, tab);
+            let drawn = draw_frame(&state, cols, rows, Options::default());
+            assert!(
+                drawn[1].contains(label),
+                "the tab row hides {label} at {size} on the {tab:?} tab: {:?}",
+                drawn[1]
+            );
+        }
+    }
+
+    for (cols, rows) in SIZES {
+        let size = format!("{cols}x{rows}");
+        let mut state = base(cols, rows, Tab::Activity);
+        fail(&mut state, Surface::Status);
+        let drawn = draw_frame(&state, cols, rows, Options::default());
+        let header = drawn[0].trim_end();
+        assert!(
+            header.ends_with("status failed"),
+            "the header row does not end with the flag at {size}: {header:?}"
+        );
+        let title = header::title(&state);
+        let flag = header::flag(&state).expect("a failed status read draws a flag");
+        let both =
+            UnicodeWidthStr::width(title.as_str()) + 1 + UnicodeWidthStr::width(flag.as_str());
+        if both > usize::from(cols) {
+            assert_eq!(
+                header.trim(),
+                "status failed",
+                "the header row keeps part of the title beside the flag at {size}: {header:?}"
+            );
+        }
+    }
+
+    for (cols, rows) in SIZES {
+        let size = format!("{cols}x{rows}");
+        let mut state = base(cols, rows, Tab::Chat);
+        land(&mut state, Payload::Inbox(inbox_fixture()));
+        state.chat_view.bot = Some(BotId("hello".to_string()));
+        land(&mut state, Payload::Chat(chat_fixture()));
+        state.chat_view.mode = ChatMode::Typing;
+        state.chat_view.draft = "zq7".to_string();
+        let drawn = draw_frame(&state, cols, rows, Options::default());
+        let banner = banner_row(rows);
+        assert!(
+            (3..banner).any(|y| drawn[y].contains("zq7")),
+            "the composer row hides the draft at {size}: {:?}",
+            &drawn[3..banner]
+        );
+    }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Composer Rules
+// ───────────────────────────────────────────────────────────────────
+
+// A tall body frames the composer with two rules, and a short one keeps the bare row.
+
+/// The chat state the composer rule test draws: a chosen bot with its transcript landed.
+fn composer_state(cols: u16, rows: u16) -> State {
+    let mut state = base(cols, rows, Tab::Chat);
+    land(&mut state, Payload::Inbox(inbox_fixture()));
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    land(&mut state, Payload::Chat(chat_fixture()));
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "zq7".to_string();
+    state
+}
+
+/// The row holding the draft, so the rows around it can be read.
+fn draft_row(drawn: &[String]) -> usize {
+    drawn
+        .iter()
+        .position(|row| row.contains("zq7"))
+        .expect("the composer draws the draft")
+}
+
+/// In a body of six rows or more the composer sits between two rules, the top one titled with the bot.
+#[test]
+fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
+    let state = composer_state(80, 24);
+    let drawn = draw_frame(&state, 80, 24, Options::default());
+    let row = draft_row(&drawn);
+    assert!(
+        drawn[row].starts_with("> zq7"),
+        "the composer row does not start with the prompt: {:?}",
+        drawn[row]
+    );
+    let top = format!("\u{2500}\u{2500} hello {}", "\u{2500}".repeat(71));
+    assert_eq!(drawn[row - 1], top, "the top rule");
+    assert_eq!(drawn[row + 1], "\u{2500}".repeat(80), "the bottom rule");
+
+    // Under --ascii the same three rows draw with the fallback glyph and no byte at or above 0x80.
+    let ascii = Options {
+        ascii: true,
+        ..Options::default()
+    };
+    let drawn = draw_frame(&state, 80, 24, ascii);
+    let row = draft_row(&drawn);
+    assert!(
+        drawn[row - 1].starts_with("-- hello -"),
+        "the ascii top rule: {:?}",
+        drawn[row - 1]
+    );
+    for line in &drawn[row - 1..=row + 1] {
+        assert!(
+            line.is_ascii(),
+            "an ascii composer row draws a byte at or above 0x80: {line:?}"
+        );
+    }
+
+    // A body of one row keeps today's bare row and draws no rule.
+    let state = composer_state(24, 8);
+    let drawn = draw_frame(&state, 24, 8, Options::default());
+    let row = draft_row(&drawn);
+    assert!(
+        drawn[row].starts_with("[hello] > "),
+        "the short body does not keep the bare composer row: {:?}",
+        drawn[row]
+    );
+}

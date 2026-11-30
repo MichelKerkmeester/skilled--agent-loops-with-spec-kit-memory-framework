@@ -70,6 +70,8 @@ This phase closes the eleven deferred screen findings, so the chat tab holds its
 
 Not delivered yet. Z4 fills this section after the build.
 
+Base: 1f9668be83d948eb9bcb7e33b76e5948fa90cbc3
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
@@ -78,6 +80,11 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 |---|-----------|----------|
 | 1 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 2 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
+| 3 | `tests/chat/support.rs` changed, a test file outside the Files list | Holding the picker selection as a `BotId` and the send as a `ChatSending` stopped that support file compiling, so it took the smallest edit with the same intent |
+| 4 | The packet copy of `design/mockups.md` now matches the crate copy in full | It was already behind the crate copy at the base, carrying the numbered prompt list of the trust-gates phase. The first frame this phase changed was synced by copying the whole crate file over it |
+| 5 | The pty title test asserts the waiting count the fixture lists, which is 2 | The fixture prints the same inbox payload on every read, so no read lists one open item. The unit test of `title_text` covers the `1` case |
+| 6 | The compact panel form of the parity design is not built | No compact form exists in the crate yet, so the palette stays bordered at every height and its border carries the count |
+| 7 | The palette frame and the chat frame grammar in the design files were redrawn by a docs-only worker, and the palette now blanks the whole body behind it | No test read either part, so both still showed the old screen, and the taller palette let the pane title leak beside its border |
 <!-- /ANCHOR:how-delivered -->
 
 ---

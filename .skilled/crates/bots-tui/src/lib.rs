@@ -30,6 +30,7 @@ pub mod view;
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use std::ffi::OsStr;
 use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -56,6 +57,8 @@ pub struct Args {
     pub mono: bool,
     /// Draw with ASCII glyphs only.
     pub ascii: bool,
+    /// Ring the terminal bell when a read finds more open inbox items than the read before.
+    pub bell: bool,
     /// Print the version line and leave.
     pub version: bool,
 }
@@ -81,6 +84,23 @@ impl Args {
             ascii: self.ascii,
         }
     }
+
+    /// Adds mono when the environment asks for it, keeping a `--mono` already parsed.
+    ///
+    /// The environment can only add mono, so a flag on argv survives an empty `NO_COLOR`.
+    pub fn with_env_mono(mut self, no_color: Option<&OsStr>, term: Option<&OsStr>) -> Args {
+        self.mono = self.mono || env_mono(no_color, term);
+        self
+    }
+}
+
+/// Whether the environment asks for mono.
+///
+/// `NO_COLOR` asks for it when it is set to a value that is not empty, and `TERM` asks for it
+/// when it is `dumb`.
+pub fn env_mono(no_color: Option<&OsStr>, term: Option<&OsStr>) -> bool {
+    let no_color = no_color.is_some_and(|value| !value.is_empty());
+    no_color || term == Some(OsStr::new("dumb"))
 }
 
 /// The one line `--version` prints.
@@ -94,8 +114,8 @@ pub fn version_line() -> String {
 
 /// Parses argv into the arguments the loop needs.
 ///
-/// The binary reads no environment variable. The `bots ui` verb reads the no-colour setting
-/// and passes `--mono`, so every flag here comes from argv alone.
+/// Parsing reads no environment variable, so every flag here comes from argv alone. The binary
+/// adds mono from `NO_COLOR` and `TERM` after parsing, in `main_with_env`.
 ///
 /// # Errors
 ///
@@ -112,6 +132,7 @@ pub fn parse_args(argv: &[String]) -> Result<Args, String> {
             }
             "--mono" => args.mono = true,
             "--ascii" => args.ascii = true,
+            "--bell" => args.bell = true,
             "--version" => args.version = true,
             other => return Err(format!("unknown option: {other}")),
         }
@@ -170,6 +191,7 @@ pub fn run(args: Args) -> i32 {
         Box::new(event::TerminalEvents::new(Box::new(event::SystemClock))),
         cli::Program::production(&args.skilled_tree, &args.repo),
         args.options(),
+        args.bell,
     );
 
     drop(terminal);
@@ -179,6 +201,14 @@ pub fn run(args: Args) -> i32 {
 
 /// The whole binary, from argv to exit code.
 pub fn main_with(argv: &[String]) -> i32 {
+    main_with_env(argv, None, None)
+}
+
+/// The whole binary, from argv and the two environment values to exit code.
+///
+/// The environment is passed in rather than read here, so a test can name it. It can only add
+/// mono, and only on the path that runs the screen.
+pub fn main_with_env(argv: &[String], no_color: Option<&OsStr>, term: Option<&OsStr>) -> i32 {
     match parse_args(argv) {
         Ok(args) => {
             if args.version {
@@ -187,13 +217,13 @@ pub fn main_with(argv: &[String]) -> i32 {
                 let _ = writeln!(std::io::stdout(), "{}", version_line());
                 0
             } else {
-                run(args)
+                run(args.with_env_mono(no_color, term))
             }
         }
         Err(message) => {
             eprintln!("bots-ui: {message}");
             eprintln!(
-                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] | --version"
+                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] | --version"
             );
             2
         }
@@ -251,6 +281,23 @@ mod args {
         let options = parsed.options();
         assert!(options.ascii);
         assert!(theme::Theme::new(&options).ascii);
+    }
+
+    #[test]
+    fn bell_flag_is_off_until_argv_asks_for_it() {
+        let quiet = parse_args(&strings(&["--repo", "/r", "--skilled-tree", "/s"]))
+            .expect("the flags parse");
+        assert!(!quiet.bell);
+
+        let ringing = parse_args(&strings(&[
+            "--repo",
+            "/r",
+            "--skilled-tree",
+            "/s",
+            "--bell",
+        ]))
+        .expect("the flags parse");
+        assert!(ringing.bell);
     }
 
     #[test]

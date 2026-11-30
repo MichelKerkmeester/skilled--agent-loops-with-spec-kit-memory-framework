@@ -582,7 +582,8 @@ pub const CHAT_ROWS: &[Row] = &[
 /// The SHELL_ROWS rows that come before the chat rows: the main context's tab and palette keys, ahead of its two quit keys.
 const SHELL_SPLIT: usize = 8;
 
-/// The entry lines the palette panel shows at its full height, so the reducer's scroll and the drawn window agree.
+/// The entry lines the palette panel drew while it was capped at eight rows, kept because the design docs name it.
+/// The panel now takes the body's height, so the scroll reads `state::palette_visible` instead.
 pub const PALETTE_LINES: usize = 4;
 
 // ───────────────────────────────────────────────────────────────────
@@ -844,6 +845,18 @@ pub fn palette_entries() -> Vec<&'static Row> {
 /// Whether every condition a row carries holds, so the footer draws only the rows whose conditions hold.
 pub fn row_holds(row: &Row, cond: &Cond) -> bool {
     row.when.iter().all(|when| when_holds(*when, cond))
+}
+
+/// The order a footer line keeps a label in: the exit key first, the palette key next, the other ways out, then the rest.
+pub fn label_priority(row: &Row) -> u8 {
+    match row.label {
+        "Ctrl+D exit" => 1,
+        "Ctrl+P/? commands" | "? help" => 2,
+        _ => match row.action {
+            Action::Close | Action::Quit => 3,
+            _ => 4,
+        },
+    }
 }
 
 /// The palette's entries whose label contains the filter, in table order so typing narrows the list without reordering it.
@@ -1389,7 +1402,7 @@ mod tests {
             ..crate::state::State::default()
         };
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
-        let count = palette_filtered("").len();
+        let count = crate::state::palette_listed(&state).len();
 
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Down));
         let palette = state.palette.as_ref().expect("the palette is open");
@@ -1401,7 +1414,7 @@ mod tests {
         let palette = state.palette.as_ref().expect("the palette is open");
         assert_eq!(palette.selected, count - 1);
         assert!(palette.scroll <= palette.selected);
-        assert!(palette.selected < palette.scroll + PALETTE_LINES);
+        assert!(palette.selected < palette.scroll + crate::state::palette_visible(&state));
 
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Up));
         let palette = state.palette.as_ref().expect("the palette is open");

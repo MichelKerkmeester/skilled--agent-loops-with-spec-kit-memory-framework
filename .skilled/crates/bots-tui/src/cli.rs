@@ -149,6 +149,37 @@ fn scope_word(scope: Scope) -> &'static str {
     }
 }
 
+/// One argument as a shell word, quoted only when it has to be.
+///
+/// A word of ASCII letters, digits and the punctuation a path or a flag carries is written
+/// bare. Any other word is wrapped in single quotes, with each single quote inside it written
+/// as `'\''`, so the whole line can be pasted back into a shell unchanged.
+fn shell_word(argument: &str) -> String {
+    let bare = !argument.is_empty()
+        && argument
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || "-_./:@=+,%".contains(c));
+    if bare {
+        argument.to_string()
+    } else {
+        format!("'{}'", argument.replace('\'', r"'\''"))
+    }
+}
+
+/// The command that re-runs one write, as the operator would type it.
+///
+/// The program's own leading arguments are dropped, so the line names the `bots` verb and its
+/// arguments rather than the interpreter that runs them.
+fn rerun_command(program: &Program, argv: &[String]) -> String {
+    let mut words = vec!["bots".to_string()];
+    words.extend(
+        argv.iter()
+            .skip(program.leading.len())
+            .map(|argument| shell_word(argument)),
+    );
+    words.join(" ")
+}
+
 /// Builds the one command every call starts from.
 ///
 /// The environment is inherited unchanged, so the child reads the same
@@ -275,7 +306,7 @@ where
             ),
         }),
         Stop::Cancel => Err(ReadError {
-            kind: FailKind::Timeout,
+            kind: FailKind::Cancelled,
             line: format!("bots-ui: {verb} stopped at quit"),
         }),
         Stop::Exited(0) => match parse(&stdout) {
@@ -353,7 +384,8 @@ pub fn chat_transcript(
 /// # Errors
 ///
 /// Returns an error when the child does not start or exits non-zero. A write that passes its
-/// deadline or sees the quit flag set fails with a line that says it may have landed.
+/// deadline or sees the quit flag set fails with a line that says it may have landed and names
+/// the command that re-runs it.
 #[allow(clippy::zombie_processes)]
 pub fn answer(
     program: &Program,
@@ -393,8 +425,9 @@ pub fn answer(
             kind: FailKind::Timeout,
             refusal: None,
             line: format!(
-                "bots-ui: answer timed out after {}s, it may have landed",
-                program.answer_timeout.as_secs()
+                "bots-ui: answer timed out after {}s, it may have landed. Re-run: {}",
+                program.answer_timeout.as_secs(),
+                rerun_command(program, &argv)
             ),
         }),
         Stop::Exited(code) => {

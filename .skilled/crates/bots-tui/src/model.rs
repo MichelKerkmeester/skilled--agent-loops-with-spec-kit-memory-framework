@@ -18,16 +18,19 @@ use crate::state::{BotId, EpochMs, ItemId};
 
 /// The `status --json` payload.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
 pub struct StatusPayload {
     /// The payload contract major.
     #[serde(default = "contract_one")]
     pub version: u32,
     /// When the index was built.
+    #[serde(default)]
     pub built_at: Option<String>,
     /// When the index was last updated, the field the header ages.
+    #[serde(default)]
     pub updated_at: Option<String>,
     /// Whether the index is stale.
+    #[serde(default)]
     pub stale: bool,
     /// One row per bot.
     pub rows: Vec<StatusRow>,
@@ -53,7 +56,7 @@ pub struct StatusRow {
 
 /// The `activity --json` payload.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
 pub struct ActivityPayload {
     /// The payload contract major.
     #[serde(default = "contract_one")]
@@ -96,7 +99,7 @@ pub struct ActivityRow {
 
 /// The `inbox --json` payload.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
 pub struct InboxPayload {
     /// The payload contract major.
     #[serde(default = "contract_one")]
@@ -142,7 +145,7 @@ pub struct Grant {
 
 /// The `routines --json` payload.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
 pub struct RoutinesPayload {
     /// The payload contract major.
     #[serde(default = "contract_one")]

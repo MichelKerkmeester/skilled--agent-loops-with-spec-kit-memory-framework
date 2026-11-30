@@ -106,7 +106,7 @@ Failed
   ✗ nightly-report   failed      4m ago
 Recurring
 ! 2 pending approvals · Alt+2 → inbox
-
+1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
 Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
 ```
@@ -151,7 +151,7 @@ Recurring                                                               │
                                                                         │
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
-
+1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
 Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
 ```
@@ -486,7 +486,7 @@ Activity
 
 
 
-
+0 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
 Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
 ```
@@ -531,7 +531,7 @@ Activity                                                                │Detai
                                                                         │
                                                                         │
 
-
+0 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
 Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
 ```
@@ -1398,7 +1398,7 @@ bots · 4 bots · index 12s ago
  │ status   ready                                                             │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
+1 working · read 0s ago
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
@@ -1443,7 +1443,7 @@ bots · 4 bots · index 12s ago
 
 
 
-
+1 working · read 0s ago
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
@@ -1474,7 +1474,7 @@ bots · 4 bots · index 12s ago
  │ status   typing · single-key shortcuts paused                              │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
+1 working · read 0s ago
 type answer · Enter send · Bksp delete · Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
@@ -1519,7 +1519,7 @@ bots · 4 bots · index 12s ago
 
 
 
-
+1 working · read 0s ago
 type answer · Enter send · Bksp delete · Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
@@ -1550,7 +1550,7 @@ bots · 4 bots · index 12s ago
  │ status   sending…  keys locked                                             │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
+1 working · read 0s ago
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
@@ -1595,7 +1595,7 @@ bots · 4 bots · index 12s ago
 
 
 
-
+1 working · read 0s ago
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
@@ -1702,7 +1702,7 @@ bots · 4 bots · index 12s ago
  │ status   This item is no longer open. Esc closes.                          │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
+1 working · read 0s ago
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
@@ -1747,7 +1747,7 @@ bots · 4 bots · index 12s ago
 
 
 
-
+1 working · read 0s ago
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
@@ -1836,7 +1836,7 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 bots · 4 bots · index 12s ago
   1 Activity  [2 Inbox]  3 Routines   4 Chat
 ────────────────────────────────────────────────────────────────────────────────
- ┌ Approval ──────────────────────────────────────────────────────────────────┐
+ ┌ Question ──────────────────────────────────────────────────────────────────┐
  │ digest · open · 9m ago                                                     │
  │                                                                            │
  │ Which channel?                                                             │
@@ -1854,7 +1854,7 @@ bots · 4 bots · index 12s ago
  │ status   ready                                                             │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
+1 working · read 0s ago
 ↑↓ move · 1-9 pick · t type · n deny · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
@@ -1873,7 +1873,7 @@ bots · 4 bots · index 12s ago
 
 
 
-          ┌ Approval ────────────────────────────────────────────────────────────────────────────────────────┐
+          ┌ Question ────────────────────────────────────────────────────────────────────────────────────────┐
           │ digest · open · 9m ago                                                                           │
           │                                                                                                  │
           │ Which channel?                                                                                   │
@@ -1899,7 +1899,7 @@ bots · 4 bots · index 12s ago
 
 
 
-
+1 working · read 0s ago
 ↑↓ move · 1-9 pick · t type · n deny · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
@@ -1912,23 +1912,23 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 bots · 4 bots · index 12s ago
   1 Activity  [2 Inbox]  3 Routines   4 Chat
 ────────────────────────────────────────────────────────────────────────────────
-
-
-
-
- ┌ Commands ──────────────────────────────────────────────────────────────────┐
+ ┌ Commands ────────────────────────────────────────────────────────── 1 of 2 ┐
  │ > ex                                                                       │
  │                                                                            │
- │   Ctrl+C exit                                                              │
+ │ › Ctrl+C exit                                                              │
  │   Ctrl+D exit                                                              │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
-
-
-
-
-
 
 
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
@@ -1941,39 +1941,39 @@ Ctrl+C close · Ctrl+D exit
 bots · 4 bots · index 12s ago
   1 Activity  [2 Inbox]  3 Routines   4 Chat
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-
-
-
-
-
-
-
-
-
-
-
-
-          ┌ Commands ────────────────────────────────────────────────────────────────────────────────────────┐
+          ┌ Commands ──────────────────────────────────────────────────────────────────────────────── 1 of 2 ┐
           │ > ex                                                                                             │
           │                                                                                                  │
-          │   Ctrl+C exit                                                                                    │
+          │ › Ctrl+C exit                                                                                    │
           │   Ctrl+D exit                                                                                    │
           │                                                                                                  │
           │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
           └──────────────────────────────────────────────────────────────────────────────────────────────────┘
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
@@ -2020,7 +2020,7 @@ Expired items stay listed and cannot be answered.
 
 
 ! 1 pending approval · Alt+2 → inbox
-
+1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
 Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
 ```
@@ -2065,7 +2065,7 @@ Expired items stay listed and cannot be answered.                       │at   
                                                                         │
                                                                         │
 ! 1 pending approval · Alt+2 → inbox
-
+1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
 Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
 ```

@@ -10,7 +10,7 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::style::{Modifier, Style};
+use ratatui::style::{Color, Modifier, Style};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
@@ -20,8 +20,9 @@ use crate::model::{
     parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, RunState,
 };
 use crate::state::{
-    activity_key, chat_bots, chat_unanswered, chat_window, ActivityKey, BotId, ChatLine, ChatMode,
-    EpochMs, Outcome, PaneState, State, Tab,
+    activity_key, chat_bots, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
+    chat_unanswered, chat_window, chat_window_rows, elapsed_label, wrap_draft, ActivityKey, BotId,
+    ChatLine, ChatMode, EpochMs, Outcome, PaneState, State, Tab,
 };
 use crate::theme::{marker, printable, state_color, Theme};
 use crate::view::{banner, header, window_start};
@@ -126,6 +127,18 @@ struct Body {
     lines: Vec<Line<'static>>,
     /// The detail lines, drawn from the body's first row when the body is wide.
     detail: Vec<Line<'static>>,
+}
+
+/// The chat composer's rows and, in a tall body, the two rules that frame them.
+struct Composer {
+    /// The rule above the composer, titled with the bot id, drawn only in a tall body.
+    top: Option<Line<'static>>,
+    /// The composer's own rows, the last of which carries the caret.
+    lines: Vec<Line<'static>>,
+    /// The column the caret sits at on the last row, one cell after the last draft character.
+    caret: usize,
+    /// The rule below the composer, drawn only in a tall body.
+    bottom: Option<Line<'static>>,
 }
 
 /// Where one pane's title, list window and detail column sit inside the body band.
@@ -299,7 +312,17 @@ fn geometry(area: Rect) -> Geometry {
 }
 
 /// Draws one pane body and returns the number of list lines it built.
-fn paint(frame: &mut Frame, area: Rect, theme: &Theme, body: Body) -> usize {
+///
+/// The composer keeps the body's last row at every height, so the rows above it give way to it.
+/// A caret names the cell the terminal cursor sits on, which is the end of the composer's last row.
+fn paint(
+    frame: &mut Frame,
+    area: Rect,
+    theme: &Theme,
+    body: Body,
+    composer: Option<Composer>,
+    caret: bool,
+) -> usize {
     let Body {
         title,
         lines,
@@ -308,12 +331,40 @@ fn paint(frame: &mut Frame, area: Rect, theme: &Theme, body: Body) -> usize {
     let count = lines.len();
     let g = geometry(area);
     let colors = theme.colors();
+    let has_composer = composer.is_some();
+    // A framed composer takes its own rows and the two rules around them.
+    let framed = composer
+        .as_ref()
+        .is_some_and(|composer| composer.top.is_some());
+    let rows = composer
+        .as_ref()
+        .map_or(0, |composer| composer.lines.len())
+        .max(1);
+    let taken = rows + if framed { 2 } else { 0 };
+    let composer_row = area
+        .y
+        .saturating_add(area.height.saturating_sub(1))
+        .saturating_sub(u16::from(framed));
+    let list = if has_composer {
+        Rect {
+            height: g
+                .list
+                .height
+                .saturating_sub(u16::try_from(taken).unwrap_or(u16::MAX)),
+            ..g.list
+        }
+    } else {
+        g.list
+    };
     let title = clip_spans(title.spans, g.width, theme.ascii);
-    frame.render_widget(
-        Paragraph::new(title),
-        Rect::new(area.x, area.y, g.list.width, 1),
-    );
-    frame.render_widget(Paragraph::new(lines), g.list);
+    // A one-row body holds the composer alone, so the title gives way to it.
+    if !has_composer || area.height > 1 {
+        frame.render_widget(
+            Paragraph::new(title),
+            Rect::new(area.x, area.y, g.list.width, 1),
+        );
+    }
+    frame.render_widget(Paragraph::new(lines), list);
     if let Some(column) = g.rule {
         let rule = if theme.ascii { "|" } else { "\u{2502}" };
         let buffer = frame.buffer_mut();
@@ -326,6 +377,41 @@ fn paint(frame: &mut Frame, area: Rect, theme: &Theme, body: Body) -> usize {
     }
     if let Some(rect) = g.detail {
         frame.render_widget(Paragraph::new(detail), rect);
+    }
+    if let Some(composer) = composer {
+        let Composer {
+            top,
+            lines,
+            caret: column,
+            bottom,
+        } = composer;
+        let height = u16::try_from(lines.len()).unwrap_or(u16::MAX).max(1);
+        let first = composer_row.saturating_sub(height.saturating_sub(1));
+        if let Some(top) = top {
+            frame.render_widget(
+                Paragraph::new(top),
+                Rect::new(area.x, first.saturating_sub(1), g.list.width, 1),
+            );
+        }
+        frame.render_widget(
+            Paragraph::new(lines),
+            Rect::new(area.x, first, g.list.width, height),
+        );
+        if let Some(bottom) = bottom {
+            frame.render_widget(
+                Paragraph::new(bottom),
+                Rect::new(area.x, composer_row.saturating_add(1), g.list.width, 1),
+            );
+        }
+        // A caret with no cell of its own stays hidden, so it never lands on another pane's row.
+        if caret && composer_row < area.y.saturating_add(area.height) {
+            let x = area
+                .x
+                .saturating_add(u16::try_from(column).unwrap_or(u16::MAX));
+            if x < area.x.saturating_add(g.list.width) {
+                frame.set_cursor_position((x, composer_row));
+            }
+        }
     }
     count
 }
@@ -376,13 +462,18 @@ fn stale_title(state: &State, pane: &Pane, last_ok_at: Option<EpochMs>) -> Strin
 
 /// Draws the active tab's pane into the body and returns the list lines it built.
 pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) -> usize {
-    let body = match state.active_tab {
-        Tab::Activity => activity_pane(state, theme, area),
-        Tab::Inbox => inbox_pane(state, theme, area),
-        Tab::Routines => routines_pane(state, theme, area),
+    let (body, composer) = match state.active_tab {
+        Tab::Activity => (activity_pane(state, theme, area), None),
+        Tab::Inbox => (inbox_pane(state, theme, area), None),
+        Tab::Routines => (routines_pane(state, theme, area), None),
         Tab::Chat => chat_pane(state, theme, area),
     };
-    paint(frame, area, theme, body)
+    // The caret marks where typing lands, so an open overlay or palette keeps it hidden.
+    let caret = composer.is_some()
+        && state.chat_view.mode == ChatMode::Typing
+        && state.overlay.is_none()
+        && state.palette.is_none();
+    paint(frame, area, theme, body, composer, caret)
 }
 
 /// The activity groups that hold at least one row, in payload order.
@@ -1085,8 +1176,11 @@ fn chat_title(state: &State, bot: Option<&BotId>, pane: PaneState, ellipsis: &st
         printable(&bot.0),
         count(state.chat.rows.messages.len(), "message", "messages")
     );
-    if state.chat_view.sending.is_some() {
-        title.push_str(&format!(" \u{b7} sending{ellipsis}"));
+    if let Some(sending) = state.chat_view.sending_to_chosen() {
+        title.push_str(&format!(
+            " \u{b7} sending{ellipsis} {}",
+            elapsed_label(state.now - sending.started_at)
+        ));
     }
     if pane == PaneState::Stale {
         if let Some(at) = state.chat.last_ok_at {
@@ -1097,16 +1191,38 @@ fn chat_title(state: &State, bot: Option<&BotId>, pane: PaneState, ellipsis: &st
 }
 
 /// The picker's bot lines and the note under them, with the selected row marked.
-fn chat_picker_lines(state: &State, theme: &Theme, width: usize) -> Vec<Line<'static>> {
+///
+/// Only the window that holds the highlighted bot is built, so a list longer than the body keeps
+/// the selection on screen and costs the same as a short one.
+fn chat_picker_lines(
+    state: &State,
+    theme: &Theme,
+    width: usize,
+    list_rows: usize,
+) -> Vec<Line<'static>> {
     let ascii = theme.ascii;
     let bots = chat_bots(state);
     if bots.is_empty() {
         return vec![Line::from(clip(CHAT_NO_BOTS, width, ascii))];
     }
+    // The blank row and the note take two rows, so a body that short draws bot rows alone.
+    let (visible, note) = if list_rows >= 3 {
+        (list_rows - 2, true)
+    } else {
+        (list_rows, false)
+    };
+    let selected = state
+        .chat_view
+        .picker_selected
+        .as_ref()
+        .and_then(|selected| bots.iter().position(|bot| bot == selected))
+        .unwrap_or(0);
+    let start = window_start(selected, 0, visible);
+    let end = start.saturating_add(visible).min(bots.len());
     let mut lines: Vec<Line<'static>> = Vec::new();
-    for (index, bot) in bots.iter().enumerate() {
+    for bot in bots.iter().take(end).skip(start) {
         let name = printable(&bot.0);
-        if index == state.chat_view.picker_selected {
+        if state.chat_view.picker_selected.as_ref() == Some(bot) {
             // The reverse video marks the selected row, so the picker reads without colour.
             lines.push(clip_spans(
                 vec![Span::styled(
@@ -1120,8 +1236,10 @@ fn chat_picker_lines(state: &State, theme: &Theme, width: usize) -> Vec<Line<'st
             lines.push(Line::from(clip(&format!("  {name}"), width, ascii)));
         }
     }
-    lines.push(Line::from(""));
-    lines.push(Line::from(clip(PICKER_NOTE, width, ascii)));
+    if note {
+        lines.push(Line::from(""));
+        lines.push(Line::from(clip(PICKER_NOTE, width, ascii)));
+    }
     lines
 }
 
@@ -1199,6 +1317,7 @@ fn chat_line(
             width,
             ascii,
         )),
+        ChatLine::Newer(n) => Line::from(newer_marker(*n, width)),
         ChatLine::Label(index) => chat_label(state, theme, *index, width),
         ChatLine::Text(text) => Line::from(clip(text, width, ascii)),
         ChatLine::Working => {
@@ -1210,6 +1329,10 @@ fn chat_line(
                 .iter()
                 .rfind(|message| message.role == Role::Human)
                 .map_or_else(|| bot.0.clone(), |message| message.bot_id.clone());
+            let elapsed = state
+                .chat_view
+                .sending_to_chosen()
+                .map_or(0, |sending| state.now - sending.started_at);
             clip_spans(
                 vec![
                     Span::styled(
@@ -1217,7 +1340,11 @@ fn chat_line(
                         Style::default().fg(state_color(&colors, &RunState::Working)),
                     ),
                     Span::styled(
-                        format!(" {} \u{b7} working{ellipsis}", printable(&name)),
+                        format!(
+                            " {} \u{b7} working{ellipsis} {}",
+                            printable(&name),
+                            elapsed_label(elapsed)
+                        ),
                         Style::default(),
                     ),
                 ],
@@ -1230,17 +1357,204 @@ fn chat_line(
     }
 }
 
-/// The composer row: the bot's name, the prompt and the draft or the hint.
-fn chat_composer(state: &State, theme: &Theme, bot: &BotId, width: usize) -> Line<'static> {
-    let prefix = format!("[{}] > ", printable(&bot.0));
-    let body = match state.chat_view.mode {
-        ChatMode::Typing => {
-            let room = width.saturating_sub(UnicodeWidthStr::width(prefix.as_str()));
-            tail(&printable(&state.chat_view.draft), room)
-        }
-        _ => "(Enter to type)".to_string(),
+/// The marker for the messages below a scrolled window, shortened to the longest form that fits.
+///
+/// The full form names the count and the key that returns to the bottom. A frame too narrow for it
+/// drops the noun and then the key, so the marker never wraps and never ends mid-word.
+fn newer_marker(n: usize, width: usize) -> String {
+    let full = format!(
+        "  \u{2193} {} \u{b7} PgDn",
+        count(n, "newer message", "newer messages")
+    );
+    if UnicodeWidthStr::width(full.as_str()) <= width {
+        return full;
+    }
+    let short = format!("  \u{2193} {n} newer \u{b7} PgDn");
+    if UnicodeWidthStr::width(short.as_str()) <= width {
+        return short;
+    }
+    format!("  \u{2193} {n}")
+}
+
+/// The dim hint an empty draft draws after the prompt, absent while a send is out because Enter
+/// is unbound then.
+fn chat_hint(state: &State, theme: &Theme) -> Option<Span<'static>> {
+    if !state.chat_view.draft.is_empty() || state.chat_view.sending.is_some() {
+        return None;
+    }
+    Some(Span::styled(
+        "Enter sends",
+        Style::default().fg(theme.colors().dim),
+    ))
+}
+
+/// The composer's rows and the column its caret sits at on the last of them.
+///
+/// A framed composer draws the draft's last rows, each row after the first starting with two
+/// spaces so the prompt's own two columns stay clear. A bare composer draws one row. An empty
+/// draft in typing mode draws the hint after the prompt, and the caret stays on the hint's first
+/// cell.
+fn chat_composer(
+    state: &State,
+    theme: &Theme,
+    bot: &BotId,
+    width: usize,
+    framed: bool,
+    rows: &[String],
+    drawn: usize,
+) -> (Vec<Line<'static>>, usize) {
+    let ascii = theme.ascii;
+    let prefix = if framed {
+        "> ".to_string()
+    } else {
+        format!("[{}] > ", printable(&bot.0))
     };
-    Line::from(clip(&format!("{prefix}{body}"), width, theme.ascii))
+    if state.chat_view.mode != ChatMode::Typing {
+        let line = Line::from(clip(&format!("{prefix}(Enter to type)"), width, ascii));
+        let caret = line.width();
+        return (vec![line], caret);
+    }
+    let hint = chat_hint(state, theme);
+    if !framed {
+        return chat_bare_composer(state, theme, &prefix, width, hint);
+    }
+    let start = rows.len().saturating_sub(drawn);
+    let mut lines: Vec<Line<'static>> = rows
+        .iter()
+        .enumerate()
+        .skip(start)
+        .map(|(index, row)| {
+            let lead = if index == 0 { "> " } else { "  " };
+            Line::from(clip(&format!("{lead}{}", printable(row)), width, ascii))
+        })
+        .collect();
+    // The caret is read before the hint joins the row, so it stays on the hint's first cell.
+    let caret = lines.last().map_or(0, Line::width);
+    if let Some(hint) = hint {
+        if let Some(first) = lines.first_mut() {
+            let mut spans = std::mem::take(&mut first.spans);
+            spans.push(hint);
+            *first = clip_spans(spans, width, ascii);
+        }
+    }
+    (lines, caret)
+}
+
+/// The bare composer row and its caret: the prompt, the draft's last row and the count of rows
+/// it does not draw.
+///
+/// The count keeps the row's last four columns, so a draft that wraps is measured inside what is
+/// left and a draft that fits draws as it always has.
+fn chat_bare_composer(
+    state: &State,
+    theme: &Theme,
+    prefix: &str,
+    width: usize,
+    hint: Option<Span<'static>>,
+) -> (Vec<Line<'static>>, usize) {
+    let ascii = theme.ascii;
+    let lead = UnicodeWidthStr::width(prefix);
+    let room = width.saturating_sub(lead);
+    if wrap_draft(&state.chat_view.draft, room).len() <= 1 {
+        let body = tail(&printable(&state.chat_view.draft), room);
+        let caret = lead + UnicodeWidthStr::width(body.as_str());
+        let text = format!("{prefix}{body}");
+        let line = match hint {
+            Some(hint) => clip_spans(vec![Span::raw(text), hint], width, ascii),
+            None => Line::from(clip(&text, width, ascii)),
+        };
+        return (vec![line], caret);
+    }
+    let kept = wrap_draft(&state.chat_view.draft, room.saturating_sub(4).max(1));
+    let hidden = kept.len().saturating_sub(1);
+    let last = kept.last().map_or(String::new(), |row| printable(row));
+    let caret = lead + UnicodeWidthStr::width(last.as_str());
+    let mut text = format!("{prefix}{last}");
+    let field = format!("+{hidden}");
+    let field_width = UnicodeWidthStr::width(field.as_str());
+    let used = UnicodeWidthStr::width(text.as_str());
+    let pad_to = width.saturating_sub(4);
+    if used < pad_to {
+        text.push_str(&" ".repeat(pad_to - used));
+    }
+    if field_width < 4 {
+        text.push_str(&" ".repeat(4 - field_width));
+    }
+    text.push_str(&field);
+    (vec![Line::from(clip(&text, width, ascii))], caret)
+}
+
+/// One full-width rule, titled with the bot id on the composer's top rule and ending with the
+/// count of draft rows the composer does not draw.
+fn chat_rule(
+    theme: &Theme,
+    title: Option<&str>,
+    hidden: Option<usize>,
+    width: usize,
+    color: Color,
+) -> Line<'static> {
+    let glyph = theme.rule();
+    let mut text = String::new();
+    if let Some(title) = title {
+        text.push_str(glyph);
+        text.push_str(glyph);
+        text.push(' ');
+        text.push_str(title);
+        text.push(' ');
+    }
+    let arrow = if theme.ascii { "^" } else { "\u{2191}" };
+    let tail = match hidden {
+        Some(n) => format!(" {arrow}{n} {glyph}"),
+        None => String::new(),
+    };
+    let used = UnicodeWidthStr::width(text.as_str()) + UnicodeWidthStr::width(tail.as_str());
+    text.push_str(&glyph.repeat(width.saturating_sub(used)));
+    text.push_str(&tail);
+    Line::from(Span::styled(
+        clip(&text, width, theme.ascii),
+        Style::default().fg(color),
+    ))
+}
+
+/// The composer and, in a tall body, the two rules that frame it.
+fn chat_composer_block(
+    state: &State,
+    theme: &Theme,
+    bot: &BotId,
+    width: usize,
+    framed: bool,
+) -> Composer {
+    let colors = theme.colors();
+    let color = if state.chat_view.mode == ChatMode::Typing {
+        colors.accent
+    } else {
+        colors.dim
+    };
+    let rows = chat_draft_rows(state);
+    let drawn = chat_draft_drawn_rows(state);
+    let (lines, caret) = chat_composer(state, theme, bot, width, framed, &rows, drawn);
+    if !framed {
+        return Composer {
+            top: None,
+            lines,
+            caret,
+            bottom: None,
+        };
+    }
+    let name = printable(&bot.0);
+    let hidden = rows.len().saturating_sub(drawn);
+    Composer {
+        top: Some(chat_rule(
+            theme,
+            Some(&name),
+            Some(hidden).filter(|n| *n > 0),
+            width,
+            color,
+        )),
+        lines,
+        caret,
+        bottom: Some(chat_rule(theme, None, None, width, color)),
+    }
 }
 
 /// The chat pane's detail column: the conversation, its newest reply and what it holds.
@@ -1255,7 +1569,12 @@ fn chat_detail(
     let mut lines = vec![Line::from(clip("Detail", width, ascii)), Line::from("")];
     if state.chat_view.mode == ChatMode::Picking {
         let bots = chat_bots(state);
-        if let Some(selected) = bots.get(state.chat_view.picker_selected) {
+        let selected = state
+            .chat_view
+            .picker_selected
+            .as_ref()
+            .filter(|selected| bots.contains(*selected));
+        if let Some(selected) = selected {
             lines.push(chat_detail_line("bot", &selected.0, width, ascii));
             lines.push(chat_detail_line("conversation", &selected.0, width, ascii));
             // The count belongs to the chosen conversation, so it is drawn only for that row.
@@ -1285,7 +1604,7 @@ fn chat_detail(
         ascii,
     ));
     let file = chat_file(bot);
-    if state.chat_view.sending.is_some() {
+    if state.chat_view.sending_to_chosen().is_some() {
         let since = messages.iter().rfind(|message| message.role == Role::Human);
         let value = match since {
             Some(message) => format!("to {}, since {}", bot.0, clock(&message.at)),
@@ -1351,8 +1670,8 @@ fn chat_detail(
     lines
 }
 
-/// Builds the chat pane's body for whichever state its remote derives.
-fn chat_pane(state: &State, theme: &Theme, area: Rect) -> Body {
+/// Builds the chat pane's body for whichever state its remote derives, with the composer's rows.
+fn chat_pane(state: &State, theme: &Theme, area: Rect) -> (Body, Option<Composer>) {
     let g = geometry(area);
     let ascii = theme.ascii;
     let ellipsis = if ascii { "..." } else { "\u{2026}" };
@@ -1361,12 +1680,16 @@ fn chat_pane(state: &State, theme: &Theme, area: Rect) -> Body {
     let messages = &state.chat.rows.messages;
     let pane = state.chat.pane_state();
     let list_rows = g.visible;
-    let window_rows = list_rows.saturating_sub(2).max(1);
+    let framed = chat_composer_framed(state);
+    // The composer takes the body's last rows, and its two rules take the rows around them.
+    let window_rows = chat_window_rows(state);
+    let drawn = chat_draft_drawn_rows(state);
     let title = chat_title(state, bot, pane, ellipsis);
 
     let mut lines: Vec<Line<'static>> = Vec::new();
+    let mut composer: Option<Composer> = None;
     if mode == ChatMode::Picking {
-        lines.extend(chat_picker_lines(state, theme, g.width));
+        lines.extend(chat_picker_lines(state, theme, g.width, list_rows));
     } else if let Some(bot) = bot {
         match pane {
             PaneState::Loading => {
@@ -1389,17 +1712,19 @@ fn chat_pane(state: &State, theme: &Theme, area: Rect) -> Body {
                 lines.push(Line::from(""));
                 lines.push(Line::from(clip(CHAT_ERROR_NOTE, g.width, ascii)));
             }
-            _ if messages.is_empty() && state.chat_view.sending.is_none() => {
+            _ if messages.is_empty() && state.chat_view.sending_to_chosen().is_none() => {
                 lines.push(Line::from(clip(CHAT_EMPTY_NOTE, g.width, ascii)));
                 let line = format!(
                     "  Press Enter, type a line and press Enter to send it to {}.",
                     printable(&bot.0)
                 );
                 lines.push(Line::from(clip(&line, g.width, ascii)));
-                while lines.len() + 1 < list_rows {
+                // The composer takes the body's last rows, and its rules take the rows around them.
+                let list_height = list_rows.saturating_sub(if framed { drawn + 2 } else { 1 });
+                while lines.len() < list_height {
                     lines.push(Line::from(""));
                 }
-                lines.push(chat_composer(state, theme, bot, g.width));
+                composer = Some(chat_composer_block(state, theme, bot, g.width, framed));
             }
             _ => {
                 let window = chat_window(state, g.width, window_rows);
@@ -1409,8 +1734,11 @@ fn chat_pane(state: &State, theme: &Theme, area: Rect) -> Body {
                 for line in &window {
                     lines.push(chat_line(state, theme, line, bot, g.width));
                 }
-                lines.push(Line::from(""));
-                lines.push(chat_composer(state, theme, bot, g.width));
+                // The top rule takes the blank row above the composer, so only a bare row keeps it.
+                if !framed {
+                    lines.push(Line::from(""));
+                }
+                composer = Some(chat_composer_block(state, theme, bot, g.width, framed));
             }
         }
     } else {
@@ -1422,11 +1750,14 @@ fn chat_pane(state: &State, theme: &Theme, area: Rect) -> Body {
         lines.push(Line::from(clip(line, g.width, ascii)));
     }
 
-    Body {
-        title: Line::from(clip(&title, g.width, ascii)),
-        lines,
-        detail: chat_detail(state, bot, pane, DETAIL_WIDTH, ascii),
-    }
+    (
+        Body {
+            title: Line::from(clip(&title, g.width, ascii)),
+            lines,
+            detail: chat_detail(state, bot, pane, DETAIL_WIDTH, ascii),
+        },
+        composer,
+    )
 }
 
 // ───────────────────────────────────────────────────────────────────

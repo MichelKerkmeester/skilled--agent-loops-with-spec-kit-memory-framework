@@ -95,10 +95,12 @@ The verb refuses with `ui-unavailable` when the crate folder is missing and `ui-
 The binary also runs directly:
 
 ```bash
-.skilled/crates/bots-tui/target/release/bots-ui --repo <checkout> --skilled-tree <skilled tree> [--mono] [--ascii]
+.skilled/crates/bots-tui/target/release/bots-ui --repo <checkout> --skilled-tree <skilled tree> [--mono] [--ascii] [--bell]
 ```
 
 `bots-ui --version` prints `bots-ui <version> contract <n>`.
+
+While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting - bots` when items wait, and puts the old title back on exit.
 
 ---
 
@@ -106,8 +108,12 @@ The binary also runs directly:
 
 | Flag | What it does |
 |---|---|
-| `--mono` | Draws with the Mono palette and no colour. |
+| `--repo <path>` | The checkout the screen reads. Required unless `--version` is given. |
+| `--skilled-tree <path>` | The skilled tree the screen runs `bots` from. Required unless `--version` is given. |
+| `--mono` | Draws with the Mono palette and no colour. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or `TERM` is `dumb`. |
 | `--ascii` | Draws every glyph from the ASCII set. |
+| `--bell` | Rings the terminal bell once when a read finds more open inbox items than the read before. Off by default. |
+| `--version` | Prints `bots-ui <version> contract <n>` and exits. |
 
 ---
 

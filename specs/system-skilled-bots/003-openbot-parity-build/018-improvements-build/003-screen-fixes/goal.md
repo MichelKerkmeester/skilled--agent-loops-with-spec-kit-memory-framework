@@ -78,8 +78,8 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017 and 018.001 have not merged. 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm. 017 merged as `e96dc2fa237`. |
-| Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
+| Depends on | Met | 018.017 and 018.001 merged before the base `1f9668be83d`, and 016.004 merged as `7abc37ddf0d` |
+| Build | W1 done | Every `io_` and `ui_` prefix of criterion 1 prints `1` or more, and the crate gate, `npm test` (844) and the playbook (58/0) pass. Z1, Z5 and the review wait for 018.002 |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
 ### Deviations and findings

@@ -259,8 +259,14 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
         .lines
         .len()
         .saturating_sub(top.saturating_add(layout.room));
+    // The title names the shape, so a choice item is not read as a yes or no decision.
+    let title = if overlay.options.is_empty() {
+        " Approval "
+    } else {
+        " Question "
+    };
     let mut block = Block::bordered()
-        .title(" Approval ")
+        .title(title)
         .padding(Padding::horizontal(1))
         .style(style);
     if hidden_above > 0 {
@@ -486,6 +492,18 @@ mod tests {
         for index in (3..=10).chain(28..=35) {
             assert_eq!(wide[index].trim_end(), "", "row {index}");
         }
+    }
+
+    /// The panel title names the shape: a decision item reads Approval and a choice item Question.
+    #[test]
+    fn ui_21_the_title_follows_the_shape() {
+        let decision = rows_with(&state_with(hello_item(), Phase::Idle, "", 80, 24), 80, 24);
+        assert!(decision[3].contains("Approval"), "{}", decision[3]);
+        assert!(!decision[3].contains("Question"), "{}", decision[3]);
+
+        let choice = rows_with(&state_with(digest_item(), Phase::Idle, "", 80, 24), 80, 24);
+        assert!(choice[3].contains("Question"), "{}", choice[3]);
+        assert!(!choice[3].contains("Approval"), "{}", choice[3]);
     }
 
     /// Every overlay row whose conditions hold draws its label on the footer line it names.
