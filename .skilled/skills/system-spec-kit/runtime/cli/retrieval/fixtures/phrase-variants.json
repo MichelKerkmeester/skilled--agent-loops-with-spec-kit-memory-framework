@@ -1,5 +1,5 @@
 {
-  "manifestHash": "1ccfcd1f2b5061ab9785669eccb489b511a371ba808738d9306c77969075b70d",
+  "manifestHash": "ab70caeee459fac203b7aea66525ce2806c995079937afa0249e9d219563d80e",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -18810,6 +18810,9 @@
     "carried by rule tasks": [
       "carried by rule tasks"
     ],
+    "carried by validator warning": [
+      "carried by validator warning"
+    ],
     "carried forward open questions": [
       "carried-forward open questions"
     ],
@@ -37064,6 +37067,9 @@
     ],
     "decision carried by rule": [
       "decision carried by rule"
+    ],
+    "decision carried by rule release": [
+      "decision carried by rule release"
     ],
     "decision diamond exits": [
       "decision diamond exits"
@@ -131806,6 +131812,9 @@
     "system spec kit 2 14 0 0": [
       "system-spec-kit 2.14.0.0"
     ],
+    "system spec kit 2 15 0 0": [
+      "system-spec-kit 2.15.0.0"
+    ],
     "system spec kit 2 6 1 0": [
       "system-spec-kit 2.6.1.0"
     ],
@@ -132471,6 +132480,9 @@
     ],
     "system spec kit v2 14 0 0": [
       "system-spec-kit v2.14.0.0"
+    ],
+    "system spec kit v2 15 0 0": [
+      "system-spec-kit v2.15.0.0"
     ],
     "system spec kit v2 2 0 0": [
       "system-spec-kit v2.2.0.0"
