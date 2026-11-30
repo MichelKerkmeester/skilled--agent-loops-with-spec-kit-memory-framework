@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 3: nothing is built yet."
+description: "Built state of phase 3: the eleven screen findings and the sixteen parity rows are fixed and reviewed."
 trigger_phrases:
   - "screen fixes implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes"
-    last_updated_at: "2026-11-29T18:40:58Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017 and 018.001 have merged. 016.004 has merged"
+    last_updated_at: "2026-11-30T18:00:00Z"
+    last_updated_by: "018-003-orchestrator"
+    recent_action: "Closed the phase after three review rounds"
+    next_safe_action: "Merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-003-screen-fixes"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 003-screen-fixes |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-11-30 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+The phase is built on branch `worktrees/610-openbot-018-003-screen-fixes` from Base `1f9668be83d` and closed after three review rounds.
 
 ### Phase 3: screen-fixes
 
@@ -56,11 +56,11 @@ This phase closes the eleven deferred screen findings, so the chat tab holds its
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/crates/bots-tui/src/state.rs`, `cli.rs`, `model.rs`, `theme.rs`, `view/panes.rs`, `view/overlay.rs`, `view/mod.rs`, `view/footer.rs` | Planned | Picker, payload error, `--ascii` bytes and frame parts |
-| `.skilled/crates/bots-tui/tests/chat.rs`, `answer_flow.rs`, `panes.rs` | Planned | One named test per row |
-| `.skilled/crates/bots-tui/src/keys.rs`, `lib.rs`, `main.rs`, `app.rs`, `terminal.rs`, the two mockups with their packet copies and the `ui_` test files | Planned | The sixteen parity rows |
-| `.skilled/crates/bots-tui/README.md` | Planned | The flags table lists all six flags, `--bell` among them |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts` | Planned | The stale comment goes |
+| `.skilled/crates/bots-tui/src/state.rs`, `cli.rs`, `model.rs`, `theme.rs`, `view/panes.rs`, `view/overlay.rs`, `view/mod.rs`, `view/footer.rs` | Modified | Picker, payload error, `--ascii` bytes and frame parts |
+| `.skilled/crates/bots-tui/tests/chat.rs`, `answer_flow.rs`, `panes.rs` | Modified | One named test per row |
+| `.skilled/crates/bots-tui/src/keys.rs`, `lib.rs`, `main.rs`, `app.rs`, `terminal.rs`, the two mockups with their packet copies and the `ui_` test files | Modified | The sixteen parity rows |
+| `.skilled/crates/bots-tui/README.md` | Modified | The flags table lists all six flags, `--bell` among them |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts` | Modified | The stale comment goes |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -68,7 +68,9 @@ This phase closes the eleven deferred screen findings, so the chat tab holds its
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. Z4 fills this section after the build.
+W1 built the eleven findings and the sixteen parity rows on Vibe workers, one brief per row, each verified by its row test and committed on its own (`0195b9dfe20`). After 018.002 merged (`7788c4ffebe`), Z1 synced the surface pages and Z5 the architecture map (`3319487fdc8`). Three Fable medium review rounds followed. Round 1 found 2 P1 and 7 P2, round 2 found 2 P1 and 4 P2, and round 3 passed with 5 P2. Every finding has its own commit and, where it changed behaviour, a test that fails when the fix is reverted, as `evidence/review.md` records.
+
+The work ran on three executors. Vibe with DeepSeek Flash took the build, the review fixes and most docs. cli-devin and cli-pi, both on DeepSeek V4.1 Flash at max, took the file-disjoint doc tasks of the last two rounds. At the last review fix the phase's own commits held 1,715 added and 311 removed lines under `src` and 4,371 added and 533 removed lines across the crate, the CLI and the runtime with tests.
 
 Base: 1f9668be83d948eb9bcb7e33b76e5948fa90cbc3
 
@@ -115,7 +117,14 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings` | Exit 0 |
+| `cargo test --locked` | lib 158, answer_flow 35, chat 61, cli_client 9, end_to_end 4, panes 56 with 1 ignored, pty_smoke 3, render_keys 22, 0 failed. Base had lib 152 and answer_flow 31 |
+| `npm test` and `npm run typecheck` in the runtime | 58 files and 885 tests passed, typecheck exit 0. Base had 57 files and 844 tests |
+| Playbook validator | `PASS` with `scenarios=58` and `violations=0` |
+| Row tests | Every `ct` prefix of the goal prints at least `1` |
+| Child-write bar | Prints `2` |
+| Review | `evidence/review.md` round 3 reads `pass` and no row reads `fail` |
+| Strict validation | `RESULT: PASSED` |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -123,9 +132,9 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The Level 2 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
+1. **The Level 2 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. At close the phase measured 1,715 added source lines and 4,371 added lines with tests, well above the estimate, so the level rests on the file count and risk more than on the line estimate.
 2. **The W21 bound of 2 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
-3. **Two lib tests have each failed once under load and never since.** `cli::tests::chat_send_leaves_no_stderr_file` and `cli::tests::chat_send_writes_the_draft_on_stdin` each failed once during this phase. Neither failed in 20 later runs of the lib tests with the output piped, five on HEAD, five on Base `1f9668be83d` in a scratch copy and five of each run side by side. The chat send code and the stand-in CLI's chat block are unchanged since Base, so the timing sensitivity predates this phase. A run that fails one of them again would confirm the cause.
+3. **Two lib tests have each failed once under load and never since.** `cli::tests::chat_send_leaves_no_stderr_file` and `cli::tests::chat_send_writes_the_draft_on_stdin` each failed once during this phase. Neither failed in 20 later runs of the lib tests with the output piped, five on HEAD, five on Base `1f9668be83d` in a scratch copy and five of each run side by side. The chat send code and the stand-in CLI's chat block are unchanged since Base, so the timing sensitivity predates this phase. A third test of the send path, `flow::worker_send_has_no_deadline_and_its_own_group`, failed once at `tests/chat/flow.rs:330` while two doc workers ran beside the test suite, and passed in five reruns of its own and in every full run after. A run that fails one of them again would confirm the cause.
 4. **A short chat window can draw the working line or the stale note without message text.** While a send is in flight or the transcript is stale, the last lines are a blank and that line, so a window with one or two rows of room draws them and no message text. While a send is in flight and the transcript is stale at the same time, a window of three rows draws `Working | Blank | StaleNote` at scroll 0, and a window of three or four rows scrolled one or two lines draws only the blank, the working line and the newer marker. The unit base drew the same lines or no fewer at one and two rows, and drew the earlier marker, a blank and a label in the send plus stale case, so none of this is a regression. Dropping the blanks between the status lines in a short window would close it and was not trialled.
 5. **A message taller than the window cannot be read past its first lines.** The window draws the label and the first lines of such a message at every scroll step. A bot reply of 30 lines shows lines 1 to 7 at 80x24 and never lines 8 to 30, and 23 of 30 at 120x40. The unit base showed 10 of 30 at 80x24 and 26 at 120x40. The three lines went to the composer frame and the two rows of the newer marker. Reading on inside a message needs a design decision, so it is a follow-up for a scroll that moves inside a message taller than the window, not part of this phase.
 <!-- /ANCHOR:limitations -->
