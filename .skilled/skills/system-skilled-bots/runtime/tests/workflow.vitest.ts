@@ -66,6 +66,11 @@ describe('WF-03 workflow file shape', () => {
       parseWorkflow(VALID.replace('    bot: triage', '    bot: Triage'), 'review-chain'),
       parseWorkflow(VALID, 'Review_Chain'),
       parseWorkflow(VALID.replace('  kind: event', '  kind: manual'), 'review-chain'),
+      parseWorkflow('what: x\nstart: {kind: manual}\nsteps:\n  - {id: a, bot: b}', 'w'),
+      parseWorkflow('what: x\nsteps:\n  - {id: a, bot: b, extra: 1}', 'w'),
+      parseWorkflow('what: x\nsteps:\n  - {id: A_1, bot: b}', 'w'),
+      parseWorkflow('what: x\nsteps:\n  - {id: a, bot: b, needs: [1]}', 'w'),
+      parseWorkflow('what: x\nsteps:\n  - {id: a, bot: b, precheck: 5}', 'w'),
     ];
     for (const result of cases) {
       expect(result).toMatchObject({ ok: false, reason: 'file-invalid' });

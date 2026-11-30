@@ -284,6 +284,21 @@ describe('WF-07 event start', () => {
     expect(parseTrigger({ kind: 'event', events: ['taskStatusUpdated'] })).toMatchObject({ ok: false, reason: 'routine-event-source-unknown' });
   });
 
+  it('parses an event start declared as the top-level trigger', () => {
+    const result = parseDefinition([
+      '---',
+      'id: review-on-status',
+      'trigger: {kind: event, source: clickup, events: [taskStatusUpdated]}',
+      'runtime: {kind: cli-codex}',
+      'isolation: shared',
+      '---',
+      'Review the task the event names.',
+    ].join('\n'));
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.value.trigger).toEqual({ kind: 'event', source: 'clickup', events: ['taskStatusUpdated'], field: null });
+    expect(result.value.routine).toBeNull();
+  });
+
   it('checks the event types and the one field', () => {
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: [] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: [''] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
@@ -294,6 +309,8 @@ describe('WF-07 event start', () => {
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a', equals: '' } })).toMatchObject({ ok: false, reason: 'trigger-field-invalid' });
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a', equals: 'x', extra: 1 } })).toEqual({ ok: false, reason: 'unknown-key', detail: 'trigger.field.extra' });
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], name: 'x' })).toEqual({ ok: false, reason: 'unknown-key', detail: 'trigger.name' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: Array.from({ length: 21 }, (_, index) => `e${index}`) })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: Array.from({ length: 20 }, (_, index) => `e${index}`) })).toMatchObject({ ok: true });
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'] })).toEqual({ ok: true, value: { kind: 'event', source: 'clickup', events: ['a'], field: null } });
   });
 
