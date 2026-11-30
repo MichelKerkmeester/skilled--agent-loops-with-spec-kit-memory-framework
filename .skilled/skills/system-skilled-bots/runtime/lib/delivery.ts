@@ -78,6 +78,9 @@ export const NO_SEND_ENTRY: Readonly<DeliveryEntry> = Object.freeze({
   evidence: null,
 });
 
+/** The evidence a failed run's no-send entry carries when an earlier failure in the same streak already told its targets. */
+export const QUIET_FAILURE_EVIDENCE = 'failure-streak';
+
 const OSASCRIPT_TIMEOUT_MS = 10_000;
 
 /** What a sender is handed. The body is already checked for secret literals. */
@@ -150,20 +153,27 @@ export function parseTarget(target: string): { channel: string; known: boolean }
  * a held lease, a skipped precheck) tells nobody. A run that parked a
  * question sends a notice for its needs-you item, keyed by the item id.
  *
+ * A failed run tells its declared targets only when it is the first failure
+ * in a row, so a streak above one sends nothing until the fatigue stop raises
+ * its own item. A null streak, from a caller that cannot count one, keeps
+ * every send.
+ *
  * The reply target is the request's, never the definition's, so a
  * chat-started run answers the chat that asked. The asking chat comes first,
  * so it holds its channel's notice when a declared target shares that channel.
  *
  * @returns One `queued` entry per target, or the single no-send entry.
  */
-export function resolveDeliveryEntries(delivery: Delivery | null, exit: RunExit, replyTarget: string | null = null): DeliveryEntry[] {
+export function resolveDeliveryEntries(delivery: Delivery | null, exit: RunExit, replyTarget: string | null = null, failureStreak: number | null = null): DeliveryEntry[] {
   if (exit.refusal !== undefined && exit.refusal !== null && exit.class === null) return [{ ...NO_SEND_ENTRY }];
   const parked = exit.reason === AWAITING_DECISION && exit.needsYouItemId !== null;
   const failed = exit.class !== null && !parked;
-  const declared = delivery === null || delivery.mode === 'local-only' ? [] : (failed && delivery.onFailure !== null ? delivery.onFailure : delivery.targets);
+  // A refusal is not part of the streak, so a classed one always tells its targets.
+  const quiet = failed && (exit.refusal === undefined || exit.refusal === null) && failureStreak !== null && failureStreak > 1;
+  const declared = delivery === null || delivery.mode === 'local-only' || quiet ? [] : (failed && delivery.onFailure !== null ? delivery.onFailure : delivery.targets);
   const asked = replyTarget === null ? [] : [replyTarget];
   const targets = [...new Set([...asked, ...declared].map((target) => target.trim()).filter((target) => target !== ''))];
-  if (targets.length === 0) return [{ ...NO_SEND_ENTRY }];
+  if (targets.length === 0) return quiet ? [{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }] : [{ ...NO_SEND_ENTRY }];
   return targets.map((target) => {
     const { channel, known } = parseTarget(target);
     const entry: DeliveryEntry = known

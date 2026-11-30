@@ -1,12 +1,12 @@
 ---
 title: "skilled-bot-creation"
-description: "Create mode of system-skilled-bots: write or edit a BOT.md from the shipped template. /doctor:bots runs the definition check."
-version: 1.0.5.0
+description: "Create mode of system-skilled-bots: write or edit a BOT.md from the shipped template or a recipe. /doctor:bots runs the definition check."
+version: 1.0.6.0
 ---
 
 # skilled-bot-creation
 
-> The create mode of `system-skilled-bots`. It writes or edits one `BOT.md` under a repository's `bots/` folder from the shipped template, and the definition check runs under `/doctor:bots`.
+> The create mode of `system-skilled-bots`. It writes or edits one `BOT.md` under a repository's `bots/` folder from the shipped template or a recipe, and the definition check runs under `/doctor:bots`.
 
 ---
 

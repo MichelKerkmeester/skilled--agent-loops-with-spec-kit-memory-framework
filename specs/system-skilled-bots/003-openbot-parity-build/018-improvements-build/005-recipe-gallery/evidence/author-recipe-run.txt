@@ -1,0 +1,45 @@
+Recorded authoring run: /bots:create from the commit-reviewer recipe
+request: /bots:create review-bot --repo .skilled/skills/.state/vibe-runs/u018-005/t008-checkout-2 --recipe commit-reviewer :auto
+date: 2026-11-30T10:27:12Z
+base: 3da5d3a72c91efdd35f5aeda5fce747dbad83180
+
+Route output:
+/bots:create complete
+- Bot: review-bot
+- File: .skilled/skills/.state/vibe-runs/u018-005/t008-checkout-2/bots/review-bot/BOT.md
+- Recipe: commit-reviewer
+- Next check: /doctor:bots on .skilled/skills/.state/vibe-runs/u018-005/t008-checkout-2
+
+Operator commands (this route runs none of them, so run each yourself):
+  bots secret set github-token
+  bots schedule install review-bot
+  bots enable review-bot
+
+STATUS=OK
+
+Written file: .skilled/skills/.state/vibe-runs/u018-005/t008-checkout-2/bots/review-bot/BOT.md
+---
+# Origin: recipe commit-reviewer 1.0.0.0 from the system-skilled-bots recipe gallery. This file is a copy made when the bot was created, so a later change to the recipe never reaches it.
+id: review-bot
+trigger: {kind: cron, expression: "0 * * * *"}
+runtime: {kind: cli-codex}
+budget: {maxIterations: 6, timeoutSeconds: 900}
+isolation: shared
+delivery: local-only
+secrets: github-token
+version: 1.0.0.0
+---
+Review the commits on main that landed since your last review. Read each diff with git, and for each commit write a short review to reviews/<short-sha>.md that says what changed, any bug or risk you see and one fix you suggest. Skip a commit that already has a review file. The vault secret github-token reaches you as SKILLED_BOT_SECRET_GITHUB_TOKEN: pass it as GH_TOKEN to gh only when you read the pull request behind a commit, and never print it or write it to a file. Change no file outside reviews/.
+
+Definition check:
+$ node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .skilled/skills/.state/vibe-runs/u018-005/t008-checkout-2
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/recipes (from config)
+PASS: definition: bots/review-bot/BOT.md parses as review-bot
+PASS: executor-bounds: bots/review-bot/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/review-bot/BOT.md: shared
+PASS: posture: bots/review-bot/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/review-bot/BOT.md: "0 * * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/review-bot/BOT.md: "0 * * * *" fires at most every 15 minutes
+PASS: label: bots/review-bot/BOT.md: com.skilled.bots.local_2frecipes.review-bot.0
+exit=0

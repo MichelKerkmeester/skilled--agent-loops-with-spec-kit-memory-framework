@@ -3,5 +3,8 @@
   "untilMetAt": null,
   "fatiguedAt": null,
   "fatigueItemId": null,
-  "enabledAt": "2026-11-25T09:00:00.000Z"
+  "enabledAt": "2026-11-25T09:00:00.000Z",
+  "lastRunId": null,
+  "lastRunAt": null,
+  "lastRunOutcome": null
 }

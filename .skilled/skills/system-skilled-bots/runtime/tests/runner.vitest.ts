@@ -38,7 +38,7 @@ import {
 } from '../lib/runner.js';
 import { postRunCausesOf, readRunRecord } from '../lib/run-record.js';
 import { openResultLedger, sendResultEvent } from '../lib/result-ledger.js';
-import { EMPTY_ROUTINE_STATE, FATIGUE_QUESTION, readRoutineState, writeRoutineState } from '../lib/routine-state.js';
+import { EMPTY_ROUTINE_STATE, fatigueQuestion, readRoutineState, writeRoutineState } from '../lib/routine-state.js';
 import { setSecret } from '../lib/secrets.js';
 import { skillDigest, skillFile } from '../lib/skills.js';
 import { ensureIdentityState, identityStatePaths, receiptFolder, recordFile, sharedMemoryFile, sharedStatePaths } from '../lib/state-root.js';
@@ -482,7 +482,7 @@ describe('stops during dispatch', () => {
     expect(typeof state.fatiguedAt).toBe('string');
     const items = listNeedsYouItems(world.stateRoot, IDENTITY).items;
     expect(items).toHaveLength(1);
-    expect(items[0]?.item).toMatchObject({ botId: 'crash', id: outcome.runId, runId: outcome.runId, question: FATIGUE_QUESTION, options: null });
+    expect(items[0]?.item).toMatchObject({ botId: 'crash', id: outcome.runId, runId: outcome.runId, question: fatigueQuestion(10, 'crash'), options: null });
 
     expect(await runBot(world.input('crash'))).toMatchObject({ kind: 'refused', cause: 'routine-fatigued' });
     expect(stubRunCount(world)).toBe(1);

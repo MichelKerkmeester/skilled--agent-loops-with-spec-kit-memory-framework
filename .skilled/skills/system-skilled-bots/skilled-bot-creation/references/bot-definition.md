@@ -7,7 +7,7 @@ trigger_phrases:
   - "bot template fields"
 importance_tier: normal
 contextType: reference
-version: 1.0.8.0
+version: 1.0.12.0
 ---
 
 # Bot Definition: Writing a BOT.md
@@ -20,11 +20,12 @@ A bot is one `BOT.md` file under a repository's `bots/` folder. This reference s
 
 ### Purpose
 
-Give the create mode one place that names the file layout and the template, so a new bot is written from the shipped template and checked by the same predicates the runner and installer use.
+Give the create mode one place that names the file layout and the template, so a new bot is written from the shipped template or a recipe and checked by the same predicates the runner and installer use.
 
 ### When to Use
 
 - Writing a new bot.
+- Starting a new bot from a shipped recipe.
 - Editing an existing bot's trigger, runtime, budget, isolation or delivery.
 - Reading a checker failure and fixing the field it names.
 
@@ -37,6 +38,7 @@ A consumer repository holds only `bots/`:
 | Path | Holds |
 |------|-------|
 | `bots/<id>/BOT.md` | One bot: YAML frontmatter and the standing instructions in the body |
+| `bots/<workflow-id>.workflow.yaml` | One workflow: what it is for, an optional event start and its steps, each naming a bot and the precheck that bot declares. No step starts a run |
 | `bots/config.json` | Repository-level settings, such as `identity` for a repository with no remote |
 
 Run folders and control state never live in the consumer checkout. The runtime keeps them under the user-level state root and the Skilled tree's gitignored state folder.
@@ -45,7 +47,11 @@ Run folders and control state never live in the consumer checkout. The runtime k
 
 ## 3. THE TEMPLATE
 
-Copy `assets/bot-template.txt` at the hub root. Its comments name every field and its default: `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and `version`. A bot carries `trigger` or a `routine` block and never both: the block says `what` the bot is for, holds its one `starts` entry, says whether it `does` act or tell, names the `until` outcome in prose and may add an `until_check` command whose exit 0 switches the bot off once the outcome holds. `memory` defaults to `true`, and `false` keeps the shared memory file and the bot's own out of its prompt, while any other value is refused `memory-invalid`. A cron start fires at most every 15 minutes. Replace the `<your-bot-id>` placeholder, because the parser rejects it as written, and write a body: an empty body fails the check.
+Copy `assets/bot-template.txt` at the hub root. The template's comments name every field and its default: `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and `version`. A bot carries `trigger` or a `routine` block and never both: the block says `what` the bot is for, holds its one `starts` entry, says whether it `does` act or tell, names the `until` outcome in prose and may add an `until_check` command whose exit 0 switches the bot off once the outcome holds. `memory` defaults to `true`, and `false` keeps the shared memory file and the bot's own out of its prompt, while any other value is refused `memory-invalid`. A cron start fires at most every 15 minutes. Replace the `<your-bot-id>` placeholder, because the parser rejects it as written, and write a body: an empty body fails the check. To start from a recipe in `assets/recipes/` instead, see section 5.
+
+A start in the `routine` block, or the `trigger` itself, may be an event start: `{kind: event, source, events, field}`. `source` is `clickup`, and any other source is refused `routine-event-source-unknown`. `events` lists one to twenty event type names, each a letter followed by letters, digits, `_`, `.`, `:` or `-`, and any other list is refused `trigger-events-invalid`. `field` is optional and names one dotted `path` into the event, of one to eight segments, whose value must `equals` a string, such as `history_items.0.after.status` equal to `code review`. A bad field is refused `trigger-field-invalid`. An event start renders no schedule, because the queue feeds it. `bots schedule install` refuses it `trigger-not-cron`, as it refuses every start that is not cron, unless the install grants full access, which records the grant and writes no job.
+
+A workflow file sits beside the bot folders as `bots/<workflow-id>.workflow.yaml`, and its id is the file name. It holds `what`, the workflow's purpose in prose, an optional `start`, which is one event start, and `steps`. Each step has an `id`, the `bot` it names, the `precheck` that bot's `BOT.md` declares, written exactly as there and left out when the bot declares none, and `needs`, the ids of the steps it waits for. No step starts a run: every start stays with the operator or a schedule, and `needs` is checked for unknown ids and cycles but drives nothing yet.
 
 `apps` names the connector servers the run may reach, by `manual_call_templates[].name` from the checkout's `.utcp_config.json`. Omit it and the run reaches no server. A name the config does not hold is refused `apps-unknown-server` by the checker and `apps-refused` by the run, never dropped. The field narrows a run with its own worktree: a shared run's child reads the repository config through the project pin, so a shared bot that declares `apps` is refused `apps-unenforceable` and a shared bot that declares none still reaches every server.
 
@@ -67,4 +73,18 @@ The create mode does not run the checker, because it grants no Bash. Hand the ch
 node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>
 ```
 
-The checker only reads. It prints one `PASS|FAIL|INFO: <id>: <message>` line per finding and exits 0 when every hard invariant passes, 1 on any failure and 2 when the target is missing or the audit cannot finish. A folder whose name differs from the bot id fails as `folder-id-mismatch`, so keep `bots/<id>/` and the `id` field equal. `--strict` changes nothing, because no advisory invariant is defined. A failure names its invariant id, such as `definition.missing-trigger` or `isolation-undeclared`, so the field that id names is the one to fix before the next check.
+The checker only reads. It prints one `PASS|FAIL|WARN|INFO: <id>: <message>` line per finding and exits 0 when every hard invariant passes, 1 on any failure and 2 when the target is missing or the audit cannot finish. A folder whose name differs from the bot id fails as `folder-id-mismatch`, so keep `bots/<id>/` and the `id` field equal. Two advisory findings, `workflow.quarantined-events` and `workflow.seen-folder-large`, print as `WARN`, and `--strict` turns them into `FAIL`. A failure names its invariant id, such as `definition.missing-trigger` or `isolation-undeclared`, so the field that id names is the one to fix before the next check. Workflow files print under `workflow`, `workflow-steps` and `workflow.<reason>`, and `bots workflow check` runs the same checker read-only and prints only those lines, exiting 0 when none fails, 1 when one fails and 2 when the check cannot finish.
+
+---
+
+## 5. START FROM A RECIPE
+
+A recipe is a folder under the hub's `assets/recipes/` holding a `BOT.md` and a `recipe.json`. The `BOT.md` is a complete bot definition whose values may hold parameter tokens, and `recipe.json` says what those tokens are.
+
+`recipe.json` lists its parameters as `{name, prompt, required}`, with `bot_id` always first and required. `defaults` holds a value for every parameter whose `required` is false, `samples` holds a value for every parameter so the gate can fill them all, and `commands` lists the operator commands to print.
+
+The `BOT.md` writes each value as a `{{name}}` token and carries an origin comment as its first frontmatter line. `/bots:create <id> --recipe <name>` copies the file into `bots/<id>/BOT.md`, fills each token and keeps the origin comment, so the new bot is a copy and never points at the recipe.
+
+The route then prints the recipe's commands, such as `bots secret set github-token` and `bots schedule install <id>` for the `commit-reviewer` recipe, and runs none of them. `/doctor:bots` checks the new file as it checks any other.
+
+See [`../../assets/recipes/README.md`](../../assets/recipes/README.md) for the five recipes and the gate.

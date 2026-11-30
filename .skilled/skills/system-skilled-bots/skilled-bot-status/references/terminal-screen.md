@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # Bots Terminal Screen
@@ -330,9 +330,9 @@ The detail column draws `id`, `botId`, `kind`, `state`, `at`, `expiresAt` and `o
 
 ### The Routines Pane
 
-The title reads `Routines · <n> routines`. Each routine takes four display lines: the focus mark and the bot id, then `starts  <start> · does <does>` with ` · until "<until>"` appended when the routine has one, then `state   <switch> · streak <n>`, then a blank line. The start reads the first start's `summary`, else its `expression`, else its `kind`.
+The title reads `Routines · <n> routines`. Each routine takes four display lines: the focus mark and the bot id, then `starts  <start> · does <does>` with ` · until "<until>"` appended when the routine has one, then `state   <switch> · streak <n> · next <instant> · last <outcome>`, then a blank line. The start reads the first start's `summary`, else its `expression`, else its `kind`. The `next` part reads the instant `nextFireAt` names and `-` when it is null, and the `last` part reads the outcome of `lastRun` and `-` when there is none.
 
-The detail column draws `botId`, `what`, `starts`, `does`, `until`, `untilMetAt`, `streak` and `switch`.
+The detail column draws `botId`, `what`, `starts`, `does`, `until`, `untilMetAt`, `streak`, `nextFire`, `lastRun`, `lastFire`, `missed` and `switch`. `nextFire` reads its instant or `-`, `lastRun` reads its run id and outcome or `-`, `lastFire` reads its scheduled instant and lateness class or `-`, and `missed` reads its count or `-`.
 
 ### The Chat Pane
 
@@ -456,6 +456,10 @@ A group with no rows is left out of the title's count and out of the list. A gro
 | `routines[].until` | string or null | The row's quoted `until` and the detail's `until`, `-` when null |
 | `routines[].untilMetAt` | string or null | The detail's `untilMetAt`, `-` when null |
 | `routines[].failureStreak` | integer | The row's `streak` and the detail's `streak` |
+| `routines[].nextFireAt` | string or null | The row's `next` part and the detail's `nextFire`, `-` when null |
+| `routines[].lastRun` | object or null | The row's `last` part, its `outcome`, and the detail's `lastRun`, `-` when null |
+| `routines[].lastFire` | object or null | The detail's `lastFire`, `-` when null |
+| `routines[].missed` | object or null | The detail's `missed`, `-` when null |
 | `routines[].switch` | string | The row's `state` and the detail's `switch` |
 
 ### The Version Rule

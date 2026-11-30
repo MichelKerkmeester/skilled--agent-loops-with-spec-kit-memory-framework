@@ -1,7 +1,7 @@
 ---
 title: "BOT-021 -- A schedule installs held disabled and uninstalls cleanly"
 description: "This scenario validates the launchd installer for `BOT-021`. It focuses on a first install landing a linted job file that is held disabled, showing in status, and being removed by uninstall."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-021 -- A schedule installs held disabled and uninstalls cleanly
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-The operator installs a weekday cron bot's schedule from a throwaway checkout. The installer must write a valid job file into `~/Library/LaunchAgents`, hold it disabled so nothing fires and say so. Status must list the bot. Uninstall must remove the job file and unload the label, and the scenario ends with that removal.
+The operator installs a weekday cron bot's schedule from a throwaway checkout. `bots schedule preview pb-weekday` prints the phrase, the cron, the time zone and the next five fire times as `YYYY-MM-DD Ddd HH:MM` before anything is installed, and it writes nothing and touches no launchd. The preview refuses a start that is not cron, and it refuses `drain`, with `schedule-not-cron` and exit 4. The installer must write a valid job file into `~/Library/LaunchAgents`, hold it disabled so nothing fires and say so. Status must list the bot. Uninstall must remove the job file and unload the label, and the scenario ends with that removal.
 
 ### Why This Matters
 

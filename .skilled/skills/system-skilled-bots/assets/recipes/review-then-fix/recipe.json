@@ -1,0 +1,30 @@
+{
+  "name": "review-then-fix",
+  "version": "1.0.0.0",
+  "summary": "A manual bot that reviews a folder, asks you before it fixes anything and applies the fixes only after your answer.",
+  "parameters": [
+    {
+      "name": "bot_id",
+      "prompt": "Bot id: lowercase letters, digits and hyphens",
+      "required": true
+    },
+    {
+      "name": "target_path",
+      "prompt": "The folder it reviews, relative to the repository root",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "target_path": "src"
+  },
+  "samples": {
+    "bot_id": "review-then-fix",
+    "target_path": "src"
+  },
+  "commands": [
+    "bots run {{bot_id}}",
+    "bots inbox",
+    "bots answer <item-id> yes --scope once",
+    "bots drain"
+  ]
+}

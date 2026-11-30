@@ -181,6 +181,12 @@
         "source": "derived"
       },
       {
+        "name": "Vibe",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
         "name": "a",
         "kind": "key_phrase",
         "path": "goal.md",
@@ -197,29 +203,23 @@
         "kind": "key_phrase",
         "path": "goal.md",
         "source": "derived"
-      },
-      {
-        "name": "1. DURABLE DIRECTIVE",
-        "kind": "heading",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016 research ranked 57 improvement rows across the CLI, the screen, routines, channels, records, approvals, recipes and event-driven workflows, and none of them is built",
     "created_at": "2026-11-29T18:40:07Z",
-    "last_save_at": "2026-11-30T17:28:38.556Z",
+    "last_save_at": "2026-11-30T22:26:40.738Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:bc2f6a028c6fff2287de5f5392bff6be0493a633f8ec5b9cee3a12b508d50cbc",
+    "source_fingerprint": "sha256:67de61d57c9ed986482f56b0a3724779a4ac0fb8517cb24cc07d08e53ec00fde",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d4c4239663d31fbe68652e549ca0f8acd3a0e78959fb5e7269ca2fd31de1ea3f"
+      "spec.md": "f6801460a144f578b32178c20bcd838e7f0a3a2aed92b710848e652106afacd3"
     },
     "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename",
-    "last_active_at": "2026-11-30T07:19:49.880Z"
+    "last_active_at": "2026-11-30T21:43:03.322Z"
   }
 }

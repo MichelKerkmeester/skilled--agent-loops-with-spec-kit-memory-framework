@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Terminal screen
@@ -29,7 +29,7 @@ The verb passes `--repo` and `--skilled-tree` to the binary, adds `--mono` when 
 
 ### The four tabs
 
-Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`. `Alt+1` to `Alt+4` select one and `[` and `]` cycle, wrapping at either end. The active tab is bracketed and reversed, so the bar still reads with colour and reverse video both off.
+Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`. `Alt+1` to `Alt+4` select one and `[` and `]` cycle, wrapping at either end. The active tab is bracketed and reversed, so the bar still reads with colour and reverse video both off. The Routines tab draws each routine's state line as `state   <switch> · streak <n> · next <instant|-> · last <outcome|->`, and its detail column names `nextFire`, `lastRun`, `lastFire` and `missed` beside the fields it already shows.
 
 Each data pane draws one of five states: loading, error, empty, rows and stale. A failed read never blanks a pane that holds rows, because a screen that empties itself on a transient failure tells the operator their bots vanished. The header reads `bots · <n> bots · index <age>` and carries the stale or failed flag on the right. The banner counts the items waiting on an answer and names the inbox key it reads from the key table.
 

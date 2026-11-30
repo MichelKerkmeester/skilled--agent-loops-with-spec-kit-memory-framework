@@ -76,7 +76,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit this child waits for by behaviour, `018.017`, `018.001` and `018.002`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [x] T000 Confirm every unit this child waits for by behaviour, `018.017`, `018.001` and `018.002`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -84,14 +84,14 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] `workflow.ts` reader and tests (`$RT/lib/workflow.ts`, `$RT/tests/workflow.vitest.ts`). Verify: `ls $RT/lib/workflow.ts $RT/tests/workflow.vitest.ts` exits 0, and `(cd $RT && npm run typecheck)` exits 0.
-- [ ] T002 [W1] [P] `definition.ts`, `routine.ts`, `request-record.ts` event start and tests (`$RT/lib/definition.ts`, `$RT/lib/routine.ts`, `$RT/lib/request-record.ts`, `$RT/tests/definition.vitest.ts`, `$RT/tests/routine.vitest.ts`). Verify: REQ-004 `vt definition.vitest.ts WF-07` prints `1` and `vt routine.vitest.ts WF-07` prints `1`.
-- [ ] T003 [W1] [P] `bot-template.txt` and `bot-definition.md` (`$SK/assets/bot-template.txt`, `$SK/skilled-bot-creation/references/bot-definition.md`). Verify: `rg -c -i 'workflow' $SK/assets/bot-template.txt` prints at least `1`, and `rg -c -i 'workflow' $SK/skilled-bot-creation/references/bot-definition.md` prints at least `1`.
-- [ ] T004 [W2] [P] `bot-check.cjs`, three briefs: workflow scan, step and needs checks, event checks (`$SK/scripts/bot-check.cjs`). Verify: REQ-005 `vt bot-check.vitest.ts WF-08` prints `1`.
-- [ ] T005 [W2] [P] Fixtures and `bot-check` tests (`$SK/scripts/fixtures/workflow-*`, `$RT/tests/bot-check.vitest.ts`). Verify: REQ-006 `ls -d $SK/scripts/fixtures/workflow-*/ | rg -c .` prints at least `7`.
-- [ ] T006 [W3] [P] `bots.cjs` verb (`$B`). Verify: REQ-001 `vt workflow.vitest.ts WF-03` prints `1`, REQ-002 `vt workflow.vitest.ts WF-05` prints `1`, REQ-003 `vt workflow.vitest.ts "WF-05 precheck gate"` prints `1`, and REQ-008 `SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 | rg -c 'child-write-refused'` prints nothing while its first line is not `bots: unknown verb: workflow`.
-- [ ] T007 [W3] [P] Doctor presentation and router line (`.skilled/commands/doctor/bots.md`, `.skilled/commands/doctor/assets/doctor-bots-presentation.txt`). Verify: REQ-007 `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1`.
-- [ ] T008 [W3] [P] Contracts and `lib/README.md` (`$P/contracts/records.md`, `$P/contracts/cli-json.md`, `$P/contracts/refusals.md`, `$RT/lib/README.md`). Verify: `rg -c 'routine-event-source-unknown' $P/contracts/refusals.md` prints at least `1`, and `rg -c 'workflow check' $P/contracts/cli-json.md` prints at least `1`.
+- [x] T001 [W1] [P] `workflow.ts` reader and tests (`$RT/lib/workflow.ts`, `$RT/tests/workflow.vitest.ts`). Verify: `ls $RT/lib/workflow.ts $RT/tests/workflow.vitest.ts` exits 0, and `(cd $RT && npm run typecheck)` exits 0.
+- [x] T002 [W1] [P] `definition.ts`, `routine.ts`, `request-record.ts` event start and tests (`$RT/lib/definition.ts`, `$RT/lib/routine.ts`, `$RT/lib/request-record.ts`, `$RT/tests/definition.vitest.ts`, `$RT/tests/routine.vitest.ts`). Verify: REQ-004 `vt definition.vitest.ts WF-07` prints `1` and `vt routine.vitest.ts WF-07` prints `1`.
+- [x] T003 [W1] [P] `bot-template.txt` and `bot-definition.md` (`$SK/assets/bot-template.txt`, `$SK/skilled-bot-creation/references/bot-definition.md`). Verify: `rg -c -i 'workflow' $SK/assets/bot-template.txt` prints at least `1`, and `rg -c -i 'workflow' $SK/skilled-bot-creation/references/bot-definition.md` prints at least `1`. Both briefs landed. The `bot-template.txt` grep prints `1` and the `bot-definition.md` grep prints `3`.
+- [x] T004 [W2] [P] `bot-check.cjs`, three briefs: workflow scan, step and needs checks, event checks (`$SK/scripts/bot-check.cjs`). Verify: REQ-005 `vt bot-check.vitest.ts WF-08` prints `1`.
+- [x] T005 [W2] [P] Fixtures and `bot-check` tests (`$SK/scripts/fixtures/workflow-*`, `$RT/tests/bot-check.vitest.ts`). Verify: REQ-006 `ls -d $SK/scripts/fixtures/workflow-*/ | rg -c .` prints at least `7`.
+- [x] T006 [W3] [P] `bots.cjs` verb (`$B`). Verify: REQ-001 `vt workflow.vitest.ts WF-03` prints `1`, REQ-002 `vt workflow.vitest.ts WF-05` prints `1`, REQ-003 `vt workflow.vitest.ts "WF-05 precheck gate"` prints `1`, and REQ-008 `SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 | rg -c 'child-write-refused'` prints nothing while its first line is not `bots: unknown verb: workflow`.
+- [x] T007 [W3] [P] Doctor presentation and router line (`.skilled/commands/doctor/bots.md`, `.skilled/commands/doctor/assets/doctor-bots-presentation.txt`). Verify: REQ-007 `rg -c -F 'bots workflow check' .skilled/commands/doctor/assets/doctor-bots-presentation.txt` prints at least `1`.
+- [x] T008 [W3] [P] Contracts and `lib/README.md` (`$P/contracts/records.md`, `$P/contracts/cli-json.md`, `$P/contracts/refusals.md`, `$RT/lib/README.md`). Verify: `rg -c 'routine-event-source-unknown' $P/contracts/refusals.md` prints at least `1`, and `rg -c 'workflow check' $P/contracts/cli-json.md` prints at least `1`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -99,11 +99,11 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: declared-workflows]` to `[built: declared-workflows]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: declared-workflows]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
-- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: declared-workflows]`. Verify: `ls $F/evidence/review.md` exits 0.
-- [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+- [x] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: declared-workflows]` to `[built: declared-workflows]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: declared-workflows]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [x] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: declared-workflows]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [x] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [x] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -126,13 +126,13 @@ The executor is Vibe `deepseek-flash` at max, a failed worker re-runs once on Vi
 
 The criteria in goal.md decide done. In helper form they are:
 
-- [ ] **S1** `rows_tested WF-05 WF-07 WF-03 WF-08` prints nothing, and `(cd $RT && NO_COLOR=1 npx vitest run -t "^(WF-05|WF-07|WF-03|WF-08) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`.
-- [ ] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
-- [ ] **S4** `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
-- [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
-- [ ] **REQ-006** `ls -d $SK/scripts/fixtures/workflow-*/ | rg -c .` prints at least `7`.
+- [x] **S1** `rows_tested WF-05 WF-07 WF-03 WF-08` prints nothing, and `(cd $RT && NO_COLOR=1 npx vitest run -t "^(WF-05|WF-07|WF-03|WF-08) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`.
+- [x] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
+- [x] **S4** `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
+- [x] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [x] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [x] **REQ-006** `ls -d $SK/scripts/fixtures/workflow-*/ | rg -c .` prints at least `7`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -171,10 +171,10 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:pre-impl -->
 ## Pre-Implementation
 
-- [ ] CHK-001 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
-- [ ] CHK-002 [P0] The Measured Behavior gap still shows on the merged code: `node $B workflow check 2>&1 | head -1` prints `bots: unknown verb: workflow`
-- [ ] CHK-003 [P0] `018.017`, `018.001` and `018.002` have merged into `system-skilled-bots` before W1 starts, and `018.005` before the first task that writes a file it owns
-- [ ] CHK-004 [P1] `rg -n "TRIGGER_KINDS" $RT/lib/*.ts | head -3` prints the four kinds `cron`, `queue`, `git-hook` and `manual` before T002 adds `event`
+- [x] CHK-001 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
+- [x] CHK-002 [P0] The Measured Behavior gap still shows on the merged code: `node $B workflow check 2>&1 | head -1` prints `bots: unknown verb: workflow`
+- [x] CHK-003 [P0] `018.017`, `018.001` and `018.002` have merged into `system-skilled-bots` before W1 starts, and `018.005` before the first task that writes a file it owns
+- [x] CHK-004 [P1] `rg -n "TRIGGER_KINDS" $RT/lib/*.ts | head -3` prints the four kinds `cron`, `queue`, `git-hook` and `manual` before T002 adds `event`
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -182,10 +182,10 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-005 [P0] `cd $RT && npm run typecheck` exits 0
-- [ ] CHK-006 [P0] `cd $RT && npm test` exits 0
-- [ ] CHK-007 [P0] Each of the seven hard ids is in the checker: `for id in workflow.file-invalid workflow.duplicate-id workflow.step-bot-unknown workflow.step-precheck-mismatch workflow.needs-unknown workflow.needs-cycle workflow.event-source-unknown; do rg -q -F "$id" $SK/scripts/bot-check.cjs || echo "missing $id"; done` prints nothing
-- [ ] CHK-008 [P1] No step starts a run (D3): `rg -c 'enqueue' $RT/lib/workflow.ts` prints nothing
+- [x] CHK-005 [P0] `cd $RT && npm run typecheck` exits 0
+- [x] CHK-006 [P0] `cd $RT && npm test` exits 0
+- [x] CHK-007 [P0] Each of the seven hard ids is in the checker: `for id in workflow.file-invalid workflow.duplicate-id workflow.step-bot-unknown workflow.step-precheck-mismatch workflow.needs-unknown workflow.needs-cycle workflow.event-source-unknown; do rg -q -F "$id" $SK/scripts/bot-check.cjs || echo "missing $id"; done` prints nothing
+- [x] CHK-008 [P1] No step starts a run (D3): `rg -c 'enqueue' $RT/lib/workflow.ts` prints nothing
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -193,10 +193,10 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-009 [P0] Every row in `acceptance-criteria.md` reads `Met` or `Waived`: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing
-- [ ] CHK-010 [P0] S1: `rows_tested WF-05 WF-07 WF-03 WF-08` prints nothing and the vitest filter prints `1`
-- [ ] CHK-011 [P0] REQ-006: `ls -d $SK/scripts/fixtures/workflow-*/ | rg -c .` prints at least `7`
-- [ ] CHK-012 [P1] REQ-008: V-008 in `acceptance-criteria.md` prints nothing, so the verb exists and is not refused
+- [x] CHK-009 [P0] Every row in `acceptance-criteria.md` reads `Met` or `Waived`: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing
+- [x] CHK-010 [P0] S1: `rows_tested WF-05 WF-07 WF-03 WF-08` prints nothing and the vitest filter prints `1`
+- [x] CHK-011 [P0] REQ-006: `ls -d $SK/scripts/fixtures/workflow-*/ | rg -c .` prints at least `7`
+- [x] CHK-012 [P1] REQ-008: V-008 in `acceptance-criteria.md` prints nothing, so the verb exists and is not refused
 <!-- /ANCHOR:testing -->
 
 ---
@@ -204,11 +204,11 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:fix-completeness -->
 ## FIX ADDENDUM: FIX COMPLETENESS
 
-- [ ] CHK-013 [P0] `$F/evidence/review.md` holds Z2's row header: `rg -c '^\| Commit \| Finding \| Regression test \| Fails when reverted \| Model \| Effort \| Verdict \|$' $F/evidence/review.md` prints `1`
-- [ ] CHK-037 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: declared-workflows]' $SK/ARCHITECTURE.md` prints nothing
-- [ ] CHK-014 [P0] Every fix commit carries a test that fails when the fix is reverted: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing
-- [ ] CHK-015 [P1] Fable medium re-read each fix commit and added its row: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`
-- [ ] CHK-016 [P1] Evidence is pinned to a commit, not a moving branch range: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1`
+- [x] CHK-013 [P0] `$F/evidence/review.md` holds Z2's row header: `rg -c '^\| Commit \| Finding \| Regression test \| Fails when reverted \| Model \| Effort \| Verdict \|$' $F/evidence/review.md` prints `1`
+- [x] CHK-037 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: declared-workflows]' $SK/ARCHITECTURE.md` prints nothing
+- [x] CHK-014 [P0] Every fix commit carries a test that fails when the fix is reverted: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing
+- [x] CHK-015 [P1] Fable medium re-read each fix commit and added its row: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`
+- [x] CHK-016 [P1] Evidence is pinned to a commit, not a moving branch range: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1`
 <!-- /ANCHOR:fix-completeness -->
 
 ---
@@ -216,9 +216,9 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-017 [P0] S4, the child-write bar: `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`
-- [ ] CHK-018 [P0] D4 and NFR-S01: an unknown event source is refused `routine-event-source-unknown`, and `rg -c 'routine-event-source-unknown' $P/contracts/refusals.md` prints at least `1`
-- [ ] CHK-019 [P1] The event start accepts only a listed source: `rg -c -e 'clickup' -e 'github' -e 'linear' $RT/lib/definition.ts` prints at least `1`
+- [x] CHK-017 [P0] S4, the child-write bar: `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`
+- [x] CHK-018 [P0] D4 and NFR-S01: an unknown event source is refused `routine-event-source-unknown`, and `rg -c 'routine-event-source-unknown' $P/contracts/refusals.md` prints at least `1`
+- [x] CHK-019 [P1] The event start accepts only a listed source: `rg -c -e 'clickup' -e 'github' -e 'linear' $RT/lib/definition.ts` prints at least `1`
 <!-- /ANCHOR:security -->
 
 ---
@@ -226,9 +226,9 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-020 [P0] Z1's surface sync ran: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`
-- [ ] CHK-021 [P1] `$P/contracts/cli-json.md` names the verb: `rg -c 'workflow check' $P/contracts/cli-json.md` prints at least `1`
-- [ ] CHK-022 [P1] `$P/contracts/records.md` names the event start fields: `rg -c 'routine.starts' $P/contracts/records.md` prints at least `1`
+- [x] CHK-020 [P0] Z1's surface sync ran: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`
+- [x] CHK-021 [P1] `$P/contracts/cli-json.md` names the verb: `rg -c 'workflow check' $P/contracts/cli-json.md` prints at least `1`
+- [x] CHK-022 [P1] `$P/contracts/records.md` names the event start fields: `rg -c 'routine.starts' $P/contracts/records.md` prints at least `1`
 <!-- /ANCHOR:docs -->
 
 ---
@@ -236,8 +236,8 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-023 [P1] The reader and its tests sit in the runtime: `ls $RT/lib/workflow.ts $RT/tests/workflow.vitest.ts` exits 0
-- [ ] CHK-024 [P1] Each hard id has its own fixture folder: `ls -d $SK/scripts/fixtures/workflow-*/` lists at least seven folders
+- [x] CHK-023 [P1] The reader and its tests sit in the runtime: `ls $RT/lib/workflow.ts $RT/tests/workflow.vitest.ts` exits 0
+- [x] CHK-024 [P1] Each hard id has its own fixture folder: `ls -d $SK/scripts/fixtures/workflow-*/` lists at least seven folders
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -259,9 +259,9 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:arch-verify -->
 ## L3+: Architecture Verification
 
-- [ ] CHK-025 [P0] D1: `needs` is parsed and checked here with no runtime effect until 011, and `rg -c 'needs' $RT/lib/workflow.ts` prints at least `1`
-- [ ] CHK-026 [P0] D2: one checker and a pure read, so `node $B workflow check 2>&1 | head -1` no longer prints `bots: unknown verb: workflow`
-- [ ] CHK-027 [P1] D4: `TRIGGER_KINDS` gains `event`, and `rg -c "'event'" $RT/lib/definition.ts` prints at least `1`
+- [x] CHK-025 [P0] D1: `needs` is parsed and checked here with no runtime effect until 011, and `rg -c 'needs' $RT/lib/workflow.ts` prints at least `1`
+- [x] CHK-026 [P0] D2: one checker and a pure read, so `node $B workflow check 2>&1 | head -1` no longer prints `bots: unknown verb: workflow`
+- [x] CHK-027 [P1] D4: `TRIGGER_KINDS` gains `event`, and `rg -c "'event'" $RT/lib/definition.ts` prints at least `1`
 <!-- /ANCHOR:arch-verify -->
 
 ---
@@ -269,8 +269,8 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:perf-verify -->
 ## L3+: Performance Verification
 
-- [ ] CHK-028 [P1] NFR-P01: the phase adds a read-only check and no timed path, so no latency limit applies and no benchmark is added
-- [ ] CHK-029 [P2] The check stays a pure read: `rg -c 'writeFile' $RT/lib/workflow.ts` prints nothing
+- [x] CHK-028 [P1] NFR-P01: the phase adds a read-only check and no timed path, so no latency limit applies and no benchmark is added
+- [x] CHK-029 [P2] The check stays a pure read: `rg -c 'writeFile' $RT/lib/workflow.ts` prints nothing
 <!-- /ANCHOR:perf-verify -->
 
 ---
@@ -278,8 +278,8 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:deploy-ready -->
 ## L3+: Deployment Readiness
 
-- [ ] CHK-030 [P0] D4: an event start renders no launchd job, so `rg -c 'launchd' $RT/lib/workflow.ts` prints nothing
-- [ ] CHK-031 [P1] The phase adds no job id, because `listen:<channel>` and `intake` belong to 007 and 010: `rg -c -e 'listen:' -e 'intake' $RT/lib/workflow.ts` prints nothing
+- [x] CHK-030 [P0] D4: an event start renders no launchd job, so `rg -c 'launchd' $RT/lib/workflow.ts` prints nothing
+- [x] CHK-031 [P1] The phase adds no job id, because `listen:<channel>` and `intake` belong to 007 and 010: `rg -c -e 'listen:' -e 'intake' $RT/lib/workflow.ts` prints nothing
 <!-- /ANCHOR:deploy-ready -->
 
 ---
@@ -287,8 +287,8 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-032 [P1] No dependency is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/package.json` prints nothing
-- [ ] CHK-033 [P2] No license or notice file changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'licen[cs]e'` prints nothing
+- [x] CHK-032 [P1] No dependency is added: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/package.json` prints nothing
+- [x] CHK-033 [P2] No license or notice file changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD | rg -c -i 'licen[cs]e'` prints nothing
 <!-- /ANCHOR:compliance-verify -->
 
 ---
@@ -296,9 +296,9 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:docs-verify -->
 ## L3+: Documentation Verification
 
-- [ ] CHK-034 [P1] `spec.md` and `tasks.md` agree on the eight REQ ids: `rg -c '^\| REQ-00[1-8] \|' $F/spec.md` prints `8`
-- [ ] CHK-035 [P1] `plan.md` and `tasks.md` agree on the three build waves: `rg -c '^\| W[1-3] \|' $F/tasks.md` prints `3`
-- [ ] CHK-036 [P2] `implementation-summary.md` keeps T000's `Base:` line and records the deviations
+- [x] CHK-034 [P1] `spec.md` and `tasks.md` agree on the eight REQ ids: `rg -c '^\| REQ-00[1-8] \|' $F/spec.md` prints `8`
+- [x] CHK-035 [P1] `plan.md` and `tasks.md` agree on the three build waves: `rg -c '^\| W[1-3] \|' $F/tasks.md` prints `3`
+- [x] CHK-036 [P2] `implementation-summary.md` keeps T000's `Base:` line and records the deviations
 <!-- /ANCHOR:docs-verify -->
 
 ---

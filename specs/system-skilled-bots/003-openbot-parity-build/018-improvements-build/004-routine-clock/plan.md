@@ -179,7 +179,7 @@ Each unit merges into `system-skilled-bots` before W23, in file order.
 ## 7. ROLLBACK PLAN
 
 - **Trigger**: A row test fails after merge, the crate fixture and its packet copy drift, or `bots routines --json` stops parsing.
-- **Procedure**: Revert this child's commits in reverse order, newest first, so the contracts, the crate and both `routines.json` copies come back before the runtime modules they describe. The additive fields are safe to drop because 018 D6 keeps `PAYLOAD_CONTRACT` at 1 and `schemaVersion` at `'2'`, so a reader that ignores them loses nothing. `bots schedule preview <id>` is a pure read that writes nothing, and `schedule` stays in `CHILD_REFUSED_VERBS`, so no state is left behind.
+- **Procedure**: Revert this child's commits in reverse order, newest first, so the contracts, the crate and both `routines.json` copies come back before the runtime modules they describe. An older runtime refuses the `failure-notice` item and reads a routine state file carrying the three last-run keys as damaged, so the files to remove or strip before a revert are listed in the 018.004 row of `contracts/versioning.md`. `bots schedule preview <id>` is a pure read that writes nothing, and `schedule` stays in `CHILD_REFUSED_VERBS`, so no state is left behind.
 <!-- /ANCHOR:rollback -->
 
 ---

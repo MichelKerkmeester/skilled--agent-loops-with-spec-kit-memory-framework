@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot definition fields"
   - "bot template"
   - "/bots:create"
-version: 1.0.6.0
+version: 1.0.9.0
 ---
 
 # BOT.md definition contract (/bots:create)
@@ -15,7 +15,7 @@ version: 1.0.6.0
 
 Parses one BOT.md into a typed bot definition and returns a named refusal for every field defect instead of throwing.
 
-A bot is one `bots/<id>/BOT.md` file: YAML frontmatter for the machine fields and a body for the standing instructions. The checker, the runner and the installer all import the same predicates, so a field rule exists once and a file the checker passes is one the runtime accepts. The create mode writes the file from the shipped template and hands the check to `/doctor:bots`.
+A bot is one `bots/<id>/BOT.md` file: YAML frontmatter for the machine fields and a body for the standing instructions. The checker, the runner and the installer all import the same predicates, so a field rule exists once and a file the checker passes is one the runtime accepts. The create mode writes the file from the shipped template, or copies a recipe from `assets/recipes/` with `/bots:create --recipe`, and hands the check to `/doctor:bots`.
 
 ---
 
@@ -27,7 +27,7 @@ The frontmatter accepts `id`, `trigger`, `routine`, `runtime`, `budget`, `enable
 
 ### Triggers And Runtime
 
-A bot declares when it runs with a `trigger` or with a `routine`. A `trigger` has one of four kinds: `cron` with an expression, `queue` with a name, `git-hook` or `manual`, and each kind accepts only its own keys. A `routine` replaces the trigger and says what the bot is for, when it starts, whether it acts or only tells, and when it is done. Its five keys are `what`, `starts`, `does`, `until` and `until_check`. `starts` holds exactly one start, in the same four kinds, and that start renders the trigger every other reader consumes. `does` is `act` or `tell`, and `tell` sends nothing, so a `delivery` key beside it is refused `routine-tell-with-targets`. `until` is prose and never reaches a shell, so a shell metacharacter in it is refused `routine-until-shell-metacharacters`, and `until_check` needs the `until` it measures. A file that carries both a routine and a trigger is refused `routine-trigger-conflict`. A cron start fires at most every 15 minutes, with or without a routine block. The `runtime` block names a deep-loop executor kind and passes any further keys to that executor. The budget uses the deep-loop vocabulary (`maxIterations`, `maxDurationMinutes` and `timeoutSeconds`), and a bound check refuses an executor kind the deep-loop runtime does not know or a timeout outside its schema.
+A bot declares when it runs with a `trigger` or with a `routine`. A `trigger` has one of five kinds: `cron` with an expression, `queue` with a name, `git-hook`, `manual` or `event` with a `source`, its `events` and an optional `field`, and each kind accepts only its own keys. A `routine` replaces the trigger and says what the bot is for, when it starts, whether it acts or only tells, and when it is done. Its five keys are `what`, `starts`, `does`, `until` and `until_check`. `starts` holds exactly one start, in the same five kinds, and that start renders the trigger every other reader consumes. `does` is `act` or `tell`, and `tell` sends nothing, so a `delivery` key beside it is refused `routine-tell-with-targets`. `until` is prose and never reaches a shell, so a shell metacharacter in it is refused `routine-until-shell-metacharacters`, and `until_check` needs the `until` it measures. A file that carries both a routine and a trigger is refused `routine-trigger-conflict`. A cron start fires at most every 15 minutes, with or without a routine block. The `runtime` block names a deep-loop executor kind and passes any further keys to that executor. The budget uses the deep-loop vocabulary (`maxIterations`, `maxDurationMinutes` and `timeoutSeconds`), and a bound check refuses an executor kind the deep-loop runtime does not know or a timeout outside its schema. An event start names `clickup` as its source, and any other source is refused `routine-event-source-unknown`. It renders no schedule, because the queue feeds it.
 
 ### Delivery, Posture And Precheck
 
@@ -35,7 +35,7 @@ A bot declares when it runs with a `trigger` or with a `routine`. A `trigger` ha
 
 ### Template
 
-`assets/bot-template.txt` carries every field with its default in comments. Its `<your-bot-id>` placeholder is rejected as written, so a copied template cannot pass the check until the author names the bot.
+`assets/bot-template.txt` carries every field with its default in comments. Its `<your-bot-id>` placeholder is rejected as written, so a copied template cannot pass the check until the author names the bot. A recipe under `assets/recipes/` is a definition with `{{name}}` tokens in place of its values. `/bots:create --recipe` copies it and fills each token, and `scripts/recipe-instantiate.cjs --check` runs this checker on every recipe filled with its sample values.
 
 ---
 
@@ -49,7 +49,7 @@ A bot declares when it runs with a `trigger` or with a `routine`. A `trigger` ha
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Shared | Routine block parser, trigger render and the `does` to delivery mapping |
 | `.skilled/skills/system-skilled-bots/runtime/lib/skills.ts` | Shared | Skill list shape check, body load, byte caps and digest pins |
 | `.skilled/skills/system-skilled-bots/assets/bot-template.txt` | Shared | The authoring template with every field and its default |
-| `.skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md` | Handler | Create mode contract: write from the template, hand the check to `/doctor:bots` |
+| `.skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md` | Handler | Create mode contract: write from the template or a recipe, hand the check to `/doctor:bots` |
 | `.skilled/commands/bots/create.md` | Handler | The `/bots:create` command router |
 
 ### Validation And Tests

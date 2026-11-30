@@ -120,7 +120,7 @@ Phase 004 adds no refusal. Its requirements add a prompt line and two record fie
 | `memory-proposal-secret` | Post-run cause | - | The run's own, 0 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011] |
 | `remember-type-invalid` | Post-run cause | - | The run's own, 0 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] |
 | `remember-fact-too-long` | Post-run cause, the fact is longer than the memory text bound | - | The run's own, 0 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1699] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:224] |
-| `review-answer-invalid` | Verb refusal (`answer` on a `memory-proposal` item, text other than `confirm` or `reject`) | - | 4 | No | Named here, see section 5 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-008] |
+| `review-answer-invalid` | Verb refusal (`answer`, text other than `confirm` or `reject` on a `memory-proposal` item and other than `dismiss` on a `failure-notice` item) | - | 4 | No | Named here, see section 5 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-008] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:225-226] |
 | `bot-id-invalid` | Verb refusal (`remember --bot`) | - | 2 | No | Named here, see section 5 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-012] |
 | `prompt-over-budget` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-015] |
 | `body-secret` for a memory file | Run refusal, existing cause | `author` | 4 | Already there [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:141] | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011] |
@@ -263,6 +263,38 @@ The details read:
 - `runner-unresolved`: `<path> not found; run bots from a checkout that holds .skilled/bin/bots.cjs or pass --repo <checkout>`, or `<runtime folder> has no installed dependencies; run npm ci there`.
 
 The CLI resolves the tree from `--skilled-tree` first, then the `skilledTree` key in `bots/config.json`, then its default. [SOURCE: .skilled/bin/bots.cjs:522-527] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:230-233]
+
+### 3.13 The declared workflows phase of the improvements build
+
+The event start adds three definition refusals and the workflow file adds nine checker findings. None is a run refusal, so none joins `REFUSAL_CAUSES`.
+
+| Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
+|------|-------|-------|------|------------------|--------|
+| `routine-event-source-unknown` | Definition parse | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:188] |
+| `trigger-events-invalid` | Definition parse | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:197] |
+| `trigger-field-invalid` | Definition parse | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:201-209] |
+| `workflow.file-invalid` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:74] |
+| `workflow.duplicate-id` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:75] |
+| `workflow.step-bot-unknown` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:76] |
+| `workflow.step-precheck-mismatch` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:77] |
+| `workflow.needs-unknown` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:78] |
+| `workflow.needs-cycle` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:79] |
+| `workflow.event-source-unknown` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:80] |
+| `workflow.quarantined-events` | Checker advisory | - | 0 as WARN, 1 under `--strict` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:89] |
+| `workflow.seen-folder-large` | Checker advisory | - | 0 as WARN, 1 under `--strict` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:89] |
+
+Inside a routine, `routine-event-source-unknown` keeps its own name where every other start defect reads `routine-field-invalid`, and a top-level `trigger` gives the same name.
+
+### 3.14 The routine clock phase of the improvements build
+
+Both names this phase adds sit on a read or on the repository config, so neither is a run refusal and neither joins `REFUSAL_CAUSES`.
+
+| Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
+|------|-------|-------|------|------------------|--------|
+| `schedule-not-cron` | Verb refusal (`schedule preview`), the bot's start is not cron or the verb is given `drain` instead of a bot id | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:213] |
+| `fatigueThreshold-invalid` | Config refusal and checker invariant: the repository config holds a `fatigueThreshold` that is not a positive integer, which every config-reading verb refuses through its `readRepoConfig` call and the checker fails as `config.fatigueThreshold-invalid` | - | 4 verb, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:227-230] [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:221-223] |
+
+`schedule-not-cron` is also the reason `recordScheduledFire` gives when the trigger a fire reads is no longer cron. That fire records it as the detail of the existing `schedule-stale` refusal, so the preview and the fire spell one condition one way. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:213] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1198]
 
 ---
 
