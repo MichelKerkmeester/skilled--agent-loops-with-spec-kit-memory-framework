@@ -130,10 +130,11 @@
       "command": "/bots:schedule",
       "skillId": "system-skilled-bots",
       "ownerMode": "skilled-bot-scheduling",
-      "description": "Install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot. :auto/:confirm.",
+      "description": "Preview, install or remove a cron bot's schedule, or enable, disable, pause or resume a bot. :auto/:confirm.",
       "ownedSignals": [
         "schedule a bot",
         "bot schedule",
+        "preview a bot schedule",
         "pause the bot"
       ],
       "standalone": false,
