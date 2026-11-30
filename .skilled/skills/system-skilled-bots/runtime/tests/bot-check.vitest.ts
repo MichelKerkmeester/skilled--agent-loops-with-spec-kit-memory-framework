@@ -332,6 +332,13 @@ describe('WF-08 workflow invariants', () => {
     const forged = result.lines.filter((line) => line.includes('forged'));
     expect(forged).toHaveLength(1);
     expect(forged[0]?.startsWith('FAIL: workflow.needs-unknown: ')).toBe(true);
+
+    writeFileSync(path, readFileSync(path, 'utf8').replace('needs: ["zz\\nPASS: forged"]', 'needs: ["zz\u2028x"]'));
+    const separated = run(repo);
+    expect(separated.status).toBe(1);
+    const needs = separated.lines.filter((line) => line.startsWith('FAIL: workflow.needs-unknown: '));
+    expect(needs).toHaveLength(1);
+    expect(separated.lines.some((line) => line.includes('\u2028'))).toBe(false);
   });
 
   it('fails each workflow defect fixture by its own id', () => {

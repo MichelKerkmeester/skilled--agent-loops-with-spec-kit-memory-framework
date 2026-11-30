@@ -2038,8 +2038,8 @@ function configuredSkilledTree(checkoutRoot) {
 // so there is one checker and the verb writes nothing.
 const WORKFLOW_CHECKER = path.resolve(__dirname, '..', 'skills', 'system-skilled-bots', 'scripts', 'bot-check.cjs');
 // The ids a workflow file prints under: its parse line, its step line and each workflow.<reason>.
-const WORKFLOW_LINE = /^(PASS|FAIL|WARN|INFO): (workflow|workflow-steps|workflow\.[a-z-]+): (.*)$/;
-const CHECKER_LINE = /^(PASS|FAIL|WARN|INFO): ([\w.-]+): (.*)$/;
+const WORKFLOW_LINE = /^(PASS|FAIL|WARN|INFO): (workflow|workflow-steps|workflow\.[a-z-]+): ([\s\S]*)$/;
+const CHECKER_LINE = /^(PASS|FAIL|WARN|INFO): ([\w.-]+): ([\s\S]*)$/;
 
 /**
  * Check the workflow files under bots/ and print only their lines. Exit 0 when none fails, 1 when

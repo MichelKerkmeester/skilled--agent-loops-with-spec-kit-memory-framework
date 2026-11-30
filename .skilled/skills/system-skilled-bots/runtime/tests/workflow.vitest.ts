@@ -6,7 +6,7 @@
 // step whose bot's precheck fails starts no run.
 
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -39,10 +39,12 @@ afterEach(() => cleanupTemp());
 
 const FIXTURES = join(import.meta.dirname, '..', '..', 'scripts', 'fixtures');
 
-// Copy one checker fixture's bots folder into a fresh checkout and run the verb over it.
-function workflowCheck(fixture: string | null, args: string[] = [], env: NodeJS.ProcessEnv = {}) {
+// Copy one checker fixture's bots folder into a fresh checkout and run the verb over it. A test may
+// change the copy before the run.
+function workflowCheck(fixture: string | null, args: string[] = [], env: NodeJS.ProcessEnv = {}, prepare: (repo: string) => void = () => {}) {
   const repo = tempDir('bots-workflow-check-');
   if (fixture !== null) cpSync(join(FIXTURES, fixture, 'bots'), join(repo, 'bots'), { recursive: true });
+  prepare(repo);
   const run = spawnSync(process.execPath, [BOTS_CLI, 'workflow', 'check', ...args, '--repo', repo], {
     encoding: 'utf8',
     env: { ...process.env, HOME: repo, ...env },
@@ -166,6 +168,16 @@ describe('WF-03 workflow file shape', () => {
     expect(inRun.stderr).not.toContain('child-write-refused');
     expect(inRun.stdout).toContain('PASS: workflow-steps: ');
   });
+
+  it('fails a file whose message carries a line separator instead of dropping it', () => {
+    const broken = workflowCheck('workflow-clean', [], {}, (repo) => {
+      const path = join(repo, 'bots', 'review-chain.workflow.yaml');
+      writeFileSync(path, `${readFileSync(path, 'utf8')}"bad\u2028key": 1\n`);
+    });
+    expect(broken.status).toBe(1);
+    expect(broken.stdout).toContain('FAIL: workflow.file-invalid: ');
+  });
+
 });
 
 describe('WF-05 step precheck', () => {

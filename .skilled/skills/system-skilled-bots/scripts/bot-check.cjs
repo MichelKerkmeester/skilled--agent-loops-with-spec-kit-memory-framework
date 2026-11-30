@@ -160,7 +160,7 @@ async function runCheck(checkoutRoot, options = {}) {
   const lines = [];
   let failed = false;
   // A message can quote file text, so a control character becomes a space and every finding stays one line.
-  const oneLine = (message) => String(message).replace(/[\u0000-\u001f\u007f]+/g, ' ');
+  const oneLine = (message) => String(message).replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ');
   const pass = (id, message) => lines.push(`PASS: ${id}: ${oneLine(message)}`);
   const info = (id, message) => lines.push(`INFO: ${id}: ${oneLine(message)}`);
   const fail = (id, message) => {
