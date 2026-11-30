@@ -211,3 +211,24 @@ test('a relaunch from a start folder that holds its own tree inside an outer che
   assert.equal(records.length, 2);
   assert.equal(records[1].cwd, fs.realpathSync(sandbox.repoRoot));
 });
+
+// A session started in a vendored Skilled tree that wanders into one of its subfolders hands over to that tree, not to the outer checkout.
+test('a relaunch from a subfolder of a start folder that holds its own tree starts at that start folder', (t) => {
+  const sandbox = createSandbox(t);
+  for (const key of Object.keys(sandbox.env)) {
+    if (key.startsWith('GIT_')) delete sandbox.env[key];
+  }
+  execFileSync('git', ['init', '-q', sandbox.root], { env: sandbox.env, stdio: 'pipe' });
+  fs.mkdirSync(path.join(sandbox.root, '.skilled', 'hooks'), { recursive: true });
+  fs.mkdirSync(path.join(sandbox.repoRoot, '.skilled', 'hooks'), { recursive: true });
+  const subfolder = path.join(sandbox.repoRoot, 'repo-rules', 'nested');
+  fs.mkdirSync(subfolder, { recursive: true });
+  const { recordPath } = installRuntimeStub(sandbox, { markers: '1', RECORDED_CWD: subfolder });
+
+  const result = runWrapper(sandbox, ['claude']);
+
+  assert.equal(result.status, 0, result.stderr);
+  const records = readRecords(recordPath);
+  assert.equal(records.length, 2);
+  assert.equal(records[1].cwd, fs.realpathSync(sandbox.repoRoot));
+});

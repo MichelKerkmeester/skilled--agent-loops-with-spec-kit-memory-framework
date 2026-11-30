@@ -57,6 +57,7 @@ contextType: "general"
 - [x] T016 Keep a recorded cwd that holds its own tree (`.skilled/bin/skilled-loop`). Verify: the own-tree wrapper case passes.
 - [x] T017 Amend D1 and D2 in `goal.md`. Verify: `check-goal.cjs` prints RESULT: PASSED.
 - [x] T018 Skip the own-tree rule for a cwd strictly below a start folder that holds a tree (`.skilled/bin/skilled-loop`). Verify: the two start-folder wrapper cases pass and the wrapper file reports 10 of 10.
+- [x] T019 Start a cwd strictly below the start tree at the start tree (`.skilled/bin/skilled-loop`). Verify: the start-tree subfolder wrapper case passes and the wrapper file reports 11 of 11.
 <!-- /ANCHOR:phase-2 -->
 
 ---

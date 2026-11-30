@@ -57,10 +57,10 @@ When your session runs `cd` into a subfolder and then hands over, the receiver u
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/bin/skilled-loop` | Modified | Keeps a cwd with its own tree unless it lies strictly below a start folder with a tree, else starts at the start checkout's top level or the cwd's git top level |
+| `.skilled/bin/skilled-loop` | Modified | Keeps a cwd with its own tree unless it lies strictly below the start tree, starts a cwd below the start tree at that tree, else starts at the start checkout's top level or the cwd's git top level |
 | `.skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-hook-registrations.cjs` | Modified | Renders the guard with a second test at the git top level that exports `CLAUDE_PROJECT_DIR` there |
 | `.claude/settings.json` | Modified | Regenerated, all 36 Skilled commands carry the new guard |
-| `.skilled/hooks/session-handover/tests/skilled-loop-wrapper-repo-root.test.cjs` | Modified | Relaunch from a subfolder, a nested checkout, a subfolder handoff root, a folder with its own tree, a vendored tree below a start tree and a start folder with its own tree |
+| `.skilled/hooks/session-handover/tests/skilled-loop-wrapper-repo-root.test.cjs` | Modified | Relaunch from a subfolder, a nested checkout, a subfolder handoff root, a folder with its own tree, a vendored tree below a start tree and a start folder with its own tree, and a subfolder of a start folder with its own tree |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/hook-registration-sync.vitest.ts` | Modified | Guard subfolder, other-checkout and exported-variable cases, updated guard literal |
 | `.skilled/skills/system-skilled-advisor/runtime/tests/hooks/settings-driven-invocation-parity.vitest.ts` | Modified | Ban on git as the anchor restated as a prefix check |
 | `.skilled/bin/README.md` | Modified | Names the receiver's start folder |
@@ -79,6 +79,8 @@ The two regression files were written first and run red against the old code: th
 A review then found three gaps, and each fix was again tested red first. The exported-variable Vitest case read `/var/folders/.../sub/deeper` where it expected the checkout root. The nested-checkout wrapper case landed in `repo/vendored` instead of `repo`, and the own-tree case landed in `repo` instead of `repo/vendor/skilled`. Before the fix, the registered `dispatch-preflight-lint` command returned `permissionDecision: deny` for one dsh payload at the root and nothing, with exit 0, from `.skilled/skills/.state/openbot-build`. After it, both returned deny.
 
 A second review found that a session started at the Skilled root that ran `cd barter/ai-speckit` handed over into barter, because that folder holds a tree through its `.skilled` link. The new wrapper case first landed in `repo/vendor/project` instead of `repo`. After the fix, a replay of the decision on the real paths gave the Skilled root for that drift, kept `barter/ai-speckit/skilled` and `barter/ai-speckit` for sessions started there, and moved a session started at `barter/ai-speckit` that drifted into `skilled/` to `barter/ai-speckit`.
+
+A third review found that a loop started in `barter/ai-speckit/skilled` that drifted into one of its subfolders relaunched at `barter/ai-speckit`. The new wrapper case first landed in the sandbox's parent folder instead of `repo`. After the fix, a cwd below the start tree starts at that tree: the replay gave `barter/ai-speckit/skilled` for a drift into `barter/ai-speckit/skilled/.skilled/repo-rules`, and every other replayed path landed where it did before.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -113,7 +115,7 @@ A second review found that a session started at the Skilled root that ran `cd ba
 | `sync-claude-user-hooks.mjs --check` | OK |
 | jq proof on both settings files, three guard forms | owned=36 export_form=36 without_export_form=0 fallback_no_export_form=0 original_form=0 for each |
 | Session-handover Vitest files (`vitest run --config .skilled/hooks/vitest.config.ts .skilled/hooks/session-handover/`) | PASS, 69 of 69, including the Pi adapter file |
-| Wrapper repo-root file `skilled-loop-wrapper-repo-root.test.cjs` | PASS, 10 of 10 |
+| Wrapper repo-root file `skilled-loop-wrapper-repo-root.test.cjs` | PASS, 11 of 11 |
 | `dispatch-preflight-lint` probe with one dsh payload | deny at the root and deny from `.skilled/skills/.state/openbot-build`, where it returned nothing before the fix |
 <!-- /ANCHOR:verification -->
 

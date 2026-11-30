@@ -1415,6 +1415,11 @@ while true; do
       if ((below_start_tree == 0)) && [[ -e "$relaunch_cwd/.skilled/hooks" ]]; then
         relaunch_root="$relaunch_cwd"
       fi
+      # A cwd below the start tree belongs to that tree, which for a loop started in a
+      # vendored tree is the tree itself rather than the outer checkout's top level.
+      if [[ -z "$relaunch_root" ]] && ((below_start_tree == 1)); then
+        relaunch_root="$start_tree"
+      fi
       if [[ -z "$relaunch_root" && -n "$start_top" && -n "$relaunch_physical" ]] && ! has_line_break "$start_top"; then
         case "$relaunch_physical/" in
           "$start_top/"*) relaunch_root="$start_top" ;;
