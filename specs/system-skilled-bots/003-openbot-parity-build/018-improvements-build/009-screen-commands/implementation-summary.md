@@ -72,6 +72,12 @@ The screen runs operator verbs from its command menu, filters and drills into it
 
 Not delivered yet. Z4 fills this section after the build.
 
+Base: 9f9968b1d35a9b7af0361baeac409a0ca06cfa10
+
+T000 confirmed on 2026-11-30 that 018.017 (merge `aa8a3bbb016`) and 018.003 (merge `abbbca6e780`) are in this base, and that 016.004's key map still holds its Approved row. The Measured Behavior checks still show the gap. `rg -n 'label: "Enter' .skilled/crates/bots-tui/src/keys.rs` now prints seven lines, at 216, 292, 365, 389, 465, 489 and 553, because 018.003 added `Enter pick` to the overlay picker. No line binds `Enter` to a drill-in on Activity or Routines, no `io_` or `ui_` row test of this child exists in the crate, no `IO-33` describe exists in the runtime tests and V-012 prints `1`.
+
+Parked at open, with the merge that frees each: the crate wave T003 to T006 and T008 waits for 018.007. The `bots.cjs` brief of T002, the `cli-chat.vitest.ts` test that runs `bots.cjs`, T007, Z1 and Z5 wait for the surface set.
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.

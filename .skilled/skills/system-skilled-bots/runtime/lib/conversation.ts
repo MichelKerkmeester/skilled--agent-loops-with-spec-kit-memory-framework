@@ -593,3 +593,51 @@ export function prepareHumanMessage(input: {
   }
   return { ok: true, value: { path: path.value, message, block, botId } };
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 10. LIST
+// ───────────────────────────────────────────────────────────────────
+
+/** One conversation in a bot's list, its name and the time of its newest message. */
+export interface ConversationSummary {
+  conversationId: string;
+  lastMessageAt: string;
+}
+
+/**
+ * Every conversation that holds at least one of a bot's messages, newest
+ * first. A conversation belongs to the identity and not to one bot, so a
+ * bot's list is the files that hold one of its messages rather than a folder
+ * of its own. A list is a read that creates nothing.
+ */
+export function listConversations(stateRoot: string, identity: string, botId: string): ConversationSummary[] {
+  const folder = identityStatePaths(stateRoot, identity).conversations;
+  let names: string[];
+  try {
+    names = readdirSync(folder, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.endsWith('.jsonl'))
+      .map((entry) => entry.name);
+  } catch (error: unknown) {
+    if ((error as NodeJS.ErrnoException | null)?.code === 'ENOENT') return [];
+    throw error;
+  }
+
+  const summaries: ConversationSummary[] = [];
+  for (const name of names) {
+    const conversationId = name.slice(0, -'.jsonl'.length);
+    if (!isSafeSegment(conversationId)) continue;
+    const messages = readConversation(join(folder, name)).messages;
+    if (!messages.some((message) => message.botId === botId)) continue;
+    const last = messages[messages.length - 1] as ConversationMessage;
+    summaries.push({ conversationId, lastMessageAt: last.at });
+  }
+
+  summaries.sort((left, right) => {
+    const byTime = Date.parse(right.lastMessageAt) - Date.parse(left.lastMessageAt);
+    if (byTime !== 0) return byTime;
+    if (left.conversationId < right.conversationId) return -1;
+    if (left.conversationId > right.conversationId) return 1;
+    return 0;
+  });
+  return summaries;
+}
