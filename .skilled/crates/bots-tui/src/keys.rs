@@ -582,10 +582,6 @@ pub const CHAT_ROWS: &[Row] = &[
 /// The SHELL_ROWS rows that come before the chat rows: the main context's tab and palette keys, ahead of its two quit keys.
 const SHELL_SPLIT: usize = 8;
 
-/// The entry lines the palette panel drew while it was capped at eight rows, kept because the design docs name it.
-/// The panel now takes the body's height, so the scroll reads `state::palette_visible` instead.
-pub const PALETTE_LINES: usize = 4;
-
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
 // ───────────────────────────────────────────────────────────────────
