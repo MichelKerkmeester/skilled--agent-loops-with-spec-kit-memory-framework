@@ -462,6 +462,7 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
         chatId: event.chatId,
         senderId: event.senderId,
         text: event.text,
+        isGroup: event.isGroup,
         now: now(),
       });
       if (!pair.ok) throw new Error(`${pair.reason}: ${pair.detail ?? ''}`);
@@ -469,7 +470,8 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
       let pairReply: string | null = null;
       switch (pair.value.kind) {
         case 'linked':
-          pairReply = REPLIES.M10({ actor: pair.value.link.actor });
+          // A link completed from a group carries its warning line after the confirmation, in the one reply this message gets.
+          pairReply = pair.value.warning === null ? REPLIES.M10({ actor: pair.value.link.actor }) : `${REPLIES.M10({ actor: pair.value.link.actor })}\n${pair.value.warning}`;
           break;
         case 'already-linked':
           pairReply = null;
@@ -616,7 +618,7 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
         raw: update,
       };
       const taken = takeEvent(event, sink);
-      // A chat whose message started a run sees the typing action until the reply lands. It is a courtesy, so a failed call is ignored.
+      // A chat whose message started a run is shown the typing action once, for the few seconds Telegram keeps it. It is a courtesy, so a failed call is ignored.
       if (taken.runStarted) void call('sendChatAction', token, { chat_id: event.chatId, action: 'typing' }).catch(() => {});
       return { emitted: taken.emitted };
     }

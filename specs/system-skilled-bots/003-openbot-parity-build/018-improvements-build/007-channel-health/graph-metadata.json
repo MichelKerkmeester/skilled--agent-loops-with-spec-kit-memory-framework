@@ -206,7 +206,7 @@
     ],
     "causal_summary": "A channel listener dies with the machine it runs on, and nothing says whether it is up",
     "created_at": "2026-11-29T18:41:02Z",
-    "last_save_at": "2026-11-30T17:04:49.161Z",
+    "last_save_at": "2026-11-30T18:24:06.519Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c6a290cde7712bb864a977bfed35965f811a7241ab4f4969905cf645331c9640",
+    "source_fingerprint": "sha256:548931a0f62f96a62d9060598bb19427ebf7efd5ff2f2a7c03b074ade1f4406a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "546e2591d153e370a0ca623f9f4ba3175df58a3e0da4ee240e18c69b20d29163",
       "plan.md": "3ca5d7556c66b4ad230b8b7651353ef2c790d58e36f2fe63a6aa6b144d8d60f0",
-      "tasks.md": "a8315d37de53179bf80a9c380f6b9125dda1cccf5fa688da3e065d772b5470b1",
-      "implementation-summary.md": "78a84992f15a95d6fd6a66ac07bb007c688cd1579ab222340587d853160aeaeb"
+      "tasks.md": "c4ec2089e85ac88e81833a112e9e1f83c6ddeafdd72be16b51239e212b2cbdf4",
+      "implementation-summary.md": "125c5e06cbc80c01150e17f92c79823f0f4770fbb69b3f12c983a86677db200c"
     },
     "last_active_at": null
   }

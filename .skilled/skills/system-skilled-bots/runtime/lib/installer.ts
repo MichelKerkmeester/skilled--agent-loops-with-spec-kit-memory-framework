@@ -133,6 +133,9 @@ function labelFor(identity: string, botId: string): Result<string> {
 /** Least seconds between two starts of the drain job. launchd's own default is 10. */
 export const DRAIN_THROTTLE_SECONDS = 60;
 
+/** Least seconds between two starts of a channel listener's job, so a listener that exits at once is relaunched at most once a minute. */
+export const LISTEN_THROTTLE_SECONDS = 60;
+
 /** A scheduled drain that stopped on a setup fault waits this long, doubling per fault, up to the cap. */
 export const DRAIN_BACKOFF_BASE_SECONDS = 300;
 
@@ -1081,6 +1084,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
       checkoutRoot: pre.checkoutRoot,
       skilledTree: pre.skilledTree,
       logPath,
+      throttleSeconds: LISTEN_THROTTLE_SECONDS,
       stateHome: pre.stateHome,
       pinned,
     });

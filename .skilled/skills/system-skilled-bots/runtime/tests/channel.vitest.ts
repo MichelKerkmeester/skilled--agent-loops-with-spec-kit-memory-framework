@@ -5,19 +5,22 @@
 // Bots channel: the adapter contract, the config entry, the reply table and
 // token redaction.
 
-import { readFileSync, statSync } from 'node:fs';
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { userInfo } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {
+  acquireListenLease,
   CAPABILITY_KEYS,
   CAPABILITY_MATRIX,
   CHANNEL_NAMES,
   channelConfigFile,
   checkDeclared,
+  listenLeaseFile,
   readChannelConfig,
+  readListenerHealth,
   redactToken,
   REPLIES,
 } from '../lib/channel.js';
@@ -263,5 +266,46 @@ describe('bots channel', () => {
 
     expect(redactToken('no token here', '')).toBe('no token here');
     expect(redactToken('no token here', null)).toBe('no token here');
+  });
+});
+
+/** Write one listen lease file for the telegram listener of a world, as a listener that took it would. */
+function plantLease(world: { stateRoot: string; identity: string }, pid: number, startedAt: string): void {
+  const file = listenLeaseFile(world.stateRoot, world.identity, 'telegram');
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${JSON.stringify({ schemaVersion: 1, pid, nonce: 'planted0', startedAt })}\n`);
+}
+
+describe('IO-13 listener health reads the listen lease', () => {
+  it('reads a lease with a live pid and a start since boot as up, with that start', () => {
+    const world = temporaryStateRoot();
+    const startedAt = new Date().toISOString();
+    plantLease(world, process.pid, startedAt);
+    expect(readListenerHealth(world.stateRoot, world.identity, 'telegram')).toEqual({ state: 'up', since: startedAt, pid: process.pid });
+  });
+
+  it('reads a lease started before boot as down, and a new listener reclaims it', () => {
+    const world = temporaryStateRoot();
+    // This process is alive, so only the start before boot makes the lease stale.
+    plantLease(world, process.pid, '2000-01-01T00:00:00.000Z');
+    expect(readListenerHealth(world.stateRoot, world.identity, 'telegram')).toEqual({ state: 'down' });
+    const taken = acquireListenLease(world.stateRoot, world.identity, 'telegram');
+    expect(taken.ok).toBe(true);
+    if (!taken.ok) throw new Error(taken.reason);
+    expect(taken.value.nonce).not.toBe('planted0');
+    expect(readListenerHealth(world.stateRoot, world.identity, 'telegram')).toEqual({ state: 'up', since: taken.value.startedAt, pid: process.pid });
+  });
+
+  it('reads a lease with pid 0 as down', () => {
+    const world = temporaryStateRoot();
+    plantLease(world, 0, new Date().toISOString());
+    expect(readListenerHealth(world.stateRoot, world.identity, 'telegram')).toEqual({ state: 'down' });
+  });
+
+  it('reads a lease whose process is gone as down, and reads no lease as down', () => {
+    const world = temporaryStateRoot();
+    expect(readListenerHealth(world.stateRoot, world.identity, 'telegram')).toEqual({ state: 'down' });
+    plantLease(world, 2147483646, new Date().toISOString());
+    expect(readListenerHealth(world.stateRoot, world.identity, 'telegram')).toEqual({ state: 'down' });
   });
 });

@@ -2378,8 +2378,13 @@ describe('transport signal', () => {
       choices: null,
     });
     expect(long.ok).toBe(true);
-    expect(daemon.rpc).toHaveLength(2);
-    const [firstCall, secondCall] = daemon.rpc;
+    // The message that started a run also posted one typing notice, so the sends are counted on their own.
+    const typing = daemon.rpc.filter((call) => call.method === 'sendTyping');
+    expect(typing).toHaveLength(1);
+    expect(typing[0]?.params).toEqual({ account: SIGNAL_ACCOUNT, recipient: [SIGNAL_SENDER] });
+    const sends = daemon.rpc.filter((call) => call.method === 'send');
+    expect(sends).toHaveLength(2);
+    const [firstCall, secondCall] = sends;
     if (firstCall === undefined || secondCall === undefined) throw new Error('the long send made no two calls');
     for (const call of [firstCall, secondCall]) {
       expect(call.jsonrpc).toBe('2.0');

@@ -67,7 +67,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-001 | REQ-001 | Given no listener, When `bots channel list --json` runs, Then it reports `listener: down` | `vt cli-channel.vitest.ts IO-13` prints `1` | Unmet | - |
 | AC-002 | REQ-002 | Given the command `schedule install listen:telegram`, When it runs, Then it renders a plist with `KeepAlive`, and uninstall removes it | `vt installer.vitest.ts IO-13` prints `1` | Unmet | - |
 | AC-003 | REQ-003 | Given the screen header, When it draws, Then it draws the listener state | `ct io_13_` prints at least `1` | Unmet | - |
-| AC-004 | REQ-004 | Given a link from a group, When it completes, Then the warning prints, and a direct chat prints none | `vt channel-link.vitest.ts IO-20` prints `1` | Unmet | - |
+| AC-004 | REQ-004 | Given a link completed from a group, When pairing returns, Then pairing returns the warning, and a direct chat's pairing returns none (operator decision Q048: a group stays refused before pairing, and each transport passes the group flag and sends a returned warning after M10) | `vt channel-link.vitest.ts IO-20` prints `1` | Unmet | - |
 | AC-005 | REQ-005 | Given a chat with one open prompt, When `bots channel list` runs, Then it prints a held line and a `held` count | `vt cli-channel.vitest.ts IO-10` prints `1` | Unmet | - |
 | AC-006 | REQ-006 | Given every transport, When a chat message is queued, Then the receipt is queued before the reply | `vt channel-conformance.vitest.ts IO-19` prints `1` | Unmet | - |
 | AC-007 | REQ-007 | Given two refused answers, When the JSON is read, Then it holds that actor with count 2 and a last attempt time | `vt cli-channel.vitest.ts IO-35` prints `1` | Unmet | - |

@@ -9,8 +9,11 @@
 // channel over a fake platform that stands where the provider's API stands and
 // records each wire call. A declared operation must return a receipt under one
 // key. An undeclared one must return the explicit unsupported result and reach
-// no platform at all. No test opens a socket and no provider is called.
+// no platform at all. No provider is called. The WhatsApp receipt case binds
+// one loopback port, because a signed webhook is that transport's only
+// inbound path.
 
+import { createHmac } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -26,12 +29,13 @@ import {
   storeConformanceSecrets,
   telegramConformanceTransport,
   temporaryStateRoot,
+  CONFORMANCE_SECRETS,
   CONFORMANCE_OPERATIONS,
 } from './channel-support.js';
 import { botWorld, IDENTITY, writeBot } from './runner-support.js';
 import { cleanupTemp } from './support.js';
 import { readApprovalIndex, writePromptEntry } from '../lib/channel-approval.js';
-import { CHANNEL_NAMES, RUN_RECEIPT_REPLY } from '../lib/channel.js';
+import { CHANNEL_NAMES, REPLIES, RUN_RECEIPT_REPLY } from '../lib/channel.js';
 import { pairChat, resolveLink, rosterAdd, startLink } from '../lib/channel-link.js';
 import { drainQueue, enqueueChannel, listQueueEntries, readQueueEntry, replyKey } from '../lib/channel-queue.js';
 import { deliverRecord } from '../lib/delivery.js';
@@ -44,6 +48,7 @@ import { setSecret } from '../lib/secrets.js';
 import type { DrainHooks } from '../lib/channel-queue.js';
 import type { SignalTransport } from '../lib/channel-signal.js';
 import type { SlackTransport } from '../lib/channel-slack.js';
+import type { WhatsAppTransport } from '../lib/channel-whatsapp.js';
 import type { ConformanceWorld, FakePlatform } from './channel-support.js';
 import type { BotWorld } from './runner-support.js';
 
@@ -303,6 +308,7 @@ const TYPED_RUN = {
   telegram: { chatId: '81234567', senderId: '81234567', messageId: 'update:70' },
   slack: { chatId: 'D07ADA0001', senderId: 'U07ADA0001', messageId: 'envelope:env-io19-1' },
   signal: { chatId: '+15550111', senderId: '+15550111', messageId: '+15550111:1764104700000' },
+  whatsapp: { chatId: '15550122', senderId: '15550122', messageId: 'wamid.io19.1' },
 } as const;
 
 /** The chat transports this check drives, each by the inbound path its own loop uses. */
@@ -319,6 +325,29 @@ async function deliverTyped(channel: TypedChannel, world: ConformanceWorld, plat
   if (channel === 'slack') {
     const transport = conformanceTransport(world, 'slack', platform) as SlackTransport;
     transport.receive(JSON.stringify({ envelope_id: 'env-io19-1', type: 'events_api', accepts_response_payload: false, payload: { type: 'event_callback', event: { type: 'message', channel: 'D07ADA0001', channel_type: 'im', user: 'U07ADA0001', text, ts: '1764104755.000200' } } }));
+    return;
+  }
+  if (channel === 'whatsapp') {
+    const secretOf = (name: string): string => CONFORMANCE_SECRETS.find(([key]) => key === name)?.[1] ?? '';
+    const transport = conformanceTransport(world, 'whatsapp', platform) as WhatsAppTransport;
+    const done = transport.start({ push: () => {} });
+    for (let tries = 0; transport.address() === null && tries < 500; tries += 1) await new Promise((wake) => setTimeout(wake, 10));
+    const bound = transport.address();
+    if (bound === null) throw new Error('the whatsapp transport bound no port');
+    const body = JSON.stringify({
+      object: 'whatsapp_business_account',
+      entry: [{ id: '200000000000001', changes: [{ field: 'messages', value: {
+        messaging_product: 'whatsapp',
+        metadata: { display_phone_number: '15550100', phone_number_id: secretOf('whatsapp-phone-number-id') },
+        contacts: [{ profile: { name: 'Ada' }, wa_id: '15550122' }],
+        messages: [{ id: 'wamid.io19.1', timestamp: '1764104700', type: 'text', from: '15550122', text: { body: text } }],
+      } }] }],
+    });
+    const signature = `sha256=${createHmac('sha256', secretOf('whatsapp-app-secret')).update(body).digest('hex')}`;
+    const response = await fetch(`http://127.0.0.1:${bound.port}/webhook`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-hub-signature-256': signature }, body });
+    await transport.stop();
+    await done;
+    if (response.status !== 200) throw new Error(`the whatsapp webhook answered ${response.status}`);
     return;
   }
   const transport = conformanceTransport(world, 'signal', platform) as SignalTransport;
@@ -349,7 +378,7 @@ function chatLines(world: BotWorld, channel: TypedChannel): Array<{ text: string
 }
 
 describe('IO-19 every chat transport queues the receipt line before the run reply', () => {
-  for (const channel of ['telegram', 'slack', 'signal'] as const) {
+  for (const channel of ['telegram', 'slack', 'signal', 'whatsapp'] as const) {
     it(`${channel} queues one receipt line for a message that started a run`, async () => {
       const { world, conformance } = linkedRunWorld(channel);
       await deliverTyped(channel, conformance, fakePlatform(channel), '@digest summarise the notes');
@@ -380,4 +409,50 @@ describe('IO-19 every chat transport queues the receipt line before the run repl
     await deliverTyped('telegram', unaddressed.conformance, unaddressedPlatform, 'summarise the notes');
     expect(unaddressedPlatform.requests.some((call) => call.url.endsWith('/sendChatAction'))).toBe(false);
   }, 120_000);
+
+  it('signal also sends its typing notice for a message that started a run, and none for one that did not', async () => {
+    const rpcMethod = (body: string): unknown => (JSON.parse(body === '' ? '{}' : body) as { method?: unknown }).method;
+    const started = linkedRunWorld('signal');
+    const startedPlatform = fakePlatform('signal');
+    await deliverTyped('signal', started.conformance, startedPlatform, '@digest summarise the notes');
+    await new Promise((wake) => setImmediate(wake));
+    const typing = startedPlatform.requests.filter((call) => call.url.endsWith('/api/v1/rpc') && rpcMethod(call.body) === 'sendTyping');
+    expect(typing).toHaveLength(1);
+    expect((JSON.parse(typing[0]?.body ?? '{}') as { params?: unknown }).params).toEqual({ account: '+15550100', recipient: [TYPED_RUN.signal.chatId] });
+
+    const unaddressed = linkedRunWorld('signal');
+    const unaddressedPlatform = fakePlatform('signal');
+    await deliverTyped('signal', unaddressed.conformance, unaddressedPlatform, 'summarise the notes');
+    await new Promise((wake) => setImmediate(wake));
+    expect(unaddressedPlatform.requests.some((call) => call.url.endsWith('/api/v1/rpc') && rpcMethod(call.body) === 'sendTyping')).toBe(false);
+  }, 120_000);
+});
+
+describe('IO-20 a direct link from each chat transport queues the link confirmation alone', () => {
+  for (const channel of ['telegram', 'slack', 'signal', 'whatsapp'] as const) {
+    it(`${channel} answers a code from a direct chat with M10 and no warning line`, async () => {
+      const world = botWorld();
+      const conformance = botConformanceWorld(world);
+      storeConformanceSecrets(conformance);
+      const added = rosterAdd(world.stateRoot, IDENTITY, 'ada', 'owner');
+      if (!added.ok) throw new Error(added.reason);
+      const started = startLink({ stateRoot: world.stateRoot, identity: IDENTITY, channel, actor: 'ada' });
+      if (!started.ok) throw new Error(started.reason);
+
+      await deliverTyped(channel, conformance, fakePlatform(channel), started.value.code);
+
+      expect(resolveLink(world.stateRoot, IDENTITY, channel, TYPED_RUN[channel].chatId, TYPED_RUN[channel].senderId)).toMatchObject({ ok: true, value: { actor: 'ada' } });
+      expect(chatLines(world, channel).map((line) => line.text)).toEqual([REPLIES.M10({ actor: 'ada' })]);
+    }, 120_000);
+  }
+
+  it('every chat transport passes the group flag to pairChat and sends a returned warning after M10', () => {
+    for (const name of ['telegram', 'slack', 'signal', 'whatsapp']) {
+      const source = readFileSync(resolve(import.meta.dirname, '..', 'lib', `channel-${name}.ts`), 'utf8');
+      const start = source.indexOf('pairChat({');
+      expect(start, name).toBeGreaterThan(-1);
+      expect(source.slice(start, source.indexOf('});', start)), name).toContain('isGroup: event.isGroup');
+      expect(source, name).toContain('`${REPLIES.M10({ actor: pair.value.link.actor })}\\n${pair.value.warning}`');
+    }
+  });
 });

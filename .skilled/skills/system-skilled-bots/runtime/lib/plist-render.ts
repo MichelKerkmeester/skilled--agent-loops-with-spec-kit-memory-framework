@@ -102,6 +102,8 @@ export interface ListenPlistInput {
   checkoutRoot: string;
   skilledTree: string;
   logPath: string;
+  /** Least seconds between two starts of the job, so a listener that exits at once is not relaunched in a tight loop. */
+  throttleSeconds: number;
   stateHome?: string | null;
   pinned?: PinnedJobValues | null;
 }
@@ -337,7 +339,7 @@ export function renderDrainPlist(input: DrainPlistInput): Result<string> {
  * installer still holds a first install disabled, so nothing starts until
  * the operator enables it.
  *
- * @returns The property-list text, or `path-not-absolute` naming the field.
+ * @returns The property-list text, or `path-not-absolute` naming the field or `throttle-invalid`.
  */
 export function renderListenPlist(input: ListenPlistInput): Result<string> {
   const checked = checkPaths(
@@ -354,6 +356,7 @@ export function renderListenPlist(input: ListenPlistInput): Result<string> {
     ),
   );
   if (!checked.ok) return checked;
+  if (!Number.isSafeInteger(input.throttleSeconds) || input.throttleSeconds < 1) return { ok: false, reason: 'throttle-invalid' };
   const top: Record<string, PlistValue> = {
     Label: input.label,
     ProgramArguments: listenProgramArguments(input),
@@ -363,6 +366,7 @@ export function renderListenPlist(input: ListenPlistInput): Result<string> {
   };
   const environment = environmentValue(input.stateHome, input.pinned, false);
   if (environment !== null) top.EnvironmentVariables = environment;
+  top.ThrottleInterval = input.throttleSeconds;
   top.StandardOutPath = input.logPath;
   top.StandardErrorPath = input.logPath;
   return { ok: true, value: renderDocument(top) };

@@ -33,6 +33,7 @@ import {
   jobEnv,
   LAUNCHD_PATH,
   launchdJobEnv,
+  LISTEN_THROTTLE_SECONDS,
   NEXT_FIRE_UNKNOWN,
   readDrainBackoff,
   STATE_HOME_CHANGED,
@@ -1694,6 +1695,8 @@ describe('IO-13 a channel listener installs as a kept-alive job', () => {
     expect(job.Label).toBe(label.value);
     expect(job.KeepAlive).toBe(true);
     expect(job.RunAtLoad).toBe(true);
+    expect(job.ThrottleInterval).toBe(LISTEN_THROTTLE_SECONDS);
+    expect(LISTEN_THROTTLE_SECONDS).toBe(60);
     expect(job.StartInterval).toBeUndefined();
     expect(job.StartCalendarInterval).toBeUndefined();
     const args = job.ProgramArguments as string[];
@@ -1710,6 +1713,26 @@ describe('IO-13 a channel listener installs as a kept-alive job', () => {
     expect(removed.value.removed).toEqual([label.value]);
     expect(existsSync(report.plistPaths[0] as string)).toBe(false);
     expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')).toBeNull();
+  });
+
+  it('names its check row by its id, and its job pins only the state home, state root, identity and operator', () => {
+    const world = installWorld();
+    const report = mustInstall(world, 'listen:telegram', { fullAccess: true });
+
+    const rows = checkInstalls({ stateRoot: world.stateRoot, identity: IDENTITY, agentsDir: world.agentsDir }).map((row) => row.botId);
+    expect(rows).toContain('listen:telegram');
+    expect(rows).not.toContain('listen.telegram');
+
+    const operator = osActor();
+    const environment = plistJson(report.plistPaths[0] as string).EnvironmentVariables as Record<string, string>;
+    const expectedKeys = ['XDG_STATE_HOME', PINNED_STATE_ROOT_ENV, PINNED_IDENTITY_ENV, ...(operator === null ? [] : [PINNED_OPERATOR_ENV])];
+    expect(Object.keys(environment).sort()).toEqual([...expectedKeys].sort());
+    expect(environment[PINNED_STATE_ROOT_ENV]).toBe(world.stateRoot);
+    expect(environment[PINNED_IDENTITY_ENV]).toBe(IDENTITY);
+    if (operator !== null) expect(environment[PINNED_OPERATOR_ENV]).toBe(operator);
+    expect(environment[SCHEDULED_FIRE_ENV]).toBeUndefined();
+    expect(environment[FULL_ACCESS_ENV]).toBeUndefined();
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')?.fullAccess).toBe(false);
   });
 
   it('enable lifts the first-install hold and disable sets the operator hold', () => {

@@ -454,6 +454,7 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
         chatId: event.chatId,
         senderId: event.senderId,
         text: event.text,
+        isGroup: event.isGroup,
         now: now(),
       });
       if (!pair.ok) throw new Error(`${pair.reason}: ${pair.detail ?? ''}`);
@@ -461,7 +462,8 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
       let pairReply: string | null = null;
       switch (pair.value.kind) {
         case 'linked':
-          pairReply = REPLIES.M10({ actor: pair.value.link.actor });
+          // A link completed from a group carries its warning line after the confirmation, in the one reply this message gets.
+          pairReply = pair.value.warning === null ? REPLIES.M10({ actor: pair.value.link.actor }) : `${REPLIES.M10({ actor: pair.value.link.actor })}\n${pair.value.warning}`;
           break;
         case 'already-linked':
           pairReply = null;
