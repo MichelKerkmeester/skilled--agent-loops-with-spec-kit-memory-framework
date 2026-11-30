@@ -90,6 +90,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 10 | `USER-GUIDE.md` changed, outside the Z1 search list | Its terminal screen section said a timed-out answer names no command and gave the old composer row, both false after this phase |
 | 11 | `.skilled/bin/bots.cjs` and `runtime/tests/cli-ui.vitest.ts` changed, outside the Files list | The review found `bots ui` could not turn on the bell this phase added, and the coordinator ruled the one-line forward and its usage text belong to this unit, with a CLI test |
 | 12 | The start title has two commits, the fix and a pty test | The end-to-end test calls the title writer directly, so a second test was needed to fail when the loop skips the start write |
+| 13 | The short-window rule for the chat transcript has three commits | The review asked that every window from one to eight rows draw a message text at every scroll step. The first rule covered windows with three rows of room or fewer, the sweep at eight rows then found scrolled windows ending on a label, and moving the end to the nearest text hid the working line, so the end now moves up only past labels and blanks |
+| 14 | `ARCHITECTURE.md`, `USER-GUIDE.md` and the status mode's `terminal-screen.md` changed again after the review | The review fixes moved cited lines and the re-run command is no longer part of the timed-out line, so each page now says where the prompt draws it |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -124,6 +126,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 1. **The Level 2 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
 2. **The W21 bound of 2 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
 3. **Two lib tests have each failed once under load and never since.** `cli::tests::chat_send_leaves_no_stderr_file` and `cli::tests::chat_send_writes_the_draft_on_stdin` each failed once during this phase. Neither failed in 20 later runs of the lib tests with the output piped, five on HEAD, five on Base `1f9668be83d` in a scratch copy and five of each run side by side. The chat send code and the stand-in CLI's chat block are unchanged since Base, so the timing sensitivity predates this phase. A run that fails one of them again would confirm the cause.
+4. **A chat window of one or two rows can draw the working line or the stale note without message text.** While a send is in flight or the transcript is stale, the last lines are a blank and that line, so a window with one or two rows of room draws them and no message text. The window drew the same lines before this phase, and the working line or the stale note is the newer fact. A test drawing a two-row window with a send in flight would show it.
 <!-- /ANCHOR:limitations -->
 
 ---
