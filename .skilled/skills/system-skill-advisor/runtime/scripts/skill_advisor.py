@@ -2807,14 +2807,14 @@ GENERATED_COMMAND_BRIDGES = {
         "owner_mode": "system-skilled-bots",
         "routing_enabled": True,
     },
-    "command-bots-author": {
+    "command-bots-create": {
         "description": "",
-        "slash_markers": ["/bots:author", "bots:author"],
+        "slash_markers": ["/bots:create", "bots:create"],
         "owning_skill": "system-skilled-bots",
-        "inventory_id": "command-bots-author",
-        "command": "/bots:author",
+        "inventory_id": "command-bots-create",
+        "command": "/bots:create",
         "skill_id": "system-skilled-bots",
-        "owner_mode": "author",
+        "owner_mode": "create",
         "routing_enabled": True,
     },
     "command-bots-run": {

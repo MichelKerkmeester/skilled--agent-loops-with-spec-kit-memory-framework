@@ -10,10 +10,10 @@
   },
   "entries": [
     {
-      "id": "command-bots-author",
-      "command": "/bots:author",
+      "id": "command-bots-create",
+      "command": "/bots:create",
       "skillId": "system-skilled-bots",
-      "ownerMode": "author",
+      "ownerMode": "create",
       "description": "Write or edit a bot's BOT.md from the template, then hand the check to /doctor:bots. :auto/:confirm.",
       "ownedSignals": [
         "author a bot",
@@ -26,13 +26,13 @@
       "runtime": {
         "typescript": {
           "enabled": true,
-          "inventoryId": "command-bots-author",
+          "inventoryId": "command-bots-create",
           "order": 41,
-          "id": "command-bots-author",
-          "name": "/bots:author",
+          "id": "command-bots-create",
+          "name": "/bots:create",
           "description": "",
           "keywords": [
-            "/bots:author",
+            "/bots:create",
             "author a bot",
             "write a bot",
             "new bot.md"
@@ -42,7 +42,7 @@
             "command"
           ],
           "intentSignals": [
-            "/bots:author",
+            "/bots:create",
             "author a bot",
             "write a bot",
             "new bot.md"
@@ -50,13 +50,13 @@
         },
         "python": {
           "enabled": true,
-          "inventoryId": "command-bots-author",
+          "inventoryId": "command-bots-create",
           "order": 52,
-          "id": "command-bots-author",
+          "id": "command-bots-create",
           "description": "",
           "slashMarkers": [
-            "/bots:author",
-            "bots:author"
+            "/bots:create",
+            "bots:create"
           ],
           "owningSkill": "system-skilled-bots"
         }
@@ -2908,7 +2908,7 @@
   ],
   "commandPolicies": [
     {
-      "command": "/bots:author",
+      "command": "/bots:create",
       "route": null,
       "mutating": "mutates",
       "askFirst": [],

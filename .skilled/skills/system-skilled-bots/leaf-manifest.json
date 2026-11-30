@@ -4,8 +4,8 @@
       "leaves": [
         "references/bot-definition.md"
       ],
-      "packet": "bots-author",
-      "workflowMode": "author"
+      "packet": "bots-create",
+      "workflowMode": "create"
     },
     {
       "leaves": [

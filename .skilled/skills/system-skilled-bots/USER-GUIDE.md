@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Skilled Bots User Guide
@@ -1704,10 +1704,10 @@ A message from a linked chat queues one run request and stops there. Only the te
 - [INSTALL-GUIDE.md](./INSTALL-GUIDE.md) sets the runtime up, builds the terminal screen and checks the install.
 - [README.md](./README.md) is the folder's front door and names the four modes.
 - [assets/bot-template.txt](./assets/bot-template.txt) is the `BOT.md` template with every key and its default.
-- [bots-author/SKILL.md](./bots-author/SKILL.md) writes or edits a `BOT.md` from that template.
+- [bots-create/SKILL.md](./bots-create/SKILL.md) writes or edits a `BOT.md` from that template.
 - [bots-run/SKILL.md](./bots-run/SKILL.md) starts a run, queues or drains a request and answers a needs-you item.
 - [bots-schedule/SKILL.md](./bots-schedule/SKILL.md) installs or removes a schedule and enables, disables, pauses or resumes a bot.
 - [bots-status/SKILL.md](./bots-status/SKILL.md) reads installed bots, last runs, deliveries, activity, routines and needs-you items.
 - [feature-catalog/feature-catalog.md](./feature-catalog/feature-catalog.md) lists every feature with the file that backs it.
 
-From an AI assistant, the four commands `/bots:author`, `/bots:run`, `/bots:schedule` and `/bots:status` run the four modes for you.
+From an AI assistant, the four commands `/bots:create`, `/bots:run`, `/bots:schedule` and `/bots:status` run the four modes for you.

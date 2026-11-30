@@ -22,7 +22,7 @@ Commands are organized into seven groups:
 
 | Group | Path | Commands | Purpose |
 |-------|------|----------|---------|
-| **bots** | `commands/bots/` | 4 | Author, run, schedule and read file-defined headless bots |
+| **bots** | `commands/bots/` | 4 | Create, run, schedule and read file-defined headless bots |
 | **create** | `commands/create/` | 13 | Scaffold Skilled components, documentation packages, changelogs, charts, diagrams, diffs and repo rules |
 | **deep** | `commands/deep/` | 2 | Deep research and review loops |
 | **doctor** | `commands/doctor/` | 18 | Setup overview, problem-to-command routing, spec-kit retrieval, skill advisor, deep-loop, runtime-mirror, sk-code setup, CI workflow switches, skill format check, git hook and standards, MCP, release-update, project-repo symlink check, link and unlink, ordered install guide, vendored-tree overlay status, apply and re-pin, root instruction-file check and embed, bot definition check, and environment-switch diagnostics |
@@ -67,7 +67,7 @@ command/
 │   ├── with-human-voice.md   # Apply or score prose against the Human Voice Rules
 │   └── assets/               # YAML workflow and presentation contracts
 ├── bots/                     # Bot commands, one per system-skilled-bots mode
-│   ├── author.md             # Write or edit a bot's BOT.md
+│   ├── create.md             # Write or edit a bot's BOT.md
 │   ├── run.md                # Run, queue, drain, answer, chat, channel, remember or skill propose
 │   ├── schedule.md           # Install, remove, enable, disable, pause or resume a bot
 │   ├── status.md             # Read status, activity, inbox and routines, and name bots ui
@@ -137,7 +137,7 @@ Drive the `system-skilled-bots` hub, one command per mode. Each supports `:auto`
 
 | Command | Invocation | Purpose |
 |---------|------------|---------|
-| Author | `/bots:author <bot-id> [--repo <path>] [:auto\|:confirm]` | Write or edit a bot's `BOT.md` from the template, then hand the check to `/doctor:bots` |
+| Create | `/bots:create <bot-id> [--repo <path>] [:auto\|:confirm]` | Write or edit a bot's `BOT.md` from the template, then hand the check to `/doctor:bots` |
 | Run | `/bots:run <bot-id\|drain\|enqueue <bot-id> --source <name> --key <key>\|answer\|chat\|channel\|remember\|skill propose> [--repo <path>] [:auto\|:confirm]` | Run a bot now, queue or drain bot run requests, answer a needs-you item, chat with a bot, link a chat on Telegram, Slack, Signal or WhatsApp, or listen on the terminal, write a bot's memory or propose a skill from a finished run |
 | Schedule | `/bots:schedule <install\|uninstall\|enable\|disable\|pause\|resume> <bot-id> [--repo <path>] [--full-access] [:auto\|:confirm]` | Install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot |
 | Status | `/bots:status [status\|activity\|inbox\|routines] [--json] [--all] [--repo <path>] [:auto\|:confirm]` | Read installed bots, last runs, deliveries, the activity groups, the needs-you inbox and the routine bots, read-only. Names `bots ui` for the terminal screen |
@@ -276,7 +276,7 @@ The `speckit:complete`, `speckit:implement` and `speckit:plan` commands add a th
 
 **Q: What is the difference between `:auto` and `:confirm` mode?**
 
-A: `:auto` runs all steps in sequence without pausing. `:confirm` pauses at the checkpoints its workflow defines and waits for your approval before continuing. A bots confirm workflow stops once. `/bots:run`, `/bots:schedule` and `/bots:status` stop before the verb runs, and `/bots:author` stops after the BOT.md draft is written and before the handoff to `/doctor:bots`. A create confirm workflow pauses at each step. Use `:auto` when you trust the workflow and want speed. Use `:confirm` when you want to review or adjust the work before it executes.
+A: `:auto` runs all steps in sequence without pausing. `:confirm` pauses at the checkpoints its workflow defines and waits for your approval before continuing. A bots confirm workflow stops once. `/bots:run`, `/bots:schedule` and `/bots:status` stop before the verb runs, and `/bots:create` stops after the BOT.md draft is written and before the handoff to `/doctor:bots`. A create confirm workflow pauses at each step. Use `:auto` when you trust the workflow and want speed. Use `:confirm` when you want to review or adjust the work before it executes.
 
 **Q: Can I use a command without specifying a mode?**
 

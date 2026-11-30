@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "capturedAt": "2026-10-11",
-  "capturedAtSha": "2bc34a023f4",
-  "corpusSha256": "sha256:613802e52a85ac8e8544311e90771539f30e794bd202804a4b119b16a03344bb",
+  "capturedAtSha": "aa8a3bbb016",
+  "corpusSha256": "sha256:88273fec4ee1909fa87d4a28b12b46a3926773058a98e92f7ac8ab3b2b9e0270",
   "bridgeCounts": {
     "commandMetadata": 31,
     "doctorRoutes": 36,
@@ -73,7 +73,7 @@
     "/design:extract"
   ],
   "commands": {
-    "/bots:author": {
+    "/bots:create": {
       "typed": {
         "rows": 1,
         "top1": 1,
@@ -1006,15 +1006,15 @@
     }
   },
   "rows": {
-    "cmd-bots-author-typed-01": {
-      "expected_command": "/bots:author",
-      "top": "command-bots-author",
+    "cmd-bots-create-typed-01": {
+      "expected_command": "/bots:create",
+      "top": "command-bots-create",
       "top1": true,
       "top3": true,
       "offered": true
     },
-    "cmd-bots-author-plain-tune-01": {
-      "expected_command": "/bots:author",
+    "cmd-bots-create-plain-tune-01": {
+      "expected_command": "/bots:create",
       "top": "system-skilled-bots",
       "top1": false,
       "top3": false,
@@ -2336,11 +2336,11 @@
       "total": 49
     },
     "typedRows": {
-      "cmd-bots-author-typed-01": {
-        "expected_command": "/bots:author",
-        "top": "command-bots-author",
+      "cmd-bots-create-typed-01": {
+        "expected_command": "/bots:create",
+        "top": "command-bots-create",
         "carried": "own",
-        "command": "/bots:author",
+        "command": "/bots:create",
         "policy": "start"
       },
       "cmd-bots-run-typed-01": {
@@ -2682,7 +2682,7 @@
     },
     "typed_same_owner_ambiguous": [],
     "attachedRows": {
-      "cmd-bots-author-plain-tune-01": "/bots:author",
+      "cmd-bots-create-plain-tune-01": "/bots:create",
       "cmd-create-agent-plain-tune-01": "/create:agent",
       "cmd-create-agent-plain-tune-02": "/create:agent",
       "cmd-create-benchmark-typed-01": "/create:benchmark",

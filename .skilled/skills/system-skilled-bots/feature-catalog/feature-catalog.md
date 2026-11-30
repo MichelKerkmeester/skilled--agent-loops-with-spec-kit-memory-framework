@@ -8,7 +8,7 @@ trigger_phrases:
   - "bots cli inventory"
   - "feature catalog"
 last_updated: "2026-11-28"
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -67,7 +67,7 @@ Parses one BOT.md into a typed bot definition and returns a named refusal for ev
 
 #### Current Reality
 
-A bot is `bots/<id>/BOT.md` with frontmatter fields for id, trigger, runtime, budget, delivery, isolation, sandbox, precheck and spec folder, plus a non-empty body that becomes the prompt. Triggers are `cron`, `queue`, `git-hook` or `manual`. Unknown keys are refused, and an undeclared isolation with no repository default is refused as `isolation-undeclared`. The author mode writes from the shipped template and hands the check to `/doctor:bots`.
+A bot is `bots/<id>/BOT.md` with frontmatter fields for id, trigger, runtime, budget, delivery, isolation, sandbox, precheck and spec folder, plus a non-empty body that becomes the prompt. Triggers are `cron`, `queue`, `git-hook` or `manual`. Unknown keys are refused, and an undeclared isolation with no repository default is refused as `isolation-undeclared`. The create mode writes from the shipped template and hands the check to `/doctor:bots`.
 
 #### Source Files
 
@@ -395,11 +395,11 @@ See [`status/status-and-inbox-report.md`](status/status-and-inbox-report.md) for
 
 #### Description
 
-Routes a bot request to the author, run, schedule or status mode through the hub router and mode registry, and defers when no mode is named.
+Routes a bot request to the create, run, schedule or status mode through the hub router and mode registry, and defers when no mode is named.
 
 #### Current Reality
 
-`hub-router.json` picks one of four modes, a bundle or a defer, and `mode-registry.json` maps it to its packet and command: `/bots:author`, `/bots:run`, `/bots:schedule` or `/bots:status`. Every signal is anchored on the word bot or the bot-only term needs-you, and a bot request that names no mode defers.
+`hub-router.json` picks one of four modes, a bundle or a defer, and `mode-registry.json` maps it to its packet and command: `/bots:create`, `/bots:run`, `/bots:schedule` or `/bots:status`. Every signal is anchored on the word bot or the bot-only term needs-you, and a bot request that names no mode defers.
 
 #### Source Files
 

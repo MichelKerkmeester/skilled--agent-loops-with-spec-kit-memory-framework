@@ -1,33 +1,33 @@
 ---
-title: "bots-author"
-description: "Author mode of system-skilled-bots: write or edit a BOT.md from the shipped template. /doctor:bots runs the definition check."
-version: 1.0.2.0
+title: "bots-create"
+description: "Create mode of system-skilled-bots: write or edit a BOT.md from the shipped template. /doctor:bots runs the definition check."
+version: 1.0.4.0
 ---
 
-# bots-author
+# bots-create
 
-> The author mode of `system-skilled-bots`. It writes or edits one `BOT.md` under a repository's `bots/` folder from the shipped template, and the definition check runs under `/doctor:bots`.
+> The create mode of `system-skilled-bots`. It writes or edits one `BOT.md` under a repository's `bots/` folder from the shipped template, and the definition check runs under `/doctor:bots`.
 
 ---
 
 ## 1. OVERVIEW
 
-The author mode turns a request about a file-defined bot into one `BOT.md` on disk. A bot is a single file under a repository's `bots/` folder, and this mode decides what that file says, not whether the bot runs. The table names what it covers and what it hands to the sibling modes.
+The create mode turns a request about a file-defined bot into one `BOT.md` on disk. A bot is a single file under a repository's `bots/` folder, and this mode decides what that file says, not whether the bot runs. The table names what it covers and what it hands to the sibling modes.
 
 | Aspect | What it gives you |
 |---|---|
 | **Use it for** | A request to write a new bot, or to change an existing bot's trigger, runtime, budget, isolation or delivery. A checker failure on a `BOT.md` that needs its field fixed |
-| **Command** | `/bots:author` |
+| **Command** | `/bots:create` |
 | **Tools** | Read, Write, Edit, Grep, Glob. No Bash, so the checker never runs from this mode |
 | **Hands off** | Running, scheduling or reading a bot, which the run, schedule and status modes own. Checking every bot in a repository, which is `/doctor:bots` |
 
-Every author request reaches this mode through the hub's `author` signal, or through `/bots:author`. The mode holds no routing logic of its own. Its `ROUTER.md` selects the one reference leaf it loads, and that leaf names the template fields.
+Every create request reaches this mode through the hub's `create` signal, or through `/bots:create`. The mode holds no routing logic of its own. Its `ROUTER.md` selects the one reference leaf it loads, and that leaf names the template fields.
 
 ---
 
 ## 2. LAYOUT
 
-A consumer repository holds only its `bots/` folder. The author mode writes inside that folder and nowhere else.
+A consumer repository holds only its `bots/` folder. The create mode writes inside that folder and nowhere else.
 
 ```text
 <repository>/bots/
@@ -35,7 +35,7 @@ A consumer repository holds only its `bots/` folder. The author mode writes insi
   <id>/BOT.md        one bot: YAML frontmatter and the standing instructions in the body
 ```
 
-The id is lowercase letters, digits and hyphens. The template at `../assets/bot-template.txt` names every field and its default: `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and `version`. Run folders and control state never live in the consumer checkout, so an author request never touches them.
+The id is lowercase letters, digits and hyphens. The template at `../assets/bot-template.txt` names every field and its default: `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and `version`. Run folders and control state never live in the consumer checkout, so a create request never touches them.
 
 ---
 
@@ -53,9 +53,9 @@ The check is a separate step on purpose. This mode grants no Bash, so the checke
 
 ## 4. FILES
 
-- `SKILL.md`: the author workflow, its rules and its success criteria.
+- `SKILL.md`: the create workflow, its rules and its success criteria.
 - `ROUTER.md`: the packet machine router.
-- `references/bot-definition.md`: the author verbs and their contract.
+- `references/bot-definition.md`: the create verbs and their contract.
 - `changelog/`: release notes for this packet.
 
 ---
@@ -68,13 +68,13 @@ The hub's structural gate verifies the packet's shape:
 node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/system-skilled-bots
 ```
 
-The run passes when it ends with `OK: parent-skill-check`. A routing replay with a real author request confirms the hub selects this mode, because the structural gate asserts presence and never reachability.
+The run passes when it ends with `OK: parent-skill-check`. A routing replay with a real create request confirms the hub selects this mode, because the structural gate asserts presence and never reachability.
 
 ---
 
 ## 6. RELATED
 
-- [`SKILL.md`](./SKILL.md): the author workflow, its rules and its success criteria.
+- [`SKILL.md`](./SKILL.md): the create workflow, its rules and its success criteria.
 - [`ROUTER.md`](./ROUTER.md): this packet's machine router.
 - [`references/bot-definition.md`](./references/bot-definition.md): the file layout, the template and the check.
 - [`../README.md`](../README.md): the hub overview with all four modes.

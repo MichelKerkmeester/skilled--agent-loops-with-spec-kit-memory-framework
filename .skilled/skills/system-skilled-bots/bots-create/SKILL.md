@@ -1,19 +1,19 @@
 ---
-name: bots-author
-description: "Author mode of system-skilled-bots: write or edit a BOT.md from the shipped template. /doctor:bots runs the definition check."
+name: bots-create
+description: "Create mode of system-skilled-bots: write or edit a BOT.md from the shipped template. /doctor:bots runs the definition check."
 allowed-tools: [Read, Write, Edit, Grep, Glob]
 version: 1.0.0.0
 ---
 
-# Bots Author
+# Bots Create
 
-The author mode of the `system-skilled-bots` hub. It writes or edits one `BOT.md` under a repository's `bots/` folder from the shipped template. The mode grants no Bash, so the definition checker does not run here: `/doctor:bots` runs it read-only over the whole `bots/` folder once the file is written.
+The create mode of the `system-skilled-bots` hub. It writes or edits one `BOT.md` under a repository's `bots/` folder from the shipped template. The mode grants no Bash, so the definition checker does not run here: `/doctor:bots` runs it read-only over the whole `bots/` folder once the file is written.
 
 ---
 
 ## 1. WHEN TO USE
 
-Use this packet when the `system-skilled-bots` hub selects the `author` mode, or when `/bots:author` names it.
+Use this packet when the `system-skilled-bots` hub selects the `create` mode, or when `/bots:create` names it.
 
 - A request to write a new bot, or to change an existing bot's trigger, runtime, budget, isolation or delivery.
 - A checker failure on a `BOT.md` that needs its field fixed. The fix is made here, and the re-check runs under `/doctor:bots`.
@@ -75,7 +75,7 @@ The machine router, its intent signals and its resource map live in
 ## 5. REFERENCES
 
 - [`ROUTER.md`](./ROUTER.md): this packet's machine router.
-- [`references/bot-definition.md`](./references/bot-definition.md): the author verbs and their contract.
+- [`references/bot-definition.md`](./references/bot-definition.md): the create verbs and their contract.
 - [`README.md`](./README.md): packet overview.
 - `../mode-registry.json`: authoritative packet registration.
 - `../hub-router.json`: parent routing policy.
@@ -90,5 +90,5 @@ The machine router, its intent signals and its resource map live in
 
 ## 7. INTEGRATION POINTS
 
-- Input: requests routed from the `system-skilled-bots` hub, or `/bots:author`.
+- Input: requests routed from the `system-skilled-bots` hub, or `/bots:create`.
 - Output: the written or edited `BOT.md` path and the fields set, for `/doctor:bots` to check.

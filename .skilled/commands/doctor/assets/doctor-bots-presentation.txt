@@ -84,7 +84,7 @@ STATUS=FAIL ERROR="[named cause]"
 
 | Condition | Suggested Command | Reason |
 |-----------|-------------------|--------|
-| A FAIL line names a field | `/bots:author` | Edit the BOT.md field the invariant names |
+| A FAIL line names a field | `/bots:create` | Edit the BOT.md field the invariant names |
 | The bots folder is clean | `/bots:status` | Read what the installed bots did |
 
 End interactive presentations with a single next-step prompt.

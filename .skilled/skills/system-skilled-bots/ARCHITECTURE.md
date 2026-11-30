@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Architecture: system-skilled-bots
@@ -28,7 +28,7 @@ The CLI is thin. It parses one verb, refuses what a bot's own child may not do, 
 The package owns five main zones:
 
 - The hub root (`SKILL.md`, `ROUTER.md`, `mode-registry.json`, `hub-router.json`, `graph-metadata.json`) routes a request to one of four modes and holds no bot logic.
-- The four mode folders `bots-author/`, `bots-run/`, `bots-schedule/` and `bots-status/` carry each mode's contract and its references.
+- The four mode folders `bots-create/`, `bots-run/`, `bots-schedule/` and `bots-status/` carry each mode's contract and its references.
 - `runtime/` carries the library of 51 flat modules, its tests and its own `node_modules`.
 - `scripts/` carries the definition checker `bot-check.cjs` and its fixtures.
 - `assets/` carries the bot template and the architecture map.
@@ -138,7 +138,7 @@ Three facts hold for every verb:
     ├── mode-registry.json            # The four modes, their commands and tool limits
     ├── hub-router.json               # Router signals, vocabulary and the tie-break
     ├── leaf-manifest.json            # Generated list of every mode's leaves
-    ├── bots-author/                  # Mode folder: write or edit a BOT.md
+    ├── bots-create/                  # Mode folder: write or edit a BOT.md
     ├── bots-run/                     # Mode folder: run, queue, drain, answer, chat
     ├── bots-schedule/                # Mode folder: launchd jobs and stop switches
     ├── bots-status/                  # Mode folder: status, inbox, activity, screen
@@ -375,19 +375,19 @@ The skill is a parent hub: one advisor identity over four modes. `mode-registry.
 
 | Mode | Mode folder | Command | What a session may run | Evidence |
 |---|---|---|---|---|
-| author | `bots-author/` | `/bots:author` | No shell at all. The mode writes a `BOT.md` and hands the check to `/doctor:bots` | `mode-registry.json:23`, `mode-registry.json:35` |
+| create | `bots-create/` | `/bots:create` | No shell at all. The mode writes a `BOT.md` and hands the check to `/doctor:bots` | `mode-registry.json:23`, `mode-registry.json:35` |
 | run | `bots-run/` | `/bots:run` | `node .skilled/bin/bots.cjs`, with no file writes | `mode-registry.json:43` |
 | schedule | `bots-schedule/` | `/bots:schedule` | `node .skilled/bin/bots.cjs`, with no file writes | `mode-registry.json:63` |
 | status | `bots-status/` | `/bots:status` | Only the four read verbs: status, inbox, activity and routines | `mode-registry.json:83`, `mode-registry.json:90` |
 
-- **Routing.** A prompt reaches the hub through the skill advisor, which finds it by the metadata in `graph-metadata.json` and `description.json`. Every mode has the routing class `metadata` (`mode-registry.json:38`). Inside the hub, `ROUTER.md` and `hub-router.json` pick the mode. The compiled route is the first choice (`ROUTER.md:101`). A tie resolves in the order status, author, schedule, run, and there is no default mode (`hub-router.json:7`, `hub-router.json:5`).
+- **Routing.** A prompt reaches the hub through the skill advisor, which finds it by the metadata in `graph-metadata.json` and `description.json`. Every mode has the routing class `metadata` (`mode-registry.json:38`). Inside the hub, `ROUTER.md` and `hub-router.json` pick the mode. The compiled route is the first choice (`ROUTER.md:101`). A tie resolves in the order status, create, schedule, run, and there is no default mode (`hub-router.json:7`, `hub-router.json:5`).
 - **Commands.** Each mode has one slash command in `.skilled/commands/bots/` with an `auto` and a `confirm` workflow file beside it. The advisor keeps one bridge row per command (`.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json:13`).
 - **Verbs without a mode.** `bots inbox` belongs to status and `bots answer` belongs to run (`SKILL.md:31`). No mode runs the vault. A secret is the operator's own terminal step (`ROUTER.md:112`).
 - **Dependencies.** The hub depends on `system-deep-loop` for the dispatch runtime and names `system-skilled-doctor` as its sibling (`graph-metadata.json:10`, `graph-metadata.json:18`).
 
 **Planned hub changes.**
 
-- The author mode becomes the create mode: the mode id, the mode folder `bots-create/`, the command `/bots:create` and its workflow files all take the new name. The CLI, the runtime and the crate do not change `[planned: create-mode-rename]`.
+- The create mode is the mode id, the mode folder `bots-create/`, the command `/bots:create` and its workflow files. The CLI, the runtime and the crate did not change `[built: create-mode-rename]`.
 - `/bots:create` gains an optional `--recipe` that copies a ready definition, and the create aliases gain workflow, loop, recipe and trigger words `[planned: recipe-gallery]`.
 - Setup adds no mode and no slash command. An AI session has no tty, so it can run only the check form and name the command for the operator to type `[planned: first-run-setup]`.
 
@@ -697,7 +697,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 | Caller | Enters through | What it may do | On failure | Evidence |
 |---|---|---|---|---|
 | The git post-commit hook | `bots enqueue --git-commit <sha>` | Queue one request per bot with a git-hook trigger, only when `bots/config.json` opts in. It never runs a bot, so a commit never waits on an agent | Every failure is swallowed. The hook never blocks a commit | `.skilled/scripts/git-hooks/post-commit:120`, `.skilled/scripts/git-hooks/post-commit:153` |
-| An AI session, through `/bots:author`, `/bots:run`, `/bots:schedule` or `/bots:status` | The CLI, within the mode's tool limits | What the mode's row in `mode-registry.json` allows | The command reports the CLI's refusal and its exit code | `mode-registry.json:50` |
+| An AI session, through `/bots:create`, `/bots:run`, `/bots:schedule` or `/bots:status` | The CLI, within the mode's tool limits | What the mode's row in `mode-registry.json` allows | The command reports the CLI's refusal and its exit code | `mode-registry.json:50` |
 | The skill advisor | `graph-metadata.json`, `description.json` and the compiled route | Pick this hub and one of its modes for a prompt. It runs nothing | An unknown intent falls back to a checklist that asks which mode is meant | `ROUTER.md:108` |
 | `/doctor:bots` | `scripts/bot-check.cjs` | Read a repository's `bots/` folder and name each failed invariant. Exit 0 passes, 1 names a failed invariant, 2 is a usage or setup fault | Read-only, so a failure changes nothing | `.skilled/commands/doctor/bots.md:33`, `scripts/bot-check.cjs:115` |
 | launchd | The two job kinds in section 4 | Start `bots run` or `bots drain --scheduled` with a pinned environment | A job that dies before the runner writes a record still leaves its output in `agent-logs/` | `runtime/lib/state-root.ts:336` |
@@ -808,7 +808,7 @@ The numbers below belong to this document. A row marked Planned is not in the co
 | 13 | Setup adds no mode and no slash command `[planned: first-run-setup]` | Planned |
 | 14 | The drain queues the next step of a workflow. The bot's child never does `[planned: declared-chain]` | Planned |
 | 15 | A standing answer always carries an expiry of at most 24 hours `[planned: grants-and-skills]` | Planned |
-| 16 | The author mode is renamed to create, and nothing in the CLI or the runtime changes with it `[planned: create-mode-rename]` | Planned |
+| 16 | The mode that writes a bot is named create, and nothing in the CLI or the runtime changed with it `[built: create-mode-rename]` | Accepted |
 
 ---
 

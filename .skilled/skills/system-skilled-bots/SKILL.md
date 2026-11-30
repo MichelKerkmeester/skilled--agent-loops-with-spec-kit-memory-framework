@@ -1,13 +1,13 @@
 ---
 name: system-skilled-bots
-description: "Parent hub for four bot modes: author, run, schedule and status of file-defined headless bots. Routes by workflowMode through mode-registry.json."
+description: "Parent hub for four bot modes: create, run, schedule and status of file-defined headless bots. Routes by workflowMode through mode-registry.json."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
 version: 1.0.0.0
 metadata:
   family: system
 ---
 
-<!-- Keywords: system-skilled-bots, mode-registry, hub-router, workflowMode, packetKind, bots-author, bots-run, bots-schedule, bots-status, headless-bot, bot-md, bots-cli, launchd, bots chat, bots channel, bots remember, bots skill propose, bots activity, bots routines, bots ui, vault, memory, routines -->
+<!-- Keywords: system-skilled-bots, mode-registry, hub-router, workflowMode, packetKind, bots-create, bots-run, bots-schedule, bots-status, headless-bot, bot-md, bots-cli, launchd, bots chat, bots channel, bots remember, bots skill propose, bots activity, bots routines, bots ui, vault, memory, routines -->
 
 # Skilled Bots Hub (system-skilled-bots)
 
@@ -23,7 +23,7 @@ Use this hub for a request about a file-defined bot: writing one, running one, p
 
 | Mode | Use it for | Packet | Command |
 |------|------------|--------|---------|
-| **author** | Write or edit a `BOT.md` from the shipped template. The check runs under `/doctor:bots` | `bots-author/` | `/bots:author` |
+| **create** | Write or edit a `BOT.md` from the shipped template. The check runs under `/doctor:bots` | `bots-create/` | `/bots:create` |
 | **run** | Run a bot, queue a run, drain the queue or answer a needs-you item, plus `bots chat`, `bots channel`, `bots remember` and `bots skill propose` | `bots-run/` | `/bots:run` |
 | **schedule** | Install or remove a bot's launchd schedule, and pause, resume, enable or disable a bot | `bots-schedule/` | `/bots:schedule` |
 | **status** | Read installed bots, last runs, deliveries and the needs-you inbox, plus `bots activity`, `bots routines` and the `bots ui` screen | `bots-status/` | `/bots:status` |
@@ -58,7 +58,7 @@ Every signal is anchored on the word bot or the bot-only term needs-you, because
 
 - **`workflowMode`**: the public mode key the hub resolves to one bot packet.
 - **`packetKind`**: the axis a mode sits on. Every mode here is `workflow`.
-- **`backendKind`**: which backend runs the mode. `template-scaffold` for author, `bots-cli` for the three modes that run a verb of `.skilled/bin/bots.cjs`.
+- **`backendKind`**: which backend runs the mode. `template-scaffold` for create, `bots-cli` for the three modes that run a verb of `.skilled/bin/bots.cjs`.
 - **advisor routing class**: how the advisor finds a mode. Every mode here is `metadata`, so the advisor routes this hub and the hub picks the mode.
 - **needs-you item**: a question a run parked for the operator. Status lists it, and run answers it.
 - **`defer`**: the outcome that asks for disambiguation when a bot request names no mode.
@@ -83,7 +83,7 @@ system-skilled-bots/
   assets/          the BOT.md template
   scripts/         the definition checker
   runtime/         the bots runtime and its tests
-  bots-author/
+  bots-create/
   bots-run/
   bots-schedule/
   bots-status/

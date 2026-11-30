@@ -1,7 +1,7 @@
 [
   {
-    "command": "/bots:author",
-    "ownerMode": "author",
+    "command": "/bots:create",
+    "ownerMode": "create",
     "description": "Write or edit a bot's BOT.md from the template, then hand the check to /doctor:bots. :auto/:confirm.",
     "argumentHint": "<bot-id> [--repo <path>] [:auto|:confirm]",
     "mutating": "mutates",
@@ -23,19 +23,19 @@
       },
       {
         "order": 2,
-        "skill": "bots-author",
-        "resource": ".skilled/skills/system-skilled-bots/bots-author/SKILL.md",
-        "action": "load the author mode contract, then apply its workflow to $ARGUMENTS"
+        "skill": "bots-create",
+        "resource": ".skilled/skills/system-skilled-bots/bots-create/SKILL.md",
+        "action": "load the create mode contract, then apply its workflow to $ARGUMENTS"
       },
       {
         "order": 3,
-        "skill": "bots-author",
-        "resource": ".skilled/commands/bots/assets/bots-author-presentation.txt",
+        "skill": "bots-create",
+        "resource": ".skilled/commands/bots/assets/bots-create-presentation.txt",
         "action": "load the presentation contract before showing any setup question or result"
       }
     ],
     "discriminator": {
-      "whenToUse": "The request names the author mode of a file-defined bot.",
+      "whenToUse": "The request names the create mode of a file-defined bot.",
       "preferSiblingWhen": [
         {
           "sibling": "/bots:run",

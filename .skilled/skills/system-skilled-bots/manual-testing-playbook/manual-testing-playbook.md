@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.4.0
+version: 1.3.5.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -87,15 +87,15 @@ The playbook holds 58 scenarios in seventeen categories. The package validator c
 
 Eight scenarios: one or two per mode, the defer contract and one out-of-domain prompt. Six of the eight carry routing gold in their frontmatter. BOT-007 and BOT-008 declare the defer mode with an empty leaf list, so the routing-gold signature does not match and the package validator counts them as operator scenarios. The admission check keys on `expected_workflow_mode`, so it replays all eight prompts through the compiled router.
 
-### BOT-001 | New bot request routes to author
+### BOT-001 | New bot request routes to create
 
 #### Description
-Route a request to write a new bot definition to author.
+Route a request to write a new bot definition to create.
 
 #### Scenario Contract
 Prompt summary: `author a bot that summarizes open pull requests every morning`
 
-Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `author` under `skillId: "system-skilled-bots"`
+Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `create` under `skillId: "system-skilled-bots"`
 
 #### Test Execution
 > **Feature File:** [BOT-001](hub-routing/author-new-bot.md)
@@ -193,7 +193,7 @@ Expected signals: the router prints `action: "defer"` with an empty `targets` li
 
 | Scenario | Prompt | Gold |
 |----------|--------|------|
-| BOT-001 | `author a bot that summarizes open pull requests every morning` | author |
+| BOT-001 | `author a bot that summarizes open pull requests every morning` | create |
 | BOT-002 | `run the bot nightly-digest now` | run |
 | BOT-003 | `schedule a bot to run on weekdays at nine` | schedule |
 | BOT-004 | `show bot status and the last bot run` | status |
@@ -1003,7 +1003,7 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 
 | Feature ID | Feature Name | Category | Feature File | Catalog Entry |
 |---|---|---|---|---|
-| BOT-001 | New bot request routes to author | Hub Routing | [BOT-001](hub-routing/author-new-bot.md) | [four-mode-hub-routing](../feature-catalog/hub-routing/four-mode-hub-routing.md) |
+| BOT-001 | New bot request routes to create | Hub Routing | [BOT-001](hub-routing/author-new-bot.md) | [four-mode-hub-routing](../feature-catalog/hub-routing/four-mode-hub-routing.md) |
 | BOT-002 | Run request for a named bot routes to run | Hub Routing | [BOT-002](hub-routing/run-named-bot.md) | [four-mode-hub-routing](../feature-catalog/hub-routing/four-mode-hub-routing.md) |
 | BOT-003 | Weekday schedule request routes to schedule | Hub Routing | [BOT-003](hub-routing/schedule-weekday-bot.md) | [four-mode-hub-routing](../feature-catalog/hub-routing/four-mode-hub-routing.md) |
 | BOT-004 | Status and last run request routes to status | Hub Routing | [BOT-004](hub-routing/status-last-run.md) | [four-mode-hub-routing](../feature-catalog/hub-routing/four-mode-hub-routing.md) |

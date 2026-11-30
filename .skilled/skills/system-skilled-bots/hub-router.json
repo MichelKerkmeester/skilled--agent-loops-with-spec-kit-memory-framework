@@ -4,7 +4,7 @@
   "routerPolicy": {
     "defaultMode": null,
     "ambiguityDelta": 1,
-    "tieBreak": ["status", "author", "schedule", "run"],
+    "tieBreak": ["status", "create", "schedule", "run"],
     "outcomes": {
       "single": "one dominant bot signal routes to one mode",
       "orderedBundle": "clearly separate bot intents route to an ordered mode list in tie-break order",
@@ -24,10 +24,10 @@
     "orderedKeywordBlockers": ["authoring", "building", "creating", "writing"]
   },
   "routerSignals": {
-    "author": {
+    "create": {
       "weight": 4,
-      "classes": ["author-aliases", "author-workflow"],
-      "resources": ["bots-author/SKILL.md"]
+      "classes": ["create-aliases", "create-workflow"],
+      "resources": ["bots-create/SKILL.md"]
     },
     "run": {
       "weight": 4,
@@ -49,11 +49,11 @@
     "hub-identity": {
       "keywords": ["system-skilled-bots", "headless bot", "headless bots", "file-defined bot", "bots/config.json"]
     },
-    "author-aliases": {
+    "create-aliases": {
       "keywords": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot", "apps a bot may reach"]
     },
-    "author-workflow": {
-      "keywords": ["bot.md", "new bot", "bots:author", "bot template"]
+    "create-workflow": {
+      "keywords": ["bot.md", "new bot", "bots:create", "bot template"]
     },
     "run-aliases": {
       "keywords": ["run the bot", "run a bot", "drain the bot queue", "drain the bot", "enqueue a bot run", "answer the bot", "bots answer", "bot's pending request", "bots chat", "chat with the bot", "chat with my bot", "send a chat message to the bot", "bot conversation", "bots channel", "link the bot to", "link a chat channel to the bot", "bot messaging channel", "bot channel roster", "bot answers on", "bots remember", "make the bot remember", "the bot remember", "bot memory", "fact for this bot", "bots skill propose", "bot skill proposal", "propose a bot skill from the run", "add a skill to my bot", "manage bot channels", "remember for the bot", "propose a bot skill", "bot's memory", "in the bot's memory", "keep the bot thread", "bot once now", "run the bot once", "bot once", "skill from the finished bot run", "skill from the bot run", "~answer needs-you", "~talk bot", "~chat the bot", "~chat bot", "~link chat", "~bot memory", "~bot remember"]

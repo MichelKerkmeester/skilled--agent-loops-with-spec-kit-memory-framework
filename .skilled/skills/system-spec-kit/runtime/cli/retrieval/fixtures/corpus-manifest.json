@@ -1,5 +1,5 @@
 {
-  "corpusHash": "9c432ee8d28364f2f56fe0d2e9856959203897014d40dbb6eeeeb9eea828d54d",
+  "corpusHash": "cbd69ce51d39e6d42039c8b599a76a3c83d4eef4df49f3e7ccd6c20ff2c69979",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30117,
+  "includedPathCount": 30307,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -7595,6 +7595,8 @@
     ".skilled/skills/system-deep-loop/ROUTER.md",
     ".skilled/skills/system-deep-loop/SKILL.md",
     ".skilled/skills/system-deep-loop/benchmark/README.md",
+    ".skilled/skills/system-deep-loop/benchmark/reports/2026-11-28--manual-testing-playbook--executor-audit/README.md",
+    ".skilled/skills/system-deep-loop/benchmark/reports/2026-11-28--manual-testing-playbook--executor-audit/source.md",
     ".skilled/skills/system-deep-loop/benchmark/reports/README.md",
     ".skilled/skills/system-deep-loop/benchmark/reports/baseline/README.md",
     ".skilled/skills/system-deep-loop/benchmark/reports/baseline/failed-runs.md",
@@ -8520,24 +8522,28 @@
     ".skilled/skills/system-skill-advisor/runtime/tools/README.md",
     ".skilled/skills/system-skill-advisor/runtime/types/README.md",
     ".skilled/skills/system-skill-advisor/scripts/README.md",
+    ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+    ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
     ".skilled/skills/system-skilled-bots/README.md",
     ".skilled/skills/system-skilled-bots/ROUTER.md",
     ".skilled/skills/system-skilled-bots/SKILL.md",
     ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+    ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
     ".skilled/skills/system-skilled-bots/benchmark/README.md",
-    ".skilled/skills/system-skilled-bots/benchmark/reports/2026-11-26--manual-testing-playbook--openbot-parity/README.md",
-    ".skilled/skills/system-skilled-bots/benchmark/reports/2026-11-26--manual-testing-playbook--openbot-parity/source.md",
+    ".skilled/skills/system-skilled-bots/benchmark/reports/2026-11-28--manual-testing-playbook--openbot-parity/README.md",
+    ".skilled/skills/system-skilled-bots/benchmark/reports/2026-11-28--manual-testing-playbook--openbot-parity/source.md",
     ".skilled/skills/system-skilled-bots/benchmark/reports/README.md",
-    ".skilled/skills/system-skilled-bots/bots-author/README.md",
-    ".skilled/skills/system-skilled-bots/bots-author/ROUTER.md",
-    ".skilled/skills/system-skilled-bots/bots-author/SKILL.md",
-    ".skilled/skills/system-skilled-bots/bots-author/changelog/v1.0.0.0.md",
-    ".skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md",
+    ".skilled/skills/system-skilled-bots/bots-create/README.md",
+    ".skilled/skills/system-skilled-bots/bots-create/ROUTER.md",
+    ".skilled/skills/system-skilled-bots/bots-create/SKILL.md",
+    ".skilled/skills/system-skilled-bots/bots-create/changelog/v1.0.0.0.md",
+    ".skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md",
     ".skilled/skills/system-skilled-bots/bots-run/README.md",
     ".skilled/skills/system-skilled-bots/bots-run/ROUTER.md",
     ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
     ".skilled/skills/system-skilled-bots/bots-run/changelog/v1.0.0.0.md",
     ".skilled/skills/system-skilled-bots/bots-run/references/approval-ladder.md",
+    ".skilled/skills/system-skilled-bots/bots-run/references/messaging-channels.md",
     ".skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md",
     ".skilled/skills/system-skilled-bots/bots-schedule/README.md",
     ".skilled/skills/system-skilled-bots/bots-schedule/ROUTER.md",
@@ -8549,13 +8555,19 @@
     ".skilled/skills/system-skilled-bots/bots-status/SKILL.md",
     ".skilled/skills/system-skilled-bots/bots-status/changelog/v1.0.0.0.md",
     ".skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md",
+    ".skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md",
     ".skilled/skills/system-skilled-bots/changelog/v1.0.0.0.md",
+    ".skilled/skills/system-skilled-bots/feature-catalog/activity/activity-report.md",
+    ".skilled/skills/system-skilled-bots/feature-catalog/apps/per-bot-apps.md",
+    ".skilled/skills/system-skilled-bots/feature-catalog/conversations/bot-conversations.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/definition/bot-definition-contract.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/definition/definition-checker.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/foundations/repository-config-and-identity.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/foundations/state-layout.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/hub-routing/four-mode-hub-routing.md",
+    ".skilled/skills/system-skilled-bots/feature-catalog/memory/bot-memory.md",
+    ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/messaging-channels.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/needs-you-answer.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/needs-you-items.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/run-delivery.md",
@@ -8563,6 +8575,7 @@
     ".skilled/skills/system-skilled-bots/feature-catalog/requests/commit-triggered-requests.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/requests/queue-drain.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/requests/request-queue.md",
+    ".skilled/skills/system-skilled-bots/feature-catalog/routines/routine-layer.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/runs/bot-runner.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/runs/definition-approval.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/runs/executor-posture-and-secret-guard.md",
@@ -8571,8 +8584,12 @@
     ".skilled/skills/system-skilled-bots/feature-catalog/scheduling/cron-translation.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/scheduling/launchd-installer.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/scheduling/missed-slot-accounting.md",
+    ".skilled/skills/system-skilled-bots/feature-catalog/skills/bot-skills.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/status/status-and-inbox-report.md",
     ".skilled/skills/system-skilled-bots/feature-catalog/status/status-index.md",
+    ".skilled/skills/system-skilled-bots/feature-catalog/terminal-screen/terminal-screen.md",
+    ".skilled/skills/system-skilled-bots/feature-catalog/vault/secret-vault.md",
+    ".skilled/skills/system-skilled-bots/feature-catalog/working-place/working-place-line.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/activity/activity-groups-seven-ids.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/activity/actor-on-answer-and-record.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/activity/inbox-json-item-fields.md",
@@ -21151,12 +21168,14 @@
     "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md",
     "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/tasks.md",
     "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/design/wire-notes.md",
     "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/goal.md",
     "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/implementation-summary.md",
     "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/plan.md",
     "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md",
     "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/tasks.md",
     "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/design/wire-notes.md",
     "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/goal.md",
     "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/implementation-summary.md",
     "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/plan.md",
@@ -21190,6 +21209,7 @@
     "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/spec.md",
     "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/tasks.md",
     "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/decision-record.md",
     "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/design/fixtures/README.md",
     "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/design/fixtures/fix-plan.md",
     "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/design/fixtures/rebuttals.md",
@@ -21202,6 +21222,10 @@
     "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/design/sequences.md",
     "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/design/state-machines.md",
     "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/evidence/README.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/evidence/doc-alignment/recheck.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/evidence/doc-alignment/report.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/evidence/skilled-alignment/recheck.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/evidence/skilled-alignment/report.md",
     "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/goal.md",
     "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/implementation-summary.md",
     "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/plan.md",
@@ -21218,8 +21242,174 @@
     "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/goal.md",
     "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/implementation-summary.md",
     "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fanout-attribution.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md",
     "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/spec.md",
     "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/research/research.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/research/research.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/research/research.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/interaction-spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/review.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/evidence/claim-review.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/evidence/example-runs.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/evidence/voice.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/001-trust-gates/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/001-trust-gates/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/001-trust-gates/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/001-trust-gates/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/001-trust-gates/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/001-trust-gates/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/002-cli-clarity/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/002-cli-clarity/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/002-cli-clarity/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/002-cli-clarity/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/002-cli-clarity/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/002-cli-clarity/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/007-channel-health/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/007-channel-health/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/007-channel-health/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/007-channel-health/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/007-channel-health/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/007-channel-health/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/008-record-provenance/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/008-record-provenance/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/008-record-provenance/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/008-record-provenance/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/008-record-provenance/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/008-record-provenance/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/design/key-map-delta.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/012-channel-messages/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/012-channel-messages/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/012-channel-messages/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/012-channel-messages/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/012-channel-messages/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/012-channel-messages/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/decision-record.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/link-review.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/plan-conflicts.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/review.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/019-first-run-setup/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/019-first-run-setup/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/019-first-run-setup/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/019-first-run-setup/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/019-first-run-setup/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/019-first-run-setup/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/spec.md",
     "specs/system-skilled-bots/003-openbot-parity-build/contracts/README.md",
     "specs/system-skilled-bots/003-openbot-parity-build/contracts/answer-seam.md",
     "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
@@ -30149,7 +30339,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "efeaf25ba83358dab91818ca9350371a611f172e6d19b466a96a579d12dc1e61",
+  "manifestHash": "b265ddc09842f9345b3f9bee03f582ba57109bb3999cf5c5a96e541d80767292",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -39652,7 +39842,175 @@
       "reason": "excluded directory"
     },
     {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/lineages",
+      "reason": "excluded directory"
+    },
+    {
       "path": "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/research/deep-research-audit-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/research/deep-research-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/research/lineages",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/research/locks-and-fencing-v1",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/research/deep-research-audit-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/research/deep-research-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/research/lineages",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/research/locks-and-fencing-v1",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/deep-research-audit-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/deep-research-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/deltas",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/dispatch-receipts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/iterations",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/locks-and-fencing-v1",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/prompts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/001-trust-gates/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/002-cli-clarity/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/007-channel-health/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/008-record-provenance/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/012-channel-messages/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/019-first-run-setup/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/scratch",
       "reason": "excluded directory"
     },
     {

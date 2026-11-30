@@ -36,7 +36,7 @@
       "decisions"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -45,11 +45,10 @@
       "goal.md",
       "decision-record.md",
       "implementation-summary.md",
-      ".skilled/commands/bots/author.md",
-      ".skilled/commands/bots/assets/bots-author-auto.yaml",
       ".skilled/skills/system-skilled-bots/mode-registry.json",
       ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
       ".skilled/skills/system-skilled-bots/changelog/v1.0.0.0.md",
+      ".skilled/skills/system-skilled-bots/bots-create/changelog/v1.0.0.0.md",
       ".skilled/commands/doctor/bots.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
       ".skilled/skills/system-skilled-bots/scripts/README.md",
@@ -57,7 +56,8 @@
       ".skilled/skills/README.txt",
       ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
       ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json"
+      ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
+      ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py"
     ],
     "entities": [
       {
@@ -100,18 +100,6 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "author.md",
-        "kind": "doc",
-        "path": ".skilled/commands/bots/author.md",
-        "source": "derived"
-      },
-      {
-        "name": "bots-author-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/bots/assets/bots-author-auto.yaml",
         "source": "derived"
       },
       {
@@ -169,6 +157,12 @@
         "source": "derived"
       },
       {
+        "name": "skill_advisor.py",
+        "kind": "file",
+        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -203,11 +197,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The hub's authoring mode is named `author`, so an operator who wants to create a bot does not reach for the name the hub offers",
     "created_at": "2026-11-29T18:41:10Z",
-    "last_save_at": "2026-11-30T03:22:28.227Z",
+    "last_save_at": "2026-11-30T04:13:17.294Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +219,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:187dd1216e9567164bafd8b8be4b917683943cd869bf29858298326396d3b506",
+    "source_fingerprint": "sha256:9e89beaf03e6ef77436c97e1841439f8adaa2baddc45e269f352102323ae686d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "19a8701286f5f7e17aa3ad5cbf09f79c6192e78e273349aab4ac4455e16fa4bd",
+      "spec.md": "8612d40c43d7443838142176377e96ea0fe1a7a52c5976d8333aea48118e56ad",
       "plan.md": "d36a380d0562936c1630da5e5edd718243a9da1815a09e939d8a2b6db1ac157f",
-      "tasks.md": "9b2501b7400fffbbe03cb86db3d92c9bcc2a4d23bd8e38c0dee381559d0e1600",
+      "tasks.md": "152398896346ad8fff8ea2337590852c37ea75f3d88d6c6b8ddcfb7e238f6bee",
       "decision-record.md": "ba5ff2359525adae9a21a612fbca44dfc133dc777baa0ef37725977c6fe5bd40",
-      "implementation-summary.md": "c6a91e7ca16db44ece44caabaa0aac6fbf758a2ced2962f1b3532cd2441bbdc7"
+      "implementation-summary.md": "da48ad747e8db49ba492fbc3f4ad58792d5b0859a41d64138c3500bf648cf6a4"
     },
     "last_active_at": null
   }

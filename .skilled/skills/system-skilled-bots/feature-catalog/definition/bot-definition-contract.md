@@ -5,17 +5,17 @@ trigger_phrases:
   - "bot.md definition contract"
   - "bot definition fields"
   - "bot template"
-  - "/bots:author"
-version: 1.0.4.0
+  - "/bots:create"
+version: 1.0.5.0
 ---
 
-# BOT.md definition contract (/bots:author)
+# BOT.md definition contract (/bots:create)
 
 ## 1. OVERVIEW
 
 Parses one BOT.md into a typed bot definition and returns a named refusal for every field defect instead of throwing.
 
-A bot is one `bots/<id>/BOT.md` file: YAML frontmatter for the machine fields and a body for the standing instructions. The checker, the runner and the installer all import the same predicates, so a field rule exists once and a file the checker passes is one the runtime accepts. The author mode writes the file from the shipped template and hands the check to `/doctor:bots`.
+A bot is one `bots/<id>/BOT.md` file: YAML frontmatter for the machine fields and a body for the standing instructions. The checker, the runner and the installer all import the same predicates, so a field rule exists once and a file the checker passes is one the runtime accepts. The create mode writes the file from the shipped template and hands the check to `/doctor:bots`.
 
 ---
 
@@ -49,16 +49,16 @@ A bot declares when it runs with a `trigger` or with a `routine`. A `trigger` ha
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Shared | Routine block parser, trigger render and the `does` to delivery mapping |
 | `.skilled/skills/system-skilled-bots/runtime/lib/skills.ts` | Shared | Skill list shape check, body load, byte caps and digest pins |
 | `.skilled/skills/system-skilled-bots/assets/bot-template.txt` | Shared | The authoring template with every field and its default |
-| `.skilled/skills/system-skilled-bots/bots-author/SKILL.md` | Handler | Author mode contract: write from the template, hand the check to `/doctor:bots` |
-| `.skilled/commands/bots/author.md` | Handler | The `/bots:author` command router |
+| `.skilled/skills/system-skilled-bots/bots-create/SKILL.md` | Handler | Create mode contract: write from the template, hand the check to `/doctor:bots` |
+| `.skilled/commands/bots/create.md` | Handler | The `/bots:create` command router |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/tests/definition.vitest.ts` | Vitest | Worked shapes, rejected definitions and isolation resolution |
-| `.skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md` | Reference | Layout, template fields and the check command for authors |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md` | Manual playbook | Routes an author request to the author mode |
+| `.skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md` | Reference | Layout, template fields and the check command for authors |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md` | Manual playbook | Routes a create request to the create mode |
 
 ---
 
