@@ -98,6 +98,30 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 7 | The `WF-03` tests so far prove the file shape through `parseWorkflow` and `readWorkflow` | The exit 0 and exit 1 of `bots workflow check` need the verb, which T006 adds in the surface turn together with its CLI tests in `workflow.vitest.ts` |
 | 8 | `runCheck` takes an optional `seenLimit`, and the seen-folder test passes 2 with three markers through a child `node -e` call | The first version wrote 5001 markers. On this machine 5001 empty files take 28.6 s to create and 16.3 s to delete, so the shared cleanup hook timed out at 10 s. The command line takes no such flag, and the default stays `SEEN_FOLDER_ADVISORY_LIMIT`, 5000, which the test asserts. The fix ran on cli-pi as T005's one retry |
 
+### Pre-review fixes
+
+A Fable medium pre-review of `2058bfa557a` returned revise with 2 P1 and 6 P2 and no D-row broken. Each fix is its own commit, and each code fix was proven by reverting it in place and watching its test fail.
+
+| Finding | Commit | Revert proof |
+|---------|--------|--------------|
+| P1 event type names allowed control bytes and a trailing space | `6b5f3cb95d7` | Dropping `EVENT_TYPE_PATTERN.test` fails `checks the event types` |
+| P1 no test for a step that names no precheck while its bot declares one | `bd86e2ddad8` | `step.precheck !== null &&` in the compare fails `does not declare` |
+| P2 six refusals stayed green when removed, and the top-level event trigger was unpinned | `3c4b4a78c48` | Each of the start kind guard, the unknown step key, the step id grammar, the needs shape, the precheck shape and `EVENT_TYPES_MAX` fails its case when removed. Dropping `event` from `TRIGGER_KINDS` fails the top-level pin |
+| P2 checked file text could forge a checker line | `860bd197ad7` | `oneLine` as `String(message)` fails `forging a line` |
+| P2 a `.workflow.yml` name and a symbolic link were skipped in silence | `4670c95ed20` | Removing the link refusal, the `.yml` suffix or the folder-only filter each fails `reads and lists` |
+| P2 the doctor block missed the `workflow` and `workflow-steps` lines, and the request record header overclaimed | `d8d902c59d6` | Prose only, so no test applies. `workflow-steps` appears 0 times at the prior head and 2 times now, and the old header phrase 0 times now |
+
+`oneLine` also wraps the WARN line inside `advise`, beyond the four helpers the review named, because those messages carry the same file and folder text.
+
+Rulings kept: the top-level event trigger stays allowed, the crate's `Start` stays as is, exact precheck equality stays, and the 5000 threshold, `seenLimit` and the fixture README edit are accepted.
+
+Carried forward:
+- T008 adds `source`, `events` and `field` on a start to `cli-json.md`, because `bots routines --json` now prints them.
+- `answer` stays out of `EVENT_SOURCES`.
+- T006 has to make the doctor block's promise true, that `bots workflow check` checks the workflow files alone.
+- A broken workflow file now fails the installer's whole-checkout preflight as `checker-failed`, with the `workflow.*` id in the detail.
+- For 010: no prune exists yet, so under `--strict` a seen folder over 5000 fails with no remedy, and ClickUp markers never shrink under a prune limited to sources that sign a timestamp.
+
 ### Shapes the briefs fixed
 
 | Item | Shape |
