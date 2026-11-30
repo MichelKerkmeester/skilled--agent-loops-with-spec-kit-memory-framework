@@ -162,6 +162,12 @@ fn bells(bytes: &Arc<Mutex<Vec<u8>>>) -> usize {
         .count()
 }
 
+/// Every byte a sink holds, as text.
+fn written(bytes: &Arc<Mutex<Vec<u8>>>) -> String {
+    let held = bytes.lock().expect("the sink lock is not poisoned").clone();
+    String::from_utf8(held).expect("the title is ASCII")
+}
+
 /// Proves the bell rings once per rise in the open count and never without the flag.
 #[test]
 fn ui_10_bell_rings_once_when_the_open_count_rises() {
@@ -193,5 +199,38 @@ fn ui_10_bell_rings_once_when_the_open_count_rises() {
         land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
         land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
         assert_eq!(bells(&quiet), 0, "the flag is off by default");
+    }
+}
+
+/// Proves the title reads "bots" from the moment the screen starts, before any inbox read lands.
+#[test]
+fn ui_16_the_title_reads_bots_before_any_read() {
+    let fx = common::fixture::fixture("ui-16-title-before-read", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    {
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        app.set_out(Box::new(Sink(Arc::clone(&bytes))));
+
+        app.write_title(0);
+        assert_eq!(
+            written(&bytes),
+            "\x1b]2;bots\x1b\\",
+            "the start write names the screen before any read"
+        );
+
+        land_inbox(&mut app, Vec::new());
+        assert_eq!(
+            written(&bytes),
+            "\x1b]2;bots\x1b\\",
+            "a first read that finds nothing open writes nothing new"
+        );
+
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+        assert_eq!(
+            written(&bytes),
+            "\x1b]2;bots\x1b\\\x1b]2;! 2 waiting - bots\x1b\\",
+            "a rise in the open count rewrites the title"
+        );
     }
 }

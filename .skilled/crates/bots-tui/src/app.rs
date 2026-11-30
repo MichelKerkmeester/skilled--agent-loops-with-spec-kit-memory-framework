@@ -36,6 +36,8 @@ pub struct App<'t, B: Backend> {
     chat: Option<ChatWorker>,
     opts: Options,
     bell: bool,
+    /// The open count the title last named, so a count that did not change writes nothing.
+    title: Option<usize>,
     out: Box<dyn std::io::Write + Send>,
 }
 
@@ -74,6 +76,7 @@ impl<'t, B: Backend> App<'t, B> {
             chat: Some(chat),
             opts,
             bell: false,
+            title: None,
             out: Box::new(std::io::stdout()),
         }
     }
@@ -93,12 +96,22 @@ impl<'t, B: Backend> App<'t, B> {
         self.out = out;
     }
 
+    /// Writes the terminal title for a count of open items and remembers the count it named.
+    ///
+    /// The title goes through the sink, so a test can read it, and a write that fails is dropped,
+    /// so a screen whose reader has gone never turns a title into a failure.
+    pub fn write_title(&mut self, open: usize) {
+        let _ = write!(self.out, "\x1b]2;{}\x1b\\", title_text(open));
+        let _ = self.out.flush();
+        self.title = Some(open);
+    }
+
     /// Reduces one message, hands off its effects and reports a quit.
     pub fn handle(&mut self, msg: Msg) -> Option<i32> {
         let before = self.state.open_count;
         let effects = crate::state::update(&mut self.state, msg);
         self.ring_on_rise(before);
-        self.retitle(before);
+        self.retitle();
         for effect in effects {
             match effect {
                 // A quit ends the loop at once, so nothing queued behind it is sent.
@@ -141,17 +154,16 @@ impl<'t, B: Backend> App<'t, B> {
 
     /// Rewrites the terminal title when the count of open items changed.
     ///
-    /// The title goes through the sink, so a test can read it, and a write that fails is dropped,
-    /// so a screen whose reader has gone never turns a title into a failure.
-    fn retitle(&mut self, before: Option<usize>) {
+    /// The count is compared with the one the title already names, so the start write of `bots`
+    /// is not repeated by a first read that finds nothing open.
+    fn retitle(&mut self) {
         let Some(after) = self.state.open_count else {
             return;
         };
-        if before == Some(after) {
+        if self.title == Some(after) {
             return;
         }
-        let _ = write!(self.out, "\x1b]2;{}\x1b\\", title_text(after));
-        let _ = self.out.flush();
+        self.write_title(after);
     }
 
     /// Handles worker replies, a Msg::ChatSent from the chat worker included, until nothing is in flight, false on timeout.
@@ -231,6 +243,8 @@ pub fn run<B: Backend>(
 ) -> i32 {
     let mut app = App::new(terminal, program, opts);
     app.set_bell(bell);
+    // The guard has entered title mode, so the screen names itself before the first read lands.
+    app.write_title(0);
     let tx = app.sender();
     // The input thread ends with the process, so it is never joined.
     let input = std::thread::Builder::new()
