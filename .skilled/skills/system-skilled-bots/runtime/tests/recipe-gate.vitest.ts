@@ -176,4 +176,12 @@ describe('WF-13 refuses a value that could change the frontmatter', () => {
     expect(result.stdout).toContain('FAIL: commit-reviewer: value-invalid: branch');
     expect(existsSync(join(checkout, 'bots'))).toBe(false);
   }, 120_000);
+
+  it('refuses a value that would run a shell command in the precheck and writes nothing', () => {
+    const checkout = tempDir();
+    const result = run('artifact-hand-off', checkout, '--param', 'bot_id=hand-bot', '--param', 'artifact_path=x; id');
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('FAIL: artifact-hand-off: value-invalid: artifact_path');
+    expect(existsSync(join(checkout, 'bots'))).toBe(false);
+  }, 120_000);
 });

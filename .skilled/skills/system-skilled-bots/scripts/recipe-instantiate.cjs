@@ -45,6 +45,8 @@ const VERSION_PATTERN = /^\d+\.\d+\.\d+\.\d+$/;
 const BOT_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const PARAMETER_NAME_PATTERN = /^[a-z][a-z0-9_]*$/;
 const TOKEN_PATTERN = /\{\{([a-z][a-z0-9_]*)\}\}/g;
+// A value lands inside YAML flow mappings and a shell precheck, so it may hold only characters that mean nothing to either.
+const VALUE_PATTERN = /^[A-Za-z0-9 ._\/*,@+-]+$/;
 const ORIGIN_PREFIX = '# Origin: recipe ';
 const GATE_IDENTITY = '{"identity": "local/recipes"}';
 const USAGE = 'FAIL: usage: node recipe-instantiate.cjs <recipe-name> <checkout-root> [--samples] [--param <name>=<value>]... [--recipes-dir <path>] | --check [--recipes-dir <path>]';
@@ -215,6 +217,7 @@ function fillRecipe(recipe, values) {
     if (value.includes('\n') || value.includes('\r') || value.includes('{{') || value.includes('}}')) {
       return refuse('value-invalid', parameter.name);
     }
+    if (!VALUE_PATTERN.test(value)) return refuse('value-invalid', parameter.name);
     filled[parameter.name] = value;
   }
 
@@ -413,4 +416,4 @@ if (require.main === module) {
   process.exitCode = main(process.argv.slice(2));
 }
 
-module.exports = { RECIPES_DIR, BOT_ID_PATTERN, loadRecipe, fillRecipe, checkRecipes };
+module.exports = { RECIPES_DIR, BOT_ID_PATTERN, VALUE_PATTERN, loadRecipe, fillRecipe, checkRecipes };
