@@ -150,6 +150,10 @@ Round one on Opus 5.5 high under Q049 returned VERDICT revise with 5 P2 and no P
 | r1-4: the launchd installer page named the wrong test for the listener label | `1381bc5f770` | Orchestrator | Docs |
 | r1-5: the listener warning's error colour was unpinned | `9e628c64dce` | cli-pi | Removing the listener case from the colour condition failed `io_13_` at `render_keys.rs:450` with `left: Yellow` and `right: Red`, confirmed by the orchestrator, and `header.rs` was restored byte for byte |
 
+### Round two fixes
+
+A narrow round two on Opus 5.5 high returned VERDICT revise with 3 P2 doc citations, fixed together in `9085966faf2` by the orchestrator. The screen design contract was restored to its `ad3a626325d` text, because it pins its lines to `69ecfd0b1f9` and keeps them as a record. `refusals.md` now cites `channel.ts:291` and `installer.ts:672-682`, each read at the head.
+
 ### Pair check with the channel messages phase
 
 The receipt line leaves room for a thread reply id. Each transport queues it through its own `queueReply(text, event)`, where the inbound event and its message id (the Slack `ts`) are in scope, under the reply key `replyKey(channel, chatId, messageId)`. `EnqueueInput` already carries optional fields (`itemId`, `runId`), so an optional thread field is additive and the receipt call needs no reshaping. One gap belongs to that phase: the run's own reply is routed by the request's `delivery` value `<channel>:<chatId>`, which carries no inbound message id, so putting the run's reply in the receipt's thread needs the request to carry that id.
