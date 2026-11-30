@@ -43,6 +43,30 @@ describe('IO-15 run records are listed newest first', () => {
     expect(history.skipped).toEqual([]);
   });
 
+  it('orders two runs of one instant by run id, highest first', () => {
+    const world = statusWorld();
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'a', runId: 'r1', dispatchedAt: '2026-11-20T09:00:00.000Z', repositoryPath: '/checkouts/acme-tool' });
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'b', runId: 'r2', dispatchedAt: '2026-11-20T09:00:00.000Z', repositoryPath: '/checkouts/acme-tool' });
+
+    const history = listRunHistory(world.stateRoot);
+    expect(history.entries.map((entry) => entry.runId)).toEqual(['r2', 'r1']);
+  });
+
+  it('keeps an unknown duration and cost null', () => {
+    const world = statusWorld();
+    const record = writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'a', runId: 'r1', dispatchedAt: '2026-11-20T09:00:00.000Z', repositoryPath: '/checkouts/acme-tool' });
+    const rewritten = writeRunRecord(world.stateRoot, {
+      ...record,
+      budget: { ...record.budget, measured: { iterations: null, elapsedMinutes: null, costUsd: null, costSource: null } },
+    });
+    expect(rewritten.ok).toBe(true);
+
+    const entries = listRunHistory(world.stateRoot).entries;
+    expect(entries).toHaveLength(1);
+    expect(entries[0].durationMinutes).toBeNull();
+    expect(entries[0].costUsd).toBeNull();
+  });
+
   it('carries the bot, exit and measures of the record', () => {
     const world = statusWorld();
     const record = writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'a', runId: 'r1', dispatchedAt: '2026-11-20T09:00:00.000Z', repositoryPath: '/checkouts/acme-tool' });

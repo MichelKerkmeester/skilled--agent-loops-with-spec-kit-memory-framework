@@ -430,4 +430,34 @@ describe('IO-22 a memory entry names the run that proposed it', () => {
     });
     expect(existsSync(path)).toBe(false);
   });
+
+  it('reads a five-part line whose text looks like a run field as text', () => {
+    const path = join(tempDir(), 'memory', 'shared.md');
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, '- user | 2026-11-30 | ada | hand | run:abc\n');
+    const read = readMemoryFile(path);
+    expect(read.skippedLines).toBe(0);
+    expect(read.entries).toHaveLength(1);
+    const [only] = read.entries;
+    expect(only.text).toBe('run:abc');
+    expect('runId' in only).toBe(false);
+  });
+
+  it('appends a run-like text when the entry names its run', () => {
+    const path = join(tempDir(), 'memory', 'shared.md');
+    expect(appendMemoryEntry(path, entry('left | run:abc', { runId: 'r9' })).ok).toBe(true);
+    const read = readMemoryFile(path);
+    expect(read.entries).toHaveLength(1);
+    expect(read.entries[0].text).toBe('left | run:abc');
+    expect(read.entries[0].runId).toBe('r9');
+  });
+
+  it('takes a run id longer than 128 characters', () => {
+    const path = join(tempDir(), 'memory', 'shared.md');
+    const runId = 'r' + 'a'.repeat(128);
+    expect(appendMemoryEntry(path, entry('a fact', { runId })).ok).toBe(true);
+    const read = readMemoryFile(path);
+    expect(read.entries).toHaveLength(1);
+    expect(read.entries[0].runId).toBe(runId);
+  });
 });

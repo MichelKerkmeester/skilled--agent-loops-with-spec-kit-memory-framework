@@ -18,7 +18,7 @@ import { identityKey } from '../lib/identity.js';
 import { writeRunRecord } from '../lib/run-record.js';
 import { identityStatePaths, runRoot, statusIndexFile, writeGenerationStamp } from '../lib/state-root.js';
 import { formatStatus, statusReport } from '../lib/status.js';
-import { applyRetention, identityRowCount, indexRunRecord, openIndex, readIndex, rebuildIndex, recordUpdatedAt, summarizeRecord } from '../lib/status-index.js';
+import { applyRetention, identityRowCount, indexRunRecord, openIndex, readIndex, rebuildIndex, recordUpdatedAt, retireIdentity, summarizeRecord } from '../lib/status-index.js';
 import { statusCheckout, statusWorld, writeRecord, writeStatusItem } from './status-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
@@ -491,6 +491,41 @@ describe('IO-34 the rows an identity shows are counted', () => {
     if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
     try {
       expect(identityRowCount(opened.value, IDENTITY)).toBe(0);
+    } finally {
+      opened.value.close();
+    }
+  });
+
+  it('counts an installed bot that never ran once', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(1), dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    rebuildOrThrow(world.stateRoot);
+
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
+    try {
+      expect(identityRowCount(opened.value, IDENTITY, ['weekly'])).toBe(2);
+      // A bot both installed and run is still one row.
+      expect(identityRowCount(opened.value, IDENTITY, ['nightly', 'weekly'])).toBe(2);
+    } finally {
+      opened.value.close();
+    }
+  });
+
+  it('counts 0 for an identity already retired', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(1), dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'weekly', runId: runId(2), dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    rebuildOrThrow(world.stateRoot);
+
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
+    try {
+      retireIdentity(opened.value, IDENTITY, at(10));
+      expect(identityRowCount(opened.value, IDENTITY)).toBe(0);
+      expect(identityRowCount(opened.value, IDENTITY, ['nightly'])).toBe(0);
     } finally {
       opened.value.close();
     }

@@ -870,6 +870,16 @@ describe('IO-14 a stored answer names its surface', () => {
     expect(readFileSync(needsYouFile(world.stateRoot, IDENTITY, item.id), 'utf8')).toBe(before);
   }, 60_000);
 
+  it('refuses a named chat surface when no roster exists', () => {
+    const world = botWorld();
+    const item = writeItem(world, 'manual-ok');
+    const before = readFileSync(needsYouFile(world.stateRoot, IDENTITY, item.id), 'utf8');
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', env: world.env, surface: 'channel:telegram', actor: 'ada' });
+    expect(refused).toMatchObject({ ok: false, reason: 'channel-roster-missing' });
+    expect(readFileSync(needsYouFile(world.stateRoot, IDENTITY, item.id), 'utf8')).toBe(before);
+  }, 60_000);
+
   it('stores no surface for a bare channel answer', () => {
     const world = botWorld();
     expect(rosterAdd(world.stateRoot, IDENTITY, 'ada', 'owner').ok).toBe(true);

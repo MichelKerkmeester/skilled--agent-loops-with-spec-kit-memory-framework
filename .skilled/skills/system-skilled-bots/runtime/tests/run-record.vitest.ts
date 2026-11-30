@@ -274,7 +274,7 @@ describe('WF-14 a run record names its workflow and event key', () => {
     expect(read.value.record.workflow).toBeNull();
   });
 
-  it('refuses an empty event key or a workflow without a step, and writes no file', () => {
+  it('refuses an empty event key or a workflow with the wrong keys, and writes no file', () => {
     const { stateRoot, runFolder } = setup();
     const base = fullRecord(runFolder);
     const emptyKey = { ...base, request: { ...base.request, eventKey: '' } };
@@ -282,6 +282,9 @@ describe('WF-14 a run record names its workflow and event key', () => {
     expect(readRunRecord(stateRoot, IDENTITY, 'r1')).toEqual({ ok: false, reason: 'record-missing' });
     const noStep = { ...base, workflow: { workflowId: 'nightly' } } as unknown as RunRecord;
     expect(writeRunRecord(stateRoot, noStep)).toEqual({ ok: false, reason: 'record-field-invalid', detail: 'workflow' });
+    expect(readRunRecord(stateRoot, IDENTITY, 'r1')).toEqual({ ok: false, reason: 'record-missing' });
+    const extraKey = { ...base, workflow: { workflowId: 'nightly', step: 'review', extra: 1 } } as unknown as RunRecord;
+    expect(writeRunRecord(stateRoot, extraKey)).toEqual({ ok: false, reason: 'record-field-invalid', detail: 'workflow' });
     expect(readRunRecord(stateRoot, IDENTITY, 'r1')).toEqual({ ok: false, reason: 'record-missing' });
   });
 });

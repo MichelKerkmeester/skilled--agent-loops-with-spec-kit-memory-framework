@@ -82,7 +82,11 @@ export function botMemoryFile(stateRoot: string, identity: string, botId: string
 // 3. THE ENTRY LINE
 // ───────────────────────────────────────────────────────────────────
 
-/** The delimiter between two fields. The parser splits on the first four only, so a text may hold one. */
+/**
+ * The delimiter between two fields. A text may hold one: the parser reads the last part as
+ * the run field only when it matches RUN_FIELD_PATTERN, and every part between the fourth
+ * and that one is the text.
+ */
 const DELIMITER = ' | ';
 
 /** The one date form an entry carries, the UTC date of the append. */
@@ -92,7 +96,7 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const ENTRY_ID_PATTERN = /^[0-9a-f]{8}$/;
 
 /** The sixth field of an entry line: the proposing run's id after the prefix run:. */
-export const RUN_FIELD_PATTERN = /^run:([0-9A-Za-z][0-9A-Za-z._-]{0,127})$/;
+export const RUN_FIELD_PATTERN = /^run:([0-9A-Za-z][0-9A-Za-z._-]*)$/;
 
 /** Collapse every whitespace run to one space and trim both ends, so an entry stays one line. */
 export function collapseText(text: string): string {

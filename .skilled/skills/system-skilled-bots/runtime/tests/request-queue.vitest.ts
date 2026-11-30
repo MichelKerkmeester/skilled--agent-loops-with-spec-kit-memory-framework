@@ -112,13 +112,32 @@ describe('WF-11 quarantined requests are grouped by reason', () => {
 
   it('groups the requests by reason and sorts each group', () => {
     const stateRoot = tempDir();
-    const disabled = quarantineOne(stateRoot, 'evt-disabled', 'disabled');
     const pausedA = quarantineOne(stateRoot, 'evt-paused-a', 'paused');
     const pausedB = quarantineOne(stateRoot, 'evt-paused-b', 'paused');
+    const disabled = quarantineOne(stateRoot, 'evt-disabled', 'disabled');
     const folders = queueFolders(stateRoot, IDENTITY);
     expect(quarantineByReason(folders)).toEqual([
       { reason: 'disabled', count: 1, requestIds: [disabled] },
       { reason: 'paused', count: 2, requestIds: [pausedA, pausedB].sort() },
+    ]);
+  });
+
+  it('sorts the groups by reason, not by file order', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const entries = [
+      { name: 'rq-a.json', requestId: 'rq-a', reason: 'paused' },
+      { name: 'rq-b.json', requestId: 'rq-b', reason: 'disabled' },
+      { name: 'rq-c.json', requestId: 'rq-c', reason: 'held-needs-you' },
+    ];
+    for (const { name, requestId, reason } of entries) {
+      const record = { name, requestId, reason, detail: null, quarantinedAt: '2026-11-30T00:00:00.000Z' };
+      writeFileSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`), JSON.stringify(record));
+    }
+    expect(quarantineByReason(folders)).toEqual([
+      { reason: 'disabled', count: 1, requestIds: ['rq-b'] },
+      { reason: 'held-needs-you', count: 1, requestIds: ['rq-c'] },
+      { reason: 'paused', count: 1, requestIds: ['rq-a'] },
     ]);
   });
 

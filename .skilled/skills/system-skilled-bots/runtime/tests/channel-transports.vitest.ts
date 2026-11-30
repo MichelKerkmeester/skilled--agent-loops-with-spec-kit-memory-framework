@@ -1012,7 +1012,7 @@ describe('transport terminal', () => {
   it('answers the newest open prompt', async () => {
     const world = botWorld();
     const osUser = userInfo().username;
-    // The terminal answers on the channel surface, so the roster must name the OS user.
+    // The terminal answers on the channel:terminal surface, so the roster must name the OS user.
     const added = rosterAdd(world.stateRoot, IDENTITY, osUser, 'owner');
     if (!added.ok) throw new Error(added.reason);
 
@@ -1057,6 +1057,7 @@ describe('transport terminal', () => {
     expect(answer).not.toBeNull();
     expect(answer?.text).toBe('email');
     expect(answer?.by).toBe(osUser);
+    expect(answer?.surface).toBe('channel:terminal');
     expect(out.text()).toContain(REPLIES.M07({ choice: '1', itemId, actor: osUser }));
     // The prompts come from the caller's open list, so the terminal writes no approval index entry.
     expect(existsSync(approvalsFile(world.stateRoot, IDENTITY))).toBe(false);
