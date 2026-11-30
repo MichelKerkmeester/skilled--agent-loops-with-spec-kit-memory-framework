@@ -341,6 +341,21 @@ describe('IO-03 failure streak told', () => {
     expect(streakWasTold(stateRoot, IDENTITY, BOT)).toBe(true);
   });
 
+  it('reads a queued entry the channel queue never took as untold', () => {
+    const stateRoot = tempDir('bots-state-');
+    writeRecord(stateRoot, {
+      identity: IDENTITY,
+      botId: BOT,
+      runId: 'r01',
+      dispatchedAt: failureAt(1),
+      repositoryPath: tempDir('bots-repo-'),
+      exit: { reason: 'error', class: 'environment', needsYouItemId: null, refusal: null },
+      delivery: [{ channel: 'telegram', target: 'telegram:42', state: 'queued', evidence: null }],
+    });
+
+    expect(streakWasTold(stateRoot, IDENTITY, BOT)).toBe(false);
+  });
+
   it('reads a local-only notice as untold', () => {
     const stateRoot = tempDir('bots-state-');
     writeRecord(stateRoot, {

@@ -369,12 +369,13 @@ export function failureStreaks(stateRoot: string, identity: string, botIds: read
  * entries is on a channel other than local-only and was handed to a channel, so it reads anything
  * but `failed` or `not-attempted`. A queued, claimed or uncertain notice counts as told, because
  * it may still arrive and an uncertain send is never retried. A refused queue write or a definite
- * failure leaves this false, so the next failure tries again.
+ * failure leaves this false, so the next failure tries again. A queued entry with no notice key
+ * was never handed to a channel and leaves this false too.
  */
 export function streakWasTold(stateRoot: string, identity: string, botId: string, threshold: number = FATIGUE_THRESHOLD): boolean {
   const records = streakRunsByBot(stateRoot, identity, [botId], threshold).get(botId) ?? [];
   return records.some((record) => record.delivery.some(
-    (entry) => entry.channel !== LOCAL_ONLY && entry.state !== 'failed' && entry.state !== 'not-attempted',
+    (entry) => entry.channel !== LOCAL_ONLY && entry.state !== 'failed' && entry.state !== 'not-attempted' && !(entry.state === 'queued' && entry.evidence === null),
   ));
 }
 
