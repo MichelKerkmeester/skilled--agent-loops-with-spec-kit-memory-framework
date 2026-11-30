@@ -38,6 +38,8 @@ _memory:
 | Q002 | Recorded automatically: Temp topic, no repo change (Recommended) | No doc-alignment topic covered the decision worklist, and the alignment run was to change nothing in the repository, so a one-off topic file outside the checkout was passed to the scope script. | None | `implementation-summary.md` |
 | Q003 | Recorded automatically: vibe-deepseek | The operator chose the Vibe DeepSeek preset over the native default and gave no further reason. | None | `implementation-summary.md` |
 | Q004 | Recorded automatically: devin (Recommended) | The Vibe budget ran out mid-run, and cli-devin runs the same DeepSeek V4.1 Flash model read-only. | Q003 for the lanes that failed | `implementation-summary.md` |
+| Q005 | Recorded automatically: Fix in a new worktree (Recommended) | The answer-log cutoff shipped in v2.16.0.0 hid 22 real decisions, 11 of them open, so the operator chose to fix it in a new worktree and land it by PR. | None | `tasks.md` |
+| Q006 | Recorded automatically: Move rows to 002, delete file (Recommended) | The decision-capture hook had filed three of this session's answers in an archived packet, so they belong in this packet's record. | None | `tasks.md` |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -125,6 +127,46 @@ Report partial
 Answer:
 ```text
 devin (Recommended)
+```
+
+### Q005
+<!-- source: claude:f876b43f-ab66-435d-baf3-12d05d389081:toolu_018DRdCLVLd47RBTs1X9egE1:0 -->
+
+Question:
+```text
+The answer-log fix shipped in PR #115 hides 22 real decisions (11 open) that sit below an answer log, and the docs describe that behaviour as intended. What should happen next?
+```
+
+Options:
+```text
+Fix in a new worktree (Recommended)
+Fix the P1 only
+Leave it for now
+```
+
+Answer:
+```text
+Fix in a new worktree (Recommended)
+```
+
+### Q006
+<!-- source: claude:f876b43f-ab66-435d-baf3-12d05d389081:toolu_018DRdCLVLd47RBTs1X9egE1:1 -->
+
+Question:
+```text
+The decision-capture hook wrote my three questions to an archived packet as a new untracked file: specs/system-speckit/z_archive/022-hybrid-rag-fusion/decision-record.md. What should I do with it?
+```
+
+Options:
+```text
+Move rows to 002, delete file (Recommended)
+Delete it
+Leave it
+```
+
+Answer:
+```text
+Move rows to 002, delete file (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
