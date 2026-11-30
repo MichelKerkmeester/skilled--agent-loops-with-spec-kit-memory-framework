@@ -954,6 +954,62 @@
       }
     },
     {
+      "id": "alias-recipe-schedule-from-gallery-entry",
+      "prompt": "schedule the bot from a recipe gallery entry",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "skilled-bot-scheduling"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "skilled-bot-scheduling"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
+      "id": "alias-recipe-answer-bot-made-from-recipe",
+      "prompt": "answer the needs-you item for the bot made from a recipe",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "skilled-bot-execution"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "skilled-bot-execution"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
+      "id": "alias-recipe-status-bot-made-from-recipe",
+      "prompt": "show the status of the bot I made from a recipe",
+      "expectedAction": "defer",
+      "gold": {
+        "expectedIntents": [
+          "defer"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
+      "id": "alias-recipe-pause-bot-built-from-recipe",
+      "prompt": "pause the bot I built from a recipe",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "skilled-bot-scheduling"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "skilled-bot-scheduling"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
       "id": "hub-identity-defer",
       "prompt": "what does system-skilled-bots route through its hub-router",
       "expectedAction": "defer",
