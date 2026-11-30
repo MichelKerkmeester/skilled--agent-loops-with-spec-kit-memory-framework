@@ -5,6 +5,8 @@
 // These tests prove the run record round-trips every field group and refuses
 // a malformed one. They also prove an awaiting-decision exit keeps its item id
 // and refusal cause, and worktree evidence keeps its disposition with a reason.
+// A drained run's record names its event key while a manual run's record
+// writes null for the event key and the workflow.
 
 import { readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -12,6 +14,7 @@ import { createRequire } from 'node:module';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { defaultRepoConfig } from '../lib/repo-config.js';
+import { enqueueFromCheckout } from '../lib/request-queue.js';
 import {
   AWAITING_DECISION,
   AWAITING_DECISION_STOP_REASON,
@@ -20,7 +23,10 @@ import {
   validateRunRecord,
   writeRunRecord,
 } from '../lib/run-record.js';
-import { identityStatePaths, resolveRunFolder, userStateRoot } from '../lib/state-root.js';
+import { runBot } from '../lib/runner.js';
+import { identityStatePaths, recordFile, resolveRunFolder, userStateRoot } from '../lib/state-root.js';
+import { drain } from './queue-support.js';
+import { botWorld } from './runner-support.js';
 import { cleanupTemp, tempDir, tempSkilledTree } from './support.js';
 
 import type { RunRecord } from '../lib/run-record.js';
@@ -287,4 +293,30 @@ describe('WF-14 a run record names its workflow and event key', () => {
     expect(writeRunRecord(stateRoot, extraKey)).toEqual({ ok: false, reason: 'record-field-invalid', detail: 'workflow' });
     expect(readRunRecord(stateRoot, IDENTITY, 'r1')).toEqual({ ok: false, reason: 'record-missing' });
   });
+
+  it('a drained run names the event key of its request', async () => {
+    const world = botWorld();
+    const sent = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: 'webhook', eventId: 'evt-wf14' }, world.env);
+    if (!sent.ok) throw new Error(sent.reason);
+    const report = await drain(world);
+    if (!report.ok) throw new Error(report.reason);
+    expect(report.value.lines).toMatchObject([{ outcome: 'ran', runId: expect.any(String) }]);
+    const runId = report.value.lines[0]?.runId as string;
+    // Read the file the runner wrote, so a value the reader would fill in cannot pass.
+    const raw = JSON.parse(readFileSync(recordFile(world.stateRoot, IDENTITY, runId), 'utf8')) as RunRecord;
+    expect(raw.request.eventKey).toBe('webhook:evt-wf14');
+    expect('workflow' in raw).toBe(true);
+    expect(raw.workflow).toBeNull();
+  }, 120_000);
+
+  it('a manual run writes null for both', async () => {
+    const world = botWorld();
+    const outcome = await runBot(world.input('manual-ok'));
+    expect(outcome.kind).toBe('completed');
+    const raw = JSON.parse(readFileSync(recordFile(world.stateRoot, IDENTITY, outcome.runId as string), 'utf8')) as RunRecord;
+    expect('eventKey' in raw.request).toBe(true);
+    expect(raw.request.eventKey).toBeNull();
+    expect('workflow' in raw).toBe(true);
+    expect(raw.workflow).toBeNull();
+  }, 120_000);
 });

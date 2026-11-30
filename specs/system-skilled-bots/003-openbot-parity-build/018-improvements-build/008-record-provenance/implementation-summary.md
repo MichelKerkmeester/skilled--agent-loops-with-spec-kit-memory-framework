@@ -76,12 +76,10 @@ Base: afe33607c635d14e5f25215c5c313c38866d63d3
 
 T000 ran on 2026-11-30 in the unit's worktree, cut from `system-skilled-bots` at the base above. 018.017 has merged there as `aa8a3bbb016`. Both Measured Behavior checks still show the gap: `rg -c quarantin $RT/lib/status.ts` and `rg -c surface $RT/lib/needs-you.ts` each exit 1.
 
-Under the parallel rules of the build spec, these tasks wait:
+018.004 merged on `system-skilled-bots` as `006520b8a36` and reached this worktree as `4ffd7620fba`, which freed the `runner.ts` and `request-drain.ts` briefs of T002. Both are built. Under the parallel rules of the build spec, these tasks still wait:
 
 | Parked | What frees it |
 |--------|---------------|
-| The `runner.ts` brief of T002 | 018.004 merged |
-| The `request-drain.ts` brief of T002 | 018.004 merged, see deviation 3 |
 | The telegram, slack, signal and whatsapp briefs of T001 | 018.007 merged |
 | T005, which writes `status.ts` | 018.007 merged |
 | T006, T007, Z1 and Z5 | The surface set |
