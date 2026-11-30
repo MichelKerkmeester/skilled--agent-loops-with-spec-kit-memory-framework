@@ -39,6 +39,8 @@ _memory:
 | **Status** | Draft |
 | **Completed** | Not yet |
 | **Level** | 3 |
+
+Base: afe33607c635d14e5f25215c5c313c38866d63d3
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -79,6 +81,9 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 |---|-----------|----------|
 | 1 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 2 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
+| 3 | T005 ran in W1 beside T001 and T002, and T004 ran as two briefs: `delivery.ts` in W1 and `runner.ts` in W2 | Neither reads a W1 output except the `runner.ts` brief, which waited for T001, T005 and the `delivery.ts` brief to verify |
+| 4 | T001 also changed one assertion in `runtime/tests/runner.vitest.ts`, a file no task names | The fatigue question now names the dominant reason, so the runner's fatigue test expects `fatigueQuestion(10, 'crash')`. This unit is an owner of that file in the shared-file table |
+| 5 | The local-only inbox notice of D1 is held, not built | LOGIC-SYNC: D1 says a local-only bot gets one inbox notice, and the only inbox item a bot can raise today is a needs-you decision, which `holdForBot` in `needs-you.ts` treats as holding the bot. The notice would stop the bot after one failure, before any fatigue stop, and answering it queues a resume of a failed run. A notice that holds nothing needs a new item kind in `needs-you.ts` and `answer.ts`, which no task of this unit names. A worker built it and a second brief removed it, so nothing of it ships. The one-message-per-streak half of D1 is built |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -103,7 +108,12 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| Goal criteria and acceptance rows | Partly built. The open-time tasks are verified and the parked tasks wait on 018.006, 018.003 and the surface set. |
+| Row tests of the open-time tasks | `vt` prints `1` for `routine-state.vitest.ts IO-11`, `IO-21` and `IO-24`, `cron-translator.vitest.ts IO-18`, `repo-config.vitest.ts IO-21` and `delivery.vitest.ts IO-03` |
+| Runtime suite | `suite-lock.sh $RT npm test` prints `Test Files 58 passed (58)` and `Tests 901 passed (901)`, exit 0, against the base's 58 files and 884 tests |
+| Type check | `cd $RT && npm run typecheck` exits 0 |
+| Child-write bar | V-S4 prints `2` today. `bots schedule preview` is refused by the argument parser before the child bar, and the preview verb is T006, parked on the surface set |
+| Playbook | The validator prints `PASS` with `scenarios=58` and `violations=0` |
 <!-- /ANCHOR:verification -->
 
 ---

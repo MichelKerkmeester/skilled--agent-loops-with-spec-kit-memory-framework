@@ -11,8 +11,9 @@ import { dirname, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { noticeKey, readQueueEntry } from '../lib/channel-queue.js';
-import { createDesktopSender, deliverRecord, NO_SEND_ENTRY, resolveDeliveryEntries } from '../lib/delivery.js';
+import { createDesktopSender, deliverRecord, NO_SEND_ENTRY, QUIET_FAILURE_EVIDENCE, resolveDeliveryEntries } from '../lib/delivery.js';
 import { readRunRecord, writeRunRecord } from '../lib/run-record.js';
+import { readRoutineState } from '../lib/routine-state.js';
 import { runBot } from '../lib/runner.js';
 import { deliveryClaimFolder, generationStampFile, recordFile } from '../lib/state-root.js';
 import { cleanupTemp, tempDir, writeConfig } from './support.js';
@@ -68,6 +69,44 @@ describe('target resolution', () => {
       { channel: 'email', target: 'email:ops', state: 'not-attempted', evidence: 'channel-unsupported' },
     ]);
   });
+});
+
+describe('IO-03 one failure notice per streak', () => {
+  it('queues one failure entry over three failed runs with an onFailure target', () => {
+    const delivery = { mode: 'targets' as const, targets: ['desktop:team'], onFailure: ['desktop:oncall'] };
+    const runs = [1, 2, 3].map((streak) => resolveDeliveryEntries(delivery, failed, null, streak));
+    const queued = runs.flat().filter((entry) => entry.state === 'queued');
+    expect(queued).toHaveLength(1);
+    expect(queued[0]?.target).toBe('desktop:oncall');
+    expect(runs[1]).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+    expect(runs[2]).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+  });
+
+  it('keeps the asking chat, every success send and a null streak', () => {
+    const delivery = { mode: 'targets' as const, targets: ['desktop:team'], onFailure: ['desktop:oncall'] };
+    const asked = resolveDeliveryEntries(delivery, failed, 'telegram:42', 3);
+    expect(asked).toHaveLength(1);
+    expect(asked[0]).toMatchObject({ channel: 'telegram', state: 'queued' });
+    expect(resolveDeliveryEntries(delivery, completed, null, 3)).toEqual([{ channel: 'desktop', target: 'desktop:team', state: 'queued', evidence: null }]);
+    expect(resolveDeliveryEntries(delivery, failed, null, null)).toEqual([{ channel: 'desktop', target: 'desktop:oncall', state: 'queued', evidence: null }]);
+  });
+
+  it('sends one failure notice over three failed runs of one bot and records each as the last run', async () => {
+    const world = botWorld();
+    writeBot(world, 'notify-crash', bot('notify-crash', '{targets: [desktop:team], onFailure: [desktop:oncall]}', 'STUB:exit=4\n'));
+    const { messages, senders } = stubSender(() => ({ outcome: 'attempted', evidence: null }));
+    const first = await runBot(world.input('notify-crash', { senders }));
+    const second = await runBot(world.input('notify-crash', { senders }));
+    const third = await runBot(world.input('notify-crash', { senders }));
+    for (const outcome of [first, second, third]) expect(outcome.kind).toBe('failed');
+    expect(messages).toHaveLength(1);
+    expect(messages[0]?.target).toBe('desktop:oncall');
+    expect(recordOf(world, second.runId).delivery).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+    expect(recordOf(world, third.runId).delivery).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+    const state = readRoutineState(world.stateRoot, IDENTITY, 'notify-crash').state;
+    expect(state.lastRunId).toBe(third.runId);
+    expect(state.lastRunOutcome).toBe('failed');
+  }, 60_000);
 });
 
 describe('desktop channel', () => {

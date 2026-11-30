@@ -10,10 +10,14 @@ import { describe, expect, it } from 'vitest';
 import {
   CRON_REFUSALS,
   DICTIONARY_CAP,
+  PREVIEW_SLOT_COUNT,
   SINGLE_DAY_FIELD_RULE,
+  formatSlot,
   parseCron,
+  previewCron,
   translateCron,
 } from '../lib/cron-translator.js';
+import { nextSlots } from '../lib/slot-lister.js';
 
 import type { CalendarEntry } from '../lib/cron-translator.js';
 
@@ -133,5 +137,61 @@ describe('translateCron: refusals', () => {
       const result = translateCron(expression);
       if (!result.ok) expect(CRON_REFUSALS).toContain(result.reason);
     }
+  });
+});
+
+describe('IO-18 schedule preview', () => {
+  it('previews five weekday fire times in the local zone', () => {
+    const start = new Date(2026, 10, 30, 12, 0);
+    const preview = previewCron('0 9 * * 1-5', start);
+    if (!preview.ok) throw new Error(`0 9 * * 1-5 refused: ${preview.reason}`);
+    const slots = preview.value.slots;
+
+    expect(PREVIEW_SLOT_COUNT).toBe(5);
+    expect(slots).toHaveLength(5);
+    for (const slot of slots) {
+      expect(slot.getHours()).toBe(9);
+      expect(slot.getMinutes()).toBe(0);
+      expect(slot.getDay()).toBeGreaterThanOrEqual(1);
+      expect(slot.getDay()).toBeLessThanOrEqual(5);
+    }
+    for (let index = 1; index < slots.length; index += 1) {
+      expect(slots[index].getTime()).toBeGreaterThan(slots[index - 1].getTime());
+    }
+    expect(slots[0].getTime()).toBeGreaterThan(start.getTime());
+    expect(preview.value.zone).toBe(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    expect(preview.value.expression).toBe('0 9 * * 1-5');
+    expect(slots.map(formatSlot)).toEqual([
+      '2026-12-01 Tue 09:00',
+      '2026-12-02 Wed 09:00',
+      '2026-12-03 Thu 09:00',
+      '2026-12-04 Fri 09:00',
+      '2026-12-07 Mon 09:00',
+    ]);
+  });
+
+  it('refuses a reboot schedule with the translator id', () => {
+    expect(previewCron('@reboot')).toMatchObject({ ok: false, reason: 'cron-reboot' });
+  });
+
+  it('previews an every-minute schedule one interval apart', () => {
+    const start = new Date(2026, 10, 30, 12, 0);
+    const preview = previewCron('* * * * *', start, 3);
+    if (!preview.ok) throw new Error(`* * * * * refused: ${preview.reason}`);
+    expect(preview.value.slots.map((slot) => slot.getTime())).toEqual([
+      start.getTime() + 60_000,
+      start.getTime() + 120_000,
+      start.getTime() + 180_000,
+    ]);
+  });
+
+  it('refuses a zero count and finds no slot for an impossible date', () => {
+    const weekday = translateCron('0 9 * * 1-5');
+    if (!weekday.ok) throw new Error(`0 9 * * 1-5 refused: ${weekday.reason}`);
+    expect(nextSlots(weekday.value, new Date(2026, 10, 30, 12, 0), 0)).toEqual({ ok: false, reason: 'slot-count-invalid' });
+
+    const feb30 = translateCron('0 0 30 2 *');
+    if (!feb30.ok) throw new Error(`0 0 30 2 * refused: ${feb30.reason}`);
+    expect(nextSlots(feb30.value, new Date(2026, 10, 30, 12, 0), 5)).toEqual({ ok: true, value: [] });
   });
 });

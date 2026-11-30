@@ -4,9 +4,9 @@
 //
 // The state file, the until outcome and the fatigue count are proven here.
 
-import { chmodSync, existsSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { listNeedsYouItems, needsYouExpiry, writeNeedsYouItem } from '../lib/needs-you.js';
 import {
@@ -14,14 +14,20 @@ import {
   EMPTY_ROUTINE_STATE,
   evaluateFatigue,
   failureStreak,
+  failureStreaks,
   FATIGUE_QUESTION,
+  fatigueQuestion,
+  isFatigueQuestion,
   readRoutineState,
   recordEnable,
+  recordLastRun,
   recordUntilOutcome,
   routineStateFile,
   routineSwitch,
+  runOutcomeOf,
   writeRoutineState,
 } from '../lib/routine-state.js';
+import { identityStatePaths } from '../lib/state-root.js';
 import { clearSwitch, readSwitch } from '../lib/switches.js';
 import { writeRecord } from './status-support.js';
 import { cleanupTemp, tempDir } from './support.js';
@@ -29,6 +35,14 @@ import { cleanupTemp, tempDir } from './support.js';
 import type { NeedsYouItem } from '../lib/needs-you.js';
 import type { RoutineState } from '../lib/routine-state.js';
 import type { FailureClass } from '../lib/run-record.js';
+
+// The streak suites count how often the records folder is listed, so the real
+// readdirSync is wrapped rather than replaced and every other test still reads
+// the disk.
+vi.mock('node:fs', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('node:fs')>();
+  return { ...actual, readdirSync: vi.fn(actual.readdirSync) };
+});
 
 afterEach(cleanupTemp);
 
@@ -40,16 +54,21 @@ function failureAt(index: number): string {
   return new Date(Date.parse('2026-11-25T01:00:00.000Z') + (index - 1) * 60_000).toISOString();
 }
 
-/** A run that failed on its own, so the streak counts it. */
-function failed(stateRoot: string, runId: string, dispatchedAt: string): void {
+/** A run that failed on its own with the reason given, so the streak counts it. */
+function failedWith(stateRoot: string, runId: string, dispatchedAt: string, reason: string): void {
   writeRecord(stateRoot, {
     identity: IDENTITY,
     botId: BOT,
     runId,
     dispatchedAt,
     repositoryPath: tempDir('bots-repo-'),
-    exit: { reason: 'error', class: 'environment', needsYouItemId: null, refusal: null },
+    exit: { reason, class: 'environment', needsYouItemId: null, refusal: null },
   });
+}
+
+/** A run that failed on its own, so the streak counts it. */
+function failed(stateRoot: string, runId: string, dispatchedAt: string): void {
+  failedWith(stateRoot, runId, dispatchedAt, 'error');
 }
 
 /** A run refused before dispatch, with the cause and class given. */
@@ -119,9 +138,9 @@ function fatigueItem(now: Date): NeedsYouItem {
   };
 }
 
-/** The fatigue evaluation a failed run triggers. */
-function fatigue(stateRoot: string, runId: string, now: Date) {
-  return evaluateFatigue({ stateRoot, identity: IDENTITY, botId: BOT, runId, prompt: 'Write the report.', expiryDays: 7, now });
+/** The fatigue evaluation a failed run triggers, at the default threshold unless one is given. */
+function fatigue(stateRoot: string, runId: string, now: Date, threshold?: number) {
+  return evaluateFatigue({ stateRoot, identity: IDENTITY, botId: BOT, runId, prompt: 'Write the report.', expiryDays: 7, now, threshold });
 }
 
 describe('routine state', () => {
@@ -135,6 +154,9 @@ describe('routine state', () => {
       fatiguedAt: '2026-11-25T11:00:00.000Z',
       fatigueItemId: 'r10',
       enabledAt: '2026-11-25T12:00:00.000Z',
+      lastRunId: 'r09',
+      lastRunAt: '2026-11-25T09:00:00.000Z',
+      lastRunOutcome: 'failed',
     };
     const written = writeRoutineState(stateRoot, IDENTITY, BOT, state);
     if (!written.ok) throw new Error(written.reason);
@@ -183,7 +205,7 @@ describe('routine state', () => {
 
     const items = listNeedsYouItems(stateRoot, IDENTITY, now).items;
     expect(items).toHaveLength(1);
-    expect(items[0]?.item).toMatchObject({ id: 'r10', runId: 'r10', botId: BOT, question: FATIGUE_QUESTION, options: null });
+    expect(items[0]?.item).toMatchObject({ id: 'r10', runId: 'r10', botId: BOT, question: fatigueQuestion(10, 'error'), options: null });
     const state = readRoutineState(stateRoot, IDENTITY, BOT).state;
     expect(state.fatiguedAt).toBe(now.toISOString());
     expect(state.fatigueItemId).toBe('r10');
@@ -272,5 +294,147 @@ describe('routine state', () => {
     expect(clearSwitch(stateRoot, IDENTITY, BOT, 'disabled')).toEqual({ ok: true, value: true });
     expect(clearSwitch(stateRoot, IDENTITY, BOT, 'disabled')).toEqual({ ok: true, value: false });
     expect(readSwitch(stateRoot, IDENTITY, BOT, 'disabled')).toBeNull();
+  });
+});
+
+describe('IO-11 routine clock state', () => {
+  it('records the last run after a failed record', () => {
+    const stateRoot = tempDir('bots-state-');
+    const record = writeRecord(stateRoot, {
+      identity: IDENTITY,
+      botId: BOT,
+      runId: 'r01',
+      dispatchedAt: failureAt(1),
+      repositoryPath: tempDir('bots-repo-'),
+      exit: { reason: 'error', class: 'environment', needsYouItemId: null, refusal: null },
+    });
+
+    expect(recordLastRun(stateRoot, IDENTITY, BOT, record)).toEqual({ ok: true, value: routineStateFile(stateRoot, IDENTITY, BOT) });
+    const state = readRoutineState(stateRoot, IDENTITY, BOT).state;
+    expect(state.lastRunId).toBe('r01');
+    expect(state.lastRunAt).toBe(failureAt(1));
+    expect(state.lastRunOutcome).toBe('failed');
+  });
+
+  it('keeps the newer last run when an older record closes late', () => {
+    const stateRoot = tempDir('bots-state-');
+    const older = writeRecord(stateRoot, {
+      identity: IDENTITY,
+      botId: BOT,
+      runId: 'r01',
+      dispatchedAt: failureAt(1),
+      repositoryPath: tempDir('bots-repo-'),
+      exit: { reason: 'error', class: 'environment', needsYouItemId: null, refusal: null },
+    });
+    const newer = writeRecord(stateRoot, {
+      identity: IDENTITY,
+      botId: BOT,
+      runId: 'r02',
+      dispatchedAt: failureAt(2),
+      repositoryPath: tempDir('bots-repo-'),
+      exit: { reason: 'converged', class: null, needsYouItemId: null, refusal: null },
+    });
+
+    expect(recordLastRun(stateRoot, IDENTITY, BOT, older).ok).toBe(true);
+    expect(recordLastRun(stateRoot, IDENTITY, BOT, newer)).toEqual({ ok: true, value: routineStateFile(stateRoot, IDENTITY, BOT) });
+    const replaced = readRoutineState(stateRoot, IDENTITY, BOT).state;
+    expect(replaced.lastRunId).toBe('r02');
+    expect(replaced.lastRunOutcome).toBe('completed');
+
+    expect(recordLastRun(stateRoot, IDENTITY, BOT, older)).toEqual({ ok: true, value: null });
+    expect(readRoutineState(stateRoot, IDENTITY, BOT).state).toEqual(replaced);
+  });
+
+  it('maps a refusal and a parked run to their outcomes', () => {
+    const stateRoot = tempDir('bots-state-');
+    const refusal = writeRecord(stateRoot, {
+      identity: IDENTITY,
+      botId: BOT,
+      runId: 'r01',
+      dispatchedAt: failureAt(1),
+      repositoryPath: tempDir('bots-repo-'),
+      exit: { reason: 'precheck-silent', class: null, needsYouItemId: null, refusal: { cause: 'precheck-silent', itemId: null, detail: null } },
+    });
+    const parkedRecord = writeRecord(stateRoot, {
+      identity: IDENTITY,
+      botId: BOT,
+      runId: 'r02',
+      dispatchedAt: failureAt(2),
+      repositoryPath: tempDir('bots-repo-'),
+      exit: { reason: 'awaiting-decision', class: 'operator', needsYouItemId: 'r02', refusal: null },
+    });
+
+    expect(runOutcomeOf(refusal)).toBe('refused');
+    expect(runOutcomeOf(parkedRecord)).toBe('awaiting-decision');
+  });
+
+  it('reads an unknown last run outcome as damaged', () => {
+    const stateRoot = tempDir('bots-state-');
+    const written = writeRoutineState(stateRoot, IDENTITY, BOT, { ...EMPTY_ROUTINE_STATE });
+    if (!written.ok) throw new Error(written.reason);
+
+    writeFileSync(written.value, JSON.stringify({ ...EMPTY_ROUTINE_STATE, lastRunOutcome: 'exploded' }));
+    expect(readRoutineState(stateRoot, IDENTITY, BOT)).toEqual({ state: { ...EMPTY_ROUTINE_STATE }, damaged: true });
+  });
+});
+
+describe('IO-21 fatigue threshold', () => {
+  it('switches the bot off at a configured threshold and names the dominant reason', () => {
+    const stateRoot = tempDir('bots-state-');
+    const now = new Date('2026-11-25T02:00:00Z');
+
+    failedWith(stateRoot, 'r01', failureAt(1), 'timeout');
+    failedWith(stateRoot, 'r02', failureAt(2), 'error');
+    expect(fatigue(stateRoot, 'r02', now, 3)).toEqual({ ok: true, value: null });
+    expect(listNeedsYouItems(stateRoot, IDENTITY, now).items).toEqual([]);
+
+    failedWith(stateRoot, 'r03', failureAt(3), 'timeout');
+    expect(fatigue(stateRoot, 'r03', now, 3)).toEqual({ ok: true, value: 'r03' });
+
+    const items = listNeedsYouItems(stateRoot, IDENTITY, now).items;
+    expect(items).toHaveLength(1);
+    expect(items[0]?.item.question).toBe('This bot failed 3 runs in a row, most often timeout. Enable it again?');
+    expect(readSwitch(stateRoot, IDENTITY, BOT, 'disabled')).not.toBeNull();
+  });
+
+  it('stops the streak at the threshold and recognises both question forms', () => {
+    const stateRoot = tempDir('bots-state-');
+    failures(stateRoot, 5);
+
+    expect(failureStreak(stateRoot, IDENTITY, BOT, 3)).toBe(3);
+    expect(isFatigueQuestion(FATIGUE_QUESTION)).toBe(true);
+    expect(isFatigueQuestion(fatigueQuestion(3, 'timeout'))).toBe(true);
+    expect(isFatigueQuestion('Enable it again?')).toBe(false);
+  });
+});
+
+describe('IO-24 streak once per call', () => {
+  it('reads the records folder once for twenty bots', () => {
+    const stateRoot = tempDir('bots-state-');
+    const ids: string[] = [];
+    for (let index = 1; index <= 20; index += 1) {
+      const botId = `bot-${String(index).padStart(2, '0')}`;
+      ids.push(botId);
+      for (let run = 1; run <= index % 3; run += 1) {
+        writeRecord(stateRoot, {
+          identity: IDENTITY,
+          botId,
+          runId: `${botId}-r${run}`,
+          dispatchedAt: failureAt(run),
+          repositoryPath: tempDir('bots-repo-'),
+          exit: { reason: 'error', class: 'environment', needsYouItemId: null, refusal: null },
+        });
+      }
+    }
+
+    vi.mocked(readdirSync).mockClear();
+    const streaks = failureStreaks(stateRoot, IDENTITY, ids);
+    for (const [index, botId] of ids.entries()) {
+      expect(streaks.get(botId), botId).toBe((index + 1) % 3);
+    }
+
+    const recordsFolder = identityStatePaths(stateRoot, IDENTITY).records;
+    const listings = vi.mocked(readdirSync).mock.calls.filter((call) => call[0] === recordsFolder);
+    expect(listings).toHaveLength(1);
   });
 });

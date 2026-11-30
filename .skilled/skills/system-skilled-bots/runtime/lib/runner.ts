@@ -82,7 +82,7 @@ import { SCHEDULED_FIRE_ENV } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
 import { openResultLedger, resultEventKey, sendResultEvent } from './result-ledger.js';
-import { disabledCause, evaluateFatigue, readRoutineState, recordUntilOutcome } from './routine-state.js';
+import { disabledCause, evaluateFatigue, failureStreak, readRoutineState, recordLastRun, recordUntilOutcome } from './routine-state.js';
 import { AWAITING_DECISION, readRunRecord, RESULT_EVENT_UNRECORDED, writeRunRecord } from './run-record.js';
 import { createSecretMatcher } from './secret-matcher.js';
 import { resolveSecret, secretEnvKey } from './secrets.js';
@@ -311,6 +311,8 @@ export interface RecordSeed {
   delivery?: Delivery | null;
   /** The request's reply target, null for a run no chat started. */
   replyTarget?: string | null;
+  /** The bot's failure streak counting this run if it fails; absent when it was not counted. */
+  failureStreak?: number | null;
   /** What a scheduled fire stood for; absent for every other run. */
   slot?: SlotFields | null;
 }
@@ -459,7 +461,7 @@ function buildRecord(
     posture: seed.posture,
     exit,
     evidence: seed.evidence,
-    delivery: resolveDeliveryEntries(seed.delivery ?? null, exit, seed.replyTarget ?? null),
+    delivery: resolveDeliveryEntries(seed.delivery ?? null, exit, seed.replyTarget ?? null, seed.failureStreak ?? null),
     actor: seed.actor ?? null,
     answeredBy: seed.answeredBy ?? null,
     until: extra.until ?? null,
@@ -1109,6 +1111,8 @@ export async function runBot(input: RunBotInput): Promise<RunOutcome> {
     evidence,
     delivery: definition?.delivery ?? null,
     replyTarget: request.kind === 'queued' ? request.delivery ?? null : null,
+    // Counted from the records on disk before dispatch, so a failure of this run is the next one in the streak.
+    failureStreak: failureStreak(context.stateRoot, context.identity, input.botId, context.config.fatigueThreshold) + 1,
     actor: resolvedActor.ok ? resolvedActor.value : null,
     answeredBy: null,
   };
@@ -1123,6 +1127,15 @@ export async function runBot(input: RunBotInput): Promise<RunOutcome> {
     outcome = await runSeeded(input, context, request, minuteMs, seed, definition, parsed);
   } catch (error: unknown) {
     outcome = closeThrownRun(context.stateRoot, seed, null, error);
+  }
+  // The routine state names the newest run, so a routines view shows it without reading every record.
+  if (outcome.runId !== null) {
+    try {
+      const terminal = readRunRecord(context.stateRoot, context.identity, outcome.runId);
+      if (terminal.ok) recordLastRun(context.stateRoot, context.identity, input.botId, terminal.value.record);
+    } catch {
+      // The last-run line is a view aid, so losing it never changes the run's outcome.
+    }
   }
   // The terminal record is on disk before the first send starts.
   deliverTerminal(input, context.stateRoot, context.identity, outcome.runId);
@@ -1809,6 +1822,7 @@ async function runSeeded(
         runId,
         prompt,
         expiryDays: context.config.needsYou.expiryDays,
+        threshold: context.config.fatigueThreshold,
       });
       if (fatigue.ok && fatigue.value !== null) {
         writeGenerationStamp(context.stateRoot, context.identity);
