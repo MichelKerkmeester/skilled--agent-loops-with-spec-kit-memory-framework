@@ -4,8 +4,8 @@
       "leaves": [
         "references/bot-definition.md"
       ],
-      "packet": "bots-create",
-      "workflowMode": "create"
+      "packet": "skilled-bot-creation",
+      "workflowMode": "skilled-bot-creation"
     },
     {
       "leaves": [
@@ -13,23 +13,23 @@
         "references/messaging-channels.md",
         "references/run-queue-and-answer.md"
       ],
-      "packet": "bots-run",
-      "workflowMode": "run"
+      "packet": "skilled-bot-execution",
+      "workflowMode": "skilled-bot-execution"
     },
     {
       "leaves": [
         "references/schedule-lifecycle.md"
       ],
-      "packet": "bots-schedule",
-      "workflowMode": "schedule"
+      "packet": "skilled-bot-scheduling",
+      "workflowMode": "skilled-bot-scheduling"
     },
     {
       "leaves": [
         "references/status-and-inbox.md",
         "references/terminal-screen.md"
       ],
-      "packet": "bots-status",
-      "workflowMode": "status"
+      "packet": "skilled-bot-status",
+      "workflowMode": "skilled-bot-status"
     }
   ],
   "resourceContractVersion": 1

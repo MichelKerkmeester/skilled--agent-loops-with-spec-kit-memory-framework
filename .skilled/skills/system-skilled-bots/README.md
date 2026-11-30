@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-bots"
   - "skilled bots hub"
   - "headless bots"
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # system-skilled-bots
@@ -52,10 +52,10 @@ The runtime ships more than the four verbs the modes are named for. Each surface
 
 | Packet | Kind | Use it for | Pointer |
 |---|---|---|---|
-| `bots-create/` | workflow | Write or edit a `BOT.md` from the template, including its routine block, its `apps` list, its `skills` list and its `secrets` names. The check runs under `/doctor:bots` | [`README.md`](./bots-create/README.md) |
-| `bots-run/` | workflow | Run a bot, queue or drain runs, answer a needs-you item, write memory, propose a skill, hold a conversation and link a chat channel | [`README.md`](./bots-run/README.md) |
-| `bots-schedule/` | workflow | Install or remove a schedule, and enable, disable, pause or resume a bot | [`README.md`](./bots-schedule/README.md) |
-| `bots-status/` | workflow | Read status, the activity report, routines, last runs, deliveries and the needs-you inbox, then open the terminal screen | [`README.md`](./bots-status/README.md) |
+| `skilled-bot-creation/` | workflow | Write or edit a `BOT.md` from the template, including its routine block, its `apps` list, its `skills` list and its `secrets` names. The check runs under `/doctor:bots` | [`README.md`](./skilled-bot-creation/README.md) |
+| `skilled-bot-execution/` | workflow | Run a bot, queue or drain runs, answer a needs-you item, write memory, propose a skill, hold a conversation and link a chat channel | [`README.md`](./skilled-bot-execution/README.md) |
+| `skilled-bot-scheduling/` | workflow | Install or remove a schedule, and enable, disable, pause or resume a bot | [`README.md`](./skilled-bot-scheduling/README.md) |
+| `skilled-bot-status/` | workflow | Read status, the activity report, routines, last runs, deliveries and the needs-you inbox, then open the terminal screen | [`README.md`](./skilled-bot-status/README.md) |
 
 The tie-break order is status, create, schedule, then run, so a request that names two modes reads before it acts.
 
@@ -79,7 +79,7 @@ The tie-break order is status, create, schedule, then run, so a request that nam
 
 ### Code standards
 
-The `.skilled/crates/bots-tui` Rust crate is written and reviewed against `sk-code` through its `sk-code-skilled` surface, so its rules are [`references/rust/`](../sk-code/sk-code-skilled/references/rust/) and [`assets/checklists/rust-checklist/`](../sk-code/sk-code-skilled/assets/checklists/rust-checklist/). That surface holds no rendering or terminal-state rules for ratatui or crossterm yet, so read [`bots-status/references/terminal-screen.md`](bots-status/references/terminal-screen.md) for how the screen draws and holds its state.
+The `.skilled/crates/bots-tui` Rust crate is written and reviewed against `sk-code` through its `sk-code-skilled` surface, so its rules are [`references/rust/`](../sk-code/sk-code-skilled/references/rust/) and [`assets/checklists/rust-checklist/`](../sk-code/sk-code-skilled/assets/checklists/rust-checklist/). That surface holds no rendering or terminal-state rules for ratatui or crossterm yet, so read [`skilled-bot-status/references/terminal-screen.md`](skilled-bot-status/references/terminal-screen.md) for how the screen draws and holds its state.
 
 ---
 

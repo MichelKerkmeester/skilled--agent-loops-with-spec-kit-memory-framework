@@ -1,7 +1,7 @@
 [
   {
     "command": "/bots:create",
-    "ownerMode": "create",
+    "ownerMode": "skilled-bot-creation",
     "description": "Write or edit a bot's BOT.md from the template, then hand the check to /doctor:bots. :auto/:confirm.",
     "argumentHint": "<bot-id> [--repo <path>] [:auto|:confirm]",
     "mutating": "mutates",
@@ -23,13 +23,13 @@
       },
       {
         "order": 2,
-        "skill": "bots-create",
-        "resource": ".skilled/skills/system-skilled-bots/bots-create/SKILL.md",
+        "skill": "skilled-bot-creation",
+        "resource": ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md",
         "action": "load the create mode contract, then apply its workflow to $ARGUMENTS"
       },
       {
         "order": 3,
-        "skill": "bots-create",
+        "skill": "skilled-bot-creation",
         "resource": ".skilled/commands/bots/assets/bots-create-presentation.txt",
         "action": "load the presentation contract before showing any setup question or result"
       }
@@ -46,7 +46,7 @@
   },
   {
     "command": "/bots:run",
-    "ownerMode": "run",
+    "ownerMode": "skilled-bot-execution",
     "description": "Run, queue or drain runs, answer an item, chat, manage channels, remember or propose a skill. :auto/:confirm.",
     "argumentHint": "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose> [--repo <path>] [:auto|:confirm]",
     "mutating": "mutates",
@@ -76,13 +76,13 @@
       },
       {
         "order": 2,
-        "skill": "bots-run",
-        "resource": ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
+        "skill": "skilled-bot-execution",
+        "resource": ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md",
         "action": "load the run mode contract, then apply its workflow to $ARGUMENTS"
       },
       {
         "order": 3,
-        "skill": "bots-run",
+        "skill": "skilled-bot-execution",
         "resource": ".skilled/commands/bots/assets/bots-run-presentation.txt",
         "action": "load the presentation contract before showing any setup question or result"
       }
@@ -99,7 +99,7 @@
   },
   {
     "command": "/bots:schedule",
-    "ownerMode": "schedule",
+    "ownerMode": "skilled-bot-scheduling",
     "description": "Install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot. :auto/:confirm.",
     "argumentHint": "<install|uninstall|enable|disable|pause|resume> <bot-id> [--repo <path>] [--full-access] [:auto|:confirm]",
     "mutating": "mutates",
@@ -125,13 +125,13 @@
       },
       {
         "order": 2,
-        "skill": "bots-schedule",
-        "resource": ".skilled/skills/system-skilled-bots/bots-schedule/SKILL.md",
+        "skill": "skilled-bot-scheduling",
+        "resource": ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md",
         "action": "load the schedule mode contract, then apply its workflow to $ARGUMENTS"
       },
       {
         "order": 3,
-        "skill": "bots-schedule",
+        "skill": "skilled-bot-scheduling",
         "resource": ".skilled/commands/bots/assets/bots-schedule-presentation.txt",
         "action": "load the presentation contract before showing any setup question or result"
       }
@@ -148,7 +148,7 @@
   },
   {
     "command": "/bots:status",
-    "ownerMode": "status",
+    "ownerMode": "skilled-bot-status",
     "description": "Read installed bots, last runs, deliveries, activity, routines and needs-you items. Read-only. :auto/:confirm.",
     "argumentHint": "[status|activity|inbox|routines] [--json] [--all] [--repo <path>] [:auto|:confirm]",
     "mutating": "read-only",
@@ -172,13 +172,13 @@
       },
       {
         "order": 2,
-        "skill": "bots-status",
-        "resource": ".skilled/skills/system-skilled-bots/bots-status/SKILL.md",
+        "skill": "skilled-bot-status",
+        "resource": ".skilled/skills/system-skilled-bots/skilled-bot-status/SKILL.md",
         "action": "load the status mode contract, then apply its workflow to $ARGUMENTS"
       },
       {
         "order": 3,
-        "skill": "bots-status",
+        "skill": "skilled-bot-status",
         "resource": ".skilled/commands/bots/assets/bots-status-presentation.txt",
         "action": "load the presentation contract before showing any setup question or result"
       }

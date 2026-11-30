@@ -18,7 +18,7 @@ This command is a thin router. It separates execution routing from user-facing p
 
 Route /bots:run to its presentation contract and workflow YAML. Start one bots CLI verb, then report its exit code with its meaning.
 
-Do not run any bots CLI verb from this document. The `bots-run` packet of `system-skilled-bots` owns the run workflow, and the workflow YAML owns setup, execution mode and every command it runs.
+Do not run any bots CLI verb from this document. The `skilled-bot-execution` packet of `system-skilled-bots` owns the run workflow, and the workflow YAML owns setup, execution mode and every command it runs.
 
 ---
 
@@ -29,7 +29,7 @@ Do not run any bots CLI verb from this document. The `bots-run` packet of `syste
 | Presentation source of truth | `.skilled/commands/bots/assets/bots-run-presentation.txt` |
 | Auto workflow | `.skilled/commands/bots/assets/bots-run-auto.yaml` |
 | Confirm workflow | `.skilled/commands/bots/assets/bots-run-confirm.yaml` |
-| Mode contract | `.skilled/skills/system-skilled-bots/bots-run/SKILL.md` |
+| Mode contract | `.skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md` |
 
 ---
 
@@ -66,7 +66,7 @@ The router must not invent visible wording for those surfaces. It selects the wo
 
 ## 6. WORKFLOW SUMMARY
 
-The bound workflow YAML (`bots-run-auto.yaml` for `:auto`, `bots-run-confirm.yaml` for `:confirm` or an omitted mode) loads the `bots-run` mode contract and runs exactly one verb step by step.
+The bound workflow YAML (`bots-run-auto.yaml` for `:auto`, `bots-run-confirm.yaml` for `:confirm` or an omitted mode) loads the `skilled-bot-execution` mode contract and runs exactly one verb step by step.
 `:auto` executes autonomously.
 `:confirm` runs the same steps and stops once, after the verb and its arguments are resolved and before the verb runs.
 All prompts, displays and result wording come from the presentation contract, not this router.

@@ -52,4 +52,4 @@ A frame changes in its source design file first and here in the same change, bec
 ## 5. RELATED
 
 - [`../README.md`](../README.md) covers the crate, its build, its keys and its validation.
-- [`terminal-screen.md`](../../../skills/system-skilled-bots/bots-status/references/terminal-screen.md) describes the rest of the screen: the frame grammar, the key map, the glyph table, the component inventory, the architecture and the payload contracts.
+- [`terminal-screen.md`](../../../skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md) describes the rest of the screen: the frame grammar, the key map, the glyph table, the component inventory, the architecture and the payload contracts.

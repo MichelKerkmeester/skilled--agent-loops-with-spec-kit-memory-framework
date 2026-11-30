@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Skilled Bots Install Guide
@@ -420,7 +420,7 @@ Each row names the line you see, what produced it and the one thing that clears 
 - [USER-GUIDE.md](./USER-GUIDE.md) holds the task-led guide to running and answering bots day to day.
 - [README.md](./README.md) holds what the skill is, its four modes and where each file lives.
 - [assets/bot-template.txt](./assets/bot-template.txt) holds the `BOT.md` template every bot starts from, with a comment on each key.
-- [bots-create/SKILL.md](./bots-create/SKILL.md) holds the create mode, which writes or edits one `BOT.md`.
-- [bots-run/SKILL.md](./bots-run/SKILL.md) holds the run mode, which starts a run, drains the queue and answers a needs-you item.
-- [bots-schedule/SKILL.md](./bots-schedule/SKILL.md) holds the schedule mode, which installs, enables, pauses and removes a launchd schedule.
-- [bots-status/SKILL.md](./bots-status/SKILL.md) holds the status mode, which reads installed bots, last runs, deliveries, activity and routines.
+- [skilled-bot-creation/SKILL.md](./skilled-bot-creation/SKILL.md) holds the create mode, which writes or edits one `BOT.md`.
+- [skilled-bot-execution/SKILL.md](./skilled-bot-execution/SKILL.md) holds the run mode, which starts a run, drains the queue and answers a needs-you item.
+- [skilled-bot-scheduling/SKILL.md](./skilled-bot-scheduling/SKILL.md) holds the schedule mode, which installs, enables, pauses and removes a launchd schedule.
+- [skilled-bot-status/SKILL.md](./skilled-bot-status/SKILL.md) holds the status mode, which reads installed bots, last runs, deliveries, activity and routines.

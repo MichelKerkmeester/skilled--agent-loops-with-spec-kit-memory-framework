@@ -18,7 +18,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-015-create-mode-rename"
       parent_session_id: null
-    completion_pct: 100
+    completion_pct: 50
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 015-create-mode-rename |
-| **Status** | Complete |
+| **Status** | In Progress |
 | **Completed** | 2026-11-30 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -49,6 +49,8 @@ _memory:
 The rename landed in `be2f1dea184`, and the four review P2 fixes land in the commit on top of it.
 
 Base: aa8a3bbb01632a351542679ab3e8eaecd16d610b
+
+Base2: 8081b58630fb40a2a1c88b118eab93c8a596249b
 
 ### Phase 15: create-mode-rename
 
@@ -153,6 +155,67 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 3. **The rename inventory on the merged code holds 102 lines.** That is above the floor of 46 that REQ-002 asks for.
 4. **`compiled-route-hyphen-parity.test.cjs` fails on `system-skilled-bots: "~answer needs-you"`.** That keyword belongs to the run mode, which the rename does not touch. Whether it fails on Base too is inferred, not observed, because the partial Base extract could not run it. A run on a checkout of `aa8a3bbb016` would confirm it.
 <!-- /ANCHOR:limitations -->
+
+---
+
+<!-- ANCHOR:pass-2 -->
+## Pass 2: the skilled-bot names
+
+The operator reopened this child on 2026-11-30 and chose scope B, "B) Folders and mode ids". Each mode packet folder and its mode id now share one name: `skilled-bot-creation`, `skilled-bot-execution`, `skilled-bot-scheduling` and `skilled-bot-status`. The `/bots:create`, `/bots:run`, `/bots:schedule` and `/bots:status` commands, their files and assets, the prompt mirrors and the `command-bots-*` advisor ids did not change. ADR-002 records the decision, and `scratch/pass-2-plan.md` holds the inventory and the three scope options.
+
+### How it was delivered
+
+T007 recorded `Base2` and confirmed the gap. T008 wrote the 137-line inventory. The orchestrator ran the `git mv` of the four packet folders and the eight DeepSeek Harness and Vibe skill links. 93 Vibe `deepseek-flash` workers then edited one file each, every one `finished`: 86 from the first brief set, one for the hub `README.md` and six frontmatter fixes for the routing scenarios. No worker fell back to cli-pi. The orchestrator ran the generators in D12's order: the leaf manifest, the bridges (which also rewrote the generated mode-command blocks of `command-attach.ts` and `skill_advisor.py`), the activation manifest refresh and its copy over the authored twin, `compiled-route-sync.cjs` and its finalize, the routing baseline, the seven mirror syncs and the trigger index.
+
+### Deviations
+
+| # | Deviation | Evidence |
+|---|-----------|----------|
+| 1 | The orchestrator wrote the inventory, the pass 2 plan and this folder's docs itself | They are the orchestrator's record and command output, not build edits, so no Vibe worker wrote them |
+| 2 | The first wave stopped after 42 workers | macOS `xargs -I` caps the assembled command at 255 bytes, so the longer tags failed with "command line cannot be assembled, too long". A loop runner started the other 44 |
+| 3 | The hub `README.md` got its worker late | The brief generator gave it and the root `README.md` the same tag, so one brief overwrote the other. The verify caught the unchanged file, and a worker with its own tag edited it |
+| 4 | Six routing scenarios needed a second worker | Their YAML frontmatter carries `expected_intent`, `expected_workflow_mode` and `workflow_mode`, which the first rules missed. Each fix started only after that file's first worker had finished, and V-019 now checks those keys |
+| 5 | The advisor `dist` was rebuilt before the baseline capture | `capture-command-routing-baseline.mjs` refused a stale dist once `command-attach.ts` changed. `dist` is gitignored |
+| 6 | The 018 parent's `graph-metadata.json` changed | Its `spec.md` took the new packet path, so its derived fingerprint was re-derived |
+| 7 | The `graph-metadata.json` files of 005, 006 and 014 changed | Their plans took the new packet paths, so their derived file lists and fingerprints were re-derived |
+| 8 | The pre-commit hook raised the versions of 14 docs and re-minted both activation manifests | `gate:doc-version-bump` and `gate:route-remint`. The leaf manifest, route sync, playbook and route checks were rerun on the committed state and still pass |
+
+### Key decisions
+
+| Decision | Why |
+|----------|-----|
+| AUTO-DECISION 10: the `ROUTER.md` intent keys `CREATE`, `RUN`, `SCHEDULE` and `STATUS` stay | `sk-design` pairs the key `FLOWCHART` with the mode `sk-design-diagram`, so the keys are names, not mode ids |
+| AUTO-DECISION 11: the vocabulary classes follow the ids, such as `skilled-bot-creation-aliases` | Pass 1's AUTO-DECISION 1 is the precedent, and only `hub-router.json` names them |
+| AUTO-DECISION 12: plain-English mode words stay, and so do the scenario titles | D13. Only machine values and backticked ids in a mode context change |
+| AUTO-DECISION 13: `description.json` keeps each new name once | Each packet name now equals its mode id, so the two keyword groups collapsed into one |
+| AUTO-DECISION 14: the stale authored `compiled/*.json` under `specs/sk-doc/z_archive/` stay | They still name `bots-author` from before pass 1, and the router compiles from the registry and never serves them |
+| AUTO-DECISION 15: the benchmark report of 2026-11-28 stays | It is a dated record that still names `author` |
+| AUTO-DECISION 16: the `redirectFrom: ["bots-run"]` advisor test fixture stays | It is free text that tests id translation, and names no packet |
+| AUTO-DECISION 17: the canary case-id labels stay, such as `schedule-remove-bots-schedule` | Pass 1's AUTO-DECISION 2: the ids are labels and the gold is the mode |
+
+### Verification
+
+| Check | Result |
+|-------|--------|
+| V-014 packet clean check and V-019 mode-id clean check | Both print nothing |
+| Pass 1's V-005 clean-rename check | Prints nothing |
+| V-016 route for "create a new bot that summarizes my inbox" | `1`: packet and mode `skilled-bot-creation` |
+| V-017 registry map, V-018 changelogs, V-015 links, V-020 siblings | The mapped line, `4`, exit 0 and nothing |
+| Seven mirror `--check`s and `compiled-route-sync.cjs --check` | Print nothing |
+| Parent-skill check, leaf manifest `--check`, bridges `--check` | `OK`, `OK` and exit 0 |
+| Advisor | `/bots:create` rows `3`, routing slice 12 of 12, Python suite 133 passed and 1 failed on its first run (`T243-SA-022`, the native bridge reported its index stale), then 135 passed and 0 failed after `advisor_status` refreshed the local index, and the full vitest suite 3566 passed and 1 failed, the known `doctor-b-advisor-05` that the ledger records |
+| Routing baseline | Only `capturedAtSha` changed, so routing accuracy is unchanged |
+| Bots runtime | `npm test` 829 of 829 in 57 files, and `npm run typecheck` exits 0, the ledger baseline |
+| Playbook and guides | `PASS scenarios=58 violations=0`, and both guides exit 0 |
+| Child-write bar | Prints `2` |
+| Canary replay through `compiled-route.cjs` | 66 of 69 on HEAD, and 66 of 69 with the same three misses on a full `git archive` of `8081b58630f`: `schedule-and-status-names-no-bot-phrase` and `out-of-domain-in-word-drain-bottleneck` route where they expect a defer, and `forbidden-reject` needs a `constraints` input the CLI replay cannot pass. The rename moved no case |
+| `compiled-route-hyphen-parity.test.cjs` | 1 pass and 1 fail on `"~answer needs-you"`, the same failure pass 1 recorded |
+| Strict validation | This folder and the 018 parent recursively print `RESULT: PASSED` |
+
+### Open
+
+The Fable medium review (Z5), its fixes (Z6) and the close (Z7) run after the handoff, so AC-022 and goal criterion 7 stay open until then.
+<!-- /ANCHOR:pass-2 -->
 
 ---
 

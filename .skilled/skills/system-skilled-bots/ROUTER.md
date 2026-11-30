@@ -6,7 +6,7 @@ trigger_phrases:
   - "system-skilled-bots routing"
 importance_tier: normal
 contextType: general
-version: 1.0.5.0
+version: 1.0.6.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -56,16 +56,16 @@ INTENT_SIGNALS = {
 
 RESOURCE_MAP = {
     "CREATE": [
-        "bots-create/references/bot-definition.md"
+        "skilled-bot-creation/references/bot-definition.md"
     ],
     "RUN": [
-        "bots-run/references/run-queue-and-answer.md"
+        "skilled-bot-execution/references/run-queue-and-answer.md"
     ],
     "SCHEDULE": [
-        "bots-schedule/references/schedule-lifecycle.md"
+        "skilled-bot-scheduling/references/schedule-lifecycle.md"
     ],
     "STATUS": [
-        "bots-status/references/status-and-inbox.md"
+        "skilled-bot-status/references/status-and-inbox.md"
     ],
 }
 ```
@@ -75,7 +75,7 @@ RESOURCE_MAP = {
 ## 4. HOW TO READ THIS
 
 - One dominant intent routes to one leaf set.
-- Two near-tied intents, such as a request to schedule a bot and show its status, route to both leaf sets in `hub-router.json` tie-break order: status, create, schedule, run.
+- Two near-tied intents, such as a request to schedule a bot and show its status, route to both leaf sets in `hub-router.json` tie-break order: skilled-bot-status, skilled-bot-creation, skilled-bot-scheduling, skilled-bot-execution.
 - No keyword match is the hub's defer fallback: confirm the bot mode before loading anything.
 - A keyword that starts with `~` lists whole words that must appear in order, each at most three words after the one before, so `~pause bot` matches "pause the triage bot" but not "pause the robot". A hyphenated name such as `release-notes` counts as one word, and so does a word with an apostrophe inside it, such as "michel's". A possessive "'s" is dropped, so `~bot schedule` matches "the bot's schedule" but not "the robot's schedule". Ordered keywords count only when no contiguous keyword matched any mode, and they never reach the advisor, because the intent-signal generator carries only phrases that start with a letter or digit.
 - Ordered keywords also stay out of a prompt that holds one of the `orderedKeywordBlockers` in `hub-router.json`: "authoring", "building", "creating" and "writing". A request to write a bot uses the same verb and noun as a request to run one, so "start writing the bot" defers instead of reaching the run mode, which starts an executor. "build", "write" and "create" are not listed, because "the build bot" names a bot and "run the triage bot to write a summary" asks for a run.

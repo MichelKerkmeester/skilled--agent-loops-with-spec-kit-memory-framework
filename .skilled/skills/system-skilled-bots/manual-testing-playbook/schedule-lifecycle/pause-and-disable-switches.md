@@ -1,7 +1,7 @@
 ---
 title: "BOT-020 -- Pause and disable stop a bot's runs until lifted"
 description: "This scenario validates the run-layer switches for `BOT-020`. It focuses on a paused or disabled bot being refused before dispatch, and a lifted switch letting the next run complete."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-020 -- Pause and disable stop a bot's runs until lifted
@@ -122,7 +122,7 @@ Every command's output with its exit, and the receipt count.
 | `.skilled/bin/bots.cjs` | The `pause`, `resume`, `disable` and `enable` verbs |
 | `.skilled/skills/system-skilled-bots/runtime/lib/switches.ts` | Sets and clears the switch files |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Reads the switches before dispatch |
-| `.skilled/skills/system-skilled-bots/bots-schedule/references/schedule-lifecycle.md` | The schedule mode's lifecycle reference |
+| `.skilled/skills/system-skilled-bots/skilled-bot-scheduling/references/schedule-lifecycle.md` | The schedule mode's lifecycle reference |
 | `.skilled/skills/system-skilled-bots/runtime/tests/switches.vitest.ts` | Automated switch coverage |
 
 ---

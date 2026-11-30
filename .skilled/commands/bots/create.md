@@ -18,7 +18,7 @@ This command is a thin router. It separates execution routing from user-facing p
 
 Route /bots:create to its presentation contract and workflow YAML. Write or edit one bots/<id>/BOT.md from the shipped template.
 
-Do not run a shell command or the bots CLI from this document. This command grants no Bash, so the definition check is not run here: `/doctor:bots` runs it read-only. The `bots-create` packet of `system-skilled-bots` owns the create workflow, and the workflow YAML owns setup, execution mode and every step it runs.
+Do not run a shell command or the bots CLI from this document. This command grants no Bash, so the definition check is not run here: `/doctor:bots` runs it read-only. The `skilled-bot-creation` packet of `system-skilled-bots` owns the create workflow, and the workflow YAML owns setup, execution mode and every step it runs.
 
 ---
 
@@ -29,7 +29,7 @@ Do not run a shell command or the bots CLI from this document. This command gran
 | Presentation source of truth | `.skilled/commands/bots/assets/bots-create-presentation.txt` |
 | Auto workflow | `.skilled/commands/bots/assets/bots-create-auto.yaml` |
 | Confirm workflow | `.skilled/commands/bots/assets/bots-create-confirm.yaml` |
-| Mode contract | `.skilled/skills/system-skilled-bots/bots-create/SKILL.md` |
+| Mode contract | `.skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md` |
 
 ---
 
@@ -66,7 +66,7 @@ The router must not invent visible wording for those surfaces. It selects the wo
 
 ## 6. WORKFLOW SUMMARY
 
-The bound workflow YAML (`bots-create-auto.yaml` for `:auto`, `bots-create-confirm.yaml` for `:confirm` or an omitted mode) loads the `bots-create` mode contract and runs its workflow step by step.
+The bound workflow YAML (`bots-create-auto.yaml` for `:auto`, `bots-create-confirm.yaml` for `:confirm` or an omitted mode) loads the `skilled-bot-creation` mode contract and runs its workflow step by step.
 `:auto` executes autonomously.
 `:confirm` runs the same steps and stops once, after the BOT.md draft is written and before the handoff to `/doctor:bots`.
 All prompts, displays and result wording come from the presentation contract, not this router.

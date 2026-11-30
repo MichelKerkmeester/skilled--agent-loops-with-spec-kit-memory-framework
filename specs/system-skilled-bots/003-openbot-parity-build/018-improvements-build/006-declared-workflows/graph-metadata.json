@@ -48,6 +48,7 @@
       ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
       ".skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts",
       ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
+      ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
       ".skilled/commands/doctor/bots.md",
       ".skilled/commands/doctor/assets/doctor-bots-presentation.txt",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
@@ -55,8 +56,7 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
       ".skilled/skills/system-skilled-bots/runtime/tests/definition.vitest.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/routine.vitest.ts",
-      "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md"
+      ".skilled/skills/system-skilled-bots/runtime/tests/routine.vitest.ts"
     ],
     "entities": [
       {
@@ -126,6 +126,12 @@
         "source": "derived"
       },
       {
+        "name": "bot-definition.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
+        "source": "derived"
+      },
+      {
         "name": "bots.md",
         "kind": "doc",
         "path": ".skilled/commands/doctor/bots.md",
@@ -174,12 +180,6 @@
         "source": "derived"
       },
       {
-        "name": "cli-json.md",
-        "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An operator cannot declare a workflow today",
     "created_at": "2026-11-29T18:41:01Z",
-    "last_save_at": "2026-11-30T03:00:13.757Z",
+    "last_save_at": "2026-11-30T06:33:22.270Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3fbf753ee273ce01fe812ef30b0902ea83538a69d9d6fd16807513f1d57b542c",
+    "source_fingerprint": "sha256:0e80c649d6c772ebbd0875c3232d6c74bcc3d42126ebc8e06b982221703b53bb",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "7890f60b91eb6acda13bd087a119f0d3b3a7e4d1bdb4db876cba4c79e027efb2",
-      "plan.md": "b620f70892a6dbf0798334113b58688c66c8a0f200cba9474f4fcbcf2b14fd50",
-      "tasks.md": "6906cc2bd3bef12541f8d1262d77e826bb1959c000ce11e7391b685c38733934",
-      "implementation-summary.md": "5d91359a5b7757c2cfc013ed64170eb7341f044766bc50e7d1cf59d4be3c8ec2"
+      "spec.md": "fb8bbfbebd712103c1c157aa077d54c8212297d9e9d7c06f3f2b6a29ea763c80",
+      "plan.md": "c5b9ffd305cffe1831a52c9b48a4b8a23f0c23cc7306d607913279b5d6970f5b",
+      "tasks.md": "d867224b4e0cd2c5e0d8052ca231c6a0591df4b26fb41ada106fa9c61cebcd8d",
+      "implementation-summary.md": "fb9844a4221f393785b206340b3144b5ca4318204f8313c27239975a7e96d480"
     },
     "last_active_at": null
   }

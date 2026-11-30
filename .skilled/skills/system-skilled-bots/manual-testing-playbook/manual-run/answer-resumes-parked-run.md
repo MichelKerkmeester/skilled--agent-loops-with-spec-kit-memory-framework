@@ -1,7 +1,7 @@
 ---
 title: "BOT-015 -- Answering a needs-you item resumes the parked run"
 description: "This scenario validates the answer path for `BOT-015`. It focuses on `bots answer` queueing one resume request, a repeated answer staying a duplicate and the drain running the resumed bot to completion."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-015 -- Answering a needs-you item resumes the parked run
@@ -124,7 +124,7 @@ Every command's output with its exit, the extracted item id, the `ls` result and
 | `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` | Records the answer, then queues one resume request |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | Claims and runs the resume request |
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Builds the resumed prompt with the answer |
-| `.skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md` | The run mode's answer reference |
+| `.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md` | The run mode's answer reference |
 | `.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts` | Automated answer coverage |
 | `.skilled/skills/system-skilled-bots/runtime/tests/resume.vitest.ts` | Automated resume coverage |
 

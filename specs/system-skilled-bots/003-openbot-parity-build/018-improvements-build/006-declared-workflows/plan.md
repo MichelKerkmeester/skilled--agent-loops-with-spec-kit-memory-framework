@@ -69,7 +69,7 @@ One checker over declared files
 - **`.skilled/skills/system-skilled-bots/scripts/bot-check.cjs`**: the `workflow.*` invariant family, seven hard ids and two advisory ids, beside the nine routine-shape ids (D5).
 - **`.skilled/skills/system-skilled-bots/scripts/fixtures/workflow-*`**: one defect fixture per hard id (D6).
 - **The runtime tests `workflow`, `bot-check`, `definition` and `routine`**: one named test per row, so each of REQ-001 to REQ-005 has a test whose top-level describe starts with its row id.
-- **`.skilled/skills/system-skilled-bots/assets/bot-template.txt` and `.skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md`**: the step and its precheck, so a step names a bot and the precheck that bot's `BOT.md` declares (D3).
+- **`.skilled/skills/system-skilled-bots/assets/bot-template.txt` and `.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md`**: the step and its precheck, so a step names a bot and the precheck that bot's `BOT.md` declares (D3).
 - **`.skilled/commands/doctor/bots.md` and `.skilled/commands/doctor/assets/doctor-bots-presentation.txt`**: the workflow findings block, printed beside the bot findings (REQ-007).
 - **`specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `cli-json.md` and `refusals.md`**: the event start fields, the `bots workflow check` output and `routine-event-source-unknown` (D4, D5).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/README.md`**: the new `workflow.ts`.
@@ -157,7 +157,7 @@ Whole-gate checks the goal names:
 | 018.017 | Internal | Yellow | This child cannot start, because 018.017 is the architecture map, which builds first and shows every connection this child adds |
 | 018.001 | Internal | Yellow | This child cannot start, because 018.001 supplies the roster gate and the untrusted-event label, so a `workflow.*` finding names an actor the roster knows. W22 starts only after it has merged |
 | 018.002 | Internal | Yellow | This child cannot start, because 018.002 supplies the `--json` error object and the named refusals, so a single failed invariant leads the refusal line. W22 starts only after it has merged |
-| 018.005 | Internal | Yellow | This child cannot start, because 018.005 supplies the recipe gallery, and `bots-create/references/bot-definition.md` in file order |
+| 018.005 | Internal | Yellow | This child cannot start, because 018.005 supplies the recipe gallery, and `skilled-bot-creation/references/bot-definition.md` in file order |
 | `npm` in `.skilled/skills/system-skilled-bots/runtime` | Internal | Green | The runtime tests and the type check cannot run |
 | `node` for `.skilled/bin/bots.cjs` | Internal | Green | The CLI checks cannot run |
 

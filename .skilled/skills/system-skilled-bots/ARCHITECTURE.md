@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Architecture: system-skilled-bots
@@ -28,7 +28,7 @@ The CLI is thin. It parses one verb, refuses what a bot's own child may not do, 
 The package owns five main zones:
 
 - The hub root (`SKILL.md`, `ROUTER.md`, `mode-registry.json`, `hub-router.json`, `graph-metadata.json`) routes a request to one of four modes and holds no bot logic.
-- The four mode folders `bots-create/`, `bots-run/`, `bots-schedule/` and `bots-status/` carry each mode's contract and its references.
+- The four mode folders `skilled-bot-creation/`, `skilled-bot-execution/`, `skilled-bot-scheduling/` and `skilled-bot-status/` carry each mode's contract and its references.
 - `runtime/` carries the library of 51 flat modules, its tests and its own `node_modules`.
 - `scripts/` carries the definition checker `bot-check.cjs` and its fixtures.
 - `assets/` carries the bot template and the architecture map.
@@ -138,10 +138,10 @@ Three facts hold for every verb:
     ├── mode-registry.json            # The four modes, their commands and tool limits
     ├── hub-router.json               # Router signals, vocabulary and the tie-break
     ├── leaf-manifest.json            # Generated list of every mode's leaves
-    ├── bots-create/                  # Mode folder: write or edit a BOT.md
-    ├── bots-run/                     # Mode folder: run, queue, drain, answer, chat
-    ├── bots-schedule/                # Mode folder: launchd jobs and stop switches
-    ├── bots-status/                  # Mode folder: status, inbox, activity, screen
+    ├── skilled-bot-creation/         # Mode folder: write or edit a BOT.md
+    ├── skilled-bot-execution/        # Mode folder: run, queue, drain, answer, chat
+    ├── skilled-bot-scheduling/       # Mode folder: launchd jobs and stop switches
+    ├── skilled-bot-status/           # Mode folder: status, inbox, activity, screen
     ├── assets/                       # bot-template.txt and the architecture map
     ├── scripts/bot-check.cjs         # The definition checker
     └── runtime/
@@ -375,10 +375,10 @@ The skill is a parent hub: one advisor identity over four modes. `mode-registry.
 
 | Mode | Mode folder | Command | What a session may run | Evidence |
 |---|---|---|---|---|
-| create | `bots-create/` | `/bots:create` | No shell at all. The mode writes a `BOT.md` and hands the check to `/doctor:bots` | `mode-registry.json:23`, `mode-registry.json:35` |
-| run | `bots-run/` | `/bots:run` | `node .skilled/bin/bots.cjs`, with no file writes | `mode-registry.json:43` |
-| schedule | `bots-schedule/` | `/bots:schedule` | `node .skilled/bin/bots.cjs`, with no file writes | `mode-registry.json:63` |
-| status | `bots-status/` | `/bots:status` | Only the four read verbs: status, inbox, activity and routines | `mode-registry.json:83`, `mode-registry.json:90` |
+| skilled-bot-creation | `skilled-bot-creation/` | `/bots:create` | No shell at all. The mode writes a `BOT.md` and hands the check to `/doctor:bots` | `mode-registry.json:23`, `mode-registry.json:35` |
+| skilled-bot-execution | `skilled-bot-execution/` | `/bots:run` | `node .skilled/bin/bots.cjs`, with no file writes | `mode-registry.json:43` |
+| skilled-bot-scheduling | `skilled-bot-scheduling/` | `/bots:schedule` | `node .skilled/bin/bots.cjs`, with no file writes | `mode-registry.json:63` |
+| skilled-bot-status | `skilled-bot-status/` | `/bots:status` | Only the four read verbs: status, inbox, activity and routines | `mode-registry.json:83`, `mode-registry.json:90` |
 
 - **Routing.** A prompt reaches the hub through the skill advisor, which finds it by the metadata in `graph-metadata.json` and `description.json`. Every mode has the routing class `metadata` (`mode-registry.json:38`). Inside the hub, `ROUTER.md` and `hub-router.json` pick the mode. The compiled route is the first choice (`ROUTER.md:101`). A tie resolves in the order status, create, schedule, run, and there is no default mode (`hub-router.json:7`, `hub-router.json:5`).
 - **Commands.** Each mode has one slash command in `.skilled/commands/bots/` with an `auto` and a `confirm` workflow file beside it. The advisor keeps one bridge row per command (`.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json:13`).
@@ -387,7 +387,7 @@ The skill is a parent hub: one advisor identity over four modes. `mode-registry.
 
 **Planned hub changes.**
 
-- The create mode is the mode id, the mode folder `bots-create/`, the command `/bots:create` and its workflow files. The CLI, the runtime and the crate did not change `[built: create-mode-rename]`.
+- Each mode's folder and mode id share one `skilled-bot-` name: `skilled-bot-creation/`, `skilled-bot-execution/`, `skilled-bot-scheduling/` and `skilled-bot-status/`. The commands stay `/bots:create`, `/bots:run`, `/bots:schedule` and `/bots:status`, and the CLI, the runtime and the crate did not change `[built: create-mode-rename]`.
 - `/bots:create` gains an optional `--recipe` that copies a ready definition, and the create aliases gain workflow, loop, recipe and trigger words `[planned: recipe-gallery]`.
 - Setup adds no mode and no slash command. An AI session has no tty, so it can run only the check form and name the command for the operator to type `[planned: first-run-setup]`.
 
@@ -809,6 +809,7 @@ The numbers below belong to this document. A row marked Planned is not in the co
 | 14 | The drain queues the next step of a workflow. The bot's child never does `[planned: declared-chain]` | Planned |
 | 15 | A standing answer always carries an expiry of at most 24 hours `[planned: grants-and-skills]` | Planned |
 | 16 | The mode that writes a bot is named create, and nothing in the CLI or the runtime changed with it `[built: create-mode-rename]` | Accepted |
+| 17 | Each mode's folder and mode id take one `skilled-bot-` name so the shipped modes read as system parts beside the bots users write, and the `/bots:*` commands stay `[built: create-mode-rename]` | Accepted |
 
 ---
 
@@ -823,11 +824,11 @@ The numbers below belong to this document. A row marked Planned is not in the co
 - [runtime/README.md](./runtime/README.md): The runtime's dependency root and its test commands
 - [runtime/lib/README.md](./runtime/lib/README.md): The library modules by group
 - [scripts/README.md](./scripts/README.md): The definition checker and its invariants
-- [bots-run/references/run-queue-and-answer.md](./bots-run/references/run-queue-and-answer.md): The queue, the drain and the answer path for an operator
-- [bots-run/references/approval-ladder.md](./bots-run/references/approval-ladder.md): The kinds of action a bot asks about
-- [bots-run/references/messaging-channels.md](./bots-run/references/messaging-channels.md): Linking a chat and running a listener
-- [bots-schedule/references/schedule-lifecycle.md](./bots-schedule/references/schedule-lifecycle.md): Install, enable, pause and remove a schedule
-- [bots-status/references/terminal-screen.md](./bots-status/references/terminal-screen.md): The terminal app's tabs and keys
+- [skilled-bot-execution/references/run-queue-and-answer.md](./skilled-bot-execution/references/run-queue-and-answer.md): The queue, the drain and the answer path for an operator
+- [skilled-bot-execution/references/approval-ladder.md](./skilled-bot-execution/references/approval-ladder.md): The kinds of action a bot asks about
+- [skilled-bot-execution/references/messaging-channels.md](./skilled-bot-execution/references/messaging-channels.md): Linking a chat and running a listener
+- [skilled-bot-scheduling/references/schedule-lifecycle.md](./skilled-bot-scheduling/references/schedule-lifecycle.md): Install, enable, pause and remove a schedule
+- [skilled-bot-status/references/terminal-screen.md](./skilled-bot-status/references/terminal-screen.md): The terminal app's tabs and keys
 - [feature-catalog/feature-catalog.md](./feature-catalog/feature-catalog.md): Every shipped feature with its source
 - [manual-testing-playbook/manual-testing-playbook.md](./manual-testing-playbook/manual-testing-playbook.md): Manual scenarios
 - [../../crates/bots-tui/README.md](../../crates/bots-tui/README.md): The terminal app crate

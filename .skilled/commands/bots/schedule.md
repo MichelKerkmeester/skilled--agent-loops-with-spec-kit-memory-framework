@@ -20,7 +20,7 @@ Two optional flags pass through to the workflow. `--repo <path>` names the consu
 
 Route /bots:schedule to its presentation contract and workflow YAML. Run one schedule or posture verb of the bots CLI, then read the bot's status row.
 
-Do not run any bots CLI verb from this document. The `bots-schedule` packet of `system-skilled-bots` owns the schedule workflow, and the workflow YAML owns setup, execution mode and every command it runs.
+Do not run any bots CLI verb from this document. The `skilled-bot-scheduling` packet of `system-skilled-bots` owns the schedule workflow, and the workflow YAML owns setup, execution mode and every command it runs.
 
 ---
 
@@ -31,7 +31,7 @@ Do not run any bots CLI verb from this document. The `bots-schedule` packet of `
 | Presentation source of truth | `.skilled/commands/bots/assets/bots-schedule-presentation.txt` |
 | Auto workflow | `.skilled/commands/bots/assets/bots-schedule-auto.yaml` |
 | Confirm workflow | `.skilled/commands/bots/assets/bots-schedule-confirm.yaml` |
-| Mode contract | `.skilled/skills/system-skilled-bots/bots-schedule/SKILL.md` |
+| Mode contract | `.skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md` |
 
 ---
 
@@ -68,7 +68,7 @@ The router must not invent visible wording for those surfaces. It selects the wo
 
 ## 6. WORKFLOW SUMMARY
 
-The bound workflow YAML (`bots-schedule-auto.yaml` for `:auto`, `bots-schedule-confirm.yaml` for `:confirm` or an omitted mode) loads the `bots-schedule` mode contract and runs exactly one schedule or posture verb step by step.
+The bound workflow YAML (`bots-schedule-auto.yaml` for `:auto`, `bots-schedule-confirm.yaml` for `:confirm` or an omitted mode) loads the `skilled-bot-scheduling` mode contract and runs exactly one schedule or posture verb step by step.
 `:auto` executes autonomously.
 `:confirm` runs the same steps and stops once, before the verb runs, because an install writes and loads a launchd agent.
 All prompts, displays and result wording come from the presentation contract, not this router.

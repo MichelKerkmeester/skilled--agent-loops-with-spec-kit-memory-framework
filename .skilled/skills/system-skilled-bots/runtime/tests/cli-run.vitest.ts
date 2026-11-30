@@ -40,7 +40,7 @@ import type { BotWorld } from './runner-support.js';
 
 afterEach(cleanupTemp);
 
-const RUN_REFERENCE = resolve(import.meta.dirname, '..', '..', 'bots-run', 'references', 'run-queue-and-answer.md');
+const RUN_REFERENCE = resolve(import.meta.dirname, '..', '..', 'skilled-bot-execution', 'references', 'run-queue-and-answer.md');
 
 describe('bots run --schedule-index', () => {
   it('refuses a hand-typed schedule index as a usage error and leaves slot accounting untouched', () => {

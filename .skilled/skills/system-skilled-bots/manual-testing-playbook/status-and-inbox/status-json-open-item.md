@@ -1,7 +1,7 @@
 ---
 title: "BOT-023 -- Status and the inbox agree on an open needs-you item"
 description: "This scenario validates status and the inbox for `BOT-023`. It focuses on a parked run's item showing in text status, in `--json` status and in the inbox under the same item id."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-023 -- Status and the inbox agree on an open needs-you item
@@ -117,7 +117,7 @@ The run line, the item id, the text status, the JSON check line, `status.json` i
 | `.skilled/bin/bots.cjs` | The `status` and `inbox` verbs and the JSON output |
 | `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | The status rows for open items |
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Lists the items the inbox shows |
-| `.skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md` | The status mode's verb reference |
+| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/status-and-inbox.md` | The status mode's verb reference |
 | `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts` | Automated status coverage |
 
 ---

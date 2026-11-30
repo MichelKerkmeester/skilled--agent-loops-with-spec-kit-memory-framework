@@ -4,7 +4,7 @@ description: "Read-only BOT.md definition checker that audits a repository's bot
 trigger_phrases:
   - "bot-check.cjs"
   - "bots definition checker"
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # system-skilled-bots / scripts
@@ -98,4 +98,4 @@ PASS: label: bots/nightly-digest/BOT.md: com.skilled.bots.local_2ftool.nightly-d
 - [Checker fixtures](fixtures/README.md)
 - [Runtime library](../runtime/lib/README.md)
 - [Runtime tests](../runtime/tests/README.md)
-- [Bot definition reference](../bots-create/references/bot-definition.md)
+- [Bot definition reference](../skilled-bot-creation/references/bot-definition.md)

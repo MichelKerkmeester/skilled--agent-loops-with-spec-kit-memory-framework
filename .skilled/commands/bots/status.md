@@ -18,7 +18,7 @@ This command is a thin router. It separates execution routing from user-facing p
 
 Route /bots:status to its presentation contract and workflow YAML. Read the status, the activity, the inbox or the routines through the four read verbs of the bots CLI, and report the rows as printed.
 
-This command is read-only. Its Bash grant covers only `bots status`, `bots activity`, `bots inbox` and `bots routines`. It has no write or edit tool, so `--rebuild` and `--unregister` are never run from here: the result names them as the operator's next step. `bots ui` is the operator's screen and this command never runs it, because the screen needs a terminal. The `bots-status` packet of `system-skilled-bots` owns the status workflow, and the workflow YAML owns setup, execution mode and every command it runs.
+This command is read-only. Its Bash grant covers only `bots status`, `bots activity`, `bots inbox` and `bots routines`. It has no write or edit tool, so `--rebuild` and `--unregister` are never run from here: the result names them as the operator's next step. `bots ui` is the operator's screen and this command never runs it, because the screen needs a terminal. The `skilled-bot-status` packet of `system-skilled-bots` owns the status workflow, and the workflow YAML owns setup, execution mode and every command it runs.
 
 ---
 
@@ -29,7 +29,7 @@ This command is read-only. Its Bash grant covers only `bots status`, `bots activ
 | Presentation source of truth | `.skilled/commands/bots/assets/bots-status-presentation.txt` |
 | Auto workflow | `.skilled/commands/bots/assets/bots-status-auto.yaml` |
 | Confirm workflow | `.skilled/commands/bots/assets/bots-status-confirm.yaml` |
-| Mode contract | `.skilled/skills/system-skilled-bots/bots-status/SKILL.md` |
+| Mode contract | `.skilled/skills/system-skilled-bots/skilled-bot-status/SKILL.md` |
 
 ---
 
@@ -66,7 +66,7 @@ The router must not invent visible wording for those surfaces. It selects the wo
 
 ## 6. WORKFLOW SUMMARY
 
-The bound workflow YAML (`bots-status-auto.yaml` for `:auto`, `bots-status-confirm.yaml` for `:confirm` or an omitted mode) loads the `bots-status` mode contract and runs the one read verb the view selects, step by step.
+The bound workflow YAML (`bots-status-auto.yaml` for `:auto`, `bots-status-confirm.yaml` for `:confirm` or an omitted mode) loads the `skilled-bot-status` mode contract and runs the one read verb the view selects, step by step.
 `:auto` executes autonomously.
 `:confirm` runs the same steps and stops once, after the view is resolved and before the read runs.
 All prompts, displays and result wording come from the presentation contract, not this router.

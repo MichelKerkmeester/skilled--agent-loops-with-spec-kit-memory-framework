@@ -59,7 +59,7 @@ A polling bot resumes from its cursor, the intake reconciles by poll under one k
 | `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts`, `state-root.ts`, `runner.ts`, `routine.ts`, `cron-translator.ts`, `slot-lister.ts`, `slot-accounting.ts`, `installer.ts`, `event-intake.ts` | Planned | The cursor, the merged cron slots and the reconcile leg |
 | `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` and its fixtures | Planned | The checker accepts two cron starts |
 | `.skilled/skills/system-skilled-bots/assets/bot-template.txt` | Planned | The template carries the `cursor: true` key |
-| `.skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md` | Planned | The definition reference documents `cursor: true` |
+| `.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md` | Planned | The definition reference documents `cursor: true` |
 | `.skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts`, `routine.vitest.ts`, `cron-translator.vitest.ts`, `installer.vitest.ts`, `bot-check.vitest.ts`, `event-intake.vitest.ts` | Planned | One named test per row |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Planned | The cursor and the shared key in the record contract |
 | `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/decision-record.md` | Planned | The shared-key decision T001 writes |
@@ -78,7 +78,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | # | Deviation | Evidence |
 |---|-----------|----------|
-| 1 | `bot-definition.md` is `$SK/bots-create/references/bot-definition.md` | The plan's bare name sat after `$SK/assets/`, but the file lives in the packet's `references/` folder: `ls $SK/bots-author/references/bot-definition.md` exits 0 at `ba5e43cfd1b` |
+| 1 | `bot-definition.md` is `$SK/skilled-bot-creation/references/bot-definition.md` | The plan's bare name sat after `$SK/assets/`, but the file lives in the packet's `references/` folder: `ls $SK/bots-author/references/bot-definition.md` exits 0 at `ba5e43cfd1b` |
 | 2 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 3 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
 

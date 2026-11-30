@@ -84,4 +84,4 @@ Expected result: every target prints a `test result: ok` line and cargo exits 0,
 - [`../../README.md`](../../README.md) the crate integration tests
 - [`../../panes/README.md`](../../panes/README.md) the pane tests that draw them
 - [`../../chat/README.md`](../../chat/README.md) the chat tests that draw them
-- [`terminal-screen.md`](../../../../../skills/system-skilled-bots/bots-status/references/terminal-screen.md) the payload contracts the screen reads
+- [`terminal-screen.md`](../../../../../skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md) the payload contracts the screen reads

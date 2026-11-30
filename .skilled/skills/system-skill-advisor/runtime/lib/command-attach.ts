@@ -43,10 +43,10 @@ export const MODE_COMMANDS: Readonly<Record<string, Readonly<Record<string, stri
     'review': '/deep:review',
   },
   'system-skilled-bots': {
-    'create': '/bots:create',
-    'run': '/bots:run',
-    'schedule': '/bots:schedule',
-    'status': '/bots:status',
+    'skilled-bot-creation': '/bots:create',
+    'skilled-bot-execution': '/bots:run',
+    'skilled-bot-scheduling': '/bots:schedule',
+    'skilled-bot-status': '/bots:status',
   },
 };
 // END GENERATED MODE COMMANDS

@@ -8,11 +8,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "create"
+        "skilled-bot-creation"
       ],
       "gold": {
         "expectedIntents": [
-          "create"
+          "skilled-bot-creation"
         ],
         "expectedResources": []
       }
@@ -23,11 +23,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -38,11 +38,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "schedule"
+        "skilled-bot-scheduling"
       ],
       "gold": {
         "expectedIntents": [
-          "schedule"
+          "skilled-bot-scheduling"
         ],
         "expectedResources": []
       }
@@ -53,11 +53,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "status"
+        "skilled-bot-status"
       ],
       "gold": {
         "expectedIntents": [
-          "status"
+          "skilled-bot-status"
         ],
         "expectedResources": []
       }
@@ -68,11 +68,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "status"
+        "skilled-bot-status"
       ],
       "gold": {
         "expectedIntents": [
-          "status"
+          "skilled-bot-status"
         ],
         "expectedResources": []
       }
@@ -83,11 +83,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -98,11 +98,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -113,11 +113,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -128,11 +128,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -143,11 +143,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "schedule"
+        "skilled-bot-scheduling"
       ],
       "gold": {
         "expectedIntents": [
-          "schedule"
+          "skilled-bot-scheduling"
         ],
         "expectedResources": []
       }
@@ -158,11 +158,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "schedule"
+        "skilled-bot-scheduling"
       ],
       "gold": {
         "expectedIntents": [
-          "schedule"
+          "skilled-bot-scheduling"
         ],
         "expectedResources": []
       }
@@ -173,11 +173,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -188,11 +188,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -203,11 +203,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "schedule"
+        "skilled-bot-scheduling"
       ],
       "gold": {
         "expectedIntents": [
-          "schedule"
+          "skilled-bot-scheduling"
         ],
         "expectedResources": []
       }
@@ -218,11 +218,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "schedule"
+        "skilled-bot-scheduling"
       ],
       "gold": {
         "expectedIntents": [
-          "schedule"
+          "skilled-bot-scheduling"
         ],
         "expectedResources": []
       }
@@ -233,11 +233,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "status"
+        "skilled-bot-status"
       ],
       "gold": {
         "expectedIntents": [
-          "status"
+          "skilled-bot-status"
         ],
         "expectedResources": []
       }
@@ -248,11 +248,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -263,11 +263,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -278,11 +278,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -293,11 +293,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -308,11 +308,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -323,11 +323,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "schedule"
+        "skilled-bot-scheduling"
       ],
       "gold": {
         "expectedIntents": [
-          "schedule"
+          "skilled-bot-scheduling"
         ],
         "expectedResources": []
       }
@@ -338,11 +338,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "schedule"
+        "skilled-bot-scheduling"
       ],
       "gold": {
         "expectedIntents": [
-          "schedule"
+          "skilled-bot-scheduling"
         ],
         "expectedResources": []
       }
@@ -353,11 +353,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "schedule"
+        "skilled-bot-scheduling"
       ],
       "gold": {
         "expectedIntents": [
-          "schedule"
+          "skilled-bot-scheduling"
         ],
         "expectedResources": []
       }
@@ -368,11 +368,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "schedule"
+        "skilled-bot-scheduling"
       ],
       "gold": {
         "expectedIntents": [
-          "schedule"
+          "skilled-bot-scheduling"
         ],
         "expectedResources": []
       }
@@ -383,11 +383,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -398,11 +398,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "schedule"
+        "skilled-bot-scheduling"
       ],
       "gold": {
         "expectedIntents": [
-          "schedule"
+          "skilled-bot-scheduling"
         ],
         "expectedResources": []
       }
@@ -413,11 +413,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "create"
+        "skilled-bot-creation"
       ],
       "gold": {
         "expectedIntents": [
-          "create"
+          "skilled-bot-creation"
         ],
         "expectedResources": []
       }
@@ -428,11 +428,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "create"
+        "skilled-bot-creation"
       ],
       "gold": {
         "expectedIntents": [
-          "create"
+          "skilled-bot-creation"
         ],
         "expectedResources": []
       }
@@ -443,11 +443,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "status"
+        "skilled-bot-status"
       ],
       "gold": {
         "expectedIntents": [
-          "status"
+          "skilled-bot-status"
         ],
         "expectedResources": []
       }
@@ -458,11 +458,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "schedule"
+        "skilled-bot-scheduling"
       ],
       "gold": {
         "expectedIntents": [
-          "schedule"
+          "skilled-bot-scheduling"
         ],
         "expectedResources": []
       }
@@ -473,11 +473,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "schedule"
+        "skilled-bot-scheduling"
       ],
       "gold": {
         "expectedIntents": [
-          "schedule"
+          "skilled-bot-scheduling"
         ],
         "expectedResources": []
       }
@@ -818,11 +818,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }
@@ -833,11 +833,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "run"
+        "skilled-bot-execution"
       ],
       "gold": {
         "expectedIntents": [
-          "run"
+          "skilled-bot-execution"
         ],
         "expectedResources": []
       }

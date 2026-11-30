@@ -5,8 +5,8 @@
 # before the verb runs, since a verb may dispatch a real executor or write state.
 role: "Bots run operator for the system-skilled-bots hub"
 purpose: "Run exactly one bots CLI verb from the run mode's set, after one checkpoint, and report its exit code with its meaning"
-action: "Resolve the inputs, load the bots-run mode contract, confirm the verb, run it and render the result through the presentation contract"
-skill_owner: ".skilled/skills/system-skilled-bots/bots-run/"
+action: "Resolve the inputs, load the skilled-bot-execution mode contract, confirm the verb, run it and render the result through the presentation contract"
+skill_owner: ".skilled/skills/system-skilled-bots/skilled-bot-execution/"
 
 operating_mode:
   workflow: sequential_run
@@ -21,10 +21,10 @@ mutation_boundaries:
   allowed_targets:
     - "the state root under the user level: the run record, the queue, the needs-you items, the conversation file, the channel config, the memory file and a skill proposal"
     - "the consumer checkout, when the bot runs with shared isolation and its executor edits files"
-  invariant: "This route runs only the bots CLI verbs its steps name and the files the bots-run contract names. It never writes a plist, calls launchctl or edits the bots runtime by hand."
+  invariant: "This route runs only the bots CLI verbs its steps name and the files the skilled-bot-execution contract names. It never writes a plist, calls launchctl or edits the bots runtime by hand."
 
 upstream_assets:
-  mode_contract: ".skilled/skills/system-skilled-bots/bots-run/SKILL.md"
+  mode_contract: ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md"
   cli: ".skilled/bin/bots.cjs"
   presentation: ".skilled/commands/bots/assets/bots-run-presentation.txt"
 
@@ -46,7 +46,7 @@ inputs:
 execution:
   steps:
     - "Check that .skilled/bin/bots.cjs exists. If it is missing, report its path and stop with STATUS=FAIL."
-    - "Load .skilled/skills/system-skilled-bots/bots-run/SKILL.md and follow its workflow."
+    - "Load .skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md and follow its workflow."
     - checkpoint:
         id: verb_resolved
         when: "After the verb and its arguments are resolved and before the verb runs"
@@ -65,7 +65,7 @@ execution:
     - "When the verb is channel, run node .skilled/bin/bots.cjs channel {channel_args} --repo \"{repo}\"."
     - "When the verb is remember, run node .skilled/bin/bots.cjs remember \"{fact}\" --repo \"{repo}\"."
     - "When the verb is skill propose, run node .skilled/bin/bots.cjs skill propose {run_id} --repo \"{repo}\"."
-    - "Read the exit code against .skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision."
+    - "Read the exit code against .skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision."
     - "Exit 0 ends with STATUS=OK. Exit 5 ends with STATUS=OK and names the parked needs-you item, because the run waits on the operator. Exit 1, 2, 3 or 4 ends with STATUS=FAIL quoting the CLI output."
 
 output: |

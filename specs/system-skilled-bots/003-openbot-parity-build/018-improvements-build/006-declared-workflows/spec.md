@@ -58,12 +58,12 @@ This is **Phase 6** of the 018 improvements build, a phase parent with nineteen 
 - `018.017`: the architecture map, which builds first and shows every connection this child adds.
 - `018.001`: the roster gate and the untrusted-event label, so a `workflow.*` finding names an actor the roster knows.
 - `018.002`: the `--json` error object and the named refusals, so a single failed invariant leads the refusal line.
-- `018.005`: the recipe gallery, and `bots-create/references/bot-definition.md` in file order.
+- `018.005`: the recipe gallery, and `skilled-bot-creation/references/bot-definition.md` in file order.
 
 **Deliverables**:
 - New `$RT/lib/workflow.ts` and `$RT/tests/workflow.vitest.ts`, the workflow file reader and its tests.
 - `$B`, `$RT/lib/definition.ts`, `routine.ts`, `request-record.ts`, `$SK/scripts/bot-check.cjs`, `$SK/scripts/fixtures/workflow-*`, `$RT/tests/bot-check.vitest.ts`, `definition.vitest.ts` and `routine.vitest.ts`, the verb, the event start and the `workflow.*` checks.
-- `$SK/assets/bot-template.txt` and `$SK/bots-create/references/bot-definition.md`, the step and its precheck.
+- `$SK/assets/bot-template.txt` and `$SK/skilled-bot-creation/references/bot-definition.md`, the step and its precheck.
 - `.skilled/commands/doctor/bots.md` and `assets/doctor-bots-presentation.txt`, the workflow findings block.
 - `$P/contracts/records.md`, `cli-json.md` and `refusals.md`, the event start fields, the verb's output and its refusal.
 - `$RT/lib/README.md`, the new `workflow.ts`.
@@ -153,7 +153,7 @@ $ rg -n "TRIGGER_KINDS" $RT/lib/*.ts | head -3
 | `.skilled/skills/system-skilled-bots/runtime/tests/definition.vitest.ts` | Modify | The WF-07 test |
 | `.skilled/skills/system-skilled-bots/runtime/tests/routine.vitest.ts` | Modify | The WF-07 test |
 | `.skilled/skills/system-skilled-bots/assets/bot-template.txt` | Modify | The step and its precheck |
-| `.skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md` | Modify | The step and its precheck |
+| `.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md` | Modify | The step and its precheck |
 | `.skilled/commands/doctor/bots.md` | Modify | The workflow findings block |
 | `.skilled/commands/doctor/assets/doctor-bots-presentation.txt` | Modify | The workflow section |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Modify | The event start fields |
@@ -215,7 +215,7 @@ None. Every requirement above is P0.
 | Dependency | `018.017` | This phase cannot start until the architecture map is merged, because it builds first and shows every connection this child adds | The phase waits for 018.017 to merge before its first wave starts |
 | Dependency | `018.001` | This phase cannot start until 018.001 merges, which supplies the roster gate and the untrusted-event label, so a `workflow.*` finding names an actor the roster knows | The phase waits for 018.001 to merge before its first wave starts |
 | Dependency | `018.002` | This phase cannot start until 018.002 merges, which supplies the `--json` error object and the named refusals, so a single failed invariant leads the refusal line | The phase waits for 018.002 to merge before its first wave starts |
-| Dependency | `018.005` | This phase cannot start until 018.005 merges, which supplies the recipe gallery, and `bots-create/references/bot-definition.md` in file order | The phase waits for 018.005 to merge before its first wave starts |
+| Dependency | `018.005` | This phase cannot start until 018.005 merges, which supplies the recipe gallery, and `skilled-bot-creation/references/bot-definition.md` in file order | The phase waits for 018.005 to merge before its first wave starts |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | CLI usage checks run before the child bar | Low | A new write verb checks the bar first. This phase adds a read verb only, so REQ-008 checks it stays open inside a bot run |
 <!-- /ANCHOR:risks -->
