@@ -13,7 +13,7 @@ _memory:
     last_updated_at: "2026-11-29T20:00:00Z"
     last_updated_by: "018-plan-writer"
     recent_action: "Planned nineteen themed children"
-    next_safe_action: "Build 017 alone in W19 once 016.004 has merged its interaction spec and key map"
+    next_safe_action: "Build 017 alone in W19. 016.004 has merged its interaction spec and key map"
     blockers: []
     key_files: []
     session_dedup:
@@ -110,19 +110,19 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
-| 1 | 001-trust-gates/ | Only a roster actor starts a run from a chat, event text reaches a bot as untrusted data and the approval overlay shows the whole question. Rows IO-02, WF-01 and IO-01 | Pending |
+| 1 | 001-trust-gates/ | Only a roster actor starts a run from a chat, event text reaches a bot as untrusted data and the approval overlay shows the whole question. Rows IO-02, WF-01 and IO-01, and the parity rows UI-05, UI-03 and UI-04 | Pending |
 | 2 | 002-cli-clarity/ | A checker refusal names its invariant, a `--json` failure is one object, the Skilled tree is remembered and a failed read is told from an empty list. Rows IO-04, IO-05, IO-17, IO-09, IO-26 and IO-07 | Pending |
-| 3 | 003-screen-fixes/ | The eleven deferred screen findings. Rows IO-06, IO-16 and IO-32 | Pending |
+| 3 | 003-screen-fixes/ | The eleven deferred screen findings. Rows IO-06, IO-16 and IO-32, and sixteen parity rows | Pending |
 | 4 | 004-routine-clock/ | Next fire, last run, missed slots, one failure notice per streak and a schedule preview. Rows IO-03, IO-11, IO-08, IO-18, IO-21 and IO-24 | Pending |
 | 5 | 005-recipe-gallery/ | Five recipes, a create route that starts from one and a gate that keeps them valid. Rows WF-02, WF-04, WF-12 and WF-13 | Pending |
 | 6 | 006-declared-workflows/ | The workflow file, its steps and the event start, checked by the one checker. Rows WF-05, WF-07, WF-03, WF-08 and WF-19 | Pending |
 | 7 | 007-channel-health/ | Kept-alive listeners with health, and the channel signals an operator lacks. Rows IO-13, IO-20, IO-10, IO-19 and IO-35 | Pending |
 | 8 | 008-record-provenance/ | Records name their surface, run, event and workflow, and runs and lost events get a verb. Rows IO-14, IO-15, WF-11, IO-22, IO-23, WF-14 and IO-34 | Pending |
-| 9 | 009-screen-commands/ | Palette verbs, list filters and drill-in, a first-run page and a conversation picker. Rows IO-12, IO-25, IO-30 and IO-33 | Pending |
+| 9 | 009-screen-commands/ | Palette verbs, list filters, a first-run page and a conversation picker. Rows IO-12, IO-25, IO-30 and IO-33, and eleven parity rows | Pending |
 | 10 | 010-event-intake/ | An operator-side loopback intake for ClickUp, GitHub and Linear events. Rows WF-09 and WF-18 | Pending |
 | 11 | 011-declared-chain/ | The drain follows an approved chain under a stored hash and a step cap. Row WF-10 | Pending |
 | 12 | 012-channel-messages/ | The WhatsApp window, prompts edited in place and one Slack thread per run. Rows IO-28, IO-27 and IO-38 | Pending |
-| 13 | 013-grants-and-skills/ | An approved skill lands as a skill, and a bot-plus-kind grant that always expires. Rows IO-29 and IO-31 | Pending |
+| 13 | 013-grants-and-skills/ | An approved skill lands as a skill, and a bot-plus-kind grant that always expires. Rows IO-29 and IO-31, and the parity row UI-30 | Pending |
 | 14 | 014-trigger-extensions/ | A poll cursor, a reconcile leg under one key and several cron starts. Rows WF-15, WF-17 and IO-37 | Pending |
 | 15 | 015-create-mode-rename/ | The author mode becomes `create` by a clean rename, and WF-06 closes `Waived`. Row WF-06 | Pending |
 | 16 | 016-guide-refresh/ | Both guides describe what 018 built. Rows WF-20 and IO-36 | Pending |
@@ -137,8 +137,9 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 - Use `/speckit:resume [parent-folder]/[NNN-phase]/` to resume a specific phase
 - Run `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive` on parent to validate all phases as integrated unit
 - Children build in the wave order below, not in number order. 017 builds first, alone in W19, because every later child keeps its map current. 015 builds next, in W20, because every later child writes `bots-create/` paths
-- The screen children 001, 003, 009 and 013 start only once the parity key map of `016-improvement-research/004-claude-code-ui-parity` reads `| **Approved** | Met |`, and build to its interaction spec
-- 017 starts only once `016-improvement-research/004-claude-code-ui-parity` has merged its `design/interaction-spec.md` and `design/key-map.md`, because its writer reads both. So W19 waits for 016.004, which merges on its own after its research and review.
+- The screen children 001, 003, 009 and 013 start only once the parity key map of `016-improvement-research/004-claude-code-ui-parity` reads `| **Approved** | Met |`, and build to its interaction spec. It does, by an AUTO-DECISION the operator is to confirm. Section 8 of `016.004`'s `design/interaction-spec.md` gives 001 UI-05, UI-03 and UI-04, 003 sixteen rows, 009 eleven rows and 013 UI-30. UI-31 stays unowned until an 018 child owns the steps field of the Activity payload
+- 017 starts only once `016-improvement-research/004-claude-code-ui-parity` has merged its `design/interaction-spec.md` and `design/key-map.md`, because its writer reads both. W19's wait on 016.004 is met: it merged as `7abc37ddf0d`.
+- The waves keep the crate order section 8 of that spec needs: 001 (W20) before 003 (W21), 009 (W26) and 013 (W30), and 003 before 009, because UI-18 needs UI-06. 009 lists 018.003 in its Depends on, so a later wave move cannot break the order
 - No two live workers ever write the same file, across every child of a wave
 
 ### Build order
@@ -172,7 +173,7 @@ Sixteen waves. The largest is W21 at 9 workers, so the bound for 018 is 9. W19's
 | 015-create-mode-rename | 005-recipe-gallery, 019-first-run-setup and 016-guide-refresh | Every acceptance row reads `Met`, or `Waived` against a decision record, and the child has merged into `system-skilled-bots` | `rg -c '\| Unmet \|' 015-create-mode-rename/acceptance-criteria.md` prints nothing |
 | 001-trust-gates | 003-screen-fixes, 006-declared-workflows, 007-channel-health, 010-event-intake, 013-grants-and-skills and 018-channel-setup | Every acceptance row reads `Met`, or `Waived` against a decision record, and the child has merged into `system-skilled-bots` | `rg -c '\| Unmet \|' 001-trust-gates/acceptance-criteria.md` prints nothing |
 | 002-cli-clarity | 004-routine-clock, 006-declared-workflows, 007-channel-health, 018-channel-setup and 019-first-run-setup | Every acceptance row reads `Met`, or `Waived` against a decision record, and the child has merged into `system-skilled-bots` | `rg -c '\| Unmet \|' 002-cli-clarity/acceptance-criteria.md` prints nothing |
-| 003-screen-fixes | 004-routine-clock | Every acceptance row reads `Met`, or `Waived` against a decision record, and the child has merged into `system-skilled-bots` | `rg -c '\| Unmet \|' 003-screen-fixes/acceptance-criteria.md` prints nothing |
+| 003-screen-fixes | 004-routine-clock and 009-screen-commands | Every acceptance row reads `Met`, or `Waived` against a decision record, and the child has merged into `system-skilled-bots` | `rg -c '\| Unmet \|' 003-screen-fixes/acceptance-criteria.md` prints nothing |
 | 005-recipe-gallery | 006-declared-workflows and 019-first-run-setup | Every acceptance row reads `Met`, or `Waived` against a decision record, and the child has merged into `system-skilled-bots` | `rg -c '\| Unmet \|' 005-recipe-gallery/acceptance-criteria.md` prints nothing |
 | 006-declared-workflows | 004-routine-clock, 010-event-intake, 011-declared-chain and 019-first-run-setup | Every acceptance row reads `Met`, or `Waived` against a decision record, and the child has merged into `system-skilled-bots` | `rg -c '\| Unmet \|' 006-declared-workflows/acceptance-criteria.md` prints nothing |
 | 004-routine-clock | 007-channel-health and 008-record-provenance | Every acceptance row reads `Met`, or `Waived` against a decision record, and the child has merged into `system-skilled-bots` | `rg -c '\| Unmet \|' 004-routine-clock/acceptance-criteria.md` prints nothing |

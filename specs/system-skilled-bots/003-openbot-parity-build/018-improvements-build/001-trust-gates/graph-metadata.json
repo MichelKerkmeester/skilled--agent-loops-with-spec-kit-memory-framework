@@ -47,6 +47,7 @@
       ".skilled/skills/system-skilled-bots/runtime/tests/channel-link.vitest.ts",
       ".skilled/crates/bots-tui/src/view/overlay.rs",
       ".skilled/crates/bots-tui/src/keys.rs",
+      ".skilled/crates/bots-tui/src/state.rs",
       ".skilled/crates/bots-tui/tests/answer_flow.rs",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/prompt-sections.md",
       "runtime/lib/README.md",
@@ -55,8 +56,7 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts"
     ],
     "entities": [
       {
@@ -120,6 +120,12 @@
         "source": "derived"
       },
       {
+        "name": "state.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/state.rs",
+        "source": "derived"
+      },
+      {
         "name": "answer_flow.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/tests/answer_flow.rs",
@@ -174,12 +180,6 @@
         "source": "derived"
       },
       {
-        "name": "channel-conformance.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "Three paths let someone other than the operator shape a run, or let an operator approve unread",
     "created_at": "2026-11-29T18:40:55Z",
-    "last_save_at": "2026-11-29T23:22:17.466Z",
+    "last_save_at": "2026-11-29T23:54:42.596Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:bdac621ed1f16913b059802646099889108fb8ed073778215112b43751564397",
+    "source_fingerprint": "sha256:24ad8935bef37bb02aca051ad17e8e07e0e0dd2b9ae0b0f5a5f00951bc65b875",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "6a331d9ca66057ba7eedc2f23f45137644a97e909bd3cb7db344208a629fe523",
-      "plan.md": "404f9747d9e85d27a2f6f5c8f8b9d082801b24b22605b8618a5c23cc7eb214d7",
-      "tasks.md": "020d742adf68e537651e77331fc151e83187c4777f7bb42581100ac22bb31984",
-      "implementation-summary.md": "3bc714fc86912873f95441972026a477e7f410739b1915b319a20c35c537898e"
+      "spec.md": "2eb5050208716c179a4734e272d5e43b3c5260c3a13723314388d46140cda273",
+      "plan.md": "38b7cfdfb7f26e91f7a8946cc2caba9afc0dfe8f7fdc156142426062f9fdea54",
+      "tasks.md": "794c91122509a13f2ee5f82873a42754b5ef1753a86069e147951533d8e167c6",
+      "implementation-summary.md": "5690d207351c0cd981b8ab068801bd3b6db8ab8a7da8314eec73471d14dd857d"
     },
     "last_active_at": null
   }

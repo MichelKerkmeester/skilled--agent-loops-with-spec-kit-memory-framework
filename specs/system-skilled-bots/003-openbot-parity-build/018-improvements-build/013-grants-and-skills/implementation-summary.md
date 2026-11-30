@@ -11,7 +11,7 @@ _memory:
     last_updated_at: "2026-11-29T18:41:07Z"
     last_updated_by: "018-plan-writer"
     recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017, 018.001, 018.008, 018.009, 018.012 and 016.004 are merged"
+    next_safe_action: "Build from tasks.md T000 once 018.017, 018.001, 018.008, 018.009 and 018.012 are merged"
     blockers: []
     key_files: []
     session_dedup:
@@ -58,7 +58,7 @@ Approvals that stick: an approved skill lands as a skill, and the operator can g
 |------|--------|---------|
 | `.skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts`, `skills.ts`, `answer.ts`, `approval-ladder.ts`, `needs-you.ts`, `state-root.ts` | Planned | The draft install, the loader check, the grant store and the ladder rung |
 | `.skilled/bin/bots.cjs` | Planned | `--scope always --expires`, `grants list` and `grants revoke` |
-| `.skilled/crates/bots-tui/src/keys.rs`, `src/view/overlay.rs`, `tests/answer_flow.rs` | Planned | The numbered grant option |
+| `.skilled/crates/bots-tui/src/keys.rs`, `src/state.rs`, `src/model.rs`, `src/view/overlay.rs`, `tests/answer_flow.rs` | Planned | The grant row of UI-30 and its confirm line |
 | `.skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts`, `answer.vitest.ts`, `approval-ladder.vitest.ts` | Planned | One named test per row |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `refusals.md` | Planned | The grant record and the two expiry refusals |
 | `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md` | Planned | The IO-31 record T001 writes from the recorded answer |
@@ -96,7 +96,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | The draft lands in its skill folder and the loader reads it | An over-budget draft is refused by name, and the draft body holds the run's recorded steps rather than a stub line |
 | The decision record is written from the recorded answer, not a new question | The answer "Bot + kind, with expiry" (Q040) overrides the scope `006-approval-grants/spec.md:204` recorded as too wide |
 | One bot, one action kind and an expiry on every grant | There is no grant without an expiry, and the 24-hour cap is the orchestrator's default, so the record marks it revisable |
-| A grant store, a ladder rung, the two grant verbs and the numbered grant option. It follows the approved parity key map and interaction spec of `016.004` | The names and the refusals `grant-expiry-required` and `grant-expiry-over-cap` are the orchestrator's defaults, revisable in the record |
+| A grant store, a ladder rung, the two grant verbs and the grant row with its confirm line and no letter key. It follows the approved parity key map and interaction spec of `016.004` | The names and the refusals `grant-expiry-required` and `grant-expiry-over-cap` are the orchestrator's defaults, revisable in the record |
 <!-- /ANCHOR:decisions -->
 
 ---

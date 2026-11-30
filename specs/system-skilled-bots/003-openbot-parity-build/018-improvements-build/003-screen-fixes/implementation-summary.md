@@ -11,7 +11,7 @@ _memory:
     last_updated_at: "2026-11-29T18:40:58Z"
     last_updated_by: "018-plan-writer"
     recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017, 018.001 and 016.004 have merged"
+    next_safe_action: "Build from tasks.md T000 once 018.017 and 018.001 have merged. 016.004 has merged"
     blockers: []
     key_files: []
     session_dedup:
@@ -58,7 +58,8 @@ This phase closes the eleven deferred screen findings, so the chat tab holds its
 |------|--------|---------|
 | `.skilled/crates/bots-tui/src/state.rs`, `cli.rs`, `model.rs`, `theme.rs`, `view/panes.rs`, `view/overlay.rs`, `view/mod.rs`, `view/footer.rs` | Planned | Picker, payload error, `--ascii` bytes and frame parts |
 | `.skilled/crates/bots-tui/tests/chat.rs`, `answer_flow.rs`, `panes.rs` | Planned | One named test per row |
-| `.skilled/crates/bots-tui/README.md` | Planned | The flags table lists all five flags |
+| `.skilled/crates/bots-tui/src/keys.rs`, `lib.rs`, `main.rs`, `app.rs`, `terminal.rs`, the two mockups with their packet copies and the `ui_` test files | Planned | The sixteen parity rows |
+| `.skilled/crates/bots-tui/README.md` | Planned | The flags table lists all six flags, `--bell` among them |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts` | Planned | The stale comment goes |
 <!-- /ANCHOR:what-built -->
 
@@ -86,11 +87,11 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Decision | Why |
 |----------|-----|
-| No key is added. It follows the approved parity key map and interaction spec of `016.004` | Every finding fixes what the screen already draws, so no new binding is needed |
+| No key is added. It follows the approved parity key map and interaction spec of `016.004` | Every finding fixes what the screen already draws, and section 7 of `016.004`'s `design/interaction-spec.md` gives this child only rows that add no key |
 | The picker selects by bot id, and an in-flight send stays bound to its bot and conversation | Reordering status rows moves the highlight, so a picker keyed by position chooses the wrong bot, and a send that follows the highlight lands in the wrong conversation |
 | A payload without its envelope key is an error, a cancelled read is not a timeout, and the first poll draws no foreign rows | An empty list hides a broken payload, a cancelled read is not a failure, and another checkout's rows are not this screen's data |
 | `--ascii` draws only bytes below 0x80 | The flag is named `--ascii`, so it draws only the bytes an ASCII terminal can show |
-| A frame fixture changes only when a finding requires it, and then the packet copy changes in the same commit | The CI design guard diffs the crate fixtures against their packet copies, so both copies change in one commit |
+| A frame fixture changes only when a finding or a parity rule requires it, and then the packet copy changes in the same commit | The CI design guard diffs the crate fixtures against their packet copies, so both copies change in one commit |
 <!-- /ANCHOR:decisions -->
 
 ---

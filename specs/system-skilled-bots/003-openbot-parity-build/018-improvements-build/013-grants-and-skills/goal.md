@@ -44,7 +44,7 @@ Frozen choices. Changing one is an amendment.
 | D1 | On approval the draft is written to its skill folder, the loader reads it, and an over-budget draft is refused by name. The draft body holds the run's recorded steps. |
 | D2 | IO-31 opens with a decision record that T001 writes from the recorded answer, "Bot + kind, with expiry" (Q040). It does not ask the operator again. The answer overrides the scope `006-approval-grants/spec.md:204` recorded as too wide. |
 | D3 | A grant covers one bot and one action kind, for any target. Every grant carries an expiry, and there is no grant without one. The cap is 24 hours. The cap is the orchestrator's default, not the operator's, so the record marks it revisable. |
-| D4 | A grant store under the state root, a ladder rung that reads it, `bots answer <item-id> <text> --scope always --expires <hours>` to give one, `bots grants list [--json]` and `bots grants revoke <grant-id>`, both refused inside a bot run, and a numbered grant option in the approval prompt that names the kind, the bot and the expiry, as the parity interaction spec of `016.004` lays out. These names and the refusals `grant-expiry-required` and `grant-expiry-over-cap` are the orchestrator's defaults, revisable in the record. |
+| D4 | A grant store under the state root, a ladder rung that reads it, `bots answer <item-id> <text> --scope always --expires <hours>` to give one, `bots grants list [--json]` and `bots grants revoke <grant-id>`, both refused inside a bot run, and the grant as row 2 of the approval prompt's numbered list, which names the kind, the bot and the expiry and opens a confirm line, with no letter key, as UI-30 of the parity interaction spec of `016.004` lays out. These names and the refusals `grant-expiry-required` and `grant-expiry-over-cap` are the orchestrator's defaults, revisable in the record. |
 
 <!-- /ANCHOR:directive -->
 
@@ -53,7 +53,7 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `for r in IO-29 IO-31; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(IO-29|IO-31) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`, and `rg -c -i '^\| \*\*Scope\*\* \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md` prints `1`.
+- [ ] `for r in IO-29 IO-31 UI-30; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(IO-29|IO-31) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`, and `rg -c -i '^\| \*\*Scope\*\* \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md` prints `1`.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
 - [ ] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
 - [ ] `bash -c 'for v in "run x" drain "grants list" "grants revoke x" "grants revoke" "answer x yes --scope always"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `6`.
@@ -76,7 +76,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017, 018.001, 018.008, 018.009 and 018.012 have not merged, and 016.004 has not been approved: the Claude Code parity key map and interaction spec, which this child's screen work follows. 017 merged as `e96dc2fa237`. |
+| Depends on | Pending | 018.017, 018.001, 018.008, 018.009 and 018.012 have not merged. 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm. 017 merged as `e96dc2fa237`. |
 | Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 

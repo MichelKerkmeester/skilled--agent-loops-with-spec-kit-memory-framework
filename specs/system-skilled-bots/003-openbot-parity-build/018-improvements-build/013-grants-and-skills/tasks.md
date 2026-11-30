@@ -87,7 +87,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] T003 [W2] [P] `answer.ts` and `bots.cjs` (IO-29) (`$RT/lib/answer.ts`, `$B`, `$RT/tests/answer.vitest.ts`). Verify: `vt answer.vitest.ts IO-29` prints `1`.
 - [ ] T004 [W2] [P] Grant store in `state-root.ts` and the ladder rung in `approval-ladder.ts` and `needs-you.ts`, with tests (`$RT/lib/state-root.ts`, `$RT/lib/approval-ladder.ts`, `$RT/lib/needs-you.ts`, `$RT/tests/approval-ladder.vitest.ts`). Verify: REQ-004's check, `vt approval-ladder.vitest.ts IO-31` prints `1`.
 - [ ] T005 [W3] [P] `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, with tests (`$B`, `$RT/lib/answer.ts`, `$RT/tests/answer.vitest.ts`). Verify: REQ-005's check, `vt answer.vitest.ts "IO-31 expiry"` prints `1`, REQ-006's check, `vt approval-ladder.vitest.ts "IO-31 revoke"` prints `1` and REQ-007's check, `bash -c 'for v in "grants list" "grants revoke x" "grants revoke" "answer x yes --scope always"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
-- [ ] T006 [W3] [P] Following the parity interaction spec of `016.004`, the numbered grant option in `keys.rs` and `view/overlay.rs`, with a crate test (`$CR/src/keys.rs`, `$CR/src/view/overlay.rs`, `$CR/tests/answer_flow.rs`). Verify: REQ-008's check, `ct io_31_` prints at least `1`, and S3, `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
+- [ ] T006 [W3] [P] Following the parity interaction spec of `016.004`, the grant row of UI-30 in `keys.rs`, `state.rs`, `model.rs` and `view/overlay.rs`, a numbered row with a confirm line and no letter key, with crate tests (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/model.rs`, `$CR/src/view/overlay.rs`, `$CR/tests/answer_flow.rs`). Verify: REQ-008's check, `ct io_31_` prints at least `1`, REQ-009's check, `ct ui_30_` prints at least `1`, and S3, `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
 - [ ] T007 [W3] [P] Contracts and Z1 (`$P/contracts/records.md`, `$P/contracts/refusals.md`). Verify: `rg -c -e 'grant-expiry-required' -e 'grant-expiry-over-cap' $P/contracts/refusals.md` prints `2`, and Z1's check, `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 <!-- /ANCHOR:phase-2 -->
 
@@ -111,7 +111,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 |---|---|---|---|
 | W1 | 2 | T001 write the IO-31 decision record from Q040, with the `**Scope**` row, the cap and the defaults, asking nothing. T002 `skill-proposal.ts`, `skills.ts` and tests | REQ-001, REQ-002, REQ-003 |
 | W2 | 2 | T003 `answer.ts` and `bots.cjs` (IO-29). T004 grant store in `state-root.ts` and the ladder rung in `approval-ladder.ts` and `needs-you.ts`, with tests | REQ-004 |
-| W3 | 3 | T005 `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, with tests. T006 the numbered grant option in `keys.rs` and `view/overlay.rs`, with a crate test. T007 contracts and Z1. Z1 runs after T007 | REQ-005 to REQ-008, S3 |
+| W3 | 3 | T005 `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, with tests. T006 the grant row of UI-30 with its confirm line, with crate tests. T007 contracts and Z1. Z1 runs after T007 | REQ-005 to REQ-009, S3 |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 
 The executor is Vibe `deepseek-flash` at max. A failed worker re-runs once on Vibe, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, and a unit that fails both is held. No two live workers ever write the same file. Tasks that share a file run one after another in one worker slot.
@@ -123,7 +123,7 @@ The executor is Vibe `deepseek-flash` at max. A failed worker re-runs once on Vi
 
 The criteria in goal.md decide done. In helper form they are:
 
-- [ ] **S1** `rows_tested IO-29 IO-31` prints nothing, `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-29|IO-31) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1` and `rg -c -i '^\| \*\*Scope\*\* \|' $F/decision-record.md` prints `1`.
+- [ ] **S1** `rows_tested IO-29 IO-31 UI-30` prints nothing, `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-29|IO-31) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1` and `rg -c -i '^\| \*\*Scope\*\* \|' $F/decision-record.md` prints `1`.
 - [ ] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
 - [ ] **S3** `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
 - [ ] **S4** `bash -c 'for v in "run x" drain "grants list" "grants revoke x" "grants revoke" "answer x yes --scope always"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `6`.
@@ -180,7 +180,7 @@ A failed verify gets one retry on the same task, files and verify. A second fail
 
 - [ ] CHK-004 [P0] The runtime type check passes: `cd $RT && npm run typecheck` exits 0
 - [ ] CHK-005 [P0] The crate's format check and lint pass: `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0
-- [ ] CHK-006 [P1] The numbered grant option names the kind, the bot and the expiry: `ct io_31_` prints at least `1`
+- [ ] CHK-006 [P1] The numbered grant option names the kind, the bot and the expiry: `ct io_31_` prints at least `1`, and the grant row opens a confirm line with no letter key: `ct ui_30_` prints at least `1`. That `ct` row fails today, because no `ui_30_` test exists
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -244,8 +244,8 @@ A failed verify gets one retry on the same task, files and verify. A second fail
 | Category | Total | Verified |
 |----------|-------|----------|
 | Tasks | 13 | 0 of 13 done |
-| REQ rows | 8 | 0 of 8 done |
-| Acceptance rows | 15 | 0 of 15 done |
+| REQ rows | 9 | 0 of 9 done |
+| Acceptance rows | 16 | 0 of 16 done |
 
 **Verification Date**: 2026-11-29
 <!-- /ANCHOR:summary -->
@@ -291,7 +291,7 @@ A failed verify gets one retry on the same task, files and verify. A second fail
 <!-- ANCHOR:docs-verify -->
 ## L3+: Documentation Verification
 
-- [ ] CHK-032 [P1] `spec.md` holds the eight REQ rows: `rg -c '^\| REQ-00[1-8] \|' $F/spec.md` prints `8`
+- [ ] CHK-032 [P1] `spec.md` holds the nine REQ rows: `rg -c '^\| REQ-00[1-9] \|' $F/spec.md` prints `9`
 - [ ] CHK-033 [P1] `acceptance-criteria.md` holds one row per criterion: `rg -c '^\| AC-0[01][0-9] \|' $F/acceptance-criteria.md` prints `15`
 <!-- /ANCHOR:docs-verify -->
 

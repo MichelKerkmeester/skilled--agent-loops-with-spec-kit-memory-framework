@@ -62,7 +62,7 @@ The screen runs operator verbs from its palette, filters and drills into lists, 
 | `.skilled/crates/bots-tui/design/chat-mockups.md` and its 010 packet copy | Planned | The frame change, in one commit |
 | `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts` and the `cli-chat` and `conversation` tests | Planned | The `chat --list` read |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` | Planned | The `chat --list` output |
-| `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/design/key-map-delta.md` | Planned | The record of the earlier approval, superseded by the parity key map of `016.004` (Q042) |
+| `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/design/key-map-delta.md` | Unchanged | The record of the earlier approval of Q040. `016.004`'s `design/key-map.md` replaces it (Q042) |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -78,7 +78,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | # | Deviation | Evidence |
 |---|-----------|----------|
-| 1 | W1 builds IO-33 alone, and T001 waits for the parity key map | The operator answered "Approve as listed (Recommended)" on 2026-11-29 (Q040) for 009's own delta. Q042 superseded that delta with the parity key map of `016.004`, which is not approved yet, so REQ-006 fails until it is |
+| 1 | W1 builds IO-33 alone, and T001 waits for the parity key map | The operator answered "Approve as listed (Recommended)" on 2026-11-29 (Q040) for 009's own delta. Q042 replaced that delta with the parity key map of `016.004`, which merged as `7abc37ddf0d` and reads Approved by an AUTO-DECISION the operator is to confirm, so REQ-006 passes today |
 | 2 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 3 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
 
@@ -91,7 +91,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Decision | Why |
 |----------|-----|
-| The new keys are listed in the parity key map before the crate wave opens. It follows the approved parity key map and interaction spec of `016.004` | The crate wave opens only when the parity key map holds a row `\| **Approved** \| Met \|`. 009's delta is superseded by the parity key map (Q042) |
+| The new keys are listed in the parity key map before the crate wave opens. It follows the approved parity key map and interaction spec of `016.004` | The crate wave opens only when the parity key map holds a row `\| **Approved** \| Met \|`. `016.004`'s `design/key-map.md` replaces 009's planned delta (Q042), and `r` and `Enter` on Activity and Routines are not bound |
 | Palette verbs call the existing `run`, `pause`, `resume`, `enable` and `disable` through the write worker | Each verb sits behind a confirm line |
 | The first-run page draws only when the repository has no bot | The page is for a new repository, so a repository that already has a bot does not draw it |
 | `bots chat <id> --list [--json]` is a read | It stays open inside a bot run |

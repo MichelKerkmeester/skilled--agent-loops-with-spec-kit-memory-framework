@@ -80,7 +80,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 016.004 has not merged its `design/interaction-spec.md` and `design/key-map.md`. 017 merged as `e96dc2fa237` |
+| Depends on | Met | 016.004 merged as `7abc37ddf0d` with its `design/interaction-spec.md` and `design/key-map.md`. 017 merged as `e96dc2fa237` |
 | Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 

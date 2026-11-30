@@ -41,16 +41,16 @@ last_updated_by: "018-plan-writer"
 
 This is **Phase 1** of the 018 improvements build, a phase parent with nineteen themed children.
 
-**Scope Boundary**: Three paths by which someone other than the operator can shape a run, or an operator can approve unread. The rows are IO-02, WF-01 and IO-01.
+**Scope Boundary**: Three paths by which someone other than the operator can shape a run, or an operator can approve unread. The rows are IO-02, WF-01 and IO-01, and the parity rows UI-05, UI-03 and UI-04.
 
 **Dependencies**:
 - 018.017, the architecture map, which builds first and shows every connection this child adds, and 017 merged.
-- 016.004, the approved Claude Code parity key map and interaction spec, which this child's screen work follows.
+- 016.004, the approved Claude Code parity key map and interaction spec, which this child's screen work follows. It merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm.
 
 **Deliverables**:
 - `$RT/lib/channel-link.ts`, `channel-telegram.ts`, `channel-slack.ts`, `channel-whatsapp.ts`, `channel-signal.ts`, `dispatch.ts` and `request-record.ts`, the seven runtime files the gate, the label and the allow-list land in.
 - The four runtime tests `channel-link`, `channel-conformance`, `dispatch` and `request-record`, one named test per row.
-- `$CR/src/view/overlay.rs`, `$CR/src/keys.rs` and `$CR/tests/answer_flow.rs`, the overlay wrap and scroll with the `io_01_` test.
+- `$CR/src/view/overlay.rs`, `$CR/src/keys.rs`, `$CR/src/state.rs` and `$CR/tests/answer_flow.rs`, the prompt's numbered list, its typed-answer row and its wrap and scroll, with the `io_01_`, `ui_05_`, `ui_03_` and `ui_04_` tests.
 - `$P/contracts/prompt-sections.md`, which names `REQUEST_UNTRUSTED_LABEL`.
 <!-- /ANCHOR:phase-context -->
 
@@ -91,6 +91,7 @@ exit=0
 - IO-02: Gate chat-started runs on the roster, drop pending link codes on unlink and lock roster writes
 - WF-01: Wrap event-sourced request prompts as untrusted data and render only allow-listed event fields into them
 - IO-01: Wrap and scroll the approval overlay's question and options, so nothing is approved unread
+- UI-05, UI-03 and UI-04: the prompt's numbered list with a `❯` cursor, its `Type an answer…` row and its wrap and scroll, as section 8 step 1 of `016.004`'s `design/interaction-spec.md` assigns them
 
 ### Rows
 
@@ -99,6 +100,16 @@ exit=0
 | IO-02 | Gate chat-started runs on the roster, drop pending link codes on unlink and lock roster writes | High | S | 1 |
 | WF-01 | Wrap event-sourced request prompts as untrusted data and render only allow-listed event fields into them | High | S | 2 |
 | IO-01 | Wrap and scroll the approval overlay's question and options, so nothing is approved unread | High | S | 3 |
+
+### UI rows
+
+The parity rows this child builds, in the order section 8 step 1 of `016.004`'s `design/interaction-spec.md` lands them. Each rule is in section 7 of that file and each key in `016.004`'s `design/key-map.md`. UI-03 and UI-04 build on the list of UI-05.
+
+| Row | Rule | Key map | Files |
+|-----|------|---------|-------|
+| UI-05 | Both shapes draw one numbered list. `Up` and `Down` move a `❯` cursor that starts on no row, `Enter` picks the row under it, `1` to `9` pick by position and `y`, `n` and `t` stay as shortcuts | New `Up`, `Down` and `Enter` in `overlay`, list mode. `1` to `9` now pick in both shapes | `keys.rs`, `state.rs` and `view/overlay.rs` |
+| UI-03 | Every prompt list ends with `Type an answer…`. Picking it, or pressing `t`, opens the text mode, and a typed line sends with scope once | `t` in `overlay` is now bound in both shapes | `keys.rs`, `state.rs` and `view/overlay.rs` |
+| UI-04 | Prompt text wraps at word breaks to the panel width. `PgUp` and `PgDn` move the view by its own height, and hidden lines are counted as `↑n` and `↓n`. A row past the ninth is reached with the cursor | New `PgUp` and `PgDn` in `overlay` | `keys.rs` and `view/overlay.rs` |
 
 ### Decisions
 
@@ -109,14 +120,14 @@ exit=0
 | D3 | Roster writes hold the lock that `links.json` writes hold |
 | D4 | `REQUEST_UNTRUSTED_LABEL` in `dispatch.ts` wraps the request text of every queued request whose `source` is not `answer`. Its wording copies the second sentence of `MEMORY_LABEL` |
 | D5 | `renderEventFields(fields, allowList)` in `request-record.ts` is the only way an event field reaches a prompt |
-| D6 | The overlay wraps to the panel width and scrolls with movement keys its context already binds. No key is added. It follows the approved parity key map and interaction spec of `016.004` |
+| D6 | Superseded on 2026-11-30 by section 7 of `016.004`'s `design/interaction-spec.md`, which finds that the prompt's context binds no movement key today, so UI-04 adds `PgUp` and `PgDn`. The prompt builds UI-05, UI-03 and UI-04 in that order and binds only the keys `016.004`'s `design/key-map.md` lists for them: `Up`, `Down` and `Enter` in list mode, `1` to `9` in both shapes, `t` on a choice item too, plus `PgUp` and `PgDn`. The crate unit opens on that map's Approved row |
 
 ### Out of Scope
 - Any change that lets a bot run start, queue, schedule or answer a run of any bot, which 018's D3 bars
 - Rows the other eighteen 018 children own
 - Gating `channel-terminal.ts:357`, which also calls `enqueueFromCheckout(` and is not gated, because its actor is the OS user, which is the operator
 - Removing a lockout on unlink, because a lockout stays
-- Adding a key to the overlay, because no key is added
+- A prompt key that `016.004`'s `design/key-map.md` does not list for UI-05, UI-03 and UI-04
 
 ### Files to Change
 
@@ -133,9 +144,10 @@ exit=0
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts` | Modify | The IO-02 transport conformance test |
 | `.skilled/skills/system-skilled-bots/runtime/tests/dispatch.vitest.ts` | Modify | The WF-01 label test |
 | `.skilled/skills/system-skilled-bots/runtime/tests/request-record.vitest.ts` | Modify | The WF-01 allow-list test |
-| `.skilled/crates/bots-tui/src/view/overlay.rs` | Modify | Wraps to the panel width and scrolls |
-| `.skilled/crates/bots-tui/src/keys.rs` | Modify | The movement keys the overlay context already binds |
-| `.skilled/crates/bots-tui/tests/answer_flow.rs` | Modify | The `io_01_` test |
+| `.skilled/crates/bots-tui/src/view/overlay.rs` | Modify | Draws the numbered list with its `❯` cursor and `Type an answer…` row, wraps to the panel width and scrolls |
+| `.skilled/crates/bots-tui/src/keys.rs` | Modify | The prompt keys of UI-05, UI-03 and UI-04: `Up`, `Down`, `Enter`, `1` to `9`, `t`, `PgUp` and `PgDn` |
+| `.skilled/crates/bots-tui/src/state.rs` | Modify | The prompt's cursor and the row a digit or `Enter` picks |
+| `.skilled/crates/bots-tui/tests/answer_flow.rs` | Modify | The `io_01_`, `ui_05_`, `ui_03_` and `ui_04_` tests |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/prompt-sections.md` | Modify | Names `REQUEST_UNTRUSTED_LABEL` |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when Z5 finds a connection this child changed |
 <!-- /ANCHOR:scope -->
@@ -158,6 +170,9 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-005 | WF-01 | A field off the allow-list never appears in the rendered text | `vt request-record.vitest.ts WF-01` prints `1` |
 | REQ-006 | IO-01 | A 400-character question draws every word at 80 by 24, long options wrap, and the last option is reachable | `ct io_01_` prints at least `1` |
 | REQ-007 | WF-01 | The prompt contract names the label | `rg -c 'REQUEST_UNTRUSTED_LABEL' $P/contracts/prompt-sections.md` prints `1` |
+| REQ-008 | UI-05 | Both prompt shapes draw one numbered list with a `❯` cursor that starts on no row, so `Enter` pressed twice from the inbox opens the item and sends no answer, and a digit picks the shown row at that position in both shapes | `ct ui_05_` prints at least `1`. It fails today, because no `ui_05_` test exists |
+| REQ-009 | UI-03 | A choice item at 80 by 24 ends its list with `Type an answer…` and draws `t type` in its footer, and a typed line sends with scope once | `ct ui_03_` prints at least `1`. It fails today, because no `ui_03_` test exists |
+| REQ-010 | UI-04 | A 400-character question draws every word at 80 by 24 and the last of twelve options can be picked. `PgUp` and `PgDn` move the view by its own height, with hidden lines counted as `↑n` and `↓n` | `ct ui_04_` prints at least `1`. It fails today, because no `ui_04_` test exists |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -189,9 +204,9 @@ None. Every requirement above is P0.
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | 018.017 and 017 merged | The child cannot start, because 018.017 is the architecture map, which builds first and shows every connection this child adds, and 017 is the other dependency the 018 plan names | The child waits until 018.017 and 017 have merged |
-| Dependency | 016.004 approved | The child cannot start, because its screen work follows the approved Claude Code parity key map and interaction spec | The child waits until the parity key map is approved |
+| Dependency | 016.004 approved | The child cannot start, because its screen work follows the approved Claude Code parity key map and interaction spec | Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
-| Risk | IO-01 may need a key | Med | If the overlay has no free movement key, the worker stops and the key is raised against the parity key map of 016.004 |
+| Risk | The prompt's new keys | Med | The keys are the ones `016.004`'s `design/key-map.md` lists for UI-05, UI-03 and UI-04. A key it does not list stops the worker and is raised against that map |
 <!-- /ANCHOR:risks -->
 
 ---

@@ -282,7 +282,7 @@ Each row is a unit, the units it waits for and the exact output it needs. Merged
 | 014 | 013 | The packet's whole `.skilled` change set and its docs [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/plan.md:45] |
 | 015 | 014 | A clean 014, so the review reads a checked surface [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/plan.md:134] |
 | 017 | 015 and 016 | The merged, reviewed code and 016's synthesis, `016-improvement-research/003-synthesis-and-peer-review/research/research.md` |
-| 018.017 | 017 and 016.004 | The merged guides phase and the code it documents, and 016.004's merged `design/interaction-spec.md` and `design/key-map.md`, which its writer reads |
+| 018.017 | 017 and 016.004 | The merged guides phase and the code it documents, and 016.004's merged `design/interaction-spec.md` and `design/key-map.md`, which its writer reads. The 016.004 edge is met: it merged as `7abc37ddf0d` |
 | 018.015 | 018.017 and 017 | The architecture map and the two guides, which the rename edits |
 | 018.001 | 018.017 and 017. **Operator gate:** the approved key map of `016-improvement-research/004-claude-code-ui-parity` | The architecture map. The parity key map and interaction spec the screen work follows |
 | 018.002 | 018.017 and 017 | The architecture map |
@@ -292,7 +292,7 @@ Each row is a unit, the units it waits for and the exact output it needs. Merged
 | 018.004 | 018.017, 018.002, 018.003 and 018.006 | `repo-config.ts` with `skilledTree`, the crate after the fixes, `routine.ts` and `bots.cjs` after 018.006. All file order |
 | 018.007 | 018.017, 018.001, 018.002 and 018.004 | The roster gate in `channel-link.ts` and the transports. `installer.ts`, the crate and `bots.cjs` in file order |
 | 018.008 | 018.017, 018.004 and 018.007 | `status.ts` and `runner.ts` after 018.004, `bots.cjs` after 018.007 |
-| 018.009 | 018.017, 018.007 and 018.008. **Operator gate:** the approved parity key map | The crate after the header change and `bots.cjs` after 018.008 |
+| 018.009 | 018.017, 018.003, 018.007 and 018.008. **Operator gate:** the approved parity key map | The crate after the header change and `bots.cjs` after 018.008. 018.003's multi-row draft, which UI-18 needs |
 | 018.010 | 018.017, 018.001, 018.006, 018.007, 018.008 and 018.009 | The untrusted label and `renderEventFields`. The event start. The kept-alive job renderer and the lease read. The quarantine read. `bots.cjs` after 018.009 |
 | 018.011 | 018.017, 018.006, 018.008 and 018.010 | The workflow file with `needs` and the `workflow.*` checks. The run record's `workflow` group. `bots.cjs`, `installer.ts` and `bot-check.cjs` in file order |
 | 018.012 | 018.017, 018.007, 018.008 and 018.011 | `channel.ts` and the transports, `channel-approval.ts`, and `bots.cjs` in file order |

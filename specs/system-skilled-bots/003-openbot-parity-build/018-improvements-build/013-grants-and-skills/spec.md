@@ -26,7 +26,7 @@ An approved skill proposal does not land as a skill, and the operator has no bou
 - D1: Draft lands, loader reads it
 - D2: Record quotes the Q040 answer
 - D3: One bot, one kind, 24-hour cap
-- D4: Grant store, verbs, numbered grant option
+- D4: Grant store, verbs, the grant row with its confirm line
 
 **Critical Dependencies**: `018.017` `017-architecture-map`, `018.001` `001-trust-gates`, `018.008` `008-record-provenance`, `018.009` `009-screen-commands`, `018.012` `012-channel-messages` and `016.004` `004-claude-code-ui-parity`
 
@@ -56,7 +56,7 @@ An approved skill proposal does not land as a skill, and the operator has no bou
 
 This is **Phase 13** of the 018 improvements build, a phase parent with nineteen themed children.
 
-**Scope Boundary**: Approvals that stick: an approved skill lands as a skill, and the operator can give one bot a standing grant for one action kind that always expires. Rows IO-29 and IO-31.
+**Scope Boundary**: Approvals that stick: an approved skill lands as a skill, and the operator can give one bot a standing grant for one action kind that always expires. Rows IO-29 and IO-31, and the parity row UI-30.
 
 **Dependencies**:
 - `018.017` `017-architecture-map`, in wave W19.
@@ -64,12 +64,12 @@ This is **Phase 13** of the 018 improvements build, a phase parent with nineteen
 - `018.008` `008-record-provenance`, in wave W25.
 - `018.009` `009-screen-commands`, in wave W26.
 - `018.012` `012-channel-messages`, in wave W29.
-- `016.004` `004-claude-code-ui-parity`, the approved Claude Code parity key map and interaction spec, which this child's screen work follows.
+- `016.004` `004-claude-code-ui-parity`, the approved Claude Code parity key map and interaction spec, which this child's screen work follows. It merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm.
 - The IO-31 answer is recorded: "Bot + kind, with expiry", decision Q040.
 
 **Deliverables**:
 - The runtime library: `.skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts`, `skills.ts`, `answer.ts`, `approval-ladder.ts`, `needs-you.ts`, `state-root.ts` and `.skilled/bin/bots.cjs`.
-- The screen crate: `.skilled/crates/bots-tui/src/keys.rs`, `src/view/overlay.rs` and `tests/answer_flow.rs`.
+- The screen crate: `.skilled/crates/bots-tui/src/keys.rs`, `src/state.rs`, `src/model.rs`, `src/view/overlay.rs` and `tests/answer_flow.rs`.
 - The tests `skill-proposal`, `answer` and `approval-ladder`.
 - The contracts `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` and `refusals.md`.
 - The decision record `decision-record.md` in this folder.
@@ -108,6 +108,7 @@ Bot plus kind is too wide
 ### In Scope
 - IO-29: Make an approved skill proposal land as a skill: install the confirmed draft under the skills folder, check that it loads inside the byte budget, and seed the draft with the run's steps instead of a stub line
 - IO-31: A bounded standing grant: one action kind, one bot, an expiry, given and revoked by the operator
+- UI-30: the standing grant as row 2 of the prompt's numbered list, with a confirm line and no letter key, as section 8 step 4 of `016.004`'s `design/interaction-spec.md` assigns it
 
 ### Rows
 
@@ -116,6 +117,14 @@ Bot plus kind is too wide
 | IO-29 | Make an approved skill proposal land as a skill: install the confirmed draft under the skills folder, check that it loads inside the byte budget, and seed the draft with the run's steps instead of a stub line | Medium | M | 39 |
 | IO-31 | A bounded standing grant: one action kind, one bot, an expiry, given and revoked by the operator | Medium | L | 46 |
 
+### UI rows
+
+The parity row this child builds, step 4 of section 8 of `016.004`'s `design/interaction-spec.md`. It builds on the list of UI-05 and the view of UI-04, which 018.001 lands. Its rule is in section 7 of that file and its keys in `016.004`'s `design/key-map.md`.
+
+| Row | Rule | Key map | Files |
+|-----|------|---------|-------|
+| UI-30 | Row 2, `Approve and stop asking for <kind> from <bot> until <time>`, opens a confirm line. It has no letter key and is never drawn on a choice item | New confirm mode in `overlay` with `Enter` and `Esc`. No letter key | `keys.rs`, `state.rs`, `model.rs` and `view/overlay.rs` |
+
 ### Decisions
 
 | D | Decision |
@@ -123,7 +132,7 @@ Bot plus kind is too wide
 | D1 | On approval the draft is written to its skill folder, the loader reads it, and an over-budget draft is refused by name. The draft body holds the run's recorded steps |
 | D2 | IO-31 opens with a decision record that T001 writes from the recorded answer, "Bot + kind, with expiry" (Q040). It does not ask the operator again. The answer overrides the scope `006-approval-grants/spec.md:204` recorded as too wide |
 | D3 | A grant covers one bot and one action kind, for any target. Every grant carries an expiry, and there is no grant without one. The cap is 24 hours. The cap is the orchestrator's default, not the operator's, so the record marks it revisable |
-| D4 | A grant store under the state root, a ladder rung that reads it, `bots answer <item-id> <text> --scope always --expires <hours>` to give one, `bots grants list [--json]` and `bots grants revoke <grant-id>`, both refused inside a bot run, and a numbered grant option in the approval prompt that names the kind, the bot and the expiry, as the parity interaction spec of `016.004` lays out. These names and the refusals `grant-expiry-required` and `grant-expiry-over-cap` are the orchestrator's defaults, revisable in the record |
+| D4 | A grant store under the state root, a ladder rung that reads it, `bots answer <item-id> <text> --scope always --expires <hours>` to give one, `bots grants list [--json]` and `bots grants revoke <grant-id>`, both refused inside a bot run, and the grant as row 2 of the approval prompt's numbered list, which names the kind, the bot and the expiry and opens a confirm line, with no letter key, as UI-30 of the parity interaction spec of `016.004` lays out. These names and the refusals `grant-expiry-required` and `grant-expiry-over-cap` are the orchestrator's defaults, revisable in the record |
 
 ### Out of Scope
 - Any change that lets a bot run start, queue, schedule or answer a run of any bot, which 018's D3 bars
@@ -142,9 +151,11 @@ Bot plus kind is too wide
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Modify | The ladder rung reads the grant store before an item asks (D4) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts` | Modify | A grant store under the state root (D4) |
 | `.skilled/bin/bots.cjs` | Modify | `bots grants list [--json]` and `bots grants revoke <grant-id>`, both refused inside a bot run (D4, REQ-007) |
-| `.skilled/crates/bots-tui/src/keys.rs` | Modify | The numbered grant option (D4) |
-| `.skilled/crates/bots-tui/src/view/overlay.rs` | Modify | The numbered grant option, naming the kind, the bot and the expiry (D4, REQ-008) |
-| `.skilled/crates/bots-tui/tests/answer_flow.rs` | Modify | The crate test for the numbered grant option (REQ-008) |
+| `.skilled/crates/bots-tui/src/keys.rs` | Modify | The confirm mode of the grant row, with no letter key (D4, UI-30) |
+| `.skilled/crates/bots-tui/src/state.rs` | Modify | The confirm line of the grant row and the row a digit or `Enter` picks (UI-30) |
+| `.skilled/crates/bots-tui/src/model.rs` | Modify | Reads the grant an item carries (UI-30) |
+| `.skilled/crates/bots-tui/src/view/overlay.rs` | Modify | The grant row and its confirm line, naming the kind, the bot and the expiry (D4, REQ-008, REQ-009) |
+| `.skilled/crates/bots-tui/tests/answer_flow.rs` | Modify | The crate tests for the grant row (REQ-008, REQ-009) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts`, `answer.vitest.ts` and `approval-ladder.vitest.ts` | Modify | The row tests for REQ-001, REQ-002, REQ-004, REQ-005 and REQ-006 |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Modify | The grant record |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md` | Modify | `grant-expiry-required` and `grant-expiry-over-cap` (D4) |
@@ -170,7 +181,8 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-005 | IO-31 | No grant exists without an expiry: `--scope always` with no `--expires` is refused `grant-expiry-required`, and `--expires 25` is refused `grant-expiry-over-cap` | `vt answer.vitest.ts "IO-31 expiry"` prints `1` |
 | REQ-006 | IO-31 | `bots grants list` prints each live grant with its bot, kind and expiry, and after `bots grants revoke <grant-id>` the next item asks again | `vt approval-ladder.vitest.ts "IO-31 revoke"` prints `1` |
 | REQ-007 | IO-31 | Both grant verbs and the grant answer are refused inside a bot run before their own argument checks, malformed shapes included | V-007 in `acceptance-criteria.md` prints `4` |
-| REQ-008 | IO-31 | The numbered approval prompt offers the grant as one option that names the kind, the bot and the expiry, as the parity interaction spec lays out | `ct io_31_` prints at least `1` |
+| REQ-008 | IO-31 | The approval prompt's numbered list offers the grant as row 2, which names the kind, the bot and the expiry and opens a confirm line, with no letter key, as UI-30 of the parity interaction spec lays out | `ct io_31_` prints at least `1` |
+| REQ-009 | UI-30 | On a decision item that carries a grant, once the operator's yes and the grant store exist, the list gains row 2, which names the kind, the bot and the expiry. Picking it by cursor or digit opens a confirm line and sends nothing, `Enter` on the shown confirm line sends the standing approval, no letter key picks it and on an operator no the row is never drawn | `ct ui_30_` prints at least `1`. It fails today, because no `ui_30_` test exists |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -206,7 +218,7 @@ None. Every requirement above is P0.
 | Dependency | `018.008` `008-record-provenance`, wave W25 | W30 cannot start | W30 waits for W25 to merge |
 | Dependency | `018.009` `009-screen-commands`, wave W26 | W30 cannot start | W30 waits for W26 to merge |
 | Dependency | `018.012` `012-channel-messages`, wave W29 | W30 cannot start | W30 waits for W29 to merge |
-| Dependency | `016.004` `004-claude-code-ui-parity` approved | W30 cannot start, because this child's screen work follows the approved Claude Code parity key map and interaction spec | W30 waits until the parity key map is approved |
+| Dependency | `016.004` `004-claude-code-ui-parity` approved | W30 cannot start, because this child's screen work follows the approved Claude Code parity key map and interaction spec | Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm |
 | Risk | The CI design guard | Med | `.github/workflows/bots-runtime.yml:180-189` diffs the crate fixtures against their packet copies, so both copies change in one commit |
 | Risk | Additive JSON without a contract bump | Med | 018 D6 rests on `rg deny_unknown_fields $CR/src` printing nothing, which it does today. Re-run it |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |

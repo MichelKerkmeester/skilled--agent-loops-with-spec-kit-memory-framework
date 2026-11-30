@@ -45,6 +45,7 @@
       "implementation-summary.md",
       ".skilled/crates/bots-tui/src/state.rs",
       ".skilled/crates/bots-tui/tests/chat.rs",
+      ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/README.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
       ".skilled/crates/bots-tui/src/cli.rs",
@@ -54,8 +55,8 @@
       ".skilled/crates/bots-tui/src/view/overlay.rs",
       ".skilled/crates/bots-tui/src/view/mod.rs",
       ".skilled/crates/bots-tui/src/view/footer.rs",
-      ".skilled/crates/bots-tui/tests/answer_flow.rs",
-      ".skilled/crates/bots-tui/tests/panes.rs"
+      ".skilled/crates/bots-tui/src/lib.rs",
+      ".skilled/crates/bots-tui/src/app.rs"
     ],
     "entities": [
       {
@@ -104,6 +105,12 @@
         "name": "chat.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/tests/chat.rs",
+        "source": "derived"
+      },
+      {
+        "name": "keys.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/keys.rs",
         "source": "derived"
       },
       {
@@ -161,9 +168,15 @@
         "source": "derived"
       },
       {
-        "name": "answer_flow.rs",
+        "name": "lib.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/answer_flow.rs",
+        "path": ".skilled/crates/bots-tui/src/lib.rs",
+        "source": "derived"
+      },
+      {
+        "name": "app.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/app.rs",
         "source": "derived"
       },
       {
@@ -189,23 +202,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Eleven screen findings were deferred, so the chat tab loses its place and the screen can draw wrong data",
     "created_at": "2026-11-29T18:40:58Z",
-    "last_save_at": "2026-11-29T23:22:26.837Z",
+    "last_save_at": "2026-11-29T23:54:46.985Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9edf277b2ff63e74fe38498ca571d8157327c23959077c6c0ab57738e07b37ca",
+    "source_fingerprint": "sha256:59f1f9172ac8f85f12548d3b7492da21db39846b45e3f9de8c885aea445b9e50",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "874bc9bcff9683d135e7910bf6e41be6daac45e7f4d23a097c3ca23f75dd04cb",
-      "plan.md": "47cf573dcd0c8c2eaf1eb3acc106391e637318a490c088e1b1f44c0a2de32023",
-      "tasks.md": "47cf0cb1d3895d7b4848e1cb1ef7e55ee6a90fe64b3a941f5ba4b8b4db42c13b",
-      "implementation-summary.md": "1e43c07bf298c249a7139c99961c868f20ee1a34060e4814c888650e4aa97d4a"
+      "spec.md": "c9790413a01f92bc15dda3d8170748f13750aa77f56c371f8ea7355f4bf9162d",
+      "plan.md": "7875058d9089a534b49e70201acff217a9824925eb57fbb13fedd262e4248aa4",
+      "tasks.md": "6f8cb023113b3c7e4fa7eb6f449dbc6d979087c887ccd3ea07974a572af46497",
+      "implementation-summary.md": "5f93fb90fd053b22177fd439c998a7bf3059b1c7728a1549adf77042db69c2b9"
     },
     "last_active_at": null
   }

@@ -159,7 +159,7 @@ The whole-gate checks the goal names:
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
 | `017` `017-user-and-install-guides`, merged | Internal | Green, merged before W19 | The two guides and their link lines in `README.md` and `SKILL.md` are the surface this child sits beside, so the map would have no neighbour to link from |
-| `016.004` `004-claude-code-ui-parity`, merged with `design/interaction-spec.md` and `design/key-map.md` | Internal | Yellow | D7 reads both, so W19 cannot start until they merge |
+| `016.004` `004-claude-code-ui-parity`, merged with `design/interaction-spec.md` and `design/key-map.md` | Internal | Green | D7 reads both, so W19 cannot start until they merge. Met: 016.004 merged as `7abc37ddf0d` |
 | `npm` in `$RT` | Not in scope | N/A | The Files list names no runtime file, so no runtime test and no type check runs |
 | `cargo` | Not in scope | N/A | The crate is not in this child's Files list, so no crate gate runs |
 | `python3` and the sk-doc validators | Internal | Green | REQ-002 and REQ-003 cannot run |

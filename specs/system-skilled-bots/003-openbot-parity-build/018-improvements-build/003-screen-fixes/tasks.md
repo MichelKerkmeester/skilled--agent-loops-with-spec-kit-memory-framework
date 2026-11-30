@@ -58,6 +58,7 @@ F=$N/003-screen-fixes
 - [ ] T002 [W1] Give every screen failure a next step and never draw wrong data: a re-run line after a timed-out answer, a cancelled read not shown as a timeout, no foreign rows on the first poll, a broken payload shown as an error (`$CR/src/model.rs`, `$CR/src/view/overlay.rs`, `$CR/src/view/footer.rs`, `$CR/tests/answer_flow.rs`). It follows the approved parity key map and interaction spec of `016.004`. Verify: `ct io_16_f105` prints at least `1`, `ct io_16_f030` prints at least `1`, `ct io_16_f109` prints at least `1` and `ct io_16_f108` prints at least `1`.
 - [ ] T003 [W1] Serve small and plain terminals: frame between the size floor and the mockup size, a true `--ascii` (`$CR/src/cli.rs`, `$CR/src/theme.rs`, `$CR/src/view/mod.rs`, `$CR/tests/panes.rs`). Verify: `ct io_32_f114` prints at least `1` and `ct io_32_f113` prints at least `1`.
 - [ ] T004 [W1] [P] Fix the doc drift: all five flags in the README, the stale WhatsApp comment (`$CR/README.md`, `$RT/lib/channel-whatsapp.ts`). Verify: ``rg -c '^\| `--(repo|skilled-tree|mono|ascii|version)' $CR/README.md`` prints `5` (it prints `2` today), and `rg -c 'This build sends nothing' $RT/lib/channel-whatsapp.ts` prints nothing (it prints `1` today).
+- [ ] T005 [W1] The sixteen parity rows, one per commit in the order section 8 step 2 of `016.004`'s `design/interaction-spec.md` lands them, on the crate worker after T003. Its `README.md` rows for UI-28, UI-10 and UI-16 land only after T004 has finished. No key is added (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/lib.rs`, `$CR/src/main.rs`, `$CR/src/app.rs`, `$CR/src/terminal.rs`, `$CR/src/theme.rs`, `$CR/src/view/panes.rs`, `$CR/src/view/overlay.rs`, `$CR/src/view/mod.rs`, `$CR/src/view/footer.rs`, the two mockups with their packet copies, `$CR/README.md` and the `ui_` test files). Verify: REQ-008 to REQ-023, `ct ui_21_`, `ct ui_25_`, `ct ui_06_`, `ct ui_22_`, `ct ui_01_`, `ct ui_29_`, `ct ui_13_`, `ct ui_12_`, `ct ui_11_`, `ct ui_14_`, `ct ui_08_`, `ct ui_23_`, `ct ui_24_`, `ct ui_28_`, `ct ui_10_` and `ct ui_16_` each print at least `1`, and ``rg -c '^\| `--bell' $CR/README.md`` prints `1`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -78,7 +79,7 @@ F=$N/003-screen-fixes
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 2 | T001 to T003, one crate worker in sequence: IO-06, then IO-16, then the IO-32 code. T004 README table and the comment | REQ-001 to REQ-007 |
+| W1 | 2 | T001 to T003 and T005, one crate worker in sequence: IO-06, then IO-16, then the IO-32 code, then the sixteen parity rows. T004 README table and the comment, ahead of T005's README rows | REQ-001 to REQ-023 |
 | W2 to W5 | 1 | Z1, Z5, Z2, Z3, Z4. Z1 and Z5 start only after 018.002 has merged | Tail verifies |
 
 The executor is Vibe `deepseek-flash` at max, a failed worker re-runs once on Vibe and then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, and a unit that fails both is held. No two live workers ever write the same file. Tasks that share a file run one after another in one worker slot.
@@ -90,13 +91,13 @@ The executor is Vibe `deepseek-flash` at max, a failed worker re-runs once on Vi
 
 The criteria in goal.md decide done. In helper form they are:
 
-- [ ] `ct io_06_`, `ct io_16_` and `ct io_32_` each print at least `1`.
+- [ ] `ct io_06_`, `ct io_16_` and `ct io_32_` each print at least `1`, and so do `ct ui_21_`, `ct ui_25_`, `ct ui_06_`, `ct ui_22_`, `ct ui_01_`, `ct ui_29_`, `ct ui_13_`, `ct ui_12_`, `ct ui_11_`, `ct ui_14_`, `ct ui_08_`, `ct ui_23_`, `ct ui_24_`, `ct ui_28_`, `ct ui_10_` and `ct ui_16_`.
 - [ ] `cd $RT && npm test && npm run typecheck` exits 0.
 - [ ] `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
-- [ ] ``rg -c '^\| `--(repo|skilled-tree|mono|ascii|version)' $CR/README.md`` prints `5`.
+- [ ] ``rg -c '^\| `--(repo|skilled-tree|mono|ascii|version|bell)' $CR/README.md`` prints `6`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -104,9 +105,9 @@ The criteria in goal.md decide done. In helper form they are:
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
 
-- **Specification**: `spec.md` holds the problem, the three rows, the five decisions, the seven REQ rows and the thirteen files.
+- **Specification**: `spec.md` holds the problem, the three rows, the sixteen parity rows, the five decisions, the twenty-three REQ rows and the twenty-seven files.
 - **Plan**: `plan.md` holds the architecture, the affected surfaces, the wave table and the testing strategy.
-- **Acceptance**: `acceptance-criteria.md` holds the twelve acceptance rows that decide closure.
+- **Acceptance**: `acceptance-criteria.md` holds the twenty-eight acceptance rows that decide closure.
 - **Goal**: `goal.md` holds the durable directive, the decisions and the completion criteria that decide done.
 - **Phase parent**: `../spec.md` holds the 018 improvements build, its phase documentation map for the nineteen children and the build order.
 - **Parent packet**: `../../spec.md` holds the 003 openbot parity build, its phase documentation map, the wave schedule and the shared records.
@@ -139,7 +140,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 ## Pre-Implementation
 
 - [ ] CHK-003 [P0] T000 wrote a sha: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
-- [ ] CHK-004 [P0] 018.017 and 018.001 have merged, so `view/overlay.rs`, `keys.rs` and `channel-whatsapp.ts` are in file order, and 016.004 is approved, the Claude Code parity key map and interaction spec this child's screen work follows: `rg -c 'mayStartFromChat' $RT/lib/channel-whatsapp.ts` prints at least `1`, `test -f $SK/ARCHITECTURE.md` exits 0, and `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`.
+- [ ] CHK-004 [P0] 018.017 and 018.001 have merged, so `view/overlay.rs`, `keys.rs` and `channel-whatsapp.ts` are in file order, and 016.004 is approved, the Claude Code parity key map and interaction spec this child's screen work follows: `rg -c 'mayStartFromChat' $RT/lib/channel-whatsapp.ts` prints at least `1`, `test -f $SK/ARCHITECTURE.md` exits 0, and `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`. 016.004 merged as `7abc37ddf0d`, so its last check passes today
 - [ ] CHK-005 [P0] The Measured Behavior check still shows the gap: `rg -n -e F030 -e F041 -e F105 -e F106 -e F107 -e F108 -e F109 -e F110 -e F112 -e F113 -e F114 $P/015-deep-review/review/fix-ledger.md | rg -c deferred` prints `11`.
 - [ ] CHK-006 [P1] The five decisions are read before the first edit: `rg -c '^\| D[1-5] \|' $F/spec.md` prints `5`.
 <!-- /ANCHOR:pre-impl -->
@@ -152,7 +153,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 - [ ] CHK-007 [P0] `cargo fmt --check --manifest-path $CR/Cargo.toml` exits 0.
 - [ ] CHK-008 [P0] `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0.
 - [ ] CHK-009 [P0] `cd $RT && npm run typecheck` exits 0.
-- [ ] CHK-010 [P1] D5 holds, so only the three crate test files changed: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- $CR/tests` prints only `chat.rs`, `answer_flow.rs` and `panes.rs`.
+- [ ] CHK-010 [P1] D5 holds, so only the crate test files the Files list names changed: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- $CR/tests` prints only `chat.rs`, `chat/flow.rs`, `answer_flow.rs`, `panes.rs`, `render_keys.rs`, `cli_client.rs`, `end_to_end.rs` and `pty_smoke.rs`.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -163,6 +164,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 - [ ] CHK-011 [P0] `ct io_06_` prints at least `1`.
 - [ ] CHK-012 [P0] `ct io_16_` prints at least `1`.
 - [ ] CHK-013 [P0] `ct io_32_` prints at least `1`.
+- [ ] CHK-032 [P0] REQ-008 to REQ-023 pass: `ct ui_21_`, `ct ui_25_`, `ct ui_06_`, `ct ui_22_`, `ct ui_01_`, `ct ui_29_`, `ct ui_13_`, `ct ui_12_`, `ct ui_11_`, `ct ui_14_`, `ct ui_08_`, `ct ui_23_`, `ct ui_24_`, `ct ui_28_`, `ct ui_10_` and `ct ui_16_` each print at least `1`. These `ct` rows fail today, because no `ui_` test exists.
 - [ ] CHK-014 [P0] No acceptance row reads `Unmet`: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 - [ ] CHK-015 [P1] Every row has a named test: `rows_tested IO-06 IO-16 IO-32` prints nothing.
 <!-- /ANCHOR:testing -->
@@ -196,9 +198,9 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 ## Documentation
 
 - [ ] CHK-024 [P0] Z1 edited every page that quotes a changed printed line, flag or key, and added no scenario file: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] CHK-025 [P0] `$CR/README.md` lists all five flags: ``rg -c '^\| `--(repo|skilled-tree|mono|ascii|version)' $CR/README.md`` prints `5`.
+- [ ] CHK-025 [P0] `$CR/README.md` lists all six flags: ``rg -c '^\| `--(repo|skilled-tree|mono|ascii|version|bell)' $CR/README.md`` prints `6`.
 - [ ] CHK-026 [P0] The stale comment is gone: `rg -c 'This build sends nothing' $RT/lib/channel-whatsapp.ts` prints nothing.
-- [ ] CHK-027 [P1] `spec.md`, `plan.md` and `tasks.md` name the same seven REQ ids: `rg -c '^\| REQ-00[1-7] \|' $F/spec.md` prints `7`.
+- [ ] CHK-027 [P1] `spec.md`, `plan.md` and `tasks.md` name the same twenty-three REQ ids: `rg -c '^\| REQ-0[0-2][0-9] \|' $F/spec.md` prints `23`.
 <!-- /ANCHOR:docs -->
 
 ---
@@ -206,8 +208,8 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-028 [P1] Only the thirteen files the Files list names changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other file.
-- [ ] CHK-029 [P1] The three crate tests sit in `$CR/tests/chat.rs`, `answer_flow.rs` and `panes.rs`, the paths the Files list names.
+- [ ] CHK-028 [P1] Only the twenty-seven files the Files list names changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other file.
+- [ ] CHK-029 [P1] The crate tests sit in `$CR/tests/chat.rs`, `chat/flow.rs`, `answer_flow.rs`, `panes.rs`, `render_keys.rs`, `cli_client.rs`, `end_to_end.rs`, `pty_smoke.rs` and the unit tests of `$CR/src/view/overlay.rs`, the paths the Files list names.
 - [ ] CHK-030 [P2] `scratch/` holds only working notes and no doc links into it.
 <!-- /ANCHOR:file-org -->
 
@@ -218,9 +220,9 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 10 | 0 of 10 done |
-| REQ rows | 7 | 0 of 7 done |
-| Acceptance rows | 12 | 0 of 12 done |
+| Tasks | 11 | 0 of 11 done |
+| REQ rows | 23 | 0 of 23 done |
+| Acceptance rows | 28 | 0 of 28 done |
 
 **Verification Date**: 2026-11-29
 <!-- /ANCHOR:summary -->

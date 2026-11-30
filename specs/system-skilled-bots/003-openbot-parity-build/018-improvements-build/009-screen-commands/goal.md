@@ -41,7 +41,7 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | New keys `/`, `r`, `j`, `k`, `?`, and `Enter` on Activity and Routines are listed in `design/key-map-delta.md`. That delta is superseded by the parity key map (Q042). It follows the approved parity key map and interaction spec of `016.004`. The crate wave opens only when the parity key map holds a row `\| **Approved** \| Met \|`. Where the parity key map differs, it wins. |
+| D1 | The keys are the ones `016.004`'s `design/key-map.md` lists, and that file replaces the planned `design/key-map-delta.md`, which stays unchanged as the record of Q040. This child binds the keys of its parity rows: `/` and `Ctrl+P` open the command menu, `?` opens help, `j` and `k` move a list, `Ctrl+C` and `Ctrl+D` take two presses. `Ctrl+L`, `Ctrl+Z`, `Ctrl+U`, `Ctrl+J`, `Left`, `Right`, `Home` and `End` are new. `r` and `Enter` on Activity and Routines are not bound, and the row filter is the menu command `filter <text>`, by section 6 of that map. The crate wave opens on its Approved row. |
 | D2 | Palette verbs call the existing `run`, `pause`, `resume`, `enable` and `disable` through the write worker, each behind a confirm line. It follows the approved parity key map and interaction spec of `016.004`. |
 | D3 | The first-run page draws only when the repository has no bot. |
 | D4 | `bots chat <id> --list [--json]` is a read and stays open inside a bot run. |
@@ -54,13 +54,13 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `for t in io_12_ io_25_ io_30_ io_33_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
+- [ ] `for t in io_12_ io_25_ io_30_ io_33_ ui_02_ ui_07_ ui_17_ ui_09_ ui_26_ ui_27_ ui_32_ ui_20_ ui_15_ ui_18_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
 - [ ] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/evidence/review.md` prints nothing.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/acceptance-criteria.md` prints nothing.
-- [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`.
+- [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`. It passes today, since 016.004 merged as `7abc37ddf0d`, and it must still pass.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -77,7 +77,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017, 018.007, 018.008 and 016.004 have not merged. 016.004 is the approved Claude Code parity key map and interaction spec, which this child's screen work follows. 017 merged as `e96dc2fa237`. |
+| Depends on | Pending | 018.017, 018.003, 018.007 and 018.008 have not merged. 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm, so the last criterion passes today. 017 merged as `e96dc2fa237`. |
 | Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
@@ -86,4 +86,5 @@ and findings belong here.
 | Item | Note |
 |------|------|
 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
+| Eleven parity rows join on 2026-11-30 | Section 8 step 3 of `016.004`'s `design/interaction-spec.md` gives this child UI-02, UI-07, UI-17, UI-09, UI-26, UI-27, UI-32, UI-20, UI-19, UI-15 and UI-18. `016.004`'s `design/key-map.md` replaces the planned delta, and `r` and `Enter` on Activity and Routines are not bound. The P0 rows' tests join the crate loop of criterion 1. UI-19 is P1, because its rule lets it wait |
 <!-- /ANCHOR:log -->

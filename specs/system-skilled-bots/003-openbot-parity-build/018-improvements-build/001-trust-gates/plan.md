@@ -56,7 +56,7 @@ Three paths let someone other than the operator shape a run, or let an operator 
 - [ ] `Base: <sha>` is written in implementation-summary.md
 
 ### Definition of Done
-- [ ] Every row has a named test and every one of those tests passes, the `io_01_` crate test included
+- [ ] Every row has a named test and every one of those tests passes, the `io_01_`, `ui_05_`, `ui_03_` and `ui_04_` crate tests included
 - [ ] The runtime test suite and the type check pass
 - [ ] The screen crate's format check, lint and tests pass
 - [ ] Each write verb is refused `child-write-refused` inside a bot run
@@ -79,9 +79,10 @@ Transport-edge policy gate
 - **`channel-telegram.ts`, `channel-slack.ts`, `channel-whatsapp.ts` and `channel-signal.ts`**: each calls the gate before its `enqueueFromCheckout(` call, and a refusal queues nothing and sends reply `M14`.
 - **`dispatch.ts`**: holds `REQUEST_UNTRUSTED_LABEL`, which wraps the request text of every queued request whose `source` is not `answer`.
 - **`request-record.ts`**: holds `renderEventFields(fields, allowList)`, the only way an event field reaches a prompt.
-- **`$CR/src/view/overlay.rs`**: wraps the question and its options to the panel width and scrolls. It follows the approved parity key map and interaction spec of `016.004`.
-- **`$CR/src/keys.rs`**: the movement keys the overlay context already binds, with no key added.
-- **`$CR/tests/answer_flow.rs`**: the `io_01_` test.
+- **`$CR/src/view/overlay.rs`**: draws the prompt's numbered list with its `❯` cursor and `Type an answer…` row, then wraps it to the panel width and scrolls it, rows UI-05, UI-03 and UI-04. It builds to the approved parity key map and interaction spec of `016.004`.
+- **`$CR/src/keys.rs`**: the prompt keys `016.004`'s `design/key-map.md` lists for UI-05, UI-03 and UI-04. D6 is superseded, so this child adds keys.
+- **`$CR/src/state.rs`**: the prompt's cursor and the row a digit or `Enter` picks.
+- **`$CR/tests/answer_flow.rs`**: the `io_01_`, `ui_05_`, `ui_03_` and `ui_04_` tests.
 - **The four runtime tests `channel-link`, `channel-conformance`, `dispatch` and `request-record`**: one named test per row, in `$RT/tests`.
 - **`$P/contracts/prompt-sections.md`**: names `REQUEST_UNTRUSTED_LABEL`.
 
@@ -103,13 +104,13 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `channel-terminal.ts` | Consumer of `enqueueFromCheckout(`, not gated because its actor is the OS user | unchanged | REQ-002 covers the four chat transports only |
 | `dispatch.ts` | Producer: `REQUEST_UNTRUSTED_LABEL` wraps the request text of every queued request whose `source` is not `answer` | update | REQ-004: `vt dispatch.vitest.ts WF-01` prints `1` |
 | `request-record.ts` | Producer: `renderEventFields` is the only way an event field reaches a prompt | update | REQ-005: `vt request-record.vitest.ts WF-01` prints `1` |
-| `$CR/src/view/overlay.rs` and `$CR/src/keys.rs` | Producer: the overlay wraps to the panel width and scrolls with keys the context already binds | update | REQ-006: `ct io_01_` prints at least `1` |
+| `$CR/src/view/overlay.rs`, `$CR/src/keys.rs` and `$CR/src/state.rs` | Producer: the prompt draws the numbered list, wraps to the panel width and scrolls with the keys of the parity key map | update | REQ-006: `ct io_01_` prints at least `1`. REQ-008 to REQ-010: `ct ui_05_`, `ct ui_03_` and `ct ui_04_` each print at least `1` |
 | `$P/contracts/prompt-sections.md` | Consumer: the contract page that must name the label | update | REQ-007: `rg -c 'REQUEST_UNTRUSTED_LABEL' $P/contracts/prompt-sections.md` prints `1` |
 
 Required inventories:
 - Same-class producers: `rg -n 'enqueueFromCheckout\(' $RT/lib/channel-*.ts` lists the five call sites, and the four chat transports are the ones that take the gate.
 - Consumers of changed symbols: `rg -n 'mayStartFromChat|REQUEST_UNTRUSTED_LABEL|renderEventFields' $RT/lib $RT/tests $P/contracts --glob '*.ts' --glob '*.md'`.
-- Matrix axes: transport (Telegram, Slack, WhatsApp, Signal, terminal), actor (on the roster, off the roster), request source (`answer`, `clickup`), event field (on the allow-list, off it), question length (short, 400 characters) and panel width (80 by 24, wider). REQ-001 to REQ-006 carry the required rows.
+- Matrix axes: transport (Telegram, Slack, WhatsApp, Signal, terminal), actor (on the roster, off the roster), request source (`answer`, `clickup`), event field (on the allow-list, off it), question length (short, 400 characters) and panel width (80 by 24, wider). REQ-001 to REQ-006 and REQ-008 to REQ-010 carry the required rows.
 - Algorithm invariant: no request is queued from a chat unless `mayStartFromChat` returns true, and no event field text reaches a prompt except through `renderEventFields` against the allow-list. Adversarial cases are an actor removed from the roster, an event field named like an allow-listed one and a 400-character question at 80 by 24.
 <!-- /ANCHOR:affected-surfaces -->
 
@@ -123,7 +124,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 3 | T001 gate, unlink, lock. T002 its tests. T003 label and `renderEventFields`. T004 their tests. T005 overlay wrap and scroll. T006 its tests | REQ-001 to REQ-006 |
+| W1 | 3 | T001 gate, unlink, lock. T002 its tests. T003 label and `renderEventFields`. T004 their tests. T005 the prompt's list, typed-answer row, wrap and scroll. T006 their tests | REQ-001 to REQ-006 and REQ-008 to REQ-010 |
 | W2 | 2 | T007 `prompt-sections.md`. Z1, which starts only after 018.015 has merged, because both write catalog, playbook and `runtime/lib/README.md` pages | REQ-007 |
 | W3 to W5 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 <!-- /ANCHOR:phases -->
@@ -142,9 +143,12 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | REQ-005 | `$RT/tests/request-record.vitest.ts` | A top-level `describe('WF-01 ...')` | `vt request-record.vitest.ts WF-01` prints `1` |
 | REQ-006 | `$CR/tests/answer_flow.rs` | A Rust test named `io_01_...` | `ct io_01_` prints at least `1` |
 | REQ-007 | `$P/contracts/prompt-sections.md` | No test, the contract page names the label | `rg -c 'REQUEST_UNTRUSTED_LABEL' $P/contracts/prompt-sections.md` prints `1` |
+| REQ-008 | `$CR/tests/answer_flow.rs` | A Rust test named `ui_05_...` | `ct ui_05_` prints at least `1` |
+| REQ-009 | `$CR/tests/answer_flow.rs` | A Rust test named `ui_03_...` | `ct ui_03_` prints at least `1` |
+| REQ-010 | `$CR/tests/answer_flow.rs` | A Rust test named `ui_04_...` | `ct ui_04_` prints at least `1` |
 
 Whole-gate checks:
-- Rows tested: `rows_tested IO-02 WF-01` prints nothing, the vitest filter prints `1` and `ct io_01_` prints at least `1`.
+- Rows tested: `rows_tested IO-02 WF-01` prints nothing, the vitest filter prints `1` and `ct io_01_`, `ct ui_05_`, `ct ui_03_` and `ct ui_04_` each print at least `1`.
 - Runtime suite and type check: `cd $RT && npm test && npm run typecheck` exits 0.
 - Screen crate: `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
 - Child-write bar: `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
@@ -162,7 +166,7 @@ Whole-gate checks:
 |------------|------|--------|-------------------|
 | 017 merged | Internal | Yellow | Supplies the merged 017 state, where the two guides exist. The child cannot start until it merges |
 | 018.017 merged | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds. The child cannot start until it merges |
-| 016.004 | Internal | Yellow | The approved Claude Code parity key map and interaction spec, which this child's screen work follows. The child cannot start until the map is approved |
+| 016.004 | Internal | Green | The approved Claude Code parity key map and interaction spec, which this child's screen work follows. The child cannot start until the map is approved. Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm |
 | `npm` in `$RT` | Tool | Green | The runtime tests and the type check cannot run |
 | `cargo` | Tool | Green | The crate's format check, lint and `io_01_` test cannot run |
 <!-- /ANCHOR:dependencies -->
@@ -173,7 +177,7 @@ Whole-gate checks:
 ## 7. ROLLBACK PLAN
 
 - **Trigger**: A row test fails after merge, the gate refuses a chat line from an actor still on the roster, or the overlay drops a word at 80 by 24.
-- **Procedure**: Revert this child's commits in reverse order, newest first. A refusal queues nothing, the overlay adds no key and the label changes prompt text only, so no stored record, key map or roster file needs repair.
+- **Procedure**: Revert this child's commits in reverse order, newest first. A refusal queues nothing, a revert of the prompt's crate code restores today's key map and the label changes prompt text only, so no stored record or roster file needs repair.
 <!-- /ANCHOR:rollback -->
 
 ---

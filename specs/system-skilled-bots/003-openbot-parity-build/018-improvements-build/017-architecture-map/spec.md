@@ -45,7 +45,7 @@ This is **Phase 17** of the 018 improvements build, a phase parent with nineteen
 
 **Dependencies**:
 - `017-user-and-install-guides` merged into `system-skilled-bots`, because the two guides and their link lines in `README.md` and `SKILL.md` are the surface it sits beside.
-- `016-improvement-research/004-claude-code-ui-parity` merged into `system-skilled-bots`, with its `design/interaction-spec.md` and `design/key-map.md`, because D7 reads both. W19 waits for it.
+- `016-improvement-research/004-claude-code-ui-parity` merged into `system-skilled-bots`, with its `design/interaction-spec.md` and `design/key-map.md`, because D7 reads both. It merged as `7abc37ddf0d`, so W19's wait on it is met.
 
 **Deliverables**:
 - `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `.skilled/skills/system-skilled-bots/assets/architecture-map.html`, both new and written by Fable 5.2 high.
@@ -214,7 +214,7 @@ None. Every requirement above is P0.
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | `017-user-and-install-guides` merged into `system-skilled-bots`, because the two guides and their link lines in `README.md` and `SKILL.md` are the surface it sits beside | There would be no guide surface to sit beside, and the link lines of REQ-009 would have no neighbour | W19 waits for that merge, and T001 confirms it and writes `Base:` before any file is written |
-| Dependency | `016-improvement-research/004-claude-code-ui-parity` merged into `system-skilled-bots`, with its `design/interaction-spec.md` and `design/key-map.md`, because D7 reads both | D7 could not read the interaction spec or the key map, so the plan-conflict rows would have no source | W19 waits for that merge, and T001 confirms it and writes `Base:` before any file is written |
+| Dependency | `016-improvement-research/004-claude-code-ui-parity` merged into `system-skilled-bots`, with its `design/interaction-spec.md` and `design/key-map.md`, because D7 reads both | D7 could not read the interaction spec or the key map, so the plan-conflict rows would have no source | Met: it merged as `7abc37ddf0d`. T001 confirms it and writes `Base:` before any file is written |
 | Risk | 017's live checks break after the refresh | Med | 018 D8. The parent reads 017's stored rows, never its commands |
 | Risk | A Vibe worker invents a line or flag | Med | Z2 and each child's row tests. Briefs name the exact REQ text |
 <!-- /ANCHOR:risks -->

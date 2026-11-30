@@ -46,7 +46,7 @@ Frozen choices. Changing one is an amendment.
 | D3 | Roster writes hold the lock that `links.json` writes hold. |
 | D4 | `REQUEST_UNTRUSTED_LABEL` in `dispatch.ts` wraps the request text of every queued request whose `source` is not `answer`. Its wording copies the second sentence of `MEMORY_LABEL`. |
 | D5 | `renderEventFields(fields, allowList)` in `request-record.ts` is the only way an event field reaches a prompt. |
-| D6 | The overlay wraps to the panel width and scrolls with movement keys its context already binds. No key is added. It follows the approved parity key map and interaction spec of `016.004`. |
+| D6 | Superseded on 2026-11-30 by section 7 of `016.004`'s `design/interaction-spec.md`, which finds that the prompt's context binds no movement key today, so UI-04 adds `PgUp` and `PgDn`. The prompt builds UI-05, UI-03 and UI-04 in that order and binds only the keys `016.004`'s `design/key-map.md` lists for them: `Up`, `Down` and `Enter` in list mode, `1` to `9` in both shapes, `t` on a choice item too, plus `PgUp` and `PgDn`. The crate unit opens on that map's Approved row. |
 
 <!-- /ANCHOR:directive -->
 
@@ -56,7 +56,7 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `for r in IO-02 WF-01; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(IO-02|WF-01) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`, and `for t in io_01_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
+- [ ] `for r in IO-02 WF-01; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(IO-02|WF-01) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`, and `for t in io_01_ ui_05_ ui_03_ ui_04_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
 - [ ] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
 - [ ] `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
@@ -79,7 +79,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/001-trust-gates` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017 has not merged. 016.004 is also pending: the approved Claude Code parity key map and interaction spec, which this child's screen work follows. 017 merged as `e96dc2fa237`. |
+| Depends on | Pending | 018.017 has not merged. 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm. 017 merged as `e96dc2fa237`. |
 | Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
@@ -88,5 +88,6 @@ and findings belong here.
 | Item | Note |
 |------|------|
 | `ct io_01_` is joined to S1 | A child goal holds three to seven criteria (`check-goal.cjs` `criteria-count`), and the plan listed eight |
+| D6 is superseded on 2026-11-30 | Section 7 of `016.004`'s `design/interaction-spec.md`, under "Where the rules differ from the 018 plan", gives this child UI-05, UI-03 and UI-04, which add prompt keys. Their tests join the crate loop of criterion 1 |
 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 <!-- /ANCHOR:log -->

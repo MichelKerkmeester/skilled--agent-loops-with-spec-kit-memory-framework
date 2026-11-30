@@ -69,20 +69,36 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-003 | REQ-003 | Given an answer that timed out, When the screen draws it, Then it shows the exact `bots answer` command to re-run | `ct io_16_f105` prints at least `1` | Unmet | - |
 | AC-004 | REQ-004 | Given the screen cases F030, F109 and F108, When each is drawn, Then each behaves as its finding requires | `ct io_16_f030` prints at least `1`, `ct io_16_f109` prints at least `1`, `ct io_16_f108` prints at least `1` | Unmet | - |
 | AC-005 | REQ-005 | Given `--ascii`, When the screen draws, Then every byte is below 0x80 and no frame part hides between 24 by 8 and 80 by 24 | `ct io_32_f114` prints at least `1`, `ct io_32_f113` prints at least `1` | Unmet | - |
-| AC-006 | REQ-006 | Given the README, When its flags table is read, Then it lists all five flags | V-006 below prints `5` (it prints `2` today) | Unmet | - |
+| AC-006 | REQ-006 | Given the README, When its flags table is read, Then it lists all six flags, `--bell` among them | V-006 below prints `6` (it prints `2` today) | Unmet | - |
 | AC-007 | REQ-007 | Given `channel-whatsapp.ts`, When it is read, Then the stale comment is gone | `rg -c 'This build sends nothing' $RT/lib/channel-whatsapp.ts` prints nothing (it prints `1` today) | Unmet | - |
 | AC-008 | Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
 | AC-009 | Gate | Given the screen crate, When format, lint and tests run, Then all three pass | `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Unmet | - |
 | AC-010 | Gate | Given the manual testing playbook, When its validator runs, Then it passes with 58 scenarios and no violation | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
 | AC-011 | Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-012 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+| AC-013 | REQ-008 | Given a choice item and a decision item at 80 by 24, When each prompt opens, Then the choice item is titled `Question` and the decision item `Approval` | `ct ui_21_` prints at least `1`. It fails today, because no `ui_21_` test exists | Unmet | - |
+| AC-014 | REQ-009 | Given the Chat tab in typing mode at 80 by 24, When the composer draws with and without `--ascii`, Then it sits between two rules titled with the bot id and under `--ascii` every byte is below 0x80 | `ct ui_25_` prints at least `1`. It fails today, because no `ui_25_` test exists | Unmet | - |
+| AC-015 | REQ-010 | Given a 200-character draft at 80 by 24, When the composer draws it, Then its first and its last word are both drawn in at most 5 rows | `ct ui_06_` prints at least `1`. It fails today, because no `ui_06_` test exists | Unmet | - |
+| AC-016 | REQ-011 | Given typing mode with an empty draft, When one character is typed, Then the hint `Enter sends` drawn before it is gone | `ct ui_22_` prints at least `1`. It fails today, because no `ui_22_` test exists | Unmet | - |
+| AC-017 | REQ-012 | Given typing mode at 80 by 24 with the draft `hi`, When the frame draws, Then the terminal cursor sits one cell after the `i` | `ct ui_01_` prints at least `1`. It fails today, because no `ui_01_` test exists | Unmet | - |
+| AC-018 | REQ-013 | Given two working rows and no error at 80 by 24, When the status row draws and a read then fails, Then it first names `2 working` and then draws the error line | `ct ui_29_` prints at least `1`. It fails today, because no `ui_29_` test exists | Unmet | - |
+| AC-019 | REQ-014 | Given a draft holding one zero-width space, When `Enter` sends it, Then the sent text lacks that character and the status row names one removed character | `ct ui_13_` prints at least `1`. It fails today, because no `ui_13_` test exists | Unmet | - |
+| AC-020 | REQ-015 | Given a send in flight at 80 by 24, When three ticks pass with and without `--ascii`, Then the working line reads `3s` and under `--ascii` every byte is below 0x80 | `ct ui_12_` prints at least `1`. It fails today, because no `ui_12_` test exists | Unmet | - |
+| AC-021 | REQ-016 | Given ten messages and the window paged up once at 80 by 24, When the transcript draws, Then its last row names the count of newer messages below the window | `ct ui_11_` prints at least `1`. It fails today, because no `ui_11_` test exists | Unmet | - |
+| AC-022 | REQ-017 | Given a fresh start and a transcript of two human messages, When `Up` is pressed in typing mode, Then the newer message is in the draft | `ct ui_14_` prints at least `1`. It fails today, because no `ui_14_` test exists | Unmet | - |
+| AC-023 | REQ-018 | Given the menu opened on Activity, When its entries draw and the filter `zzz` is typed, Then `Enter open` is not listed and the one line `Nothing matches zzz.` is drawn | `ct ui_08_` prints at least `1`. It fails today, because no `ui_08_` test exists | Unmet | - |
+| AC-024 | REQ-019 | Given the menu with eight entries at 80 by 24, When it opens, Then it draws more than 4 entries and the count `1 of 8` | `ct ui_23_` prints at least `1`. It fails today, because no `ui_23_` test exists | Unmet | - |
+| AC-025 | REQ-020 | Given the Chat tab at 30 columns, When the footer draws, Then its line 2 still holds `Ctrl+D exit` | `ct ui_24_` prints at least `1`. It fails today, because no `ui_24_` test exists | Unmet | - |
+| AC-026 | REQ-021 | Given `NO_COLOR` set to a value that is not empty and no flag, When the binary starts, Then every cell is drawn in the reset colour | `ct ui_28_` prints at least `1`. It fails today, because no `ui_28_` test exists | Unmet | - |
+| AC-027 | REQ-022 | Given `--bell` and an open count of 1, When a read raises it to 2 and the next read stays at 2, Then one bell byte 0x07 is written and the second read writes none | `ct ui_10_` prints at least `1`. It fails today, because no `ui_10_` test exists | Unmet | - |
+| AC-028 | REQ-023 | Given the pty test and one open item, When a read lands and the screen exits, Then the title holds `1` and exit restores the saved title | `ct ui_16_` prints at least `1`. It fails today, because no `ui_16_` test exists | Unmet | - |
 
 The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
-**V-006.** The README flags table lists all five flags, and it prints `5` (it prints `2` today).
+**V-006.** The README flags table lists all six flags, `--bell` among them, and it prints `6` (it prints `2` today).
 
 ```bash
-rg -c '^\| `--(repo|skilled-tree|mono|ascii|version)' $CR/README.md
+rg -c '^\| `--(repo|skilled-tree|mono|ascii|version|bell)' $CR/README.md
 ```
 
 ### Status values

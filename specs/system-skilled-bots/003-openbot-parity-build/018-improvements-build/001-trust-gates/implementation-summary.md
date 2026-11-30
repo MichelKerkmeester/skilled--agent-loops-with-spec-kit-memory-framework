@@ -11,7 +11,7 @@ _memory:
     last_updated_at: "2026-11-29T18:40:56Z"
     last_updated_by: "018-plan-writer"
     recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017, 016.004 and 017 have merged"
+    next_safe_action: "Build from tasks.md T000 once 018.017 has merged. 016.004 and 017 have merged"
     blockers: []
     key_files: []
     session_dedup:
@@ -58,7 +58,7 @@ Three paths let someone other than the operator shape a run, or let an operator 
 |------|--------|---------|
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts`, `channel-telegram.ts`, `channel-slack.ts`, `channel-whatsapp.ts`, `channel-signal.ts`, `dispatch.ts`, `request-record.ts` | Planned | Roster gate, untrusted label and allow-list renderer |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-link.vitest.ts`, `channel-conformance.vitest.ts`, `dispatch.vitest.ts`, `request-record.vitest.ts` | Planned | One named test per row |
-| `.skilled/crates/bots-tui/src/view/overlay.rs`, `.skilled/crates/bots-tui/src/keys.rs`, `.skilled/crates/bots-tui/tests/answer_flow.rs` | Planned | Overlay wrap and scroll, with the `io_01_` test |
+| `.skilled/crates/bots-tui/src/view/overlay.rs`, `.skilled/crates/bots-tui/src/keys.rs`, `.skilled/crates/bots-tui/src/state.rs`, `.skilled/crates/bots-tui/tests/answer_flow.rs` | Planned | The prompt's numbered list, typed-answer row, wrap and scroll, with the `io_01_`, `ui_05_`, `ui_03_` and `ui_04_` tests |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/prompt-sections.md` | Planned | Names `REQUEST_UNTRUSTED_LABEL` |
 <!-- /ANCHOR:what-built -->
 
@@ -96,7 +96,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Roster writes hold the lock that `links.json` writes hold | Two roster writes at once both land |
 | `REQUEST_UNTRUSTED_LABEL` in `dispatch.ts` wraps the request text of every queued request whose `source` is not `answer` | Its wording copies the second sentence of `MEMORY_LABEL` |
 | `renderEventFields(fields, allowList)` in `request-record.ts` is the only way an event field reaches a prompt | One path means a field off the allow-list never appears in the rendered text |
-| The overlay wraps to the panel width and scrolls with movement keys its context already binds. It follows the approved parity key map and interaction spec of `016.004` | No key is added, because the overlay's context already binds the movement keys it scrolls with |
+| D6 is superseded by section 7 of `016.004`'s `design/interaction-spec.md`. The prompt builds UI-05, UI-03 and UI-04 and binds the keys `016.004`'s `design/key-map.md` lists for them | The prompt's context binds no movement key today, so wrap and scroll need `PgUp` and `PgDn`, and the numbered list needs its cursor keys |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -116,7 +116,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 1. **The line estimate.** The Level 2 rating rests on an inferred estimate of about 270 lines with tests, not a measurement. The diff size after the build confirms or corrects it.
 2. **The terminal transport's actor.** D1 leaves `channel-terminal.ts:357` ungated because its header says a line is answered with the OS user as the actor, which is the operator. That is a reading of a header comment, not a test. A test that shows the terminal transport's actor is the OS user confirms it.
-3. **The overlay's movement keys.** D6 scrolls with movement keys the overlay's context already binds and adds no key. The risk row says the worker stops and the key is raised against the parity key map of 016.004 if the overlay has no free movement key. Reading `keys.rs` at build time, or the `io_01_` test, confirms it.
+3. **The prompt's keys.** D6 is superseded, so the prompt binds the keys `016.004`'s `design/key-map.md` lists for UI-05, UI-03 and UI-04. That map's approval is an AUTO-DECISION the operator is to confirm. The `ui_05_`, `ui_03_` and `ui_04_` tests confirm the keys at build time.
 <!-- /ANCHOR:limitations -->
 
 ---

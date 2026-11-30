@@ -68,9 +68,10 @@ Approval-owned install and grant
 - **`$RT/lib/needs-you.ts`**: the ladder rung reads the grant store before an item asks (D4)
 - **`$RT/lib/state-root.ts`**: a grant store under the state root (D4)
 - **`$B`**: `bots grants list [--json]` and `bots grants revoke <grant-id>`, both refused inside a bot run (D4, REQ-007)
-- **`$CR/src/keys.rs`**: the numbered grant option (D4)
-- **`$CR/src/view/overlay.rs`**: the numbered grant option, naming the kind, the bot and the expiry (D4, REQ-008)
-- **`$CR/tests/answer_flow.rs`**: the crate test for the numbered grant option (REQ-008)
+- **`$CR/src/keys.rs`**: the confirm mode of the grant row, with no letter key (D4, UI-30)
+- **`$CR/src/state.rs`** and **`$CR/src/model.rs`**: the grant an item carries, its confirm line and the row a digit or `Enter` picks (UI-30)
+- **`$CR/src/view/overlay.rs`**: the grant row and its confirm line, naming the kind, the bot and the expiry (D4, REQ-008, REQ-009)
+- **`$CR/tests/answer_flow.rs`**: the crate tests for the grant row (REQ-008, REQ-009)
 - **`$RT/tests/skill-proposal.vitest.ts`, `answer.vitest.ts` and `approval-ladder.vitest.ts`**: the row tests for REQ-001, REQ-002, REQ-004, REQ-005 and REQ-006
 - **`$P/contracts/records.md`**: the grant record
 - **`$P/contracts/refusals.md`**: `grant-expiry-required` and `grant-expiry-over-cap` (D4)
@@ -93,8 +94,8 @@ On approval `skill-proposal.ts` writes the draft to its skill folder and `skills
 | `$RT/lib/answer.ts` | Owns `--scope always --expires <hours>` and the two expiry refusals (D4) | update | REQ-005 |
 | `$RT/lib/approval-ladder.ts` and `$RT/lib/needs-you.ts` | Own the ladder rung that reads the grant store (D4) | update | REQ-004 |
 | `$B` | Owns `bots grants list [--json]` and `bots grants revoke <grant-id>` and their refusal inside a bot run (D4) | update | REQ-007 |
-| `$CR/src/keys.rs` and `$CR/src/view/overlay.rs` | Own the numbered grant option (D4) | update | REQ-008 |
-| `$CR/tests/answer_flow.rs` | Reads the numbered grant option (REQ-008) | update | REQ-008 |
+| `$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/model.rs` and `$CR/src/view/overlay.rs` | Own the grant row and its confirm line (D4, UI-30) | update | REQ-008, REQ-009 |
+| `$CR/tests/answer_flow.rs` | Reads the grant row (REQ-008, REQ-009) | update | REQ-008, REQ-009 |
 | `$P/contracts/records.md` | Reads the grant record (D4) | update | REQ-006 |
 | `$P/contracts/refusals.md` | Reads `grant-expiry-required` and `grant-expiry-over-cap` (D4) | update | REQ-005 |
 | `$F/decision-record.md` | Reads the recorded answer, the scope, the cap and the defaults (D2, D3) | update | REQ-003 |
@@ -118,7 +119,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 |---|---|---|---|
 | W1 | 2 | T001 write the IO-31 decision record from Q040, with the `**Scope**` row, the cap and the defaults, asking nothing. T002 `skill-proposal.ts`, `skills.ts` and tests | REQ-001, REQ-002, REQ-003 |
 | W2 | 2 | T003 `answer.ts` and `bots.cjs` (IO-29). T004 grant store in `state-root.ts` and the ladder rung in `approval-ladder.ts` and `needs-you.ts`, with tests | REQ-004 |
-| W3 | 3 | T005 `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, with tests. T006 the numbered grant option in `keys.rs` and `view/overlay.rs`, with a crate test. T007 contracts and Z1 | REQ-005 to REQ-008, S3 |
+| W3 | 3 | T005 `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, with tests. T006 the grant row of UI-30 with its confirm line, with crate tests. T007 contracts and Z1 | REQ-005 to REQ-009, S3 |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 <!-- /ANCHOR:phases -->
 
@@ -137,10 +138,11 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | REQ-006 | `$RT/tests/approval-ladder.vitest.ts` | `IO-31 revoke ...` | vitest |
 | REQ-007 | `$B` | `grants list` and `grants revoke x` under `SKILLED_BOT_RUN_ID=x` | the CLI, through the goal's refusal loop |
 | REQ-008 | `$CR/tests/answer_flow.rs` | `io_31_...` | cargo |
+| REQ-009 | `$CR/tests/answer_flow.rs` | `ui_30_...` | cargo |
 
-Each `vt` check prints `1` and `ct io_31_` prints at least `1`. The whole-gate checks the goal names:
+Each `vt` check prints `1` and `ct io_31_` and `ct ui_30_` each print at least `1`. The whole-gate checks the goal names:
 
-- `for r in IO-29 IO-31; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(IO-29|IO-31) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`, and `rg -c -i '^\| \*\*Scope\*\* \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md` prints `1`.
+- `for r in IO-29 IO-31 UI-30; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(IO-29|IO-31) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`, and `rg -c -i '^\| \*\*Scope\*\* \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md` prints `1`.
 - `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
 - `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
 - `bash -c 'for v in "run x" drain "grants list" "grants revoke x" "grants revoke" "answer x yes --scope always"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `6`.
@@ -161,7 +163,7 @@ Each `vt` check prints `1` and `ct io_31_` prints at least `1`. The whole-gate c
 | `018.009` `009-screen-commands` | Internal | Yellow | The screen commands the numbered prompt joins are not there yet (D4) |
 | `018.012` `012-channel-messages` | Internal | Yellow | The answered prompt that says so in place is not there, so the ladder rung has no item to read before it asks (D4) |
 | `018.017` `017-architecture-map` | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds |
-| `016.004` `004-claude-code-ui-parity` | Internal | Yellow | The approved Claude Code parity key map and interaction spec, which this child's screen work follows |
+| `016.004` `004-claude-code-ui-parity` | Internal | Green | The approved Claude Code parity key map and interaction spec, which this child's screen work follows. Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm |
 | `npm` in `$RT` | Internal | Green | The runtime tests and the type check cannot run |
 | `cargo` in `$CR` | Internal | Green | The crate test for the numbered grant option cannot run, so REQ-008 has no proof |
 <!-- /ANCHOR:dependencies -->
@@ -196,7 +198,7 @@ Each `vt` check prints `1` and `ct io_31_` prints at least `1`. The whole-gate c
 |-------|------------|--------|
 | 018.001 | 018.017, 017 merged and 016.004 approved | 018.003, 018.006, 018.007, 018.010, 018.013 and 018.018 |
 | 018.008 | 018.017, 018.004 and 018.007 | 018.009, 018.010, 018.011, 018.012 and 018.013 |
-| 018.009 | 018.017, 018.007, 018.008 and 016.004 approved | 018.010, 018.013 and 018.019 |
+| 018.009 | 018.017, 018.003, 018.007, 018.008 and 016.004 approved | 018.010, 018.013 and 018.019 |
 | 018.012 | 018.017, 018.007, 018.008 and 018.011 | 018.013 and 018.018 |
 | 018.013 | 018.017, 018.001, 018.008, 018.009, 018.012 and 016.004 approved | 018.014 and 018.018 |
 | 018.014 | 018.017, 018.010, 018.011 and 018.013 | 018.018 |

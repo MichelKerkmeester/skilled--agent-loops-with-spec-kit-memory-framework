@@ -71,7 +71,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-005 | REQ-005 | Given `--scope always`, When it runs with no `--expires`, Then it is refused `grant-expiry-required`, and `--expires 25` is refused `grant-expiry-over-cap` | `vt answer.vitest.ts "IO-31 expiry"` prints `1` | Unmet | - |
 | AC-006 | REQ-006 | Given a live grant, When `bots grants list` runs, Then it prints the grant with its bot, kind and expiry, and after `bots grants revoke <grant-id>` the next item asks again | `vt approval-ladder.vitest.ts "IO-31 revoke"` prints `1` | Unmet | - |
 | AC-007 | REQ-007 | Given a bot run marker, When `bots grants list` or `bots grants revoke` runs inside it, Then each is refused | V-007 below prints `4` | Unmet | - |
-| AC-008 | REQ-008 | Given the numbered approval prompt, When the numbered grant option is chosen, Then it names the kind, the bot and the expiry before it grants, as the parity interaction spec lays out | `ct io_31_` prints at least `1` | Unmet | - |
+| AC-008 | REQ-008 | Given the numbered approval prompt, When the grant row is picked by cursor or digit, Then it names the kind, the bot and the expiry and opens a confirm line before it grants, and no letter key picks it | `ct io_31_` prints at least `1` | Unmet | - |
 | AC-009 | REQ: Gate | Given the rows of this phase, When their tests run, Then each row has a named test and every one passes | V-S1 below prints `1` and no `no test for` line | Unmet | - |
 | AC-010 | REQ: Gate | Given the runtime, When its whole test suite and type check run, Then both pass | `cd $RT && npm test && npm run typecheck` exits 0 | Unmet | - |
 | AC-011 | REQ: Gate | Given the screen crate, When format, lint and tests run, Then all three pass | `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Unmet | - |
@@ -79,6 +79,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-013 | REQ: Gate | Given the manual testing playbook, When its validator runs, Then it passes with 58 scenarios and no violation | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
 | AC-014 | REQ: Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
 | AC-015 | REQ: Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+| AC-016 | REQ-009 | Given one decision item with a grant and one without, When each prompt opens and row 2 is picked on the first, Then the item without a grant draws no grant row and the other names the kind, the bot and the expiry and opens a confirm line before any approval is sent | `ct ui_30_` prints at least `1`. It fails today, because no `ui_30_` test exists | Unmet | - |
 
 The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
@@ -91,7 +92,7 @@ bash -c 'for v in "grants list" "grants revoke x" "grants revoke" "answer x yes 
 **V-S1.** It checks that each row of this phase has a named test and that every one passes, and it prints `1` with no `no test for` line.
 
 ```bash
-rows_tested IO-29 IO-31; (cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-29|IO-31) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')
+rows_tested IO-29 IO-31 UI-30; (cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-29|IO-31) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')
 ```
 
 **V-S4.** It checks that each write verb is refused inside a bot run, and it prints `6`.

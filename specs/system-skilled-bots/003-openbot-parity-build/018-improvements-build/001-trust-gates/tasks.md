@@ -72,8 +72,8 @@ F=$N/001-trust-gates
 - [ ] T002 [W1] [P] Its tests (`$RT/tests/channel-link.vitest.ts`, `$RT/tests/channel-conformance.vitest.ts`). Verify: REQ-002 `vt channel-conformance.vitest.ts IO-02` prints `1`, and REQ-003 `vt channel-link.vitest.ts "IO-02 unlink"` and `vt channel-link.vitest.ts "IO-02 roster lock"` each print `1`.
 - [ ] T003 [W1] [P] Label and `renderEventFields` (`$RT/lib/dispatch.ts`, `$RT/lib/request-record.ts`). Verify: REQ-004 `vt dispatch.vitest.ts WF-01` prints `1`.
 - [ ] T004 [W1] [P] Their tests (`$RT/tests/dispatch.vitest.ts`, `$RT/tests/request-record.vitest.ts`). Verify: REQ-005 `vt request-record.vitest.ts WF-01` prints `1`.
-- [ ] T005 [W1] [P] Overlay wrap and scroll (`$CR/src/view/overlay.rs`, `$CR/src/keys.rs`). It follows the approved parity key map and interaction spec of `016.004`. Verify: REQ-006 `ct io_01_` prints at least `1`.
-- [ ] T006 [W1] [P] Its tests (`$CR/tests/answer_flow.rs`). Verify: REQ-006 `ct io_01_` prints at least `1`, the test T006 writes.
+- [ ] T005 [W1] [P] The prompt's numbered list, then its typed-answer row, then its wrap and scroll, rows UI-05, UI-03 and UI-04 in that order (`$CR/src/view/overlay.rs`, `$CR/src/keys.rs`, `$CR/src/state.rs`). It builds to section 7 of `016.004`'s `design/interaction-spec.md` and binds only the keys `016.004`'s `design/key-map.md` lists for them. Verify: REQ-006 `ct io_01_` prints at least `1`, and REQ-008 to REQ-010 `ct ui_05_`, `ct ui_03_` and `ct ui_04_` each print at least `1`.
+- [ ] T006 [W1] [P] Its tests (`$CR/tests/answer_flow.rs`). Verify: REQ-006 `ct io_01_` prints at least `1`, and `ct ui_05_`, `ct ui_03_` and `ct ui_04_` each print at least `1`, the tests T006 writes.
 - [ ] T007 [W2] [P] `prompt-sections.md` (`$P/contracts/prompt-sections.md`). Verify: REQ-007 `rg -c 'REQUEST_UNTRUSTED_LABEL' $P/contracts/prompt-sections.md` prints `1`.
 <!-- /ANCHOR:phase-2 -->
 
@@ -95,7 +95,7 @@ F=$N/001-trust-gates
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 3 | T001 gate, unlink, lock. T002 its tests. T003 label and `renderEventFields`. T004 their tests. T005 overlay wrap and scroll. T006 its tests | REQ-001 to REQ-006 |
+| W1 | 3 | T001 gate, unlink, lock. T002 its tests. T003 label and `renderEventFields`. T004 their tests. T005 the prompt's list, typed-answer row, wrap and scroll. T006 their tests | REQ-001 to REQ-006 and REQ-008 to REQ-010 |
 | W2 | 2 | T007 `prompt-sections.md`. Z1, which starts only after 018.015 has merged, because both write catalog, playbook and `runtime/lib/README.md` pages. Z1 runs after T007 | REQ-007 |
 | W3 to W5 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 
@@ -108,7 +108,7 @@ The executor is Vibe `deepseek-flash` at max. A failed worker re-runs once on Vi
 
 The criteria in goal.md decide done. In helper form they are:
 
-- [ ] **S1** `rows_tested IO-02 WF-01` prints nothing, `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-02|WF-01) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1` and `ct io_01_` prints at least `1`.
+- [ ] **S1** `rows_tested IO-02 WF-01` prints nothing, `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-02|WF-01) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1` and `ct io_01_`, `ct ui_05_`, `ct ui_03_` and `ct ui_04_` each print at least `1`.
 - [ ] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
 - [ ] **S3** `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
 - [ ] **S4** `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
@@ -122,9 +122,9 @@ The criteria in goal.md decide done. In helper form they are:
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
 
-- **Specification**: `spec.md` holds the problem, the rows table, D1 to D6, REQ-001 to REQ-007 and the Measured Behavior block.
+- **Specification**: `spec.md` holds the problem, the rows table, D1 to D6, REQ-001 to REQ-010 and the Measured Behavior block.
 - **Plan**: `plan.md` holds the implementation phases, the quality gates, the testing strategy, the dependencies and the rollback plan.
-- **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-014, the rows that decide whether this phase may close.
+- **Acceptance**: `acceptance-criteria.md` holds AC-001 to AC-017, the rows that decide whether this phase may close.
 - **Goal**: `goal.md` holds the seven completion criteria that decide done.
 - **Parent packet**: `../spec.md` holds the 018 improvements build, its nineteen children and the build waves W19 to W34.
 - **Build spec**: `../../spec.md` holds the 003 openbot parity build, the phase parent that holds this packet.
@@ -156,7 +156,7 @@ Some checks below pass before the build by design. A doc guard reads this folder
 
 - [ ] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
 - [ ] CHK-004 [P0] 018.017 and 017 have merged and the five `enqueueFromCheckout(` call sites still read as the Measured Behavior block holds: `rg -n 'enqueueFromCheckout\(' $RT/lib/channel-*.ts` lists five lines
-- [ ] CHK-005 [P1] D6 adds no key, so `$CR/src/keys.rs` holds only the movement keys the overlay context already binds
+- [ ] CHK-005 [P1] D6 is superseded by the parity interaction spec, so the prompt keys in `$CR/src/keys.rs` are only the ones `016.004`'s `design/key-map.md` lists for UI-05, UI-03 and UI-04
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -178,6 +178,7 @@ Some checks below pass before the build by design. A doc guard reads this folder
 - [ ] CHK-010 [P0] Every row has a named test and every one passes: `rows_tested IO-02 WF-01` prints nothing, and `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-02|WF-01) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`
 - [ ] CHK-011 [P0] REQ-003 passes: `vt channel-link.vitest.ts "IO-02 unlink"` and `vt channel-link.vitest.ts "IO-02 roster lock"` each print `1`
 - [ ] CHK-012 [P0] REQ-006 passes: `ct io_01_` prints at least `1`
+- [ ] CHK-027 [P0] REQ-008 to REQ-010 pass: `ct ui_05_`, `ct ui_03_` and `ct ui_04_` each print at least `1`. These `ct` rows fail today, because no `ui_` test exists
 - [ ] CHK-013 [P1] Every acceptance row reads `Met` or `Waived`: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing
 <!-- /ANCHOR:testing -->
 
@@ -210,7 +211,7 @@ Some checks below pass before the build by design. A doc guard reads this folder
 
 - [ ] CHK-021 [P0] Z1 synced every page that quotes a changed printed line, flag or key: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`
 - [ ] CHK-022 [P0] REQ-007 holds, so `$P/contracts/prompt-sections.md` names `REQUEST_UNTRUSTED_LABEL`: `rg -c 'REQUEST_UNTRUSTED_LABEL' $P/contracts/prompt-sections.md` prints `1`
-- [ ] CHK-023 [P1] `spec.md` holds the seven REQ rows this task list verifies: `rg -c '^\| REQ-00[1-7] \|' $F/spec.md` prints `7`
+- [ ] CHK-023 [P1] `spec.md` holds the ten REQ rows this task list verifies: `rg -c '^\| REQ-0[01][0-9] \|' $F/spec.md` prints `10`
 <!-- /ANCHOR:docs -->
 
 ---
@@ -218,7 +219,7 @@ Some checks below pass before the build by design. A doc guard reads this folder
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-024 [P1] The phase changes only the fifteen files the Files list names, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them, which Z2's `git diff <Base>..HEAD` reads
+- [ ] CHK-024 [P1] The phase changes only the sixteen files the Files list names, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them, which Z2's `git diff <Base>..HEAD` reads
 - [ ] CHK-025 [P1] The four runtime tests and the crate test sit where the Files list puts them: `ls $RT/tests/channel-link.vitest.ts $RT/tests/channel-conformance.vitest.ts $RT/tests/dispatch.vitest.ts $RT/tests/request-record.vitest.ts $CR/tests/answer_flow.rs` exits 0. This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:file-org -->
 
@@ -230,8 +231,8 @@ Some checks below pass before the build by design. A doc guard reads this folder
 | Category | Total | Verified |
 |----------|-------|----------|
 | Tasks | 13 | 0 of 13 done |
-| REQ rows | 7 | 0 of 7 done |
-| Acceptance rows | 14 | 0 of 14 done |
+| REQ rows | 10 | 0 of 10 done |
+| Acceptance rows | 17 | 0 of 17 done |
 
 **Verification Date**: 2026-11-29
 <!-- /ANCHOR:summary -->

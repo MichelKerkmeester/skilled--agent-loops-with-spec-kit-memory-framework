@@ -41,11 +41,11 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | No key is added. |
+| D1 | No key is added. That holds for the sixteen parity rows too, as section 7 of `016.004`'s `design/interaction-spec.md` confirms. |
 | D2 | The picker selects by bot id. An in-flight send stays bound to the bot and conversation it was sent to. |
 | D3 | A payload without its envelope key is an error, never an empty list. A read cancelled at quit is not a timeout. The first poll draws no other checkout's rows. |
 | D4 | `--ascii` draws only bytes below 0x80. It follows the approved parity key map and interaction spec of `016.004`. |
-| D5 | A frame fixture changes only when a finding requires it, and then the packet copy changes in the same commit. |
+| D5 | A frame fixture changes only when a finding or a parity rule requires it, and then the packet copy changes in the same commit. |
 
 <!-- /ANCHOR:directive -->
 
@@ -55,13 +55,13 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `for t in io_06_ io_16_ io_32_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
+- [ ] `for t in io_06_ io_16_ io_32_ ui_21_ ui_25_ ui_06_ ui_22_ ui_01_ ui_29_ ui_13_ ui_12_ ui_11_ ui_14_ ui_08_ ui_23_ ui_24_ ui_28_ ui_10_ ui_16_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
 - [ ] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/evidence/review.md` prints nothing.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/acceptance-criteria.md` prints nothing.
-- [ ] `rg -c '^\| `--(repo|skilled-tree|mono|ascii|version)' .skilled/crates/bots-tui/README.md` prints `5`.
+- [ ] `rg -c '^\| `--(repo|skilled-tree|mono|ascii|version|bell)' .skilled/crates/bots-tui/README.md` prints `6`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -78,7 +78,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017 and 018.001 have not merged. 016.004 is also pending: the approved Claude Code parity key map and interaction spec, which this child's screen work follows. 017 merged as `e96dc2fa237`. |
+| Depends on | Pending | 018.017 and 018.001 have not merged. 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm. 017 merged as `e96dc2fa237`. |
 | Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
@@ -87,4 +87,5 @@ and findings belong here.
 | Item | Note |
 |------|------|
 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
+| Sixteen parity rows join on 2026-11-30 | Section 8 step 2 of `016.004`'s `design/interaction-spec.md` gives this child UI-21, UI-25, UI-06, UI-22, UI-01, UI-29, UI-13, UI-12, UI-11, UI-14, UI-08, UI-23, UI-24, UI-28, UI-10 and UI-16. Their tests join the crate loop of criterion 1, and `--bell` makes the README list six flags |
 <!-- /ANCHOR:log -->
