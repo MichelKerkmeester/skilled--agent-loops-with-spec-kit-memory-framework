@@ -1624,4 +1624,34 @@ describe('IO-05 skilled tree resolution', () => {
     expect(!result.ok && result.detail).toContain(missing);
     expect(!result.ok && result.detail).toContain('skilledTree');
   });
+
+  it('runs under the keyed tree when no flag is given', () => {
+    const world = botWorld();
+    const keyed = tempSkilledTree(true);
+    writeFileSync(join(world.checkoutRoot, 'bots', 'config.json'), JSON.stringify({ identity: IDENTITY, skilledTree: keyed }));
+    const run = spawnSync(process.execPath, [BOTS_CLI, 'run', 'manual-ok', '--repo', world.checkoutRoot], {
+      cwd: world.checkoutRoot,
+      env: world.env,
+      encoding: 'utf8',
+      timeout: 60_000,
+    });
+    expect(run.status, run.stderr).toBe(0);
+    expect(filesUnder(runRoot(keyed)).length).toBeGreaterThan(0);
+    expect(filesUnder(runRoot(world.skilledTree))).toEqual([]);
+  }, 120_000);
+
+  it('runs under the flag tree when both the key and the flag are set', () => {
+    const world = botWorld();
+    const keyed = tempSkilledTree(true);
+    writeFileSync(join(world.checkoutRoot, 'bots', 'config.json'), JSON.stringify({ identity: IDENTITY, skilledTree: keyed }));
+    const run = spawnSync(process.execPath, [BOTS_CLI, 'run', 'manual-ok', '--repo', world.checkoutRoot, '--skilled-tree', world.skilledTree], {
+      cwd: world.checkoutRoot,
+      env: world.env,
+      encoding: 'utf8',
+      timeout: 60_000,
+    });
+    expect(run.status, run.stderr).toBe(0);
+    expect(filesUnder(runRoot(world.skilledTree)).length).toBeGreaterThan(0);
+    expect(filesUnder(runRoot(keyed))).toEqual([]);
+  }, 120_000);
 });
