@@ -6,7 +6,7 @@ trigger_phrases:
   - "skilled-bot-creation routing"
 importance_tier: normal
 contextType: general
-version: 1.0.4.0
+version: 1.0.5.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -60,7 +60,7 @@ DEFAULT_RESOURCE_SEMANTICS = "fallback-only"
 UNKNOWN_FALLBACK_CHECKLIST = [
     "Name the bot id and the repository it belongs to",
     "Say whether this is a new bot or an edit to an existing one",
-    "Name the trigger kind: cron, queue, git-hook or manual",
+    "Name the trigger kind: cron, queue, git-hook, manual or event",
 ]
 
 INTENT_SIGNALS = {

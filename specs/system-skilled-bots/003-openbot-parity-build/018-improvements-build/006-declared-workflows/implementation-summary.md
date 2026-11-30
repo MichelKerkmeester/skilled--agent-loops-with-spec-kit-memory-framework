@@ -76,12 +76,12 @@ Base: afe33607c635d14e5f25215c5c313c38866d63d3
 
 T000 confirmed `018.017` (`aa8a3bbb016`), `018.001` (`9cf3ad843fa`) and `018.002` (`ba90ffa9651`) merged into `system-skilled-bots` before W1. On the base, `node .skilled/bin/bots.cjs workflow check` still prints `bots: unknown verb: workflow` and `TRIGGER_KINDS` still holds `cron`, `queue`, `git-hook` and `manual`, so the Measured Behavior gap shows.
 
-| Parked task | What frees it |
+| Parked task | What freed it |
 |-------------|---------------|
-| The `bot-definition.md` brief of T003 | `018.005` merged |
-| T006, the `bots.cjs` verb | The surface set reaching this unit |
-| T008, the contracts and `lib/README.md` | The surface set reaching this unit |
-| Z1 and Z5 | The surface set reaching this unit |
+| The `bot-definition.md` brief of T003 | `018.005` merged as `84336640200`, brought into this worktree as `d94aef618c7` |
+| T006, the `bots.cjs` verb | The surface set reaching this unit with that merge |
+| T008, the contracts and `lib/README.md` | The same |
+| Z1 and Z5 | The same |
 
 ### Deviations
 
@@ -97,6 +97,9 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 6 | T004 ran as three briefs on `bot-check.cjs`: the workflow scan, the step checks and the two advisories | `workflow.event-source-unknown`, `workflow.needs-unknown` and `workflow.needs-cycle` come from `parseWorkflow`, so they print from the scan brief. The third brief holds the queue advisories |
 | 7 | The `WF-03` tests so far prove the file shape through `parseWorkflow` and `readWorkflow` | The exit 0 and exit 1 of `bots workflow check` need the verb, which T006 adds in the surface turn together with its CLI tests in `workflow.vitest.ts` |
 | 8 | `runCheck` takes an optional `seenLimit`, and the seen-folder test passes 2 with three markers through a child `node -e` call | The first version wrote 5001 markers. On this machine 5001 empty files take 28.6 s to create and 16.3 s to delete, so the shared cleanup hook timed out at 10 s. The command line takes no such flag, and the default stays `SEEN_FOLDER_ADVISORY_LIMIT`, 5000, which the test asserts. The fix ran on cli-pi as T005's one retry |
+| 9 | The `lib/README.md` module count stays `32` | My brief told the worker to raise the count by one, and it wrote `33`. The table already held 48 rows and the folder holds 52 `.ts` files at `d94aef618c7`, so neither number is true. A follow-up brief restored `32`, and the drift is left as a known limitation rather than fixed outside this phase |
+| 10 | Four follow-up briefs corrected what the first surface briefs wrote | The verb block landed between `uiVerb`'s comment and `uiVerb`, because my brief said to insert it directly before the function. `bot-definition.md` said `bots schedule install` always refuses an event start, but `installer.ts:645` lets a full-access install record the grant. `records.md` and this summary named a ClickUp key shape no built producer writes. The playbook sentence named the checkout where the advisories read the state root |
+| 11 | The orchestrator updated `tasks.md` and this summary | They record the surface turn's evidence, which the orchestrator ran |
 
 ### Pre-review fixes
 
@@ -122,6 +125,21 @@ Carried forward:
 - A broken workflow file now fails the installer's whole-checkout preflight as `checker-failed`, with the `workflow.*` id in the detail.
 - For 010: no prune exists yet, so under `--strict` a seen folder over 5000 fails with no remedy, and ClickUp markers never shrink under a prune limited to sources that sign a timestamp.
 
+### Surface turn
+
+The merged head `d94aef618c7` passed before any surface brief: the locked runtime suite 60 files and 942 tests, typecheck exit 0, and every crate `test result: ok` with 0 failed.
+
+| Task | Executor | Evidence |
+|------|----------|----------|
+| T003 `bot-definition.md` | cli-devin, then a cli-pi correction | `rg -c -i workflow` prints `3`, one per matching line. The stale advisory sentence is gone and the line format names `WARN` |
+| T006 verb | cli-devin, then a cli-pi move | `workflow-clean` exits 0 with two `PASS` lines, `workflow-file-invalid` and `workflow-step-precheck-mismatch` exit 1, no `bots/` folder exits 2 with the error object, and `SKILLED_BOT_RUN_ID=x` is not refused |
+| T006 tests | cli-devin | `workflow.vitest.ts` 14 passed. The row filters `WF-03`, `WF-05` and `WF-05 precheck gate` each print `1` |
+| T008 `refusals.md` and `records.md` | cli-pi, then a cli-devin correction | Section 3.13 lists the three definition refusals and the nine checker ids. `records.md` names the event start under `routine.starts` |
+| T008 `cli-json.md` | cli-pi | `rg -c 'workflow check'` prints `4`. The routines row names `source`, `events` and `field` |
+| T008 `lib/README.md` | cli-pi | The `workflow.ts` row and the event start in three rows |
+| Z1 | cli-devin and cli-pi, six briefs | Feature catalog, scripts README, creation router checklist, hub README, `SKILL.md`, commands README, the checker playbook scenario and the status reference. Playbook validator `scenarios=58 violations=0`. No keyword, trigger phrase or routing word was added |
+| Z5 | cli-devin for `ARCHITECTURE.md`, cli-pi for the map | `[planned: declared-workflows]` prints nothing in either file. The map's workflow file box, its arrow, its key item and its table row read built |
+
 ### Shapes the briefs fixed
 
 | Item | Shape |
@@ -129,7 +147,7 @@ Carried forward:
 | Workflow file | `bots/<workflow-id>.workflow.yaml`. The id is the file name without the suffix. Keys `what` (required prose), `start` (optional, one event start) and `steps` (a non-empty list) |
 | Step | `id` and `bot` in the bot id grammar, `precheck` compared for equality with the bot's `BOT.md` precheck, `needs` a list of step ids |
 | Event start | `{kind: event, source, events, field}`. `source` is one of `EVENT_SOURCES`, today `clickup`. `events` holds 1 to 20 names. `field` is optional, `{path, equals}`, with a path of one to eight dotted segments |
-| Filter and enqueue path | `eventMatchesStart` and `readEventPath` in `request-record.ts`. A matched event becomes a request through `buildRequest` with the start's source, so the key reads `clickup:<webhook_id>:<history_item_id>` |
+| Filter and enqueue path | `eventMatchesStart` and `readEventPath` in `request-record.ts`. A matched event becomes a request through `buildRequest` with the start's source, so the key reads `<source>:<event id>` |
 | Advisories | `workflow.quarantined-events` counts quarantined requests whose source is listed. `workflow.seen-folder-large` fires past `SEEN_FOLDER_ADVISORY_LIMIT`, 5000 markers. Both only read |
 
 <!-- /ANCHOR:how-delivered -->
@@ -156,7 +174,14 @@ Carried forward:
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| Runtime suite, locked: `bash suite-lock.sh $RT npm test` | 60 files, 946 tests passed, exit 0, on the surface turn's tree |
+| Type check: `npm run typecheck` in `$RT` | exit 0 |
+| Row filters: `vt workflow.vitest.ts WF-03`, `WF-05`, `"WF-05 precheck gate"` | each prints `1` |
+| REQ-008: `SKILLED_BOT_RUN_ID=x node $B workflow check 2>&1 \| rg -c 'child-write-refused'` | prints nothing |
+| Playbook: `validate-playbook-package.cjs --package $SK/manual-testing-playbook` | `PASS` with `scenarios=58` and `violations=0` |
+| Z5: `rg -c -F '[planned: declared-workflows]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` | prints nothing |
+| Crate suite | Not rerun after the surface turn, which touched no crate file. On the merged head every `test result` line read `ok` with 0 failed |
+| Goal criteria and acceptance rows | Z4 runs them at close |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -166,6 +191,7 @@ Carried forward:
 
 1. **The line estimate.** The Level 3 rating rests on an inferred estimate of about 1080 lines with tests, not a measurement. The phase diff line count at Z4 confirms or corrects it.
 2. **The W22 bound of 3 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
+3. **The `lib/README.md` module count.** It reads 32 modules while the folder holds 52 `.ts` files and the table 49 rows. The drift predates this phase, which added one row and left the number alone.
 <!-- /ANCHOR:limitations -->
 
 ---

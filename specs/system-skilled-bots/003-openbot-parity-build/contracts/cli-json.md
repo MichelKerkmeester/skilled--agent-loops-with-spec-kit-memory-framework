@@ -6,9 +6,10 @@ trigger_phrases:
   - "chat transcript json"
   - "remember list json"
   - "channel list json"
+  - "workflow check json"
 importance_tier: "important"
 contextType: "implementation"
-version: 1.1.0.0
+version: 1.2.0.0
 ---
 
 # The `--json` output of every `bots` verb
@@ -34,10 +35,13 @@ D2 in `decisions.md` records this rule as taken for the verbs outside the screen
 | `bots chat <id> --transcript --json` | `messages` | `{"version": 1, "conversationId": "<id>", "messages": []}` | section 3.1 below | 010 |
 | `bots remember --list [--bot <id>] --json` | `entries` | `{"version": 1, "botId": null, "path": "<path>", "entries": [], "entryCount": 0, "byteCount": 0, "skippedLines": 0}` | section 3.2 below | 005 |
 | `bots channel list --json` | `channels` | `{"version": 1, "channels": []}` | section 3.3 below | 011 |
+| `bots workflow check --json` | `findings` | `{"version": 1, "findings": []}` | section 3.4 below | 018.006 |
 
 The four screen verbs are fixed in the screen contract and this file copies nothing from it. A change to one of them is a change to that file first. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, the opening paragraph]
 
 No other verb takes `--json` in any phase. `bots secret list` prints names and metadata as text only. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-003] A phase that gives a verb `--json` adds its row here in the same change.
+
+A start of kind `event` in `bots routines --json` carries `source`, `events` and `field` beside `kind` and `summary`, as the BOT.md parses them: `source` a string, `events` an array of strings and `field` an object `{path, equals}` or `null`. A start of any other kind carries none of the three. The screen contract's routines table does not list them, and a reader that does not know a key ignores it by rule 5. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts, parseEventStart]
 
 ## 3. FIELD TABLES FOR THE VERBS THE SCREEN DOES NOT READ
 
@@ -87,6 +91,20 @@ Every channel `channels/config.json` names, sorted by name. A channel the file d
 
 Golden: `fixtures/channel-list.json`.
 
+### 3.4 `bots workflow check --json`
+
+The workflow lines of one run of the definition checker, in the order it printed them. The verb is a read and stays open inside a bot run. [SOURCE: .skilled/bin/bots.cjs, workflowVerb]
+
+| Key | Type | Null | Format |
+|-----|------|------|--------|
+| `version` | integer | no | `1` |
+| `findings` | array | no | checker order. Each entry is `{status, id, message}` |
+| `findings[].status` | string | no | `PASS`, `FAIL`, `WARN` or `INFO` |
+| `findings[].id` | string | no | `workflow`, `workflow-steps` or `workflow.<reason>` |
+| `findings[].message` | string | no | one line, control characters printed as a space |
+
+The exit code is the text form's: 0 when no finding is `FAIL`, 1 when one is, and 2 when the checker cannot finish.
+
 ## 4. FOUR VOCABULARIES UNDER ONE KEY NAME
 
 `state` means four different things across the payloads. A reader resolves it by the payload and never by the value alone.
@@ -121,6 +139,8 @@ Samples, one per line as the CLI writes them:
 ```
 
 The verbs that write it are `status`, `activity`, `routines`, `inbox`, `channel list`, `remember --list` and `chat --transcript`, each under `--json`. `status` and `activity` also write it when their index does not read, with exit 1. Every other refusal exits 4.
+
+`workflow check` writes it under `--json` when the checker cannot finish, with the checker's own id as `reason`, `class` `null`, the checker's message as `detail` and exit 2.
 
 A usage error, a runtime module that does not load and a needs-you folder that cannot be listed keep their prose line. So do the `bots: read failed: <what>` lines a read prints with exit 0.
 

@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot definition fields"
   - "bot template"
   - "/bots:create"
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # BOT.md definition contract (/bots:create)
@@ -27,7 +27,7 @@ The frontmatter accepts `id`, `trigger`, `routine`, `runtime`, `budget`, `enable
 
 ### Triggers And Runtime
 
-A bot declares when it runs with a `trigger` or with a `routine`. A `trigger` has one of four kinds: `cron` with an expression, `queue` with a name, `git-hook` or `manual`, and each kind accepts only its own keys. A `routine` replaces the trigger and says what the bot is for, when it starts, whether it acts or only tells, and when it is done. Its five keys are `what`, `starts`, `does`, `until` and `until_check`. `starts` holds exactly one start, in the same four kinds, and that start renders the trigger every other reader consumes. `does` is `act` or `tell`, and `tell` sends nothing, so a `delivery` key beside it is refused `routine-tell-with-targets`. `until` is prose and never reaches a shell, so a shell metacharacter in it is refused `routine-until-shell-metacharacters`, and `until_check` needs the `until` it measures. A file that carries both a routine and a trigger is refused `routine-trigger-conflict`. A cron start fires at most every 15 minutes, with or without a routine block. The `runtime` block names a deep-loop executor kind and passes any further keys to that executor. The budget uses the deep-loop vocabulary (`maxIterations`, `maxDurationMinutes` and `timeoutSeconds`), and a bound check refuses an executor kind the deep-loop runtime does not know or a timeout outside its schema.
+A bot declares when it runs with a `trigger` or with a `routine`. A `trigger` has one of five kinds: `cron` with an expression, `queue` with a name, `git-hook`, `manual` or `event` with a `source`, its `events` and an optional `field`, and each kind accepts only its own keys. A `routine` replaces the trigger and says what the bot is for, when it starts, whether it acts or only tells, and when it is done. Its five keys are `what`, `starts`, `does`, `until` and `until_check`. `starts` holds exactly one start, in the same five kinds, and that start renders the trigger every other reader consumes. `does` is `act` or `tell`, and `tell` sends nothing, so a `delivery` key beside it is refused `routine-tell-with-targets`. `until` is prose and never reaches a shell, so a shell metacharacter in it is refused `routine-until-shell-metacharacters`, and `until_check` needs the `until` it measures. A file that carries both a routine and a trigger is refused `routine-trigger-conflict`. A cron start fires at most every 15 minutes, with or without a routine block. The `runtime` block names a deep-loop executor kind and passes any further keys to that executor. The budget uses the deep-loop vocabulary (`maxIterations`, `maxDurationMinutes` and `timeoutSeconds`), and a bound check refuses an executor kind the deep-loop runtime does not know or a timeout outside its schema. An event start names `clickup` as its source, and any other source is refused `routine-event-source-unknown`. It renders no schedule, because the queue feeds it.
 
 ### Delivery, Posture And Precheck
 

@@ -9,7 +9,7 @@ trigger_phrases:
   - "feature catalog"
   - "recipe gallery"
 last_updated: "2026-11-28"
-version: 1.0.10.0
+version: 1.0.11.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -84,7 +84,7 @@ Audits a repository's bots/ folder read-only with the runtime's own predicates a
 
 #### Current Reality
 
-`bot-check.cjs` reads a repository's `bots/` folder with the runtime's own parser, config reader, identity resolver, posture check, cron translator, label grammar and delivery list, so a bot the runner refuses before dispatch fails here first. It prints one line per finding. It exits 0 when every hard invariant passes, 1 on a failure and 2 when the audit cannot finish. A folder whose name differs from its bot id fails. No advisory invariant is defined, so `--strict` changes nothing.
+`bot-check.cjs` reads a repository's `bots/` folder with the runtime's own parser, config reader, identity resolver, posture check, cron translator, label grammar and delivery list, so a bot the runner refuses before dispatch fails here first. It prints one line per finding. It exits 0 when every hard invariant passes, 1 on a failure and 2 when the audit cannot finish. A folder whose name differs from its bot id fails. It also checks the workflow files beside the bot folders. Two advisory findings print as `WARN`, and `--strict` turns them into failures.
 
 #### Source Files
 
