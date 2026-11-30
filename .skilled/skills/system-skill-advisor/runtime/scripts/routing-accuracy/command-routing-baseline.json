@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "capturedAt": "2026-10-11",
-  "capturedAtSha": "8081b58630f",
-  "corpusSha256": "sha256:88273fec4ee1909fa87d4a28b12b46a3926773058a98e92f7ac8ab3b2b9e0270",
+  "capturedAtSha": "1f9668be83d",
+  "corpusSha256": "sha256:9267659e44819bc2c62955aea8e705d4645c0fa622a5d32f9ca656a0c3f45102",
   "bridgeCounts": {
     "commandMetadata": 31,
     "doctorRoutes": 36,
@@ -22,7 +22,7 @@
     "plain_recall_at_1": {
       "tune": {
         "correct": 16,
-        "total": 51
+        "total": 52
       },
       "holdout": {
         "correct": 3,
@@ -32,7 +32,7 @@
     "plain_reach_top3": {
       "tune": {
         "correct": 19,
-        "total": 51
+        "total": 52
       },
       "holdout": {
         "correct": 4,
@@ -81,7 +81,7 @@
       },
       "plain": {
         "tune": {
-          "rows": 1,
+          "rows": 2,
           "top1": 0,
           "top3": 0
         },
@@ -1016,6 +1016,13 @@
     "cmd-bots-create-plain-tune-01": {
       "expected_command": "/bots:create",
       "top": "system-skilled-bots",
+      "top1": false,
+      "top3": false,
+      "offered": false
+    },
+    "cmd-bots-create-plain-tune-02": {
+      "expected_command": "/bots:create",
+      "top": "sk-code",
       "top1": false,
       "top3": false,
       "offered": false
@@ -2168,7 +2175,7 @@
         "own": 16,
         "attached": 16,
         "combined": 32,
-        "total": 51
+        "total": 52
       },
       "holdout": {
         "own": 3,
@@ -2179,13 +2186,13 @@
     },
     "plain_stages": {
       "tune": {
-        "total": 51,
+        "total": 52,
         "own": 16,
         "ownerLed": 21,
         "routed": 21,
         "withCommand": 16,
         "attached": 16,
-        "neither": 14
+        "neither": 15
       },
       "holdout": {
         "total": 49,
@@ -2203,7 +2210,7 @@
           "own": 1,
           "attached": 1,
           "combined": 2,
-          "total": 4
+          "total": 5
         },
         "holdout": {
           "own": 0,

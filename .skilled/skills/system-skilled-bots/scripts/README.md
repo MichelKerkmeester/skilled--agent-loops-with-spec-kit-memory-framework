@@ -4,7 +4,7 @@ description: "Read-only BOT.md definition checker that audits a repository's bot
 trigger_phrases:
   - "bot-check.cjs"
   - "bots definition checker"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # system-skilled-bots / scripts
@@ -23,8 +23,9 @@ The checker only reads. It writes no state, installs nothing and never dispatche
 
 ```text
 scripts/
-├── bot-check.cjs   # The definition checker CLI
-└── fixtures/       # Three clean bots folders plus one folder per hard invariant
+├── bot-check.cjs            # The definition checker CLI
+├── recipe-instantiate.cjs   # Fills a recipe into a new bot, and its --check gate runs the checker on every shipped recipe
+└── fixtures/                # Three clean bots folders plus one folder per hard invariant
 ```
 
 ---
@@ -34,6 +35,7 @@ scripts/
 | File | Responsibility |
 |---|---|
 | `bot-check.cjs` | Audits every BOT.md under the target checkout's bots folder and the repository config beside them. Exports `HARD_INVARIANTS` and `ADVISORY_INVARIANTS` for the test suite. The advisory list is empty. |
+| `recipe-instantiate.cjs` | Copies one recipe from `../assets/recipes/` into `bots/<id>/BOT.md` with its parameters filled and prints the recipe's operator commands. `--check` fills every shipped recipe with its samples in a temp checkout and runs `bot-check.cjs` on each. Exports `RECIPES_DIR`, `BOT_ID_PATTERN`, `loadRecipe`, `fillRecipe` and `checkRecipes`. |
 | `fixtures/` | Defect fixtures, one per hard invariant, described in [`fixtures/README.md`](fixtures/README.md). |
 
 ---

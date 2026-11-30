@@ -23,7 +23,7 @@ Use this hub for a request about a file-defined bot: writing one, running one, p
 
 | Mode | Use it for | Packet | Command |
 |------|------------|--------|---------|
-| **skilled-bot-creation** | Write or edit a `BOT.md` from the shipped template. The check runs under `/doctor:bots` | `skilled-bot-creation/` | `/bots:create` |
+| **skilled-bot-creation** | Write or edit a `BOT.md` from the shipped template or a recipe. The check runs under `/doctor:bots` | `skilled-bot-creation/` | `/bots:create` |
 | **skilled-bot-execution** | Run a bot, queue a run, drain the queue or answer a needs-you item, plus `bots chat`, `bots channel`, `bots remember` and `bots skill propose` | `skilled-bot-execution/` | `/bots:run` |
 | **skilled-bot-scheduling** | Install or remove a bot's launchd schedule, and pause, resume, enable or disable a bot | `skilled-bot-scheduling/` | `/bots:schedule` |
 | **skilled-bot-status** | Read installed bots, last runs, deliveries and the needs-you inbox, plus `bots activity`, `bots routines` and the `bots ui` screen | `skilled-bot-status/` | `/bots:status` |

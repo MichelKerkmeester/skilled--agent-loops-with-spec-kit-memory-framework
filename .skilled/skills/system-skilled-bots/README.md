@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-bots"
   - "skilled bots hub"
   - "headless bots"
-version: 1.0.9.0
+version: 1.0.10.0
 ---
 
 # system-skilled-bots
@@ -52,7 +52,7 @@ The runtime ships more than the four verbs the modes are named for. Each surface
 
 | Packet | Kind | Use it for | Pointer |
 |---|---|---|---|
-| `skilled-bot-creation/` | workflow | Write or edit a `BOT.md` from the template, including its routine block, its `apps` list, its `skills` list and its `secrets` names. The check runs under `/doctor:bots` | [`README.md`](./skilled-bot-creation/README.md) |
+| `skilled-bot-creation/` | workflow | Write or edit a `BOT.md` from the template or a recipe, including its routine block, its `apps` list, its `skills` list and its `secrets` names. The check runs under `/doctor:bots` | [`README.md`](./skilled-bot-creation/README.md) |
 | `skilled-bot-execution/` | workflow | Run a bot, queue or drain runs, answer a needs-you item, write memory, propose a skill, hold a conversation and link a chat channel | [`README.md`](./skilled-bot-execution/README.md) |
 | `skilled-bot-scheduling/` | workflow | Install or remove a schedule, and enable, disable, pause or resume a bot | [`README.md`](./skilled-bot-scheduling/README.md) |
 | `skilled-bot-status/` | workflow | Read status, the activity report, routines, last runs, deliveries and the needs-you inbox, then open the terminal screen | [`README.md`](./skilled-bot-status/README.md) |
