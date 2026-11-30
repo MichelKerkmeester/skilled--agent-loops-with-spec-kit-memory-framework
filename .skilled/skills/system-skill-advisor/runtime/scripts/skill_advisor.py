@@ -2814,7 +2814,7 @@ GENERATED_COMMAND_BRIDGES = {
         "inventory_id": "command-bots-create",
         "command": "/bots:create",
         "skill_id": "system-skilled-bots",
-        "owner_mode": "create",
+        "owner_mode": "skilled-bot-creation",
         "routing_enabled": True,
     },
     "command-bots-run": {
@@ -2824,7 +2824,7 @@ GENERATED_COMMAND_BRIDGES = {
         "inventory_id": "command-bots-run",
         "command": "/bots:run",
         "skill_id": "system-skilled-bots",
-        "owner_mode": "run",
+        "owner_mode": "skilled-bot-execution",
         "routing_enabled": True,
     },
     "command-bots-schedule": {
@@ -2834,7 +2834,7 @@ GENERATED_COMMAND_BRIDGES = {
         "inventory_id": "command-bots-schedule",
         "command": "/bots:schedule",
         "skill_id": "system-skilled-bots",
-        "owner_mode": "schedule",
+        "owner_mode": "skilled-bot-scheduling",
         "routing_enabled": True,
     },
     "command-bots-status": {
@@ -2844,7 +2844,7 @@ GENERATED_COMMAND_BRIDGES = {
         "inventory_id": "command-bots-status",
         "command": "/bots:status",
         "skill_id": "system-skilled-bots",
-        "owner_mode": "status",
+        "owner_mode": "skilled-bot-status",
         "routing_enabled": True,
     },
     "command-prompt-improve": {

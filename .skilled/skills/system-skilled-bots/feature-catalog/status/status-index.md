@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots status rebuild"
   - "bot run retention"
   - "status index sqlite"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Status index (bots status --rebuild)
@@ -43,7 +43,7 @@ Retention is a count bound per identity and per bot, read from the repository co
 | File | Type | Role |
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts` | Vitest | Opening, building, rebuilding and retention of the index |
-| `.skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md` | Reference | Which status flags write and are left to the operator |
+| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/status-and-inbox.md` | Reference | Which status flags write and are left to the operator |
 
 ---
 

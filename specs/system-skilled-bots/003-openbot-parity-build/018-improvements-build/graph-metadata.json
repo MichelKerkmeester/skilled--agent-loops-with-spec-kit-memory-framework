@@ -207,17 +207,17 @@
     ],
     "causal_summary": "The 016 research ranked 57 improvement rows across the CLI, the screen, routines, channels, records, approvals, recipes and event-driven workflows, and none of them is built",
     "created_at": "2026-11-29T18:40:07Z",
-    "last_save_at": "2026-11-30T04:10:10.545Z",
+    "last_save_at": "2026-11-30T07:10:14.468Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:7d17ed0aa72dfee7952fcf07c9b81919c2de75b422fc9a3db639fa5efe8362e4",
+    "source_fingerprint": "sha256:cdd4d61503b72c4525bc41f4089b498a35071f052f3e9d868a150303c216ef4b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "646ab7023f5374af64d60e2f1b791c0066a12e27ae57168482f53b76bd240d06"
+      "spec.md": "614647b660c416038ba44269059ffeffdb04280857409cdc6e76b305b8e59153"
     },
     "last_active_at": null
   }

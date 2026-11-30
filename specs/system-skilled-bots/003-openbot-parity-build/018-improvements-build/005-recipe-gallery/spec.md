@@ -50,7 +50,7 @@ This is **Phase 5** of the 018 improvements build, a phase parent with nineteen 
 
 **Deliverables**:
 - New: `$SK/assets/recipes/<name>/BOT.md` and `recipe.json` for `nightly-report`, `commit-reviewer`, `ci-queue-worker`, `review-then-fix` and `artifact-hand-off`, `$SK/assets/recipes/README.md`, `$SK/scripts/recipe-instantiate.cjs` and `$RT/tests/recipe-gate.vitest.ts`.
-- Modified skill files: `$SK/feature-catalog/feature-catalog.md`, `$SK/bots-create/references/bot-definition.md`, `$SK/bots-create/SKILL.md`, `$SK/mode-registry.json`, `hub-router.json` and `command-metadata.json`.
+- Modified skill files: `$SK/feature-catalog/feature-catalog.md`, `$SK/skilled-bot-creation/references/bot-definition.md`, `$SK/skilled-bot-creation/SKILL.md`, `$SK/mode-registry.json`, `hub-router.json` and `command-metadata.json`.
 - Modified command files: `.skilled/commands/bots/create.md` and its three assets.
 - Advisor files: `command-prompts.jsonl`, `command-routing-baseline.json` and `command-bridges.generated.json`.
 - Runtime mirrors of the create command.
@@ -128,8 +128,8 @@ After 018.015 merges, T000 takes the second count on `/bots:create` in place of 
 | `.skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs` | Create | Instantiates every shipped recipe for the gate (WF-13) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts` | Create | The gate test lives in `runtime/tests/` (D4) |
 | `.skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md` | Modify | The gallery is indexed from the feature catalog (WF-02) |
-| `.skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md` | Modify | `recipe.json` lists parameters as `{name, prompt, required}` (D2) |
-| `.skilled/skills/system-skilled-bots/bots-create/SKILL.md` | Modify | `/bots:create` gains one optional recipe input (D3) |
+| `.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md` | Modify | `recipe.json` lists parameters as `{name, prompt, required}` (D2) |
+| `.skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md` | Modify | `/bots:create` gains one optional recipe input (D3) |
 | `.skilled/skills/system-skilled-bots/mode-registry.json` | Modify | The recipe phrases join the create mode's aliases (D5) |
 | `.skilled/skills/system-skilled-bots/hub-router.json` | Modify | The phrases join the create router class (D5) |
 | `.skilled/skills/system-skilled-bots/command-metadata.json` | Modify | Records the `--recipe` flag (REQ-004) |

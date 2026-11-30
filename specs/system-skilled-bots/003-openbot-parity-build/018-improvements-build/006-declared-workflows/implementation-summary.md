@@ -59,7 +59,7 @@ This phase lets you declare a workflow file, its steps and an event start, and c
 | `.skilled/skills/system-skilled-bots/runtime/lib/workflow.ts`, `.skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts` | Planned | The workflow file reader and its tests |
 | `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts`, `routine.ts`, `request-record.ts` | Planned | The read verb, the `event` trigger kind and the event start |
 | `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs`, `fixtures/workflow-*`, `.skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts`, `definition.vitest.ts`, `routine.vitest.ts` | Planned | The `workflow.*` checks, one fixture per hard id and the row tests |
-| `.skilled/skills/system-skilled-bots/assets/bot-template.txt`, `.skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md` | Planned | The step and its precheck |
+| `.skilled/skills/system-skilled-bots/assets/bot-template.txt`, `.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md` | Planned | The step and its precheck |
 | `.skilled/commands/doctor/bots.md`, `.skilled/commands/doctor/assets/doctor-bots-presentation.txt` | Planned | The workflow findings block |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `cli-json.md`, `refusals.md` | Planned | The event start fields, the verb's output and its refusal |
 | `.skilled/skills/system-skilled-bots/runtime/lib/README.md` | Planned | The new `workflow.ts` |
@@ -78,7 +78,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | # | Deviation | Evidence |
 |---|-----------|----------|
-| 1 | `bot-definition.md` is `$SK/bots-create/references/bot-definition.md` | The plan's bare name sat after `$SK/assets/`, but the file lives in the packet's `references/` folder: `ls $SK/bots-author/references/bot-definition.md` exits 0 at `ba5e43cfd1b` |
+| 1 | `bot-definition.md` is `$SK/skilled-bot-creation/references/bot-definition.md` | The plan's bare name sat after `$SK/assets/`, but the file lives in the packet's `references/` folder: `ls $SK/bots-author/references/bot-definition.md` exits 0 at `ba5e43cfd1b` |
 | 2 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 3 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
 

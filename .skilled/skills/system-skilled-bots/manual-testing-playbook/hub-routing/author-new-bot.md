@@ -3,14 +3,14 @@ title: "BOT-001 -- New bot request routes to create"
 description: "This scenario validates hub routing for `BOT-001`. It focuses on a bot request landing on create."
 stage: routing
 id: BOT-001
-expected_intent: create
+expected_intent: skilled-bot-creation
 expected_resources:
-  - bots-create/references/bot-definition.md
-expected_workflow_mode: create
+  - skilled-bot-creation/references/bot-definition.md
+expected_workflow_mode: skilled-bot-creation
 expected_leaf_resources:
-  - workflow_mode: create
+  - workflow_mode: skilled-bot-creation
     leaf_resource_id: references/bot-definition.md
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-001 -- New bot request routes to create
@@ -21,7 +21,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-The prompt asks for a new bot and names what it should do, so the hub routes to `create`. It also says "every morning", a timing word, so this scenario checks that a definition request does not drift to `schedule`.
+The prompt asks for a new bot and names what it should do, so the hub routes to `skilled-bot-creation`. It also says "every morning", a timing word, so this scenario checks that a definition request does not drift to `skilled-bot-scheduling`.
 
 ### Why This Matters
 
@@ -37,9 +37,9 @@ Operators run the exact prompt and command sequence for `BOT-001` and confirm th
 - Real user request: `author a bot that summarizes open pull requests every morning`
 - Prompt: `author a bot that summarizes open pull requests every morning`
 - Expected execution process: run the command in section 3 from the repository root, read the JSON the router prints and its exit status, then judge them against the pass/fail criteria.
-- Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `create` under `skillId: "system-skilled-bots"`
-- Desired user-visible outcome: The request lands on `create`.
-- Pass/fail: PASS if the router routes to `create`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure.
+- Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `skilled-bot-creation` under `skillId: "system-skilled-bots"`
+- Desired user-visible outcome: The request lands on `skilled-bot-creation`.
+- Pass/fail: PASS if the router routes to `skilled-bot-creation`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure.
 
 ---
 
@@ -55,12 +55,12 @@ Operators run the exact prompt and command sequence for `BOT-001` and confirm th
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| BOT-001 | Hub Routing | New bot request routes to create | `author a bot that summarizes open pull requests every morning` | 1. `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "author a bot that summarizes open pull requests every morning"` | the router prints `action: "route"` with one target whose `workflowMode` is `create` under `skillId: "system-skilled-bots"` | The exact command, its exit status and the full JSON. | PASS if the router routes to `create`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure. | Check the phrases this prompt carries against the classes in `hub-router.json` and the aliases in `mode-registry.json`. A miss is a routing finding for the routing owner. Never reword the prompt or the gold to make it pass. |
+| BOT-001 | Hub Routing | New bot request routes to create | `author a bot that summarizes open pull requests every morning` | 1. `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "author a bot that summarizes open pull requests every morning"` | the router prints `action: "route"` with one target whose `workflowMode` is `skilled-bot-creation` under `skillId: "system-skilled-bots"` | The exact command, its exit status and the full JSON. | PASS if the router routes to `skilled-bot-creation`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure. | Check the phrases this prompt carries against the classes in `hub-router.json` and the aliases in `mode-registry.json`. A miss is a routing finding for the routing owner. Never reword the prompt or the gold to make it pass. |
 
 ### Expected
 
 - `"action":"route"`
-- `"workflowMode":"create"`
+- `"workflowMode":"skilled-bot-creation"`
 - Exit 0
 
 ### Evidence
@@ -69,7 +69,7 @@ The exact command, its exit status and the full JSON.
 
 ### Pass / Fail
 
-- **Pass**: the router routes to `create`.
+- **Pass**: the router routes to `skilled-bot-creation`.
 - **Fail**: it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure.
 
 ### Failure Triage

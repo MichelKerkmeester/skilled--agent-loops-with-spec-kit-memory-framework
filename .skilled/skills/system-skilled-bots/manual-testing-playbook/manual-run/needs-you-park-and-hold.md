@@ -1,7 +1,7 @@
 ---
 title: "BOT-014 -- A run that asks a question parks and holds the next run"
 description: "This scenario validates the manual runner for `BOT-014`. It focuses on a decision marker parking the run with exit 5, the inbox listing the item and a second run being refused until it is answered."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-014 -- A run that asks a question parks and holds the next run
@@ -117,7 +117,7 @@ Both run lines with their exits, the full inbox output and the `records` lines. 
 | `.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts` | Reads the decision marker |
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Writes and lists needs-you items |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Parks the run and holds the next one |
-| `.skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md` | The status mode's inbox reference |
+| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/status-and-inbox.md` | The status mode's inbox reference |
 | `.skilled/skills/system-skilled-bots/runtime/tests/needs-you.vitest.ts` | Automated needs-you coverage |
 
 ---

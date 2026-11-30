@@ -1,5 +1,5 @@
 {
-  "manifestHash": "b265ddc09842f9345b3f9bee03f582ba57109bb3999cf5c5a96e541d80767292",
+  "manifestHash": "31410003a6daabd460e7fcb42bfd3c141be35ec1139b5361a41533ef6d63bc00",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -17125,18 +17125,6 @@
     "bots create": [
       "/bots:create"
     ],
-    "bots create 1 0 0 0": [
-      "bots-create 1.0.0.0"
-    ],
-    "bots create router": [
-      "bots-create router"
-    ],
-    "bots create routing": [
-      "bots-create routing"
-    ],
-    "bots create v1 0 0 0": [
-      "bots-create v1.0.0.0"
-    ],
     "bots definition checker": [
       "bots definition checker"
     ],
@@ -17209,18 +17197,6 @@
     "bots run": [
       "bots run"
     ],
-    "bots run 1 0 0 0": [
-      "bots-run 1.0.0.0"
-    ],
-    "bots run router": [
-      "bots-run router"
-    ],
-    "bots run routing": [
-      "bots-run routing"
-    ],
-    "bots run v1 0 0 0": [
-      "bots-run v1.0.0.0"
-    ],
     "bots runtime architecture": [
       "bots runtime architecture"
     ],
@@ -17233,20 +17209,8 @@
     "bots schedule": [
       "/bots:schedule"
     ],
-    "bots schedule 1 0 0 0": [
-      "bots-schedule 1.0.0.0"
-    ],
     "bots schedule install": [
       "bots schedule install"
-    ],
-    "bots schedule router": [
-      "bots-schedule router"
-    ],
-    "bots schedule routing": [
-      "bots-schedule routing"
-    ],
-    "bots schedule v1 0 0 0": [
-      "bots-schedule v1.0.0.0"
     ],
     "bots secret": [
       "bots secret"
@@ -17272,26 +17236,14 @@
     "bots status": [
       "bots status"
     ],
-    "bots status 1 0 0 0": [
-      "bots-status 1.0.0.0"
-    ],
     "bots status index sqlite": [
       "bots status index sqlite"
     ],
     "bots status rebuild": [
       "bots status rebuild"
     ],
-    "bots status router": [
-      "bots-status router"
-    ],
-    "bots status routing": [
-      "bots-status routing"
-    ],
     "bots status row parts": [
       "bots status row parts"
-    ],
-    "bots status v1 0 0 0": [
-      "bots-status v1.0.0.0"
     ],
     "bots terminal app and messaging clients": [
       "bots terminal app and messaging clients"
@@ -123376,6 +123328,54 @@
     ],
     "skilled and doc alignment tasks": [
       "skilled and doc alignment tasks"
+    ],
+    "skilled bot creation 1 0 0 0": [
+      "skilled-bot-creation 1.0.0.0"
+    ],
+    "skilled bot creation router": [
+      "skilled-bot-creation router"
+    ],
+    "skilled bot creation routing": [
+      "skilled-bot-creation routing"
+    ],
+    "skilled bot creation v1 0 0 0": [
+      "skilled-bot-creation v1.0.0.0"
+    ],
+    "skilled bot execution 1 0 0 0": [
+      "skilled-bot-execution 1.0.0.0"
+    ],
+    "skilled bot execution router": [
+      "skilled-bot-execution router"
+    ],
+    "skilled bot execution routing": [
+      "skilled-bot-execution routing"
+    ],
+    "skilled bot execution v1 0 0 0": [
+      "skilled-bot-execution v1.0.0.0"
+    ],
+    "skilled bot scheduling 1 0 0 0": [
+      "skilled-bot-scheduling 1.0.0.0"
+    ],
+    "skilled bot scheduling router": [
+      "skilled-bot-scheduling router"
+    ],
+    "skilled bot scheduling routing": [
+      "skilled-bot-scheduling routing"
+    ],
+    "skilled bot scheduling v1 0 0 0": [
+      "skilled-bot-scheduling v1.0.0.0"
+    ],
+    "skilled bot status 1 0 0 0": [
+      "skilled-bot-status 1.0.0.0"
+    ],
+    "skilled bot status router": [
+      "skilled-bot-status router"
+    ],
+    "skilled bot status routing": [
+      "skilled-bot-status routing"
+    ],
+    "skilled bot status v1 0 0 0": [
+      "skilled-bot-status v1.0.0.0"
     ],
     "skilled bots guides plan": [
       "skilled bots guides plan"

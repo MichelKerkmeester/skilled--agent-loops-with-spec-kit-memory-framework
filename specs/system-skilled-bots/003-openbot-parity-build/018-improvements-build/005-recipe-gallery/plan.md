@@ -66,8 +66,8 @@ Recipe assets with a gate
 - **`.skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs`**: instantiates every shipped recipe for the gate (WF-13).
 - **`.skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts`**: the gate test, in `runtime/tests/` because vitest includes only `tests/**/*.vitest.ts` (D4, WF-13).
 - **`.skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md`**: indexes the gallery (WF-02).
-- **`.skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md`**: records `recipe.json` parameters as `{name, prompt, required}` (D2).
-- **`.skilled/skills/system-skilled-bots/bots-create/SKILL.md` and `.skilled/commands/bots/create.md` with its three assets**: the create route names one optional recipe input and a step that prints operator commands, and runs none of them (D3, WF-04).
+- **`.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md`**: records `recipe.json` parameters as `{name, prompt, required}` (D2).
+- **`.skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md` and `.skilled/commands/bots/create.md` with its three assets**: the create route names one optional recipe input and a step that prints operator commands, and runs none of them (D3, WF-04).
 - **`.skilled/skills/system-skilled-bots/mode-registry.json`, `hub-router.json` and `command-metadata.json`**: the workflow, loop, recipe and trigger phrases join the create mode's aliases and router class, never the hub-identity class, and `--recipe` is recorded (D5, REQ-004).
 - **The advisor files `command-prompts.jsonl`, `command-routing-baseline.json` and `command-bridges.generated.json`**: hold the new plain row and the recaptured baseline (REQ-007).
 - **Runtime mirrors of the create command**: carry the recipe input (D3).
@@ -90,10 +90,10 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `.skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts` | Observes the gate: every recipe passes the checker and an unknown key fails naming the recipe | update | REQ-002 and REQ-003: `vt recipe-gate.vitest.ts WF-13` and `vt recipe-gate.vitest.ts "WF-13 unknown key"` each print `1` |
 | `.skilled/commands/bots/create.md` and its three assets | Own the create route's recipe input and its printing step | update | REQ-004: `rg -c 'recipe' .skilled/commands/bots/assets/bots-create-auto.yaml` prints at least `3` |
 | `.skilled/skills/system-skilled-bots/command-metadata.json` | Records the `--recipe` flag | update | REQ-004: `rg -c -e '--recipe' $SK/command-metadata.json` prints `1` |
-| `.skilled/skills/system-skilled-bots/mode-registry.json` and `hub-router.json` | Own the create mode's aliases and router class | update | REQ-006: the WF-12 prompt prints `"workflowMode":"create"` |
+| `.skilled/skills/system-skilled-bots/mode-registry.json` and `hub-router.json` | Own the create mode's aliases and router class | update | REQ-006: the WF-12 prompt prints `"workflowMode":"skilled-bot-creation"` |
 | The advisor files `command-prompts.jsonl`, `command-routing-baseline.json` and `command-bridges.generated.json` | Hold the new plain row and the recaptured baseline | update | REQ-007: the corpus holds `4` `/bots:create` rows and the routing slice test exits 0 |
 | `.skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md` | Reads the gallery and indexes it | update | REQ-001: the five recipe folders it indexes exist |
-| `.skilled/skills/system-skilled-bots/bots-create/references/bot-definition.md` | Reads the `recipe.json` parameter shape | update | REQ-004: the create route names the recipe input |
+| `.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md` | Reads the `recipe.json` parameter shape | update | REQ-004: the create route names the recipe input |
 | Runtime mirrors of the create command | Read the create command and carry the recipe input | update | REQ-004: the mirrors carry the recipe input |
 | `.skilled/skills/system-skilled-bots/runtime/lib` and `.skilled/bin/bots.cjs` | Do not read the recipe gallery | unchanged | V-RT in `acceptance-criteria.md` prints `0`, as the last goal criterion does |
 | `.skilled/crates/bots-tui` | Does not read the recipe gallery | unchanged | No crate file is in this child's Files list |
@@ -115,7 +115,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 4 | T001 and T002 the five recipes, two workers. T003 the create command, assets and `bots-create/SKILL.md`. T004 registry, router, metadata, advisor row | REQ-001, REQ-004, REQ-006 |
+| W1 | 4 | T001 and T002 the five recipes, two workers. T003 the create command, assets and `skilled-bot-creation/SKILL.md`. T004 registry, router, metadata, advisor row | REQ-001, REQ-004, REQ-006 |
 | W2 | 3 | T005 instantiate helper and gate test. T006 gallery index and `bot-definition.md`. T007 recapture baseline, regenerate bridges, sync compiled routes and mirrors | REQ-002, REQ-003, REQ-007 |
 | W3 | 1 | T008 the recorded authoring run. Z1. Z1 and Z5 start only after 018.003 has merged | REQ-005 |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4. Z1 and Z5 start only after 018.003 has merged | Tail verifies |
@@ -139,7 +139,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 Whole-gate checks the goal names:
 
 - `ls .skilled/skills/system-skilled-bots/assets/recipes/*/recipe.json | rg -c .` prints `5`, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run tests/recipe-gate.vitest.ts -t "^WF-13 " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`.
-- `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make a workflow that reviews code when a ClickUp task moves to code review" | rg -c '"workflowMode":"create"'` prints `1`, `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `4`, and `cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts` exits 0.
+- `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make a workflow that reviews code when a ClickUp task moves to code review" | rg -c '"workflowMode":"skilled-bot-creation"'` prints `1`, `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `4`, and `cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts` exits 0.
 - `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
 - `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery/evidence/review.md` prints nothing.

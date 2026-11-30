@@ -86,7 +86,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 | File Path | Change Type | Phase | Description |
 |-----------|-------------|-------|-------------|
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Create/Modify | 017, then 001 to 015, 018 and 019, with 016 checking it | The architecture map, kept current by each child that changes a connection |
-| `.skilled/commands/bots/` and `.skilled/skills/system-skilled-bots/bots-create/` | Move/Modify | 015, 005 | The author mode, command and packet renamed to `create`, then the recipe input |
+| `.skilled/commands/bots/` and `.skilled/skills/system-skilled-bots/skilled-bot-creation/` | Move/Modify | 015, 005 | The author mode, command and packet renamed to `create`, then the recipe input, then the packet and mode id to `skilled-bot-creation` |
 | `.skilled/skills/system-skilled-bots/` hub routing files and `.skilled/skills/system-skill-advisor/runtime/` corpus, bridges and baseline | Modify | 015, 005 | The renamed mode and the workflow, loop, recipe and trigger aliases |
 | `.skilled/bin/bots.cjs` | Modify | 002, 004, 006 to 013, 018, 019 | New verbs and lines, one owner per wave |
 | `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts`, `channel-setup.ts`, `host-tools.ts` and `first-run-setup.ts` | Create | 018, 019 | The setup engine, the channel steps, the host tools and the first-run steps |
@@ -124,7 +124,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 | 12 | 012-channel-messages/ | The WhatsApp window, prompts edited in place and one Slack thread per run. Rows IO-28, IO-27 and IO-38 | Pending |
 | 13 | 013-grants-and-skills/ | An approved skill lands as a skill, and a bot-plus-kind grant that always expires. Rows IO-29 and IO-31, and the parity row UI-30 | Pending |
 | 14 | 014-trigger-extensions/ | A poll cursor, a reconcile leg under one key and several cron starts. Rows WF-15, WF-17 and IO-37 | Pending |
-| 15 | 015-create-mode-rename/ | The author mode becomes `create` by a clean rename, and WF-06 closes `Waived`. Row WF-06 | Complete |
+| 15 | 015-create-mode-rename/ | The author mode becomes `create` by a clean rename, and WF-06 closes `Waived`. A second pass gives each mode packet and its mode id one `skilled-bot-` name, such as `skilled-bot-creation`. Row WF-06 | Complete |
 | 16 | 016-guide-refresh/ | Both guides describe what 018 built. Rows WF-20 and IO-36 | Pending |
 | 17 | 017-architecture-map/ | The whole system and how its parts connect, as built and as planned, in `ARCHITECTURE.md` and one HTML map. It builds first. Rows MAP-01 and MAP-02 | Complete |
 | 18 | 018-channel-setup/ | A guided `bots channel setup <channel>` that installs tools after a typed yes, ships the app configs, walks the secrets, the probe and the link, and installs the listener, daemon and tunnel jobs. Rows CS-01 to CS-11 | Pending |
@@ -136,7 +136,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 - Parent spec tracks aggregate progress via this map
 - Use `/speckit:resume [parent-folder]/[NNN-phase]/` to resume a specific phase
 - Run `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive` on parent to validate all phases as integrated unit
-- Children build in the wave order below, not in number order. 017 builds first, alone in W19, because every later child keeps its map current. 015 builds next, in W20, because every later child writes `bots-create/` paths
+- Children build in the wave order below, not in number order. 017 builds first, alone in W19, because every later child keeps its map current. 015 builds next, in W20, because every later child writes `skilled-bot-creation/` paths
 - The screen children 001, 003, 009 and 013 start only once the parity key map of `016-improvement-research/004-claude-code-ui-parity` reads `| **Approved** | Met |`, and build to its interaction spec. It does, by an AUTO-DECISION the operator is to confirm. Section 8 of `016.004`'s `design/interaction-spec.md` gives 001 UI-05, UI-03 and UI-04, 003 sixteen rows, 009 eleven rows and 013 UI-30. UI-31 stays unowned until an 018 child owns the steps field of the Activity payload
 - 017 starts only once `016-improvement-research/004-claude-code-ui-parity` has merged its `design/interaction-spec.md` and `design/key-map.md`, because its writer reads both. W19's wait on 016.004 is met: it merged as `7abc37ddf0d`.
 - The waves keep the crate order section 8 of that spec needs: 001 (W20) before 003 (W21), 009 (W26) and 013 (W30), and 003 before 009, because UI-18 needs UI-06. 009 lists 018.003 in its Depends on, so a later wave move cannot break the order

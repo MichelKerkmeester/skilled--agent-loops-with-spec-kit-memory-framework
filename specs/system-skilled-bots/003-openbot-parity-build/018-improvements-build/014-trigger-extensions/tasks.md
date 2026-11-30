@@ -230,7 +230,7 @@ A task whose verify fails twice is marked `[B]` with its output, and the wave st
 ## Documentation
 
 - [ ] CHK-040 [P0] Z1 edited every page that quotes a changed printed line, flag or key, and added no scenario file: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`
-- [ ] CHK-041 [P0] `$SK/bots-create/references/bot-definition.md` documents `cursor: true` (D1): `rg -c 'cursor: true' $SK/bots-create/references/bot-definition.md` prints at least `1`
+- [ ] CHK-041 [P0] `$SK/skilled-bot-creation/references/bot-definition.md` documents `cursor: true` (D1): `rg -c 'cursor: true' $SK/skilled-bot-creation/references/bot-definition.md` prints at least `1`
 - [ ] CHK-042 [P1] `$P/contracts/records.md` holds the cursor and the shared key (D1, D2): `rg -c -i 'cursor' $P/contracts/records.md` prints at least `1`
 <!-- /ANCHOR:docs -->
 
@@ -301,7 +301,7 @@ A task whose verify fails twice is marked `[B]` with its output, and the wave st
 
 - [ ] CHK-140 [P1] `spec.md`, `plan.md` and `tasks.md` agree on the five REQ rows and the three build waves
 - [ ] CHK-141 [P1] Z1's surface sync left the playbook at 58 scenarios: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`
-- [ ] CHK-142 [P2] `$SK/bots-create/references/bot-definition.md` and `$SK/assets/bot-template.txt` both carry `cursor: true`
+- [ ] CHK-142 [P2] `$SK/skilled-bot-creation/references/bot-definition.md` and `$SK/assets/bot-template.txt` both carry `cursor: true`
 <!-- /ANCHOR:docs-verify -->
 
 ---

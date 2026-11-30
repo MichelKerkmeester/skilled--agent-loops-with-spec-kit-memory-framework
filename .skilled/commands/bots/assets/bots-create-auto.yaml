@@ -3,8 +3,8 @@
 # ─────────────────────────────────────────────────────────────────
 role: "Bots create operator for the system-skilled-bots hub"
 purpose: "Write or edit one bots/<id>/BOT.md from the shipped template and hand the file to the definition check under /doctor:bots"
-action: "Resolve the inputs, load the bots-create mode contract, run its workflow and render the result through the presentation contract"
-skill_owner: ".skilled/skills/system-skilled-bots/bots-create/"
+action: "Resolve the inputs, load the skilled-bot-creation mode contract, run its workflow and render the result through the presentation contract"
+skill_owner: ".skilled/skills/system-skilled-bots/skilled-bot-creation/"
 
 operating_mode:
   workflow: sequential_create
@@ -18,10 +18,10 @@ mutation_boundaries:
   mutates_workspace: true
   allowed_targets:
     - "<repo>/bots/<bot-id>/BOT.md"
-  invariant: "This route runs no shell command and no bots CLI verb. It writes only the BOT.md the bots-create contract names. The definition check is the read-only run of /doctor:bots, never of this route."
+  invariant: "This route runs no shell command and no bots CLI verb. It writes only the BOT.md the skilled-bot-creation contract names. The definition check is the read-only run of /doctor:bots, never of this route."
 
 upstream_assets:
-  mode_contract: ".skilled/skills/system-skilled-bots/bots-create/SKILL.md"
+  mode_contract: ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md"
   template: ".skilled/skills/system-skilled-bots/assets/bot-template.txt"
   presentation: ".skilled/commands/bots/assets/bots-create-presentation.txt"
 
@@ -33,8 +33,8 @@ inputs:
 
 execution:
   steps:
-    - "Check that .skilled/skills/system-skilled-bots/assets/bot-template.txt and .skilled/skills/system-skilled-bots/bots-create/SKILL.md exist. If one is missing, report its path and stop with STATUS=FAIL."
-    - "Load .skilled/skills/system-skilled-bots/bots-create/SKILL.md and follow its workflow."
+    - "Check that .skilled/skills/system-skilled-bots/assets/bot-template.txt and .skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md exist. If one is missing, report its path and stop with STATUS=FAIL."
+    - "Load .skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md and follow its workflow."
     - "When {repo}/bots/{bot_id}/BOT.md is absent, copy the template there and replace the <your-bot-id> placeholder with {bot_id}. When it exists, read it first and edit only the fields the request names."
     - "Write the standing instructions in the body. An empty body fails the check."
     - "Do not run the checker from this route. Name the next step: /doctor:bots on {repo} runs the definition checker read-only over the bots/ folder."

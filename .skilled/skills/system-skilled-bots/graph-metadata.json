@@ -199,10 +199,10 @@
       "ROUTER.md",
       "mode-registry.json",
       "hub-router.json",
-      "bots-create/SKILL.md",
-      "bots-run/SKILL.md",
-      "bots-schedule/SKILL.md",
-      "bots-status/SKILL.md",
+      "skilled-bot-creation/SKILL.md",
+      "skilled-bot-execution/SKILL.md",
+      "skilled-bot-scheduling/SKILL.md",
+      "skilled-bot-status/SKILL.md",
       "leaf-manifest.json",
       "description.json"
     ],
@@ -212,10 +212,10 @@
       ".skilled/skills/system-skilled-bots/mode-registry.json",
       ".skilled/skills/system-skilled-bots/hub-router.json",
       ".skilled/skills/system-skilled-bots/graph-metadata.json",
-      ".skilled/skills/system-skilled-bots/bots-create/SKILL.md",
-      ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
-      ".skilled/skills/system-skilled-bots/bots-schedule/SKILL.md",
-      ".skilled/skills/system-skilled-bots/bots-status/SKILL.md"
+      ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-status/SKILL.md"
     ],
     "entities": [
       {
@@ -225,27 +225,27 @@
         "source": "derived"
       },
       {
-        "name": "bots-create",
+        "name": "skilled-bot-creation",
         "kind": "skill",
-        "path": ".skilled/skills/system-skilled-bots/bots-create/SKILL.md",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md",
         "source": "derived"
       },
       {
-        "name": "bots-run",
+        "name": "skilled-bot-execution",
         "kind": "skill",
-        "path": ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md",
         "source": "derived"
       },
       {
-        "name": "bots-schedule",
+        "name": "skilled-bot-scheduling",
         "kind": "skill",
-        "path": ".skilled/skills/system-skilled-bots/bots-schedule/SKILL.md",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md",
         "source": "derived"
       },
       {
-        "name": "bots-status",
+        "name": "skilled-bot-status",
         "kind": "skill",
-        "path": ".skilled/skills/system-skilled-bots/bots-status/SKILL.md",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/SKILL.md",
         "source": "derived"
       }
     ],

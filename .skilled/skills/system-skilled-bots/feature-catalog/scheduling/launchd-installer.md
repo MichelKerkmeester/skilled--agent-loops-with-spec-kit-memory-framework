@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots schedule install"
   - "install a bot schedule"
   - "/bots:schedule"
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # launchd installer (bots schedule install)
@@ -66,7 +66,7 @@ Each install writes a record under the user-level state root naming what the job
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts` | Vitest | Install transaction, disabled default, preflight refusals with `registered-roots-unreadable`, pinned state root and identity, the full-access grant and the approval install and enable write |
 | `.skilled/skills/system-skilled-bots/runtime/tests/label.vitest.ts` | Vitest | Bot labels, drain labels and foreign labels |
-| `.skilled/skills/system-skilled-bots/bots-schedule/references/schedule-lifecycle.md` | Reference | The schedule lifecycle verbs and their safety notes |
+| `.skilled/skills/system-skilled-bots/skilled-bot-scheduling/references/schedule-lifecycle.md` | Reference | The schedule lifecycle verbs and their safety notes |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/schedule-weekday-bot.md` | Manual playbook | Routes a schedule request to the schedule mode |
 
 ---

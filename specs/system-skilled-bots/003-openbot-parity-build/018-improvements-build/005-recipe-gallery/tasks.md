@@ -56,10 +56,10 @@ F=$N/005-recipe-gallery
 
 - [ ] T001 [W1] [P] Three of the five recipes, worker one (WF-02), in `$SK/assets/recipes/<name>/BOT.md` and `recipe.json` for `nightly-report`, `commit-reviewer` and `ci-queue-worker`. Verify: REQ-001 `ls $SK/assets/recipes/*/recipe.json | rg -c .` prints `5`.
 - [ ] T002 [W1] [P] Two of the five recipes, worker two (WF-02), in `$SK/assets/recipes/<name>/BOT.md` and `recipe.json` for `review-then-fix` and `artifact-hand-off`. Verify: REQ-001 `ls $SK/assets/recipes/*/recipe.json | rg -c .` prints `5` after T001.
-- [ ] T003 [W1] [P] The create command, assets and `bots-create/SKILL.md` (WF-04, D3), in `.skilled/commands/bots/create.md`, `.skilled/commands/bots/assets/bots-create-auto.yaml`, `.skilled/commands/bots/assets/bots-create-confirm.yaml`, `.skilled/commands/bots/assets/bots-create-presentation.txt` and `$SK/bots-create/SKILL.md`. Verify: REQ-004 `rg -c 'recipe' .skilled/commands/bots/assets/bots-create-auto.yaml` prints at least `3`, and `rg -c -e '--recipe' $SK/command-metadata.json` prints `1`.
-- [ ] T004 [W1] [P] Registry, router, metadata, advisor row (WF-12, D5), in `$SK/mode-registry.json`, `$SK/hub-router.json`, `$SK/command-metadata.json` and the advisor row in `.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl`. Verify: REQ-006 `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make a workflow that reviews code when a ClickUp task moves to code review" | rg -c '"workflowMode":"create"'` prints `1`.
+- [ ] T003 [W1] [P] The create command, assets and `skilled-bot-creation/SKILL.md` (WF-04, D3), in `.skilled/commands/bots/create.md`, `.skilled/commands/bots/assets/bots-create-auto.yaml`, `.skilled/commands/bots/assets/bots-create-confirm.yaml`, `.skilled/commands/bots/assets/bots-create-presentation.txt` and `$SK/skilled-bot-creation/SKILL.md`. Verify: REQ-004 `rg -c 'recipe' .skilled/commands/bots/assets/bots-create-auto.yaml` prints at least `3`, and `rg -c -e '--recipe' $SK/command-metadata.json` prints `1`.
+- [ ] T004 [W1] [P] Registry, router, metadata, advisor row (WF-12, D5), in `$SK/mode-registry.json`, `$SK/hub-router.json`, `$SK/command-metadata.json` and the advisor row in `.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl`. Verify: REQ-006 `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make a workflow that reviews code when a ClickUp task moves to code review" | rg -c '"workflowMode":"skilled-bot-creation"'` prints `1`.
 - [ ] T005 [W2] [P] Instantiate helper and gate test (WF-13, D4), in `$SK/scripts/recipe-instantiate.cjs` and `$RT/tests/recipe-gate.vitest.ts`. Verify: REQ-002 `vt recipe-gate.vitest.ts WF-13` prints `1`, and REQ-003 `vt recipe-gate.vitest.ts "WF-13 unknown key"` prints `1`.
-- [ ] T006 [W2] [P] Gallery index and `bot-definition.md` (WF-02, D2), in `$SK/assets/recipes/README.md`, `$SK/feature-catalog/feature-catalog.md` and `$SK/bots-create/references/bot-definition.md`. Verify: REQ-002 `vt recipe-gate.vitest.ts WF-13` prints `1`.
+- [ ] T006 [W2] [P] Gallery index and `bot-definition.md` (WF-02, D2), in `$SK/assets/recipes/README.md`, `$SK/feature-catalog/feature-catalog.md` and `$SK/skilled-bot-creation/references/bot-definition.md`. Verify: REQ-002 `vt recipe-gate.vitest.ts WF-13` prints `1`.
 - [ ] T007 [W2] [P] Recapture baseline, regenerate bridges, sync compiled routes and mirrors (WF-12, REQ-007), in `command-prompts.jsonl`, `command-routing-baseline.json`, `command-bridges.generated.json` and the runtime mirrors of the create command. Verify: REQ-007 `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `4`, and `cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts` exits 0.
 - [ ] T008 [W3] The recorded authoring run (WF-04, REQ-005), in `$F/evidence/author-recipe-run.txt`. Verify: REQ-005 `rg -c -e '^exit=0$' -e 'bots secret set' -e 'bots schedule install' $F/evidence/author-recipe-run.txt` prints at least `3`.
 <!-- /ANCHOR:phase-2 -->
@@ -82,7 +82,7 @@ F=$N/005-recipe-gallery
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 4 | T001 and T002 the five recipes, two workers. T003 the create command, assets and `bots-create/SKILL.md`. T004 registry, router, metadata, advisor row | REQ-001, REQ-004, REQ-006 |
+| W1 | 4 | T001 and T002 the five recipes, two workers. T003 the create command, assets and `skilled-bot-creation/SKILL.md`. T004 registry, router, metadata, advisor row | REQ-001, REQ-004, REQ-006 |
 | W2 | 3 | T005 instantiate helper and gate test. T006 gallery index and `bot-definition.md`. T007 recapture baseline, regenerate bridges, sync compiled routes and mirrors | REQ-002, REQ-003, REQ-007 |
 | W3 | 1 | T008 the recorded authoring run. Z1. Z1 and Z5 start only after 018.003 has merged | REQ-005 |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4. Z1 and Z5 start only after 018.003 has merged | Tail verifies |
@@ -103,7 +103,7 @@ No two live workers ever write the same file. Tasks that share a file run one af
 The criteria in goal.md decide done. In helper form they are:
 
 - [ ] **REQ-001 joined with REQ-002** `ls $SK/assets/recipes/*/recipe.json | rg -c .` prints `5`, and `vt recipe-gate.vitest.ts WF-13` prints `1`.
-- [ ] **REQ-006 joined with REQ-007** `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make a workflow that reviews code when a ClickUp task moves to code review" | rg -c '"workflowMode":"create"'` prints `1`, `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `4`, and `cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts` exits 0.
+- [ ] **REQ-006 joined with REQ-007** `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "make a workflow that reviews code when a ClickUp task moves to code review" | rg -c '"workflowMode":"skilled-bot-creation"'` prints `1`, `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `4`, and `cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts` exits 0.
 - [ ] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
 - [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
@@ -204,7 +204,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 
 - [ ] CHK-019 [P0] Z1 edited every page that quotes a changed printed line, flag or key, and added no scenario file
 - [ ] CHK-020 [P0] `$SK/feature-catalog/feature-catalog.md` indexes the five recipes (WF-02)
-- [ ] CHK-021 [P1] `$SK/bots-create/references/bot-definition.md` lists `recipe.json` parameters as `{name, prompt, required}` (D2)
+- [ ] CHK-021 [P1] `$SK/skilled-bot-creation/references/bot-definition.md` lists `recipe.json` parameters as `{name, prompt, required}` (D2)
 <!-- /ANCHOR:docs -->
 
 ---
