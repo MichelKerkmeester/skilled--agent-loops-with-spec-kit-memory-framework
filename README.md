@@ -24,7 +24,7 @@ Built for Claude Code, Codex, OpenCode, Pi Agent, Devin, Cursor CLI, DeepSeek Ha
 
 - **Gate System** - six gates check every request before the agent acts: prior context, the right skill, a spec folder and the repository rules
 - **Skill Advisor** - routes every prompt to the right skill and workflow using lane fusion and a live skill graph, so you never need to remember a command
-- **Spec Kit Framework** - spec folders with plans, tasks and a 42-rule validator, grouped into tracks, sub-tracks and phases, with progress saved into each folder and found again by keyword search after any reset or compaction
+- **Spec Kit Framework** - spec folders with plans, tasks and a 43-rule validator, grouped into tracks, sub-tracks and phases, with progress saved into each folder and found again by keyword search after any reset or compaction
 - **Session Handover** - endless sessions: near the context limit, the work moves to a fresh session in the same terminal, which keeps the goal, the session name, the running command, the launch flags and, except on Vibe, the model
 - **Autonomous Deep Loops** - research and review loops that run unattended and stop only when their own evidence says done
 - **CLI Orchestration** - hand work to another AI CLI on its own subscription, with any provider and model you have set up
@@ -179,7 +179,7 @@ From request to documented result:
          ┌──────────────────────────────────────────┐
          │     SPEC KIT (documentation framework)   │
          │  specs/<track>/###-feature/ - scratch/   │
-         │  4 levels - template set - 42 rules      │
+         │  4 levels - template set - 43 rules      │
          │  trigger index │ ripgrep retrieval       │
          └──────────────────────────────────────────┘
 ```
@@ -206,7 +206,7 @@ The advisor is a resident daemon behind one command-line front door. When the da
 
 Every conversation that changes files gets a numbered folder in the specs tree, grouped by track. The depth of its documents scales with the task. There are four documentation levels (1, 2, 3 and 3+). Level 1 holds a spec, a plan, a task list and an implementation summary. Level 2 adds acceptance criteria, and each row must be met, or settled in a decision record, before the packet can close. Level 3 adds architecture sections and a decision record. Level 3+ adds governance for complex work.
 
-Beside those documents, each folder keeps two small metadata files that the save step refreshes and a scratch folder for temporary work. The validator runs 42 rules against a folder and reports what fails.
+Beside those documents, each folder keeps two small metadata files that the save step refreshes and a scratch folder for temporary work. The validator runs 43 rules against a folder and reports what fails.
 
 Folders nest in a fixed way. A track is the top folder, usually named after the skill or system the work touches. As a track grows, it can hold one level of named sub-tracks that group its packets by theme. Each sub-track numbers its own packets from 001 and keeps its own archive for finished work. A sub-track is always a proposal you approve.
 

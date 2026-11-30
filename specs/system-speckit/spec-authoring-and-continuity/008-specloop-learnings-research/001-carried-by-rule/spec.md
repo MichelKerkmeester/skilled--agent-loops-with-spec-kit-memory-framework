@@ -88,6 +88,7 @@ rows=1691 files=261 unlinked-marker=32 has-id=487 has-path=951 neither=221
 - Register the rule in `validator-registry.json` at `warn` severity, so it never fails a run.
 - Add a vitest suite that runs the rule against throwaway packet folders.
 - Document the rule in `references/validation/validation-rules.md`, the skill's `SKILL.md`, the rules README, the decision-format reference, the feature catalog and the playbook, and move the "42-rule registry" count in the skill README to 43.
+- Review follow-up, approved by the operator after the post-merge review: read joined ids (`T001-T003`, `T001/T002`), stop reading slash prose as a path, resolve paths in phase children and bare `NNN-slug` folder names, document the phase-parent `T001` limit, fix the root README count, name the rule in the `implement.md` and `complete.md` command docs, widen the tests, trim unused helper exports and add a changelog entry with a version bump.
 
 ### Out of Scope
 - Listing unresolved decisions across packets - that is phase 2, `002-decision-worklist`.
@@ -95,7 +96,7 @@ rows=1691 files=261 unlinked-marker=32 has-id=487 has-path=951 neither=221
 - FILL wording on the template's Carried by column - research marked it optional, and the rule's remediation line carries the same guidance.
 - Checking that a named anchor (`doc.md::anchor`, `doc.md#anchor`) exists - the requirement is a real task id or doc; anchor resolution can follow once the rule's warning counts are known.
 - An error tier or a creation-date cutoff - a warn rule cannot redden the corpus, so neither is needed until the prevalence is measured.
-- The "Three rules check authoring" paragraph in `.skilled/commands/speckit/plan.md`, `implement.md` and `complete.md` - those name the rules a plan writer meets, and widening them is a command-doc change outside this skill.
+- The "Three rules check authoring" paragraph in `.skilled/commands/speckit/plan.md` - no decision row exists at plan time. The review follow-up added the rule to `implement.md` and `complete.md` only.
 
 ### Files to Change
 
@@ -114,6 +115,8 @@ Paths below are under `.skilled/skills/system-spec-kit/`.
 | `references/validation/decision-format.md` | Modify | One sentence after the `operator-decisions` column line (line 329) naming the rule |
 | `feature-catalog/tooling-and-scripts/decision-carried-by-rule.md` and `feature-catalog/feature-catalog.md` | Create, Modify | Catalog entry and index row, following `measured-behavior-block.md` |
 | `manual-testing-playbook/template-authoring/decision-carried-by-warns-unlinked.md` and `manual-testing-playbook/manual-testing-playbook.md` | Create, Modify | One scenario and its index row, following `measured-behavior-warns-unfilled.md` |
+| `changelog/v2.15.0.0.md` and `SKILL.md` | Create, Modify | Review follow-up: the release entry for the rule, and the version moves from 2.14.0.0 to 2.15.0.0 |
+| `../../../README.md` (repository root), `../../commands/speckit/implement.md`, `../../commands/speckit/complete.md` | Modify | Review follow-up: the root README's three 42-rule counts become 43, and each command doc names the rule in one sentence |
 
 A shell-only rule was the cheaper move and it fails here: phase 2's worklist must read the same verdicts from a CLI, and an awk parser inside a sourced rule cannot be called from one. The helper follows the `check-source-tags.sh` plus `check-source-tags-helper.mjs` pair that already exists. Extending `SPEC_DOC_INTEGRITY` in place also fails: it is error-tier, so 221 cells with neither an id nor a path, plus the 32 unlinked markers, would turn strict runs red.
 <!-- /ANCHOR:scope -->
@@ -143,6 +146,8 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-008 | The Carried by column is found by its header name, and an escaped pipe (`\|`, which the writer emits) does not split a cell. | A fixture whose Carried by value holds `a \| b` reads as one cell, and a table with an extra column still reads the right cell. |
 | REQ-009 | In a phase parent, an id that is not in the parent's own docs also resolves against each direct child folder, because cross-phase decisions land in the parent record. | A phase-parent fixture citing `T001` passes when only `001-child/tasks.md` holds it. |
 | REQ-010 | The helper prints one tab-separated verdict line per row (`ROW`, id, verdict, referent) and a final `CHECKED` count, so phase 2 can reuse it. | Running the helper on a two-row fixture prints two `ROW` lines and `CHECKED<TAB>2`. |
+| REQ-011 | Ids joined by a hyphen or slash resolve as separate ids. | Fixtures citing `T001-T003` and `T001/T002` pass when `tasks.md` holds the tasks, and `T001-T009` warns naming `T009`. |
+| REQ-012 | A slash word with no extension counts as a path only when its first segment exists. In a phase parent, a path also resolves in a direct child, and a bare `NNN-slug` resolves as a child or sibling folder. | `N/A` alone warns as no-referent, `T001 (read/write split)` passes, and fixtures citing a child's `plan.md`, a child slug and a sibling slug pass. |
 <!-- /ANCHOR:requirements -->
 
 ---

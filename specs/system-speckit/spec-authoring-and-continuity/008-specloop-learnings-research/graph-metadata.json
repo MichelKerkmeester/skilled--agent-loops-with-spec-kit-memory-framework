@@ -206,7 +206,7 @@
     ],
     "causal_summary": "specloop keeps a living product spec with checked links and a review loop, and the spec kit had no evidence-cited answer to which of its ideas would improve the kit and which would break it",
     "created_at": "2026-11-30T06:45:58Z",
-    "last_save_at": "2026-11-30T08:21:41.541Z",
+    "last_save_at": "2026-11-30T09:35:31.035Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -226,6 +226,6 @@
       "research/research.md": "2b890cc55f38a62346971a9190a0767225965fa32bd956433880e04499ad113b"
     },
     "last_active_child_id": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule",
-    "last_active_at": "2026-11-30T08:21:25.593Z"
+    "last_active_at": "2026-11-30T09:35:31.035Z"
   }
 }

@@ -71,6 +71,25 @@ Run every command from the repository root. `S` is `.skilled/skills/system-spec-
 
 ---
 
+<!-- ANCHOR:phase-4 -->
+## Phase 4: Review Follow-Up
+
+The post-merge review returned REQUESTED_CHANGES with one P1 and nine P2 findings. The operator chose to fix them here, in worktree 609.
+
+- [x] T021 Write fixtures for joined ids, slash prose, phase-child paths and child or sibling slugs, and run them against the unfixed helper (`$S/runtime/cli/tests/decision-carried-by-rule.vitest.ts`). Verify: `$VT $S/runtime/cli/tests/decision-carried-by-rule.vitest.ts` on the unfixed helper prints `Tests  8 failed | 24 passed (32)`.
+- [x] T022 Split ids joined by a hyphen or slash before the id guards apply (`$S/runtime/cli/rules/check-decision-carried-by-helper.mjs`). Verify: the `T001-T003` and `T001/T002` fixtures pass and `T001-T009` warns naming `T009`.
+- [x] T023 Read a slash word with no extension as a path only when its first segment exists, resolve paths in direct phase children and resolve a bare `NNN-slug` as a child or sibling folder (`$S/runtime/cli/rules/check-decision-carried-by-helper.mjs`). Verify: the `N/A`, `read/write`, child-plan, child-slug and sibling-slug fixtures give their expected status.
+- [x] T024 Drop `main`'s injectable output functions and every export no test imports, keeping `readDecisionRows`, `splitCells` and `UNLINKED_MARKER` (`$S/runtime/cli/rules/check-decision-carried-by-helper.mjs`). Verify: `rg -c '^export' $S/runtime/cli/rules/check-decision-carried-by-helper.mjs` prints 3.
+- [x] T025 Add the table-driven fixture test over SC ids, the bold-list form, the ADR anchor, an absolute path, a URL, a `.git` file, a child lacking the id and the no-column skip, plus a test that the session-stop hook writes `UNLINKED_MARKER` (`$S/runtime/cli/tests/decision-carried-by-rule.vitest.ts`). Verify: the file reports 32 tests passed.
+- [x] T026 [P] Document joined ids, the slash rule, child paths, folder slugs and the phase-parent `T001` limit (`$S/references/validation/validation-rules.md`, `$S/feature-catalog/tooling-and-scripts/decision-carried-by-rule.md`). Verify: `rg -c 'T001-T003' $S/references/validation/validation-rules.md` prints 1.
+- [x] T027 [P] Change the root README's three 42-rule counts to 43 (`README.md`). Verify: `rg -c '42-rule|42 rules' README.md` prints nothing and `rg -c '43-rule|43 rules' README.md` prints 3.
+- [x] T028 [P] Name the rule in one sentence in two command docs (`.skilled/commands/speckit/implement.md`, `.skilled/commands/speckit/complete.md`). Verify: `rg -c DECISION_CARRIED_BY .skilled/commands/speckit/implement.md .skilled/commands/speckit/complete.md` prints 1 for each.
+- [x] T029 [P] Add the release entry and bump the skill version (`$S/changelog/v2.15.0.0.md`, `$S/SKILL.md`). Verify: `python3 .skilled/skills/sk-doc/sk-create-changelog/scripts/check_changelog_shape.py $S/changelog/v2.15.0.0.md` prints `PASS` and `sed -n 5p $S/SKILL.md` prints `version: 2.15.0.0`.
+- [x] T030 Re-run the five suites, `test-validation-system.cjs`, the strict run on `$P` and the corpus count (`implementation-summary.md`). Verify: the results are recorded in `implementation-summary.md` Verification.
+<!-- /ANCHOR:phase-4 -->
+
+---
+
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
@@ -78,6 +97,7 @@ Run every command from the repository root. `S` is `.skilled/skills/system-spec-
 - [x] No `[B]` blocked tasks remaining
 - [x] Manual verification passed
 - [x] The strict run on `$P` from task T018 ends `RESULT: PASSED` and shows the `DECISION_CARRIED_BY` warning with 8 rows
+- [x] Every review finding is fixed or recorded as a limit (tasks T021 to T030)
 <!-- /ANCHOR:completion -->
 
 ---
