@@ -88,6 +88,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 8 | `tests/chat/README.md` and `tests/answer_flow/README.md` changed, outside the Files list | Both list each test file's test names, so Z1 added the new `io_` and `ui_` tests and a row for each crate root file |
 | 9 | `tests/fixtures/bots` and one unit test in `src/cli.rs` changed for the cli clarity phase | The stand-in CLI printed the old item warning, so both now read `bots: read failed: item <id>` as `bots.cjs` prints it |
 | 10 | `USER-GUIDE.md` changed, outside the Z1 search list | Its terminal screen section said a timed-out answer names no command and gave the old composer row, both false after this phase |
+| 11 | `.skilled/bin/bots.cjs` and `runtime/tests/cli-ui.vitest.ts` changed, outside the Files list | The review found `bots ui` could not turn on the bell this phase added, and the coordinator ruled the one-line forward and its usage text belong to this unit, with a CLI test |
+| 12 | The start title has two commits, the fix and a pty test | The end-to-end test calls the title writer directly, so a second test was needed to fail when the loop skips the start write |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -121,6 +123,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 1. **The Level 2 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
 2. **The W21 bound of 2 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
+3. **Two lib tests have each failed once under load and never since.** `cli::tests::chat_send_leaves_no_stderr_file` and `cli::tests::chat_send_writes_the_draft_on_stdin` each failed once during this phase. Neither failed in 20 later runs of the lib tests with the output piped, five on HEAD, five on Base `1f9668be83d` in a scratch copy and five of each run side by side. The chat send code and the stand-in CLI's chat block are unchanged since Base, so the timing sensitivity predates this phase. A run that fails one of them again would confirm the cause.
 <!-- /ANCHOR:limitations -->
 
 ---

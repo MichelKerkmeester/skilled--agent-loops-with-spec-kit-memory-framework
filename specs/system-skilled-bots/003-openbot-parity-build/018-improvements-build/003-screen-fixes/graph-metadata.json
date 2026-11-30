@@ -48,6 +48,7 @@
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/README.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
+      ".skilled/bin/bots.cjs",
       ".skilled/crates/bots-tui/src/cli.rs",
       ".skilled/crates/bots-tui/src/model.rs",
       ".skilled/crates/bots-tui/src/theme.rs",
@@ -55,8 +56,7 @@
       ".skilled/crates/bots-tui/src/view/overlay.rs",
       ".skilled/crates/bots-tui/src/view/mod.rs",
       ".skilled/crates/bots-tui/src/view/footer.rs",
-      ".skilled/crates/bots-tui/src/lib.rs",
-      ".skilled/crates/bots-tui/src/app.rs"
+      ".skilled/crates/bots-tui/src/lib.rs"
     ],
     "entities": [
       {
@@ -126,6 +126,12 @@
         "source": "derived"
       },
       {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
         "name": "cli.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/cli.rs",
@@ -174,12 +180,6 @@
         "source": "derived"
       },
       {
-        "name": "app.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/app.rs",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "Eleven screen findings were deferred, so the chat tab loses its place and the screen can draw wrong data",
     "created_at": "2026-11-29T18:40:58Z",
-    "last_save_at": "2026-11-30T13:31:15.290Z",
+    "last_save_at": "2026-11-30T14:45:09.199Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e0bf494b56eda14ea39aa1888c53ebdd592a2d6f089be4fb6c980a21d8c873cd",
+    "source_fingerprint": "sha256:096842f433bd888e2f896701644ea2ccaaafaf4096db9973a060a95351b63344",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b59523745564722e8381fa1f25bda45c6b8050eafc694db81973e3ac285951ce",
       "plan.md": "821eb554c4fd67e2c936c897c630483c2d8aac3fda9a15b86df2cc5224e4a72a",
       "tasks.md": "1439df4e55209bab2063a3026b1417631aadf9532d513860167fb4414c37264a",
-      "implementation-summary.md": "007a4f5e37c49909edf917647a4b351525b31b7d658ee4dea4c9aa879b4d79d4"
+      "implementation-summary.md": "61073a81872cbd79e48859bac355398610919dcefadd1448ebce403e3c8d353e"
     },
     "last_active_at": null
   }
