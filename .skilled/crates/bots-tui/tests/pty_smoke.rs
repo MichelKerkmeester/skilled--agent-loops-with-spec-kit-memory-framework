@@ -4,7 +4,8 @@
 
 //! Runs the built `bots-ui` binary in a pseudo-terminal against the crate's fake bots CLI.
 //! It presses the keys that approve one inbox item and proves the answer was written, and it
-//! proves the terminal title names the waiting count and is put back on exit.
+//! proves the terminal title names the screen before the first read, names the waiting count and
+//! is put back on exit.
 
 use std::ffi::{CStr, CString};
 use std::fs::File;
@@ -469,7 +470,8 @@ fn answers_one_item_in_a_pseudo_terminal() {
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
-/// Proves the screen saves the terminal title, names the waiting count in it and restores it.
+/// Proves the screen saves the terminal title, names itself before the first read, names the
+/// waiting count in it and restores it.
 #[test]
 fn ui_16_the_title_names_the_waiting_count_and_exit_restores_it() {
     let dir = std::env::temp_dir().join(format!("bots-tui-pty-title-{}", std::process::id()));
@@ -513,6 +515,12 @@ fn ui_16_the_title_names_the_waiting_count_and_exit_restores_it() {
 
     let title = format!("\x1b]2;! {open} waiting - bots\x1b\\");
     let saved = find(&bytes, b"\x1b[22;0t").expect("the title is saved on entry");
+    let start = find(&bytes, b"\x1b]2;bots\x1b\\").unwrap_or_else(|| {
+        panic!(
+            "the title never named the screen before the first read. Captured bytes:\n{}",
+            String::from_utf8_lossy(&bytes)
+        )
+    });
     let named = find(&bytes, title.as_bytes()).unwrap_or_else(|| {
         panic!(
             "the title never read {title:?}. Captured bytes:\n{}",
@@ -520,7 +528,11 @@ fn ui_16_the_title_names_the_waiting_count_and_exit_restores_it() {
         )
     });
     let restored = find(&bytes, b"\x1b[23;0t").expect("the title is restored on exit");
-    assert!(saved < named, "the title is saved before it is set");
+    assert!(saved < start, "the title is saved before it is set");
+    assert!(
+        start < named,
+        "the screen names itself before the first read names the count"
+    );
     assert!(named < restored, "the title is restored after it is set");
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
