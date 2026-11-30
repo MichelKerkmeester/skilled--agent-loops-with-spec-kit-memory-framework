@@ -149,3 +149,27 @@ describe('bots ui', () => {
     expect(run.stderr).toContain('usage: bots');
   });
 });
+
+// A refusal that only names the missing piece leaves the reader without a next
+// step, so each one also names the build command and the verbs that still work.
+describe('IO-07 ui refusal fallback', () => {
+  const BUILD = 'cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml';
+  const FALLBACK = 'Meanwhile bots status, bots activity, bots inbox and bots routines show the same data';
+
+  it('names the build command and the fallback verbs for ui-unavailable', () => {
+    const tree = tempDir('bots-tree-');
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tree]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toContain(BUILD);
+    expect(run.stderr).toContain(FALLBACK);
+  });
+
+  it('names the build command and the fallback verbs for ui-not-built', () => {
+    const tree = tempDir('bots-tree-');
+    mkdirSync(join(tree, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tree]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toContain(BUILD);
+    expect(run.stderr).toContain(FALLBACK);
+  });
+});
