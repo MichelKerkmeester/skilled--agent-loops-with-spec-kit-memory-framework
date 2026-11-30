@@ -18,16 +18,19 @@ use crate::state::{BotId, EpochMs, ItemId};
 
 /// The `status --json` payload.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
 pub struct StatusPayload {
     /// The payload contract major.
     #[serde(default = "contract_one")]
     pub version: u32,
     /// When the index was built.
+    #[serde(default)]
     pub built_at: Option<String>,
     /// When the index was last updated, the field the header ages.
+    #[serde(default)]
     pub updated_at: Option<String>,
     /// Whether the index is stale.
+    #[serde(default)]
     pub stale: bool,
     /// One row per bot.
     pub rows: Vec<StatusRow>,
@@ -53,7 +56,7 @@ pub struct StatusRow {
 
 /// The `activity --json` payload.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
 pub struct ActivityPayload {
     /// The payload contract major.
     #[serde(default = "contract_one")]
@@ -96,7 +99,7 @@ pub struct ActivityRow {
 
 /// The `inbox --json` payload.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
 pub struct InboxPayload {
     /// The payload contract major.
     #[serde(default = "contract_one")]
@@ -142,7 +145,7 @@ pub struct Grant {
 
 /// The `routines --json` payload.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
 pub struct RoutinesPayload {
     /// The payload contract major.
     #[serde(default = "contract_one")]
@@ -169,8 +172,54 @@ pub struct Routine {
     pub until_met_at: Option<String>,
     /// How many runs in a row have failed.
     pub failure_streak: u32,
+    /// When the routine next fires.
+    pub next_fire_at: Option<String>,
+    /// The routine's last run.
+    pub last_run: Option<LastRun>,
+    /// The routine's last fire, with how late it was.
+    pub last_fire: Option<LastFire>,
+    /// The slots the routine missed.
+    pub missed: Option<Missed>,
     /// The switch's state word.
     pub switch: String,
+}
+
+/// The last run a routine recorded.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct LastRun {
+    /// The run's id.
+    pub run_id: String,
+    /// When the run happened.
+    pub at: String,
+    /// The run's outcome word.
+    pub outcome: String,
+}
+
+/// The last fire a routine recorded.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct LastFire {
+    /// The instant the slot was scheduled for, absent when the routine has no schedule.
+    pub scheduled_at: Option<String>,
+    /// The instant the routine fired.
+    pub fired_at: String,
+    /// How many seconds late the fire was.
+    pub lateness_seconds: Option<u64>,
+    /// The lateness class word, such as on-time or catch-up.
+    pub lateness_class: Option<String>,
+}
+
+/// The slots a routine missed.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Missed {
+    /// How many slots were missed.
+    pub count: u32,
+    /// The first missed slot.
+    pub first: Option<String>,
+    /// The last missed slot.
+    pub last: Option<String>,
 }
 
 /// One start that triggers a routine.
@@ -188,13 +237,17 @@ pub struct Start {
 }
 
 /// The `chat --transcript --json` payload, one conversation's messages in file order.
+///
+/// The messages key is required, so a payload that omits it is an error rather than an empty
+/// conversation the pane would draw as a real one.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
 pub struct Transcript {
     /// The payload contract major.
     #[serde(default = "contract_one")]
     pub version: u32,
     /// The conversation the messages belong to, which is the chosen bot's id.
+    #[serde(default)]
     pub conversation_id: String,
     /// The messages, oldest first.
     pub messages: Vec<Message>,
@@ -680,5 +733,23 @@ mod tests {
         assert_eq!(routines.routines.len(), 2);
         assert_eq!(routines.routines[0].bot_id, BotId("digest".into()));
         assert_eq!(routines.routines[0].failure_streak, 0);
+        assert_eq!(
+            routines.routines[0].next_fire_at.as_deref(),
+            Some("2026-12-01T00:15:00.000Z")
+        );
+        assert_eq!(
+            routines.routines[1]
+                .last_run
+                .as_ref()
+                .map(|run| run.outcome.as_str()),
+            Some("failed")
+        );
+        assert_eq!(
+            routines.routines[1]
+                .missed
+                .as_ref()
+                .map(|missed| missed.count),
+            Some(1)
+        );
     }
 }

@@ -7,7 +7,7 @@ version: 1.0.0.0
 
 # Bots Schedule
 
-The schedule mode of the `system-skilled-bots` hub. It installs a cron bot's launchd schedule held disabled, lifts or sets the holds on a bot, and removes a schedule, all through `.skilled/bin/bots.cjs`.
+The schedule mode of the `system-skilled-bots` hub. It prints a cron bot's next fire times, installs its launchd schedule held disabled, lifts or sets the holds on a bot, and removes a schedule, all through `.skilled/bin/bots.cjs`.
 
 ---
 
@@ -15,6 +15,7 @@ The schedule mode of the `system-skilled-bots` hub. It installs a cron bot's lau
 
 Use this packet when the `system-skilled-bots` hub selects the `skilled-bot-scheduling` mode, or when `/bots:schedule` names it.
 
+- A request to preview when a cron bot's schedule would fire, before it is installed.
 - A request to put a cron bot on its schedule, or to install the queue-drain job.
 - A request to enable, disable, pause or resume a bot.
 - A request to remove a bot's schedule.
@@ -47,7 +48,7 @@ The machine router, its intent signals and its resource map live in
 ## 3. HOW IT WORKS
 
 1. Confirm the bot id and the repository.
-2. Run the one verb the request names, with `--repo <path>`: `bots schedule install <id>`, `bots enable <id>`, `bots disable <id>`, `bots pause <id>`, `bots resume <id>` or `bots schedule uninstall <id>`. Add `--full-access` to an install that must keep a definition's `danger-full-access` sandbox, because without it the installer caps that sandbox to `workspace-write`. The flag needs a tty.
+2. Run the one verb the request names, with `--repo <path>`: `bots schedule preview <id>`, `bots schedule install <id>`, `bots enable <id>`, `bots disable <id>`, `bots pause <id>`, `bots resume <id>` or `bots schedule uninstall <id>`. A preview is a pure read that prints the next five fire times and touches no launchd. Add `--full-access` to an install that must keep a definition's `danger-full-access` sandbox, because without it the installer caps that sandbox to `workspace-write`. The flag needs a tty.
 3. Read `bots status` afterwards and report the bot's row.
 
 ---

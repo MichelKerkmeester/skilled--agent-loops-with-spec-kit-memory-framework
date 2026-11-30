@@ -641,7 +641,7 @@ function queuedRequestsFor(input: ActivityInput, identity: string): ActivityQueu
  * schedule that fires once a year is still found without walking every day. A
  * window the lister refuses is skipped and the next one is tried.
  */
-function nextCalendarFire(translation: Translation, now: Date): Date | null {
+export function nextCalendarFire(translation: Translation, now: Date): Date | null {
   for (const days of CALENDAR_WINDOWS_DAYS) {
     const slots = listSlots(translation, now, new Date(now.getTime() + days * 86400000));
     if (!slots.ok) continue;
@@ -710,6 +710,30 @@ function scheduleFiresFor(input: ActivityInput, identity: string, key: string, s
     });
   }
   return fires;
+}
+
+/**
+ * The next fire of one bot's installed schedule, for the routines view. Only an installed bot job
+ * with a schedule and no hold fires, so anything else, an event or queue start among them, has
+ * no next fire and reads null rather than a guess. An interval schedule steps on from the last
+ * fire, or from now when it never fired, until the instant is after now.
+ *
+ * @param lastFireAt - The last scheduled fire, or null when the bot never fired.
+ * @returns The next fire, or null.
+ */
+export function routineNextFire(stateRoot: string, identity: string, botId: string, now: Date = new Date(), lastFireAt: Date | null = null): Date | null {
+  const record = readInstallRecord(stateRoot, identity, botId);
+  if (record === null || record.agent !== 'bot' || record.hold !== null) return null;
+  const schedule: InstallRecord['schedule'] | undefined = record.schedule;
+  if (schedule === null || schedule === undefined) return null;
+  const translation = translateCron(schedule.expression);
+  if (!translation.ok) return null;
+  if (translation.value.kind === 'calendar') return nextCalendarFire(translation.value, now);
+  const step = translation.value.startInterval * 1000;
+  const from = lastFireAt === null || Number.isNaN(lastFireAt.getTime()) ? now.getTime() : lastFireAt.getTime();
+  let next = from + step;
+  while (next <= now.getTime()) next += step;
+  return new Date(next);
 }
 
 /**

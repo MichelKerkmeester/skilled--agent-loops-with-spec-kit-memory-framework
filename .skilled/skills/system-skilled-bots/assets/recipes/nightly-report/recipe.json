@@ -1,0 +1,36 @@
+{
+  "name": "nightly-report",
+  "version": "1.0.0.0",
+  "summary": "A cron bot that writes a short report of the day's commits, open pull requests and failing checks every night.",
+  "parameters": [
+    {
+      "name": "bot_id",
+      "prompt": "Bot id: lowercase letters, digits and hyphens",
+      "required": true
+    },
+    {
+      "name": "report_path",
+      "prompt": "Where the report goes, relative to the repository root",
+      "required": false
+    },
+    {
+      "name": "schedule",
+      "prompt": "When it runs, as a five-field cron expression that fires at most every 15 minutes",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "report_path": "reports/nightly.md",
+    "schedule": "0 2 * * *"
+  },
+  "samples": {
+    "bot_id": "nightly-report",
+    "report_path": "reports/nightly.md",
+    "schedule": "0 2 * * *"
+  },
+  "commands": [
+    "bots schedule install {{bot_id}}",
+    "bots enable {{bot_id}}",
+    "bots status"
+  ]
+}

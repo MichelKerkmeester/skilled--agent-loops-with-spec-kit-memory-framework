@@ -1,19 +1,19 @@
 ---
 title: "Routine layer"
-description: "Lets one block in a BOT.md say what the bot is for, when it starts, whether it acts or only tells and when it is done, with a fifteen-minute cron floor, an until check that decides completion and a stop after ten failed runs."
+description: "Lets one block in a BOT.md say what the bot is for, when it starts, whether it acts or only tells and when it is done, with a fifteen-minute cron floor, an until check that decides completion and a stop at the repository's fatigue threshold, ten failed runs by default."
 trigger_phrases:
   - "routine layer"
   - "bots routines"
   - "routine block"
   - "until outcome"
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # Routine layer
 
 ## 1. OVERVIEW
 
-Lets one block in a BOT.md say what the bot is for, when it starts, whether it acts or only tells and when it is done, with a fifteen-minute cron floor, an until check that decides completion and a stop after ten failed runs.
+Lets one block in a BOT.md say what the bot is for, when it starts, whether it acts or only tells and when it is done, with a fifteen-minute cron floor, an until check that decides completion and a stop at the repository's fatigue threshold, ten failed runs by default.
 
 An author writes the schedule and the definition of done in one place instead of two, and the operator reads every routine in the checkout from one verb. A routine that fires too often is refused before a job is written, and a bot that fails every run stops itself and asks one question instead of filling the state root with records nobody reads.
 
@@ -35,23 +35,23 @@ One source decides when a bot runs, so a routine beside a `trigger` key is refus
 
 `until` is prose. It is printed and never reaches a shell, so a shell metacharacter in it is refused `routine-until-shell-metacharacters` rather than escaped. `until_check` needs the `until` it measures, so a check with no outcome is refused `routine-until-check-without-outcome`.
 
-After a completed run the runner runs `until_check` in the bound checkout, or in the identity's state folder when the checkout is gone, with the precheck's own environment and timeout. Exit 0 is the outcome reached: the run record carries `until.met` true, `untilMetAt` is stamped in the bot's routine state file and the `completed` switch is set. A check that exits non-zero, times out or cannot spawn records `met` false and writes nothing, so a failed check never stops a bot and never clears an outcome already recorded. A later run of a completed bot is refused `routine-completed` with exit 4.
+After a completed run the runner runs `until_check` in the bound checkout, or in the identity's state folder when the checkout is gone, with the precheck's own environment and timeout. Exit 0 is the outcome reached: the run record carries `until.met` true, `untilMetAt` is stamped in the bot's routine state file and the `completed` switch is set. A check that exits non-zero, times out or cannot spawn records `met` false and writes nothing, so a failed check never stops a bot and never clears an outcome already recorded. A later run of a completed bot is refused `routine-completed` with exit 4. A run with a terminal record also writes its `lastRunId`, `lastRunAt` and `lastRunOutcome` to the routine state file, and a refusal with no failure class never becomes the last run.
 
 ### The fifteen-minute floor
 
 A cron start may not fire more often than every 900 seconds. The checker refuses a shorter period as `routine-floor-15-minutes` and names the expression, and the installer runs the same checker in its preflight, so a sub-floor cron is refused before a job is written. The floor binds every cron trigger, with or without a routine block.
 
-### Fatigue after ten failures
+### Fatigue at the threshold
 
-Ten failed runs in a row switch a bot off. The streak is derived from the run records newest first on every read and never stored, because a stored count would be a second truth beside the records. A parked run and a run refused before dispatch are not failures, and a refusal that carries no failure class is skipped so a stop between two failures leaves both counted. A run dispatched at or before the instant the operator last enabled the bot does not count.
+The repository's `fatigueThreshold` in `bots/config.json` failed runs in a row switch a bot off, ten by default. The setting must be a positive integer and any other value is refused `fatigueThreshold-invalid`. The streak is derived from the run records newest first on every read and never stored, because a stored count would be a second truth beside the records. A parked run and a run refused before dispatch are not failures, and a refusal that carries no failure class is skipped so a stop between two failures leaves both counted. A run dispatched at or before the instant the operator last enabled the bot does not count.
 
-The tenth failure writes one needs-you item asking `This bot failed 10 runs in a row. Enable it again?`, records `fatiguedAt` and the item id in the routine state file and sets the `disabled` switch. The notice lands first, so a stop between the writes leaves something the operator can see. A later run is refused `routine-fatigued` rather than `disabled`, because the disabled check reads the record to tell the two apart. `bots enable` answers the item with the fixed text `enabled`, writes `enabledAt`, clears the fatigue record and the switch, and only runs dispatched after that instant count toward the next streak.
+The failure that reaches the threshold writes one needs-you item asking `This bot failed <n> runs in a row, most often <reason>. Enable it again?`, records `fatiguedAt` and the item id in the routine state file and sets the `disabled` switch. The notice lands first, so a stop between the writes leaves something the operator can see. A later run is refused `routine-fatigued` rather than `disabled`, because the disabled check reads the record to tell the two apart. `bots enable` answers the item with the fixed text `enabled`, writes `enabledAt`, clears the fatigue record and the switch, and only runs dispatched after that instant count toward the next streak.
 
 ### The routines verb
 
-`bots routines` lists every bot in the checkout that carries a routine block, one tab-separated row each: the bot id, the first start phrased for a person, `does`, the outcome, when the outcome was reached, the switch it reads as and its failure streak. `bots routines --json` prints the same rows as one document carrying `botId`, `what`, `starts` with their summaries, `does`, `until`, `untilMetAt`, `failureStreak` and `switch`.
+`bots routines` lists every bot in the checkout that carries a routine block, one tab-separated row each: the bot id, the routine's `what`, the first start phrased for a person, `does`, the outcome, when the outcome was reached, the switch it reads as and `streak <n>`. `bots routines --json` prints the same rows as one document carrying `botId`, `what`, `starts` with their summaries, `does`, `until`, `untilMetAt`, `failureStreak`, `nextFireAt`, `lastRun`, `lastFire`, `missed` and `switch`, and the payload contract stays 1. Each of the four clock keys may be null. `nextFireAt` is the ISO instant of the next fire of the installed, unheld schedule, and null for a start that is not cron, an `event` start among them, or a schedule that is not installed or held. `lastRun` is `{runId, at, outcome}` with an outcome of `completed`, `failed`, `refused` or `awaiting-decision`. `lastFire` is `{scheduledAt, firedAt, latenessSeconds, latenessClass}`. `missed` is `{count, first, last}`, the slots the last fire stood in for and never ran.
 
-A start is phrased as `by hand`, `on commit`, `on queue <name>`, `every 6h`, `every 15m`, `daily 09:00` or `weekdays 09:00`, and a cron the table cannot phrase prints a dash rather than a guess. The switch reads `fatigued`, `disabled`, `completed`, `paused` or `enabled`, the first that applies. A bot with no routine block is not a row, and an empty checkout prints `bots: no routines` with one teaching line under it and exits 0. A routine state file that does not read prints `bots: read failed: routine state <id>` on stderr while its row still prints, with `unknown` where the time the outcome was met would be. When a read failed and no row prints, no empty line prints.
+A start is phrased as `by hand`, `on commit`, `on queue <name>`, `on <source> <events>` for an event start, such as `on clickup taskStatusUpdated`, `every 6h`, `every 15m`, `daily 09:00` or `weekdays 09:00`, and a cron the table cannot phrase prints a dash rather than a guess. The switch reads `fatigued`, `disabled`, `completed`, `paused` or `enabled`, the first that applies. A bot with no routine block is not a row, and an empty checkout prints `bots: no routines` with one teaching line under it and exits 0. A routine state file that does not read prints `bots: read failed: routine state <id>` on stderr while its row still prints, with `unknown` where the time the outcome was met would be. When a read failed and no row prints, no empty line prints.
 
 ---
 
@@ -63,7 +63,7 @@ A start is phrased as `by hand`, `on commit`, `on queue <name>`, `every 6h`, `ev
 |---|---|---|
 | `.skilled/bin/bots.cjs` | Script | The `routines` verb and the `enable` path that answers the fatigue notice and restarts the streak |
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Shared | The five keys, the parse refusals, the trigger render, the start phrase, the delivery mapping and the 900-second floor |
-| `.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts` | Shared | The routine state file, the until outcome, the derived failure streak and the fatigue stop |
+| `.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts` | Shared | The routine state file, the last run, the until outcome, the derived failure streak, the fatigue stop and the local-only failure notice |
 | `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` | Shared | Refuses a routine beside a trigger and derives the trigger from the first start |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Shared | Runs the until check after a completed run, refuses a completed or fatigued bot and evaluates fatigue after a failure |
 | `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Shared | Runs the checker in its preflight, so a sub-floor cron is refused before the job is written |
@@ -74,7 +74,7 @@ A start is phrased as `by hand`, `on commit`, `on queue <name>`, `every 6h`, `ev
 | File | Type | Role |
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/tests/routine.vitest.ts` | Vitest | The trigger render, the floor, the tell mapping and every parse refusal by name |
-| `.skilled/skills/system-skilled-bots/runtime/tests/routine-state.vitest.ts` | Vitest | The state file at 0600, the until outcome, the streak, the fatigue item and the enable |
+| `.skilled/skills/system-skilled-bots/runtime/tests/routine-state.vitest.ts` | Vitest | The state file at 0600, the last run, the until outcome, the streak, the fatigue item, the failure notice and the enable |
 | `.skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts` | Vitest | The until check after a completed run, the completed and fatigued refusals and the fatigue evaluation |
 | `.skilled/skills/system-skilled-bots/runtime/tests/definition.vitest.ts` | Vitest | The routine block carried on the definition and the trigger conflict |
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts` | Vitest | The routines verb in both forms, the damaged state file and the usage refusal |

@@ -20,3 +20,359 @@ mod refusal;
 mod support;
 #[path = "answer_flow/writes.rs"]
 mod writes;
+
+use std::path::PathBuf;
+use std::sync::atomic::AtomicBool;
+use std::time::Duration;
+
+use ratatui::backend::TestBackend;
+use ratatui::Terminal;
+
+use bots_tui::cli::{answer, chat_transcript, read, Program};
+use bots_tui::keys::Key;
+use bots_tui::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, StatusPayload, StatusRow};
+use bots_tui::state::{
+    on_answered, update, BotId, Effect, FailKind, ItemId, Msg, Overlay, Payload, Phase, Read,
+    Scope, Size, State, Surface, Tab,
+};
+use bots_tui::view;
+use bots_tui::Options;
+use unicode_width::UnicodeWidthStr;
+
+/// The generation of the fetch the effects hold for one surface, absent when none is issued.
+fn fetch_generation(effects: &[Effect], surface: Surface) -> Option<u64> {
+    effects.iter().find_map(|effect| match effect {
+        Effect::Fetch {
+            surface: issued,
+            generation,
+            ..
+        } if *issued == surface => Some(*generation),
+        _ => None,
+    })
+}
+
+/// Presses `t` and types one line, so the prompt is in text mode with that line on it.
+fn type_answer(state: &mut State, text: &str) {
+    update(state, Msg::Key(Key::Char('t')));
+    for c in text.chars() {
+        update(state, Msg::Key(Key::Char(c)));
+    }
+}
+
+/// A write that passes its deadline names the exact command that re-runs it, and the prompt draws
+/// the whole command at the narrowest size the screen supports.
+#[test]
+fn io_16_f105_a_timed_out_answer_names_the_command_to_re_run() {
+    let repo = "/Users/ada/code/the-long-checkout-path-x";
+    assert_eq!(repo.len(), 40);
+    let id = "20261124T090000Z-0badf00d";
+    assert_eq!(id.len(), 25);
+    let command = format!("bots answer --scope once --repo {repo} -- {id} approve");
+    let program = Program {
+        program: PathBuf::from("bash"),
+        leading: vec!["-c".to_string(), "sleep 5".to_string(), "bots".to_string()],
+        repo: PathBuf::from(repo),
+        read_timeout: Duration::from_secs(10),
+        answer_timeout: Duration::from_secs(1),
+    };
+    let cancel = AtomicBool::new(false);
+    let error = answer(
+        &program,
+        &ItemId(id.to_string()),
+        "approve",
+        Scope::Once,
+        &cancel,
+    )
+    .expect_err("the write passes its deadline");
+    assert_eq!(error.kind, FailKind::Timeout);
+    assert_eq!(
+        error.line,
+        "bots-ui: answer timed out after 1s, it may have landed"
+    );
+    assert_eq!(error.rerun.as_deref(), Some(command.as_str()));
+
+    let item = InboxItem {
+        id: ItemId(id.to_string()),
+        bot_id: "hello".to_string(),
+        question: "Ship the release?".to_string(),
+        state: ItemState::Open,
+        at: "2026-11-24T09:00:00.000Z".to_string(),
+        expires_at: "2026-11-25T09:00:00.000Z".to_string(),
+        ..InboxItem::default()
+    };
+    let mut state = State {
+        size: Size { cols: 80, rows: 24 },
+        active_tab: Tab::Inbox,
+        ..State::default()
+    };
+    state.inbox.rows = vec![item.clone()];
+    state.overlay = Some(Overlay {
+        item_id: item.id.clone(),
+        options: Vec::new(),
+        item,
+        phase: Phase::Sending,
+        buffer: String::new(),
+        rerun: None,
+    });
+    on_answered(
+        &mut state,
+        ItemId(id.to_string()),
+        "approve".to_string(),
+        Scope::Once,
+        Err(error),
+    );
+
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| view::draw(frame, &state, &Options::default()))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer();
+    let rows: Vec<String> = (0..24)
+        .map(|y| (0..80).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect();
+    for row in &rows {
+        assert!(
+            UnicodeWidthStr::width(row.as_str()) <= 80,
+            "a row is wider than the terminal: {row}"
+        );
+    }
+    // The status row is one row wide, so it draws the failure line alone rather than a cut command.
+    assert_eq!(
+        rows[21].trim_end(),
+        "bots-ui: answer timed out after 1s, it may have landed"
+    );
+    // The panel wraps the command, so the rows joined back up hold it whole.
+    let joined = rows
+        .iter()
+        .map(|row| {
+            row.chars()
+                .filter(|c| {
+                    !matches!(
+                        c,
+                        '\u{2502}' | '\u{250c}' | '\u{2510}' | '\u{2514}' | '\u{2518}' | '\u{2500}'
+                    )
+                })
+                .collect::<String>()
+        })
+        .map(|row| row.trim().to_string())
+        .collect::<Vec<String>>()
+        .join(" ");
+    assert!(joined.contains(&command), "{joined}");
+
+    // The typed line is the last content line, so the cursor lands on it and not on the command.
+    let mut narrow = state.clone();
+    type_answer(&mut state, "hold");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| view::draw(frame, &state, &Options::default()))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer();
+    let rows: Vec<String> = (0..24)
+        .map(|y| (0..80).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect();
+    let typed = rows
+        .iter()
+        .position(|row| row.contains("answer") && row.contains("> hold"))
+        .unwrap_or_else(|| panic!("the typed line draws: {rows:#?}"));
+    assert_eq!(
+        usize::from(terminal.backend().cursor_position().y),
+        typed,
+        "the cursor sits on the typed line: {rows:#?}"
+    );
+
+    // The narrow screen scrolls to the typed line, so the row the operator types on is drawn.
+    update(&mut narrow, Msg::Resize { cols: 60, rows: 14 });
+    type_answer(&mut narrow, "hold");
+    let mut terminal = Terminal::new(TestBackend::new(60, 14)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| view::draw(frame, &narrow, &Options::default()))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer();
+    let rows: Vec<String> = (0..14)
+        .map(|y| (0..60).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect();
+    assert!(
+        rows.iter().any(|row| row.contains("> hold")),
+        "the typed line draws at 60x14: {rows:#?}"
+    );
+}
+
+/// A read the quit flag stops is reported as cancelled, so the screen never calls a quit a timeout.
+#[test]
+fn io_16_f030_a_read_cancelled_at_quit_is_not_a_timeout() {
+    let program = Program {
+        program: PathBuf::from("bash"),
+        leading: vec!["-c".to_string(), "sleep 5".to_string(), "bots".to_string()],
+        repo: PathBuf::from("/r"),
+        read_timeout: Duration::from_secs(10),
+        answer_timeout: Duration::from_secs(30),
+    };
+    let cancel = AtomicBool::new(true);
+    let error = read(&program, Surface::Status, &cancel).expect_err("the quit flag stops the read");
+    assert_eq!(error.kind, FailKind::Cancelled);
+    assert_ne!(error.kind, FailKind::Timeout);
+    assert!(error.line.contains("stopped at quit"), "{}", error.line);
+}
+
+/// A payload without its envelope key is an error, so the pane never draws an empty list for it.
+#[test]
+fn io_16_f108_a_payload_without_its_envelope_key_is_an_error() {
+    let program = Program {
+        program: PathBuf::from("bash"),
+        leading: vec![
+            "-c".to_string(),
+            "printf '{\"version\":1}'".to_string(),
+            "bots".to_string(),
+        ],
+        repo: PathBuf::from("/r"),
+        read_timeout: Duration::from_secs(10),
+        answer_timeout: Duration::from_secs(30),
+    };
+    let cancel = AtomicBool::new(false);
+    for surface in [
+        Surface::Status,
+        Surface::Activity,
+        Surface::Inbox,
+        Surface::Routines,
+    ] {
+        let error = read(&program, surface, &cancel)
+            .expect_err("a payload without its envelope key is an error");
+        assert_eq!(error.kind, FailKind::Parse, "{surface:?}: {}", error.line);
+    }
+
+    let bot = BotId("hello".to_string());
+    let error = chat_transcript(&program, &bot, &cancel)
+        .expect_err("a transcript without its messages key is an error");
+    assert_eq!(error.kind, FailKind::Parse, "{}", error.line);
+    assert!(
+        error.line.contains("printed no payload") && error.line.contains("messages"),
+        "the missing messages key is the failure, not the conversation: {}",
+        error.line
+    );
+
+    let with_messages = Program {
+        leading: vec![
+            "-c".to_string(),
+            "printf '{\"version\":1,\"conversationId\":\"hello\",\"messages\":[]}'".to_string(),
+            "bots".to_string(),
+        ],
+        ..program.clone()
+    };
+    let outcome = chat_transcript(&with_messages, &bot, &cancel)
+        .expect("a transcript that carries its messages key parses");
+    match outcome.payload {
+        Payload::Chat(transcript) => assert!(transcript.messages.is_empty(), "{transcript:?}"),
+        other => panic!("expected a chat payload, got {other:?}"),
+    }
+
+    let present = Program {
+        leading: vec![
+            "-c".to_string(),
+            "printf '{\"version\":1,\"items\":[]}'".to_string(),
+            "bots".to_string(),
+        ],
+        ..program
+    };
+    let outcome = read(&present, Surface::Inbox, &cancel).expect("a present empty list parses");
+    match outcome.payload {
+        Payload::Inbox(items) => assert!(items.is_empty(), "{items:?}"),
+        other => panic!("expected an inbox payload, got {other:?}"),
+    }
+}
+
+/// The first poll reads the status first, so no pane draws another checkout's rows before it lands.
+#[test]
+fn io_16_f109_the_first_poll_draws_no_foreign_rows() {
+    let mut state = State {
+        size: Size { cols: 80, rows: 24 },
+        active_tab: Tab::Activity,
+        checkout: Some("/own".to_string()),
+        ..State::default()
+    };
+    assert!(state.identity_pending());
+
+    let effects = update(&mut state, Msg::Tick { now: 1 });
+    assert_eq!(
+        effects,
+        vec![Effect::Fetch {
+            surface: Surface::Status,
+            bot: None,
+            generation: 1,
+        }]
+    );
+
+    let effects = update(
+        &mut state,
+        Msg::Fetched {
+            surface: Surface::Status,
+            generation: 1,
+            outcome: Ok(Read {
+                payload: Payload::Status(StatusPayload {
+                    rows: vec![
+                        StatusRow {
+                            kind: "bot".to_string(),
+                            identity: "own/hello".to_string(),
+                            bot_id: "hello".to_string(),
+                            path: Some("/own".to_string()),
+                            ..StatusRow::default()
+                        },
+                        StatusRow {
+                            kind: "bot".to_string(),
+                            identity: "other/digest".to_string(),
+                            bot_id: "digest".to_string(),
+                            path: Some("/other".to_string()),
+                            ..StatusRow::default()
+                        },
+                    ],
+                    ..StatusPayload::default()
+                }),
+                warning: None,
+            }),
+        },
+    );
+    assert!(!state.identity_pending());
+    let activity = fetch_generation(&effects, Surface::Activity)
+        .expect("the status read issues the activity read");
+    assert!(
+        fetch_generation(&effects, Surface::Inbox).is_some(),
+        "the status read issues the inbox read"
+    );
+
+    update(
+        &mut state,
+        Msg::Fetched {
+            surface: Surface::Activity,
+            generation: activity,
+            outcome: Ok(Read {
+                payload: Payload::Activity(vec![ActivityGroup {
+                    id: "needs-you".to_string(),
+                    title: "Needs you".to_string(),
+                    rows: vec![
+                        ActivityRow {
+                            identity: "own/hello".to_string(),
+                            bot_id: "hello".to_string(),
+                            ..ActivityRow::default()
+                        },
+                        ActivityRow {
+                            identity: "other/digest".to_string(),
+                            bot_id: "digest".to_string(),
+                            ..ActivityRow::default()
+                        },
+                    ],
+                }]),
+                warning: None,
+            }),
+        },
+    );
+
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| view::draw(frame, &state, &Options::default()))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer();
+    let rows: Vec<String> = (0..24)
+        .map(|y| (0..80).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect();
+    assert!(rows.iter().any(|row| row.contains("hello")), "{rows:?}");
+    assert!(!rows.iter().any(|row| row.contains("digest")), "{rows:?}");
+}

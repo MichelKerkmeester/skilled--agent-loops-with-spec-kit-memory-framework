@@ -1,7 +1,7 @@
 ---
 title: "BOT-017 -- A desktop delivery target sends one notice and records it"
 description: "This scenario validates delivery for `BOT-017`. It focuses on a completed run sending one macOS desktop notice and recording that send as attempted."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-017 -- A desktop delivery target sends one notice and records it
@@ -16,7 +16,7 @@ A bot that names the `desktop` target must show one macOS notification after its
 
 ### Why This Matters
 
-An unattended run is silent unless it tells someone. The record must keep the run's outcome and the delivery's outcome apart, and must not claim a delivery nothing confirmed.
+An unattended run is silent unless it tells someone. A failed run tells its delivery targets only on the first failure in a row, and a later failure of the same streak sends nothing and records the no-send entry with evidence `failure-streak` until a success or `bots enable` starts a new streak. A refusal never counts toward the streak, and a classed refusal is never quiet. If the first notice failed to send, the next failure sends again. The record must keep the run's outcome and the delivery's outcome apart, and must not claim a delivery nothing confirmed.
 
 ---
 

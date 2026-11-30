@@ -3,11 +3,11 @@
 // ───────────────────────────────────────────────────────────────────
 //
 // The per-bot routine state file records when a routine's outcome was
-// reached, when ten failed runs in a row switched the bot off and which
-// notice says so and when the operator last enabled it. It lives under the
-// user-level state root, outside every checkout, so a run cannot rewrite it.
-// A missing or damaged file reads as every field null, never as met, so
-// damage can never stop a bot.
+// reached, when the threshold of failed runs in a row switched the bot off
+// and which notice says so, when the operator last enabled it and how the
+// newest run ended. It lives under the user-level state root, outside every
+// checkout, so a run cannot rewrite it. A missing or damaged file reads as
+// every field null, never as met, so damage can never stop a bot.
 
 import { chmodSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -15,6 +15,7 @@ import { dirname, join } from 'node:path';
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
 import { classifyAction, clipAction } from './action-kind.js';
 import { decideApproval } from './approval-ladder.js';
+import { LOCAL_ONLY } from './definition.js';
 import { listNeedsYouItems, needsYouExpiry, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
 import { AWAITING_DECISION, readRunRecord } from './run-record.js';
 import { identityStatePaths, isSafeSegment, STATE_DIR_MODE } from './state-root.js';
@@ -37,20 +38,32 @@ export const ROUTINE_STATE_FILE_MODE = 0o600;
 /** How many failed runs in a row switch a bot off. */
 export const FATIGUE_THRESHOLD = 10;
 
-/** The one sentence the fatigue notice asks, so the inbox line is stable. */
-export const FATIGUE_QUESTION = 'This bot failed 10 runs in a row. Enable it again?';
+/** The one sentence the fatigue notice asks at the default threshold, so the inbox line is stable. */
+export const FATIGUE_QUESTION = fatigueQuestion(FATIGUE_THRESHOLD, null);
+
+/** How a run ended, as the routine state records its last run. */
+export const LAST_RUN_OUTCOMES = ['completed', 'failed', 'refused', 'awaiting-decision'] as const;
+
+/** One of LAST_RUN_OUTCOMES. */
+export type LastRunOutcome = (typeof LAST_RUN_OUTCOMES)[number];
 
 /** The routine state of one bot as its state file holds it. */
 export interface RoutineState {
   schemaVersion: 1;
   /** When the until check last exited 0. */
   untilMetAt: string | null;
-  /** When ten failed runs in a row switched the bot off. */
+  /** When the threshold of failed runs in a row switched the bot off. */
   fatiguedAt: string | null;
   /** The needs-you item that tells the operator so. */
   fatigueItemId: string | null;
   /** When the operator last enabled the bot. Only runs dispatched later count toward the streak. */
   enabledAt: string | null;
+  /** The id of the newest run whose terminal record was written. */
+  lastRunId: string | null;
+  /** When that run was dispatched. */
+  lastRunAt: string | null;
+  /** How that run ended. */
+  lastRunOutcome: LastRunOutcome | null;
 }
 
 /** The state a bot has before any outcome, enable or fatigue is recorded. */
@@ -60,9 +73,12 @@ export const EMPTY_ROUTINE_STATE: Readonly<RoutineState> = Object.freeze({
   fatiguedAt: null,
   fatigueItemId: null,
   enabledAt: null,
+  lastRunId: null,
+  lastRunAt: null,
+  lastRunOutcome: null,
 });
 
-const STATE_KEYS = ['schemaVersion', 'untilMetAt', 'fatiguedAt', 'fatigueItemId', 'enabledAt'] as const;
+const STATE_KEYS = ['schemaVersion', 'untilMetAt', 'fatiguedAt', 'fatigueItemId', 'enabledAt', 'lastRunId', 'lastRunAt', 'lastRunOutcome'] as const;
 
 /** A read: the state, and whether a file was there but did not read. */
 export interface RoutineStateRead {
@@ -123,15 +139,19 @@ export function readRoutineState(stateRoot: string, identity: string, botId: str
   }
   if (record.schemaVersion !== ROUTINE_STATE_SCHEMA_VERSION) return damaged;
 
-  // The three instants must be a date a reader can compare. The item id is an
-  // id, not a date, so it is only held to being a string.
-  for (const key of ['untilMetAt', 'fatiguedAt', 'enabledAt'] as const) {
+  // The four instants must be a date a reader can compare. The two ids are
+  // ids, not dates, so they are only held to being a string.
+  for (const key of ['untilMetAt', 'fatiguedAt', 'enabledAt', 'lastRunAt'] as const) {
     const value = record[key];
     if (value === undefined || value === null) continue;
     if (typeof value !== 'string' || Number.isNaN(Date.parse(value))) return damaged;
   }
-  const itemId = record.fatigueItemId;
-  if (itemId !== undefined && itemId !== null && typeof itemId !== 'string') return damaged;
+  for (const key of ['fatigueItemId', 'lastRunId'] as const) {
+    const value = record[key];
+    if (value !== undefined && value !== null && typeof value !== 'string') return damaged;
+  }
+  const outcome = record.lastRunOutcome;
+  if (outcome !== undefined && outcome !== null && !(LAST_RUN_OUTCOMES as readonly unknown[]).includes(outcome)) return damaged;
 
   return {
     state: {
@@ -140,6 +160,9 @@ export function readRoutineState(stateRoot: string, identity: string, botId: str
       fatiguedAt: (record.fatiguedAt as string | null | undefined) ?? null,
       fatigueItemId: (record.fatigueItemId as string | null | undefined) ?? null,
       enabledAt: (record.enabledAt as string | null | undefined) ?? null,
+      lastRunId: (record.lastRunId as string | null | undefined) ?? null,
+      lastRunAt: (record.lastRunAt as string | null | undefined) ?? null,
+      lastRunOutcome: (record.lastRunOutcome as LastRunOutcome | null | undefined) ?? null,
     },
     damaged: false,
   };
@@ -163,6 +186,9 @@ export function writeRoutineState(stateRoot: string, identity: string, botId: st
     fatiguedAt: state.fatiguedAt,
     fatigueItemId: state.fatigueItemId,
     enabledAt: state.enabledAt,
+    lastRunId: state.lastRunId,
+    lastRunAt: state.lastRunAt,
+    lastRunOutcome: state.lastRunOutcome,
   });
   chmodSync(path, ROUTINE_STATE_FILE_MODE);
   return { ok: true, value: path };
@@ -206,7 +232,46 @@ export function recordEnable(stateRoot: string, identity: string, botId: string,
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 5. STREAK & FATIGUE
+// 5. LAST RUN
+// ───────────────────────────────────────────────────────────────────
+
+/** How a run record ended, in the routine state's last-run vocabulary. */
+export function runOutcomeOf(record: RunRecord): LastRunOutcome {
+  const refusal = record.exit.refusal;
+  if (refusal !== undefined && refusal !== null) return 'refused';
+  if (record.exit.reason === AWAITING_DECISION) return 'awaiting-decision';
+  if (record.exit.class !== null) return 'failed';
+  return 'completed';
+}
+
+/**
+ * Record the run a bot just finished as its last run.
+ *
+ * An older run that closed late never replaces a newer last run, so a
+ * retried or out-of-order write leaves the newer record in place. The
+ * comparison is on the dispatched instant, which every record carries. A
+ * refusal with no failure class is skipped, because it never ran.
+ *
+ * @returns The state file path, or null when the record is older than the last run or a refusal with no failure class was skipped.
+ */
+export function recordLastRun(stateRoot: string, identity: string, botId: string, record: RunRecord): Result<string | null> {
+  // A fire refused before dispatch ran nothing, so it never replaces the run the bot last made.
+  const refusal = record.exit.refusal;
+  if (refusal !== undefined && refusal !== null && record.exit.class === null) return { ok: true, value: null };
+  const { state } = readRoutineState(stateRoot, identity, botId);
+  if (state.lastRunAt !== null && Date.parse(record.dispatch.dispatchedAt) < Date.parse(state.lastRunAt)) {
+    return { ok: true, value: null };
+  }
+  return writeRoutineState(stateRoot, identity, botId, {
+    ...state,
+    lastRunId: record.identity.runId,
+    lastRunAt: record.dispatch.dispatchedAt,
+    lastRunOutcome: runOutcomeOf(record),
+  });
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 6. STREAK & FATIGUE
 // ───────────────────────────────────────────────────────────────────
 
 /**
@@ -221,7 +286,101 @@ export function isFailedRun(record: RunRecord): boolean {
 }
 
 /**
- * How many failed runs in a row the bot has, read from its run records newest
+ * The failed runs each bot has in a row, from one listing of the records
+ * folder.
+ *
+ * The count is derived every time and never stored, because a stored count
+ * would be a second truth beside the records. A refusal whose class is null
+ * (precheck-silent, lease-held, paused, disabled) is skipped and the count
+ * continues, so a stop between two failures leaves both counted. Any other
+ * record stops the count, and so does a run dispatched at or before the
+ * instant the operator last enabled the bot.
+ *
+ * @returns Every bot in botIds, each with at most `threshold` counted records, newest first.
+ */
+function streakRunsByBot(stateRoot: string, identity: string, botIds: readonly string[], threshold: number): Map<string, RunRecord[]> {
+  const wanted = new Set(botIds);
+  const grouped = new Map<string, RunRecord[]>();
+  for (const botId of botIds) grouped.set(botId, []);
+
+  let names: string[] = [];
+  try {
+    names = readdirSync(identityStatePaths(stateRoot, identity).records);
+  } catch {
+    names = [];
+  }
+
+  for (const name of names) {
+    if (!name.endsWith('.json')) continue;
+    const runId = name.slice(0, -'.json'.length);
+    if (!isSafeSegment(runId)) continue;
+    const read = readRunRecord(stateRoot, identity, runId);
+    if (!read.ok) continue;
+    const botId = read.value.record.identity.botId;
+    if (!wanted.has(botId)) continue;
+    grouped.get(botId)?.push(read.value.record);
+  }
+
+  const counted = new Map<string, RunRecord[]>();
+  for (const botId of botIds) {
+    const records = grouped.get(botId) ?? [];
+    records.sort((a, b) => {
+      const byTime = Date.parse(b.dispatch.dispatchedAt) - Date.parse(a.dispatch.dispatchedAt);
+      if (byTime !== 0) return byTime;
+      if (a.identity.runId === b.identity.runId) return 0;
+      return a.identity.runId < b.identity.runId ? 1 : -1;
+    });
+
+    const enabledAt = readRoutineState(stateRoot, identity, botId).state.enabledAt;
+    const cutoff = enabledAt === null ? null : Date.parse(enabledAt);
+
+    const list: RunRecord[] = [];
+    for (const record of records) {
+      if (cutoff !== null && Date.parse(record.dispatch.dispatchedAt) <= cutoff) break;
+      if (isFailedRun(record)) {
+        list.push(record);
+        if (list.length >= threshold) break;
+        continue;
+      }
+      const refusal = record.exit.refusal;
+      if (refusal !== undefined && refusal !== null && record.exit.class === null) continue;
+      break;
+    }
+    counted.set(botId, list);
+  }
+  return counted;
+}
+
+/**
+ * How many failed runs in a row each bot has, from one records read per call,
+ * whatever the bot count.
+ *
+ * @returns Every bot in botIds, each with its count, at most the threshold.
+ */
+export function failureStreaks(stateRoot: string, identity: string, botIds: readonly string[], threshold: number = FATIGUE_THRESHOLD): Map<string, number> {
+  const counted = streakRunsByBot(stateRoot, identity, botIds, threshold);
+  const streaks = new Map<string, number>();
+  for (const [botId, records] of counted) streaks.set(botId, records.length);
+  return streaks;
+}
+
+/**
+ * Whether an earlier failed run of the bot's current streak told someone: one of its delivery
+ * entries is on a channel other than local-only and was handed to a channel, so it reads anything
+ * but `failed` or `not-attempted`. A queued, claimed or uncertain notice counts as told, because
+ * it may still arrive and an uncertain send is never retried. A refused queue write or a definite
+ * failure leaves this false, so the next failure tries again. A queued entry with no notice key
+ * was never handed to a channel and leaves this false too.
+ */
+export function streakWasTold(stateRoot: string, identity: string, botId: string, threshold: number = FATIGUE_THRESHOLD): boolean {
+  const records = streakRunsByBot(stateRoot, identity, [botId], threshold).get(botId) ?? [];
+  return records.some((record) => record.delivery.some(
+    (entry) => entry.channel !== LOCAL_ONLY && entry.state !== 'failed' && entry.state !== 'not-attempted' && !(entry.state === 'queued' && entry.evidence === null),
+  ));
+}
+
+/**
+ * How many failed runs in a row one bot has, read from its run records newest
  * first.
  *
  * The count is derived every time and never stored, because a stored count
@@ -231,50 +390,47 @@ export function isFailedRun(record: RunRecord): boolean {
  * record stops the count, and so does a run dispatched at or before the
  * instant the operator last enabled the bot.
  *
- * @returns The count, at most FATIGUE_THRESHOLD.
+ * @returns The count, at most the threshold.
  */
-export function failureStreak(stateRoot: string, identity: string, botId: string): number {
-  let names: string[];
-  try {
-    names = readdirSync(identityStatePaths(stateRoot, identity).records);
-  } catch {
-    return 0;
-  }
+export function failureStreak(stateRoot: string, identity: string, botId: string, threshold: number = FATIGUE_THRESHOLD): number {
+  return failureStreaks(stateRoot, identity, [botId], threshold).get(botId) ?? 0;
+}
 
-  const records: RunRecord[] = [];
-  for (const name of names) {
-    if (!name.endsWith('.json')) continue;
-    const runId = name.slice(0, -'.json'.length);
-    if (!isSafeSegment(runId)) continue;
-    const read = readRunRecord(stateRoot, identity, runId);
-    if (!read.ok) continue;
-    if (read.value.record.identity.botId !== botId) continue;
-    records.push(read.value.record);
-  }
-
-  records.sort((a, b) => {
-    const byTime = Date.parse(b.dispatch.dispatchedAt) - Date.parse(a.dispatch.dispatchedAt);
-    if (byTime !== 0) return byTime;
-    if (a.identity.runId === b.identity.runId) return 0;
-    return a.identity.runId < b.identity.runId ? 1 : -1;
-  });
-
-  const enabledAt = readRoutineState(stateRoot, identity, botId).state.enabledAt;
-  const cutoff = enabledAt === null ? null : Date.parse(enabledAt);
-
-  let count = 0;
-  for (const record of records) {
-    if (cutoff !== null && Date.parse(record.dispatch.dispatchedAt) <= cutoff) break;
-    if (isFailedRun(record)) {
-      count += 1;
-      if (count >= FATIGUE_THRESHOLD) break;
-      continue;
+/**
+ * The exit reason that occurs most often in a list of failed runs.
+ *
+ * A tie goes to the reason seen first, and the lists are newest first, so the
+ * newest reason wins and the question names what just went wrong.
+ *
+ * @returns The reason, or null for an empty list.
+ */
+export function dominantFailureReason(records: readonly RunRecord[]): string | null {
+  const counts = new Map<string, number>();
+  for (const record of records) counts.set(record.exit.reason, (counts.get(record.exit.reason) ?? 0) + 1);
+  // A Map keeps insertion order, so a tie goes to the reason seen first in the newest-first list.
+  let dominant: string | null = null;
+  let best = 0;
+  for (const [reason, count] of counts) {
+    if (count > best) {
+      dominant = reason;
+      best = count;
     }
-    const refusal = record.exit.refusal;
-    if (refusal !== undefined && refusal !== null && record.exit.class === null) continue;
-    break;
   }
-  return count;
+  return dominant;
+}
+
+/**
+ * The sentence the fatigue notice asks at a threshold, naming the reason the
+ * bot failed most often when one is known.
+ */
+export function fatigueQuestion(threshold: number, reason: string | null): string {
+  if (reason === null) return `This bot failed ${threshold} runs in a row. Enable it again?`;
+  return `This bot failed ${threshold} runs in a row, most often ${reason}. Enable it again?`;
+}
+
+/** True for a question fatigueQuestion writes, at any threshold and with or without a reason. */
+export function isFatigueQuestion(question: string): boolean {
+  return /^This bot failed \d+ runs in a row(, most often .+)?\. Enable it again\?$/.test(question);
 }
 
 /**
@@ -312,11 +468,13 @@ export interface FatigueInput {
   prompt: string;
   /** The repository's needs-you expiry, in days. */
   expiryDays: number;
+  /** How many failed runs in a row switch the bot off. Defaults to FATIGUE_THRESHOLD. */
+  threshold?: number;
   now?: Date;
 }
 
 /**
- * Switch a bot off once it has failed FATIGUE_THRESHOLD runs in a row, and
+ * Switch a bot off once it has failed the threshold of runs in a row, and
  * tell the operator once.
  *
  * Called after a failed run's record is written, so that run is counted. The
@@ -330,28 +488,31 @@ export interface FatigueInput {
  */
 export function evaluateFatigue(input: FatigueInput): Result<string | null> {
   const { stateRoot, identity, botId } = input;
-  if (failureStreak(stateRoot, identity, botId) < FATIGUE_THRESHOLD) return { ok: true, value: null };
+  const threshold = input.threshold ?? FATIGUE_THRESHOLD;
+  const counted = streakRunsByBot(stateRoot, identity, [botId], threshold).get(botId) ?? [];
+  if (counted.length < threshold) return { ok: true, value: null };
 
   const { state } = readRoutineState(stateRoot, identity, botId);
   const now = input.now ?? new Date();
+  const question = fatigueQuestion(threshold, dominantFailureReason(counted));
 
   // Reusing the open notice keeps one notice when a stop between two writes is
   // repaired by a later failed run.
   const open = listNeedsYouItems(stateRoot, identity, now).items.find(
-    (listing) => listing.state === 'open' && listing.item.botId === botId && listing.item.question === FATIGUE_QUESTION,
+    (listing) => listing.state === 'open' && listing.item.botId === botId && isFatigueQuestion(listing.item.question),
   );
   const itemId = state.fatigueItemId ?? open?.item.id ?? input.runId;
 
   if (!readNeedsYouItem(stateRoot, identity, itemId).ok) {
-    // The question is fixed text, so a refusal here is a broken constant and fails loudly.
-    const classified = classifyAction(FATIGUE_QUESTION);
+    // A refusal here means the question cannot be classified, so it fails loudly.
+    const classified = classifyAction(question);
     if (!classified.ok) return classified;
     const item = {
       id: itemId,
       runId: itemId,
       botId,
       identity,
-      question: FATIGUE_QUESTION,
+      question,
       options: null,
       createdAt: now.toISOString(),
       expiresAt: needsYouExpiry(now, input.expiryDays),
@@ -362,7 +523,7 @@ export function evaluateFatigue(input: FatigueInput): Result<string | null> {
       resumeRequestId: null,
       grants: {
         kind: classified.value,
-        action: clipAction(FATIGUE_QUESTION),
+        action: clipAction(question),
         rung: decideApproval({ kind: classified.value }).rung,
         scope: null,
         grantedBy: null,
@@ -382,4 +543,80 @@ export function evaluateFatigue(input: FatigueInput): Result<string | null> {
   if (!switched.ok) return switched;
 
   return { ok: true, value: itemId };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 7. FAILURE NOTICE
+// ───────────────────────────────────────────────────────────────────
+
+/** The sentence a local-only bot's failure notice shows, naming the bot, the reason and the run. */
+export function failureNoticeQuestion(botId: string, reason: string, runId: string): string {
+  return `Bot ${botId} failed with ${reason} in run ${runId}. Reply dismiss once you have looked.`;
+}
+
+/** The inputs raiseFailureNotice reads to write the notice. */
+export interface FailureNoticeInput {
+  /** The user-level state root every identity folder lives under. */
+  stateRoot: string;
+  /** The identity whose inbox the notice lands in. */
+  identity: string;
+  /** The bot whose run failed. */
+  botId: string;
+  /** The failed run, whose id the notice carries so one run writes at most one notice. */
+  runId: string;
+  /** Why the run failed, as the exit reason names it. */
+  reason: string;
+  /** The prompt that run was dispatched with. */
+  prompt: string;
+  /** The repository's needs-you expiry, in days. */
+  expiryDays: number;
+  now?: Date;
+}
+
+/**
+ * Tell the operator once, in the inbox, that a local-only bot started failing. A local-only bot
+ * has no channel, so the first failure in a row is told here. The item's kind is failure-notice,
+ * which holds no bot and needs no resume, so the bot keeps running until the fatigue stop.
+ * A notice already written for the run is left alone, so a retried call never doubles it.
+ *
+ * @returns The notice's id, or null when the run already has one.
+ */
+export function raiseFailureNotice(input: FailureNoticeInput): Result<string | null> {
+  const { stateRoot, identity, botId } = input;
+
+  // The run id is the notice's id, so a file already there means this run is told.
+  if (readNeedsYouItem(stateRoot, identity, input.runId).ok) return { ok: true, value: null };
+
+  const now = input.now ?? new Date();
+  const question = failureNoticeQuestion(botId, input.reason, input.runId);
+  // A refusal here means the question cannot be classified, so it fails loudly.
+  const classified = classifyAction(question);
+  if (!classified.ok) return classified;
+  const item = {
+    id: input.runId,
+    runId: input.runId,
+    botId,
+    identity,
+    question,
+    options: null,
+    createdAt: now.toISOString(),
+    expiresAt: needsYouExpiry(now, input.expiryDays),
+    evidence: [],
+    prompt: input.prompt,
+    specFolder: null,
+    answer: null,
+    resumeRequestId: null,
+    kind: 'failure-notice',
+    grants: {
+      kind: classified.value,
+      action: clipAction(question),
+      rung: decideApproval({ kind: classified.value }).rung,
+      scope: null,
+      grantedBy: null,
+      grantedAt: null,
+    },
+  } satisfies NeedsYouItem;
+  const written = writeNeedsYouItem(stateRoot, item);
+  if (!written.ok) return written;
+  return { ok: true, value: input.runId };
 }

@@ -150,7 +150,7 @@ fi
 
 if [ "$SCENARIO" = "warn" ] && [ "$VERB" = "inbox" ]; then
   cat "$PAYLOADS/inbox.json"
-  printf 'bots: item 20261124T090000Z-0badf00d did not read\n' >&2
+  printf 'bots: read failed: item 20261124T090000Z-0badf00d\n' >&2
   exit 0
 fi
 

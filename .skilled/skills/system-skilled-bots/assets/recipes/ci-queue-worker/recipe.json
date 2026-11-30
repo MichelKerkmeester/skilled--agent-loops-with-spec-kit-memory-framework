@@ -1,0 +1,29 @@
+{
+  "name": "ci-queue-worker",
+  "version": "1.0.0.0",
+  "summary": "A queue bot that CI feeds through bots enqueue, writing one triage note per failed build event.",
+  "parameters": [
+    {
+      "name": "bot_id",
+      "prompt": "Bot id: lowercase letters, digits and hyphens",
+      "required": true
+    },
+    {
+      "name": "queue_name",
+      "prompt": "The queue name in its trigger, in lowercase letters, digits and hyphens",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "queue_name": "ci"
+  },
+  "samples": {
+    "bot_id": "ci-queue-worker",
+    "queue_name": "ci"
+  },
+  "commands": [
+    "bots run {{bot_id}}",
+    "bots enqueue {{bot_id}} --source ci --event-id <event-id> --prompt \"<what failed>\"",
+    "bots schedule install drain"
+  ]
+}

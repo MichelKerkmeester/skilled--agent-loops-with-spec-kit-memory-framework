@@ -1,6 +1,6 @@
 ---
-description: Write or edit a bot's BOT.md from the template, then hand the check to /doctor:bots. :auto/:confirm.
-argument-hint: "<bot-id> [--repo <path>] [:auto|:confirm]"
+description: Write or edit a bot's BOT.md from the template or a recipe, then hand the check to /doctor:bots. :auto/:confirm.
+argument-hint: "<bot-id> [--repo <path>] [--recipe <name>] [:auto|:confirm]"
 allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
@@ -16,7 +16,7 @@ This command is a thin router. It separates execution routing from user-facing p
 
 ## 1. ROUTER CONTRACT
 
-Route /bots:create to its presentation contract and workflow YAML. Write or edit one bots/<id>/BOT.md from the shipped template.
+Route /bots:create to its presentation contract and workflow YAML. Write or edit one bots/<id>/BOT.md from the shipped template. With --recipe <name> it instead copies one recipe from the gallery at `.skilled/skills/system-skilled-bots/assets/recipes/`, fills the recipe's parameters and ends by printing the recipe's operator commands, running none of them.
 
 Do not run a shell command or the bots CLI from this document. This command grants no Bash, so the definition check is not run here: `/doctor:bots` runs it read-only. The `skilled-bot-creation` packet of `system-skilled-bots` owns the create workflow, and the workflow YAML owns setup, execution mode and every step it runs.
 
@@ -30,6 +30,7 @@ Do not run a shell command or the bots CLI from this document. This command gran
 | Auto workflow | `.skilled/commands/bots/assets/bots-create-auto.yaml` |
 | Confirm workflow | `.skilled/commands/bots/assets/bots-create-confirm.yaml` |
 | Mode contract | `.skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md` |
+| Recipe gallery | `.skilled/skills/system-skilled-bots/assets/recipes/` |
 
 ---
 
@@ -67,6 +68,7 @@ The router must not invent visible wording for those surfaces. It selects the wo
 ## 6. WORKFLOW SUMMARY
 
 The bound workflow YAML (`bots-create-auto.yaml` for `:auto`, `bots-create-confirm.yaml` for `:confirm` or an omitted mode) loads the `skilled-bot-creation` mode contract and runs its workflow step by step.
+With --recipe, the same workflow copies the named recipe instead of the template and ends with the recipe's operator commands, which it prints and never runs.
 `:auto` executes autonomously.
 `:confirm` runs the same steps and stops once, after the BOT.md draft is written and before the handoff to `/doctor:bots`.
 All prompts, displays and result wording come from the presentation contract, not this router.

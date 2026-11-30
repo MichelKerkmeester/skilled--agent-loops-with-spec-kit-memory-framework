@@ -106,7 +106,7 @@ Failed
   ✗ nightly-report   failed      4m ago
 Recurring
 ! 2 pending approvals · Alt+2 → inbox
-
+1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
 Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
 ```
@@ -151,7 +151,7 @@ Recurring                                                               │
                                                                         │
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
-
+1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
 Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
 ```
@@ -244,11 +244,11 @@ Routines · 2 routines
 
   › digest
     starts  every 6h · does tell · until "the digest is sent"
-    state   enabled · streak 0
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed
 
     nightly-report
     starts  daily 02:00 · does act · until "the report is filed"
-    state   enabled · streak 1
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed
 
 
 
@@ -273,16 +273,16 @@ Routines · 2 routines                                                   │Deta
                                                                         │
   › digest                                                              │botId     digest
     starts  every 6h · does tell · until "the digest is sent"           │what      the morning digest
-    state   enabled · streak 0                                          │starts    every 6h
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last compl…│starts    every 6h
                                                                         │does      tell
     nightly-report                                                      │until     the digest is sent
     starts  daily 02:00 · does act · until "the report is filed"        │untilMetAt -
-    state   enabled · streak 1                                          │streak    0
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed│streak    0
+                                                                        │nextFire  2026-12-01T00:15:00Z
+                                                                        │lastRun   20261130T181500Z-digest completed
+                                                                        │lastFire  2026-11-30T18:15:00Z on-time
+                                                                        │missed    0
                                                                         │switch    enabled
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -486,7 +486,7 @@ Activity
 
 
 
-
+0 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
 Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
 ```
@@ -531,7 +531,7 @@ Activity                                                                │Detai
                                                                         │
                                                                         │
 
-
+0 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
 Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
 ```
@@ -1156,11 +1156,11 @@ Routines · stale 2m
 
   › digest
     starts  every 6h · does tell · until "the digest is sent"
-    state   enabled · streak 0
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed
 
     nightly-report
     starts  daily 02:00 · does act · until "the report is filed"
-    state   enabled · streak 1
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed
 
 
 
@@ -1185,16 +1185,16 @@ Routines · stale 2m                                                     │Deta
                                                                         │
   › digest                                                              │botId     digest
     starts  every 6h · does tell · until "the digest is sent"           │what      the morning digest
-    state   enabled · streak 0                                          │starts    every 6h
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last compl…│starts    every 6h
                                                                         │does      tell
     nightly-report                                                      │until     the digest is sent
     starts  daily 02:00 · does act · until "the report is filed"        │untilMetAt -
-    state   enabled · streak 1                                          │streak    0
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed│streak    0
+                                                                        │nextFire  2026-12-01T00:15:00Z
+                                                                        │lastRun   20261130T181500Z-digest completed
+                                                                        │lastFire  2026-11-30T18:15:00Z on-time
+                                                                        │missed    0
                                                                         │switch    enabled
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -1385,9 +1385,9 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │ Ship the release?                                                          │
  │                                                                            │
- │ options  none                                                              │
- │                                                                            │
- │                                                                            │
+ │   1. Approve once                                                          │
+ │   2. Deny                                                                  │
+ │   3. Type an answer…                                                       │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1398,9 +1398,9 @@ bots · 4 bots · index 12s ago
  │ status   ready                                                             │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-t type · n deny · y approve once · Esc close
-Ctrl+C close · Ctrl+D exit
+1 working · read 0s ago
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1422,9 +1422,9 @@ bots · 4 bots · index 12s ago
           │                                                                                                  │
           │ Ship the release?                                                                                │
           │                                                                                                  │
-          │ options  none                                                                                    │
-          │                                                                                                  │
-          │                                                                                                  │
+          │   1. Approve once                                                                                │
+          │   2. Deny                                                                                        │
+          │   3. Type an answer…                                                                             │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -1443,9 +1443,9 @@ bots · 4 bots · index 12s ago
 
 
 
-
-t type · n deny · y approve once · Esc close
-Ctrl+C close · Ctrl+D exit
+1 working · read 0s ago
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, typing
@@ -1461,11 +1461,11 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │ Ship the release?                                                          │
  │                                                                            │
- │ options  none                                                              │
+ │   1. Approve once                                                          │
+ │   2. Deny                                                                  │
+ │   3. Type an answer…                                                       │
  │                                                                            │
  │ answer   > ship it after the freeze                                        │
- │                                                                            │
- │                                                                            │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1474,9 +1474,9 @@ bots · 4 bots · index 12s ago
  │ status   typing · single-key shortcuts paused                              │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
+1 working · read 0s ago
 type answer · Enter send · Bksp delete · Esc close
-Ctrl+C close · Ctrl+D exit
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1498,11 +1498,11 @@ bots · 4 bots · index 12s ago
           │                                                                                                  │
           │ Ship the release?                                                                                │
           │                                                                                                  │
-          │ options  none                                                                                    │
+          │   1. Approve once                                                                                │
+          │   2. Deny                                                                                        │
+          │   3. Type an answer…                                                                             │
           │                                                                                                  │
           │ answer   > ship it after the freeze                                                              │
-          │                                                                                                  │
-          │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -1519,9 +1519,9 @@ bots · 4 bots · index 12s ago
 
 
 
-
+1 working · read 0s ago
 type answer · Enter send · Bksp delete · Esc close
-Ctrl+C close · Ctrl+D exit
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, sending
@@ -1537,9 +1537,9 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │ Ship the release?                                                          │
  │                                                                            │
- │ options  none                                                              │
- │                                                                            │
- │                                                                            │
+ │   1. Approve once                                                          │
+ │   2. Deny                                                                  │
+ │   3. Type an answer…                                                       │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1550,9 +1550,9 @@ bots · 4 bots · index 12s ago
  │ status   sending…  keys locked                                             │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
+1 working · read 0s ago
 Esc close
-Ctrl+C close · Ctrl+D exit
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1574,9 +1574,9 @@ bots · 4 bots · index 12s ago
           │                                                                                                  │
           │ Ship the release?                                                                                │
           │                                                                                                  │
-          │ options  none                                                                                    │
-          │                                                                                                  │
-          │                                                                                                  │
+          │   1. Approve once                                                                                │
+          │   2. Deny                                                                                        │
+          │   3. Type an answer…                                                                             │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -1595,9 +1595,9 @@ bots · 4 bots · index 12s ago
 
 
 
-
+1 working · read 0s ago
 Esc close
-Ctrl+C close · Ctrl+D exit
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, refused
@@ -1613,9 +1613,9 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │ Ship the release?                                                          │
  │                                                                            │
- │ options  none                                                              │
- │                                                                            │
- │                                                                            │
+ │   1. Approve once                                                          │
+ │   2. Deny                                                                  │
+ │   3. Type an answer…                                                       │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1627,8 +1627,8 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 bots: answer-not-approver
-t type · n deny · y approve once · Esc close
-Ctrl+C close · Ctrl+D exit
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1650,9 +1650,9 @@ bots · 4 bots · index 12s ago
           │                                                                                                  │
           │ Ship the release?                                                                                │
           │                                                                                                  │
-          │ options  none                                                                                    │
-          │                                                                                                  │
-          │                                                                                                  │
+          │   1. Approve once                                                                                │
+          │   2. Deny                                                                                        │
+          │   3. Type an answer…                                                                             │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -1672,8 +1672,8 @@ bots · 4 bots · index 12s ago
 
 
 bots: answer-not-approver
-t type · n deny · y approve once · Esc close
-Ctrl+C close · Ctrl+D exit
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, gone
@@ -1702,9 +1702,9 @@ bots · 4 bots · index 12s ago
  │ status   This item is no longer open. Esc closes.                          │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
+1 working · read 0s ago
 Esc close
-Ctrl+C close · Ctrl+D exit
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1747,9 +1747,9 @@ bots · 4 bots · index 12s ago
 
 
 
-
+1 working · read 0s ago
 Esc close
-Ctrl+C close · Ctrl+D exit
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, grant present
@@ -1765,11 +1765,11 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │ Ship the release?                                                          │
  │                                                                            │
- │ options  none                                                              │
+ │   1. Approve once                                                          │
+ │   2. Deny                                                                  │
+ │   3. Type an answer…                                                       │
+ │                                                                            │
  │ grant    kind send · rung kind                                             │
- │                                                                            │
- │                                                                            │
- │                                                                            │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1779,8 +1779,8 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-t type · n deny · y approve once · Esc close
-Ctrl+C close · Ctrl+D exit
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1802,11 +1802,11 @@ bots · 4 bots · index 12s ago
           │                                                                                                  │
           │ Ship the release?                                                                                │
           │                                                                                                  │
-          │ options  none                                                                                    │
+          │   1. Approve once                                                                                │
+          │   2. Deny                                                                                        │
+          │   3. Type an answer…                                                                             │
+          │                                                                                                  │
           │ grant    kind send · rung kind                                                                   │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -1824,8 +1824,8 @@ bots · 4 bots · index 12s ago
 
 
 
-t type · n deny · y approve once · Esc close
-Ctrl+C close · Ctrl+D exit
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Choice overlay, numbered options
@@ -1836,15 +1836,15 @@ Ctrl+C close · Ctrl+D exit
 bots · 4 bots · index 12s ago
   1 Activity  [2 Inbox]  3 Routines   4 Chat
 ────────────────────────────────────────────────────────────────────────────────
- ┌ Approval ──────────────────────────────────────────────────────────────────┐
+ ┌ Question ──────────────────────────────────────────────────────────────────┐
  │ digest · open · 9m ago                                                     │
  │                                                                            │
  │ Which channel?                                                             │
  │                                                                            │
- │   1  email                                                                 │
- │   2  chat                                                                  │
- │                                                                            │
- │                                                                            │
+ │   1. email                                                                 │
+ │   2. chat                                                                  │
+ │   3. Deny                                                                  │
+ │   4. Type an answer…                                                       │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1854,9 +1854,9 @@ bots · 4 bots · index 12s ago
  │ status   ready                                                             │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-n deny · 1-9 pick · Esc close
-Ctrl+C close · Ctrl+D exit
+1 working · read 0s ago
+↑↓ move · 1-9 pick · t type · n deny · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1873,15 +1873,15 @@ bots · 4 bots · index 12s ago
 
 
 
-          ┌ Approval ────────────────────────────────────────────────────────────────────────────────────────┐
+          ┌ Question ────────────────────────────────────────────────────────────────────────────────────────┐
           │ digest · open · 9m ago                                                                           │
           │                                                                                                  │
           │ Which channel?                                                                                   │
           │                                                                                                  │
-          │   1  email                                                                                       │
-          │   2  chat                                                                                        │
-          │                                                                                                  │
-          │                                                                                                  │
+          │   1. email                                                                                       │
+          │   2. chat                                                                                        │
+          │   3. Deny                                                                                        │
+          │   4. Type an answer…                                                                             │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -1899,9 +1899,9 @@ bots · 4 bots · index 12s ago
 
 
 
-
-n deny · 1-9 pick · Esc close
-Ctrl+C close · Ctrl+D exit
+1 working · read 0s ago
+↑↓ move · 1-9 pick · t type · n deny · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Palette and help, filtered
@@ -1912,23 +1912,23 @@ Ctrl+C close · Ctrl+D exit
 bots · 4 bots · index 12s ago
   1 Activity  [2 Inbox]  3 Routines   4 Chat
 ────────────────────────────────────────────────────────────────────────────────
-
-
-
-
- ┌ Commands ──────────────────────────────────────────────────────────────────┐
+ ┌ Commands ────────────────────────────────────────────────────────── 1 of 2 ┐
  │ > ex                                                                       │
  │                                                                            │
- │   Ctrl+C exit                                                              │
+ │ › Ctrl+C exit                                                              │
  │   Ctrl+D exit                                                              │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
-
-
-
-
-
 
 
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
@@ -1941,39 +1941,39 @@ Ctrl+C close · Ctrl+D exit
 bots · 4 bots · index 12s ago
   1 Activity  [2 Inbox]  3 Routines   4 Chat
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-
-
-
-
-
-
-
-
-
-
-
-
-          ┌ Commands ────────────────────────────────────────────────────────────────────────────────────────┐
+          ┌ Commands ──────────────────────────────────────────────────────────────────────────────── 1 of 2 ┐
           │ > ex                                                                                             │
           │                                                                                                  │
-          │   Ctrl+C exit                                                                                    │
+          │ › Ctrl+C exit                                                                                    │
           │   Ctrl+D exit                                                                                    │
           │                                                                                                  │
           │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
           └──────────────────────────────────────────────────────────────────────────────────────────────────┘
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
@@ -2020,7 +2020,7 @@ Expired items stay listed and cannot be answered.
 
 
 ! 1 pending approval · Alt+2 → inbox
-
+1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
 Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
 ```
@@ -2065,7 +2065,7 @@ Expired items stay listed and cannot be answered.                       │at   
                                                                         │
                                                                         │
 ! 1 pending approval · Alt+2 → inbox
-
+1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
 Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
 ```

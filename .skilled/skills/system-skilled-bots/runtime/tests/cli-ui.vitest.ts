@@ -102,6 +102,7 @@ describe('bots ui', () => {
     const argv = recordedArgv(bin);
     expect(argv).toContain('--mono');
     expect(argv).not.toContain('--ascii');
+    expect(argv).not.toContain('--bell');
   });
 
   it('passes --ascii when asked', () => {
@@ -113,6 +114,17 @@ describe('bots ui', () => {
     const argv = recordedArgv(bin);
     expect(argv).toContain('--ascii');
     expect(argv).not.toContain('--mono');
+  });
+
+  it('passes --bell when asked', () => {
+    const bin = stubBinary();
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--bell'], {
+      BOTS_UI_BIN: bin,
+    });
+    expect(run.status).toBe(7);
+    const argv = recordedArgv(bin);
+    expect(argv).toContain('--bell');
+    expect(argv).not.toContain('--ascii');
   });
 
   it('refuses ui-unavailable for an absent crate', () => {

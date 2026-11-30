@@ -6,7 +6,7 @@ trigger_phrases:
   - "cron to launchd"
   - "StartCalendarInterval"
   - "cron refusal id"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Cron translation (translateCron)
@@ -15,7 +15,7 @@ version: 1.0.1.0
 
 Turns a cron expression into launchd calendar dictionaries that fire exactly as cron would, or refuses it with a named invariant id.
 
-launchd takes calendar dictionaries with one integer per key, and an author writes cron. A translation that fires on a superset or a subset of cron's days would run an unattended agent at the wrong time, so the translator either matches cron exactly or refuses. It is the only cron reader in the hub: the checker, the installer and the slot lister all read its output.
+launchd takes calendar dictionaries with one integer per key, and an author writes cron. A translation that fires on a superset or a subset of cron's days would run an unattended agent at the wrong time, so the translator either matches cron exactly or refuses. It is the only cron reader in the hub: the checker, the installer, the slot lister and the schedule preview all read its output.
 
 ---
 
@@ -35,13 +35,13 @@ A schedule that restricts only one of the two day fields, such as `0 9 * * 1-5` 
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts` | Shared | Cron parser, translator, dictionary cap and the shared refusal id list |
+| `.skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts` | Shared | Cron parser, translator, schedule preview, dictionary cap and the shared refusal id list |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/tests/cron-translator.vitest.ts` | Vitest | Field expansion, day-field rules, the weekday example and every refusal |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cron-translator.vitest.ts` | Vitest | Field expansion, day-field rules, the preview slots, the weekday example and every refusal |
 | `.skilled/skills/system-skilled-bots/scripts/fixtures/cron-untranslatable` | Fixture | A definition whose cron the checker must report under the translator's id |
 
 ---

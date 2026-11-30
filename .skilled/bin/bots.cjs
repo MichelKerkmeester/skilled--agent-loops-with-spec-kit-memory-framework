@@ -59,9 +59,12 @@ const USAGE = [
   '                 and needs a tty',
   '  schedule uninstall <id>',
   '                 remove a schedule and sweep this repository\'s orphaned ones',
+  '  schedule preview <id>',
+  '                 print a cron bot\'s next five fire times in the local zone; writes nothing',
   '  answer <item-id> <text> [--as <name>] [--scope once|deny]',
   '                 answer a needs-you item and queue the run that continues it, or',
-  '                 confirm or reject a memory or skill proposal; --as records who answered',
+  '                 confirm or reject a memory or skill proposal, or dismiss a failure',
+  '                 notice; --as records who answered',
   '                 and needs a tty unless it is you; --scope records what the',
   '                 answer grants, once or deny, and a NO with no --scope records',
   '                 deny; always and conversation are refused grant-scope-unsupported',
@@ -123,9 +126,14 @@ const USAGE = [
   '  routines [--json]',
   '                 every bot with a routine block: its start, what it does, its',
   '                 outcome, the switch it reads as and its failure streak',
-  '  ui [--ascii]   open the terminal screen; the binary is built from .skilled/crates/bots-tui',
+  '  workflow check [--json]',
+  '                 check the workflow files under bots/ with the definition checker,',
+  '                 read-only, and print only their lines; --json prints one document',
+  '  ui [--ascii] [--bell]',
+  '                 open the terminal screen; the binary is built from .skilled/crates/bots-tui',
   '                 with cargo build --release, NO_COLOR draws it without colour and',
   '                 --ascii draws plain ASCII glyphs',
+  '                 --bell rings the terminal bell when more items wait',
   '',
   'exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision',
   '',
@@ -137,8 +145,8 @@ const USAGE = [
 
 const COMMON_OPTIONS = ['repo', 'skilled-tree'];
 // Options that are switches and take no value.
-const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'list', 'transcript']);
-const SCHEDULE_ACTIONS = ['install', 'uninstall'];
+const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'list', 'transcript']);
+const SCHEDULE_ACTIONS = ['install', 'uninstall', 'preview'];
 const SKILL_ACTIONS = ['propose'];
 // The name grammar a skill folder must match, mirroring SKILL_NAME_PATTERN in the runtime's skills
 // module. The pattern is repeated here because these refusals run before the runtime loads.
@@ -193,7 +201,8 @@ const VERB_SPECS = {
   status: { ids: 0, options: STATUS_OPTIONS },
   activity: { ids: 0, options: ['json'] },
   routines: { ids: 0, options: ['json'] },
-  ui: { ids: 0, options: ['ascii'] },
+  workflow: { ids: 1, options: ['json'] },
+  ui: { ids: 0, options: ['ascii', 'bell'] },
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume']);
@@ -476,6 +485,7 @@ function parseArgs(argv) {
     if (ids.length === 0 || !SCHEDULE_ACTIONS.includes(ids[0])) return { error: `schedule needs ${SCHEDULE_ACTIONS.join(' or ')}` };
     if (!ids[1]) return { error: `schedule ${ids[0]} needs a bot id, or drain` };
     if (ids.length > 2) return { error: `unexpected argument: ${ids[2]}` };
+    if (ids[0] === 'preview' && options['full-access'] === true) return { error: 'schedule preview takes no --full-access' };
     return { verb, id: ids[1], args: [ids[0]], options };
   }
   if (verb === 'skill') {
@@ -497,6 +507,11 @@ function parseArgs(argv) {
   }
   if (verb === 'channel') return parseChannel(verb, ids, options);
   if (verb === 'secret') return parseSecret(verb, ids, options);
+  if (verb === 'workflow') {
+    if (ids[0] !== 'check') return { error: 'workflow needs check' };
+    if (ids.length > 1) return { error: `unexpected argument: ${ids[1]}` };
+    return { verb, id: undefined, args: ['check'], options };
+  }
   if (verb === 'remember') {
     if (ids.length > 1) return { error: `unexpected argument: ${ids[1]}` };
     return { verb, id: undefined, args: ids.slice(0, 1), options };
@@ -1824,6 +1839,51 @@ function scheduleVerb(rt, parsed, checkoutRoot, skilledTree) {
   return 0;
 }
 
+// The preview reads the definition and the translator and writes nothing, so it never touches
+// launchd. The schedule verb as a whole stays refused inside a bot run.
+async function schedulePreviewVerb(rt, parsed, checkoutRoot) {
+  let definition;
+  let cronTranslator;
+  let routineModule;
+  try {
+    [definition, cronTranslator, routineModule] = await Promise.all([
+      runtimeModule('definition'),
+      runtimeModule('cron-translator'),
+      runtimeModule('routine'),
+    ]);
+  } catch (error) {
+    process.stderr.write(`bots: the preview modules did not load: ${error instanceof Error ? error.message : String(error)}\n`);
+    return rt.runner.EXIT_CODES.runFailure;
+  }
+  if (parsed.id === 'drain') {
+    process.stderr.write('bots: schedule-not-cron: drain has no bot schedule\n');
+    return rt.runner.EXIT_CODES.refused;
+  }
+  const read = definition.readDefinition(rt.runner.definitionPath(checkoutRoot, parsed.id));
+  if (!read.ok) {
+    process.stderr.write(`bots: read failed: ${parsed.id} BOT.md: ${read.reason}\n`);
+    return rt.runner.EXIT_CODES.refused;
+  }
+  const trigger = read.value.trigger;
+  if (trigger.kind !== 'cron') {
+    process.stderr.write(`bots: schedule-not-cron: ${parsed.id} has a ${trigger.kind} start, so it has no schedule to preview\n`);
+    return rt.runner.EXIT_CODES.refused;
+  }
+  const preview = cronTranslator.previewCron(trigger.expression);
+  if (!preview.ok) {
+    process.stderr.write(`bots: ${preview.reason}${preview.detail ? `: ${preview.detail}` : ''}\n`);
+    return rt.runner.EXIT_CODES.refused;
+  }
+  const phrase = routineModule.describeStart(trigger) ?? trigger.expression.trim();
+  process.stdout.write(`bots: ${parsed.id} fires ${phrase} (${preview.value.expression}) in ${preview.value.zone}\n`);
+  for (const slot of preview.value.slots) process.stdout.write(`  ${cronTranslator.formatSlot(slot)}\n`);
+  if (preview.value.slots.length < cronTranslator.PREVIEW_SLOT_COUNT) {
+    const n = preview.value.slots.length;
+    process.stdout.write(n === 0 ? 'bots: no fire time in the next five years\n' : `bots: only ${n} fire time${n === 1 ? '' : 's'} in the next five years\n`);
+  }
+  return 0;
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // 11. STATUS & SCREEN VERBS
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1936,12 +1996,16 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
   let routineModule;
   let routineState;
   let contract;
+  let status;
+  let slotAccounting;
   try {
-    [definition, routineModule, routineState, contract] = await Promise.all([
+    [definition, routineModule, routineState, contract, status, slotAccounting] = await Promise.all([
       runtimeModule('definition'),
       runtimeModule('routine'),
       runtimeModule('routine-state'),
       runtimeModule('contract'),
+      runtimeModule('status'),
+      runtimeModule('slot-accounting'),
     ]);
   } catch (error) {
     process.stderr.write(`bots: the routine modules did not load: ${error instanceof Error ? error.message : String(error)}\n`);
@@ -1980,6 +2044,11 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
       readFailed = true;
       damagedIds.add(botId);
     }
+    const fire = slotAccounting.readLastFire(stateRoot, identity, botId);
+    // Only a cron start has a schedule, so every other start has no next fire rather than a guess.
+    const next = routine.starts[0]?.kind === 'cron'
+      ? status.routineNextFire(stateRoot, identity, botId, new Date(), fire === null ? null : new Date(fire.lastFire.firedAt))
+      : null;
     rows.push({
       botId,
       what: routine.what,
@@ -1987,10 +2056,18 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
       does: routine.does,
       until: routine.until,
       untilMetAt: state.untilMetAt,
-      failureStreak: routineState.failureStreak(stateRoot, identity, botId),
+      failureStreak: 0,
+      nextFireAt: next === null ? null : next.toISOString(),
+      // A last run missing any of its three keys reads as null, so one damaged file never breaks the payload.
+      lastRun: state.lastRunId === null || state.lastRunAt === null || state.lastRunOutcome === null ? null : { runId: state.lastRunId, at: state.lastRunAt, outcome: state.lastRunOutcome },
+      lastFire: fire === null ? null : fire.lastFire,
+      missed: fire === null ? null : fire.missed,
       switch: routineState.routineSwitch(stateRoot, identity, botId, state),
     });
   }
+  // The streak of every routine comes from one listing of the records folder.
+  const streaks = routineState.failureStreaks(stateRoot, identity, rows.map((row) => row.botId), context.value.config.fatigueThreshold);
+  for (const row of rows) row.failureStreak = streaks.get(row.botId) ?? 0;
   if (options.json === true) {
     process.stdout.write(`${JSON.stringify({ version: contract.PAYLOAD_CONTRACT, routines: rows }, null, 2)}\n`);
     return 0;
@@ -2004,7 +2081,7 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
     return 0;
   }
   for (const row of rows) {
-    const fields = [row.botId, row.starts[0].summary ?? '-', row.does, row.until ?? '-', damagedIds.has(row.botId) ? 'unknown' : (row.untilMetAt ?? '-'), row.switch, `streak ${row.failureStreak}`];
+    const fields = [row.botId, row.what, row.starts[0].summary ?? '-', row.does, row.until ?? '-', damagedIds.has(row.botId) ? 'unknown' : (row.untilMetAt ?? '-'), row.switch, `streak ${row.failureStreak}`];
     process.stdout.write(`${fields.join('\t')}\n`);
   }
   return 0;
@@ -2021,6 +2098,47 @@ function configuredSkilledTree(checkoutRoot) {
   } catch {
     return undefined;
   }
+}
+
+// The definition checker the workflow check runs. The verb spawns it and keeps the workflow lines,
+// so there is one checker and the verb writes nothing.
+const WORKFLOW_CHECKER = path.resolve(__dirname, '..', 'skills', 'system-skilled-bots', 'scripts', 'bot-check.cjs');
+// The ids a workflow file prints under: its parse line, its step line and each workflow.<reason>.
+const WORKFLOW_LINE = /^(PASS|FAIL|WARN|INFO): (workflow|workflow-steps|workflow\.[a-z-]+): ([\s\S]*)$/;
+const CHECKER_LINE = /^(PASS|FAIL|WARN|INFO): ([\w.-]+): ([\s\S]*)$/;
+
+/**
+ * Check the workflow files under bots/ and print only their lines. Exit 0 when none fails, 1 when
+ * one fails and 2 when the checker cannot finish, with its own id as the reason.
+ *
+ * @param {Object} parsed - The parsed arguments
+ * @returns {number} The exit code
+ */
+function workflowVerb(parsed) {
+  const checkoutRoot = checkoutRootFrom(parsed.options.repo);
+  const json = parsed.options.json === true;
+  const run = spawnSync(process.execPath, [WORKFLOW_CHECKER, checkoutRoot], { encoding: 'utf8', env: process.env });
+  const lines = (run.stdout || '').split('\n').filter((line) => line !== '');
+  if (run.status !== 0 && run.status !== 1) {
+    const last = [...lines].reverse().find((line) => line.startsWith('FAIL: '));
+    const match = last === undefined ? null : CHECKER_LINE.exec(last);
+    const reason = match === null ? 'checker-error' : match[2];
+    const detail = match === null ? (run.error ? run.error.message : `checker exit ${String(run.status)}`) : match[3];
+    process.stderr.write(json ? `${JSON.stringify({ version: 1, reason, class: null, detail })}\n` : `bots: ${reason}: ${detail}\n`);
+    return 2;
+  }
+  const findings = lines
+    .map((line) => WORKFLOW_LINE.exec(line))
+    .filter((match) => match !== null)
+    .map((match) => ({ status: match[1], id: match[2], message: match[3] }));
+  if (json) {
+    process.stdout.write(`${JSON.stringify({ version: 1, findings }, null, 2)}\n`);
+  } else if (findings.length === 0) {
+    process.stdout.write('INFO: workflow: no bots/<workflow-id>.workflow.yaml file to check\n');
+  } else {
+    for (const finding of findings) process.stdout.write(`${finding.status}: ${finding.id}: ${finding.message}\n`);
+  }
+  return findings.some((finding) => finding.status === 'FAIL') ? 1 : 0;
 }
 
 // The screen is a separate binary, so this verb resolves it, refuses when it is
@@ -2063,6 +2181,7 @@ async function uiVerb(parsed) {
   const noColor = process.env.NO_COLOR;
   if (typeof noColor === 'string' && noColor !== '') args.push('--mono');
   if (parsed.options.ascii === true) args.push('--ascii');
+  if (parsed.options.bell === true) args.push('--bell');
   const run = spawnSync(bin, args, { stdio: 'inherit' });
   if (run.error) {
     process.stderr.write(`bots: ui did not start: ${run.error.message}\n`);
@@ -2103,6 +2222,8 @@ async function main(argv) {
   // The screen starts a separate binary and reads no bot state, so it runs before
   // the child refusals and before the runtime loads.
   if (parsed.verb === 'ui') return uiVerb(parsed);
+  // The workflow check spawns the checker and only reads, so it stays open inside a bot run.
+  if (parsed.verb === 'workflow') return workflowVerb(parsed);
   if (parsed.verb === 'channel') return runChannelVerb(argv, CHANNEL_TRANSPORTS);
   if (parsed.verb === 'remember') {
     const problem = checkRemember(parsed);
@@ -2159,6 +2280,7 @@ async function main(argv) {
   const skilledTree = skilledTreeFor(rt, parsed, checkoutRoot);
 
   // Install compares what the shell and the job's environment resolve, and refuses when they differ.
+  if (parsed.verb === 'schedule' && parsed.args[0] === 'preview') return schedulePreviewVerb(rt, parsed, checkoutRoot);
   if (parsed.verb === 'schedule') return scheduleVerb(rt, parsed, checkoutRoot, skilledTree);
   // Every other verb resolves identity and the state root under the environment launchd gives the
   // job, never the shell's, so the switches it writes, the records it reads and the requests it

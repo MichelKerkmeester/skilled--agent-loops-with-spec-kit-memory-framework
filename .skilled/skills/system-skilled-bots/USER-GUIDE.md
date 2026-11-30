@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.0.4.0
+version: 1.0.7.0
 ---
 
 # Skilled Bots User Guide
@@ -789,7 +789,7 @@ Every key below is bound in one context, and a key outside its context does noth
 | `Ctrl+C` | Close the palette |
 | `Ctrl+D` | Exit |
 
-The palette lists eight entries, one per key label: `Alt+1..4 tabs`, `[ ] cycle`, `Ctrl+P/? commands`, `Ctrl+C exit`, `Ctrl+D exit`, `↑↓ select`, `PgUp/PgDn page` and `Enter open`. It lists key labels rather than commands, so you filter by the label you already know. `Enter` runs the first row with that label that is bound where you opened the palette, so `Alt+1..4 tabs` selects the Activity tab from either the main screen or the Inbox tab. While the filter is open every printable key is text, so `[`, `]` and `?` filter the list instead of cycling tabs.
+The palette lists one entry per key label, and only the entries that run where you opened it. The Inbox tab lists all eight: `Alt+1..4 tabs`, `[ ] cycle`, `Ctrl+P/? commands`, `Ctrl+C exit`, `Ctrl+D exit`, `↑↓ select`, `PgUp/PgDn page` and `Enter open`. The Activity and Routines tabs list seven, because `Enter open` is bound on the Inbox tab alone, and the Chat tab lists six, because `↑↓ select` and `Enter open` are list rows and no list is on that tab. It lists key labels rather than commands, so you filter by the label you already know. `Enter` runs the first row with that label that is bound where you opened the palette, so `Alt+1..4 tabs` selects the Activity tab from either the main screen or the Inbox tab. The panel fills the body, its top border carries `<armed> of <matches>`, and a filter that matches nothing draws `Nothing matches <filter>.` under the blank line. While the filter is open every printable key is text, so `[`, `]` and `?` filter the list instead of cycling tabs.
 
 **The Chat tab**:
 
@@ -861,7 +861,7 @@ The overlay's last line is its `status` field, and it reads one of five things: 
 
 A refusal keeps the overlay open with the first stderr line in the panel and in the status row, and the answer keys are live again with the typed line kept. Three refusals move the overlay to gone instead: `item-unknown`, `item-expired` and `item-answered-differently`.
 
-An answer has a 30-second deadline and it is not a kill. The screen stops waiting and reports `bots-ui: answer timed out after 30s, it may have landed`, and the answer may still land. That line names no command to re-run it, so read the item again with `bots inbox` before you answer a second time.
+An answer has a 30-second deadline and it is not a kill. The screen stops waiting and reports `bots-ui: answer timed out after 30s, it may have landed`, and the answer may still land. The prompt draws the command it sent above its status line as `Re-run: bots answer --scope <once|deny> --repo <checkout> -- <id> <text>`, wrapped to the panel width. A panel too short to show it hides the line behind the `↓n` count until `PgDn` pages to it. The status row also shows the same command when the whole line fits. Read the item again with `bots inbox` before you run that command, because the first answer may have landed after the screen stopped waiting.
 
 The panel is capped at 100 columns and 17 rows, and it draws the question and each option as its own line. A line break in the question is written as `?`, and text wraps at word breaks to the panel width so nothing is cut.
 
@@ -871,7 +871,7 @@ You get one conversation with one bot, read and written from the screen, and the
 
 1. Press `Alt+4` to open the Chat tab. With no bot chosen the pane reads `No bot chosen. Press b to choose one.`
 2. Press `b` to open the bot picker. It lists every bot row of the last status read, sorted and without repeats. `Up` and `Down` select. `Enter` chooses the bot and reads its conversation. `Esc` closes the picker and keeps the bot chosen before.
-3. Press `Enter` to start typing. The composer reads `[<bot>] > (Enter to type)` in main mode and `[<bot>] > <draft>` while typing, and it keeps the tail of a long draft so the newest character stays on screen.
+3. Press `Enter` to start typing. In a pane of 6 rows or more the composer sits between two rules, the top one reading `── <bot> ───`, and the draft row starts `> `. Outside typing it reads `> (Enter to type)`, an empty draft while typing shows the dim hint `Enter sends`, and the draft wraps to at most 5 rows. A smaller pane keeps the one row, `[<bot>] > (Enter to type)` in main mode and `[<bot>] > <draft>` while typing.
 4. Type the message and press `Enter` to send. `Up` and `Down` recall an earlier sent line or go back to the draft. `Backspace` deletes the last character. `Esc` or `Ctrl+C` leaves typing and keeps the draft.
 
 The first visit chooses the bot for you when the status read lists one and opens the picker when it lists more.
@@ -880,25 +880,25 @@ Each send is one `bots chat <bot> --message -` call with the line on stdin, so t
 
 The pane reads the conversation when the tab opens, when you choose a bot, every 5 seconds while the tab is open and after each send, each with a 10-second deadline. A read that fails keeps the messages from the last successful read on screen and says so.
 
-Two things to know before you rely on it. A send in flight is drawn on whichever conversation is open, so switching bots while a send is out shows `sending…` on the new bot's title until the reply lands. The picker's selection is a row number, so a status refresh that adds or removes a bot moves the selection to a different row.
+Two things to know before you rely on it. A send in flight stays bound to the bot and the conversation it was sent to, so that bot's title carries `sending… <t>` and its transcript ends with `working… <t>` until the reply lands, and switching bots leaves the new bot's title without either. The picker selects by bot id, so a status refresh that adds or removes a bot keeps the selection on the same bot.
 
 ### 6.6 Plain output and small terminals
 
 You get a screen that reads on a terminal without colour, without Unicode glyphs and at a small size.
 
-`--ascii` draws every glyph from the ASCII set:
+`--ascii` draws every cell from the ASCII set:
 
 ```bash
 bots ui --ascii
 ```
 
-`*` is `working`, `+` is `done`, `x` is `failed`, `-` is `stopped`, `o` is `scheduled`, `r` is `recurring`, `>` is the focus mark and `-` is the rule. Two strings do not follow the flag: the footer separator is always ` · `, and the palette and overlay panels draw their own box, so their borders stay as they are.
+`*` is `working`, `+` is `done`, `x` is `failed`, `-` is `stopped`, `o` is `scheduled`, `r` is `recurring`, `>` is the focus mark and `-` is the rule. A last pass over the frame replaces whatever is left, so the footer separator draws ` - `, the palette and overlay borders draw `+`, `-` and `|`, and a symbol with no fallback of its own draws `?`. No path that draws can leave a byte at or above 0x80 on the screen.
 
-`NO_COLOR` draws the screen without colour. Set it in the environment and `bots ui` passes `--mono` to the binary, which resets all thirteen colours. The frame keeps the same glyphs and the same labels, so a Mono frame reads the same as a System one.
+`--mono` draws the screen without colour, and the binary also draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`. `bots ui` passes `--mono` when `NO_COLOR` is set, and the binary reads both variables itself, so a direct run draws mono too. In Mono all thirteen colours reset. The frame keeps the same glyphs and the same labels, so a Mono frame reads the same as a System one.
 
 The screen draws in a terminal of at least 24 columns and 8 rows. Below either bound the frame draws one line, `Too small · Ctrl+D exit`, and nothing else. `Ctrl+D` is the only key bound there. At 24 by 8 the seven bands draw with a one-row body. At 119 columns the list draws across the whole width, and at 120 columns or wider a 47-column detail column draws beside a `│` rule.
 
-A narrow terminal loses footer labels from the right rather than cutting one in half. The Chat tab's first footer line is 67 columns and its second is 53, so below 67 columns the chat keys drop from the right: `Enter type` first, then `PgUp/PgDn page`, then `↑↓ scroll`. The same rule drops `Enter open` from the Inbox line below 67 columns.
+A narrow terminal loses whole labels rather than cutting one in half, and it keeps them by priority rather than from the right: `Ctrl+D exit` first, then `Ctrl+P/? commands`, then the other close and quit keys, then the rest in the line's order. So `Ctrl+D exit` survives a footer too narrow for the palette key, and a label that does not fit is skipped rather than ending the line. The Chat tab's first footer line is 67 columns and its second is 53. The chat keys all carry the same priority, so below 67 columns they drop from the right: `Enter type` first, then `PgUp/PgDn page`, then `↑↓ scroll`. The Inbox line is 67 columns too, and `Enter open` is the first label it loses below that width.
 
 ### 6.7 When it will not open
 

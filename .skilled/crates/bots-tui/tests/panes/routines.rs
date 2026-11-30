@@ -71,7 +71,10 @@ fn routine_row_draws_bot_id_sentence_and_state() {
         "{}",
         row(&drawn, 6)
     );
-    assert_eq!(row(&drawn, 7), "    state   enabled \u{b7} streak 0");
+    assert_eq!(
+        row(&drawn, 7),
+        "    state   enabled \u{b7} streak 0 \u{b7} next 2026-12-01T00:15:00Z \u{b7} last completed"
+    );
 
     // A start with no summary draws its expression, and a routine with no stop condition
     // draws no until clause at all.

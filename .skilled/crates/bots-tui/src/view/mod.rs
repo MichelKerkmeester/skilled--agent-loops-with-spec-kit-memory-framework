@@ -15,13 +15,14 @@ pub mod tabs;
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use ratatui::layout::Rect;
+use ratatui::layout::{Alignment, Rect};
 use ratatui::style::{Modifier, Style};
-use ratatui::text::Line;
+use ratatui::text::{Line, Span};
 use ratatui::widgets::{Block, Clear, Padding, Paragraph};
 use ratatui::Frame;
+use unicode_width::UnicodeWidthStr;
 
-use crate::state::{Palette, Size, State};
+use crate::state::{Size, State};
 use crate::theme::Theme;
 use crate::Options;
 
@@ -99,15 +100,11 @@ pub fn bands(area: Rect) -> Bands {
     }
 }
 
-/// The panel's rectangle, centred in the body and never wider than the body allows.
+/// The panel's rectangle: the body's whole height, centred across it and never wider than the body allows.
 pub fn palette_rect(body: Rect) -> Rect {
     let width = body.width.saturating_sub(2).min(100);
-    let height = body.height.min(8);
     let x = body.x.saturating_add(body.width.saturating_sub(width) / 2);
-    let y = body
-        .y
-        .saturating_add(body.height.saturating_sub(height) / 2);
-    Rect::new(x, y, width, height)
+    Rect::new(x, body.y, width, body.height)
 }
 
 /// The first entry the panel draws, moved only as far as keeps the selection in view.
@@ -138,36 +135,164 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
     if area.width < MIN_COLS || area.height < MIN_ROWS {
         let line = Rect::new(area.x, area.y, area.width, area.height.min(1));
         frame.render_widget(Paragraph::new(TOO_SMALL), line);
-        return;
+    } else {
+        draw_shell(frame, area, state, &theme);
     }
+    // The last pass of an ASCII frame, so no path that draws can leave a byte at or above 0x80.
+    if theme.ascii {
+        ascii_pass(frame, area);
+    }
+}
+
+/// Draws the seven bands, the overlay and the palette.
+fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     let b = bands(area);
-    header::draw(frame, b.header, state, &theme);
-    tabs::draw(frame, b.tabs, state, &theme);
+    draw_header(frame, b.header, state, theme);
+    draw_tabs(frame, b.tabs, state, theme);
     let rule = theme.rule().repeat(usize::from(b.rule.width));
     frame.render_widget(
         Paragraph::new(rule).style(Style::default().fg(theme.colors().dim)),
         b.rule,
     );
-    footer::draw_status(frame, b.status, state, &theme);
-    footer::draw(frame, b.footer, state, &theme);
+    footer::draw_status(frame, b.status, state, theme);
+    footer::draw(frame, b.footer, state, theme);
     // The pane draws before the palette, so an open palette covers the body.
-    panes::draw(frame, b.body, state, &theme);
-    banner::draw(frame, b.banner, state, &theme);
+    panes::draw(frame, b.body, state, theme);
+    banner::draw(frame, b.banner, state, theme);
     // The overlay draws after the pane, so it covers the body.
-    overlay::draw(frame, b.body, state, &theme);
-    if let Some(palette) = state.palette.as_ref() {
-        draw_palette(frame, b.body, palette, &theme);
+    overlay::draw(frame, b.body, state, theme);
+    if state.palette.is_some() {
+        draw_palette(frame, b.body, state, theme);
+    }
+}
+
+/// Draws the header row, dropping the title whole when the flag cannot sit beside it.
+///
+/// The flag is the row's warning, so it keeps its place and the title gives way rather than
+/// letting the two overwrite each other.
+fn draw_header(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
+    let flag = header::flag(state);
+    let fits = match flag.as_deref() {
+        Some(flag) => {
+            let title = header::title(state);
+            UnicodeWidthStr::width(title.as_str()) + 1 + UnicodeWidthStr::width(flag)
+                <= usize::from(area.width)
+        }
+        None => true,
+    };
+    if fits {
+        header::draw(frame, area, state, theme);
+        return;
+    }
+    let Some(flag) = flag else {
+        return;
+    };
+    let colors = theme.colors();
+    let color = if flag == "status failed" {
+        colors.error
+    } else {
+        colors.stale
+    };
+    frame.render_widget(
+        Paragraph::new(flag)
+            .style(Style::default().fg(color))
+            .alignment(Alignment::Right),
+        area,
+    );
+}
+
+/// Draws the tab bar, shortened from the left when the whole line is wider than the row.
+///
+/// The active tab is the one part the bar cannot lose, so the segments before it give way until
+/// its bracketed label ends inside the row.
+fn draw_tabs(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
+    let active = state.active_tab;
+    let line = tabs::tab_line(active);
+    let width = usize::from(area.width);
+    if UnicodeWidthStr::width(line.as_str()) <= width {
+        tabs::draw(frame, area, state, theme);
+        return;
+    }
+    let segments = tabs::segments(active);
+    let active_index = tabs::TABS
+        .iter()
+        .position(|(tab, _)| *tab == active)
+        .unwrap_or(0);
+    let start = (0..=active_index)
+        .find(|start| shortened_width(&segments, *start, active_index) <= width)
+        .unwrap_or(active_index);
+    let text = Style::default().fg(theme.colors().text);
+    let mut spans = vec![Span::styled(" ", text)];
+    for (index, segment) in segments.iter().enumerate().skip(start) {
+        if index > start {
+            spans.push(Span::styled(" ", text));
+        }
+        let style = if index == active_index {
+            text.add_modifier(Modifier::REVERSED)
+        } else {
+            text
+        };
+        spans.push(Span::styled(segment.clone(), style));
+    }
+    frame.render_widget(Paragraph::new(Line::from(spans)), area);
+}
+
+/// The display width of a shortened bar: the leading space, the kept segments and their joins.
+fn shortened_width(segments: &[String], start: usize, active: usize) -> usize {
+    let kept: usize = segments[start..=active]
+        .iter()
+        .map(|segment| UnicodeWidthStr::width(segment.as_str()))
+        .sum();
+    1 + kept + active.saturating_sub(start)
+}
+
+/// Replaces every non-ASCII cell symbol in the frame area with its ASCII fallback.
+///
+/// A replaced symbol that covered more than one cell leaves a space in each cell to its right,
+/// so the row keeps its width.
+fn ascii_pass(frame: &mut Frame, area: Rect) {
+    let buffer = frame.buffer_mut();
+    for y in area.y..area.bottom() {
+        for x in area.x..area.right() {
+            if buffer[(x, y)].symbol().is_ascii() {
+                continue;
+            }
+            let symbol = buffer[(x, y)].symbol().to_string();
+            let Some(fallback) = crate::theme::ascii_symbol(&symbol) else {
+                continue;
+            };
+            let covered = UnicodeWidthStr::width(symbol.as_str()).max(1);
+            buffer[(x, y)].set_symbol(fallback);
+            for step in 1..covered {
+                let next = x.saturating_add(u16::try_from(step).unwrap_or(u16::MAX));
+                if next >= area.right() {
+                    break;
+                }
+                buffer[(next, y)].set_symbol(" ");
+            }
+        }
     }
 }
 
 /// Draws the command palette panel over the body.
-pub fn draw_palette(frame: &mut Frame, body: Rect, palette: &Palette, theme: &Theme) {
+pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
+    let Some(palette) = state.palette.as_ref() else {
+        return;
+    };
     let rect = palette_rect(body);
-    frame.render_widget(Clear, rect);
+    // The body outside the panel draws blank, so no pane cell shows beside the panel.
+    frame.render_widget(Clear, body);
     let colors = theme.colors();
     let text = Style::default().fg(colors.text);
+    let entries = crate::state::palette_listed(state);
+    // The border carries the position, so the panel says where the selection sits without a scrollbar.
+    let position = match entries.len() {
+        0 => " 0 matches ".to_string(),
+        matches => format!(" {} of {} ", palette.selected.min(matches - 1) + 1, matches),
+    };
     let block = Block::bordered()
         .title(" Commands ")
+        .title_top(Line::from(position).right_aligned())
         .padding(Padding::horizontal(1))
         .style(text);
     let inner = block.inner(rect);
@@ -177,7 +302,16 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, palette: &Palette, theme: &Th
         Line::from(format!("> {}", crate::theme::printable(&palette.filter))),
         Line::from(""),
     ];
-    let entries = crate::keys::palette_filtered(&palette.filter);
+    // A filter that matches nothing says so, so an empty panel never reads as a slow one.
+    if entries.is_empty() && !palette.filter.is_empty() {
+        lines.push(Line::styled(
+            format!(
+                "Nothing matches {}.",
+                crate::theme::printable(&palette.filter)
+            ),
+            text,
+        ));
+    }
     let visible = (inner.height as usize).saturating_sub(2);
     let start = window_start(palette.selected, palette.scroll, visible);
     let end = start.saturating_add(visible).min(entries.len());
@@ -203,6 +337,7 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, palette: &Palette, theme: &Th
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::state::Palette;
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
 
@@ -275,16 +410,16 @@ mod tests {
         }
     }
 
-    /// The panel is centred in the body, capped at a hundred columns and eight rows.
+    /// The panel is centred across the body, as tall as the body and capped at a hundred columns.
     #[test]
     fn palette_rect_matches_the_frame() {
         assert_eq!(
             palette_rect(Rect::new(0, 3, 80, 17)),
-            Rect::new(1, 7, 78, 8)
+            Rect::new(1, 3, 78, 17)
         );
         assert_eq!(
             palette_rect(Rect::new(0, 3, 120, 33)),
-            Rect::new(10, 15, 100, 8)
+            Rect::new(10, 3, 100, 33)
         );
         assert_eq!(palette_rect(Rect::new(0, 3, 80, 3)).height, 3);
     }
@@ -350,19 +485,16 @@ mod tests {
             ..sized(80, 24)
         };
         let drawn = rows(&state, 80, 24);
-        assert!(drawn[7].starts_with(" \u{250c} Commands "), "{}", drawn[7]);
-        assert!(drawn[8].starts_with(" \u{2502} > ex"), "{}", drawn[8]);
+        assert!(drawn[3].contains("\u{250c} Commands "), "{}", drawn[3]);
+        assert!(drawn[3].contains(" 1 of 2 \u{2510}"), "{}", drawn[3]);
+        assert!(drawn[4].contains("\u{2502} > ex"), "{}", drawn[4]);
         assert!(
-            drawn[10].starts_with(" \u{2502} \u{203a} Ctrl+C exit"),
+            drawn[6].contains("\u{2502} \u{203a} Ctrl+C exit"),
             "{}",
-            drawn[10]
+            drawn[6]
         );
-        assert!(
-            drawn[11].starts_with(" \u{2502}   Ctrl+D exit"),
-            "{}",
-            drawn[11]
-        );
-        assert!(drawn[14].starts_with(" \u{2514}"), "{}", drawn[14]);
-        assert!(!drawn[6].contains('\u{250c}'), "{}", drawn[6]);
+        assert!(drawn[7].contains("\u{2502}   Ctrl+D exit"), "{}", drawn[7]);
+        assert!(drawn[19].contains("\u{2514}"), "{}", drawn[19]);
+        assert!(!drawn[2].contains('\u{250c}'), "{}", drawn[2]);
     }
 }

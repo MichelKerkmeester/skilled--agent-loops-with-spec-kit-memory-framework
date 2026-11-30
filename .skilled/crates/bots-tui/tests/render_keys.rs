@@ -9,11 +9,15 @@ use ratatui::backend::TestBackend;
 use ratatui::Terminal;
 
 use bots_tui::keys::{self, Action, Cond, Context, FooterLine, Key, KeyMatch, Row, When};
-use bots_tui::model::{parse_utc, InboxItem, StatusPayload, StatusRow};
-use bots_tui::state::{
-    on_fetched, update, BotId, ChatMode, Effect, FailKind, ItemId, Msg, Overlay, Palette, Payload,
-    Phase, Read, ReadError, Remote, Size, Source, State, StatusLine, Surface, Tab,
+use bots_tui::model::{
+    parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, RunState, StatusPayload, StatusRow,
 };
+use bots_tui::state::{
+    on_fetched, update, BotId, ChatMode, ChatSending, Effect, FailKind, ItemId, Msg, Overlay,
+    Palette, Payload, Phase, Read, ReadError, Remote, Size, Source, State, StatusLine, Surface,
+    Tab,
+};
+use bots_tui::theme::Theme;
 use bots_tui::view;
 use bots_tui::Options;
 
@@ -76,6 +80,16 @@ fn draw(state: &State, cols: u16, rows: u16) -> Vec<String> {
             line.trim_end().to_string()
         })
         .collect()
+}
+
+/// Draws one frame at the given size and returns the buffer, so a test can read cell colours.
+fn drawn_buffer(state: &State, cols: u16, rows: u16) -> ratatui::buffer::Buffer {
+    let mut terminal =
+        Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| view::draw(frame, state, &Options::default()))
+        .expect("the frame draws");
+    terminal.backend().buffer().clone()
 }
 
 /// Reduces one key press and returns the effects it asks for.
@@ -173,6 +187,7 @@ fn every_bound_label_is_drawn() {
                         Phase::Idle
                     },
                     buffer: String::new(),
+                    rerun: None,
                 });
                 (80, 24)
             }
@@ -274,7 +289,12 @@ fn chat_footer_draws_the_four_lines() {
         };
         state.chat_view.bot = Some(BotId("hello".to_string()));
         state.chat_view.mode = mode;
-        state.chat_view.sending = sending.map(str::to_string);
+        state.chat_view.sending = sending.map(|text| ChatSending {
+            bot: BotId("hello".to_string()),
+            text: text.to_string(),
+            removed: 0,
+            started_at: state.now,
+        });
         let drawn = draw(&state, 80, 24);
         assert_eq!(drawn[22], one, "{mode:?} line one");
         assert_eq!(drawn[23], two, "{mode:?} line two");
@@ -286,6 +306,31 @@ fn chat_footer_draws_the_four_lines() {
             );
         }
     }
+}
+
+/// The exit key survives a narrow footer, and the labels that fit are drawn whole in the line's order.
+#[test]
+fn ui_24_ctrl_d_exit_survives_a_narrow_footer() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+
+    let narrow = bots_tui::view::footer::key_line(&state, FooterLine::Two, 30);
+    assert!(narrow.contains("Ctrl+D exit"), "at 30 columns: {narrow:?}");
+    assert_eq!(
+        bots_tui::view::footer::key_line(&state, FooterLine::Two, 40),
+        "Ctrl+P/? commands \u{b7} b bot \u{b7} Ctrl+D exit"
+    );
+
+    let drawn = draw(&state, 30, 24);
+    assert!(
+        drawn[23].contains("Ctrl+D exit"),
+        "the 30x24 footer line two is {:?}",
+        drawn[23]
+    );
 }
 
 /// The chat tab carries the active mark and the activity tab does not.
@@ -425,10 +470,67 @@ fn status_row_strips_control_characters() {
     }
 }
 
+/// The status row names the working count and the age of the read it came from.
+#[test]
+fn ui_29_the_status_row_names_the_working_count_and_the_read_age() {
+    let read_at = at("2026-11-25T21:14:04.000Z");
+    let mut state = shell(80, 24);
+    state.now = read_at + 38_000;
+    state.activity = Remote {
+        rows: vec![ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows: vec![
+                ActivityRow {
+                    bot_id: "hello".to_string(),
+                    state: RunState::Working,
+                    ..ActivityRow::default()
+                },
+                ActivityRow {
+                    bot_id: "digest".to_string(),
+                    state: RunState::Working,
+                    ..ActivityRow::default()
+                },
+                ActivityRow {
+                    bot_id: "archive".to_string(),
+                    state: RunState::Done,
+                    ..ActivityRow::default()
+                },
+            ],
+        }],
+        last_ok_at: Some(read_at),
+        ..Remote::default()
+    };
+    let theme = Theme::new(&Options::default());
+
+    let buffer = drawn_buffer(&state, 80, 24);
+    let row: String = (0..80).map(|x| buffer[(x, 21)].symbol()).collect();
+    assert_eq!(row.trim(), "2 working \u{b7} read 38s ago");
+    assert_eq!(buffer[(0, 21)].fg, theme.colors().text);
+
+    state.last_error = Some(StatusLine {
+        source: Source::Read(Surface::Activity),
+        text: "bots: activity failed".to_string(),
+    });
+    let buffer = drawn_buffer(&state, 80, 24);
+    let row: String = (0..80).map(|x| buffer[(x, 21)].symbol()).collect();
+    assert_eq!(row.trim(), "bots: activity failed");
+    assert_eq!(buffer[(0, 21)].fg, theme.colors().error);
+
+    state.last_error = None;
+    state.activity.last_ok_at = None;
+    let drawn = draw(&state, 80, 24);
+    assert_eq!(drawn[21], "");
+}
+
 /// The palette lists one row per bound label, and every entry scrolls into the panel.
 #[test]
 fn palette_lists_every_binding() {
-    let mut state = shell(80, 24);
+    // The inbox is the one tab where every entry runs, so the whole table is listed there.
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
     press(&mut state, Key::Ctrl('p'));
     let entries = keys::palette_entries();
     let mut labels: Vec<&str> = Vec::new();
@@ -443,7 +545,7 @@ fn palette_lists_every_binding() {
     assert_eq!(keys::palette_filtered("").len(), entries.len());
     for entry in &entries {
         let drawn = draw(&state, 80, 24);
-        let panel = drawn[7..=14].join("\n");
+        let panel = drawn[3..=19].join("\n");
         assert!(
             panel.contains(entry.label),
             "the palette does not draw {:?}:\n{panel}",
@@ -465,7 +567,7 @@ fn palette_filters_as_the_operator_types() {
     assert_eq!(state.active_tab, Tab::Activity);
 
     let drawn = draw(&state, 80, 24);
-    let panel = drawn[7..=14].join("\n");
+    let panel = drawn[3..=19].join("\n");
     assert!(panel.contains("Ctrl+C exit"), "{panel}");
     assert!(panel.contains("Ctrl+D exit"), "{panel}");
     assert!(!panel.contains("[ ] cycle"), "{panel}");
@@ -547,4 +649,149 @@ fn palette_esc_closes() {
     assert!(!effects
         .iter()
         .any(|effect| matches!(effect, Effect::Quit { .. })));
+}
+
+/// The palette lists only the entries that run where it was opened, and names a filter that matches nothing.
+#[test]
+fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
+    let mut state = shell(80, 24);
+    press(&mut state, Key::Ctrl('p'));
+    let listed = bots_tui::state::palette_listed(&state);
+    assert!(
+        !listed.iter().any(|row| row.label == "Enter open"),
+        "the Activity palette lists a row that does not run there"
+    );
+    let drawn = draw(&state, 80, 24).join("\n");
+    assert!(
+        !drawn.contains("Enter open"),
+        "the Activity palette draws a row that does not run there:\n{drawn}"
+    );
+
+    let mut inbox = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
+    press(&mut inbox, Key::Ctrl('p'));
+    let listed = bots_tui::state::palette_listed(&inbox);
+    assert!(
+        listed.iter().any(|row| row.label == "Enter open"),
+        "the Inbox palette drops a row that runs there"
+    );
+
+    for c in ['z', 'z', 'z'] {
+        press(&mut state, Key::Char(c));
+    }
+    let drawn = draw(&state, 80, 24).join("\n");
+    assert!(
+        drawn.contains("Nothing matches zzz."),
+        "the palette does not name a filter that matches nothing:\n{drawn}"
+    );
+}
+
+/// The palette fills the body, and its top border carries the armed position out of the matches.
+#[test]
+fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
+    // The tab whose palette lists the most entries, so the drawn window has to hold them all.
+    let mut widest: Option<(Tab, usize)> = None;
+    for tab in [Tab::Activity, Tab::Inbox, Tab::Routines, Tab::Chat] {
+        let mut state = State {
+            active_tab: tab,
+            ..shell(80, 24)
+        };
+        press(&mut state, Key::Ctrl('p'));
+        let count = bots_tui::state::palette_listed(&state).len();
+        if widest.is_none_or(|(_, most)| count > most) {
+            widest = Some((tab, count));
+        }
+    }
+    let (tab, matches) = widest.expect("a tab lists the palette");
+    assert_eq!(matches, 8, "the {tab:?} palette lists {matches} entries");
+
+    let mut state = State {
+        active_tab: tab,
+        ..shell(80, 24)
+    };
+    press(&mut state, Key::Ctrl('p'));
+    let listed: Vec<&str> = bots_tui::state::palette_listed(&state)
+        .iter()
+        .map(|row| row.label)
+        .collect();
+    let drawn = draw(&state, 80, 24);
+    let top = drawn
+        .iter()
+        .position(|row| row.contains('\u{250c}'))
+        .expect("the panel draws a top border");
+    let bottom = drawn
+        .iter()
+        .position(|row| row.contains('\u{2514}'))
+        .expect("the panel draws a bottom border");
+    let position = format!(" 1 of {matches} ");
+    assert!(
+        drawn[top].contains(position.as_str()),
+        "the top border does not carry the position: {}",
+        drawn[top]
+    );
+    let entries = drawn[top + 1..bottom]
+        .iter()
+        .filter(|row| listed.iter().any(|label| row.contains(label)))
+        .count();
+    assert!(
+        entries > 4,
+        "the panel draws {entries} entry rows, not more than 4:\n{}",
+        drawn[top..=bottom].join("\n")
+    );
+
+    for c in ['z', 'z', 'z'] {
+        press(&mut state, Key::Char(c));
+    }
+    let drawn = draw(&state, 80, 24);
+    let top = drawn
+        .iter()
+        .position(|row| row.contains('\u{250c}'))
+        .expect("the panel draws a top border");
+    assert!(
+        drawn[top].contains(" 0 matches "),
+        "the top border does not name the empty match: {}",
+        drawn[top]
+    );
+}
+
+/// The palette blanks the whole body, so no pane cell shows in the columns beside its border.
+#[test]
+fn ui_23_the_palette_blanks_the_body_beside_it() {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
+    on_fetched(
+        &mut state,
+        Surface::Inbox,
+        0,
+        Ok(Read {
+            payload: Payload::Inbox(vec![InboxItem {
+                id: ItemId("hello".to_string()),
+                bot_id: "hello".to_string(),
+                question: "Ship the release?".to_string(),
+                state: ItemState::Open,
+                ..InboxItem::default()
+            }]),
+            warning: None,
+        }),
+    );
+    press(&mut state, Key::Ctrl('p'));
+    assert!(state.palette.is_some(), "the palette did not open");
+
+    let buffer = drawn_buffer(&state, 80, 24);
+    for y in 3..=19u16 {
+        assert_eq!(
+            buffer[(0, y)].symbol(),
+            " ",
+            "row {y} draws a pane cell left of the palette"
+        );
+        assert_eq!(
+            buffer[(79, y)].symbol(),
+            " ",
+            "row {y} draws a pane cell right of the palette"
+        );
+    }
 }

@@ -20,8 +20,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { identityKey } from '../lib/identity.js';
 import { parseLaunchctlPrint, printLabel } from '../lib/launchctl-print.js';
 import { writeRunRecord } from '../lib/run-record.js';
-import { identityStatePaths, needsYouFile, registerRoot, runRoot, statusIndexFile, writeGenerationStamp } from '../lib/state-root.js';
-import { checkPath, formatStatus, statusReport, unregisterIdentity } from '../lib/status.js';
+import { identityStatePaths, installFile, needsYouFile, registerRoot, runRoot, statusIndexFile, writeGenerationStamp } from '../lib/state-root.js';
+import { checkPath, formatStatus, routineNextFire, statusReport, unregisterIdentity } from '../lib/status.js';
 import { rebuildIndex } from '../lib/status-index.js';
 import { setSwitch } from '../lib/switches.js';
 import { BOTS_CLI, filesUnder } from './runner-support.js';
@@ -726,5 +726,45 @@ describe('working place', () => {
     const parts = partsOf(value, 'acme/tool', 'hello');
     expect(parts.some((part) => part.startsWith('branch '))).toBe(false);
     expect(parts.some((part) => part.startsWith('worktree '))).toBe(false);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Routine next fire
+// ───────────────────────────────────────────────────────────────────
+
+describe('IO-11 routine next fire', () => {
+  function writeHold(world: StatusWorld, identity: string, botId: string, hold: string | null): void {
+    const file = installFile(world.stateRoot, identity, botId);
+    const record = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    record.hold = hold;
+    writeFileSync(file, JSON.stringify(record));
+  }
+
+  it('names the next 9am fire of an installed bot with no hold', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    writeHold(world, 'acme/tool', 'tick', null);
+    const now = new Date(2026, 10, 20, 10, 30);
+    const next = routineNextFire(world.stateRoot, 'acme/tool', 'tick', now);
+    if (next === null) throw new Error('expected a next fire');
+    expect(next.getTime()).toBeGreaterThan(now.getTime());
+    expect(next.getHours()).toBe(9);
+    expect(next.getMinutes()).toBe(0);
+  });
+
+  it('reads null for a bot with no install record', () => {
+    const world = statusWorld();
+    statusCheckout(world, 'acme/tool');
+    expect(routineNextFire(world.stateRoot, 'acme/tool', 'tick', new Date(2026, 10, 20, 10, 30))).toBeNull();
+  });
+
+  it('reads null for an install held by the operator', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    writeHold(world, 'acme/tool', 'tick', 'operator');
+    expect(routineNextFire(world.stateRoot, 'acme/tool', 'tick', new Date(2026, 10, 20, 10, 30))).toBeNull();
   });
 });

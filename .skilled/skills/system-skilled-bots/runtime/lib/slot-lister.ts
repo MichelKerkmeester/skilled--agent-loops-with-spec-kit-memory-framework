@@ -24,6 +24,8 @@ import type { Result } from './repo-config.js';
 const ALL_HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 const ALL_MINUTES = Array.from({ length: 60 }, (_, minute) => minute);
 
+const DAY_MS = 86_400_000;
+
 // ───────────────────────────────────────────────────────────────────
 // 2. HELPERS
 // ───────────────────────────────────────────────────────────────────
@@ -102,4 +104,57 @@ export function listSlots(translation: Translation, from: Date, to: Date): Resul
     }
   }
   return { ok: true, value: [...found].sort((a, b) => a - b).map((at) => new Date(at)) };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. NEXT
+// ───────────────────────────────────────────────────────────────────
+
+/** How far ahead nextSlots looks before it stops, in days. */
+export const NEXT_SLOTS_HORIZON_DAYS = 1_830;
+
+/**
+ * List the slots strictly after `after`, ascending, at most `count`.
+ *
+ * An interval schedule counts whole intervals from `after`, with no calendar
+ * alignment. A calendar schedule is read in 31-day windows up to the horizon,
+ * so a schedule that never matches, such as February 30, returns the slots it
+ * found rather than searching forever.
+ *
+ * @param translation - The translator's output for one schedule.
+ * @param after - Exclusive start: the instant the preview is read at.
+ * @param count - How many slots to list, a positive integer.
+ * @returns At most `count` ascending instants, or `slot-count-invalid` when
+ * `count` is not a positive integer, or `slot-range-invalid` when `after` is
+ * not a finite date.
+ */
+export function nextSlots(translation: Translation, after: Date, count: number): Result<Date[]> {
+  if (!Number.isInteger(count) || count <= 0) return { ok: false, reason: 'slot-count-invalid' };
+  const start = after.getTime();
+  if (!Number.isFinite(start)) return { ok: false, reason: 'slot-range-invalid' };
+
+  if (translation.kind === 'interval') {
+    const step = translation.startInterval * 1000;
+    const slots: Date[] = [];
+    for (let index = 1; index <= count; index += 1) slots.push(new Date(start + index * step));
+    return { ok: true, value: slots };
+  }
+
+  const horizon = start + NEXT_SLOTS_HORIZON_DAYS * DAY_MS;
+  const slots: Date[] = [];
+  let windowStart = after;
+  while (slots.length < count) {
+    // listSlots excludes its start and includes its end, so each window
+    // continues the last one without repeating or skipping an instant.
+    const windowEnd = new Date(Math.min(windowStart.getTime() + 31 * DAY_MS, horizon));
+    const listed = listSlots(translation, windowStart, windowEnd);
+    if (!listed.ok) return listed;
+    for (const slot of listed.value) {
+      if (slots.length === count) break;
+      slots.push(slot);
+    }
+    if (windowEnd.getTime() >= horizon) break;
+    windowStart = windowEnd;
+  }
+  return { ok: true, value: slots };
 }
