@@ -506,6 +506,21 @@ describe('IO-11 routines show their clock', () => {
       expect(lines.some((line) => line.startsWith(`${botId}\t`))).toBe(true);
     }
   }, 60_000);
+
+  it('reads a last run missing its instant or outcome as null', () => {
+    const world = botWorld();
+    writeBot(world, 'digest', DIGEST_ROUTINE);
+    const file = routineStateFile(world.stateRoot, IDENTITY, 'digest');
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, JSON.stringify({ schemaVersion: 1, lastRunId: 'r1' }));
+
+    const listed = runCli(world, ['routines', '--json']);
+    expect(listed.status).toBe(0);
+    const payload = JSON.parse(listed.stdout) as { routines: RoutineRow[] };
+    const row = payload.routines.find((entry) => entry.botId === 'digest');
+    if (row === undefined) throw new Error('the digest row is missing');
+    expect(row.lastRun).toBeNull();
+  }, 60_000);
 });
 
 describe('IO-08 routines text row', () => {

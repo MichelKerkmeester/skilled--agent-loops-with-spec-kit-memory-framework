@@ -2058,7 +2058,8 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
       untilMetAt: state.untilMetAt,
       failureStreak: 0,
       nextFireAt: next === null ? null : next.toISOString(),
-      lastRun: state.lastRunId === null ? null : { runId: state.lastRunId, at: state.lastRunAt, outcome: state.lastRunOutcome },
+      // A last run missing any of its three keys reads as null, so one damaged file never breaks the payload.
+      lastRun: state.lastRunId === null || state.lastRunAt === null || state.lastRunOutcome === null ? null : { runId: state.lastRunId, at: state.lastRunAt, outcome: state.lastRunOutcome },
       lastFire: fire === null ? null : fire.lastFire,
       missed: fire === null ? null : fire.missed,
       switch: routineState.routineSwitch(stateRoot, identity, botId, state),
