@@ -618,14 +618,15 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
     if (floorLine !== undefined) {
       return { ok: false, reason: 'routine-floor-15-minutes', detail: floorLine.slice(floorName.length) };
     }
-    // One invariant on this bot's own definition names the refusal, so the operator reads the
-    // invariant rather than a joined list. Two or more keep the joined detail.
-    const ownPattern = new RegExp(`^FAIL: ([a-z0-9][a-z0-9-]*): bots/${escapeRegExp(input.botId)}/BOT\\.md: `);
+    // One invariant on this bot's own definition, named either way the checker names the bot, is
+    // the refusal, and every line it printed is the detail. Two or more invariants keep the joined list.
+    const botId = escapeRegExp(input.botId);
+    const ownPattern = new RegExp(`^FAIL: ([a-z0-9][a-z0-9.-]*): (?:bots/${botId}/BOT\\.md|${botId}): `);
     const own = failures.filter((line) => ownPattern.test(line));
     const ids = [...new Set(own.map((line) => (ownPattern.exec(line) as RegExpExecArray)[1] as string))];
     if (ids.length === 1) {
-      const id = ids[0] as string;
-      return { ok: false, reason: id, detail: (own[0] as string).slice(`FAIL: ${id}: `.length) };
+      const reason = ids[0] as string;
+      return { ok: false, reason, detail: own.map((line) => line.slice(`FAIL: ${reason}: `.length)).join('; ') };
     }
     return { ok: false, reason: 'checker-failed', detail: failures.join('; ') || `exit ${checked.exitCode}` };
   }

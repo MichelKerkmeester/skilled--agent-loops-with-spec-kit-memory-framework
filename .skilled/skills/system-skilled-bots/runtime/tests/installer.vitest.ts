@@ -1571,6 +1571,36 @@ describe('IO-04 named checker refusal', () => {
     const result = refuse(world, ['FAIL: apps-unknown-server: bots/notes/BOT.md: unknown server']);
     expect(result).toMatchObject({ ok: false, reason: 'checker-failed' });
   });
+
+  it('names a dotted parse invariant', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: definition.unknown-key: bots/digest/BOT.md: unknown-key (bogusKey)']);
+    expect(result).toMatchObject({ ok: false, reason: 'definition.unknown-key', detail: 'bots/digest/BOT.md: unknown-key (bogusKey)' });
+  });
+
+  it('names an invariant the checker prints with the bare bot id', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: skills-unknown: digest: x']);
+    expect(result).toMatchObject({ ok: false, reason: 'skills-unknown', detail: 'digest: x' });
+  });
+
+  it('keeps checker-failed when a bare-id line is a second invariant', () => {
+    const world = installWorld();
+    const result = refuse(world, [
+      'FAIL: apps-unknown-server: bots/digest/BOT.md: unknown server',
+      'FAIL: skills-unknown: digest: x',
+    ]);
+    expect(result).toMatchObject({ ok: false, reason: 'checker-failed' });
+  });
+
+  it('joins every line of the one invariant into the detail', () => {
+    const world = installWorld();
+    const result = refuse(world, [
+      'FAIL: apps-unknown-server: bots/digest/BOT.md: notse',
+      'FAIL: apps-unknown-server: bots/digest/BOT.md: serach',
+    ]);
+    expect(result).toMatchObject({ ok: false, reason: 'apps-unknown-server', detail: 'bots/digest/BOT.md: notse; bots/digest/BOT.md: serach' });
+  });
 });
 
 describe('IO-05 skilled tree resolution', () => {
