@@ -185,3 +185,72 @@ describe('WF-13 refuses a value that could change the frontmatter', () => {
     expect(existsSync(join(checkout, 'bots'))).toBe(false);
   }, 120_000);
 });
+
+describe('WF-13 guards refuse a bad fill or a broken recipe', () => {
+  it('refuses a second fill of the same bot id and leaves the first file as it was', () => {
+    const checkout = tempDir();
+    const first = run('commit-reviewer', checkout, '--param', 'bot_id=review-bot');
+    expect(first.status).toBe(0);
+    const bot = join(checkout, 'bots', 'review-bot', 'BOT.md');
+    const before = readFileSync(bot, 'utf8');
+
+    const second = run('commit-reviewer', checkout, '--param', 'bot_id=review-bot');
+    expect(second.status).toBe(2);
+    expect(second.stdout).toContain('FAIL: commit-reviewer: bot-exists');
+    expect(readFileSync(bot, 'utf8')).toBe(before);
+  }, 120_000);
+
+  it('refuses a recipe name the gallery does not ship', () => {
+    const checkout = tempDir();
+    const result = run('no-such-recipe', checkout, '--param', 'bot_id=x-bot');
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('FAIL: no-such-recipe: recipe-files-missing');
+    expect(existsSync(join(checkout, 'bots'))).toBe(false);
+  }, 120_000);
+
+  it('refuses a parameter the recipe does not declare', () => {
+    const checkout = tempDir();
+    const result = run('commit-reviewer', checkout, '--param', 'bot_id=review-bot', '--param', 'colour=blue');
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('FAIL: commit-reviewer: parameter-unknown: colour');
+    expect(existsSync(join(checkout, 'bots'))).toBe(false);
+  }, 120_000);
+
+  it('fails the gate for a recipe whose BOT.md lost its origin line', () => {
+    const copy = tempDir();
+    cpSync(RECIPES, copy, { recursive: true });
+    const bot = join(copy, 'nightly-report', 'BOT.md');
+    const lines = readFileSync(bot, 'utf8').split('\n');
+    expect(lines[1].startsWith('# Origin: recipe ')).toBe(true);
+    lines.splice(1, 1);
+    writeFileSync(bot, lines.join('\n'));
+
+    const result = run('--check', '--recipes-dir', copy);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toMatch(/^FAIL: nightly-report: origin-missing/m);
+  }, 120_000);
+
+  it('fails the gate for a recipe whose parameter gained a fourth key', () => {
+    const copy = tempDir();
+    cpSync(RECIPES, copy, { recursive: true });
+    const path = join(copy, 'nightly-report', 'recipe.json');
+    const recipe = JSON.parse(readFileSync(path, 'utf8')) as { parameters: Array<{ hint?: string }> };
+    recipe.parameters[1].hint = 'extra';
+    writeFileSync(path, JSON.stringify(recipe, null, 2));
+
+    const result = run('--check', '--recipes-dir', copy);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toMatch(/^FAIL: nightly-report: parameters-invalid/m);
+  }, 120_000);
+
+  it('fails the gate for a recipe whose BOT.md uses an undeclared token', () => {
+    const copy = tempDir();
+    cpSync(RECIPES, copy, { recursive: true });
+    const bot = join(copy, 'nightly-report', 'BOT.md');
+    writeFileSync(bot, `${readFileSync(bot, 'utf8')}Also read {{not_declared}}.\n`);
+
+    const result = run('--check', '--recipes-dir', copy);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toMatch(/^FAIL: nightly-report: token-unknown/m);
+  }, 120_000);
+});
