@@ -66,6 +66,7 @@ The worklist imports the helper's new `checkPacket` instead of starting a node p
 | `specs/system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/decision-record.md` and its `graph-metadata.json` | Modified | Q074 to Q095 moved into the decision table, the answer logs moved after the anchor |
 | `.skilled/skills/system-spec-kit/references/`, `templates/addons/decision-record.md.tmpl`, `feature-catalog/`, `runtime/cli/spec/README.md` | Modified | The accepted Carried by forms and the new worklist listing |
 | `.skilled/skills/system-spec-kit/changelog/v2.17.0.0.md`, `SKILL.md` | Created, Modified | Release v2.17.0.0 |
+| `.skilled/changelog/skilled/v4.3.0.0.md` | Modified | One glance row and a System Spec Kit section, because the open root release notes must name a skill whose minor version ships |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -104,6 +105,7 @@ Each behavior change got a test first. The 11 new tests failed against the old c
 | Advisor 008 record | `CHECKED 95`, open decisions 36 to 24, strict validation `RESULT: PASSED` |
 | Full CLI suite | 212 files passed, 1 failed on the intended template snapshot, updated and rerun: 12 passed |
 | Quality gate on 7 changed code files | 0 findings, typecheck exit 0 |
+| Alignment battery over the branch against `origin/main` | 56 pass, 0 fail. The runtime package check could not run, because this worktree has no `node_modules` for the runtime. CI runs it |
 <!-- /ANCHOR:verification -->
 
 ---

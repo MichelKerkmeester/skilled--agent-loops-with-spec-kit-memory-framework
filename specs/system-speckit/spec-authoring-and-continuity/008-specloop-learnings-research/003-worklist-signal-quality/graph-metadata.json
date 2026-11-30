@@ -51,6 +51,7 @@
       "templates/addons/decision-record.md.tmpl",
       "runtime/cli/spec/README.md",
       ".skilled/skills/system-spec-kit/changelog/v2.17.0.0.md",
+      ".skilled/changelog/skilled/v4.3.0.0.md",
       "runtime/cli/rules/check-decision-carried-by-helper.mjs",
       "runtime/cli/spec/decision-worklist.mjs",
       "scratch/measured-baseline.txt"
@@ -135,6 +136,12 @@
         "source": "derived"
       },
       {
+        "name": "v4.3.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/changelog/skilled/v4.3.0.0.md",
+        "source": "derived"
+      },
+      {
         "name": "measured-baseline.txt",
         "kind": "file",
         "path": "scratch/measured-baseline.txt",
@@ -193,17 +200,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Overview The",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The worklist over a clean worktree lists 454 open rows, and the Fable review found most of them are not gaps",
     "created_at": "2026-11-30T21:36:02Z",
-    "last_save_at": "2026-11-30T22:00:03.521Z",
+    "last_save_at": "2026-11-30T22:06:32.667Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,14 +214,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3bca20d7dcdc0793ff671ebc1c1f10cd9580d28bb8a753270912c16acf021557",
+    "source_fingerprint": "sha256:f69ae1310d7335056c52cad43cd6e345df6f21cbab255c8469acda8238873ddf",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "54865a64e34f820618634748579b541e968c8a22220c3b447d3b9ac3cfb92b0f",
       "plan.md": "47df1886a25e0a8b2eaae281d5c3a75dd9d43e71e2bf5558699f39a2271b14c3",
       "tasks.md": "dfd9f3ae9b8c2cdadd07bab5b67afe09ca47027b07f680c52bbedf8b132cbd7f",
       "decision-record.md": "f3fc66dad5d6af716997d0339222496e292d7f6eddcd0ef35c5cbe76ffa1ee05",
-      "implementation-summary.md": "733ccb9b8ba9f32af2bedfb6293d212e419c8dff251db21974b73afda40995f3"
+      "implementation-summary.md": "c0fb90c2af1d84bd8eadea0b1b9609b20a85ca9fdd6127f28b8a762da88a4cd8"
     },
     "last_active_at": null
   }
