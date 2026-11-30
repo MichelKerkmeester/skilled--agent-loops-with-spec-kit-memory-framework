@@ -2,7 +2,7 @@
 // MODULE: Header Row
 // ───────────────────────────────────────────────────────────────────
 
-//! The header row: the bot count, the index age and the stale-read warning.
+//! The header row: the bot count, the index age, the stale-read warning and the listener warning.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -83,17 +83,37 @@ pub fn title(state: &State) -> String {
     format!("bots \u{b7} {bots} \u{b7} index {age}")
 }
 
-/// The warning the header draws on the right, absent while the status read is clean.
+/// The warning the header draws on the right: a failed read first, then the stale label, then each
+/// channel whose listener is down.
 pub fn flag(state: &State) -> Option<String> {
     if state.status.error.is_some() {
         return Some("status failed".to_string());
     }
     if !state.status.rows.stale {
-        return None;
+        return listener_flag(state);
     }
     match state.status.rows.updated_at.as_deref().and_then(parse_utc) {
         Some(at) => Some(stale_label(state.now, at)),
         None => Some("stale".to_string()),
+    }
+}
+
+/// The listener warning: each channel whose listener is down, absent while every listener is up.
+pub fn listener_flag(state: &State) -> Option<String> {
+    let mut down: Vec<&str> = state
+        .status
+        .rows
+        .listeners
+        .iter()
+        .filter(|listener| listener.state == "down")
+        .map(|listener| listener.channel.as_str())
+        .collect();
+    down.sort_unstable();
+    down.dedup();
+    if down.is_empty() {
+        None
+    } else {
+        Some(format!("listener down: {}", down.join(", ")))
     }
 }
 
@@ -105,7 +125,7 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
         area,
     );
     if let Some(text) = flag(state) {
-        let color = if text == "status failed" {
+        let color = if text == "status failed" || text.starts_with("listener down") {
             colors.error
         } else {
             colors.stale

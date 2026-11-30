@@ -34,7 +34,7 @@ D2 in `decisions.md` records this rule as taken for the verbs outside the screen
 | `bots routines --json` | `routines` | `{"version": 1, "routines": []}` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "Sample"] | screen contract section 7 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "7. `bots routines --json`"] | 002 |
 | `bots chat <id> --transcript --json` | `messages` | `{"version": 1, "conversationId": "<id>", "messages": []}` | section 3.1 below | 010 |
 | `bots remember --list [--bot <id>] --json` | `entries` | `{"version": 1, "botId": null, "path": "<path>", "entries": [], "entryCount": 0, "byteCount": 0, "skippedLines": 0}` | section 3.2 below | 005 |
-| `bots channel list --json` | `channels` | `{"version": 1, "channels": []}` | section 3.3 below | 011 |
+| `bots channel list --json` | `channels` | `{"version": 1, "channels": [], "notApprover": []}` | section 3.3 below | 011 |
 | `bots workflow check --json` | `findings` | `{"version": 1, "findings": []}` | section 3.4 below | 018.006 |
 
 The four screen verbs are fixed in the screen contract and this file copies nothing from it. A change to one of them is a change to that file first. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, the opening paragraph]
@@ -44,6 +44,8 @@ No other verb takes `--json` in any phase. `bots secret list` prints names and m
 A start of kind `event` in `bots routines --json` carries `source`, `events` and `field` beside `kind` and `summary`, as the BOT.md parses them: `source` a string, `events` an array of strings and `field` an object `{path, equals}` or `null`. A start of any other kind carries none of the three. The screen contract's routines table does not list them, and a reader that does not know a key ignores it by rule 5. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts, parseEventStart]
 
 A `bots routines --json` row carries four more keys between `failureStreak` and `switch`, each of which may be `null`. `nextFireAt` is the ISO instant of the next fire of the bot's installed unheld schedule, or `null` for a start that is not cron, an `event` start among them, a schedule that is not installed and a held one. `lastRun` is an object `{runId, at, outcome}` holding the routine state's last run, `outcome` one of `completed`, `failed`, `refused` or `awaiting-decision`. It is `null` until a run is recorded. `lastFire` is an object `{scheduledAt, firedAt, latenessSeconds, latenessClass}` holding the last schedule fire from the slot snapshot and its run record, or `null` when the schedule never fired. `missed` is an object `{count, first, last}` holding the slots the last fire stood in for and never ran, or `null` when the schedule never fired or its run record does not read. `failureStreak` counts up to the repository's `fatigueThreshold`, 10 by default, from one listing of the records folder per call. The payload contract stays `1`, because the keys are additive. [SOURCE: .skilled/bin/bots.cjs, routinesVerb] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts, readLastFire] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/spec.md, REQ-003]
+
+A `bots status --json` report carries a last top-level key `listeners`, an array holding one entry per channel each identity's `channels/config.json` names, each `{identity, channel, state, since}`. `state` is `up` or `down`, and `since` is the ISO instant the live listener took its lease, or `null` while it is down. The entries follow the order `telegram`, `slack`, `signal`, `whatsapp`. The screen reads the array for the header's listener warning, which names each channel whose listener is down. A reader of a report written before this key existed reads a missing key as empty, and the payload contract stays `1`, because the key is additive. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:544-568] [SOURCE: .skilled/crates/bots-tui/src/model.rs:63-72] [SOURCE: .skilled/crates/bots-tui/src/view/header.rs:102-118]
 
 ## 3. FIELD TABLES FOR THE VERBS THE SCREEN DOES NOT READ
 
@@ -90,6 +92,15 @@ Every channel `channels/config.json` names, sorted by name. A channel the file d
 | `channels[].secret` | string | no | the secret name, never a value |
 | `channels[].linkedChats` | integer | no | links in `links.json` for that channel |
 | `channels[].queueDepth` | integer | no | queue entries for that channel whose `state` is `queued` or `sending` |
+| `channels[].held` | integer | no | prompts that channel's chats hold in `approvals.json`, expired ones dropped [SOURCE: .skilled/bin/bots.cjs:1220] |
+| `channels[].listener` | string | no | `up` or `down`, from the listen lease [SOURCE: .skilled/bin/bots.cjs:1221-1222] |
+| `channels[].listenerSince` | string | yes, while down | the lease start while up, as an ISO instant [SOURCE: .skilled/bin/bots.cjs:1221-1222] |
+| `notApprover` | array | no | sorted by `actor`, one entry per actor with at least one refusal, `[]` when there is none [SOURCE: .skilled/bin/bots.cjs:1225-1228] |
+| `notApprover[].actor` | string | no | the actor name [SOURCE: .skilled/bin/bots.cjs:1228] |
+| `notApprover[].failures` | integer | no | refusals on record for that actor [SOURCE: .skilled/bin/bots.cjs:1228] |
+| `notApprover[].lastAttemptAt` | string | no | the ISO instant of the latest refusal [SOURCE: .skilled/bin/bots.cjs:1228] |
+
+The new keys are additive, so the payload contract stays `1`, and the text form prints a `listener <channel> up since <instant>` or `listener <channel> down` line after each row and one `held <channel> <conversation> <count>` line per chat that holds a prompt. [SOURCE: .skilled/bin/bots.cjs:1235-1247]
 
 Golden: `fixtures/channel-list.json`.
 

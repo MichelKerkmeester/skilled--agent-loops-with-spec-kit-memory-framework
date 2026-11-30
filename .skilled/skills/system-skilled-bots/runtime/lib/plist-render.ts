@@ -15,6 +15,8 @@
 // also carries a marker that tells the CLI a run came from the installed
 // schedule, never from a hand-typed command, because only a real fire may
 // account a schedule slot.
+// A channel listener's job is kept alive, so launchd starts it again after
+// any exit rather than on a schedule.
 // The runner applies its own allowlist to everything else. The renderer only
 // builds text. It reads and writes nothing, so the module that installs a job
 // stays the one place that touches the scheduler.
@@ -90,6 +92,22 @@ export interface DrainPlistInput {
   pinned?: PinnedJobValues | null;
 }
 
+/** The fields one channel listener's kept-alive job is rendered from. */
+export interface ListenPlistInput {
+  label: string;
+  interpreter: string;
+  runnerPath: string;
+  /** The chat channel the listener serves, one of the configured channel names. */
+  channel: string;
+  checkoutRoot: string;
+  skilledTree: string;
+  logPath: string;
+  /** Least seconds between two starts of the job, so a listener that exits at once is not relaunched in a tight loop. */
+  throttleSeconds: number;
+  stateHome?: string | null;
+  pinned?: PinnedJobValues | null;
+}
+
 /** A value a rendered job can hold. */
 type PlistValue = string | number | boolean | PlistValue[] | { [key: string]: PlistValue };
 
@@ -125,6 +143,21 @@ export function drainProgramArguments(input: Pick<DrainPlistInput, 'interpreter'
     input.runnerPath,
     'drain',
     '--scheduled',
+    '--repo',
+    input.checkoutRoot,
+    '--skilled-tree',
+    input.skilledTree,
+  ];
+}
+
+/** The argument vector of a channel listener's job. The listener runs until it is stopped, so the job carries no schedule. */
+export function listenProgramArguments(input: Pick<ListenPlistInput, 'interpreter' | 'runnerPath' | 'channel' | 'checkoutRoot' | 'skilledTree'>): string[] {
+  return [
+    input.interpreter,
+    input.runnerPath,
+    'channel',
+    'listen',
+    input.channel,
     '--repo',
     input.checkoutRoot,
     '--skilled-tree',
@@ -293,6 +326,46 @@ export function renderDrainPlist(input: DrainPlistInput): Result<string> {
   const environment = environmentValue(input.stateHome, input.pinned, false);
   if (environment !== null) top.EnvironmentVariables = environment;
   top.QueueDirectories = [input.inboxPath];
+  top.ThrottleInterval = input.throttleSeconds;
+  top.StandardOutPath = input.logPath;
+  top.StandardErrorPath = input.logPath;
+  return { ok: true, value: renderDocument(top) };
+}
+
+/**
+ * Render the kept-alive job of one channel listener. RunAtLoad starts it
+ * whenever the job loads, at login among others, and KeepAlive starts it
+ * again after any exit, so a listener outlives a crash and a reboot. The
+ * installer still holds a first install disabled, so nothing starts until
+ * the operator enables it.
+ *
+ * @returns The property-list text, or `path-not-absolute` naming the field or `throttle-invalid`.
+ */
+export function renderListenPlist(input: ListenPlistInput): Result<string> {
+  const checked = checkPaths(
+    withStateHome(
+      {
+        interpreter: input.interpreter,
+        runnerPath: input.runnerPath,
+        checkoutRoot: input.checkoutRoot,
+        skilledTree: input.skilledTree,
+        logPath: input.logPath,
+      },
+      input.stateHome,
+      input.pinned,
+    ),
+  );
+  if (!checked.ok) return checked;
+  if (!Number.isSafeInteger(input.throttleSeconds) || input.throttleSeconds < 1) return { ok: false, reason: 'throttle-invalid' };
+  const top: Record<string, PlistValue> = {
+    Label: input.label,
+    ProgramArguments: listenProgramArguments(input),
+    WorkingDirectory: input.checkoutRoot,
+    RunAtLoad: true,
+    KeepAlive: true,
+  };
+  const environment = environmentValue(input.stateHome, input.pinned, false);
+  if (environment !== null) top.EnvironmentVariables = environment;
   top.ThrottleInterval = input.throttleSeconds;
   top.StandardOutPath = input.logPath;
   top.StandardErrorPath = input.logPath;

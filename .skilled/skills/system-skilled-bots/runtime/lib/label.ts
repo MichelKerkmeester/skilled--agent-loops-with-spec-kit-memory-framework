@@ -8,10 +8,14 @@
 // schedule index, and it parses back to them so status and the uninstall
 // sweep can tell whose job a plist is. Only labels under the hub prefix
 // parse, so no unrelated agent is ever mistaken for a bot.
+// A channel listener's kept-alive job has a label kind of its own, so the
+// sweep that removes a bot whose definition is gone never takes it for one.
 
+import { CONFIGURED_CHANNELS } from './channel.js';
 import { BOT_ID_PATTERN } from './definition.js';
 import { IDENTITY_PATTERN } from './repo-config.js';
 
+import type { ConfiguredChannel } from './channel.js';
 import type { Result } from './repo-config.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -24,6 +28,9 @@ export const LABEL_PREFIX = 'com.skilled.bots.';
 /** The suffix of the one queue-drain agent per repository identity. */
 export const DRAIN_SUFFIX = 'drain';
 
+/** The prefix of a channel listener's label part, followed by the channel name. */
+export const LISTEN_PART_PREFIX = 'listen-';
+
 /** The bot id every memory proposal item carries, so a review item names a queue and never a real bot. */
 export const MEMORY_PROPOSALS_BOT_ID = 'memory-proposals';
 
@@ -33,10 +40,11 @@ export const SKILL_PROPOSALS_BOT_ID = 'skill-proposals';
 /** Bot ids a definition may not take, because a label part or a review queue already means something else. */
 export const RESERVED_BOT_IDS: readonly string[] = [DRAIN_SUFFIX, MEMORY_PROPOSALS_BOT_ID, SKILL_PROPOSALS_BOT_ID];
 
-/** The parts a launchd label parses back to, either a bot schedule or a repository's queue-drain agent. */
+/** The parts a launchd label parses back to: a bot schedule, a repository's queue-drain agent or one channel's kept-alive listener. */
 export type ParsedLabel =
   | { kind: 'bot'; identity: string; botId: string; scheduleIndex: number }
-  | { kind: 'drain'; identity: string };
+  | { kind: 'drain'; identity: string }
+  | { kind: 'listen'; identity: string; channel: ConfiguredChannel };
 
 const SLUG_SAFE = /[a-z0-9-]/;
 const SLUG_PATTERN = /^(?:[a-z0-9-]|_[0-9a-f]{2})+$/;
@@ -115,6 +123,20 @@ export function buildDrainLabel(identity: string): Result<string> {
   return { ok: true, value: `${LABEL_PREFIX}${slug.value}.${DRAIN_SUFFIX}` };
 }
 
+/**
+ * Build the label of one channel listener's kept-alive job.
+ *
+ * @returns The label, or `identity-invalid` or `listen-channel-invalid` for a channel no listener job runs.
+ */
+export function buildListenLabel(identity: string, channel: string): Result<string> {
+  const slug = checkIdentity(identity);
+  if (!slug.ok) return slug;
+  if (!(CONFIGURED_CHANNELS as readonly string[]).includes(channel)) {
+    return { ok: false, reason: 'listen-channel-invalid', detail: `expected ${CONFIGURED_CHANNELS.join(', ')}` };
+  }
+  return { ok: true, value: `${LABEL_PREFIX}${slug.value}.${LISTEN_PART_PREFIX}${channel}` };
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 4. PARSE
 // ───────────────────────────────────────────────────────────────────
@@ -122,7 +144,7 @@ export function buildDrainLabel(identity: string): Result<string> {
 /**
  * Parse a launchd label back to its parts.
  *
- * @returns The bot or drain parts, or `label-not-hub` for a label outside the
+ * @returns The bot, drain or listener parts, or `label-not-hub` for a label outside the
  *   prefix and `label-invalid` for a hub-prefixed label that does not parse.
  */
 export function parseLabel(label: string): Result<ParsedLabel> {
@@ -132,6 +154,12 @@ export function parseLabel(label: string): Result<ParsedLabel> {
   if (identity === null || !IDENTITY_PATTERN.test(identity)) return { ok: false, reason: 'label-invalid', detail: 'identity' };
 
   if (parts.length === 2 && parts[1] === DRAIN_SUFFIX) return { ok: true, value: { kind: 'drain', identity } };
+
+  if (parts.length === 2 && (parts[1] ?? '').startsWith(LISTEN_PART_PREFIX)) {
+    const channel = (parts[1] ?? '').slice(LISTEN_PART_PREFIX.length);
+    if (!(CONFIGURED_CHANNELS as readonly string[]).includes(channel)) return { ok: false, reason: 'label-invalid', detail: 'listen channel' };
+    return { ok: true, value: { kind: 'listen', identity, channel: channel as ConfiguredChannel } };
+  }
 
   if (parts.length === 3) {
     const [, botId = '', index = ''] = parts;

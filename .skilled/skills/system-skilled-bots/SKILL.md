@@ -25,7 +25,7 @@ Use this hub for a request about a file-defined bot: writing one, running one, p
 |------|------------|--------|---------|
 | **skilled-bot-creation** | Write or edit a `BOT.md` from the shipped template or a recipe. The check runs under `/doctor:bots` | `skilled-bot-creation/` | `/bots:create` |
 | **skilled-bot-execution** | Run a bot, queue a run, drain the queue or answer a needs-you item, plus `bots chat`, `bots channel`, `bots remember` and `bots skill propose` | `skilled-bot-execution/` | `/bots:run` |
-| **skilled-bot-scheduling** | Preview, install or remove a bot's launchd schedule, and pause, resume, enable or disable a bot | `skilled-bot-scheduling/` | `/bots:schedule` |
+| **skilled-bot-scheduling** | Preview, install or remove a bot's launchd schedule or one bot channel's listener job, and pause, resume, enable or disable a bot | `skilled-bot-scheduling/` | `/bots:schedule` |
 | **skilled-bot-status** | Read installed bots, last runs, deliveries and the needs-you inbox, plus `bots activity`, `bots routines` and the `bots ui` screen | `skilled-bot-status/` | `/bots:status` |
 
 `bots inbox` belongs to status and `bots answer` belongs to run. Neither has a mode of its own.
@@ -35,6 +35,8 @@ Use this hub for a request about a file-defined bot: writing one, running one, p
 `bots channel` belongs to run as well. It links a chat on Telegram, Slack, Signal or WhatsApp to a roster member, so a needs-you item is answered from the chat where it was asked.
 
 `bots ui` belongs to status too. It opens the terminal screen, a live status surface over the same reads that can also answer a needs-you item.
+
+`bots schedule install listen:<channel>` belongs to schedule. It installs a kept-alive job that runs `bots channel listen <channel>` for one bot channel, and `bots status` prints one `listener` line per configured channel.
 
 ### When NOT to Use
 

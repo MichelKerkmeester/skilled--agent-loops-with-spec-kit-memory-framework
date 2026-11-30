@@ -31,7 +31,7 @@ import { answerItem } from './answer.js';
 import { answerFromChat } from './channel-approval.js';
 import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
 import { enqueueChannel, listQueueEntries, replyKey } from './channel-queue.js';
-import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, redactToken, REPLIES, writeSeenRecord } from './channel.js';
+import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, redactToken, REPLIES, RUN_RECEIPT_REPLY, writeSeenRecord } from './channel.js';
 import { botDefined, CHAT_SOURCE, cleanMessageText, renderChannelBlock } from './conversation.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
@@ -308,9 +308,9 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
    * seen record and the daemon's next delivery of it is taken again. The steps
    * run in this order and no other.
    */
-  const takeEvent = (event: InboundEvent, sink: ChannelSink): { emitted: boolean } => {
+  const takeEvent = (event: InboundEvent, sink: ChannelSink): { emitted: boolean; runStarted: boolean } => {
     // P1. A redelivery is dropped here, because Signal has no acknowledge and the daemon may resend after a reconnect.
-    if (readSeenRecord(options.stateRoot, options.identity, CHANNEL, event.messageId) !== null) return { emitted: false };
+    if (readSeenRecord(options.stateRoot, options.identity, CHANNEL, event.messageId) !== null) return { emitted: false, runStarted: false };
 
     // P2. One normalised event, so every transport reaches the same gate.
     const inbound: ChannelInbound = {
@@ -334,7 +334,7 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
 
         // A stranger in a group learns nothing, so the event is dropped in silence.
         markSeen(event.messageId, null);
-        return { emitted: false };
+        return { emitted: false, runStarted: false };
       }
 
       // P4. A linked sender reaches the answer path, which refuses a group answer with the group reply.
@@ -363,7 +363,7 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
 
       // P8. Only an event that reached the answer path is emitted.
       sink.push(inbound);
-      return { emitted: true };
+      return { emitted: true, runStarted: false };
     }
 
     // P3. The link decides whether this chat may speak for an actor at all.
@@ -375,7 +375,7 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
       // A sender who is not the person the chat linked is dropped in silence.
       if (link.detail === 'sender mismatch') {
         markSeen(event.messageId, null);
-        return { emitted: false };
+        return { emitted: false, runStarted: false };
       }
 
       // A direct chat with no link pairs by the code it sends back.
@@ -386,6 +386,7 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
         chatId: event.chatId,
         senderId: event.senderId,
         text: event.text,
+        isGroup: event.isGroup,
         now: now(),
       });
       if (!pair.ok) throw new Error(`${pair.reason}: ${pair.detail ?? ''}`);
@@ -393,7 +394,8 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
       let pairReply: string | null = null;
       switch (pair.value.kind) {
         case 'linked':
-          pairReply = REPLIES.M10({ actor: pair.value.link.actor });
+          // A link completed from a group carries its warning line after the confirmation, in the one reply this message gets.
+          pairReply = pair.value.warning === null ? REPLIES.M10({ actor: pair.value.link.actor }) : `${REPLIES.M10({ actor: pair.value.link.actor })}\n${pair.value.warning}`;
           break;
         case 'already-linked':
           pairReply = null;
@@ -411,7 +413,7 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
 
       markSeen(event.messageId, null);
       queueReply(pairReply, event);
-      return { emitted: false };
+      return { emitted: false, runStarted: false };
     }
 
     // P4. A linked chat reaches the answer path, which owns the reply grammar.
@@ -475,6 +477,9 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
 
           // A duplicate means a stop between the enqueue and the seen record, so the request already exists.
           requestId = queued.value.requestId;
+
+          // The chat hears at once that its message started a run, ahead of the run's own reply.
+          replyText = RUN_RECEIPT_REPLY;
         }
       }
     }
@@ -487,10 +492,23 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
 
     // P8. Only an event that reached the answer path is emitted.
     sink.push(inbound);
-    return { emitted: true };
+    return { emitted: true, runStarted: requestId !== null };
   };
 
   // ─── the event ───
+
+  /**
+   * Post signal-cli's typing notice to one direct chat whose message started a
+   * run. It is a courtesy, so a missing account or a failed call is ignored.
+   */
+  const sendTyping = (recipient: string): void => {
+    const secret = resolveSecret(options.stateRoot, options.identity, options.secretName, secretOptions);
+    if (!secret.ok) return;
+    const body = JSON.stringify({ jsonrpc: '2.0', method: 'sendTyping', params: { account: secret.value, recipient: [recipient] }, id: randomUUID() });
+    void Promise.resolve()
+      .then(() => fetchImpl(`${base}/api/v1/rpc`, { method: 'POST', headers: { 'content-type': 'application/json' }, body }))
+      .catch(() => {});
+  };
 
   /**
    * Take the data text of one Server-Sent Event.
@@ -537,7 +555,10 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
       timestampUnixMs: timestamp,
       raw: parsed,
     };
-    return takeEvent(event, sink);
+    const taken = takeEvent(event, sink);
+    // A direct chat whose message started a run is shown the typing notice once. It is a courtesy, so a failed call is ignored.
+    if (taken.runStarted && !event.isGroup) sendTyping(event.chatId);
+    return { emitted: taken.emitted };
   };
 
   // ─── the stream ───

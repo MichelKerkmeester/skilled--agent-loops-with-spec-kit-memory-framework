@@ -55,6 +55,7 @@ const USAGE = [
   '  schedule install <id> [--full-access]',
   '                 install a cron bot\'s schedule, held disabled until bots enable;',
   '                 the id drain installs this repository\'s queue-drain job',
+  '                 and the id listen:<channel> a kept-alive listener for that channel',
   '                 --full-access lets a definition\'s danger-full-access sandbox run',
   '                 and needs a tty',
   '  schedule uninstall <id>',
@@ -99,8 +100,9 @@ const USAGE = [
   '                 the only way to write operators.json, who may answer from a chat;',
   '                 --role defaults to member and an owner add replaces the owner',
   '  channel list [--json]',
-  '                 each configured channel with its linked chats and queued sends,',
-  '                 then one notApprover line per actor a chat refused; --json prints one document',
+  '                 each configured channel with its linked chats, queued sends and listener,',
+  '                 then one held line per chat holding a prompt and one notApprover line',
+  '                 per actor a chat refused; --json prints one document',
   '  channel send <channel> <conversation> <text>',
   '                 queue one test message to a linked chat and send it now',
   '  channel drain',
@@ -1209,15 +1211,21 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
       writeRefusal(io.stderr, rt, index, parsed.options.json === true);
       return refused;
     }
+    const prompts = Object.values(index.value.index.prompts);
     const entries = queue.listQueueEntries(stateRoot, identity);
     const rows = Object.keys(config.value.channels).sort().map((name) => {
       const entry = config.value.channels[name];
       const linkedChats = Object.values(links.value.links).filter((record) => record.channel === name).length;
       const queueDepth = entries.filter((queued) => queued.channel === name && (queued.state === 'queued' || queued.state === 'sending')).length;
-      return { name, enabled: entry.enabled, secret: entry.secret, linkedChats, queueDepth };
+      const held = prompts.filter((prompt) => prompt.channel === name).length;
+      const health = channel.readListenerHealth(stateRoot, identity, name);
+      return { name, enabled: entry.enabled, secret: entry.secret, linkedChats, queueDepth, held, listener: health.state, listenerSince: health.state === 'up' ? health.since : null };
     });
+    // Only an actor with a refusal on record is listed, sorted by name so two reads print the same order.
+    const notApprover = index.value.index.notApprover;
+    const refusedActors = Object.keys(notApprover).sort().filter((actor) => notApprover[actor].failures > 0);
     if (parsed.options.json === true) {
-      io.stdout.write(`${JSON.stringify({ version: 1, channels: rows })}\n`);
+      io.stdout.write(`${JSON.stringify({ version: 1, channels: rows, notApprover: refusedActors.map((actor) => ({ actor, failures: notApprover[actor].failures, lastAttemptAt: notApprover[actor].lastAt })) })}\n`);
       return 0;
     }
     if (rows.length === 0) {
@@ -1226,11 +1234,19 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
     }
     for (const row of rows) {
       io.stdout.write(`${row.name} ${row.enabled ? 'enabled' : 'disabled'} secret ${row.secret} linked ${row.linkedChats} queued ${row.queueDepth}\n`);
+      io.stdout.write(`listener ${row.name} ${row.listener === 'up' ? `up since ${row.listenerSince}` : 'down'}\n`);
     }
-    const notApprover = index.value.index.notApprover;
-    for (const actor of Object.keys(notApprover).sort()) {
-      const { failures } = notApprover[actor];
-      if (failures > 0) io.stdout.write(`notApprover ${actor} ${failures}\n`);
+    const heldByChat = new Map();
+    for (const prompt of prompts) {
+      const chatKey = `${prompt.channel}\u0000${prompt.conversation}`;
+      heldByChat.set(chatKey, (heldByChat.get(chatKey) ?? 0) + 1);
+    }
+    for (const [chatKey, count] of [...heldByChat.entries()].sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))) {
+      const [heldChannel, conversation] = chatKey.split('\u0000');
+      io.stdout.write(`held ${heldChannel} ${conversation} ${count}\n`);
+    }
+    for (const actor of refusedActors) {
+      io.stdout.write(`notApprover ${actor} ${notApprover[actor].failures}\n`);
     }
     return 0;
   }
@@ -2381,18 +2397,19 @@ async function main(argv) {
     return 0;
   }
 
-  const isDrainJob = parsed.id === rt.installer.DRAIN_ID;
-  if ((parsed.verb === 'enable' || parsed.verb === 'disable') && isDrainJob) {
+  // The drain job and a channel listener's job have no bot definition, so enable and disable act on the job alone.
+  const isJobOnly = parsed.id === rt.installer.DRAIN_ID || rt.installer.listenChannel(parsed.id) !== null;
+  if ((parsed.verb === 'enable' || parsed.verb === 'disable') && isJobOnly) {
     const result = parsed.verb === 'enable'
       ? rt.installer.enableSchedule({ checkoutRoot, skilledTree, botId: parsed.id, env })
       : rt.installer.disableSchedule({ checkoutRoot, botId: parsed.id, env });
     if (!result.ok) return installerRefusal(rt, result);
     if (!result.value.installed) {
-      process.stderr.write('bots: no drain job is installed; run bots schedule install drain\n');
+      process.stderr.write(`bots: no ${parsed.id} job is installed; run bots schedule install ${parsed.id}\n`);
       return runner.EXIT_CODES.refused;
     }
     printSteps(result.value.steps);
-    process.stdout.write(`bots: drain ${parsed.verb}d\n`);
+    process.stdout.write(`bots: ${parsed.id} ${parsed.verb}d\n`);
     return 0;
   }
   if (!require('node:fs').existsSync(runner.definitionPath(checkoutRoot, parsed.id))) {

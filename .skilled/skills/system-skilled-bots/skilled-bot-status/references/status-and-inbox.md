@@ -7,7 +7,7 @@ trigger_phrases:
   - "which bots are installed"
 importance_tier: normal
 contextType: reference
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # Bot Status and Inbox
@@ -36,8 +36,8 @@ Give the status mode the four read verbs and the flags that change what they sho
 
 | Command | Shows | Run by the status mode |
 |---------|-------|------------------------|
-| `bots status` | Every installed bot, its last run and delivery, and open needs-you items, read from the status index | Yes |
-| `bots status --json` | The same rows as JSON | Yes |
+| `bots status` | Every installed bot, its last run and delivery, and open needs-you items, read from the status index, then one `listener` line per configured channel | Yes |
+| `bots status --json` | The same rows as JSON, with a last top-level `listeners` array | Yes |
 | `bots inbox` | Open and expired needs-you items | Yes |
 | `bots inbox --json` | Open and expired needs-you items as one JSON document | Yes |
 | `bots inbox --all` | Also the answered items, with who answered and the scope | Yes, read only |
@@ -52,6 +52,8 @@ Give the status mode the four read verbs and the flags that change what they sho
 Each verb takes `--repo <path>` for the consumer checkout. A row can also report a missing checkout, a changed runner path that needs a reinstall, or a run folder that vanished. `bots status` and `bots activity` bring the index up to date on every read with no retention, so a run that ended after the build shows without `--rebuild`.
 
 A `bots status` row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, after every part the row already shows. `bots status --json` carries the same two facts as `lastRun.branch` and `lastRun.worktreePath`, each a string or null. A run on a detached HEAD records no branch, so its row shows neither part.
+
+A `bots status` report also prints one `listener <identity> <channel> up since <instant>` or `listener <identity> <channel> down` line for each channel the identity's `channels/config.json` names, after the bot and item rows. A listener is up while its listen lease names a process that is alive and started since boot, and `since` is the instant that lease took. A listener job is a channel's, not a bot's, so it never shows as a bot row. `bots status --json` carries the same facts in a last top-level `listeners` array of `{identity, channel, state, since}`, where `state` is `up` or `down` and `since` is `null` while it is down.
 
 A `bots inbox` item line carries three columns after the bot id: the grant's kind, its rung and its scope. A scope not yet granted reads `-`, and an item with no grant reads `-` in all three. For example:
 

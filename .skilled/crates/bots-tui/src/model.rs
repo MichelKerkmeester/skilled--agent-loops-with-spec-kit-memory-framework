@@ -34,6 +34,9 @@ pub struct StatusPayload {
     pub stale: bool,
     /// One row per bot.
     pub rows: Vec<StatusRow>,
+    /// Each configured channel's listener, up since its lease start or down. Absent in an older payload.
+    #[serde(default)]
+    pub listeners: Vec<ListenerRow>,
 }
 
 /// One bot's row in the status payload.
@@ -52,6 +55,20 @@ pub struct StatusRow {
     pub path: Option<String>,
     /// The item's id, on a needs-you row.
     pub item_id: Option<String>,
+}
+
+/// One configured channel's listener in the status payload.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct ListenerRow {
+    /// The identity the listener serves.
+    pub identity: String,
+    /// The channel it listens on.
+    pub channel: String,
+    /// `up` or `down`.
+    pub state: String,
+    /// When the live listener took its lease, absent while down.
+    pub since: Option<String>,
 }
 
 /// The `activity --json` payload.
@@ -703,6 +720,9 @@ mod tests {
             status.updated_at.as_deref(),
             Some("2026-11-25T21:13:52.000Z")
         );
+        assert_eq!(status.listeners.len(), 1);
+        assert_eq!(status.listeners[0].channel, "telegram");
+        assert_eq!(status.listeners[0].state, "up");
 
         let activity: ActivityPayload = serde_json::from_str(include_str!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -751,5 +771,12 @@ mod tests {
                 .map(|missed| missed.count),
             Some(1)
         );
+    }
+
+    #[test]
+    fn status_without_listeners_reads_empty() {
+        let status: StatusPayload = serde_json::from_str(r#"{"rows": []}"#)
+            .expect("a status payload with no listeners key parses");
+        assert!(status.listeners.is_empty());
     }
 }
