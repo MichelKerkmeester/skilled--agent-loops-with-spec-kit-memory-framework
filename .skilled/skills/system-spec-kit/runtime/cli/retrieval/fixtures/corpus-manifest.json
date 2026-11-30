@@ -1,5 +1,5 @@
 {
-  "corpusHash": "ac7e873092a5f800b3c8d434f02296de39296c960ae08ff577e022a968f1183f",
+  "corpusHash": "235d551ab434f8e0d59edfb135722dd81f2c54d2145ff229946e0f54da0deb00",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30148,
+  "includedPathCount": 30154,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -13500,6 +13500,11 @@
     "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/review-archive/20261020T164213Z/fanout-attribution.md",
     "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/review-archive/20261020T164213Z/review-report.md",
     "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/spec.md",
+    "specs/hooks-plugins-extensions/session-handover/003-relaunch-from-repo-root/goal.md",
+    "specs/hooks-plugins-extensions/session-handover/003-relaunch-from-repo-root/implementation-summary.md",
+    "specs/hooks-plugins-extensions/session-handover/003-relaunch-from-repo-root/plan.md",
+    "specs/hooks-plugins-extensions/session-handover/003-relaunch-from-repo-root/spec.md",
+    "specs/hooks-plugins-extensions/session-handover/003-relaunch-from-repo-root/tasks.md",
     "specs/hooks-plugins-extensions/skill-advisor/001-pi-input-hook-latency/implementation-summary.md",
     "specs/hooks-plugins-extensions/skill-advisor/001-pi-input-hook-latency/plan.md",
     "specs/hooks-plugins-extensions/skill-advisor/001-pi-input-hook-latency/spec.md",
@@ -19644,6 +19649,7 @@
     "specs/system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/004-rebuilds-and-runtime-verification/plan.md",
     "specs/system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/004-rebuilds-and-runtime-verification/spec.md",
     "specs/system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/004-rebuilds-and-runtime-verification/tasks.md",
+    "specs/system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/005-barter-overlay-and-cite-redirect/decision-record.md",
     "specs/system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/005-barter-overlay-and-cite-redirect/implementation-summary.md",
     "specs/system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/005-barter-overlay-and-cite-redirect/plan.md",
     "specs/system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/005-barter-overlay-and-cite-redirect/spec.md",
@@ -30180,7 +30186,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "4075f2c5303e44d09487f55ade6a35ca0a6d0b77d480b888b087ebb255acb5f4",
+  "manifestHash": "9e61bf593796a9ec3c885bd1fc14c06eaad7fc5f0e9c37ab5fc25b00136b0424",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -34684,6 +34690,10 @@
     },
     {
       "path": "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/hooks-plugins-extensions/session-handover/003-relaunch-from-repo-root/scratch",
       "reason": "excluded directory"
     },
     {

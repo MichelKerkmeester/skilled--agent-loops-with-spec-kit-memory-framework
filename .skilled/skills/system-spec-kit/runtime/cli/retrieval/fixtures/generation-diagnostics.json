@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7460,
-    "ok": 21058,
+    "ok": 21064,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 30148,
+  "documentsScanned": 30154,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "4075f2c5303e44d09487f55ade6a35ca0a6d0b77d480b888b087ebb255acb5f4",
+  "manifestHash": "9e61bf593796a9ec3c885bd1fc14c06eaad7fc5f0e9c37ab5fc25b00136b0424",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 47259,
+      "ok": 47265,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -60719,6 +60719,10 @@
     },
     {
       "path": "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/hooks-plugins-extensions/session-handover/003-relaunch-from-repo-root/scratch",
       "reason": "excluded directory"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "manifestHash": "4075f2c5303e44d09487f55ade6a35ca0a6d0b77d480b888b087ebb255acb5f4",
+  "manifestHash": "9e61bf593796a9ec3c885bd1fc14c06eaad7fc5f0e9c37ab5fc25b00136b0424",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -1401,6 +1401,9 @@
     ],
     "005 alignment report fixes operator decisions": [
       "005-alignment-report-fixes operator decisions"
+    ],
+    "005 barter overlay and cite redirect operator decisions": [
+      "005-barter-overlay-and-cite-redirect operator decisions"
     ],
     "005 barter upstream fixes operator decisions": [
       "005-barter-upstream-fixes operator decisions"
@@ -99351,6 +99354,21 @@
     ],
     "relaunch evidence gaps tasks": [
       "relaunch evidence gaps tasks"
+    ],
+    "relaunch from repo root": [
+      "relaunch from repo root"
+    ],
+    "relaunch from repo root and subfolder safe claude": [
+      "relaunch from repo root and subfolder safe claude"
+    ],
+    "relaunch from repo root implementation summary": [
+      "relaunch from repo root implementation summary"
+    ],
+    "relaunch from repo root plan": [
+      "relaunch from repo root plan"
+    ],
+    "relaunch from repo root tasks": [
+      "relaunch from repo root tasks"
     ],
     "relaunch gap register": [
       "relaunch gap register"
