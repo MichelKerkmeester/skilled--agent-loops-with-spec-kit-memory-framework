@@ -142,15 +142,15 @@ $ rg -n "FATIGUE_THRESHOLD = 10" $RT/lib/routine-state.ts
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Modify | Three failed runs with an `onFailure` target queue exactly one failure entry (REQ-001) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts` | Modify | The state file records the last run id, instant and outcome (D2) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/routine-state.vitest.ts` | Modify | The IO-11, IO-21 and IO-24 tests (REQ-002, REQ-007, REQ-008) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Modify | `nextFireAt`, `lastRun`, `lastFire` and `missed` are additive on each routines row (D3) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Modify | The routines payload carries next fire and last run (REQ-003) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Modify | The start phrase `describeStart` that the routines row reads (D3) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Modify | The next-fire helpers `nextCalendarFire` and `nextIntervalFire` that `routinesVerb` calls (REQ-003) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts` | Modify | A skipped slot is reported as missed and never fired (D2) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/slot-lister.ts` | Modify | `bots schedule preview <id>` is a pure read (D4) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts` | Modify | Preview of `0 9 * * 1-5` prints five weekday slots at 09:00 with the zone (REQ-006) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/cron-translator.vitest.ts` | Modify | The IO-18 slot test (REQ-006) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Modify | `fatigueThreshold` defaults to 10 (D5) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts` | Modify | The IO-21 threshold key test (REQ-007) |
-| `.skilled/bin/bots.cjs` | Modify | `schedule` stays in `CHILD_REFUSED_VERBS` (D4) |
+| `.skilled/bin/bots.cjs` | Modify | `routinesVerb` adds `nextFireAt`, `lastRun`, `lastFire` and `missed` to each routines row and puts next fire and last run on the routines payload (D3, REQ-003). `schedule` stays in `CHILD_REFUSED_VERBS` (D4) |
 | `.skilled/crates/bots-tui/src/model.rs` | Modify | The routines row carries `nextFireAt`, `lastRun`, `lastFire` and `missed` (D3) |
 | `.skilled/crates/bots-tui/src/view/panes.rs` | Modify | The Routines tab draws next fire and last run (REQ-004) |
 | `.skilled/crates/bots-tui/tests/panes.rs` | Modify | `ct io_11_` prints at least `1` (REQ-004) |

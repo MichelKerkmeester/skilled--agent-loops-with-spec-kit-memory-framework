@@ -42,7 +42,7 @@ _memory:
 | **Testing** | vitest in `$RT` and cargo in `$CR` |
 
 ### Overview
-Three paths let someone other than the operator shape a run, or let an operator approve unread. `mayStartFromChat` gates every chat transport before it queues, `unlinkChannel` drops the pending link code and roster writes take the `links.json` lock. `REQUEST_UNTRUSTED_LABEL` wraps event-sourced request text, `renderEventFields` is the only way an event field reaches a prompt, and the approval overlay wraps to the panel width and scrolls with keys its context already binds.
+Three paths let someone other than the operator shape a run, or let an operator approve unread. `mayStartFromChat` gates every chat transport before it queues, `unlinkChannel` drops the pending link code and roster writes take the `links.json` lock. `REQUEST_UNTRUSTED_LABEL` wraps event-sourced request text, `renderEventFields` is the only way an event field reaches a prompt, and the approval overlay wraps to the panel width and scrolls with the `PgUp` and `PgDn` keys UI-04 adds to the `overlay` context.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -87,7 +87,7 @@ Transport-edge policy gate
 - **`$P/contracts/prompt-sections.md`**: names `REQUEST_UNTRUSTED_LABEL`.
 
 ### Data Flow
-An inbound chat line reaches a transport, which asks `mayStartFromChat` before it calls `enqueueFromCheckout(`, and a refusal queues nothing and sends reply `M14`. A queued request whose `source` is not `answer` has its request text wrapped by `REQUEST_UNTRUSTED_LABEL` in `dispatch.ts`, and any event field it carries arrives through `renderEventFields` against the allow-list. The approval overlay then draws the question and its options wrapped to the panel width, and the movement keys its context already binds scroll the rest into view.
+An inbound chat line reaches a transport, which asks `mayStartFromChat` before it calls `enqueueFromCheckout(`, and a refusal queues nothing and sends reply `M14`. A queued request whose `source` is not `answer` has its request text wrapped by `REQUEST_UNTRUSTED_LABEL` in `dispatch.ts`, and any event field it carries arrives through `renderEventFields` against the allow-list. The approval overlay then draws the question and its options wrapped to the panel width, and the `PgUp` and `PgDn` keys UI-04 adds to the `overlay` context scroll the rest into view.
 <!-- /ANCHOR:architecture -->
 
 ---

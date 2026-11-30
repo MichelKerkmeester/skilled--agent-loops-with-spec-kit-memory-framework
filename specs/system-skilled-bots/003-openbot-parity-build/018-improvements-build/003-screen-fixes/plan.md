@@ -62,7 +62,7 @@ Model, state and view layers
 
 ### Key Components
 - **`$CR/src/state.rs`**: Holds the picker selection by bot id and the in-flight send's bound bot and conversation
-- **`$CR/src/cli.rs`**: Owns the `--ascii` flag, which draws only bytes below 0x80
+- **`$CR/src/cli.rs`**: Classifies a read cancelled at quit, which must not be a timeout (D3)
 - **`$CR/src/model.rs`**: Reads the payload, and a payload without its envelope key is an error rather than an empty list
 - **`$CR/src/theme.rs`**: Holds the theme, so `--ascii` draws only bytes below 0x80
 - **`$CR/src/view/panes.rs`**: Draws the picker window and places the composer cursor
@@ -77,7 +77,7 @@ Model, state and view layers
 - **The parity rows**: section 8 step 2 of `016.004`'s `design/interaction-spec.md` lands sixteen rows on this child, in the order of the UI rows table in `spec.md`. They add `keys.rs`, `lib.rs`, `main.rs`, `app.rs` and `terminal.rs` to the crate files and add no key
 
 ### Data Flow
-`state.rs` holds the picker selection by bot id and the send's bound bot and conversation, and `view/panes.rs` draws the picker window and the composer caret from that state. `model.rs` turns a payload without its envelope key into an error, so `view/overlay.rs` and `view/footer.rs` draw the re-run line rather than an empty list. `cli.rs` and `theme.rs` keep every byte below 0x80 under `--ascii`, and `view/mod.rs` draws the frame between the size floor and the mockup size. A frame fixture changes only when a finding requires it, and then the packet copy changes in the same commit.
+`state.rs` holds the picker selection by bot id and the send's bound bot and conversation, and `view/panes.rs` draws the picker window and the composer caret from that state. `model.rs` turns a payload without its envelope key into an error, so `view/overlay.rs` and `view/footer.rs` draw the re-run line rather than an empty list. `theme.rs` keeps every byte below 0x80 under `--ascii`, `cli.rs` never shows a read cancelled at quit as a timeout, and `view/mod.rs` draws the frame between the size floor and the mockup size. A frame fixture changes only when a finding requires it, and then the packet copy changes in the same commit.
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -91,7 +91,8 @@ This phase closes eleven deferred screen findings, so every producer of the scre
 |---------|--------------|--------|--------------|
 | `$CR/src/state.rs` | Owns the picker selection and the in-flight send's bot and conversation | update | REQ-001 `ct io_06_f107` |
 | `$CR/src/model.rs` | Owns the payload read and its envelope key | update | REQ-004 `ct io_16_f030` |
-| `$CR/src/cli.rs` and `$CR/src/theme.rs` | Own the `--ascii` byte set | update | REQ-005 `ct io_32_f114` |
+| `$CR/src/cli.rs` | Owns the read cancelled at quit, which must not be a timeout (D3) | update | REQ-004 |
+| `$CR/src/theme.rs` | Owns the `--ascii` byte set | update | REQ-005 `ct io_32_f114` |
 | `$CR/src/view/mod.rs` | Owns the frame parts between the size floor and the mockup size | update | REQ-005 `ct io_32_f113` |
 | `$CR/src/view/panes.rs` | Draws the picker window and the composer caret | update | REQ-002 `ct io_06_f110` and `ct io_06_f112` |
 | `$CR/src/view/overlay.rs` and `$CR/src/view/footer.rs` | Draw the timed-out answer and its re-run line | update | REQ-003 `ct io_16_f105` |
@@ -102,7 +103,7 @@ This phase closes eleven deferred screen findings, so every producer of the scre
 | `$CR/src/keys.rs`, `lib.rs`, `main.rs`, `app.rs` and `terminal.rs` | Own the menu entries, the footer order, the flags, the bell and the title | update | REQ-008 to REQ-023, `ct ui_08_`, `ct ui_24_`, `ct ui_28_`, `ct ui_10_` and `ct ui_16_` |
 
 Required inventories:
-- Same-class producers: `rg -n 'ascii' $CR/src/cli.rs $CR/src/theme.rs` names every place the `--ascii` byte set is chosen, and `rg -n 'envelope' $CR/src/model.rs` names the payload read that decides an error from an empty list.
+- Same-class producers: `rg -n 'ascii' $CR/src/theme.rs` names every place the `--ascii` byte set is chosen, and `rg -n 'envelope' $CR/src/model.rs` names the payload read that decides an error from an empty list.
 - Consumers of changed symbols: `rg -n 'picker|selected' $CR/src/state.rs $CR/src/view/panes.rs` names every reader of the picker selection, and `rg -n 'This build sends nothing' $RT/lib/channel-whatsapp.ts` names the stale comment.
 - Matrix axes: the terminal size from 24 by 8 up to 80 by 24, the `--ascii` flag on and off and the payload with and without its envelope key. The required rows are `ct io_32_f113`, `ct io_32_f114` and `ct io_16_f030`.
 - Algorithm invariant: a payload without its envelope key is an error rather than an empty list, a read cancelled at quit is not a timeout and the first poll draws no other checkout's rows. The adversarial cases are a payload missing its envelope key, a read cancelled at quit and a first poll that returns another checkout's rows.

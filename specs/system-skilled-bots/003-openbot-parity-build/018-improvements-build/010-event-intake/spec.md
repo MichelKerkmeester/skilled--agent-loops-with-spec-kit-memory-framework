@@ -64,7 +64,7 @@ This is **Phase 10** of the 018 improvements build, a phase parent with nineteen
 
 **Deliverables**:
 - New `.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts`, `event-adapters.ts`, `tests/event-intake.vitest.ts` and fixtures.
-- `.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts`, `request-queue.ts`, `repo-config.ts`, `plist-render.ts`, `state-root.ts`, `.skilled/bin/bots.cjs` and `.skilled/skills/system-skilled-bots/runtime/lib/README.md`.
+- `.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts`, `request-queue.ts`, `repo-config.ts`, `plist-render.ts`, `installer.ts`, `label.ts`, `state-root.ts`, `.skilled/bin/bots.cjs` and `.skilled/skills/system-skilled-bots/runtime/lib/README.md`.
 - `.skilled/skills/system-skilled-bots/assets/recipes/clickup-code-review/`.
 - The runtime tests `request-queue` and `repo-config`.
 - `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `cli-json.md` and `refusals.md`.
@@ -142,6 +142,8 @@ bots: unknown verb: intake
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts` | Modify | A prune removes only markers of sources that sign a timestamp (D9) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Modify | `retention.seenMarkerDays` (D9) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Modify | `bots schedule install intake` reuses 007's kept-alive job (D8) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Modify | Resolves the `intake` job id and writes its kept-alive job (D8) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/label.ts` | Modify | `parseLabel` accepts the `intake` job's label as its own kind, so the installer reads it and the bot sweep skips it (D8) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts` | Modify | The seen markers live under the state root (D9) |
 | `.skilled/bin/bots.cjs` | Modify | `intake` joins `CHILD_REFUSED_VERBS` (D2) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/README.md` | Modify | Quotes the new modules and the verb |

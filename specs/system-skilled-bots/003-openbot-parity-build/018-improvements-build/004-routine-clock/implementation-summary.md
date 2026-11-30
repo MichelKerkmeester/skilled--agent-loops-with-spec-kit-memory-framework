@@ -57,7 +57,7 @@ Each routine shows its next fire, last run and missed slots, sends one failure n
 | File | Action | Purpose |
 |------|--------|---------|
 | `.skilled/skills/system-skilled-bots/runtime/lib/` | Planned | Routine state, slot accounting, cron translation, delivery and config |
-| `.skilled/bin/bots.cjs` | Planned | The `schedule preview` verb and the routines text row |
+| `.skilled/bin/bots.cjs` | Planned | The `schedule preview` verb, the routines text row and the routines row and payload `routinesVerb` builds |
 | `.skilled/crates/bots-tui/src/model.rs` and `src/view/panes.rs` | Planned | The routines row fields and the Routines tab |
 | `.skilled/crates/bots-tui/tests/panes.rs` | Planned | The Routines tab test |
 | `.skilled/crates/bots-tui/tests/fixtures/payloads/routines.json` and `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/routines.json` | Planned | The fixture and its packet copy, changed in one commit |

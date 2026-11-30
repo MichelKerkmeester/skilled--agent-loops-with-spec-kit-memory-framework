@@ -56,9 +56,9 @@ Approvals that stick: an approved skill lands as a skill, and the operator can g
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts`, `skills.ts`, `answer.ts`, `approval-ladder.ts`, `needs-you.ts`, `state-root.ts` | Planned | The draft install, the loader check, the grant store and the ladder rung |
+| `.skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts`, `skills.ts`, `answer.ts`, `approval-ladder.ts`, `needs-you.ts`, `runner.ts`, `state-root.ts` | Planned | The draft install, the loader check, the grant store and the ladder rung |
 | `.skilled/bin/bots.cjs` | Planned | `--scope always --expires`, `grants list` and `grants revoke` |
-| `.skilled/crates/bots-tui/src/keys.rs`, `src/state.rs`, `src/model.rs`, `src/view/overlay.rs`, `tests/answer_flow.rs` | Planned | The grant row of UI-30 and its confirm line |
+| `.skilled/crates/bots-tui/src/keys.rs`, `src/state.rs`, `src/model.rs`, `src/cli.rs`, `src/view/overlay.rs`, `tests/answer_flow.rs` | Planned | The grant row of UI-30 and its confirm line |
 | `.skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts`, `answer.vitest.ts`, `approval-ladder.vitest.ts` | Planned | One named test per row |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `refusals.md` | Planned | The grant record and the two expiry refusals |
 | `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md` | Planned | The IO-31 record T001 writes from the recorded answer |

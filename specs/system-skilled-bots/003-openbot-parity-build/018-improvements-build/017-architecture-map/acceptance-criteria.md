@@ -38,7 +38,7 @@ _memory:
 
 **Packet:** `system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map`
 **Level:** 2
-**Status:** Draft
+**Status:** Complete
 **Date:** 2026-11-29
 <!-- /ANCHOR:metadata -->
 
@@ -64,19 +64,19 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given the skill root, When both product files are listed, Then `ARCHITECTURE.md` and `assets/architecture-map.html` exist there | `ls $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` exits 0 | Unmet | - |
-| AC-002 | REQ-002 | Given `ARCHITECTURE.md`, When it is validated as `readme`, Then it passes that class | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/ARCHITECTURE.md --type readme` exits 0 | Unmet | - |
-| AC-003 | REQ-003 | Given `ARCHITECTURE.md`, When the Human Voice Rules scan runs, Then it reports no hard blocker | `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/ARCHITECTURE.md` exits 0 | Unmet | - |
-| AC-004 | REQ-004 | Given `ARCHITECTURE.md`, When it is searched for a spec id, a `specs/` path, phase talk or the word `packet`, Then it holds none of them | V-004 below exits 1 | Unmet | - |
-| AC-005 | REQ-005 | Given every module in `runtime/lib/*.ts`, When `ARCHITECTURE.md` is searched, Then each module is named there | V-005 below prints nothing | Unmet | - |
-| AC-006 | REQ-006 | Given every top-level verb in `bots --help`, When `ARCHITECTURE.md` is searched, Then each verb is named there | V-006 below prints nothing | Unmet | - |
-| AC-007 | REQ-007 | Given every connection `ARCHITECTURE.md` claims, When a fresh Opus high review checks them against the code, Then it passes them all, with one review row for each of the twelve parts | `rg -c '^Final verdict: PASS$' $F/evidence/review.md` prints `1`, and V-007 below prints nothing | Unmet | - |
-| AC-008 | REQ-008 | Given `assets/architecture-map.html`, When it is opened, Then it is a standalone document that draws an SVG | V-008 below prints `1`, and `rg -c '<svg' $SK/assets/architecture-map.html` prints at least `1` | Unmet | - |
-| AC-009 | REQ-009 | Given `README.md` and `SKILL.md`, When both are read, Then each links both product files and the routing files stay unchanged | V-009a and V-009b below each print `2`, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, and V-009 below prints `1` | Unmet | - |
-| AC-010 | REQ-010 | Given every plan conflict the writer found, When `evidence/plan-conflicts.md` is read, Then no row reads `open` and each is fixed in its child's spec docs | `ls $F/evidence/plan-conflicts.md` exits 0, and `rg -c '\| open \|$' $F/evidence/plan-conflicts.md` prints nothing | Unmet | - |
-| AC-011 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
-| AC-012 | REQ-011 | Given `ARCHITECTURE.md`, When its planned connections are read, Then each of the seven carries its tag | The tags check prints nothing | Unmet | - |
-| AC-013 | Gate | Given the link lines and the plan-conflict edits, When one Fable medium review reads them, Then it records a pass | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/link-review.md` prints at least `1` | Unmet | - |
+| AC-001 | REQ-001 | Given the skill root, When both product files are listed, Then `ARCHITECTURE.md` and `assets/architecture-map.html` exist there | `ls $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` exits 0 Observed: `ls` exits 0 for both files. | Met | - |
+| AC-002 | REQ-002 | Given `ARCHITECTURE.md`, When it is validated as `readme`, Then it passes that class | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/ARCHITECTURE.md --type readme` exits 0 Observed: `VALID`, `Total issues: 0`, exit 0. | Met | - |
+| AC-003 | REQ-003 | Given `ARCHITECTURE.md`, When the Human Voice Rules scan runs, Then it reports no hard blocker | `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/ARCHITECTURE.md` exits 0 Observed: `hard blockers: 0`, exit 0. | Met | - |
+| AC-004 | REQ-004 | Given `ARCHITECTURE.md`, When it is searched for a spec id, a `specs/` path, phase talk or the word `packet`, Then it holds none of them | V-004 below exits 1 Observed: V-004 prints nothing and exits 1. | Met | - |
+| AC-005 | REQ-005 | Given every module in `runtime/lib/*.ts`, When `ARCHITECTURE.md` is searched, Then each module is named there | V-005 below prints nothing Observed: V-005 prints nothing over all 51 modules. | Met | - |
+| AC-006 | REQ-006 | Given every top-level verb in `bots --help`, When `ARCHITECTURE.md` is searched, Then each verb is named there | V-006 below prints nothing Observed: V-006 prints nothing over all 19 verbs. | Met | - |
+| AC-007 | REQ-007 | Given every connection `ARCHITECTURE.md` claims, When a fresh Opus high review checks them against the code, Then it passes them all, with one review row for each of the twelve parts | `rg -c '^Final verdict: PASS$' $F/evidence/review.md` prints `1`, and V-007 below prints nothing Observed: the count prints `1` after the Opus high re-check, and V-007 prints nothing. | Met | - |
+| AC-008 | REQ-008 | Given `assets/architecture-map.html`, When it is opened, Then it is a standalone document that draws an SVG | V-008 below prints `1`, and `rg -c '<svg' $SK/assets/architecture-map.html` prints at least `1` Observed: V-008 prints `1` and the `<svg` count prints `8`. | Met | - |
+| AC-009 | REQ-009 | Given `README.md` and `SKILL.md`, When both are read, Then each links both product files and the routing files stay unchanged | V-009a and V-009b below each print `2`, `node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check $SK` exits 0, and V-009 below prints `1` Observed: V-009a prints `2`, V-009b prints `2`, the leaf check prints `leaf-manifest.json OK` and exits 0, and V-009 prints `1`. | Met | - |
+| AC-010 | REQ-010 | Given every plan conflict the writer found, When `evidence/plan-conflicts.md` is read, Then no row reads `open` and each is fixed in its child's spec docs | `ls $F/evidence/plan-conflicts.md` exits 0, and `rg -c '\| open \|$' $F/evidence/plan-conflicts.md` prints nothing Observed: `ls` exits 0, the open count prints nothing, and all 81 rows read `fixed`. | Met | - |
+| AC-011 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing Observed: `RESULT: PASSED`, and the `Unmet` count prints nothing. | Met | - |
+| AC-012 | REQ-011 | Given `ARCHITECTURE.md`, When its planned connections are read, Then each of the seven carries its tag | The tags check prints nothing Observed: the tags check prints nothing. | Met | - |
+| AC-013 | Gate | Given the link lines and the plan-conflict edits, When one Fable medium review reads them, Then it records a pass | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/link-review.md` prints at least `1` Observed: the count prints `14`, and the round 2 overall row reads `pass`. | Met | - |
 
 The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
@@ -157,7 +157,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-Nothing is built yet, so every `Unmet` row waits on the two product files, the review record and the link lines the build writes.
+Every row is `Met` with its observed evidence. The two product files, the review record, the link lines and the 81 plan-conflict fixes are in place.
 <!-- /ANCHOR:closure -->

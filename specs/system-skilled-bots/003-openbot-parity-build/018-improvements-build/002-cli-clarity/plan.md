@@ -62,14 +62,14 @@ CLI over shared runtime
 
 ### Key Components
 - **`.skilled/bin/bots.cjs`**: the CLI entry point. It prints `bots: <invariant>` for a named checker refusal, `bots: read failed: <what>` for a failed read, one teaching line per empty state, one JSON error object to stderr under `--json` and the four reads in the `bots ui` refusals (D1, D4, D5, D6, D7).
-- **`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`**: names the one invariant a checker failure broke and resolves the skilled tree from the flag, then the key, then today's resolution, with `skilled-tree-refused` and `runner-unresolved` details naming the path tried and the fix (D1, D2, D3).
+- **`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`**: names the one invariant a checker failure broke and checks the skilled tree that `bots.cjs` resolved from the flag, then the key, then today's resolution, with `skilled-tree-refused` and `runner-unresolved` details naming the path tried and the fix (D1, D2, D3).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts`**: accepts `skilledTree` as an optional string in `bots/config.json` and refuses a non-string (D2).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts`**: already exports the refusal taxonomy `REFUSAL_CAUSES` (`runner.ts:144`) the `--json` error class comes from, and changes only if IO-26 needs a cause it lacks (D6).
 - **The runtime tests `installer`, `repo-config`, `cli-run`, `cli-channel`, `cli-ui` and the new `cli-json-error.vitest.ts`**: one named test per row, so each of REQ-001 to REQ-008 has a test whose top-level describe starts with its row id.
 - **`specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` and `refusals.md`**: hold the error object and the refusal details that name the path tried and the fix (REQ-009, D3).
 
 ### Data Flow
-A verb reads `bots/config.json` through `repo-config.ts`, which accepts `skilledTree` as an optional string. `installer.ts` resolves the tree from the flag, then the key, then today's resolution, and when the checker fails this bot's own `BOT.md` on exactly one invariant it returns that id as the reason, with `skilled-tree-refused` and `runner-unresolved` details naming the path tried and the fix. `bots.cjs` prints the reason, prints `bots: read failed: <what>` instead of an empty-state line when a state file is damaged, and adds one teaching line to each empty state. Under `--json` the refusal becomes one object on stderr whose class comes from the taxonomy `runner.ts` exports, and `contracts/cli-json.md` and `contracts/refusals.md` record both shapes.
+A verb reads `bots/config.json` through `repo-config.ts`, which accepts `skilledTree` as an optional string. `bots.cjs` resolves the tree from the flag, then the key, then today's resolution and passes it to `installer.ts`, and when the checker fails this bot's own `BOT.md` on exactly one invariant it returns that id as the reason, with `skilled-tree-refused` and `runner-unresolved` details naming the path tried and the fix. `bots.cjs` prints the reason, prints `bots: read failed: <what>` instead of an empty-state line when a state file is damaged, and adds one teaching line to each empty state. Under `--json` the refusal becomes one object on stderr whose class comes from the taxonomy `runner.ts` exports, and `contracts/cli-json.md` and `contracts/refusals.md` record both shapes.
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -81,14 +81,14 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 
 | Surface | Current Role | Action | Verification |
 |---------|--------------|--------|--------------|
-| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Owns the checker refusal reason and the skilled-tree resolution | update | REQ-001 and REQ-004: `vt installer.vitest.ts IO-04` and `vt installer.vitest.ts IO-05` each print `1` |
+| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Owns the checker refusal reason and the check of the skilled tree that `bots.cjs` resolves and passes in | update | REQ-001 and REQ-004: `vt installer.vitest.ts IO-04` and `vt installer.vitest.ts IO-05` each print `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Owns the `skilledTree` key and its type check | update | REQ-003: `vt repo-config.vitest.ts IO-05` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Owns the refusal taxonomy the `--json` class comes from | update | REQ-007: `vt cli-json-error.vitest.ts IO-26` prints `1` |
 | `.skilled/bin/bots.cjs` | Owns the printed line, the failed-read line, the teaching lines and the `--json` error object | update | REQ-002, REQ-005, REQ-006, REQ-007 and REQ-008 |
 | The runtime tests `installer`, `repo-config`, `cli-run`, `cli-channel`, `cli-ui` and `cli-json-error` | Observe the printed line, the failed-read line, the teaching lines and the error object | update | REQ-001 to REQ-008 |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` | Reads the error object shape | update | REQ-009: `rg -c -i '^## .*error object' specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` prints `1` |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md` | Reads the refusal details | update | D3: the details name the path tried and the fix |
-| The Rust crate `.skilled/crates/bots-tui` | Does not read the CLI error object | unchanged | No crate file is in this child's Files list |
+| The Rust crate `.skilled/crates/bots-tui` | Shows the first stderr line of a failed `--json` read (`src/cli.rs:631`), which becomes the JSON error object | unchanged | No crate file is in this child's Files list |
 
 Required inventories:
 - Same-class producers: `rg -n 'checker-failed|routine-floor-15-minutes|skilled-tree-refused|runner-unresolved' .skilled/skills/system-skilled-bots/runtime/lib .skilled/bin/bots.cjs`.

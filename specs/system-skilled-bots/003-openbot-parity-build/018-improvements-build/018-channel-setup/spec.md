@@ -81,7 +81,7 @@ This is **Phase 18** of the 018 improvements build, a phase parent with nineteen
 **Deliverables**:
 - `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts`, `channel-setup.ts` and `host-tools.ts`.
 - `.skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml`, `telegram.md`, `slack.md`, `signal.md`, `whatsapp.md` and `README.md`.
-- `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `plist-render.ts`, `state-root.ts` and `lib/README.md`.
+- `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `plist-render.ts`, `label.ts`, `state-root.ts` and `lib/README.md`.
 - The runtime tests `setup-steps`, `channel-setup`, `cli-channel-setup` and `installer`, with fixtures in `tests/fixtures/channel-setup/`.
 - `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md`, `cli-json.md` and `records.md`.
 <!-- /ANCHOR:phase-context -->
@@ -228,12 +228,13 @@ The bracketed numbers in the decisions and the per-channel table cite these page
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
 | `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` | Create | The step engine, the record and the seams (D2, D3) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts` | Create | One step table per channel (D10) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts` | Create | One step table per channel and the exported `setupChannel` that the first-run channel step calls (D10) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts` | Create | The tool table and the brew plan (D6) |
 | `.skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml` | Create | Socket Mode, both scopes and the event (D7, REQ-007) |
 | `.skilled/skills/system-skilled-bots/assets/channels/telegram.md`, `slack.md`, `signal.md`, `whatsapp.md` and `README.md` | Create | The step sheets are the text setup prints (D7) |
 | `.skilled/bin/bots.cjs` | Modify | The bar before `parseArgs`, `confirmChange` and the no-tty exit (D1, D4, D5) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Modify | The listener, daemon and tunnel jobs (D12, REQ-011) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/label.ts` | Modify | `parseLabel` accepts the daemon and tunnel labels as their own kinds, so the installer reads them and the bot sweep skips them (D12, REQ-011) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Modify | The Signal and tunnel plists (D12, REQ-011) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts` | Modify | The identity folder the record sits in (D2, REQ-005) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/README.md` | Modify | The new modules and the record (Z1) |

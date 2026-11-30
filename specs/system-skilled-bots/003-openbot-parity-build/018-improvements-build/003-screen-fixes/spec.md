@@ -140,7 +140,7 @@ The parity rows this child builds, in the order section 8 step 2 of `016.004`'s 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
 | `.skilled/crates/bots-tui/src/state.rs` | Modify | The picker selects by bot id, and an in-flight send stays bound to its bot and conversation |
-| `.skilled/crates/bots-tui/src/cli.rs` | Modify | `--ascii` draws only bytes below 0x80 |
+| `.skilled/crates/bots-tui/src/cli.rs` | Modify | A read cancelled at quit is not a timeout (D3) |
 | `.skilled/crates/bots-tui/src/model.rs` | Modify | A payload without its envelope key is an error, never an empty list |
 | `.skilled/crates/bots-tui/src/theme.rs` | Modify | `--ascii` draws only bytes below 0x80 |
 | `.skilled/crates/bots-tui/src/view/panes.rs` | Modify | The picker windows and the composer places the cursor |

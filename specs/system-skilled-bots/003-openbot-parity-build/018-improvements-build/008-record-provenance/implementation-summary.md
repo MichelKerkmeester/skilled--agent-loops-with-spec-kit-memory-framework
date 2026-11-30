@@ -56,7 +56,7 @@ Records will name the surface, run, event and workflow they came from, and the r
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts`, `answer.ts`, `channel-approval.ts`, `run-record.ts`, `status.ts`, `status-index.ts`, `request-queue.ts`, `memory.ts`, `runner.ts`, new `run-history.ts` | Planned | The new fields and the run history read |
+| `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts`, `answer.ts`, `channel-telegram.ts`, `channel-slack.ts`, `channel-signal.ts`, `channel-whatsapp.ts`, `channel-terminal.ts`, `run-record.ts`, `request-drain.ts`, `status.ts`, `status-index.ts`, `request-queue.ts`, `memory.ts`, `runner.ts`, new `run-history.ts` | Planned | The new fields and the run history read |
 | `.skilled/bin/bots.cjs` | Planned | The `runs` verb |
 | `.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts`, `run-record.vitest.ts`, `status.vitest.ts`, `status-index.vitest.ts`, `memory.vitest.ts`, `request-queue.vitest.ts`, new `run-history.vitest.ts` | Planned | One named test per row |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` sections 2, 4 and 7, `cli-json.md` | Planned | The new fields and the verb's output |

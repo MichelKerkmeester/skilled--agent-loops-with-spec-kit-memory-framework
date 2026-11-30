@@ -82,8 +82,8 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] `needs-you.ts`, `answer.ts`, `channel-approval.ts` (IO-14), in `$RT/lib/needs-you.ts`, `$RT/lib/answer.ts`, `$RT/lib/channel-approval.ts` and `$RT/tests/answer.vitest.ts`. Verify: REQ-001 `vt answer.vitest.ts IO-14` prints `1`.
-- [ ] T002 [W1] [P] `run-record.ts`, `status-index.ts`, `runner.ts` (WF-14, IO-34, IO-22), in `$RT/lib/run-record.ts`, `$RT/lib/status-index.ts`, `$RT/lib/runner.ts`, `$RT/tests/run-record.vitest.ts` and `$RT/tests/status-index.vitest.ts`. Verify: REQ-006 `vt run-record.vitest.ts WF-14` prints `1`, and REQ-007 `vt status-index.vitest.ts IO-34` prints `1`.
+- [ ] T001 [W1] [P] `needs-you.ts`, `answer.ts` and the five transports (IO-14), in `$RT/lib/needs-you.ts`, `$RT/lib/answer.ts`, `$RT/lib/channel-telegram.ts`, `$RT/lib/channel-slack.ts`, `$RT/lib/channel-signal.ts`, `$RT/lib/channel-whatsapp.ts`, `$RT/lib/channel-terminal.ts` and `$RT/tests/answer.vitest.ts`. Verify: REQ-001 `vt answer.vitest.ts IO-14` prints `1`.
+- [ ] T002 [W1] [P] `run-record.ts`, `status-index.ts`, `runner.ts` (WF-14, IO-34, IO-22), in `$RT/lib/run-record.ts`, `$RT/lib/status-index.ts`, `$RT/lib/runner.ts`, `$RT/lib/request-drain.ts`, `$RT/tests/run-record.vitest.ts` and `$RT/tests/status-index.vitest.ts`. Verify: REQ-006 `vt run-record.vitest.ts WF-14` prints `1`, and REQ-007 `vt status-index.vitest.ts IO-34` prints `1`.
 - [ ] T003 [W1] [P] `memory.ts` (IO-22), in `$RT/lib/memory.ts` and `$RT/tests/memory.vitest.ts`. Verify: REQ-004 `vt memory.vitest.ts IO-22` prints `1`.
 - [ ] T004 [W1] [P] `run-history.ts` and `request-queue.ts` (IO-15, WF-11), in `$RT/lib/run-history.ts`, `$RT/lib/request-queue.ts`, `$RT/tests/run-history.vitest.ts` and `$RT/tests/request-queue.vitest.ts`. Verify: REQ-002 `vt run-history.vitest.ts IO-15` prints `1`.
 - [ ] T005 [W2] [P] `status.ts` (WF-11, IO-23), in `$RT/lib/status.ts` and `$RT/tests/status.vitest.ts`. Verify: REQ-003 `vt status.vitest.ts WF-11` prints `1`, and REQ-005 `vt status.vitest.ts IO-23` prints `1`.
@@ -109,7 +109,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 4 | T001 `needs-you.ts`, `answer.ts`, `channel-approval.ts`. T002 `run-record.ts`, `status-index.ts`, `runner.ts`. T003 `memory.ts`. T004 `run-history.ts` and `request-queue.ts` | REQ-001, REQ-004, REQ-006 |
+| W1 | 4 | T001 `needs-you.ts`, `answer.ts` and the five transports. T002 `run-record.ts`, `status-index.ts`, `runner.ts`, `request-drain.ts`. T003 `memory.ts`. T004 `run-history.ts` and `request-queue.ts` | REQ-001, REQ-004, REQ-006 |
 | W2 | 2 | T005 `status.ts`. T006 `bots.cjs`, five briefs | REQ-002, REQ-003, REQ-005, REQ-007, REQ-008 |
 | W3 | 2 | T007 contracts and `lib/README.md`. Z1 runs after T007 | `rg -c -F 'channel:<name>' $P/contracts/records.md` prints at least `1` |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |

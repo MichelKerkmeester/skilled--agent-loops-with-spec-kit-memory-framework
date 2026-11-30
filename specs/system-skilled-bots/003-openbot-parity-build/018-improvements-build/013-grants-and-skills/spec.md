@@ -68,8 +68,8 @@ This is **Phase 13** of the 018 improvements build, a phase parent with nineteen
 - The IO-31 answer is recorded: "Bot + kind, with expiry", decision Q040.
 
 **Deliverables**:
-- The runtime library: `.skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts`, `skills.ts`, `answer.ts`, `approval-ladder.ts`, `needs-you.ts`, `state-root.ts` and `.skilled/bin/bots.cjs`.
-- The screen crate: `.skilled/crates/bots-tui/src/keys.rs`, `src/state.rs`, `src/model.rs`, `src/view/overlay.rs` and `tests/answer_flow.rs`.
+- The runtime library: `.skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts`, `skills.ts`, `answer.ts`, `approval-ladder.ts`, `needs-you.ts`, `runner.ts`, `state-root.ts` and `.skilled/bin/bots.cjs`.
+- The screen crate: `.skilled/crates/bots-tui/src/keys.rs`, `src/state.rs`, `src/model.rs`, `src/cli.rs`, `src/view/overlay.rs` and `tests/answer_flow.rs`.
 - The tests `skill-proposal`, `answer` and `approval-ladder`.
 - The contracts `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` and `refusals.md`.
 - The decision record `decision-record.md` in this folder.
@@ -149,11 +149,13 @@ The parity row this child builds, step 4 of section 8 of `016.004`'s `design/int
 | `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` | Modify | `--scope always --expires <hours>` gives a grant, and no grant exists without an expiry (D4, REQ-005) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts` | Modify | A ladder rung reads the grant store, so a live grant stops the next item asking (D4, REQ-004) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Modify | The ladder rung reads the grant store before an item asks (D4) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Modify | The run asks the ladder before it writes a needs-you item, so a live grant stops the item asking (D4) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts` | Modify | A grant store under the state root (D4) |
 | `.skilled/bin/bots.cjs` | Modify | `bots grants list [--json]` and `bots grants revoke <grant-id>`, both refused inside a bot run (D4, REQ-007) |
 | `.skilled/crates/bots-tui/src/keys.rs` | Modify | The confirm mode of the grant row, with no letter key (D4, UI-30) |
 | `.skilled/crates/bots-tui/src/state.rs` | Modify | The confirm line of the grant row and the row a digit or `Enter` picks (UI-30) |
 | `.skilled/crates/bots-tui/src/model.rs` | Modify | Reads the grant an item carries (UI-30) |
+| `.skilled/crates/bots-tui/src/cli.rs` | Modify | The answer call carries `--scope always --expires <hours>` (D4, UI-30) |
 | `.skilled/crates/bots-tui/src/view/overlay.rs` | Modify | The grant row and its confirm line, naming the kind, the bot and the expiry (D4, REQ-008, REQ-009) |
 | `.skilled/crates/bots-tui/tests/answer_flow.rs` | Modify | The crate tests for the grant row (REQ-008, REQ-009) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts`, `answer.vitest.ts` and `approval-ladder.vitest.ts` | Modify | The row tests for REQ-001, REQ-002, REQ-004, REQ-005 and REQ-006 |

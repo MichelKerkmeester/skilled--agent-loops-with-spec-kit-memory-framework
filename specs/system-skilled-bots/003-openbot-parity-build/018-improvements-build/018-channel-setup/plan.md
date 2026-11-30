@@ -63,10 +63,11 @@ Step engine with per-channel tables
 
 ### Key Components
 - **`$RT/lib/setup-steps.ts`**: The step engine, the record and the seams (D2, D3).
-- **`$RT/lib/channel-setup.ts`**: One step table per channel (D10).
+- **`$RT/lib/channel-setup.ts`**: One step table per channel and the exported `setupChannel` that the first-run channel step calls (D10).
 - **`$RT/lib/host-tools.ts`**: The tool table and the brew plan (D6).
 - **`$B`**: The bar before `parseArgs`, `confirmChange` and the no-tty exit (D1, D4, D5).
 - **`$RT/lib/installer.ts`**: The listener, daemon and tunnel jobs (D12).
+- **`$RT/lib/label.ts`**: The daemon and tunnel label kinds `parseLabel` accepts (D12).
 - **`$RT/lib/plist-render.ts`**: The Signal and tunnel plists (D12).
 - **`$RT/lib/state-root.ts`**: The identity folder the record sits in (D2).
 - **`$SK/assets/channels/slack-app-manifest.yaml`**: Socket Mode, both scopes and the event (D7).
@@ -93,6 +94,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `$RT/lib/channel-setup.ts` | Owns the one step table per channel | update | REQ-004, REQ-006, REQ-008 to REQ-010, REQ-013 and REQ-014 |
 | `$RT/lib/host-tools.ts` | Owns the tool table and the brew plan | update | REQ-006 |
 | `$RT/lib/installer.ts` | Owns the listener, daemon and tunnel jobs | update | REQ-011 |
+| `$RT/lib/label.ts` | Owns the daemon and tunnel label kinds `parseLabel` accepts | update | REQ-011 |
 | `$RT/lib/plist-render.ts` | Owns the Signal and tunnel plists | update | REQ-011 |
 | `$RT/lib/state-root.ts` | Owns the identity folder the record sits in | update | REQ-005 |
 | `$SK/assets/channels/slack-app-manifest.yaml` | Owns the shipped Slack manifest | update | REQ-007 |

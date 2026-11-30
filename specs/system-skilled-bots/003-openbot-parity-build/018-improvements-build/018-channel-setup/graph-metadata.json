@@ -47,12 +47,14 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
       "lib/README.md",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
       ".skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md"
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
     ],
     "entities": [
       {
@@ -116,6 +118,12 @@
         "source": "derived"
       },
       {
+        "name": "label.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
+        "source": "derived"
+      },
+      {
         "name": "plist-render.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
@@ -143,6 +151,12 @@
         "name": "records.md",
         "kind": "doc",
         "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
         "source": "derived"
       },
       {
@@ -186,23 +200,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Overview One",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "An operator has no one command that takes a channel from nothing to a linked chat, so the verb, the setup record and the resume are missing",
     "created_at": "2026-11-29T19:53:05Z",
-    "last_save_at": "2026-11-29T23:23:32.229Z",
+    "last_save_at": "2026-11-30T03:22:31.713Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,13 +215,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4e96821b81d550ffed8053aaa7a349aaba2fe02b5299647144c4154ac9e25dfc",
+    "source_fingerprint": "sha256:d6c2d2288544275ecfb79f87b0d6eee7263887e134124712f93f505ac1f6a65f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "49b147c87fac074123a57c54fe2d7d0b567b7326f48feeded268e548393c62a5",
-      "plan.md": "a8e99e32b6e34c2c9c0c42c802cb634324d78a8b59f0002e1a53a88544a8c1a4",
-      "tasks.md": "611a4f7395687b0c01e84984fee825e1dccb8775021642d211e860004f3bb8e9",
-      "implementation-summary.md": "dfb280160d74886cb6d689db0d7a0b577323498907617ca6d03312260e794279"
+      "spec.md": "4597a241eb5c174fc604c83f65fbcdbe333ccccae696be26d81458e10ea4e573",
+      "plan.md": "b491cde152d8e76655f63fd1968400d721d3835003cd056487fa3c056aeb1206",
+      "tasks.md": "53b7abcec40afc76348c64a59227588e2a96037505ec2a8cc827f64b720f2909",
+      "implementation-summary.md": "d7030d49f4892bf82708bc1e7dee48706444438920dcc736e6002084bc614b8a"
     },
     "last_active_at": null
   }

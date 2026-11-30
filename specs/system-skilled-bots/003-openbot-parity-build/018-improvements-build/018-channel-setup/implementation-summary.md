@@ -58,7 +58,7 @@ One command per channel takes an operator from nothing to a linked chat with a k
 |------|--------|---------|
 | `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts`, `channel-setup.ts`, `host-tools.ts` | Planned | The step engine, the record, the seams, one step table per channel and the brew plan |
 | `.skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml`, `telegram.md`, `slack.md`, `signal.md`, `whatsapp.md`, `README.md` | Planned | The shipped Slack manifest and the step sheets |
-| `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `plist-render.ts`, `state-root.ts`, `lib/README.md` | Planned | The verb, the jobs, the plists, the identity folder and the module index |
+| `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `plist-render.ts`, `label.ts`, `state-root.ts`, `lib/README.md` | Planned | The verb, the jobs, the plists, the identity folder and the module index |
 | `.skilled/skills/system-skilled-bots/runtime/tests/setup-steps.vitest.ts`, `channel-setup.vitest.ts`, `cli-channel-setup.vitest.ts`, `installer.vitest.ts`, `fixtures/channel-setup/` | Planned | One named test per row and the recorded probe replies |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md`, `cli-json.md`, `records.md` | Planned | The refusal, the check document and the `setup.json` record |
 <!-- /ANCHOR:what-built -->

@@ -66,6 +66,7 @@ Approval-owned install and grant
 - **`$RT/lib/answer.ts`**: `--scope always --expires <hours>` gives a grant, and no grant exists without an expiry (D4, REQ-005)
 - **`$RT/lib/approval-ladder.ts`**: a ladder rung reads the grant store, so a live grant stops the next item asking (D4, REQ-004)
 - **`$RT/lib/needs-you.ts`**: the ladder rung reads the grant store before an item asks (D4)
+- **`$RT/lib/runner.ts`**: asks the ladder before it writes a needs-you item, so a live grant stops the item asking (D4)
 - **`$RT/lib/state-root.ts`**: a grant store under the state root (D4)
 - **`$B`**: `bots grants list [--json]` and `bots grants revoke <grant-id>`, both refused inside a bot run (D4, REQ-007)
 - **`$CR/src/keys.rs`**: the confirm mode of the grant row, with no letter key (D4, UI-30)
@@ -93,15 +94,16 @@ On approval `skill-proposal.ts` writes the draft to its skill folder and `skills
 | `$RT/lib/state-root.ts` | Owns the grant store under the state root (D4) | update | REQ-004 |
 | `$RT/lib/answer.ts` | Owns `--scope always --expires <hours>` and the two expiry refusals (D4) | update | REQ-005 |
 | `$RT/lib/approval-ladder.ts` and `$RT/lib/needs-you.ts` | Own the ladder rung that reads the grant store (D4) | update | REQ-004 |
+| `$RT/lib/runner.ts` | Asks the ladder before it writes a needs-you item, so a live grant stops the item asking (D4) | update | REQ-004 |
 | `$B` | Owns `bots grants list [--json]` and `bots grants revoke <grant-id>` and their refusal inside a bot run (D4) | update | REQ-007 |
-| `$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/model.rs` and `$CR/src/view/overlay.rs` | Own the grant row and its confirm line (D4, UI-30) | update | REQ-008, REQ-009 |
+| `$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/model.rs`, `$CR/src/cli.rs` and `$CR/src/view/overlay.rs` | Own the grant row and its confirm line (D4, UI-30) | update | REQ-008, REQ-009 |
 | `$CR/tests/answer_flow.rs` | Reads the grant row (REQ-008, REQ-009) | update | REQ-008, REQ-009 |
 | `$P/contracts/records.md` | Reads the grant record (D4) | update | REQ-006 |
 | `$P/contracts/refusals.md` | Reads `grant-expiry-required` and `grant-expiry-over-cap` (D4) | update | REQ-005 |
 | `$F/decision-record.md` | Reads the recorded answer, the scope, the cap and the defaults (D2, D3) | update | REQ-003 |
 
 Required inventories:
-- Same-class producers: `rg -n 'grant-expiry-required|grant-expiry-over-cap|--expires|grants list|grants revoke' $RT/lib/answer.ts $RT/lib/state-root.ts $RT/lib/approval-ladder.ts $RT/lib/needs-you.ts $B`.
+- Same-class producers: `rg -n 'grant-expiry-required|grant-expiry-over-cap|--expires|grants list|grants revoke' $RT/lib/answer.ts $RT/lib/state-root.ts $RT/lib/approval-ladder.ts $RT/lib/needs-you.ts $RT/lib/runner.ts $B`.
 - Consumers of changed symbols: `rg -n 'grant-expiry-required|grant-expiry-over-cap|grants list|grants revoke|--expires' $RT $B $CR/src $P/contracts --glob '*.ts' --glob '*.cjs' --glob '*.rs' --glob '*.md'`.
 - Matrix axes: the expiry flag (absent, 1 hour or 25 hours), the grant state (live, expired or revoked), the run marker (set or unset) and the draft size (within 16 KiB or over). The rows are REQ-005 for the absent and the 25-hour expiry, REQ-004 for a live and an expired grant, REQ-006 for a revoked grant, REQ-007 for the run marker and REQ-002 for the over-budget draft. `rg -n 'grant-expiry-required|grant-expiry-over-cap|SKILLED_BOT_RUN_ID|16' $RT/lib/answer.ts $RT/lib/skill-proposal.ts $RT/tests/answer.vitest.ts $B`.
 - Algorithm invariant: a grant exists only with an expiry of 1 to 24 hours for one bot and one action kind, and a refused draft writes nothing. The adversarial cases are `--scope always` with no `--expires`, `--expires 25`, a grant past its expiry, a revoked grant and a draft over 16 KiB. `rg -n 'grant-expiry-required|grant-expiry-over-cap|16' $RT/lib/answer.ts $RT/lib/skill-proposal.ts $RT/lib/approval-ladder.ts`.
@@ -118,7 +120,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
 | W1 | 2 | T001 write the IO-31 decision record from Q040, with the `**Scope**` row, the cap and the defaults, asking nothing. T002 `skill-proposal.ts`, `skills.ts` and tests | REQ-001, REQ-002, REQ-003 |
-| W2 | 2 | T003 `answer.ts` and `bots.cjs` (IO-29). T004 grant store in `state-root.ts` and the ladder rung in `approval-ladder.ts` and `needs-you.ts`, with tests | REQ-004 |
+| W2 | 2 | T003 `answer.ts` and `bots.cjs` (IO-29). T004 grant store in `state-root.ts` and the ladder rung in `approval-ladder.ts`, `needs-you.ts` and `runner.ts`, with tests | REQ-004 |
 | W3 | 3 | T005 `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, with tests. T006 the grant row of UI-30 with its confirm line, with crate tests. T007 contracts and Z1 | REQ-005 to REQ-009, S3 |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 <!-- /ANCHOR:phases -->
@@ -230,7 +232,7 @@ Each `vt` check prints `1` and `ct io_31_` and `ct ui_30_` each print at least `
 | Component | Depends On | Produces | Blocks |
 |-----------|------------|----------|--------|
 | Wave 1 | None | The IO-31 decision record with its `**Scope**` row, `skill-proposal.ts`, `skills.ts` and their tests | Wave 2, Wave 3 |
-| Wave 2 | Wave 1 | `answer.ts` and `bots.cjs` for IO-29, the grant store in `state-root.ts`, the ladder rung in `approval-ladder.ts` and `needs-you.ts` with their tests | Wave 3 |
+| Wave 2 | Wave 1 | `answer.ts` and `bots.cjs` for IO-29, the grant store in `state-root.ts`, the ladder rung in `approval-ladder.ts`, `needs-you.ts` and `runner.ts` with their tests | Wave 3 |
 | Wave 3 | Wave 2 | `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, the numbered grant option in `keys.rs` and `view/overlay.rs` with a crate test, the contracts and Z1 | Wave 4 to 6 |
 | Wave 4 to 6 | Wave 3 | Z5 the map kept current, Z2 review, Z3 fix commits, Z4 the gates and `implementation-summary.md` | None |
 <!-- /ANCHOR:dependency-graph -->
