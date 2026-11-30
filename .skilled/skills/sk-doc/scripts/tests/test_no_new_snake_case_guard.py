@@ -223,6 +223,25 @@ class NoNewSnakeCaseGuardTests(unittest.TestCase):
         self.assertIn("old_lineage", rejected.stdout)
         self.assertNotIn("packet/research_archive\n", rejected.stdout)
 
+    def test_github_template_names_are_exempt_but_their_contents_are_not(self) -> None:
+        self.repo.write("docs/clean-name.md")
+        base = self.repo.commit("base")
+
+        self.repo.write_many(
+            [
+                ".github/PULL_REQUEST_TEMPLATE.md",
+                ".github/ISSUE_TEMPLATE/bug-report.yml",
+            ]
+        )
+        accepted = self.repo.guard("--changed-since", base)
+        self.assertEqual(accepted.returncode, 0, accepted.stdout + accepted.stderr)
+
+        self.repo.write(".github/ISSUE_TEMPLATE/feature_request.yml")
+        rejected = self.repo.guard("--changed-since", base)
+        self.assertEqual(rejected.returncode, 1, rejected.stdout + rejected.stderr)
+        self.assertIn("feature_request.yml", rejected.stdout)
+        self.assertNotIn("PULL_REQUEST_TEMPLATE.md", rejected.stdout)
+
     def test_all_enumerates_offenders_deterministically(self) -> None:
         self.repo.write_many(
             [
