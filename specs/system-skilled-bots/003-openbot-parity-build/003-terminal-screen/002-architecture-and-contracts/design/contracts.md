@@ -674,13 +674,13 @@ What each exit means, from the code for `status` and `inbox`, and from packet 00
 | Exit | When | Stderr shape | Source |
 |------|------|--------------|--------|
 | 0 | a good read | empty | [SOURCE: .skilled/bin/bots.cjs:386-391] |
-| 0 | inbox read with an unreadable item file | one `bots: read failed: item <id>` line per item, the good items still printed | [SOURCE: .skilled/bin/bots.cjs:2245] |
+| 0 | inbox read with an unreadable item file | one `bots: read failed: item <id>` line per item, the good items still printed | [SOURCE: .skilled/bin/bots.cjs:2258] |
 | 1 | the status index cannot be opened, read or built | under `--json`, the one-line error object of `contracts/cli-json.md` section 5. Without `--json`, `bots: <reason>: <detail>` followed by the rebuild hint `run bots status --rebuild` | [SOURCE: .skilled/bin/bots.cjs:1852] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:323] |
 | 1 | the status modules failed to load | `bots: the status modules did not load: <message>` | [SOURCE: .skilled/bin/bots.cjs:352-354] |
-| 1 | the needs-you folder cannot be listed | `bots: read failed: the needs-you folder (<error>); open items may be hidden` | [SOURCE: .skilled/bin/bots.cjs:2197] |
+| 1 | the needs-you folder cannot be listed | `bots: read failed: the needs-you folder (<error>); open items may be hidden` | [SOURCE: .skilled/bin/bots.cjs:2210] |
 | 1 | an uncaught error | `bots: <message>` | [SOURCE: .skilled/bin/bots.cjs:541-546] |
 | 2 | a usage error, an unknown verb or option included | `bots: <message>` and then the whole usage text | [SOURCE: .skilled/bin/bots.cjs:94-98] |
-| 4 | the repository config or identity refuses | under `--json`, the one-line error object of `contracts/cli-json.md` section 5, with no prose line. Without `--json`, `bots: <reason>: <detail>`, or the identity-unknown sentence | [SOURCE: .skilled/bin/bots.cjs:600-608] [SOURCE: .skilled/bin/bots.cjs:2186] |
+| 4 | the repository config or identity refuses | under `--json`, the one-line error object of `contracts/cli-json.md` section 5, with no prose line. Without `--json`, `bots: <reason>: <detail>`, or the identity-unknown sentence | [SOURCE: .skilled/bin/bots.cjs:600-608] [SOURCE: .skilled/bin/bots.cjs:2199] |
 
 How the screen draws them:
 
