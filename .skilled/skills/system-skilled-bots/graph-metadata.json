@@ -190,7 +190,7 @@
       "needs-you inbox"
     ],
     "intent_signals": [
-      "write or edit a BOT.md from the template",
+      "write or edit a BOT.md from the template or a recipe",
       "run a bot, queue or drain runs, answer a needs-you item, chat with a bot, link a messaging channel, write bot memory or propose a skill from a finished run",
       "install, pause or remove a bot schedule",
       "read bot status, the needs-you inbox, bot activity, the routine bots and the bots ui screen"
@@ -251,7 +251,7 @@
         "source": "derived"
       }
     ],
-    "causal_summary": "system-skilled-bots is the single public advisor identity for four modes over file-defined headless bots. create writes or edits a BOT.md from the shipped template. run starts a bot, queues or drains run requests, answers a needs-you item, chats with a bot, links a messaging channel, writes bot memory and proposes a skill from a finished run. schedule installs or removes a cron bot's launchd schedule, held disabled until enabled, and pauses, resumes, enables or disables a bot. status reads installed bots, last runs, deliveries, the needs-you inbox, bot activity, the routine bots and the bots ui screen. The hub holds no per-mode logic: hub-router.json selects the mode, and mode-registry.json maps it to its packet. Every signal names a bot, the bot-only term needs-you or a bot-only noun, so bare run, schedule and status phrasing does not reach the hub.",
+    "causal_summary": "system-skilled-bots is the single public advisor identity for four modes over file-defined headless bots. create writes or edits a BOT.md from the shipped template or a recipe. run starts a bot, queues or drains run requests, answers a needs-you item, chats with a bot, links a messaging channel, writes bot memory and proposes a skill from a finished run. schedule installs or removes a cron bot's launchd schedule, held disabled until enabled, and pauses, resumes, enables or disables a bot. status reads installed bots, last runs, deliveries, the needs-you inbox, bot activity, the routine bots and the bots ui screen. The hub holds no per-mode logic: hub-router.json selects the mode, and mode-registry.json maps it to its packet. Every signal names a bot, the bot-only term needs-you or a bot-only noun, so bare run, schedule and status phrasing does not reach the hub.",
     "created_at": "2026-11-23T00:00:00.000Z",
     "last_updated_at": "2026-11-28T00:00:00.000Z"
   },

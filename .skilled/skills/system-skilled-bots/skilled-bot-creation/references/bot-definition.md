@@ -7,7 +7,7 @@ trigger_phrases:
   - "bot template fields"
 importance_tier: normal
 contextType: reference
-version: 1.0.10.0
+version: 1.0.11.0
 ---
 
 # Bot Definition: Writing a BOT.md
@@ -20,7 +20,7 @@ A bot is one `BOT.md` file under a repository's `bots/` folder. This reference s
 
 ### Purpose
 
-Give the create mode one place that names the file layout and the template, so a new bot is written from the shipped template and checked by the same predicates the runner and installer use.
+Give the create mode one place that names the file layout and the template, so a new bot is written from the shipped template or a recipe and checked by the same predicates the runner and installer use.
 
 ### When to Use
 
