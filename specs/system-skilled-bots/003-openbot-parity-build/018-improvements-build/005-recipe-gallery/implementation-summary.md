@@ -125,6 +125,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 1. **The Level 2 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800. It says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
 2. **The W21 bound of 4 Vibe workers at once is the plan's allocation.** The 018 plan sets this child at 4 workers inside a W21 of 9. The wave's elapsed time at Z4 would confirm the bound holds.
+3. **The advisor does not send a make-a-workflow request to this hub.** The recaptured command routing baseline pins the WF-12 prompt as a miss: its top is `sk-code`, and the bots hub is not in its top three. The live advisor sends that prompt to `sk-code` at 0.95, and `make a bot workflow from a recipe` gets no recommendation. REQ-006 and REQ-007 pass as written because V-006 is scoped to the hub, so a make-a-workflow request reaches create only after something else picked the hub. A hub-wide `make a workflow` signal would shadow `sk-code`, so this limit is recorded rather than coded around.
 <!-- /ANCHOR:limitations -->
 
 ---
