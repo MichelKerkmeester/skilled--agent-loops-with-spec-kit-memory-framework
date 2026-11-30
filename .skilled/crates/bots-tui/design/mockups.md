@@ -1385,9 +1385,9 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │ Ship the release?                                                          │
  │                                                                            │
- │ options  none                                                              │
- │                                                                            │
- │                                                                            │
+ │   1. Approve once                                                          │
+ │   2. Deny                                                                  │
+ │   3. Type an answer…                                                       │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1399,8 +1399,8 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-t type · n deny · y approve once · Esc close
-Ctrl+C close · Ctrl+D exit
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1422,9 +1422,9 @@ bots · 4 bots · index 12s ago
           │                                                                                                  │
           │ Ship the release?                                                                                │
           │                                                                                                  │
-          │ options  none                                                                                    │
-          │                                                                                                  │
-          │                                                                                                  │
+          │   1. Approve once                                                                                │
+          │   2. Deny                                                                                        │
+          │   3. Type an answer…                                                                             │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -1444,8 +1444,8 @@ bots · 4 bots · index 12s ago
 
 
 
-t type · n deny · y approve once · Esc close
-Ctrl+C close · Ctrl+D exit
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, typing
@@ -1461,11 +1461,11 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │ Ship the release?                                                          │
  │                                                                            │
- │ options  none                                                              │
+ │   1. Approve once                                                          │
+ │   2. Deny                                                                  │
+ │   3. Type an answer…                                                       │
  │                                                                            │
  │ answer   > ship it after the freeze                                        │
- │                                                                            │
- │                                                                            │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1476,7 +1476,7 @@ bots · 4 bots · index 12s ago
 
 
 type answer · Enter send · Bksp delete · Esc close
-Ctrl+C close · Ctrl+D exit
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1498,11 +1498,11 @@ bots · 4 bots · index 12s ago
           │                                                                                                  │
           │ Ship the release?                                                                                │
           │                                                                                                  │
-          │ options  none                                                                                    │
+          │   1. Approve once                                                                                │
+          │   2. Deny                                                                                        │
+          │   3. Type an answer…                                                                             │
           │                                                                                                  │
           │ answer   > ship it after the freeze                                                              │
-          │                                                                                                  │
-          │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -1521,7 +1521,7 @@ bots · 4 bots · index 12s ago
 
 
 type answer · Enter send · Bksp delete · Esc close
-Ctrl+C close · Ctrl+D exit
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, sending
@@ -1537,9 +1537,9 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │ Ship the release?                                                          │
  │                                                                            │
- │ options  none                                                              │
- │                                                                            │
- │                                                                            │
+ │   1. Approve once                                                          │
+ │   2. Deny                                                                  │
+ │   3. Type an answer…                                                       │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1552,7 +1552,7 @@ bots · 4 bots · index 12s ago
 
 
 Esc close
-Ctrl+C close · Ctrl+D exit
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1574,9 +1574,9 @@ bots · 4 bots · index 12s ago
           │                                                                                                  │
           │ Ship the release?                                                                                │
           │                                                                                                  │
-          │ options  none                                                                                    │
-          │                                                                                                  │
-          │                                                                                                  │
+          │   1. Approve once                                                                                │
+          │   2. Deny                                                                                        │
+          │   3. Type an answer…                                                                             │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -1597,7 +1597,7 @@ bots · 4 bots · index 12s ago
 
 
 Esc close
-Ctrl+C close · Ctrl+D exit
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, refused
@@ -1613,9 +1613,9 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │ Ship the release?                                                          │
  │                                                                            │
- │ options  none                                                              │
- │                                                                            │
- │                                                                            │
+ │   1. Approve once                                                          │
+ │   2. Deny                                                                  │
+ │   3. Type an answer…                                                       │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1627,8 +1627,8 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 bots: answer-not-approver
-t type · n deny · y approve once · Esc close
-Ctrl+C close · Ctrl+D exit
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1650,9 +1650,9 @@ bots · 4 bots · index 12s ago
           │                                                                                                  │
           │ Ship the release?                                                                                │
           │                                                                                                  │
-          │ options  none                                                                                    │
-          │                                                                                                  │
-          │                                                                                                  │
+          │   1. Approve once                                                                                │
+          │   2. Deny                                                                                        │
+          │   3. Type an answer…                                                                             │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -1672,8 +1672,8 @@ bots · 4 bots · index 12s ago
 
 
 bots: answer-not-approver
-t type · n deny · y approve once · Esc close
-Ctrl+C close · Ctrl+D exit
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, gone
@@ -1704,7 +1704,7 @@ bots · 4 bots · index 12s ago
 
 
 Esc close
-Ctrl+C close · Ctrl+D exit
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1749,7 +1749,7 @@ bots · 4 bots · index 12s ago
 
 
 Esc close
-Ctrl+C close · Ctrl+D exit
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, grant present
@@ -1765,11 +1765,11 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │ Ship the release?                                                          │
  │                                                                            │
- │ options  none                                                              │
+ │   1. Approve once                                                          │
+ │   2. Deny                                                                  │
+ │   3. Type an answer…                                                       │
+ │                                                                            │
  │ grant    kind send · rung kind                                             │
- │                                                                            │
- │                                                                            │
- │                                                                            │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1779,8 +1779,8 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-t type · n deny · y approve once · Esc close
-Ctrl+C close · Ctrl+D exit
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1802,11 +1802,11 @@ bots · 4 bots · index 12s ago
           │                                                                                                  │
           │ Ship the release?                                                                                │
           │                                                                                                  │
-          │ options  none                                                                                    │
+          │   1. Approve once                                                                                │
+          │   2. Deny                                                                                        │
+          │   3. Type an answer…                                                                             │
+          │                                                                                                  │
           │ grant    kind send · rung kind                                                                   │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -1824,8 +1824,8 @@ bots · 4 bots · index 12s ago
 
 
 
-t type · n deny · y approve once · Esc close
-Ctrl+C close · Ctrl+D exit
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Choice overlay, numbered options
@@ -1841,10 +1841,10 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │ Which channel?                                                             │
  │                                                                            │
- │   1  email                                                                 │
- │   2  chat                                                                  │
- │                                                                            │
- │                                                                            │
+ │   1. email                                                                 │
+ │   2. chat                                                                  │
+ │   3. Deny                                                                  │
+ │   4. Type an answer…                                                       │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1855,8 +1855,8 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-n deny · 1-9 pick · Esc close
-Ctrl+C close · Ctrl+D exit
+↑↓ move · 1-9 pick · t type · n deny · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1878,10 +1878,10 @@ bots · 4 bots · index 12s ago
           │                                                                                                  │
           │ Which channel?                                                                                   │
           │                                                                                                  │
-          │   1  email                                                                                       │
-          │   2  chat                                                                                        │
-          │                                                                                                  │
-          │                                                                                                  │
+          │   1. email                                                                                       │
+          │   2. chat                                                                                        │
+          │   3. Deny                                                                                        │
+          │   4. Type an answer…                                                                             │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -1900,8 +1900,8 @@ bots · 4 bots · index 12s ago
 
 
 
-n deny · 1-9 pick · Esc close
-Ctrl+C close · Ctrl+D exit
+↑↓ move · 1-9 pick · t type · n deny · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Palette and help, filtered

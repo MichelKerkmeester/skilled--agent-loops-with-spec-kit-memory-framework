@@ -104,11 +104,31 @@ export function isApprover(stateRoot: string, identity: string, actor: string | 
 }
 
 /**
+ * The roster's verdict on whether a linked chat may start a run for the actor
+ * its link names.
+ *
+ * Only an `approver` may start a run from a chat, the same rule that decides
+ * who may answer from one. `not-approver` and `roster-missing` start nothing,
+ * and the kind is returned so the transport can send the reply that names why.
+ * A missing or damaged roster starts nothing, because a chat has no other
+ * authority to fall back on.
+ *
+ * @param stateRoot - The resolved user-level state root.
+ * @param identity - An `owner/name` identity.
+ * @param actor - The actor the chat's link record names.
+ * @returns The roster's verdict on the actor.
+ */
+export function mayStartFromChat(stateRoot: string, identity: string, actor: string): ApproverCheck {
+  return isApprover(stateRoot, identity, actor);
+}
+
+/**
  * Add an owner or a member to the roster.
  *
  * An owner add replaces a damaged roster, because that verb is how the operator
  * repairs one. Handing the host over keeps the members exactly as they were, so
- * it never promotes or drops anyone.
+ * it never promotes or drops anyone. The roster is read and written under the
+ * links lock, so two roster writes at once both land.
  *
  * @param stateRoot - The resolved user-level state root.
  * @param identity - An `owner/name` identity.
@@ -125,29 +145,34 @@ export function rosterAdd(
   const name = normalizeActor(actor);
   if (name === null) return { ok: false, reason: 'actor-invalid', detail: 'the roster takes a name' };
 
-  const roster = readRoster(stateRoot, identity);
+  return withStateLock<ChannelResult<{ written: boolean }>>(
+    channelLockFile(stateRoot, identity, 'links'),
+    () => {
+      const roster = readRoster(stateRoot, identity);
 
-  if (role === 'owner') {
-    if (roster !== null && roster.owner === name) return { ok: true, value: { written: false } };
-    const next: Roster = {
-      schemaVersion: OPERATORS_SCHEMA_VERSION,
-      owner: name,
-      members: roster === null ? [] : roster.members,
-    };
-    writeStateFile(operatorsFile(stateRoot, identity), next);
-    return { ok: true, value: { written: true } };
-  }
+      if (role === 'owner') {
+        if (roster !== null && roster.owner === name) return { ok: true, value: { written: false } };
+        const next: Roster = {
+          schemaVersion: OPERATORS_SCHEMA_VERSION,
+          owner: name,
+          members: roster === null ? [] : roster.members,
+        };
+        writeStateFile(operatorsFile(stateRoot, identity), next);
+        return { ok: true, value: { written: true } };
+      }
 
-  if (roster === null) return { ok: false, reason: 'channel-roster-missing', detail: 'add an owner first' };
-  if (roster.owner === name || roster.members.includes(name)) return { ok: true, value: { written: false } };
+      if (roster === null) return { ok: false, reason: 'channel-roster-missing', detail: 'add an owner first' };
+      if (roster.owner === name || roster.members.includes(name)) return { ok: true, value: { written: false } };
 
-  const next: Roster = {
-    schemaVersion: OPERATORS_SCHEMA_VERSION,
-    owner: roster.owner,
-    members: [...roster.members, name],
-  };
-  writeStateFile(operatorsFile(stateRoot, identity), next);
-  return { ok: true, value: { written: true } };
+      const next: Roster = {
+        schemaVersion: OPERATORS_SCHEMA_VERSION,
+        owner: roster.owner,
+        members: [...roster.members, name],
+      };
+      writeStateFile(operatorsFile(stateRoot, identity), next);
+      return { ok: true, value: { written: true } };
+    },
+  );
 }
 
 /**
@@ -155,7 +180,8 @@ export function rosterAdd(
  *
  * The owner is refused rather than removed, because a roster with no owner
  * would leave the host with no one to hand it to. Every other member keeps its
- * place in the order.
+ * place in the order. The roster is read and written under the links lock, so
+ * two roster writes at once both land.
  *
  * @param stateRoot - The resolved user-level state root.
  * @param identity - An `owner/name` identity.
@@ -170,20 +196,25 @@ export function rosterRemove(
   const name = normalizeActor(actor);
   if (name === null) return { ok: false, reason: 'actor-invalid', detail: 'the roster takes a name' };
 
-  const roster = readRoster(stateRoot, identity);
-  if (roster === null) return { ok: true, value: { removed: false } };
-  if (roster.owner === name) {
-    return { ok: false, reason: 'channel-roster-owner', detail: `${name} is the owner` };
-  }
-  if (!roster.members.includes(name)) return { ok: true, value: { removed: false } };
+  return withStateLock<ChannelResult<{ removed: boolean }>>(
+    channelLockFile(stateRoot, identity, 'links'),
+    () => {
+      const roster = readRoster(stateRoot, identity);
+      if (roster === null) return { ok: true, value: { removed: false } };
+      if (roster.owner === name) {
+        return { ok: false, reason: 'channel-roster-owner', detail: `${name} is the owner` };
+      }
+      if (!roster.members.includes(name)) return { ok: true, value: { removed: false } };
 
-  const next: Roster = {
-    schemaVersion: OPERATORS_SCHEMA_VERSION,
-    owner: roster.owner,
-    members: roster.members.filter((member) => member !== name),
-  };
-  writeStateFile(operatorsFile(stateRoot, identity), next);
-  return { ok: true, value: { removed: true } };
+      const next: Roster = {
+        schemaVersion: OPERATORS_SCHEMA_VERSION,
+        owner: roster.owner,
+        members: roster.members.filter((member) => member !== name),
+      };
+      writeStateFile(operatorsFile(stateRoot, identity), next);
+      return { ok: true, value: { removed: true } };
+    },
+  );
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -426,8 +457,9 @@ export function startLink(input: StartLinkInput): ChannelResult<{ code: string; 
  * Unlink switches the channel off and removes its chats' links, and keeps the
  * entry so a later link restores its secret name.
  *
- * A pending code and a lockout are left alone, because neither is a link and a
- * lockout that outlived its link is what keeps a guessing chat out.
+ * The channel's pending code is dropped, so a code minted before the unlink can
+ * no longer link a chat. A lockout is left alone, because a lockout that
+ * outlived its link is what keeps a guessing chat out.
  *
  * @param stateRoot - The resolved user-level state root.
  * @param identity - An `owner/name` identity.
@@ -466,7 +498,12 @@ export function unlinkChannel(
         }
         links[key] = record;
       }
-      if (removedLinks > 0) writeLinks(stateRoot, identity, { ...read.value, links });
+      const codes = { ...read.value.codes };
+      const droppedCode = codes[channel] !== undefined;
+      delete codes[channel];
+      if (removedLinks > 0 || droppedCode) {
+        writeLinks(stateRoot, identity, { ...read.value, links, codes });
+      }
       return { ok: true, value: { removedLinks } };
     },
   );

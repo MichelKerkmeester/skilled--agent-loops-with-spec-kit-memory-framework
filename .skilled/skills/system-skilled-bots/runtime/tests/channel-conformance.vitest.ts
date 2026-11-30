@@ -11,6 +11,9 @@
 // key. An undeclared one must return the explicit unsupported result and reach
 // no platform at all. No test opens a socket and no provider is called.
 
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {
@@ -269,4 +272,25 @@ describe('hardening', () => {
     const texts = platform.requests.filter((call) => call.url.endsWith('/sendMessage')).map((call) => String((JSON.parse(call.body) as { text: unknown }).text));
     expect(texts.map((text) => Buffer.byteLength(text, 'utf8'))).toEqual([4096, 904]);
   }, 120_000);
+});
+
+describe('IO-02 every chat transport asks the roster gate before it queues a run', () => {
+  it('calls mayStartFromChat before its one enqueueFromCheckout call, and the terminal does not', () => {
+    // The terminal's actor is the OS user, who is the operator, so only the four chat transports take the gate.
+    for (const name of ['telegram', 'slack', 'whatsapp', 'signal']) {
+      const source = readFileSync(resolve(import.meta.dirname, '..', 'lib', `channel-${name}.ts`), 'utf8');
+      const gate = source.indexOf('mayStartFromChat(options.stateRoot, options.identity, actor)');
+      const enqueue = source.indexOf('enqueueFromCheckout(\n');
+      const address = source.indexOf('botDefined(');
+      expect(gate, name).toBeGreaterThan(-1);
+      expect(address, name).toBeGreaterThan(gate);
+      expect(enqueue, name).toBeGreaterThan(gate);
+      expect(source.split('enqueueFromCheckout(\n').length - 1, name).toBe(1);
+      expect(source.slice(gate, enqueue), name).toContain("replyText = start === 'roster-missing' ? REPLIES.M17() : REPLIES.M24({ actor });");
+    }
+
+    const terminal = readFileSync(resolve(import.meta.dirname, '..', 'lib', 'channel-terminal.ts'), 'utf8');
+    expect(terminal).not.toContain('mayStartFromChat');
+    expect(terminal.split('enqueueFromCheckout(\n').length - 1).toBe(1);
+  });
 });

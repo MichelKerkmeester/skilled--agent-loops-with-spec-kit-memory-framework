@@ -10,6 +10,8 @@ mod common;
 mod lock;
 #[path = "answer_flow/no_write.rs"]
 mod no_write;
+#[path = "answer_flow/prompt_list.rs"]
+mod prompt_list;
 #[path = "answer_flow/quit.rs"]
 mod quit;
 #[path = "answer_flow/refusal.rs"]

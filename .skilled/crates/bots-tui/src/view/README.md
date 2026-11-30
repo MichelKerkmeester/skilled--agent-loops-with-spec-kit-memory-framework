@@ -51,7 +51,7 @@ Below `MIN_COLS` of 24 or `MIN_ROWS` of 8 the shell draws `TOO_SMALL` on a singl
 | `panes.rs` | The body: the Activity, Inbox, Routines and Chat pane bodies, their detail column and the clip helpers | `draw`, `clip` |
 | `banner.rs` | The row above the status row: the count of items waiting on an answer | `draw`, `text`, `open_count`, `inbox_key` |
 | `footer.rs` | The status row and the key lines, built from the key table | `draw`, `draw_status`, `labels`, `key_line`, `status_text`, `SEPARATOR` |
-| `overlay.rs` | The Approval panel: the item, its options, its grant, the typed line and the phase | `draw`, `content`, `field`, `overlay_rect`, `status_text`, `answer_value`, `LABEL_WIDTH` |
+| `overlay.rs` | The Approval panel: the item, its options, its grant, the typed line and the phase | `draw`, `content`, `layout`, `view_size`, `field`, `overlay_rect`, `status_text`, `answer_value`, `ListLayout`, `LABEL_WIDTH` |
 
 `panes::draw` is the only draw function in the folder that returns a value. It answers the number of list lines it built, which the pane budget test reads to prove a long payload costs no more than a short one.
 

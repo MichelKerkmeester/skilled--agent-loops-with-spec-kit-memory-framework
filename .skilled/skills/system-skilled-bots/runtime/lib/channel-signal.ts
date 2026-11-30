@@ -29,7 +29,7 @@ import { TextDecoder } from 'node:util';
 
 import { answerItem } from './answer.js';
 import { answerFromChat } from './channel-approval.js';
-import { pairChat, resolveLink } from './channel-link.js';
+import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
 import { enqueueChannel, listQueueEntries, replyKey } from './channel-queue.js';
 import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, redactToken, REPLIES, writeSeenRecord } from './channel.js';
 import { botDefined, CHAT_SOURCE, cleanMessageText, renderChannelBlock } from './conversation.js';
@@ -445,7 +445,12 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
 
       // An empty message reaches no bot, so it leaves the request and the reply both null.
       if (text.trim() !== '') {
-        if (!addressed || token === '' || !botDefined(options.checkoutRoot, token) || rest.trim() === '') {
+        const start = mayStartFromChat(options.stateRoot, options.identity, actor);
+        if (start !== 'approver') {
+          // An actor the roster no longer names starts no run, so nothing is queued and the chat is told why.
+          // The gate runs before the address check, so the reply is the same for any address.
+          replyText = start === 'roster-missing' ? REPLIES.M17() : REPLIES.M24({ actor });
+        } else if (!addressed || token === '' || !botDefined(options.checkoutRoot, token) || rest.trim() === '') {
           // The reply names neither the address tried nor the bots this host runs.
           replyText = BOT_UNKNOWN_REPLY;
         } else {

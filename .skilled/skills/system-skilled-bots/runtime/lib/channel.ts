@@ -735,7 +735,8 @@ export function releaseListenLease(stateRoot: string, identity: string, channel:
  * prints. None carries bot-authored text, so none needs the secret-literal
  * check. M07 takes the 1-based choice number or the word NO. M12 counts down
  * from 4 to 1. M13 rounds the seconds up and never prints 0. M14 names the
- * linked actor, never a display name.
+ * linked actor, never a display name. M24 names the linked actor the same way,
+ * and it answers a run start where M14 answers an answer.
  */
 export const REPLIES = Object.freeze({
   M07: (f: { choice: string; itemId: string; actor: string }) => `Answer ${f.choice} recorded for item ${f.itemId} by ${f.actor}. The run resumes.`,
@@ -752,6 +753,7 @@ export const REPLIES = Object.freeze({
   M18: (f: { itemId: string; instant: string }) => `Item ${f.itemId} was already answered at ${f.instant} from another surface. Your answer was not recorded.`,
   M19: (f: { itemId: string }) => `Item ${f.itemId} is being answered elsewhere right now. Send your answer again in a few seconds.`,
   M20: (f: { highest: number }) => `Reply with a number from 1 to ${f.highest}, or NO.`,
+  M24: (f: { actor: string }) => `${f.actor} is not an owner or member of this host's roster, so no run was started.`,
 });
 
 /** The id of one reply in the table. */

@@ -44,7 +44,7 @@ The modules split along one axis: what a module is allowed to touch. `cli.rs` is
                      model.rs  payload types
 ```
 
-The diagram follows the control path, not the imports. `state.rs` returns an `Effect`, and `app.rs` hands a fetch, an answer or a chat send to the workers in `data.rs`, which run the bots CLI through `cli.rs`. `app.rs` also calls `view::draw` once per frame, and `state.rs` calls `keys::resolve` for every key press. `event.rs` sends its messages to `app.rs` and reads the pending signal through `terminal::take_signal`. On the import side `state.rs` is the shared base: `data.rs`, `cli.rs`, `model.rs` and `view/` import its types, and `state.rs` imports only `keys.rs`, `model.rs` and `theme.rs`.
+The diagram follows the control path, not the imports. `state.rs` returns an `Effect`, and `app.rs` hands a fetch, an answer or a chat send to the workers in `data.rs`, which run the bots CLI through `cli.rs`. `app.rs` also calls `view::draw` once per frame, and `state.rs` calls `keys::resolve` for every key press. `event.rs` sends its messages to `app.rs` and reads the pending signal through `terminal::take_signal`. On the import side `state.rs` is the shared base: `data.rs`, `cli.rs`, `model.rs` and `view/` import its types, and `state.rs` imports `keys.rs`, `model.rs`, `theme.rs` and `view/overlay.rs`. The reducer needs the prompt's list layout from `view/overlay.rs` (`ListLayout` and `layout`) to tell whether a picked row is in full view and to page the list, so `state.rs` and `view/` import each other.
 
 ---
 
@@ -75,8 +75,8 @@ src/
 | `main.rs` | Passes argv in and the exit code out. | `main` |
 | `lib.rs` | The argument parser, the version line and the run entry. | `CONTRACT`, `Args`, `Options`, `version_line`, `parse_args`, `run`, `main_with` |
 | `app.rs` | The loop that draws a frame and reads the next message. | `App`, `App::new`, `App::sender`, `App::handle`, `App::settle`, `App::draw`, `run` |
-| `state.rs` | The screen state, the message set and the reducer. | `State`, `Msg`, `Effect`, `Payload`, `Remote`, `PaneView`, `Tab`, `Surface`, `PaneState`, `Overlay`, `Palette`, `ChatView`, `ChatMode`, `FailKind`, `Scope`, `update`, `on_key`, `apply`, `refresh`, `on_fetched`, `on_answered`, `context_stack`, `cond` |
-| `keys.rs` | The key table, its contexts and the label each row draws. | `Context`, `Key`, `KeyMatch`, `When`, `FooterLine`, `Row`, `Action`, `Cond`, `SHELL_ROWS`, `LIST_ROWS`, `OVERLAY_ROWS`, `CHAT_ROWS`, `PALETTE_LINES`, `rows`, `resolve`, `row_holds`, `palette_filtered`, `palette_action` |
+| `state.rs` | The screen state, the message set and the reducer. | `State`, `Msg`, `Effect`, `Payload`, `Remote`, `PaneView`, `Tab`, `Surface`, `PaneState`, `Overlay`, `OverlayView`, `Palette`, `ChatView`, `ChatMode`, `FailKind`, `Scope`, `ListRow`, `update`, `on_key`, `apply`, `refresh`, `on_fetched`, `on_answered`, `context_stack`, `cond`, `list_rows`, `row_label`, `wrap` |
+| `keys.rs` | The key table, its contexts and the label each row draws. | `Context`, `Key`, `KeyMatch`, `When`, `FooterLine`, `Row`, `Action`, `Action::PickRow`, `Cond`, `SHELL_ROWS`, `LIST_ROWS`, `OVERLAY_ROWS`, `CHAT_ROWS`, `PALETTE_LINES`, `rows`, `resolve`, `row_holds`, `palette_filtered`, `palette_action` |
 | `theme.rs` | The System and Mono palettes and the glyph table. | `Theme`, `Colors`, `SYSTEM`, `MONO`, `Glyph`, `GLYPHS`, `marker`, `state_color`, `printable` |
 | `model.rs` | The payload shapes and the chat transcript. | `StatusPayload`, `StatusRow`, `ActivityPayload`, `ActivityGroup`, `ActivityRow`, `InboxPayload`, `InboxItem`, `Grant`, `RoutinesPayload`, `Routine`, `Start`, `Transcript`, `Message`, `Role`, `RunState`, `ItemState`, `parse_utc` |
 | `cli.rs` | Runs the bots verbs as child processes, the chat calls included. | `Program`, `verb`, `read`, `chat_transcript`, `answer`, `answer_detached`, `chat_send`, `parse_payload`, `parse_transcript`, `first_line`, `refusal_name` |

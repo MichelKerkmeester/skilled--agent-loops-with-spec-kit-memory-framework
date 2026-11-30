@@ -71,10 +71,10 @@ fn ctrl_c_closes_overlay_and_writes_nothing() {
 fn unbound_key_writes_nothing() {
     flow("af-unbound_key_writes_nothing", "ok", |app, fx| {
         open(app, HELLO);
+        // A digit now picks a row, so 1 is bound and left out here.
         let unbound = [
             Key::Char('x'),
             Key::Char('a'),
-            Key::Char('1'),
             Key::Enter,
             Key::Other,
             Key::Backspace,

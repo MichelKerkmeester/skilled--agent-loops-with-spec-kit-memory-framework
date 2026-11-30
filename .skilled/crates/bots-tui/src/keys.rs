@@ -294,17 +294,36 @@ pub const LIST_ROWS: &[Row] = &[
     },
 ];
 
-/// The overlay's rows: the shortcut keys, the typed line and the two ways out.
+/// The prompt's rows: the list keys, the typed line, the paging keys and the ways out.
 pub const OVERLAY_ROWS: &[Row] = &[
     Row {
         context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Up),
+        when: &[When::NotTyping, When::NotGone, When::NotSending],
+        action: Action::MoveUp,
+        label: "↑↓ move",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Down),
+        when: &[When::NotTyping, When::NotGone, When::NotSending],
+        action: Action::MoveDown,
+        label: "↑↓ move",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Digit,
+        when: &[When::NotTyping, When::NotGone, When::NotSending],
+        action: Action::Pick(0),
+        label: "1-9 pick",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Overlay,
         key: KeyMatch::Exact(Key::Char('t')),
-        when: &[
-            When::NoOptions,
-            When::NotTyping,
-            When::NotGone,
-            When::NotSending,
-        ],
+        when: &[When::NotTyping, When::NotGone, When::NotSending],
         action: Action::EnterText,
         label: "t type",
         line: FooterLine::One,
@@ -328,19 +347,6 @@ pub const OVERLAY_ROWS: &[Row] = &[
         ],
         action: Action::ApproveOnce,
         label: "y approve once",
-        line: FooterLine::One,
-    },
-    Row {
-        context: Context::Overlay,
-        key: KeyMatch::Digit,
-        when: &[
-            When::Options,
-            When::NotTyping,
-            When::NotGone,
-            When::NotSending,
-        ],
-        action: Action::Pick(0),
-        label: "1-9 pick",
         line: FooterLine::One,
     },
     Row {
@@ -374,6 +380,30 @@ pub const OVERLAY_ROWS: &[Row] = &[
         action: Action::Close,
         label: "Esc close",
         line: FooterLine::One,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Enter),
+        when: &[When::NotTyping, When::NotGone, When::NotSending],
+        action: Action::PickRow,
+        label: "Enter pick",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::PageUp),
+        when: &[],
+        action: Action::PageUp,
+        label: "PgUp/PgDn page",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::PageDown),
+        when: &[],
+        action: Action::PageDown,
+        label: "PgUp/PgDn page",
+        line: FooterLine::Two,
     },
     Row {
         context: Context::Overlay,
@@ -706,6 +736,8 @@ pub enum Action {
     ApproveOnce,
     /// Pick the option at this position.
     Pick(u8),
+    /// Pick the prompt row under the cursor.
+    PickRow,
     /// Append a character to the typed line.
     TypeChar(char),
     /// Delete the last character of the typed line.
@@ -1502,7 +1534,7 @@ mod tests {
     /// Every overlay row binds in the overlay context and carries a label the footer can draw.
     #[test]
     fn overlay_bindings_carry_labels() {
-        assert_eq!(OVERLAY_ROWS.len(), 10);
+        assert_eq!(OVERLAY_ROWS.len(), 15);
         for row in OVERLAY_ROWS {
             let key = row.key;
             assert_eq!(row.context, Context::Overlay, "row {key:?}");
@@ -1535,6 +1567,8 @@ mod tests {
                 "Enter send",
                 "Bksp delete",
                 "Esc close",
+                "PgUp/PgDn page",
+                "PgUp/PgDn page",
                 "Ctrl+C close",
                 "Ctrl+D exit"
             ]
@@ -1564,8 +1598,14 @@ mod tests {
             resolve(&stack, &Key::Char('y'), &shortcut),
             Some(Action::ApproveOnce)
         );
-        assert_eq!(resolve(&stack, &Key::Char('1'), &shortcut), None);
-        assert_eq!(resolve(&stack, &Key::Enter, &shortcut), None);
+        assert_eq!(
+            resolve(&stack, &Key::Char('1'), &shortcut),
+            Some(Action::Pick(1))
+        );
+        assert_eq!(
+            resolve(&stack, &Key::Enter, &shortcut),
+            Some(Action::PickRow)
+        );
         assert_eq!(resolve(&stack, &Key::Char('x'), &shortcut), None);
         assert_eq!(resolve(&stack, &Key::Esc, &shortcut), Some(Action::Close));
         assert_eq!(
@@ -1590,7 +1630,10 @@ mod tests {
             Some(Action::Deny)
         );
         assert_eq!(resolve(&stack, &Key::Char('y'), &options), None);
-        assert_eq!(resolve(&stack, &Key::Char('t'), &options), None);
+        assert_eq!(
+            resolve(&stack, &Key::Char('t'), &options),
+            Some(Action::EnterText)
+        );
 
         for cond in [
             Cond {
