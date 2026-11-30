@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.15.0
+version: 1.0.16.0
 ---
 
 # Architecture: system-skilled-bots
@@ -81,7 +81,7 @@ The CLI has 20 verbs (`.skilled/bin/bots.cjs:177`). `main` parses the arguments,
 | `bots disable`, `bots enable`, `bots pause`, `bots resume` | Set or clear a stop switch. `bots enable` also rechecks an installed schedule | Refused | `.skilled/bin/bots.cjs:2325`, `.skilled/bin/bots.cjs:2265` |
 | `bots enqueue` | Queues one run request, or one per bot with a git-hook trigger | Refused | `.skilled/bin/bots.cjs:615` |
 | `bots drain` | Claims every queued request once, runs it and routes the outcome | Refused | `.skilled/bin/bots.cjs:652` |
-| `bots schedule` | Installs or removes a launchd job, or previews a cron bot's fire times in the local zone `[built: routine-clock]` | Refused | `.skilled/bin/bots.cjs:1795` |
+| `bots schedule` | Installs or removes a launchd job, or previews a cron bot's fire times in the local zone `[built: routine-clock]` | Refused | `.skilled/bin/bots.cjs:1810`, `.skilled/bin/bots.cjs:1844` |
 | `bots answer` | Answers a needs-you item and queues the run that continues it | Refused | `.skilled/bin/bots.cjs:686` |
 | `bots skill` | `skill propose` drafts a skill from one finished run | Refused | `.skilled/bin/bots.cjs:716` |
 | `bots chat` | Sends a message to a bot, where each message is one run | A send is refused. `--transcript` is a read and stays open | `.skilled/bin/bots.cjs:755` |
@@ -91,7 +91,7 @@ The CLI has 20 verbs (`.skilled/bin/bots.cjs:177`). `main` parses the arguments,
 | `bots status` | Shows installed bots, last runs, deliveries and open items | `--rebuild` and `--unregister` are refused. The reads stay open | `.skilled/bin/bots.cjs:1833` |
 | `bots inbox` | Lists needs-you items | Open, a read | `.skilled/bin/bots.cjs:2207` |
 | `bots activity` | Groups what every bot is doing | Open, a read | `.skilled/bin/bots.cjs:1886` |
-| `bots routines` | Lists every bot with a routine block | Open, a read | `.skilled/bin/bots.cjs:1932` |
+| `bots routines` | Lists every bot with a routine block | Open, a read | `.skilled/bin/bots.cjs:1992` |
 | `bots ui` | Starts the terminal app | Open. The screen's own writes return through the CLI and are refused there | `.skilled/bin/bots.cjs:2030` |
 
 Three facts hold for every verb:
