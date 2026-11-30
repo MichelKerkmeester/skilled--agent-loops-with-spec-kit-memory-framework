@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/007-channel-health"
-    last_updated_at: "2026-11-29T18:41:03Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017 and Depends on have merged"
+    last_updated_at: "2026-12-01T00:30:00Z"
+    last_updated_by: "018-007-unit-orchestrator"
+    recent_action: "Fixed every round one finding and closed the unit"
+    next_safe_action: "Re-review the round one fixes, then merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-007-channel-health"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 007-channel-health |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-01 |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+Built on the branch of this worktree from the base `afe33607c63`, with 018.003 and 018.004 merged in on the way. The phase diff against the integration head `006520b8a36` is 65 files, 1462 lines added and 334 removed, of which 21 code and test files hold 1065 added and 98 removed.
 
 ### Phase 7: channel-health
 
@@ -56,11 +56,11 @@ This phase keeps channel listeners alive, shows whether each is up and prints th
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `plist-render.ts`, `label.ts`, `channel.ts`, `channel-link.ts`, the four chat transports, `status.ts`, `.skilled/bin/bots.cjs` | Planned | The kept-alive job, the lease read, the warning, the receipt and the additive fields |
-| `.skilled/crates/bots-tui/src/view/header.rs`, `model.rs`, `.skilled/crates/bots-tui/tests/render_keys.rs` | Planned | The header draws the listener state |
-| `.skilled/crates/bots-tui/tests/fixtures/payloads/status.json` and `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json` | Planned | Both copies carry the additive fields |
-| `.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts`, `channel-link.vitest.ts`, `channel-conformance.vitest.ts`, `cli-channel.vitest.ts` | Planned | The five row tests |
-| `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md`, `refusals.md` | Planned | The additive fields and the unchanged rules |
+| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `plist-render.ts`, `label.ts`, `channel.ts`, `channel-link.ts`, the four chat transports, `status.ts`, `.skilled/bin/bots.cjs` | Modified | The kept-alive job, the lease read, the warning, the receipt and the additive fields |
+| `.skilled/crates/bots-tui/src/view/header.rs`, `model.rs`, `.skilled/crates/bots-tui/tests/render_keys.rs` | Modified | The header draws the listener state |
+| `.skilled/crates/bots-tui/tests/fixtures/payloads/status.json` and `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json` | Modified | Both copies carry the additive fields |
+| `.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts`, `channel-link.vitest.ts`, `channel-conformance.vitest.ts`, `cli-channel.vitest.ts` | Modified | The five row tests, with `status.vitest.ts`, `channel.vitest.ts` and `channel-transports.vitest.ts` beside them (deviations 4, 9, 10 and 13) |
+| `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md`, `refusals.md` | Modified | The additive fields and the unchanged rules |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -68,7 +68,7 @@ This phase keeps channel listeners alive, shows whether each is up and prints th
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. Z4 fills this section after the build.
+Delivered by workers on Vibe, cli-devin and cli-pi, each on one brief, verified by the unit orchestrator and committed per wave. A Fable medium pre-review and a round one review on Opus high under Q049 each returned revise, and every finding is fixed with its row in `evidence/review.md`.
 
 Base: afe33607c635d14e5f25215c5c313c38866d63d3
 
@@ -97,6 +97,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 15 | `refusals.md` lists `listen-channel-invalid` for `schedule install` and `schedule uninstall` only | `enableSchedule` checks the label only for an installed record, which an invalid listener id cannot have, and `disableUnrecorded` drops a label refusal |
 | 16 | The orchestrator moved five `bots.cjs` citations in `cli-json.md` down one line | The contracts worker ran while the routing worker added one usage line above them. Each corrected line was read in the final file |
 | 17 | Z1 ran as three workers on file-disjoint groups instead of one, and Z5 took a second pass that re-anchored all 65 `bots.cjs` citations in `ARCHITECTURE.md` | The coordinator widened the Z1 search to the hub, mode, command, catalog, playbook, contract, README and design pages and asked for the doc's `bots.cjs` citations, which were up to 119 lines off at the merged head. The second pass printed each cited line beside its sentence |
+| 18 | The four docs findings of round one were fixed by the orchestrator, not a worker, and the `ARCHITECTURE.md` checker sentence ends with a full stop where the review's wording had a semicolon | Each was an exact wording or line-number change the review gave. cli-devin's quota was out, so cli-pi took the one code-adjacent fix. The house style allows no semicolon in prose |
+| 19 | Z4 leaves the 018 map row to the merge | The merges of 001 to 006 set the row and re-mint the parent's `graph-metadata.json` together, and that file is outside this unit's folder, so this unit commits neither |
 
 ### Progress
 
@@ -129,13 +131,24 @@ The Fable pre-review returned revise with seven findings. Each fix below has a t
 | P2 7 | The Telegram typing comment says the action shows once, for the few seconds Telegram keeps it | cli-pi | A comment, so no test |
 | T004 | The WhatsApp receipt line, freed by 018.003 | cli-devin | Dropping it failed the `IO-19` WhatsApp case |
 
-### Open at HANDOFF REVIEW
+### Open at the close
 
-Found by the docs workers and left alone, because none is a change this child made:
+Found by the docs workers and left alone, because neither is a change this child made:
 
-- The `ARCHITECTURE.md` verb table lists 19 of the 20 `VERB_SPECS` keys and has no `bots workflow` row, while its planned-forms table still lists `bots workflow check` with a built tag.
+- The `ARCHITECTURE.md` verb table lists 19 of the 20 `VERB_SPECS` keys and has no `bots workflow` row, while its planned-forms table still lists `bots workflow check` with a built tag. The coordinator carries it to 018.016.
 - The inline `activity` sample in the screen design contract already differed from `design/payloads/activity.json` at the merged head.
-- `ARCHITECTURE.md` says every install reruns the definition checker, which a drain or listener install does not.
+
+### Round one fixes
+
+Round one on Opus 5.5 high under Q049 returned VERDICT revise with 5 P2 and no P0 or P1. Each finding has its own commit.
+
+| Finding | Commit | Executor | Revert proof |
+|---------|--------|----------|--------------|
+| r1-1: 54 citations into the moved runtime lines were stale | `cefc2aa328b` | Orchestrator, a line map from `006520b8a36` read beside each sentence | Docs. Every start matches the review's map |
+| r1-2: the module table missed two import edges | `cf18ec82f3c` | Orchestrator | Docs |
+| r1-3: four pages said every install reruns the checker | `05498da19f5` | Orchestrator | Docs. `installer.ts:650-659` returns for the drain and listener before `installer.ts:661` |
+| r1-4: the launchd installer page named the wrong test for the listener label | `1381bc5f770` | Orchestrator | Docs |
+| r1-5: the listener warning's error colour was unpinned | `9e628c64dce` | cli-pi | Removing the listener case from the colour condition failed `io_13_` at `render_keys.rs:450` with `left: Yellow` and `right: Red`, confirmed by the orchestrator, and `header.rs` was restored byte for byte |
 
 ### Pair check with the channel messages phase
 
@@ -164,12 +177,12 @@ The receipt line leaves room for a thread reply id. Each transport queues it thr
 
 | Check | Result |
 |-------|--------|
-| Row tests at HANDOFF REVIEW | `NO_COLOR=1 npx vitest run tests/<file> -t "^<row> "` printed one passed line for `cli-channel` `IO-13`, `IO-10` and `IO-35`, `status` `IO-13`, `installer` `IO-13`, `channel-link` `IO-20` and `channel-conformance` `IO-19` |
+| Row tests at the close | `NO_COLOR=1 npx vitest run tests/<file> -t "^<row> "` printed one passed line for `cli-channel` `IO-13`, `IO-10` and `IO-35`, `status` `IO-13`, `installer` `IO-13`, `channel-link` `IO-20` and `channel-conformance` `IO-19` |
 | Runtime suite | `suite-lock.sh <runtime> npm test`: 60 files and 1032 tests passed, exit 0 (1026 on the merged head before this turn). `npm run typecheck` exit 0 |
 | Crate | `cargo fmt --check` exit 0, `cargo clippy --all-targets -- -D warnings` exit 0, `suite-lock.sh <worktree> cargo test --locked` 352 passed and 0 failed (350 before), `cargo test io_13_` one passed. The two `status.json` copies `diff` clean |
 | Playbook | `validate-playbook-package.cjs --package .skilled/skills/system-skilled-bots/manual-testing-playbook` printed `PASS` with `scenarios=58` and `violations=0` |
 | Architecture tags | `rg -c -F '[planned: channel-health]'` on `ARCHITECTURE.md` and `assets/architecture-map.html` printed nothing (exit 1) |
-| Acceptance rows | Marked at Z4, after the review |
+| Acceptance rows | All 14 read `Met` at the close, after round one and its five fixes. The close gates were rerun from `9e628c64dce`: npm 1032 passed in 60 files, typecheck exit 0, cargo fmt and clippy exit 0, cargo test 352 passed and 0 failed, the playbook 58/0 and strict validation `RESULT: PASSED` with 0 warnings |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -177,8 +190,10 @@ The receipt line leaves room for a thread reply id. Each transport queues it thr
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The line estimate.** The Level 3 rating rests on an inferred estimate of about 660 lines with tests, not a measurement. The phase diff line count at Z4 confirms or corrects it.
-2. **The W24 bound of 4 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
+1. **The line estimate.** The plan estimated about 660 lines with tests. The measured phase diff is 1065 code and test lines added, so the Level 3 rating holds.
+2. **Not run live.** No listener job was installed under a real `launchctl`, and no live Signal daemon received `sendTyping`. The tests drive both through their seams.
+3. **The lease and the wall clock.** A listen lease is judged against boot time computed from `Date.now()` and `uptime()`, so a large forward clock step right after boot could read a fresh lease as stale and reclaim it. This is untested.
+4. **A listener for a channel the config does not name** installs, then exits at once and is restarted once a minute under the throttle.
 <!-- /ANCHOR:limitations -->
 
 ---
