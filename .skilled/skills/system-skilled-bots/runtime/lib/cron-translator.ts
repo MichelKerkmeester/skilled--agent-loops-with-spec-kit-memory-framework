@@ -7,7 +7,10 @@
 // of cron's fire set runs an unattended agent on the wrong days, so every
 // cron string either becomes dictionaries that fire exactly as cron would
 // or is refused with a named invariant id. This is the only cron reader in
-// the hub: the checker, the installer and the slot lister read its output.
+// the hub: the checker, the installer, the slot lister and the schedule
+// preview read its output.
+
+import { nextSlots } from './slot-lister.js';
 
 import type { Result } from './repo-config.js';
 
@@ -305,4 +308,62 @@ export function translateCron(expression: string): Result<Translation> {
     entries = entries.flatMap((entry) => values.map((value) => ({ ...entry, [key]: value })));
   }
   return { ok: true, value: { kind: 'calendar', entries } };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. PREVIEW
+// ───────────────────────────────────────────────────────────────────
+
+/** How many fire times a schedule preview lists. */
+export const PREVIEW_SLOT_COUNT = 5;
+
+/** What a schedule preview shows: the cron string, the zone its times are in and the next fire times. */
+export interface SchedulePreview {
+  expression: string;
+  zone: string;
+  slots: Date[];
+}
+
+/** The local time zone name, the zone every calendar slot is read in. */
+export function localZone(): string {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone || 'local';
+}
+
+/**
+ * Preview a cron string's next fire times. A pure read, it writes nothing and
+ * loads no job.
+ *
+ * @param expression - Five-field cron or a macro.
+ * @param after - Exclusive start, the current time by default.
+ * @param count - How many fire times to list.
+ * @returns The trimmed expression, the local zone and the next slots, or the
+ * first refusal met from the translator or the slot lister.
+ */
+export function previewCron(
+  expression: string,
+  after: Date = new Date(),
+  count: number = PREVIEW_SLOT_COUNT,
+): Result<SchedulePreview> {
+  const translation = translateCron(expression);
+  if (!translation.ok) return translation;
+  const listed = nextSlots(translation.value, after, count);
+  if (!listed.ok) return listed;
+  return { ok: true, value: { expression: expression.trim(), zone: localZone(), slots: listed.value } };
+}
+
+const WEEKDAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
+
+/**
+ * Format a slot as local wall-clock text, `YYYY-MM-DD Ddd HH:MM`.
+ *
+ * @param at - The instant to read in the local zone.
+ * @returns The zero-padded date, a three-letter English weekday and the zero-padded time.
+ */
+export function formatSlot(at: Date): string {
+  const year = String(at.getFullYear()).padStart(4, '0');
+  const month = String(at.getMonth() + 1).padStart(2, '0');
+  const date = String(at.getDate()).padStart(2, '0');
+  const hour = String(at.getHours()).padStart(2, '0');
+  const minute = String(at.getMinutes()).padStart(2, '0');
+  return `${year}-${month}-${date} ${WEEKDAY_NAMES[at.getDay()]} ${hour}:${minute}`;
 }

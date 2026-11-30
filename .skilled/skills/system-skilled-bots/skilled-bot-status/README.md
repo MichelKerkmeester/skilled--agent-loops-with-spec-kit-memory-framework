@@ -1,7 +1,7 @@
 ---
 title: "skilled-bot-status"
 description: "Status mode of system-skilled-bots: read installed bots, last runs, deliveries, activity, routines and needs-you items. Read-only."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # skilled-bot-status
@@ -39,7 +39,7 @@ node .skilled/bin/bots.cjs routines --repo <path>
 node .skilled/bin/bots.cjs routines --repo <path> --json
 ```
 
-`bots status` lists every installed bot with its last run and delivery, and the open needs-you items, read from the status index. `--json` returns the same rows as data. `bots activity` groups every bot as needs you, working, scheduled, done, stopped, failed or recurring, and `--json` returns the groups as one document. `bots inbox` lists open and expired needs-you items. `bots routines` lists every bot with a routine block: its start, what it does, its outcome, the switch it reads as and its failure streak, and `--json` returns the rows as one document. The switch reads as fatigued, disabled, completed, paused or enabled, the first that applies, and fatigued means ten failed runs in a row switched the bot off.
+`bots status` lists every installed bot with its last run and delivery, and the open needs-you items, read from the status index. `--json` returns the same rows as data. `bots activity` groups every bot as needs you, working, scheduled, done, stopped, failed or recurring, and `--json` returns the groups as one document. `bots inbox` lists open and expired needs-you items. `bots routines` lists every bot with a routine block: its start, what it does, its outcome, the switch it reads as and its failure streak, and `--json` returns the rows as one document. The switch reads as fatigued, disabled, completed, paused or enabled, the first that applies, and fatigued means the failure stop switched the bot off after `fatigueThreshold` failed runs in a row.
 
 `--rebuild` and `--unregister` write, so this mode never runs them. When the index looks stale, name `bots status --rebuild` as the operator's next step. `--unregister` hides an identity's rows without deleting anything, and it is the operator's call too.
 

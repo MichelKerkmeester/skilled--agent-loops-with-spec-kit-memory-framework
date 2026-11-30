@@ -9,7 +9,7 @@ trigger_phrases:
   - "feature catalog"
   - "recipe gallery"
 last_updated: "2026-11-28"
-version: 1.0.12.0
+version: 1.0.13.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -134,7 +134,7 @@ Installs a cron bot or the queue-drain job as a launchd agent through one prefli
 
 #### Current Reality
 
-Every install reruns its preflight, then renders, lints, boots out, moves, bootstraps and reads back the job in one transaction. Every job pins the state root and identity, and a bot job carries the scheduled-fire marker. The install record pins the bot's executor path, which a scheduled fire puts first on its otherwise bare PATH; the drain job pins every executor the shell resolves for the queued runs it starts. Install and enable approve the bot's definition. A first install stays disabled until `bots enable`. Labels carry the identity, bot id and schedule index. The id `drain` is the per-identity queue-drain job. Install records let status name a stale install that needs a reinstall.
+Every install reruns its preflight, then renders, lints, boots out, moves, bootstraps and reads back the job in one transaction. Every job pins the state root and identity, and a bot job carries the scheduled-fire marker. The install record pins the bot's executor path, which a scheduled fire puts first on its otherwise bare PATH; the drain job pins every executor the shell resolves for the queued runs it starts. Install and enable approve the bot's definition. A first install stays disabled until `bots enable`. Labels carry the identity, bot id and schedule index. The id `drain` is the per-identity queue-drain job. Install records let status name a stale install that needs a reinstall. `bots schedule preview <id>` is a pure read that prints the phrase, the cron, the local zone and the next five fire times, and it refuses `schedule-not-cron` for a start that is not cron or for `drain`.
 
 #### Source Files
 
@@ -300,7 +300,7 @@ Parks a run that needs a human decision as an item under the user-level state ro
 
 #### Current Reality
 
-A child that prints `[NEEDS-DECISION] ` parks: the runner writes one item with the question and options and ends the run at exit 5. Item state is derived on read, and items expire after seven days by default. An open item, a damaged item that may be the bot's or an unlistable folder holds the bot's later runs.
+A child that prints `[NEEDS-DECISION] ` parks: the runner writes one item with the question and options and ends the run at exit 5. Item state is derived on read, and items expire after seven days by default. An open decision item, a damaged item that may be the bot's or an unlistable folder holds the bot's later runs, while a review item and a failure notice hold no bot. The kinds are `decision`, `memory-proposal`, `skill-proposal` and `failure-notice`.
 
 #### Source Files
 
@@ -316,7 +316,7 @@ Records the operator's answer on a needs-you item and queues one resume request 
 
 #### Current Reality
 
-`bots answer` checks the answer for secrets, records it on the item, then enqueues one `resume` request keyed by the item id. A repeated answer stores one request. The resumed run's prompt carries the parked prompt, the question and the answer, with the same spec folder and any kept worktree.
+`bots answer` checks the answer for secrets, records it on the item, then enqueues one `resume` request keyed by the item id. A repeated answer stores one request. A `failure-notice` takes only `dismiss`, which closes it and queues no run. The resumed run's prompt carries the parked prompt, the question and the answer, with the same spec folder and any kept worktree.
 
 #### Source Files
 
@@ -332,7 +332,7 @@ Announces each run's outcome to its declared targets at most once, after the ter
 
 #### Current Reality
 
-Delivery runs after the terminal record and sends to the bot's targets, or its failure targets on a failed run. The shipped channels are `desktop`, `telegram`, `slack`, `signal` and `whatsapp`. `local-only` is a delivery mode that sends nothing. A desktop notice is recorded `attempted` and never `delivered`, and a chat channel queues its notice. A desktop send is claimed before it is made, a chat notice is keyed by its run and channel, and an uncertain result is `unknown` and never retried. No notice carries a command line or an environment value, and a body holding a known secret literal is withheld rather than sent.
+Delivery runs after the terminal record and sends to the bot's targets, or its failure targets on a failed run. A failed run tells its declared targets only on the first failure in a row, and later failures declare nothing, so a run with no asking chat records the no-send entry with the evidence `failure-streak`. A local-only bot's first failure lands in the inbox as a `failure-notice` item. The shipped channels are `desktop`, `telegram`, `slack`, `signal` and `whatsapp`. `local-only` is a delivery mode that sends nothing to a channel. A desktop notice is recorded `attempted` and never `delivered`, and a chat channel queues its notice. A desktop send is claimed before it is made, a chat notice is keyed by its run and channel, and an uncertain result is `unknown` and never retried. No notice carries a command line or an environment value, and a body holding a known secret literal is withheld rather than sent.
 
 #### Source Files
 
@@ -448,11 +448,11 @@ See [`conversations/bot-conversations.md`](conversations/bot-conversations.md) f
 
 #### Description
 
-Lets one block in a BOT.md say what the bot is for, when it starts, whether it acts or only tells and when it is done, with a fifteen-minute cron floor, an until check that decides completion and a stop after ten failed runs.
+Lets one block in a BOT.md say what the bot is for, when it starts, whether it acts or only tells and when it is done, with a fifteen-minute cron floor, an until check that decides completion and a stop at the repository's fatigue threshold, ten failed runs by default.
 
 #### Current Reality
 
-A `routine` block carries five keys: `what`, `starts`, `does`, `until` and `until_check`. `starts` holds exactly one start and becomes the trigger the installer, slot accounting and status read, so a routine beside a `trigger` key is refused `routine-trigger-conflict`. `does: tell` sends nothing and maps to local-only delivery, so a `delivery` key beside it is refused `routine-tell-with-targets`. After a completed run the runner runs `until_check`, and exit 0 records `until.met` true, stamps `untilMetAt` and sets the `completed` switch, while a later run of a completed bot is refused `routine-completed`. A cron start may not fire more often than every 900 seconds, and ten failed runs in a row write one needs-you item, set the `disabled` switch and refuse later runs `routine-fatigued`. `bots routines` lists every bot with a routine block, one tab-separated row each, and `--json` prints the same rows as one document.
+A `routine` block carries five keys: `what`, `starts`, `does`, `until` and `until_check`. `starts` holds exactly one start and becomes the trigger the installer, slot accounting and status read, so a routine beside a `trigger` key is refused `routine-trigger-conflict`. `does: tell` sends nothing and maps to local-only delivery, so a `delivery` key beside it is refused `routine-tell-with-targets`. After a completed run the runner runs `until_check`, and exit 0 records `until.met` true, stamps `untilMetAt` and sets the `completed` switch, while a later run of a completed bot is refused `routine-completed` and the state file also records the last run's id, instant and outcome. A cron start may not fire more often than every 900 seconds, and the repository's `fatigueThreshold` failed runs in a row, ten by default, write one needs-you item asking `This bot failed <n> runs in a row, most often <reason>. Enable it again?`, set the `disabled` switch and refuse later runs `routine-fatigued`. `bots routines` lists every bot with a routine block, one tab-separated row each from the bot id and `what` to `streak <n>`, and `--json` prints the same rows as one document with `nextFireAt`, `lastRun`, `lastFire` and `missed` beside the row fields.
 
 #### Source Files
 
@@ -488,7 +488,7 @@ Draws the bots runtime as one terminal screen with four tabs, reads the CLI's JS
 
 #### Current Reality
 
-`bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` and refuses `ui-unavailable`, `ui-not-built` or `ui-contract-mismatch` before it touches the terminal. The screen reads `status`, `activity`, `inbox` and `routines` through `--json` and opens no state file of its own. Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`, and each data pane draws one of five states: loading, error, empty, rows and stale. `Enter` on the Inbox tab opens an overlay that captures the item id, so a refresh that reorders rows cannot retarget the answer, and the answer is recorded through `bots answer`. The screen draws in a terminal of at least 24 columns and 8 rows, and below either bound it draws one line naming the exit key and nothing else.
+`bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` and refuses `ui-unavailable`, `ui-not-built` or `ui-contract-mismatch` before it touches the terminal. The screen reads `status`, `activity`, `inbox` and `routines` through `--json` and opens no state file of its own. Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`, and each data pane draws one of five states: loading, error, empty, rows and stale. The Routines tab's state line reads `state   <switch> · streak <n> · next <instant|-> · last <outcome|->`, and its detail column names `nextFire`, `lastRun`, `lastFire` and `missed`. `Enter` on the Inbox tab opens an overlay that captures the item id, so a refresh that reorders rows cannot retarget the answer, and the answer is recorded through `bots answer`. The screen draws in a terminal of at least 24 columns and 8 rows, and below either bound it draws one line naming the exit key and nothing else.
 
 #### Source Files
 

@@ -830,3 +830,57 @@ describe('memory proposal answer', () => {
     expect(after[after.length - 1].text).toBe('Prefers ISO dates.');
   });
 });
+
+describe('IO-03 failure notice answer', () => {
+  // An open item of the failure-notice kind, which names a run that has already closed.
+  function failureNotice(world: BotWorld): NeedsYouItem {
+    const now = new Date();
+    const id = newRunId(now);
+    const item: NeedsYouItem = {
+      id,
+      runId: id,
+      botId: 'manual-ok',
+      identity: IDENTITY,
+      question: 'Run 20261125T210204Z-deadbeef failed: the executor exited 1.',
+      options: ['dismiss'],
+      createdAt: now.toISOString(),
+      expiresAt: needsYouExpiry(now, 7),
+      evidence: [],
+      prompt: 'The dispatched prompt.',
+      specFolder: null,
+      answer: null,
+      resumeRequestId: null,
+      kind: 'failure-notice',
+    };
+    const written = writeNeedsYouItem(world.stateRoot, item);
+    if (!written.ok) throw new Error(written.reason);
+    return item;
+  }
+
+  it('records a dismiss and queues no run', () => {
+    const world = botWorld();
+    const item = failureNotice(world);
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'dismiss', env: world.env, surface: 'terminal', actor: 'ada' });
+    expect(answered).toMatchObject({ ok: true, value: { status: 'reviewed', kind: 'failure-notice', itemId: item.id } });
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, item.id);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer?.text).toBe('dismiss');
+    expect(entries(queueOf(world).inbox)).toEqual([]);
+    expect(itemAwaitingResume(world.stateRoot, IDENTITY, 'manual-ok')).toBeNull();
+  }, 60_000);
+
+  it('refuses an answer other than dismiss and leaves the item open', () => {
+    const world = botWorld();
+    const item = failureNotice(world);
+
+    expect(answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'yes', env: world.env, surface: 'terminal', actor: 'ada' })).toEqual({
+      ok: false,
+      reason: 'review-answer-invalid',
+      detail: 'yes',
+    });
+    const open = readNeedsYouItem(world.stateRoot, IDENTITY, item.id);
+    expect(open.ok && needsYouState(open.value)).toBe('open');
+  }, 60_000);
+});

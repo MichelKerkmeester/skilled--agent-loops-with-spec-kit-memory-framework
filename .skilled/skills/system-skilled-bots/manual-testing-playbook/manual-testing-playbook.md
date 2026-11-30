@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.7.0
+version: 1.3.8.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -596,7 +596,7 @@ Verify a routine block renders on the routines verb and its conflicts are refuse
 #### Scenario Contract
 Prompt: `Show me every routine in this repo with what it does and when it runs, then tell me why these two bots are rejected.`
 
-Expected signals: the empty list exits 0, the valid bot renders one row with its summary, `act` and its until, the JSON object carries all eight fields and the two conflicts exit 4 with `definition-malformed` naming `routine-trigger-conflict` and `routine-tell-with-targets`.
+Expected signals: the empty list exits 0, the valid bot renders one row with its what, its summary, `act` and its until, the JSON object carries all twelve fields and the two conflicts exit 4 with `definition-malformed` naming `routine-trigger-conflict` and `routine-tell-with-targets`.
 
 #### Test Execution
 > **Feature File:** [BOT-035](routines/routine-block-renders.md)
@@ -648,7 +648,7 @@ Verify ten consecutive failures fatigue a bot and one enable brings it back.
 #### Scenario Contract
 Prompt: `My bot keeps failing. Show me it stops after ten tries, then turn it back on and show me it runs again.`
 
-Expected signals: the tenth run sets `switch` to `fatigued` with `failureStreak` reading `10`, the inbox lists one item under `pb-fail`, the next run exits 4 with `routine-fatigued`, the enable exits 0 and answers the item, and the row returns to `enabled` with a zero streak.
+Expected signals: the tenth run sets `switch` to `fatigued` with `failureStreak` reading `10`, the inbox lists the first failure's notice and the tenth run's fatigue item under `pb-fail`, the next run exits 4 with `routine-fatigued`, the enable exits 0 and answers the fatigue item, and the row returns to `enabled` with a zero streak.
 
 #### Test Execution
 > **Feature File:** [BOT-039](routines/fatigue-after-ten-failures.md)

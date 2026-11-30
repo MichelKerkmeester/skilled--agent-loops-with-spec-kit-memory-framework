@@ -1,7 +1,7 @@
 ---
 title: "BOT-041 -- The JSON inbox carries eleven fields and hides an answered item until all is asked"
 description: "This scenario proves that `bots inbox --json` prints each open and expired item with its eleven fields, that an answered item is absent until `--all` is passed, and that an item whose expiry has passed reads `expired`."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-041 -- The JSON inbox carries eleven fields and hides an answered item until all is asked
@@ -93,7 +93,7 @@ rm -rf "$W" && unset -f pbots
 
 - Expected: an object with `version` reading `1` and an `items` array holding one row.
 - Expected: `keys:` prints `id,botId,kind,question,state,at,options,createdAt,expiresAt,answer,grants` and `state:` prints `open`.
-- Expected: `kind` reads `null`, because no phase has given the item a review kind.
+- Expected: `kind` reads `null`, because a plain decision carries no review kind.
 
 ### Turn 3 -- an answered item is hidden by default
 

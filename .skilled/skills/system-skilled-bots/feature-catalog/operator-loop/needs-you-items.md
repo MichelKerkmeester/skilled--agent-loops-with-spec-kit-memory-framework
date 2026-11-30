@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot needs a decision"
   - "parked bot run"
   - "NEEDS-DECISION marker"
-version: 1.0.0.2
+version: 1.0.0.3
 ---
 
 # Needs-you items
@@ -15,7 +15,7 @@ version: 1.0.0.2
 
 Parks a run that needs a human decision as an item under the user-level state root, and holds the bot's later runs until it is answered or expires.
 
-An unattended run that needs a human ends instead of waiting, and no process waits for the answer. The item lives where a run can neither forge nor clear one. `bots inbox` lists open and expired items, and `bots answer` continues the run.
+An unattended run that needs a human ends instead of waiting, and no process waits for the answer. The item lives where a run can neither forge nor clear one. `bots inbox` lists open and expired items, and `bots answer` continues the run. A local-only bot's first failure in a row also raises one `failure-notice` item, which tells the operator and waits for no run.
 
 ---
 
@@ -25,7 +25,7 @@ The prompt tells the child to print a `[NEEDS-DECISION] ` line with its question
 
 An item's state (`open`, `answered` or `expired`) is derived from its fields every time it is read and never stored, so it cannot disagree with them. An item expires after the repository's needs-you expiry, seven days by default. An expired item is listed as expired without being rewritten.
 
-An open item holds every later run of its bot, which is refused before dispatch, and a scheduled fire it holds is recorded as held. An item file that does not read also holds the bot unless it still names another bot, and a needs-you folder that cannot be listed holds every bot, because a hold that fails open would let a bot run past a question. The hold lifts once the item is answered or expires.
+An open decision item holds every later run of its bot, which is refused before dispatch, and a scheduled fire it holds is recorded as held. A review item and a failure notice hold no bot. An item file that does not read also holds the bot unless it still names another bot, and a needs-you folder that cannot be listed holds every bot, because a hold that fails open would let a bot run past a question. The hold lifts once the item is answered or expires.
 
 ### Fields
 
@@ -35,9 +35,9 @@ An open item holds every later run of its bot, which is refused before dispatch,
 
 `grants.scope`, `grantedBy` and `grantedAt` are null while the item is open. The answer writes them in the same write as the answer itself, so `grants.scope` always equals `answer.scope`, `grantedBy` equals `answer.by` and `grantedAt` equals `answer.answeredAt`.
 
-An item written before the field existed reads `grants: null` and still lists. Every writer of an item fills it: the needs-you gate, the memory-proposal branch, the fatigue item and the answer.
+An item written before the field existed reads `grants: null` and still lists. Every writer of an item fills it: the needs-you gate, the memory-proposal branch, the fatigue item, the failure notice and the answer.
 
-The item's own `kind` is a different vocabulary, one of `decision`, `memory-proposal` or `skill-proposal`, so a reader that means the action says `grants.kind`.
+The item's own `kind` is a different vocabulary, one of `decision`, `memory-proposal`, `skill-proposal` or `failure-notice`, so a reader that means the action says `grants.kind`. A `failure-notice` tells the operator a local-only bot's run failed, holds no bot and is answered only by `dismiss`.
 
 ---
 

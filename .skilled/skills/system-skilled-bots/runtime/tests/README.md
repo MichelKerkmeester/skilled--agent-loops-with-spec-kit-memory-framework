@@ -51,15 +51,15 @@ tests/
 | File | Responsibility |
 |---|---|
 | `definition.vitest.ts` | Worked BOT.md shapes, rejected definitions, isolation resolution, the author template, executor bounds and the event start. |
-| `repo-config.vitest.ts` | `readRepoConfig` defaults and named refusals. |
+| `repo-config.vitest.ts` | `readRepoConfig` defaults, the `fatigueThreshold` key with its default of 10 and named refusals. |
 | `identity.vitest.ts` | The shared resolver shape, `identityGuard`, two checkouts of one origin and `identityKey`. |
 | `identity-refusal.vitest.ts` | A repository with no remote and no declared identity cannot enqueue and writes nothing. |
 | `state-root.vitest.ts` | `userStateRoot`, the user-level layout, run folders and placement guards. |
 | `approval.vitest.ts` | Unattended runs refuse a bot nobody approved and a `BOT.md` or bots config changed since approval, never run a planted precheck and run again once a manual run approves the change. |
 | `run-record.vitest.ts` | Record validation, the `awaiting-decision` exit and worktree evidence. |
 | `switches.vitest.ts` | The disable and pause stop files. |
-| `needs-you.vitest.ts` | Needs-you item validation and derived state. |
-| `cron-translator.vitest.ts` | Cron field forms expanded to calendar dictionaries, with each refusal asserted by id. |
+| `needs-you.vitest.ts` | Needs-you item validation, derived state and the `failure-notice` kind that holds no bot. |
+| `cron-translator.vitest.ts` | Cron field forms expanded to calendar dictionaries with each refusal asserted by id, plus the preview of a cron string's next five fire times in its zone. |
 | `slot-lister.vitest.ts` | Slot listing under a fixed time zone across both daylight-saving changes of 2026, checked against a minute-by-minute cron walk. |
 | `slot-accounting.vitest.ts` | Grace windows, lateness classes and skipped-slot summaries on records the runner writes. |
 | `label.vitest.ts` | Bot labels, drain labels and the refusal to parse foreign labels. |
@@ -69,14 +69,14 @@ tests/
 | File | Responsibility |
 |---|---|
 | `runner.vitest.ts` | Manual runs, refusals before dispatch, a timed-out precheck ended with its whole process group, stops during dispatch, needs-you decisions and lineage cleanup. |
-| `cli-run.vitest.ts` | `bots run --schedule-index` is a usage error unless the scheduled-fire marker is set, the job values stay out of the child and the precheck, and the run usage text names both the shared checkout and the worktree. |
+| `cli-run.vitest.ts` | `bots run --schedule-index` is a usage error unless the scheduled-fire marker is set, the job values stay out of the child and the precheck, and the run usage text names both the shared checkout and the worktree. It also runs the routines text row, the routines clock payload and `bots schedule preview` with its five slots, its fewer-than-five line and its `schedule-not-cron` exit. |
 | `runner-hardening.vitest.ts` | A run that throws or cannot record its result ends with one record and a released lease, and an unreadable needs-you item holds the bot without dispatch. |
 | `runner-kill.vitest.ts` | A run killed mid-dispatch holds its lease while alive, then is reclaimed and closed as unknown once its owner is gone. |
 | `dispatch.vitest.ts` | The secret-literal detector, the bot prompt, the decision marker parser and the final answer reader. |
 | `posture.vitest.ts` | The posture matrix over executor kinds. |
 | `result-ledger.vitest.ts` | Result events through the append gateway, stored once per key. |
 | `isolation.vitest.ts` | Worktree placement, removal, a tree kept for gitignored changes, worktree runs through the runner and a parked worktree run with its resume. |
-| `delivery.vitest.ts` | Target resolution and the desktop channel, sent to a stub that counts calls. |
+| `delivery.vitest.ts` | Target resolution, the one notice a failure streak gets, the fatigue threshold reached through a run and the desktop channel sent to a stub that counts calls. |
 
 ### Request Pipeline
 
@@ -90,7 +90,7 @@ tests/
 | `race.vitest.ts` | Two drain processes released together against one request leave exactly one run. |
 | `queued-run.vitest.ts` | A drained request's prompt reaches the run, and the runner writes its record once. |
 | `resume.vitest.ts` | Resume requests keyed by the needs-you item, drained like any request, and scheduled or queued runs held while an answered item waits for its resume. |
-| `answer.vitest.ts` | `bots answer` records the answer before one resume request, and items can expire. |
+| `answer.vitest.ts` | `bots answer` records the answer before one resume request, refuses any answer but `dismiss` on a failure notice, and items can expire. |
 
 ### Installer, Status and Checker
 
@@ -98,7 +98,7 @@ tests/
 |---|---|
 | `installer.vitest.ts` | The install transaction, the disabled default, preflight with its `registered-roots-unreadable` refusal, uninstall, the drain job, the pinned state root and identity, the approval install and enable write, and job environments resolved from other shells. |
 | `status-index.vitest.ts` | Index build and rebuild parity, retention bounds and what retention never deletes. |
-| `status.vitest.ts` | Reading `launchctl print`, every row state, needs-you rows, the reinstall flag and unregister. |
+| `status.vitest.ts` | Reading `launchctl print`, every row state, needs-you rows, the routine next fire, the reinstall flag and unregister. |
 | `bot-check.vitest.ts` | Runs `../../scripts/bot-check.cjs` on a temp copy of every fixture under `../../scripts/fixtures/` and checks one defect per hard invariant, a folder that differs from its bot id included, and the workflow fixtures with their seven hard ids and two advisories. |
 | `post-commit-leg.test.sh` | Commits through the real post-commit hook in temp repositories and counts what lands in the watched folder of a temp state root. Vitest does not collect it. |
 
@@ -147,7 +147,7 @@ tests/
 |---|---|
 | `apps.vitest.ts` | The apps declaration and its refusals, resolution against the UTCP config, the filtered file written into the run folder and the worktree root with its restore, the record, the child environment and the `apps-refused` and `apps-unenforceable` refusals. |
 | `routine.vitest.ts` | The routine block, the trigger rendered from the first start, the fifteen-minute floor, the `does` to delivery mapping and each parse refusal by name and the event start. |
-| `routine-state.vitest.ts` | The state file at mode 0600, the `until` outcome, the fatigue streak and its one item, a refusal with no failure class, runs counted only after `enabledAt` and the repair of an interrupted write. |
+| `routine-state.vitest.ts` | The state file at mode 0600, the `until` outcome, the fatigue streak and its one item, the repository threshold and the question that names the most frequent reason, the last run the file records, a refusal with no failure class, runs counted only after `enabledAt`, the streak read from one records listing and the repair of an interrupted write. |
 | `workflow.vitest.ts` | The workflow file shape and its refusals, the cross-file step check, the `bots workflow check` verb with its exit codes and `--json` document, and the precheck gate that starts no run. |
 | `cli-ui.vitest.ts` | `bots ui` handing the screen binary the resolved repo and the Skilled tree, passing its exit code through, `--mono` under `NO_COLOR`, `--ascii`, the `ui-unavailable`, `ui-not-built` and `ui-contract-mismatch` refusals and the unknown-option exit. |
 

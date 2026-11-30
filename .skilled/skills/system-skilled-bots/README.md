@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-bots"
   - "skilled bots hub"
   - "headless bots"
-version: 1.0.11.0
+version: 1.0.12.0
 ---
 
 # system-skilled-bots
@@ -37,7 +37,7 @@ The runtime ships more than the four verbs the modes are named for. Each surface
 
 - **Status** opens the terminal screen with `bots ui`, a live surface over the same reads that can also answer a needs-you item.
 - **Status** reads the activity report with `bots activity`, which groups every bot as needs you, working, scheduled, done, stopped, failed or recurring.
-- **Status** lists routines with `bots routines`: each bot's start, what it does, its outcome, the switch it reads as and its failure streak.
+- **Status** lists routines with `bots routines`: each bot's purpose, its start, what it does, its outcome, the switch it reads as, its failure streak and, under `--json`, its next fire, last run, last fire and missed slots.
 - **Run** writes memory with `bots remember`, one fact at a time to the shared file or to a bot's own.
 - **Run** turns a finished run into a skill proposal with `bots skill propose`, a draft `SKILL.md` the operator confirms or rejects through one needs-you item.
 - **Run** keeps a conversation with `bots chat`, one append-only file per thread, where each message is one run.
@@ -54,7 +54,7 @@ The runtime ships more than the four verbs the modes are named for. Each surface
 |---|---|---|---|
 | `skilled-bot-creation/` | workflow | Write or edit a `BOT.md` from the template or a recipe, including its routine block, its `apps` list, its `skills` list and its `secrets` names. The check runs under `/doctor:bots` | [`README.md`](./skilled-bot-creation/README.md) |
 | `skilled-bot-execution/` | workflow | Run a bot, queue or drain runs, answer a needs-you item, write memory, propose a skill, hold a conversation and link a chat channel | [`README.md`](./skilled-bot-execution/README.md) |
-| `skilled-bot-scheduling/` | workflow | Install or remove a schedule, and enable, disable, pause or resume a bot | [`README.md`](./skilled-bot-scheduling/README.md) |
+| `skilled-bot-scheduling/` | workflow | Preview, install or remove a schedule, and enable, disable, pause or resume a bot | [`README.md`](./skilled-bot-scheduling/README.md) |
 | `skilled-bot-status/` | workflow | Read status, the activity report, routines, last runs, deliveries and the needs-you inbox, then open the terminal screen | [`README.md`](./skilled-bot-status/README.md) |
 
 The tie-break order is status, create, schedule, then run, so a request that names two modes reads before it acts.

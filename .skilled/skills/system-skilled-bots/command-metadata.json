@@ -102,8 +102,8 @@
   {
     "command": "/bots:schedule",
     "ownerMode": "skilled-bot-scheduling",
-    "description": "Install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot. :auto/:confirm.",
-    "argumentHint": "<install|uninstall|enable|disable|pause|resume> <bot-id> [--repo <path>] [--full-access] [:auto|:confirm]",
+    "description": "Preview, install or remove a cron bot's schedule, or enable, disable, pause or resume a bot. :auto/:confirm.",
+    "argumentHint": "<preview|install|uninstall|enable|disable|pause|resume> <bot-id> [--repo <path>] [--full-access] [:auto|:confirm]",
     "mutating": "mutates",
     "gate3_location": "a launchd agent under ~/Library/LaunchAgents and control state under the user-level state root",
     "ask_first": [
@@ -111,10 +111,11 @@
       "outside-repo"
     ],
     "userIntent": {
-      "job": "I want a cron bot on its launchd schedule, held or released, or taken off it.",
+      "job": "I want to preview a cron bot's fire times, or put it on its launchd schedule, held or released, or take it off.",
       "ownedSignals": [
         "schedule a bot",
         "bot schedule",
+        "preview a bot schedule",
         "pause the bot"
       ]
     },

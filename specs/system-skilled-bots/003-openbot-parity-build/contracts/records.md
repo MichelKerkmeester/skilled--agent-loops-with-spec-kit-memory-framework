@@ -52,14 +52,14 @@ Thirteen keys ship today. Four phases add six more: 001 lands `kind` as a key, 0
 | `specFolder` | string | yes, an unbound run | today | today | required |
 | `answer` | object, section 2 | yes, until answered | today, `by` and `scope` 001 | today | required |
 | `resumeRequestId` | string | yes, until the resume is queued | today | today | required |
-| `kind` | string: `decision`, `memory-proposal`, `skill-proposal` | yes, read as `decision` | 005 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "Shared Records"] | 001 as a key [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, section "Files to Change"], values 005 and 009 | `decision` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] |
+| `kind` | string: `decision`, `memory-proposal`, `skill-proposal`, `failure-notice` | yes, read as `decision` | 005 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "Shared Records"], `failure-notice` 018.004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/spec.md, REQ-001] | 001 as a key [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, section "Files to Change"], values 005, 009 and 018.004 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:38] | `decision` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] |
 | `proposalType` | string: `user`, `general`, `feedback`, `reference` | yes, on every item whose `kind` is not `memory-proposal` | 005 | 005 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-007] | `null` |
 | `proposalFact` | string, at most 400 characters | yes, as `proposalType` | 005 | 005 | `null` |
 | `proposalBotId` | string, the bot the fact is for | yes, as `proposalType` | 005 | 005 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-009] | `null` |
 | `grants` | object, section 3 | yes, an item written before 006 | 006 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "Shared Records"] | 006 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-001] | `null` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-008] |
 | `conversationId` | string, a safe segment | yes, a run that came from no conversation | 010 | 010 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, section "Files to Change", row `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts`] | `null` |
 
-Two reading rules for `kind`, both binding. `bots inbox --json` prints the stored value, so a stored `null` or an absent key prints `null` and the screen draws it as `decision`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-003] Every runtime filter (`holdForBot`, `itemAwaitingResume`, the review seam) reads `null` and absent as `decision`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-009]
+Two reading rules for `kind`, both binding. `bots inbox --json` prints the stored value, so a stored `null` or an absent key prints `null` and the screen draws it as `decision`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-003] Every runtime filter (`holdForBot`, `itemAwaitingResume`, the review seam) reads `null` and absent as `decision`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-009] A `failure-notice` is a review kind that holds no bot and needs no resume: it is raised once for a local-only bot on the first failure in a row with the question `Bot <id> failed with <reason> in run <runId>. Reply dismiss once you have looked.` and takes `dismiss` as its only answer, so an answer queues no run. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:582] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:222-230]
 
 Two keys named `kind` sit in one item and do not share a vocabulary. `kind` is the review kind above. `grants.kind` is the action kind in section 3. A reader that means the action says `grants.kind`. The status report's row `kind` (`bot`, `needs-you`) and the request's `kind` are a third and a fourth vocabulary in other records.
 
@@ -258,16 +258,19 @@ File: `<identity>/routines/<botId>.json`, owner-only, written by temp file and r
 |-----|------|------|-------|-------|-----------------|
 | `schemaVersion` | integer `1` | no | 002 | 002 | `1` |
 | `untilMetAt` | string, ISO 8601 UTC | yes, until `until_check` exits 0 | 002 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-004] | 002 | `null` |
-| `fatiguedAt` | string, ISO 8601 UTC | yes, until the tenth failure | 002 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-006] | 002 | `null` |
+| `fatiguedAt` | string, ISO 8601 UTC | yes, until the failure that reaches the threshold, `fatigueThreshold` in `bots/config.json`, 10 by default | 002 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-006] | 002 | `null` |
 | `fatigueItemId` | string, the fatigue item's id | yes, as `fatiguedAt` | 002 | 002 | `null` |
 | `enabledAt` | string, ISO 8601 UTC, written by `bots enable` | yes, a bot never re-enabled | 002, per D9 in `decisions.md` | 002 | `null`, so every run counts |
+| `lastRunId` | string, the run id of the newest run whose terminal record was written | yes, until the first recorded run | 018.004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/spec.md, REQ-002] | 018.004 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:51-67] | `null` |
+| `lastRunAt` | string, ISO 8601 UTC, the instant that run was dispatched | yes, as `lastRunId` | 018.004 | 018.004 | `null` |
+| `lastRunOutcome` | string: `completed`, `failed`, `refused`, `awaiting-decision` | yes, as `lastRunId` | 018.004 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:45] | 018.004 | `null` |
 
-The failure streak counts only runs whose `dispatch.dispatchedAt` is later than `enabledAt`. `bots enable` writes `enabledAt` and clears `fatiguedAt` and `fatigueItemId`.
+The failure streak counts only runs whose `dispatch.dispatchedAt` is later than `enabledAt`. `bots enable` writes `enabledAt` and clears `fatiguedAt` and `fatigueItemId`. A refusal whose class is null never becomes the last run, because no child ran, and an older run never replaces a newer one, so the comparison is on the dispatched instant. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:257-271]
 
 Sample (`fixtures/routine-state.json`):
 
 ```json
-{ "schemaVersion": 1, "untilMetAt": null, "fatiguedAt": null, "fatigueItemId": null, "enabledAt": "2026-11-25T09:00:00.000Z" }
+{ "schemaVersion": 1, "untilMetAt": null, "fatiguedAt": null, "fatigueItemId": null, "enabledAt": "2026-11-25T09:00:00.000Z", "lastRunId": null, "lastRunAt": null, "lastRunOutcome": null }
 ```
 
 ---

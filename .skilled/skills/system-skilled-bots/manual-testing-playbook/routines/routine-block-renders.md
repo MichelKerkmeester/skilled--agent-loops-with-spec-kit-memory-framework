@@ -1,7 +1,7 @@
 ---
 title: "BOT-035 -- A routine block renders on the routines verb and its conflicts are refused"
 description: "This scenario proves that `bots routines` and `bots routines --json` list every bot carrying a routine block with its what, its parsed start, its does, its until and its switch, and that a routine beside a trigger and a tell beside a delivery target are each refused by name."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-035 -- A routine block renders on the routines verb and its conflicts are refused
@@ -26,7 +26,7 @@ A routine is the one place a bot says when it runs and what done means, so a sec
 - Real user request: `Show me every routine in this repo with what it does and when it runs, then tell me why these two bots are rejected.`
 - Prompt: `Show me every routine in this repo with what it does and when it runs, then tell me why these two bots are rejected.`
 - Expected execution process: ask for routines in an empty checkout, add a valid routine bot, read the plain and JSON output, add the two conflicting bots, run each, then read the list again.
-- Expected signals: the empty list exits 0, the valid bot renders one row with its summary, `act` and its until, the JSON object carries all eight fields and the two conflicts exit 4 with `definition-malformed` naming `routine-trigger-conflict` and `routine-tell-with-targets`.
+- Expected signals: the empty list exits 0, the valid bot renders one row with its what, its summary, `act` and its until, the JSON object carries all twelve fields and the two conflicts exit 4 with `definition-malformed` naming `routine-trigger-conflict` and `routine-tell-with-targets`.
 - Desired user-visible outcome: the operator sees one routine listed with everything they need to read it, and two bots rejected with a name they can act on.
 - Pass/fail: PASS if the list renders every field and both conflicts are refused by name with exit 4. FAIL if a field is missing, a conflict exits 0 or a refused bot joins the list.
 
@@ -92,13 +92,13 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 2 -- the valid routine renders one row
 
-- Expected: one tab-separated row naming `pb-digest`, a summary phrase such as `weekdays 09:00`, `act`, its until text, `-` for `untilMetAt`, `enabled` and `streak 0`.
+- Expected: one tab-separated row naming `pb-digest`, its what `Summarize the commits merged since the last run.`, a summary phrase such as `weekdays 09:00`, `act`, its until text, `-` for `untilMetAt`, `enabled` and `streak 0`.
 - Expected: `exit=0`.
 
 ### Turn 3 -- the JSON row carries every field
 
-- Expected: one object `{"version": 1, "routines": [...]}` whose single row carries `botId`, `what`, `starts`, `does`, `until`, `untilMetAt`, `failureStreak` and `switch`.
-- Expected: `starts` holds one entry with the parsed trigger and a `summary`, `does` reads `act`, `untilMetAt` reads `null`, `failureStreak` reads `0` and `switch` reads `enabled`.
+- Expected: one object `{"version": 1, "routines": [...]}` whose single row carries `botId`, `what`, `starts`, `does`, `until`, `untilMetAt`, `failureStreak`, `nextFireAt`, `lastRun`, `lastFire`, `missed` and `switch`.
+- Expected: `starts` holds one entry with the parsed trigger and a `summary`, `does` reads `act`, `untilMetAt` reads `null`, `failureStreak` reads `0`, `nextFireAt`, `lastRun`, `lastFire` and `missed` read `null` because no schedule is installed and no run has fired, and `switch` reads `enabled`.
 
 ### Turn 4 -- a routine beside a trigger is refused
 
@@ -119,8 +119,8 @@ rm -rf "$W" && unset -f pbots
 ### Expected
 
 - `exit=0` on both verbs in an empty checkout.
-- One row with the summary, `act` and the until.
-- Eight fields on the JSON row, with `untilMetAt` null and `failureStreak` zero.
+- One row with the what, the summary, `act` and the until.
+- Twelve fields on the JSON row, with `untilMetAt` null and `failureStreak` zero.
 - `bots: pb-both refused before dispatch (definition-malformed): routine-trigger-conflict` and `exit=4` on turn 4.
 - `bots: pb-tell refused before dispatch (definition-malformed): routine-tell-with-targets` and `exit=4` on turn 5.
 - One row on turn 6, unchanged.

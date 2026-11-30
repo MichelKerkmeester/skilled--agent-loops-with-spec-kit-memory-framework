@@ -54,6 +54,8 @@ export interface RepoConfig {
   gitHookTrigger: boolean;
   needsYou: NeedsYouConfig;
   retention: RetentionConfig;
+  /** How many failed runs in a row switch a routine bot off. */
+  fatigueThreshold: number;
   /**
    * Checkout-relative paths a bot worktree links from the main checkout,
    * replacing the launcher's default list. Absent when the file does not set it.
@@ -96,6 +98,9 @@ export const DEFAULT_RETENTION: Readonly<RetentionConfig> = Object.freeze({
 /** The needs-you expiry used when a repository declares none. */
 export const DEFAULT_NEEDS_YOU: Readonly<NeedsYouConfig> = Object.freeze({ expiryDays: 7 });
 
+/** How many failed runs in a row switch a routine bot off when a repository declares no threshold. */
+export const DEFAULT_FATIGUE_THRESHOLD = 10;
+
 const TOP_LEVEL_KEYS = new Set([
   'allowedExecutorKinds',
   'stateRoot',
@@ -104,6 +109,7 @@ const TOP_LEVEL_KEYS = new Set([
   'gitHookTrigger',
   'needsYou',
   'retention',
+  'fatigueThreshold',
   'worktreeSharedPaths',
   'skilledTree',
 ]);
@@ -122,6 +128,7 @@ export function defaultRepoConfig(): RepoConfig {
     gitHookTrigger: false,
     needsYou: { ...DEFAULT_NEEDS_YOU },
     retention: { ...DEFAULT_RETENTION },
+    fatigueThreshold: DEFAULT_FATIGUE_THRESHOLD,
   };
 }
 
@@ -215,6 +222,11 @@ export function parseRepoConfig(raw: unknown): Result<RepoConfig> {
     const block = readPositiveIntegerBlock('retention', raw.retention, DEFAULT_RETENTION);
     if (!block.ok) return block;
     config.retention = block.value;
+  }
+
+  if ('fatigueThreshold' in raw) {
+    if (!isPositiveInteger(raw.fatigueThreshold)) return invalid('fatigueThreshold', 'expected a positive integer');
+    config.fatigueThreshold = raw.fatigueThreshold;
   }
 
   // Shape only here: whether each entry resolves is the isolation module's
