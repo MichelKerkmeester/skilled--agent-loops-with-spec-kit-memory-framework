@@ -11,7 +11,9 @@
 // The request id is derived from the bot and the key, so a re-sent event
 // names the request that is already queued. An event's fields reach a prompt
 // only through renderEventFields, which renders the fields an allow-list
-// names and drops every other one.
+// names and drops every other one. An event start's filter is read here too,
+// by eventMatchesStart, so every producer that takes an event uses one rule
+// for which event a start takes.
 
 import { createHash } from 'node:crypto';
 import { isAbsolute } from 'node:path';
@@ -268,4 +270,65 @@ export function renderEventFields(fields: EventFields, allowList: readonly strin
     lines.push(`${name}: ${text}`);
   }
   return lines.join('\n');
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. EVENT START
+// ───────────────────────────────────────────────────────────────────
+
+/** A dotted path into an event: one to eight segments of letters, digits, underscores or hyphens. */
+export const EVENT_FIELD_PATH_PATTERN = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+){0,7}$/;
+
+/** The one field of an event that must equal a value for an event start to take it. */
+export interface EventField {
+  path: string;
+  equals: string;
+}
+
+/** The filter an event start declares: the event types it takes and at most one field that must equal a value. */
+export interface EventFilter {
+  events: readonly string[];
+  field: EventField | null;
+}
+
+/**
+ * Read one dotted path from an event payload. A numeric segment indexes an
+ * array, and every other segment reads an own property of an object, so an
+ * inherited property never matches.
+ *
+ * @param payload - The event as the provider sent it.
+ * @param path - A path that matches `EVENT_FIELD_PATH_PATTERN`.
+ * @returns The value at the path, or undefined when the path does not match the pattern or does not resolve.
+ */
+export function readEventPath(payload: unknown, path: string): unknown {
+  if (!EVENT_FIELD_PATH_PATTERN.test(path)) return undefined;
+  let current: unknown = payload;
+  for (const segment of path.split('.')) {
+    if (Array.isArray(current)) {
+      if (!/^\d+$/.test(segment)) return undefined;
+      current = current[Number(segment)];
+    } else if (isPlainObject(current) && Object.prototype.hasOwnProperty.call(current, segment)) {
+      current = current[segment];
+    } else {
+      return undefined;
+    }
+  }
+  return current;
+}
+
+/**
+ * Whether one event matches an event start's filter: its type is one the
+ * start lists, and the start's field, when it declares one, holds exactly the
+ * string it names. A matched event reaches a run only as a queued request
+ * whose source is the start's source.
+ *
+ * @param filter - The event start's types and field.
+ * @param eventType - The event type the provider named.
+ * @param payload - The event as the provider sent it.
+ * @returns True when the event matches.
+ */
+export function eventMatchesStart(filter: EventFilter, eventType: string, payload: unknown): boolean {
+  if (!filter.events.includes(eventType)) return false;
+  if (filter.field === null) return true;
+  return readEventPath(payload, filter.field.path) === filter.field.equals;
 }

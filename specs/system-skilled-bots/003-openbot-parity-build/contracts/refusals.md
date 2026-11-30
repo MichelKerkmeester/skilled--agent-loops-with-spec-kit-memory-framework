@@ -264,6 +264,27 @@ The details read:
 
 The CLI resolves the tree from `--skilled-tree` first, then the `skilledTree` key in `bots/config.json`, then its default. [SOURCE: .skilled/bin/bots.cjs:522-527] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:230-233]
 
+### 3.13 The declared workflows phase of the improvements build
+
+The event start adds three definition refusals and the workflow file adds nine checker findings. None is a run refusal, so none joins `REFUSAL_CAUSES`.
+
+| Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
+|------|-------|-------|------|------------------|--------|
+| `routine-event-source-unknown` | Definition parse | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:188] |
+| `trigger-events-invalid` | Definition parse | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:197] |
+| `trigger-field-invalid` | Definition parse | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:201-209] |
+| `workflow.file-invalid` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:74] |
+| `workflow.duplicate-id` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:75] |
+| `workflow.step-bot-unknown` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:76] |
+| `workflow.step-precheck-mismatch` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:77] |
+| `workflow.needs-unknown` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:78] |
+| `workflow.needs-cycle` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:79] |
+| `workflow.event-source-unknown` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:80] |
+| `workflow.quarantined-events` | Checker advisory | - | 0 as WARN, 1 under `--strict` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:89] |
+| `workflow.seen-folder-large` | Checker advisory | - | 0 as WARN, 1 under `--strict` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:89] |
+
+Inside a routine, `routine-event-source-unknown` keeps its own name where every other start defect reads `routine-field-invalid`, and a top-level `trigger` gives the same name.
+
 ---
 
 ## 4. THE REGISTRY AFTER THE PACKET

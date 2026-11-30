@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 
 import { translateCron } from '../lib/cron-translator.js';
 import { parseDefinition, parseTrigger } from '../lib/definition.js';
+import { buildRequest, eventMatchesStart, readEventPath } from '../lib/request-record.js';
 import { checkRoutineFloor, describeStart, parseRoutine, renderTrigger, routineDelivery } from '../lib/routine.js';
 import { schedulePeriodSeconds } from '../lib/slot-accounting.js';
 
@@ -91,5 +92,53 @@ describe('routine block', () => {
     for (const [name, result] of cases) {
       expect(result, name).toMatchObject({ ok: false, reason: name });
     }
+  });
+});
+
+describe('WF-07 event start', () => {
+  const START = { kind: 'event', source: 'clickup', events: ['taskStatusUpdated'], field: { path: 'history_items.0.after.status', equals: 'code review' } };
+  const PAYLOAD = {
+    event: 'taskStatusUpdated',
+    task_id: 'task-1',
+    webhook_id: 'hook-1',
+    history_items: [{ id: 'hist-9', field: 'status', before: { status: 'in progress' }, after: { status: 'code review' } }],
+  };
+
+  it('parses an event start as the routine one start and phrases it', () => {
+    const parsed = parseRoutine(block({ starts: [START] }), parseTrigger);
+    if (!parsed.ok) throw new Error(parsed.reason);
+    expect(renderTrigger(parsed.value)).toEqual(START);
+    expect(describeStart(renderTrigger(parsed.value))).toBe('on clickup taskStatusUpdated');
+  });
+
+  it('refuses an unknown source by name, not as a field defect', () => {
+    const parsed = parseRoutine(block({ starts: [{ ...START, source: 'jira' }] }), parseTrigger);
+    expect(parsed).toMatchObject({ ok: false, reason: 'routine-event-source-unknown' });
+    if (parsed.ok) throw new Error('expected a refusal');
+    expect(parsed.detail?.startsWith('starts[0]: ')).toBe(true);
+  });
+
+  it('keeps an event start the one start', () => {
+    expect(parseRoutine(block({ starts: [START, { kind: 'manual' }] }), parseTrigger)).toMatchObject({ ok: false, reason: 'routine-starts-multiple' });
+  });
+
+  it('takes a ClickUp status move onto the after status and maps it onto the enqueue path', () => {
+    expect(readEventPath(PAYLOAD, 'history_items.0.after.status')).toBe('code review');
+    expect(readEventPath(PAYLOAD, 'history_items.1.after.status')).toBeUndefined();
+    expect(readEventPath(PAYLOAD, 'constructor')).toBeUndefined();
+    expect(eventMatchesStart(START, 'taskStatusUpdated', PAYLOAD)).toBe(true);
+    expect(eventMatchesStart(START, 'taskCreated', PAYLOAD)).toBe(false);
+    const moved = { ...PAYLOAD, history_items: [{ ...PAYLOAD.history_items[0], after: { status: 'to do' } }] };
+    expect(eventMatchesStart(START, 'taskStatusUpdated', moved)).toBe(false);
+    expect(eventMatchesStart({ events: ['taskStatusUpdated'], field: null }, 'taskStatusUpdated', moved)).toBe(true);
+
+    const request = buildRequest({
+      workflowId: 'review-on-status',
+      source: START.source,
+      eventId: `${PAYLOAD.webhook_id}:${PAYLOAD.history_items[0]?.id ?? ''}`,
+      target: { identity: 'acme/tool', path: '/tmp/checkout' },
+    });
+    if (!request.ok) throw new Error(request.reason);
+    expect(request.value).toMatchObject({ source: 'clickup', idempotencyKey: 'clickup:hook-1:hist-9' });
   });
 });

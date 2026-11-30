@@ -39,7 +39,7 @@ Use this hub for a request about a file-defined bot: writing one, running one, p
 ### When NOT to Use
 
 - A request that never names a bot, such as running tests, scheduling a meeting or reading a build status. Those belong to other skills.
-- Checking a repository's bot definitions as a doctor task. Use `/doctor:bots`, which runs the definition checker read-only.
+- Checking a repository's bot definitions as a doctor task. Use `/doctor:bots`, which runs the definition checker read-only. `bots workflow check` runs the same checker and prints only the workflow file lines.
 - Changing the bots runtime itself. That is code work under `runtime/`, not a mode of this hub.
 
 ---

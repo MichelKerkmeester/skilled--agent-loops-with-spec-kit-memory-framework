@@ -7,7 +7,7 @@ trigger_phrases:
   - "which bots are installed"
 importance_tier: normal
 contextType: reference
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Bot Status and Inbox
@@ -65,11 +65,11 @@ open	20261125T211204Z-7c1e9a40	hello	post	kind	-	created 2026-11-25T21:12:04.000
 
 `bots routines` reads each bot's definition under `bots/<id>/BOT.md` and prints one tab-separated line per bot that carries a routine block. The columns are the bot id, the start phrase, `does`, the `until` outcome or `-`, the time that outcome was met or `-`, the switch and `streak <n>`.
 
-The start phrase is the first start's summary. A cron start reads `every 6h`, `every 15m`, `daily 09:00` or `weekdays 09:00`. It reads `-` when the table cannot phrase its expression. A git-hook start reads `on commit`, a queue start reads `on queue <name>` and a manual start reads `by hand`.
+The start phrase is the first start's summary. A cron start reads `every 6h`, `every 15m`, `daily 09:00` or `weekdays 09:00`. It reads `-` when the table cannot phrase its expression. A git-hook start reads `on commit`, a queue start reads `on queue <name>`, an event start reads `on <source> <events>`, such as `on clickup taskStatusUpdated`, and a manual start reads `by hand`.
 
 The switch is one of five words, the first that applies: `fatigued` when ten failed runs in a row switched the bot off, `disabled` when the operator switched it off, `completed` when the `until` outcome was met, `paused` when the operator paused it and `enabled` otherwise.
 
-`bots routines --json` prints one document with `version` and a `routines` array. Each row carries `botId`, `what`, `starts`, `does`, `until`, `untilMetAt`, `failureStreak` and `switch`. Each entry in `starts` carries `kind` and `summary`, plus `expression` on a cron start or `name` on a queue start. `summary` is the phrase the row prints. It is `null` when the table cannot phrase a cron expression.
+`bots routines --json` prints one document with `version` and a `routines` array. Each row carries `botId`, `what`, `starts`, `does`, `until`, `untilMetAt`, `failureStreak` and `switch`. Each entry in `starts` carries `kind` and `summary`, plus `expression` on a cron start, `name` on a queue start or `source`, `events` and `field` on an event start. `summary` is the phrase the row prints. It is `null` when the table cannot phrase a cron expression.
 
 The verb reads the state root and never creates one, so a bot with no state yet is a bot whose routine has not run, which is a row and not an error. A routine state file that does not read prints `bots: read failed: routine state <id>` on stderr, and that row prints `unknown` in the column for the time the outcome was met, with its switch taken from the switches alone, so it never claims an outcome was reached. A `BOT.md` that does not read prints `bots: read failed: <id> BOT.md: <reason>` and gives no row. When a read failed and no row prints, the verb prints no empty line.
 
