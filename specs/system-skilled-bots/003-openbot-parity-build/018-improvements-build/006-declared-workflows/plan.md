@@ -65,7 +65,7 @@ One checker over declared files
 - **`.skilled/bin/bots.cjs`**: the CLI entry point. `bots workflow check` is a pure read through the existing checker, so there is no second checker (D2).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/definition.ts`**: `TRIGGER_KINDS` gains `event`, so an event start is a declared trigger kind (D4).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/routine.ts`**: the event start. It is the routine's one start, renders no launchd job and is fed by the queue (D4).
-- **`.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts`**: the event start fields on the run record (D4).
+- **`.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts`**: the event start fields on the request record (D4).
 - **`.skilled/skills/system-skilled-bots/scripts/bot-check.cjs`**: the `workflow.*` invariant family, seven hard ids and two advisory ids, beside the nine routine-shape ids (D5).
 - **`.skilled/skills/system-skilled-bots/scripts/fixtures/workflow-*`**: one defect fixture per hard id (D6).
 - **The runtime tests `workflow`, `bot-check`, `definition` and `routine`**: one named test per row, so each of REQ-001 to REQ-005 has a test whose top-level describe starts with its row id.

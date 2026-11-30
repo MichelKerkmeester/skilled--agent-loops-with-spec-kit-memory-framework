@@ -63,12 +63,12 @@ Layered runtime, additive payload
 ### Key Components
 - **`runtime/lib/routine-state.ts`**: Records the last run id, instant and outcome in the routine state file, and computes the failure streak from one records read per call (D2, D6).
 - **`runtime/lib/slot-accounting.ts`**: Reports a skipped slot as missed and never fires it (D2).
-- **`runtime/lib/routine.ts`**: Adds `nextFireAt`, `lastRun`, `lastFire` and `missed` to each routines row (D3).
-- **`runtime/lib/status.ts`**: Puts next fire and last run on the routines payload (REQ-003).
+- **`runtime/lib/routine.ts`**: Phrases a start through `describeStart`, which the routines row reads. `routinesVerb` in `bots.cjs` adds `nextFireAt`, `lastRun`, `lastFire` and `missed` to each routines row (D3).
+- **`runtime/lib/status.ts`**: Holds the next-fire helpers `nextCalendarFire` and `nextIntervalFire`. `routinesVerb` in `bots.cjs` calls them and puts next fire and last run on the routines payload (REQ-003).
 - **`runtime/lib/delivery.ts`**: Sends a failure message only when the failure streak is one, and one inbox notice for a local-only bot (D1).
 - **`runtime/lib/runner.ts`**: Runs a routine and records the outcome, so three failed runs with an `onFailure` target queue exactly one failure entry (REQ-001).
 - **`runtime/lib/slot-lister.ts`**: Lists the next slots for `bots schedule preview <id>`, which is a pure read (D4).
-- **`runtime/lib/cron-translator.ts`**: Turns a cron phrase into fire times, so a preview of `0 9 * * 1-5` prints five weekday slots at 09:00 with the zone (REQ-006).
+- **`runtime/lib/cron-translator.ts`**: Turns a cron string into launchd calendar dictionaries, which `slot-lister.ts` turns into fire times, so a preview of `0 9 * * 1-5` prints five weekday slots at 09:00 with the zone (REQ-006).
 - **`runtime/lib/repo-config.ts`**: Reads the repository settings, where `fatigueThreshold` defaults to 10 (D5).
 - **`.skilled/bin/bots.cjs`**: Owns the CLI verbs and the text row, keeps `schedule` in `CHILD_REFUSED_VERBS` and prints `what` in the text row (D4, D6).
 - **`.skilled/crates/bots-tui/src/model.rs`**: Carries `nextFireAt`, `lastRun`, `lastFire` and `missed` on the routines row (D3).
@@ -78,7 +78,7 @@ Layered runtime, additive payload
 - **`contracts/cli-json.md` and `contracts/records.md` section 6**: Hold the additive routine fields and the last run id, instant and outcome (D3, D2).
 
 ### Data Flow
-`routine-state.ts` records the last run id, instant and outcome after each fire, and `slot-accounting.ts` reports a skipped slot as missed without firing it. `routine.ts` adds `nextFireAt`, `lastRun`, `lastFire` and `missed` to each routines row, and `status.ts` puts next fire and last run on the routines payload. `bots.cjs` prints `what` in the text row and serves `bots schedule preview <id>` from `slot-lister.ts` and `cron-translator.ts` as a pure read. The crate's `model.rs` reads the additive fields and `view/panes.rs` draws them on the Routines tab.
+`routine-state.ts` records the last run id, instant and outcome after each fire, and `slot-accounting.ts` reports a skipped slot as missed without firing it. `routinesVerb` in `bots.cjs` adds `nextFireAt`, `lastRun`, `lastFire` and `missed` to each routines row and puts next fire and last run on the routines payload, with the next-fire helpers of `status.ts` and the start phrase of `routine.ts`. `bots.cjs` prints `what` in the text row and serves `bots schedule preview <id>` from `slot-lister.ts` and `cron-translator.ts` as a pure read. The crate's `model.rs` reads the additive fields and `view/panes.rs` draws them on the Routines tab.
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -92,12 +92,12 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 |---------|--------------|--------|--------------|
 | `runtime/lib/routine-state.ts` | Producer: owns the routine state file and the failure streak | update | REQ-002, REQ-007 and REQ-008 |
 | `runtime/lib/slot-accounting.ts` | Producer: decides whether a slot fires or is missed | update | REQ-002 |
-| `runtime/lib/routine.ts` | Producer: builds each routines row | update | REQ-003 |
-| `runtime/lib/status.ts` | Producer: assembles the routines payload | update | REQ-003 |
+| `runtime/lib/routine.ts` | Producer: phrases a start through `describeStart`. `routinesVerb` in `bots.cjs` builds each routines row | update | REQ-003 |
+| `runtime/lib/status.ts` | Producer: holds the next-fire helpers `nextCalendarFire` and `nextIntervalFire`, which `routinesVerb` in `bots.cjs` must be able to call. `routinesVerb` assembles the routines payload and does not load this module today | update | REQ-003 |
 | `runtime/lib/delivery.ts` | Producer: sends the failure message | update | REQ-001 |
 | `runtime/lib/runner.ts` | Producer: runs a routine and records the outcome | update | REQ-001 |
 | `runtime/lib/slot-lister.ts` | Producer: lists the next slots for the preview | update | REQ-006 |
-| `runtime/lib/cron-translator.ts` | Producer: turns a cron phrase into fire times | update | REQ-006 |
+| `runtime/lib/cron-translator.ts` | Producer: turns a cron string into launchd calendar dictionaries or an interval, which `listSlots` in `slot-lister.ts` turns into fire times | update | REQ-006 |
 | `runtime/lib/repo-config.ts` | Producer: reads the repository settings | update | REQ-007 |
 | `.skilled/bin/bots.cjs` | Producer: owns the CLI verbs and the text row | update | REQ-005 and REQ-006 |
 | `bots routines --json` | Consumer: prints the additive fields the crate reads | update | REQ-003 |

@@ -52,11 +52,11 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
       ".skilled/crates/bots-tui/src/state.rs",
       ".skilled/crates/bots-tui/src/model.rs",
-      ".skilled/crates/bots-tui/src/view/overlay.rs",
-      ".skilled/crates/bots-tui/tests/answer_flow.rs"
+      ".skilled/crates/bots-tui/src/cli.rs"
     ],
     "entities": [
       {
@@ -150,6 +150,12 @@
         "source": "derived"
       },
       {
+        "name": "runner.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+        "source": "derived"
+      },
+      {
         "name": "state-root.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
@@ -168,15 +174,9 @@
         "source": "derived"
       },
       {
-        "name": "overlay.rs",
+        "name": "cli.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/overlay.rs",
-        "source": "derived"
-      },
-      {
-        "name": "answer_flow.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/answer_flow.rs",
+        "path": ".skilled/crates/bots-tui/src/cli.rs",
         "source": "derived"
       },
       {
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An approved skill proposal does not land as a skill",
     "created_at": "2026-11-29T18:41:07Z",
-    "last_save_at": "2026-11-30T01:26:04.558Z",
+    "last_save_at": "2026-11-30T03:22:24.651Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5eca8c1301493b2d46d9dd629cf42fc75979a8af52c925df1979dafb1b5a52c8",
+    "source_fingerprint": "sha256:619001372d44063e8e06489363b1b4b7972989a2d49d792b27dcbba3747e4780",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ca3c9eaaf916e60467f8a2cb670086bce99c2510d729ce4e43fff31a8c87f16f",
-      "plan.md": "247e3afa710bf2132d1c392321f293d555945e8bf6c44ba790b51a9f19a6ca6a",
-      "tasks.md": "dc3fcd1bc2a0914bdfe6b8ade7dcab5c395db91a1724dd7ed9fdf2d849db1675",
-      "implementation-summary.md": "dfdc3ee70104aebcdd45b14460eeaecea6de23b65bde8b552a5815352c40d715"
+      "spec.md": "aca7c401df64cc84801ee6b1b733a308493992a754abf4372f21296c19109a06",
+      "plan.md": "2f106280bfcbbe0b2189d575b4ea9bf11571af578fd6bdf4dfc035132a0b05c9",
+      "tasks.md": "55ad5c7b9d99a1ce2aac3fe53bce543238c76761b7797b8f543931ab1826f880",
+      "implementation-summary.md": "01bd639a4c53e9792e3847693725bc9219ff04a6d15ab104626b89e721497fef"
     },
     "last_active_at": null
   }

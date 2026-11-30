@@ -130,6 +130,7 @@ system-skilled-bots/
 - [`README.md`](README.md): operator-facing hub overview.
 - [`INSTALL-GUIDE.md`](INSTALL-GUIDE.md): the install steps and their checks.
 - [`USER-GUIDE.md`](USER-GUIDE.md): how to use the CLI, the terminal app, the messaging clients and bot workflows.
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`assets/architecture-map.html`](assets/architecture-map.html): how every part connects, as built and as planned, with the HTML system map.
 - [`feature-catalog/feature-catalog.md`](feature-catalog/feature-catalog.md): current-state feature inventory.
 - [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md): the adapted third-party sources and their licences.
 

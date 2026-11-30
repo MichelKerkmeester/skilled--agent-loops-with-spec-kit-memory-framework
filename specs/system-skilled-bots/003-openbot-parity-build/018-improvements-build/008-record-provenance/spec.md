@@ -67,7 +67,7 @@ This is **Phase 8** of the 018 improvements build, a phase parent with nineteen 
 - 018.007, which merges in wave W24, ahead of this child's wave W25.
 
 **Deliverables**:
-- `$RT/lib/needs-you.ts`, `answer.ts`, `channel-approval.ts`, `run-record.ts`, `status.ts`, `status-index.ts`, `request-queue.ts`, `memory.ts`, `runner.ts` and new `run-history.ts`, the ten runtime files the new fields and the `runs` read land in.
+- `$RT/lib/needs-you.ts`, `answer.ts`, `channel-telegram.ts`, `channel-slack.ts`, `channel-signal.ts`, `channel-whatsapp.ts`, `channel-terminal.ts`, `run-record.ts`, `request-drain.ts`, `status.ts`, `status-index.ts`, `request-queue.ts`, `memory.ts`, `runner.ts` and new `run-history.ts`, the fifteen runtime files the new fields and the `runs` read land in.
 - The seven runtime tests `answer`, `run-record`, `status`, `status-index`, `memory`, `request-queue` and new `run-history.vitest.ts`, one named test per row.
 - `$B`, which gains the `runs` verb.
 - `$P/contracts/records.md` sections 2, 4 and 7, and `cli-json.md`, which name the new fields.
@@ -149,8 +149,9 @@ exit=1
 |-----------|-------------|-------------|
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Modify | The optional `surface` on a stored answer (D1) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` | Modify | The optional `surface` on a stored answer (D1) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts` | Modify | The optional `surface` on a stored answer (D1) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts`, `channel-slack.ts`, `channel-signal.ts`, `channel-whatsapp.ts` and `channel-terminal.ts` | Modify | Each `answerItem` call passes the surface `channel:<name>` (D1) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/run-record.ts` | Modify | Nullable `workflow` and `request.eventKey` (D6) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | Modify | Passes the request's idempotency key on the queued run request, so the runner can record it (D6) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Modify | Quarantined requests by reason and `durationMinutes` (D3, D5) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts` | Modify | The count `status --unregister` hid (D7) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts` | Modify | Quarantined requests by reason (D3) |

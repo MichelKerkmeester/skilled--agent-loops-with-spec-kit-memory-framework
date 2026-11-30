@@ -68,6 +68,8 @@ Loopback listener with adapter table
 - **`.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts`**: a prune removes only markers of sources that sign a timestamp (D9).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts`**: `retention.seenMarkerDays` (D9).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts`**: `bots schedule install intake` reuses 007's kept-alive job (D8).
+- **`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`**: resolves the `intake` job id and writes its kept-alive job (D8).
+- **`.skilled/skills/system-skilled-bots/runtime/lib/label.ts`**: The `intake` label kind `parseLabel` accepts (D8).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts`**: the seen markers live under the state root (D9).
 - **`.skilled/bin/bots.cjs`**: `intake` joins `CHILD_REFUSED_VERBS`, and the bar is checked before the verb's own argument checks (D2).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/README.md`**: quotes the new modules and the verb.
@@ -97,7 +99,9 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts` | Producer: owns the prune | update | REQ-006: `vt request-queue.vitest.ts WF-18` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Producer: owns `retention.seenMarkerDays` | update | REQ-006: `vt request-queue.vitest.ts WF-18` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts` | Producer: owns where the seen markers live | update | REQ-006: `vt request-queue.vitest.ts WF-18` prints `1` |
-| `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Producer: owns the kept-alive job for `bots schedule install intake` | update | D8: no REQ row covers the job, it reuses 007's kept-alive job |
+| `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Producer: renders the kept-alive job that `installer.ts` resolves and writes for `bots schedule install intake` | update | D8: no REQ row covers the job, it reuses 007's kept-alive job |
+| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Producer: resolves the `intake` job id and writes its kept-alive job | update | D8: no REQ row covers the job, it reuses 007's kept-alive job |
+| `.skilled/skills/system-skilled-bots/runtime/lib/label.ts` | Producer: owns the `intake` label kind `parseLabel` accepts | update | D8: no REQ row covers the job, it reuses 007's kept-alive job |
 | `.skilled/bin/bots.cjs` | Producer: owns `intake` in `CHILD_REFUSED_VERBS` | update | REQ-005: V-005 in `acceptance-criteria.md` prints `3` |
 | `.skilled/skills/system-skilled-bots/assets/recipes/clickup-code-review/` | Producer: the worked-case recipe | update | REQ-007: `vt recipe-gate.vitest.ts WF-13` prints `1`, `ls -d $SK/assets/recipes/clickup-code-review` exits 0 and V-007 in `acceptance-criteria.md` prints `6` |
 | `.skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts` and its fixtures | Consumer: observe the listener answers | update | REQ-001 to REQ-004, REQ-008 |

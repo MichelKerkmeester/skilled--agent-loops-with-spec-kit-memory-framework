@@ -52,7 +52,7 @@ This is **Phase 15** of the 018 improvements build, a phase parent with nineteen
 - The prose: the feature catalog pages, the two playbook pages, the two current changelog entries, `/doctor:bots` and its assets, `runtime/lib/README.md`, `scripts/README.md`, both `README.txt` indexes and both guides.
 - The advisor sources: `command-prompts.jsonl`, `command-routing-baseline.json`, `command-bridges.generated.json`, `scoring-compatibility.json`, `skill_advisor.py`, `command-attach.ts` and `scorer/projection.ts`.
 - The fixtures and generated files: the compiled-routing canary fixture, the compiled routes, the durable directory manifest, the trigger index and the retrieval fixtures.
-- The four runtime mirrors, renamed through their sync scripts.
+- The four runtime mirrors and the four symlink mirrors `.claude/commands/bots/create.md`, `.cursor/commands/bots-create.md`, `.dsh/skills/bots-create` and `.vibe/skills/bots-create`, renamed through their sync scripts.
 - The architecture files: `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html`, where the mode, its command and its folder are renamed like every other file.
 - `decision-record.md` with ADR-001 and `scratch/rename-inventory.txt`.
 <!-- /ANCHOR:phase-context -->
@@ -144,6 +144,7 @@ $ rg -l 'bots:author|bots-author' .skilled | rg -c .
 | `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json` | Modify | The manifest names the packet folder (REQ-005) |
 | `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json`, `runtime/cli/retrieval/fixtures/corpus-manifest.json`, `generation-diagnostics.json` and `phrase-variants.json` | Modify | Generated from the changelog phrases, never a hand edit (D4, D5) |
 | `.codex/prompts/bots-create.md`, `.pi/prompts/bots-create.md`, `.dsh/prompts/bots-create.md` and `.vibe/prompts/bots-create.md` | Move | The runtime mirrors take the new name through their sync scripts (D5, REQ-009) |
+| `.claude/commands/bots/create.md`, `.cursor/commands/bots-create.md`, `.dsh/skills/bots-create` and `.vibe/skills/bots-create` | Move | The symlink mirrors take the new name through `sync-runtime-mirrors.cjs`, `sync-skills-dsh.cjs` and `sync-skills-vibe.cjs` (D5, REQ-009) |
 | `decision-record.md` | Create | ADR-001 records that no fifth hub mode is built (D1) |
 | `scratch/rename-inventory.txt` | Create | T001's rename inventory on the merged code (REQ-002) |
 <!-- /ANCHOR:scope -->

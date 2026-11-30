@@ -63,7 +63,7 @@ Layered runtime, additive records
 ### Key Components
 - **`runtime/lib/needs-you.ts`**: Returns the stored answer and its optional `surface` on the item read (D1).
 - **`runtime/lib/answer.ts`**: Stores the answer and its optional `surface` (D1).
-- **`runtime/lib/channel-approval.ts`**: Stores a channel answer and its optional `surface` (D1).
+- **`runtime/lib/channel-telegram.ts`, `channel-slack.ts`, `channel-signal.ts`, `channel-whatsapp.ts` and `channel-terminal.ts`**: Each `answerItem` call passes the surface `channel:<name>` (D1).
 - **`runtime/lib/run-record.ts`**: Carries nullable `workflow` and `request.eventKey` on the run record (D6).
 - **`runtime/lib/status.ts`**: Prints `durationMinutes` on a status row and lists quarantined requests by reason (D3, D5).
 - **`runtime/lib/status-index.ts`**: Counts the rows `status --unregister` hid (D7).
@@ -78,7 +78,7 @@ Layered runtime, additive records
 - **`runtime/lib/README.md`**: Quotes the new fields and the verb (D2).
 
 ### Data Flow
-`answer.ts` and `channel-approval.ts` store the optional `surface` on the needs-you item, and `needs-you.ts` returns it on the item read. `run-record.ts` carries nullable `workflow` and `request.eventKey`, and `memory.ts` carries the optional `runId` sixth field. `runner.ts` passes the run id a confirmed proposal stores. `status.ts` prints `durationMinutes` and lists quarantined requests by reason from `request-queue.ts`, and `status-index.ts` counts the rows `status --unregister` hid. `bots.cjs` serves `bots runs` from `run-history.ts`, which reads the run records newest first.
+`answer.ts` stores the optional `surface` on the needs-you item, each transport passes `channel:<name>` as the surface on its `answerItem` call, and `needs-you.ts` returns it on the item read. `run-record.ts` carries nullable `workflow` and `request.eventKey`, which `request-drain.ts` passes on from the queued request, and `memory.ts` carries the optional `runId` sixth field. `runner.ts` passes the run id a confirmed proposal stores. `status.ts` prints `durationMinutes` and lists quarantined requests by reason from `request-queue.ts`, and `status-index.ts` counts the rows `status --unregister` hid. `bots.cjs` serves `bots runs` from `run-history.ts`, which reads the run records newest first.
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -92,8 +92,9 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 |---------|--------------|--------|--------------|
 | `runtime/lib/needs-you.ts` | Producer: returns the stored answer and its `surface` | update | REQ-001 |
 | `runtime/lib/answer.ts` | Producer: stores the answer and its `surface` | update | REQ-001 |
-| `runtime/lib/channel-approval.ts` | Producer: stores a channel answer and its `surface` | update | REQ-001 |
+| `runtime/lib/channel-telegram.ts`, `channel-slack.ts`, `channel-signal.ts`, `channel-whatsapp.ts` and `channel-terminal.ts` | Producer: each passes the surface `channel:<name>` on its `answerItem` call | update | REQ-001 |
 | `runtime/lib/run-record.ts` | Producer: builds the run record | update | REQ-006 |
+| `runtime/lib/request-drain.ts` | Producer: passes the request's idempotency key on the queued run request | update | REQ-006 |
 | `runtime/lib/status.ts` | Producer: assembles the status row | update | REQ-003 and REQ-005 |
 | `runtime/lib/status-index.ts` | Producer: hides the unregistered rows | update | REQ-007 |
 | `runtime/lib/request-queue.ts` | Producer: holds the quarantined requests | update | REQ-003 |
@@ -125,7 +126,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 4 | T001 `needs-you.ts`, `answer.ts`, `channel-approval.ts`. T002 `run-record.ts`, `status-index.ts`, `runner.ts`. T003 `memory.ts`. T004 `run-history.ts` and `request-queue.ts` | REQ-001, REQ-004, REQ-006 |
+| W1 | 4 | T001 `needs-you.ts`, `answer.ts` and the five transports. T002 `run-record.ts`, `status-index.ts`, `runner.ts`, `request-drain.ts`. T003 `memory.ts`. T004 `run-history.ts` and `request-queue.ts` | REQ-001, REQ-004, REQ-006 |
 | W2 | 2 | T005 `status.ts`. T006 `bots.cjs`, five briefs | REQ-002, REQ-003, REQ-005, REQ-007, REQ-008 |
 | W3 | 2 | T007 contracts and `lib/README.md`. Z1 | `rg -c -F 'channel:<name>' $P/contracts/records.md` prints at least `1` |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
@@ -219,7 +220,7 @@ Each unit merges into `system-skilled-bots` before W25, in file order.
 
 | Component | Depends On | Produces | Blocks |
 |-----------|------------|----------|--------|
-| T001 `needs-you.ts`, `answer.ts` and `channel-approval.ts` | 018.017, 018.004 and 018.007 merged | The optional `surface` on a stored answer | T006, T007 and Z5 |
+| T001 `needs-you.ts`, `answer.ts` and the five transports | 018.017, 018.004 and 018.007 merged | The optional `surface` on a stored answer | T006, T007 and Z5 |
 | T002 `run-record.ts`, `status-index.ts` and `runner.ts` | 018.017, 018.004 and 018.007 merged | Nullable `workflow` and `request.eventKey`, the hidden count and the stored run id | T005, T006, T007 and Z5 |
 | T003 `memory.ts` | 018.017, 018.004 and 018.007 merged | The optional `runId` sixth field | T007 and Z5 |
 | T004 `run-history.ts` and `request-queue.ts` | 018.017, 018.004 and 018.007 merged | The newest-first read and the quarantine reason | T005, T006, T007 and Z5 |

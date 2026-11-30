@@ -63,13 +63,14 @@ Lease-backed listener health
 ### Key Components
 - **`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`**: renders a kept-alive job for `bots schedule install listen:<channel>` through the existing plist renderer (D1).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts`**: the rendered plist holds `KeepAlive` (REQ-002).
-- **`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts`**: reads listener health from the listen lease and queues the receipt line (D1, D4).
+- **`.skilled/skills/system-skilled-bots/runtime/lib/label.ts`**: `parseLabel` accepts the listener job's label as its own kind, so the installer reads it and the bot sweep skips it (D1).
+- **`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts`**: reads listener health from the listen lease and holds the text of the receipt line. Each transport queues it through `enqueueChannel` in `channel-queue.ts` (D1, D4).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts`**: prints one warning line when a link completes from a group (D3).
 - **The four chat transports `channel-slack.ts`, `channel-telegram.ts`, `channel-signal.ts` and `channel-whatsapp.ts`**: queue the receipt line before the run's reply, and send a typing action only where the platform has one (D4).
 - **`.skilled/skills/system-skilled-bots/runtime/lib/status.ts`**: prints up-since or down (D2).
 - **`.skilled/bin/bots.cjs`**: `channel list --json` carries `held` and `notApprover` with `lastAttemptAt` (D5).
 - **`.skilled/crates/bots-tui/src/view/header.rs` and `model.rs`**: the model carries the listener state and the header draws it (REQ-003).
-- **`status.json` in both fixture copies**: carries the additive `held` and `notApprover` fields, and the two copies change in one commit (D5).
+- **`status.json` in both fixture copies**: carries the additive listener state the header draws, and the two copies change in one commit (REQ-003).
 - **The runtime tests `installer`, `channel-link`, `channel-conformance` and `cli-channel`, plus a crate test**: one named test per row, so each of REQ-001 to REQ-007 has a test whose top-level describe starts with its row id.
 - **`specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` and `refusals.md`**: hold the additive fields and the unchanged rules (D3, D5).
 
@@ -88,6 +89,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 |---------|--------------|--------|--------------|
 | `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Producer: owns the kept-alive job for `schedule install listen:<channel>` | update | REQ-002: `vt installer.vitest.ts IO-13` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Producer: owns the rendered plist, which holds `KeepAlive` | update | REQ-002: `vt installer.vitest.ts IO-13` prints `1` |
+| `.skilled/skills/system-skilled-bots/runtime/lib/label.ts` | Producer: owns the listener label kind `parseLabel` accepts | update | REQ-002: `vt installer.vitest.ts IO-13` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel.ts` | Producer: owns the listen lease read and the receipt line | update | REQ-001: `vt cli-channel.vitest.ts IO-13` prints `1` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts` | Producer: owns the group link warning | update | REQ-004: `vt channel-link.vitest.ts IO-20` prints `1` |
 | The four chat transports `channel-slack.ts`, `channel-telegram.ts`, `channel-signal.ts` and `channel-whatsapp.ts` | Producer: own the receipt line before the reply | update | REQ-006: `vt channel-conformance.vitest.ts IO-19` prints `1` |

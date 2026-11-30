@@ -72,7 +72,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-006 | REQ-006 | Given a plain create request, When it is routed, Then it reaches the mode | V-006 below prints `1` | Unmet | - |
 | AC-007 | REQ-007 | Given the advisor corpus, When it is read after the baseline is recaptured, Then it names `/bots:create`, the bridges match the commands and the routing slice holds | `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `3`, `node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` exits 0, and `cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts` exits 0 | Unmet | - |
 | AC-008 | REQ-008 | Given the hub, When its own check runs, Then it passes | V-008 below prints `1` | Unmet | - |
-| AC-009 | REQ-009 | Given the runtime mirrors and the compiled routes, When they are checked, Then they carry the new name with no drift | `ls .codex/prompts/bots-create.md .pi/prompts/bots-create.md .dsh/prompts/bots-create.md .vibe/prompts/bots-create.md` exits 0, and V-009 below prints nothing, and `/doctor:runtime-mirrors` reports every surface in sync | Unmet | - |
+| AC-009 | REQ-009 | Given the runtime mirrors and the compiled routes, When they are checked, Then they carry the new name with no drift | `ls .codex/prompts/bots-create.md .pi/prompts/bots-create.md .dsh/prompts/bots-create.md .vibe/prompts/bots-create.md` exits 0, `test -L .claude/commands/bots/create.md && test -L .cursor/commands/bots-create.md && test -L .dsh/skills/bots-create && test -L .vibe/skills/bots-create && ! test -L .claude/commands/bots/author.md && ! test -L .cursor/commands/bots-author.md && ! test -L .dsh/skills/bots-author && ! test -L .vibe/skills/bots-author` exits 0, and V-009 below prints nothing, and `/doctor:runtime-mirrors` reports every surface in sync | Unmet | - |
 | AC-010 | REQ-010 | Given both guides, When their classes are validated after the name change, Then both still pass | `rg -c -F '/bots:create' $SK/USER-GUIDE.md` prints at least `1`, and `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` and `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` each exit 0 | Unmet | - |
 | AC-011 | Gate | Given the manual testing playbook, When its validator runs, Then it passes with 58 scenarios and no violation | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
 | AC-012 | Gate | Given the phase diff, When one Fable medium review reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
@@ -98,10 +98,10 @@ node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "create 
 node .skilled/commands/doctor/scripts/parent-skill-check.cjs $SK | rg -c '^OK: parent-skill-check'
 ```
 
-**V-009.** The five mirror sync scripts and the compiled-route sync in their `--check` form, which print nothing when every surface is in sync.
+**V-009.** The seven mirror sync scripts and the compiled-route sync in their `--check` form, which print nothing when every surface is in sync.
 
 ```bash
-for s in codex/sync-prompts pi/sync-prompts-pi dsh/sync-prompts-dsh vibe/sync-prompts-vibe runtime-mirrors/sync-runtime-mirrors; do node .skilled/skills/system-spec-kit/runtime/cli/$s.cjs --check >/dev/null 2>&1 || echo "drift $s"; done; node .skilled/bin/compiled-route-sync.cjs --check >/dev/null 2>&1 || echo 'drift compiled-routes'
+for s in codex/sync-prompts pi/sync-prompts-pi dsh/sync-prompts-dsh vibe/sync-prompts-vibe dsh/sync-skills-dsh vibe/sync-skills-vibe runtime-mirrors/sync-runtime-mirrors; do node .skilled/skills/system-spec-kit/runtime/cli/$s.cjs --check >/dev/null 2>&1 || echo "drift $s"; done; node .skilled/bin/compiled-route-sync.cjs --check >/dev/null 2>&1 || echo 'drift compiled-routes'
 ```
 
 ### Status values

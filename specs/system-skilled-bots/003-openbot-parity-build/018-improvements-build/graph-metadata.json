@@ -54,10 +54,11 @@
       "binding"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "goal.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
       ".skilled/bin/bots.cjs",
       ".skilled/commands/doctor/bots.md",
       ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
@@ -74,8 +75,7 @@
       "007-channel-health/goal.md",
       "008-record-provenance/goal.md",
       "009-screen-commands/goal.md",
-      "010-event-intake/goal.md",
-      "011-declared-chain/goal.md"
+      "010-event-intake/goal.md"
     ],
     "entities": [
       {
@@ -88,6 +88,12 @@
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
         "source": "derived"
       },
       {
@@ -201,17 +207,17 @@
     ],
     "causal_summary": "The 016 research ranked 57 improvement rows across the CLI, the screen, routines, channels, records, approvals, recipes and event-driven workflows, and none of them is built",
     "created_at": "2026-11-29T18:40:07Z",
-    "last_save_at": "2026-11-29T23:54:38.490Z",
+    "last_save_at": "2026-11-30T03:25:26.476Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:8d5b5cdb9adc8dd814be3b568f4f3a93a8e8d7b539cd41a514841289960b7233",
+    "source_fingerprint": "sha256:f76bccae77ee72e89d33f8743bdddfd7485152d04c3ceb5b894bb993f147078d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a2b419ae7797ed3dfc9a6487668735f66c72118b587746fdb66d67acffe77bbf"
+      "spec.md": "a7867ac85a29d56cb15bd1c20127874688e9a575c3944c1166ac34ecbd07b86d"
     },
     "last_active_at": null
   }

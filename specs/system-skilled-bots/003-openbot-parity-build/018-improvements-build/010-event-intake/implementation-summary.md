@@ -57,7 +57,7 @@ An operator-side loopback intake will verify, dedupe and filter ClickUp, GitHub 
 | File | Action | Purpose |
 |------|--------|---------|
 | `.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts`, `event-adapters.ts`, `tests/event-intake.vitest.ts` and fixtures | Planned | The listener, the adapter table and its tests |
-| `.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts`, `request-queue.ts`, `repo-config.ts`, `plist-render.ts`, `state-root.ts`, `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/README.md` | Planned | The seen markers, the retention key, the `intake` job and the verb |
+| `.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts`, `request-queue.ts`, `repo-config.ts`, `plist-render.ts`, `installer.ts`, `label.ts`, `state-root.ts`, `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/README.md` | Planned | The seen markers, the retention key, the `intake` job and the verb |
 | `.skilled/skills/system-skilled-bots/assets/recipes/clickup-code-review/` | Planned | The worked-case recipe |
 | `.skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts`, `repo-config.vitest.ts` | Planned | The retention and config tests |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `cli-json.md`, `refusals.md` | Planned | The new fields, the verb's output and the refusal |

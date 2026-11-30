@@ -84,7 +84,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] `installer.ts` and `plist-render.ts` (IO-13), in `$RT/lib/installer.ts`, `$RT/lib/plist-render.ts` and `$RT/tests/installer.vitest.ts`. Verify: REQ-002 `vt installer.vitest.ts IO-13` prints `1`.
+- [ ] T001 [W1] [P] `installer.ts` and `plist-render.ts` (IO-13), in `$RT/lib/installer.ts`, `$RT/lib/plist-render.ts`, `$RT/lib/label.ts` and `$RT/tests/installer.vitest.ts`. Verify: REQ-002 `vt installer.vitest.ts IO-13` prints `1`.
 - [ ] T002 [W1] [P] `channel.ts` lease read and receipt line (IO-13, IO-19), in `$RT/lib/channel.ts`. Verify: REQ-006 `vt channel-conformance.vitest.ts IO-19` prints `1`, the receipt line T002 builds.
 - [ ] T003 [W1] [P] `channel-link.ts` warning (IO-20), in `$RT/lib/channel-link.ts` and `$RT/tests/channel-link.vitest.ts`. Verify: REQ-004 `vt channel-link.vitest.ts IO-20` prints `1`.
 - [ ] T004 [W1] [P] The four transports' receipt call (IO-19), in `$RT/lib/channel-slack.ts`, `$RT/lib/channel-telegram.ts`, `$RT/lib/channel-signal.ts`, `$RT/lib/channel-whatsapp.ts` and `$RT/tests/channel-conformance.vitest.ts`. Verify: REQ-006 `vt channel-conformance.vitest.ts IO-19` prints `1`, the four transports' call T004 adds.

@@ -109,7 +109,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `$RT/tests/cli-ui.vitest.ts` | Reads the `bots ui` build offer | update | REQ-010 |
 | `018.018`'s `setupChannel` | The channel step calls it and does not change it | unchanged | REQ-011 |
 | `018.009`'s first-run page | The screen page this child fills with the command name | unchanged | REQ-013 |
-| The `drain` job from 004 | The job D8 installs and enables | unchanged | REQ-008 |
+| The existing `drain` job (`installer.ts:88`) | The job D8 installs and enables | unchanged | REQ-008 |
 
 Required inventories:
 - Same-class producers: `rg -n 'setup-needs-tty|setup-step-failed|setup-waiting|child-write-refused' $B $RT/lib/first-run-setup.ts $RT/lib/setup-steps.ts`.

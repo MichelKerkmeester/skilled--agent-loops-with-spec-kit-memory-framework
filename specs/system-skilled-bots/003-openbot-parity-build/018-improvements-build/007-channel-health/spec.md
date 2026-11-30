@@ -61,7 +61,7 @@ This is **Phase 7** of the 018 improvements build, a phase parent with nineteen 
 - `018.004`: `status.ts`, the crate and `bots.cjs` in file order.
 
 **Deliverables**:
-- `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `plist-render.ts`, `channel.ts`, `channel-link.ts`, the four chat transports, `status.ts` and `.skilled/bin/bots.cjs`.
+- `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `plist-render.ts`, `label.ts`, `channel.ts`, `channel-link.ts`, the four chat transports, `status.ts` and `.skilled/bin/bots.cjs`.
 - `.skilled/crates/bots-tui/src/view/header.rs`, `model.rs` and a crate test.
 - `status.json` in both fixture copies.
 - The runtime tests `installer`, `channel-link`, `channel-conformance` and `cli-channel`.
@@ -135,6 +135,7 @@ $ rg -c KeepAlive $RT/lib/plist-render.ts
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
 | `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts` | Modify | `schedule install listen:<channel>` renders a kept-alive job (D1) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/label.ts` | Modify | `parseLabel` accepts the listener job's label as its own kind, so the installer reads it and the bot sweep skips it (D1) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts` | Modify | The plist holds `KeepAlive` (REQ-002) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel.ts` | Modify | Health is read from the listen lease (D1) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts` | Modify | A group link prints one warning line (D3) |
@@ -144,7 +145,7 @@ $ rg -c KeepAlive $RT/lib/plist-render.ts
 | `.skilled/crates/bots-tui/src/view/header.rs` | Modify | The header draws the listener state (REQ-003) |
 | `.skilled/crates/bots-tui/src/model.rs` | Modify | The model carries the listener state the header draws (REQ-003) |
 | `.skilled/crates/bots-tui/tests/render_keys.rs` | Modify | The header draws the listener state (REQ-003) |
-| `.skilled/crates/bots-tui/tests/fixtures/payloads/status.json` and `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json` | Modify | Both copies carry the additive `held` and `notApprover` fields (D5) |
+| `.skilled/crates/bots-tui/tests/fixtures/payloads/status.json` and `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json` | Modify | Both copies carry the additive listener state the header draws (REQ-003) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts` | Modify | `vt installer.vitest.ts IO-13` (REQ-002) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-link.vitest.ts` | Modify | `vt channel-link.vitest.ts IO-20` (REQ-004) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts` | Modify | `vt channel-conformance.vitest.ts IO-19` (REQ-006) |
