@@ -60,7 +60,7 @@ F=$N/001-trust-gates
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit in Depends on has merged into `system-skilled-bots`, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. It also confirms the parity key map is approved: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [x] T000 Confirm every unit in Depends on has merged into `system-skilled-bots`, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. It also confirms the parity key map is approved: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -68,13 +68,13 @@ F=$N/001-trust-gates
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] Gate, unlink, lock (`$RT/lib/channel-link.ts`, `$RT/lib/channel-telegram.ts`, `$RT/lib/channel-slack.ts`, `$RT/lib/channel-whatsapp.ts`, `$RT/lib/channel-signal.ts`). Verify: REQ-001 `vt channel-link.vitest.ts IO-02` prints `1`.
-- [ ] T002 [W1] [P] Its tests (`$RT/tests/channel-link.vitest.ts`, `$RT/tests/channel-conformance.vitest.ts`). Verify: REQ-002 `vt channel-conformance.vitest.ts IO-02` prints `1`, and REQ-003 `vt channel-link.vitest.ts "IO-02 unlink"` and `vt channel-link.vitest.ts "IO-02 roster lock"` each print `1`.
-- [ ] T003 [W1] [P] Label and `renderEventFields` (`$RT/lib/dispatch.ts`, `$RT/lib/request-record.ts`). Verify: REQ-004 `vt dispatch.vitest.ts WF-01` prints `1`.
-- [ ] T004 [W1] [P] Their tests (`$RT/tests/dispatch.vitest.ts`, `$RT/tests/request-record.vitest.ts`). Verify: REQ-005 `vt request-record.vitest.ts WF-01` prints `1`.
-- [ ] T005 [W1] [P] The prompt's numbered list, then its typed-answer row, then its wrap and scroll, rows UI-05, UI-03 and UI-04 in that order (`$CR/src/view/overlay.rs`, `$CR/src/keys.rs`, `$CR/src/state.rs`). It builds to section 7 of `016.004`'s `design/interaction-spec.md` and binds only the keys `016.004`'s `design/key-map.md` lists for them. Verify: REQ-006 `ct io_01_` prints at least `1`, and REQ-008 to REQ-010 `ct ui_05_`, `ct ui_03_` and `ct ui_04_` each print at least `1`.
-- [ ] T006 [W1] [P] Its tests (`$CR/tests/answer_flow.rs`). Verify: REQ-006 `ct io_01_` prints at least `1`, and `ct ui_05_`, `ct ui_03_` and `ct ui_04_` each print at least `1`, the tests T006 writes.
-- [ ] T007 [W2] [P] `prompt-sections.md` (`$P/contracts/prompt-sections.md`). Verify: REQ-007 `rg -c 'REQUEST_UNTRUSTED_LABEL' $P/contracts/prompt-sections.md` prints `1`.
+- [x] T001 [W1] [P] Gate, unlink, lock (`$RT/lib/channel-link.ts`, `$RT/lib/channel-telegram.ts`, `$RT/lib/channel-slack.ts`, `$RT/lib/channel-whatsapp.ts`, `$RT/lib/channel-signal.ts`). Verify: REQ-001 `vt channel-link.vitest.ts IO-02` prints `1`.
+- [x] T002 [W1] [P] Its tests (`$RT/tests/channel-link.vitest.ts`, `$RT/tests/channel-conformance.vitest.ts`). Verify: REQ-002 `vt channel-conformance.vitest.ts IO-02` prints `1`, and REQ-003 `vt channel-link.vitest.ts "IO-02 unlink"` and `vt channel-link.vitest.ts "IO-02 roster lock"` each print `1`.
+- [x] T003 [W1] [P] Label and `renderEventFields` (`$RT/lib/dispatch.ts`, `$RT/lib/request-record.ts`). Verify: REQ-004 `vt dispatch.vitest.ts WF-01` prints `1`.
+- [x] T004 [W1] [P] Their tests (`$RT/tests/dispatch.vitest.ts`, `$RT/tests/request-record.vitest.ts`). Verify: REQ-005 `vt request-record.vitest.ts WF-01` prints `1`.
+- [x] T005 [W1] [P] The prompt's numbered list, then its typed-answer row, then its wrap and scroll, rows UI-05, UI-03 and UI-04 in that order (`$CR/src/view/overlay.rs`, `$CR/src/keys.rs`, `$CR/src/state.rs`). It builds to section 7 of `016.004`'s `design/interaction-spec.md` and binds only the keys `016.004`'s `design/key-map.md` lists for them. Verify: REQ-006 `ct io_01_` prints at least `1`, and REQ-008 to REQ-010 `ct ui_05_`, `ct ui_03_` and `ct ui_04_` each print at least `1`.
+- [x] T006 [W1] [P] Its tests (`$CR/tests/answer_flow.rs`). Verify: REQ-006 `ct io_01_` prints at least `1`, and `ct ui_05_`, `ct ui_03_` and `ct ui_04_` each print at least `1`, the tests T006 writes.
+- [x] T007 [W2] [P] `prompt-sections.md` (`$P/contracts/prompt-sections.md`). Verify: REQ-007 `rg -c 'REQUEST_UNTRUSTED_LABEL' $P/contracts/prompt-sections.md` prints `1`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -82,8 +82,8 @@ F=$N/001-trust-gates
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. It starts only after T007 is verified, in the same worker slot. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: trust-gates]` to `[built: trust-gates]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: trust-gates]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [x] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. It starts only after T007 is verified, in the same worker slot. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: trust-gates]` to `[built: trust-gates]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: trust-gates]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
 - [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: trust-gates]`. Verify: `ls $F/evidence/review.md` exits 0.
 - [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.

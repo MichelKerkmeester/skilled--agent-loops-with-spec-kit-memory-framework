@@ -1,7 +1,7 @@
 ---
 title: "BOT-045 -- Every bound key is drawn in the frame that binds it"
-description: "This scenario proves that the footer names `Alt+1..4`, `[` `]`, `Ctrl+P` and `Ctrl+D`, that the inbox footer names `Enter open`, that the decision overlay names `t`, `n`, `y` and `Esc` with `n deny` drawn before any approve key, that the choice overlay names `1-9`, `n` and `Esc`, and that the tab bar holds the four tabs."
-version: 1.0.3.0
+description: "This scenario proves that the footer names `Alt+1..4`, `[` `]`, `Ctrl+P` and `Ctrl+D`, that the inbox footer names `Enter open`, that both overlays name `↑↓`, `Enter`, `1-9`, `t`, `n` and `Esc` and the decision overlay adds `y`, with `n deny` drawn before any approve key, and that the tab bar holds the four tabs."
+version: 1.0.4.0
 ---
 
 # BOT-045 -- Every bound key is drawn in the frame that binds it
@@ -26,7 +26,7 @@ A key the operator cannot see is a key they will not press, and a key they find 
 - Real user request: `Show me every key the screen binds is on the screen, and that the four tabs are there.`
 - Prompt: `Show me every key the screen binds is on the screen, and that the four tabs are there.`
 - Expected execution process: run the render-keys test, run the panes test, then search the source for the footer and overlay strings.
-- Expected signals: both tests pass, the source search finds the four footer labels, the `Enter open` label, the decision overlay's four keys with `n deny` first and the choice overlay's three labels.
+- Expected signals: both tests pass, the source search finds the four footer labels, the `Enter open` label, the seven overlay labels with `n deny` before `y approve once`.
 - Desired user-visible outcome: the operator sees a screen whose every key is written where they will look for it.
 - Pass/fail: PASS if both tests pass and every named label is present in the source. FAIL if a test fails, a label is missing or `n deny` is drawn after an approve key.
 
@@ -58,8 +58,8 @@ printf '%s\n' 'Alt+1..4' '[ ] cycle' 'Ctrl+P' 'Ctrl+D' | sort > "$W/footer.txt"
 rg -o 'Alt\+1\.\.4|\[ \] cycle|Ctrl\+[PD]' "$REPO_ROOT/.skilled/crates/bots-tui/src" | cut -d: -f2- | sort -u > "$W/footer-seen.txt"
 diff "$W/footer.txt" "$W/footer-seen.txt"; echo "exit=$?"
 # 4. Turn 4: compare the inbox footer and the two overlays against the fixed list, then read the order the overlay draws its keys in.
-printf '%s\n' 'Enter open' 't type' 'n deny' 'y approve once' '1-9 pick' 'Esc close' | sort > "$W/overlay.txt"
-rg -o 'Enter open|t type|n deny|y approve once|1-9 pick|Esc close' "$REPO_ROOT/.skilled/crates/bots-tui/src" | cut -d: -f2- | sort -u > "$W/overlay-seen.txt"
+printf '%s\n' 'Enter open' '↑↓ move' 'Enter pick' 't type' 'n deny' 'y approve once' '1-9 pick' 'Esc close' | sort > "$W/overlay.txt"
+rg -o 'Enter open|↑↓ move|Enter pick|t type|n deny|y approve once|1-9 pick|Esc close' "$REPO_ROOT/.skilled/crates/bots-tui/src" | cut -d: -f2- | sort -u > "$W/overlay-seen.txt"
 diff "$W/overlay.txt" "$W/overlay-seen.txt"; echo "exit=$?"
 rg -n 'label: "n deny"|label: "y approve once"' "$REPO_ROOT/.skilled/crates/bots-tui/src/keys.rs"; echo "exit=$?"
 # 5. Turn 5: read the tab labels in the tab bar.
@@ -82,7 +82,7 @@ rm -rf "$W"
 
 ### Turn 4 -- the inbox footer and both overlays name their keys
 
-- Expected: `diff` prints nothing and `exit=0`, so the source holds exactly `Enter open`, `t type`, `n deny`, `y approve once`, `1-9 pick` and `Esc close`.
+- Expected: `diff` prints nothing and `exit=0`, so the source holds exactly `Enter open`, `↑↓ move`, `Enter pick`, `t type`, `n deny`, `y approve once`, `1-9 pick` and `Esc close`.
 - Expected: the `n deny` row sits above the `y approve once` row in the key table, so the refusal is drawn first.
 
 ### Turn 5 -- the tab bar names the four tabs
@@ -93,7 +93,7 @@ rm -rf "$W"
 
 - `test result: ok` on both tests.
 - Both `diff` runs printing nothing with `exit=0`.
-- `Enter open`, `t type`, `n deny`, `y approve once`, `1-9 pick` and `Esc close` each present, with `n deny` listed above `y approve once`.
+- `Enter open`, `↑↓ move`, `Enter pick`, `t type`, `n deny`, `y approve once`, `1-9 pick` and `Esc close` each present, with `n deny` listed above `y approve once`.
 - Four tab labels in the documented order.
 
 ### Evidence

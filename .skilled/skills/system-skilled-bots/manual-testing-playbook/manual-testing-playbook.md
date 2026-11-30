@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.6.0
+version: 1.3.7.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -738,7 +738,7 @@ Verify every bound key is drawn in the frame that binds it.
 #### Scenario Contract
 Prompt: `Show me every key the screen binds is on the screen, and that the four tabs are there.`
 
-Expected signals: both tests pass, the source search finds the four footer labels, the `Enter open` label, the decision overlay's four keys with `n deny` first and the choice overlay's three labels.
+Expected signals: both tests pass, the source search finds the four footer labels, the `Enter open` label, the seven overlay labels with `n deny` before `y approve once`.
 
 #### Test Execution
 > **Feature File:** [BOT-045](terminal-screen/banner-and-overlay.md)

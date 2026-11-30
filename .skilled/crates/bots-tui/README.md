@@ -144,10 +144,13 @@ The binary also runs directly:
 | Command palette | `Esc` | Close the palette |
 | Command palette | `Ctrl+C` | Close the palette |
 | Command palette | `Ctrl+D` | Exit |
+| Answer overlay | `Up` and `Down` | Move the cursor one row |
 | Answer overlay | `y` | Approve once |
 | Answer overlay | `n` | Deny |
-| Answer overlay | `1` to `9` | Pick a numbered option |
+| Answer overlay | `1` to `9` | Pick the row at that position |
+| Answer overlay | `Enter` | Pick the row under the cursor |
 | Answer overlay | `t` | Start a typed answer |
+| Answer overlay | `PgUp` and `PgDn` | Page the view by its own height |
 | Answer overlay | Any printable character, while typing | Add it to the typed answer |
 | Answer overlay | `Enter`, while typing | Send the typed answer |
 | Answer overlay | `Backspace`, while typing | Delete the last character |

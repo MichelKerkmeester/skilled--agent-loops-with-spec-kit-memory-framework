@@ -14,6 +14,7 @@ use crate::keys::{self, Action, Cond, Context, Key};
 use crate::model::{
     ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, StatusPayload, Transcript,
 };
+use crate::view::overlay::ListLayout;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
@@ -151,6 +152,15 @@ pub struct Overlay {
     pub buffer: String,
 }
 
+/// Where the prompt's cursor rests, kept beside the overlay so the overlay's own fields stay as they are.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct OverlayView {
+    /// The list row under the cursor, none when the cursor rests on no row.
+    pub cursor: Option<usize>,
+    /// The first content line the prompt's view shows.
+    pub top: usize,
+}
+
 /// Where the overlay is in the answer flow.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Phase {
@@ -243,6 +253,8 @@ pub struct State {
     pub chat_view: ChatView,
     /// The decision or choice overlay, when open.
     pub overlay: Option<Overlay>,
+    /// The prompt's cursor, reset each time a prompt opens or closes.
+    pub overlay_view: OverlayView,
     /// The command palette, when open.
     pub palette: Option<Palette>,
     /// What the status row draws, the newest failure or warning.
@@ -909,7 +921,9 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
             }
         }
         Action::MoveUp | Action::MoveDown | Action::PageUp | Action::PageDown => {
-            if chat {
+            if state.overlay.is_some() {
+                on_overlay_action(state, action)
+            } else if chat {
                 on_chat_action(state, action)
             } else {
                 on_list_action(state, action)
@@ -922,9 +936,11 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
                 on_overlay_action(state, action)
             }
         }
-        Action::OpenItem | Action::Deny | Action::ApproveOnce | Action::Pick(_) => {
-            on_overlay_action(state, action)
-        }
+        Action::OpenItem
+        | Action::Deny
+        | Action::ApproveOnce
+        | Action::Pick(_)
+        | Action::PickRow => on_overlay_action(state, action),
         Action::ChatPick | Action::ChatChoose | Action::ChatHistoryUp | Action::ChatHistoryDown => {
             on_chat_action(state, action)
         }
@@ -1655,6 +1671,40 @@ fn routine_line(index: usize) -> usize {
     4 * index
 }
 
+/// One row of the prompt's numbered list.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ListRow {
+    /// Approve the decision once.
+    Approve,
+    /// The option at this index of the captured options.
+    Choice(usize),
+    /// Deny the item.
+    Deny,
+    /// Open the typed line.
+    Type,
+}
+
+/// The prompt's rows in the order the list draws them.
+pub fn list_rows(overlay: &Overlay) -> Vec<ListRow> {
+    if overlay.options.is_empty() {
+        return vec![ListRow::Approve, ListRow::Deny, ListRow::Type];
+    }
+    let mut rows: Vec<ListRow> = (0..overlay.options.len()).map(ListRow::Choice).collect();
+    rows.push(ListRow::Deny);
+    rows.push(ListRow::Type);
+    rows
+}
+
+/// The text one row draws.
+pub fn row_label(overlay: &Overlay, row: ListRow) -> String {
+    match row {
+        ListRow::Approve => "Approve once".to_string(),
+        ListRow::Choice(index) => crate::theme::printable(&overlay.options[index]),
+        ListRow::Deny => "Deny".to_string(),
+        ListRow::Type => "Type an answer\u{2026}".to_string(),
+    }
+}
+
 /// The overlay's own actions, the answer flow.
 pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
     match action {
@@ -1684,6 +1734,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
             } else {
                 Phase::Idle
             };
+            state.overlay_view = OverlayView::default();
             state.overlay = Some(Overlay {
                 item_id: item.id.clone(),
                 options: item.options.clone(),
@@ -1696,6 +1747,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
         Action::Close => {
             // The answer in flight still lands, so the pending list is left alone.
             state.overlay = None;
+            state.overlay_view = OverlayView::default();
             Vec::new()
         }
         _ => {
@@ -1705,25 +1757,67 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
             let id = overlay.item_id.clone();
             let answerable = matches!(overlay.phase, Phase::Idle | Phase::Refused(_))
                 && !state.pending_answers.contains(&id);
+            let typing_before = overlay.phase == Phase::Typing;
             let mut answer: Option<(String, Scope)> = None;
             match action {
                 Action::Deny if answerable => answer = Some(("deny".to_string(), Scope::Deny)),
                 Action::ApproveOnce if answerable && overlay.options.is_empty() => {
                     answer = Some(("approve".to_string(), Scope::Once));
                 }
-                Action::Pick(k) if answerable && !overlay.options.is_empty() => {
-                    let picked = usize::from(k)
-                        .checked_sub(1)
-                        .and_then(|index| overlay.options.get(index))
-                        .cloned();
-                    if let Some(text) = picked {
-                        answer = Some((text, Scope::Once));
+                Action::Pick(k) if answerable => {
+                    if let Some(index) = usize::from(k).checked_sub(1) {
+                        let layout = crate::view::overlay::layout(state, &overlay);
+                        if row_shown(&layout, index, state.overlay_view.top) {
+                            answer = pick_row(&mut overlay, index);
+                        } else if index < layout.rows.len() {
+                            // A digit on a row out of view moves the cursor there and sends nothing.
+                            state.overlay_view.cursor = Some(index);
+                            reveal_row(state, &layout, index);
+                        }
                     }
                 }
-                Action::EnterText
-                    if matches!(overlay.phase, Phase::Idle | Phase::Refused(_))
-                        && overlay.options.is_empty() =>
-                {
+                Action::PickRow if answerable => {
+                    if let Some(index) = state.overlay_view.cursor {
+                        let layout = crate::view::overlay::layout(state, &overlay);
+                        if row_shown(&layout, index, state.overlay_view.top) {
+                            answer = pick_row(&mut overlay, index);
+                        } else {
+                            // Enter on a row out of view pages toward it and sends nothing.
+                            move_toward_shown(state, &layout, index);
+                        }
+                    }
+                }
+                Action::MoveDown if answerable => {
+                    let last = list_rows(&overlay).len().saturating_sub(1);
+                    state.overlay_view.cursor = Some(match state.overlay_view.cursor {
+                        None => 0,
+                        Some(index) => (index + 1).min(last),
+                    });
+                    let layout = crate::view::overlay::layout(state, &overlay);
+                    if let Some(index) = state.overlay_view.cursor {
+                        reveal_row(state, &layout, index);
+                    }
+                }
+                Action::MoveUp if answerable => {
+                    let last = list_rows(&overlay).len().saturating_sub(1);
+                    state.overlay_view.cursor = Some(match state.overlay_view.cursor {
+                        None => last,
+                        Some(index) => index.saturating_sub(1),
+                    });
+                    let layout = crate::view::overlay::layout(state, &overlay);
+                    if let Some(index) = state.overlay_view.cursor {
+                        reveal_row(state, &layout, index);
+                    }
+                }
+                Action::PageDown => {
+                    let layout = crate::view::overlay::layout(state, &overlay);
+                    page_view(state, &layout, true);
+                }
+                Action::PageUp => {
+                    let layout = crate::view::overlay::layout(state, &overlay);
+                    page_view(state, &layout, false);
+                }
+                Action::EnterText if matches!(overlay.phase, Phase::Idle | Phase::Refused(_)) => {
                     // The buffer is kept, so a refused line comes back to be edited.
                     overlay.phase = Phase::Typing;
                 }
@@ -1738,6 +1832,14 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                 }
                 _ => {}
             }
+            // The typed line is the last content line, so entering text mode brings it into view.
+            if overlay.phase == Phase::Typing && !typing_before {
+                let layout = crate::view::overlay::layout(state, &overlay);
+                state.overlay_view.top = state
+                    .overlay_view
+                    .top
+                    .max(layout.lines.len().saturating_sub(layout.room));
+            }
             let effects = match answer {
                 Some((text, scope)) => {
                     overlay.phase = Phase::Sending;
@@ -1748,6 +1850,105 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
             };
             state.overlay = Some(overlay);
             effects
+        }
+    }
+}
+
+/// Picks one row of the prompt's list: the answer it sends, or the typed line it opens.
+fn pick_row(overlay: &mut Overlay, index: usize) -> Option<(String, Scope)> {
+    let row = *list_rows(overlay).get(index)?;
+    match row {
+        ListRow::Approve => Some(("approve".to_string(), Scope::Once)),
+        ListRow::Choice(at) => overlay
+            .options
+            .get(at)
+            .cloned()
+            .map(|text| (text, Scope::Once)),
+        ListRow::Deny => Some(("deny".to_string(), Scope::Deny)),
+        ListRow::Type => {
+            if matches!(overlay.phase, Phase::Idle | Phase::Refused(_)) {
+                // The buffer is kept, so a refused line comes back to be edited.
+                overlay.phase = Phase::Typing;
+            }
+            None
+        }
+    }
+}
+
+/// The last content line the prompt's view can start on and still fill itself.
+fn max_top(layout: &ListLayout) -> usize {
+    layout.lines.len().saturating_sub(layout.room)
+}
+
+/// Whether the whole of one list row is in the view.
+///
+/// A row taller than the view counts as shown once its last line is the view's last line.
+fn row_shown(layout: &ListLayout, index: usize, top: usize) -> bool {
+    let Some(&(start, end)) = layout.rows.get(index) else {
+        return false;
+    };
+    let top = top.min(max_top(layout));
+    let room = layout.room;
+    if end.saturating_sub(start) > room {
+        end == top.saturating_add(room)
+    } else {
+        start >= top && end <= top.saturating_add(room)
+    }
+}
+
+/// Moves the view the least it takes to show the whole of one list row.
+fn reveal_row(state: &mut State, layout: &ListLayout, index: usize) {
+    let Some(&(start, end)) = layout.rows.get(index) else {
+        return;
+    };
+    let room = layout.room;
+    let top = state.overlay_view.top.min(max_top(layout));
+    let next = if end.saturating_sub(start) > room || start < top {
+        start
+    } else if end > top.saturating_add(room) {
+        end.saturating_sub(room)
+    } else {
+        top
+    };
+    state.overlay_view.top = next.min(max_top(layout));
+}
+
+/// Moves the view toward the place where one list row is shown, by no more than a screen.
+fn move_toward_shown(state: &mut State, layout: &ListLayout, index: usize) {
+    let Some(&(start, end)) = layout.rows.get(index) else {
+        return;
+    };
+    let room = layout.room;
+    let top = state.overlay_view.top.min(max_top(layout));
+    let target = if end.saturating_sub(start) > room || start >= top {
+        end.saturating_sub(room)
+    } else {
+        start
+    };
+    let next = if target > top {
+        top.saturating_add(room).min(target)
+    } else {
+        top.saturating_sub(room).max(target)
+    };
+    state.overlay_view.top = next.min(max_top(layout));
+}
+
+/// Pages the view by one screen, and drops a cursor whose row the page left behind.
+fn page_view(state: &mut State, layout: &ListLayout, down: bool) {
+    let limit = max_top(layout);
+    let top = state.overlay_view.top.min(limit);
+    state.overlay_view.top = if down {
+        top.saturating_add(layout.room).min(limit)
+    } else {
+        top.saturating_sub(layout.room)
+    };
+    let top = state.overlay_view.top;
+    let end = top.saturating_add(layout.room);
+    if let Some(index) = state.overlay_view.cursor {
+        if let Some(&(start, stop)) = layout.rows.get(index) {
+            if stop <= top || start >= end {
+                state.overlay_view.cursor = None;
+            }
         }
     }
 }
@@ -1925,7 +2126,7 @@ pub fn chat_text_lines(text: &str, width: usize) -> Vec<String> {
 }
 
 /// Wraps one line at a display width, breaking at the last space that fits and never splitting a wide cell.
-fn wrap(text: &str, width: usize) -> Vec<String> {
+pub fn wrap(text: &str, width: usize) -> Vec<String> {
     let mut lines = Vec::new();
     let mut line = String::new();
     let mut used = 0;
@@ -3026,7 +3227,25 @@ mod on_overlay_action {
                 &[],
                 "",
                 Key::Char('1'),
-                Some(Phase::Idle),
+                Some(Phase::Sending),
+                "",
+                answer("approve", Scope::Once),
+            ),
+            (
+                Phase::Idle,
+                &[],
+                "",
+                Key::Char('2'),
+                Some(Phase::Sending),
+                "",
+                answer("deny", Scope::Deny),
+            ),
+            (
+                Phase::Idle,
+                &[],
+                "",
+                Key::Char('3'),
+                Some(Phase::Typing),
                 "",
                 Vec::new(),
             ),
@@ -3065,9 +3284,9 @@ mod on_overlay_action {
                 &["email", "chat"],
                 "",
                 Key::Char('3'),
-                Some(Phase::Idle),
+                Some(Phase::Sending),
                 "",
-                Vec::new(),
+                answer("deny", Scope::Deny),
             ),
             (
                 Phase::Idle,
@@ -3083,7 +3302,7 @@ mod on_overlay_action {
                 &["email", "chat"],
                 "",
                 Key::Char('t'),
-                Some(Phase::Idle),
+                Some(Phase::Typing),
                 "",
                 Vec::new(),
             ),

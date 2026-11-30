@@ -19,7 +19,7 @@
 
 import { answerItem } from './answer.js';
 import { actionIdFor, answerFromChat } from './channel-approval.js';
-import { pairChat, resolveLink } from './channel-link.js';
+import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
 import { enqueueChannel, listQueueEntries, replyKey } from './channel-queue.js';
 import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, drawnButtonLabels, readSeenRecord, redactToken, REPLIES, writeSeenRecord } from './channel.js';
 import { botDefined, CHAT_SOURCE, cleanMessageText, renderChannelBlock } from './conversation.js';
@@ -537,6 +537,9 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
         if (!addressed || token === '' || !botDefined(options.checkoutRoot, token) || rest.trim() === '') {
           // The reply names neither the address tried nor the bots this host runs.
           replyText = BOT_UNKNOWN_REPLY;
+        } else if (!mayStartFromChat(options.stateRoot, options.identity, actor)) {
+          // An actor the roster no longer names starts no run, so nothing is queued and the chat is told why.
+          replyText = REPLIES.M14({ actor });
         } else {
           // The address is stripped before the block is rendered, so the bot never sees it.
           const block = renderChannelBlock(CHANNEL, rest);

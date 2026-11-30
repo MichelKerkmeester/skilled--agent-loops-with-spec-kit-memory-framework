@@ -69,6 +69,8 @@ Three paths let someone other than the operator shape a run, or let an operator 
 
 Not delivered yet. Z4 fills this section after the build.
 
+Base: 91571882eb4d80b8af5b6a9d2bd696427e9fff86
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.

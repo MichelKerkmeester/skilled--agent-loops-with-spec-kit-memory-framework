@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Skilled Bots User Guide
@@ -824,18 +824,21 @@ The palette lists eight entries, one per key label: `Alt+1..4 tabs`, `[ ] cycle`
 
 | Key | Action |
 |---|---|
-| `y` | Approve once |
+| `Up` and `Down` | Move the cursor up or down a row |
+| `Enter` | Pick the row under the cursor and nothing when no row is under it |
+| `1` to `9` | Pick the row at that position |
+| `y` | Approve once, on a decision only |
 | `n` | Deny |
-| `1` to `9` | Pick a numbered option |
 | `t` | Start a typed answer |
 | Any printable character, while typing | Add it to the typed answer |
 | `Enter`, while typing | Send the typed answer |
 | `Backspace`, while typing | Delete the last character |
+| `PgUp` and `PgDn` | Move the view up or down its own height |
 | `Esc` | Close the overlay |
 | `Ctrl+C` | Close the overlay |
 | `Ctrl+D` | Exit |
 
-`t` and `y` bind only on an item with no options, so a choice item offers `n deny` and `1-9 pick` and no free-text answer. `n` binds on both shapes.
+Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and `Type an answer…`, and a choice lists each option, `Deny` and `Type an answer…`. `y` binds only on a decision, and `n` and `t` bind on both.
 
 **The too-small screen**, below 24 columns or 8 rows:
 
@@ -860,7 +863,7 @@ A refusal keeps the overlay open with the first stderr line in the panel and in 
 
 An answer has a 30-second deadline and it is not a kill. The screen stops waiting and reports `bots-ui: answer timed out after 30s, it may have landed`, and the answer may still land. That line names no command to re-run it, so read the item again with `bots inbox` before you answer a second time.
 
-The panel is capped at 100 columns and 17 rows, and it draws the question on one line and each option on one line. A line break in the question is written as `?`, and a long question is cut at the panel's edge, so read a long item in `bots inbox` before you press a key.
+The panel is capped at 100 columns and 17 rows, and it draws the question and each option as its own line. A line break in the question is written as `?`, and text wraps at word breaks to the panel width so nothing is cut.
 
 ### 6.5 Chat from the Chat tab
 
@@ -927,7 +930,7 @@ A linked chat lets the people on your roster answer a waiting bot and send a bot
 
 ### 7.1 Who may answer
 
-The roster is the list of people who may answer from a chat. It holds one owner and any members, and it is the only thing that decides whether an answer from a chat is recorded.
+The roster is the list of people who may answer from a chat and start a run from one. It holds one owner and any members, and it is the only thing that decides whether an answer from a chat is recorded.
 
 ```bash
 bots channel roster add "$(id -un)" --role owner
@@ -956,7 +959,7 @@ bots: channel-roster-missing: add an owner first
 
 That line exits 4. A chat answer meets two more refusals. An actor the roster does not name reads `<actor> is not an owner or member of this host's roster, so the answer was not recorded.` A host with no roster at all reads `The host has no roster, so answers from a chat are refused. The operator runs bots channel roster add <name> --role owner.`
 
-The roster decides who may answer. The link decides which chats may speak, and the two are separate. Removing a member stops their answers and leaves their chat linked, so a message from that chat still queues a run. `bots channel unlink <channel>` is the verb that removes a channel's chats.
+The roster decides who may answer and who may start a run. The link decides which chats may speak, and the two are separate. Removing a member stops their answers and their runs and leaves their chat linked, so a message from that chat queues nothing and gets the reply above. `bots channel unlink <channel>` is the verb that removes a channel's chats.
 
 ### 7.2 Link and unlink
 
@@ -974,6 +977,8 @@ bots: signal link code <code>, valid for 5 minutes
 signal enabled secret signal linked 0 queued 0
 signal disabled secret signal linked 0 queued 0
 ```
+
+An unlink also drops the channel's pending link code, so a code minted before it links nothing and a lockout stays.
 
 The code is six digits and it lasts five minutes. The person sends it from the chat, and the chat reads `Linked. This chat now answers as <actor>.` A wrong code reads `That code did not match. <n> more wrong codes lock this chat for 300 seconds.` The count runs from 4 down to 1, and the fifth wrong code locks the chat for 300 seconds.
 

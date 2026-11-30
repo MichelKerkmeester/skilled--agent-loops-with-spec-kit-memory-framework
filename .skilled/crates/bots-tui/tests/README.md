@@ -30,7 +30,7 @@ tests/
 ├── panes.rs            # Target: the pane bodies, their states and the frames they match
 ├── pty_smoke.rs        # Target: the built binary answering one item on a real pseudo-terminal
 ├── render_keys.rs      # Target: every bound key drawn, and the shell bands at both sizes
-├── answer_flow/        # The modules `answer_flow.rs` loads: lock, no_write, quit, refusal, support, writes
+├── answer_flow/        # The modules `answer_flow.rs` loads: lock, no_write, prompt_list, quit, refusal, support, writes
 ├── chat/               # The modules `chat.rs` loads: flow, snapshot, support
 ├── common/             # `common/fixture.rs` builds a fake CLI, `common/frames.rs` loads a design frame
 ├── fixtures/           # The fake bots CLI and the payloads it prints
@@ -43,7 +43,7 @@ tests/
 
 | Target | What it proves | Command |
 |---|---|---|
-| `answer_flow` | The answer flow, proven from the fake CLI's argv log, so no test needs a terminal. The modules cover the in-flight lock, the paths that must write nothing, the quit path, refusals and expired items and the argv each answer writes. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test answer_flow` |
+| `answer_flow` | The answer flow, proven from the fake CLI's argv log, so no test needs a terminal. The modules cover the in-flight lock, the paths that must write nothing, the prompt's numbered list and its wrap, the quit path, refusals and expired items and the argv each answer writes. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test answer_flow` |
 | `chat` | The chat tab's frames against the approved chat mockups, and the flows behind them: the send's exit routing, the footer lines each chat mode draws, the chat worker beside the reads and the quit with a send out. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test chat` |
 | `cli_client` | The argv `read` and `answer` build for each surface, and that a non-zero exit carries its stderr line while the next read still lands. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test cli_client` |
 | `end_to_end` | The scripted loop, from the fake CLI to a drawn frame, compared cell for cell with the design at 80x24 and 120x40. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test end_to_end` |
