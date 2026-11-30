@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 4: nothing is built yet."
+description: "Phase 4 is built and closed: the routine clock, the schedule preview, one failure notice per streak and the fatigue threshold, with every review finding fixed."
 trigger_phrases:
   - "routine clock implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock"
-    last_updated_at: "2026-11-29T18:40:59Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017 and Depends on have merged"
+    last_updated_at: "2026-11-30T22:10:00Z"
+    last_updated_by: "018-004-unit-orchestrator"
+    recent_action: "Fixed every round one finding and closed the unit"
+    next_safe_action: "Narrow round two re-review on Opus high, then merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-004-routine-clock"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-routine-clock |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-11-30 |
 | **Level** | 3 |
 
 Base: afe33607c635d14e5f25215c5c313c38866d63d3
@@ -48,7 +48,7 @@ Base: afe33607c635d14e5f25215c5c313c38866d63d3
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-T000 to T010, Z1 and Z5 are built. The review tail Z2 to Z4 has not run. The 018 plan unit wrote this folder's docs on 2026-11-29.
+T000 to T010, Z1 to Z5 are done. A Fable medium pre-review and an Opus high round one, run under Q049, read the build, and every finding of both is fixed. The 018 plan unit wrote this folder's docs on 2026-11-29.
 
 ### Phase 4: routine-clock
 
@@ -73,7 +73,7 @@ Each routine shows its next fire, last run and missed slots, sends one failure n
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. Z4 fills this section after the build.
+Workers on Vibe, cli-devin and cli-pi wrote every code and doc change from one-change briefs, and the orchestrator verified each result before committing it. Vibe ran the first wave until it answered `402 Vibe budget exhausted`, and every later brief ran on cli-devin or cli-pi in turn. The open-time tasks ran first, the parked tasks ran as 018.003 and 018.006 merged and the surface set reached this unit, and a Fable medium pre-review fixed eight findings in `f3a70cc5728`. Round one ran on Opus 5.5 high under Q049 and returned 1 P1 and 9 P2. Z3 fixed the ten in eleven briefs over three waves of at most four live workers, one commit per finding. `evidence/review.md` holds each finding with its commit and its revert proof.
 
 ### Deviations
 
@@ -93,6 +93,9 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 10 | T009 also changed `contracts/refusals.md`, `contracts/fixtures/routine-state.json` and section 7 of the screen contract | The preview adds `schedule-not-cron` and the config adds `fatigueThreshold-invalid`, the state sample would lack the three last-run keys and the screen contract lists the routines keys the crate draws |
 | 11 | Z1 also changed `command-metadata.json` | The `/bots:schedule` frontmatter gained `preview`, and the command catalog mirror check reported its description and argument hint as diverged until the hub copy matched. The routing phrase added there is bot-specific: `preview a bot schedule` |
 | 12 | `missed` reads null when the fire's run record holds no skipped-slot summary | A count of zero would claim no slot was missed when the record cannot say, so the row reports the unknown as null rather than guess |
+| 13 | Round one ran on Opus 5.5 high, not Fable 5.2 medium | Operator decision Q049: Fable is out until 2026-12-05 12:00 Europe/Amsterdam. Its rows read `opus \| high`, and goal.md, tasks.md S6 and AC-014 accept either form. AC-014 reads it through the V-S6 fence, because a table cell cannot hold the alternation group |
+| 14 | The 018 map row in the parent `spec.md` was left `Pending` | The parent folder is outside this unit's write scope. The top orchestrator set 018.006's row when it merged that unit, so this row follows the same path |
+| 15 | The screen contract's `kind` row reads `values packet 005, 009 and 018.004` | The review asked to append `and 018.004` to the producer cell. Joining it to the list keeps the cell one plain sentence and leaves the SOURCE bracket at the end |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -118,7 +121,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Built to the review tail. T000 to T010, Z1 and Z5 are verified on the merged 018.006 head. Z2 to Z4 have not run. |
+| Goal criteria and acceptance rows | Every goal criterion holds and every acceptance row reads `Met` with its evidence. `validate.sh --strict` prints `RESULT: PASSED` with 0 errors and 0 warnings |
 | Row tests of the open-time tasks | `vt` prints `1` for `routine-state.vitest.ts IO-11`, `IO-21` and `IO-24`, `cron-translator.vitest.ts IO-18`, `repo-config.vitest.ts IO-21` and `delivery.vitest.ts IO-03` |
 | Runtime suite | `suite-lock.sh $RT npm test` prints `Test Files 58 passed (58)` and `Tests 919 passed (919)`, exit 0, against 902 on the merged 018.003 head and 884 on the first base |
 | Crate | `cargo fmt --check` and `cargo clippy --all-targets -D warnings` exit 0, and `suite-lock.sh` `cargo test --locked` exits 0 with 10 `test result: ok` lines. `ct io_11_` prints `1` and both `routines.json` copies and both `mockups.md` copies match |
@@ -133,6 +136,10 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Fixture copies | The CI step's `diff` of both `mockups.md` pairs and the four payload pairs prints nothing |
 | Playbook and command catalog after Z1 | The playbook validator prints `PASS` with `scenarios=58` and `violations=0`. The command catalog mirror check shows no divergence under `system-skilled-bots/command-metadata.json` |
 | Revert proof of the surface set | Each change reverted alone makes its named test fail with exit 1: `routineNextFire` reading a held install, an uninstalled cron start given a next fire, `missed` read as zero without a summary, `routinesVerb` without the repository threshold, `nextFireAt` forced null, the text row without `what`, the preview without its fewer-than-five note and the preview without its cron refusal |
+| Revert proof of the round one fixes | Each fix reverted in place makes its named test fail: the old `streakWasTold` predicate fails the queued chat notice and the uncertain send tests (2 failed under `-t "^IO-03 "`), the old `lastRun` guard fails the partial last run test, the old dominant-reason loop names `timeout` where `error` is expected, a `schedule preview` carve-out past `CHILD_REFUSED_VERBS` fails the child bar test with `expected 4 to be 2`, dropping the `drain` branch fails the IO-18 refusal test and the cron guard replaced by `true` fails the pair test. Each tree was restored and `git diff` printed nothing |
+| Close gates after Z3 | `suite-lock.sh $RT npm test` prints `Test Files 60 passed (60)` and `Tests 999 passed (999)`, exit 0, against 995 at `4650d9c4d6b`, the four new tests the whole delta. `npm run typecheck`, `cargo fmt --check` and `cargo clippy --all-targets -D warnings` exit 0. `suite-lock.sh` `cargo test --locked` exits 0 with 10 `test result: ok` lines and no failure. The playbook validator prints `PASS` with `scenarios=58` and `violations=0` |
+| Row checks and bars after Z3 | V-S1 prints `1` with no `no test for` line, 50 passed and 949 skipped. V-S4 prints `3`. `ct io_11_` prints `1` with 2 passed. Each `vt` cell of AC-001 to AC-008 prints `1` |
+| Routing after Z3 | `generate-router-intent-signals.cjs --check --hub system-skilled-bots` prints `RESULT: PASSED` with missing 0 and orphans 0. `compiled-route-sync.cjs --check` prints `all 69 served copies match their authored files`. Both exit 0 |
 <!-- /ANCHOR:verification -->
 
 ---

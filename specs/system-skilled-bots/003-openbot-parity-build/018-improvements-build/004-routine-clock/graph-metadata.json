@@ -35,7 +35,7 @@
       "summary"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -51,12 +51,12 @@
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
       "runtime/lib/README.md",
       "runtime/tests/README.md",
+      "evidence/review.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts",
       ".skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/routine-state.vitest.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts"
+      ".skilled/skills/system-skilled-bots/runtime/tests/routine-state.vitest.ts"
     ],
     "entities": [
       {
@@ -132,6 +132,12 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
         "name": "delivery.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts",
@@ -159,12 +165,6 @@
         "name": "routine-state.vitest.ts",
         "kind": "test",
         "path": ".skilled/skills/system-skilled-bots/runtime/tests/routine-state.vitest.ts",
-        "source": "derived"
-      },
-      {
-        "name": "routine.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
         "source": "derived"
       },
       {
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An operator cannot see when a routine will fire or what its last run did, because the routines payload carries neither",
     "created_at": "2026-11-29T18:40:59Z",
-    "last_save_at": "2026-11-30T21:54:03.852Z",
+    "last_save_at": "2026-11-30T22:01:08.781Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:11b344efdcbc392b9a6e815fbd2629f4c35ad2e422649f8df33101b00f5518be",
+    "source_fingerprint": "sha256:f2f56e6b7583f4ffc89e39b8966be8796cffabeb5673235ddceea8aabef28ba7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d295eafc44bf16a69bf266cfca3900a5883c9726717ffa4b4d15d57398bfbb20",
+      "spec.md": "3a22b4280023a26d098109295cb291ad509fd794ba7cc02d1859da278e3685a8",
       "plan.md": "9d9c80911f7a4619b6ebcc0e562e35078895ffaf0e80178d4db7254d643a6fae",
-      "tasks.md": "3c0239d8ba9012301e6acad0fe62584a50ea179151c92c0004b83c7c4ce4b2c3",
-      "implementation-summary.md": "f0854ce9b24a6cbbb281cebe39bf0ab8094ee9af423d9a4da58c77b9fa1cd63a"
+      "tasks.md": "700e18f87a8a6576476a669999dbfaf073c61feebb27b1ca1dabc0960943712c",
+      "implementation-summary.md": "327c2efa01741a964a8089db9d5c79053cc3c174cdc271db0ef215a0d715e848"
     },
     "last_active_at": null
   }

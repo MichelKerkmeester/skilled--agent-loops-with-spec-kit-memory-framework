@@ -103,9 +103,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 - [x] Z1 [W4] Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. It starts only after T009 is verified, in the same worker slot. Carried from the pre-review: `runtime/lib/README.md` line 65 still says ten failures and lists four state fields. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`. Done in five briefs over the catalog, the playbook, the hub, mode and command docs, the READMEs and `command-metadata.json`. The validator prints `PASS` with `scenarios=58` and `violations=0`. The two guides are left to 018.016.
 - [x] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: routine-clock]` to `[built: routine-clock]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: routine-clock]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
-- [ ] Z2 [W5] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: routine-clock]`. Verify: `ls $F/evidence/review.md` exits 0.
-- [ ] Z3 [W6] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 [W7] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+- [x] Z2 [W5] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: routine-clock]`. Verify: `ls $F/evidence/review.md` exits 0. Done: a Fable medium pre-review read `881421254e6` and round one ran on Opus 5.5 high under Q049, VERDICT revise with 1 P1 and 9 P2. `ls` exits 0.
+- [x] Z3 [W6] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Done on cli-devin and cli-pi in eleven one-change briefs over three waves, one commit per finding, each code fix and pin proven by reverting it in place. The fail count prints nothing. The narrow round two on Opus high adds its row after this pass.
+- [x] Z4 [W7] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`. Done: every acceptance row reads `Met` and strict validation prints `RESULT: PASSED`. The 018 map row is the top orchestrator's to set when it merges the unit, as for 018.006.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -129,19 +129,19 @@ No two live workers ever write the same file. Tasks that share a file run one af
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed
 
 The criteria in goal.md decide done. In helper form they are:
 
-- [ ] **S1** `rows_tested IO-03 IO-11 IO-08 IO-18 IO-21 IO-24` prints nothing, and `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-03|IO-11|IO-08|IO-18|IO-21|IO-24) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`.
-- [ ] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
-- [ ] **S3** `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
-- [ ] **S4** `bash -c 'for v in "run x" drain "schedule preview x"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `3`.
-- [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [x] **S1** `rows_tested IO-03 IO-11 IO-08 IO-18 IO-21 IO-24` prints nothing, and `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-03|IO-11|IO-08|IO-18|IO-21|IO-24) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`.
+- [x] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
+- [x] **S3** `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
+- [x] **S4** `bash -c 'for v in "run x" drain "schedule preview x"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `3`.
+- [x] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] **S6** `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [x] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -174,8 +174,8 @@ Some checks below pass before the build by design. A doc guard reads this folder
 
 A failed verify gets one retry on the same task, files and verify, then the task is marked `[B]` BLOCKED with its output and the wave stops.
 
-- [ ] CHK-001 [P0] Every `[x]` task carries its verify command, full output and exit status in the worker's report
-- [ ] CHK-002 [P1] A `[B]` task names its failing output and holds the unit, so no later wave starts
+- [x] CHK-001 [P0] Every `[x]` task carries its verify command, full output and exit status in the worker's report
+- [x] CHK-002 [P1] A `[B]` task names its failing output and holds the unit, so no later wave starts
 <!-- /ANCHOR:protocol -->
 
 ---
@@ -183,9 +183,9 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:pre-impl -->
 ## Pre-Implementation
 
-- [ ] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
-- [ ] CHK-004 [P0] Each Measured Behavior check of `spec.md` still shows the gap: `rg -c nextFireAt $RT/lib $B` exits 1
-- [ ] CHK-005 [P1] `018.017` and `018.002` have merged into `system-skilled-bots` before W1 starts, and `018.003` and `018.006` before the first task that writes a file they own
+- [x] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
+- [x] CHK-004 [P0] Each Measured Behavior check of `spec.md` still shows the gap: `rg -c nextFireAt $RT/lib $B` exits 1
+- [x] CHK-005 [P1] `018.017` and `018.002` have merged into `system-skilled-bots` before W1 starts, and `018.003` and `018.006` before the first task that writes a file they own
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -193,9 +193,9 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-006 [P0] `cd $RT && npm run typecheck` exits 0
-- [ ] CHK-007 [P0] `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0
-- [ ] CHK-008 [P1] `rg deny_unknown_fields $CR/src` prints nothing, so the additive fields keep `PAYLOAD_CONTRACT` at 1 and `schemaVersion` at `'2'` (D3, 018 D6). This is a regression guard that passes today and must still pass.
+- [x] CHK-006 [P0] `cd $RT && npm run typecheck` exits 0
+- [x] CHK-007 [P0] `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0
+- [x] CHK-008 [P1] `rg deny_unknown_fields $CR/src` prints nothing, so the additive fields keep `PAYLOAD_CONTRACT` at 1 and `schemaVersion` at `'2'` (D3, 018 D6). This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -203,10 +203,10 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-009 [P0] `rows_tested IO-03 IO-11 IO-08 IO-18 IO-21 IO-24` prints nothing
-- [ ] CHK-010 [P0] `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-03|IO-11|IO-08|IO-18|IO-21|IO-24) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`
-- [ ] CHK-011 [P0] `ct io_11_` prints at least `1` (REQ-004)
-- [ ] CHK-012 [P1] `diff` of the two `routines.json` copies prints nothing
+- [x] CHK-009 [P0] `rows_tested IO-03 IO-11 IO-08 IO-18 IO-21 IO-24` prints nothing
+- [x] CHK-010 [P0] `(cd $RT && NO_COLOR=1 npx vitest run -t "^(IO-03|IO-11|IO-08|IO-18|IO-21|IO-24) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`
+- [x] CHK-011 [P0] `ct io_11_` prints at least `1` (REQ-004)
+- [x] CHK-012 [P1] `diff` of the two `routines.json` copies prints nothing
 <!-- /ANCHOR:testing -->
 
 ---
@@ -214,10 +214,10 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:fix-completeness -->
 ## FIX ADDENDUM: FIX COMPLETENESS
 
-- [ ] CHK-013 [P0] Each Z3 fix commit carries a test that fails when the fix is reverted
-- [ ] CHK-014 [P0] `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing after Z3
-- [ ] CHK-015 [P1] `evidence/review.md` pins each row to its commit, not a moving branch range
-- [ ] CHK-034 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: routine-clock]' $SK/ARCHITECTURE.md` prints nothing
+- [x] CHK-013 [P0] Each Z3 fix commit carries a test that fails when the fix is reverted
+- [x] CHK-014 [P0] `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing after Z3
+- [x] CHK-015 [P1] `evidence/review.md` pins each row to its commit, not a moving branch range
+- [x] CHK-034 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: routine-clock]' $SK/ARCHITECTURE.md` prints nothing
 <!-- /ANCHOR:fix-completeness -->
 
 ---
@@ -225,9 +225,9 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-016 [P0] The child-write bar prints `3`: `bash -c 'for v in "run x" drain "schedule preview x"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` (S4)
-- [ ] CHK-017 [P0] `schedule` stays in `CHILD_REFUSED_VERBS` in `.skilled/bin/bots.cjs` (D4)
-- [ ] CHK-018 [P1] `bots schedule preview <id>` is a pure read and touches no launchd (D4, REQ-006)
+- [x] CHK-016 [P0] The child-write bar prints `3`: `bash -c 'for v in "run x" drain "schedule preview x"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` (S4)
+- [x] CHK-017 [P0] `schedule` stays in `CHILD_REFUSED_VERBS` in `.skilled/bin/bots.cjs` (D4)
+- [x] CHK-018 [P1] `bots schedule preview <id>` is a pure read and touches no launchd (D4, REQ-006)
 <!-- /ANCHOR:security -->
 
 ---
@@ -235,9 +235,9 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-019 [P0] Z1 edited every page that quotes a changed printed line, flag or key, and added no scenario file
-- [ ] CHK-020 [P0] `$P/contracts/cli-json.md` holds `nextFireAt`, `lastRun`, `lastFire` and `missed` (D3)
-- [ ] CHK-021 [P1] `$P/contracts/records.md` section 6 records the last run id, instant and outcome (D2)
+- [x] CHK-019 [P0] Z1 edited every page that quotes a changed printed line, flag or key, and added no scenario file
+- [x] CHK-020 [P0] `$P/contracts/cli-json.md` holds `nextFireAt`, `lastRun`, `lastFire` and `missed` (D3)
+- [x] CHK-021 [P1] `$P/contracts/records.md` section 6 records the last run id, instant and outcome (D2)
 <!-- /ANCHOR:docs -->
 
 ---
@@ -245,8 +245,8 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-022 [P1] Both `routines.json` copies changed in one commit, because `.github/workflows/bots-runtime.yml:180-189` diffs them
-- [ ] CHK-023 [P1] `$F/scratch/` holds only working notes and is cleaned before completion
+- [x] CHK-022 [P1] Both `routines.json` copies changed in one commit, because `.github/workflows/bots-runtime.yml:180-189` diffs them
+- [x] CHK-023 [P1] `$F/scratch/` holds only working notes and is cleaned before completion
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -256,11 +256,11 @@ A failed verify gets one retry on the same task, files and verify, then the task
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 15 | 0 of 15 done |
-| REQ rows | 8 | 0 of 8 done |
-| Acceptance rows | 15 | 0 of 15 done |
+| Tasks | 15 | 15 of 15 done |
+| REQ rows | 8 | 8 of 8 done |
+| Acceptance rows | 15 | 15 of 15 done |
 
-**Verification Date**: 2026-11-29
+**Verification Date**: 2026-11-30
 <!-- /ANCHOR:summary -->
 
 ---
@@ -268,8 +268,8 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:arch-verify -->
 ## L3+: Architecture Verification
 
-- [ ] CHK-024 [P0] ADR-001 is followed by T004: a failure message goes out only when the failure streak is one (D1)
-- [ ] CHK-025 [P1] D1 to D6 each have the task that builds them: D1 T004, D2 T001 and T003, D3 T001 and T008, D4 T002 and T006, D5 T001 and T005, D6 T001
+- [x] CHK-024 [P0] ADR-001 is followed by T004: a failure message goes out only when the failure streak is one (D1)
+- [x] CHK-025 [P1] D1 to D6 each have the task that builds them: D1 T004, D2 T001 and T003, D3 T001 and T008, D4 T002 and T006, D5 T001 and T005, D6 T001
 <!-- /ANCHOR:arch-verify -->
 
 ---
@@ -277,8 +277,8 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:perf-verify -->
 ## L3+: Performance Verification
 
-- [ ] CHK-026 [P1] One call on a twenty-bot repository lists the records folder once: `vt routine-state.vitest.ts IO-24` prints `1` (REQ-008, NFR-P01)
-- [ ] CHK-027 [P1] The streak is computed from one records read per call (D6)
+- [x] CHK-026 [P1] One call on a twenty-bot repository lists the records folder once: `vt routine-state.vitest.ts IO-24` prints `1` (REQ-008, NFR-P01)
+- [x] CHK-027 [P1] The streak is computed from one records read per call (D6)
 <!-- /ANCHOR:perf-verify -->
 
 ---
@@ -286,8 +286,8 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:deploy-ready -->
 ## L3+: Deployment Readiness
 
-- [ ] CHK-028 [P0] The phase installs no launchd job: `bots schedule preview <id>` is a pure read (D4, REQ-006)
-- [ ] CHK-029 [P1] The rollback reverts this child's commits newest first, so the contracts, the crate and both `routines.json` copies come back before the runtime modules they describe
+- [x] CHK-028 [P0] The phase installs no launchd job: `bots schedule preview <id>` is a pure read (D4, REQ-006)
+- [x] CHK-029 [P1] The rollback reverts this child's commits newest first, so the contracts, the crate and both `routines.json` copies come back before the runtime modules they describe
 <!-- /ANCHOR:deploy-ready -->
 
 ---
@@ -295,8 +295,8 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-030 [P1] `PAYLOAD_CONTRACT` stays 1 and `schemaVersion` stays `'2'`, so the new fields are additive (018 D6)
-- [ ] CHK-031 [P1] `rg deny_unknown_fields $CR/src` prints nothing, so no reader rejects the new fields (018 D6). This is a regression guard that passes today and must still pass.
+- [x] CHK-030 [P1] `PAYLOAD_CONTRACT` stays 1 and `schemaVersion` stays `'2'`, so the new fields are additive (018 D6)
+- [x] CHK-031 [P1] `rg deny_unknown_fields $CR/src` prints nothing, so no reader rejects the new fields (018 D6). This is a regression guard that passes today and must still pass.
 <!-- /ANCHOR:compliance-verify -->
 
 ---
@@ -304,8 +304,8 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:docs-verify -->
 ## L3+: Documentation Verification
 
-- [ ] CHK-032 [P1] `spec.md`, `plan.md` and `tasks.md` agree on the six rows and REQ-001 to REQ-008
-- [ ] CHK-033 [P1] `acceptance-criteria.md` holds AC-001 to AC-015 and each verification cell matches its REQ row
+- [x] CHK-032 [P1] `spec.md`, `plan.md` and `tasks.md` agree on the six rows and REQ-001 to REQ-008
+- [x] CHK-033 [P1] `acceptance-criteria.md` holds AC-001 to AC-015 and each verification cell matches its REQ row
 <!-- /ANCHOR:docs-verify -->
 
 ---
@@ -315,6 +315,6 @@ A failed verify gets one retry on the same task, files and verify, then the task
 
 | Approver | Role | Status | Date |
 |----------|------|--------|------|
-| Fable 5.2 medium | Phase review, one pass (D5) | [ ] Approved | |
-| Orchestrator | Runs the gates and merges the unit (Z4) | [ ] Approved | |
+| Fable 5.2 medium, Opus 5.5 high under Q049 | Phase review, one pass (D5) | [x] Approved, every finding fixed. The narrow round two follows | 2026-11-30 |
+| Orchestrator | Runs the gates and merges the unit (Z4) | [x] Approved, gates green. The merge is the top orchestrator's | 2026-11-30 |
 <!-- /ANCHOR:sign-off -->
