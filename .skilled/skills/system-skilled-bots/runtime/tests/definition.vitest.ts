@@ -311,6 +311,12 @@ describe('WF-07 event start', () => {
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], name: 'x' })).toEqual({ ok: false, reason: 'unknown-key', detail: 'trigger.name' });
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: Array.from({ length: 21 }, (_, index) => `e${index}`) })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: Array.from({ length: 20 }, (_, index) => `e${index}`) })).toMatchObject({ ok: true });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'.repeat(129)] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'.repeat(128)] })).toMatchObject({ ok: true });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a', equals: 'x'.repeat(257) } })).toMatchObject({ ok: false, reason: 'trigger-field-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a', equals: 'x'.repeat(256) } })).toMatchObject({ ok: true });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a.b.c.d.e.f.g.h.i', equals: 'x' } })).toMatchObject({ ok: false, reason: 'trigger-field-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a.b.c.d.e.f.g.h', equals: 'x' } })).toMatchObject({ ok: true });
     expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'] })).toEqual({ ok: true, value: { kind: 'event', source: 'clickup', events: ['a'], field: null } });
   });
 
