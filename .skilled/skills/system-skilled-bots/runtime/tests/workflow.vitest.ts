@@ -5,7 +5,8 @@
 // These tests prove the workflow file shape, the cross-file step check and that a
 // step whose bot's precheck fails starts no run.
 
-import { existsSync, mkdirSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -15,7 +16,7 @@ import { readRunRecord } from '../lib/run-record.js';
 import { runBot } from '../lib/runner.js';
 import { identityStatePaths } from '../lib/state-root.js';
 import { checkWorkflowSteps, listWorkflowFiles, parseWorkflow, readWorkflow, workflowIdOf } from '../lib/workflow.js';
-import { botWorld, IDENTITY, stubRunCount } from './runner-support.js';
+import { botWorld, BOTS_CLI, IDENTITY, stubRunCount } from './runner-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
 const VALID = [
@@ -35,6 +36,19 @@ const VALID = [
 ].join('\n');
 
 afterEach(() => cleanupTemp());
+
+const FIXTURES = join(import.meta.dirname, '..', '..', 'scripts', 'fixtures');
+
+// Copy one checker fixture's bots folder into a fresh checkout and run the verb over it.
+function workflowCheck(fixture: string | null, args: string[] = [], env: NodeJS.ProcessEnv = {}) {
+  const repo = tempDir('bots-workflow-check-');
+  if (fixture !== null) cpSync(join(FIXTURES, fixture, 'bots'), join(repo, 'bots'), { recursive: true });
+  const run = spawnSync(process.execPath, [BOTS_CLI, 'workflow', 'check', ...args, '--repo', repo], {
+    encoding: 'utf8',
+    env: { ...process.env, HOME: repo, ...env },
+  });
+  return { status: run.status, stdout: run.stdout, stderr: run.stderr };
+}
 
 describe('WF-03 workflow file shape', () => {
   it('parses a two-step file with its event start', () => {
@@ -123,6 +137,35 @@ describe('WF-03 workflow file shape', () => {
     expect(workflowIdOf('review-chain.workflow.yaml')).toBe('review-chain');
     expect(workflowIdOf('.workflow.yaml')).toBeNull();
   });
+
+  it('checks a valid workflow file from the CLI with exit 0 and a malformed one with exit 1', () => {
+    const clean = workflowCheck('workflow-clean');
+    expect(clean.status).toBe(0);
+    expect(clean.stdout).toContain('PASS: workflow: bots/review-chain.workflow.yaml parses as review-chain with 2 step(s)');
+    expect(clean.stdout.split('\n').filter((line) => line !== '').every((line) => /^\w+: workflow(-steps|\.[a-z-]+)?: /.test(line))).toBe(true);
+    const broken = workflowCheck('workflow-file-invalid');
+    expect(broken.status).toBe(1);
+    expect(broken.stdout).toContain('FAIL: workflow.file-invalid: ');
+  });
+
+  it('prints one JSON document, and the error object with exit 2 when there is no bots folder', () => {
+    const clean = workflowCheck('workflow-clean', ['--json']);
+    expect(clean.status).toBe(0);
+    const doc = JSON.parse(clean.stdout) as { version: number; findings: { status: string; id: string }[] };
+    expect(doc.version).toBe(1);
+    expect(doc.findings.map((finding) => `${finding.status} ${finding.id}`)).toEqual(['PASS workflow', 'PASS workflow-steps']);
+    const missing = workflowCheck(null, ['--json']);
+    expect(missing.status).toBe(2);
+    expect(missing.stdout).toBe('');
+    expect(JSON.parse(missing.stderr)).toMatchObject({ version: 1, reason: 'definitions-missing', class: null });
+  });
+
+  it('stays open inside a bot run', () => {
+    const inRun = workflowCheck('workflow-clean', [], { SKILLED_BOT_RUN_ID: 'x' });
+    expect(inRun.status).toBe(0);
+    expect(inRun.stderr).not.toContain('child-write-refused');
+    expect(inRun.stdout).toContain('PASS: workflow-steps: ');
+  });
 });
 
 describe('WF-05 step precheck', () => {
@@ -177,6 +220,13 @@ describe('WF-05 step precheck', () => {
         detail: 'step check names bot review, which has no parsed bots/review/BOT.md',
       },
     ]);
+  });
+
+  it('fails a precheck mismatch from the CLI and passes once the bot declares it', () => {
+    const mismatch = workflowCheck('workflow-step-precheck-mismatch');
+    expect(mismatch.status).toBe(1);
+    expect(mismatch.stdout).toContain('FAIL: workflow.step-precheck-mismatch: ');
+    expect(workflowCheck('workflow-clean').status).toBe(0);
   });
 });
 

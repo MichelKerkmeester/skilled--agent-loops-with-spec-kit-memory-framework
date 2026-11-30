@@ -123,6 +123,9 @@ const USAGE = [
   '  routines [--json]',
   '                 every bot with a routine block: its start, what it does, its',
   '                 outcome, the switch it reads as and its failure streak',
+  '  workflow check [--json]',
+  '                 check the workflow files under bots/ with the definition checker,',
+  '                 read-only, and print only their lines; --json prints one document',
   '  ui [--ascii] [--bell]',
   '                 open the terminal screen; the binary is built from .skilled/crates/bots-tui',
   '                 with cargo build --release, NO_COLOR draws it without colour and',
@@ -195,6 +198,7 @@ const VERB_SPECS = {
   status: { ids: 0, options: STATUS_OPTIONS },
   activity: { ids: 0, options: ['json'] },
   routines: { ids: 0, options: ['json'] },
+  workflow: { ids: 1, options: ['json'] },
   ui: { ids: 0, options: ['ascii', 'bell'] },
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
@@ -499,6 +503,11 @@ function parseArgs(argv) {
   }
   if (verb === 'channel') return parseChannel(verb, ids, options);
   if (verb === 'secret') return parseSecret(verb, ids, options);
+  if (verb === 'workflow') {
+    if (ids[0] !== 'check') return { error: 'workflow needs check' };
+    if (ids.length > 1) return { error: `unexpected argument: ${ids[1]}` };
+    return { verb, id: undefined, args: ['check'], options };
+  }
   if (verb === 'remember') {
     if (ids.length > 1) return { error: `unexpected argument: ${ids[1]}` };
     return { verb, id: undefined, args: ids.slice(0, 1), options };
@@ -2025,6 +2034,47 @@ function configuredSkilledTree(checkoutRoot) {
   }
 }
 
+// The definition checker the workflow check runs. The verb spawns it and keeps the workflow lines,
+// so there is one checker and the verb writes nothing.
+const WORKFLOW_CHECKER = path.resolve(__dirname, '..', 'skills', 'system-skilled-bots', 'scripts', 'bot-check.cjs');
+// The ids a workflow file prints under: its parse line, its step line and each workflow.<reason>.
+const WORKFLOW_LINE = /^(PASS|FAIL|WARN|INFO): (workflow|workflow-steps|workflow\.[a-z-]+): (.*)$/;
+const CHECKER_LINE = /^(PASS|FAIL|WARN|INFO): ([\w.-]+): (.*)$/;
+
+/**
+ * Check the workflow files under bots/ and print only their lines. Exit 0 when none fails, 1 when
+ * one fails and 2 when the checker cannot finish, with its own id as the reason.
+ *
+ * @param {Object} parsed - The parsed arguments
+ * @returns {number} The exit code
+ */
+function workflowVerb(parsed) {
+  const checkoutRoot = checkoutRootFrom(parsed.options.repo);
+  const json = parsed.options.json === true;
+  const run = spawnSync(process.execPath, [WORKFLOW_CHECKER, checkoutRoot], { encoding: 'utf8', env: process.env });
+  const lines = (run.stdout || '').split('\n').filter((line) => line !== '');
+  if (run.status !== 0 && run.status !== 1) {
+    const last = [...lines].reverse().find((line) => line.startsWith('FAIL: '));
+    const match = last === undefined ? null : CHECKER_LINE.exec(last);
+    const reason = match === null ? 'checker-error' : match[2];
+    const detail = match === null ? (run.error ? run.error.message : `checker exit ${String(run.status)}`) : match[3];
+    process.stderr.write(json ? `${JSON.stringify({ version: 1, reason, class: null, detail })}\n` : `bots: ${reason}: ${detail}\n`);
+    return 2;
+  }
+  const findings = lines
+    .map((line) => WORKFLOW_LINE.exec(line))
+    .filter((match) => match !== null)
+    .map((match) => ({ status: match[1], id: match[2], message: match[3] }));
+  if (json) {
+    process.stdout.write(`${JSON.stringify({ version: 1, findings }, null, 2)}\n`);
+  } else if (findings.length === 0) {
+    process.stdout.write('INFO: workflow: no bots/<workflow-id>.workflow.yaml file to check\n');
+  } else {
+    for (const finding of findings) process.stdout.write(`${finding.status}: ${finding.id}: ${finding.message}\n`);
+  }
+  return findings.some((finding) => finding.status === 'FAIL') ? 1 : 0;
+}
+
 // The screen is a separate binary, so this verb resolves it, refuses when it is
 // missing or speaks another payload contract, and only then hands over the
 // terminal. It never loads the runtime: a screen that cannot start must not
@@ -2106,6 +2156,8 @@ async function main(argv) {
   // The screen starts a separate binary and reads no bot state, so it runs before
   // the child refusals and before the runtime loads.
   if (parsed.verb === 'ui') return uiVerb(parsed);
+  // The workflow check spawns the checker and only reads, so it stays open inside a bot run.
+  if (parsed.verb === 'workflow') return workflowVerb(parsed);
   if (parsed.verb === 'channel') return runChannelVerb(argv, CHANNEL_TRANSPORTS);
   if (parsed.verb === 'remember') {
     const problem = checkRemember(parsed);
