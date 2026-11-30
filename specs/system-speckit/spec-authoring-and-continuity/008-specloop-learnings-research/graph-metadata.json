@@ -35,7 +35,7 @@
       "keeps"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "specloop keeps a living product spec with checked links and a review loop, and the spec kit had no evidence-cited answer to which of its ideas would improve the kit and which would break it",
     "created_at": "2026-11-30T06:45:58Z",
-    "last_save_at": "2026-11-30T07:42:57.317Z",
+    "last_save_at": "2026-11-30T08:21:41.541Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,16 +216,16 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:c8bffbae437f4ae3d056759d9c75807f20f0165796fb984b5d304cc505b544d9",
+    "source_fingerprint": "sha256:7c88e9687f4ff9b0b73a7942cdf42dfa3d48fec84c8804aea163e08630b7b36f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "0ee6730a50fb76519153389f45fe79299aa3b71c1e61421b5fbda04463897bb8",
+      "spec.md": "2b56ec046e2769d699700b282e100d80ae0df2dc001993175f24676013812cf5",
       "plan.md": "db7caa54bee6cbf494772ea5de864e418f69e2b9eba8dcc396916507de2df30d",
       "tasks.md": "71bfa6723f3e6a3d6eae3fccec0c9b2b8fa9a9934c5f80e916049915fba9f0aa",
       "implementation-summary.md": "f918ab002c6f822f5e5d0ee575010480e52bd9326fcbddc318af197305b50d4a",
       "research/research.md": "2b890cc55f38a62346971a9190a0767225965fa32bd956433880e04499ad113b"
     },
     "last_active_child_id": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule",
-    "last_active_at": "2026-11-30T07:42:44.735Z"
+    "last_active_at": "2026-11-30T08:21:25.593Z"
   }
 }

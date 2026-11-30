@@ -6,7 +6,7 @@
     "phase",
     "carried-by-rule"
   ],
-  "lastUpdated": "2026-11-30T07:42:44.714Z",
+  "lastUpdated": "2026-11-30T08:21:25.576Z",
   "specId": "001",
   "folderSlug": "carried-by-rule",
   "parentChain": [
@@ -14,8 +14,9 @@
     "spec-authoring-and-continuity",
     "008-specloop-learnings-research"
   ],
-  "memorySequence": 1,
+  "memorySequence": 2,
   "memoryNameHistory": [
-    "30-11-26_08-42__planned-phase-1-of-the-specloop-follow-up-a-warn.md"
+    "30-11-26_08-42__planned-phase-1-of-the-specloop-follow-up-a-warn.md",
+    "30-11-26_09-21__implemented-the-warn-only-decision-carried-by.md"
   ]
 }

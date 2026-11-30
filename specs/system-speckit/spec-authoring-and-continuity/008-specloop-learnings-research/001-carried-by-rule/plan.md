@@ -37,14 +37,14 @@ Add one rule pair beside the existing ones: `check-decision-carried-by-helper.mj
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Problem statement clear and scope documented
-- [ ] Success criteria measurable
-- [ ] Dependencies identified
+- [x] Problem statement clear and scope documented
+- [x] Success criteria measurable
+- [x] Dependencies identified
 
 ### Definition of Done
-- [ ] All acceptance criteria met
-- [ ] From `.skilled/skills/system-spec-kit/`, `npx vitest run runtime/cli/tests/decision-carried-by-rule.vitest.ts runtime/cli/tests/validator-registry-doc-count.vitest.ts runtime/cli/tests/validate-runs-every-registry-rule.vitest.ts runtime/cli/tests/validate-help-lists-every-rule.vitest.ts runtime/cli/tests/validator-git-fsmonitor.vitest.ts --config vitest.config.ts` prints `Test Files  5 passed (5)`
-- [ ] Docs updated (spec/plan/tasks)
+- [x] All acceptance criteria met
+- [x] From `.skilled/skills/system-spec-kit/`, `npx vitest run runtime/cli/tests/decision-carried-by-rule.vitest.ts runtime/cli/tests/validator-registry-doc-count.vitest.ts runtime/cli/tests/validate-runs-every-registry-rule.vitest.ts runtime/cli/tests/validate-help-lists-every-rule.vitest.ts runtime/cli/tests/validator-git-fsmonitor.vitest.ts --config vitest.config.ts` prints `Test Files  5 passed (5)`
+- [x] Docs updated (spec/plan/tasks)
 <!-- /ANCHOR:quality-gates -->
 
 ---
