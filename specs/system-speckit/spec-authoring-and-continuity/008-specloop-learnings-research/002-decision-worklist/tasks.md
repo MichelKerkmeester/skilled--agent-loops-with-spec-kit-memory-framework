@@ -63,10 +63,23 @@ Run every command from the repository root. `S` is `.skilled/skills/system-spec-
 - [x] T014 Run the worklist over the tree and compare its row count with the helper loop's (`$W`). Verify: `node $W | rg -c '^ROW'` and `$LOOP | awk -F'\t' '$1=="ROW" && $3!="resolved"' | wc -l` print the same number, and `node $W | rg '^COUNT'` prints three lines that sum to it.
 - [x] T015 Check the order and the read-only claim on the real tree (`$W`). Verify: `node $W | awk -F'\t' '$1=="ROW"{print $2}' | uniq` prints `unlinked`, `unresolved`, `no-referent` once each in that order, and `git status --short` prints nothing new after the run.
 - [x] T016 Run the new suite with the two suites the helper change can reach (`$S/runtime/cli/tests/`). Verify: `$VT $S/runtime/cli/tests/decision-worklist.vitest.ts $S/runtime/cli/tests/decision-carried-by-rule.vitest.ts $S/runtime/cli/tests/validator-git-fsmonitor.vitest.ts` prints `Test Files  3 passed (3)`.
-- [x] T017 Confirm the fix moved no verdict outside the answer-log rows (`implementation-summary.md`). Verify: the counts from T001 minus the counts of `$LOOP` rerun now differ by 13 `no-referent`, 11 `resolved` and 9 `unresolved` and by 0 `unlinked`, or the summary names every other row that changed.
+- [x] T017 Confirm the fix moved no verdict outside the answer-log rows (`implementation-summary.md`). Verify: `readDecisionRows` from the pre-fix helper and from `$H` differ on one tracked record, `$C`, by its 11 answer-log rows only, all `no-referent`. The first run of this task expected 13, 11 and 9 fewer and passed, but those numbers came from the faulty cutoff and hid 22 real decisions; the alignment run found it and T020 to T026 fix it.
 - [x] T018 Record the tree run's time, the verdict counts and the suite results (`implementation-summary.md`). Verify: `rg -c 'COUNT' implementation-summary.md` run inside this packet folder prints at least 1.
 - [x] T019 Validate this packet (`spec.md`). Verify: `bash $S/runtime/cli/spec/validate.sh specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist --strict --quiet` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
+
+---
+
+## Phase 4: Answer-Log Cutoff Fix
+
+- [x] T020 Add a fixture with a decision row appended below an answer log and run it against the shipped helper (`$S/runtime/cli/tests/decision-carried-by-rule.vitest.ts`). Verify: `$VT $S/runtime/cli/tests/decision-carried-by-rule.vitest.ts` prints `1 failed`.
+- [x] T021 Read a Q row below another table as a decision when it has the `Carried by` header's width and not that table's, and keep a same-width row unread (`$H`). Verify: `node $H $C | tail -1` prints `CHECKED<TAB>95`, and the suite from T020 prints `Tests  36 passed (36)`.
+- [x] T022 Compare the pre-fix helper with `$H` over every tracked decision record (`implementation-summary.md`). Verify: one of 1018 records differs, `$C`, by its 11 answer-log rows only.
+- [x] T023 [P] Describe the width rule, the fourth not-applicable case, the URL case, the scratch skip and exit 1 (`$S/references/validation/validation-rules.md`, both catalog entries, `$S/feature-catalog/feature-catalog.md`, `$S/runtime/cli/spec/README.md`, the header of `$W`). Verify: `rg -c 'same number of cells' $S/references/validation/validation-rules.md` prints 1.
+- [x] T024 [P] Add `decision worklist` to the skill's intent signals and recompile the skill graph (`$S/graph-metadata.json`). Verify: `node .skilled/commands/doctor/scripts/skill-graph-freshness.cjs --strict` exits 0, and the advisor routes `Run the decision worklist over specs and tell me which decisions nothing carries.` to `system-spec-kit`.
+- [x] T025 [P] Add the release entry and move the skill version to 2.16.1.0 (`$S/changelog/v2.16.1.0.md`). Verify: `sed -n 5p $S/SKILL.md` prints `version: 2.16.1.0`.
+- [x] T026 Move the three answers the decision-capture hook filed in an archived packet into this packet's record (`decision-record.md`). Verify: `rg -c '^\| Q00[1-4] ' decision-record.md` prints 4.
+
 
 ---
 

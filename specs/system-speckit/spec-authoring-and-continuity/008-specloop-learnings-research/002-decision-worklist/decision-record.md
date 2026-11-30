@@ -35,6 +35,9 @@ _memory:
 | ID | Decided | Why | Supersedes | Carried by |
 |----|---------|-----|------------|------------|
 | Q001 | Recorded automatically: deepseek-flash (Recommended) | The operator chose the alias the cli-mistral-vibe dispatch shape uses by default to run the build. | None | `implementation-summary.md` |
+| Q002 | Recorded automatically: Temp topic, no repo change (Recommended) | No doc-alignment topic covered the decision worklist, and the alignment run was to change nothing in the repository, so a one-off topic file outside the checkout was passed to the scope script. | None | `implementation-summary.md` |
+| Q003 | Recorded automatically: vibe-deepseek | The operator chose the Vibe DeepSeek preset over the native default and gave no further reason. | None | `implementation-summary.md` |
+| Q004 | Recorded automatically: devin (Recommended) | The Vibe budget ran out mid-run, and cli-devin runs the same DeepSeek V4.1 Flash model read-only. | Q003 for the lanes that failed | `implementation-summary.md` |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -61,6 +64,67 @@ glm-flash
 Answer:
 ```text
 deepseek-flash (Recommended)
+```
+
+### Q002
+<!-- source: claude:f876b43f-ab66-435d-baf3-12d05d389081:toolu_012Bj5XMCwd6RzR4fANH2TGZ:0 -->
+
+Question:
+```text
+/local-doc-alignment only accepts a topic listed in its topics.json, and none of the 12 topics covers the decision worklist (local-doc-alignment.md §3 step 2: "Treat the first remaining positional word as `topic`", and it must be a topics.json key). How should I run it?
+```
+
+Options:
+```text
+Temp topic, no repo change (Recommended)
+Add topic by PR first
+Skip doc alignment
+```
+
+Answer:
+```text
+Temp topic, no repo change (Recommended)
+```
+
+### Q003
+<!-- source: claude:f876b43f-ab66-435d-baf3-12d05d389081:toolu_012Bj5XMCwd6RzR4fANH2TGZ:1 -->
+
+Question:
+```text
+Which reviewers should run the lanes for both alignment runs?
+```
+
+Options:
+```text
+native (Recommended)
+vibe-deepseek
+devin
+```
+
+Answer:
+```text
+vibe-deepseek
+```
+
+### Q004
+<!-- source: claude:f876b43f-ab66-435d-baf3-12d05d389081:toolu_01TGPaHi2HxK4GbXcfYLjUbF:0 -->
+
+Question:
+```text
+The Vibe budget ran out mid-run (HTTP 402 "Vibe budget exhausted"). Doc lane L2 and skilled lane A finished. Doc lane L1 and skilled lanes B and D failed, and skilled lane C is still running and will likely fail the same way. How should I redo the failed lanes?
+```
+
+Options:
+```text
+devin (Recommended)
+opencode-go
+native
+Report partial
+```
+
+Answer:
+```text
+devin (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

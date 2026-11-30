@@ -52,7 +52,11 @@ One command now lists every operator decision in the repository that no task or 
 
 Run `node .skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs` and you get one tab-separated `ROW` line per open decision: verdict, packet, row id and the Carried by text. Unlinked rows come first, then rows that point at something missing, then rows that name nothing checkable. `COUNT`, `CHECKED` and `NOTE` lines close the list, and the note names `--scan-orphans` for answers not recorded yet.
 
-The phase 1 helper also stopped reading answer-log tables as decisions. A table header with an `ID` cell and no `Carried by` cell now ends the decision table, so 33 answer-log rows no longer count, 22 of which were false warnings. A decision row whose text reads `ID` is still read as a decision.
+The phase 1 helper also stopped reading answer-log tables as decisions. A table header with an `ID` cell and no `Carried by` cell starts another table, and its 11 answer-log rows in the `008-command-surfacing-build` record no longer count. A decision row whose text reads `ID` is still read as a decision.
+
+### Answer-log cutoff fix
+
+The first version of that change never resumed reading after an answer log, so 22 real decisions appended below one, 11 of them open, dropped out of the rule and the worklist without a message. The alignment run after the merge found it. A Q row below another table now counts as a decision when it has the `Carried by` header's width and not the other table's, which brings the `008-command-surfacing-build` record from 73 checked rows to 95. The docs now say what the rule reads, the advisor routes a request for the worklist, and v2.16.1.0 records the fix.
 
 ### Files Changed
 
@@ -60,7 +64,7 @@ The phase 1 helper also stopped reading answer-log tables as decisions. A table 
 |------|--------|---------|
 | `.skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs` | Created | The read-only worklist script |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/decision-worklist.vitest.ts` | Created | Five tests: order, id order, scope, usage, read-only |
-| `.skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by-helper.mjs` | Modified | Ends the decision table at an answer-log header |
+| `.skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by-helper.mjs` | Modified | Skips answer-log rows and reads a decision appended below them by its width |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/decision-carried-by-rule.vitest.ts` | Modified | Answer-log and `ID`-text fixtures |
 | `runtime/cli/spec/README.md`, `references/validation/validation-rules.md` | Modified | Tree line, key-files row and two rule-doc paragraphs |
 | `feature-catalog/tooling-and-scripts/decision-worklist.md`, `feature-catalog/feature-catalog.md` | Created, Modified | Catalog entry and index section |
@@ -97,7 +101,9 @@ The code ran on Mistral Vibe (`deepseek-flash`) in three print-mode briefs, each
 | Check | Result |
 |-------|--------|
 | T001 baseline, helper loop over 256 anchored records | resolved 1110, unresolved 263, no-referent 171, unlinked 31 |
-| T017 after the fix | resolved 1099, unresolved 254, no-referent 158, unlinked 31: exactly 11, 9 and 13 fewer, 0 unlinked, the 33 answer-log rows |
+| T017, corrected after the cutoff fix | Pre-fix helper against the fixed one over 1018 tracked records: one record, the `008-command-surfacing-build` record, differs, by its 11 answer-log rows, all no-referent. The first T017 run matched 13, 9 and 11 fewer only because the cutoff dropped 22 real decisions |
+| T020 to T022 cutoff fix | New fixture failed on the shipped helper (1 failed, 35 passed) and passed after (36 of 36). The `008-command-surfacing-build` record checks 95 rows, was 73; Q074 to Q095 back as 2 no-referent, 11 resolved and 9 unresolved |
+| T024 advisor | `skill-graph-freshness.cjs --strict` exit 0. The worklist request routes to `system-spec-kit` at 0.82; the primary checkout without the signal returns no recommendation |
 | T014 worklist over `specs` | 443 `ROW` lines, equal to the loop's 443 open rows. `COUNT` lines 31, 254 and 158 sum to 443. `CHECKED 1542 239` |
 | T015 order and read-only | unlinked, unresolved, no-referent once each in that order. `git status --short` identical before and after. 10.15 s real |
 | T016 and the phase 1 suites | 6 files, 43 tests passed before the review fixes. After them, the two changed suites pass 39 of 39 |

@@ -206,7 +206,7 @@
     ],
     "causal_summary": "The `DECISIONCARRIEDBY` rule warns inside one packet's validation run, so an operator who wants every decision that no task or doc carries has to loop the helper over 968 decision records by hand",
     "created_at": "2026-11-30T07:32:16Z",
-    "last_save_at": "2026-11-30T15:27:05.662Z",
+    "last_save_at": "2026-11-30T18:05:11.249Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,14 +216,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:da73a413062cf39e5a10294a09448be4eda41b3764758f2291725c794cc9fb15",
+    "source_fingerprint": "sha256:c047f603a62f6b648d3a4630e59a96658f9c482b996949ce483a54e4796521a3",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8182933d72f46c428750b69861490c19fde6f6a4d2c79e588ea2fdf2c5084d31",
+      "spec.md": "e5093807f1b50d84ff643f5ab729953340cdfb8cdc16188e08b51c6ba4cb36cd",
       "plan.md": "a263bd5b04ef57ca8324e9e39bcc8d08130394f79633d7e723a7910cf55ced30",
-      "tasks.md": "2d7827faa0b6138f22f38e64a0b55681a97ada2964abe54144a91db65b079d3a",
-      "decision-record.md": "89ae8cc4c39341935c1eb012c764d966c787c1b4b30c8e3ae053df419afcbcb1",
-      "implementation-summary.md": "158ac057bbe0bd374466525d238366fe298b8f3cf0f13563c47a356bf4f817bb"
+      "tasks.md": "c94f5bf53c128be004cda0c6131ee8d60f1a595843e0eb2faf3ea57b18d85848",
+      "decision-record.md": "cc1f345764cc5b10da5690327b34f43ea6e49ff3adad06294a670eaeafa7ba08",
+      "implementation-summary.md": "538d48627369c7de85e3652615a95cf58976b9c81e5c8af1338836f2deca3f7a"
     },
     "last_active_at": null
   }
