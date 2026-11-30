@@ -154,7 +154,16 @@
     "skill from the bot run",
     "bot routines",
     "schedule the bot",
-    "installed bots"
+    "installed bots",
+    "make a workflow",
+    "build a workflow",
+    "create a workflow",
+    "make a loop",
+    "build a loop",
+    "bot recipe",
+    "from a recipe",
+    "recipe gallery",
+    "make a bot that triggers when"
   ],
   "derived": {
     "trigger_phrases": [
@@ -350,7 +359,16 @@
     "routine bots with their failure streak",
     "where the bot ran",
     "schedule the bot",
-    "installed bots"
+    "installed bots",
+    "make a workflow",
+    "build a workflow",
+    "create a workflow",
+    "make a loop",
+    "build a loop",
+    "bot recipe",
+    "from a recipe",
+    "recipe gallery",
+    "make a bot that triggers when"
   ],
   "intent_signals_keep": [
     "drain the bot",
