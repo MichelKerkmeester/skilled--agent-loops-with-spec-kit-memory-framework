@@ -326,6 +326,43 @@ describe('IO-02 roster gate refuses a chat run from an actor off the roster', ()
     const request = JSON.parse(readFileSync(join(queuePaths(world.stateRoot, IDENTITY).inbox, queued[0]), 'utf8')) as { workflowId: string; source: string };
     expect(request).toMatchObject({ workflowId: 'digest', source: 'chat' });
   }, 120_000);
+
+  it('gives an actor off the roster the same reply for a bot id this host runs and one it does not', async () => {
+    const world = botWorld();
+    writeBot(world, 'digest', '---\nid: digest\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\n---\nReport on the notes folder.\n');
+    const conformance = { stateRoot: world.stateRoot, identity: IDENTITY, checkoutRoot: world.checkoutRoot, env: world.env };
+    storeConformanceSecrets(conformance);
+
+    expect(rosterAdd(world.stateRoot, IDENTITY, 'ada', 'owner').ok).toBe(true);
+    expect(rosterAdd(world.stateRoot, IDENTITY, 'bob', 'member').ok).toBe(true);
+
+    const started = startLink({ stateRoot: world.stateRoot, identity: IDENTITY, channel: 'telegram', actor: 'bob' });
+    expect(started.ok).toBe(true);
+    if (!started.ok) throw new Error(started.reason);
+    const paired = pairChat({ stateRoot: world.stateRoot, identity: IDENTITY, channel: 'telegram', chatId: '81234567', senderId: '81234567', text: started.value.code });
+    expect(paired).toMatchObject({ ok: true, value: { kind: 'linked' } });
+
+    expect(rosterRemove(world.stateRoot, IDENTITY, 'bob').ok).toBe(true);
+
+    const platform = fakePlatform('telegram');
+    const transport = telegramConformanceTransport(conformance, platform);
+    const typed = (updateId: number, text: string): unknown => ({ update_id: updateId, message: { message_id: 500 + updateId, date: 1764104700, chat: { id: 81234567, type: 'private' }, from: { id: 81234567, is_bot: false, first_name: 'Bob' }, text } });
+    const inboxRequests = (): string[] => {
+      const inbox = queuePaths(world.stateRoot, IDENTITY).inbox;
+      return existsSync(inbox) ? readdirSync(inbox).filter((name) => name.endsWith('.json')) : [];
+    };
+
+    // The gate runs before the address check, so a bot id this host runs and one it does not are refused alike.
+    platform.telegramUpdates.push([typed(70, '@digest summarise the notes')]);
+    expect(await transport.pollOnce()).toMatchObject({ ok: true, updates: 1 });
+    platform.telegramUpdates.push([typed(71, '@nosuchbot summarise the notes')]);
+    expect(await transport.pollOnce()).toMatchObject({ ok: true, updates: 1 });
+    expect(inboxRequests()).toEqual([]);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: keyedAdapter(transport, platform) } });
+    const texts = platform.requests.filter((call) => call.url.endsWith('/sendMessage')).map((call) => String((JSON.parse(call.body) as { text: unknown }).text));
+    expect(texts).toEqual([REPLIES.M14({ actor: 'bob' }), REPLIES.M14({ actor: 'bob' })]);
+  }, 120_000);
 });
 
 describe('IO-02 unlink drops the pending code and keeps a lockout', () => {

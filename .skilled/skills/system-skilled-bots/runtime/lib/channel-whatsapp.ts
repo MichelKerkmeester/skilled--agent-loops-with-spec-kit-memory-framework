@@ -473,12 +473,13 @@ export function createWhatsAppTransport(options: WhatsAppTransportOptions): What
 
       // An empty message reaches no bot, so it leaves the request and the reply both null.
       if (text.trim() !== '') {
-        if (!addressed || token === '' || !botDefined(options.checkoutRoot, token) || rest.trim() === '') {
+        if (!mayStartFromChat(options.stateRoot, options.identity, actor)) {
+          // An actor the roster no longer names starts no run, so nothing is queued and the chat is told why.
+          // The gate runs before the address check, so the reply is the same for any address.
+          replyText = REPLIES.M14({ actor });
+        } else if (!addressed || token === '' || !botDefined(options.checkoutRoot, token) || rest.trim() === '') {
           // The reply names neither the address tried nor the bots this host runs.
           replyText = BOT_UNKNOWN_REPLY;
-        } else if (!mayStartFromChat(options.stateRoot, options.identity, actor)) {
-          // An actor the roster no longer names starts no run, so nothing is queued and the chat is told why.
-          replyText = REPLIES.M14({ actor });
         } else {
           // The address is stripped before the block is rendered, so the bot never sees it.
           const block = renderChannelBlock(CHANNEL, rest);
