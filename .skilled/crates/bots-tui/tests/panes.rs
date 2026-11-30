@@ -97,6 +97,7 @@ fn ascii_cases() -> Vec<(&'static str, State)> {
         item,
         phase: Phase::Idle,
         buffer: String::new(),
+        rerun: None,
     });
     cases.push(("approval prompt", prompt));
 

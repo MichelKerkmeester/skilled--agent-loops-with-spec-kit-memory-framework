@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Skilled Bots User Guide
@@ -861,7 +861,7 @@ The overlay's last line is its `status` field, and it reads one of five things: 
 
 A refusal keeps the overlay open with the first stderr line in the panel and in the status row, and the answer keys are live again with the typed line kept. Three refusals move the overlay to gone instead: `item-unknown`, `item-expired` and `item-answered-differently`.
 
-An answer has a 30-second deadline and it is not a kill. The screen stops waiting and reports `bots-ui: answer timed out after 30s, it may have landed. Re-run: bots answer --scope <once|deny> --repo <checkout> -- <id> <text>`, and the answer may still land. The line names the command the overlay sent, so a second attempt does not have to be rebuilt by hand. Read the item again with `bots inbox` before you run that command, because the first answer may have landed after the screen stopped waiting.
+An answer has a 30-second deadline and it is not a kill. The screen stops waiting and reports `bots-ui: answer timed out after 30s, it may have landed`, and the answer may still land. The prompt draws the command it sent under that line as `Re-run: bots answer --scope <once|deny> --repo <checkout> -- <id> <text>`, wrapped to the panel width so the whole command is on screen. The status row appends the same command when the terminal is wide enough to hold it whole. Read the item again with `bots inbox` before you run that command, because the first answer may have landed after the screen stopped waiting.
 
 The panel is capped at 100 columns and 17 rows, and it draws the question and each option as its own line. A line break in the question is written as `?`, and text wraps at word breaks to the panel width so nothing is cut.
 

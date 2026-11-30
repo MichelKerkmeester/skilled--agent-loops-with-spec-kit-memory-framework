@@ -29,13 +29,14 @@ use ratatui::backend::TestBackend;
 use ratatui::Terminal;
 
 use bots_tui::cli::{answer, read, Program};
-use bots_tui::model::{ActivityGroup, ActivityRow, StatusPayload, StatusRow};
+use bots_tui::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, StatusPayload, StatusRow};
 use bots_tui::state::{
-    on_answered, update, Effect, FailKind, ItemId, Msg, Payload, Read, Scope, Size, State, Surface,
-    Tab,
+    on_answered, update, Effect, FailKind, ItemId, Msg, Overlay, Payload, Phase, Read, Scope, Size,
+    State, Surface, Tab,
 };
 use bots_tui::view;
 use bots_tui::Options;
+use unicode_width::UnicodeWidthStr;
 
 /// The generation of the fetch the effects hold for one surface, absent when none is issued.
 fn fetch_generation(effects: &[Effect], surface: Surface) -> Option<u64> {
@@ -49,60 +50,105 @@ fn fetch_generation(effects: &[Effect], surface: Surface) -> Option<u64> {
     })
 }
 
-/// A write that passes its deadline names the exact command that re-runs it, in the error line
-/// and in the status row the operator reads.
+/// A write that passes its deadline names the exact command that re-runs it, and the prompt draws
+/// the whole command at the narrowest size the screen supports.
 #[test]
 fn io_16_f105_a_timed_out_answer_names_the_command_to_re_run() {
+    let repo = "/Users/ada/code/the-long-checkout-path-x";
+    assert_eq!(repo.len(), 40);
+    let id = "20261124T090000Z-0badf00d";
+    assert_eq!(id.len(), 25);
+    let command = format!("bots answer --scope once --repo {repo} -- {id} approve");
     let program = Program {
         program: PathBuf::from("bash"),
         leading: vec!["-c".to_string(), "sleep 5".to_string(), "bots".to_string()],
-        repo: PathBuf::from("/r"),
+        repo: PathBuf::from(repo),
         read_timeout: Duration::from_secs(10),
         answer_timeout: Duration::from_secs(1),
     };
     let cancel = AtomicBool::new(false);
     let error = answer(
         &program,
-        &ItemId("x".to_string()),
-        "hold on",
+        &ItemId(id.to_string()),
+        "approve",
         Scope::Once,
         &cancel,
     )
     .expect_err("the write passes its deadline");
     assert_eq!(error.kind, FailKind::Timeout);
-    assert!(
-        error
-            .line
-            .ends_with("Re-run: bots answer --scope once --repo /r -- x 'hold on'"),
-        "{}",
-        error.line
+    assert_eq!(
+        error.line,
+        "bots-ui: answer timed out after 1s, it may have landed"
     );
+    assert_eq!(error.rerun.as_deref(), Some(command.as_str()));
 
+    let item = InboxItem {
+        id: ItemId(id.to_string()),
+        bot_id: "hello".to_string(),
+        question: "Ship the release?".to_string(),
+        state: ItemState::Open,
+        at: "2026-11-24T09:00:00.000Z".to_string(),
+        expires_at: "2026-11-25T09:00:00.000Z".to_string(),
+        ..InboxItem::default()
+    };
     let mut state = State {
-        size: Size {
-            cols: 160,
-            rows: 24,
-        },
+        size: Size { cols: 80, rows: 24 },
+        active_tab: Tab::Inbox,
         ..State::default()
     };
+    state.inbox.rows = vec![item.clone()];
+    state.overlay = Some(Overlay {
+        item_id: item.id.clone(),
+        options: Vec::new(),
+        item,
+        phase: Phase::Sending,
+        buffer: String::new(),
+        rerun: None,
+    });
     on_answered(
         &mut state,
-        ItemId("x".to_string()),
-        "hold on".to_string(),
+        ItemId(id.to_string()),
+        "approve".to_string(),
         Scope::Once,
         Err(error),
     );
 
-    let mut terminal = Terminal::new(TestBackend::new(160, 24)).expect("the test terminal opens");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     terminal
         .draw(|frame| view::draw(frame, &state, &Options::default()))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
-    let status: String = (0..160).map(|x| buffer[(x, 21)].symbol()).collect();
-    assert!(
-        status.contains("bots answer --scope once --repo /r -- x 'hold on'"),
-        "{status}"
+    let rows: Vec<String> = (0..24)
+        .map(|y| (0..80).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect();
+    for row in &rows {
+        assert!(
+            UnicodeWidthStr::width(row.as_str()) <= 80,
+            "a row is wider than the terminal: {row}"
+        );
+    }
+    // The status row is one row wide, so it draws the failure line alone rather than a cut command.
+    assert_eq!(
+        rows[21].trim_end(),
+        "bots-ui: answer timed out after 1s, it may have landed"
     );
+    // The panel wraps the command, so the rows joined back up hold it whole.
+    let joined = rows
+        .iter()
+        .map(|row| {
+            row.chars()
+                .filter(|c| {
+                    !matches!(
+                        c,
+                        '\u{2502}' | '\u{250c}' | '\u{2510}' | '\u{2514}' | '\u{2518}' | '\u{2500}'
+                    )
+                })
+                .collect::<String>()
+        })
+        .map(|row| row.trim().to_string())
+        .collect::<Vec<String>>()
+        .join(" ");
+    assert!(joined.contains(&command), "{joined}");
 }
 
 /// A read the quit flag stops is reported as cancelled, so the screen never calls a quit a timeout.

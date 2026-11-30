@@ -2,7 +2,7 @@
 // MODULE: Answer Overlay
 // ───────────────────────────────────────────────────────────────────
 
-//! The decision and choice overlay: the item, its options, its grant, the typed line and the `Phase` it is in.
+//! The decision and choice overlay: the item, its options, its grant, the typed line, the re-run command and the `Phase` it is in.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -191,6 +191,11 @@ fn content_rows(
     if overlay.phase == Phase::Typing || !overlay.buffer.is_empty() {
         lines.push(String::new());
         lines.push(field("answer", &answer_value(&overlay.buffer, width)));
+    }
+    if let Some(rerun) = overlay.rerun.as_deref() {
+        // The command is the failure's next step, so it wraps instead of clipping at the panel edge.
+        lines.push(String::new());
+        lines.extend(wrap(&format!("Re-run: {rerun}"), width));
     }
     (lines, rows)
 }
@@ -385,6 +390,7 @@ mod tests {
                 item,
                 phase,
                 buffer: buffer.to_string(),
+                rerun: None,
             }),
             ..State::default()
         }

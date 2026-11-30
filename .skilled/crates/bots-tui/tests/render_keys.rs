@@ -187,6 +187,7 @@ fn every_bound_label_is_drawn() {
                         Phase::Idle
                     },
                     buffer: String::new(),
+                    rerun: None,
                 });
                 (80, 24)
             }

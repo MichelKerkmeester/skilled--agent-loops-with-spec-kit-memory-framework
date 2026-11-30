@@ -150,6 +150,8 @@ pub struct Overlay {
     pub phase: Phase,
     /// The typed line, kept through a refusal so a retry does not retype it.
     pub buffer: String,
+    /// The command that re-runs the write, kept when the failure left the outcome unknown.
+    pub rerun: Option<String>,
 }
 
 /// Where the prompt's cursor rests, kept beside the overlay so the overlay's own fields stay as they are.
@@ -448,6 +450,8 @@ pub struct AnswerError {
     pub kind: FailKind,
     /// The refusal name, when stderr named one.
     pub refusal: Option<String>,
+    /// The command that re-runs the write, when the failure left the outcome unknown.
+    pub rerun: Option<String>,
     /// The composed failure line.
     pub line: String,
 }
@@ -1928,6 +1932,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                 item,
                 phase,
                 buffer: String::new(),
+                rerun: None,
             });
             Vec::new()
         }
@@ -2181,6 +2186,9 @@ pub fn overlay_on_answered(
             return;
         }
         Err(error) => {
+            // The command outlives the phase, because a write that may have landed is worth
+            // re-running even once the item it answered has left the list.
+            overlay.rerun = error.rerun.clone();
             let gone_class = matches!(
                 error.refusal.as_deref(),
                 Some("item-unknown") | Some("item-expired") | Some("item-answered-differently")
@@ -2614,6 +2622,7 @@ mod tests {
             item: item("x"),
             phase,
             buffer: String::new(),
+            rerun: None,
         }
     }
 
@@ -3425,6 +3434,7 @@ mod on_overlay_action {
             item: item("i1", ItemState::Open, &[]),
             phase,
             buffer: String::new(),
+            rerun: None,
         });
         state
     }
@@ -3822,6 +3832,7 @@ mod on_overlay_action {
                 item: item("i1", ItemState::Open, options),
                 phase: phase.clone(),
                 buffer: buffer.to_string(),
+                rerun: None,
             });
 
             let effects = update(&mut state, Msg::Key(key));
@@ -3864,6 +3875,7 @@ mod on_overlay_action {
                 outcome: Err(AnswerError {
                     kind: FailKind::Exit(4),
                     refusal: Some("answer-not-approver".to_string()),
+                    rerun: None,
                     line: "bots: answer-not-approver".to_string(),
                 }),
             },
@@ -4000,6 +4012,7 @@ mod on_overlay_action {
                 Err(AnswerError {
                     kind: FailKind::Exit(4),
                     refusal: Some("item-answered-differently".to_string()),
+                    rerun: None,
                     line: "bots: item-answered-differently".to_string(),
                 }),
             ),
@@ -4014,6 +4027,7 @@ mod on_overlay_action {
                 Err(AnswerError {
                     kind: FailKind::Exit(4),
                     refusal: Some("item-busy".to_string()),
+                    rerun: None,
                     line: "bots: item-busy".to_string(),
                 }),
             ),
@@ -4031,6 +4045,7 @@ mod on_overlay_action {
                 Err(AnswerError {
                     kind: FailKind::Exit(4),
                     refusal: Some("item-busy".to_string()),
+                    rerun: None,
                     line: "bots: item-busy".to_string(),
                 }),
             ),
@@ -4045,6 +4060,7 @@ mod on_overlay_action {
                 Err(AnswerError {
                     kind: FailKind::Timeout,
                     refusal: None,
+                    rerun: None,
                     line: "bots-ui: answer timed out after 30s, it may have landed".to_string(),
                 }),
             ),

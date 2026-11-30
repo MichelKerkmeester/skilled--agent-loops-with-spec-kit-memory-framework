@@ -384,8 +384,8 @@ pub fn chat_transcript(
 /// # Errors
 ///
 /// Returns an error when the child does not start or exits non-zero. A write that passes its
-/// deadline or sees the quit flag set fails with a line that says it may have landed and names
-/// the command that re-runs it.
+/// deadline or sees the quit flag set fails with a line that says it may have landed, and the
+/// error carries the command that re-runs it.
 #[allow(clippy::zombie_processes)]
 pub fn answer(
     program: &Program,
@@ -403,6 +403,7 @@ pub fn answer(
         .map_err(|error| AnswerError {
             kind: FailKind::Spawn,
             refusal: None,
+            rerun: None,
             line: format!("bots-ui: answer did not start: {error}"),
         })?;
 
@@ -424,10 +425,10 @@ pub fn answer(
         Stop::Timeout | Stop::Cancel => Err(AnswerError {
             kind: FailKind::Timeout,
             refusal: None,
+            rerun: Some(rerun_command(program, &argv)),
             line: format!(
-                "bots-ui: answer timed out after {}s, it may have landed. Re-run: {}",
-                program.answer_timeout.as_secs(),
-                rerun_command(program, &argv)
+                "bots-ui: answer timed out after {}s, it may have landed",
+                program.answer_timeout.as_secs()
             ),
         }),
         Stop::Exited(code) => {
@@ -443,6 +444,7 @@ pub fn answer(
                 Err(AnswerError {
                     kind: FailKind::Exit(code),
                     refusal: first_line(&stderr).as_deref().and_then(refusal_name),
+                    rerun: None,
                     line: match first_line(&stderr) {
                         Some(line) => line,
                         None => format!("bots-ui: answer exited {code}"),

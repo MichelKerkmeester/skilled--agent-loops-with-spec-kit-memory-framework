@@ -16,7 +16,7 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::keys::{FooterLine, Row};
 use crate::model::RunState;
-use crate::state::State;
+use crate::state::{Source, State};
 use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
@@ -123,6 +123,35 @@ pub fn status_text(state: &State) -> String {
     }
 }
 
+/// The command that re-runs the write the status row reports, when the failure left one.
+///
+/// The overlay keeps the command, so the row names it only while the panel that explains the
+/// failure is open, and only for a line the answer wrote.
+fn rerun_of(state: &State) -> Option<&str> {
+    let line = state.last_error.as_ref()?;
+    if line.source != Source::Answer {
+        return None;
+    }
+    state.overlay.as_ref()?.rerun.as_deref()
+}
+
+/// The status row's text at a row width, with the re-run command only when the whole line fits.
+///
+/// A clipped command is worse than none, so the row draws the failure line alone when the two
+/// together are wider than the row.
+pub fn status_row(state: &State, width: usize) -> String {
+    let line = status_text(state);
+    let Some(rerun) = rerun_of(state) else {
+        return line;
+    };
+    let whole = format!("{line} Re-run: {rerun}");
+    if UnicodeWidthStr::width(whole.as_str()) <= width {
+        whole
+    } else {
+        line
+    }
+}
+
 /// The status row's colour, the error colour for a failure and the text colour otherwise.
 ///
 /// A send's removal notice is not a failure, so it draws in the text colour.
@@ -162,8 +191,9 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
 
 /// Draws the status row, the newest failure or the working count with its read age.
 pub fn draw_status(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
+    let text = status_row(state, usize::from(area.width));
     frame.render_widget(
-        Paragraph::new(status_text(state)).style(Style::default().fg(status_color(state, theme))),
+        Paragraph::new(text).style(Style::default().fg(status_color(state, theme))),
         area,
     );
 }
@@ -175,7 +205,8 @@ pub fn draw_status(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::state::{Palette, Size, Source, StatusLine, Tab};
+    use crate::model::InboxItem;
+    use crate::state::{ItemId, Overlay, Palette, Phase, Size, Source, StatusLine, Tab};
 
     /// A state at a size that is not the too-small context, on the given tab.
     fn state_on(tab: Tab) -> State {
@@ -261,5 +292,33 @@ mod tests {
             ..state_on(Tab::Activity)
         };
         assert_eq!(status_text(&escaped), "bots: bad?[2Jvalue");
+    }
+
+    /// The status row names the re-run command only when the whole line fits the row.
+    #[test]
+    fn status_row_appends_the_rerun_only_when_it_fits() {
+        let line = "bots-ui: answer timed out after 1s, it may have landed";
+        let command = "bots answer --scope once --repo /r -- x 'hold on'";
+        let mut state = State {
+            last_error: Some(StatusLine {
+                source: Source::Answer,
+                text: line.to_string(),
+            }),
+            ..state_on(Tab::Inbox)
+        };
+        state.overlay = Some(Overlay {
+            item_id: ItemId("x".to_string()),
+            options: Vec::new(),
+            item: InboxItem::default(),
+            phase: Phase::Refused(line.to_string()),
+            buffer: String::new(),
+            rerun: Some(command.to_string()),
+        });
+        let whole = format!("{line} Re-run: {command}");
+        assert_eq!(status_row(&state, whole.len()), whole);
+        assert_eq!(status_row(&state, whole.len() - 1), line);
+
+        state.overlay = None;
+        assert_eq!(status_row(&state, whole.len()), line);
     }
 }
