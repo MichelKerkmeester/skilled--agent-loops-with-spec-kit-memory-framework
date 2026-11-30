@@ -245,7 +245,7 @@ None. Every requirement above is P0.
 | Dimension | Score | Notes |
 |-----------|-------|-------|
 | Scope | 19/25 | Fifteen files across the runtime lib, the screen crate and the prompt contract, about 270 lines with tests, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them |
-| Risk | 14/25 | A roster gate on four transports, a label on every queued prompt and an overlay that adds no key |
+| Risk | 14/25 | A roster gate on four transports, a label on every queued prompt and a prompt list that binds the keys the parity key map lists for UI-05, UI-03 and UI-04 |
 | Research | 4/20 | The measured checks hold the measurements, and the overlay's existing key bindings are the only read outside the docs |
 | Multi-Agent | 6/15 | Three Vibe workers in W20 and two in W2 |
 | Coordination | 3/15 | Two dependencies, 018.017 and 017 merged |

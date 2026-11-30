@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 7: channel-health"
-description: "Thirteen tasks across six waves: W1 to W3 build the kept-alive listener and the channel signals, and W4 to W6 review, fix and close the unit."
+description: "Fourteen tasks across six waves: W1 to W3 build the kept-alive listener and the channel signals, and W4 to W6 review, fix and close the unit."
 trigger_phrases:
   - "channel health tasks"
 importance_tier: "normal"

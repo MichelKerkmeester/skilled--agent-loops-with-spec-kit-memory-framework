@@ -27,7 +27,7 @@ Four rules of today's two approved files change. The approval of section 7 cover
 - **Leaving takes two presses.** Rule 3.3 also says `Ctrl+C` quits in `main` and `inbox`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/key-map.md:94] After parity the first press draws a hint and the second quits. The same holds for `Ctrl+D` outside the too-small screen.
 - **A bound key is drawn in its footer or listed in help.** Today a bound key is drawn in the frame that binds it, and every bound key is in the footer from 67 columns. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/key-map.md:15] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/key-map-delta.md:17] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/key-map-delta.md:72] After parity `Ctrl+P`, `Ctrl+L` and `Ctrl+Z` are listed in help only, as are `r`, `Enter` on Activity and Routines and `y` on a menu confirm line. The widest footer line is 79 columns and a narrower line keeps its labels by the priority rule of UI-24.
 
-The first two follow from the numbered list the operator set on 2026-11-29.
+The first two follow from the numbered list the operator set on 2026-11-29. A digit and `Enter` send only for a row that is shown, by the rule under the table of section 3.
 
 009's delta is a third approved file. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/design/key-map-delta.md:56] This map keeps every key it approved: `r` and `Enter` on Activity and Routines and `y` on a menu confirm line are rows of section 3, and its read commands open item and go to bot are the menu commands `open` and `bot` of `design/interaction-spec.md` section 3. Each meaning below follows Claude Code parity and is listed for the operator.
 
@@ -35,7 +35,7 @@ The first two follow from the numbered list the operator set on 2026-11-29.
 - **`?`** opened a help view of the current context's keys. The help panel also lists the contexts entered from there and scrolls. This changes an operator-approved key (Q040); operator to confirm.
 - **`j` and `k`** keep their action, and their label `j/k select` becomes `↑↓ jk select`. This changes an operator-approved key (Q040); operator to confirm.
 - **A menu confirm line** ran on `y` and closed on any other key. `y` and a second `Enter` now send it, `Esc` goes back to the list and other keys do nothing. This changes an operator-approved key (Q040); operator to confirm.
-- **`r refresh` and `Enter open` on Activity and Routines** were drawn labels. They are listed in help only, so the footer lines of section 5 and the frames stay as drawn. This changes an operator-approved key (Q040); operator to confirm. A digit and `Enter` send only for a row that is shown, by the rule under the table of section 3.
+- **`r refresh` and `Enter open` on Activity and Routines** were drawn labels. They are listed in help only, so the footer lines of section 5 and the frames stay as drawn. This changes an operator-approved key (Q040); operator to confirm.
 
 ---
 
@@ -48,7 +48,7 @@ The first two follow from the numbered list the operator set on 2026-11-29.
 | `KQ:§<n>` | Kept. Section `<n>` of 009's approved delta, `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/design/key-map-delta.md` (Q040) |
 | `UI-nn` | New. The row of `research/research.md` that adds the key, with its rule in `design/interaction-spec.md` section 7 |
 | `UI-nn, was KM:<n>` | Changed. The key is bound today at that line and the UI row changes what it does |
-| `KM:<n>, label UI-nn` or `KM:<n>, arming UI-nn` | Kept, with the label or one clause changed by the UI row |
+| `KM:<n>, label UI-nn`, `KQ:§<n>, label UI-nn` or `KM:<n>, arming UI-nn` | Kept, with the label or one clause changed by the UI row |
 
 The Action column ends with the label the key draws and where. `line 1` and `line 2` are the two footer lines. `help only` means the key has a label, draws it in no footer and is listed in the help panel. Today every bound key is drawn in the frame that binds it. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/key-map.md:15] After parity every bound key is drawn in its footer or listed in help, and the help panel lists them all.
 
@@ -88,7 +88,7 @@ A bracketed paste is not a key and has no row, as today. [SOURCE: .skilled/crate
 | `/` | `main`, `inbox` | Open the command menu. Label `/ commands`, line 2 | UI-07 |
 | `Ctrl+P` | `main`, `inbox` | Open the command menu. Label `Ctrl+P commands`, help only | UI-07, was KM:68 |
 | `?` | `main`, `inbox` | Open the help panel. Label `? help`, line 2 | UI-02, was KM:69 |
-| `r` | `main`, `inbox` | Refresh the visible tab now. Label `r refresh`, help only | KQ:§1 |
+| `r` | `main`, `inbox` | Refresh the visible tab now. Label `r refresh`, help only | KQ:§1, label UI-02 |
 | `Ctrl+C` | `main`, `inbox` | Draw the exit hint. A second press while the hint is drawn quits, writing nothing. Label `Ctrl+C exit`, line 2 | UI-09, was KM:70 |
 | `Ctrl+D` | Every context except `too-small` | Draw the exit hint. A second press while the hint is drawn quits. Label `Ctrl+D exit`, line 2 | UI-09, was KM:72 and KD:55 |
 | `Ctrl+D` | `too-small` | Quit at once. Label `Ctrl+D exit`, in the too-small message | KM:72 |
@@ -96,12 +96,12 @@ A bracketed paste is not a key and has no row, as today. [SOURCE: .skilled/crate
 | `Ctrl+Z` | Every context except `too-small`, on Unix. Unbound elsewhere | Suspend to the shell, then redraw with a fresh read on return. Label `Ctrl+Z suspend`, help only | UI-32 |
 | `Up` | `list` | Move the selection up one row. Label `↑↓ jk select`, line 1 | KM:50, label UI-26 |
 | `Down` | `list` | Move the selection down one row. Label `↑↓ jk select`, line 1 | KM:51, label UI-26 |
-| `k` | `list` | Move the selection up one row. Label `↑↓ jk select`, line 1 | UI-26 |
-| `j` | `list` | Move the selection down one row. Label `↑↓ jk select`, line 1 | UI-26 |
+| `k` | `list` | Move the selection up one row. Label `↑↓ jk select`, line 1 | KQ:§1, label UI-26 |
+| `j` | `list` | Move the selection down one row. Label `↑↓ jk select`, line 1 | KQ:§1, label UI-26 |
 | `PgUp` | `list` | Move the selection up one page. Label `PgUp/PgDn page`, line 1 | KM:52 |
 | `PgDn` | `list` | Move the selection down one page. Label `PgUp/PgDn page`, line 1 | KM:53 |
 | `Enter` | `list`, in `inbox` | Open the selected item's prompt. Label `Enter open`, line 1 | KM:54 |
-| `Enter` | `list`, on Activity and Routines | Drill into the selected row. Label `Enter open`, help only | KQ:§1 |
+| `Enter` | `list`, on Activity and Routines | Drill into the selected row. Label `Enter open`, help only | KQ:§1, label UI-02 |
 | `Up` | `main`, Chat tab | Move the transcript window up one line. Label `↑↓ scroll`, line 1 | KD:37 |
 | `Down` | `main`, Chat tab | Move the transcript window down one line. Label `↑↓ scroll`, line 1 | KD:38 |
 | `PgUp` | `main`, Chat tab | Move the transcript window up one window. Label `PgUp/PgDn page`, line 1 | KD:39 |
@@ -155,7 +155,7 @@ A bracketed paste is not a key and has no row, as today. [SOURCE: .skilled/crate
 | `Ctrl+C` | `palette`, every mode | Close the menu, sending nothing. Label `Ctrl+C close`, line 2 | KM:71 |
 | `Enter` | `palette`, confirming | Send the command the confirm line names, while that line is shown. Otherwise bring it into view and send nothing. Label `Enter confirm`, line 1 | UI-07 |
 | `Esc` | `palette`, confirming | Go back to the list and send nothing. Label `Esc back`, line 1 | UI-07 |
-| `y` | `palette`, confirming | Send the command the confirm line names, as `Enter` does, while that line is shown. Label `y run`, help only | KQ:§2 |
+| `y` | `palette`, confirming | Send the command the confirm line names, as `Enter` does, while that line is shown. Otherwise bring it into view and send nothing. Label `y run`, help only | KQ:§2 |
 | `?` | `help` | Close the help panel. Label `Esc/? close`, line 1 | UI-02 |
 | `Esc` | `help` | Close the help panel. Label `Esc/? close`, line 1 | UI-02 |
 | `Ctrl+C` | `help` | Close the help panel. Label `Ctrl+C close`, line 2 | UI-02 |
@@ -174,7 +174,7 @@ Inside a typed message, a typed answer and the menu's filter line every printabl
 
 ## 4. WHAT CHANGES AGAINST TODAY'S MAP
 
-Today's two files bind 48 rows: 29 in the screen's key map and 19 in the chat delta. This table binds 84. Three of today's rows are written here as two rows each, one per context, and the chat delta's `Ctrl+D` row is folded into the shared one, so 50 rows of this table come from today's 48. Of the 84, 36 are kept as they are, 4 are kept with one clause or a label changed, 13 change what a bound key does and 31 are new. Three of the 36 kept rows come from 009's approved delta (Q040): `r`, `Enter` on Activity and Routines and `y` on a menu confirm line.
+Today's two files bind 48 rows: 29 in the screen's key map and 19 in the chat delta. This table binds 84. Three of today's rows are written here as two rows each, one per context, and the chat delta's `Ctrl+D` row is folded into the shared one, so 50 rows of this table come from today's 48. Of the 84, 34 are kept as they are, 8 are kept with one clause or a label changed, 13 change what a bound key does and 29 are new. Five rows come from 009's approved delta (Q040). `y` on a menu confirm line is kept as it is. `r`, `Enter` on Activity and Routines, `j` and `k` are kept with their label changed.
 
 | Change | Keys | Row |
 |--------|------|-----|
@@ -195,13 +195,13 @@ Today's two files bind 48 rows: 29 in the screen's key map and 19 in the chat de
 | New | `Ctrl+J` in `chat`, typing | UI-19 |
 | New | `Left`, `Right`, `Home`, `End` in `chat`, typing and in `overlay`, typing | UI-20 |
 | Changed | Printable keys and `Backspace` in `chat`, typing and in `overlay`, typing act at the caret | UI-20 |
-| New | `j`, `k` in `list` | UI-26 |
+| Label | `j`, `k` in `list` draw `↑↓ jk select`, from 009's approved delta | Q040, UI-26 |
 | Label | `Up`, `Down` in `list` draw `↑↓ jk select` | UI-26 |
 | New | `Ctrl+L` in every context except `too-small` | UI-27 |
 | New | `Enter`, `Esc` in `overlay`, confirming | UI-30 |
 | New | `Ctrl+Z` in every context except `too-small`, on Unix only | UI-32 |
-| Kept | `r` in `main` and `inbox`, from 009's approved delta | Q040 |
-| Kept | `Enter` in `list` on Activity and Routines, from 009's approved delta | Q040 |
+| Label | `r` in `main` and `inbox`, from 009's approved delta, is listed in help only | Q040, UI-02 |
+| Label | `Enter` in `list` on Activity and Routines, from 009's approved delta, is listed in help only | Q040, UI-02 |
 | Kept | `y` in `palette`, confirming, from 009's approved delta | Q040 |
 | Rule | `Enter` and a digit send only for a row or a confirm line that is shown. Otherwise the press brings it into view | UI-04, UI-05, UI-07, UI-30 |
 | Rule | A bound key is drawn in its footer or listed in help. That replaces the rule that a bound key is drawn in the frame that binds it (KM:15, KD:17) and the 67-column floor of KD:72 | UI-02, UI-07, UI-24, UI-27, UI-32 |
@@ -242,7 +242,7 @@ The widest line is 79 columns, line 1 of a typed message. The prompt keeps deny 
 
 | Key | Why not |
 |-----|---------|
-| `/` as a row filter | Child 009 plans it. Under UI-07 `/` opens the menu and the row filter is the menu command `filter <text>` |
+| `/` as a row filter | 009's approved delta binds it (Q040). Under UI-07 `/` opens the menu and the row filter is the menu command `filter <text>` |
 | A letter for the standing grant | Today's map leaves `a` unbound because no rule store exists. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/key-map.md:119] The grant of child 013 is a list row with a confirm line, set by the operator on 2026-11-29, so it still has no letter |
 | `Esc` in `main` and `inbox` | It does nothing there today and still does nothing. [SOURCE: .skilled/crates/bots-tui/src/state.rs:843] |
 | `Tab`, `Shift+Tab` | Unbound today, and the research rules out `Tab` to accept a menu row. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/key-map.md:116] [SOURCE: research/research.md:185] |

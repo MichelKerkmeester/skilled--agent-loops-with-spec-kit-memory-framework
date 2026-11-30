@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 15: create-mode-rename"
-description: "Seven tasks: one setup task, six build tasks in waves W1 to W3 and three tail tasks in W4 to W6, each with a command that proves it."
+description: "Ten tasks: one setup task, six build tasks in waves W1 to W3 and three tail tasks in W4 to W6, each with a command that proves it."
 trigger_phrases:
   - "create mode rename tasks"
 importance_tier: "normal"

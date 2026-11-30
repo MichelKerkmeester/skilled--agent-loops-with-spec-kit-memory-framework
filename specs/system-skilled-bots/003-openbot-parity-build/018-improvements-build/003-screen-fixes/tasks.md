@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 3: screen-fixes"
-description: "Five tasks in two waves, W1 for the build and W2 to W5 for the tail."
+description: "Eleven tasks, with W1 for the build and W2 to W5 for the tail."
 trigger_phrases:
   - "screen fixes tasks"
 importance_tier: "normal"
@@ -177,7 +177,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 - [ ] CHK-016 [P0] Each of the eleven findings has a row in `$F/evidence/review.md` pinned to a fix sha: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1`.
 - [ ] CHK-017 [P0] Each fix commit carries a test that fails when the fix is reverted, so Z3's check holds: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] CHK-031 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: screen-fixes]' $SK/ARCHITECTURE.md` prints nothing
-- [ ] CHK-018 [P0] The consumer inventory covers the eight crate source files the Files list names: `state.rs`, `cli.rs`, `model.rs`, `theme.rs`, `view/panes.rs`, `view/overlay.rs`, `view/mod.rs` and `view/footer.rs`.
+- [ ] CHK-018 [P0] The consumer inventory covers the thirteen crate source files the Files list names: `state.rs`, `cli.rs`, `model.rs`, `theme.rs`, `view/panes.rs`, `view/overlay.rs`, `view/mod.rs`, `view/footer.rs`, `keys.rs`, `lib.rs`, `main.rs`, `app.rs` and `terminal.rs`.
 - [ ] CHK-019 [P1] The adversarial table covers a payload with no envelope key, a read cancelled at quit, a first poll holding another checkout's rows, a 24 by 8 frame and an 80 by 24 frame.
 <!-- /ANCHOR:fix-completeness -->
 

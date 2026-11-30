@@ -261,7 +261,7 @@ Each `vt` check prints `1` and `ct io_31_` and `ct ui_30_` each print at least `
 | Milestone | Description | Success Criteria | Target |
 |-----------|-------------|------------------|--------|
 | M1 | Setup done | `Base: <sha>` is written in `implementation-summary.md` | W1 |
-| M2 | The last build wave verified | REQ-005 to REQ-008 print their expected output | W3 |
+| M2 | The last build wave verified | REQ-005 to REQ-009 print their expected output | W3 |
 | M3 | The tail done | S7 prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W4 to W6 |
 <!-- /ANCHOR:milestones -->
 

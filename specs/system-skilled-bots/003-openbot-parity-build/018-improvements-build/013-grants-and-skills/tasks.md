@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 13: grants-and-skills"
-description: "Eight tasks in three build waves and a three-wave tail on Vibe `deepseek-flash` at max, with the IO-31 decision record and the skill install first, the answer verb and the grant store second and the grant verbs, the numbered grant option and the contracts third."
+description: "Thirteen tasks in three build waves and a three-wave tail on Vibe `deepseek-flash` at max, with the IO-31 decision record and the skill install first, the answer verb and the grant store second and the grant verbs, the numbered grant option and the contracts third."
 trigger_phrases:
   - "grants and skills tasks"
 importance_tier: "normal"
@@ -137,9 +137,9 @@ The criteria in goal.md decide done. In helper form they are:
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
 
-- **Specification**: `spec.md` holds the rows, the decisions and the eight requirements this task list builds.
+- **Specification**: `spec.md` holds the rows, the decisions and the nine requirements this task list builds.
 - **Plan**: `plan.md` holds the architecture, the affected surfaces, the wave table and ADR-001.
-- **Acceptance**: `acceptance-criteria.md` holds the fifteen rows that decide whether this packet may close.
+- **Acceptance**: `acceptance-criteria.md` holds the sixteen rows that decide whether this packet may close.
 - **Goal**: `goal.md` holds the durable directive and the seven criteria that decide done.
 - **Parent spec**: `../spec.md` holds the 018 improvements build's own spec.
 - **Parent packet**: `../../spec.md` holds the 003 openbot parity build's spec.
@@ -292,7 +292,7 @@ A failed verify gets one retry on the same task, files and verify. A second fail
 ## L3+: Documentation Verification
 
 - [ ] CHK-032 [P1] `spec.md` holds the nine REQ rows: `rg -c '^\| REQ-00[1-9] \|' $F/spec.md` prints `9`
-- [ ] CHK-033 [P1] `acceptance-criteria.md` holds one row per criterion: `rg -c '^\| AC-0[01][0-9] \|' $F/acceptance-criteria.md` prints `15`
+- [ ] CHK-033 [P1] `acceptance-criteria.md` holds one row per criterion: `rg -c '^\| AC-0[01][0-9] \|' $F/acceptance-criteria.md` prints `16`
 <!-- /ANCHOR:docs-verify -->
 
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 12: channel-messages"
-description: "Built in three build waves on Vibe `deepseek-flash`: the shared channel shapes, then the three rows across three workers, then `channel list`, the contracts and the surface sync, with the three tail tasks after."
+description: "Built in three build waves on Vibe `deepseek-flash`: the shared channel shapes, then the three rows across three workers, then `channel list`, the contracts and the surface sync, with the other tail tasks after."
 trigger_phrases:
   - "channel messages plan"
 importance_tier: "normal"

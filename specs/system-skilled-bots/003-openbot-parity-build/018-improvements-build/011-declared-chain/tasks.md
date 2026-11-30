@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 11: declared-chain"
-description: "Seven tasks in three build waves and four tail waves, from the chain reader to the contracts."
+description: "Thirteen tasks in three build waves and four tail waves, from the chain reader to the contracts."
 trigger_phrases:
   - "declared chain tasks"
 importance_tier: "normal"

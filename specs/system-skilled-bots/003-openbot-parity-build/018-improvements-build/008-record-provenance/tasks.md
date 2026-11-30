@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 8: record-provenance"
-description: "Twelve tasks in six waves: one setup task, seven build tasks in waves W1 to W3 and four tail tasks in waves W4 to W6."
+description: "Thirteen tasks in six waves: one setup task, seven build tasks in waves W1 to W3 and five tail tasks from W3 to W6."
 trigger_phrases:
   - "record provenance tasks"
 importance_tier: "normal"

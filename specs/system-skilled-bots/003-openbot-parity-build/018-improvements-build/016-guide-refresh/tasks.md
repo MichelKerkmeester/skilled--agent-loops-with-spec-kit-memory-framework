@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 16: guide-refresh"
-description: "Ten tasks in six waves, from the setup gate and the surface notes through the block runs, the two guides, the example runs and the Fable pass, to the fixes and the close."
+description: "Twelve tasks in six waves, from the setup gate and the surface notes through the block runs, the two guides, the example runs and the Fable pass, to the fixes and the close."
 trigger_phrases:
   - "guide refresh tasks"
 importance_tier: "normal"

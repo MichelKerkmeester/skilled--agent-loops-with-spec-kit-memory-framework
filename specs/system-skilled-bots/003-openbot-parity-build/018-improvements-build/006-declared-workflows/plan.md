@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 6: declared-workflows"
-description: "Built in three build waves on Vibe `deepseek-flash`: the workflow reader and the event start, then the checker family and its fixtures, then the verb, the doctor block and the contracts, with the four tail tasks after."
+description: "Built in three build waves on Vibe `deepseek-flash`: the workflow reader and the event start, then the checker family and its fixtures, then the verb, the doctor block and the contracts, with the five tail tasks after."
 trigger_phrases:
   - "declared workflows plan"
 importance_tier: "normal"

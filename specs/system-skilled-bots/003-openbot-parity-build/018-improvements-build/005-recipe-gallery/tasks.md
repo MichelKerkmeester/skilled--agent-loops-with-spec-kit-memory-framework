@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 5: recipe-gallery"
-description: "Twelve tasks across six waves: W1 to W3 build the five recipes, the create route, the recipe gate and the recorded authoring run, and W4 to W6 review, fix and close the unit."
+description: "Fourteen tasks across six waves: W1 to W3 build the five recipes, the create route, the recipe gate and the recorded authoring run, and W4 to W6 review, fix and close the unit."
 trigger_phrases:
   - "recipe gallery tasks"
 importance_tier: "normal"

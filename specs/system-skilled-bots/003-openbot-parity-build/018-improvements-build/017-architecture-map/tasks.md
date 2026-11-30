@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 17: architecture-map"
-description: "Seven tasks in four waves, from the setup gate and the start commit through the architecture writer, the Opus review and its revision pass, to the two link lines and the plan-conflict fixes, then the close."
+description: "Nine tasks in four waves, from the setup gate and the start commit through the architecture writer, the Opus review and its revision pass, to the two link lines and the plan-conflict fixes, then the close."
 trigger_phrases:
   - "architecture map tasks"
 importance_tier: "normal"
@@ -203,7 +203,7 @@ A task that fails its verify twice is marked `[B]` BLOCKED with its output, and 
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-060 [P1] The child writes only the two product files, the two link lines and its own folder: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE" HEAD` lists no other path
+- [ ] CHK-060 [P1] The child writes only the two product files, the two link lines, its own folder and the spec docs `evidence/plan-conflicts.md` names: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE" HEAD` lists no other path
 - [ ] CHK-061 [P1] The review record and the conflict list live in `$F/evidence/`: `ls $F/evidence/` lists `review.md` and `plan-conflicts.md`
 - [ ] CHK-062 [P1] The HTML map sits beside the skill root in `$SK/assets/`: `ls $SK/assets/architecture-map.html` exits 0
 <!-- /ANCHOR:file-org -->

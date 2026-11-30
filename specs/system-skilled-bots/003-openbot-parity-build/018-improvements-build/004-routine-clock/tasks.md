@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 4: routine-clock"
-description: "Fourteen tasks across seven waves: W1 to W4 build the routine clock, the schedule preview and the failure notice, and W5 to W7 review, fix and close the unit."
+description: "Fifteen tasks across seven waves: W1 to W4 build the routine clock, the schedule preview and the failure notice, and W5 to W7 review, fix and close the unit."
 trigger_phrases:
   - "routine clock tasks"
 importance_tier: "normal"

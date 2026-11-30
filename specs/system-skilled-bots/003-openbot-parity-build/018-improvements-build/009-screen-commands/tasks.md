@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 9: screen-commands"
-description: "Eight tasks across six waves: W1 builds the conversation list and its tests, W2 the four crate rows and then the eleven parity rows in sequence, W3 the README key table and the contracts, then W4 to W6 the three tail tasks."
+description: "Fourteen tasks across six waves: W1 builds the conversation list and its tests, W2 the four crate rows and then the eleven parity rows in sequence, W3 the README key table, the contracts and the surface sync, then W4 to W6 the rest of the five tail tasks."
 trigger_phrases:
   - "screen commands tasks"
 importance_tier: "normal"

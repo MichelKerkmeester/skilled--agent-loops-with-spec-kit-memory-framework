@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 10: event-intake"
-description: "Nine tasks in three build waves and four tail waves, from the adapter table to the contracts."
+description: "Fourteen tasks in three build waves and four tail waves, from the adapter table to the contracts."
 trigger_phrases:
   - "event intake tasks"
 importance_tier: "normal"

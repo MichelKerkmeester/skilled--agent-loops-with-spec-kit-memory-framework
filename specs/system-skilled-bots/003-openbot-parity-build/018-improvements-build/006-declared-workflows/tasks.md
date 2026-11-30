@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 6: declared-workflows"
-description: "Nine tasks in three build waves and four tail waves, from the workflow reader to the contracts."
+description: "Fourteen tasks in three build waves and four tail waves, from the workflow reader to the contracts."
 trigger_phrases:
   - "declared workflows tasks"
 importance_tier: "normal"

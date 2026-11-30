@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 9: screen-commands"
-description: "Built in three build waves on Vibe `deepseek-flash`: the conversation list and its tests, then the four crate rows in sequence, then the README key table, the contracts and the surface sync, with the three tail tasks after."
+description: "Built in three build waves on Vibe `deepseek-flash`: the conversation list and its tests, then the four crate rows in sequence, then the README key table, the contracts and the surface sync, with the other tail tasks after."
 trigger_phrases:
   - "screen commands plan"
 importance_tier: "normal"
@@ -280,7 +280,7 @@ Z4 gates
 | Milestone | Description | Success Criteria | Target |
 |-----------|-------------|------------------|--------|
 | M1 | Setup done | `Base: <sha>` is written in `implementation-summary.md` | W1 |
-| M2 | The last build wave verified | REQ-001 to REQ-005: `ct io_12_`, `ct io_25_`, `ct io_30_` and `ct io_33_` each print at least `1`, `vt cli-chat.vitest.ts IO-33` prints `1` and the README key table lists each new key. REQ-008 to REQ-017 print at least `1` through their `ct ui_` checks | W3 |
+| M2 | The last build wave verified | REQ-001 to REQ-005: `ct io_12_`, `ct io_25_`, `ct io_30_` and `ct io_33_` each print at least `1`, `vt cli-chat.vitest.ts IO-33` prints `1` and the README key table lists each new key. REQ-008 to REQ-018 print at least `1` through their `ct ui_` checks and REQ-019 to REQ-022 through their `ct io_` checks | W3 |
 | M3 | The tail done | S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | W6 |
 <!-- /ANCHOR:milestones -->
 

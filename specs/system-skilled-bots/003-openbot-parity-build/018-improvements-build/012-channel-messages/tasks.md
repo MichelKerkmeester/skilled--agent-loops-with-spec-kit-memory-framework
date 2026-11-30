@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 12: channel-messages"
-description: "Eleven tasks across six waves: W1 to W3 build the WhatsApp window, the in-place prompt edit and the Slack thread, and W4 to W6 review, fix and close the unit."
+description: "Twelve tasks across six waves: W1 to W3 build the WhatsApp window, the in-place prompt edit and the Slack thread, and W4 to W6 review, fix and close the unit."
 trigger_phrases:
   - "channel messages tasks"
 importance_tier: "normal"
