@@ -28,11 +28,11 @@ use std::time::Duration;
 use ratatui::backend::TestBackend;
 use ratatui::Terminal;
 
-use bots_tui::cli::{answer, read, Program};
+use bots_tui::cli::{answer, chat_transcript, read, Program};
 use bots_tui::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, StatusPayload, StatusRow};
 use bots_tui::state::{
-    on_answered, update, Effect, FailKind, ItemId, Msg, Overlay, Payload, Phase, Read, Scope, Size,
-    State, Surface, Tab,
+    on_answered, update, BotId, Effect, FailKind, ItemId, Msg, Overlay, Payload, Phase, Read,
+    Scope, Size, State, Surface, Tab,
 };
 use bots_tui::view;
 use bots_tui::Options;
@@ -192,6 +192,31 @@ fn io_16_f108_a_payload_without_its_envelope_key_is_an_error() {
         let error = read(&program, surface, &cancel)
             .expect_err("a payload without its envelope key is an error");
         assert_eq!(error.kind, FailKind::Parse, "{surface:?}: {}", error.line);
+    }
+
+    let bot = BotId("hello".to_string());
+    let error = chat_transcript(&program, &bot, &cancel)
+        .expect_err("a transcript without its messages key is an error");
+    assert_eq!(error.kind, FailKind::Parse, "{}", error.line);
+    assert!(
+        error.line.contains("printed no payload") && error.line.contains("messages"),
+        "the missing messages key is the failure, not the conversation: {}",
+        error.line
+    );
+
+    let with_messages = Program {
+        leading: vec![
+            "-c".to_string(),
+            "printf '{\"version\":1,\"conversationId\":\"hello\",\"messages\":[]}'".to_string(),
+            "bots".to_string(),
+        ],
+        ..program.clone()
+    };
+    let outcome = chat_transcript(&with_messages, &bot, &cancel)
+        .expect("a transcript that carries its messages key parses");
+    match outcome.payload {
+        Payload::Chat(transcript) => assert!(transcript.messages.is_empty(), "{transcript:?}"),
+        other => panic!("expected a chat payload, got {other:?}"),
     }
 
     let present = Program {

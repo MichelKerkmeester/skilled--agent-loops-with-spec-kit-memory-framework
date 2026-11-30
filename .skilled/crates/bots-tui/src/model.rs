@@ -191,13 +191,17 @@ pub struct Start {
 }
 
 /// The `chat --transcript --json` payload, one conversation's messages in file order.
+///
+/// The messages key is required, so a payload that omits it is an error rather than an empty
+/// conversation the pane would draw as a real one.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
 pub struct Transcript {
     /// The payload contract major.
     #[serde(default = "contract_one")]
     pub version: u32,
     /// The conversation the messages belong to, which is the chosen bot's id.
+    #[serde(default)]
     pub conversation_id: String,
     /// The messages, oldest first.
     pub messages: Vec<Message>,
