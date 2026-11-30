@@ -15,11 +15,13 @@ import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loo
 import { ACTION_MAX, ALL_ACTION_KINDS } from './action-kind.js';
 import { ACTOR_PATTERN } from './actor.js';
 import { GRANT_RUNGS } from './approval-ladder.js';
+import { CHANNEL_NAMES } from './channel.js';
 import { IDENTITY_PATTERN } from './repo-config.js';
 import { ensureIdentityState, identityStatePaths, isSafeSegment, needsYouFile } from './state-root.js';
 
 import type { ActionKind } from './action-kind.js';
 import type { GrantRung } from './approval-ladder.js';
+import type { ChannelName } from './channel.js';
 import type { Result } from './repo-config.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -30,6 +32,21 @@ import type { Result } from './repo-config.js';
 export const ANSWER_SCOPES = ['once', 'deny'] as const;
 /** One of the scopes an answer may carry. */
 export type AnswerScope = (typeof ANSWER_SCOPES)[number];
+
+/** Where a stored answer came from: the host's terminal, or a chat transport by name. */
+export type AnswerOrigin = 'terminal' | `channel:${ChannelName}`;
+
+/**
+ * Whether a value names a surface an answer may record.
+ *
+ * @param value - The value to check.
+ * @returns True for the terminal and for a chat transport by name, false for everything else, a bare channel included.
+ */
+export function isAnswerOrigin(value: unknown): value is AnswerOrigin {
+  if (value === 'terminal') return true;
+  if (typeof value !== 'string' || !value.startsWith('channel:')) return false;
+  return (CHANNEL_NAMES as readonly string[]).includes(value.slice('channel:'.length));
+}
 
 /** The review kinds an item may carry. An absent or null kind reads as decision. */
 export const ITEM_KINDS = ['decision', 'memory-proposal', 'skill-proposal'] as const;
@@ -48,6 +65,8 @@ export interface NeedsYouAnswer {
   by?: string | null;
   /** once or deny. An answer stored without one reads as once. */
   scope?: AnswerScope;
+  /** Where the answer came from. Absent on an answer stored before answers named their surface, or given by a caller that named no channel. */
+  surface?: AnswerOrigin;
 }
 
 /**
@@ -218,6 +237,9 @@ export function validateNeedsYouItem(raw: unknown): Result<NeedsYouItem> {
     if (answer.scope !== undefined && !(ANSWER_SCOPES as readonly unknown[]).includes(answer.scope)) {
       return { ok: false, reason: 'item-field-invalid', detail: 'answer.scope' };
     }
+    if (answer.surface !== undefined && !isAnswerOrigin(answer.surface)) {
+      return { ok: false, reason: 'item-field-invalid', detail: 'answer.surface' };
+    }
   }
   if (raw.resumeRequestId !== null && !nonEmptyString(raw.resumeRequestId)) {
     return { ok: false, reason: 'item-field-invalid', detail: 'resumeRequestId' };
@@ -304,13 +326,24 @@ export function writeNeedsYouItem(stateRoot: string, item: NeedsYouItem): Result
   return { ok: true, value: path };
 }
 
+/** A stored answer with its optional fields filled in. The surface stays absent when none was stored. */
+export type NormalizedAnswer = Required<Omit<NeedsYouAnswer, 'surface'>> & Pick<NeedsYouAnswer, 'surface'>;
+
 /**
  * Fill in an answer's optional fields. A read never rewrites the file on disk,
  * so an answer stored before answers named anyone, or before a scope existed,
- * keeps its stored shape and reads here as `by: null` and `scope: 'once'`.
+ * keeps its stored shape and reads here as `by: null` and `scope: 'once'`. The
+ * surface is added only when one was stored, so an answer that named none
+ * reads with no surface key at all.
  */
-export function normalizeAnswer(answer: NeedsYouAnswer): Required<NeedsYouAnswer> {
-  return { text: answer.text, answeredAt: answer.answeredAt, by: answer.by ?? null, scope: answer.scope ?? 'once' };
+export function normalizeAnswer(answer: NeedsYouAnswer): NormalizedAnswer {
+  return {
+    text: answer.text,
+    answeredAt: answer.answeredAt,
+    by: answer.by ?? null,
+    scope: answer.scope ?? 'once',
+    ...(typeof answer.surface === 'string' ? { surface: answer.surface } : {}),
+  };
 }
 
 /**

@@ -74,7 +74,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit this child waits for by behaviour, 018.017, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [x] T000 Confirm every unit this child waits for by behaviour, 018.017, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -83,9 +83,11 @@ BLOCKED with its output, holds the unit and stops the wave.
 ## Phase 2: Implementation
 
 - [ ] T001 [W1] [P] `needs-you.ts`, `answer.ts` and the five transports (IO-14), in `$RT/lib/needs-you.ts`, `$RT/lib/answer.ts`, `$RT/lib/channel-telegram.ts`, `$RT/lib/channel-slack.ts`, `$RT/lib/channel-signal.ts`, `$RT/lib/channel-whatsapp.ts`, `$RT/lib/channel-terminal.ts` and `$RT/tests/answer.vitest.ts`. Verify: REQ-001 `vt answer.vitest.ts IO-14` prints `1`.
+  - Built at open: the `needs-you.ts`, `answer.ts` and `channel-terminal.ts` briefs, and the IO-14 test, which `vt` prints `1` for. Open until the telegram, slack, signal and whatsapp briefs land after 018.007 merges.
 - [ ] T002 [W1] [P] `run-record.ts`, `status-index.ts`, `runner.ts` (WF-14, IO-34, IO-22), in `$RT/lib/run-record.ts`, `$RT/lib/status-index.ts`, `$RT/lib/runner.ts`, `$RT/lib/request-drain.ts`, `$RT/tests/run-record.vitest.ts` and `$RT/tests/status-index.vitest.ts`. Verify: REQ-006 `vt run-record.vitest.ts WF-14` prints `1`, and REQ-007 `vt status-index.vitest.ts IO-34` prints `1`.
-- [ ] T003 [W1] [P] `memory.ts` (IO-22), in `$RT/lib/memory.ts` and `$RT/tests/memory.vitest.ts`. Verify: REQ-004 `vt memory.vitest.ts IO-22` prints `1`.
-- [ ] T004 [W1] [P] `run-history.ts` and `request-queue.ts` (IO-15, WF-11), in `$RT/lib/run-history.ts`, `$RT/lib/request-queue.ts`, `$RT/tests/run-history.vitest.ts` and `$RT/tests/request-queue.vitest.ts`. Verify: REQ-002 `vt run-history.vitest.ts IO-15` prints `1`.
+  - Built at open: the `run-record.ts` and `status-index.ts` briefs. `vt run-record.vitest.ts WF-14` and `vt status-index.vitest.ts IO-34` each print `1`. Open until the `runner.ts` and `request-drain.ts` briefs land after 018.004 merges, and WF-14 gains its drained-run case.
+- [x] T003 [W1] [P] `memory.ts` (IO-22), in `$RT/lib/memory.ts` and `$RT/tests/memory.vitest.ts`. Verify: REQ-004 `vt memory.vitest.ts IO-22` prints `1`.
+- [x] T004 [W1] [P] `run-history.ts` and `request-queue.ts` (IO-15, WF-11), in `$RT/lib/run-history.ts`, `$RT/lib/request-queue.ts`, `$RT/tests/run-history.vitest.ts` and `$RT/tests/request-queue.vitest.ts`. Verify: REQ-002 `vt run-history.vitest.ts IO-15` prints `1`.
 - [ ] T005 [W2] [P] `status.ts` (WF-11, IO-23), in `$RT/lib/status.ts` and `$RT/tests/status.vitest.ts`. Verify: REQ-003 `vt status.vitest.ts WF-11` prints `1`, and REQ-005 `vt status.vitest.ts IO-23` prints `1`.
 - [ ] T006 [W2] [P] `bots.cjs`, five briefs (IO-15), in `$B`. Verify: REQ-008 `SKILLED_BOT_RUN_ID=x node $B runs 2>&1 | head -1 | rg -c -e 'unknown verb' -e 'child-write-refused'` prints nothing.
 - [ ] T007 [W3] [P] Contracts and `lib/README.md` (D1, D2, D4, D6), in `$P/contracts/records.md` sections 2, 4 and 7, `$P/contracts/cli-json.md` and `$RT/lib/README.md`. Verify: `rg -c -F 'channel:<name>' $P/contracts/records.md` prints at least `1`.

@@ -96,6 +96,8 @@ export interface RequestJoin {
   resumedItemId?: string | null;
   /** The grant the resumed item carried. Absent or null for every run that resumes no granted item. */
   grant?: RequestGrant | null;
+  /** The idempotency key of the queued request that started the run. Null for a manual, scheduled or resumed run, and absent on a record written before the field. */
+  eventKey?: string | null;
 }
 
 /** When a run was scheduled and dispatched, how late it was and which slots it skipped or held. */
@@ -240,6 +242,12 @@ export interface PostRunCause {
   detail: string | null;
 }
 
+/** The declared workflow and the step of it that produced a run. */
+export interface RunWorkflow {
+  workflowId: string;
+  step: string;
+}
+
 /** The whole record one run writes, from its identity through its delivery entries. */
 export interface RunRecord {
   schemaVersion: 1;
@@ -259,6 +267,8 @@ export interface RunRecord {
   until?: UntilObservation | null;
   /** Findings after the child ran. Absent on a record written before the field, which reads as none. */
   postRunCauses?: PostRunCause[];
+  /** The workflow step that produced the run. Null for a run no workflow started, and absent on a record written before the field. */
+  workflow?: RunWorkflow | null;
 }
 
 /** A record read back, with whether its run folder still exists. */
@@ -388,6 +398,10 @@ export function validateRunRecord(raw: unknown): Result<RunRecord> {
   if (!isNullableString(record.request.resumedItemId ?? null)) {
     return { ok: false, reason: 'record-field-invalid', detail: 'request.resumedItemId' };
   }
+  const eventKey = record.request.eventKey as unknown;
+  if (eventKey !== undefined && eventKey !== null && (typeof eventKey !== 'string' || eventKey === '')) {
+    return { ok: false, reason: 'record-field-invalid', detail: 'request.eventKey' };
+  }
   const grant = record.request.grant as unknown;
   if (grant !== undefined && grant !== null) {
     if (
@@ -411,6 +425,19 @@ export function validateRunRecord(raw: unknown): Result<RunRecord> {
   if (until !== undefined && until !== null) {
     if (!isPlainObject(until) || Object.keys(until).length !== 1 || typeof until.met !== 'boolean') {
       return { ok: false, reason: 'record-field-invalid', detail: 'until' };
+    }
+  }
+  const workflow = raw.workflow as unknown;
+  if (workflow !== undefined && workflow !== null) {
+    if (
+      !isPlainObject(workflow)
+      || Object.keys(workflow).length !== 2
+      || typeof workflow.workflowId !== 'string'
+      || workflow.workflowId === ''
+      || typeof workflow.step !== 'string'
+      || workflow.step === ''
+    ) {
+      return { ok: false, reason: 'record-field-invalid', detail: 'workflow' };
     }
   }
   const postRunCauses = raw.postRunCauses as unknown;
@@ -506,7 +533,14 @@ export function readRunRecord(stateRoot: string, identity: string, runId: string
   if (!valid.ok) return valid;
 
   // A record written before these fields reads them as null.
-  const record = { ...valid.value, actor: valid.value.actor ?? null, answeredBy: valid.value.answeredBy ?? null, until: valid.value.until ?? null };
+  const record = {
+    ...valid.value,
+    actor: valid.value.actor ?? null,
+    answeredBy: valid.value.answeredBy ?? null,
+    until: valid.value.until ?? null,
+    workflow: valid.value.workflow ?? null,
+    request: { ...valid.value.request, eventKey: valid.value.request.eventKey ?? null },
+  };
   const folder = record.evidence.runFolder;
   return { ok: true, value: { record, runFolder: { path: folder, present: existsSync(folder) } } };
 }

@@ -92,7 +92,7 @@ describe('run record', () => {
 
     const read = readRunRecord(stateRoot, IDENTITY, 'r1');
     // The written record named neither actor, so the read carries both as null.
-    expect(read).toEqual({ ok: true, value: { record: { ...record, actor: null, answeredBy: null, until: null }, runFolder: { path: runFolder, present: true } } });
+    expect(read).toEqual({ ok: true, value: { record: { ...record, actor: null, answeredBy: null, until: null, workflow: null, request: { ...record.request, eventKey: null } }, runFolder: { path: runFolder, present: true } } });
     expect(JSON.parse(readFileSync(written.value, 'utf8')).budget.measured.costUsd).toBeNull();
   });
 
@@ -111,7 +111,7 @@ describe('run record', () => {
     const read = readRunRecord(stateRoot, IDENTITY, 'r1');
     if (!read.ok) throw new Error(read.reason);
     expect(read.value.runFolder).toEqual({ path: runFolder, present: false });
-    expect(read.value.record).toEqual({ ...fullRecord(runFolder), actor: null, answeredBy: null, until: null });
+    expect(read.value.record).toEqual({ ...fullRecord(runFolder), actor: null, answeredBy: null, until: null, workflow: null, request: { ...fullRecord(runFolder).request, eventKey: null } });
   });
 
   it('refuses a record that drops a field group or turns cost into a string', () => {
@@ -246,5 +246,42 @@ describe('worktree evidence', () => {
     expect(read.ok && read.value.record.evidence.worktree).toEqual(worktree);
     const silent = { ...kept, evidence: { ...kept.evidence, worktree: { ...worktree, keptReason: null } } };
     expect(writeRunRecord(stateRoot, silent)).toEqual({ ok: false, reason: 'worktree-kept-without-reason' });
+  });
+});
+
+describe('WF-14 a run record names its workflow and event key', () => {
+  it('round-trips a request event key and a workflow step', () => {
+    const { stateRoot, runFolder } = setup();
+    const base = fullRecord(runFolder);
+    const record = {
+      ...base,
+      request: { ...base.request, eventKey: 'webhook:evt-1' },
+      workflow: { workflowId: 'nightly', step: 'review' },
+    };
+    expect(writeRunRecord(stateRoot, record).ok).toBe(true);
+    const read = readRunRecord(stateRoot, IDENTITY, 'r1');
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.record.request.eventKey).toBe('webhook:evt-1');
+    expect(read.value.record.workflow).toEqual({ workflowId: 'nightly', step: 'review' });
+  });
+
+  it('reads both as null for a record that names neither', () => {
+    const { stateRoot, runFolder } = setup();
+    expect(writeRunRecord(stateRoot, fullRecord(runFolder)).ok).toBe(true);
+    const read = readRunRecord(stateRoot, IDENTITY, 'r1');
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.record.request.eventKey).toBeNull();
+    expect(read.value.record.workflow).toBeNull();
+  });
+
+  it('refuses an empty event key or a workflow without a step, and writes no file', () => {
+    const { stateRoot, runFolder } = setup();
+    const base = fullRecord(runFolder);
+    const emptyKey = { ...base, request: { ...base.request, eventKey: '' } };
+    expect(writeRunRecord(stateRoot, emptyKey)).toEqual({ ok: false, reason: 'record-field-invalid', detail: 'request.eventKey' });
+    expect(readRunRecord(stateRoot, IDENTITY, 'r1')).toEqual({ ok: false, reason: 'record-missing' });
+    const noStep = { ...base, workflow: { workflowId: 'nightly' } } as unknown as RunRecord;
+    expect(writeRunRecord(stateRoot, noStep)).toEqual({ ok: false, reason: 'record-field-invalid', detail: 'workflow' });
+    expect(readRunRecord(stateRoot, IDENTITY, 'r1')).toEqual({ ok: false, reason: 'record-missing' });
   });
 });

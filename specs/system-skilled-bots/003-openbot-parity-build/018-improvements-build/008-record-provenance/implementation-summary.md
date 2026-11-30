@@ -70,6 +70,22 @@ Records will name the surface, run, event and workflow they came from, and the r
 
 Not delivered yet. Z4 fills this section after the build.
 
+Base: afe33607c635d14e5f25215c5c313c38866d63d3
+
+### Setup
+
+T000 ran on 2026-11-30 in the unit's worktree, cut from `system-skilled-bots` at the base above. 018.017 has merged there as `aa8a3bbb016`. Both Measured Behavior checks still show the gap: `rg -c quarantin $RT/lib/status.ts` and `rg -c surface $RT/lib/needs-you.ts` each exit 1.
+
+Under the parallel rules of the build spec, these tasks wait:
+
+| Parked | What frees it |
+|--------|---------------|
+| The `runner.ts` brief of T002 | 018.004 merged |
+| The `request-drain.ts` brief of T002 | 018.004 merged, see deviation 3 |
+| The telegram, slack, signal and whatsapp briefs of T001 | 018.007 merged |
+| T005, which writes `status.ts` | 018.007 merged |
+| T006, T007, Z1 and Z5 | The surface set |
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
@@ -78,6 +94,12 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 |---|-----------|----------|
 | 1 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 2 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
+| 3 | The `request-drain.ts` brief of T002 waits with the `runner.ts` brief, though the hold table runs it at open | Its one edit passes the event key on the queued run request, an object literal typed by `RunRequest` in `runner.ts`. Until `runner.ts` declares the field, `npm run typecheck` refuses the extra property |
+| 4 | REQ-004 is built in `answer.ts` and `memory.ts`, and the `runner.ts` brief carries no IO-22 change | The runner already writes the proposing run's id as the memory proposal item's `runId`, so the answer that confirms the proposal stores that id on the entry it appends |
+| 5 | A bare `channel` surface still answers and stores no surface | The four chat transports pass `channel` until their parked briefs land. The answer checks it against the roster as before and never guesses a channel name |
+| 6 | A memory append refuses a text whose last ` \| ` part reads as a run field, when the entry carries no run id | Such a line would read back with a run id it never had. `memory-entry-invalid` with detail `text` names it |
+| 7 | The run record's `workflow` group holds `workflowId` and `step` | The row names the workflow and the step. 011 sets the group and owns `run-record.ts` after this child, so it may refine the shape |
+| 8 | The count `status --unregister` hides is read from the status index | One row per bot with a run and one per unanswered item, the rows status draws from the index. A bot installed with no run is not in the index and is not counted |
 
 <!-- /ANCHOR:how-delivered -->
 

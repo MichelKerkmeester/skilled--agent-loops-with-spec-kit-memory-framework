@@ -15,6 +15,7 @@ import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { answerItem } from '../lib/answer.js';
 import { findSecretLiteral } from '../lib/dispatch.js';
 import { identityKey } from '../lib/identity.js';
 import {
@@ -26,10 +27,15 @@ import {
   renderMemoryBlock,
   serializeEntry,
 } from '../lib/memory.js';
+import { needsYouExpiry, writeNeedsYouItem } from '../lib/needs-you.js';
+import { newRunId } from '../lib/runner.js';
 import { identityStatePaths, sharedMemoryFile } from '../lib/state-root.js';
+import { botWorld, IDENTITY } from './runner-support.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir } from './support.js';
 
 import type { MemoryEntry, MemoryEntryInput } from '../lib/memory.js';
+import type { NeedsYouItem } from '../lib/needs-you.js';
+import type { BotWorld } from './runner-support.js';
 
 afterEach(cleanupTemp);
 
@@ -325,5 +331,103 @@ describe('memory', () => {
     expect(read.entries.map((each) => each.text)).toEqual(['the sales sheet is Q3']);
     expect(forgetMemoryEntry(path, read.entries[0].id).ok).toBe(true);
     expect(readMemoryFile(path).entries).toHaveLength(0);
+  });
+});
+
+// A memory proposal raised by a run, written the way a parked run writes one.
+function proposal(world: BotWorld): NeedsYouItem {
+  const now = new Date();
+  const id = newRunId(now);
+  const item: NeedsYouItem = {
+    id,
+    runId: id,
+    botId: 'memory-proposals',
+    identity: IDENTITY,
+    question: 'Remember this fact for manual-ok: Prefers ISO dates.',
+    options: ['confirm', 'reject'],
+    createdAt: now.toISOString(),
+    expiresAt: needsYouExpiry(now, 7),
+    evidence: [],
+    prompt: 'The dispatched prompt.',
+    specFolder: null,
+    answer: null,
+    resumeRequestId: null,
+    kind: 'memory-proposal',
+    proposalType: 'user',
+    proposalFact: 'Prefers ISO dates.',
+    proposalBotId: 'manual-ok',
+  };
+  const written = writeNeedsYouItem(world.stateRoot, item);
+  if (!written.ok) throw new Error(written.reason);
+  return item;
+}
+
+describe('IO-22 a memory entry names the run that proposed it', () => {
+  it('a confirmed proposal stores the run that raised it', () => {
+    const world = botWorld();
+    const item = proposal(world);
+    const path = botMemoryFile(world.stateRoot, IDENTITY, 'manual-ok');
+    if (!path.ok) throw new Error(path.reason);
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'confirm', env: world.env, surface: 'terminal', actor: 'ada' });
+    expect(answered).toMatchObject({ ok: true, value: { status: 'reviewed' } });
+
+    const read = readMemoryFile(path.value);
+    expect(read.entries).toHaveLength(1);
+    expect(read.entries[0].runId).toBe(item.runId);
+    expect(readFileSync(path.value, 'utf8').endsWith(` | run:${item.runId}\n`)).toBe(true);
+  });
+
+  it('appends the run field', () => {
+    const path = join(tempDir(), 'memory', 'shared.md');
+    const runId = '20261130T120000Z-0a1b2c3d';
+    expect(appendMemoryEntry(path, entry('the sales sheet is Q3', { runId })).ok).toBe(true);
+    expect(readFileSync(path, 'utf8').endsWith(` | run:${runId}\n`)).toBe(true);
+    const read = readMemoryFile(path);
+    expect(read.entries).toHaveLength(1);
+    expect(read.entries[0].runId).toBe(runId);
+    expect(read.entries[0].text).toBe('the sales sheet is Q3');
+  });
+
+  it('keeps a delimiter in the text', () => {
+    const path = join(tempDir(), 'memory', 'shared.md');
+    const runId = '20261130T120000Z-0a1b2c3d';
+    expect(appendMemoryEntry(path, entry('left | right', { runId })).ok).toBe(true);
+    const read = readMemoryFile(path);
+    expect(read.entries).toHaveLength(1);
+    expect(read.entries[0].text).toBe('left | right');
+    expect(read.entries[0].runId).toBe(runId);
+  });
+
+  it('reads a five-field line', () => {
+    const path = join(tempDir(), 'memory', 'shared.md');
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, '- user | 2026-11-30 | ada | hand | a fact\n');
+    const read = readMemoryFile(path);
+    expect(read.skippedLines).toBe(0);
+    expect(read.entries).toHaveLength(1);
+    const [only] = read.entries;
+    expect(only).toMatchObject({ type: 'user', date: '2026-11-30', actor: 'ada', source: 'hand', text: 'a fact' });
+    expect('runId' in only).toBe(false);
+  });
+
+  it('refuses a text that reads as a run field', () => {
+    const path = join(tempDir(), 'memory', 'shared.md');
+    expect(appendMemoryEntry(path, entry('note | run:abc'))).toEqual({
+      ok: false,
+      reason: 'memory-entry-invalid',
+      detail: 'text',
+    });
+    expect(existsSync(path)).toBe(false);
+  });
+
+  it('refuses a run id that is not a run field', () => {
+    const path = join(tempDir(), 'memory', 'shared.md');
+    expect(appendMemoryEntry(path, entry('a fact', { runId: 'bad id' }))).toEqual({
+      ok: false,
+      reason: 'memory-entry-invalid',
+      detail: 'runId',
+    });
+    expect(existsSync(path)).toBe(false);
   });
 });

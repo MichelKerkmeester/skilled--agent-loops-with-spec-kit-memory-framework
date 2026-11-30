@@ -18,7 +18,7 @@ import { identityKey } from '../lib/identity.js';
 import { writeRunRecord } from '../lib/run-record.js';
 import { identityStatePaths, runRoot, statusIndexFile, writeGenerationStamp } from '../lib/state-root.js';
 import { formatStatus, statusReport } from '../lib/status.js';
-import { applyRetention, indexRunRecord, openIndex, readIndex, rebuildIndex, recordUpdatedAt, summarizeRecord } from '../lib/status-index.js';
+import { applyRetention, identityRowCount, indexRunRecord, openIndex, readIndex, rebuildIndex, recordUpdatedAt, summarizeRecord } from '../lib/status-index.js';
 import { statusCheckout, statusWorld, writeRecord, writeStatusItem } from './status-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
@@ -439,5 +439,60 @@ describe('working place', () => {
     // An index built before the fields existed holds a summary with neither key.
     expect('worktreePath' in withoutFields).toBe(false);
     expect('branch' in withoutFields).toBe(false);
+  });
+});
+
+describe('IO-34 the rows an identity shows are counted', () => {
+  it('counts one row per bot with a run, and another identity does not change it', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+    const otherCheckout = statusCheckout(world, 'other/repo');
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(1), dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(2), dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'weekly', runId: runId(3), dispatchedAt: at(3), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: 'other/repo', botId: 'nightly', runId: runId(4), dispatchedAt: at(4), repositoryPath: otherCheckout, skilledTree: world.skilledTree });
+    rebuildOrThrow(world.stateRoot);
+
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
+    try {
+      expect(identityRowCount(opened.value, IDENTITY)).toBe(2);
+      expect(identityRowCount(opened.value, 'other/repo')).toBe(1);
+    } finally {
+      opened.value.close();
+    }
+  });
+
+  it('adds one row for an unanswered item and none for an answered one', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(1), dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(2), dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'weekly', runId: runId(3), dispatchedAt: at(3), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeStatusItem(world.stateRoot, { identity: IDENTITY, botId: 'nightly', id: 'i1', createdAt: at(4), expiresAt: '2026-12-30T00:00:00.000Z' });
+    writeStatusItem(world.stateRoot, { identity: IDENTITY, botId: 'nightly', id: 'i2', createdAt: at(5), expiresAt: '2026-11-21T09:05:00.000Z', answer: 'merge' });
+    rebuildOrThrow(world.stateRoot, new Date('2026-11-23T12:00:00Z'));
+
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
+    try {
+      expect(identityRowCount(opened.value, IDENTITY)).toBe(3);
+    } finally {
+      opened.value.close();
+    }
+  });
+
+  it('counts nothing for an identity with nothing indexed', () => {
+    const world = statusWorld();
+    statusCheckout(world, IDENTITY);
+    rebuildOrThrow(world.stateRoot);
+
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
+    try {
+      expect(identityRowCount(opened.value, IDENTITY)).toBe(0);
+    } finally {
+      opened.value.close();
+    }
   });
 });

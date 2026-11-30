@@ -39,7 +39,7 @@ import { decideApproval, grantScopeFor } from './approval-ladder.js';
 import { isApprover } from './channel-link.js';
 import { collectAllKnownSecrets, findSecretLiteral } from './dispatch.js';
 import { appendMemoryEntry, botMemoryFile, checkMemoryAppend, readMemoryFile } from './memory.js';
-import { ANSWER_SCOPES, itemKind, needsYouState, normalizeAnswer, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
+import { ANSWER_SCOPES, isAnswerOrigin, itemKind, needsYouState, normalizeAnswer, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
 import { ANSWER_SOURCE, buildRequest, requestIdFor } from './request-record.js';
 import { enqueueRequest, listInbox, queueContext, queueFolders } from './request-queue.js';
 import { readRunRecord, writeRunRecord } from './run-record.js';
@@ -49,7 +49,7 @@ import { identityStatePaths, isSafeSegment } from './state-root.js';
 
 import type { KnownSecrets } from './dispatch.js';
 import type { MemoryEntryInput } from './memory.js';
-import type { AnswerScope, NeedsYouGrant, NeedsYouItem } from './needs-you.js';
+import type { AnswerOrigin, AnswerScope, NeedsYouGrant, NeedsYouItem } from './needs-you.js';
 import type { Result } from './repo-config.js';
 import type { EnqueueResult } from './request-queue.js';
 
@@ -79,10 +79,11 @@ export interface AnswerInput {
   /** True when the call runs under a scheduled fire, so the pinned operator may be the actor. */
   scheduled?: boolean;
   /**
-   * The surface the answer came from, required with no default. On channel an absent, unreadable or empty roster
-   * refuses the answer, and on terminal it refuses nothing. A present roster must name the actor on both.
+   * The surface the answer came from, required with no default. terminal and channel:<name> are also stored on the
+   * answer. Bare channel is checked as a chat answer and stores no surface. On channel an absent, unreadable or empty
+   * roster refuses the answer, and on terminal it refuses nothing. A present roster must name the actor on both.
    */
-  surface: AnswerSurface;
+  surface: AnswerSurface | AnswerOrigin;
   /** Once or deny. Absent records once, never an allow beyond this run. */
   scope?: AnswerScope;
   /** False records the answer and queues nothing. Absent or true queues the resume. */
@@ -134,6 +135,8 @@ interface ReviewKind {
 /**
  * The entry a confirmed proposal appends. The validator guarantees the three
  * proposal fields on this kind, so they are asserted rather than defaulted.
+ * The entry also names the proposing run by id, so a reader of the memory file
+ * learns which run raised the fact.
  */
 function proposalEntry(item: NeedsYouItem, by: string | null, now: Date): MemoryEntryInput {
   return {
@@ -142,6 +145,7 @@ function proposalEntry(item: NeedsYouItem, by: string | null, now: Date): Memory
     actor: by ?? 'unknown',
     source: `bot:${item.proposalBotId} (run ${item.runId})`,
     text: item.proposalFact as string,
+    runId: item.runId,
   };
 }
 
@@ -228,6 +232,19 @@ function reviewFor(item: NeedsYouItem): ReviewKind | null {
 // ───────────────────────────────────────────────────────────────────
 
 /**
+ * The roster class one surface argument names and the origin it stores, or null for a surface no caller may name.
+ *
+ * @param value - The surface argument as the caller gave it.
+ * @returns The roster class and the origin to store, or null when the value names no surface.
+ */
+function resolveSurface(value: unknown): { kind: AnswerSurface; origin: AnswerOrigin | null } | null {
+  if (value === 'terminal') return { kind: 'terminal', origin: 'terminal' };
+  if (value === 'channel') return { kind: 'channel', origin: null };
+  if (isAnswerOrigin(value) && value.startsWith('channel:')) return { kind: 'channel', origin: value };
+  return null;
+}
+
+/**
  * The item's grant with the answer's scope, actor and instant written on it, so the grant and the
  * answer land in one write and cannot disagree. An item written before items carried a grant gets one
  * built from its question, and a question the classifier refuses keeps no grant.
@@ -275,8 +292,9 @@ export function answerItem(input: AnswerInput): Result<AnswerResult> {
 
   if (input.scope !== undefined && !ANSWER_SCOPES.includes(input.scope)) return { ok: false, reason: 'scope-invalid', detail: String(input.scope) };
   // A caller that names no surface is refused rather than read as terminal, so a chat transport cannot skip the roster by omission.
-  if (!ANSWER_SURFACES.includes(input.surface)) return { ok: false, reason: 'surface-invalid', detail: String(input.surface) };
-  const surface: AnswerSurface = input.surface;
+  const resolved = resolveSurface(input.surface);
+  if (resolved === null) return { ok: false, reason: 'surface-invalid', detail: String(input.surface) };
+  const { kind: surface, origin } = resolved;
   // A NO records deny even when once was given, so a refusal is never recorded as an approval.
   const scope = grantScopeFor(input.text, input.scope ?? null);
   const actor = resolveActor({ as: input.actor ?? null, env, scheduled: input.scheduled === true });
@@ -296,7 +314,7 @@ export function answerItem(input: AnswerInput): Result<AnswerResult> {
   const lock = acquireItemLock(stateRoot, identity, input.itemId);
   if (!lock.ok) return lock;
   try {
-    return answerLocked(input, { env, now, enqueue, noResume, scope, actor: actor.value, identity, stateRoot });
+    return answerLocked(input, { env, now, enqueue, noResume, scope, actor: actor.value, identity, stateRoot, origin });
   } finally {
     releaseItemLock(lock.value);
   }
@@ -312,6 +330,8 @@ interface LockedContext {
   actor: string | null;
   identity: string;
   stateRoot: string;
+  /** The surface the answer came from, or null when the caller named a bare channel that stores none. */
+  origin: AnswerOrigin | null;
 }
 
 /**
@@ -319,7 +339,7 @@ interface LockedContext {
  * held and two answers that both found the item open cannot both land.
  */
 function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResult> {
-  const { env, now, enqueue, noResume, scope, identity, stateRoot } = ctx;
+  const { env, now, enqueue, noResume, scope, identity, stateRoot, origin } = ctx;
   const read = readNeedsYouItem(stateRoot, identity, input.itemId);
   if (!read.ok) {
     return read.reason === 'item-missing' ? { ok: false, reason: 'item-unknown', detail: input.itemId } : read;
@@ -359,7 +379,7 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
     const answeredAt = now.toISOString();
     item = {
       ...item,
-      answer: { text: input.text, answeredAt, by: ctx.actor, scope: answerScope },
+      answer: { text: input.text, answeredAt, by: ctx.actor, scope: answerScope, ...(origin !== null ? { surface: origin } : {}) },
       grants: answeredGrant(item, answerScope, ctx.actor ?? 'unknown', answeredAt),
     };
     const written = writeNeedsYouItem(stateRoot, item);

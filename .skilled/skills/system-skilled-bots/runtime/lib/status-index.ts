@@ -384,6 +384,17 @@ export function retireIdentity(index: Pick<StatusIndex, 'db'>, identity: string,
     .run(identityKey(identity), identity, retiredAt);
 }
 
+/**
+ * How many status rows one identity shows from the index: one per bot with a run row and one
+ * per unanswered item. A bot installed with no run is not in the index, so it is not counted.
+ */
+export function identityRowCount(index: Pick<StatusIndex, 'db'>, identity: string): number {
+  const key = identityKey(identity);
+  const bots = index.db.prepare('SELECT COUNT(DISTINCT bot_id) AS n FROM runs WHERE identity_key = ?').get(key) as { n: number };
+  const items = index.db.prepare('SELECT COUNT(*) AS n FROM items WHERE identity_key = ? AND answered_at IS NULL').get(key) as { n: number };
+  return bots.n + items.n;
+}
+
 /** Read the whole index in a stable order. */
 export function readIndex(index: Pick<StatusIndex, 'db'>): IndexSnapshot {
   const { db } = index;

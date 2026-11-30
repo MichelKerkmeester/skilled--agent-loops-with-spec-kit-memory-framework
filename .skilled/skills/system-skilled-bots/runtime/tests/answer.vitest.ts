@@ -16,7 +16,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { answerItem } from '../lib/answer.js';
 import { rosterAdd } from '../lib/channel-link.js';
 import { appendMemoryEntry, botMemoryFile, forgetMemoryEntry, MEMORY_LIMITS, readMemoryFile } from '../lib/memory.js';
-import { itemAwaitingResume, needsYouExpiry, needsYouState, readNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
+import { itemAwaitingResume, needsYouExpiry, needsYouState, readNeedsYouItem, validateNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { requestIdFor } from '../lib/request-record.js';
 import { readRunRecord, writeRunRecord } from '../lib/run-record.js';
 import { generationStampFile, newRunId, runBot } from '../lib/runner.js';
@@ -26,7 +26,7 @@ import { botWorld, IDENTITY, runCli } from './runner-support.js';
 import { entries, queueOf, records, writeItem } from './queue-support.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir, writeConfig } from './support.js';
 
-import type { AnswerScope, NeedsYouItem } from '../lib/needs-you.js';
+import type { AnswerOrigin, AnswerScope, NeedsYouItem } from '../lib/needs-you.js';
 import type { RunRecord } from '../lib/run-record.js';
 import type { BotWorld } from './runner-support.js';
 
@@ -828,5 +828,84 @@ describe('memory proposal answer', () => {
     const after = readMemoryFile(path.value).entries;
     expect(after).toHaveLength(MEMORY_LIMITS.entries);
     expect(after[after.length - 1].text).toBe('Prefers ISO dates.');
+  });
+});
+
+describe('IO-14 a stored answer names its surface', () => {
+  it('stores the terminal and the chat transport an answer came from', () => {
+    const world = botWorld();
+    expect(rosterAdd(world.stateRoot, IDENTITY, 'ada', 'owner').ok).toBe(true);
+    const first = writeItem(world, 'manual-ok');
+    const second = writeItem(world, 'manual-ok');
+
+    const terminal = answerItem({ checkoutRoot: world.checkoutRoot, itemId: first.id, text: 'merge', env: world.env, surface: 'terminal', actor: 'ada' });
+    expect(terminal.ok).toBe(true);
+    const chat = answerItem({ checkoutRoot: world.checkoutRoot, itemId: second.id, text: 'merge', env: world.env, surface: 'channel:telegram', actor: 'ada' });
+    expect(chat.ok).toBe(true);
+
+    const firstStored = readNeedsYouItem(world.stateRoot, IDENTITY, first.id);
+    if (!firstStored.ok) throw new Error(firstStored.reason);
+    const secondStored = readNeedsYouItem(world.stateRoot, IDENTITY, second.id);
+    if (!secondStored.ok) throw new Error(secondStored.reason);
+    expect(firstStored.value.answer?.surface).toBe('terminal');
+    expect(secondStored.value.answer?.surface).toBe('channel:telegram');
+    expect(firstStored.value.answer?.surface).not.toBe(secondStored.value.answer?.surface);
+  }, 60_000);
+
+  it('refuses a chat transport no adapter serves and leaves the item untouched', () => {
+    const world = botWorld();
+    expect(rosterAdd(world.stateRoot, IDENTITY, 'ada', 'owner').ok).toBe(true);
+    const item = writeItem(world, 'manual-ok');
+    const before = readFileSync(needsYouFile(world.stateRoot, IDENTITY, item.id), 'utf8');
+
+    const refused = answerItem({
+      checkoutRoot: world.checkoutRoot,
+      itemId: item.id,
+      text: 'merge',
+      env: world.env,
+      surface: 'channel:nope' as AnswerOrigin,
+      actor: 'ada',
+    });
+    expect(refused).toEqual({ ok: false, reason: 'surface-invalid', detail: 'channel:nope' });
+    expect(readFileSync(needsYouFile(world.stateRoot, IDENTITY, item.id), 'utf8')).toBe(before);
+  }, 60_000);
+
+  it('stores no surface for a bare channel answer', () => {
+    const world = botWorld();
+    expect(rosterAdd(world.stateRoot, IDENTITY, 'ada', 'owner').ok).toBe(true);
+    const item = writeItem(world, 'manual-ok');
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', env: world.env, surface: 'channel', actor: 'ada' });
+    expect(answered.ok).toBe(true);
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, item.id);
+    if (!stored.ok) throw new Error(stored.reason);
+    const answer = stored.value.answer;
+    if (answer === null) throw new Error('expected an answer');
+    expect('surface' in answer).toBe(false);
+  }, 60_000);
+
+  it('keeps the first surface when the same answer arrives from another', () => {
+    const world = botWorld();
+    expect(rosterAdd(world.stateRoot, IDENTITY, 'ada', 'owner').ok).toBe(true);
+    const item = writeItem(world, 'manual-ok');
+
+    const first = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', env: world.env, surface: 'terminal', actor: 'ada' });
+    expect(first.ok).toBe(true);
+    const repeat = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', env: world.env, surface: 'channel:slack', actor: 'ada' });
+    expect(repeat.ok && repeat.value.status).toBe('duplicate');
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, item.id);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer?.surface).toBe('terminal');
+  }, 60_000);
+
+  it('refuses a stored answer whose surface names no transport', () => {
+    const world = botWorld();
+    const item = writeItem(world, 'manual-ok');
+    const answeredAt = new Date().toISOString();
+    expect(validateNeedsYouItem({ ...item, answer: { text: 'yes', answeredAt, surface: 'channel:fax' } })).toMatchObject({
+      ok: false,
+      reason: 'item-field-invalid',
+      detail: 'answer.surface',
+    });
   });
 });
