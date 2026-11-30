@@ -174,7 +174,7 @@ The whole-gate checks the goal names, run from the repository root:
 |------------|------|--------|-------------------|
 | 018.017 | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds. Without it the child cannot start |
 | 018.001 | Internal | Yellow | Supplies the crate order and the `channel-whatsapp.ts` order. Without it the child cannot start, because 018.001 owns `view/overlay.rs`, `keys.rs` and `channel-whatsapp.ts` in file order |
-| 016.004 | Internal | Green | The approved Claude Code parity key map and interaction spec, which this child's screen work follows. Without it the child cannot start. Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm |
+| 016.004 | Internal | Green | The approved Claude Code parity key map and interaction spec, which this child's screen work follows. Without it the child cannot start. Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is") |
 | `npm` in `$RT` | Internal | Green | The runtime suite and the type check cannot run |
 | `cargo` | Internal | Green | The crate's format check, lint and tests cannot run |
 <!-- /ANCHOR:dependencies -->

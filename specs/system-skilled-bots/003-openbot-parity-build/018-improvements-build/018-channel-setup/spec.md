@@ -39,7 +39,7 @@ An operator has no one command that takes a channel from nothing to a linked cha
 - D14: Remove reverses setup
 - D15: No playbook scenario
 
-**Critical Dependencies**: `018.017` `017-architecture-map`, `018.001` `001-trust-gates`, `018.002` `002-cli-clarity`, `018.007` `007-channel-health`, `018.012` `012-channel-messages`, `018.013` `013-grants-and-skills` and `018.014` `014-trigger-extensions`
+**Critical Dependencies**: `018.017` `017-architecture-map`, `018.001` `001-trust-gates` and `018.002` `002-cli-clarity`, all merged, and `018.007` `007-channel-health`, whose `listen:<channel>` job D12 reuses. `018.012` `012-channel-messages`, `018.013` `013-grants-and-skills` and `018.014` `014-trigger-extensions` no longer gate this child. It builds ahead of them, and they take `bots.cjs`, `state-root.ts` and `installer.ts` after it
 
 ---
 <!-- ANCHOR:metadata -->
@@ -74,9 +74,9 @@ This is **Phase 18** of the 018 improvements build, a phase parent with nineteen
 - `018.001`: `001-trust-gates`, which needs 018.017 and 017 merged.
 - `018.002`: `002-cli-clarity`, which needs 018.017 and 017 merged.
 - `018.007`: `007-channel-health`, which needs 018.017, 018.001, 018.002 and 018.004.
-- `018.012`: `012-channel-messages`, which needs 018.017, 018.007, 018.008 and 018.011.
-- `018.013`: `013-grants-and-skills`, which needs 018.017, 018.001, 018.008, 018.009 and 018.012.
-- `018.014`: `014-trigger-extensions`, which needs 018.017, 018.010, 018.011 and 018.013.
+- `018.012`: no gate. This child builds ahead of it and passes it `.skilled/bin/bots.cjs`, `contracts/records.md` and `contracts/refusals.md`.
+- `018.013`: no gate. This child builds ahead of it and passes it `.skilled/bin/bots.cjs`, `state-root.ts`, `contracts/records.md` and `contracts/refusals.md`.
+- `018.014`: no gate. This child builds ahead of it and passes it `installer.ts`, `state-root.ts` and `contracts/records.md`.
 
 **Deliverables**:
 - `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts`, `channel-setup.ts` and `host-tools.ts`.
@@ -311,9 +311,9 @@ None. Every requirement above is P0.
 | Dependency | `018.001` `001-trust-gates`, wave W20 | W32 cannot start | W32 waits for W20 to merge |
 | Dependency | `018.002` `002-cli-clarity`, wave W21 | W32 cannot start | W32 waits for W21 to merge |
 | Dependency | `018.007` `007-channel-health`, wave W24 | W32 cannot start | W32 waits for W24 to merge |
-| Dependency | `018.012` `012-channel-messages`, wave W29 | W32 cannot start | W32 waits for W29 to merge |
-| Dependency | `018.013` `013-grants-and-skills`, wave W30 | W32 cannot start | W32 waits for W30 to merge |
-| Dependency | `018.014` `014-trigger-extensions`, wave W31 | W32 cannot start | W32 waits for W31 to merge |
+| Dependency | `018.012` `012-channel-messages` | None. This child builds ahead of it | It takes `.skilled/bin/bots.cjs`, `contracts/records.md` and `contracts/refusals.md` after this child merges |
+| Dependency | `018.013` `013-grants-and-skills` | None. This child builds ahead of it | It takes `.skilled/bin/bots.cjs`, `state-root.ts`, `contracts/records.md` and `contracts/refusals.md` after this child merges |
+| Dependency | `018.014` `014-trigger-extensions` | None. This child builds ahead of it | It takes `installer.ts`, `state-root.ts` and `contracts/records.md` after this child merges |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each. A held runtime unit holds every later one |
 | Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |

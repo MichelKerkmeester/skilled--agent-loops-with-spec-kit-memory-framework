@@ -28,7 +28,7 @@ An approved skill proposal does not land as a skill, and the operator has no bou
 - D3: One bot, one kind, 24-hour cap
 - D4: Grant store, verbs, the grant row with its confirm line
 
-**Critical Dependencies**: `018.017` `017-architecture-map`, `018.001` `001-trust-gates`, `018.008` `008-record-provenance`, `018.009` `009-screen-commands`, `018.012` `012-channel-messages` and `016.004` `004-claude-code-ui-parity`
+**Critical Dependencies**: `018.017` `017-architecture-map`, `018.001` `001-trust-gates` and `016.004` `004-claude-code-ui-parity`, all met, and `018.008` `008-record-provenance`, whose `surface` field and `answer.ts` this child extends. `018.009` `009-screen-commands` and `018.012` `012-channel-messages` are file order only: `018.009` gates the crate task and both gate `bots.cjs`. `018.011` `011-declared-chain` is file order only on `state-root.ts` and gates T004
 
 ---
 <!-- ANCHOR:metadata -->
@@ -62,9 +62,9 @@ This is **Phase 13** of the 018 improvements build, a phase parent with nineteen
 - `018.017` `017-architecture-map`, in wave W19.
 - `018.001` `001-trust-gates`, in wave W20.
 - `018.008` `008-record-provenance`, in wave W25.
-- `018.009` `009-screen-commands`, in wave W26.
-- `018.012` `012-channel-messages`, in wave W29.
-- `016.004` `004-claude-code-ui-parity`, the approved Claude Code parity key map and interaction spec, which this child's screen work follows. It merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm.
+- `018.009` `009-screen-commands`: file order only, on the crate's `keys.rs`, `state.rs`, `cli.rs` and `view/overlay.rs`, and `.skilled/bin/bots.cjs`. This child's edits there wait for its merge, which parks T006 and the `bots.cjs` briefs of T003 and T005. Nothing else waits.
+- `018.012` `012-channel-messages`: file order only, on `.skilled/bin/bots.cjs`, `contracts/records.md` and `contracts/refusals.md`. This child's edits there wait for its merge, which parks the `bots.cjs` briefs of T003 and T005, and T007. Nothing else waits.
+- `016.004` `004-claude-code-ui-parity`, the approved Claude Code parity key map and interaction spec, which this child's screen work follows. It merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is").
 - The IO-31 answer is recorded: "Bot + kind, with expiry", decision Q040.
 
 **Deliverables**:
@@ -218,9 +218,9 @@ None. Every requirement above is P0.
 | Dependency | `018.017` `017-architecture-map`, wave W19 | W30 cannot start | W30 waits for W19 to merge |
 | Dependency | `018.001` `001-trust-gates`, wave W20 | W30 cannot start | W30 waits for W20 to merge |
 | Dependency | `018.008` `008-record-provenance`, wave W25 | W30 cannot start | W30 waits for W25 to merge |
-| Dependency | `018.009` `009-screen-commands`, wave W26 | W30 cannot start | W30 waits for W26 to merge |
-| Dependency | `018.012` `012-channel-messages`, wave W29 | W30 cannot start | W30 waits for W29 to merge |
-| Dependency | `016.004` `004-claude-code-ui-parity` approved | W30 cannot start, because this child's screen work follows the approved Claude Code parity key map and interaction spec | Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm |
+| Dependency | `018.009` `009-screen-commands` | File order only, on the crate's `keys.rs`, `state.rs`, `cli.rs` and `view/overlay.rs`, and `.skilled/bin/bots.cjs`. One owner writes at a time | This child opens before it merges and parks T006 and the `bots.cjs` briefs of T003 and T005 until it has |
+| Dependency | `018.012` `012-channel-messages` | File order only, on `.skilled/bin/bots.cjs`, `contracts/records.md` and `contracts/refusals.md`. One owner writes at a time | This child opens before it merges and parks the `bots.cjs` briefs of T003 and T005, and T007 until it has |
+| Dependency | `016.004` `004-claude-code-ui-parity` approved | W30 cannot start, because this child's screen work follows the approved Claude Code parity key map and interaction spec | Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is") |
 | Risk | The CI design guard | Med | `.github/workflows/bots-runtime.yml:180-189` diffs the crate fixtures against their packet copies, so both copies change in one commit |
 | Risk | Additive JSON without a contract bump | Med | 018 D6 rests on `rg deny_unknown_fields $CR/src` printing nothing, which it does today. Re-run it |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |

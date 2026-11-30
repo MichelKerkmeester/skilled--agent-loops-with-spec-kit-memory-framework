@@ -38,7 +38,7 @@ One guided command puts skilled bots to work in a repo: dependencies, state, con
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -183,7 +183,7 @@ Every row test is a vitest test in `$RT/tests/` whose top-level `describe` start
 | `018.017` `017-architecture-map` | The architecture map, which builds first and shows every connection this child adds | W19 |
 | `018.002` `002-cli-clarity` | The `skilledTree` config key the config step writes | W21 |
 | `018.005` `005-recipe-gallery` | The recipes the first-bot step lists | W21 |
-| `018.006` `006-declared-workflows` | The merged declared workflows | W22 |
+| `018.006` `006-declared-workflows` | File order only, on `.skilled/commands/doctor/bots.md`, `doctor-bots-presentation.txt`, `.skilled/bin/bots.cjs`, the three contract pages and `lib/README.md`. It merges before 018.018, which this child waits for, so nothing parks | W22 |
 | `018.009` `009-screen-commands` | The screen's first-run page that names the command | W26 |
 | `018.015` `015-create-mode-rename` | The merged create mode rename | W20 |
 | `018.018` `018-channel-setup` | `setupChannel`, which the channel step calls | W32 |

@@ -76,7 +76,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit in Depends on has merged into `system-skilled-bots`, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [ ] T000 Confirm every unit this child waits for by behaviour, `018.017`, `018.007` and `018.008`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -179,7 +179,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 
 - [ ] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
 - [ ] CHK-004 [P0] Each Measured Behavior check of `spec.md` still shows the gap: `rg -c -e thread_ts -e "chat\.update" $RT/lib` prints nothing and `rg -c 'edit: false' $RT/lib/channel.ts` prints at least `1`
-- [ ] CHK-005 [P1] `018.017`, `018.007`, `018.008` and `018.011` have merged into `system-skilled-bots` before W1 starts
+- [ ] CHK-005 [P1] `018.017`, `018.007` and `018.008` have merged into `system-skilled-bots` before W1 starts, and `018.011` before the first task that writes a file it owns
 <!-- /ANCHOR:pre-impl -->
 
 ---

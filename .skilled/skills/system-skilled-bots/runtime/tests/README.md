@@ -113,6 +113,7 @@ tests/
 | `channel-queue.vitest.ts` | An uncertain send recorded as unknown, the backoff ladder, a prompt holding a secret withheld, the button and text forms and the reply target. |
 | `channel-transports.vitest.ts` | The Telegram, Slack, terminal, Signal and WhatsApp transports against their wire tables, the credential probe before the first poll, the shared send rules and the golden set. |
 | `cli-channel.vitest.ts` | `bots channel link`, `unlink`, `roster`, `list`, `send` and `drain` with their exit codes. |
+| `cli-json-error.vitest.ts` | A refusal under `--json` is one object on stderr with the prose reason, its class from `REFUSAL_CAUSES` and the same exit code. |
 
 ### Conversation and Chat
 

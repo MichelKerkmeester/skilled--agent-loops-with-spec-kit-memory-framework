@@ -35,7 +35,7 @@
       "summary"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -48,15 +48,15 @@
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/README.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
+      "evidence/review.md",
+      ".skilled/bin/bots.cjs",
       ".skilled/crates/bots-tui/src/cli.rs",
       ".skilled/crates/bots-tui/src/model.rs",
       ".skilled/crates/bots-tui/src/theme.rs",
       ".skilled/crates/bots-tui/src/view/panes.rs",
       ".skilled/crates/bots-tui/src/view/overlay.rs",
       ".skilled/crates/bots-tui/src/view/mod.rs",
-      ".skilled/crates/bots-tui/src/view/footer.rs",
-      ".skilled/crates/bots-tui/src/lib.rs",
-      ".skilled/crates/bots-tui/src/app.rs"
+      ".skilled/crates/bots-tui/src/view/footer.rs"
     ],
     "entities": [
       {
@@ -126,6 +126,18 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
         "name": "cli.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/cli.rs",
@@ -168,18 +180,6 @@
         "source": "derived"
       },
       {
-        "name": "lib.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/lib.rs",
-        "source": "derived"
-      },
-      {
-        "name": "app.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/app.rs",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "Eleven screen findings were deferred, so the chat tab loses its place and the screen can draw wrong data",
     "created_at": "2026-11-29T18:40:58Z",
-    "last_save_at": "2026-11-30T03:13:48.173Z",
+    "last_save_at": "2026-11-30T17:27:33.446Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:1731352b70ba8b6ac7d689664329f052f213319c8a9167b884647843022c1c99",
+    "source_fingerprint": "sha256:e1dd6264eb03faca5a4d5765acb8e459634bd537cdbcbf4880947f039fb43a11",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b59523745564722e8381fa1f25bda45c6b8050eafc694db81973e3ac285951ce",
-      "plan.md": "821eb554c4fd67e2c936c897c630483c2d8aac3fda9a15b86df2cc5224e4a72a",
-      "tasks.md": "a3b81ed3e9d4ce7bc2c2506de7873effcbaf12f4456a72878da51a5d3369a284",
-      "implementation-summary.md": "5f93fb90fd053b22177fd439c998a7bf3059b1c7728a1549adf77042db69c2b9"
+      "spec.md": "defc86c1cc089b3ba1ca0cbb3e987af45f9d300883405bda88bcef02b83db152",
+      "plan.md": "a3dad1b3c2ae26dfae6fc5e7e24b3dd6f7d7a2a35d00a1124b4dbaa9db6864bd",
+      "tasks.md": "96a8969ce563f9d0fdd7688fba6caea52702953fdb7825f2a61298d49fbbea14",
+      "implementation-summary.md": "cc4d22181fc98f5dd9e94f779391455cc4dfd039423eec7a3c7b48718ce04d0c"
     },
     "last_active_at": null
   }

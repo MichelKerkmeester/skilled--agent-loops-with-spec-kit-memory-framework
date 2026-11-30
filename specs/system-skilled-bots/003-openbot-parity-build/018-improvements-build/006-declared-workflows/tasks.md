@@ -76,7 +76,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit in Depends on has merged into `system-skilled-bots`, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [ ] T000 Confirm every unit this child waits for by behaviour, `018.017`, `018.001` and `018.002`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -173,7 +173,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 
 - [ ] CHK-001 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
 - [ ] CHK-002 [P0] The Measured Behavior gap still shows on the merged code: `node $B workflow check 2>&1 | head -1` prints `bots: unknown verb: workflow`
-- [ ] CHK-003 [P0] `018.017`, `018.001`, `018.002` and `018.005` have merged into `system-skilled-bots` before W1 starts
+- [ ] CHK-003 [P0] `018.017`, `018.001` and `018.002` have merged into `system-skilled-bots` before W1 starts, and `018.005` before the first task that writes a file it owns
 - [ ] CHK-004 [P1] `rg -n "TRIGGER_KINDS" $RT/lib/*.ts | head -3` prints the four kinds `cron`, `queue`, `git-hook` and `manual` before T002 adds `event`
 <!-- /ANCHOR:pre-impl -->
 

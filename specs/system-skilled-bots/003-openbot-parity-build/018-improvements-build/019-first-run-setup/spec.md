@@ -39,7 +39,7 @@ An operator who wants skilled bots working in a repo has no single command to ru
 - D14: Setup never runs a bot
 - D15: Doctor routes point at setup
 
-**Critical Dependencies**: `018.017` `017-architecture-map`, `018.002` `002-cli-clarity`, `018.005` `005-recipe-gallery`, `018.006` `006-declared-workflows`, `018.009` `009-screen-commands`, `018.015` `015-create-mode-rename` and `018.018` `018-channel-setup`
+**Critical Dependencies**: `018.017` `017-architecture-map`, `018.002` `002-cli-clarity` and `018.015` `015-create-mode-rename`, all merged, and `018.005` `005-recipe-gallery`, `018.009` `009-screen-commands` and `018.018` `018-channel-setup`, whose recipes, first-run page and setup engine this child builds on. `018.006` `006-declared-workflows` is file order only on the doctor bots files
 
 ---
 <!-- ANCHOR:metadata -->
@@ -73,7 +73,7 @@ This is **Phase 19** of the 018 improvements build, a phase parent with nineteen
 - `018.017` `017-architecture-map`, in wave W19: the architecture map, which builds first and shows every connection this child adds.
 - `018.002` `002-cli-clarity`, in wave W21: the `skilledTree` config key the config step writes.
 - `018.005` `005-recipe-gallery`, in wave W21: the recipes the first-bot step lists.
-- `018.006` `006-declared-workflows`, in wave W22.
+- `018.006` `006-declared-workflows`: file order only, on `.skilled/commands/doctor/bots.md`, `doctor-bots-presentation.txt`, `.skilled/bin/bots.cjs`, the three contract pages and `lib/README.md`. It merges before `018.018`, which this child waits for, so no task parks on it.
 - `018.009` `009-screen-commands`, in wave W26: the screen's first-run page that names the command.
 - `018.015` `015-create-mode-rename`, in wave W20.
 - `018.018` `018-channel-setup`, in wave W32: `setupChannel`, which the channel step calls.
@@ -285,7 +285,7 @@ None. Every requirement above is P0.
 | Dependency | `018.017` `017-architecture-map`, wave W19: the architecture map that shows every connection this child adds | W33 cannot start | W33 waits for W19 to merge |
 | Dependency | `018.002` `002-cli-clarity`, wave W21: the `skilledTree` config key the config step writes | W33 cannot start | W33 waits for W21 to merge |
 | Dependency | `018.005` `005-recipe-gallery`, wave W21: the recipes the first-bot step lists | W33 cannot start | W33 waits for W21 to merge |
-| Dependency | `018.006` `006-declared-workflows`, wave W22 | W33 cannot start | W33 waits for W22 to merge |
+| Dependency | `018.006` `006-declared-workflows` | File order only, on `.skilled/commands/doctor/bots.md`, `doctor-bots-presentation.txt`, `.skilled/bin/bots.cjs`, the three contract pages and `lib/README.md`. One owner writes at a time | It merges before 018.018, which this child waits for, so nothing parks |
 | Dependency | `018.009` `009-screen-commands`, wave W26: the screen's first-run page that names the command | W33 cannot start | W33 waits for W26 to merge |
 | Dependency | `018.015` `015-create-mode-rename`, wave W20 | W33 cannot start | W33 waits for W20 to merge |
 | Dependency | `018.018` `018-channel-setup`, wave W32: `setupChannel`, which the channel step calls | W33 cannot start | W33 waits for W32 to merge |

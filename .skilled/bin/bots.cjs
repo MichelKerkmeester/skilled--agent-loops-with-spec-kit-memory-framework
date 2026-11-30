@@ -123,9 +123,11 @@ const USAGE = [
   '  routines [--json]',
   '                 every bot with a routine block: its start, what it does, its',
   '                 outcome, the switch it reads as and its failure streak',
-  '  ui [--ascii]   open the terminal screen; the binary is built from .skilled/crates/bots-tui',
+  '  ui [--ascii] [--bell]',
+  '                 open the terminal screen; the binary is built from .skilled/crates/bots-tui',
   '                 with cargo build --release, NO_COLOR draws it without colour and',
   '                 --ascii draws plain ASCII glyphs',
+  '                 --bell rings the terminal bell when more items wait',
   '',
   'exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision',
   '',
@@ -137,7 +139,7 @@ const USAGE = [
 
 const COMMON_OPTIONS = ['repo', 'skilled-tree'];
 // Options that are switches and take no value.
-const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'list', 'transcript']);
+const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'list', 'transcript']);
 const SCHEDULE_ACTIONS = ['install', 'uninstall'];
 const SKILL_ACTIONS = ['propose'];
 // The name grammar a skill folder must match, mirroring SKILL_NAME_PATTERN in the runtime's skills
@@ -152,6 +154,14 @@ const CHANNEL_NAMES = ['telegram', 'slack', 'signal', 'whatsapp'];
 // The channels bots channel listen can run, mirroring the keys of LISTEN_TRANSPORTS below. The
 // list is repeated here because these refusals run before the runtime loads.
 const LISTEN_CHANNELS = ['telegram', 'slack', 'signal', 'whatsapp', 'terminal'];
+// The line each empty read prints under its empty line, so an empty list says what would fill it.
+// The routines and inbox lines copy the screen's own empty-pane copy.
+const EMPTY_TEACHING = Object.freeze({
+  routines: 'A routine is the four-part block in a BOT.md: what it does, when it starts, whether it acts or tells, and when it is done.',
+  inbox: 'A bot that needs an answer appears here.',
+  status: 'A bot appears here once it has run or its schedule is installed.',
+  channels: 'A channel appears here once a chat is linked with bots channel link <channel>.',
+});
 const ROSTER_ROLES = ['owner', 'member'];
 // The name grammar a stored secret must match, mirroring SECRET_NAME_PATTERN in the runtime's
 // secrets module. The pattern is repeated here because these refusals run before the runtime loads.
@@ -185,7 +195,7 @@ const VERB_SPECS = {
   status: { ids: 0, options: STATUS_OPTIONS },
   activity: { ids: 0, options: ['json'] },
   routines: { ids: 0, options: ['json'] },
-  ui: { ids: 0, options: ['ascii'] },
+  ui: { ids: 0, options: ['ascii', 'bell'] },
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume']);
@@ -509,6 +519,15 @@ function checkoutRootFrom(repoOption) {
   return top.status === 0 ? top.stdout.trim() : start;
 }
 
+// The flag wins, then the repository's configured key, then the default. A config this cannot read
+// falls back to the default here, because the verb that needs a good config refuses a bad one itself.
+function skilledTreeFor(rt, parsed, checkoutRoot) {
+  const flag = typeof parsed.options['skilled-tree'] === 'string' ? parsed.options['skilled-tree'] : undefined;
+  const config = rt.repoConfig.readRepoConfig(checkoutRoot);
+  const configured = config.ok && typeof config.value.skilledTree === 'string' ? path.resolve(checkoutRoot, config.value.skilledTree) : undefined;
+  return rt.installer.resolveSkilledTree({ flag, configured, fallback: DEFAULT_SKILLED_TREE }).path;
+}
+
 function runtimeModule(name) {
   return import(pathToFileURL(path.join(RUNTIME, 'lib', `${name}.ts`)).href);
 }
@@ -576,6 +595,18 @@ function describeRefusal(result) {
     return `bots: identity-unknown: this repository has no identity; set "identity": "owner/name" in bots/config.json, or add an origin remote`;
   }
   return `bots: ${result.reason}${detail}`;
+}
+
+// Under --json a refusal is one object on stderr and no prose line, so a script reads the reason the
+// prose line names. The class comes from the runner's refusal taxonomy, and a reason it does not hold has none.
+function refusalObject(rt, result) {
+  const causes = rt.runner.REFUSAL_CAUSES;
+  const cause = Object.prototype.hasOwnProperty.call(causes, result.reason) ? causes[result.reason] : null;
+  return { version: 1, reason: result.reason, class: cause === null ? null : cause.class, detail: result.detail ?? null };
+}
+
+function writeRefusal(stream, rt, result, json, prose = describeRefusal(result)) {
+  stream.write(`${json ? JSON.stringify(refusalObject(rt, result)) : prose}\n`);
 }
 
 function printEnqueued(prefix, result) {
@@ -728,12 +759,12 @@ async function chatVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
   if (!rt.stateRoot.isSafeSegment(conversationId)) return usageExit('--conversation takes a safe name');
   const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
   if (!context.ok) {
-    process.stderr.write(`${describeRefusal(context)}\n`);
+    writeRefusal(process.stderr, rt, context, parsed.options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   // The positional bot is checked before the loop starts or a message is read, and printed with its control characters dropped.
   if (!rt.conversation.botDefined(checkoutRoot, parsed.id)) {
-    process.stderr.write(`bots: bot-unknown: ${rt.conversation.cleanMessageText(parsed.id)}\n`);
+    writeRefusal(process.stderr, rt, { reason: 'bot-unknown', detail: rt.conversation.cleanMessageText(parsed.id) }, parsed.options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   const { stateRoot, identity } = context.value;
@@ -1002,7 +1033,7 @@ async function rememberVerb(rt, parsed, checkoutRoot, resolveEnv) {
   }
   const config = rt.repoConfig.readRepoConfig(checkoutRoot);
   if (!config.ok) {
-    process.stderr.write(`${describeRefusal(config)}\n`);
+    writeRefusal(process.stderr, rt, config, options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   const stateRoot = rt.stateRoot.userStateRoot(config.value, resolveEnv);
@@ -1015,7 +1046,7 @@ async function rememberVerb(rt, parsed, checkoutRoot, resolveEnv) {
   } else {
     const identity = rt.identity.resolveIdentity({ checkoutRoot, config: config.value, env: resolveEnv });
     if (!identity.ok) {
-      process.stderr.write(`${describeRefusal(identity)}\n`);
+      writeRefusal(process.stderr, rt, identity, options.json === true);
       return rt.runner.EXIT_CODES.refused;
     }
     vaultIdentity = identity.value.identity;
@@ -1141,7 +1172,7 @@ const LISTEN_TRANSPORTS = Object.freeze({
 async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io) {
   const context = rt.queue.queueContext(checkoutRoot, resolveEnv);
   if (!context.ok) {
-    io.stderr.write(`${describeRefusal(context)}\n`);
+    writeRefusal(io.stderr, rt, context, parsed.options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   const { identity, stateRoot } = context.value;
@@ -1152,17 +1183,17 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
   if (sub === 'list') {
     const config = channel.readChannelConfig(stateRoot, identity);
     if (!config.ok) {
-      io.stderr.write(`${describeRefusal(config)}\n`);
+      writeRefusal(io.stderr, rt, config, parsed.options.json === true);
       return refused;
     }
     const links = link.readLinks(stateRoot, identity);
     if (!links.ok) {
-      io.stderr.write(`${describeRefusal(links)}\n`);
+      writeRefusal(io.stderr, rt, links, parsed.options.json === true);
       return refused;
     }
     const index = approval.readApprovalIndex(stateRoot, identity);
     if (!index.ok) {
-      io.stderr.write(`${describeRefusal(index)}\n`);
+      writeRefusal(io.stderr, rt, index, parsed.options.json === true);
       return refused;
     }
     const entries = queue.listQueueEntries(stateRoot, identity);
@@ -1176,7 +1207,10 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
       io.stdout.write(`${JSON.stringify({ version: 1, channels: rows })}\n`);
       return 0;
     }
-    if (rows.length === 0) io.stderr.write('bots: no channel configured\n');
+    if (rows.length === 0) {
+      io.stderr.write('bots: no channel configured\n');
+      io.stderr.write(`${EMPTY_TEACHING.channels}\n`);
+    }
     for (const row of rows) {
       io.stdout.write(`${row.name} ${row.enabled ? 'enabled' : 'disabled'} secret ${row.secret} linked ${row.linkedChats} queued ${row.queueDepth}\n`);
     }
@@ -1551,7 +1585,7 @@ async function runChannelVerb(argv, transports, io = {}) {
       env,
       stdout,
       stderr,
-      skilledTree: path.resolve(parsed.options['skilled-tree'] || DEFAULT_SKILLED_TREE),
+      skilledTree: skilledTreeFor(rt, parsed, checkoutRoot),
       fetch: io.fetch,
       socket: io.socket,
       stdin: io.stdin,
@@ -1811,14 +1845,14 @@ async function statusVerb(rt, parsed, checkoutRoot, resolveEnv) {
   }
   const config = repoConfig.readRepoConfig(checkoutRoot);
   if (!config.ok) {
-    process.stderr.write(`${describeRefusal(config)}\n`);
+    writeRefusal(process.stderr, rt, config, options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   // The state root the installed jobs use, resolved under the job's environment like every other verb.
   const stateRoot = stateRootModule.userStateRoot(config.value, resolveEnv);
   const input = { stateRoot, env: process.env, includeRetired: options.all === true };
   const indexFailure = (result) => {
-    process.stderr.write(`bots: ${result.reason}${result.detail ? `: ${result.detail}` : ''}\n`);
+    writeRefusal(process.stderr, rt, result, options.json === true, `bots: ${result.reason}${result.detail ? `: ${result.detail}` : ''}`);
     return rt.runner.EXIT_CODES.runFailure;
   };
   if (options.unregister !== undefined) {
@@ -1843,6 +1877,7 @@ async function statusVerb(rt, parsed, checkoutRoot, resolveEnv) {
     process.stdout.write(`${JSON.stringify(report.value, null, 2)}\n`);
   } else {
     for (const line of status.formatStatus(report.value)) process.stdout.write(`${line}\n`);
+    if (report.value.rows.length === 0) process.stdout.write(`${EMPTY_TEACHING.status}\n`);
   }
   return 0;
 }
@@ -1869,14 +1904,14 @@ async function activityVerb(rt, parsed, checkoutRoot, resolveEnv) {
   }
   const config = repoConfig.readRepoConfig(checkoutRoot);
   if (!config.ok) {
-    process.stderr.write(`${describeRefusal(config)}\n`);
+    writeRefusal(process.stderr, rt, config, options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   // The state root the installed jobs use, resolved under the job's environment like every other verb.
   const stateRoot = stateRootModule.userStateRoot(config.value, resolveEnv);
   const report = status.activityReport({ stateRoot, env: process.env });
   if (!report.ok) {
-    process.stderr.write(`bots: ${report.reason}${report.detail ? `: ${report.detail}` : ''}\n`);
+    writeRefusal(process.stderr, rt, report, options.json === true, `bots: ${report.reason}${report.detail ? `: ${report.detail}` : ''}`);
     return rt.runner.EXIT_CODES.runFailure;
   }
   if (options.json === true) {
@@ -1916,7 +1951,7 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
   }
   const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
   if (!context.ok) {
-    process.stderr.write(`${describeRefusal(context)}\n`);
+    writeRefusal(process.stderr, rt, context, options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   const { stateRoot, identity } = context.value;
@@ -1928,10 +1963,13 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
   }
   const botIds = names.filter((name) => fs.existsSync(rt.runner.definitionPath(checkoutRoot, name))).sort();
   const rows = [];
+  let readFailed = false;
+  const damagedIds = new Set();
   for (const botId of botIds) {
     const read = definition.readDefinition(rt.runner.definitionPath(checkoutRoot, botId));
     if (!read.ok) {
-      process.stderr.write(`bots: ${botId} did not read: ${read.reason}\n`);
+      process.stderr.write(`bots: read failed: ${botId} BOT.md: ${read.reason}\n`);
+      readFailed = true;
       continue;
     }
     const routine = read.value.routine;
@@ -1939,7 +1977,11 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
     // A damaged file reads as every field null, so its row shows the switches
     // alone and never claims an outcome was reached.
     const { state, damaged } = routineState.readRoutineState(stateRoot, identity, botId);
-    if (damaged) process.stderr.write(`bots: routine state ${botId} did not read\n`);
+    if (damaged) {
+      process.stderr.write(`bots: read failed: routine state ${botId}\n`);
+      readFailed = true;
+      damagedIds.add(botId);
+    }
     rows.push({
       botId,
       what: routine.what,
@@ -1955,15 +1997,32 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
     process.stdout.write(`${JSON.stringify({ version: contract.PAYLOAD_CONTRACT, routines: rows }, null, 2)}\n`);
     return 0;
   }
+  // A read that failed is not an empty list, so the empty line is printed only when every read worked.
   if (rows.length === 0) {
-    process.stdout.write('bots: no routines\n');
+    if (!readFailed) {
+      process.stdout.write('bots: no routines\n');
+      process.stdout.write(`${EMPTY_TEACHING.routines}\n`);
+    }
     return 0;
   }
   for (const row of rows) {
-    const fields = [row.botId, row.starts[0].summary ?? '-', row.does, row.until ?? '-', row.untilMetAt ?? '-', row.switch, `streak ${row.failureStreak}`];
+    const fields = [row.botId, row.starts[0].summary ?? '-', row.does, row.until ?? '-', damagedIds.has(row.botId) ? 'unknown' : (row.untilMetAt ?? '-'), row.switch, `streak ${row.failureStreak}`];
     process.stdout.write(`${fields.join('\t')}\n`);
   }
   return 0;
+}
+
+// The screen verb loads no runtime, so it reads the skilledTree key straight from the repository
+// config. A config that does not read or a key that is not a non-empty string leaves the default,
+// because every verb that loads the runtime refuses such a config by name.
+function configuredSkilledTree(checkoutRoot) {
+  try {
+    const raw = JSON.parse(require('node:fs').readFileSync(path.join(checkoutRoot, 'bots', 'config.json'), 'utf8'));
+    const tree = raw !== null && typeof raw === 'object' ? raw.skilledTree : undefined;
+    return typeof tree === 'string' && tree.trim() !== '' ? path.resolve(checkoutRoot, tree) : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 // The screen is a separate binary, so this verb resolves it, refuses when it is
@@ -1973,7 +2032,7 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
 async function uiVerb(parsed) {
   const fs = require('node:fs');
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
-  const skilledTree = path.resolve(parsed.options['skilled-tree'] || DEFAULT_SKILLED_TREE);
+  const skilledTree = path.resolve(parsed.options['skilled-tree'] || configuredSkilledTree(checkoutRoot) || DEFAULT_SKILLED_TREE);
   // A test seam only: the shipped path resolves the binary from the skilled tree.
   const override = process.env.BOTS_UI_BIN;
   let bin;
@@ -1982,12 +2041,12 @@ async function uiVerb(parsed) {
   } else {
     const crateDir = path.join(skilledTree, '.skilled', 'crates', 'bots-tui');
     if (!fs.existsSync(crateDir)) {
-      process.stderr.write(`bots: ui-unavailable: no .skilled/crates/bots-tui in ${skilledTree}. The screen ships only in a source checkout, so build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml\n`);
+      process.stderr.write(`bots: ui-unavailable: no .skilled/crates/bots-tui in ${skilledTree}. The screen ships only in a source checkout, so build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
       return 4;
     }
     bin = path.join(crateDir, 'target', 'release', 'bots-ui');
     if (!fs.existsSync(bin)) {
-      process.stderr.write(`bots: ui-not-built: no bots-ui binary at ${bin}. Build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml\n`);
+      process.stderr.write(`bots: ui-not-built: no bots-ui binary at ${bin}. Build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
       return 4;
     }
   }
@@ -2006,6 +2065,7 @@ async function uiVerb(parsed) {
   const noColor = process.env.NO_COLOR;
   if (typeof noColor === 'string' && noColor !== '') args.push('--mono');
   if (parsed.options.ascii === true) args.push('--ascii');
+  if (parsed.options.bell === true) args.push('--bell');
   const run = spawnSync(bin, args, { stdio: 'inherit' });
   if (run.error) {
     process.stderr.write(`bots: ui did not start: ${run.error.message}\n`);
@@ -2099,7 +2159,7 @@ async function main(argv) {
   const rt = await loadRuntime();
   const { runner, switches, needsYou } = rt;
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
-  const skilledTree = path.resolve(parsed.options['skilled-tree'] || DEFAULT_SKILLED_TREE);
+  const skilledTree = skilledTreeFor(rt, parsed, checkoutRoot);
 
   // Install compares what the shell and the job's environment resolve, and refuses when they differ.
   if (parsed.verb === 'schedule') return scheduleVerb(rt, parsed, checkoutRoot, skilledTree);
@@ -2141,7 +2201,7 @@ async function main(argv) {
 
   const context = runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
   if (!context.ok) {
-    process.stderr.write(`bots: ${context.reason}${context.detail ? `: ${context.detail}` : ''}\n`);
+    writeRefusal(process.stderr, rt, context, parsed.options.json === true, `bots: ${context.reason}${context.detail ? `: ${context.detail}` : ''}`);
     return runner.EXIT_CODES.refused;
   }
   const { stateRoot, identity } = context.value;
@@ -2150,7 +2210,7 @@ async function main(argv) {
     const { items, unreadable, listError } = needsYou.listNeedsYouItems(stateRoot, identity);
     // An inbox that cannot be listed is not an empty inbox: it may hide open items.
     if (listError !== null) {
-      process.stderr.write(`bots: the needs-you folder could not be listed (${listError}); open items may be hidden\n`);
+      process.stderr.write(`bots: read failed: the needs-you folder (${listError}); open items may be hidden\n`);
       return runner.EXIT_CODES.runFailure;
     }
     const all = parsed.options.all === true;
@@ -2182,7 +2242,10 @@ async function main(argv) {
       }));
       process.stdout.write(`${JSON.stringify({ version: 1, items: payload }, null, 2)}\n`);
     } else {
-      if (shown.length === 0) process.stdout.write(all ? 'bots: no needs-you items\n' : 'bots: no open or expired needs-you items\n');
+      if (shown.length === 0 && unreadable.length === 0) {
+        process.stdout.write(all ? 'bots: no needs-you items\n' : 'bots: no open or expired needs-you items\n');
+        process.stdout.write(`${EMPTY_TEACHING.inbox}\n`);
+      }
       for (const { item, state } of shown) {
         // The grant sits after the bot id, so a field search still finds a bot's items and the next one finds a kind's.
         const grant = item.grants ?? null;
@@ -2195,7 +2258,7 @@ async function main(argv) {
         if (state === 'answered') process.stdout.write(`\tanswered ${item.answer.answeredAt} by ${item.answer.by ?? '-'} scope ${item.answer.scope}\n`);
       }
     }
-    for (const id of unreadable) process.stderr.write(`bots: item ${id} did not read\n`);
+    for (const id of unreadable) process.stderr.write(`bots: read failed: item ${id}\n`);
     return 0;
   }
 

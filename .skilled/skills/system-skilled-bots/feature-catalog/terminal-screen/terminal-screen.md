@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.1.0
+version: 1.0.4.0
 ---
 
 # Terminal screen
@@ -23,9 +23,9 @@ Draws the bots runtime as one terminal screen with four tabs, reads the CLI's JS
 
 ### The verb and the binary
 
-`bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` inside the skilled tree and refuses before it touches the terminal when the crate folder or the binary is missing. The two refusals are `ui-unavailable` and `ui-not-built`, each exit 4 and each naming the `cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml` command that fixes it. A third refusal, `ui-contract-mismatch`, fires when `bots-ui --version` reports a payload contract other than `PAYLOAD_CONTRACT`, the number the CLI reads, so a screen built against another contract never starts.
+`bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` inside the skilled tree and refuses before it touches the terminal when the crate folder or the binary is missing. The two refusals are `ui-unavailable` and `ui-not-built`, each exit 4 and each naming the `cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml` command that fixes it and the four reads that show the same data meanwhile: `bots status`, `bots activity`, `bots inbox` and `bots routines`. A third refusal, `ui-contract-mismatch`, fires when `bots-ui --version` reports a payload contract other than `PAYLOAD_CONTRACT`, the number the CLI reads, so a screen built against another contract never starts.
 
-The verb passes `--repo` and `--skilled-tree` to the binary, adds `--mono` when `NO_COLOR` is set and adds `--ascii` when the operator runs `bots ui --ascii`. The binary reads no environment variable of its own, so both display choices travel as flags. The verb returns the binary's own exit code, 128 plus the signal number when a signal ended it and 1 when the binary did not start. It runs before the runtime loads, so a screen that cannot start never depends on the modules a run needs.
+The verb passes `--repo` and `--skilled-tree` to the binary, adds `--mono` when `NO_COLOR` is set, adds `--ascii` when the operator runs `bots ui --ascii` and adds `--bell` when the operator runs `bots ui --bell`. The binary also reads `NO_COLOR` and `TERM` itself, so it draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, and it takes `--bell` to ring the terminal bell once when a read finds more open inbox items than the read before. The verb returns the binary's own exit code, 128 plus the signal number when a signal ended it and 1 when the binary did not start. It runs before the runtime loads, so a screen that cannot start never depends on the modules a run needs.
 
 ### The four tabs
 
@@ -33,7 +33,7 @@ Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`. `Alt+1` to `A
 
 Each data pane draws one of five states: loading, error, empty, rows and stale. A failed read never blanks a pane that holds rows, because a screen that empties itself on a transient failure tells the operator their bots vanished. The header reads `bots · <n> bots · index <age>` and carries the stale or failed flag on the right. The banner counts the items waiting on an answer and names the inbox key it reads from the key table.
 
-A refresh reads the inbox always, the active tab's surface and the status payload, and the chat surface only when a bot is chosen. The input thread sends a tick each second and the reducer issues the reads every 5 seconds, so the header's index age moves in whole seconds.
+The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, the active tab's surface and then the status payload, and the chat surface only when a bot is chosen. The input thread sends a tick each second and the reducer issues the reads every 5 seconds, so the header's index age moves in whole seconds.
 
 ### The answer path
 
@@ -52,7 +52,7 @@ A refusal keeps the overlay open with the first stderr line in the panel and in 
 
 Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and `Type an answer…`, and a choice lists each option, `Deny` and `Type an answer…`. `Up` and `Down` move a `❯` cursor that starts on no row, and `Enter` picks the row under it. `y` binds on a decision only, so a decision offers `y approve once` and a choice does not. `t` and `n` bind on both shapes. In text mode every single-key shortcut is paused, so an answer may begin with `y` or `n`.
 
-A read has a 10-second deadline and is killed at it. An answer has a 30-second deadline and it is not a kill: the worker stops waiting, reports that the answer may have landed and leaves the child running, because a kill could land between the item write and the print.
+A read has a 10-second deadline and is killed at it. An answer has a 30-second deadline and it is not a kill: the worker stops waiting, reports that the answer may have landed and names the command to re-run it, and leaves the child running, because a kill could land between the item write and the print.
 
 ### The size floor
 

@@ -37,7 +37,7 @@ Approvals that stick: an approved skill lands as a skill, and the operator can g
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
 - [ ] The Measured Behavior checks in spec.md have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in implementation-summary.md
 
@@ -162,10 +162,10 @@ Each `vt` check prints `1` and `ct io_31_` and `ct ui_30_` each print at least `
 |------------|------|--------|-------------------|
 | `018.001` `001-trust-gates` | Internal | Yellow | The approval overlay and its keys are not there, so the numbered grant option has no surface to join (D4) |
 | `018.008` `008-record-provenance` | Internal | Yellow | The answer record's `surface` field is not there, so the grant answer has no record to sit beside (D4) |
-| `018.009` `009-screen-commands` | Internal | Yellow | The screen commands the numbered prompt joins are not there yet (D4) |
-| `018.012` `012-channel-messages` | Internal | Yellow | The answered prompt that says so in place is not there, so the ladder rung has no item to read before it asks (D4) |
+| `018.009` `009-screen-commands` | Internal | Yellow | File order only, on the crate's `keys.rs`, `state.rs`, `cli.rs` and `view/overlay.rs`, and `.skilled/bin/bots.cjs`. This child's edits there wait for its merge, which parks T006 and the `bots.cjs` briefs of T003 and T005 |
+| `018.012` `012-channel-messages` | Internal | Yellow | File order only, on `.skilled/bin/bots.cjs`, `contracts/records.md` and `contracts/refusals.md`. This child's edits there wait for its merge, which parks the `bots.cjs` briefs of T003 and T005, and T007 |
 | `018.017` `017-architecture-map` | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds |
-| `016.004` `004-claude-code-ui-parity` | Internal | Green | The approved Claude Code parity key map and interaction spec, which this child's screen work follows. Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm |
+| `016.004` `004-claude-code-ui-parity` | Internal | Green | The approved Claude Code parity key map and interaction spec, which this child's screen work follows. Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is") |
 | `npm` in `$RT` | Internal | Green | The runtime tests and the type check cannot run |
 | `cargo` in `$CR` | Internal | Green | The crate test for the numbered grant option cannot run, so REQ-008 has no proof |
 <!-- /ANCHOR:dependencies -->

@@ -78,7 +78,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | # | Deviation | Evidence |
 |---|-----------|----------|
-| 1 | W1 builds IO-33 alone, and T001 waits for the parity key map | The operator answered "Approve as listed (Recommended)" on 2026-11-29 (Q040) for 009's own delta. Q042 replaced that delta with the parity key map of `016.004`, which merged as `7abc37ddf0d` and reads Approved by an AUTO-DECISION the operator is to confirm, so REQ-006 passes today |
+| 1 | W1 builds IO-33 alone, and T001 waits for the parity key map | The operator answered "Approve as listed (Recommended)" on 2026-11-29 (Q040) for 009's own delta. Q042 replaced that delta with the parity key map of `016.004`, which merged as `7abc37ddf0d` and reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is"), so REQ-006 passes today |
 | 2 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 3 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
 

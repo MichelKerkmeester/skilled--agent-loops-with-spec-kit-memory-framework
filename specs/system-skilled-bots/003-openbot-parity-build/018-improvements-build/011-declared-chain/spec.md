@@ -24,7 +24,7 @@ An operator has no declared chain for the drain to follow, nothing stores an app
 
 **Key Decisions**: D1 the drain enqueues ready steps, D2 approve stores the sha256, D3 a drifted hash enqueues nothing, D4 step cap 8 and no re-entry, D5 drain and enqueue stay refused, D6 run record carries the workflow group.
 
-**Critical Dependencies**: `018.017`, `018.006`, `018.008` and `018.010`.
+**Critical Dependencies**: `018.017`, which has merged, and `018.006` and `018.008`, whose `needs` model and `workflow` group this child builds on. `018.010` is file order only. It gates `installer.ts`, `state-root.ts` and `bots.cjs`, and not this child's start.
 
 ---
 <!-- ANCHOR:metadata -->
@@ -58,7 +58,7 @@ This is **Phase 11** of the 018 improvements build, a phase parent with nineteen
 - `018.017` `017-architecture-map`: the architecture map, which builds first and shows every connection this child adds.
 - `018.006` `006-declared-workflows`: the workflow file and its `steps[]` `needs` model the chain reads (D1).
 - `018.008` `008-record-provenance`: the run record's `workflow` group the drain hook sets (D6).
-- `018.010` `010-event-intake`: the phase before this one, merged first.
+- `018.010` `010-event-intake`: file order only, on `installer.ts`, `state-root.ts`, `.skilled/bin/bots.cjs`, `contracts/records.md`, `contracts/refusals.md` and `lib/README.md`. This child's edits there wait for its merge, which parks T002, T006 and T007. Nothing else waits.
 
 **Deliverables**:
 - `.skilled/skills/system-skilled-bots/runtime/lib/chain.ts` and `tests/chain.vitest.ts`.
@@ -193,7 +193,7 @@ None. Every requirement above is P0.
 | Dependency | `018.017` | The architecture map, which builds first and shows every connection this child adds | The phase waits for 018.017 to merge before its first wave starts |
 | Dependency | `018.006` | The chain has no `needs` model to read, so D1 cannot be built | The phase waits for 018.006 to merge before its first wave starts |
 | Dependency | `018.008` | The drain hook has no `workflow` group to set, so D6 cannot be built | The phase waits for 018.008 to merge before its first wave starts |
-| Dependency | `018.010` | The phase order breaks, because the phase before this one must be merged first | The phase waits for 018.010 to merge before its first wave starts |
+| Dependency | `018.010` | File order only, on `installer.ts`, `state-root.ts`, `.skilled/bin/bots.cjs`, `contracts/records.md`, `contracts/refusals.md` and `lib/README.md`. One owner writes at a time | This child opens before it merges and parks T002, T006 and T007 until it has |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each. A held runtime unit holds every later one |
 | Risk | CLI usage checks run before the child bar | Med | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs enqueue x` prints `bots: enqueue needs --source` first today, so a new write verb checks the bar first |

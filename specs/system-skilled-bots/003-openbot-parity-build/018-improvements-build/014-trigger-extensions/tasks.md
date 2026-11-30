@@ -76,7 +76,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit in Depends on has merged into `system-skilled-bots`, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [ ] T000 Confirm every unit this child waits for by behaviour, `018.017` and `018.010`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -176,7 +176,7 @@ A task whose verify fails twice is marked `[B]` with its output, and the wave st
 
 - [ ] CHK-001 [P0] T000 wrote a `Base:` line: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
 - [ ] CHK-002 [P0] Each Measured Behavior check of `spec.md` still shows the gap on the merged code: `rg -c 'routine-starts-multiple-cron' $RT/lib/routine.ts` prints at least `1`
-- [ ] CHK-003 [P1] The four units in Depends on, `018.017`, `018.010`, `018.011` and `018.013`, are merged into `system-skilled-bots` before W1 starts
+- [ ] CHK-003 [P1] `018.017` and `018.010` have merged into `system-skilled-bots` before W1 starts, and `018.011` and `018.013` before the first task that writes a file they own
 <!-- /ANCHOR:pre-impl -->
 
 ---

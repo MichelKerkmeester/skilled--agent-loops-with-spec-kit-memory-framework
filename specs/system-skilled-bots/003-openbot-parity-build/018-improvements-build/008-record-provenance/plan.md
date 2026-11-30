@@ -37,7 +37,7 @@ Records say where they came from, and the runs and lost events an operator reads
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -167,8 +167,8 @@ Each unit merges into `system-skilled-bots` before W25, in file order.
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
 | 018.017 | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds |
-| 018.004 | Internal | Yellow | The status row and the runner wait on its routines payload and its recorded outcome, because it changes `status.ts` and `runner.ts` |
-| 018.007 | Internal | Yellow | The status row waits on its up-since or down line, because it changes `status.ts` |
+| 018.004 | Internal | Yellow | File order only, on `runner.ts`, `status.ts`, `.skilled/bin/bots.cjs`, `contracts/cli-json.md` and `contracts/records.md`. This child's edits there wait for its merge, which parks the `runner.ts` brief of T002, T005, T006 and T007 |
+| 018.007 | Internal | Yellow | File order only, on the four chat transports, `status.ts`, `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. This child's edits there wait for its merge, which parks the four chat transport briefs of T001, T005, T006 and T007 |
 | `npm` in `.skilled/skills/system-skilled-bots/runtime` | External | Green | The runtime tests and the type check cannot run |
 <!-- /ANCHOR:dependencies -->
 

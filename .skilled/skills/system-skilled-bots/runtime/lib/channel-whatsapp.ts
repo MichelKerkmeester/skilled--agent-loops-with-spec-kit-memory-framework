@@ -121,7 +121,7 @@ export interface WhatsAppTransportOptions {
   env?: NodeJS.ProcessEnv;
   resolveEnv?: NodeJS.ProcessEnv;
   secretOptions?: SecretStoreOptions;
-  /** The fetch the Graph send uses. This build sends nothing, so it is read by no call yet. */
+  /** The fetch the Graph send uses. It defaults to the global fetch. */
   fetch?: FetchLike;
   now?: () => Date;
   log?: (line: string) => void;

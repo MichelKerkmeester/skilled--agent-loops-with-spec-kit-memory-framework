@@ -37,7 +37,7 @@ Listeners that survive a reboot and say whether they are up, plus the small chan
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -163,7 +163,7 @@ Each unit merges into `system-skilled-bots` before W24, in file order.
 | 018.017 | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds |
 | 018.001 | Internal | Yellow | Supplies the gate call sites in `channel-link.ts` and the four chat transports that this child then edits, so the link warning and the receipt call land on the gated code |
 | 018.002 | Internal | Yellow | Supplies the `--json` error object and the CLI read lines in `bots.cjs` that the additive `held` and `notApprover` fields join |
-| 018.004 | Internal | Yellow | Supplies the `status.ts` payload work and the `schedule` verbs in `bots.cjs` that `schedule install listen:<channel>` joins |
+| 018.004 | Internal | Yellow | File order only, on `status.ts`, the crate's `model.rs`, `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. This child's edits there wait for its merge, which parks T005, T006, T007 and T008 |
 | `npm` in `.skilled/skills/system-skilled-bots/runtime` | External | Green | The runtime tests and the type check cannot run |
 | `cargo` | External | Green | The crate's format check, lint and `io_13_` test cannot run |
 <!-- /ANCHOR:dependencies -->

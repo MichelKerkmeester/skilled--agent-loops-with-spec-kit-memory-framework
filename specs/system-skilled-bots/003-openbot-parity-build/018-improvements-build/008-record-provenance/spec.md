@@ -31,7 +31,7 @@ A stored answer does not say whether it came from the terminal or a chat, a memo
 - D6: Nullable `workflow` and event key
 - D7: Unregister prints the hidden count
 
-**Critical Dependencies**: 018.017, 018.004 and 018.007.
+**Critical Dependencies**: 018.017, which has merged. 018.004 and 018.007 are file order only. They gate `runner.ts`, `status.ts`, the chat transports and `bots.cjs`, and not this child's start.
 
 ---
 <!-- ANCHOR:metadata -->
@@ -63,8 +63,8 @@ This is **Phase 8** of the 018 improvements build, a phase parent with nineteen 
 
 **Dependencies**:
 - 018.017, which merges in wave W19, ahead of this child's wave W25.
-- 018.004, which merges in wave W23, ahead of this child's wave W25.
-- 018.007, which merges in wave W24, ahead of this child's wave W25.
+- 018.004: file order only, on `runner.ts`, `status.ts`, `.skilled/bin/bots.cjs`, `contracts/cli-json.md` and `contracts/records.md`. This child's edits there wait for its merge, which parks the `runner.ts` brief of T002, T005, T006 and T007. Nothing else waits.
+- 018.007: file order only, on the four chat transports, `status.ts`, `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. This child's edits there wait for its merge, which parks the four chat transport briefs of T001, T005, T006 and T007. Nothing else waits.
 
 **Deliverables**:
 - `$RT/lib/needs-you.ts`, `answer.ts`, `channel-telegram.ts`, `channel-slack.ts`, `channel-signal.ts`, `channel-whatsapp.ts`, `channel-terminal.ts`, `run-record.ts`, `request-drain.ts`, `status.ts`, `status-index.ts`, `request-queue.ts`, `memory.ts`, `runner.ts` and new `run-history.ts`, the fifteen runtime files the new fields and the `runs` read land in.
@@ -222,8 +222,8 @@ None. Every requirement above is P0.
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | 018.017 | The child cannot start, because its wave W25 follows 018.017's wave W19 | The architecture map, which builds first and shows every connection this child adds |
-| Dependency | 018.004 | The child cannot start, because its wave W25 follows 018.004's wave W23 | The wave order puts W23 ahead of W25 |
-| Dependency | 018.007 | The child cannot start, because its wave W25 follows 018.007's wave W24 | The wave order puts W24 ahead of W25 |
+| Dependency | 018.004 | File order only, on `runner.ts`, `status.ts`, `.skilled/bin/bots.cjs`, `contracts/cli-json.md` and `contracts/records.md`. One owner writes at a time | This child opens before it merges and parks the `runner.ts` brief of T002, T005, T006 and T007 until it has |
+| Dependency | 018.007 | File order only, on the four chat transports, `status.ts`, `.skilled/bin/bots.cjs` and `contracts/cli-json.md`. One owner writes at a time | This child opens before it merges and parks the four chat transport briefs of T001, T005, T006 and T007 until it has |
 | Risk | Additive JSON without a contract bump | High | 018 D6 rests on `rg deny_unknown_fields $CR/src` printing nothing, which it does today. Re-run it |
 | Risk | A Vibe worker invents a line or flag | Med | Z2 and each child's row tests. Briefs name the exact REQ text |
 | Risk | `bots.cjs` has twelve owners across W21 to W33 | High | One wave each. A held runtime unit holds every later one |

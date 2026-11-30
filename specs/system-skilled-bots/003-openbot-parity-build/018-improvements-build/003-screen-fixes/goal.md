@@ -55,13 +55,13 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `for t in io_06_ io_16_ io_32_ ui_21_ ui_25_ ui_06_ ui_22_ ui_01_ ui_29_ ui_13_ ui_12_ ui_11_ ui_14_ ui_08_ ui_23_ ui_24_ ui_28_ ui_10_ ui_16_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
-- [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
-- [ ] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
-- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/evidence/review.md` prints nothing.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/acceptance-criteria.md` prints nothing.
-- [ ] `rg -c '^\| `--(repo|skilled-tree|mono|ascii|version|bell)' .skilled/crates/bots-tui/README.md` prints `6`.
+- [x] `for t in io_06_ io_16_ io_32_ ui_21_ ui_25_ ui_06_ ui_22_ ui_01_ ui_29_ ui_13_ ui_12_ ui_11_ ui_14_ ui_08_ ui_23_ ui_24_ ui_28_ ui_10_ ui_16_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
+- [x] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
+- [x] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
+- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/evidence/review.md` prints nothing.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes/acceptance-criteria.md` prints nothing.
+- [x] `rg -c '^\| `--(repo|skilled-tree|mono|ascii|version|bell)' .skilled/crates/bots-tui/README.md` prints `6`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -78,9 +78,10 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017 and 018.001 have not merged. 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm. 017 merged as `e96dc2fa237`. |
-| Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
+| Depends on | Met | 018.017 and 018.001 merged before the base `1f9668be83d`, and 016.004 merged as `7abc37ddf0d` |
+| Build | W1 done | Every `io_` and `ui_` prefix of criterion 1 prints `1` or more, and the crate gate, `npm test` (844) and the playbook (58/0) pass. Z1, Z5 and the review wait for 018.002 |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
+| Phase closed | Done | 2026-11-30, after three Fable medium review rounds, the third a pass. Every criterion met at HEAD and strict validation PASSED with 0 warnings |
 
 ### Deviations and findings
 

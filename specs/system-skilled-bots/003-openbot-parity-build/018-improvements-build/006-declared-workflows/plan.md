@@ -37,7 +37,7 @@ Everything that can be declared and checked before any new runtime behaviour: th
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -157,7 +157,7 @@ Whole-gate checks the goal names:
 | 018.017 | Internal | Yellow | This child cannot start, because 018.017 is the architecture map, which builds first and shows every connection this child adds |
 | 018.001 | Internal | Yellow | This child cannot start, because 018.001 supplies the roster gate and the untrusted-event label, so a `workflow.*` finding names an actor the roster knows. W22 starts only after it has merged |
 | 018.002 | Internal | Yellow | This child cannot start, because 018.002 supplies the `--json` error object and the named refusals, so a single failed invariant leads the refusal line. W22 starts only after it has merged |
-| 018.005 | Internal | Yellow | This child cannot start, because 018.005 supplies the recipe gallery, and `skilled-bot-creation/references/bot-definition.md` in file order |
+| 018.005 | Internal | Yellow | File order only, on `skilled-bot-creation/references/bot-definition.md`. This child's edits there wait for its merge, which parks the brief of T003 that writes it |
 | `npm` in `.skilled/skills/system-skilled-bots/runtime` | Internal | Green | The runtime tests and the type check cannot run |
 | `node` for `.skilled/bin/bots.cjs` | Internal | Green | The CLI checks cannot run |
 

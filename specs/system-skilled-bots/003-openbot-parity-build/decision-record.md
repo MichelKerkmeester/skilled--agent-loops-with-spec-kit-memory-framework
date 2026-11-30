@@ -76,6 +76,10 @@ _memory:
 | Q042 | The terminal app follows Claude Code's interaction model as closely as it can. A new research child, `016-improvement-research/004-claude-code-ui-parity`, reviews the current terminal design and runs five Fable 5.2 medium iterations, then writes an interaction spec and a key map that the operator approves. The screen children 001, 003, 009 and 013 depend on that approved key map and build to the spec. 013's grant becomes an option in a numbered approval prompt, for example `2. Approve and don't ask again for <kind> from <bot> until <time>`, with no letter key. 009's own key-map delta is kept as a record and superseded by the parity key map. | The operator asked on 2026-11-29 for numbered choices like Claude Code's question prompt and for the terminal app to mimic Claude Code closely, then answered three questions on where the research lives, who runs it and how it is approved. | 009's `design/key-map-delta.md` as the screen's key map, and the open question of a letter key for 013's grant | 016-improvement-research with its fourth child, 018-improvements-build goal D1, and children 001, 003, 009, 013 and 017 |
 | Q043 | 018.001 trust-gates and 018.002 cli-clarity resume, lifting the operator's 2026-11-30 'Stay paused' hold. 001 restarts from integration HEAD `91571882eb4` in WT 605. 002 keeps its green commits in WT 604 and takes that HEAD by merge. The two run at once on disjoint code files, 002 holds before its surface sync until 001 merges, and they merge in wave order, 001 then 002. | Every remaining 018 child waits behind W20 and W21, so the goal's Unmet criterion cannot move while both are paused. The operator answered through AskUserQuestion on 2026-11-30. | The 2026-11-30 pause of 018.001 and 018.002 | 018-improvements-build children 001 and 002, spec.md BUILD ORCHESTRATION W20 and W21 |
 | Q044 | A chat request that tries to start a run and is refused by the roster gets a start-specific reply ending "so no run was started.", not M14. M14 stays for answers, and a host with no roster gets the existing no-roster reply on a run start too. | 018.001's Fable review found that M14 told a refused run starter "the answer was not recorded", and that a host with no roster sent M14 instead of its own reply. The code matched D1 as written, so the fix amends D1. The operator answered through AskUserQuestion on 2026-11-30. | 018.001 D1's use of M14 for a refused run start | 018-improvements-build/001-trust-gates spec.md D1, its tests and the reply catalogue |
+| Q045 | Two ways to more parallel work in the 018 build. Each unit spreads its file-disjoint tasks across three DeepSeek V4.1 Flash max executors, Vibe, cli-devin and cli-pi, through tested launchers. Across children, a Fable 5.2 high planner sorts every dependency of the 13 waiting children into behavioural, file-order or doc-only and proposes a parallel wave plan. That plan changes nothing until the operator approves it as a D2 amendment, and the current chain keeps building meanwhile. | The operator asked to "increase parallel if possible" and to use cli-devin or cli-pi DeepSeek Flash max as needed, then chose "Analyze, then re-plan" through AskUserQuestion on 2026-11-30. The 13 waiting children form a strict dependency chain, and D2 binds the build to the plan's waves. | None yet. A later approval would amend D2 and the dependency rows | unit-brief executor pool, and the pending 018 BUILD ORCHESTRATION amendment |
+| Q046 | The 018 build runs in parallel. D2 now reads: a phase starts only after each phase in its BUILD ORCHESTRATION Waits for cell has passed strict validation and merged, and a file two phases write has one owner at a time in that section's order. The 13 serial waves W22 to W34 become five opening waves: W22 006, 004, 007 and 008; W23 009 and 018; W24 010 to 013; W25 014 and 019; W26 016, last. 018.018 moves ahead of 009 to 014 as the first owner of `state-root.ts`, `installer.ts`, `plist-render.ts` and `label.ts` after 007. Live workers are capped at 15. W22 opens at once, and tasks on files 018.003 holds are parked until it merges. | A Fable 5.2 high planner found that 21 of the 33 dependency rows on unmerged children were file order, not behaviour. An Opus high peer review checked all 153 edits by exact match and added 8 fixes and 19 corrections. The operator answered four AskUserQuestion questions on 2026-11-30: 'Approve, peer-review first', 'Move 018 up', '15' and 'Open now, park held files'. | D2's wave-order clause, the 018 BUILD ORCHESTRATION waves W22 to W34, the 10-worker cap and the file-order dependency rows of the 13 children | goal.md D2, spec.md and 018-improvements-build/spec.md BUILD ORCHESTRATION, and the dependency rows of 004, 006 to 014, 016, 018 and 019 |
+| Q047 | 018.004 keeps D1's local-only inbox notice with a new inbox item kind, `failure-notice`, that holds no bot, names the bot and the failure reason, and can be dismissed. 018.004 gains `needs-you.ts` and `answer.ts` for that kind. 018.008, which also edits `needs-you.ts`, takes 004's change after 004 merges, since both edits add to lists. | The only inbox kind a bot raises today is a decision, and an open decision holds the bot, so a decision notice would stop a local-only bot after its first failure. The two proposal kinds already hold nothing, so a third non-holding kind fits the existing rule. The operator chose 'New notice kind' over amending D1 or moving the notice to the activity feed. | 018.004 D1's inbox notice, held by the unit at its surface stop | 018.004 files to change (`needs-you.ts`, `answer.ts`), and the needs-you owner order for 018.008 |
+| Q048 | 018.007 keeps the group link warning latent: groups stay refused before pairing, as today, and the warning is wired end to end, with the transports passing `isGroup` and queueing the warning after the link reply, so it fires the day a group link is allowed. AC-004 reads that pairing returns the warning. | The pre-review found REQ-004 and D3 contradict each other: D3's trigger, a link completed from a group, cannot happen under D3's own 'no pairing rule changes', because every transport drops a group's code before pairing. The operator chose 'Keep latent, wire it' over allowing group links or dropping the warning. | 018.007 REQ-004, AC-004 and D3 | 018.007 acceptance-criteria.md AC-004 and the four chat transports |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -950,6 +954,87 @@ Defer to a later child
 Answer:
 ```text
 Start-specific reply (Recommended)
+```
+
+### Q045
+<!-- source: operator message and AskUserQuestion of 2026-11-30 on parallel building -->
+
+Question:
+```text
+increase parallel if possible, also use cli devin deepseek flash max or cli pi llmgateway deepseek flash max as needed
+Can more 018 children build in parallel? The 13 waiting children form a strict chain in their own specs, and frozen D2 binds the build to the plan's waves. What should I do?
+```
+
+Options:
+```text
+Analyze, then re-plan (Recommended)
+Pipeline only, no amendment
+Keep the chain as is
+```
+
+Answer:
+```text
+Analyze, then re-plan (Recommended)
+```
+
+### Q046
+<!-- source: four AskUserQuestion answers of 2026-11-30 on the parallel re-plan -->
+
+Question:
+```text
+Approve the parallel re-plan (new D2, 13 serial waves become 5)? Move 018 ahead of 009 to 014? How many DeepSeek workers at once? When should W22 open?
+```
+
+Options:
+```text
+Approve, peer-review first (Recommended) | Approve as written | Reject, keep the chain
+Move 018 up (Recommended) | Keep 018 after 014
+10 (Recommended) | 15 | 6
+Open now, park held files (Recommended) | Wait for 003's merge
+```
+
+Answer:
+```text
+Approve, peer-review first (Recommended)
+Move 018 up (Recommended)
+15
+Open now, park held files (Recommended)
+```
+
+### Q047
+<!-- source: AskUserQuestion answer of 2026-11-30 on the 018.004 local-only notice -->
+
+Question:
+```text
+018.004 routine clock: D1 says 'a local-only bot gets one inbox notice' when it starts failing, since it has no chat to message. The only inbox item that exists today is a decision, and an open decision holds the bot, so using one would stop the bot after its first failure. The inbox already has two kinds that hold nothing (memory and skill proposals). How should 004 keep D1's promise?
+```
+
+Options:
+```text
+New notice kind (Recommended) | Activity feed instead | Drop the clause
+```
+
+Answer:
+```text
+New notice kind (Recommended)
+```
+
+### Q048
+<!-- source: AskUserQuestion answer of 2026-11-30 on the 018.007 group link warning -->
+
+Question:
+```text
+018.007 channel health, a plan contradiction: REQ-004 and D3 say a link completed from a group chat prints a warning. But every transport drops a pairing code sent from a group before it reaches pairing, and D3 also says no pairing rule changes. So the warning can never fire. How should 007 handle it?
+```
+
+Options:
+```text
+Keep latent, wire it (Recommended) | Allow group links + warn | Drop the warning
+```
+
+Answer:
+```text
+Keep latent, wire it (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

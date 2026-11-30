@@ -166,7 +166,7 @@ Whole-gate checks:
 |------------|------|--------|-------------------|
 | 017 merged | Internal | Yellow | Supplies the merged 017 state, where the two guides exist. The child cannot start until it merges |
 | 018.017 merged | Internal | Yellow | The architecture map, which builds first and shows every connection this child adds. The child cannot start until it merges |
-| 016.004 | Internal | Green | The approved Claude Code parity key map and interaction spec, which this child's screen work follows. The child cannot start until the map is approved. Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm |
+| 016.004 | Internal | Green | The approved Claude Code parity key map and interaction spec, which this child's screen work follows. The child cannot start until the map is approved. Met: 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is") |
 | `npm` in `$RT` | Tool | Green | The runtime tests and the type check cannot run |
 | `cargo` | Tool | Green | The crate's format check, lint and `io_01_` test cannot run |
 <!-- /ANCHOR:dependencies -->

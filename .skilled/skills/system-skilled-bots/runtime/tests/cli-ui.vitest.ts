@@ -102,6 +102,7 @@ describe('bots ui', () => {
     const argv = recordedArgv(bin);
     expect(argv).toContain('--mono');
     expect(argv).not.toContain('--ascii');
+    expect(argv).not.toContain('--bell');
   });
 
   it('passes --ascii when asked', () => {
@@ -113,6 +114,17 @@ describe('bots ui', () => {
     const argv = recordedArgv(bin);
     expect(argv).toContain('--ascii');
     expect(argv).not.toContain('--mono');
+  });
+
+  it('passes --bell when asked', () => {
+    const bin = stubBinary();
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--bell'], {
+      BOTS_UI_BIN: bin,
+    });
+    expect(run.status).toBe(7);
+    const argv = recordedArgv(bin);
+    expect(argv).toContain('--bell');
+    expect(argv).not.toContain('--ascii');
   });
 
   it('refuses ui-unavailable for an absent crate', () => {
@@ -147,5 +159,80 @@ describe('bots ui', () => {
     const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--bogus']);
     expect(run.status).toBe(2);
     expect(run.stderr).toContain('usage: bots');
+  });
+});
+
+// A refusal that only names the missing piece leaves the reader without a next
+// step, so each one also names the build command and the verbs that still work.
+describe('IO-07 ui refusal fallback', () => {
+  const BUILD = 'cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml';
+  const FALLBACK = 'Meanwhile bots status, bots activity, bots inbox and bots routines show the same data';
+
+  it('names the build command and the fallback verbs for ui-unavailable', () => {
+    const tree = tempDir('bots-tree-');
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tree]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toContain(BUILD);
+    expect(run.stderr).toContain(FALLBACK);
+  });
+
+  it('names the build command and the fallback verbs for ui-not-built', () => {
+    const tree = tempDir('bots-tree-');
+    mkdirSync(join(tree, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tree]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toContain(BUILD);
+    expect(run.stderr).toContain(FALLBACK);
+  });
+});
+
+// The key is the second place the tree can come from, so a repository that sets
+// it once does not have to repeat the flag on every screen launch.
+describe('IO-05 ui reads the skilledTree key', () => {
+  it('uses the key when no flag is given', () => {
+    const keyed = tempDir('bots-tree-');
+    mkdirSync(join(keyed, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    const repo = tempDir('bots-repo-');
+    mkdirSync(join(repo, 'bots'), { recursive: true });
+    writeFileSync(join(repo, 'bots', 'config.json'), JSON.stringify({ skilledTree: keyed }));
+    const run = runUi(['--repo', repo]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toContain(
+      `bots: ui-not-built: no bots-ui binary at ${join(keyed, '.skilled', 'crates', 'bots-tui', 'target', 'release', 'bots-ui')}.`,
+    );
+  });
+
+  it('takes the flag over the key', () => {
+    const keyed = tempDir('bots-tree-');
+    mkdirSync(join(keyed, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    const repo = tempDir('bots-repo-');
+    mkdirSync(join(repo, 'bots'), { recursive: true });
+    writeFileSync(join(repo, 'bots', 'config.json'), JSON.stringify({ skilledTree: keyed }));
+    const flagged = tempDir('bots-tree-');
+    const run = runUi(['--repo', repo, '--skilled-tree', flagged]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toContain(`bots: ui-unavailable: no .skilled/crates/bots-tui in ${flagged}.`);
+    expect(run.stderr).not.toContain(keyed);
+  });
+
+  it('resolves a relative key against the checkout', () => {
+    const repo = tempDir('bots-repo-');
+    mkdirSync(join(repo, 'tree', '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    mkdirSync(join(repo, 'bots'), { recursive: true });
+    writeFileSync(join(repo, 'bots', 'config.json'), JSON.stringify({ skilledTree: 'tree' }));
+    const run = runUi(['--repo', repo]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toContain(
+      `bots: ui-not-built: no bots-ui binary at ${join(repo, 'tree', '.skilled', 'crates', 'bots-tui', 'target', 'release', 'bots-ui')}.`,
+    );
+  });
+
+  it('falls back without a config file', () => {
+    const repo = tempDir('bots-repo-');
+    const run = runUi(['--repo', repo]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toMatch(/^bots: ui-(not-built|unavailable): /);
+    expect(run.stderr).not.toContain('Error');
+    expect(run.stderr).not.toContain('    at ');
   });
 });

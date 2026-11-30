@@ -16,9 +16,10 @@ use super::support::*;
 use bots_tui::app::App;
 use bots_tui::cli::{chat_send, chat_transcript};
 use bots_tui::keys::{self, FooterLine, Key};
+use bots_tui::model::{Message, Role, Transcript};
 use bots_tui::state::{
-    cond, context_stack, update, ChatMode, Effect, Msg, Payload, Size, Source, State, StatusLine,
-    Surface, Tab,
+    cond, context_stack, elapsed_label, update, ChatMode, ChatOk, ChatSending, Effect, Msg,
+    Payload, Size, Source, State, StatusLine, Surface, Tab,
 };
 use bots_tui::view::footer;
 use bots_tui::Options;
@@ -78,7 +79,12 @@ fn sent(name: &str, scenario: &str) -> (State, Vec<Effect>) {
     let outcome = chat_send(&fx.program, &hello(), "is the release ready?");
     let mut state = chat_state(80, 24);
     state.chat_view.mode = ChatMode::Typing;
-    state.chat_view.sending = Some("is the release ready?".to_string());
+    state.chat_view.sending = Some(ChatSending {
+        bot: hello(),
+        text: "is the release ready?".to_string(),
+        removed: 0,
+        started_at: now(),
+    });
     state.chat_view.draft = String::new();
     let effects = update(
         &mut state,
@@ -233,7 +239,12 @@ fn keys_typing_lines() {
 fn keys_sending_lines() {
     let mut state = chat_state(80, 24);
     state.chat_view.mode = ChatMode::Typing;
-    state.chat_view.sending = Some("hi".to_string());
+    state.chat_view.sending = Some(ChatSending {
+        bot: hello(),
+        text: "hi".to_string(),
+        removed: 0,
+        started_at: now(),
+    });
     let one = footer::key_line(&state, FooterLine::One, 80);
     let two = footer::key_line(&state, FooterLine::Two, 80);
     assert_eq!(one, "type message · ↑↓ history · Bksp delete · Esc leave");
@@ -356,6 +367,147 @@ fn quit_does_not_wait_for_a_chat_send() {
     );
 }
 
+/// A draft of exactly `len` characters: `first`, numbered words and `last`, one space between.
+fn draft_of(len: usize, first: &str, last: &str) -> String {
+    let mut words: Vec<String> = vec![first.to_string()];
+    let mut index = 0;
+    loop {
+        let mut candidate = words.clone();
+        candidate.push(format!("w{index:04}"));
+        candidate.push(last.to_string());
+        let width: usize = candidate.iter().map(String::len).sum::<usize>() + candidate.len() - 1;
+        if width > len {
+            break;
+        }
+        words.push(format!("w{index:04}"));
+        index += 1;
+        if width == len {
+            break;
+        }
+    }
+    words.push(last.to_string());
+    let mut draft = words.join(" ");
+    if draft.len() < len {
+        // The numbered words leave a remainder, so the last of them grows to the exact length.
+        let grow = len - draft.len();
+        let at = words.len().saturating_sub(2);
+        words[at].push_str(&"z".repeat(grow));
+        draft = words.join(" ");
+    }
+    assert_eq!(draft.len(), len, "{draft:?}");
+    draft
+}
+
+/// The row the composer's top rule draws, so the rows it frames can be counted.
+fn top_rule_row(frame: &[String]) -> usize {
+    frame
+        .iter()
+        .position(|row| row.starts_with("\u{2500}\u{2500} hello"))
+        .expect("the composer's top rule is drawn")
+}
+
+/// The row the composer's bottom rule draws, so the rows it frames can be counted.
+fn bottom_rule_row(frame: &[String]) -> usize {
+    frame
+        .iter()
+        .rposition(|row| {
+            row.starts_with("\u{2500}\u{2500}") && !row.starts_with("\u{2500}\u{2500} hello")
+        })
+        .expect("the composer's bottom rule is drawn")
+}
+
+/// A draft wider than the composer wraps, so its first and its last word both stay on screen.
+#[test]
+fn ui_06_a_200_character_draft_draws_its_first_and_last_word_in_at_most_5_rows() {
+    let mut state = chat_state(80, 24);
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = draft_of(200, "alphaword", "omegaword");
+
+    let frame = draw_frame(&state, 80, 24);
+    assert!(
+        frame.iter().any(|row| row.contains("alphaword")),
+        "{frame:#?}"
+    );
+    assert!(
+        frame.iter().any(|row| row.contains("omegaword")),
+        "{frame:#?}"
+    );
+    let top = top_rule_row(&frame);
+    let bottom = bottom_rule_row(&frame);
+    assert!(bottom > top, "{frame:#?}");
+    assert!(
+        bottom - top - 1 <= 5,
+        "{} rows between the rules: {frame:#?}",
+        bottom - top - 1
+    );
+}
+
+/// A draft past five rows draws five and counts the rows it does not draw on the top rule.
+#[test]
+fn ui_06_a_long_draft_draws_5_rows_and_counts_the_rest() {
+    let mut state = chat_state(80, 24);
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = draft_of(700, "alphaword", "omegaword");
+
+    let frame = draw_frame(&state, 80, 24);
+    let top = top_rule_row(&frame);
+    let bottom = bottom_rule_row(&frame);
+    assert_eq!(bottom - top - 1, 5, "{frame:#?}");
+    assert!(frame[bottom - 1].contains("omegaword"), "{frame:#?}");
+    let rule = frame[top].trim_end();
+    let counted = rule
+        .strip_suffix(" \u{2500}")
+        .and_then(|rest| rest.rsplit_once('\u{2191}'))
+        .map(|(_, n)| n)
+        .expect("the top rule counts the rows it does not draw");
+    let hidden: usize = counted.parse().expect("the count is a number");
+    assert!(hidden >= 1, "{rule:?}");
+
+    // A body of one row keeps the bare row, which counts the rows it does not draw in its last four columns.
+    let mut state = chat_state(24, 8);
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = draft_of(700, "alphaword", "omegaword");
+    let frame = draw_frame(&state, 24, 8);
+    let row = frame
+        .iter()
+        .find(|row| row.starts_with("[hello] > "))
+        .expect("the bare composer row is drawn");
+    let last_four: String = row.chars().skip(row.chars().count() - 4).collect();
+    let plus = last_four
+        .find('+')
+        .expect("the last four columns count the rows not drawn");
+    let digits = &last_four[plus + 1..];
+    assert!(
+        !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit()),
+        "{row:?}"
+    );
+    assert!(row.contains("omegaword"), "{row:?}");
+}
+
+/// A draft past the composer's rows takes them from the transcript window only while the window
+/// keeps three rows, so a body of eight rows still draws three transcript rows.
+#[test]
+fn ui_06_a_long_draft_leaves_three_transcript_rows() {
+    let mut state = base(80, 15);
+    land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = draft_of(700, "alphaword", "omegaword");
+    assert_eq!(state.body_rows(), 8, "80x15 leaves a body of eight rows");
+
+    let frame = draw_frame(&state, 80, 15);
+    let title = frame
+        .iter()
+        .position(|row| row.starts_with("Chat \u{b7} hello"))
+        .expect("the chat title is drawn");
+    let top = top_rule_row(&frame);
+    let transcript = &frame[title + 2..top];
+    assert_eq!(
+        transcript.len(),
+        3,
+        "the window keeps three transcript rows: {frame:#?}"
+    );
+}
+
 /// A paste joins its lines into the draft with one space each and never sends.
 #[test]
 fn paste_joins_lines_into_the_draft() {
@@ -365,6 +517,116 @@ fn paste_joins_lines_into_the_draft() {
     let effects = update(&mut state, Msg::Paste("b\nc\r\nd".to_string()));
     assert!(effects.is_empty(), "{effects:?}");
     assert_eq!(state.chat_view.draft, "ab c  d");
+}
+
+/// Enter removes the hidden characters from the draft before the send, and the status row names
+/// how many it removed.
+#[test]
+fn ui_13_enter_removes_a_zero_width_space_and_names_the_count() {
+    let mut state = chat_state(80, 24);
+    state.chat_view.mode = ChatMode::Typing;
+    assert!(update(&mut state, Msg::Paste("hi\u{200b}there".to_string())).is_empty());
+
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        effects,
+        vec![Effect::ChatSend {
+            bot: hello(),
+            text: "hithere".to_string(),
+        }]
+    );
+    assert_eq!(
+        state.last_error,
+        Some(StatusLine {
+            source: Source::ChatSend,
+            text: "Removed 1 hidden character before sending.".to_string(),
+        })
+    );
+    let frame = draw_frame(&state, 80, 24);
+    assert_eq!(
+        frame[21].trim(),
+        "Removed 1 hidden character before sending."
+    );
+
+    // The reply of the send that drew the notice does not clear it, so the count stays readable.
+    let effects = update(
+        &mut state,
+        Msg::ChatSent {
+            bot: hello(),
+            text: "hithere".to_string(),
+            outcome: Ok(ChatOk {
+                code: 0,
+                warning: None,
+            }),
+        },
+    );
+    assert_eq!(
+        effects,
+        vec![Effect::Fetch {
+            surface: Surface::Chat,
+            bot: Some(hello()),
+            generation: 2,
+        }]
+    );
+    assert_eq!(state.chat_view.sending, None);
+    assert_eq!(
+        state.last_error,
+        Some(StatusLine {
+            source: Source::ChatSend,
+            text: "Removed 1 hidden character before sending.".to_string(),
+        })
+    );
+
+    // The next send removes nothing, so its own reply clears the notice.
+    assert!(update(&mut state, Msg::Paste("plain".to_string())).is_empty());
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        effects,
+        vec![Effect::ChatSend {
+            bot: hello(),
+            text: "plain".to_string(),
+        }]
+    );
+    assert_eq!(
+        state.last_error,
+        Some(StatusLine {
+            source: Source::ChatSend,
+            text: "Removed 1 hidden character before sending.".to_string(),
+        })
+    );
+    update(
+        &mut state,
+        Msg::ChatSent {
+            bot: hello(),
+            text: "plain".to_string(),
+            outcome: Ok(ChatOk {
+                code: 0,
+                warning: None,
+            }),
+        },
+    );
+    assert_eq!(state.chat_view.sending, None);
+    assert_eq!(state.last_error, None);
+
+    // A draft of hidden characters only sends nothing, and the count is still drawn.
+    let mut state = chat_state(80, 24);
+    state.chat_view.mode = ChatMode::Typing;
+    assert!(update(&mut state, Msg::Paste("\u{200b}\u{200b}".to_string())).is_empty());
+
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(
+        state.last_error,
+        Some(StatusLine {
+            source: Source::ChatSend,
+            text: "Removed 2 hidden characters before sending.".to_string(),
+        })
+    );
+    let frame = draw_frame(&state, 80, 24);
+    assert_eq!(
+        frame[21].trim(),
+        "Removed 2 hidden characters before sending."
+    );
 }
 
 /// A line typed in the chat tab is appended, read back by the reducer and read back by the verb.
@@ -414,5 +676,500 @@ fn send_reads_back_through_the_transcript() {
             assert_eq!(transcript.messages[len - 2].text, "hello");
         }
         other => panic!("the chat read carries a transcript, not {other:?}"),
+    }
+}
+
+/// Draws the whole shell at one size under one set of flags, so a test can read the ASCII frame.
+fn draw_with(state: &State, cols: u16, rows: u16, opts: Options) -> Vec<String> {
+    let mut terminal =
+        Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| bots_tui::view::draw(frame, state, &opts))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer();
+    (0..rows)
+        .map(|y| (0..cols).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect()
+}
+
+/// The chat title and the working line count the seconds since the send started.
+#[test]
+fn ui_12_the_working_line_counts_the_seconds_since_the_send() {
+    let mut state = chat_state(80, 24);
+    let started = state.now;
+    state.chat_view.mode = ChatMode::Typing;
+    for c in "ping".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(
+        effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::ChatSend { .. })),
+        "the send is out: {effects:?}"
+    );
+    assert!(state.chat_view.sending.is_some(), "the send is in flight");
+
+    for step in 1..=3 {
+        update(
+            &mut state,
+            Msg::Tick {
+                now: started + step * 1_000,
+            },
+        );
+    }
+
+    let drawn = draw_frame(&state, 80, 24);
+    assert!(
+        drawn.iter().any(|row| row.contains("working\u{2026} 3s")),
+        "no working line counts the seconds: {drawn:#?}"
+    );
+    assert!(
+        drawn
+            .iter()
+            .any(|row| row.contains("Chat \u{b7} hello") && row.contains("sending\u{2026} 3s")),
+        "no chat title counts the seconds: {drawn:#?}"
+    );
+
+    let ascii = draw_with(
+        &state,
+        80,
+        24,
+        Options {
+            ascii: true,
+            ..Options::default()
+        },
+    );
+    let row = match ascii.iter().find(|row| row.contains("working... 3s")) {
+        Some(row) => row,
+        None => panic!("no ascii working line counts the seconds: {ascii:#?}"),
+    };
+    assert!(row.is_ascii(), "the ascii working line draws {row:?}");
+
+    assert_eq!(elapsed_label(75_000), "1m 15s");
+}
+
+/// A three-row window keeps the working line while a send is in flight, rather than spending its
+/// last row on the message text above it.
+#[test]
+fn ui_12_a_short_window_keeps_the_working_line() {
+    let mut state = chat_state(80, 15);
+    assert_eq!(
+        state.chat.rows.messages.len(),
+        4,
+        "the transcript holds four messages"
+    );
+    state.chat_view.mode = ChatMode::Typing;
+    for c in "ping".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(
+        effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::ChatSend { .. })),
+        "the send is out: {effects:?}"
+    );
+    assert!(state.chat_view.sending.is_some(), "the send is in flight");
+    assert_eq!(
+        bots_tui::state::chat_window_rows(&state),
+        3,
+        "80x15 gives the transcript a three-row window"
+    );
+
+    let drawn = draw_frame(&state, 80, 15);
+    assert!(
+        drawn.iter().any(|row| row.contains("working")),
+        "no row draws the working line: {drawn:#?}"
+    );
+}
+
+/// A four-row and a five-row window keep the working line while a send is in flight, rather than
+/// spending their rows on the message text above it.
+#[test]
+fn ui_12_a_four_and_five_row_window_keeps_the_working_line() {
+    for rows in [16, 17] {
+        let mut state = chat_state(80, rows);
+        assert_eq!(
+            state.chat.rows.messages.len(),
+            4,
+            "the transcript holds four messages at 80x{rows}"
+        );
+        state.chat_view.mode = ChatMode::Typing;
+        for c in "ping".chars() {
+            update(&mut state, Msg::Key(Key::Char(c)));
+        }
+        let effects = update(&mut state, Msg::Key(Key::Enter));
+        assert!(
+            effects
+                .iter()
+                .any(|effect| matches!(effect, Effect::ChatSend { .. })),
+            "the send is out at 80x{rows}: {effects:?}"
+        );
+        assert!(
+            state.chat_view.sending.is_some(),
+            "the send is in flight at 80x{rows}"
+        );
+
+        let drawn = draw_frame(&state, 80, rows);
+        assert!(
+            drawn.iter().any(|row| row.contains("working")),
+            "no row draws the working line at 80x{rows}: {drawn:#?}"
+        );
+    }
+}
+
+/// A transcript of ten messages, alternating human and bot, each with its own short text.
+fn ten_messages() -> Transcript {
+    let messages = (1..=10)
+        .map(|index| Message {
+            id: format!("m{index}"),
+            bot_id: HELLO.to_string(),
+            role: if index % 2 == 1 {
+                Role::Human
+            } else {
+                Role::Bot
+            },
+            text: format!("msg-{index:02}"),
+            at: NOW.to_string(),
+            run_id: None,
+            by: if index % 2 == 1 {
+                "ada".to_string()
+            } else {
+                "bot".to_string()
+            },
+        })
+        .collect();
+    Transcript {
+        version: 1,
+        conversation_id: HELLO.to_string(),
+        messages,
+    }
+}
+
+/// A conversation of the given messages, in file order, so a test reads the history it sets.
+fn transcript_of(messages: &[(Role, &str)]) -> Transcript {
+    Transcript {
+        version: 1,
+        conversation_id: HELLO.to_string(),
+        messages: messages
+            .iter()
+            .enumerate()
+            .map(|(index, (role, text))| Message {
+                id: format!("m{index}"),
+                bot_id: HELLO.to_string(),
+                role: role.clone(),
+                text: (*text).to_string(),
+                at: NOW.to_string(),
+                run_id: None,
+                by: if *role == Role::Human {
+                    "ada".to_string()
+                } else {
+                    "bot".to_string()
+                },
+            })
+            .collect(),
+    }
+}
+
+/// The first good read of a conversation fills the history with its human lines, and a later read
+/// of the same conversation leaves them alone.
+#[test]
+fn ui_14_a_fresh_start_fills_the_history_from_the_transcript() {
+    let mut state = base(80, 24);
+    assert!(
+        state.chat_view.history.is_empty(),
+        "{:?}",
+        state.chat_view.history
+    );
+
+    land(
+        &mut state,
+        Surface::Chat,
+        Payload::Chat(transcript_of(&[
+            (Role::Human, "first line"),
+            (Role::Bot, "reply"),
+            (Role::Human, "second line"),
+        ])),
+    );
+
+    assert_eq!(update(&mut state, Msg::Key(Key::Enter)), Vec::new());
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(state.chat_view.draft, "second line");
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(state.chat_view.draft, "first line");
+
+    land(
+        &mut state,
+        Surface::Chat,
+        Payload::Chat(transcript_of(&[
+            (Role::Human, "first line"),
+            (Role::Bot, "reply"),
+            (Role::Human, "second line"),
+            (Role::Human, "third line"),
+        ])),
+    );
+    assert_eq!(
+        state.chat_view.history,
+        vec!["first line".to_string(), "second line".to_string()]
+    );
+}
+
+/// A window scrolled up counts the messages below it on its last row, under a blank row, and the
+/// count goes away at the bottom of the transcript.
+#[test]
+fn ui_11_a_scrolled_window_counts_the_newer_messages_below_it() {
+    let mut state = base(80, 24);
+    let transcript = ten_messages();
+    let texts: Vec<String> = transcript
+        .messages
+        .iter()
+        .map(|message| message.text.clone())
+        .collect();
+    land(&mut state, Surface::Chat, Payload::Chat(transcript));
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+    assert_eq!(state.chat_view.scroll_from_bottom, 0);
+
+    update(&mut state, Msg::Key(Key::PageUp));
+    assert!(
+        state.chat_view.scroll_from_bottom > 0,
+        "PgUp scrolls the window up"
+    );
+
+    let frame = draw_frame(&state, 80, 24);
+    let last = top_rule_row(&frame) - 1;
+    let marker = &frame[last];
+    assert!(marker.starts_with("  \u{2193} "), "{marker:?}");
+    assert!(marker.contains("newer message"), "{marker:?}");
+    assert_eq!(
+        frame[last - 1].trim(),
+        "",
+        "the row above the marker is blank: {frame:#?}"
+    );
+
+    let drawn = frame
+        .iter()
+        .filter_map(|row| texts.iter().position(|text| row.contains(text.as_str())))
+        .max()
+        .expect("a message is drawn");
+    let counted: usize = marker
+        .split_whitespace()
+        .nth(1)
+        .and_then(|word| word.parse().ok())
+        .expect("the marker counts the messages below the window");
+    assert_eq!(counted, texts.len() - drawn - 1, "{frame:#?}");
+
+    while state.chat_view.scroll_from_bottom > 0 {
+        update(&mut state, Msg::Key(Key::PageDown));
+    }
+    let frame = draw_frame(&state, 80, 24);
+    assert!(
+        !frame.iter().any(|row| row.contains("newer message")),
+        "{frame:#?}"
+    );
+}
+
+/// Paging up to the limit reaches the first line of the transcript, so the oldest message can be
+/// read with the marker for the newer ones below it.
+#[test]
+fn ui_11_page_up_to_the_limit_reaches_the_first_message() {
+    let mut state = base(80, 24);
+    land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+
+    for _ in 0..50 {
+        update(&mut state, Msg::Key(Key::PageUp));
+    }
+    assert!(
+        state.chat_view.scroll_from_bottom > 0,
+        "PgUp scrolls the window up"
+    );
+
+    let frame = draw_frame(&state, 80, 24);
+    assert!(
+        frame.iter().any(|row| row.contains("msg-01")),
+        "the first message is drawn: {frame:#?}"
+    );
+}
+
+/// A window of one row keeps a message text line when it is scrolled up, rather than spending its
+/// only row on the newer-messages marker or on a label.
+#[test]
+fn ui_11_a_short_scrolled_window_keeps_a_message_line() {
+    let mut state = base(40, 13);
+    land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(state.chat_view.scroll_from_bottom, 1);
+
+    let frame = draw_frame(&state, 40, 13);
+    let title = frame
+        .iter()
+        .position(|row| row.starts_with("Chat "))
+        .expect("the chat title is drawn");
+    let body = &frame[title + 2..top_rule_row(&frame)];
+    assert!(
+        !body.iter().any(|row| row.contains("newer message")),
+        "a one-row window has no room for the marker: {frame:#?}"
+    );
+    assert!(
+        body.iter().any(|row| row.contains("msg-")),
+        "the window keeps a message text line: {frame:#?}"
+    );
+}
+
+/// Walking a five-row window up to its limit draws the text of every message, so no message is
+/// left readable only by its label.
+#[test]
+fn ui_11_a_five_row_window_shows_every_message_text_while_scrolling() {
+    let mut state = base(80, 17);
+    land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+    assert_eq!(
+        bots_tui::state::chat_window_rows(&state),
+        5,
+        "80x17 gives the transcript a five-row window"
+    );
+
+    let mut frames = vec![draw_frame(&state, 80, 17)];
+    loop {
+        let before = state.chat_view.scroll_from_bottom;
+        update(&mut state, Msg::Key(Key::Up));
+        if state.chat_view.scroll_from_bottom == before {
+            break;
+        }
+        frames.push(draw_frame(&state, 80, 17));
+    }
+
+    // The five-row window gives the newer marker one row, so the earlier marker still has room.
+    let first_up = &frames[1];
+    assert!(
+        first_up.iter().any(|row| row.contains("earlier")),
+        "the first Up press draws the earlier marker: {first_up:#?}"
+    );
+    assert!(
+        first_up.iter().any(|row| row.contains("newer")),
+        "the first Up press draws the newer marker: {first_up:#?}"
+    );
+
+    for index in 1..=10 {
+        let text = format!("msg-{index:02}");
+        assert!(
+            frames
+                .iter()
+                .any(|frame| frame.iter().any(|row| row.contains(&text))),
+            "{text} is never drawn while the window scrolls up: {frames:#?}"
+        );
+    }
+}
+
+/// A transcript that fits its window whole does not scroll, so Up leaves the newest text in place
+/// rather than trading it for a marker that counts nothing.
+#[test]
+fn ui_11_a_transcript_that_fits_does_not_scroll() {
+    let mut state = base(80, 24);
+    land(
+        &mut state,
+        Surface::Chat,
+        Payload::Chat(transcript_of(&[
+            (Role::Human, "first line"),
+            (Role::Bot, "reply"),
+            (Role::Human, "second line"),
+            (Role::Bot, "second reply"),
+        ])),
+    );
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+    assert_eq!(
+        bots_tui::state::chat_window_rows(&state),
+        12,
+        "80x24 gives the transcript a twelve-row window"
+    );
+
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "a transcript that fits its window has nothing above it to scroll to"
+    );
+
+    let frame = draw_frame(&state, 80, 24);
+    assert!(
+        !frame.iter().any(|row| row.contains("newer")),
+        "no row counts newer messages over a transcript that fits: {frame:#?}"
+    );
+}
+
+/// Every window from one to eight rows draws at least one message text line at every scroll step,
+/// so no window spends all its rows on labels and blanks. A message that wraps to three lines is
+/// in the sweep too.
+#[test]
+fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
+    let long = draft_of(200, "alphaword", "omegaword");
+    let mut cases = (1..=6)
+        .map(|n| {
+            let messages = (1..=n)
+                .map(|index| {
+                    let role = if index % 2 == 1 {
+                        Role::Human
+                    } else {
+                        Role::Bot
+                    };
+                    (role, format!("msg-{index:02}"))
+                })
+                .collect();
+            (format!("n={n}"), messages)
+        })
+        .collect::<Vec<_>>();
+    cases.push((
+        "n=3 long".to_string(),
+        vec![
+            (Role::Human, "msg-01".to_string()),
+            (Role::Bot, long),
+            (Role::Human, "msg-03".to_string()),
+        ],
+    ));
+
+    for (label, messages) in cases {
+        let pairs: Vec<(Role, &str)> = messages
+            .iter()
+            .map(|(role, text)| (role.clone(), text.as_str()))
+            .collect();
+        let mut state = base(80, 24);
+        land(
+            &mut state,
+            Surface::Chat,
+            Payload::Chat(transcript_of(&pairs)),
+        );
+        let len = bots_tui::state::chat_lines(&state, 80).len();
+
+        for rows in 1..=8 {
+            for s in 0..=(len + 2) {
+                state.chat_view.scroll_from_bottom = s;
+                let window = bots_tui::state::chat_window(&state, 80, rows);
+                assert!(
+                    window.len() <= rows,
+                    "{label} rows={rows} s={s}: {} lines for {rows} rows: {window:?}",
+                    window.len()
+                );
+                assert!(
+                    window
+                        .iter()
+                        .any(|line| matches!(line, bots_tui::state::ChatLine::Text(_))),
+                    "{label} rows={rows} s={s}: no message text drawn: {window:?}"
+                );
+                // A scroll kept from a smaller terminal must not draw a newer marker over a
+                // transcript that fits.
+                if len <= rows {
+                    assert!(
+                        !window
+                            .iter()
+                            .any(|line| matches!(line, bots_tui::state::ChatLine::Newer(_))),
+                        "{label} rows={rows} s={s}: a newer marker over a transcript that fits: \
+                         {window:?}"
+                    );
+                }
+            }
+        }
     }
 }

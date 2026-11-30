@@ -8,7 +8,7 @@ trigger_phrases:
   - "channel list json"
 importance_tier: "important"
 contextType: "implementation"
-version: 1.0.0.0
+version: 1.1.0.0
 ---
 
 # The `--json` output of every `bots` verb
@@ -17,7 +17,7 @@ version: 1.0.0.0
 
 1. Every `--json` verb prints one JSON object with a top-level integer `version`. Version 1 is this file and the screen contract. A bare array is never a payload, because it has no place for a version or a later sibling key. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "12. DECISIONS TAKEN"]
 2. On a successful read stdout carries that one document and nothing else. Every human line, a progress note or a warning, goes to stderr. `status --json` already routes its info lines this way. [SOURCE: .skilled/bin/bots.cjs:376] [SOURCE: .skilled/bin/bots.cjs:386-388]
-3. A non-zero exit prints nothing on stdout. Its reason is the first stderr line, in the `bots: <reason>: <detail>` form the exit table of the screen contract lists. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "9. A FAILED READ"]
+3. A non-zero exit prints nothing on stdout. Under `--json`, a refusal from a runtime call and a status or activity index that does not read write the error object of section 5 as their only stderr line. Every other non-zero exit keeps its first stderr line in the `bots: <reason>: <detail>` form the exit table of the screen contract lists: a usage error, a runtime module that does not load and a needs-you folder that cannot be listed. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "9. A FAILED READ"] [SOURCE: .skilled/bin/bots.cjs:600-608]
 4. Instants are ISO 8601 UTC with a `Z`, as `toISOString` writes them. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "Instants"]
 5. A reader ignores keys it does not know and reads an absent `version` as `1`. How a version moves is `versioning.md` rule 5.
 
@@ -99,3 +99,29 @@ Golden: `fixtures/channel-list.json`.
 | `status` item row `state` | the item row values | screen contract section 4, item row line |
 
 `needs_you` with an underscore is an activity group id. The status item row's own value is spelled with a hyphen. They are two values, never one spelled two ways.
+
+## 5. THE ERROR OBJECT
+
+Under `--json` a refusal writes one line to stderr, one JSON object, and no prose line. stdout stays empty, and the exit code is the one the prose form returns. [SOURCE: .skilled/bin/bots.cjs:600-608]
+
+| Key | Type | Meaning |
+|-----|------|---------|
+| `version` | integer | `1`, as every payload in this file |
+| `reason` | string | The reason the prose line `bots: <reason>` names |
+| `class` | string or null | The class `REFUSAL_CAUSES` gives that reason, or `null` when the registry holds no cause of that name [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:144] |
+| `detail` | string or null | The refusal's own detail, or `null` when it has none |
+
+The prose line for `identity-unknown` prints a fixed sentence that names the fix. The object carries the refusal's own detail instead, which is `null` today.
+
+Samples, one per line as the CLI writes them:
+
+```json
+{"version":1,"reason":"identity-unknown","class":"operator","detail":null}
+{"version":1,"reason":"config-invalid","class":null,"detail":"not valid JSON"}
+```
+
+The verbs that write it are `status`, `activity`, `routines`, `inbox`, `channel list`, `remember --list` and `chat --transcript`, each under `--json`. `status` and `activity` also write it when their index does not read, with exit 1. Every other refusal exits 4.
+
+A usage error, a runtime module that does not load and a needs-you folder that cannot be listed keep their prose line. So do the `bots: read failed: <what>` lines a read prints with exit 0.
+
+The object is additive. The payload version stays `1`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/contract.ts:15] The screen shows the first stderr line of a failed read as text, so its status row shows this object as written. [SOURCE: .skilled/crates/bots-tui/src/cli.rs:631]
