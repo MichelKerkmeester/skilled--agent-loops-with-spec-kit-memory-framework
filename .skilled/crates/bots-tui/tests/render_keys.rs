@@ -446,6 +446,12 @@ fn io_13_header_flags_each_down_listener() {
         drawn[0]
     );
 
+    let buffer = drawn_buffer(&state, 80, 24);
+    assert_eq!(
+        buffer[(79, 0)].fg,
+        Theme::new(&Options::default()).colors().error
+    );
+
     for listener in &mut state.status.rows.listeners {
         listener.state = "up".to_string();
     }
