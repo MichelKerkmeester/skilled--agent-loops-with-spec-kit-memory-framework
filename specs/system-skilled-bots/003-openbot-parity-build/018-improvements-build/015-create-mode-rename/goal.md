@@ -88,7 +88,7 @@ and findings belong here.
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename` prints `RESULT: PASSED (5/5 checks)` |
 | Depends on | Done | 018.017 merged as `aa8a3bbb016`, and 017 as `e96dc2fa237` |
 | Build | Done for both passes | Pass 1 landed in `be2f1dea184` and merged at `bd3433033ee`. Pass 2 built on `8081b58630f`: 93 Vibe deepseek-flash workers, one file each, all `finished`, then the generators |
-| Acceptance criteria | In progress | Every row reads `Met` or `Waived` except AC-022, the pass 2 review, which runs after the handoff. Criterion 7 waits on it |
+| Acceptance criteria | In progress | Every row reads `Met` or `Waived` except AC-022. The pass 2 review returned `revise`, both findings are fixed in `2b656d78758` and `18c9964c540`, and criterion 7 waits on the Fable re-read of those commits |
 | Goal amended for pass 2 | Done | The operator chose option B on 2026-11-30: "B) Folders and mode ids". Criteria 2, 3, 6 and 7 are rewritten and unchecked until pass 2 verifies them |
 | Criterion 1 amended after the pass 2 review | Done | Fable's pass 2 review found the label `/BOTS:AUTHOR` in `assets/architecture-map.html`. The first `rg` of criterion 1 now takes `-i`, so an uppercase label is caught |
 

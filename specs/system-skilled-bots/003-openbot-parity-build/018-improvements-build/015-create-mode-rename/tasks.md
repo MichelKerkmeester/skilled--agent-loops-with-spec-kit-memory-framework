@@ -101,8 +101,8 @@ The operator chose scope B on 2026-11-30: "B) Folders and mode ids". Each packet
 - [x] T013 [W2] [P] One Vibe worker each for `runtime/tests/cli-run.vitest.ts`, `durable-directory-manifest.json` and the authored canary under `specs/sk-doc/z_archive/`. Verify: `(cd $RT && npm test && npm run typecheck)` exits 0 with 829 passed.
 - [x] T014 [W3] Orchestrator, generators in D12's order. Verify: V-009, V-014, V-015, V-016, V-019 and REQ-016.
 - [x] T015 [W2] [P] One Vibe worker per file for the plans of 005, 006 and 014 and the 018 parent `spec.md`, path and name text only. Verify: V-020 prints nothing.
-- [ ] Z5 Fable 5.2 medium, one pass over `git diff <Base2>..HEAD`, adding rows to `evidence/review.md`. Verify: AC-022.
-- [ ] Z6 Vibe fix workers, one commit per finding, as Z3. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [x] Z5 Fable 5.2 medium, one pass over `git diff <Base2>..HEAD`, adding rows to `evidence/review.md`. Verify: AC-022.
+- [x] Z6 Vibe fix workers, one commit per finding, as Z3. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - [ ] Z7 Orchestrator: gates, acceptance rows and the "Pass 2" section of `implementation-summary.md`. Verify: AC-013 and AC-023.
 
 | Wave | Workers | Tasks |
@@ -254,9 +254,9 @@ Some checks below pass before the build by design. A doc guard reads this folder
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 22 | 10 of 10 done for pass 1, 9 of 12 done for pass 2, Z5 to Z7 after the review |
+| Tasks | 22 | 10 of 10 done for pass 1, 11 of 12 done for pass 2, Z7 waits on the Fable re-read of the two fix commits |
 | REQ rows | 18 | 18 of 18 done |
-| Acceptance rows | 23 | 22 Met or Waived, AC-022 open until the review |
+| Acceptance rows | 23 | 22 Met or Waived, AC-022 open until Fable re-reads the two fix commits |
 
 **Verification Date**: 2026-11-30
 <!-- /ANCHOR:summary -->

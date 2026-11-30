@@ -214,7 +214,7 @@ T007 recorded `Base2` and confirmed the gap. T008 wrote the 137-line inventory. 
 
 ### Open
 
-The Fable medium review (Z5), its fixes (Z6) and the close (Z7) run after the handoff, so AC-022 and goal criterion 7 stay open until then.
+The Fable medium review (Z5) returned `revise` with 1 P1 and 1 P2. Z6 fixed each in its own commit: `2b656d78758` renames the map's `/BOTS:AUTHOR` label and tie-break sentence and adds `-i` to goal criterion 1, which lists the map on `8081b58630f` and prints nothing on the fix, and `18c9964c540` completes the 018 file-map row. After both, the clean checks print nothing, `npm test` passes 829 of 829, typecheck exits 0, the playbook validator prints `PASS scenarios=58 violations=0`, and the leaf manifest, route sync and trigger index checks pass. AC-022 and goal criterion 7 stay open until Fable medium re-reads the two fix commits, as Z3 and Z6 ask, and records a pass row in `evidence/review.md`.
 <!-- /ANCHOR:pass-2 -->
 
 ---

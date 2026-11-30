@@ -210,5 +210,5 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 **Closeable:** No
 
-Pass 2 reopened this child. AC-022, the pass 2 review, is open, every pass 1 row reads `Met` and AC-001 is `Waived` against ADR-001.
+Pass 2 reopened this child. Every row except AC-022 reads `Met`, and AC-001 is `Waived` against ADR-001. AC-022 is open: the pass 2 review returned `revise` with 1 P1 and 1 P2, both are fixed in `2b656d78758` and `18c9964c540`, and the Fable medium re-read of those two commits that Z3 and Z6 ask for has not run.
 <!-- /ANCHOR:closure -->
