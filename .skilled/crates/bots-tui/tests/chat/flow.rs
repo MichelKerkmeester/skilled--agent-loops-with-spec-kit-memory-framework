@@ -813,3 +813,53 @@ fn ui_11_a_scrolled_window_counts_the_newer_messages_below_it() {
         "{frame:#?}"
     );
 }
+
+/// Paging up to the limit reaches the first line of the transcript, so the oldest message can be
+/// read with the marker for the newer ones below it.
+#[test]
+fn ui_11_page_up_to_the_limit_reaches_the_first_message() {
+    let mut state = base(80, 24);
+    land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+
+    for _ in 0..50 {
+        update(&mut state, Msg::Key(Key::PageUp));
+    }
+    assert!(
+        state.chat_view.scroll_from_bottom > 0,
+        "PgUp scrolls the window up"
+    );
+
+    let frame = draw_frame(&state, 80, 24);
+    assert!(
+        frame.iter().any(|row| row.contains("msg-01")),
+        "the first message is drawn: {frame:#?}"
+    );
+}
+
+/// A window of one row keeps a message line when it is scrolled up, rather than spending its only
+/// row on the newer-messages marker.
+#[test]
+fn ui_11_a_short_scrolled_window_keeps_a_message_line() {
+    let mut state = base(40, 13);
+    land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(state.chat_view.scroll_from_bottom, 1);
+
+    let frame = draw_frame(&state, 40, 13);
+    let title = frame
+        .iter()
+        .position(|row| row.starts_with("Chat "))
+        .expect("the chat title is drawn");
+    let body = &frame[title + 2..top_rule_row(&frame)];
+    assert!(
+        !body.iter().any(|row| row.contains("newer message")),
+        "a one-row window has no room for the marker: {frame:#?}"
+    );
+    assert!(
+        body.iter().any(|row| row.contains("hello")),
+        "the window keeps a message line, which names the bot: {frame:#?}"
+    );
+}

@@ -2484,21 +2484,35 @@ pub fn chat_lines(state: &State, width: usize) -> Vec<ChatLine> {
     lines
 }
 
+/// The rows the marker for the messages below the window takes. A window of four rows or more
+/// gives it its own row and the blank above it. A three-row window gives it the marker alone. A
+/// shorter window gives it nothing, so its rows stay with the messages.
+fn chat_marker_rows(rows: usize) -> usize {
+    match rows {
+        0..=2 => 0,
+        3 => 1,
+        _ => 2,
+    }
+}
+
 /// The lines the transcript window draws, top first, never more than its rows.
 ///
 /// Scroll counts display lines up from the bottom. When the lines above the window's end do not
 /// fit, whole messages are dropped from the top and the marker and a blank take their place, so
 /// no message is drawn without its label. While the window is scrolled up the marker for the
-/// messages below it takes its last row, under a blank row when there is room for one.
+/// messages below it takes its last row, under a blank row when there is room for one. A window
+/// too short to hold the marker beside a message line spends its rows on messages instead. The
+/// scroll stops where the first line reaches the top of the window.
 pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     let lines = chat_lines(state, width);
     let len = lines.len();
+    let marker = chat_marker_rows(rows);
     let scroll = state
         .chat_view
         .scroll_from_bottom
-        .min(len.saturating_sub(rows));
+        .min(len.saturating_sub(rows.saturating_sub(marker)));
     let end = len - scroll;
-    let tail = if scroll > 0 { rows.min(2) } else { 0 };
+    let tail = if scroll > 0 { marker } else { 0 };
     let room = rows - tail;
     let labels: Vec<usize> = lines
         .iter()
@@ -2533,11 +2547,13 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     window
 }
 
-/// The largest scroll the window takes: the display lines that do not fit above it.
+/// The largest scroll the window takes: the display lines that do not fit above it, less the rows
+/// the marker for the messages below it takes, so the last step still reaches the first line.
 pub fn chat_max_scroll(state: &State) -> usize {
+    let rows = chat_window_rows(state);
     chat_lines(state, chat_width(state))
         .len()
-        .saturating_sub(chat_window_rows(state))
+        .saturating_sub(rows.saturating_sub(chat_marker_rows(rows)))
 }
 
 /// Whether the message at this index is a human message with no bot message after it.
