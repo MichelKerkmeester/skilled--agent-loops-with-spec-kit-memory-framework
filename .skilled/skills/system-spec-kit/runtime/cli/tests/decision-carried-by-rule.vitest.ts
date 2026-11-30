@@ -105,6 +105,24 @@ describe('DECISION_CARRIED_BY table reading', () => {
       '| Q001 | 2026-11-30 | Scope | Which one? | A; B | A |', '<!-- /ANCHOR:operator-decisions -->'].join('\n');
     expect(readDecisionRows(text)).toEqual({ status: 'ok', rows: [{ id: 'Q001', carriedBy: 'T001' }] });
   });
+
+  it('reads a decision row appended below an answer log when it has the decision table width', () => {
+    // The decision-record writer appends each new decision after the last table
+    // line in the anchor, so a decision can land below an answer log with no
+    // header of its own.
+    const text = ['<!-- ANCHOR:operator-decisions -->', HEADER, '|---|---|---|---|---|', row('Q001', 'T001'), '',
+      '| ID | Date | Topic | Question | Options | Answer |', '|---|---|---|---|---|---|',
+      '| Q001 | 2026-11-30 | Scope | Which one? | A; B | A |', row('Q002', 'missing.md'),
+      '<!-- /ANCHOR:operator-decisions -->'].join('\n');
+    expect(readDecisionRows(text)).toEqual({ status: 'ok', rows: [{ id: 'Q001', carriedBy: 'T001' }, { id: 'Q002', carriedBy: 'missing.md' }] });
+  });
+
+  it('still skips a Q row below another table that has the same width as the decision table', () => {
+    const text = ['<!-- ANCHOR:operator-decisions -->', HEADER, '|---|---|---|---|---|', row('Q001', 'T001'), '',
+      '| ID | Date | Question | Options | Answer |', '|---|---|---|---|---|',
+      '| Q002 | 2026-11-30 | Which one? | A; B | A |', '<!-- /ANCHOR:operator-decisions -->'].join('\n');
+    expect(readDecisionRows(text)).toEqual({ status: 'ok', rows: [{ id: 'Q001', carriedBy: 'T001' }] });
+  });
 });
 
 describe('DECISION_CARRIED_BY shell rule', () => {

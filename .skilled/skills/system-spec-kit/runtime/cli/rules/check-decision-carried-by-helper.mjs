@@ -101,6 +101,11 @@ export function readDecisionRows(text) {
   let sawAnchor = false;
   let idColumn = -1;
   let carriedColumn = -1;
+  // The last Carried by header seen, kept while another table is open: the
+  // decision-record writer appends a new decision after the last table line in
+  // the anchor, so a decision can sit below an answer log with no header.
+  let decisionTable = null;
+  let otherTableWidth = -1;
   let rowsWithoutColumn = 0;
   const rows = [];
   for (const line of text.split(/\r?\n/)) {
@@ -126,6 +131,8 @@ export function readDecisionRows(text) {
       carriedColumn = header;
       const id = cells.findIndex((cell) => cell.toLowerCase() === 'id');
       idColumn = id === -1 ? 0 : id;
+      decisionTable = { carriedColumn, idColumn, width: cells.length };
+      otherTableWidth = -1;
       continue;
     }
     const rowId = cells[idColumn === -1 ? 0 : idColumn] ?? '';
@@ -134,16 +141,23 @@ export function readDecisionRows(text) {
       // such as an answer log, whose Q rows are not decisions. A Q row whose
       // text happens to read ID is still a decision, so it is not a header.
       carriedColumn = -1;
+      otherTableWidth = cells.length;
       continue;
     }
     if (cells.every((cell) => SEPARATOR_CELL_RE.test(cell))) continue;
-    const id = cells[idColumn === -1 ? 0 : idColumn] ?? '';
+    // Below another table, a Q row with the decision table's width and not that
+    // table's is a decision appended after it. When the widths match the row
+    // cannot be told apart, so it stays unread.
+    const appended = carriedColumn === -1 && decisionTable !== null
+      && cells.length === decisionTable.width && cells.length !== otherTableWidth;
+    const table = appended ? decisionTable : { carriedColumn, idColumn };
+    const id = cells[table.idColumn === -1 ? 0 : table.idColumn] ?? '';
     if (!ROW_ID_RE.test(id)) continue;
-    if (carriedColumn === -1) {
+    if (table.carriedColumn === -1) {
       rowsWithoutColumn += 1;
       continue;
     }
-    rows.push({ id, carriedBy: cells[carriedColumn] ?? '' });
+    rows.push({ id, carriedBy: cells[table.carriedColumn] ?? '' });
   }
   if (!sawAnchor) return { status: 'skip', reason: 'decision-record.md has no operator-decisions anchor' };
   if (rows.length === 0 && rowsWithoutColumn > 0) return { status: 'skip', reason: 'the operator-decisions table has no Carried by column' };

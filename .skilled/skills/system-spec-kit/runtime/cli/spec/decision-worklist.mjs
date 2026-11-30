@@ -19,6 +19,7 @@
 //   node .skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs [<folder>]
 //
 // Exit codes: 0 = a report, with or without rows,
+//             1 = the helper could not run, with its error on stderr,
 //             2 = a rejected argument or a folder that is not a directory.
 // ───────────────────────────────────────────────────────────────────
 
