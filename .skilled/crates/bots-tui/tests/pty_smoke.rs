@@ -3,7 +3,9 @@
 // ───────────────────────────────────────────────────────────────────
 
 //! Runs the built `bots-ui` binary in a pseudo-terminal against the crate's fake bots CLI.
-//! It presses the keys that approve one inbox item and proves the answer was written.
+//! It presses the keys that approve one inbox item and proves the answer was written, and it
+//! proves the terminal title names the screen before the first read, names the waiting count and
+//! is put back on exit.
 
 use std::ffi::{CStr, CString};
 use std::fs::File;
@@ -27,6 +29,12 @@ const POLL: Duration = Duration::from_millis(50);
 /// The fake bots CLI the shim hands every call to.
 const FIXTURE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/bots");
 
+/// The fixture's inbox payload, so the title's count comes from the file the screen reads.
+const INBOX: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/tests/fixtures/payloads/inbox.json"
+);
+
 /// The fixture's first open item, so the first Enter selects it.
 const ITEM: &str = "20261125T211204Z-7c1e9a40";
 
@@ -43,6 +51,18 @@ impl Drop for Running {
             let _ = self.child.wait();
         }
     }
+}
+
+/// A screen running on a pseudo-terminal, with the handles a test drives it with.
+struct Screen {
+    /// The child the test drives.
+    running: Running,
+    /// The key writer, which is the pseudo-terminal master.
+    keys: File,
+    /// Everything the terminal wrote.
+    output: Arc<Mutex<Vec<u8>>>,
+    /// The thread that collects the writes.
+    reader: std::thread::JoinHandle<()>,
 }
 
 /// Opens a pseudo-terminal and returns its master and slave descriptors.
@@ -285,6 +305,79 @@ fn wait_screen(output: &Arc<Mutex<Vec<u8>>>, text: &str, limit: Duration) -> Vec
     }
 }
 
+/// The offset of the first `needle` in `bytes`, absent when it never appears.
+fn find(bytes: &[u8], needle: &[u8]) -> Option<usize> {
+    bytes
+        .windows(needle.len())
+        .position(|window| window == needle)
+}
+
+/// The open items the fixture's inbox payload lists, which is the count the title names.
+fn fixture_open_items() -> usize {
+    let text = std::fs::read_to_string(INBOX).expect("the fixture inbox payload is readable");
+    let payload: serde_json::Value =
+        serde_json::from_str(&text).expect("the fixture inbox payload parses");
+    payload["items"]
+        .as_array()
+        .expect("the fixture inbox payload lists items")
+        .iter()
+        .filter(|item| item["state"] == "open")
+        .count()
+}
+
+/// Starts the screen on a pseudo-terminal over the fixture CLI and returns what drives it.
+///
+/// The temp folder, the shim, the pseudo-terminal and the reader thread are all set up here, so a
+/// test only presses keys and reads the bytes.
+fn start_screen(dir: &Path) -> Screen {
+    let tree = dir.join("tree");
+    let repo = dir.join("repo");
+    std::fs::create_dir_all(&repo).expect("the repo folder is created");
+    let log = dir.join("argv.log");
+    write_shim(&tree.join(".skilled/bin/bots.cjs"), &log);
+
+    let (master, slave) = open_pty();
+    set_size(slave);
+
+    let mut command = Command::new(env!("CARGO_BIN_EXE_bots-ui"));
+    command.arg("--repo").arg(&repo);
+    command.arg("--skilled-tree").arg(&tree);
+    command.stdin(slave_stdio(slave));
+    command.stdout(slave_stdio(slave));
+    command.stderr(slave_stdio(slave));
+    // SAFETY: the closure runs in the child between `fork` and `exec`, and it only makes the
+    // two async-signal-safe calls that give the child the slave as its controlling terminal.
+    unsafe {
+        command.pre_exec(|| {
+            if libc::setsid() < 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            if libc::ioctl(0, libc::TIOCSCTTY as _, 0) < 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            Ok(())
+        });
+    }
+    let child = command.spawn().expect("the screen starts");
+    let running = Running { child };
+    // SAFETY: `slave` is the parent's own copy and the child holds its own duplicates, so
+    // closing it here only lets the master read end when the child exits.
+    unsafe {
+        libc::close(slave);
+    }
+
+    let output = Arc::new(Mutex::new(Vec::new()));
+    let reader = start_reader(master, Arc::clone(&output));
+    // SAFETY: `master` is the descriptor `open_pty` returned and the writer is its only owner.
+    let keys = unsafe { File::from_raw_fd(master) };
+    Screen {
+        running,
+        keys,
+        output,
+        reader,
+    }
+}
+
 /// Proves the built binary answers one inbox item when it runs on a real terminal.
 #[test]
 fn answers_one_item_in_a_pseudo_terminal() {
@@ -374,6 +467,74 @@ fn answers_one_item_in_a_pseudo_terminal() {
 
     let _ = reader.join();
     drop(keys);
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Proves the screen saves the terminal title, names itself before the first read, names the
+/// waiting count in it and restores it.
+#[test]
+fn ui_16_the_title_names_the_waiting_count_and_exit_restores_it() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-title-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut session = start_screen(&dir);
+
+    let open = fixture_open_items();
+    assert!(
+        open >= 1,
+        "the fixture lists an open item, so the title names a count"
+    );
+    // The banner counts the same rows the title does, so waiting for it proves the inbox read
+    // landed and the title was written before the quit.
+    wait_screen(&session.output, "pending approval", Duration::from_secs(15));
+    press(&mut session.keys, b"\x04");
+    let started = Instant::now();
+    let status = loop {
+        match session.running.child.try_wait() {
+            Ok(Some(status)) => break status,
+            Ok(None) => {}
+            Err(error) => panic!("waiting for the screen failed: {error}"),
+        }
+        assert!(
+            started.elapsed() < Duration::from_secs(10),
+            "the screen did not exit after Ctrl+D"
+        );
+        std::thread::sleep(POLL);
+    };
+    assert_eq!(status.code(), Some(0), "the screen exits cleanly");
+
+    let _ = session.reader.join();
+    let bytes = session
+        .output
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+
+    let title = format!("\x1b]2;! {open} waiting - bots\x1b\\");
+    let saved = find(&bytes, b"\x1b[22;0t").expect("the title is saved on entry");
+    let start = find(&bytes, b"\x1b]2;bots\x1b\\").unwrap_or_else(|| {
+        panic!(
+            "the title never named the screen before the first read. Captured bytes:\n{}",
+            String::from_utf8_lossy(&bytes)
+        )
+    });
+    let named = find(&bytes, title.as_bytes()).unwrap_or_else(|| {
+        panic!(
+            "the title never read {title:?}. Captured bytes:\n{}",
+            String::from_utf8_lossy(&bytes)
+        )
+    });
+    let restored = find(&bytes, b"\x1b[23;0t").expect("the title is restored on exit");
+    assert!(saved < start, "the title is saved before it is set");
+    assert!(
+        start < named,
+        "the screen names itself before the first read names the count"
+    );
+    assert!(named < restored, "the title is restored after it is set");
+
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 

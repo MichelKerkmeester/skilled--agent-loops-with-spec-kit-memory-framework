@@ -6,12 +6,19 @@
 
 mod common;
 
+use std::ffi::OsStr;
 use std::sync::atomic::AtomicBool;
 
+use ratatui::backend::TestBackend;
+use ratatui::style::Color;
+use ratatui::Terminal;
 use unicode_width::UnicodeWidthStr;
 
 use bots_tui::cli::{answer, read};
-use bots_tui::state::{FailKind, Payload, Scope, Surface};
+use bots_tui::model::{StatusPayload, StatusRow};
+use bots_tui::state::{FailKind, Payload, Remote, Scope, Size, State, Surface};
+use bots_tui::view;
+use bots_tui::Options;
 use common::fixture::{fixture, Fixture};
 use common::frames::load_frame;
 
@@ -155,6 +162,82 @@ fn empty_scenario_reads_no_rows() {
         Payload::Inbox(items) => assert_eq!(items.len(), 0),
         other => panic!("expected an inbox payload, got {other:?}"),
     }
+}
+
+/// The argv every case parses, so the case reads as the command line it names.
+fn argv(extra: &[&str]) -> Vec<String> {
+    let mut items = vec!["--repo", "/r", "--skilled-tree", "/s"];
+    items.extend_from_slice(extra);
+    items.iter().map(|item| item.to_string()).collect()
+}
+
+/// A state that has seen one resize and one status read that landed.
+fn landed_state() -> State {
+    let now = 1_795_641_244_000;
+    State {
+        size: Size { cols: 80, rows: 24 },
+        now,
+        status: Remote {
+            rows: StatusPayload {
+                updated_at: Some("2026-11-25T21:13:52.000Z".to_string()),
+                rows: vec![StatusRow {
+                    kind: "bot".to_string(),
+                    ..StatusRow::default()
+                }],
+                ..StatusPayload::default()
+            },
+            last_ok_at: Some(now),
+            ..Remote::default()
+        },
+        ..State::default()
+    }
+}
+
+/// Draws one frame at 80x24 and asserts every cell carries no colour.
+fn assert_no_colour(opts: &Options) {
+    let state = landed_state();
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| view::draw(frame, &state, opts))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer();
+    for y in 0..24 {
+        for x in 0..80 {
+            let cell = &buffer[(x, y)];
+            assert_eq!(cell.fg, Color::Reset, "cell {x},{y} draws a foreground");
+            assert_eq!(cell.bg, Color::Reset, "cell {x},{y} draws a background");
+        }
+    }
+}
+
+#[test]
+fn ui_28_no_color_and_a_dumb_term_draw_mono() {
+    assert!(bots_tui::env_mono(Some(OsStr::new("1")), None));
+    assert!(!bots_tui::env_mono(Some(OsStr::new("")), None));
+    assert!(bots_tui::env_mono(None, Some(OsStr::new("dumb"))));
+    assert!(!bots_tui::env_mono(
+        None,
+        Some(OsStr::new("xterm-256color"))
+    ));
+    assert!(!bots_tui::env_mono(None, None));
+
+    let no_color = bots_tui::parse_args(&argv(&[]))
+        .expect("the flags parse")
+        .with_env_mono(Some(OsStr::new("1")), None);
+    assert!(no_color.options().mono);
+    assert_no_colour(&no_color.options());
+
+    let dumb = bots_tui::parse_args(&argv(&[]))
+        .expect("the flags parse")
+        .with_env_mono(None, Some(OsStr::new("dumb")));
+    assert!(dumb.options().mono);
+    assert_no_colour(&dumb.options());
+
+    let flagged = bots_tui::parse_args(&argv(&["--mono"]))
+        .expect("the flags parse")
+        .with_env_mono(Some(OsStr::new("")), None);
+    assert!(flagged.options().mono);
+    assert_no_colour(&flagged.options());
 }
 
 #[test]

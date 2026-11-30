@@ -266,6 +266,57 @@ pub fn printable(text: &str) -> String {
         .collect()
 }
 
+/// Removes the characters a draft must not carry into a send, and counts what it removed.
+///
+/// A line feed is kept, so a multi-line draft still sends its lines. The zero-width joiner stays
+/// because emoji are joined with it.
+pub fn strip_hidden(text: &str) -> (String, usize) {
+    let mut kept = String::with_capacity(text.len());
+    let mut removed = 0;
+    for c in text.chars() {
+        let hidden = (c.is_control() && c != '\n')
+            || matches!(c, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')
+            || matches!(c, '\u{200b}' | '\u{200c}' | '\u{2060}' | '\u{feff}')
+            || matches!(c, '\u{e0000}'..='\u{e007f}');
+        if hidden {
+            removed += 1;
+        } else {
+            kept.push(c);
+        }
+    }
+    (kept, removed)
+}
+
+/// The ASCII fallback for one drawn cell symbol, or `None` when the symbol is already ASCII.
+///
+/// This is the last pass of an ASCII frame. The per-site choices pick the glyphs they know, and
+/// this maps whatever is left, so a border or a payload cannot put a byte at or above 0x80 on
+/// the screen. Every fallback is itself ASCII, so one pass is enough.
+pub fn ascii_symbol(symbol: &str) -> Option<&'static str> {
+    if symbol.is_ascii() {
+        return None;
+    }
+    Some(match symbol {
+        "\u{b7}" => "-",
+        "\u{2026}" => ".",
+        "\u{2192}" => ">",
+        "\u{2190}" => "<",
+        "\u{2191}" => "^",
+        "\u{2193}" => "v",
+        "\u{276f}" => ">",
+        "\u{203a}" => ">",
+        "\u{2500}" => "-",
+        "\u{2502}" => "|",
+        other => {
+            let mut chars = other.chars();
+            match (chars.next(), chars.next()) {
+                (Some(c), None) if ('\u{2500}'..='\u{257f}').contains(&c) => "+",
+                _ => "?",
+            }
+        }
+    })
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 5. TESTS
 // ───────────────────────────────────────────────────────────────────
@@ -391,6 +442,79 @@ mod tests {
         assert_eq!(printable("a\nb\rc\td"), "a?b?c?d");
         assert_eq!(printable("x\u{202e}y\u{2066}z"), "x?y?z");
         assert_eq!(printable("caf\u{e9} \u{2713}"), "caf\u{e9} \u{2713}");
+    }
+
+    /// A draft loses the hidden characters and keeps the line feed and the zero-width joiner.
+    #[test]
+    fn strip_hidden_removes_the_hidden_characters() {
+        assert_eq!(strip_hidden("hi\u{200b}there"), ("hithere".to_string(), 1));
+        assert_eq!(
+            strip_hidden("a\u{200c}b\u{2060}c\u{feff}d"),
+            ("abcd".to_string(), 3)
+        );
+        assert_eq!(strip_hidden("x\u{202e}y\u{2066}z"), ("xyz".to_string(), 2));
+        assert_eq!(
+            strip_hidden("t\u{e0001}u\u{e007f}v"),
+            ("tuv".to_string(), 2)
+        );
+        assert_eq!(strip_hidden("a\u{1}b\tc\rd"), ("abcd".to_string(), 3));
+        assert_eq!(strip_hidden("one\ntwo"), ("one\ntwo".to_string(), 0));
+        assert_eq!(strip_hidden("a\u{200d}b"), ("a\u{200d}b".to_string(), 0));
+        assert_eq!(strip_hidden(""), (String::new(), 0));
+    }
+
+    /// Every symbol the frame can draw maps to an ASCII fallback, and an ASCII symbol is left
+    /// alone so the pass can run over every cell.
+    #[test]
+    fn ascii_symbol_maps_every_drawn_glyph() {
+        assert_eq!(ascii_symbol("\u{b7}"), Some("-"));
+        assert_eq!(ascii_symbol("\u{2026}"), Some("."));
+        assert_eq!(ascii_symbol("\u{2192}"), Some(">"));
+        assert_eq!(ascii_symbol("\u{2190}"), Some("<"));
+        assert_eq!(ascii_symbol("\u{2191}"), Some("^"));
+        assert_eq!(ascii_symbol("\u{2193}"), Some("v"));
+        assert_eq!(ascii_symbol("\u{276f}"), Some(">"));
+        assert_eq!(ascii_symbol("\u{203a}"), Some(">"));
+        assert_eq!(ascii_symbol("\u{2500}"), Some("-"));
+        assert_eq!(ascii_symbol("\u{2502}"), Some("|"));
+        assert_eq!(ascii_symbol("\u{250c}"), Some("+"));
+        assert_eq!(ascii_symbol("\u{2514}"), Some("+"));
+        assert_eq!(ascii_symbol("\u{257f}"), Some("+"));
+        assert_eq!(ascii_symbol("\u{2713}"), Some("?"));
+        assert_eq!(ascii_symbol("\u{1f680}"), Some("?"));
+        assert_eq!(ascii_symbol("caf\u{e9}"), Some("?"));
+
+        assert_eq!(ascii_symbol(""), None);
+        assert_eq!(ascii_symbol(" "), None);
+        assert_eq!(ascii_symbol("a"), None);
+        assert_eq!(ascii_symbol("..."), None);
+        for glyph in GLYPHS {
+            assert!(
+                ascii_symbol(glyph.ascii).is_none(),
+                "{} is already ASCII",
+                glyph.state
+            );
+        }
+
+        // Every fallback is itself ASCII, so one pass over the frame is enough.
+        for symbol in [
+            "\u{b7}",
+            "\u{2026}",
+            "\u{2192}",
+            "\u{2190}",
+            "\u{2191}",
+            "\u{2193}",
+            "\u{276f}",
+            "\u{203a}",
+            "\u{2500}",
+            "\u{2502}",
+            "\u{250c}",
+            "\u{2713}",
+            "\u{1f680}",
+        ] {
+            let fallback = ascii_symbol(symbol).expect("a non-ASCII symbol has a fallback");
+            assert!(fallback.is_ascii(), "{symbol} falls back to {fallback}");
+        }
     }
 
     /// The focus mark and the rule follow the ASCII flag and nothing else.
