@@ -10,7 +10,7 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename"
     last_updated_at: "2026-11-30T04:10:00Z"
     last_updated_by: "unit-018-015-orchestrator"
-    recent_action: "Built the rename, fixed the four review P2 findings and ran the close gates"
+    recent_action: "Built pass 2, fixed its three review findings and ran the close gates"
     next_safe_action: "Merge into system-skilled-bots"
     blockers: []
     key_files: []
@@ -18,7 +18,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-015-create-mode-rename"
       parent_session_id: null
-    completion_pct: 50
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 015-create-mode-rename |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Completed** | 2026-11-30 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -212,9 +212,9 @@ T007 recorded `Base2` and confirmed the gap. T008 wrote the 137-line inventory. 
 | `compiled-route-hyphen-parity.test.cjs` | 1 pass and 1 fail on `"~answer needs-you"`, the same failure pass 1 recorded |
 | Strict validation | This folder and the 018 parent recursively print `RESULT: PASSED` |
 
-### Open
+### Review and close
 
-The Fable medium review (Z5) returned `revise` with 1 P1 and 1 P2. Z6 fixed each in its own commit: `2b656d78758` renames the map's `/BOTS:AUTHOR` label and tie-break sentence and adds `-i` to goal criterion 1, which lists the map on `8081b58630f` and prints nothing on the fix, and `18c9964c540` completes the 018 file-map row. After both, the clean checks print nothing, `npm test` passes 829 of 829, typecheck exits 0, the playbook validator prints `PASS scenarios=58 violations=0`, and the leaf manifest, route sync and trigger index checks pass. AC-022 and goal criterion 7 stay open until Fable medium re-reads the two fix commits, as Z3 and Z6 ask, and records a pass row in `evidence/review.md`.
+The Fable medium review (Z5) returned `revise` with 1 P1 and 1 P2. Z6 fixed each in its own commit: `2b656d78758` renames the map's `/BOTS:AUTHOR` label and tie-break sentence and adds `-i` to goal criterion 1, and `18c9964c540` completes the 018 file-map row. A second Fable round confirmed both and found one more P1, "Author owns that." in `skilled-bot-execution/SKILL.md`, fixed in `a7d70d6c04d` with `\bAuthor owns\b` added to criterion 1. Each fix's check fails on the commit before it. A case-insensitive sweep of the word `author` found no other old-mode noun: the rest are the user phrase "author a bot", the failure class `'author'`, the playbook file names, the verb and the person. The third round passed with 0 findings. Z7 closed the unit: every acceptance row reads `Met` or `Waived`, and every goal criterion is ticked.
 <!-- /ANCHOR:pass-2 -->
 
 ---

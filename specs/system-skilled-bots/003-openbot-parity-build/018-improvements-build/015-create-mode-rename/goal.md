@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename"
     last_updated_at: "2026-11-30T07:30:00Z"
     last_updated_by: "unit-018-015-pass-2-orchestrator"
-    recent_action: "Amended the directive for pass 2, the skilled-bot names"
-    next_safe_action: "Execute pass 2 against the completion criteria"
+    recent_action: "Closed pass 2 with every criterion met"
+    next_safe_action: "Merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "018-plan-goal-015"
       parent_session_id: null
-    completion_pct: 90
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -69,7 +69,7 @@ Frozen choices. Changing one is an amendment.
 - [x] `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `3`, `node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` exits 0, `(cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts)` exits 0, and `node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/system-skilled-bots | rg -c '^OK: parent-skill-check'` prints `1`.
 - [x] `for s in codex/sync-prompts pi/sync-prompts-pi dsh/sync-prompts-dsh vibe/sync-prompts-vibe dsh/sync-skills-dsh vibe/sync-skills-vibe runtime-mirrors/sync-runtime-mirrors; do node .skilled/skills/system-spec-kit/runtime/cli/$s.cjs --check >/dev/null 2>&1 || echo "drift $s"; done; node .skilled/bin/compiled-route-sync.cjs --check >/dev/null 2>&1 || echo 'drift compiled-routes'` prints nothing. This is a regression guard that passes today and must still pass.
 - [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`, `python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-bots/INSTALL-GUIDE.md --type install_guide && python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-bots/USER-GUIDE.md --type readme` exits 0, and `(cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck)` exits 0 with 829 tests passed.
-- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/evidence/review.md` prints at least `2`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/evidence/review.md` prints nothing, and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/acceptance-criteria.md` prints nothing.
+- [x] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/evidence/review.md` prints at least `2`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/evidence/review.md` prints nothing, and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -88,7 +88,7 @@ and findings belong here.
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename` prints `RESULT: PASSED (5/5 checks)` |
 | Depends on | Done | 018.017 merged as `aa8a3bbb016`, and 017 as `e96dc2fa237` |
 | Build | Done for both passes | Pass 1 landed in `be2f1dea184` and merged at `bd3433033ee`. Pass 2 built on `8081b58630f`: 93 Vibe deepseek-flash workers, one file each, all `finished`, then the generators |
-| Acceptance criteria | In progress | Every row reads `Met` or `Waived` except AC-022. The pass 2 review returned `revise`, both findings are fixed in `2b656d78758` and `18c9964c540`, and criterion 7 waits on the Fable re-read of those commits |
+| Acceptance criteria | Done | Every row reads `Met`, and AC-001 reads `Waived` against ADR-001. The pass 2 review findings are fixed in `2b656d78758`, `18c9964c540` and `a7d70d6c04d`, and the third Fable round passed with 0 findings |
 | Goal amended for pass 2 | Done | The operator chose option B on 2026-11-30: "B) Folders and mode ids". Criteria 2, 3, 6 and 7 are rewritten and unchecked until pass 2 verifies them |
 | Criterion 1 amended after the pass 2 review | Done | Fable's pass 2 review found the label `/BOTS:AUTHOR` in `assets/architecture-map.html`. The first `rg` of criterion 1 now takes `-i`, so an uppercase label is caught |
 | Criterion 1 amended after the pass 2 re-read | Done | The Fable re-read found "Author owns that." in `skilled-bot-execution/SKILL.md`. The third `rg` of criterion 1 now also matches `\bAuthor owns\b` |

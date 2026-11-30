@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename"
     last_updated_at: "2026-11-29T18:41:10Z"
     last_updated_by: "018-plan-writer"
-    recent_action: "Authored the acceptance criteria for this packet"
-    next_safe_action: "Meet, waive or supersede the open criteria"
+    recent_action: "Closed pass 2 with every row Met or Waived"
+    next_safe_action: "Merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-015-create-mode-rename"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -38,7 +38,7 @@ _memory:
 
 **Packet:** `system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename`
 **Level:** 2
-**Status:** In Progress
+**Status:** Complete
 **Date:** 2026-11-29
 <!-- /ANCHOR:metadata -->
 
@@ -85,7 +85,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-019 | REQ-016 | Given pass 1's surfaces, When their checks re-run, Then none regresses | AC-003's `ls` exits 0, AC-007's checks pass, V-008 prints `1`, `cd $RT && npm test` passes 829 of 829 and `cd $RT && npm run typecheck` exits 0 | Met | - |
 | AC-020 | REQ-017 | Given the playbook and guides, When validated, Then they pass | AC-011's validator prints `PASS` with `scenarios=58` and `violations=0`, and AC-010's guide validators exit 0 | Met | - |
 | AC-021 | REQ-018 | Given the Draft siblings and the 018 parent, When searched, Then none names an old packet path | V-020 below prints nothing | Met | - |
-| AC-022 | Gate | Given the pass 2 diff, When Fable medium reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
+| AC-022 | Gate | Given the pass 2 diff, When Fable medium reads it, Then it records a pass and no open failure | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Met | - |
 | AC-023 | Gate | Given the goal, When `check-goal.cjs` runs on this folder and on the 018 parent, Then both pass | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs $F` and `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs $N` each print `RESULT: PASSED (5/5 checks)` | Met | - |
 
 AC-002 to AC-013 were observed at `bd3433033ee`, the pass 1 merge, after its review fixes. Pass 2 renames the packet folders, the mode ids and the skill links, so AC-004's `create run schedule status` and `ls $SK/bots-create/SKILL.md`, AC-006's `"workflowMode":"create"` and AC-009's `.dsh/skills/bots-create` and `.vibe/skills/bots-create` links name pass 1 values. AC-015 to AC-018 check those surfaces now.
@@ -116,6 +116,7 @@ Pass 2 evidence observed on 2026-11-30 in the worktree, before the review:
 - AC-020: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`, and both guide validators exit 0.
 - AC-021: V-020 prints nothing.
 - AC-023: `check-goal.cjs` prints `RESULT: PASSED (5/5 checks)` on this folder and on the 018 parent, which reports `packet_budget=ok` at 3997 characters.
+- AC-022: `evidence/review.md` holds 2 rows that end `| fable | medium | pass |`, pass 1's whole-diff row and the third-round re-read of `a7d70d6c04d`, and `rg -c '\| fail \|$'` on it prints nothing.
 
 **V-005.** The clean-rename check over the repository, which prints nothing when no file outside a changelog names the old mode and no file name holds `bots-author`.
 
@@ -208,7 +209,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-Pass 2 reopened this child. Every row except AC-022 reads `Met`, and AC-001 is `Waived` against ADR-001. AC-022 is open: the pass 2 review returned `revise` with 1 P1 and 1 P2, both are fixed in `2b656d78758` and `18c9964c540`, and the Fable medium re-read of those two commits that Z3 and Z6 ask for has not run.
+Every row is `Met`, and AC-001 is `Waived` against ADR-001. Pass 2's review returned `revise` with 1 P1 and 1 P2, a second round found one more P1, and all three are fixed in `2b656d78758`, `18c9964c540` and `a7d70d6c04d`. The third round passed with 0 findings.
 <!-- /ANCHOR:closure -->

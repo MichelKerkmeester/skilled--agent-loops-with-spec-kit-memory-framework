@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename"
     last_updated_at: "2026-11-29T18:41:10Z"
     last_updated_by: "018-plan-writer"
-    recent_action: "Wrote the task list"
-    next_safe_action: "Start W1 once 017 has merged"
+    recent_action: "Closed pass 2, every task done"
+    next_safe_action: "Merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "018-plan-tasks-015"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -103,7 +103,7 @@ The operator chose scope B on 2026-11-30: "B) Folders and mode ids". Each packet
 - [x] T015 [W2] [P] One Vibe worker per file for the plans of 005, 006 and 014 and the 018 parent `spec.md`, path and name text only. Verify: V-020 prints nothing.
 - [x] Z5 Fable 5.2 medium, one pass over `git diff <Base2>..HEAD`, adding rows to `evidence/review.md`. Verify: AC-022.
 - [x] Z6 Vibe fix workers, one commit per finding, as Z3. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z7 Orchestrator: gates, acceptance rows and the "Pass 2" section of `implementation-summary.md`. Verify: AC-013 and AC-023.
+- [x] Z7 Orchestrator: gates, acceptance rows and the "Pass 2" section of `implementation-summary.md`. Verify: AC-013 and AC-023.
 
 | Wave | Workers | Tasks |
 |---|---|---|
@@ -254,9 +254,9 @@ Some checks below pass before the build by design. A doc guard reads this folder
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 22 | 10 of 10 done for pass 1, 11 of 12 done for pass 2, Z7 waits on the Fable re-read of the two fix commits |
+| Tasks | 22 | 10 of 10 done for pass 1, 12 of 12 done for pass 2 |
 | REQ rows | 18 | 18 of 18 done |
-| Acceptance rows | 23 | 22 Met or Waived, AC-022 open until Fable re-reads the two fix commits |
+| Acceptance rows | 23 | 22 Met and 1 Waived |
 
 **Verification Date**: 2026-11-30
 <!-- /ANCHOR:summary -->
