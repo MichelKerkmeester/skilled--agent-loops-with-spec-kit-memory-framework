@@ -1,5 +1,5 @@
 {
-  "manifestHash": "a2dddd14f7825020dff0b76b30bced295fe03ee26a87b1016539e300af2c3d0a",
+  "manifestHash": "7de7e58f85635b3df6ca8c20985bc3e9fec3175ddcd229d0e127b41263832bcf",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -2446,6 +2446,9 @@
     ],
     "008 spec memory playbook run": [
       "008 spec-memory playbook run"
+    ],
+    "008 specloop learnings research operator decisions": [
+      "008-specloop-learnings-research operator decisions"
     ],
     "008 summary": [
       "008 summary"

@@ -1,5 +1,5 @@
 {
-  "corpusHash": "0e4712d9c008bd8d355650e8139f1022dce2ad9779c2da0369ce395918448585",
+  "corpusHash": "f9c06a4389d472135203fa088d92e16a320ddf32f58d2aacea145249df394a45",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30171,
+  "includedPathCount": 30172,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -29716,6 +29716,7 @@
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/plan.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/spec.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist/tasks.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/decision-record.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/implementation-summary.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/plan.md",
     "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/research/research.md",
@@ -30203,7 +30204,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "a2dddd14f7825020dff0b76b30bced295fe03ee26a87b1016539e300af2c3d0a",
+  "manifestHash": "7de7e58f85635b3df6ca8c20985bc3e9fec3175ddcd229d0e127b41263832bcf",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
