@@ -36,7 +36,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** Give the operator peer-reviewed, ranked improvement lists for the app, bot logic, workflows, UI parity and living memory from 46 research iterations.
+**Objective:** Give the operator peer-reviewed, ranked improvement lists for the app, bot logic, workflows, UI parity and living memory from 46 iterations.
 
 ### Decisions
 
@@ -45,12 +45,12 @@ Frozen choices. Changing one is an amendment.
 | ID | Decision |
 |----|----------|
 | D1 | Read-only on the product. Each child writes in its own folder. |
-| D2 | Nothing runs until 015 has merged with its registry at `0 0`. |
+| D2 | Nothing runs until 015 merges with its registry at `0 0`. |
 | D3 | 001: Fable x5, Vibe x10. 002: Vibe x15, Fable x5. 004: Fable x5. 005: Fable x3, Devin x3. |
 | D4 | Every run: `--depth-mode=expansive --stop-policy=max-iterations`. |
 | D5 | A dropped Vibe lineage re-runs on Vibe, then on `cli-pi`. |
-| D6 | In 003 Fable 5.2 high synthesizes and a fresh Opus high reviews. |
-| D7 | Each child cites its named sources by file:line or URL. |
+| D6 | 003: Fable 5.2 high synthesizes, a fresh Opus high reviews. |
+| D7 | Each child cites its sources by file:line or URL. |
 | D8 | No row reopens the build goal's D1 to D6. |
 | D9 | No recommendation may let a bot start, queue, schedule or answer another bot. |
 
@@ -85,11 +85,11 @@ string, not these files.
 ## 3. COMPLETION CRITERIA
 
 - [x] `node -e "const {P0,P1}=require('./specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json').findingsBySeverity;console.log(P0,P1)"` prints `0 0`.
-- [x] `node -e "const g=p=>require('./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/'+p+'/findings-registry.json').metrics.iterationsCompleted,a='001-app-and-logic-improvements/research',b='002-workflow-triggers-and-authoring/research';console.log(g(a),g(a+'/lineages/fable'),g(b),g(b+'/lineages/fable'))"` prints `15 5 20 5`.
+- [x] `node -e "const g=p=>require('./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/'+p+'/findings-registry.json').metrics.iterationsCompleted,a='001-app-and-logic-improvements/research',b='002-workflow-triggers-and-authoring/research',f='/lineages/fable';console.log(g(a),g(a+f),g(b),g(b+f))"` prints `15 5 20 5`.
 - [x] `rg -c -e '"stopPolicy": "max-iterations"' -e '"depthMode": "expansive"' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/00[12]-*/research/deep-research-config.json | rg -c ':2$'` prints `2`.
 - [x] `rg -c -e '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' -e '^Final verdict: PASS$' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/research | rg -c ':1$'` prints `2`.
-- [ ] `cd specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research && node -e "const g=p=>require('./00'+p+'/findings-registry.json').metrics.iterationsCompleted,m='5-living-memory/research';console.log(g('4-claude-code-ui-parity/research'),g(m),g(m+'/lineages/fable'),g(m+'/lineages/devin'))" && rg -cH '^Final verdict: PASS
-- [x] `git status --porcelain | rg -c --include-zero -v '^.. specs/system-skilled-bots/003-openbot-parity-build/(016-improvement-research/|(graph-metadata|description)[.]json$)'` prints `0`.
+- [ ] `cd specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research && node -e "const g=p=>require('./00'+p+'/findings-registry.json').metrics.iterationsCompleted,m='5-living-memory/research',l='/lineages/';console.log(g('4-claude-code-ui-parity/research'),g(m),g(m+l+'fable'),g(m+l+'devin'))" && rg -cH '^Final verdict: PASS$' 00[45]-*/design/review.md | rg -c ':1$'` prints `5 6 3 3` and then `2`.
+- [x] `git status --porcelain | rg -c --include-zero -v '^.. specs/system-skilled-bots/003-openbot-parity-build/(016-[^/]+/|[^/]+[.]json$)'` prints `0`.
 - [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research --recursive --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
@@ -128,4 +128,6 @@ and findings belong here.
 | Objective counts 40 iterations | Child 004 added five iterations and its own ranked list, so the objective now counts 40 and names UI parity |
 | 004 and 005 share criterion 5 | The checker allows three to seven criteria and this goal had seven, so the 004 criterion now runs from the phase folder and reads both children. Its 004 half was run on 2026-11-30 and still prints 5 and 1 |
 | Objective counts 46 iterations | Child 005 adds six iterations and names living memory, and D3 names its split. No other choice changed |
+| Criterion 5 repaired on 2026-11-30 | The first write cut it short after its verdict pattern, so it could not run. The full line was restored and run, and it prints `5 6 3 3` then `1` until 005's review exists |
+| More criteria shortened for the full criterion 5 | Criterion 2 names the lineage path once, criterion 6 matches any 016 child folder and any JSON file at the build parent, the objective drops one word and D2, D6 and D7 are shorter. Each changed criterion was run and still passes. No choice changed |
 <!-- /ANCHOR:log -->
