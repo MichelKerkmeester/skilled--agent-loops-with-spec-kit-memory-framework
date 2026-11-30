@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot-check.cjs"
   - "check bot definitions"
   - "/doctor:bots"
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # Definition checker (bot-check.cjs)
@@ -40,15 +40,18 @@ The checker only reads. `/doctor:bots` runs it and reports each failed invariant
 | `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` | Shared | The definition predicates the checker imports |
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Shared | The routine parser and the 15-minute floor the checker applies |
 | `.skilled/skills/system-skilled-bots/runtime/lib/skills.ts` | Shared | The skills loader and the per-skill and list byte caps |
+| `.skilled/skills/system-skilled-bots/runtime/lib/workflow.ts` | Shared | The workflow file reader and the cross-file step check the checker runs |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts` | Vitest | One defect fixture per hard invariant, the three clean fixtures and a folder that differs from its id |
+| `.skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts` | Vitest | One defect fixture per hard invariant, the four clean fixtures and a folder that differs from its id |
+| `.skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts` | Vitest | The workflow file shape, the step check and the `bots workflow check` verb |
 | `.skilled/skills/system-skilled-bots/scripts/fixtures/clean` | Fixture | A repository whose bots pass every invariant |
 | `.skilled/skills/system-skilled-bots/scripts/fixtures/routine-clean` | Fixture | A clean repository with two routine bots and one plain bot, the base each routine defect copies |
 | `.skilled/skills/system-skilled-bots/scripts/fixtures/skills-clean` | Fixture | A clean repository with one `skills` line naming a real skill, the clean case the skills test runs |
+| `.skilled/skills/system-skilled-bots/scripts/fixtures/workflow-clean` | Fixture | A clean repository with two bots and one workflow file, the base each workflow defect copies |
 | `.skilled/skills/system-skilled-bots/scripts/fixtures/isolation-undeclared` | Fixture | A defect fixture for the undeclared isolation invariant |
 
 ---
