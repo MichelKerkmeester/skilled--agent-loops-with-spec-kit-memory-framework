@@ -2528,8 +2528,8 @@ fn chat_marker_rows(rows: usize) -> usize {
 /// fit, whole messages are dropped from the top and the marker and a blank take their place, so
 /// no message is drawn without its label. While the window is scrolled up the marker for the
 /// messages below it takes its last row, under a blank row when there is room for one. A window
-/// with three rows or fewer for messages spends them on transcript lines alone and ends on a
-/// message text line, so a short window never draws a label or a blank without text. The scroll
+/// that does not fit its lines and is either short, three rows or fewer for messages, or scrolled
+/// ends on a message text line, so it never draws a label or a blank without text. The scroll
 /// stops where the first line reaches the top of the window, and a transcript that fits its window
 /// whole does not scroll at all.
 pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
@@ -2542,9 +2542,20 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
         len.saturating_sub(rows.saturating_sub(marker))
     };
     let scroll = state.chat_view.scroll_from_bottom.min(limit);
-    let end = len - scroll;
     let tail = if scroll > 0 { marker } else { 0 };
     let room = rows - tail;
+    let mut end = len - scroll;
+    if len > rows && (room <= 3 || scroll > 0) {
+        let first = lines
+            .iter()
+            .position(|line| matches!(line, ChatLine::Text(_)));
+        if let Some(first) = first {
+            end = lines[..end]
+                .iter()
+                .rposition(|line| matches!(line, ChatLine::Text(_)))
+                .map_or(first + 1, |at| at + 1);
+        }
+    }
     let labels: Vec<usize> = lines
         .iter()
         .enumerate()
@@ -2554,20 +2565,7 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     let before: Vec<usize> = labels.iter().copied().filter(|at| *at < end).collect();
     let dropped = |at: usize| before.iter().filter(|label| **label < at).count();
     let (mut window, stop) = if room <= 3 && len > rows {
-        let first = lines
-            .iter()
-            .position(|line| matches!(line, ChatLine::Text(_)));
-        match first {
-            Some(first) => {
-                let at = lines[..end]
-                    .iter()
-                    .rposition(|line| matches!(line, ChatLine::Text(_)))
-                    .unwrap_or(first);
-                let stop = at + 1;
-                (lines[stop.saturating_sub(room)..stop].to_vec(), stop)
-            }
-            None => (lines[end - room..end].to_vec(), end),
-        }
+        (lines[end.saturating_sub(room)..end].to_vec(), end)
     } else if end <= room {
         (lines[..end].to_vec(), end)
     } else if let Some(at) = before.iter().copied().find(|at| 2 + (end - at) <= room) {
