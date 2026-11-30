@@ -1,0 +1,89 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Recipe Gate Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Every shipped recipe is filled with its sample values in a temp checkout
+// and the definition checker runs on the result, so a broken recipe fails
+// here rather than in an operator's repository.
+
+import { spawnSync } from 'node:child_process';
+import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+import { afterEach, describe, expect, it } from 'vitest';
+
+import { cleanupTemp, isolatedEnv, tempDir } from './support.js';
+
+const SCRIPTS = resolve(import.meta.dirname, '..', '..', 'scripts');
+const HELPER = join(SCRIPTS, 'recipe-instantiate.cjs');
+const RECIPES = resolve(import.meta.dirname, '..', '..', 'assets', 'recipes');
+const SHIPPED = ['artifact-hand-off', 'ci-queue-worker', 'commit-reviewer', 'nightly-report', 'review-then-fix'];
+
+interface Run {
+  lines: string[];
+  status: number | null;
+  stdout: string;
+}
+
+/** Run the helper as an operator would, with an environment that hides this checkout's own git settings. */
+function run(...args: string[]): Run {
+  const result = spawnSync(process.execPath, [HELPER, ...args], { encoding: 'utf8', env: isolatedEnv() });
+  return { lines: result.stdout.split('\n').filter((line) => line !== ''), status: result.status, stdout: result.stdout };
+}
+
+afterEach(() => cleanupTemp());
+
+describe('WF-13 every shipped recipe passes the checker', () => {
+  it('ships the five recipes, each with BOT.md and recipe.json', () => {
+    for (const name of SHIPPED) {
+      expect(existsSync(join(RECIPES, name, 'BOT.md')), name).toBe(true);
+      expect(existsSync(join(RECIPES, name, 'recipe.json')), name).toBe(true);
+    }
+  }, 120_000);
+
+  it('fills every shipped recipe with its samples and the checker passes each one', () => {
+    const result = run('--check');
+    expect(result.status).toBe(0);
+    for (const name of SHIPPED) expect(result.lines, name).toContain(`PASS: ${name}`);
+    expect(result.lines.filter((line) => line.startsWith('FAIL: '))).toEqual([]);
+  }, 120_000);
+
+  it('writes a copy that keeps the origin comment and prints the operator commands', () => {
+    const checkout = tempDir();
+    const result = run('commit-reviewer', checkout, '--param', 'bot_id=review-bot');
+    expect(result.status).toBe(0);
+
+    const bot = readFileSync(join(checkout, 'bots', 'review-bot', 'BOT.md'), 'utf8');
+    expect(bot).toContain('# Origin: recipe commit-reviewer 1.0.0.0 ');
+    expect(bot).toContain('id: review-bot');
+    expect(bot).not.toContain('{{');
+    expect(bot).not.toContain('assets/recipes');
+
+    expect(result.lines).toContain('COMMAND: bots secret set github-token');
+    expect(result.lines).toContain('COMMAND: bots schedule install review-bot');
+  }, 120_000);
+
+  it('refuses to fill a recipe when a required value is missing', () => {
+    const checkout = tempDir();
+    const result = run('nightly-report', checkout);
+    expect(result.status).toBe(2);
+    expect(result.stdout).toContain('FAIL: nightly-report: parameter-missing: bot_id');
+    expect(existsSync(join(checkout, 'bots'))).toBe(false);
+  }, 120_000);
+});
+
+describe('WF-13 unknown key fails the gate and names the recipe', () => {
+  it('fails only the recipe whose BOT.md carries an unknown frontmatter key', () => {
+    const copy = tempDir();
+    cpSync(RECIPES, copy, { recursive: true });
+    const bot = join(copy, 'artifact-hand-off', 'BOT.md');
+    writeFileSync(bot, readFileSync(bot, 'utf8').replace('id: {{bot_id}}\n', 'id: {{bot_id}}\nbogus_key: true\n'));
+
+    const result = run('--check', '--recipes-dir', copy);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toMatch(/^FAIL: artifact-hand-off: definition\.unknown-key: .*bogus_key/m);
+    for (const name of SHIPPED.filter((entry) => entry !== 'artifact-hand-off')) {
+      expect(result.lines, name).toContain(`PASS: ${name}`);
+    }
+  }, 120_000);
+});

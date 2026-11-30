@@ -7,8 +7,9 @@ trigger_phrases:
   - "bot runner capabilities"
   - "bots cli inventory"
   - "feature catalog"
+  - "recipe gallery"
 last_updated: "2026-11-28"
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -88,6 +89,22 @@ Audits a repository's bots/ folder read-only with the runtime's own predicates a
 #### Source Files
 
 See [`definition/definition-checker.md`](definition/definition-checker.md) for the invariant list, output format and exit codes, with full implementation and test file listings.
+
+---
+
+### Recipe gallery
+
+#### Description
+
+Ships five BOT.md recipes that run on today's runtime, which /bots:create copies into a new bot with --recipe.
+
+#### Current Reality
+
+Five recipes ship under `assets/recipes/`: `nightly-report` (a cron report), `commit-reviewer` (a cron review of new commits that reads a vault token), `ci-queue-worker` (a queue bot CI feeds), `review-then-fix` (a manual bot that asks before it fixes) and `artifact-hand-off` (a queue bot gated by a precheck on a file an earlier step writes). Each folder holds a `BOT.md` with an origin comment and a `recipe.json` whose parameters are `{name, prompt, required}`. A recipe is copied when a bot is created, so no `BOT.md` points at one. The create route prints the recipe's operator commands and runs none. `scripts/recipe-instantiate.cjs --check` fills every recipe with its samples and runs the definition checker on each, and `runtime/tests/recipe-gate.vitest.ts` runs that gate in the suite.
+
+#### Source Files
+
+See [`../assets/recipes/README.md`](../assets/recipes/README.md) for the recipes, their format and the gate.
 
 ---
 

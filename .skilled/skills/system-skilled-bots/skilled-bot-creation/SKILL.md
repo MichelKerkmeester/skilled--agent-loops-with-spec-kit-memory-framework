@@ -1,13 +1,13 @@
 ---
 name: skilled-bot-creation
-description: "Create mode of system-skilled-bots: write or edit a BOT.md from the shipped template. /doctor:bots runs the definition check."
+description: "Create mode of system-skilled-bots: write or edit a BOT.md from the shipped template or a recipe. /doctor:bots runs the definition check."
 allowed-tools: [Read, Write, Edit, Grep, Glob]
 version: 1.0.0.0
 ---
 
 # Bots Create
 
-The create mode of the `system-skilled-bots` hub. It writes or edits one `BOT.md` under a repository's `bots/` folder from the shipped template. The mode grants no Bash, so the definition checker does not run here: `/doctor:bots` runs it read-only over the whole `bots/` folder once the file is written.
+The create mode of the `system-skilled-bots` hub. It can also start a new bot from one of the recipes in `../assets/recipes/`. It writes or edits one `BOT.md` under a repository's `bots/` folder from the shipped template. The mode grants no Bash, so the definition checker does not run here: `/doctor:bots` runs it read-only over the whole `bots/` folder once the file is written.
 
 ---
 
@@ -16,6 +16,7 @@ The create mode of the `system-skilled-bots` hub. It writes or edits one `BOT.md
 Use this packet when the `system-skilled-bots` hub selects the `skilled-bot-creation` mode, or when `/bots:create` names it.
 
 - A request to write a new bot, or to change an existing bot's trigger, runtime, budget, isolation or delivery.
+- A request to make a workflow, a loop or a bot from a recipe, such as a nightly report, a commit reviewer or a CI queue worker.
 - A checker failure on a `BOT.md` that needs its field fixed. The fix is made here, and the re-check runs under `/doctor:bots`.
 
 ### When NOT to Use
@@ -47,8 +48,9 @@ The machine router, its intent signals and its resource map live in
 
 1. Confirm the bot id and the target repository. The id is lowercase letters, digits and hyphens.
 2. Copy `../assets/bot-template.txt` to `bots/<id>/BOT.md`, or open the existing file, and fill the fields the request names.
-3. Write the standing instructions in the body. An empty body fails the check.
-4. Report the file path and the fields you set. Name `/doctor:bots` as the next step, which runs the definition checker read-only over the repository.
+3. With a recipe, copy `../assets/recipes/<name>/BOT.md` to a new `bots/<id>/BOT.md` instead. Fill every {{parameter}} token from the values the request names or the recipe's `recipe.json` asks for, and keep the origin comment. Once the file is written, print the recipe's operator commands and run none of them.
+4. Write the standing instructions in the body. An empty body fails the check.
+5. Report the file path and the fields you set. Name `/doctor:bots` as the next step, which runs the definition checker read-only over the repository.
 
 ---
 
@@ -56,7 +58,7 @@ The machine router, its intent signals and its resource map live in
 
 ### ALWAYS
 
-- Start from the shipped template, never from memory.
+- Start from the shipped template or a shipped recipe, never from memory.
 - Name the invariant id of any field the request asks you to change, so the re-check can be read against it.
 
 ### NEVER
@@ -64,6 +66,7 @@ The machine router, its intent signals and its resource map live in
 - Never restate a field rule the runtime owns.
 - Never run, schedule or install the bot from this mode.
 - Never run the checker from this mode, because it grants no Bash.
+- Never run the operator commands a recipe lists. Print them for the operator.
 
 ### ESCALATE IF
 
@@ -76,6 +79,7 @@ The machine router, its intent signals and its resource map live in
 
 - [`ROUTER.md`](./ROUTER.md): this packet's machine router.
 - [`references/bot-definition.md`](./references/bot-definition.md): the create verbs and their contract.
+- [`../assets/recipes/README.md`](../assets/recipes/README.md): the recipe gallery and the recipe format.
 - [`README.md`](./README.md): packet overview.
 - `../mode-registry.json`: authoritative packet registration.
 - `../hub-router.json`: parent routing policy.
@@ -85,6 +89,7 @@ The machine router, its intent signals and its resource map live in
 ## 6. SUCCESS CRITERIA
 
 - `bots/<id>/BOT.md` exists with every field the request named, and the report names `/doctor:bots` as the check that follows.
+- With a recipe, the report ends with the recipe's operator commands, filled and not run.
 
 ---
 

@@ -50,7 +50,7 @@
       "keywords": ["system-skilled-bots", "headless bot", "headless bots", "file-defined bot", "bots/config.json"]
     },
     "skilled-bot-creation-aliases": {
-      "keywords": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot", "apps a bot may reach"]
+      "keywords": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot", "apps a bot may reach", "make a workflow", "build a workflow", "create a workflow", "bot workflow", "make a loop", "build a loop", "bot loop", "bot recipe", "from a recipe", "recipe gallery", "trigger a bot when", "bot that triggers when"]
     },
     "skilled-bot-creation-workflow": {
       "keywords": ["bot.md", "new bot", "bots:create", "bot template"]
