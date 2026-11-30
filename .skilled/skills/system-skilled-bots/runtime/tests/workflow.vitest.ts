@@ -87,6 +87,8 @@ describe('WF-03 workflow file shape', () => {
       parseWorkflow('what: x\nsteps:\n  - {id: A_1, bot: b}', 'w'),
       parseWorkflow('what: x\nsteps:\n  - {id: a, bot: b, needs: [1]}', 'w'),
       parseWorkflow('what: x\nsteps:\n  - {id: a, bot: b, precheck: 5}', 'w'),
+      parseWorkflow('', 'w'),
+      parseWorkflow('just text', 'w'),
     ];
     for (const result of cases) {
       expect(result).toMatchObject({ ok: false, reason: 'file-invalid' });
@@ -180,6 +182,21 @@ describe('WF-03 workflow file shape', () => {
     expect(broken.stdout).toContain('FAIL: workflow.file-invalid: ');
   });
 
+  it('refuses a workflow subverb other than check', () => {
+    const run = spawnSync(process.execPath, [BOTS_CLI, 'workflow', 'lint'], { encoding: 'utf8' });
+    expect(run.status).toBe(2);
+    expect(run.stderr.startsWith('bots: workflow needs check')).toBe(true);
+  });
+
+  it('prints a quarantined event as WARN and still exits 0', () => {
+    const stateRoot = tempDir('bots-workflow-state-');
+    const quarantine = identityStatePaths(stateRoot, 'local/tool').requests.quarantine;
+    mkdirSync(quarantine, { recursive: true });
+    writeFileSync(join(quarantine, 'rq-1.json'), '{"source":"clickup"}');
+    const run = workflowCheck('workflow-clean', [], { SKILLED_BOTS_STATE_ROOT: stateRoot });
+    expect(run.status).toBe(0);
+    expect(run.stdout).toContain('WARN: workflow.quarantined-events: ');
+  });
 });
 
 describe('WF-05 step precheck', () => {
