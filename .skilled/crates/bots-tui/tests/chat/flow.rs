@@ -784,6 +784,41 @@ fn ui_12_a_short_window_keeps_the_working_line() {
     );
 }
 
+/// A four-row and a five-row window keep the working line while a send is in flight, rather than
+/// spending their rows on the message text above it.
+#[test]
+fn ui_12_a_four_and_five_row_window_keeps_the_working_line() {
+    for rows in [16, 17] {
+        let mut state = chat_state(80, rows);
+        assert_eq!(
+            state.chat.rows.messages.len(),
+            4,
+            "the transcript holds four messages at 80x{rows}"
+        );
+        state.chat_view.mode = ChatMode::Typing;
+        for c in "ping".chars() {
+            update(&mut state, Msg::Key(Key::Char(c)));
+        }
+        let effects = update(&mut state, Msg::Key(Key::Enter));
+        assert!(
+            effects
+                .iter()
+                .any(|effect| matches!(effect, Effect::ChatSend { .. })),
+            "the send is out at 80x{rows}: {effects:?}"
+        );
+        assert!(
+            state.chat_view.sending.is_some(),
+            "the send is in flight at 80x{rows}"
+        );
+
+        let drawn = draw_frame(&state, 80, rows);
+        assert!(
+            drawn.iter().any(|row| row.contains("working")),
+            "no row draws the working line at 80x{rows}: {drawn:#?}"
+        );
+    }
+}
+
 /// A transcript of ten messages, alternating human and bot, each with its own short text.
 fn ten_messages() -> Transcript {
     let messages = (1..=10)

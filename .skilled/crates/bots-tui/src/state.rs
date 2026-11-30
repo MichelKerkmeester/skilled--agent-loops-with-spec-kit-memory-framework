@@ -2530,8 +2530,9 @@ fn chat_marker_rows(rows: usize) -> usize {
 /// messages below it takes its last row, under a blank row when there is room for one. A window
 /// that does not fit its lines and is either short, three rows or fewer for messages, or scrolled
 /// ends on a message text line, a working line or a stale note, so it never ends on a label or a
-/// blank. The scroll stops where the first line reaches the top of the window, and a transcript
-/// that fits its window whole does not scroll at all.
+/// blank. A window whose cut would drop only status lines draws its last lines instead. The scroll
+/// stops where the first line reaches the top of the window, and a transcript that fits its window
+/// whole does not scroll at all.
 pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     let lines = chat_lines(state, width);
     let len = lines.len();
@@ -2576,6 +2577,18 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
         let mut window = vec![ChatLine::Earlier(dropped(at)), ChatLine::Blank];
         window.extend(lines[at..end].iter().cloned());
         (window, end)
+    } else if before
+        .last()
+        .copied()
+        .filter(|at| {
+            end - room <= *at
+                && !lines[at + room - 2..end]
+                    .iter()
+                    .any(|line| matches!(line, ChatLine::Text(_)))
+        })
+        .is_some()
+    {
+        (lines[end - room..end].to_vec(), end)
     } else if let Some(at) = before.last().copied() {
         let mut window = vec![ChatLine::Earlier(dropped(at)), ChatLine::Blank];
         window.extend(lines[at..at + room - 2].iter().cloned());
