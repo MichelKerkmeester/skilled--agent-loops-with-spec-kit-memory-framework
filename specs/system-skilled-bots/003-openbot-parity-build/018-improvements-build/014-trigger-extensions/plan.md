@@ -235,7 +235,7 @@ W1 cursor ──► W2 cron starts ──► W3 reconcile leg ──► W4 Z1 �
 2. **Wave 2: the cron starts, the installer and the checker** - one wave - CRITICAL
 3. **Wave 3: the reconcile leg** - one wave - CRITICAL
 4. **Wave 4: Z1 the surface sync** - one wave - CRITICAL
-5. **Wave 5: Z2 the review** - one wave - CRITICAL
+5. **Wave 5: Z5 then Z2, the map kept current and the review** - one wave - CRITICAL
 6. **Wave 6: Z3 the fix commits** - one wave - CRITICAL
 7. **Wave 7: Z4 the gates** - one wave - CRITICAL
 

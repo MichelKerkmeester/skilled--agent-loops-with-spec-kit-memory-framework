@@ -261,7 +261,7 @@ Z4 gates
 1. **W1: `conversation.ts`, `bots.cjs` and the tests** - one wave - CRITICAL
 2. **W2: the four crate rows in sequence** - one wave - CRITICAL
 3. **W3: the README key table, the contracts and Z1** - one wave - CRITICAL
-4. **W4: Z2, the Fable review** - one wave - CRITICAL
+4. **W4: Z5 then Z2, the map kept current and the Fable review** - one wave - CRITICAL
 5. **W5: Z3, the fix commits** - one wave - CRITICAL
 6. **W6: Z4, the gates** - one wave - CRITICAL
 

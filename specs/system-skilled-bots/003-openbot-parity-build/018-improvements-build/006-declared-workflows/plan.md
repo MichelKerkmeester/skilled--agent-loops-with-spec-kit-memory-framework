@@ -240,7 +240,7 @@ Z4 gates
 2. **W2: `bot-check.cjs` and the fixtures** - one wave - CRITICAL
 3. **W3: `bots.cjs`, the doctor block and the contracts** - one wave - CRITICAL
 4. **W4: Z1, the surface sync** - one wave - CRITICAL
-5. **W5: Z2, the Fable review** - one wave - CRITICAL
+5. **W5: Z5 then Z2, the map kept current and the Fable review** - one wave - CRITICAL
 6. **W6: Z3, the fix commits** - one wave - CRITICAL
 7. **W7: Z4, the gates** - one wave - CRITICAL
 

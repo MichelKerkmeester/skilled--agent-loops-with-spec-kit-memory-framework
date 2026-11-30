@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 1: trust-gates"
-description: "Built in three waves on Vibe `deepseek-flash` at max: W1 lands the gate, the label and the overlay with three workers, W2 writes the prompt contract with two, and W3 to W5 carry the tail verifies with one worker."
+description: "Built in five waves on Vibe `deepseek-flash` at max: W1 lands the gate, the label and the overlay with three workers, W2 writes the prompt contract with two, and W3 to W5 carry the tail verifies with one worker."
 trigger_phrases:
   - "trust gates plan"
 importance_tier: "normal"

@@ -240,7 +240,7 @@ Each unit merges into `system-skilled-bots` before W25, in file order.
 1. **W1** - one wave - CRITICAL
 2. **W2** - one wave - CRITICAL
 3. **W3** - one wave - CRITICAL
-4. **Z2** - one wave - CRITICAL
+4. **Z5 then Z2** - one wave - CRITICAL
 5. **Z3** - one wave - CRITICAL
 6. **Z4** - one wave - CRITICAL
 

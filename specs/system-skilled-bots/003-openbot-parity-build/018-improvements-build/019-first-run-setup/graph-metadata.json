@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An operator who wants skilled bots working in a repo has no single command to run",
     "created_at": "2026-11-29T20:36:27Z",
-    "last_save_at": "2026-11-29T23:23:37.384Z",
+    "last_save_at": "2026-11-30T01:14:22.812Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,11 +217,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:546778c9d42015b814a3dfcbf57b9f016a596c546bb6374f2d0421405b3ed810",
+    "source_fingerprint": "sha256:7f1b6adf6312165549f200c04e79424c1cac042c45a7037efb2d9a4ef5d97cda",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "dfb500d28c909cbf32e4a2c564be247aaedded7c911ff78dff41d9941e9aa232",
-      "plan.md": "10b9084000e26bdecbb5f56ceca25e945315f7a39927ba34cf4925e78c569e09",
+      "plan.md": "0a2628b71121471cc7c56b2f3e27ffd7f25bbb677319e1d56f654295d0c6c0d8",
       "tasks.md": "ace64dce21bc28869a408df4e4818440f2845395e51e9cb95e966ea29f9e004c",
       "implementation-summary.md": "7c24d1f47b6d714733c9f1a8f49e4797c9dbfb485702569509478061f6cc31ea"
     },

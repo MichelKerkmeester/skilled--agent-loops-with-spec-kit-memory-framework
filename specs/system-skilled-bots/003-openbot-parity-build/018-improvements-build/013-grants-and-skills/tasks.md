@@ -273,7 +273,7 @@ A failed verify gets one retry on the same task, files and verify. A second fail
 <!-- ANCHOR:deploy-ready -->
 ## L3+: Deployment Readiness
 
-- [ ] CHK-028 [P0] The rollback plan in `plan.md` section 7 names its trigger and its procedure: `rg -c -e '^\*\*Trigger\*\*' -e '^\*\*Procedure\*\*' $F/plan.md` prints `2`
+- [ ] CHK-028 [P0] The rollback plan in `plan.md` section 7 names its trigger and its procedure: `rg -c -e '^- \*\*Trigger\*\*' -e '^- \*\*Procedure\*\*' $F/plan.md` prints `2`
 - [ ] CHK-029 [P1] A revert leaves `PAYLOAD_CONTRACT` at 1 and `schemaVersion` at `'2'` (018 D6). This is a regression guard that passes today and must still pass after a revert: `rg -c -e 'PAYLOAD_CONTRACT' -e 'schemaVersion' $P/contracts/records.md` prints at least `1`
 <!-- /ANCHOR:deploy-ready -->
 

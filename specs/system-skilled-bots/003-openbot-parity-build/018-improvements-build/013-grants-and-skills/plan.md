@@ -243,9 +243,9 @@ Each `vt` check prints `1` and `ct io_31_` and `ct ui_30_` each print at least `
 1. **W1 the IO-31 decision record, `skill-proposal.ts` and `skills.ts`** - one wave - CRITICAL
 2. **W2 `answer.ts`, the grant store and the ladder rung** - one wave - CRITICAL
 3. **W3 the grant verbs, the numbered grant option and the contracts** - one wave - CRITICAL
-4. **W4 to W6 the tail, Z2 to Z4** - one wave - CRITICAL
+4. **W4 to W6 the tail, Z5, Z2, Z3 and Z4** - three waves - CRITICAL
 
-**Total Critical Path**: 4 waves
+**Total Critical Path**: 6 waves
 
 **Parallel Opportunities**:
 - T001 and T002 share W1, at 2 workers

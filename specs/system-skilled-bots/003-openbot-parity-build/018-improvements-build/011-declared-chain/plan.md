@@ -232,9 +232,9 @@ Each `vt` check prints `1`. The whole-gate checks the goal names:
 1. **W1 chain reader, approval store and chain fixture** - one wave - CRITICAL
 2. **W2 drain hook, run record and chain tests** - one wave - CRITICAL
 3. **W3 approve verb, contracts and `lib/README.md`** - one wave - CRITICAL
-4. **W4 to W7 the tail, Z1 to Z4** - one wave - CRITICAL
+4. **W4 to W7 the tail, Z1, Z5, Z2, Z3 and Z4** - four waves - CRITICAL
 
-**Total Critical Path**: 4 waves
+**Total Critical Path**: 7 waves
 
 **Parallel Opportunities**:
 - T001, T002 and T003 share W1, at 3 workers

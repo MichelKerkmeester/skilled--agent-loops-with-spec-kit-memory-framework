@@ -226,7 +226,7 @@ Each unit merges into `system-skilled-bots` before W24, in file order.
 1. **W1: the kept-alive job, the lease read, the receipt line and the link warning** - one wave - CRITICAL
 2. **W2: the status line, the CLI JSON and the `cli-channel` tests** - one wave - CRITICAL
 3. **W3: the crate header, both `status.json` copies, the contracts and Z1** - one wave - CRITICAL
-4. **Z2: the Fable review** - one wave - CRITICAL
+4. **Z5 then Z2: the map kept current and the Fable review** - one wave - CRITICAL
 5. **Z3: the fix commits** - one wave - CRITICAL
 6. **Z4: the gates** - one wave - CRITICAL
 

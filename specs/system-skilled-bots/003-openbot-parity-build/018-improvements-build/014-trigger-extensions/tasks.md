@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 14: trigger-extensions"
-description: "Thirteen tasks in four waves: the shared-key decision, the cursor, several cron starts and the reconcile leg."
+description: "Thirteen tasks in three build waves and four tail waves: the shared-key decision, the cursor, several cron starts and the reconcile leg."
 trigger_phrases:
   - "trigger extensions tasks"
 importance_tier: "normal"

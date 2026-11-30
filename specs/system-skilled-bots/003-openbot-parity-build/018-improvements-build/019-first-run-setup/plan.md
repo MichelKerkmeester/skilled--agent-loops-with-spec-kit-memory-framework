@@ -272,7 +272,7 @@ W1 T001 ──► W2 T002-T004 ──► W3 T005-T007 ──► W4 T008-T010, Z1
 2. **W2 build** - one wave - CRITICAL
 3. **W3 the verb and the crate** - one wave - CRITICAL
 4. **W4 doctor routes, contracts and surface sync** - one wave - CRITICAL
-5. **W5 kept current** - one wave - CRITICAL
+5. **W5 Z5, kept current** - one wave - CRITICAL
 6. **Z2 review** - one wave - CRITICAL
 7. **Z3 fix commits** - one wave - CRITICAL
 8. **Z4 close** - one wave - CRITICAL

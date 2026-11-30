@@ -240,7 +240,7 @@ Each unit merges into `system-skilled-bots` before W27, in file order.
 2. **W2: the adapters, the listener, the fixtures and tests and the prune with its config key** - one wave - CRITICAL
 3. **W3: the CLI verb and the `intake` job, the recipe and the contracts** - one wave - CRITICAL
 4. **Z1: the surface sync** - one wave - CRITICAL
-5. **Z2: the Fable review** - one wave - CRITICAL
+5. **Z5 then Z2: the map kept current and the Fable review** - one wave - CRITICAL
 6. **Z3: the fix commits** - one wave - CRITICAL
 7. **Z4: the gates** - one wave - CRITICAL
 
