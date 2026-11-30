@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # Bots Terminal Screen
@@ -246,7 +246,7 @@ The inbox does not use these markers. An item's `state` is `open`, `answered` or
 | Detail rule | `│` | `|` | The column between the list and the detail column at 120 columns or wider |
 | Clip ellipsis | `…` | `...` | The end of any line cut to its width |
 
-Two strings do not follow `--ascii`. The footer separator is always ` · `, and the palette and overlay panels draw their own box from the widget, so their borders stay as they are.
+These strings do not follow `--ascii`. The footer separator is always ` · `, and the palette and overlay panels draw their own box from the widget, so their borders stay as they are. The overlay draws its cursor mark `❯`, the `…` of `Type an answer…`, the `↑n` and `↓n` border counts and the `↑↓ move` footer label the same in both modes.
 
 ### Colour Is Never the Meaning
 
@@ -522,7 +522,8 @@ The chat pane reads a fifth payload, `bots chat --transcript --json --repo <repo
 |-----|-----------|-------|
 | `y` | `approve` | `--scope once` |
 | `n` | `deny` | `--scope deny` |
-| `1` to `9` | The option at that position | `--scope once` |
+| `1` to `9` | The row at that position, which is `approve` on `Approve once` and `deny` on `Deny` | `--scope once`, or `--scope deny` on `Deny` |
+| `Enter` on a list row | The row under the cursor, as its digit sends it | `--scope once`, or `--scope deny` on `Deny` |
 | `Enter` in typing | The typed line | `--scope once` |
 
 The call is `<program> answer --scope <once|deny> --repo <repo> -- <item-id> <text>`. The child runs with stdin null and in its own process group, and the argv never carries `--as`.

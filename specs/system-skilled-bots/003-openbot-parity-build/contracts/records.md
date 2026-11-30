@@ -497,7 +497,7 @@ Sample: `fixtures/channel-queue-entry.json`. Its `text` is the M02 golden of `01
 
 ### Sent record
 
-File: `<identity>/channels/sent/<channel>/<sha256 of the platform message id>.json`, written by `writeSentRecord` before the next chunk is sent, so a platform's later failure report for that id finds its queue entry. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:607] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:617] The provider id is hashed, so no provider id reaches a path. Only the WhatsApp transport writes one, once per chunk. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:976]
+File: `<identity>/channels/sent/<channel>/<sha256 of the platform message id>.json`, written by `writeSentRecord` before the next chunk is sent, so a platform's later failure report for that id finds its queue entry. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:607] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:617] The provider id is hashed, so no provider id reaches a path. Only the WhatsApp transport writes one, once per chunk. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:980]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
