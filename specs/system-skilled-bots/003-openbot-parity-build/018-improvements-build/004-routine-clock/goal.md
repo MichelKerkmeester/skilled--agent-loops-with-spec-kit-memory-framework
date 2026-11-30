@@ -11,7 +11,7 @@ _memory:
     last_updated_at: "2026-11-30T22:10:00Z"
     last_updated_by: "018-004-unit-orchestrator"
     recent_action: "Fixed every round one finding and met every criterion"
-    next_safe_action: "Narrow round two re-review on Opus high, then merge"
+    next_safe_action: "Merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
@@ -80,7 +80,7 @@ and findings belong here.
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock` prints `RESULT: PASSED (5/5 checks)` |
 | Depends on | Done | 018.017 (`e96dc2fa237`) and 018.002 (`ba90ffa9651`) merged before W1. 018.003 was brought in as `d9bae33f707` and 018.006 as `8eda72c9d43` |
-| Build | Done | Built, pre-reviewed on Fable medium and reviewed once on Opus high under Q049, with all eight pre-review and all ten round one findings fixed. `evidence/review.md` holds each finding with its commit and revert proof. A narrow round two on Opus high follows |
+| Build | Done | Built, pre-reviewed on Fable medium and reviewed once on Opus high under Q049, with all eight pre-review and all ten round one findings fixed. `evidence/review.md` holds each finding with its commit and revert proof. The narrow round two on Opus high passed with 1 P2, fixed in `14e291702ae` |
 | Acceptance criteria | Done | Every row of `acceptance-criteria.md` reads `Met` |
 
 ### Deviations and findings

@@ -11,7 +11,7 @@ _memory:
     last_updated_at: "2026-11-30T22:10:00Z"
     last_updated_by: "018-004-unit-orchestrator"
     recent_action: "Fixed every round one finding and closed the unit"
-    next_safe_action: "Narrow round two re-review on Opus high, then merge into system-skilled-bots"
+    next_safe_action: "Merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
@@ -73,7 +73,7 @@ Each routine shows its next fire, last run and missed slots, sends one failure n
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Workers on Vibe, cli-devin and cli-pi wrote every code and doc change from one-change briefs, and the orchestrator verified each result before committing it. Vibe ran the first wave until it answered `402 Vibe budget exhausted`, and every later brief ran on cli-devin or cli-pi in turn. The open-time tasks ran first, the parked tasks ran as 018.003 and 018.006 merged and the surface set reached this unit, and a Fable medium pre-review fixed eight findings in `f3a70cc5728`. Round one ran on Opus 5.5 high under Q049 and returned 1 P1 and 9 P2. Z3 fixed the ten in eleven briefs over three waves of at most four live workers, one commit per finding. `evidence/review.md` holds each finding with its commit and its revert proof.
+Workers on Vibe, cli-devin and cli-pi wrote every code and doc change from one-change briefs, and the orchestrator verified each result before committing it. Vibe ran the first wave until it answered `402 Vibe budget exhausted`, and every later brief ran on cli-devin or cli-pi in turn. The open-time tasks ran first, the parked tasks ran as 018.003 and 018.006 merged and the surface set reached this unit, and a Fable medium pre-review fixed eight findings in `f3a70cc5728`. Round one ran on Opus 5.5 high under Q049 and returned 1 P1 and 9 P2. Z3 fixed the ten in eleven briefs over three waves of at most four live workers, one commit per finding. A narrow round two on Opus high passed with 1 P2, which `14e291702ae` fixed on cli-devin before the merge. `evidence/review.md` holds each finding with its commit and its revert proof.
 
 ### Deviations
 
@@ -140,6 +140,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Close gates after Z3 | `suite-lock.sh $RT npm test` prints `Test Files 60 passed (60)` and `Tests 999 passed (999)`, exit 0, against 995 at `4650d9c4d6b`, the four new tests the whole delta. `npm run typecheck`, `cargo fmt --check` and `cargo clippy --all-targets -D warnings` exit 0. `suite-lock.sh` `cargo test --locked` exits 0 with 10 `test result: ok` lines and no failure. The playbook validator prints `PASS` with `scenarios=58` and `violations=0` |
 | Row checks and bars after Z3 | V-S1 prints `1` with no `no test for` line, 50 passed and 949 skipped. V-S4 prints `3`. `ct io_11_` prints `1` with 2 passed. Each `vt` cell of AC-001 to AC-008 prints `1` |
 | Routing after Z3 | `generate-router-intent-signals.cjs --check --hub system-skilled-bots` prints `RESULT: PASSED` with missing 0 and orphans 0. `compiled-route-sync.cjs --check` prints `all 69 served copies match their authored files`. Both exit 0 |
+| Round two fix | `14e291702ae` counts a queued entry with no notice key as untold. Without its clause the pin 'reads a queued entry the channel queue never took as untold' fails with `expected true to be false`. After it, `suite-lock.sh $RT npm test` prints `Test Files 60 passed (60)` and `Tests 1000 passed (1000)`, exit 0, one test above the 999 after Z3, and `suite-lock.sh $RT npm run typecheck` exits 0. V-S1 reports 51 passed and 949 skipped of 1000. V-S4 prints `3` |
 <!-- /ANCHOR:verification -->
 
 ---
