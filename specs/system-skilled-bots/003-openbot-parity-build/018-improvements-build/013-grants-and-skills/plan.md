@@ -221,7 +221,7 @@ Each `vt` check prints `1` and `ct io_31_` and `ct ui_30_` each print at least `
                                                  │
                                           ┌──────▼───────┐
                                           │  W4 to W6    │
-                                          │ Z2 Z3 Z4     │
+                                          │ Z5 Z2 Z3 Z4  │
                                           └──────────────┘
 ```
 
@@ -232,7 +232,7 @@ Each `vt` check prints `1` and `ct io_31_` and `ct ui_30_` each print at least `
 | Wave 1 | None | The IO-31 decision record with its `**Scope**` row, `skill-proposal.ts`, `skills.ts` and their tests | Wave 2, Wave 3 |
 | Wave 2 | Wave 1 | `answer.ts` and `bots.cjs` for IO-29, the grant store in `state-root.ts`, the ladder rung in `approval-ladder.ts` and `needs-you.ts` with their tests | Wave 3 |
 | Wave 3 | Wave 2 | `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, the numbered grant option in `keys.rs` and `view/overlay.rs` with a crate test, the contracts and Z1 | Wave 4 to 6 |
-| Wave 4 to 6 | Wave 3 | Z2 review, Z3 fix commits, Z4 the gates and `implementation-summary.md` | None |
+| Wave 4 to 6 | Wave 3 | Z5 the map kept current, Z2 review, Z3 fix commits, Z4 the gates and `implementation-summary.md` | None |
 <!-- /ANCHOR:dependency-graph -->
 
 ---

@@ -206,7 +206,7 @@
     ],
     "causal_summary": "A stored answer does not say whether it came from the terminal or a chat, and a memory entry does not name the run that wrote it",
     "created_at": "2026-11-29T18:41:03Z",
-    "last_save_at": "2026-11-30T01:13:55.021Z",
+    "last_save_at": "2026-11-30T01:25:47.871Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,11 +217,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c00fc035a09e9189c3a0818edd11428b643212fcf1ae7509c3b41e845bb0400c",
+    "source_fingerprint": "sha256:73578617c5466162af7297c7e5ba84e2467c07ec1809209c1fce50c0e4e97421",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "327fdf18dc79c060fbad1900f1ef123a5bc738ef5632535bbd4394420e1261f0",
-      "plan.md": "e4ea52eb2b93619096a575df26ec99eabfa42e9a08aef2f7d7ba5d632f8bc986",
+      "plan.md": "409e7dba12faded33689242da95d38ad877b5ea113596a289304a40b8dde0ee1",
       "tasks.md": "e71dfcdae718b726766c17e50515dbe77d255f70694e57c0d810750ef8b001a0",
       "implementation-summary.md": "e8d111d46348a2e45ca7275d50dc0688b30029070d91248215ca61c2204f8b32"
     },

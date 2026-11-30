@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 7: channel-health"
-description: "Built in three build waves and a three-wave tail on Vibe `deepseek-flash`, at most four workers at once: W1 lands the kept-alive job, the lease read, the link warning and the receipt call, W2 the status line and the CLI JSON, W3 the crate header, both `status.json` copies and the contracts, then Z2 to Z4 review and close."
+description: "Built in three build waves and a three-wave tail on Vibe `deepseek-flash`, at most four workers at once: W1 lands the kept-alive job, the lease read, the link warning and the receipt call, W2 the status line and the CLI JSON, W3 the crate header, both `status.json` copies and the contracts, then Z5 and Z2 to Z4 keep the map current, review and close."
 trigger_phrases:
   - "channel health plan"
 importance_tier: "normal"
@@ -201,9 +201,9 @@ Each unit merges into `system-skilled-bots` before W24, in file order.
 ## L3: DEPENDENCY GRAPH
 
 ```
-┌────┐   ┌────┐   ┌────────────────────┐   ┌────┐   ┌────┐   ┌────┐
-│ W1 │──►│ W2 │──►│ W3 with Z1         │──►│ Z2 │──►│ Z3 │──►│ Z4 │
-└────┘   └────┘   └────────────────────┘   └────┘   └────┘   └────┘
+┌────┐   ┌────┐   ┌────────────────────┐   ┌───────┐   ┌────┐   ┌────┐
+│ W1 │──►│ W2 │──►│ W3 with Z1         │──►│ Z5 Z2 │──►│ Z3 │──►│ Z4 │
+└────┘   └────┘   └────────────────────┘   └───────┘   └────┘   └────┘
 ```
 
 ### Dependency Matrix
@@ -212,8 +212,9 @@ Each unit merges into `system-skilled-bots` before W24, in file order.
 |-----------|------------|----------|--------|
 | Wave 1: T001 to T004 | 018.017, 018.001, 018.002 and 018.004 merged | The kept-alive job, the lease read, the receipt line and the group link warning | Wave 2 |
 | Wave 2: T005 and T006 | Wave 1 | The up-since or down line, the `held` and `notApprover` fields and the `cli-channel` tests | Wave 3 |
-| Wave 3: T007, T008 and Z1 | Wave 2 | The crate header, both `status.json` copies, the contracts and the surface sync | Z2 |
-| Z2: the Fable review | Wave 3 | `evidence/review.md` | Z3 |
+| Wave 3: T007, T008 and Z1 | Wave 2 | The crate header, both `status.json` copies, the contracts and the surface sync | Z5 |
+| Z5: the map kept current | Wave 3 | `ARCHITECTURE.md` and `assets/architecture-map.html` with this child's connections moved to built | Z2 |
+| Z2: the Fable review | Z5 | `evidence/review.md` | Z3 |
 | Z3: the fix commits | Z2 | One commit per finding, each with a test that fails when the fix is reverted | Z4 |
 | Z4: the gates | Z3 | The acceptance rows, `implementation-summary.md` and the 018 map status | None |
 <!-- /ANCHOR:dependency-graph -->

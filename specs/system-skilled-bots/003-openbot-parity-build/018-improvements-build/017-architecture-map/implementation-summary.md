@@ -79,7 +79,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 2 | It is numbered 017 but builds first, in W19 alone, and every later wave shifts by one | "First 018 step, kept current (Recommended)". Taking the next free number renames no folder |
 | 3 | `ARCHITECTURE.md` is validated as `readme` | `validate_document.py` lists no architecture class, and on `system-deep-loop/ARCHITECTURE.md` it warns `document_type_fallback` without `--type` and exits 0 with `--type readme` |
 | 4 | Planned connections carry a child slug, not a child number | A number such as `018.010` is a spec id, which the product voice rules keep out of a skill doc |
-| 5 | There is no Z1, Z2 or Z3 | The Opus high review replaces the Fable medium pass, by the operator's answer "Fable high writes, Opus reviews (Recommended)" |
+| 5 | There is no Z1 or Z3 | The Opus high review replaces the Fable medium pass, by the operator's answer "Fable high writes, Opus reviews (Recommended)" |
 | 6 | Z2, a Fable 5.2 medium review of the link lines and the plan-conflict edits, is added | 018's D5 asks for a Fable medium review of each child before it merges, and the Opus high review covers only the two architecture files. An orchestrator auto-decision of 2026-11-29, for operator review |
 | 7 | D9 is deleted | The rename child 015 owns the rename in both architecture files, and in W19 the mode folder is still `bots-author/`, which D5's `path:line` rule must be free to cite (plan review ruling, 2026-11-29) |
 

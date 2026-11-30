@@ -194,7 +194,7 @@ W2 bots.cjs and the CLI tests
 W3 contracts and Z1
   │
   ▼
-Z2 review
+Z5 the map kept current, then Z2 review
   │
   ▼
 Z3 fix commits
@@ -209,8 +209,9 @@ Z4 gates
 |-----------|------------|----------|--------|
 | Wave 1: `installer.ts` and `repo-config.ts` | 018.017 and 017 merged | The named checker refusal, the `skilledTree` key and the `runner.ts` taxonomy check | Wave 2 |
 | Wave 2: `bots.cjs` and the CLI tests | Wave 1 | The printed reason, the failed-read line, the teaching lines, the `--json` error object and the `bots ui` fallback line | Wave 3 |
-| Wave 3: the contracts and Z1 | Wave 2 | The `cli-json.md` and `refusals.md` pages, plus the surface sync | Z2 |
-| Z2: the Fable review | Wave 3 | `evidence/review.md` | Z3 |
+| Wave 3: the contracts and Z1 | Wave 2 | The `cli-json.md` and `refusals.md` pages, plus the surface sync | Z5 |
+| Z5: the map kept current | Wave 3 | `ARCHITECTURE.md` and `assets/architecture-map.html` with this child's connections moved to built | Z2 |
+| Z2: the Fable review | Z5 | `evidence/review.md` | Z3 |
 | Z3: the fix commits | Z2 | One commit per finding, each with a test that fails when the fix is reverted | Z4 |
 | Z4: the gates | Z3 | The acceptance rows, `implementation-summary.md` and the 018 map status | None |
 <!-- /ANCHOR:dependency-graph -->

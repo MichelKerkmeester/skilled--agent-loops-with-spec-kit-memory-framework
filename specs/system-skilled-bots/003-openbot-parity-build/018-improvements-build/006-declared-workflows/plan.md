@@ -209,7 +209,7 @@ W3 bots.cjs, the doctor block and the contracts
 Z1 surface sync
   │
   ▼
-Z2 review
+Z5 the map kept current, then Z2 review
   │
   ▼
 Z3 fix commits
@@ -225,8 +225,9 @@ Z4 gates
 | Wave 1: `workflow.ts`, the event start and the template | 018.017, 018.001, 018.002 and 018.005 merged | The workflow file reader, `event` in `TRIGGER_KINDS`, the event start fields and the step in the template and the reference page | Wave 2 |
 | Wave 2: `bot-check.cjs` and the fixtures | Wave 1 | The `workflow.*` invariant family, seven hard ids with a fixture each and two advisory ids | Wave 3 |
 | Wave 3: `bots.cjs`, the doctor block and the contracts | Wave 2 | `bots workflow check`, the doctor workflow section and the three contract pages | Z1 |
-| Z1: the surface sync | Wave 3 | Every page that quotes a changed line, flag or key | Z2 |
-| Z2: the Fable review | Z1 | `evidence/review.md` | Z3 |
+| Z1: the surface sync | Wave 3 | Every page that quotes a changed line, flag or key | Z5 |
+| Z5: the map kept current | Z1 | `ARCHITECTURE.md` and `assets/architecture-map.html` with this child's connections moved to built | Z2 |
+| Z2: the Fable review | Z5 | `evidence/review.md` | Z3 |
 | Z3: the fix commits | Z2 | One commit per finding, each with a test that fails when the fix is reverted | Z4 |
 | Z4: the gates | Z3 | The acceptance rows, `implementation-summary.md` and the 018 map status | None |
 <!-- /ANCHOR:dependency-graph -->

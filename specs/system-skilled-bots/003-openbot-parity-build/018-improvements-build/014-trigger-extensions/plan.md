@@ -213,7 +213,7 @@ The table lists the edges that reach this child. The 018 plan holds the full map
 ## L3: DEPENDENCY GRAPH
 
 ```
-W1 cursor ──► W2 cron starts ──► W3 reconcile leg ──► W4 Z1 ──► W5 Z2 ──► W6 Z3 ──► W7 Z4
+W1 cursor ──► W2 cron starts ──► W3 reconcile leg ──► W4 Z1 ──► W5 Z5 Z2 ──► W6 Z3 ──► W7 Z4
 ```
 
 ### Dependency Matrix
@@ -223,7 +223,7 @@ W1 cursor ──► W2 cron starts ──► W3 reconcile leg ──► W4 Z1 �
 | Wave 1: T001 the shared-key decision and T002 the cursor | `018.017`, `018.010`, `018.011` and `018.013` merged | The shared key in `decision-record.md`, and the cursor in `definition.ts`, `state-root.ts` and `runner.ts` | Wave 2, Wave 3 |
 | Wave 2: T003 the cron starts, T004 the installer and T005 the checker | Wave 1 | The merged slots in `routine.ts`, `cron-translator.ts`, `slot-lister.ts` and `slot-accounting.ts`, the plist in `installer.ts`, and the checker in `bot-check.cjs` | Wave 3 |
 | Wave 3: T006 the reconcile leg and T007 its tests and contracts | Wave 1 and Wave 2 | The reconcile leg in `event-intake.ts`, its tests and `records.md` | Wave 4 |
-| Wave 4 to Wave 7: Z1 to Z4 | Wave 3 | The surface sync, the review, the fix commits and the closed packet | None |
+| Wave 4 to Wave 7: Z1, Z5 and Z2 to Z4 | Wave 3 | The surface sync, the map kept current, the review, the fix commits and the closed packet | None |
 <!-- /ANCHOR:dependency-graph -->
 
 ---

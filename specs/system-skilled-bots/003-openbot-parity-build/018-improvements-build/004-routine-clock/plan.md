@@ -214,9 +214,9 @@ Each unit merges into `system-skilled-bots` before W23, in file order.
 ## L3: DEPENDENCY GRAPH
 
 ```
-┌────┐   ┌────┐   ┌────┐   ┌────────────┐   ┌────┐   ┌────┐   ┌────┐
-│ W1 │──►│ W2 │──►│ W3 │──►│ W4 with Z1 │──►│ Z2 │──►│ Z3 │──►│ Z4 │
-└────┘   └────┘   └────┘   └────────────┘   └────┘   └────┘   └────┘
+┌────┐   ┌────┐   ┌────┐   ┌────────────┐   ┌───────┐   ┌────┐   ┌────┐
+│ W1 │──►│ W2 │──►│ W3 │──►│ W4 with Z1 │──►│ Z5 Z2 │──►│ Z3 │──►│ Z4 │
+└────┘   └────┘   └────┘   └────────────┘   └───────┘   └────┘   └────┘
 ```
 
 ### Dependency Matrix
@@ -229,11 +229,12 @@ Each unit merges into `system-skilled-bots` before W23, in file order.
 | T004 `delivery.ts` and `runner.ts` | T001 to T003 | One failure entry per streak | T007 |
 | T005 `repo-config.ts` | T001 to T003 | `fatigueThreshold` as a repository setting | T007 |
 | T006 `bots.cjs` and five briefs | T001 to T005 | The preview verb and the text row | T008 and T009 |
-| T007 `cli-run` tests | T001 to T005 | The REQ-003, REQ-005 and REQ-006 tests | T008 and Z2 |
-| T008 crate and both `routines.json` copies | T006 and T007 | The Routines tab and matching fixtures | Z2 |
-| T009 contracts | T006 and T007 | `cli-json.md` and `records.md` section 6 | Z2 |
-| Z1 surface sync | T006 and T007 | Updated catalog, playbook and README pages | Z2 |
-| Z2 review | T008, T009 and Z1 | `evidence/review.md` | Z3 |
+| T007 `cli-run` tests | T001 to T005 | The REQ-003, REQ-005 and REQ-006 tests | T008 and Z5 |
+| T008 crate and both `routines.json` copies | T006 and T007 | The Routines tab and matching fixtures | Z5 |
+| T009 contracts | T006 and T007 | `cli-json.md` and `records.md` section 6 | Z5 |
+| Z1 surface sync | T006 and T007 | Updated catalog, playbook and README pages | Z5 |
+| Z5 map kept current | T008, T009 and Z1 | `ARCHITECTURE.md` and `assets/architecture-map.html` with this child's connections moved to built | Z2 |
+| Z2 review | Z5 | `evidence/review.md` | Z3 |
 | Z3 fixes | Z2 | One commit per finding with its regression test | Z4 |
 | Z4 close | Z3 | `implementation-summary.md` and the marked acceptance rows | None |
 <!-- /ANCHOR:dependency-graph -->

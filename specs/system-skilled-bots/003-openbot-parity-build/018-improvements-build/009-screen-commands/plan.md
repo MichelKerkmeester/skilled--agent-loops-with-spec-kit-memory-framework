@@ -232,7 +232,7 @@ W2 the four crate rows in sequence
 W3 the README key table, the contracts and Z1
   │
   ▼
-Z2 review
+Z5 the map kept current, then Z2 review
   │
   ▼
 Z3 fix commits
@@ -247,8 +247,9 @@ Z4 gates
 |-----------|------------|----------|--------|
 | Wave 1: `conversation.ts`, `bots.cjs` and the tests | 018.017, 018.007 and 018.008 merged, and the approved parity key map of `016.004` | The conversation list, `bots chat <id> --list [--json]` and the `cli-chat` and `conversation` tests | Wave 2 |
 | Wave 2: the four crate rows in sequence | Wave 1 | The new keys, the palette verbs, the list ergonomics, the check page and the conversation picker | Wave 3 |
-| Wave 3: the README key table, the contracts and Z1 | Wave 2 | The README key table, the `--list --json` shape in the contract and every page that quotes a changed line | Z2 |
-| Z2: the Fable review | Wave 3 | `evidence/review.md` | Z3 |
+| Wave 3: the README key table, the contracts and Z1 | Wave 2 | The README key table, the `--list --json` shape in the contract and every page that quotes a changed line | Z5 |
+| Z5: the map kept current | Wave 3 | `ARCHITECTURE.md` and `assets/architecture-map.html` with this child's connections moved to built | Z2 |
+| Z2: the Fable review | Z5 | `evidence/review.md` | Z3 |
 | Z3: the fix commits | Z2 | One commit per finding, each with a test that fails when the fix is reverted | Z4 |
 | Z4: the gates | Z3 | The acceptance rows, `implementation-summary.md` and the 018 map status | None |
 <!-- /ANCHOR:dependency-graph -->

@@ -47,7 +47,7 @@ The first two follow from the numbered list the operator set on 2026-11-29. A di
 | `KD:<n>` | Kept. Line `<n>` of today's chat delta, `specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/key-map-delta.md` |
 | `KQ:§<n>` | Kept. Section `<n>` of 009's approved delta, `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/design/key-map-delta.md` (Q040) |
 | `UI-nn` | New. The row of `research/research.md` that adds the key, with its rule in `design/interaction-spec.md` section 7 |
-| `UI-nn, was KM:<n>` | Changed. The key is bound today at that line and the UI row changes what it does |
+| `UI-nn, was KM:<n>` or `UI-nn, was KQ:§<n>` | Changed. The key is bound today at that line, or by that section of 009's approved delta, and the UI row changes what it does |
 | `KM:<n>, label UI-nn`, `KQ:§<n>, label UI-nn`, `KQ:§<n>, clause UI-nn` or `KM:<n>, arming UI-nn` | Kept, with the label or one clause changed by the UI row |
 
 The Action column ends with the label the key draws and where. `line 1` and `line 2` are the two footer lines. `help only` means the key has a label, draws it in no footer and is listed in the help panel. Today every bound key is drawn in the frame that binds it. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/key-map.md:15] After parity every bound key is drawn in its footer or listed in help, and the help panel lists them all.
@@ -85,7 +85,7 @@ A bracketed paste is not a key and has no row, as today. [SOURCE: .skilled/crate
 | `Alt+4` | `main`, `inbox` | Select the Chat tab. Label `Alt+1..4 tabs`, line 1 | KM:47 |
 | `[` | `main`, `inbox` | Select the previous tab, wrapping from the first to the last. Label `[ ] cycle`, line 1 | KM:48 |
 | `]` | `main`, `inbox` | Select the next tab, wrapping from the last to the first. Label `[ ] cycle`, line 1 | KM:49 |
-| `/` | `main`, `inbox` | Open the command menu. Label `/ commands`, line 2 | KQ:§1, label UI-07 |
+| `/` | `main`, `inbox` | Open the command menu. Label `/ commands`, line 2 | UI-07, was KQ:§1 |
 | `Ctrl+P` | `main`, `inbox` | Open the command menu. Label `Ctrl+P commands`, help only | UI-07, was KM:68 |
 | `?` | `main`, `inbox` | Open the help panel. Label `? help`, line 2 | UI-02, was KM:69 |
 | `r` | `main`, `inbox` | Refresh the visible tab now. Label `r refresh`, help only | KQ:§1, label UI-02 |
@@ -166,7 +166,7 @@ A bracketed paste is not a key and has no row, as today. [SOURCE: .skilled/crate
 
 No key carries two meanings inside one context and mode. `Enter` opens in the inbox list, drills into a row on Activity and Routines, starts typing on the Chat tab, sends a typed line, chooses a bot, picks a prompt row, runs a menu command and confirms a confirm line, and each of those is a context or a mode of its own. `Esc` and `Ctrl+C` close, leave or go back one step and never answer. `Ctrl+D` means the same in every context but the too-small screen, where the hint has no row to draw on.
 
-A row or a confirm line is shown when all of it is in view. One that is taller than the view is shown when its last line is on the last line of the view. `Enter`, `y` or a digit sends nothing for text that is not shown, and `design/interaction-spec.md` section 1 gives the rule in full. Opening a confirm line brings all of it into view.
+A row or a confirm line is shown when all of it is in view. One that is taller than the view is shown when its last line is on the last line of the view. `Enter`, a digit or `y` on a menu confirm line sends nothing for text that is not shown, and `design/interaction-spec.md` section 1 gives the rule in full. Opening a confirm line brings all of it into view.
 
 Inside a typed message, a typed answer and the menu's filter line every printable key is text. That holds for `/`, `?`, `[`, `]`, `b`, `j`, `k`, `r`, `y`, `n`, `t` and the digits, as it does today for the keys that exist today. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/key-map-delta.md:84]
 
@@ -174,7 +174,7 @@ Inside a typed message, a typed answer and the menu's filter line every printabl
 
 ## 4. WHAT CHANGES AGAINST TODAY'S MAP
 
-Today's two files bind 48 rows: 29 in the screen's key map and 19 in the chat delta. This table binds 84. Three of today's rows are written here as two rows each, one per context, and the chat delta's `Ctrl+D` row is folded into the shared one, so 50 rows of this table come from today's 48. Of the 84, 33 are kept as they are, 10 are kept with one clause or a label changed, 13 change what a bound key does and 28 are new. Six rows come from 009's approved delta (Q040). `y` on a menu confirm line is kept with one clause added. `/`, `r`, `Enter` on Activity and Routines, `j` and `k` are kept with their label changed.
+Today's two files bind 48 rows: 29 in the screen's key map and 19 in the chat delta. This table binds 84. Three of today's rows are written here as two rows each, one per context, and the chat delta's `Ctrl+D` row is folded into the shared one, so 50 rows of this table come from today's 48. Of the 84, 33 are kept as they are, 9 are kept with one clause or a label changed, 14 change what a bound key does and 28 are new. Six rows come from 009's approved delta (Q040). `y` on a menu confirm line is kept with one clause added. `r`, `Enter` on Activity and Routines, `j` and `k` are kept with their label changed. `/` changes what it does.
 
 | Change | Keys | Row |
 |--------|------|-----|
@@ -184,7 +184,7 @@ Today's two files bind 48 rows: 29 in the screen's key map and 19 in the chat de
 | New | `PgUp`, `PgDn` in `overlay`. The cursor leaves a row that leaves the view | UI-04 |
 | New | `Up`, `Down`, `Enter` in `overlay`, list. `Enter` on the `Deny` row denies, which replaces the rule that only `n` denies (KM:96) | UI-05 |
 | Changed | `1` to `9` in `overlay` pick a row in both shapes, where today they are unbound on a decision item. A digit now sends approve once or deny on its row, which replaces rule 3.1 (KM:84) and rule 3.3 (KM:96) of today's map | UI-05 |
-| Label | `/` in `main` and `inbox`, from 009's approved delta, opens the command menu and draws `/ commands` | Q040, UI-07 |
+| Changed | `/` in `main` and `inbox`, from 009's approved delta, opens the command menu where the delta opened a filter line | Q040, UI-07 |
 | Changed | `Ctrl+P` in `main` and `inbox` opens the command menu of operator verbs, and its label leaves the footer | UI-07 |
 | Changed | `Enter` in `palette` runs a command, and a write verb waits on a confirm line | UI-07 |
 | New | `Enter`, `Esc` in `palette`, confirming | UI-07 |
@@ -203,7 +203,7 @@ Today's two files bind 48 rows: 29 in the screen's key map and 19 in the chat de
 | Label | `r` in `main` and `inbox`, from 009's approved delta, is listed in help only | Q040, UI-02 |
 | Label | `Enter` in `list` on Activity and Routines, from 009's approved delta, is listed in help only | Q040, UI-02 |
 | Clause | `y` in `palette`, confirming, from 009's approved delta, sends only while the confirm line is shown | Q040, UI-07 |
-| Rule | `Enter`, `y` or a digit sends only for a row or a confirm line that is shown. Otherwise the press brings it into view | UI-04, UI-05, UI-07, UI-30 |
+| Rule | `Enter`, a digit or `y` on a menu confirm line sends only for a row or a confirm line that is shown. Otherwise the press brings it into view | UI-04, UI-05, UI-07, UI-30 |
 | Rule | A bound key is drawn in its footer or listed in help. That replaces the rule that a bound key is drawn in the frame that binds it (KM:15, KD:17) and the 67-column floor of KD:72 | UI-02, UI-07, UI-24, UI-27, UI-32 |
 
 Two labels of today's map leave the footers. `Ctrl+P/? commands` splits into `/ commands`, `? help` and the help-only `Ctrl+P commands`. `↑↓ select` on a list becomes `↑↓ jk select`.

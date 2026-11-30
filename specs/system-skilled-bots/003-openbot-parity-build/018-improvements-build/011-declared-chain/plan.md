@@ -210,7 +210,8 @@ Each `vt` check prints `1`. The whole-gate checks the goal names:
                                                  │
                                           ┌──────▼───────┐
                                           │  W4 to W7    │
-                                          │ Z1 Z2 Z3 Z4  │
+                                          │ Z1 Z5 Z2 Z3  │
+                                          │ Z4           │
                                           └──────────────┘
 ```
 
@@ -221,7 +222,7 @@ Each `vt` check prints `1`. The whole-gate checks the goal names:
 | Wave 1 | 018.017, 018.006, 018.008 and 018.010 merged | `chain.ts` reader and planner, the approval store in `installer.ts` and `state-root.ts`, the `bot-check.cjs` chain fixture | Wave 2, Wave 3 |
 | Wave 2 | Wave 1 | The drain hook in `request-drain.ts`, the `workflow` group in `run-record.ts`, the `chain` tests | Wave 3 |
 | Wave 3 | Wave 2 | The `bots workflow approve <workflow-id>` verb in `$B`, the contract pages and `lib/README.md` | Wave 4 to 7 |
-| Wave 4 to 7 | Wave 3 | Z1 surface sync, Z2 review, Z3 fix commits, Z4 the gates and `implementation-summary.md` | None |
+| Wave 4 to 7 | Wave 3 | Z1 surface sync, Z5 the map kept current, Z2 review, Z3 fix commits, Z4 the gates and `implementation-summary.md` | None |
 <!-- /ANCHOR:dependency-graph -->
 
 ---

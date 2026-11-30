@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 10: event-intake"
-description: "Built in three build waves and a four-wave tail on Vibe `deepseek-flash`, at most four workers at once: W1 records the adapter table from the three signing docs and GitHub's redelivery doc, W2 lands the adapters, the listener, the fixtures and tests and the prune with its config key, W3 the CLI verb and the `intake` job, the recipe and the contracts, then Z1 to Z4 sync, review and close."
+description: "Built in three build waves and a four-wave tail on Vibe `deepseek-flash`, at most four workers at once: W1 records the adapter table from the three signing docs and GitHub's redelivery doc, W2 lands the adapters, the listener, the fixtures and tests and the prune with its config key, W3 the CLI verb and the `intake` job, the recipe and the contracts, then Z1, Z5 and Z2 to Z4 sync, keep the map current, review and close."
 trigger_phrases:
   - "event intake plan"
 importance_tier: "normal"
@@ -213,9 +213,9 @@ Each unit merges into `system-skilled-bots` before W27, in file order.
 ## L3: DEPENDENCY GRAPH
 
 ```
-┌────┐   ┌────┐   ┌────────────────────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐
-│ W1 │──►│ W2 │──►│ W3                 │──►│ Z1 │──►│ Z2 │──►│ Z3 │──►│ Z4 │
-└────┘   └────┘   └────────────────────┘   └────┘   └────┘   └────┘   └────┘
+┌────┐   ┌────┐   ┌────────────────────┐   ┌───────┐   ┌────┐   ┌────┐   ┌────┐
+│ W1 │──►│ W2 │──►│ W3                 │──►│ Z1 Z5 │──►│ Z2 │──►│ Z3 │──►│ Z4 │
+└────┘   └────┘   └────────────────────┘   └───────┘   └────┘   └────┘   └────┘
 ```
 
 ### Dependency Matrix
@@ -225,8 +225,9 @@ Each unit merges into `system-skilled-bots` before W27, in file order.
 | Wave 1: T001 | 018.017, 018.001, 018.006, 018.007, 018.008 and 018.009 merged | The adapter table in `decision-record.md` | Wave 2 |
 | Wave 2: T002 to T005 | Wave 1 | `event-adapters.ts`, `event-intake.ts`, the fixtures and tests, the prune and `retention.seenMarkerDays` | Wave 3 |
 | Wave 3: T006 to T008 | Wave 2 | The `bots.cjs` verb and the `intake` job, the recipe, the contracts and `lib/README.md` | Z1 |
-| Z1: the surface sync | Wave 3 | The edited catalog, playbook, reference and contract pages | Z2 |
-| Z2: the Fable review | Z1 | `evidence/review.md` | Z3 |
+| Z1: the surface sync | Wave 3 | The edited catalog, playbook, reference and contract pages | Z5 |
+| Z5: the map kept current | Z1 | `ARCHITECTURE.md` and `assets/architecture-map.html` with this child's connections moved to built | Z2 |
+| Z2: the Fable review | Z5 | `evidence/review.md` | Z3 |
 | Z3: the fix commits | Z2 | One commit per finding, each with a test that fails when the fix is reverted | Z4 |
 | Z4: the gates | Z3 | The acceptance rows, `implementation-summary.md` and the 018 map status | None |
 <!-- /ANCHOR:dependency-graph -->

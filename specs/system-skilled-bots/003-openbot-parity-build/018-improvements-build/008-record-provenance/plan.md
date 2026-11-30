@@ -210,24 +210,25 @@ Each unit merges into `system-skilled-bots` before W25, in file order.
 ## L3: DEPENDENCY GRAPH
 
 ```
-┌────┐   ┌────┐   ┌────────────┐   ┌────┐   ┌────┐   ┌────┐
-│ W1 │──►│ W2 │──►│ W3 with Z1 │──►│ Z2 │──►│ Z3 │──►│ Z4 │
-└────┘   └────┘   └────────────┘   └────┘   └────┘   └────┘
+┌────┐   ┌────┐   ┌────────────┐   ┌───────┐   ┌────┐   ┌────┐
+│ W1 │──►│ W2 │──►│ W3 with Z1 │──►│ Z5 Z2 │──►│ Z3 │──►│ Z4 │
+└────┘   └────┘   └────────────┘   └───────┘   └────┘   └────┘
 ```
 
 ### Dependency Matrix
 
 | Component | Depends On | Produces | Blocks |
 |-----------|------------|----------|--------|
-| T001 `needs-you.ts`, `answer.ts` and `channel-approval.ts` | 018.017, 018.004 and 018.007 merged | The optional `surface` on a stored answer | T006, T007 and Z2 |
-| T002 `run-record.ts`, `status-index.ts` and `runner.ts` | 018.017, 018.004 and 018.007 merged | Nullable `workflow` and `request.eventKey`, the hidden count and the stored run id | T005, T006, T007 and Z2 |
-| T003 `memory.ts` | 018.017, 018.004 and 018.007 merged | The optional `runId` sixth field | T007 and Z2 |
-| T004 `run-history.ts` and `request-queue.ts` | 018.017, 018.004 and 018.007 merged | The newest-first read and the quarantine reason | T005, T006, T007 and Z2 |
-| T005 `status.ts` | T001 to T004 | `durationMinutes` and the quarantined requests by reason | T006, T007 and Z2 |
-| T006 `bots.cjs` and five briefs | T001 to T005 | The `runs` verb | T007 and Z2 |
-| T007 contracts and `lib/README.md` | T001 to T006 | `records.md` sections 2, 4 and 7, `cli-json.md` and `lib/README.md` | Z2 |
-| Z1 surface sync | T006 | Updated catalog, playbook and README pages | Z2 |
-| Z2 review | T007 and Z1 | `evidence/review.md` | Z3 |
+| T001 `needs-you.ts`, `answer.ts` and `channel-approval.ts` | 018.017, 018.004 and 018.007 merged | The optional `surface` on a stored answer | T006, T007 and Z5 |
+| T002 `run-record.ts`, `status-index.ts` and `runner.ts` | 018.017, 018.004 and 018.007 merged | Nullable `workflow` and `request.eventKey`, the hidden count and the stored run id | T005, T006, T007 and Z5 |
+| T003 `memory.ts` | 018.017, 018.004 and 018.007 merged | The optional `runId` sixth field | T007 and Z5 |
+| T004 `run-history.ts` and `request-queue.ts` | 018.017, 018.004 and 018.007 merged | The newest-first read and the quarantine reason | T005, T006, T007 and Z5 |
+| T005 `status.ts` | T001 to T004 | `durationMinutes` and the quarantined requests by reason | T006, T007 and Z5 |
+| T006 `bots.cjs` and five briefs | T001 to T005 | The `runs` verb | T007 and Z5 |
+| T007 contracts and `lib/README.md` | T001 to T006 | `records.md` sections 2, 4 and 7, `cli-json.md` and `lib/README.md` | Z5 |
+| Z1 surface sync | T006 | Updated catalog, playbook and README pages | Z5 |
+| Z5 map kept current | T007 and Z1 | `ARCHITECTURE.md` and `assets/architecture-map.html` with this child's connections moved to built | Z2 |
+| Z2 review | Z5 | `evidence/review.md` | Z3 |
 | Z3 fixes | Z2 | One commit per finding with its regression test | Z4 |
 | Z4 close | Z3 | `implementation-summary.md` and the marked acceptance rows | None |
 <!-- /ANCHOR:dependency-graph -->
