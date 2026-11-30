@@ -923,8 +923,8 @@ fn ui_11_page_up_to_the_limit_reaches_the_first_message() {
     );
 }
 
-/// A window of one row keeps a message line when it is scrolled up, rather than spending its only
-/// row on the newer-messages marker.
+/// A window of one row keeps a message text line when it is scrolled up, rather than spending its
+/// only row on the newer-messages marker or on a label.
 #[test]
 fn ui_11_a_short_scrolled_window_keeps_a_message_line() {
     let mut state = base(40, 13);
@@ -945,8 +945,8 @@ fn ui_11_a_short_scrolled_window_keeps_a_message_line() {
         "a one-row window has no room for the marker: {frame:#?}"
     );
     assert!(
-        body.iter().any(|row| row.contains("hello")),
-        "the window keeps a message line, which names the bot: {frame:#?}"
+        body.iter().any(|row| row.contains("msg-")),
+        "the window keeps a message text line: {frame:#?}"
     );
 }
 
@@ -1017,4 +1017,52 @@ fn ui_11_a_transcript_that_fits_does_not_scroll() {
         !frame.iter().any(|row| row.contains("newer")),
         "no row counts newer messages over a transcript that fits: {frame:#?}"
     );
+}
+
+/// Every window of four rows or fewer draws at least one message text line at every scroll step,
+/// so a short window never spends all its rows on labels and blanks. A window of five rows or more
+/// keeps the earlier marker and is left unchanged.
+#[test]
+fn ui_11_every_small_window_and_scroll_step_draws_a_message_text() {
+    for n in 1..=6 {
+        let messages: Vec<(Role, String)> = (1..=n)
+            .map(|index| {
+                let role = if index % 2 == 1 {
+                    Role::Human
+                } else {
+                    Role::Bot
+                };
+                (role, format!("msg-{index:02}"))
+            })
+            .collect();
+        let pairs: Vec<(Role, &str)> = messages
+            .iter()
+            .map(|(role, text)| (role.clone(), text.as_str()))
+            .collect();
+        let mut state = base(80, 24);
+        land(
+            &mut state,
+            Surface::Chat,
+            Payload::Chat(transcript_of(&pairs)),
+        );
+        let len = bots_tui::state::chat_lines(&state, 80).len();
+
+        for rows in 1..=4 {
+            for s in 0..=(len + 2) {
+                state.chat_view.scroll_from_bottom = s;
+                let window = bots_tui::state::chat_window(&state, 80, rows);
+                assert!(
+                    window.len() <= rows,
+                    "n={n} rows={rows} s={s}: {} lines for {rows} rows: {window:?}",
+                    window.len()
+                );
+                assert!(
+                    window
+                        .iter()
+                        .any(|line| matches!(line, bots_tui::state::ChatLine::Text(_))),
+                    "n={n} rows={rows} s={s}: no message text drawn: {window:?}"
+                );
+            }
+        }
+    }
 }
