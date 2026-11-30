@@ -368,7 +368,7 @@ describe('bots routines', () => {
 
     const json = runCli(world, ['routines', '--json']);
     expect(json.status).toBe(0);
-    expect(json.stderr).not.toContain('did not read');
+    expect(json.stderr).not.toContain('read failed');
     const payload = JSON.parse(json.stdout) as { version: number; routines: Record<string, unknown>[] };
     expect(payload.version).toBe(1);
     expect(payload.routines).toHaveLength(2);
