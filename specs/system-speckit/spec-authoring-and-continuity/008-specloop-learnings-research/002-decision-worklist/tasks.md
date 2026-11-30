@@ -4,7 +4,7 @@ description: "Task Format: T### [P?] Description (file path). Verify: <command> 
 trigger_phrases:
   - "decision worklist tasks"
 importance_tier: "normal"
-contextType: "general"
+contextType: "planning"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: tasks-core | v2.4 -->
 # Tasks: Phase 2: decision-worklist
@@ -15,7 +15,6 @@ contextType: "general"
 
 <!-- ANCHOR:notation -->
 ## Task Notation
-<!-- FILL: Keep the prefix table and add the two shell variables this task list uses. GOOD: `R` is `scripts/rotate-logs.sh`. `A` is `logs/archive/`. WEAK: Variables are defined below. -->
 
 | Prefix | Meaning |
 |--------|---------|
@@ -25,64 +24,70 @@ contextType: "general"
 | `[B]` | Blocked |
 
 **Task Format**: `T### [P?] Description (file path). Verify: <command> prints <expected output>`
+
+Run every command from the repository root. `S` is `.skilled/skills/system-spec-kit`. `H` is `$S/runtime/cli/rules/check-decision-carried-by-helper.mjs`. `W` is `$S/runtime/cli/spec/decision-worklist.mjs`. `C` is `specs/system-skilled-advisor/routing-and-scoring/008-command-surfacing-build`, the record with the answer-log table. `P1` is `specs/system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/005-barter-overlay-and-cite-redirect`, the leaf packet with 8 unlinked rows. `VT` is `npx --prefix $S vitest run --config $S/vitest.config.ts`. `LOOP` is `rg -l 'ANCHOR:operator-decisions' -g decision-record.md specs | grep -v '/scratch/' | while IFS= read -r f; do node $H "$(dirname "$f")"; done`; it uses `while read` because `xargs -I{}` undercounted on long paths in phase 1.
 <!-- /ANCHOR:notation -->
 
 ---
 
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
-<!-- FILL: Replace the sample tasks with the real setup steps. Each task names a file and a verify command. GOOD: T001 Confirm `logs/archive/` holds 10 archives. Verify: `ls logs/archive | wc -l` prints 10. WEAK: T001 Set up the project. -->
 
-- [ ] T001 Create project structure (`<folder>`). Verify: `ls <folder>` lists it.
-- [ ] T002 Install dependencies (`<manifest>`). Verify: `<install command>` exits 0.
-- [ ] T003 [P] Configure development tools (`<config>`). Verify: `<tool> --version` exits 0.
+- [ ] T001 Re-run the helper loop and note the four verdict counts as the baseline (`implementation-summary.md`). Verify: `ls $W` prints `No such file or directory`, and `$LOOP | awk -F'\t' '$1=="ROW"{print $3}' | sort | uniq -c` prints one count each for `no-referent`, `resolved`, `unlinked` and `unresolved`.
+- [ ] T002 [P] Read the helper's line protocol and its table reader (`$H`). Verify: `rg -c '^//   (SKIP|ROW|CHECKED)' $H` prints 3 and `rg -c 'carriedColumn = ' $H` prints 2.
+- [ ] T003 [P] Read the read-only script test precedent (`$S/runtime/cli/tests/suggest-subtracks.vitest.ts`). Verify: `rg -c 'spawnSync' $S/runtime/cli/tests/suggest-subtracks.vitest.ts` prints at least 1.
 <!-- /ANCHOR:phase-1 -->
 
 ---
 
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
-<!-- FILL: Write one implementation task per file change. Add a `Verify:` line with the command and its expected output. GOOD: T002 Add the `--keep <n>` branch. Verify: `--keep 3` leaves 3 archives. WEAK: T002 Implement the feature. -->
 
-- [ ] T004 [YOUR_VALUE_HERE: Implement core feature 1]
-- [ ] T005 [YOUR_VALUE_HERE: Implement core feature 2]
-- [ ] T006 [YOUR_VALUE_HERE: Implement core feature 3]
-- [ ] T007 [YOUR_VALUE_HERE: Add error handling]
+- [ ] T004 Add the answer-log fixture to the table-reading block and run it against the unfixed helper (`$S/runtime/cli/tests/decision-carried-by-rule.vitest.ts`). Verify: `$VT $S/runtime/cli/tests/decision-carried-by-rule.vitest.ts` prints `1 failed`.
+- [ ] T005 Clear the Carried by column index in `readDecisionRows` when a row holds an `ID` cell and no `Carried by` cell (`$H`). Verify: `node $H $C | awk -F'\t' '$1=="ROW"{print $2}' | sort | uniq -d | wc -l` prints 0, `node $H $C | tail -1` prints `CHECKED<TAB>73`, and the suite from T004 prints `Test Files  1 passed (1)`.
+- [ ] T006 Add the script's walk, anchor test, helper call and unsorted `ROW` lines with the packet in field 3 (`$W`). Verify: `node $W $P1 | rg -c '^ROW\tunlinked\t'` prints 8.
+- [ ] T007 Add the sort, the `COUNT`, `CHECKED` and `NOTE` lines and the usage exit (`$W`). Verify: `node $W $P1 | tail -5` prints `COUNT<TAB>unlinked<TAB>8`, two `COUNT` lines ending in 0, `CHECKED<TAB>8<TAB>1` and a `NOTE` line holding `--scan-orphans`; `node $W --bogus; echo $?` prints a `usage:` line and 2.
+- [ ] T008 Write the worklist suite: rows and order, scope, usage, read-only (`$S/runtime/cli/tests/decision-worklist.vitest.ts`). Verify: `$VT $S/runtime/cli/tests/decision-worklist.vitest.ts` prints `Test Files  1 passed (1)`.
+- [ ] T009 [P] Add the tree line and the key-files row for the script (`$S/runtime/cli/spec/README.md`). Verify: `rg -c 'decision-worklist' $S/runtime/cli/spec/README.md` prints 2.
+- [ ] T010 [P] Name the worklist and the answer-log header in the `DECISION_CARRIED_BY` section (`$S/references/validation/validation-rules.md`). Verify: `rg -c 'decision-worklist.mjs' $S/references/validation/validation-rules.md` prints 1.
+- [ ] T011 [P] Add the catalog entry and its index section, stating the bare-file-name and renamed-path limit (`$S/feature-catalog/tooling-and-scripts/decision-worklist.md`). Verify: `rg -c 'tooling-and-scripts/decision-worklist.md' $S/feature-catalog/feature-catalog.md` prints at least 1.
+- [ ] T012 [P] Add the playbook scenario under the next free id and its index row (`$S/manual-testing-playbook/tooling-and-scripts/decision-worklist.md`). Verify: `rg -c 'tooling-and-scripts/decision-worklist.md' $S/manual-testing-playbook/manual-testing-playbook.md` prints at least 1.
+- [ ] T013 [P] Add the release entry and move the skill version to 2.16.0.0 (`$S/changelog/v2.16.0.0.md`). Verify: `python3 .skilled/skills/sk-doc/sk-create-changelog/scripts/check_changelog_shape.py $S/changelog/v2.16.0.0.md` prints `PASS` and `sed -n 5p $S/SKILL.md` prints `version: 2.16.0.0`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
 
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
-<!-- FILL: Write one verification task per requirement. Each one runs a command. GOOD: T003 Run both invocations. Verify: `ls logs/archive | wc -l` prints 3 and 10. WEAK: T003 Test everything. -->
 
-- [ ] T008 Test happy path manually (`<file>`). Verify: `<command>` prints <expected output>.
-- [ ] T009 Test edge cases (`<test>`). Verify: `<test command>` exits 0.
-- [ ] T010 Update documentation (`<doc>`). Verify: `rg -n '<term>' <doc>` prints one line.
+- [ ] T014 Run the worklist over the tree and compare its row count with the helper loop's (`$W`). Verify: `node $W | rg -c '^ROW'` and `$LOOP | awk -F'\t' '$1=="ROW" && $3!="resolved"' | wc -l` print the same number, and `node $W | rg '^COUNT'` prints three lines that sum to it.
+- [ ] T015 Check the order and the read-only claim on the real tree (`$W`). Verify: `node $W | awk -F'\t' '$1=="ROW"{print $2}' | uniq` prints `unlinked`, `unresolved`, `no-referent` once each in that order, and `git status --short` prints nothing new after the run.
+- [ ] T016 Run the new suite with the two suites the helper change can reach (`$S/runtime/cli/tests/`). Verify: `$VT $S/runtime/cli/tests/decision-worklist.vitest.ts $S/runtime/cli/tests/decision-carried-by-rule.vitest.ts $S/runtime/cli/tests/validator-git-fsmonitor.vitest.ts` prints `Test Files  3 passed (3)`.
+- [ ] T017 Confirm the fix moved no verdict outside the answer-log rows (`implementation-summary.md`). Verify: the counts from T001 minus the counts of `$LOOP` rerun now differ by 13 `no-referent`, 11 `resolved` and 9 `unresolved` and by 0 `unlinked`, or the summary names every other row that changed.
+- [ ] T018 Record the tree run's time, the verdict counts and the suite results (`implementation-summary.md`). Verify: `rg -c 'COUNT' implementation-summary.md` run inside this packet folder prints at least 1.
+- [ ] T019 Validate this packet (`spec.md`). Verify: `bash $S/runtime/cli/spec/validate.sh specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist --strict --quiet` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
 
 <!-- ANCHOR:completion -->
 ## Completion Criteria
-<!-- FILL: Keep the three completion lines and add the one artifact that proves the phase is done. GOOD: `--keep 3` leaves 3 archives and the suite passes. WEAK: Work is complete. -->
 
 - [ ] All tasks marked `[x]`
 - [ ] No `[B]` blocked tasks remaining
 - [ ] Manual verification passed
+- [ ] The two counts from task T014 match on the real `specs/` tree
 <!-- /ANCHOR:completion -->
 
 ---
 
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
-<!-- FILL: Name the spec and plan files. Add the decision record when the packet has one. GOOD: Specification: `spec.md`. Plan: `plan.md`. WEAK: See the other docs. -->
 
 - **Specification**: See `spec.md`
 - **Plan**: See `plan.md`
+- **Parent**: See `../spec.md` and its research synthesis `../research/research.md`, recommendation 1
+- **Predecessor**: See `../001-carried-by-rule/spec.md` for the helper's verdicts and its limits
 <!-- /ANCHOR:cross-refs -->
 
 ---
-
-
-

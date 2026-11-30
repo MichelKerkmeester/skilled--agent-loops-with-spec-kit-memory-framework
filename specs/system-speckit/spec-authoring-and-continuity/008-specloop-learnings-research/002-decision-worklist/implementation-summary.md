@@ -7,7 +7,7 @@ importance_tier: "normal"
 contextType: "general"
 _memory:
   continuity:
-    packet_pointer: "scaffold/002-decision-worklist"
+    packet_pointer: "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist"
     last_updated_at: "2026-11-30T07:32:17Z"
     last_updated_by: "template-author"
     recent_action: "Initialize continuity block"
