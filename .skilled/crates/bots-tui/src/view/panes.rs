@@ -958,10 +958,18 @@ fn routine_sentence(routine: &Routine) -> String {
     line
 }
 
-/// The third line of a routine: its switch and how many runs in a row have failed.
+/// The third line of a routine: its switch, its failure streak, its next fire and its last run.
 fn routine_state_line(routine: &Routine) -> String {
+    let next = routine
+        .next_fire_at
+        .as_deref()
+        .map_or_else(|| "-".to_string(), instant);
+    let last = routine
+        .last_run
+        .as_ref()
+        .map_or_else(|| "-".to_string(), |run| printable(&run.outcome));
     format!(
-        "    state   {} \u{b7} streak {}",
+        "    state   {} \u{b7} streak {} \u{b7} next {next} \u{b7} last {last}",
         printable(&routine.switch),
         routine.failure_streak
     )
@@ -1008,6 +1016,32 @@ fn routines_detail(routine: &Routine, width: usize, ascii: bool) -> Vec<Line<'st
         .as_deref()
         .map_or_else(|| "-".to_string(), instant);
     let streak = routine.failure_streak.to_string();
+    let next_fire = routine
+        .next_fire_at
+        .as_deref()
+        .map_or_else(|| "-".to_string(), instant);
+    let last_run = routine.last_run.as_ref().map_or_else(
+        || "-".to_string(),
+        |run| format!("{} {}", printable(&run.run_id), printable(&run.outcome)),
+    );
+    let last_fire = routine.last_fire.as_ref().map_or_else(
+        || "-".to_string(),
+        |fire| {
+            let scheduled = fire
+                .scheduled_at
+                .as_deref()
+                .map_or_else(|| "-".to_string(), instant);
+            let class = fire
+                .lateness_class
+                .as_deref()
+                .map_or_else(|| "-".to_string(), printable);
+            format!("{scheduled} {class}")
+        },
+    );
+    let missed = routine
+        .missed
+        .as_ref()
+        .map_or_else(|| "-".to_string(), |missed| missed.count.to_string());
     let fields = [
         ("botId", routine.bot_id.0.as_str()),
         ("what", routine.what.as_str()),
@@ -1016,6 +1050,10 @@ fn routines_detail(routine: &Routine, width: usize, ascii: bool) -> Vec<Line<'st
         ("until", until),
         ("untilMetAt", until_met_at.as_str()),
         ("streak", streak.as_str()),
+        ("nextFire", next_fire.as_str()),
+        ("lastRun", last_run.as_str()),
+        ("lastFire", last_fire.as_str()),
+        ("missed", missed.as_str()),
         ("switch", routine.switch.as_str()),
     ];
     let mut lines = vec![Line::from(clip("Detail", width, ascii)), Line::from("")];

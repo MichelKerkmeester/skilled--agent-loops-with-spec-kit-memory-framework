@@ -8,31 +8,35 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename"
-    last_updated_at: "2026-11-30T07:19:49Z"
+    last_updated_at: "2026-11-30T21:43:03Z"
     last_updated_by: "generate-context"
-    recent_action: "Merged rename pass 2 and living-memory research into system-skilled-bots"
-    next_safe_action: "Resume 018 builds once the operator lifts the pause on 001 and 002"
+    recent_action: "Merged 018.006 as 34b46ecb852 and pushed"
+    next_safe_action: "Run the 018.004 Z3 brief in unit-018-004-z3.md"
     packet_purpose: "Purpose: Rename the hub's author mode to `create` cleanly, so `/bots:create`, the `bots-create/` packet and every reference carry the new name with no alias left, and close WF-06 `Waived` because no fifth hub mode is built."
-    blockers:
-      - "018 builds paused by operator"
-      - "17 unbuilt 018 children"
+    blockers: []
     key_files:
       - "specs/system-skilled-bots/003-openbot-parity-build/spec.md"
-      - "specs/system-skilled-bots/003-openbot-parity-build/goal.md"
+      - "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/spec.md"
+      - "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/goal.md"
+      - "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md"
     session_dedup:
-      fingerprint: "sha256:4b4bc3a55e4f37386eae1ded33a49bdc245ec1e19e1595f54c5f022d1b82285c"
+      fingerprint: "sha256:2f9d063f457398c9c9086e36c1ac138d500a8ba09947fc8ce604024420557acf"
       session_id: "scaffold-015-create-mode-rename"
       parent_session_id: null
     session_ref:
       runtime: "claude"
-      sessionId: "c75c86e4-c1f9-4a22-a408-ba40dca84175"
+      sessionId: "1ed3ca5d-6d97-42c8-b3c2-e789672b340c"
       workspace: "/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration"
-      savedAt: "2026-11-30T07:19:49Z"
+      savedAt: "2026-11-30T21:43:03Z"
       locatorKind: "transcript_path"
       version: 1
-    completion_pct: 0
+    completion_pct: 90
     open_questions: []
-    answered_questions: []
+    answered_questions:
+      - "Q46"
+      - "Q47"
+      - "Q48"
+      - "Q49"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
 # Implementation Summary

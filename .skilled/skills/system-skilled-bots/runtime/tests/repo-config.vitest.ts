@@ -12,7 +12,8 @@ import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { readRepoConfig } from '../lib/repo-config.js';
+import { DEFAULT_FATIGUE_THRESHOLD, readRepoConfig } from '../lib/repo-config.js';
+import { FATIGUE_THRESHOLD } from '../lib/routine-state.js';
 import { cleanupTemp, tempDir, writeConfig } from './support.js';
 
 afterEach(cleanupTemp);
@@ -42,6 +43,7 @@ describe('readRepoConfig', () => {
           skippedSlotsPerSummary: 100,
           closedNeedsYouPerIdentity: 200,
         },
+        fatigueThreshold: 10,
       },
     });
   });
@@ -61,6 +63,7 @@ describe('readRepoConfig', () => {
         skippedSlotsPerSummary: 10,
         closedNeedsYouPerIdentity: 5,
       },
+      fatigueThreshold: 4,
     };
     writeConfig(root, full);
     expect(readRepoConfig(root)).toEqual({ ok: true, value: full });
@@ -149,5 +152,29 @@ describe('IO-05 skilledTree key', () => {
     writeConfig(root, {});
     const result = readRepoConfig(root);
     expect(result.ok && result.value.skilledTree).toBeUndefined();
+  });
+});
+
+describe('IO-21 fatigueThreshold key', () => {
+  it('reads the default threshold when the key is absent', () => {
+    const root = tempDir();
+    writeConfig(root, {});
+    const result = readRepoConfig(root);
+    expect(result.ok && result.value.fatigueThreshold).toBe(10);
+    expect(DEFAULT_FATIGUE_THRESHOLD).toBe(FATIGUE_THRESHOLD);
+  });
+
+  it('reads a declared threshold back', () => {
+    const root = tempDir();
+    writeConfig(root, { fatigueThreshold: 3 });
+    const result = readRepoConfig(root);
+    expect(result.ok && result.value.fatigueThreshold).toBe(3);
+  });
+
+  it('refuses each bad value by name', () => {
+    expect(reason({ fatigueThreshold: 0 })).toBe('fatigueThreshold-invalid');
+    expect(reason({ fatigueThreshold: -1 })).toBe('fatigueThreshold-invalid');
+    expect(reason({ fatigueThreshold: 2.5 })).toBe('fatigueThreshold-invalid');
+    expect(reason({ fatigueThreshold: '3' })).toBe('fatigueThreshold-invalid');
   });
 });

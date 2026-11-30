@@ -69,7 +69,8 @@ The `reviewed` status carries the item's `kind`, and the answer verb prints the 
 | none | A run parks a `[NEEDS-DECISION]` question | `open`, kind `decision` | the runner's gate | Yes |
 | none | A clean run prints `[REMEMBER] <type> <fact>` | `open`, kind `memory-proposal`, `botId` `memory-proposals` | the runner, 005 | No |
 | none | `bots skill propose <run-id>` | `open`, kind `skill-proposal`, `botId` `skill-proposals` | `skill-proposal.ts`, 009 | No |
-| none | The tenth consecutive failure | `open`, kind `decision`, `botId` the bot's own | `routine-state.ts`, 002 | Yes, and the `disabled` switch is set as well |
+| none | The failure that reaches `fatigueThreshold`, 10 by default | `open`, kind `decision`, `botId` the bot's own | `routine-state.ts`, 002 | Yes, and the `disabled` switch is set as well |
+| none | A local-only bot's first failure in a row | `open`, kind `failure-notice`, `botId` the bot's own | `routine-state.ts`, 018.004 | No |
 | `open` | Any refusal in steps 1 to 10 | `open` | none | unchanged |
 | `answered`, awaiting resume | `bots enable` with the no-resume option on the fatigue item | `answered`, settled, the queued resume dropped | `answerItem` | No |
 | `open` | Step 11 on a `decision` item | `answered`, awaiting resume | `answerItem` | Yes, until the resume leaves the queue |

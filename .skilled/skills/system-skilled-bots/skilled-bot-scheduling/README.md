@@ -1,12 +1,12 @@
 ---
 title: "skilled-bot-scheduling"
 description: "Schedule mode of system-skilled-bots: install or remove a cron bot's launchd schedule, and enable, disable, pause or resume a bot."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # skilled-bot-scheduling
 
-> The schedule mode of `system-skilled-bots`. It installs a cron bot's launchd schedule held disabled, lifts or sets the holds on a bot, and removes a schedule, all through `.skilled/bin/bots.cjs`.
+> The schedule mode of `system-skilled-bots`. It prints a cron bot's next fire times, installs its launchd schedule held disabled, lifts or sets the holds on a bot, and removes a schedule, all through `.skilled/bin/bots.cjs`.
 
 ---
 
@@ -16,7 +16,7 @@ The schedule mode decides when a bot may fire. A cron bot runs from a launchd ag
 
 | Aspect | What it gives you |
 |---|---|
-| **Use it for** | A request to put a cron bot on its schedule, or to install the queue-drain job. A request to enable, disable, pause or resume a bot. A request to remove a bot's schedule |
+| **Use it for** | A request to put a cron bot on its schedule, or to install the queue-drain job. A request to preview the next fire times of a cron bot's schedule. A request to enable, disable, pause or resume a bot. A request to remove a bot's schedule |
 | **Command** | `/bots:schedule` |
 | **Tools** | Read, Bash, Grep, Glob. Bash runs only the `bots.cjs` schedule verbs |
 | **Hands off** | Running a bot, which the run mode owns. Reading whether a schedule is installed, which the status mode owns |
@@ -30,6 +30,7 @@ Every schedule request reaches this mode through the hub's `skilled-bot-scheduli
 Each verb takes `--repo <path>` for the consumer checkout. `bots schedule install` also takes `--full-access`.
 
 ```text
+bots schedule preview <id> --repo <path>
 bots schedule install <id> --repo <path> [--full-access]
 bots enable <id> --repo <path>
 bots disable <id> --repo <path>
@@ -38,7 +39,7 @@ bots resume <id> --repo <path>
 bots schedule uninstall <id> --repo <path>
 ```
 
-`bots schedule install` installs a cron bot's schedule held disabled. The id `drain` installs the repository's queue-drain job. `--full-access` is the only way a definition's `danger-full-access` sandbox is honored, because without it the installer caps that sandbox to `workspace-write`. The flag needs a tty, and `bots schedule uninstall` refuses it. `bots enable` lifts a disable and rechecks an installed schedule. `bots disable` stops every run of a bot until it is enabled. `bots pause` and `bots resume` hold and release a bot's runs after the lease. `bots schedule uninstall` removes a schedule and sweeps this repository's orphaned ones.
+`bots schedule preview` prints the phrase, the cron, the local zone and the next five fire times of a cron start and writes nothing. It refuses `schedule-not-cron` at exit 4 for a start that is not cron, and for the id `drain`. `bots schedule install` installs a cron bot's schedule held disabled. The id `drain` installs the repository's queue-drain job. `--full-access` is the only way a definition's `danger-full-access` sandbox is honored, because without it the installer caps that sandbox to `workspace-write`. The flag needs a tty, and `bots schedule uninstall` and `bots schedule preview` refuse it. `bots enable` lifts a disable and rechecks an installed schedule. `bots disable` stops every run of a bot until it is enabled. `bots pause` and `bots resume` hold and release a bot's runs after the lease. `bots schedule uninstall` removes a schedule and sweeps this repository's orphaned ones.
 
 ---
 

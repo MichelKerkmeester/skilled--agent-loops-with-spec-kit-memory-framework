@@ -553,7 +553,7 @@ The ten item keys are packet 001's. [SOURCE: specs/system-skilled-bots/003-openb
 | `items` | array | no | open items newest first, then expired items newest first. The screen never asks for `--all` | packet 001 | pane title counts, banner |
 | `id` | string | no | equal to the parked run's id | packet 001 | detail `id`, the overlay's captured id, the answer argv |
 | `botId` | string | no | bot id, or a reserved sentinel such as `memory-proposals` after packet 005 | packet 001 | row column 1, detail `botId`, overlay title line |
-| `kind` | string | yes, until packet 005 | `decision`, `memory-proposal`, `skill-proposal` | key packet 001, values packet 005 and 009 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] | detail `kind`, null drawn as `decision`, the absent-means-decision default |
+| `kind` | string | yes, until packet 005 | `decision`, `memory-proposal`, `skill-proposal`, `failure-notice` | key packet 001, values packet 005, 009 and 018.004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] | detail `kind`, null drawn as `decision`, the absent-means-decision default |
 | `question` | string | no | free text, sanitized | packet 001 | row column 4, overlay question line |
 | `state` | string | no | `open`, `expired` and `answered` only under `--all` | packet 001 | row glyph `!` when `open`, none when `expired`, row column 2, detail `state` |
 | `at` | string | no | ISO 8601 UTC, equal to `createdAt` | packet 001 | row column 3 on an open item, detail `at`, overlay age |
@@ -601,6 +601,10 @@ Selection key: `id`.
       "until": "the digest is sent",
       "untilMetAt": null,
       "failureStreak": 0,
+      "nextFireAt": "2026-12-01T00:15:00.000Z",
+      "lastRun": { "runId": "20261130T181500Z-digest", "at": "2026-11-30T18:15:00.000Z", "outcome": "completed" },
+      "lastFire": { "scheduledAt": "2026-11-30T18:15:00.000Z", "firedAt": "2026-11-30T18:15:04.000Z", "latenessSeconds": 4, "latenessClass": "on-time" },
+      "missed": { "count": 0, "first": null, "last": null },
       "switch": "enabled"
     },
     {
@@ -613,6 +617,10 @@ Selection key: `id`.
       "until": "the report is filed",
       "untilMetAt": null,
       "failureStreak": 1,
+      "nextFireAt": "2026-12-01T02:00:00.000Z",
+      "lastRun": { "runId": "20261130T091200Z-nightly", "at": "2026-11-30T09:12:00.000Z", "outcome": "failed" },
+      "lastFire": { "scheduledAt": "2026-11-30T02:00:00.000Z", "firedAt": "2026-11-30T09:12:00.000Z", "latenessSeconds": 25920, "latenessClass": "catch-up" },
+      "missed": { "count": 1, "first": "2026-11-29T02:00:00.000Z", "last": "2026-11-29T02:00:00.000Z" },
       "switch": "enabled"
     }
   ]
@@ -637,9 +645,13 @@ Packet 002 names seven parts and gives three of them no key. [SOURCE: specs/syst
 | `until` | string | yes, for a routine with no outcome | free text, never executed | packet 002 | row `until "…"` in quotes, detail `until` bare, `-` when null |
 | `untilMetAt` | string | yes, until `until_check` exits 0 | ISO 8601 UTC | packet 002 | detail `untilMetAt`, `-` when null |
 | `failureStreak` | integer | no | 0 or more, counted from the newest record back, skipping a refusal whose `exit.class` is null and stopping at the first other record that is not a failed run | packet 002 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-006] | row `streak 0`, detail `streak` |
+| `nextFireAt` | string | yes, a start that is not cron, a schedule that is not installed and a held one | ISO 8601 UTC, the next fire of the bot's installed unheld schedule, worked out on each read | packet 018.004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/spec.md, REQ-003] | state line `next <instant>`, detail `nextFire`, `-` when null |
+| `lastRun` | object | yes, until a run is recorded | `{runId, at, outcome}`: the routine state's last run, `outcome` one of `completed`, `failed`, `refused` or `awaiting-decision` | packet 018.004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/spec.md, REQ-002] | state line `last <outcome>`, detail `lastRun` as `<runId> <outcome>`, `-` when null |
+| `lastFire` | object | yes, when the schedule never fired | `{scheduledAt, firedAt, latenessSeconds, latenessClass}`: the last schedule fire from the slot snapshot and its run record, `latenessClass` one of `on-time`, `late` or `catch-up` | packet 018.004 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:242-247] | detail `lastFire` as `<scheduledAt instant> <latenessClass>`, `-` when null |
+| `missed` | object | yes, when the schedule never fired or its run record does not read | `{count, first, last}`: the slots the last fire stood in for and never ran, `first` and `last` ISO instants or `null` | packet 018.004 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:264-287] | detail `missed` as the count, `-` when null |
 | `switch` | string | no | `enabled`, `paused`, `completed`, `disabled` or `fatigued`, the first that applies in the order `fatigued`, `disabled`, `completed`, `paused`, else `enabled` | packet 002 | row `state enabled`, detail `switch` |
 
-`fatigued` is the `disabled` switch set by the ten-failure rule with `fatiguedAt` recorded, so the operator can tell a bot the runtime stopped from one they stopped. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-006]
+`fatigued` is the `disabled` switch set by the fatigue stop at `fatigueThreshold`, 10 by default, with `fatiguedAt` recorded, so the operator can tell a bot the runtime stopped from one they stopped. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-006]
 
 ### Derived strings
 
@@ -647,7 +659,7 @@ Packet 002 names seven parts and gives three of them no key. [SOURCE: specs/syst
 |-------|------|
 | `Routines · 2 routines` | `routines.length`, `routine` when it is 1 |
 | `starts  every 6h · does tell · until "the digest is sent"` | `starts[0].summary`, else `starts[0].expression`, else `starts[0].kind`, then `does`, then `until` in double quotes. The `until` part is left out when `until` is null |
-| `state   enabled · streak 0` | `switch`, then `failureStreak` |
+| `state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed` | `switch`, then `failureStreak`, then `nextFireAt` as the fraction-free instant, `-` when null, then `lastRun.outcome`, `-` when null |
 | `untilMetAt -` | the fraction-free instant, `-` when null |
 
 Selection key: `botId`.

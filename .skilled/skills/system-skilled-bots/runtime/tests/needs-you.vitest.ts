@@ -381,3 +381,27 @@ describe('memory proposal item', () => {
     expect(Object.keys(read.value)).not.toContain('kind');
   });
 });
+
+describe('IO-03 failure notice kind', () => {
+  const NOW = new Date('2026-11-23T00:00:00Z');
+
+  it('writes and reads a notice that holds no bot', () => {
+    const root = stateRoot();
+    const written = writeNeedsYouItem(root, { ...item(), kind: 'failure-notice' });
+    if (!written.ok) throw new Error(written.reason);
+    const read = readNeedsYouItem(root, IDENTITY, 'r1');
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.kind).toBe('failure-notice');
+    expect(holdForBot(root, IDENTITY, 'weekday-deep-review', NOW)).toBeNull();
+  });
+
+  it('holds a bot when the same item is a decision', () => {
+    const root = stateRoot();
+    const notice = writeNeedsYouItem(root, { ...item(), kind: 'failure-notice' });
+    if (!notice.ok) throw new Error(notice.reason);
+    expect(holdForBot(root, IDENTITY, 'weekday-deep-review', NOW)).toBeNull();
+    const decision = writeNeedsYouItem(root, item());
+    if (!decision.ok) throw new Error(decision.reason);
+    expect(holdForBot(root, IDENTITY, 'weekday-deep-review', NOW)).toMatchObject({ kind: 'open', item: { id: 'r1' } });
+  });
+});

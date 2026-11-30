@@ -7,12 +7,12 @@ trigger_phrases:
   - "bot schedule lifecycle"
 importance_tier: normal
 contextType: reference
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # Bot Schedules: Install, Enable, Pause and Uninstall
 
-A cron bot runs from a launchd agent that only the installer writes. This reference names the verbs that install, hold and remove it.
+A cron bot runs from a launchd agent that only the installer writes. This reference names the verbs that preview, install, hold and remove it.
 
 ---
 
@@ -24,6 +24,7 @@ Give the schedule mode the lifecycle of a scheduled bot, from a held install to 
 
 ### When to Use
 
+- Previewing a schedule's next fire times before it is installed.
 - Installing a cron bot's schedule, or the repository's queue-drain job.
 - Enabling, disabling, pausing or resuming a bot.
 - Removing a schedule and sweeping orphaned ones.
@@ -34,6 +35,7 @@ Give the schedule mode the lifecycle of a scheduled bot, from a held install to 
 
 | Verb | Does |
 |------|------|
+| `bots schedule preview <id>` | Prints the phrase, the cron, the local zone and the next five fire times of a cron start, reading only. A start that is not cron, and the id `drain`, are refused `schedule-not-cron` at exit 4, and nothing is written |
 | `bots schedule install <id> [--full-access]` | Installs a cron bot's schedule, held disabled until `bots enable`, and approves the bot's current `BOT.md` and `bots/config.json` for its unattended runs. `--full-access` is the only way a definition's `danger-full-access` sandbox is honored. Without it the installer caps that sandbox to `workspace-write`, and the flag needs a tty. The id `drain` installs this repository's queue-drain job |
 | `bots enable <id>` | Lifts a disable and clears the `completed` switch that a routine's until check sets, so a bot that reached its outcome runs again. It approves the bot's current `BOT.md` and `bots/config.json`, with or without a schedule. For an installed schedule it rechecks the schedule and lets it fire |
 | `bots disable <id>` | Stops every run of a bot until enabled, and its installed schedule |
