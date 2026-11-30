@@ -1,5 +1,5 @@
 {
-  "manifestHash": "ab70caeee459fac203b7aea66525ce2806c995079937afa0249e9d219563d80e",
+  "manifestHash": "a2dddd14f7825020dff0b76b30bced295fe03ee26a87b1016539e300af2c3d0a",
   "normalization": {
     "case": "lower",
     "maxPhraseLength": 120,
@@ -95841,6 +95841,9 @@
     "list tools compact names only": [
       17892
     ],
+    "list unlinked operator decisions": [
+      20688
+    ],
     "list uploaded files": [
       842
     ],
@@ -109742,6 +109745,9 @@
     ],
     "operator decision verification": [
       5679
+    ],
+    "operator decision worklist": [
+      20688
     ],
     "operator decisions": [
       3309
