@@ -74,6 +74,7 @@ _memory:
 | Q040 | The 018 plan's three questions and the architecture child. WF-06 gets no fifth hub mode and closes `Waived`, while child 015, `015-create-mode-rename`, renames the author mode, its command, assets and folder to `create` by a clean rename with no alias. IO-31 builds a grant of one bot and one action kind that always expires, with a 24-hour cap as the orchestrator's revisable default. The key-map delta child 009 builds is approved as listed. 018's goal D9 records both. Then 018 gains a seventeenth child, `017-architecture-map`, which builds first: Fable 5.2 high writes `ARCHITECTURE.md` with ASCII diagrams and one HTML system map, a fresh Opus high agent reviews every claimed connection, and every later child keeps both current. | The 018 plan opened IO-31 and WF-06 on a recorded operator answer and asked for approval of 009's key-map delta. The operator answered all three through AskUserQuestion on 2026-11-29, then asked for an architecture document of the whole system and answered three more questions on its place, its writer and its diagrams. | The 018 plan's `015-workflow-mode` and the conditional `Waived` branches of WF-06 and IO-31. `006-approval-grants/spec.md:204` for the grant scope | 018-improvements-build goal D5 and D9, and children 009, 013, 015 and 017 |
 | Q041 | Two setup children join 018: `018-channel-setup`, a guided `bots channel setup <channel>` that installs host tools after a typed yes, ships the app configs, walks the secrets, the probe and the link and installs the listener, daemon and tunnel jobs, and `019-first-run-setup`, a guided `bots setup` with a check form, an undo and a pointer from `/doctor:install`. Fable 5.2 high planned both. `--remove` undoes only what setup installed, with a yes per tool. The commit trigger sets the key and prints `/doctor:git setup`. `--check` is refused inside a bot run. Setup never runs the first bot. The terminal app is built from source after a yes. Both the `daemon:signal` and `tunnel:whatsapp` jobs are installed, a named tunnel is recommended and a quick tunnel or the operator's own URL is allowed with a warning. `identity` is written only when no remote resolves. | The operator asked on 2026-11-29 for every messaging client and the whole system to arrive as preinstalled and configured as possible, then answered the placement, depth and planner questions and the setup plan's nine open decisions through AskUserQuestion. | The 018 goal's sixteen-phase objective and criterion 4 at four verbs | 018-improvements-build goal objective, binding table and criteria 2 and 4, children 016, 017, 018 and 019, and spec.md BUILD ORCHESTRATION W32 to W34 |
 | Q042 | The terminal app follows Claude Code's interaction model as closely as it can. A new research child, `016-improvement-research/004-claude-code-ui-parity`, reviews the current terminal design and runs five Fable 5.2 medium iterations, then writes an interaction spec and a key map that the operator approves. The screen children 001, 003, 009 and 013 depend on that approved key map and build to the spec. 013's grant becomes an option in a numbered approval prompt, for example `2. Approve and don't ask again for <kind> from <bot> until <time>`, with no letter key. 009's own key-map delta is kept as a record and superseded by the parity key map. | The operator asked on 2026-11-29 for numbered choices like Claude Code's question prompt and for the terminal app to mimic Claude Code closely, then answered three questions on where the research lives, who runs it and how it is approved. | 009's `design/key-map-delta.md` as the screen's key map, and the open question of a letter key for 013's grant | 016-improvement-research with its fourth child, 018-improvements-build goal D1, and children 001, 003, 009, 013 and 017 |
+| Q043 | 018.001 trust-gates and 018.002 cli-clarity resume, lifting the operator's 2026-11-30 'Stay paused' hold. 001 restarts from integration HEAD `91571882eb4` in WT 605. 002 keeps its green commits in WT 604 and takes that HEAD by merge. The two run at once on disjoint code files, 002 holds before its surface sync until 001 merges, and they merge in wave order, 001 then 002. | Every remaining 018 child waits behind W20 and W21, so the goal's Unmet criterion cannot move while both are paused. The operator answered through AskUserQuestion on 2026-11-30. | The 2026-11-30 pause of 018.001 and 018.002 | 018-improvements-build children 001 and 002, spec.md BUILD ORCHESTRATION W20 and W21 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -909,5 +910,25 @@ Spec, review, then your approval (Recommended)
 ```
 
 The first two lines are the operator's own messages. The three that follow were chosen through AskUserQuestion: the research is a new child of 016, `004-claude-code-ui-parity`, it runs on Fable 5.2 medium, and its interaction spec and key map are reviewed and then approved by the operator. The screen children 001, 003, 009 and 013 wait for that approval. 013's grant becomes a numbered option in the approval prompt, so no letter key is needed.
+
+### Q043
+<!-- source: claude:1ed3ca5d-6d97-42c8-b3c2-e789672b340c:toolu_01RPLNxY8inSQCm3bXv4H2Tx:0 -->
+
+Question:
+```text
+All the remaining OpenBot parity work is in 018: 17 children are still Unmet. Every one of them waits behind 018.001 trust-gates (W20) and 018.002 cli-clarity (W21). You paused both with "Stay paused". 002 has five green commits in WT 604, but its base is bd3433033ee, so it has to take the pass-2 skilled-bot rename before it can merge. Should I resume them?
+```
+
+Options:
+```text
+Resume 001 and 002 (Recommended)
+Resume 002 only
+Keep both paused
+```
+
+Answer:
+```text
+Resume 001 and 002 (Recommended)
+```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
