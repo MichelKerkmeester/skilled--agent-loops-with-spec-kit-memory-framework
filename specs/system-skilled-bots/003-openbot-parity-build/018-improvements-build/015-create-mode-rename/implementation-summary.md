@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 15: nothing is built yet."
+description: "Phase 15 renamed the bots author mode to create with no alias, closed WF-06 waived and passed one Fable medium review."
 trigger_phrases:
   - "create mode rename implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename"
-    last_updated_at: "2026-11-29T18:41:10Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017 and Depends on have merged"
+    last_updated_at: "2026-11-30T05:10:00Z"
+    last_updated_by: "unit-018-015-orchestrator"
+    recent_action: "Built the rename, fixed the four review P2 findings and ran the close gates"
+    next_safe_action: "Merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-015-create-mode-rename"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 015-create-mode-rename |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-11-30 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -46,26 +46,29 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+The rename landed in `be2f1dea184`, and the four review P2 fixes land in the commit on top of it.
 
 Base: aa8a3bbb01632a351542679ab3e8eaecd16d610b
 
 ### Phase 15: create-mode-rename
 
-The hub's authoring mode gets the name an operator reaches for: `/bots:create`. The rename is clean with no alias left, so the command, the `bots-create/` packet and every reference carry the new name, and no fifth hub mode is built.
+The hub's authoring mode now has the name an operator reaches for: `/bots:create`. The rename is clean with no alias left, so the command, the `bots-create/` packet and every reference carry the new name, and no fifth hub mode is built.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/commands/bots/author.md` to `create.md`, `.skilled/commands/bots/assets/bots-author-auto.yaml`, `bots-author-confirm.yaml` and `bots-author-presentation.txt` to `bots-create-auto.yaml`, `bots-create-confirm.yaml` and `bots-create-presentation.txt`, and `.skilled/skills/system-skilled-bots/bots-author/` to `bots-create/` with its `SKILL.md`, `README.md`, `ROUTER.md`, `references/bot-definition.md` and `changelog/v1.0.0.0.md` | Planned | The command, its three assets and the packet folder take the new name |
-| `.skilled/skills/system-skilled-bots/mode-registry.json`, `hub-router.json`, `command-metadata.json`, `SKILL.md`, `README.md`, `ROUTER.md`, `description.json`, `graph-metadata.json` and `leaf-manifest.json` | Planned | The mode id, the router and the hub's own metadata |
-| `.skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md`, `feature-catalog/definition/bot-definition-contract.md`, `feature-catalog/hub-routing/four-mode-hub-routing.md`, `manual-testing-playbook/bot-authoring/author-and-check-bot.md`, `manual-testing-playbook/hub-routing/author-new-bot.md`, the current entries of `.skilled/skills/system-skilled-bots/changelog/v1.0.0.0.md` and `.skilled/skills/system-skilled-bots/bots-create/changelog/v1.0.0.0.md`, `.skilled/commands/doctor/bots.md` with `doctor-bots-auto.yaml`, `doctor-bots-confirm.yaml` and `doctor-bots-presentation.txt`, `.skilled/skills/system-skilled-bots/runtime/lib/README.md`, `.skilled/skills/system-skilled-bots/scripts/README.md`, `.skilled/commands/README.txt`, `.skilled/skills/README.txt`, `.skilled/skills/system-skilled-bots/INSTALL-GUIDE.md` and `USER-GUIDE.md` | Planned | Every page that names the mode, its command or its packet |
-| `.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl`, `command-routing-baseline.json`, `.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json`, `scoring-compatibility.json`, `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py`, `.skilled/skills/system-skill-advisor/runtime/lib/command-attach.ts` and `.skilled/skills/system-skill-advisor/runtime/lib/scorer/projection.ts` | Planned | The advisor corpus, the bridges and the scorer |
-| `.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/fixtures/canary-cases.v1.json`, the compiled routes, `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json`, `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json`, `.skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json`, `generation-diagnostics.json` and `phrase-variants.json` | Planned | The canary fixture, the compiled routes and the retrieval fixtures |
-| `.codex/prompts/bots-author.md`, `.pi/prompts/bots-author.md`, `.dsh/prompts/bots-author.md` and `.vibe/prompts/bots-author.md` | Planned | The four prompt mirrors become `bots-create.md` through their sync scripts |
-| `.claude/commands/bots/author.md`, `.cursor/commands/bots-author.md`, `.dsh/skills/bots-author` and `.vibe/skills/bots-author` | Planned | The four symlink mirrors take the `bots-create` name through `sync-runtime-mirrors.cjs`, `sync-skills-dsh.cjs` and `sync-skills-vibe.cjs` |
-| `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/decision-record.md` and `scratch/rename-inventory.txt` | Planned | The ADR-001 record and the rename inventory T001 writes |
+| `.skilled/commands/bots/author.md` to `create.md`, `.skilled/commands/bots/assets/bots-author-auto.yaml`, `bots-author-confirm.yaml` and `bots-author-presentation.txt` to `bots-create-auto.yaml`, `bots-create-confirm.yaml` and `bots-create-presentation.txt`, and `.skilled/skills/system-skilled-bots/bots-author/` to `bots-create/` with its `SKILL.md`, `README.md`, `ROUTER.md`, `references/bot-definition.md` and `changelog/v1.0.0.0.md` | Done | The command, its three assets and the packet folder take the new name |
+| `.skilled/skills/system-skilled-bots/mode-registry.json`, `hub-router.json`, `command-metadata.json`, `SKILL.md`, `README.md`, `ROUTER.md`, `description.json`, `graph-metadata.json` and `leaf-manifest.json` | Done | The mode id, the router and the hub's own metadata |
+| `.skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md`, `feature-catalog/definition/bot-definition-contract.md`, `feature-catalog/hub-routing/four-mode-hub-routing.md`, `manual-testing-playbook/bot-authoring/author-and-check-bot.md`, `manual-testing-playbook/hub-routing/author-new-bot.md`, the current entries of `.skilled/skills/system-skilled-bots/changelog/v1.0.0.0.md` and `.skilled/skills/system-skilled-bots/bots-create/changelog/v1.0.0.0.md`, `.skilled/commands/doctor/bots.md` with `doctor-bots-auto.yaml`, `doctor-bots-confirm.yaml` and `doctor-bots-presentation.txt`, `.skilled/skills/system-skilled-bots/runtime/lib/README.md`, `.skilled/skills/system-skilled-bots/scripts/README.md`, `.skilled/commands/README.txt`, `.skilled/skills/README.txt`, `.skilled/skills/system-skilled-bots/INSTALL-GUIDE.md` and `USER-GUIDE.md` | Done | Every page that names the mode, its command or its packet |
+| `.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl`, `command-routing-baseline.json`, `.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json`, `scoring-compatibility.json`, `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py`, `.skilled/skills/system-skill-advisor/runtime/lib/command-attach.ts` and `.skilled/skills/system-skill-advisor/runtime/lib/scorer/projection.ts` | Done | The advisor corpus, the bridges and the scorer |
+| `.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/fixtures/canary-cases.v1.json`, the compiled routes, `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json`, `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json`, `.skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json`, `generation-diagnostics.json` and `phrase-variants.json` | Done | The canary fixture, the compiled routes and the retrieval fixtures |
+| `.codex/prompts/bots-author.md`, `.pi/prompts/bots-author.md`, `.dsh/prompts/bots-author.md` and `.vibe/prompts/bots-author.md` | Done | The four prompt mirrors become `bots-create.md` through their sync scripts |
+| `.claude/commands/bots/author.md`, `.cursor/commands/bots-author.md`, `.dsh/skills/bots-author` and `.vibe/skills/bots-author` | Done | The four symlink mirrors take the `bots-create` name through `sync-runtime-mirrors.cjs`, `sync-skills-dsh.cjs` and `sync-skills-vibe.cjs` |
+| `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename/decision-record.md` and `scratch/rename-inventory.txt` | Done | The ADR-001 record and the rename inventory T001 writes |
+| `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/011-system-skilled-bots/fixtures/canary-cases.v1.json` | Done | The authored source of the served canary. `compiled-route-sync.cjs` copies it over the served file, so the six mode values change here too |
+| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json` and its authored copy under `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/` | Done | Re-minted, and only `selectedPolicy.effectivePolicyHash` changed |
+| `evidence/review.md` | Done | The Fable medium review rows |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -73,7 +76,7 @@ The hub's authoring mode gets the name an operator reaches for: `/bots:create`. 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. Z4 fills this section after the build.
+T000 recorded the base and confirmed the gap on the merged code. T001 wrote the 102-line inventory. The orchestrator ran the five `git mv` moves, and 46 Vibe `deepseek-flash` workers edited one file each in one parallel wave, all `finished`. One more worker edited the authored canary copy. The orchestrator ran the generators in W3. One Fable medium review passed the rename with 0 P0 and 0 P1. Five more Vibe workers fixed its four P2 findings, one file each. No worker fell back to cli-pi.
 
 ### Deviations
 
@@ -87,6 +90,10 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 4 | Mirrors and bridges are checked by their `--check` scripts as well as `/doctor:runtime-mirrors` | The doctor command runs interactively, and `derive-command-bridges.cjs` reads only `--check` (`usage: derive-command-bridges.cjs [--check]`) |
 | 5 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 6 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
+| 7 | The routing baseline was recaptured after `compiled-route-sync.cjs` and the manifest refresh, not before them as T005 orders | Captured first, the plain bots tune row lost its attached `/bots:create` (attached 16 to 15), because the compiled route still served `author`. Captured after, the row attaches and the counts are back to 16 and 32 |
+| 8 | The hub's activation manifest was re-minted by hand with `compiled-route-manifest.cjs refresh` and copied over its authored copy | The first `compiled-route-sync.cjs` failed with `promoted closure failed to resolve hubs: system-skilled-bots` because the policy hash changed. The refresh is the same step the commit hook runs |
+| 9 | The authored canary copy under `specs/sk-doc/z_archive/` changed, which the Files list did not name | The sync overwrote the served canary from it, and the clean-rename check listed the served file again until the authored copy changed |
+| 10 | The orchestrator staged with `git add -A` | The brief says to add the named files. The 74-path set was checked against the Files list first, and `.state` is gitignored |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -105,6 +112,17 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | The guides get a mechanical name change only | No playbook scenario is added or removed, so the playbook stays at 58 |
 | The WF-12 prompt check stays in 005 | The hub router answers `"action":"defer"` for it until 005 adds the workflow aliases, so 015 routes the plain create prompt only |
 | `bots.cjs` is never written, and the `'author'` failure class stays | `bots.cjs` names no mode, only `runtime/lib/README.md` names the packet path, and the `'author'` failure class in `runner.ts`, `dispatch.ts` and `run-record.ts` means the bot's author |
+| The playbook file `hub-routing/author-new-bot.md` keeps its name | Its scenario prompt is "author a bot that summarizes open pull requests every morning", a request phrase a user types. D2 renames the mode id, the command, its files and the packet folder, and does not cover request phrases. The scenario title and its expected mode read `create` |
+| The user phrase "author a bot" stays an alias of the create mode | D2 covers names, not what a user types. The phrase still routes to `create`, as the compiled route shows for the BOT-001 prompt, and the clean-rename check never matches it |
+| AUTO-DECISION 1: the router classes `author-aliases` and `author-workflow` became `create-aliases` and `create-workflow` | Only `hub-router.json` names them |
+| AUTO-DECISION 2: the canary case ids and prompts stay, and only the expected mode values changed | The ids are labels, and the gold is the mode |
+| AUTO-DECISION 3: the `command-prompts.jsonl` row ids became `cmd-bots-create-*` | The clean-rename check matches `bots-author` inside the ids |
+| AUTO-DECISION 4: row 16 of the ARCHITECTURE.md decision table reads `Accepted` | That table uses `Accepted` for every row in the code |
+| AUTO-DECISION 5: the user phrase "author a bot" stays an alias | See the alias row above |
+| AUTO-DECISION 6: the manifest was re-minted by hand | Deviation 8 |
+| AUTO-DECISION 7: the baseline was recaptured after the compiled routes | Deviation 7 |
+| AUTO-DECISION 8: the rename was committed before the review | The review reads `git diff <Base>..HEAD`, and the whole rename lands in one commit |
+| AUTO-DECISION 9: staging used `git add -A` after checking the path set | Deviation 10 |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -114,7 +132,15 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. The rename checks fail today. Criteria 5 and 6, AC-008 and AC-011 are regression gates that pass today. |
+| Clean-rename check (V-005) | Prints nothing |
+| Review leftovers `rg -n -i 'author (workflow\|verbs\|step)'` over the hub and the commands | Prints nothing |
+| Seven mirror `--check`s and `compiled-route-sync.cjs --check` (V-009) | Print nothing |
+| Registry, create route and hub check | `4 create run schedule status`, V-006 `1`, V-008 `1` |
+| Advisor | `/bots:create` rows `3`, bridges `--check` exit 0, routing slice 12 of 12. The full suite run alone gives 3566 passed and 1 failed, the known `doctor-b-advisor-05`, which the ledger also records on Base |
+| Leaf manifest `--check` | OK, exit 0 |
+| Playbook and guides | `PASS scenarios=58 violations=0`, and both guides exit 0 with 0 issues |
+| Bots runtime `npm test` | 829 of 829, the ledger baseline |
+| Canary replay | 67 of 69, and the same two cases fail on Base and on HEAD |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -124,7 +150,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 1. **The Level 2 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
 2. **The W20 bound of 3 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
-3. **The rename inventory counts are pinned to `ba5e43cfd1b`.** The clean-rename check lists 46 files and 11 file names at that commit, and REQ-002 asks for at least 46. T001 re-lists them on the merged code, and that inventory would confirm the floor still holds.
+3. **The rename inventory on the merged code holds 102 lines.** That is above the floor of 46 that REQ-002 asks for.
+4. **`compiled-route-hyphen-parity.test.cjs` fails on `system-skilled-bots: "~answer needs-you"`.** That keyword belongs to the run mode, which the rename does not touch. Whether it fails on Base too is inferred, not observed, because the partial Base extract could not run it. A run on a checkout of `aa8a3bbb016` would confirm it.
 <!-- /ANCHOR:limitations -->
 
 ---

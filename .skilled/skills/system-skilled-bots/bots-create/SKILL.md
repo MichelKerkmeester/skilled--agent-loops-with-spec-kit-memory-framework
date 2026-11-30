@@ -75,7 +75,7 @@ The machine router, its intent signals and its resource map live in
 ## 5. REFERENCES
 
 - [`ROUTER.md`](./ROUTER.md): this packet's machine router.
-- [`references/bot-definition.md`](./references/bot-definition.md): the author verbs and their contract.
+- [`references/bot-definition.md`](./references/bot-definition.md): the create verbs and their contract.
 - [`README.md`](./README.md): packet overview.
 - `../mode-registry.json`: authoritative packet registration.
 - `../hub-router.json`: parent routing policy.

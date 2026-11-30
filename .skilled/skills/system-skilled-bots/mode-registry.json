@@ -6,7 +6,7 @@
   "discriminator": {
     "workflowMode": "Public hub/mode key. Stable identity used by the hub router and this registry. Carried by every mode.",
     "packetKind": "Axis discriminator: workflow for process/lifecycle packets, surface for read-only evidence-base packets, transport for packets that bridge to an external tool's CLI/MCP surface.",
-    "backendKind": "Which backend runs the mode. Author uses template-scaffold. Run, schedule and status use bots-cli, the bots runtime verbs."
+    "backendKind": "Which backend runs the mode. Create uses template-scaffold. Run, schedule and status use bots-cli, the bots runtime verbs."
   },
   "advisorRoutingContract": {
     "routingClass": "How the advisor finds the packet. lexical = weighted-regex scoring and projection maps. alias-fold = projection-only alias. metadata = resolved by hub membership with no advisor map entry. command-bridge = routed by command. Every mode here uses metadata.",

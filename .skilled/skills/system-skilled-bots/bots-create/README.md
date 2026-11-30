@@ -1,7 +1,7 @@
 ---
 title: "bots-create"
 description: "Create mode of system-skilled-bots: write or edit a BOT.md from the shipped template. /doctor:bots runs the definition check."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # bots-create
@@ -53,9 +53,9 @@ The check is a separate step on purpose. This mode grants no Bash, so the checke
 
 ## 4. FILES
 
-- `SKILL.md`: the author workflow, its rules and its success criteria.
+- `SKILL.md`: the create workflow, its rules and its success criteria.
 - `ROUTER.md`: the packet machine router.
-- `references/bot-definition.md`: the author verbs and their contract.
+- `references/bot-definition.md`: the create verbs and their contract.
 - `changelog/`: release notes for this packet.
 
 ---
@@ -74,7 +74,7 @@ The run passes when it ends with `OK: parent-skill-check`. A routing replay with
 
 ## 6. RELATED
 
-- [`SKILL.md`](./SKILL.md): the author workflow, its rules and its success criteria.
+- [`SKILL.md`](./SKILL.md): the create workflow, its rules and its success criteria.
 - [`ROUTER.md`](./ROUTER.md): this packet's machine router.
 - [`references/bot-definition.md`](./references/bot-definition.md): the file layout, the template and the check.
 - [`../README.md`](../README.md): the hub overview with all four modes.

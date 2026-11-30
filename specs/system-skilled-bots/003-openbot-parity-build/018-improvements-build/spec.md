@@ -124,7 +124,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 | 12 | 012-channel-messages/ | The WhatsApp window, prompts edited in place and one Slack thread per run. Rows IO-28, IO-27 and IO-38 | Pending |
 | 13 | 013-grants-and-skills/ | An approved skill lands as a skill, and a bot-plus-kind grant that always expires. Rows IO-29 and IO-31, and the parity row UI-30 | Pending |
 | 14 | 014-trigger-extensions/ | A poll cursor, a reconcile leg under one key and several cron starts. Rows WF-15, WF-17 and IO-37 | Pending |
-| 15 | 015-create-mode-rename/ | The author mode becomes `create` by a clean rename, and WF-06 closes `Waived`. Row WF-06 | Pending |
+| 15 | 015-create-mode-rename/ | The author mode becomes `create` by a clean rename, and WF-06 closes `Waived`. Row WF-06 | Complete |
 | 16 | 016-guide-refresh/ | Both guides describe what 018 built. Rows WF-20 and IO-36 | Pending |
 | 17 | 017-architecture-map/ | The whole system and how its parts connect, as built and as planned, in `ARCHITECTURE.md` and one HTML map. It builds first. Rows MAP-01 and MAP-02 | Complete |
 | 18 | 018-channel-setup/ | A guided `bots channel setup <channel>` that installs tools after a typed yes, ships the app configs, walks the secrets, the probe and the link, and installs the listener, daemon and tunnel jobs. Rows CS-01 to CS-11 | Pending |

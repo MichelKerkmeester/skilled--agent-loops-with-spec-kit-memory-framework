@@ -18,7 +18,7 @@ This command is a thin router. It separates execution routing from user-facing p
 
 Route /bots:create to its presentation contract and workflow YAML. Write or edit one bots/<id>/BOT.md from the shipped template.
 
-Do not run a shell command or the bots CLI from this document. This command grants no Bash, so the definition check is not run here: `/doctor:bots` runs it read-only. The `bots-create` packet of `system-skilled-bots` owns the author workflow, and the workflow YAML owns setup, execution mode and every step it runs.
+Do not run a shell command or the bots CLI from this document. This command grants no Bash, so the definition check is not run here: `/doctor:bots` runs it read-only. The `bots-create` packet of `system-skilled-bots` owns the create workflow, and the workflow YAML owns setup, execution mode and every step it runs.
 
 ---
 
