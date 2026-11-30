@@ -67,7 +67,7 @@ The machine router, its intent signals and its resource map live in
 ### NEVER
 
 - Never start a run only to test routing.
-- Never edit a `BOT.md` from this mode. Author owns that.
+- Never edit a `BOT.md` from this mode. The create mode owns that.
 
 ### ESCALATE IF
 
