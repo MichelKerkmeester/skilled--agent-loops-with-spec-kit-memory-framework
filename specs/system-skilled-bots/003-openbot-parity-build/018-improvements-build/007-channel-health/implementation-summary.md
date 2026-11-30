@@ -144,7 +144,7 @@ Round one on Opus 5.5 high under Q049 returned VERDICT revise with 5 P2 and no P
 
 | Finding | Commit | Executor | Revert proof |
 |---------|--------|----------|--------------|
-| r1-1: 54 citations into the moved runtime lines were stale | `cefc2aa328b` | Orchestrator, a line map from `006520b8a36` read beside each sentence | Docs. Every start matches the review's map |
+| r1-1: 45 citations into the moved runtime lines were stale. The fix re-anchored the citations in `ARCHITECTURE.md`, `refusals.md` and `records.md`. The screen design contract pins its lines to `69ecfd0b1f9`, so its citations were left as they were | `cefc2aa328b` | Orchestrator, a line map from `006520b8a36` read beside each sentence | Docs. Every start matches the review's map |
 | r1-2: the module table missed two import edges | `cf18ec82f3c` | Orchestrator | Docs |
 | r1-3: four pages said every install reruns the checker | `05498da19f5` | Orchestrator | Docs. `installer.ts:650-659` returns for the drain and listener before `installer.ts:661` |
 | r1-4: the launchd installer page named the wrong test for the listener label | `1381bc5f770` | Orchestrator | Docs |
