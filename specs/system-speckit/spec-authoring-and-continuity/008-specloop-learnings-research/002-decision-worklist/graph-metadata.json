@@ -13,6 +13,8 @@
     "trigger_phrases": [
       "decision worklist",
       "phase 2 decision worklist",
+      "operator decision worklist",
+      "list unlinked operator decisions",
       "decision worklist plan",
       "decision worklist tasks",
       "decision worklist implementation summary"
@@ -21,15 +23,15 @@
       "decision",
       "worklist",
       "phase",
+      "operator",
+      "list",
+      "unlinked",
+      "decisions",
       "plan",
       "tasks",
       "implementation",
       "summary",
-      "yourvaluehere",
-      "broken",
-      "missing",
-      "inefficient",
-      "sentences"
+      "decisioncarriedby"
     ],
     "importance_tier": "normal",
     "status": "draft",
@@ -37,7 +39,16 @@
       "spec.md",
       "plan.md",
       "tasks.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "runtime/cli/rules/check-decision-carried-by-helper.mjs",
+      "runtime/cli/tests/decision-carried-by-rule.vitest.ts",
+      "runtime/cli/spec/README.md",
+      "references/validation/validation-rules.md",
+      "feature-catalog/feature-catalog.md",
+      "manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/system-spec-kit/vitest.config.ts",
+      "runtime/cli/spec/suggest-subtracks.mjs",
+      ".skilled/commands/speckit/save.md"
     ],
     "entities": [
       {
@@ -65,13 +76,61 @@
         "source": "derived"
       },
       {
-        "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
+        "name": "check-decision-carried-by-helper.mjs",
+        "kind": "file",
+        "path": "runtime/cli/rules/check-decision-carried-by-helper.mjs",
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "decision-carried-by-rule.vitest.ts",
+        "kind": "test",
+        "path": "runtime/cli/tests/decision-carried-by-rule.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/cli/spec/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "validation-rules.md",
+        "kind": "doc",
+        "path": "references/validation/validation-rules.md",
+        "source": "derived"
+      },
+      {
+        "name": "feature-catalog.md",
+        "kind": "doc",
+        "path": "feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": "manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "vitest.config.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-spec-kit/vitest.config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "suggest-subtracks.mjs",
+        "kind": "file",
+        "path": "runtime/cli/spec/suggest-subtracks.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "save.md",
+        "kind": "doc",
+        "path": ".skilled/commands/speckit/save.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -101,6 +160,12 @@
         "source": "derived"
       },
       {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -113,81 +178,27 @@
         "source": "derived"
       },
       {
-        "name": "Clean Architecture",
+        "name": "Overview Add",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
       },
       {
-        "name": "Key Components",
+        "name": "Test Files",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
       },
       {
-        "name": "Data Flow",
+        "name": "Pattern Read",
         "kind": "proper_noun",
         "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "and",
-        "kind": "key_phrase",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "the",
-        "kind": "key_phrase",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 1: Setup",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase 2: Implementation",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Summary",
-        "kind": "proper_noun",
-        "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "Spec Folder",
-        "kind": "proper_noun",
-        "path": "implementation-summary.md",
         "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "The `DECISIONCARRIEDBY` rule warns inside one packet's validation run, so an operator who wants every decision that no task or doc carries has to loop the helper over 968 decision records by hand",
     "created_at": "2026-11-30T07:32:16Z",
-    "last_save_at": "2026-11-30T07:32:17.927Z",
+    "last_save_at": "2026-11-30T12:58:30.974Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -196,13 +207,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:07d21523cbb4a80f23c4e03b850b21a7355420c42482c483f5e73471171357d6",
+    "source_fingerprint": "sha256:54357e90b30d6a2324513016ce3429c6995c12e00c81b3e96d06465829dfde07",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "be6e825a27c795bd66ff6dda533baa915e1c8c0669ad50d03f4eece1873a153a",
-      "plan.md": "9d706ba744810203b4dc744a963610c72dddebc184bf7f6ea7c19b3c5415b2cb",
-      "tasks.md": "94424f677cf6848fad0abb0e7cf60bee9f32d92637895822bdec74a9a7dce2b6",
-      "implementation-summary.md": "89a8e80e2b4f9a0da4263c0300905263ad0a3b66193dbdb410d3046d2f844ccd"
+      "spec.md": "fb43b4a21109df3ccc927ef31ccc3e166ad40a4396bdb365d55d8a670a6cd4ef",
+      "plan.md": "a263bd5b04ef57ca8324e9e39bcc8d08130394f79633d7e723a7910cf55ced30",
+      "tasks.md": "f3df4cb9c9e3ededd7e2ff08fee76c618d9b8adeacec7b6c08333811814bf273",
+      "implementation-summary.md": "72df7a6842cfe260cd79fe9120603c4d8b2d38b3769c772b4610f2e3aae334e0"
     },
     "last_active_at": null
   }

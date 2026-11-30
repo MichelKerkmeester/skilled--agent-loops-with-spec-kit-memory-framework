@@ -61,7 +61,7 @@ N/A: this packet is research; its output is `research/research.md`, not a change
 |-----------|-------------|-------------|
 | `research/` | Create | Deep-research state, ten iterations and the synthesis |
 | `001-carried-by-rule/` | Create | Phase 1 packet; its own spec names the files it changes |
-| `002-decision-worklist/` | Create | Phase 2 packet, scaffold only until it is planned |
+| `002-decision-worklist/` | Create | Phase 2 packet, planned: a read-only decision worklist script plus the answer-log fix to the phase 1 helper |
 <!-- /ANCHOR:scope -->
 
 ---

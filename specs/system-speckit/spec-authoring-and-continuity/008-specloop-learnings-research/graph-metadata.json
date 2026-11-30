@@ -206,7 +206,7 @@
     ],
     "causal_summary": "specloop keeps a living product spec with checked links and a review loop, and the spec kit had no evidence-cited answer to which of its ideas would improve the kit and which would break it",
     "created_at": "2026-11-30T06:45:58Z",
-    "last_save_at": "2026-11-30T09:35:31.035Z",
+    "last_save_at": "2026-11-30T13:39:37.227Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,10 +216,10 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:7c88e9687f4ff9b0b73a7942cdf42dfa3d48fec84c8804aea163e08630b7b36f",
+    "source_fingerprint": "sha256:aafc99a9a49ea54637e5b809c0ba9517a3386a694a7f4bb5190f13896972c8a6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2b56ec046e2769d699700b282e100d80ae0df2dc001993175f24676013812cf5",
+      "spec.md": "a3b9fd85e7aa5f1ab6fcf0d86430ea40d7791176a7c48efb0a78ff6e199f2a05",
       "plan.md": "db7caa54bee6cbf494772ea5de864e418f69e2b9eba8dcc396916507de2df30d",
       "tasks.md": "71bfa6723f3e6a3d6eae3fccec0c9b2b8fa9a9934c5f80e916049915fba9f0aa",
       "implementation-summary.md": "f918ab002c6f822f5e5d0ee575010480e52bd9326fcbddc318af197305b50d4a",
