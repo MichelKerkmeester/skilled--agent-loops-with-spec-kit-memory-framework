@@ -323,6 +323,17 @@ describe('WF-08 workflow invariants', () => {
     expect(result.lines).toContain('FAIL: workflow.step-bot-unknown: bots/review-chain.workflow.yaml: step check names bot reviewer, which has no parsed bots/reviewer/BOT.md');
   });
 
+  it('keeps a control character in a workflow file from forging a line', () => {
+    const repo = copyFixture('workflow-clean');
+    const path = join(repo, 'bots', 'review-chain.workflow.yaml');
+    writeFileSync(path, readFileSync(path, 'utf8').replace('needs: [sort]', 'needs: ["zz\\nPASS: forged"]'));
+    const result = run(repo);
+    expect(result.status).toBe(1);
+    const forged = result.lines.filter((line) => line.includes('forged'));
+    expect(forged).toHaveLength(1);
+    expect(forged[0]?.startsWith('FAIL: workflow.needs-unknown: ')).toBe(true);
+  });
+
   it('fails each workflow defect fixture by its own id', () => {
     for (const [name, id] of Object.entries(DEFECTS)) {
       if (!name.startsWith('workflow-')) continue;

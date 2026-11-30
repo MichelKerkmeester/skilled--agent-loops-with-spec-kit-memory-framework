@@ -159,17 +159,19 @@ async function runCheck(checkoutRoot, options = {}) {
   const env = options.env ?? process.env;
   const lines = [];
   let failed = false;
-  const pass = (id, message) => lines.push(`PASS: ${id}: ${message}`);
-  const info = (id, message) => lines.push(`INFO: ${id}: ${message}`);
+  // A message can quote file text, so a control character becomes a space and every finding stays one line.
+  const oneLine = (message) => String(message).replace(/[\u0000-\u001f\u007f]+/g, ' ');
+  const pass = (id, message) => lines.push(`PASS: ${id}: ${oneLine(message)}`);
+  const info = (id, message) => lines.push(`INFO: ${id}: ${oneLine(message)}`);
   const fail = (id, message) => {
     failed = true;
-    lines.push(`FAIL: ${id}: ${message}`);
+    lines.push(`FAIL: ${id}: ${oneLine(message)}`);
   };
   const advise = (id, message) => {
     if (strict) fail(id, message);
-    else lines.push(`WARN: ${id}: ${message}`);
+    else lines.push(`WARN: ${id}: ${oneLine(message)}`);
   };
-  const stop = (id, message) => ({ lines: [...lines, `FAIL: ${id}: ${message}`], exitCode: 2 });
+  const stop = (id, message) => ({ lines: [...lines, `FAIL: ${id}: ${oneLine(message)}`], exitCode: 2 });
 
   const root = resolve(checkoutRoot);
   if (!existsSync(root) || !statSync(root).isDirectory()) return stop('target-missing', `${root} is not a folder`);
