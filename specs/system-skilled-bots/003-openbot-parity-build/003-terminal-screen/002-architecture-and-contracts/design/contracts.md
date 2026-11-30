@@ -553,7 +553,7 @@ The ten item keys are packet 001's. [SOURCE: specs/system-skilled-bots/003-openb
 | `items` | array | no | open items newest first, then expired items newest first. The screen never asks for `--all` | packet 001 | pane title counts, banner |
 | `id` | string | no | equal to the parked run's id | packet 001 | detail `id`, the overlay's captured id, the answer argv |
 | `botId` | string | no | bot id, or a reserved sentinel such as `memory-proposals` after packet 005 | packet 001 | row column 1, detail `botId`, overlay title line |
-| `kind` | string | yes, until packet 005 | `decision`, `memory-proposal`, `skill-proposal` | key packet 001, values packet 005 and 009 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] | detail `kind`, null drawn as `decision`, the absent-means-decision default |
+| `kind` | string | yes, until packet 005 | `decision`, `memory-proposal`, `skill-proposal`, `failure-notice` | key packet 001, values packet 005, 009 and 018.004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] | detail `kind`, null drawn as `decision`, the absent-means-decision default |
 | `question` | string | no | free text, sanitized | packet 001 | row column 4, overlay question line |
 | `state` | string | no | `open`, `expired` and `answered` only under `--all` | packet 001 | row glyph `!` when `open`, none when `expired`, row column 2, detail `state` |
 | `at` | string | no | ISO 8601 UTC, equal to `createdAt` | packet 001 | row column 3 on an open item, detail `at`, overlay age |
@@ -651,7 +651,7 @@ Packet 002 names seven parts and gives three of them no key. [SOURCE: specs/syst
 | `missed` | object | yes, when the schedule never fired or its run record does not read | `{count, first, last}`: the slots the last fire stood in for and never ran, `first` and `last` ISO instants or `null` | packet 018.004 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:264-287] | detail `missed` as the count, `-` when null |
 | `switch` | string | no | `enabled`, `paused`, `completed`, `disabled` or `fatigued`, the first that applies in the order `fatigued`, `disabled`, `completed`, `paused`, else `enabled` | packet 002 | row `state enabled`, detail `switch` |
 
-`fatigued` is the `disabled` switch set by the ten-failure rule with `fatiguedAt` recorded, so the operator can tell a bot the runtime stopped from one they stopped. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-006]
+`fatigued` is the `disabled` switch set by the fatigue stop at `fatigueThreshold`, 10 by default, with `fatiguedAt` recorded, so the operator can tell a bot the runtime stopped from one they stopped. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-006]
 
 ### Derived strings
 
