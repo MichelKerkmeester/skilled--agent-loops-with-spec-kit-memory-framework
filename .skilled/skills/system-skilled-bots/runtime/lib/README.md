@@ -126,4 +126,4 @@ Expected result: `tsc` prints nothing and exits 0. The per-module suites are lis
 - [Runtime overview](../README.md)
 - [Runtime tests](../tests/README.md)
 - [Definition checker](../../scripts/README.md)
-- [Bot definition reference](../../bots-author/references/bot-definition.md)
+- [Bot definition reference](../../bots-create/references/bot-definition.md)

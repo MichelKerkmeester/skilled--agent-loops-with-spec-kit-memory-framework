@@ -17,7 +17,7 @@ This command is a thin router. It runs the bot definition checker once over a re
 
 ## 1. ROUTER CONTRACT
 
-Do not dispatch agents from this Markdown file. Do not edit workflow YAML while executing this command. Do not edit a `BOT.md`: this route only reads, and the `bots-author` mode of `system-skilled-bots` owns every edit.
+Do not dispatch agents from this Markdown file. Do not edit workflow YAML while executing this command. Do not edit a `BOT.md`: this route only reads, and the `bots-create` mode of `system-skilled-bots` owns every edit.
 
 Load the presentation contract before showing the setup display, the check report, a result summary or next-step text.
 

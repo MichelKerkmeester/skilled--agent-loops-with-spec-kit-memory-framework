@@ -1,11 +1,11 @@
 ---
 title: "system-skilled-bots"
-description: "Parent hub for four bot modes: author, run, schedule and status of file-defined headless bots, routed by workflowMode through mode-registry.json."
+description: "Parent hub for four bot modes: create, run, schedule and status of file-defined headless bots, routed by workflowMode through mode-registry.json."
 trigger_phrases:
   - "system-skilled-bots"
   - "skilled bots hub"
   - "headless bots"
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # system-skilled-bots
@@ -21,7 +21,7 @@ version: 1.0.7.0
 | Aspect | What it delivers |
 |---|---|
 | **Use it for** | File-defined headless bots: writing a `BOT.md`, running a bot, putting it on a launchd schedule and reading what it did and what it needs. The runtime also ships the terminal screen, routines, the activity report, shared and per-bot memory, the vault, per-bot apps, per-bot skills, skill proposals, conversations and the messaging channels |
-| **Invoke with** | A request that names a bot, or `/bots:author`, `/bots:run`, `/bots:schedule` and `/bots:status` |
+| **Invoke with** | A request that names a bot, or `/bots:create`, `/bots:run`, `/bots:schedule` and `/bots:status` |
 | **Routes to** | Four workflow packets through `mode-registry.json` and `hub-router.json` |
 | **Produces** | The selected mode's result, or a disambiguation question when the request names no mode |
 
@@ -42,9 +42,9 @@ The runtime ships more than the four verbs the modes are named for. Each surface
 - **Run** turns a finished run into a skill proposal with `bots skill propose`, a draft `SKILL.md` the operator confirms or rejects through one needs-you item.
 - **Run** keeps a conversation with `bots chat`, one append-only file per thread, where each message is one run.
 - **Run** links a chat with `bots channel` on Telegram, Slack, Signal or WhatsApp, so a needs-you item is answered from the chat where it was asked. `bots channel listen` also runs a terminal transport, which answers items without a link.
-- **Author** declares per-bot apps in the `apps` field, so a run reaches only the connector servers the bot names.
-- **Author** names skill folders in the `skills` field, and each one's `SKILL.md` reaches the bot prompt whole, inside its own labelled block.
-- **Author** names a vault entry in the `secrets` field. The operator runs `bots secret set`, `bots secret list` and `bots secret forget` directly in a terminal, because `set` reads the value from a prompt with echo off, and no mode or command runs them.
+- **Create** declares per-bot apps in the `apps` field, so a run reaches only the connector servers the bot names.
+- **Create** names skill folders in the `skills` field, and each one's `SKILL.md` reaches the bot prompt whole, inside its own labelled block.
+- **Create** names a vault entry in the `secrets` field. The operator runs `bots secret set`, `bots secret list` and `bots secret forget` directly in a terminal, because `set` reads the value from a prompt with echo off, and no mode or command runs them.
 
 ---
 
@@ -52,12 +52,12 @@ The runtime ships more than the four verbs the modes are named for. Each surface
 
 | Packet | Kind | Use it for | Pointer |
 |---|---|---|---|
-| `bots-author/` | workflow | Write or edit a `BOT.md` from the template, including its routine block, its `apps` list, its `skills` list and its `secrets` names. The check runs under `/doctor:bots` | [`README.md`](./bots-author/README.md) |
+| `bots-create/` | workflow | Write or edit a `BOT.md` from the template, including its routine block, its `apps` list, its `skills` list and its `secrets` names. The check runs under `/doctor:bots` | [`README.md`](./bots-create/README.md) |
 | `bots-run/` | workflow | Run a bot, queue or drain runs, answer a needs-you item, write memory, propose a skill, hold a conversation and link a chat channel | [`README.md`](./bots-run/README.md) |
 | `bots-schedule/` | workflow | Install or remove a schedule, and enable, disable, pause or resume a bot | [`README.md`](./bots-schedule/README.md) |
 | `bots-status/` | workflow | Read status, the activity report, routines, last runs, deliveries and the needs-you inbox, then open the terminal screen | [`README.md`](./bots-status/README.md) |
 
-The tie-break order is status, author, schedule, then run, so a request that names two modes reads before it acts.
+The tie-break order is status, create, schedule, then run, so a request that names two modes reads before it acts.
 
 ---
 

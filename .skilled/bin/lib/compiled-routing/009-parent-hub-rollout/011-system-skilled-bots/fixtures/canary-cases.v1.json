@@ -8,11 +8,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "author"
+        "create"
       ],
       "gold": {
         "expectedIntents": [
-          "author"
+          "create"
         ],
         "expectedResources": []
       }
@@ -413,11 +413,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "author"
+        "create"
       ],
       "gold": {
         "expectedIntents": [
-          "author"
+          "create"
         ],
         "expectedResources": []
       }
@@ -428,11 +428,11 @@
       "expectedAction": "route",
       "expectedSelectionKind": "single",
       "expectedModes": [
-        "author"
+        "create"
       ],
       "gold": {
         "expectedIntents": [
-          "author"
+          "create"
         ],
         "expectedResources": []
       }

@@ -48,6 +48,8 @@ _memory:
 
 Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
 
+Base: aa8a3bbb01632a351542679ab3e8eaecd16d610b
+
 ### Phase 15: create-mode-rename
 
 The hub's authoring mode gets the name an operator reaches for: `/bots:create`. The rename is clean with no alias left, so the command, the `bots-create/` packet and every reference carry the new name, and no fifth hub mode is built.

@@ -992,7 +992,7 @@
     <div class="diagram-container">
 <svg viewBox="0 5600 1000 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-hub-title map-hub-desc">
 <title id="map-hub-title">The hub, its modes and its commands</title>
-<desc id="map-hub-desc">The skill advisor picks the hub, and the hub router picks one of four modes. The run, schedule and status modes call the bots CLI within their tool limits. The author mode writes a definition and hands the check to the doctor command. A rename of the author mode to create is planned.</desc>
+<desc id="map-hub-desc">The skill advisor picks the hub, and the hub router picks one of four modes. The run, schedule and status modes call the bots CLI within their tool limits. The create mode writes a definition and hands the check to the doctor command.</desc>
 <defs>
 <pattern id="map-hub-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
 <marker id="map-hub-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
@@ -1040,8 +1040,8 @@
 <rect x="412" y="5648" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
 <rect x="420" y="5656" width="80" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
 <text x="460.0" y="5665" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RENAME PLANNED</text>
-<text x="500.0" y="5686" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">author mode</text>
-<text x="500.0" y="5702" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[planned: create-mode-rename]</text>
+<text x="500.0" y="5686" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">create mode</text>
+<text x="500.0" y="5702" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: create-mode-rename]</text>
 <rect x="412" y="5736" width="176" height="64" rx="6" fill="#f5f5f5"/>
 <rect x="412" y="5736" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
 <rect x="420" y="5744" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
@@ -1089,13 +1089,13 @@
         <h3>Built today</h3>
         <ul>
           <li>A tie between modes resolves in the order status, author, schedule, run. There is no default mode.</li>
-          <li>The status mode may run only the four read verbs. The author mode may run no shell command at all.</li>
+          <li>The status mode may run only the four read verbs. The create mode may run no shell command at all.</li>
         </ul>
       </section>
       <section class="planned">
         <h3>Planned</h3>
         <ul>
-          <li>The author mode, its folder <code>bots-author/</code> and its command <code>/bots:author</code> become create, <code>bots-create/</code> and <code>/bots:create</code> <span class="tag">[planned: create-mode-rename]</span>.</li>
+          <li>The create mode has its folder <code>bots-create/</code> and its command <code>/bots:create</code> <span class="tag">[built: create-mode-rename]</span>.</li>
           <li><code>/bots:create</code> gains a recipe option <span class="tag">[planned: recipe-gallery]</span>.</li>
           <li>Setup adds no mode and no slash command <span class="tag">[planned: first-run-setup]</span>.</li>
         </ul>
@@ -1167,7 +1167,7 @@
         <tr><td><span class="tag">[planned: channel-messages]</span></td><td>Edited prompts, Slack threads and the WhatsApp reply window</td><td>5</td></tr>
         <tr><td><span class="tag">[planned: grants-and-skills]</span></td><td>A standing answer with an expiry and a confirmed skill that lands in its folder</td><td>3, 6</td></tr>
         <tr><td><span class="tag">[planned: trigger-extensions]</span></td><td>A stored cursor for a polling bot and several cron starts in one job</td><td>None</td></tr>
-        <tr><td><span class="tag">[planned: create-mode-rename]</span></td><td>The author mode, its folder and its command take the name create</td><td>8</td></tr>
+        <tr><td><span class="tag">[built: create-mode-rename]</span></td><td>The mode, its folder and its command took the name create</td><td>8</td></tr>
         <tr><td><span class="tag">[planned: guide-refresh]</span></td><td>The two guides take up every change above</td><td>None</td></tr>
         <tr><td><span class="tag">[planned: channel-setup]</span></td><td>Guided setup of one channel, its record, its jobs and the pre-parse bar check</td><td>1, 4, 5, 6, 7</td></tr>
         <tr><td><span class="tag">[planned: first-run-setup]</span></td><td>First-run setup in two stages and the doctor check chain</td><td>1, 6, 7, 8</td></tr>

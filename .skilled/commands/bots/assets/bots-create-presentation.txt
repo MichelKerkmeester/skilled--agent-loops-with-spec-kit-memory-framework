@@ -1,6 +1,6 @@
-# /bots:author Presentation Contract
+# /bots:create Presentation Contract
 
-Presentation source of truth for `/bots:author`. The router owns mode selection and asset loading. Workflow YAML owns execution. This file owns visible prompts, the setup display and result displays.
+Presentation source of truth for `/bots:create`. The router owns mode selection and asset loading. Workflow YAML owns execution. This file owns visible prompts, the setup display and result displays.
 
 ## 1. STARTUP PRESENTATION
 
@@ -19,7 +19,7 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 ### Consolidated Prompt Template
 
 ```text
-/bots:author setup
+/bots:create setup
 - bot_id: [value or default]
 - repo: [value or default]
 - edits: [value or default]
@@ -30,8 +30,8 @@ Reply with the missing value, or "go" to proceed.
 ### Auto Fail-Fast Display
 
 ```text
-/bots:author needs a missing input: [field].
-Usage: /bots:author <bot-id> [--repo <path>] [:auto|:confirm]
+/bots:create needs a missing input: [field].
+Usage: /bots:create <bot-id> [--repo <path>] [:auto|:confirm]
 
 STATUS=FAIL ERROR="Missing required input: [field]"
 ```
@@ -41,7 +41,7 @@ STATUS=FAIL ERROR="Missing required input: [field]"
 The confirm workflow stops once, after the BOT.md draft is written and before the handoff:
 
 ```text
-/bots:author checkpoint
+/bots:create checkpoint
 - Bot: {bot_id}
 - File: {repo}/bots/{bot_id}/BOT.md
 - Next check: /doctor:bots on {repo}
@@ -54,7 +54,7 @@ Proceed, Change or Cancel?
 ### Success
 
 ```text
-/bots:author complete
+/bots:create complete
 - Bot: {bot_id}
 - File: {repo}/bots/{bot_id}/BOT.md
 - Next check: /doctor:bots on {repo}
@@ -65,7 +65,7 @@ STATUS=OK
 ### Failure
 
 ```text
-/bots:author failed
+/bots:create failed
 - Step: [the step that ended the run]
 - Output: [the message, quoted]
 

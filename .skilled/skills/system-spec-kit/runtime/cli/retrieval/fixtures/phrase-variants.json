@@ -1,5 +1,5 @@
 {
-  "manifestHash": "efeaf25ba83358dab91818ca9350371a611f172e6d19b466a96a579d12dc1e61",
+  "manifestHash": "b265ddc09842f9345b3f9bee03f582ba57109bb3999cf5c5a96e541d80767292",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -3614,6 +3614,9 @@
     "014 review p2 fixes operator decisions": [
       "014-review-p2-fixes operator decisions"
     ],
+    "014 skilled and doc alignment operator decisions": [
+      "014-skilled-and-doc-alignment operator decisions"
+    ],
     "014 terminal packet": [
       "014 terminal packet"
     ],
@@ -3634,6 +3637,9 @@
     ],
     "015 cocoindex telemetry": [
       "015 cocoindex telemetry"
+    ],
+    "015 create mode rename operator decisions": [
+      "015-create-mode-rename operator decisions"
     ],
     "015 deep research loop and phase 5": [
       "015 deep-research loop and phase 5"
@@ -8524,6 +8530,9 @@
     "activity group mapping": [
       "activity group mapping"
     ],
+    "activity groups": [
+      "activity groups"
+    ],
     "activity pane": [
       "activity pane"
     ],
@@ -8538,6 +8547,9 @@
     ],
     "activity read sequence": [
       "activity read sequence"
+    ],
+    "activity report": [
+      "activity report"
     ],
     "activity row sources": [
       "activity row sources"
@@ -12719,6 +12731,12 @@
     "annotation sketchy terminal icons": [
       "annotation sketchy terminal icons"
     ],
+    "answer a bot from chat": [
+      "answer a bot from chat"
+    ],
+    "answer a bot from the terminal screen": [
+      "answer a bot from the terminal screen"
+    ],
     "answer argv log": [
       "answer argv log"
     ],
@@ -12854,6 +12872,12 @@
     ],
     "api token rotation": [
       "api token rotation"
+    ],
+    "app and logic improvements goal": [
+      "app and logic improvements goal"
+    ],
+    "app and logic improvements research": [
+      "app and logic improvements research"
     ],
     "app backed cli": [
       "app-backed cli"
@@ -13144,8 +13168,14 @@
     "approval workflow flowchart": [
       "approval workflow flowchart"
     ],
+    "approvals that stick": [
+      "approvals that stick"
+    ],
     "approve a bot definition": [
       "approve a bot definition"
+    ],
+    "approved chain and step cap": [
+      "approved chain and step cap"
     ],
     "approved spec folder": [
       "approved spec folder"
@@ -13527,6 +13557,24 @@
     ],
     "architecture launcher reference fix": [
       "architecture launcher reference fix"
+    ],
+    "architecture map": [
+      "architecture map"
+    ],
+    "architecture map acceptance criteria": [
+      "architecture map acceptance criteria"
+    ],
+    "architecture map goal": [
+      "architecture map goal"
+    ],
+    "architecture map implementation summary": [
+      "architecture map implementation summary"
+    ],
+    "architecture map plan": [
+      "architecture map plan"
+    ],
+    "architecture map tasks": [
+      "architecture map tasks"
     ],
     "architecture md template": [
       "architecture md template"
@@ -14220,6 +14268,9 @@
     ],
     "at bot address": [
       "at bot address"
+    ],
+    "at bot routing": [
+      "at-bot routing"
     ],
     "at rest wal durability": [
       "at-rest WAL durability"
@@ -16876,17 +16927,26 @@
     "born findable changelog entries": [
       "born findable changelog entries"
     ],
+    "bot branch and worktree": [
+      "bot branch and worktree"
+    ],
     "bot catch up fire": [
       "bot catch-up fire"
     ],
     "bot check cjs": [
       "bot-check.cjs"
     ],
+    "bot connector servers": [
+      "bot connector servers"
+    ],
     "bot conversation": [
       "bot conversation"
     ],
     "bot conversation file": [
       "bot conversation file"
+    ],
+    "bot conversations": [
+      "bot conversations"
     ],
     "bot definition": [
       "bot definition"
@@ -16914,6 +16974,9 @@
     ],
     "bot md definition contract": [
       "bot.md definition contract"
+    ],
+    "bot memory": [
+      "bot memory"
     ],
     "bot memory files": [
       "bot memory files"
@@ -16978,6 +17041,9 @@
     "bot secret literal check": [
       "bot secret literal check"
     ],
+    "bot skills": [
+      "bot skills"
+    ],
     "bot status": [
       "bot status"
     ],
@@ -17008,23 +17074,14 @@
     "both canvas modes ship html that has": [
       "both canvas modes ship html that has"
     ],
+    "bots activity": [
+      "bots activity"
+    ],
     "bots answer": [
       "bots answer"
     ],
-    "bots author": [
-      "/bots:author"
-    ],
-    "bots author 1 0 0 0": [
-      "bots-author 1.0.0.0"
-    ],
-    "bots author router": [
-      "bots-author router"
-    ],
-    "bots author routing": [
-      "bots-author routing"
-    ],
-    "bots author v1 0 0 0": [
-      "bots-author v1.0.0.0"
+    "bots apps key": [
+      "bots apps key"
     ],
     "bots channel": [
       "bots channel"
@@ -17064,6 +17121,21 @@
     ],
     "bots config json": [
       "bots config.json"
+    ],
+    "bots create": [
+      "/bots:create"
+    ],
+    "bots create 1 0 0 0": [
+      "bots-create 1.0.0.0"
+    ],
+    "bots create router": [
+      "bots-create router"
+    ],
+    "bots create routing": [
+      "bots-create routing"
+    ],
+    "bots create v1 0 0 0": [
+      "bots-create v1.0.0.0"
     ],
     "bots definition checker": [
       "bots definition checker"
@@ -17110,14 +17182,26 @@
     "bots json payloads": [
       "bots json payloads"
     ],
+    "bots loops and workflows": [
+      "bots loops and workflows"
+    ],
     "bots module import groups": [
       "bots module import groups"
     ],
     "bots refusal table": [
       "bots refusal table"
     ],
+    "bots remember": [
+      "bots remember"
+    ],
     "bots remember output": [
       "bots remember output"
+    ],
+    "bots request queue and drain": [
+      "bots request queue and drain"
+    ],
+    "bots routines": [
+      "bots routines"
     ],
     "bots routines output": [
       "bots routines output"
@@ -17164,14 +17248,23 @@
     "bots schedule v1 0 0 0": [
       "bots-schedule v1.0.0.0"
     ],
+    "bots secret": [
+      "bots secret"
+    ],
     "bots secret set": [
       "bots secret set"
+    ],
+    "bots skill folder structure": [
+      "bots skill folder structure"
     ],
     "bots skill propose": [
       "bots skill propose"
     ],
     "bots state root": [
       "bots state root"
+    ],
+    "bots state root layout": [
+      "bots state root layout"
     ],
     "bots state root tree": [
       "bots state root tree"
@@ -17200,6 +17293,9 @@
     "bots status v1 0 0 0": [
       "bots-status v1.0.0.0"
     ],
+    "bots terminal app and messaging clients": [
+      "bots terminal app and messaging clients"
+    ],
     "bots tui crate": [
       "bots-tui crate"
     ],
@@ -17224,6 +17320,9 @@
     "bots ui": [
       "bots ui"
     ],
+    "bots ui approval prompt list": [
+      "bots ui approval prompt list"
+    ],
     "bots ui chat frames": [
       "bots ui chat frames"
     ],
@@ -17245,11 +17344,32 @@
     "bots ui gates tasks": [
       "bots ui gates tasks"
     ],
+    "bots ui glyphs": [
+      "bots ui glyphs"
+    ],
     "bots ui keys": [
       "bots ui keys"
     ],
     "bots ui mockups": [
       "bots ui mockups"
+    ],
+    "bots ui new keys": [
+      "bots ui new keys"
+    ],
+    "bots ui parity frames": [
+      "bots ui parity frames"
+    ],
+    "bots ui parity keys": [
+      "bots ui parity keys"
+    ],
+    "bots ui parity review": [
+      "bots ui parity review"
+    ],
+    "bots ui payloads": [
+      "bots ui payloads"
+    ],
+    "bots ui screen": [
+      "bots ui screen"
     ],
     "bots ui shell": [
       "bots ui shell"
@@ -17262,6 +17382,9 @@
     ],
     "bots ui shell tasks": [
       "bots ui shell tasks"
+    ],
+    "bots ui tabs": [
+      "bots ui tabs"
     ],
     "bots ui verb": [
       "bots ui verb"
@@ -19930,6 +20053,24 @@
     "channel contract plan": [
       "channel contract plan"
     ],
+    "channel health": [
+      "channel health"
+    ],
+    "channel health acceptance criteria": [
+      "channel health acceptance criteria"
+    ],
+    "channel health goal": [
+      "channel health goal"
+    ],
+    "channel health implementation summary": [
+      "channel health implementation summary"
+    ],
+    "channel health plan": [
+      "channel health plan"
+    ],
+    "channel health tasks": [
+      "channel health tasks"
+    ],
     "channel inbound sequence": [
       "channel inbound sequence"
     ],
@@ -19944,6 +20085,21 @@
     ],
     "channel messages": [
       "channel messages"
+    ],
+    "channel messages acceptance criteria": [
+      "channel messages acceptance criteria"
+    ],
+    "channel messages goal": [
+      "channel messages goal"
+    ],
+    "channel messages implementation summary": [
+      "channel messages implementation summary"
+    ],
+    "channel messages plan": [
+      "channel messages plan"
+    ],
+    "channel messages tasks": [
+      "channel messages tasks"
     ],
     "channel mockups": [
       "channel mockups"
@@ -19977,6 +20133,24 @@
     ],
     "channel send queue": [
       "channel send queue"
+    ],
+    "channel setup": [
+      "channel setup"
+    ],
+    "channel setup acceptance criteria": [
+      "channel setup acceptance criteria"
+    ],
+    "channel setup goal": [
+      "channel setup goal"
+    ],
+    "channel setup implementation summary": [
+      "channel setup implementation summary"
+    ],
+    "channel setup plan": [
+      "channel setup plan"
+    ],
+    "channel setup tasks": [
+      "channel setup tasks"
     ],
     "channel suppression benchmark tasks": [
       "channel suppression benchmark tasks"
@@ -20683,6 +20857,9 @@
     "chat candidate evidence": [
       "chat candidate evidence"
     ],
+    "chat channel transports": [
+      "chat channel transports"
+    ],
     "chat channels": [
       "chat channels"
     ],
@@ -20782,8 +20959,14 @@
     "chat tab 80x24 120x40": [
       "chat tab 80x24 120x40"
     ],
+    "chat tab and screen failures": [
+      "chat tab and screen failures"
+    ],
     "chat thread replies": [
       "chat thread replies"
+    ],
+    "chat transcript": [
+      "chat transcript"
     ],
     "chat transcript json": [
       "chat transcript json"
@@ -21391,6 +21574,9 @@
     ],
     "child process fast mode handoff": [
       "child process fast-mode handoff"
+    ],
+    "child write bar": [
+      "child-write bar"
     ],
     "childpid lease field": [
       "childPid lease field"
@@ -22658,6 +22844,15 @@
     "claude code non interactive mode": [
       "claude code non-interactive mode"
     ],
+    "claude code parity interaction spec": [
+      "claude code parity interaction spec"
+    ],
+    "claude code parity key map": [
+      "claude code parity key map"
+    ],
+    "claude code parity review": [
+      "claude code parity review"
+    ],
     "claude code permission modes": [
       "claude code permission modes"
     ],
@@ -22702,6 +22897,27 @@
     ],
     "claude code troubleshooting": [
       "claude code troubleshooting"
+    ],
+    "claude code ui parity": [
+      "claude code ui parity"
+    ],
+    "claude code ui parity acceptance criteria": [
+      "claude code ui parity acceptance criteria"
+    ],
+    "claude code ui parity goal": [
+      "claude code ui parity goal"
+    ],
+    "claude code ui parity implementation summary": [
+      "claude code ui parity implementation summary"
+    ],
+    "claude code ui parity plan": [
+      "claude code ui parity plan"
+    ],
+    "claude code ui parity research": [
+      "claude code ui parity research"
+    ],
+    "claude code ui parity tasks": [
+      "claude code ui parity tasks"
     ],
     "claude code userpromptsubmit hook": [
       "claude code userpromptsubmit hook"
@@ -23272,6 +23488,24 @@
     ],
     "cli chrome skin": [
       "cli chrome skin"
+    ],
+    "cli clarity": [
+      "cli clarity"
+    ],
+    "cli clarity acceptance criteria": [
+      "cli clarity acceptance criteria"
+    ],
+    "cli clarity goal": [
+      "cli clarity goal"
+    ],
+    "cli clarity implementation summary": [
+      "cli clarity implementation summary"
+    ],
+    "cli clarity plan": [
+      "cli clarity plan"
+    ],
+    "cli clarity tasks": [
+      "cli clarity tasks"
     ],
     "cli classifier": [
       "cli classifier"
@@ -34523,6 +34757,27 @@
     "create manual testing playbook v1 0 2 0": [
       "create-manual-testing-playbook v1.0.2.0"
     ],
+    "create mode clean rename": [
+      "create mode clean rename"
+    ],
+    "create mode rename": [
+      "create mode rename"
+    ],
+    "create mode rename acceptance criteria": [
+      "create mode rename acceptance criteria"
+    ],
+    "create mode rename goal": [
+      "create mode rename goal"
+    ],
+    "create mode rename implementation summary": [
+      "create mode rename implementation summary"
+    ],
+    "create mode rename plan": [
+      "create mode rename plan"
+    ],
+    "create mode rename tasks": [
+      "create mode rename tasks"
+    ],
     "create new skill": [
       "create new skill"
     ],
@@ -36369,6 +36624,9 @@
     "daemon transport decision tasks": [
       "daemon transport decision tasks"
     ],
+    "daemon transport wire facts": [
+      "daemon transport wire facts"
+    ],
     "daemon versus stateless": [
       "daemon versus stateless"
     ],
@@ -37185,6 +37443,24 @@
     "declared capability over heuristic": [
       "declared capability over heuristic"
     ],
+    "declared chain": [
+      "declared chain"
+    ],
+    "declared chain acceptance criteria": [
+      "declared chain acceptance criteria"
+    ],
+    "declared chain goal": [
+      "declared chain goal"
+    ],
+    "declared chain implementation summary": [
+      "declared chain implementation summary"
+    ],
+    "declared chain plan": [
+      "declared chain plan"
+    ],
+    "declared chain tasks": [
+      "declared chain tasks"
+    ],
     "declared mark choices": [
       "declared mark choices"
     ],
@@ -37217,6 +37493,24 @@
     ],
     "declared unhealable": [
       "declared unhealable"
+    ],
+    "declared workflows": [
+      "declared workflows"
+    ],
+    "declared workflows acceptance criteria": [
+      "declared workflows acceptance criteria"
+    ],
+    "declared workflows goal": [
+      "declared workflows goal"
+    ],
+    "declared workflows implementation summary": [
+      "declared workflows implementation summary"
+    ],
+    "declared workflows plan": [
+      "declared workflows plan"
+    ],
+    "declared workflows tasks": [
+      "declared workflows tasks"
     ],
     "declined resume containment finding": [
       "declined resume containment finding"
@@ -50505,6 +50799,24 @@
     "event in run drift flag": [
       "event-in-run drift flag"
     ],
+    "event intake": [
+      "event intake"
+    ],
+    "event intake acceptance criteria": [
+      "event intake acceptance criteria"
+    ],
+    "event intake goal": [
+      "event intake goal"
+    ],
+    "event intake implementation summary": [
+      "event intake implementation summary"
+    ],
+    "event intake plan": [
+      "event intake plan"
+    ],
+    "event intake tasks": [
+      "event intake tasks"
+    ],
     "event loop lag instrumentation reindex scan": [
       "event loop lag instrumentation reindex scan"
     ],
@@ -54024,6 +54336,9 @@
     "filter week": [
       "filter week"
     ],
+    "filtered utcp config": [
+      "filtered utcp config"
+    ],
     "filtered utcp config shape": [
       "filtered utcp config shape"
     ],
@@ -54474,6 +54789,24 @@
     ],
     "first rule in a repository": [
       "first rule in a repository"
+    ],
+    "first run setup": [
+      "first run setup"
+    ],
+    "first run setup acceptance criteria": [
+      "first run setup acceptance criteria"
+    ],
+    "first run setup goal": [
+      "first run setup goal"
+    ],
+    "first run setup implementation summary": [
+      "first run setup implementation summary"
+    ],
+    "first run setup plan": [
+      "first run setup plan"
+    ],
+    "first run setup tasks": [
+      "first run setup tasks"
     ],
     "first stable release": [
       "First Stable Release"
@@ -60266,6 +60599,24 @@
     "grant scope unsupported": [
       "grant-scope-unsupported"
     ],
+    "grants and skills": [
+      "grants and skills"
+    ],
+    "grants and skills acceptance criteria": [
+      "grants and skills acceptance criteria"
+    ],
+    "grants and skills goal": [
+      "grants and skills goal"
+    ],
+    "grants and skills implementation summary": [
+      "grants and skills implementation summary"
+    ],
+    "grants and skills plan": [
+      "grants and skills plan"
+    ],
+    "grants and skills tasks": [
+      "grants and skills tasks"
+    ],
     "granular skill selection code graph": [
       "granular skill selection code graph"
     ],
@@ -60937,11 +61288,32 @@
     "guide pages distinct roles": [
       "guide pages distinct roles"
     ],
+    "guide refresh": [
+      "guide refresh"
+    ],
+    "guide refresh acceptance criteria": [
+      "guide refresh acceptance criteria"
+    ],
+    "guide refresh goal": [
+      "guide refresh goal"
+    ],
+    "guide refresh implementation summary": [
+      "guide refresh implementation summary"
+    ],
+    "guide refresh plan": [
+      "guide refresh plan"
+    ],
+    "guide refresh tasks": [
+      "guide refresh tasks"
+    ],
     "guided env setup": [
       "guided env setup"
     ],
     "guided run wrapper": [
       "guided run wrapper"
+    ],
+    "guides describe the 018 build": [
+      "guides describe the 018 build"
     ],
     "h 56 1 canonical save fix": [
       "h-56-1 canonical save fix"
@@ -63396,6 +63768,9 @@
     "how do i diagnose and repair a spec kit subsystem": [
       "how do I diagnose and repair a spec-kit subsystem"
     ],
+    "how do i use skilled bots": [
+      "how do i use skilled bots"
+    ],
     "how do repo rules work": [
       "how do repo rules work"
     ],
@@ -64705,6 +65080,12 @@
     "improvement research": [
       "improvement research"
     ],
+    "improvement research acceptance criteria": [
+      "improvement research acceptance criteria"
+    ],
+    "improvement research goal": [
+      "improvement research goal"
+    ],
     "improvement research implementation summary": [
       "improvement research implementation summary"
     ],
@@ -64713,6 +65094,9 @@
     ],
     "improvement research tasks": [
       "improvement research tasks"
+    ],
+    "improvements build": [
+      "improvements build"
     ],
     "in flight classification verification receipts": [
       "in-flight classification verification receipts"
@@ -66904,6 +67288,9 @@
     "key label test": [
       "key label test"
     ],
+    "key map after parity": [
+      "key map after parity"
+    ],
     "key questions generated projection": [
       "key-questions generated projection"
     ],
@@ -68788,6 +69175,9 @@
     "less doc template bloat": [
       "less doc-template bloat"
     ],
+    "less unneeded nesting": [
+      "less unneeded nesting"
+    ],
     "let a host repository name its trigger index": [
       "let a host repository name its trigger index"
     ],
@@ -69519,6 +69909,9 @@
     ],
     "list vaults": [
       "List vaults"
+    ],
+    "listener health and channel signals": [
+      "listener health and channel signals"
     ],
     "listsupporteddimensions embeddermanifest": [
       "listSupportedDimensions EmbedderManifest"
@@ -70465,6 +70858,9 @@
     ],
     "loop wide dry run": [
       "loop-wide dry-run"
+    ],
+    "loopback event intake listener": [
+      "loopback event intake listener"
     ],
     "louvain naming decision": [
       "louvain naming decision"
@@ -75887,6 +76283,9 @@
     "memory prompt block": [
       "memory prompt block"
     ],
+    "memory proposal": [
+      "memory proposal"
+    ],
     "memory proposal inbox row": [
       "memory proposal inbox row"
     ],
@@ -76719,6 +77118,9 @@
     "message identity resolver task list": [
       "message identity resolver task list"
     ],
+    "message life in a chat": [
+      "message life in a chat"
+    ],
     "message sequence diagram": [
       "message sequence diagram"
     ],
@@ -76736,6 +77138,9 @@
     ],
     "messaging channels phase parent": [
       "messaging channels phase parent"
+    ],
+    "messaging channels setup": [
+      "messaging channels setup"
     ],
     "meta and quality acceptance criteria": [
       "meta and quality acceptance criteria"
@@ -78648,6 +79053,9 @@
     "move machine router to router md": [
       "move machine router to ROUTER.md"
     ],
+    "move map plan": [
+      "move map plan"
+    ],
     "move opencode specs": [
       "move .opencode/specs"
     ],
@@ -78962,6 +79370,9 @@
     ],
     "named refusal not raw errno": [
       "named refusal not raw errno"
+    ],
+    "named refusals and remembered tree": [
+      "named refusals and remembered tree"
     ],
     "named sub track research": [
       "named sub-track research"
@@ -81482,6 +81893,9 @@
     "one classifier behind the scans": [
       "one classifier behind the scans"
     ],
+    "one command per channel": [
+      "one command per channel"
+    ],
     "one data set state root": [
       "one data set state root"
     ],
@@ -81508,6 +81922,9 @@
     ],
     "one goal limit and one command": [
       "one goal limit and one command"
+    ],
+    "one guided setup command": [
+      "one guided setup command"
     ],
     "one harness lineage in review and research": [
       "one harness lineage in review and research"
@@ -82945,6 +83362,9 @@
     ],
     "operator tooling worktree per session automation changelog": [
       "operator tooling worktree per session automation changelog"
+    ],
+    "operator verbs from the palette": [
+      "operator verbs from the palette"
     ],
     "operator view": [
       "operator view"
@@ -85510,7 +85930,8 @@
       "per artifact gate"
     ],
     "per bot apps": [
-      "per bot apps"
+      "per bot apps",
+      "per-bot apps"
     ],
     "per bot apps acceptance criteria": [
       "per bot apps acceptance criteria"
@@ -86641,6 +87062,9 @@
     "phase 1 template drift census and baseline": [
       "phase 1 template drift census and baseline"
     ],
+    "phase 1 trust gates": [
+      "phase 1 trust gates"
+    ],
     "phase 1 typo proof parsers": [
       "phase 1 typo proof parsers"
     ],
@@ -86688,6 +87112,9 @@
     ],
     "phase 10 dsh mcp code mode": [
       "phase 10 dsh mcp code mode"
+    ],
+    "phase 10 event intake": [
+      "phase 10 event intake"
     ],
     "phase 10 fanout orphan liveness": [
       "phase 10 fanout orphan liveness"
@@ -86815,6 +87242,9 @@
     "phase 11 decisions rule delivery": [
       "phase 11 decisions rule delivery"
     ],
+    "phase 11 declared chain": [
+      "phase 11 declared chain"
+    ],
     "phase 11 empty parent purpose backfill": [
       "phase 11 empty parent purpose backfill"
     ],
@@ -86926,20 +87356,23 @@
     "phase 12 catalog and playbook alignment": [
       "phase 12 catalog and playbook alignment"
     ],
+    "phase 12 channel messages": [
+      "phase 12 channel messages"
+    ],
     "phase 12 deep loop modes and commands": [
       "phase 12 deep loop modes and commands"
     ],
     "phase 12 fix barter 022 handover items": [
       "phase 12 fix barter 022 handover items"
     ],
+    "phase 12 folder architecture": [
+      "phase 12 folder architecture"
+    ],
     "phase 12 hook guards and audit log": [
       "phase 12 hook guards and audit log"
     ],
     "phase 12 legacy row migration": [
       "phase 12 legacy row migration"
-    ],
-    "phase 12 manual testing scenarios": [
-      "phase 12 manual testing scenarios"
     ],
     "phase 12 mcp code mode": [
       "phase 12 mcp code mode"
@@ -87067,11 +87500,17 @@
     "phase 13 github release notes sync": [
       "phase 13 github release notes sync"
     ],
+    "phase 13 grants and skills": [
+      "phase 13 grants and skills"
+    ],
     "phase 13 killer test spawn race": [
       "phase 13 killer test spawn race"
     ],
     "phase 13 live hop and notice reason": [
       "phase 13 live hop and notice reason"
+    ],
+    "phase 13 manual testing scenarios": [
+      "phase 13 manual testing scenarios"
     ],
     "phase 13 mcp tooling routing canon": [
       "phase 13 mcp tooling routing canon"
@@ -87100,9 +87539,6 @@
     "phase 13 skill docs and housekeeping": [
       "phase 13 skill docs and housekeeping"
     ],
-    "phase 13 skilled and doc alignment": [
-      "phase 13 skilled and doc alignment"
-    ],
     "phase 13 system spec kit": [
       "phase 13 system spec kit"
     ],
@@ -87123,18 +87559,6 @@
     ],
     "phase 14 dead runner and step cleanup": [
       "phase 14 dead runner and step cleanup"
-    ],
-    "phase 14 deep review": [
-      "phase 14 deep review"
-    ],
-    "phase 14 deep review acceptance criteria": [
-      "phase 14 deep review acceptance criteria"
-    ],
-    "phase 14 deep review plan": [
-      "phase 14 deep review plan"
-    ],
-    "phase 14 deep review tasks": [
-      "phase 14 deep review tasks"
     ],
     "phase 14 devin vibe lock probe": [
       "phase 14 devin vibe lock probe"
@@ -87190,6 +87614,9 @@
     "phase 14 skill router files": [
       "phase 14 skill router files"
     ],
+    "phase 14 skilled and doc alignment": [
+      "phase 14 skilled and doc alignment"
+    ],
     "phase 14 spec auto healing research": [
       "phase 14 spec auto healing research"
     ],
@@ -87198,6 +87625,9 @@
     ],
     "phase 14 tasks": [
       "phase 14 tasks"
+    ],
+    "phase 14 trigger extensions": [
+      "phase 14 trigger extensions"
     ],
     "phase 14 unused dependency removal": [
       "phase 14 unused dependency removal"
@@ -87228,6 +87658,21 @@
     ],
     "phase 15 closure gate": [
       "phase 15 closure gate"
+    ],
+    "phase 15 create mode rename": [
+      "phase 15 create mode rename"
+    ],
+    "phase 15 deep review": [
+      "phase 15 deep review"
+    ],
+    "phase 15 deep review acceptance criteria": [
+      "phase 15 deep review acceptance criteria"
+    ],
+    "phase 15 deep review plan": [
+      "phase 15 deep review plan"
+    ],
+    "phase 15 deep review tasks": [
+      "phase 15 deep review tasks"
     ],
     "phase 15 devin database reader": [
       "phase 15 devin database reader"
@@ -87295,6 +87740,9 @@
     "phase 15 wrapper start checksum": [
       "phase 15 wrapper start checksum"
     ],
+    "phase 16 2 workflow triggers and authoring": [
+      "phase 16.2 workflow triggers and authoring"
+    ],
     "phase 16 align sk design": [
       "phase 16 align sk design"
     ],
@@ -87322,14 +87770,17 @@
     "phase 16 fix second follow up findings": [
       "phase 16 fix second follow up findings"
     ],
-    "phase 16 folder architecture": [
-      "phase 16 folder architecture"
-    ],
     "phase 16 follow up fix sweep": [
       "phase 16 follow up fix sweep"
     ],
+    "phase 16 guide refresh": [
+      "phase 16 guide refresh"
+    ],
     "phase 16 handover trigger review": [
       "phase 16 handover trigger review"
+    ],
+    "phase 16 improvement research": [
+      "phase 16 improvement research"
     ],
     "phase 16 local test timing profile": [
       "phase 16 local test timing profile"
@@ -87369,6 +87820,9 @@
     ],
     "phase 17 align sk doc": [
       "phase 17 align sk doc"
+    ],
+    "phase 17 architecture map": [
+      "phase 17 architecture map"
     ],
     "phase 17 cli devin": [
       "phase 17 cli devin"
@@ -87427,6 +87881,9 @@
     "phase 17 terminal record gaps": [
       "phase 17 terminal record gaps"
     ],
+    "phase 17 user and install guides": [
+      "phase 17 user and install guides"
+    ],
     "phase 17 vibe decision capture": [
       "phase 17 vibe decision capture"
     ],
@@ -87435,6 +87892,9 @@
     ],
     "phase 18 benchmark redesign and remeasure": [
       "phase 18 benchmark redesign and remeasure"
+    ],
+    "phase 18 channel setup": [
+      "phase 18 channel setup"
     ],
     "phase 18 cli vitest shards": [
       "phase 18 cli vitest shards"
@@ -87453,6 +87913,9 @@
     ],
     "phase 18 host trigger index and repin generated": [
       "phase 18 host trigger index and repin generated"
+    ],
+    "phase 18 improvements build": [
+      "phase 18 improvements build"
     ],
     "phase 18 json entry remove items": [
       "phase 18 json entry remove items"
@@ -87501,6 +87964,9 @@
     ],
     "phase 19 dsh single executor hardening": [
       "phase 19 dsh single executor hardening"
+    ],
+    "phase 19 first run setup": [
+      "phase 19 first run setup"
     ],
     "phase 19 follow up fixes": [
       "phase 19 follow up fixes"
@@ -87573,6 +88039,9 @@
     ],
     "phase 2 check plumbing": [
       "phase 2 check plumbing"
+    ],
+    "phase 2 cli clarity": [
+      "phase 2 cli clarity"
     ],
     "phase 2 cli claude code": [
       "phase 2 cli claude code"
@@ -88345,6 +88814,9 @@
     "phase 3 runtime council removal": [
       "phase 3 runtime council removal"
     ],
+    "phase 3 screen fixes": [
+      "phase 3 screen fixes"
+    ],
     "phase 3 shell and navigation": [
       "phase 3 shell and navigation"
     ],
@@ -88374,6 +88846,9 @@
     ],
     "phase 3 subtrack archive and numbering": [
       "phase 3 subtrack archive and numbering"
+    ],
+    "phase 3 synthesis and peer review": [
+      "phase 3 synthesis and peer review"
     ],
     "phase 3 system spec kit": [
       "phase 3 system spec kit"
@@ -88537,6 +89012,9 @@
     "phase 4 cache optimizer": [
       "phase 4 cache optimizer"
     ],
+    "phase 4 claude code ui parity": [
+      "phase 4 claude code ui parity"
+    ],
     "phase 4 claude start claim": [
       "phase 4 claude start claim"
     ],
@@ -88689,6 +89167,9 @@
     ],
     "phase 4 router version parity": [
       "phase 4 router version parity"
+    ],
+    "phase 4 routine clock": [
+      "phase 4 routine clock"
     ],
     "phase 4 routing evaluation": [
       "phase 4 routing evaluation"
@@ -88945,6 +89426,9 @@
     "phase 5 reaper hardening": [
       "phase 5 reaper hardening"
     ],
+    "phase 5 recipe gallery": [
+      "phase 5 recipe gallery"
+    ],
     "phase 5 recommendation contract and brief": [
       "phase 5 recommendation contract and brief"
     ],
@@ -89136,6 +89620,9 @@
     ],
     "phase 6 daemon and webhook transports": [
       "phase 6 daemon and webhook transports"
+    ],
+    "phase 6 declared workflows": [
+      "phase 6 declared workflows"
     ],
     "phase 6 deep loop executor kind": [
       "phase 6 deep loop executor kind"
@@ -89361,6 +89848,9 @@
     ],
     "phase 7 bladebro parity and changelogs": [
       "phase 7 bladebro parity and changelogs"
+    ],
+    "phase 7 channel health": [
+      "phase 7 channel health"
     ],
     "phase 7 checker debt closeout": [
       "phase 7 checker debt closeout"
@@ -89647,6 +90137,9 @@
     "phase 8 readme html conventions": [
       "phase 8 readme html conventions"
     ],
+    "phase 8 record provenance": [
+      "phase 8 record provenance"
+    ],
     "phase 8 release coverage": [
       "phase 8 release coverage"
     ],
@@ -89826,6 +90319,9 @@
     ],
     "phase 9 review remediation": [
       "phase 9 review remediation"
+    ],
+    "phase 9 screen commands": [
+      "phase 9 screen commands"
     ],
     "phase 9 second review remediation": [
       "phase 9 second review remediation"
@@ -92883,6 +93379,9 @@
     ],
     "poll a notion async task": [
       "poll a notion async task"
+    ],
+    "poll cursor and cron starts": [
+      "poll cursor and cron starts"
     ],
     "polling transports": [
       "polling transports"
@@ -96394,6 +96893,9 @@
     "ranked candidates": [
       "ranked candidates"
     ],
+    "ranked improvement rows build": [
+      "ranked improvement rows build"
+    ],
     "ranking filter bypass": [
       "ranking filter bypass"
     ],
@@ -97750,6 +98252,27 @@
     "recheck golden": [
       "recheck golden"
     ],
+    "recipe gallery": [
+      "recipe gallery"
+    ],
+    "recipe gallery acceptance criteria": [
+      "recipe gallery acceptance criteria"
+    ],
+    "recipe gallery and create route": [
+      "recipe gallery and create route"
+    ],
+    "recipe gallery goal": [
+      "recipe gallery goal"
+    ],
+    "recipe gallery implementation summary": [
+      "recipe gallery implementation summary"
+    ],
+    "recipe gallery plan": [
+      "recipe gallery plan"
+    ],
+    "recipe gallery tasks": [
+      "recipe gallery tasks"
+    ],
     "reciprocal contradicts edges dormant": [
       "reciprocal contradicts edges dormant"
     ],
@@ -97937,6 +98460,27 @@
     "record playbook run reports option": [
       "record playbook run reports option"
     ],
+    "record provenance": [
+      "record provenance"
+    ],
+    "record provenance acceptance criteria": [
+      "record provenance acceptance criteria"
+    ],
+    "record provenance and run history": [
+      "record provenance and run history"
+    ],
+    "record provenance goal": [
+      "record provenance goal"
+    ],
+    "record provenance implementation summary": [
+      "record provenance implementation summary"
+    ],
+    "record provenance plan": [
+      "record provenance plan"
+    ],
+    "record provenance tasks": [
+      "record provenance tasks"
+    ],
     "record replay cassette harness": [
       "record-replay cassette harness"
     ],
@@ -98110,6 +98654,9 @@
     ],
     "red then green vitest": [
       "red then green vitest"
+    ],
+    "redact a secret from run output": [
+      "redact a secret from run output"
     ],
     "redact secrets from history lookup": [
       "redact secrets from history lookup"
@@ -106365,6 +106912,9 @@
     "roster completeness tasks": [
       "roster completeness tasks"
     ],
+    "roster gate and untrusted prompts": [
+      "roster gate and untrusted prompts"
+    ],
     "roster mentions": [
       "roster mentions"
     ],
@@ -106914,6 +107464,27 @@
     ],
     "routine clean fixture": [
       "routine-clean fixture"
+    ],
+    "routine clock": [
+      "routine clock"
+    ],
+    "routine clock acceptance criteria": [
+      "routine clock acceptance criteria"
+    ],
+    "routine clock and failure notice": [
+      "routine clock and failure notice"
+    ],
+    "routine clock goal": [
+      "routine clock goal"
+    ],
+    "routine clock implementation summary": [
+      "routine clock implementation summary"
+    ],
+    "routine clock plan": [
+      "routine clock plan"
+    ],
+    "routine clock tasks": [
+      "routine clock tasks"
     ],
     "routine defect fixtures": [
       "routine defect fixtures"
@@ -110119,6 +110690,27 @@
     "scratch folder usage": [
       "scratch folder usage"
     ],
+    "screen commands": [
+      "screen commands"
+    ],
+    "screen commands acceptance criteria": [
+      "screen commands acceptance criteria"
+    ],
+    "screen commands goal": [
+      "screen commands goal"
+    ],
+    "screen commands implementation summary": [
+      "screen commands implementation summary"
+    ],
+    "screen commands key map delta": [
+      "screen commands key map delta"
+    ],
+    "screen commands plan": [
+      "screen commands plan"
+    ],
+    "screen commands tasks": [
+      "screen commands tasks"
+    ],
     "screen design routing for sk code": [
       "screen design routing for sk-code"
     ],
@@ -110127,6 +110719,24 @@
     ],
     "screen examples": [
       "screen examples"
+    ],
+    "screen fixes": [
+      "screen fixes"
+    ],
+    "screen fixes acceptance criteria": [
+      "screen fixes acceptance criteria"
+    ],
+    "screen fixes goal": [
+      "screen fixes goal"
+    ],
+    "screen fixes implementation summary": [
+      "screen fixes implementation summary"
+    ],
+    "screen fixes plan": [
+      "screen fixes plan"
+    ],
+    "screen fixes tasks": [
+      "screen fixes tasks"
     ],
     "screen search refero": [
       "screen search refero"
@@ -110745,6 +111355,9 @@
     ],
     "secret tool store lookup clear": [
       "secret-tool store lookup clear"
+    ],
+    "secret vault": [
+      "secret vault"
     ],
     "secrets and privacy review": [
       "secrets and privacy review"
@@ -112634,6 +113247,9 @@
     "shared library modules": [
       "shared library modules"
     ],
+    "shared memory file": [
+      "shared memory file"
+    ],
     "shared memory spaces": [
       "shared memory spaces"
     ],
@@ -113416,6 +114032,9 @@
     "signal cli daemon": [
       "signal-cli daemon"
     ],
+    "signal cli daemon channel": [
+      "signal-cli daemon channel"
+    ],
     "signal cli daemon transport": [
       "signal cli daemon transport"
     ],
@@ -113430,6 +114049,9 @@
     ],
     "signal whatsapp transport plan": [
       "signal whatsapp transport plan"
+    ],
+    "signal wire notes": [
+      "signal wire notes"
     ],
     "sigterm daemon": [
       "sigterm daemon"
@@ -121781,6 +122403,9 @@
     "skill binding through routers tasks": [
       "skill binding through routers tasks"
     ],
+    "skill body in the prompt": [
+      "skill body in the prompt"
+    ],
     "skill brief is back": [
       "skill brief is back"
     ],
@@ -122752,14 +123377,32 @@
     "skilled and doc alignment tasks": [
       "skilled and doc alignment tasks"
     ],
+    "skilled bots guides plan": [
+      "skilled bots guides plan"
+    ],
+    "skilled bots guides tasks": [
+      "skilled bots guides tasks"
+    ],
     "skilled bots hub": [
       "skilled bots hub"
+    ],
+    "skilled bots improvement research": [
+      "skilled bots improvement research"
+    ],
+    "skilled bots improvement research plan": [
+      "skilled bots improvement research plan"
+    ],
+    "skilled bots improvement research tasks": [
+      "skilled bots improvement research tasks"
     ],
     "skilled bots lib modules": [
       "skilled bots lib modules"
     ],
     "skilled bots runtime tests": [
       "skilled bots runtime tests"
+    ],
+    "skilled bots user guide": [
+      "skilled bots user guide"
     ],
     "skilled canary smoke plan": [
       "skilled canary smoke plan"
@@ -123475,6 +124118,9 @@
     "skills implementation summary": [
       "skills implementation summary"
     ],
+    "skills key": [
+      "skills key"
+    ],
     "skills list acceptance criteria": [
       "skills list acceptance criteria"
     ],
@@ -123619,8 +124265,14 @@
     "slack socket mode": [
       "slack socket mode"
     ],
+    "slack socket mode channel": [
+      "slack socket mode channel"
+    ],
     "slack socket mode transport": [
       "slack socket mode transport"
+    ],
+    "slack wire notes": [
+      "slack wire notes"
     ],
     "slash command": [
       "slash command"
@@ -128234,6 +128886,9 @@
     "storage tier layout": [
       "storage tier layout"
     ],
+    "store a bot secret": [
+      "store a bot secret"
+    ],
     "store coverage graph records": [
       "store coverage graph records"
     ],
@@ -129787,6 +130442,24 @@
     "synthesis": [
       "synthesis"
     ],
+    "synthesis and peer review": [
+      "synthesis and peer review"
+    ],
+    "synthesis and peer review acceptance criteria": [
+      "synthesis and peer review acceptance criteria"
+    ],
+    "synthesis and peer review goal": [
+      "synthesis and peer review goal"
+    ],
+    "synthesis and peer review implementation summary": [
+      "synthesis and peer review implementation summary"
+    ],
+    "synthesis and peer review plan": [
+      "synthesis and peer review plan"
+    ],
+    "synthesis and peer review tasks": [
+      "synthesis and peer review tasks"
+    ],
     "synthesis artifact staging": [
       "synthesis artifact staging"
     ],
@@ -131007,6 +131680,9 @@
     ],
     "system skilled bots 1 0 0 0": [
       "system-skilled-bots 1.0.0.0"
+    ],
+    "system skilled bots architecture": [
+      "system-skilled-bots architecture"
     ],
     "system skilled bots benchmark reports": [
       "system-skilled-bots benchmark reports"
@@ -132682,6 +133358,9 @@
     "technical approach": [
       "technical approach"
     ],
+    "telegram bot channel": [
+      "telegram bot channel"
+    ],
     "telegram inline keyboard mockup": [
       "telegram inline keyboard mockup"
     ],
@@ -132696,6 +133375,9 @@
     ],
     "telegram slack terminal transport plan": [
       "telegram slack terminal transport plan"
+    ],
+    "telegram wire notes": [
+      "telegram wire notes"
     ],
     "telemetry and process verification harness": [
       "telemetry and process verification harness",
@@ -133421,6 +134103,9 @@
     "terminal accent one hue": [
       "terminal accent one hue"
     ],
+    "terminal app key map parity": [
+      "terminal app key map parity"
+    ],
     "terminal external binary segment": [
       "terminal external-binary segment"
     ],
@@ -133493,8 +134178,14 @@
     "terminal screen key map": [
       "terminal screen key map"
     ],
+    "terminal screen keys": [
+      "terminal screen keys"
+    ],
     "terminal screen mockups": [
       "terminal screen mockups"
+    ],
+    "terminal screen panes": [
+      "terminal screen panes"
     ],
     "terminal screen phase parent": [
       "terminal screen phase parent"
@@ -135223,6 +135914,9 @@
     "transport switch status": [
       "transport switch status"
     ],
+    "transport wire facts": [
+      "transport wire facts"
+    ],
     "transport without an mcp server": [
       "transport without an mcp server"
     ],
@@ -135390,6 +136084,24 @@
     ],
     "trigger embedding cache": [
       "trigger embedding cache"
+    ],
+    "trigger extensions": [
+      "trigger extensions"
+    ],
+    "trigger extensions acceptance criteria": [
+      "trigger extensions acceptance criteria"
+    ],
+    "trigger extensions goal": [
+      "trigger extensions goal"
+    ],
+    "trigger extensions implementation summary": [
+      "trigger extensions implementation summary"
+    ],
+    "trigger extensions plan": [
+      "trigger extensions plan"
+    ],
+    "trigger extensions tasks": [
+      "trigger extensions tasks"
     ],
     "trigger goldens fixture": [
       "trigger goldens fixture"
@@ -135730,6 +136442,24 @@
     ],
     "trust gated quarantine tasks": [
       "trust gated quarantine tasks"
+    ],
+    "trust gates": [
+      "trust gates"
+    ],
+    "trust gates acceptance criteria": [
+      "trust gates acceptance criteria"
+    ],
+    "trust gates goal": [
+      "trust gates goal"
+    ],
+    "trust gates implementation summary": [
+      "trust gates implementation summary"
+    ],
+    "trust gates plan": [
+      "trust gates plan"
+    ],
+    "trust gates tasks": [
+      "trust gates tasks"
     ],
     "trust lanes": [
       "trust lanes"
@@ -136766,6 +137496,9 @@
     "until check": [
       "until check"
     ],
+    "until outcome": [
+      "until outcome"
+    ],
     "untouched resource map entries": [
       "untouched resource map entries"
     ],
@@ -137173,6 +137906,24 @@
     ],
     "user": [
       "user"
+    ],
+    "user and install guides": [
+      "user and install guides"
+    ],
+    "user and install guides acceptance criteria": [
+      "user and install guides acceptance criteria"
+    ],
+    "user and install guides goal": [
+      "user and install guides goal"
+    ],
+    "user and install guides implementation summary": [
+      "user and install guides implementation summary"
+    ],
+    "user and install guides plan": [
+      "user and install guides plan"
+    ],
+    "user and install guides tasks": [
+      "user and install guides tasks"
     ],
     "user authentication": [
       "user authentication"
@@ -140988,6 +141739,9 @@
     "what does v4 actually ship": [
       "what does v4 actually ship"
     ],
+    "what every bot is doing": [
+      "what every bot is doing"
+    ],
     "what goes in a rule": [
       "what goes in a rule"
     ],
@@ -141057,6 +141811,12 @@
     "whatsapp cloud api webhook": [
       "whatsapp cloud api webhook"
     ],
+    "whatsapp webhook channel": [
+      "whatsapp webhook channel"
+    ],
+    "whatsapp wire notes": [
+      "whatsapp wire notes"
+    ],
     "when field validation": [
       "when field validation"
     ],
@@ -141080,6 +141840,9 @@
     ],
     "when to use concrete scenarios sk code": [
       "when-to-use concrete scenarios sk-code"
+    ],
+    "where a bot run works": [
+      "where a bot run works"
     ],
     "where did 026 phase go": [
       "where did 026 phase go"
@@ -141116,6 +141879,9 @@
     ],
     "which bots are installed": [
       "which bots are installed"
+    ],
+    "which branch a bot runs on": [
+      "which branch a bot runs on"
     ],
     "which chart type": [
       "which chart type"
@@ -141225,6 +141991,9 @@
     ],
     "whole linked skilled specs limit": [
       "whole-linked skilled specs limit"
+    ],
+    "whole system architecture map": [
+      "whole system architecture map"
     ],
     "whole system gate": [
       "whole system gate",
@@ -141432,6 +142201,9 @@
     "workflow correctness audit": [
       "workflow correctness audit"
     ],
+    "workflow file and event start": [
+      "workflow file and event start"
+    ],
     "workflow fix tasks": [
       "workflow fix tasks"
     ],
@@ -141586,6 +142358,27 @@
     "workflow trigger rules": [
       "workflow trigger rules"
     ],
+    "workflow triggers and authoring": [
+      "workflow triggers and authoring"
+    ],
+    "workflow triggers and authoring acceptance criteria": [
+      "workflow triggers and authoring acceptance criteria"
+    ],
+    "workflow triggers and authoring goal": [
+      "workflow triggers and authoring goal"
+    ],
+    "workflow triggers and authoring implementation summary": [
+      "workflow triggers and authoring implementation summary"
+    ],
+    "workflow triggers and authoring plan": [
+      "workflow triggers and authoring plan"
+    ],
+    "workflow triggers and authoring tasks": [
+      "workflow triggers and authoring tasks"
+    ],
+    "workflow triggers research": [
+      "workflow triggers research"
+    ],
     "workflow vs transport routing": [
       "workflow vs transport routing"
     ],
@@ -141624,6 +142417,9 @@
     ],
     "working place goldens": [
       "working place goldens"
+    ],
+    "working place line": [
+      "working place line"
     ],
     "working place prompt line": [
       "working place prompt line"

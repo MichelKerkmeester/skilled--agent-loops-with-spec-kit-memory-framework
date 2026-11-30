@@ -7,7 +7,7 @@ trigger_phrases:
   - "bot template fields"
 importance_tier: normal
 contextType: reference
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # Bot Definition: Writing a BOT.md
@@ -20,7 +20,7 @@ A bot is one `BOT.md` file under a repository's `bots/` folder. This reference s
 
 ### Purpose
 
-Give the author mode one place that names the file layout and the template, so a new bot is written from the shipped template and checked by the same predicates the runner and installer use.
+Give the create mode one place that names the file layout and the template, so a new bot is written from the shipped template and checked by the same predicates the runner and installer use.
 
 ### When to Use
 
@@ -61,7 +61,7 @@ The template is the field reference. This file does not restate a field rule, be
 
 ## 4. CHECK THE DEFINITION
 
-The author mode does not run the checker, because it grants no Bash. Hand the check to `/doctor:bots`, which runs the definition checker read-only over the repository's `bots/` folder:
+The create mode does not run the checker, because it grants no Bash. Hand the check to `/doctor:bots`, which runs the definition checker read-only over the repository's `bots/` folder:
 
 ```bash
 node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>

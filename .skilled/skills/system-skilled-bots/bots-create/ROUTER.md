@@ -1,17 +1,17 @@
 ---
-title: "Bots Author Router"
-description: "Sibling router for bots-author: the intent signals, the resource map and the no-match checklist a reader parses first."
+title: "Bots Create Router"
+description: "Sibling router for bots-create: the intent signals, the resource map and the no-match checklist a reader parses first."
 trigger_phrases:
-  - "bots-author router"
-  - "bots-author routing"
+  - "bots-create router"
+  - "bots-create routing"
 importance_tier: normal
 contextType: general
-version: 1.0.1.0
+version: 1.0.2.0
 router_state: active
 skill_pointer: SKILL.md
 ---
 
-# Bots Author Router
+# Bots Create Router
 
 The machine router for [`SKILL.md`](./SKILL.md). `SKILL.md` keeps the short routing prose and the
 link that points here. This file holds the declaration a reader parses to decide what loads.
@@ -22,7 +22,7 @@ link that points here. This file holds the declaration a reader parses to decide
 
 ### Purpose
 
-A request reaches this packet when the `system-skilled-bots` hub's `author` signal selects it, or through `/bots:author`. The router selects from one reference leaf under `references/`: `references/bot-definition.md`.
+A request reaches this packet when the `system-skilled-bots` hub's `create` signal selects it, or through `/bots:create`. The router selects from one reference leaf under `references/`: `references/bot-definition.md`.
 
 The router answers one question: given a request, which packet-local resources load, in what order, and
 what happens when nothing matches. Every path below stays inside this packet folder, and no resource
@@ -30,7 +30,7 @@ loads before an intent selects it.
 
 ### Usage
 
-- Deciding which packet-local resources a author request loads.
+- Deciding which packet-local resources a create request loads.
 - Checking what happens when no intent matches.
 
 ---

@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Bots Terminal Screen
@@ -38,7 +38,7 @@ One key table feeds the footer, one payload feeds each pane and the draw thread 
 ### Boundaries
 
 - **In scope**: the `bots ui` screen as the crate in `.skilled/crates/bots-tui` draws it today, its keys, its glyphs, its panes, its payloads, its threads and its size floor.
-- **Out of scope**: what the verbs themselves do, which the status, run and author modes own, plus the frame fixtures under `design/` that the frame tests read.
+- **Out of scope**: what the verbs themselves do, which the status, run and create modes own, plus the frame fixtures under `design/` that the frame tests read.
 
 ### Key Sources
 

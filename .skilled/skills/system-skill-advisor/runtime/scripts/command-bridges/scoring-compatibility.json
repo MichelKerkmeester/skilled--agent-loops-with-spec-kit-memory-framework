@@ -269,13 +269,13 @@
       "description": ""
     },
     {
-      "inventoryId": "command-bots-author",
+      "inventoryId": "command-bots-create",
       "order": 41,
-      "id": "command-bots-author",
-      "name": "/bots:author",
+      "id": "command-bots-create",
+      "name": "/bots:create",
       "description": "",
       "keywords": [
-        "/bots:author",
+        "/bots:create",
         "author a bot",
         "write a bot",
         "new bot.md"
@@ -285,7 +285,7 @@
         "command"
       ],
       "intentSignals": [
-        "/bots:author",
+        "/bots:create",
         "author a bot",
         "write a bot",
         "new bot.md"
@@ -711,13 +711,13 @@
       "description": ""
     },
     {
-      "inventoryId": "command-bots-author",
+      "inventoryId": "command-bots-create",
       "order": 52,
-      "id": "command-bots-author",
+      "id": "command-bots-create",
       "description": "",
       "slashMarkers": [
-        "/bots:author",
-        "bots:author"
+        "/bots:create",
+        "bots:create"
       ],
       "owningSkill": "system-skilled-bots"
     },
