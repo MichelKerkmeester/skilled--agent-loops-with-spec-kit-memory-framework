@@ -1043,6 +1043,17 @@ fn ui_11_a_five_row_window_shows_every_message_text_while_scrolling() {
         frames.push(draw_frame(&state, 80, 17));
     }
 
+    // The five-row window gives the newer marker one row, so the earlier marker still has room.
+    let first_up = &frames[1];
+    assert!(
+        first_up.iter().any(|row| row.contains("earlier")),
+        "the first Up press draws the earlier marker: {first_up:#?}"
+    );
+    assert!(
+        first_up.iter().any(|row| row.contains("newer")),
+        "the first Up press draws the newer marker: {first_up:#?}"
+    );
+
     for index in 1..=10 {
         let text = format!("msg-{index:02}");
         assert!(
