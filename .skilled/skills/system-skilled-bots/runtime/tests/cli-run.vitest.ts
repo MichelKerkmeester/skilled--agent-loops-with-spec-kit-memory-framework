@@ -18,20 +18,22 @@ import { classifyAction, clipAction } from '../lib/action-kind.js';
 import { decideApproval } from '../lib/approval-ladder.js';
 import { PINNED_IDENTITY_ENV } from '../lib/identity.js';
 import { defaultSeams, installSchedule, readInstallRecord } from '../lib/installer.js';
+import { buildBotLabel } from '../lib/label.js';
 import { botMemoryFile, readMemoryFile, sharedMemoryFile } from '../lib/memory.js';
 import { needsYouExpiry, needsYouState, readNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { renderBotPlist, SCHEDULED_FIRE_ENV } from '../lib/plist-render.js';
 import { requestIdFor } from '../lib/request-record.js';
-import { EMPTY_ROUTINE_STATE, FATIGUE_QUESTION, readRoutineState, routineStateFile, writeRoutineState } from '../lib/routine-state.js';
+import { EMPTY_ROUTINE_STATE, FATIGUE_QUESTION, readRoutineState, recordLastRun, routineStateFile, writeRoutineState } from '../lib/routine-state.js';
 import { writeRunRecord } from '../lib/run-record.js';
 import { EXIT_CODES, newRunId, runBot } from '../lib/runner.js';
 import { proposalFile } from '../lib/skill-proposal.js';
+import { recordScheduledFire } from '../lib/slot-accounting.js';
 import { identityStatePaths, installFile, PINNED_STATE_ROOT_ENV, slotSnapshotFile } from '../lib/state-root.js';
 import { readSwitch, setSwitch } from '../lib/switches.js';
 import { drain, entries, queueOf, records, writeItem } from './queue-support.js';
 import { botWorld, BOTS_CLI, filesUnder, IDENTITY, runCli, stubReceipt, stubRunCount, writeBot } from './runner-support.js';
 import { writeRecord } from './status-support.js';
-import { cleanupTemp, REAL_CHECKOUT, tempDir } from './support.js';
+import { cleanupTemp, REAL_CHECKOUT, tempDir, writeConfig } from './support.js';
 
 import type { InstallerSeams } from '../lib/installer.js';
 import type { NeedsYouGrant, NeedsYouItem } from '../lib/needs-you.js';
@@ -354,7 +356,7 @@ describe('bots routines', () => {
     // The fixture bots carry no routine block, so none of them is a row.
     const listed = runCli(world, ['routines']);
     expect(listed.status).toBe(0);
-    expect(listed.stdout).toBe('digest\tevery 6h\ttell\tthe digest is sent\t-\tenabled\tstreak 0\nnightly-report\tdaily 02:00\tact\tthe report is filed\t-\tenabled\tstreak 0\n');
+    expect(listed.stdout).toBe('digest\tthe morning digest\tevery 6h\ttell\tthe digest is sent\t-\tenabled\tstreak 0\nnightly-report\tthe nightly report\tdaily 02:00\tact\tthe report is filed\t-\tenabled\tstreak 0\n');
 
     setSwitch(world.stateRoot, IDENTITY, 'nightly-report', 'paused');
     writeRecord(world.stateRoot, {
@@ -374,7 +376,7 @@ describe('bots routines', () => {
     expect(payload.routines).toHaveLength(2);
     expect(payload.routines.map((row) => row.botId)).toEqual(['digest', 'nightly-report']);
     for (const row of payload.routines) {
-      expect(Object.keys(row)).toEqual(['botId', 'what', 'starts', 'does', 'until', 'untilMetAt', 'failureStreak', 'switch']);
+      expect(Object.keys(row)).toEqual(['botId', 'what', 'starts', 'does', 'until', 'untilMetAt', 'failureStreak', 'nextFireAt', 'lastRun', 'lastFire', 'missed', 'switch']);
     }
     expect(payload.routines[0].starts).toEqual([{ kind: 'cron', expression: '15 */6 * * *', summary: 'every 6h' }]);
     expect(payload.routines[1]).toMatchObject({ switch: 'paused', failureStreak: 1, untilMetAt: null, does: 'act' });
@@ -389,6 +391,197 @@ describe('bots routines', () => {
     expect(damagedRun.stderr).toContain('bots: read failed: routine state digest');
 
     expect(runCli(world, ['routines', 'extra']).status).toBe(2);
+  }, 60_000);
+});
+
+// ───────────────────────────────────────────────────────────────────
+// THE ROUTINE CLOCK AND THE SCHEDULE PREVIEW
+// ───────────────────────────────────────────────────────────────────
+
+/** The digest routine the clock and text-row tests start from. */
+const DIGEST_ROUTINE = ['---', 'id: digest', 'routine:', '  what: the morning digest', '  starts:', '    - {kind: cron, expression: "15 */6 * * *"}', '  does: tell', '  until: the digest is sent', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Summarize the commits.', ''].join('\n');
+
+/** The routine row fields this section reads, as `routines --json` prints them. */
+interface RoutineRow {
+  botId: string;
+  failureStreak: number;
+  nextFireAt: string | null;
+  lastRun: { runId: string; outcome: string } | null;
+  lastFire: { firedAt: string } | null;
+  missed: { count: number } | null;
+}
+
+/** Write one install record the way an install leaves it, so the routines view reads a next fire from it. */
+function writeInstall(stateRoot: string, identity: string, botId: string, expression: string): void {
+  const label = buildBotLabel(identity, botId, 0);
+  if (!label.ok) throw new Error(`label ${botId}: ${label.reason}`);
+  const path = installFile(stateRoot, identity, botId);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify({
+    schemaVersion: 1,
+    agent: 'bot',
+    botId,
+    identity,
+    checkoutRoot: '/tmp/checkout',
+    labels: [label.value],
+    plistPaths: [],
+    interpreter: process.execPath,
+    plistRunnerPath: resolve(stateRoot, 'bots.cjs'),
+    repoRunnerPath: resolve(stateRoot, 'bots.cjs'),
+    repoRunnerRealPath: resolve(stateRoot, 'bots.cjs'),
+    treeRoot: resolve(stateRoot, 'skilled'),
+    skilledTree: resolve(stateRoot, 'skilled'),
+    skilledKind: 'repository',
+    pinCommit: null,
+    schedule: { expression, scheduleIndex: 0 },
+    hold: null,
+    installedAt: new Date().toISOString(),
+    enabledAt: null,
+  }));
+}
+
+describe('IO-11 routines show their clock', () => {
+  it('prints a next fire later than now and the last run after one fire', () => {
+    const world = botWorld();
+    writeBot(world, 'digest', DIGEST_ROUTINE);
+    writeInstall(world.stateRoot, IDENTITY, 'digest', '15 */6 * * *');
+
+    const firedAt = new Date(Date.now() - 60_000);
+    const fire = recordScheduledFire({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      botId: 'digest',
+      scheduleIndex: 0,
+      trigger: { kind: 'cron', expression: '15 */6 * * *' },
+      firedAt,
+      runId: 'clock-1',
+      summaryCap: 100,
+    });
+    if (!fire.ok) throw new Error(fire.reason);
+
+    // The record carries what the fire stood for, so the missed slots read as a count and never as unknown.
+    const record = writeRecord(world.stateRoot, {
+      identity: IDENTITY,
+      botId: 'digest',
+      runId: 'clock-1',
+      dispatchedAt: firedAt.toISOString(),
+      repositoryPath: world.checkoutRoot,
+      exit: { reason: 'converged', class: null, needsYouItemId: null, refusal: null },
+      skippedSlots: fire.value.skippedSlots,
+    });
+    const lastRun = recordLastRun(world.stateRoot, IDENTITY, 'digest', record);
+    if (!lastRun.ok) throw new Error(lastRun.reason);
+
+    const listed = runCli(world, ['routines', '--json']);
+    expect(listed.status).toBe(0);
+    const payload = JSON.parse(listed.stdout) as { routines: RoutineRow[] };
+    const row = payload.routines.find((entry) => entry.botId === 'digest');
+    if (row === undefined) throw new Error('the digest row is missing');
+
+    expect(Date.parse(row.nextFireAt ?? '')).toBeGreaterThan(Date.now());
+    expect(row.lastRun).toMatchObject({ runId: 'clock-1', outcome: 'completed' });
+    expect(row.lastFire?.firedAt).toBe(firedAt.toISOString());
+    expect(row.missed).not.toBeNull();
+    expect(typeof row.missed?.count).toBe('number');
+  }, 60_000);
+
+  it('shows no next fire for an event start or an uninstalled cron start', () => {
+    const world = botWorld();
+    writeBot(world, 'ticket-triage', ['---', 'id: ticket-triage', 'routine:', '  what: the ticket triage', '  starts:', '    - {kind: event, source: clickup, events: [taskCreated]}', '  does: act', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Triage the ticket the event names.', ''].join('\n'));
+    writeBot(world, 'nightly-report', ['---', 'id: nightly-report', 'routine:', '  what: the nightly report', '  starts:', '    - {kind: cron, expression: "0 2 * * *"}', '  does: act', '  until: the report is filed', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Write the nightly report.', ''].join('\n'));
+
+    const listed = runCli(world, ['routines', '--json']);
+    expect(listed.status).toBe(0);
+    expect(listed.stderr).not.toContain('read failed');
+    const payload = JSON.parse(listed.stdout) as { routines: RoutineRow[] };
+    expect(payload.routines.map((row) => row.botId)).toEqual(['nightly-report', 'ticket-triage']);
+    for (const row of payload.routines) {
+      expect(row).toMatchObject({ nextFireAt: null, lastRun: null, lastFire: null, missed: null });
+    }
+
+    const text = runCli(world, ['routines']);
+    expect(text.status).toBe(0);
+    const lines = text.stdout.trimEnd().split('\n');
+    for (const botId of ['nightly-report', 'ticket-triage']) {
+      expect(lines.some((line) => line.startsWith(`${botId}\t`))).toBe(true);
+    }
+  }, 60_000);
+});
+
+describe('IO-08 routines text row', () => {
+  it('prints the routine instruction', () => {
+    const world = botWorld();
+    writeBot(world, 'digest', DIGEST_ROUTINE);
+
+    const listed = runCli(world, ['routines']);
+    expect(listed.status).toBe(0);
+    expect(listed.stdout).toContain('\tthe morning digest\t');
+  }, 60_000);
+});
+
+describe('IO-21 routines read the repository threshold', () => {
+  it('stops the streak at the configured threshold', () => {
+    const world = botWorld();
+    writeBot(world, 'digest', DIGEST_ROUTINE);
+    // botWorld writes the config with the identity alone, so the threshold is added here.
+    writeConfig(world.checkoutRoot, { identity: IDENTITY, fatigueThreshold: 2 });
+
+    for (const minutes of [1, 2, 3]) {
+      writeRecord(world.stateRoot, {
+        identity: IDENTITY,
+        botId: 'digest',
+        runId: `threshold-${minutes}`,
+        dispatchedAt: new Date(Date.now() - minutes * 60_000).toISOString(),
+        repositoryPath: world.checkoutRoot,
+        exit: { reason: 'crash', class: 'environment', needsYouItemId: null, refusal: null },
+      });
+    }
+
+    const listed = runCli(world, ['routines', '--json']);
+    expect(listed.status).toBe(0);
+    const payload = JSON.parse(listed.stdout) as { routines: RoutineRow[] };
+    const row = payload.routines.find((entry) => entry.botId === 'digest');
+    if (row === undefined) throw new Error('the digest row is missing');
+    // With the default threshold the streak would read 3.
+    expect(row.failureStreak).toBe(2);
+  }, 60_000);
+});
+
+describe('IO-18 schedule preview', () => {
+  it('prints five weekday slots at 09:00 with the zone and writes nothing', () => {
+    const world = botWorld();
+    writeBot(world, 'weekday', ['---', 'id: weekday', 'routine:', '  what: the weekday standup', '  starts:', '    - {kind: cron, expression: "0 9 * * 1-5"}', '  does: act', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Post the standup note.', ''].join('\n'));
+
+    const preview = runCli(world, ['schedule', 'preview', 'weekday']);
+    expect(preview.status).toBe(0);
+    const lines = preview.stdout.trimEnd().split('\n');
+    expect(lines[0]?.startsWith('bots: weekday fires ')).toBe(true);
+    expect(lines[0]?.endsWith(` in ${Intl.DateTimeFormat().resolvedOptions().timeZone}`)).toBe(true);
+    expect(lines.slice(1, 6)).toHaveLength(5);
+    for (const line of lines.slice(1, 6)) {
+      expect(line).toMatch(/^  \d{4}-\d{2}-\d{2} (Mon|Tue|Wed|Thu|Fri) 09:00$/);
+    }
+    expect(existsSync(installFile(world.stateRoot, IDENTITY, 'weekday'))).toBe(false);
+  }, 60_000);
+
+  it('says when fewer than five fire times exist', () => {
+    const world = botWorld();
+    writeBot(world, 'never', ['---', 'id: never', 'routine:', '  what: the never run', '  starts:', '    - {kind: cron, expression: "0 0 30 2 *"}', '  does: act', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Nothing to do.', ''].join('\n'));
+    const none = runCli(world, ['schedule', 'preview', 'never']);
+    expect(none.status).toBe(0);
+    expect(none.stdout.split('\n')).toContain('bots: no fire time in the next five years');
+
+    writeBot(world, 'leap', ['---', 'id: leap', 'routine:', '  what: the leap run', '  starts:', '    - {kind: cron, expression: "0 0 29 2 *"}', '  does: act', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Nothing else to do.', ''].join('\n'));
+    const few = runCli(world, ['schedule', 'preview', 'leap']);
+    expect(few.status).toBe(0);
+    expect(few.stdout.split('\n').some((line) => /^bots: only [12] fire times? in the next five years$/.test(line))).toBe(true);
+  }, 60_000);
+
+  it('refuses a start that is not cron', () => {
+    const world = botWorld();
+    const refused = runCli(world, ['schedule', 'preview', 'manual-ok']);
+    expect(refused.status).toBe(4);
+    expect(firstLine(refused.stderr).startsWith('bots: schedule-not-cron: manual-ok has a manual start')).toBe(true);
   }, 60_000);
 });
 
@@ -1363,7 +1556,7 @@ describe('IO-17 failed read is not an empty list', () => {
     expect(run.stdout).not.toContain('bots: no routines');
     const digestLine = run.stdout.split('\n').find((line) => line.startsWith('digest\t'));
     if (digestLine === undefined) throw new Error('the digest row did not print');
-    expect(digestLine.split('\t')[4]).toBe('unknown');
+    expect(digestLine.split('\t')[5]).toBe('unknown');
   }, 60_000);
 
   it('prints no empty line when a definition does not read', () => {

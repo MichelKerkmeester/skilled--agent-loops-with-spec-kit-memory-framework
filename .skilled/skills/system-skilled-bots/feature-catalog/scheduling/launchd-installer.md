@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots schedule install"
   - "install a bot schedule"
   - "/bots:schedule"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # launchd installer (bots schedule install)
@@ -15,7 +15,7 @@ version: 1.0.4.0
 
 Installs a cron bot or the queue-drain job as a launchd agent through one preflighted transaction, held disabled on first install.
 
-The installer is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl`. A schedule is the moment an unattended agent gains a trigger, so every install reruns its preflight and refuses before it writes anything. The schedule mode drives it through `bots schedule install`, `bots schedule uninstall`, `bots enable` and `bots disable`.
+The installer is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl`. A schedule is the moment an unattended agent gains a trigger, so every install reruns its preflight and refuses before it writes anything. The schedule mode drives it through `bots schedule install`, `bots schedule preview`, `bots schedule uninstall`, `bots enable` and `bots disable`. `bots schedule preview <id>` is a pure read: it prints `bots: <id> fires <phrase> (<cron>) in <zone>`, then the next five fire times as `  YYYY-MM-DD Ddd HH:MM` in the local zone, and it writes nothing and touches no launchd. When fewer than five fire times exist it prints `bots: only <n> fire time(s) in the next five years`, and `bots: no fire time in the next five years` when none does. A start that is not cron, or `drain`, is refused `schedule-not-cron` with exit 4. `bots schedule` stays refused inside a bot run.
 
 ---
 

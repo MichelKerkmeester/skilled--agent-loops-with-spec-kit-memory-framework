@@ -48,7 +48,7 @@ Base: afe33607c635d14e5f25215c5c313c38866d63d3
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+T000 to T010, Z1 and Z5 are built. The review tail Z2 to Z4 has not run. The 018 plan unit wrote this folder's docs on 2026-11-29.
 
 ### Phase 4: routine-clock
 
@@ -58,12 +58,14 @@ Each routine shows its next fire, last run and missed slots, sends one failure n
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/runtime/lib/` | Planned | Routine state, slot accounting, cron translation, delivery and config |
-| `.skilled/bin/bots.cjs` | Planned | The `schedule preview` verb, the routines text row and the routines row and payload `routinesVerb` builds |
-| `.skilled/crates/bots-tui/src/model.rs` and `src/view/panes.rs` | Planned | The routines row fields and the Routines tab |
-| `.skilled/crates/bots-tui/tests/panes.rs` | Planned | The Routines tab test |
-| `.skilled/crates/bots-tui/tests/fixtures/payloads/routines.json` and `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/routines.json` | Planned | The fixture and its packet copy, changed in one commit |
-| `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` and `contracts/records.md` section 6 | Planned | The new fields and the state file record |
+| `.skilled/skills/system-skilled-bots/runtime/lib/` | Modified | Routine state, slot accounting, cron translation, delivery and config |
+| `.skilled/bin/bots.cjs` | Modified | The `schedule preview` verb, the routines text row and the routines row and payload `routinesVerb` builds |
+| `.skilled/crates/bots-tui/src/model.rs` and `src/view/panes.rs` | Modified | The routines row fields and the Routines tab |
+| `.skilled/crates/bots-tui/tests/panes.rs` | Modified | The Routines tab test |
+| `.skilled/crates/bots-tui/tests/fixtures/payloads/routines.json` and `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/routines.json` | Modified | The fixture and its packet copy, changed in one commit |
+| `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` and `contracts/records.md` section 6 | Modified | The new fields and the state file record |
+| `contracts/refusals.md`, `contracts/fixtures/routine-state.json` and the screen contract section 7 | Modified | `schedule-not-cron`, `fatigueThreshold-invalid`, the state sample and the routines keys the screen draws |
+| The hub, mode and command docs, the feature catalog, the playbook, `runtime/lib/README.md`, `runtime/tests/README.md`, the crate README, `ARCHITECTURE.md`, `assets/architecture-map.html` and `command-metadata.json` | Modified | The Z1 surface sync and the Z5 map, with `[built: routine-clock]` in place of `[planned: routine-clock]` |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -87,6 +89,10 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 6 | T008 also changed both `mockups.md` copies and one assertion in `tests/panes/routines.rs` | The frame tests compare the drawn Routines rows with `design/mockups.md`, and the state line now carries the next fire and the last run. CI diffs the two `mockups.md` copies, so both changed together |
 | 7 | Workers after the first wave ran on cli-devin and cli-pi only | Vibe answered `402 Vibe budget exhausted`. The 402 spent no retry, and the coordinator then set cli-devin and cli-pi, taken in turn |
 | 8 | The eight pre-review findings were fixed in the same pass as T008 and Q047 | Each fix has a test that fails when it is reverted, listed under Verification |
+| 9 | `routine.ts` needed no change in T003 | 018.006 already phrases an `event` start in `describeStart`, so the routines row and the preview read it as they are. T003 built `routineNextFire` in `status.ts` and `readLastFire` in `slot-accounting.ts` |
+| 10 | T009 also changed `contracts/refusals.md`, `contracts/fixtures/routine-state.json` and section 7 of the screen contract | The preview adds `schedule-not-cron` and the config adds `fatigueThreshold-invalid`, the state sample would lack the three last-run keys and the screen contract lists the routines keys the crate draws |
+| 11 | Z1 also changed `command-metadata.json` | The `/bots:schedule` frontmatter gained `preview`, and the command catalog mirror check reported its description and argument hint as diverged until the hub copy matched. The routing phrase added there is bot-specific: `preview a bot schedule` |
+| 12 | `missed` reads null when the fire's run record holds no skipped-slot summary | A count of zero would claim no slot was missed when the record cannot say, so the row reports the unknown as null rather than guess |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -112,7 +118,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Partly built. The open-time tasks are verified and the parked tasks wait on 018.006, 018.003 and the surface set. |
+| Goal criteria and acceptance rows | Built to the review tail. T000 to T010, Z1 and Z5 are verified on the merged 018.006 head. Z2 to Z4 have not run. |
 | Row tests of the open-time tasks | `vt` prints `1` for `routine-state.vitest.ts IO-11`, `IO-21` and `IO-24`, `cron-translator.vitest.ts IO-18`, `repo-config.vitest.ts IO-21` and `delivery.vitest.ts IO-03` |
 | Runtime suite | `suite-lock.sh $RT npm test` prints `Test Files 58 passed (58)` and `Tests 919 passed (919)`, exit 0, against 902 on the merged 018.003 head and 884 on the first base |
 | Crate | `cargo fmt --check` and `cargo clippy --all-targets -D warnings` exit 0, and `suite-lock.sh` `cargo test --locked` exits 0 with 10 `test result: ok` lines. `ct io_11_` prints `1` and both `routines.json` copies and both `mockups.md` copies match |
@@ -121,6 +127,12 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Playbook | The validator prints `PASS` with `scenarios=58` and `violations=0` |
 | Revert proof of the pre-review fixes | Each fix reverted alone makes its named test fail with exit 1: P1-1 zero listings for a completed run, P1-2 the completed run kept after a later classless refusal, P1-3 the second failure told after a failed first send, P1-4 the bot switched off at `fatigueThreshold: 2`, P2-5 a classed refusal never quiet, P2-6 most often `timeout` over `timeout, timeout, error`, P2-7 the window crossing and the start instant, P2-8 the open notice found by its reason form |
 | Revert proof of the Q047 notice | `holdForBot` counting the kind, `answer.ts` without the dismiss review, the runner raising on every failure and the item written without its kind each make their named test fail with exit 1 |
+| Surface set gate on the merged 018.006 head | `suite-lock.sh $RT npm test` prints `Test Files 60 passed (60)` and `Tests 995 passed (995)`, exit 0, against 983 on the merge before T003. `npm run typecheck` exits 0. `suite-lock.sh` `cargo test --locked` exits 0 with 10 `test result: ok` lines and no failure. `cargo fmt --check` and `cargo clippy --all-targets -D warnings` exit 0 |
+| Row tests of the surface set | `vt` prints `1` for `cli-run.vitest.ts` IO-11, IO-08, IO-18 and IO-21, `routine-state.vitest.ts IO-11` and `status.vitest.ts IO-11`, `ct io_11_` reports 2 passed, `rows_tested IO-03 IO-11 IO-08 IO-18 IO-21 IO-24` prints nothing and the combined row run prints `1` |
+| Child-write bar after T006 | V-S4 prints `3`, and `schedule` stays in `CHILD_REFUSED_VERBS` |
+| Fixture copies | The CI step's `diff` of both `mockups.md` pairs and the four payload pairs prints nothing |
+| Playbook and command catalog after Z1 | The playbook validator prints `PASS` with `scenarios=58` and `violations=0`. The command catalog mirror check shows no divergence under `system-skilled-bots/command-metadata.json` |
+| Revert proof of the surface set | Each change reverted alone makes its named test fail with exit 1: `routineNextFire` reading a held install, an uninstalled cron start given a next fire, `missed` read as zero without a summary, `routinesVerb` without the repository threshold, `nextFireAt` forced null, the text row without `what`, the preview without its fewer-than-five note and the preview without its cron refusal |
 <!-- /ANCHOR:verification -->
 
 ---

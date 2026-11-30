@@ -1,7 +1,7 @@
 ---
 title: "BOT-040 -- Activity prints its rows under the seven ids in one fixed order"
 description: "This scenario proves that `bots activity` prints its run and item rows under the seven ids `needs_you`, `working`, `scheduled`, `done`, `stopped`, `failed` and `recurring` in that order, leaves out a group with no rows, and that `bots activity --json` prints the same groups with their titles and seven-field rows."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-040 -- Activity prints its rows under the seven ids in one fixed order
@@ -97,7 +97,7 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 3 -- four groups print in the fixed order
 
-- Expected: a `needs_you` group holding the parked item, then `done`, then `stopped`, then `failed`.
+- Expected: a `needs_you` group holding the parked item and the failure notice the failed run raised, then `done`, then `stopped`, then `failed`.
 - Expected: no `working`, `scheduled` or `recurring` heading, because no row belongs to them.
 
 ### Turn 4 -- the ids print in the documented order

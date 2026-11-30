@@ -39,6 +39,7 @@ mod wide;
 
 // The whole frame under `--ascii`, swept for a byte at or above 0x80.
 
+use bots_tui::model::{LastRun, Routine, Start};
 use bots_tui::state::{
     BotId, ChatMode, Overlay, Palette, Payload, Phase, Size, State, Surface, Tab,
 };
@@ -378,4 +379,39 @@ fn io_11_routines_tab_draws_next_fire_and_last_run() {
         wide.contains("lastRun   20261130T181500Z-digest completed"),
         "{wide}"
     );
+}
+
+/// A routine whose only start is an event has no next fire, so the state line and the detail both draw a dash.
+#[test]
+fn io_11_event_start_draws_no_next_fire() {
+    let routine = Routine {
+        bot_id: BotId("ticket-triage".to_string()),
+        what: "the ticket triage".to_string(),
+        starts: vec![Start {
+            kind: "event".to_string(),
+            summary: Some("on clickup taskCreated".to_string()),
+            ..Start::default()
+        }],
+        does: "tell".to_string(),
+        switch: "enabled".to_string(),
+        next_fire_at: None,
+        last_run: Some(LastRun {
+            run_id: "20261130T120000Z-triage".into(),
+            at: "2026-11-30T12:00:00.000Z".into(),
+            outcome: "completed".into(),
+        }),
+        ..Routine::default()
+    };
+
+    let mut state = base(80, 24, Tab::Routines);
+    land(&mut state, Payload::Routines(vec![routine.clone()]));
+    let (drawn, _) = draw_body(&state, 80, 24, Options::default());
+    let narrow = drawn.join("\n");
+    assert!(narrow.contains("next - \u{b7} last completed"), "{narrow}");
+
+    let mut state = base(120, 40, Tab::Routines);
+    land(&mut state, Payload::Routines(vec![routine]));
+    let (drawn, _) = draw_body(&state, 120, 40, Options::default());
+    let wide = drawn.join("\n");
+    assert!(wide.contains("nextFire  -"), "{wide}");
 }

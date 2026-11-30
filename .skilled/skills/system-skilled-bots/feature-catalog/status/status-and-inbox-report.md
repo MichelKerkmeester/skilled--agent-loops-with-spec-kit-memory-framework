@@ -7,7 +7,7 @@ trigger_phrases:
   - "bots inbox"
   - "/bots:status"
   - "which bots are installed"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Status and inbox report (bots status, bots inbox)
@@ -16,7 +16,7 @@ version: 1.0.1.0
 
 Joins the status index, the install records and launchctl print into one bots status report and the needs-you inbox.
 
-Run records alone miss a bot that is installed and never ran, and launchd alone says nothing about what ran or whether it was delivered. Status joins the two. The status mode runs `bots status`, `bots status --json`, `bots activity`, `bots inbox` and `bots routines`, all read-only for the consumer checkout. `bots activity` sorts what every bot is doing into seven groups: needs you, working, scheduled, done, stopped, failed and recurring.
+Run records alone miss a bot that is installed and never ran, and launchd alone says nothing about what ran or whether it was delivered. Status joins the two. The status mode runs `bots status`, `bots status --json`, `bots activity`, `bots inbox` and `bots routines`, all read-only for the consumer checkout. `bots activity` sorts what every bot is doing into seven groups: needs you, working, scheduled, done, stopped, failed and recurring. `bots routines` lists each routine with its switch and failure streak, its next fire, its last fire and its last run, and `--json` carries `nextFireAt`, `lastRun`, `lastFire` and `missed` beside the row fields.
 
 ---
 
@@ -38,7 +38,7 @@ A checkout path is judged present, missing or unreadable. An unreadable path jud
 
 ### Inbox
 
-`bots inbox` lists open and expired needs-you items with their item ids, which `bots answer` takes. Answering is a run action and belongs to the run mode.
+`bots inbox` lists open and expired needs-you items with their item ids, which `bots answer` takes. A `failure-notice` item tells the operator a local-only bot's run failed, and `bots answer <item> dismiss` closes it. Answering is a run action and belongs to the run mode.
 
 ---
 

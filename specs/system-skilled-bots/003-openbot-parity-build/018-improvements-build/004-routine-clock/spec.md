@@ -143,7 +143,7 @@ $ rg -n "FATIGUE_THRESHOLD = 10" $RT/lib/routine-state.ts
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts` | Modify | The state file records the last run id, instant and outcome (D2) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/routine-state.vitest.ts` | Modify | The IO-11, IO-21 and IO-24 tests (REQ-002, REQ-007, REQ-008) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Modify | The start phrase `describeStart` that the routines row reads (D3) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Modify | The next-fire helpers `nextCalendarFire` and `nextIntervalFire` that `routinesVerb` calls (REQ-003) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Modify | The next-fire helper `routineNextFire`, built on `nextCalendarFire`, that `routinesVerb` calls (REQ-003) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts` | Modify | A skipped slot is reported as missed and never fired (D2) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/slot-lister.ts` | Modify | `bots schedule preview <id>` is a pure read (D4) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts` | Modify | Preview of `0 9 * * 1-5` prints five weekday slots at 09:00 with the zone (REQ-006) |
@@ -161,6 +161,11 @@ $ rg -n "FATIGUE_THRESHOLD = 10" $RT/lib/routine-state.ts
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when Z5 finds a connection this child changed |
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` and `runtime/tests/needs-you.vitest.ts` | Modify | `ITEM_KINDS` gains `failure-notice`, which holds no bot (D1, Q047) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` and `runtime/tests/answer.vitest.ts` | Modify | A `failure-notice` is answered by `dismiss` and queues no run (D1, Q047) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts` | Modify | The IO-11, IO-08, IO-18 and IO-21 routines and preview tests and the updated routines row assertions (REQ-003, REQ-005, REQ-006, REQ-007) |
+| The Z1 surface: the hub `README.md` and `SKILL.md`, the scheduling, status and execution mode docs and references, `.skilled/commands/README.txt`, the `/bots:schedule` command and assets, the feature catalog, the playbook, `runtime/lib/README.md` and `runtime/tests/README.md` | Modify | Each page that quotes a changed printed line, flag, key or verb (Z1) |
+| `.skilled/skills/system-skilled-bots/command-metadata.json` | Modify | The `/bots:schedule` entry mirrors its frontmatter after `preview` joins it (Z1) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts` | Modify | The IO-11 test of `routineNextFire` (REQ-003) |
+| `specs/system-skilled-bots/003-openbot-parity-build/contracts/fixtures/routine-state.json`, `contracts/refusals.md` and `003-terminal-screen/002-architecture-and-contracts/design/contracts.md` section 7 | Modify | The state sample, the `schedule-not-cron` and `fatigueThreshold-invalid` names and the screen contract's routines keys (D2, D3, D4) |
 | `.skilled/crates/bots-tui/tests/panes/routines.rs` | Modify | The one state-line assertion the new next fire and last run change (REQ-004) |
 | `.skilled/crates/bots-tui/design/mockups.md` and `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md` | Modify | The Routines frames the fixture now draws, the two copies byte for byte (REQ-004) |
 <!-- /ANCHOR:scope -->

@@ -30,6 +30,7 @@ import {
   streakWasTold,
   writeRoutineState,
 } from '../lib/routine-state.js';
+import { readLastFire, recordScheduledFire } from '../lib/slot-accounting.js';
 import { identityStatePaths } from '../lib/state-root.js';
 import { clearSwitch, readSwitch } from '../lib/switches.js';
 import { writeRecord } from './status-support.js';
@@ -464,6 +465,60 @@ describe('IO-11 routine clock state', () => {
 
     writeFileSync(written.value, JSON.stringify({ ...EMPTY_ROUTINE_STATE, lastRunOutcome: 'exploded' }));
     expect(readRoutineState(stateRoot, IDENTITY, BOT)).toEqual({ state: { ...EMPTY_ROUTINE_STATE }, damaged: true });
+  });
+
+  it('reads a skipped slot as missed without a run for it', () => {
+    const stateRoot = tempDir('bots-state-');
+    const trigger = { kind: 'cron' as const, expression: '0 * * * *' };
+    const first = recordScheduledFire({ stateRoot, identity: IDENTITY, botId: BOT, scheduleIndex: 0, trigger, firedAt: new Date(2026, 10, 30, 10, 0, 5), runId: 'r1', summaryCap: 100 });
+    expect(first.ok).toBe(true);
+
+    const second = recordScheduledFire({ stateRoot, identity: IDENTITY, botId: BOT, scheduleIndex: 0, trigger, firedAt: new Date(2026, 10, 30, 13, 0, 5), runId: 'r2', summaryCap: 100 });
+    if (!second.ok) throw new Error(second.reason);
+    expect(second.value.skippedSlots.count).toBe(2);
+
+    writeRecord(stateRoot, {
+      identity: IDENTITY,
+      botId: BOT,
+      runId: 'r2',
+      dispatchedAt: new Date(2026, 10, 30, 13, 0, 5).toISOString(),
+      repositoryPath: tempDir('bots-repo-'),
+      exit: { reason: 'converged', class: null, needsYouItemId: null, refusal: null },
+      skippedSlots: second.value.skippedSlots,
+    });
+
+    const last = readLastFire(stateRoot, IDENTITY, BOT);
+    expect(last?.lastFire.scheduledAt).toBe(new Date(2026, 10, 30, 13, 0).toISOString());
+    expect(last?.missed?.count).toBe(2);
+    expect(last?.missed?.first).toBe(new Date(2026, 10, 30, 11, 0).toISOString());
+    expect(last?.missed?.last).toBe(new Date(2026, 10, 30, 12, 0).toISOString());
+
+    // A missed slot is never run, so the records folder holds the one fire that stood in for it.
+    const recordsFolder = identityStatePaths(stateRoot, IDENTITY).records;
+    expect(readdirSync(recordsFolder).filter((name) => name.endsWith('.json'))).toEqual(['r2.json']);
+
+    expect(readLastFire(stateRoot, IDENTITY, 'never-fired')).toBeNull();
+  });
+
+  it('reads the missed slots as unknown when the fire record holds no summary', () => {
+    const stateRoot = tempDir('bots-state-');
+    const trigger = { kind: 'cron' as const, expression: '0 * * * *' };
+    const firedAt = new Date(2026, 10, 30, 10, 0, 5);
+    const first = recordScheduledFire({ stateRoot, identity: IDENTITY, botId: BOT, scheduleIndex: 0, trigger, firedAt, runId: 'r1', summaryCap: 100 });
+    if (!first.ok) throw new Error(first.reason);
+
+    writeRecord(stateRoot, {
+      identity: IDENTITY,
+      botId: BOT,
+      runId: 'r1',
+      dispatchedAt: firedAt.toISOString(),
+      repositoryPath: tempDir('bots-repo-'),
+      exit: { reason: 'converged', class: null, needsYouItemId: null, refusal: null },
+    });
+
+    const last = readLastFire(stateRoot, IDENTITY, BOT);
+    expect(last?.missed).toBeNull();
+    expect(last?.lastFire.firedAt).toBe(firedAt.toISOString());
   });
 });
 

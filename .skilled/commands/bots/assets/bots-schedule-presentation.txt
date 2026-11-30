@@ -12,7 +12,7 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 
 | Field | Required | Resolution |
 |-------|----------|------------|
-| `action` | Yes | Required. install, uninstall, enable, disable, pause or resume. |
+| `action` | Yes | Required. preview, install, uninstall, enable, disable, pause or resume. A preview prints the next fire times and writes nothing. |
 | `bot_id` | Yes | Required. The bot the action applies to. The reserved id `drain` installs this repository's queue-drain job instead of a bot. |
 | `repo` | No | Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory. |
 | `full_access` | No | Optional. Pass --full-access on schedule install only, when the request asks for it. Without it a definition's danger-full-access sandbox is capped to workspace-write. The flag needs a tty. |
@@ -33,7 +33,7 @@ Reply with the missing value, or "go" to proceed.
 
 ```text
 /bots:schedule needs a missing input: [field].
-Usage: /bots:schedule <install|uninstall|enable|disable|pause|resume> <bot-id> [--repo <path>] [--full-access] [:auto|:confirm]
+Usage: /bots:schedule <preview|install|uninstall|enable|disable|pause|resume> <bot-id> [--repo <path>] [--full-access] [:auto|:confirm]
 
 STATUS=FAIL ERROR="Missing required input: [field]"
 ```

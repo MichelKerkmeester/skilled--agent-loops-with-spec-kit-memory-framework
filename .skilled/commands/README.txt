@@ -69,7 +69,7 @@ command/
 ├── bots/                     # Bot commands, one per system-skilled-bots mode
 │   ├── create.md             # Write or edit a bot's BOT.md
 │   ├── run.md                # Run, queue, drain, answer, chat, channel, remember or skill propose
-│   ├── schedule.md           # Install, remove, enable, disable, pause or resume a bot
+│   ├── schedule.md           # Preview, install, remove, enable, disable, pause or resume a bot
 │   ├── status.md             # Read status, activity, inbox and routines, and name bots ui
 │   └── assets/               # YAML workflow and presentation contracts
 ├── deep/                     # Deep-loop commands
@@ -139,7 +139,7 @@ Drive the `system-skilled-bots` hub, one command per mode. Each supports `:auto`
 |---------|------------|---------|
 | Create | `/bots:create <bot-id> [--repo <path>] [--recipe <name>] [:auto\|:confirm]` | Write or edit a bot's `BOT.md` from the template or a recipe, then hand the check to `/doctor:bots` |
 | Run | `/bots:run <bot-id\|drain\|enqueue <bot-id> --source <name> --key <key>\|answer\|chat\|channel\|remember\|skill propose> [--repo <path>] [:auto\|:confirm]` | Run a bot now, queue or drain bot run requests, answer a needs-you item, chat with a bot, link a chat on Telegram, Slack, Signal or WhatsApp, or listen on the terminal, write a bot's memory or propose a skill from a finished run |
-| Schedule | `/bots:schedule <install\|uninstall\|enable\|disable\|pause\|resume> <bot-id> [--repo <path>] [--full-access] [:auto\|:confirm]` | Install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot |
+| Schedule | `/bots:schedule <preview\|install\|uninstall\|enable\|disable\|pause\|resume> <bot-id> [--repo <path>] [--full-access] [:auto\|:confirm]` | Preview, install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot |
 | Status | `/bots:status [status\|activity\|inbox\|routines] [--json] [--all] [--repo <path>] [:auto\|:confirm]` | Read installed bots, last runs, deliveries, the activity groups, the needs-you inbox and the routine bots, read-only. Names `bots ui` for the terminal screen |
 
 ### Doctor Commands
