@@ -35,7 +35,7 @@
       "operator"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -43,20 +43,20 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/assets/recipes/README.md",
+      ".skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts",
       ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
       ".skilled/commands/bots/create.md",
-      ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
-      ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md",
-      ".skilled/skills/system-skilled-bots/mode-registry.json",
-      ".skilled/skills/system-skilled-bots/hub-router.json",
-      ".skilled/skills/system-skilled-bots/command-metadata.json",
-      ".skilled/commands/bots/assets/bots-create-auto.yaml",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      ".skilled/bin/bots.cjs",
-      ".skilled/skills/system-skill-advisor/runtime/tests/command-routing-slice.vitest.ts",
-      ".skilled/bin/compiled-route.cjs",
-      ".skilled/commands/bots/assets/bots-create-confirm.yaml",
-      ".skilled/commands/bots/assets/bots-create-presentation.txt"
+      ".skilled/skills/system-skilled-bots/ROUTER.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-creation/README.md",
+      ".skilled/skills/system-skilled-bots/scripts/README.md",
+      ".skilled/commands/README.txt",
+      "evidence/review.md",
+      "scripts/README.md",
+      "evidence/author-recipe-run.txt",
+      ".skilled/skills/system-skilled-bots/graph-metadata.json",
+      ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md"
     ],
     "entities": [
       {
@@ -96,6 +96,24 @@
         "source": "derived"
       },
       {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/assets/recipes/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "recipe-instantiate.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "recipe-gate.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts",
+        "source": "derived"
+      },
+      {
         "name": "feature-catalog.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
@@ -108,75 +126,39 @@
         "source": "derived"
       },
       {
+        "name": "ROUTER.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ROUTER.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.txt",
+        "kind": "file",
+        "path": ".skilled/commands/README.txt",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "author-recipe-run.txt",
+        "kind": "file",
+        "path": "evidence/author-recipe-run.txt",
+        "source": "derived"
+      },
+      {
+        "name": "graph-metadata.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-bots/graph-metadata.json",
+        "source": "derived"
+      },
+      {
         "name": "bot-definition.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
-        "source": "derived"
-      },
-      {
-        "name": "SKILL.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md",
-        "source": "derived"
-      },
-      {
-        "name": "mode-registry.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skilled-bots/mode-registry.json",
-        "source": "derived"
-      },
-      {
-        "name": "hub-router.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skilled-bots/hub-router.json",
-        "source": "derived"
-      },
-      {
-        "name": "command-metadata.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skilled-bots/command-metadata.json",
-        "source": "derived"
-      },
-      {
-        "name": "bots-create-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/bots/assets/bots-create-auto.yaml",
-        "source": "derived"
-      },
-      {
-        "name": "ARCHITECTURE.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-        "source": "derived"
-      },
-      {
-        "name": "bots.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "command-routing-slice.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skill-advisor/runtime/tests/command-routing-slice.vitest.ts",
-        "source": "derived"
-      },
-      {
-        "name": "compiled-route.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/compiled-route.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "bots-create-confirm.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/bots/assets/bots-create-confirm.yaml",
-        "source": "derived"
-      },
-      {
-        "name": "bots-create-presentation.txt",
-        "kind": "file",
-        "path": ".skilled/commands/bots/assets/bots-create-presentation.txt",
         "source": "derived"
       },
       {
@@ -202,11 +184,29 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "An operator has no recipe gallery of BOT.md recipes that run on today's runtime, each a folder with its definitions, a metadata file and an origin comment, indexed from the feature catalog",
     "created_at": "2026-11-29T18:41:00Z",
-    "last_save_at": "2026-11-30T06:33:18.839Z",
+    "last_save_at": "2026-11-30T19:05:44.020Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:922b0f59359182fbfa2bcd88f1e049b4a925fcb75a42f95b969a5cfd26c5e7c4",
+    "source_fingerprint": "sha256:f7022ef053a597fa415937ac22296ef4ec7cee1b822b2918fc2c34121bccfbf8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "48920232e202477d8e0e3f62bdf5e815d09cbd32d9dc9e243d1c00f1f96d82fe",
+      "spec.md": "c447d57a227aa127e8635aba4d1ba4d5c5017634644887000d2885107f62a78d",
       "plan.md": "b7601a72a6a3f3361f817649d88753925c420806bdac5a9d957810dc6563b98e",
-      "tasks.md": "a1d85ad43e05cd0fd9ff351bd85079684b7a1d28052d0b7b3c6c3f93c56b0208",
-      "implementation-summary.md": "6ca868475ae172025a92413d5bf9cc28a753c8c41ffeafaca4fb3f3dfdccc7bf"
+      "tasks.md": "cf6c3b864a8832323995782e5e8de75d0d88904d8c2faedafdf54c3ecffef5b1",
+      "implementation-summary.md": "afc2be2276ecdbca972e2660b2e7d08c5ac4e850cee8453f63d6d4c745e58963"
     },
     "last_active_at": null
   }

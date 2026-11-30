@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot definition fields"
   - "bot template"
   - "/bots:create"
-version: 1.0.6.0
+version: 1.0.8.0
 ---
 
 # BOT.md definition contract (/bots:create)
@@ -15,7 +15,7 @@ version: 1.0.6.0
 
 Parses one BOT.md into a typed bot definition and returns a named refusal for every field defect instead of throwing.
 
-A bot is one `bots/<id>/BOT.md` file: YAML frontmatter for the machine fields and a body for the standing instructions. The checker, the runner and the installer all import the same predicates, so a field rule exists once and a file the checker passes is one the runtime accepts. The create mode writes the file from the shipped template and hands the check to `/doctor:bots`.
+A bot is one `bots/<id>/BOT.md` file: YAML frontmatter for the machine fields and a body for the standing instructions. The checker, the runner and the installer all import the same predicates, so a field rule exists once and a file the checker passes is one the runtime accepts. The create mode writes the file from the shipped template, or copies a recipe from `assets/recipes/` with `/bots:create --recipe`, and hands the check to `/doctor:bots`.
 
 ---
 
@@ -35,7 +35,7 @@ A bot declares when it runs with a `trigger` or with a `routine`. A `trigger` ha
 
 ### Template
 
-`assets/bot-template.txt` carries every field with its default in comments. Its `<your-bot-id>` placeholder is rejected as written, so a copied template cannot pass the check until the author names the bot.
+`assets/bot-template.txt` carries every field with its default in comments. Its `<your-bot-id>` placeholder is rejected as written, so a copied template cannot pass the check until the author names the bot. A recipe under `assets/recipes/` is a definition with `{{name}}` tokens in place of its values. `/bots:create --recipe` copies it and fills each token, and `scripts/recipe-instantiate.cjs --check` runs this checker on every recipe filled with its sample values.
 
 ---
 
@@ -49,7 +49,7 @@ A bot declares when it runs with a `trigger` or with a `routine`. A `trigger` ha
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Shared | Routine block parser, trigger render and the `does` to delivery mapping |
 | `.skilled/skills/system-skilled-bots/runtime/lib/skills.ts` | Shared | Skill list shape check, body load, byte caps and digest pins |
 | `.skilled/skills/system-skilled-bots/assets/bot-template.txt` | Shared | The authoring template with every field and its default |
-| `.skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md` | Handler | Create mode contract: write from the template, hand the check to `/doctor:bots` |
+| `.skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md` | Handler | Create mode contract: write from the template or a recipe, hand the check to `/doctor:bots` |
 | `.skilled/commands/bots/create.md` | Handler | The `/bots:create` command router |
 
 ### Validation And Tests

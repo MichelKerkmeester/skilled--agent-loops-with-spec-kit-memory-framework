@@ -980,7 +980,7 @@
           <li>The engine in <code>setup-steps.ts</code> serves both step tables, <code>first-run-setup.ts</code> and <code>channel-setup.ts</code>, and records each step in <code>setup.json</code> <span class="tag">[planned: channel-setup]</span>.</li>
           <li>One consent function stands in front of brew, npm, cargo, signal-cli and cloudflared. It accepts only a typed yes <span class="tag">[planned: channel-setup]</span>.</li>
           <li>The doctor chain and the first-run page only read and name the command. An AI session has no tty, so it can check a setup and cannot run one <span class="tag">[planned: first-run-setup]</span>.</li>
-          <li>A first bot comes from a ready recipe <span class="tag">[planned: recipe-gallery]</span>.</li>
+          <li>A first bot can come from a ready recipe: <code>/bots:create --recipe</code> copies one <span class="tag">[built: recipe-gallery]</span>.</li>
         </ul>
       </section>
     </div>
@@ -1096,7 +1096,7 @@
         <h3>Planned</h3>
         <ul>
           <li>The create mode has its folder <code>skilled-bot-creation/</code> and its command <code>/bots:create</code> <span class="tag">[built: create-mode-rename]</span>.</li>
-          <li><code>/bots:create</code> gains a recipe option <span class="tag">[planned: recipe-gallery]</span>.</li>
+          <li><code>/bots:create</code> takes a recipe option, <code>--recipe</code> <span class="tag">[built: recipe-gallery]</span>.</li>
           <li>Setup adds no mode and no slash command <span class="tag">[planned: first-run-setup]</span>.</li>
         </ul>
       </section>
@@ -1155,9 +1155,9 @@
       <div class="card wide"><h3>Every planned change and the figures that draw it</h3><table><thead><tr><th>Tag</th><th>What it connects</th><th>Figures</th></tr></thead><tbody>
         <tr><td><span class="tag">[built: trust-gates]</span></td><td>A roster gate before a chat starts a run, and an untrusted label on request text</td><td>2, 5</td></tr>
         <tr><td><span class="tag">[built: cli-clarity]</span></td><td>Refusals as one JSON object, failed reads told from empty lists and a Skilled tree key in the repository config</td><td>None</td></tr>
-        <tr><td><span class="tag">[planned: screen-fixes]</span></td><td>The terminal app treats a payload without its envelope key as an error</td><td>None</td></tr>
+        <tr><td><span class="tag">[built: screen-fixes]</span></td><td>A payload without its envelope key is an error and a read cancelled at quit is not a timeout. Mono comes from two environment variables. The title and bell bytes join the frame.</td><td>None</td></tr>
         <tr><td><span class="tag">[planned: routine-clock]</span></td><td>Next fire, last run and missed slots on a routine, and a schedule preview</td><td>None</td></tr>
-        <tr><td><span class="tag">[planned: recipe-gallery]</span></td><td>Ready bot definitions copied when a bot is created</td><td>7, 8</td></tr>
+        <tr><td><span class="tag">[built: recipe-gallery]</span></td><td>Ready bot definitions copied when a bot is created, and the gate that checks every one</td><td>7, 8</td></tr>
         <tr><td><span class="tag">[planned: declared-workflows]</span></td><td>The workflow file and its check through the one definition checker</td><td>3</td></tr>
         <tr><td><span class="tag">[planned: channel-health]</span></td><td>Kept-alive listener jobs and listener state in the reads</td><td>4, 5</td></tr>
         <tr><td><span class="tag">[planned: record-provenance]</span></td><td>The bots runs list and where a run and an answer came from</td><td>3</td></tr>

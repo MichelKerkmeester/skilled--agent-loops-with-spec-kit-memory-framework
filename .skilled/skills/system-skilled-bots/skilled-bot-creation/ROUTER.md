@@ -6,7 +6,7 @@ trigger_phrases:
   - "skilled-bot-creation routing"
 importance_tier: normal
 contextType: general
-version: 1.0.3.0
+version: 1.0.4.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -37,7 +37,7 @@ loads before an intent selects it.
 
 ## 2. INTENT MODEL
 
-- **`DEFINITION`** fires on bot.md, bot definition, author a bot, write a bot, create a bot, new bot, edit a bot, bot template and apps a bot may reach at weight 4. It loads `references/bot-definition.md`.
+- **`DEFINITION`** fires on bot.md, bot definition, author a bot, write a bot, create a bot, new bot, edit a bot, bot template, apps a bot may reach, recipe, from a recipe and recipe gallery at weight 4. It loads `references/bot-definition.md`.
 
 A request that fires no intent returns `UNKNOWN_FALLBACK` with the checklist below.
 
@@ -64,7 +64,7 @@ UNKNOWN_FALLBACK_CHECKLIST = [
 ]
 
 INTENT_SIGNALS = {
-    "DEFINITION": {"weight": 4, "keywords": ["bot.md", "bot definition", "author a bot", "write a bot", "create a bot", "new bot", "edit a bot", "bot template", "apps a bot may reach"]},
+    "DEFINITION": {"weight": 4, "keywords": ["bot.md", "bot definition", "author a bot", "write a bot", "create a bot", "new bot", "edit a bot", "bot template", "apps a bot may reach", "recipe", "from a recipe", "recipe gallery"]},
 }
 
 RESOURCE_MAP = {

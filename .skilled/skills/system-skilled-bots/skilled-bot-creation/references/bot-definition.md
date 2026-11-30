@@ -7,7 +7,7 @@ trigger_phrases:
   - "bot template fields"
 importance_tier: normal
 contextType: reference
-version: 1.0.8.0
+version: 1.0.11.0
 ---
 
 # Bot Definition: Writing a BOT.md
@@ -20,11 +20,12 @@ A bot is one `BOT.md` file under a repository's `bots/` folder. This reference s
 
 ### Purpose
 
-Give the create mode one place that names the file layout and the template, so a new bot is written from the shipped template and checked by the same predicates the runner and installer use.
+Give the create mode one place that names the file layout and the template, so a new bot is written from the shipped template or a recipe and checked by the same predicates the runner and installer use.
 
 ### When to Use
 
 - Writing a new bot.
+- Starting a new bot from a shipped recipe.
 - Editing an existing bot's trigger, runtime, budget, isolation or delivery.
 - Reading a checker failure and fixing the field it names.
 
@@ -45,7 +46,7 @@ Run folders and control state never live in the consumer checkout. The runtime k
 
 ## 3. THE TEMPLATE
 
-Copy `assets/bot-template.txt` at the hub root. Its comments name every field and its default: `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and `version`. A bot carries `trigger` or a `routine` block and never both: the block says `what` the bot is for, holds its one `starts` entry, says whether it `does` act or tell, names the `until` outcome in prose and may add an `until_check` command whose exit 0 switches the bot off once the outcome holds. `memory` defaults to `true`, and `false` keeps the shared memory file and the bot's own out of its prompt, while any other value is refused `memory-invalid`. A cron start fires at most every 15 minutes. Replace the `<your-bot-id>` placeholder, because the parser rejects it as written, and write a body: an empty body fails the check.
+Copy `assets/bot-template.txt` at the hub root. The template's comments name every field and its default: `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and `version`. A bot carries `trigger` or a `routine` block and never both: the block says `what` the bot is for, holds its one `starts` entry, says whether it `does` act or tell, names the `until` outcome in prose and may add an `until_check` command whose exit 0 switches the bot off once the outcome holds. `memory` defaults to `true`, and `false` keeps the shared memory file and the bot's own out of its prompt, while any other value is refused `memory-invalid`. A cron start fires at most every 15 minutes. Replace the `<your-bot-id>` placeholder, because the parser rejects it as written, and write a body: an empty body fails the check. To start from a recipe in `assets/recipes/` instead, see section 5.
 
 `apps` names the connector servers the run may reach, by `manual_call_templates[].name` from the checkout's `.utcp_config.json`. Omit it and the run reaches no server. A name the config does not hold is refused `apps-unknown-server` by the checker and `apps-refused` by the run, never dropped. The field narrows a run with its own worktree: a shared run's child reads the repository config through the project pin, so a shared bot that declares `apps` is refused `apps-unenforceable` and a shared bot that declares none still reaches every server.
 
@@ -68,3 +69,17 @@ node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>
 ```
 
 The checker only reads. It prints one `PASS|FAIL|INFO: <id>: <message>` line per finding and exits 0 when every hard invariant passes, 1 on any failure and 2 when the target is missing or the audit cannot finish. A folder whose name differs from the bot id fails as `folder-id-mismatch`, so keep `bots/<id>/` and the `id` field equal. `--strict` changes nothing, because no advisory invariant is defined. A failure names its invariant id, such as `definition.missing-trigger` or `isolation-undeclared`, so the field that id names is the one to fix before the next check.
+
+---
+
+## 5. START FROM A RECIPE
+
+A recipe is a folder under the hub's `assets/recipes/` holding a `BOT.md` and a `recipe.json`. The `BOT.md` is a complete bot definition whose values may hold parameter tokens, and `recipe.json` says what those tokens are.
+
+`recipe.json` lists its parameters as `{name, prompt, required}`, with `bot_id` always first and required. `defaults` holds a value for every parameter whose `required` is false, `samples` holds a value for every parameter so the gate can fill them all, and `commands` lists the operator commands to print.
+
+The `BOT.md` writes each value as a `{{name}}` token and carries an origin comment as its first frontmatter line. `/bots:create <id> --recipe <name>` copies the file into `bots/<id>/BOT.md`, fills each token and keeps the origin comment, so the new bot is a copy and never points at the recipe.
+
+The route then prints the recipe's commands, such as `bots secret set github-token` and `bots schedule install <id>` for the `commit-reviewer` recipe, and runs none of them. `/doctor:bots` checks the new file as it checks any other.
+
+See [`../../assets/recipes/README.md`](../../assets/recipes/README.md) for the five recipes and the gate.

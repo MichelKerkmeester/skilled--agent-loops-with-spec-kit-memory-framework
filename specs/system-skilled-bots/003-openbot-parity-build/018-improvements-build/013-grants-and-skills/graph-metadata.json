@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An approved skill proposal does not land as a skill",
     "created_at": "2026-11-29T18:41:07Z",
-    "last_save_at": "2026-11-30T16:10:51.390Z",
+    "last_save_at": "2026-11-30T19:03:03.956Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,7 +217,7 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f1da41b47519fd76d8bd77a79d729d572420b5d465e0d193e7966dd109af878c",
+    "source_fingerprint": "sha256:18bf87c123646a0ffb5155fcc6759ab09737547dda6004c86e1ea21d165cfa0f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "44ec2fe5df112e82eba796d8bfe0e560275913c2d13379236fb929de060a7622",

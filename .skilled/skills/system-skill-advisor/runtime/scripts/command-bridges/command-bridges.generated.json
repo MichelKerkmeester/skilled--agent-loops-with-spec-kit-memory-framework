@@ -14,11 +14,13 @@
       "command": "/bots:create",
       "skillId": "system-skilled-bots",
       "ownerMode": "skilled-bot-creation",
-      "description": "Write or edit a bot's BOT.md from the template, then hand the check to /doctor:bots. :auto/:confirm.",
+      "description": "Write or edit a bot's BOT.md from the template or a recipe, then hand the check to /doctor:bots. :auto/:confirm.",
       "ownedSignals": [
         "author a bot",
         "write a bot",
-        "new bot.md"
+        "new bot.md",
+        "make a workflow",
+        "bot recipe"
       ],
       "standalone": false,
       "mutating": "mutates",
