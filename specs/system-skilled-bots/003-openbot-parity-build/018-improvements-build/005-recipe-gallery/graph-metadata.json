@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An operator has no recipe gallery of BOT.md recipes that run on today's runtime, each a folder with its definitions, a metadata file and an origin comment, indexed from the feature catalog",
     "created_at": "2026-11-29T18:41:00Z",
-    "last_save_at": "2026-11-30T19:03:37.325Z",
+    "last_save_at": "2026-11-30T19:05:44.020Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,7 +217,7 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:77972527939ee468c9d9917d32b01b1ab42cd4b10fe69408d96f496c4fe02e98",
+    "source_fingerprint": "sha256:f7022ef053a597fa415937ac22296ef4ec7cee1b822b2918fc2c34121bccfbf8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "c447d57a227aa127e8635aba4d1ba4d5c5017634644887000d2885107f62a78d",
