@@ -110,7 +110,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
-| 1 | 001-trust-gates/ | Only a roster actor starts a run from a chat, event text reaches a bot as untrusted data and the approval overlay shows the whole question. Rows IO-02, WF-01 and IO-01, and the parity rows UI-05, UI-03 and UI-04 | Pending |
+| 1 | 001-trust-gates/ | Only a roster actor starts a run from a chat, event text reaches a bot as untrusted data and the approval overlay shows the whole question. Rows IO-02, WF-01 and IO-01, and the parity rows UI-05, UI-03 and UI-04 | Complete |
 | 2 | 002-cli-clarity/ | A checker refusal names its invariant, a `--json` failure is one object, the Skilled tree is remembered and a failed read is told from an empty list. Rows IO-04, IO-05, IO-17, IO-09, IO-26 and IO-07 | Pending |
 | 3 | 003-screen-fixes/ | The eleven deferred screen findings. Rows IO-06, IO-16 and IO-32, and sixteen parity rows | Pending |
 | 4 | 004-routine-clock/ | Next fire, last run, missed slots, one failure notice per streak and a schedule preview. Rows IO-03, IO-11, IO-08, IO-18, IO-21 and IO-24 | Pending |
