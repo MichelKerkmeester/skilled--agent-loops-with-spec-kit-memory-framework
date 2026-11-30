@@ -44,3 +44,21 @@ What held:
 | uncommitted (W3 r2) | New, P2. Two lines of child 013 still lack `runner.ts`. `013-grants-and-skills/plan.md:235` reads "the ladder rung in `approval-ladder.ts` and `needs-you.ts` with their tests", and the CHK-011 command at `tasks.md:202` lists one file fewer than the same command at `plan.md:106`. Fix: add `runner.ts` to both | fable | medium | pass |
 | uncommitted (W3 r2) | New, P2. Child 015 still counts "the four runtime mirrors" at `015-create-mode-rename/spec.md:55`, `plan.md:74` and `plan.md:95`, which leaves out the four symlink mirrors of `spec.md:147`. T005 at `tasks.md:75` and AC-009 name the two skill links but not `.claude/commands/bots/create.md` and `.cursor/commands/bots-create.md`, which only the `sync-runtime-mirrors` drift check covers. Fix: name the symlink mirrors in the three lines, and the two command links in T005 and AC-009 | fable | medium | pass |
 | uncommitted (W3 r2) | Overall | fable | medium | pass |
+
+### Round 3
+
+Scope: the re-check of the three round 2 P2 findings after rows 69 to 81 of `plan-conflicts.md` were applied, read from commit `6213ab5252a`, and the two activation manifests its pre-commit hook re-minted. The round 3 overall row decides.
+
+What held:
+
+- All 81 rows are literal. Replaying rows 1 to 81 on the commit's parent gives the committed content byte for byte in all 38 files, and the working tree matches the commit. The only other change under the later children is the status cell of row 17 in the parent `spec.md`, from `Pending` to `Complete`.
+- `generate-leaf-manifest.cjs --check`, `parent-skill-check.cjs` and `compiled-route-sync.cjs --check` exit 0.
+
+| Commit | Finding | Model | Effort | Verdict |
+|---|---|---|---|---|
+| 6213ab5252a | Planned lists fixed: `implementation-summary.md:59` of 007, 008, 010, 013 and 018 (`:61` in 018, `:60` in 010) hold the files their Files tables gained, 008 no longer names `channel-approval.ts`, 013 `:61` holds `src/cli.rs`, and `004-routine-clock/implementation-summary.md:60` gives `bots.cjs` the routines row and payload | fable | medium | pass |
+| 6213ab5252a | 013 `runner.ts` lines fixed: `013-grants-and-skills/plan.md:235` names `runner.ts` in the Wave 2 row, and the CHK-011 command at `tasks.md:202` lists the same files as `plan.md:106` | fable | medium | pass |
+| 6213ab5252a | 015 symlink mirrors fixed: `015-create-mode-rename/spec.md:55`, `plan.md:75`, `plan.md:96` and `implementation-summary.md:65` name the four symlink mirrors, T005 at `tasks.md:75` names the `.claude` and `.cursor` command links, and AC-009 at `acceptance-criteria.md:75` runs `test -L` on the four new links and `! test -L` on the four old ones | fable | medium | pass |
+| 6213ab5252a | D8 holds for the re-minted activation manifests. The one field that changed in each is `effectivePolicyHash`, a hash the compiled-routing build derives from `mode-registry.json`, `hub-router.json` and `SKILL.md` (`.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/harness/build-artifacts.cjs:49`), so the `SKILL.md` link line moves it. No mode, router or leaf-manifest file is in the commit, the route for "create a bot that posts a daily digest" still resolves to the same mode, and the README version step to `1.0.7.0` is a doc version | fable | medium | pass |
+| 6213ab5252a | New, P2. D8 at `017-architecture-map/spec.md:143` reads "no mode, router or manifest file changes", and no document of this child says that the two activation manifests under `013-live-activation/activation/system-skilled-bots/` are re-minted when `SKILL.md` changes. Fix: add one row to the decisions table of `017-architecture-map/implementation-summary.md` that names the two files, the hash and why D8 still holds | fable | medium | pass |
+| 6213ab5252a | Overall | fable | medium | pass |

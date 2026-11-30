@@ -51,6 +51,8 @@
       "evidence/review.md",
       "evidence/link-review.md",
       ".skilled/repo-rules/skill-hub-routing.md",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json",
+      "specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/system-skilled-bots/manifest.json",
       "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/review.md",
       "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/plan-conflicts.md"
     ],
@@ -140,6 +142,12 @@
         "source": "derived"
       },
       {
+        "name": "manifest.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -192,17 +200,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Overview One",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "An operator has no single place that shows the whole of skilled bots and how the parts connect",
     "created_at": "2026-11-29T19:49:43Z",
-    "last_save_at": "2026-11-30T03:25:00.940Z",
+    "last_save_at": "2026-11-30T03:29:50.742Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,13 +215,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8c9228843fa826c10b6eea38e95bcadc78148abd5c70ad726d46fb04310b3a26",
+    "source_fingerprint": "sha256:8c837f9ecc352109ed883366c73dbd7f13014dde88465dc0b5ff70ab641d72b6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "52ea4f0d1ced8c87993bea5223601bf287eb75c212f1d6b49ef871d1f589f3a1",
       "plan.md": "a36394dd090e3b3a87e88b84995dea3d5057169cc6cd5fc923916f4af5088516",
       "tasks.md": "9284be82e64e77bf4c0686e2cb6dc334383f055f7b5054678244e938e9b3a40d",
-      "implementation-summary.md": "8acb8fa8a4d8d79a963d2dce8592d71585816cff23f6ffc6c2fa0f7c6ae9723a"
+      "implementation-summary.md": "ebadb0c3be90bfa6317916d8ac496832fad5f65ca9f7ce419df5a8220c11dd83"
     },
     "last_active_at": null
   }
