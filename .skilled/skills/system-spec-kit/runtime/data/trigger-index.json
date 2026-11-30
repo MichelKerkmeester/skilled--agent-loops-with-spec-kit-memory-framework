@@ -1,5 +1,5 @@
 {
-  "manifestHash": "c8572bd8ad308f94e33c5d6694b3ba54f45ab14b85617ae267947c13cf521db4",
+  "manifestHash": "c38c3f42c4dc2c74d270e501d41c21bdbc5a0f66f8b0c154159ad5fce30dd90f",
   "normalization": {
     "case": "lower",
     "maxPhraseLength": 120,
@@ -20690,6 +20690,10 @@
     "specs/system-speckit/spec-authoring-and-continuity/007-speckit-command-gates-step-order-drift/011-prerequisites-bound-folder-override/tasks.md",
     "specs/system-speckit/spec-authoring-and-continuity/007-speckit-command-gates-step-order-drift/decision-record.md",
     "specs/system-speckit/spec-authoring-and-continuity/007-speckit-command-gates-step-order-drift/spec.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/implementation-summary.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/plan.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/spec.md",
+    "specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/tasks.md",
     "specs/system-speckit/spec-folder-tooling/001-spec-folder-lifecycle/001-spec-root-resolution-hardening/001-resolver-registry-and-preflight/plan.md",
     "specs/system-speckit/spec-folder-tooling/001-spec-folder-lifecycle/001-spec-root-resolution-hardening/001-resolver-registry-and-preflight/spec.md",
     "specs/system-speckit/spec-folder-tooling/001-spec-folder-lifecycle/001-spec-root-resolution-hardening/001-resolver-registry-and-preflight/tasks.md",
@@ -22822,7 +22826,7 @@
       16441
     ],
     "005 subtrack proposal and archive reach operator decisions": [
-      21100
+      21104
     ],
     "005 surface intent fold declaration operator decisions": [
       8764
@@ -22837,7 +22841,7 @@
       20192
     ],
     "005 tests and closeout operator decisions": [
-      21054
+      21058
     ],
     "005 trim duplicated and dead agent text operator decisions": [
       3775
@@ -23014,7 +23018,7 @@
       16055
     ],
     "006 remove nested changelog operator decisions": [
-      21104
+      21108
     ],
     "006 remove release size limit operator decisions": [
       10154
@@ -23677,7 +23681,7 @@
       16570
     ],
     "008 track subtrack regrouping operator decisions": [
-      20998
+      21002
     ],
     "008 vitest baseline": [
       16784
@@ -23856,7 +23860,7 @@
       15547
     ],
     "009 rename rule and test root fixes operator decisions": [
-      21003
+      21007
     ],
     "009 resume contract owned assets operator decisions": [
       20663
@@ -24017,7 +24021,7 @@
       14855
     ],
     "010 mixed track sweep guard operator decisions": [
-      21008
+      21012
     ],
     "010 p0 p1 p2 aggregate": [
       14854
@@ -28464,7 +28468,7 @@
       16250
     ],
     "032 changelog index": [
-      20723
+      20727
     ],
     "032 complete": [
       16313
@@ -28479,7 +28483,7 @@
       11493
     ],
     "032 relocate specs folder summary": [
-      20729
+      20733
     ],
     "032 substrate repair followups": [
       15095
@@ -28545,7 +28549,7 @@
       13132
     ],
     "034 spec folder tooling number map": [
-      20933
+      20937
     ],
     "035 backstop sessionstart": [
       16248,
@@ -28802,7 +28806,7 @@
       15132
     ],
     "041 write recipe fixes number map": [
-      20961
+      20965
     ],
     "042 cocoindex refresh split": [
       15136
@@ -28853,7 +28857,7 @@
       15141
     ],
     "044 doc drift remediation": [
-      20986
+      20990
     ],
     "044 implementation plan": [
       15143
@@ -28865,10 +28869,10 @@
       7087
     ],
     "044 named subtracks and host repos operator decisions": [
-      21014
+      21018
     ],
     "044 review remediation handoff": [
-      21016
+      21020
     ],
     "044 suite revalidation": [
       16694
@@ -29867,7 +29871,7 @@
       19133
     ],
     "acceptance criteria template default": [
-      20779
+      20783
     ],
     "acceptance packet correction": [
       5380
@@ -34131,7 +34135,7 @@
       10697
     ],
     "allow a declared sub track to hold declared": [
-      21112
+      21116
     ],
     "allow single lineage acceptance": [
       20511
@@ -34279,22 +34283,22 @@
       18833
     ],
     "anchor contract alignment": [
-      20877
+      20881
     ],
     "anchor contract alignment acceptance criteria": [
-      20873
+      20877
     ],
     "anchor contract alignment implementation summary": [
-      20875
+      20879
     ],
     "anchor contract alignment plan": [
-      20876
+      20880
     ],
     "anchor contract alignment tasks": [
-      20878
+      20882
     ],
     "anchor contract specification": [
-      20877
+      20881
     ],
     "anchor generator": [
       3386
@@ -34325,19 +34329,19 @@
       3096
     ],
     "anchor repair mode": [
-      20865
+      20869
     ],
     "anchor repair mode acceptance criteria": [
-      20861
+      20865
     ],
     "anchor repair mode implementation summary": [
-      20863
+      20867
     ],
     "anchor repair mode plan": [
-      20864
+      20868
     ],
     "anchor repair mode tasks": [
-      20866
+      20870
     ],
     "anchor reset plan": [
       9108
@@ -34361,13 +34365,13 @@
       3251
     ],
     "anchors valid anchor rules plan": [
-      20876
+      20880
     ],
     "anchors valid implementation tasks": [
-      20878
+      20882
     ],
     "anchors valid order nesting": [
-      20877
+      20881
     ],
     "and": [
       14803,
@@ -34762,7 +34766,7 @@
       17038
     ],
     "applier verify commands": [
-      20959
+      20963
     ],
     "apply confirmed drift to release notes": [
       19666
@@ -35299,28 +35303,28 @@
       1053
     ],
     "archive a phase": [
-      20748,
-      20749,
-      20750,
-      20751
+      20752,
+      20753,
+      20754,
+      20755
     ],
     "archive container graph node": [
       18542
     ],
     "archive current location and ignored files": [
-      20799
+      20803
     ],
     "archive current location and ignored files acceptance criteria": [
-      20796
+      20800
     ],
     "archive current location and ignored files implementation summary": [
-      20797
+      20801
     ],
     "archive current location and ignored files plan": [
-      20798
+      20802
     ],
     "archive current location and ignored files tasks": [
-      20800
+      20804
     ],
     "archive handling": [
       2873
@@ -35335,29 +35339,29 @@
       16665
     ],
     "archive parent derivation negative control": [
-      20984
+      20988
     ],
     "archive parent derivation test cannot fail": [
-      20986
+      20990
     ],
     "archive path follow ups": [
-      20817
+      20821
     ],
     "archive path follow ups acceptance criteria": [
-      20813
+      20817
     ],
     "archive path follow ups implementation summary": [
-      20815
+      20819
     ],
     "archive path follow ups plan": [
-      20816
+      20820
     ],
     "archive path follow ups tasks": [
-      20818
+      20822
     ],
     "archive re derive recorded paths": [
-      20799,
-      20817
+      20803,
+      20821
     ],
     "archive renumber implementation summary": [
       18548
@@ -35381,34 +35385,34 @@
       18543
     ],
     "archive search and json": [
-      21051
+      21055
     ],
     "archive search and json acceptance criteria": [
-      21047
+      21051
     ],
     "archive search and json goal": [
-      21048
-    ],
-    "archive search and json implementation summary": [
-      21049
-    ],
-    "archive search and json plan": [
-      21050
-    ],
-    "archive search and json tasks": [
       21052
     ],
+    "archive search and json implementation summary": [
+      21053
+    ],
+    "archive search and json plan": [
+      21054
+    ],
+    "archive search and json tasks": [
+      21056
+    ],
     "archive seeds sub track metadata": [
-      20990
+      20994
     ],
     "archive sh track": [
-      20744,
-      20745,
-      20746,
-      20747
+      20748,
+      20749,
+      20750,
+      20751
     ],
     "archived label in path search json": [
-      21078
+      21082
     ],
     "archived label in ripgrep results": [
       3246
@@ -35417,7 +35421,7 @@
       17414
     ],
     "archived packet validation repair": [
-      20789
+      20793
     ],
     "archived tier changelog": [
       18680
@@ -36603,7 +36607,7 @@
       17783
     ],
     "auto rebuild trigger index": [
-      20774
+      20778
     ],
     "auto record operator answers at stop": [
       5773
@@ -36647,7 +36651,7 @@
       2902
     ],
     "automate lane rules": [
-      20889
+      20893
     ],
     "automated multi model search fanout": [
       10938
@@ -36842,7 +36846,7 @@
       18432
     ],
     "backfill graph metadata in create sh phase": [
-      20810
+      20814
     ],
     "backfill graph metadata reuse": [
       19074
@@ -36984,7 +36988,7 @@
       18599
     ],
     "bare sibling folder name in a phase map": [
-      21068
+      21072
     ],
     "bare staging anchor": [
       2836
@@ -37587,7 +37591,7 @@
       19050
     ],
     "before image manifest": [
-      20859
+      20863
     ],
     "beforemcpexecution advisory": [
       119
@@ -40370,13 +40374,13 @@
       17784
     ],
     "canonical first readers": [
-      20690
+      20694
     ],
     "canonical first readers plan": [
-      20689
+      20693
     ],
     "canonical first resolver": [
-      20695
+      20699
     ],
     "canonical first spec root resolution": [
       3253
@@ -40471,10 +40475,10 @@
       3253
     ],
     "canonical spec root resolution": [
-      20966
+      20970
     ],
     "canonical spec root timeline": [
-      20967
+      20971
     ],
     "canonical state files": [
       2500
@@ -40789,19 +40793,19 @@
       3964
     ],
     "catalog and playbook alignment": [
-      21093
+      21097
     ],
     "catalog and playbook alignment goal": [
-      21090
+      21094
     ],
     "catalog and playbook alignment implementation summary": [
-      21091
+      21095
     ],
     "catalog and playbook alignment plan": [
-      21092
+      21096
     ],
     "catalog and playbook alignment tasks": [
-      21094
+      21098
     ],
     "catalog and playbook implementation summary": [
       3966
@@ -43470,25 +43474,25 @@
       18535
     ],
     "children ids repeated entry": [
-      20995
+      20999
     ],
     "children ids stale": [
       18538
     ],
     "children list duplicates": [
-      20995
+      20999
     ],
     "children list duplicates acceptance criteria": [
-      20992
+      20996
     ],
     "children list duplicates implementation summary": [
-      20993
+      20997
     ],
     "children list duplicates plan": [
-      20994
+      20998
     ],
     "children list duplicates tasks": [
-      20996
+      21000
     ],
     "chinese to english skill docs": [
       8778
@@ -43896,7 +43900,7 @@
       5138
     ],
     "ci regression gate comparison rule sets": [
-      20841
+      20845
     ],
     "ci repo profile": [
       8688
@@ -43938,19 +43942,19 @@
       19553
     ],
     "ci rule set comparison": [
-      20841
+      20845
     ],
     "ci rule set comparison acceptance criteria": [
-      20837
+      20841
     ],
     "ci rule set comparison implementation summary": [
-      20839
+      20843
     ],
     "ci rule set comparison plan": [
-      20840
+      20844
     ],
     "ci rule set comparison tasks": [
-      20842
+      20846
     ],
     "ci runner minutes": [
       51
@@ -44022,7 +44026,7 @@
       846
     ],
     "ci trigger index job hardening": [
-      20823
+      20827
     ],
     "ci truth checks": [
       8232
@@ -48714,7 +48718,7 @@
       2683
     ],
     "cli tests write into specs": [
-      20913
+      20917
     ],
     "cli tool name read only floor": [
       2797
@@ -50359,17 +50363,17 @@
       16674
     ],
     "code graph index flag deprecation": [
-      20712,
-      20727
+      20716,
+      20731
     ],
     "code graph index flag deprecation plan": [
-      20711
+      20715
     ],
     "code graph index flag deprecation summary": [
-      20710
+      20714
     ],
     "code graph index flag deprecation tasks": [
-      20713
+      20717
     ],
     "code graph initial scan": [
       17102
@@ -52206,16 +52210,16 @@
       18432
     ],
     "collision classifier": [
-      20681
+      20685
     ],
     "collision classifier plan": [
-      20680
+      20684
     ],
     "collision classifier tasks": [
-      20682
+      20686
     ],
     "collision rejection plan": [
-      20686
+      20690
     ],
     "color frequency interpretation": [
       1718
@@ -53427,7 +53431,7 @@
       12745
     ],
     "compat resume dirty check": [
-      20913
+      20917
     ],
     "compat shim advisor": [
       2875
@@ -53463,7 +53467,7 @@
       11010
     ],
     "compatibility window tasks": [
-      20691
+      20695
     ],
     "compile research output": [
       2507
@@ -54531,22 +54535,22 @@
       20591,
       20596,
       20614,
-      20802,
-      20808,
-      20814,
-      20820,
-      20838,
-      20844,
-      20850,
-      20856,
-      20862,
-      20868,
-      20874,
-      20880,
-      20886,
-      20892,
-      20897,
-      21101
+      20806,
+      20812,
+      20818,
+      20824,
+      20842,
+      20848,
+      20854,
+      20860,
+      20866,
+      20872,
+      20878,
+      20884,
+      20890,
+      20896,
+      20901,
+      21105
     ],
     "completion criteria copied": [
       19205,
@@ -55109,7 +55113,7 @@
       2502
     ],
     "confirm first investigation closed": [
-      20720
+      20724
     ],
     "confirm invariance": [
       3365
@@ -56997,19 +57001,19 @@
       8827
     ],
     "corpus wide validation repair": [
-      20789
+      20793
     ],
     "corpus wide validation repair acceptance criteria": [
-      20786
+      20790
     ],
     "corpus wide validation repair implementation summary": [
-      20787
+      20791
     ],
     "corpus wide validation repair plan": [
-      20788
+      20792
     ],
     "corpus wide validation repair tasks": [
-      20790
+      20794
     ],
     "corpus workflow blocks changes": [
       1566
@@ -57748,16 +57752,16 @@
       19386
     ],
     "create path track refresh": [
-      21027
+      21031
     ],
     "create path track refresh implementation summary": [
-      21025
+      21029
     ],
     "create path track refresh plan": [
-      21026
+      21030
     ],
     "create path track refresh tasks": [
-      21028
+      21032
     ],
     "create pull request programmatically": [
       2309,
@@ -57801,20 +57805,20 @@
       19611
     ],
     "create sh canonical": [
-      20687
+      20691
     ],
     "create sh canonical specs root": [
-      20731,
-      20732,
-      20733,
-      20734,
-      20932
+      20735,
+      20736,
+      20737,
+      20738,
+      20936
     ],
     "create sh canonical specs root timeline": [
-      20933
+      20937
     ],
     "create sh canonical tasks": [
-      20688
+      20692
     ],
     "create sh fallback": [
       14859
@@ -57850,19 +57854,19 @@
       18515
     ],
     "create sh parent phase map anchor": [
-      20964
+      20968
     ],
     "create sh path refreshes the track root": [
-      21027
+      21031
     ],
     "create sh path symlink": [
       3183
     ],
     "create sh phase backfill tasks": [
-      20812
+      20816
     ],
     "create sh phase derives graph metadata": [
-      20811
+      20815
     ],
     "create sh phase label criteria": [
       4061
@@ -57877,28 +57881,28 @@
       4065
     ],
     "create sh root numbering": [
-      20735,
-      20736,
-      20737,
-      20738
+      20739,
+      20740,
+      20741,
+      20742
     ],
     "create sh sibling listing plan": [
-      20754
+      20758
     ],
     "create sh sub track guard": [
-      20968
+      20972
     ],
     "create sh symlinked sub track": [
-      20970
+      20974
     ],
     "create sh track guard plan": [
-      20969
+      20973
     ],
     "create sh track traversal fix": [
       20363
     ],
     "create sh trailing slash track": [
-      20970
+      20974
     ],
     "create sh unknown option": [
       3208
@@ -57925,10 +57929,10 @@
       3290
     ],
     "create sh writes to opencode specs": [
-      20731,
-      20732,
-      20733,
-      20734
+      20735,
+      20736,
+      20737,
+      20738
     ],
     "create skill": [
       1746,
@@ -57978,16 +57982,16 @@
       904
     ],
     "create track fixes": [
-      20970
+      20974
     ],
     "create track fixes implementation summary": [
-      20968
+      20972
     ],
     "create track fixes plan": [
-      20969
+      20973
     ],
     "create track fixes tasks": [
-      20971
+      20975
     ],
     "create wiki": [
       936
@@ -59838,10 +59842,10 @@
       1650
     ],
     "data canonicalization plan": [
-      20683
+      20687
     ],
     "data canonicalization tasks": [
-      20685
+      20689
     ],
     "data chart inert": [
       8954
@@ -60540,10 +60544,10 @@
       1561
     ],
     "declared more than once": [
-      20995
+      20999
     ],
     "declared more than once fix": [
-      20993
+      20997
     ],
     "declared phrase specificity": [
       2788,
@@ -60553,10 +60557,10 @@
       10394
     ],
     "declared sub track container": [
-      21019
+      21023
     ],
     "declared sub track rule parity": [
-      20974
+      20978
     ],
     "declared surfaces parity": [
       1473
@@ -64612,7 +64616,7 @@
       17021,
       19302,
       20440,
-      20918
+      20922
     ],
     "deep review remediation 010 007": [
       17059
@@ -64620,7 +64624,7 @@
     "deep review remediation acceptance criteria": [
       6533,
       20436,
-      20915
+      20919
     ],
     "deep review remediation adr": [
       15708,
@@ -64636,7 +64640,7 @@
     "deep review remediation implementation summary": [
       6535,
       20438,
-      20916
+      20920
     ],
     "deep review remediation phase parent": [
       18584
@@ -64647,7 +64651,7 @@
       19301,
       19838,
       20439,
-      20917
+      20921
     ],
     "deep review remediation source root": [
       19839
@@ -64663,7 +64667,7 @@
       15416,
       17726,
       20441,
-      20919
+      20923
     ],
     "deep review replay idempotency tasks": [
       11192
@@ -65984,7 +65988,7 @@
       16446
     ],
     "deprecated tier duplicate row": [
-      20721
+      20725
     ],
     "deprecated tier exclusion": [
       17410
@@ -66695,7 +66699,7 @@
       2893
     ],
     "deterministic packet relocation": [
-      21102
+      21106
     ],
     "deterministic provenance merge": [
       11053
@@ -66721,7 +66725,7 @@
       18472
     ],
     "deterministic repair rules": [
-      20889
+      20893
     ],
     "deterministic research replay": [
       11141
@@ -68385,7 +68389,7 @@
       2438
     ],
     "divergent duplicate resolution": [
-      20684
+      20688
     ],
     "divergent duplicate save block linked skilled": [
       20032
@@ -68848,16 +68852,16 @@
       16872
     ],
     "docs and tests": [
-      20986
+      20990
     ],
     "docs and tests implementation": [
-      20984
+      20988
     ],
     "docs and tests plan": [
-      20985
+      20989
     ],
     "docs and tests tasks": [
-      20987
+      20991
     ],
     "docs catalogs phase parent": [
       16470
@@ -69417,7 +69421,7 @@
       5371
     ],
     "doctor env duplicate variable": [
-      20913
+      20917
     ],
     "doctor env implementation summary": [
       5373
@@ -70306,16 +70310,16 @@
       12969
     ],
     "doctor symlink gaps": [
-      20982
+      20986
     ],
     "doctor symlink gaps plan": [
-      20981
+      20985
     ],
     "doctor symlink gaps summary": [
-      20980
+      20984
     ],
     "doctor symlink gaps tasks": [
-      20983
+      20987
     ],
     "doctor symlink install phase parent spec": [
       5653
@@ -70376,22 +70380,22 @@
       16093
     ],
     "doctor update compat docs": [
-      20908
+      20912
     ],
     "doctor update compatibility": [
-      20853
+      20857
     ],
     "doctor update compatibility acceptance criteria": [
-      20849
+      20853
     ],
     "doctor update compatibility implementation summary": [
-      20851
+      20855
     ],
     "doctor update compatibility plan": [
-      20852
+      20856
     ],
     "doctor update compatibility tasks": [
-      20854
+      20858
     ],
     "doctor update copied tree": [
       5409
@@ -71956,10 +71960,10 @@
       10511
     ],
     "dual executor deep research": [
-      20697
+      20701
     ],
     "dual executor deep review dispatch": [
-      20716
+      20720
     ],
     "dual importance tier fields": [
       3105
@@ -72107,12 +72111,12 @@
       7125
     ],
     "duplicate packet number 001": [
-      20735,
-      20737,
-      20738
+      20739,
+      20741,
+      20742
     ],
     "duplicate phase documentation map": [
-      20964
+      20968
     ],
     "duplicate plugin id worktree": [
       4677
@@ -72836,22 +72840,22 @@
       20591,
       20596,
       20614,
-      20802,
-      20808,
-      20814,
-      20820,
-      20838,
-      20844,
-      20850,
-      20856,
-      20862,
-      20868,
-      20874,
-      20880,
-      20886,
-      20892,
-      20897,
-      21101
+      20806,
+      20812,
+      20818,
+      20824,
+      20842,
+      20848,
+      20854,
+      20860,
+      20866,
+      20872,
+      20878,
+      20884,
+      20890,
+      20896,
+      20901,
+      21105
     ],
     "durable fan in failure plan": [
       11048
@@ -74778,34 +74782,34 @@
       17923
     ],
     "epic docs alignment": [
-      20908
-    ],
-    "epic docs alignment acceptance criteria": [
-      20905
-    ],
-    "epic docs alignment implementation summary": [
-      20906
-    ],
-    "epic docs alignment plan": [
-      20907
-    ],
-    "epic docs alignment tasks": [
-      20909
-    ],
-    "epic follow up fixes": [
-      20913
-    ],
-    "epic follow up fixes acceptance criteria": [
-      20910
-    ],
-    "epic follow up fixes implementation summary": [
-      20911
-    ],
-    "epic follow up fixes plan": [
       20912
     ],
-    "epic follow up fixes tasks": [
+    "epic docs alignment acceptance criteria": [
+      20909
+    ],
+    "epic docs alignment implementation summary": [
+      20910
+    ],
+    "epic docs alignment plan": [
+      20911
+    ],
+    "epic docs alignment tasks": [
+      20913
+    ],
+    "epic follow up fixes": [
+      20917
+    ],
+    "epic follow up fixes acceptance criteria": [
       20914
+    ],
+    "epic follow up fixes implementation summary": [
+      20915
+    ],
+    "epic follow up fixes plan": [
+      20916
+    ],
+    "epic follow up fixes tasks": [
+      20918
     ],
     "epic follow up review": [
       8380
@@ -75225,19 +75229,19 @@
       15254
     ],
     "evidence gated provenance": [
-      20835
+      20839
     ],
     "evidence gated provenance acceptance criteria": [
-      20831
+      20835
     ],
     "evidence gated provenance implementation summary": [
-      20833
+      20837
     ],
     "evidence gated provenance plan": [
-      20834
+      20838
     ],
     "evidence gated provenance tasks": [
-      20836
+      20840
     ],
     "evidence ledger runtime for system deep loop": [
       12229
@@ -75369,7 +75373,7 @@
       19410
     ],
     "exactly once applier": [
-      20957
+      20961
     ],
     "exactly one fresh cross process acquire": [
       12592
@@ -75485,7 +75489,7 @@
       908
     ],
     "execute the specs flip": [
-      20708
+      20712
     ],
     "executed post dispatch gate executor identity": [
       5112
@@ -76184,7 +76188,7 @@
       13884
     ],
     "external repo upgrade path": [
-      20853
+      20857
     ],
     "external scanner reset bash": [
       17053
@@ -78060,7 +78064,7 @@
       15978
     ],
     "feature catalog relocation exit 3": [
-      21093
+      21097
     ],
     "feature catalog review plan": [
       14687
@@ -79599,7 +79603,7 @@
       16562
     ],
     "fix duplicate anchors": [
-      20865
+      20869
     ],
     "fix eight skill and command surfacing gaps": [
       13385
@@ -79668,7 +79672,7 @@
       3068
     ],
     "fix nested questions anchor": [
-      20805
+      20809
     ],
     "fix now accept as is p2 scope": [
       18574
@@ -79792,82 +79796,82 @@
       13020
     ],
     "fix write recipe backfill flag": [
-      20936
-    ],
-    "fix write recipe backfill flag implementation summary": [
-      20934
-    ],
-    "fix write recipe backfill flag plan": [
-      20935
-    ],
-    "fix write recipe backfill flag tasks": [
-      20937
-    ],
-    "fix write recipe commit step": [
       20940
     ],
-    "fix write recipe commit step implementation summary": [
+    "fix write recipe backfill flag implementation summary": [
       20938
     ],
-    "fix write recipe commit step plan": [
+    "fix write recipe backfill flag plan": [
       20939
     ],
-    "fix write recipe commit step tasks": [
+    "fix write recipe backfill flag tasks": [
       20941
     ],
-    "fix write recipe move destination": [
-      20958
-    ],
-    "fix write recipe move destination acceptance criteria": [
-      20954
-    ],
-    "fix write recipe move destination goal": [
-      20955
-    ],
-    "fix write recipe move destination implementation summary": [
-      20956
-    ],
-    "fix write recipe move destination plan": [
-      20957
-    ],
-    "fix write recipe move destination tasks": [
-      20959
-    ],
-    "fix write recipe post checks": [
-      20948
-    ],
-    "fix write recipe post checks implementation summary": [
-      20946
-    ],
-    "fix write recipe post checks plan": [
-      20947
-    ],
-    "fix write recipe post checks tasks": [
-      20949
-    ],
-    "fix write recipe verification gate": [
-      20952
-    ],
-    "fix write recipe verification gate implementation summary": [
-      20950
-    ],
-    "fix write recipe verification gate plan": [
-      20951
-    ],
-    "fix write recipe verification gate tasks": [
-      20953
-    ],
-    "fix write recipe workspace bullet": [
+    "fix write recipe commit step": [
       20944
     ],
-    "fix write recipe workspace bullet implementation summary": [
+    "fix write recipe commit step implementation summary": [
       20942
     ],
-    "fix write recipe workspace bullet plan": [
+    "fix write recipe commit step plan": [
       20943
     ],
-    "fix write recipe workspace bullet tasks": [
+    "fix write recipe commit step tasks": [
       20945
+    ],
+    "fix write recipe move destination": [
+      20962
+    ],
+    "fix write recipe move destination acceptance criteria": [
+      20958
+    ],
+    "fix write recipe move destination goal": [
+      20959
+    ],
+    "fix write recipe move destination implementation summary": [
+      20960
+    ],
+    "fix write recipe move destination plan": [
+      20961
+    ],
+    "fix write recipe move destination tasks": [
+      20963
+    ],
+    "fix write recipe post checks": [
+      20952
+    ],
+    "fix write recipe post checks implementation summary": [
+      20950
+    ],
+    "fix write recipe post checks plan": [
+      20951
+    ],
+    "fix write recipe post checks tasks": [
+      20953
+    ],
+    "fix write recipe verification gate": [
+      20956
+    ],
+    "fix write recipe verification gate implementation summary": [
+      20954
+    ],
+    "fix write recipe verification gate plan": [
+      20955
+    ],
+    "fix write recipe verification gate tasks": [
+      20957
+    ],
+    "fix write recipe workspace bullet": [
+      20948
+    ],
+    "fix write recipe workspace bullet implementation summary": [
+      20946
+    ],
+    "fix write recipe workspace bullet plan": [
+      20947
+    ],
+    "fix write recipe workspace bullet tasks": [
+      20949
     ],
     "fixclass allow list": [
       18401,
@@ -80256,25 +80260,25 @@
       13430
     ],
     "fold one off repairs": [
-      20871
+      20875
     ],
     "fold one off repairs acceptance criteria": [
-      20867
+      20871
     ],
     "fold one off repairs implementation summary": [
-      20869
+      20873
     ],
     "fold one off repairs plan": [
-      20870
+      20874
     ],
     "fold one off repairs tasks": [
-      20872
+      20876
     ],
     "fold refinement finding plan": [
       12578
     ],
     "fold remaining one offs": [
-      20871
+      20875
     ],
     "folder alignment scoring": [
       11
@@ -80388,19 +80392,19 @@
       18621
     ],
     "follow up defect fixes": [
-      20923
+      20927
     ],
     "follow up defect fixes acceptance criteria": [
-      20920
+      20924
     ],
     "follow up defect fixes implementation summary": [
-      20921
+      20925
     ],
     "follow up defect fixes plan": [
-      20922
+      20926
     ],
     "follow up defect fixes tasks": [
-      20924
+      20928
     ],
     "follow up fix sweep": [
       3863
@@ -82219,19 +82223,19 @@
       44
     ],
     "gate 3 choice consistency plan": [
-      20882
+      20886
     ],
     "gate 3 choice wording consistency": [
-      20883
+      20887
     ],
     "gate 3 constants parity": [
-      20884
+      20888
     ],
     "gate 3 constants parity summary": [
-      20881
+      20885
     ],
     "gate 3 constants parity verification": [
-      20879
+      20883
     ],
     "gate 3 delivery": [
       19921
@@ -82252,32 +82256,32 @@
       3441
     ],
     "gate 3 menu parity": [
-      20882,
-      20883
+      20886,
+      20887
     ],
     "gate 3 menu parity acceptance": [
-      20879
+      20883
     ],
     "gate 3 menu parity implementation": [
-      20881
+      20885
     ],
     "gate 3 menu parity tasks": [
-      20884
+      20888
     ],
     "gate 3 menu series parent": [
-      20770
+      20774
     ],
     "gate 3 menu series parent acceptance criteria": [
-      20767
+      20771
     ],
     "gate 3 menu series parent implementation summary": [
-      20768
+      20772
     ],
     "gate 3 menu series parent plan": [
-      20769
+      20773
     ],
     "gate 3 menu series parent tasks": [
-      20771
+      20775
     ],
     "gate 3 mutation time delivery acceptance criteria": [
       19918
@@ -82295,7 +82299,7 @@
       19773
     ],
     "gate 3 option labels plan": [
-      20769
+      20773
     ],
     "gate 3 option merge": [
       19773
@@ -82322,7 +82326,7 @@
       7207
     ],
     "gate 3 question wording": [
-      20770
+      20774
     ],
     "gate 3 re ask": [
       7210
@@ -82343,7 +82347,7 @@
       5803
     ],
     "gate 3 series parent wording": [
-      20759
+      20763
     ],
     "gate 3 suppression": [
       19921
@@ -83511,7 +83515,7 @@
       11694
     ],
     "glm grok specs relocation": [
-      20698
+      20702
     ],
     "glm research lane spec kit": [
       19421,
@@ -84300,22 +84304,22 @@
       20591,
       20596,
       20614,
-      20802,
-      20808,
-      20814,
-      20820,
-      20838,
-      20844,
-      20850,
-      20856,
-      20862,
-      20868,
-      20874,
-      20880,
-      20886,
-      20892,
-      20897,
-      21101
+      20806,
+      20812,
+      20818,
+      20824,
+      20842,
+      20848,
+      20854,
+      20860,
+      20866,
+      20872,
+      20878,
+      20884,
+      20890,
+      20896,
+      20901,
+      21105
     ],
     "goal binding gaps": [
       9326
@@ -86240,7 +86244,7 @@
       3385
     ],
     "graph metadata backfill command": [
-      20960
+      20964
     ],
     "graph metadata child drift": [
       18538
@@ -86613,7 +86617,7 @@
       18263
     ],
     "group related small packets": [
-      20755
+      20759
     ],
     "grouped bars": [
       1656
@@ -87326,7 +87330,7 @@
       13939
     ],
     "harden the series parent rule": [
-      20760
+      20764
     ],
     "hardening": [
       14903
@@ -87530,22 +87534,22 @@
       1077
     ],
     "heal cli and compat yaml simplification": [
-      20903
+      20907
     ],
     "heal cli and compat yaml simplification acceptance criteria": [
-      20900
-    ],
-    "heal cli and compat yaml simplification implementation summary": [
-      20901
-    ],
-    "heal cli and compat yaml simplification plan": [
-      20902
-    ],
-    "heal cli and compat yaml simplification tasks": [
       20904
     ],
+    "heal cli and compat yaml simplification implementation summary": [
+      20905
+    ],
+    "heal cli and compat yaml simplification plan": [
+      20906
+    ],
+    "heal cli and compat yaml simplification tasks": [
+      20908
+    ],
     "heal lane modes cli selector": [
-      20898
+      20902
     ],
     "heal spec docs anchor repair": [
       3265
@@ -87554,25 +87558,25 @@
       3266
     ],
     "heal spec docs phrase refill policy": [
-      20828
+      20832
     ],
     "heal spec docs refill tasks": [
-      20830
+      20834
     ],
     "healer phrase seeding": [
-      20829
+      20833
     ],
     "healer phrase seeding acceptance criteria": [
-      20825
+      20829
     ],
     "healer phrase seeding implementation summary": [
-      20827
+      20831
     ],
     "healer phrase seeding plan": [
-      20828
+      20832
     ],
     "healer phrase seeding tasks": [
-      20830
+      20834
     ],
     "health and degeneration harness implementation plan": [
       11102
@@ -88223,8 +88227,8 @@
       16927
     ],
     "highest branch number": [
-      20736,
-      20737
+      20740,
+      20741
     ],
     "highest priority review dimension": [
       2592
@@ -89178,19 +89182,19 @@
       18399
     ],
     "host relative alias decision plan": [
-      20981
+      20985
     ],
     "host relative alias ignore decision": [
-      20980
+      20984
     ],
     "host relative link ignore bookkeeping": [
-      20982
+      20986
     ],
     "host repository trigger index": [
-      21018
+      21022
     ],
     "host repository trigger index mode": [
-      21019
+      21023
     ],
     "host root marker refresh": [
       20165
@@ -90918,7 +90922,7 @@
       1679
     ],
     "include archive search mode": [
-      21051
+      21055
     ],
     "include archived default": [
       17412
@@ -91421,7 +91425,7 @@
       11492
     ],
     "insert level 2 sections above the questions anchor": [
-      21023
+      21027
     ],
     "inspect clickup task": [
       866
@@ -91891,7 +91895,7 @@
       19298
     ],
     "invert resolver registry": [
-      20703
+      20707
     ],
     "invocation metadata executor gate": [
       2435
@@ -93248,8 +93252,8 @@
       6748
     ],
     "known row move destination": [
-      20957,
-      20959
+      20961,
+      20963
     ],
     "known rows apply script": [
       20316
@@ -93590,7 +93594,7 @@
       11418
     ],
     "lane modes json output branch": [
-      20898
+      20902
     ],
     "lane registry weight update": [
       16526
@@ -93618,19 +93622,19 @@
       12962
     ],
     "lane rules as heal modes": [
-      20889
+      20893
     ],
     "lane rules as heal modes acceptance criteria": [
-      20885
+      20889
     ],
     "lane rules as heal modes implementation summary": [
-      20887
+      20891
     ],
     "lane rules as heal modes plan": [
-      20888
+      20892
     ],
     "lane rules as heal modes tasks": [
-      20890
+      20894
     ],
     "lane selection and status": [
       652
@@ -94809,19 +94813,19 @@
       16108
     ],
     "legacy era report": [
-      20847
+      20851
     ],
     "legacy era report acceptance criteria": [
-      20843
+      20847
     ],
     "legacy era report implementation summary": [
-      20845
+      20849
     ],
     "legacy era report plan": [
-      20846
+      20850
     ],
     "legacy era report tasks": [
-      20848
+      20852
     ],
     "legacy file cleanup audit": [
       18016
@@ -94947,7 +94951,7 @@
       11017
     ],
     "legacy read fallback": [
-      20690
+      20694
     ],
     "legacy record has no lossless mode event": [
       11113
@@ -97074,7 +97078,7 @@
       6223
     ],
     "maintainer flags filter removal": [
-      20712
+      20716
     ],
     "maintainer mode leak": [
       16255
@@ -102706,16 +102710,16 @@
       3345
     ],
     "memory scan dedup gap": [
-      20721
+      20725
     ],
     "memory scan dedup gap plan": [
-      20720
+      20724
     ],
     "memory scan dedup gap summary": [
-      20719
+      20723
     ],
     "memory scan dedup gap tasks": [
-      20722
+      20726
     ],
     "memory scripts": [
       3380
@@ -103149,10 +103153,10 @@
       13316
     ],
     "menu wording plan": [
-      20769
+      20773
     ],
     "menu wording tasks": [
-      20771
+      20775
     ],
     "merge assets templates and assets examples into one": [
       9244
@@ -103206,7 +103210,7 @@
       19316
     ],
     "merge step failure fields": [
-      20903
+      20907
     ],
     "merge tasks": [
       948
@@ -103457,16 +103461,16 @@
       14721
     ],
     "metadata write safety": [
-      20978
+      20982
     ],
     "metadata write safety implementation": [
-      20976
+      20980
     ],
     "metadata write safety plan": [
-      20977
+      20981
     ],
     "metadata write safety tasks": [
-      20979
+      20983
     ],
     "metal context race spec kit memory": [
       16694
@@ -103556,17 +103560,17 @@
       19790
     ],
     "migration execution decision record": [
-      20705
+      20709
     ],
     "migration execution runbook": [
-      20707,
-      20726
+      20711,
+      20730
     ],
     "migration execution summary": [
-      20706
+      20710
     ],
     "migration execution tasks": [
-      20709
+      20713
     ],
     "migration field census source fingerprint hashes": [
       18462
@@ -103578,16 +103582,16 @@
       19073
     ],
     "migration plan adrs": [
-      20725
+      20729
     ],
     "migration plan decision record": [
-      20700
+      20704
     ],
     "migration plan summary": [
-      20701
+      20705
     ],
     "migration plan tasks": [
-      20704
+      20708
     ],
     "migration point of no return": [
       19788
@@ -103879,7 +103883,7 @@
       11578
     ],
     "missing sub track metadata seed": [
-      20976
+      20980
     ],
     "missing transcript notice": [
       7021
@@ -103996,16 +104000,16 @@
       11241
     ],
     "mixed track sweep guard": [
-      21011
+      21015
     ],
     "mixed track sweep guard implementation summary": [
-      21009
+      21013
     ],
     "mixed track sweep guard plan": [
-      21010
+      21014
     ],
     "mixed track sweep guard tasks": [
-      21012
+      21016
     ],
     "mixed vector guard": [
       18378
@@ -105275,7 +105279,7 @@
       5575
     ],
     "move opencode specs": [
-      20730
+      20734
     ],
     "move opencode to skilled": [
       19890
@@ -105747,28 +105751,28 @@
       19222
     ],
     "named sub track research": [
-      21018
+      21022
     ],
     "named sub track support in spec kit plus": [
-      21019
+      21023
     ],
     "named sub track validation": [
-      20972
+      20976
     ],
     "named subtracks and host repos": [
-      21019
+      21023
     ],
     "named subtracks and host repos implementation summary": [
-      21015
+      21019
     ],
     "named subtracks and host repos plan": [
-      21017
+      21021
     ],
     "named subtracks and host repos tasks": [
-      21020
+      21024
     ],
     "named subtracks closure gate": [
-      21013
+      21017
     ],
     "namespace command example": [
       1959
@@ -106101,7 +106105,7 @@
       13447
     ],
     "negative control test repair plan": [
-      20985
+      20989
     ],
     "negative knowledge": [
       2508
@@ -106225,19 +106229,19 @@
       3075
     ],
     "nested subtracks": [
-      21112
+      21116
     ],
     "nested subtracks acceptance criteria": [
-      21109
+      21113
     ],
     "nested subtracks implementation summary": [
-      21110
+      21114
     ],
     "nested subtracks plan": [
-      21111
+      21115
     ],
     "nested subtracks tasks": [
-      21113
+      21117
     ],
     "nested workflow packet": [
       341
@@ -106417,7 +106421,7 @@
       19958
     ],
     "next spec number counts archived": [
-      21098
+      21102
     ],
     "next step options after findings": [
       1424
@@ -106451,7 +106455,7 @@
       9984
     ],
     "no alias validation": [
-      20693
+      20697
     ],
     "no analogous readactive provider functions": [
       15260
@@ -107376,7 +107380,7 @@
       2260
     ],
     "numbering counts archived packets": [
-      21045
+      21049
     ],
     "numeric design laws": [
       1725
@@ -109893,7 +109897,7 @@
       3389
     ],
     "opt in archive search": [
-      21102
+      21106
     ],
     "opt in collector posture": [
       16027
@@ -111393,7 +111397,7 @@
       14491
     ],
     "packet canonicalization": [
-      20684
+      20688
     ],
     "packet changelog frontmatter": [
       2019
@@ -112106,24 +112110,24 @@
       20591,
       20596,
       20614,
-      20802,
-      20808,
-      20814,
-      20820,
-      20826,
-      20832,
-      20838,
-      20844,
-      20850,
-      20856,
-      20862,
-      20868,
-      20874,
-      20880,
-      20886,
-      20892,
-      20897,
-      21101
+      20806,
+      20812,
+      20818,
+      20824,
+      20830,
+      20836,
+      20842,
+      20848,
+      20854,
+      20860,
+      20866,
+      20872,
+      20878,
+      20884,
+      20890,
+      20896,
+      20901,
+      21105
     ],
     "packet goal authoring boundary": [
       9329
@@ -112173,9 +112177,9 @@
       19764
     ],
     "packet home": [
-      20748,
-      20749,
-      20750
+      20752,
+      20753,
+      20754
     ],
     "packet id audit": [
       14251,
@@ -112213,7 +112217,7 @@
       3981
     ],
     "packet numbering without track": [
-      20737
+      20741
     ],
     "packet pointer handover check": [
       19341
@@ -112274,7 +112278,7 @@
       19181
     ],
     "packet root resolution chronology": [
-      20967
+      20971
     ],
     "packet scaffold acceptance criteria": [
       8780
@@ -112861,7 +112865,7 @@
       16522
     ],
     "partial template phrase blocks": [
-      20784
+      20788
     ],
     "partial unique not autoincrement": [
       18097
@@ -114252,7 +114256,7 @@
       13480
     ],
     "phase 1 create track fixes": [
-      20970
+      20974
     ],
     "phase 1 dead hook file removal": [
       6122
@@ -114342,7 +114346,7 @@
       8541
     ],
     "phase 1 relocation engine": [
-      21033
+      21037
     ],
     "phase 1 removal research": [
       12359
@@ -114411,7 +114415,7 @@
       20038
     ],
     "phase 1 spec template anchor nesting": [
-      20805
+      20809
     ],
     "phase 1 standalone agent and council command": [
       12456
@@ -114504,7 +114508,7 @@
       7264
     ],
     "phase 10 mixed track sweep guard": [
-      21011
+      21015
     ],
     "phase 10 observations": [
       12804
@@ -114534,7 +114538,7 @@
       10370
     ],
     "phase 10 real pipeline tests": [
-      21083
+      21087
     ],
     "phase 10 reference readability research": [
       7536
@@ -114562,10 +114566,10 @@
       9813
     ],
     "phase 10 trigger index ci rebuild": [
-      20774
+      20778
     ],
     "phase 10 upgrade reversibility": [
-      20859
+      20863
     ],
     "phase 10 validate and retrieval exit honesty": [
       20099
@@ -114586,7 +114590,7 @@
       8635
     ],
     "phase 11 anchor repair mode": [
-      20865
+      20869
     ],
     "phase 11 authoring speed research": [
       20369
@@ -114649,7 +114653,7 @@
       10375
     ],
     "phase 11 relocate and restore fixes": [
-      21088
+      21092
     ],
     "phase 11 remaining limits": [
       10764
@@ -114683,7 +114687,7 @@
       9836
     ],
     "phase 11 template phrase census and cleanup": [
-      20779
+      20783
     ],
     "phase 11 two version proof and closeout": [
       4598
@@ -114713,7 +114717,7 @@
       7275
     ],
     "phase 12 catalog and playbook alignment": [
-      21093
+      21097
     ],
     "phase 12 deep loop modes and commands": [
       5054
@@ -114792,7 +114796,7 @@
       9840
     ],
     "phase 12 template phrase cleanup round two": [
-      20784
+      20788
     ],
     "phase 12 verification and release": [
       8713
@@ -114837,7 +114841,7 @@
       3848
     ],
     "phase 13 corpus wide validation repair": [
-      20789
+      20793
     ],
     "phase 13 devin compaction fallback budget": [
       6505
@@ -114888,7 +114892,7 @@
       4609
     ],
     "phase 13 skill docs and housekeeping": [
-      21098
+      21102
     ],
     "phase 13 skilled and doc alignment": [
       13817
@@ -114981,7 +114985,7 @@
       10609
     ],
     "phase 14 spec auto healing research": [
-      20794
+      20798
     ],
     "phase 14 system skill advisor": [
       9540
@@ -115005,7 +115009,7 @@
       14056
     ],
     "phase 15 archive current location and ignored files": [
-      20799
+      20803
     ],
     "phase 15 barter overlay upstream intake": [
       13945
@@ -115044,7 +115048,7 @@
       20252
     ],
     "phase 15 lane rules as heal modes": [
-      20889
+      20893
     ],
     "phase 15 pi mode and descendant walk": [
       6899
@@ -115128,7 +115132,7 @@
       6906
     ],
     "phase 16 research recommendations": [
-      20899
+      20903
     ],
     "phase 16 results": [
       19858
@@ -115586,10 +115590,10 @@
       6759
     ],
     "phase 2 subtrack predicate": [
-      20974
+      20978
     ],
     "phase 2 subtrack proposal": [
-      21039
+      21043
     ],
     "phase 2 surface contract alignment": [
       7728
@@ -115631,7 +115635,7 @@
       13253
     ],
     "phase 20 deep review remediation": [
-      20918
+      20922
     ],
     "phase 20 dsh direct writer gateway": [
       5102
@@ -115695,7 +115699,7 @@
       12943
     ],
     "phase 21 follow up defect fixes": [
-      20923
+      20927
     ],
     "phase 21 fork nudge and precompact guards": [
       6620
@@ -116089,7 +116093,7 @@
       9635
     ],
     "phase 3 metadata write safety": [
-      20978
+      20982
     ],
     "phase 3 mint locator at prepare": [
       6456
@@ -116171,7 +116175,7 @@
       7965
     ],
     "phase 3 subtrack archive and numbering": [
-      21045
+      21049
     ],
     "phase 3 system spec kit": [
       9505
@@ -116324,7 +116328,7 @@
       13771
     ],
     "phase 4 archive search and json": [
-      21051
+      21055
     ],
     "phase 4 battery misses": [
       8151
@@ -116396,7 +116400,7 @@
       9508
     ],
     "phase 4 doctor symlink gaps": [
-      20982
+      20986
     ],
     "phase 4 doctrine": [
       8586
@@ -116534,7 +116538,7 @@
       6415
     ],
     "phase 4 trigger index rebuild hardening": [
-      20823
+      20827
     ],
     "phase 4 v2 review p2 fixes": [
       4859
@@ -116672,7 +116676,7 @@
       7891
     ],
     "phase 5 docs and tests": [
-      20986
+      20990
     ],
     "phase 5 doctor git ci runtime": [
       20068
@@ -116684,10 +116688,10 @@
       8331
     ],
     "phase 5 healer phrase seeding": [
-      20829
+      20833
     ],
     "phase 5 healer phrase seeding goal": [
-      20826
+      20830
     ],
     "phase 5 hook stdin deadlines": [
       7827
@@ -116826,7 +116830,7 @@
       6777
     ],
     "phase 5 tests and closeout": [
-      21058
+      21062
     ],
     "phase 5 trim duplicated and dead agent text": [
       3779
@@ -116967,13 +116971,13 @@
       5546
     ],
     "phase 6 evidence gated provenance": [
-      20835
+      20839
     ],
     "phase 6 evidence gated provenance goal": [
-      20832
+      20836
     ],
     "phase 6 fix write recipe move destination": [
-      20958
+      20962
     ],
     "phase 6 gate 2 binding and runtime pointers": [
       13178
@@ -117043,7 +117047,7 @@
       10744
     ],
     "phase 6 relocate resume and preflight": [
-      21063
+      21067
     ],
     "phase 6 remediation deep review": [
       7939
@@ -117055,7 +117059,7 @@
       12533
     ],
     "phase 6 review follow ups": [
-      20990
+      20994
     ],
     "phase 6 review remediation": [
       8441,
@@ -117176,10 +117180,10 @@
       8607
     ],
     "phase 7 children list duplicates": [
-      20995
+      20999
     ],
     "phase 7 ci rule set comparison": [
-      20841
+      20845
     ],
     "phase 7 cli opencode": [
       9608
@@ -117260,7 +117264,7 @@
       13185
     ],
     "phase 7 phase map and prearchive rewrites": [
-      21068
+      21072
     ],
     "phase 7 playbook catalog readme alignment": [
       20345
@@ -117297,7 +117301,7 @@
       6431
     ],
     "phase 7 series parent review and hardening research": [
-      20760
+      20764
     ],
     "phase 7 shared blocks and retired mechanisms": [
       20655
@@ -117420,7 +117424,7 @@
       13536
     ],
     "phase 8 legacy era report": [
-      20847
+      20851
     ],
     "phase 8 lineage proof enforcement": [
       12542
@@ -117465,7 +117469,7 @@
       9469
     ],
     "phase 8 restore and phase numbering": [
-      21073
+      21077
     ],
     "phase 8 review 3 remediation": [
       6555
@@ -117480,7 +117484,7 @@
       8614
     ],
     "phase 8 series parent review fixes": [
-      20765
+      20769
     ],
     "phase 8 session aware tie break": [
       7906
@@ -117507,7 +117511,7 @@
       10269
     ],
     "phase 8 track subtrack regrouping": [
-      21001
+      21005
     ],
     "phase 8 vibe repo guards": [
       5199
@@ -117561,7 +117565,7 @@
       18967
     ],
     "phase 9 doctor update compatibility": [
-      20853
+      20857
     ],
     "phase 9 document corrections": [
       6973
@@ -117576,7 +117580,7 @@
       12547
     ],
     "phase 9 gate 3 menu series parent": [
-      20770
+      20774
     ],
     "phase 9 gate3 and continuity root": [
       20093
@@ -117609,7 +117613,7 @@
       7996
     ],
     "phase 9 proposal search and routing": [
-      21078
+      21082
     ],
     "phase 9 reducer config message": [
       8177
@@ -117621,7 +117625,7 @@
       10229
     ],
     "phase 9 rename rule and test root fixes": [
-      21006
+      21010
     ],
     "phase 9 repo rules readme": [
       10364
@@ -117688,11 +117692,11 @@
       2031
     ],
     "phase aware archive": [
-      20748,
-      20749,
-      20750,
-      20751,
-      20932
+      20752,
+      20753,
+      20754,
+      20755,
+      20936
     ],
     "phase b handoff": [
       16090
@@ -117880,19 +117884,19 @@
       11997
     ],
     "phase map and prearchive rewrites": [
-      21068
+      21072
     ],
     "phase map and prearchive rewrites goal": [
-      21065
+      21069
     ],
     "phase map and prearchive rewrites implementation summary": [
-      21066
+      21070
     ],
     "phase map and prearchive rewrites plan": [
-      21067
+      21071
     ],
     "phase map and prearchive rewrites tasks": [
-      21069
+      21073
     ],
     "phase map repair evidence": [
       19978
@@ -117920,16 +117924,16 @@
       19969
     ],
     "phase map unanchored append": [
-      20964
+      20968
     ],
     "phase map unanchored append implementation summary": [
-      20962
+      20966
     ],
     "phase map unanchored append plan": [
-      20963
+      20967
     ],
     "phase map unanchored append tasks": [
-      20965
+      20969
     ],
     "phase name placeholder": [
       3289
@@ -117944,7 +117948,7 @@
       14860
     ],
     "phase numbering counts archived phases": [
-      21073
+      21077
     ],
     "phase one analysis plan": [
       19085
@@ -118133,25 +118137,25 @@
       14610
     ],
     "phase scaffold graph metadata": [
-      20811
+      20815
     ],
     "phase scaffold graph metadata acceptance criteria": [
-      20807
+      20811
     ],
     "phase scaffold graph metadata implementation summary": [
-      20809
+      20813
     ],
     "phase scaffold graph metadata plan": [
-      20810
+      20814
     ],
     "phase scaffold graph metadata tasks": [
-      20812
+      20816
     ],
     "phase scaffolding overwrites parent metadata": [
       18520
     ],
     "phase scaffolds pass their own gate": [
-      20811
+      20815
     ],
     "phase six deliverables": [
       19107
@@ -118235,23 +118239,23 @@
       12634
     ],
     "phrase census and cleanup plan": [
-      20894
+      20898
     ],
     "phrase census and cleanup robustness": [
-      20895
+      20899
     ],
     "phrase cleanup hardening": [
-      20894,
-      20895
+      20898,
+      20899
     ],
     "phrase cleanup hardening acceptance": [
-      20891
+      20895
     ],
     "phrase cleanup hardening implementation": [
-      20893
+      20897
     ],
     "phrase cleanup hardening tasks": [
-      20896
+      20900
     ],
     "phrase intent booster migration": [
       16542,
@@ -118261,7 +118265,7 @@
       19546
     ],
     "phrase lint env reference": [
-      20908
+      20912
     ],
     "phrase quality criteria": [
       19488
@@ -121386,7 +121390,7 @@
       4627
     ],
     "post migration documentation drift": [
-      20717
+      20721
     ],
     "post mutation hook": [
       14712
@@ -121769,13 +121773,13 @@
       12017
     ],
     "pre v4 detection": [
-      20847
+      20851
     ],
     "pre v4 repo upgrade": [
-      20853
+      20857
     ],
     "pre v4 spec folder migration": [
-      20794
+      20798
     ],
     "pre v4 spec upgrade": [
       44,
@@ -122534,7 +122538,7 @@
       1679
     ],
     "project owned doctor entry": [
-      21018
+      21022
     ],
     "project plan roadmap": [
       1662
@@ -123026,19 +123030,19 @@
       13708
     ],
     "proposal search and routing": [
-      21078
+      21082
     ],
     "proposal search and routing goal": [
-      21075
+      21079
     ],
     "proposal search and routing implementation summary": [
-      21076
+      21080
     ],
     "proposal search and routing plan": [
-      21077
+      21081
     ],
     "proposal search and routing tasks": [
-      21079
+      21083
     ],
     "proposal sentinel decision": [
       13833
@@ -124218,7 +124222,7 @@
       11771
     ],
     "quarantine tasks": [
-      20685
+      20689
     ],
     "quarantined": [
       2923
@@ -124399,7 +124403,7 @@
       3310
     ],
     "questions anchor scope": [
-      20805
+      20809
     ],
     "questions anchor un nesting": [
       3265
@@ -124699,7 +124703,7 @@
       3291
     ],
     "re parent resume phase rows": [
-      21088
+      21092
     ],
     "re pin after frontmatter move": [
       10001
@@ -125011,13 +125015,13 @@
       4186
     ],
     "reader normalization": [
-      20690
+      20694
     ],
     "reader normalization plan": [
-      20689
+      20693
     ],
     "reader normalization tasks": [
-      20691
+      20695
     ],
     "reader repoint checklist": [
       4222
@@ -125251,7 +125255,7 @@
       17729
     ],
     "readme deep review": [
-      20717
+      20721
     ],
     "readme description strict yaml": [
       390,
@@ -125410,20 +125414,20 @@
       10375
     ],
     "readme migration audit": [
-      20717,
-      20728
+      20721,
+      20732
     ],
     "readme migration audit before after": [
-      20714
+      20718
     ],
     "readme migration audit plan": [
-      20716
+      20720
     ],
     "readme migration audit summary": [
-      20715
+      20719
     ],
     "readme migration audit tasks": [
-      20718
+      20722
     ],
     "readme missing overview": [
       9915
@@ -125719,19 +125723,19 @@
       9376
     ],
     "real pipeline tests": [
-      21083
+      21087
     ],
     "real pipeline tests goal": [
-      21080
+      21084
     ],
     "real pipeline tests implementation summary": [
-      21081
+      21085
     ],
     "real pipeline tests plan": [
-      21082
+      21086
     ],
     "real pipeline tests tasks": [
-      21084
+      21088
     ],
     "real tree census": [
       19467
@@ -126061,10 +126065,10 @@
       18474
     ],
     "recent packets in this track": [
-      20755
+      20759
     ],
     "recent packets listing hardening": [
-      20759
+      20763
     ],
     "recheck bucket machine": [
       13812
@@ -127046,19 +127050,19 @@
     ],
     "refresh track roots": [
       3299,
-      20740,
-      20741,
-      20742,
-      20743
+      20744,
+      20745,
+      20746,
+      20747
     ],
     "refresh track roots symlink guard": [
-      20976
+      20980
     ],
     "refresh track roots symlinked metadata": [
-      20978
+      20982
     ],
     "refresh track roots write guard plan": [
-      20977
+      20981
     ],
     "refreshgraphmetadata reindexspecdocs runenrichmentbackfill": [
       14890
@@ -128820,22 +128824,22 @@
       17818
     ],
     "relocate and restore fixes": [
-      21088
+      21092
     ],
     "relocate and restore fixes goal": [
-      21085
-    ],
-    "relocate and restore fixes implementation summary": [
-      21086
-    ],
-    "relocate and restore fixes plan": [
-      21087
-    ],
-    "relocate and restore fixes tasks": [
       21089
     ],
+    "relocate and restore fixes implementation summary": [
+      21090
+    ],
+    "relocate and restore fixes plan": [
+      21091
+    ],
+    "relocate and restore fixes tasks": [
+      21093
+    ],
     "relocate and suggest subtracks vitest suites": [
-      21058
+      21062
     ],
     "relocate exit status 3": [
       3193
@@ -128844,86 +128848,86 @@
       3291
     ],
     "relocate mjs move renumber re parent": [
-      21033
+      21037
     ],
     "relocate rerun finishes a stopped move": [
       3193
     ],
     "relocate rerun finishes late steps": [
-      21063
+      21067
     ],
     "relocate resume and preflight": [
-      21063
+      21067
     ],
     "relocate resume and preflight goal": [
-      21060
-    ],
-    "relocate resume and preflight implementation summary": [
-      21061
-    ],
-    "relocate resume and preflight plan": [
-      21062
-    ],
-    "relocate resume and preflight tasks": [
       21064
     ],
+    "relocate resume and preflight implementation summary": [
+      21065
+    ],
+    "relocate resume and preflight plan": [
+      21066
+    ],
+    "relocate resume and preflight tasks": [
+      21068
+    ],
     "relocate specs folder": [
-      20730
+      20734
     ],
     "relocate specs folder changelog": [
-      20723
-    ],
-    "relocate specs folder code graph index flag deprecation changelog": [
       20727
     ],
+    "relocate specs folder code graph index flag deprecation changelog": [
+      20731
+    ],
     "relocate specs folder migration execution changelog": [
-      20726
+      20730
     ],
     "relocate specs folder migration plan changelog": [
-      20725
+      20729
     ],
     "relocate specs folder readme migration audit changelog": [
-      20728
+      20732
     ],
     "relocate specs folder relocation implications research changelog": [
-      20724
+      20728
     ],
     "relocate suite with the true writers": [
-      21083
+      21087
     ],
     "relocation engine": [
-      21033
+      21037
     ],
     "relocation engine acceptance criteria": [
-      21029
+      21033
     ],
     "relocation engine goal": [
-      21030
+      21034
     ],
     "relocation engine implementation summary": [
-      21031
+      21035
     ],
     "relocation engine plan": [
-      21032
+      21036
     ],
     "relocation engine tasks": [
-      21034
+      21038
     ],
     "relocation events": [
       19116
     ],
     "relocation implications research": [
-      20698,
-      20724
+      20702,
+      20728
     ],
     "relocation research plan": [
-      20697
+      20701
     ],
     "relocation research summary": [
-      20696
+      20700
     ],
     "relocation research tasks": [
-      20699
+      20703
     ],
     "remaining cli worktree rule": [
       16244,
@@ -129354,10 +129358,10 @@
       6270
     ],
     "remove lane modes json flag": [
-      20903
+      20907
     ],
     "remove lane modes mode flag": [
-      20903
+      20907
     ],
     "remove list live edited": [
       13961
@@ -129392,19 +129396,19 @@
       12420
     ],
     "remove nested changelog": [
-      21107
+      21111
     ],
     "remove nested changelog acceptance criteria": [
-      21103
+      21107
     ],
     "remove nested changelog implementation summary": [
-      21105
+      21109
     ],
     "remove nested changelog plan": [
-      21106
+      21110
     ],
     "remove nested changelog tasks": [
-      21108
+      21112
     ],
     "remove obsidian plugin support": [
       7380
@@ -129513,7 +129517,7 @@
       10833
     ],
     "remove the unused nested spec changelog generator templates": [
-      21107
+      21111
     ],
     "remove track narrowing scorer": [
       4439
@@ -129648,16 +129652,16 @@
       19810
     ],
     "rename rule and test root fixes": [
-      21006
+      21010
     ],
     "rename rule and test root fixes implementation summary": [
-      21004
+      21008
     ],
     "rename rule and test root fixes plan": [
-      21005
+      21009
     ],
     "rename rule and test root fixes tasks": [
-      21007
+      21011
     ],
     "rename session relaunch": [
       7090
@@ -129738,7 +129742,7 @@
       17682
     ],
     "render every gate 3 menu from constants": [
-      20883
+      20887
     ],
     "render exempt loader": [
       1807
@@ -130165,7 +130169,7 @@
       9930
     ],
     "repo era detection": [
-      20847
+      20851
     ],
     "repo era mjs": [
       3276
@@ -131528,10 +131532,10 @@
       4156
     ],
     "research recommendations": [
-      20899
+      20903
     ],
     "research recommendations overengineering": [
-      20898
+      20902
     ],
     "research recovery strategies": [
       2521
@@ -131720,6 +131724,9 @@
     ],
     "research verification checklist": [
       12740
+    ],
+    "research what system spec kit can learn": [
+      20682
     ],
     "resend reminder": [
       107
@@ -131955,17 +131962,17 @@
       19061
     ],
     "resolver registry": [
-      20681,
-      20695
+      20685,
+      20699
     ],
     "resolver registry inversion": [
-      20702
+      20706
     ],
     "resolver registry plan": [
-      20680
+      20684
     ],
     "resolver registry tasks": [
-      20682
+      20686
     ],
     "resolvesearchscore absolute relevance plan": [
       18181
@@ -132178,19 +132185,19 @@
       13342
     ],
     "restore and phase numbering": [
-      21073
+      21077
     ],
     "restore and phase numbering goal": [
-      21070
+      21074
     ],
     "restore and phase numbering implementation summary": [
-      21071
+      21075
     ],
     "restore and phase numbering plan": [
-      21072
+      21076
     ],
     "restore and phase numbering tasks": [
-      21074
+      21078
     ],
     "restore by count verification": [
       18232
@@ -132236,7 +132243,7 @@
       11765
     ],
     "restore phase to parent": [
-      20750
+      20754
     ],
     "restore pi advisor brief": [
       7199
@@ -132284,9 +132291,9 @@
       24
     ],
     "restore to track": [
-      20744,
-      20745,
-      20746
+      20748,
+      20749,
+      20750
     ],
     "restraint and routing gates acceptance criteria": [
       3502
@@ -133679,16 +133686,16 @@
       2573
     ],
     "review follow ups": [
-      20990
+      20994
     ],
     "review follow ups implementation summary": [
-      20988
+      20992
     ],
     "review follow ups plan": [
-      20989
+      20993
     ],
     "review follow ups tasks": [
-      20991
+      20995
     ],
     "review frontier": [
       2568
@@ -135204,10 +135211,10 @@
       20182
     ],
     "root resolution preflight": [
-      20681
+      20685
     ],
     "root resolution validation matrix": [
-      20693
+      20697
     ],
     "root resolver acceptance criteria": [
       19621
@@ -135246,7 +135253,7 @@
       19215
     ],
     "root specs directory": [
-      20730
+      20734
     ],
     "roster completeness": [
       11517
@@ -136800,7 +136807,7 @@
       13119
     ],
     "runnable series parent recipe": [
-      20765
+      20769
     ],
     "runner contract overview": [
       1356
@@ -137879,7 +137886,7 @@
       2684
     ],
     "same artifact different change": [
-      20755
+      20759
     ],
     "same class producer inventory": [
       1385
@@ -137894,7 +137901,7 @@
       13159
     ],
     "same path duplicate row": [
-      20721
+      20725
     ],
     "same user boundary": [
       13695
@@ -138255,8 +138262,8 @@
       19582
     ],
     "scaffold prunes remote tracking refs": [
-      20735,
-      20737
+      20739,
+      20741
     ],
     "scaffold purpose sentence live parents": [
       20574
@@ -138310,7 +138317,7 @@
       19849
     ],
     "scaffold without fetch": [
-      20736
+      20740
     ],
     "scan classifies regular file": [
       19223
@@ -138338,7 +138345,7 @@
       18245
     ],
     "scan path indexing investigation": [
-      20721
+      20725
     ],
     "scan promotion blocked scope mismatch": [
       17015
@@ -139990,10 +139997,10 @@
       13822
     ],
     "seeded trigger phrase drift": [
-      20759
+      20763
     ],
     "seeded trigger phrases plan": [
-      20754
+      20758
     ],
     "segment group plus to star": [
       19310
@@ -140387,61 +140394,61 @@
       8869
     ],
     "series parent hardening": [
-      20759
+      20763
     ],
     "series parent hardening recommendations": [
-      20757
+      20761
     ],
     "series parent hardening research plan": [
-      20758
+      20762
     ],
     "series parent hardening research tasks": [
-      20761
+      20765
     ],
     "series parent packets": [
       54
     ],
     "series parent review and hardening research": [
-      20760
-    ],
-    "series parent review fixes": [
-      20765
-    ],
-    "series parent review fixes acceptance criteria": [
-      20762
-    ],
-    "series parent review fixes implementation summary": [
-      20763
-    ],
-    "series parent review fixes plan": [
       20764
     ],
-    "series parent review fixes tasks": [
+    "series parent review fixes": [
+      20769
+    ],
+    "series parent review fixes acceptance criteria": [
       20766
     ],
+    "series parent review fixes implementation summary": [
+      20767
+    ],
+    "series parent review fixes plan": [
+      20768
+    ],
+    "series parent review fixes tasks": [
+      20770
+    ],
     "series parent review plan": [
-      20758
+      20762
     ],
     "series parent review tasks": [
-      20761
+      20765
     ],
     "series parent review verdict": [
-      20757
+      20761
     ],
     "series parent rule": [
-      20755
+      20759
     ],
     "series parent rule and sibling listing acceptance criteria": [
-      20752
+      20756
     ],
     "series parent rule plan": [
-      20754
+      20758
     ],
     "series parent rule shipped": [
-      20753
+      20757
     ],
     "series parent rule tasks": [
-      20756
+      20760
     ],
     "server adopted dimension": [
       16839
@@ -140930,7 +140937,7 @@
       5993
     ],
     "session stop autosave canonical": [
-      20687
+      20691
     ],
     "session surface hint": [
       1213
@@ -142385,10 +142392,10 @@
       9984
     ],
     "sibling listing shipped": [
-      20753
+      20757
     ],
     "sibling listing tasks": [
-      20756
+      20760
     ],
     "sibling overlay folder": [
       3049
@@ -142754,7 +142761,7 @@
       1602
     ],
     "simplification research recommendations build": [
-      20898
+      20902
     ],
     "simplified review taxonomy": [
       2478
@@ -142949,7 +142956,7 @@
       17688
     ],
     "singleton packet grouping default": [
-      20759
+      20763
     ],
     "situational awareness dashboard": [
       890
@@ -151260,19 +151267,19 @@
       17160
     ],
     "skill docs and housekeeping": [
-      21098
+      21102
     ],
     "skill docs and housekeeping goal": [
-      21095
+      21099
     ],
     "skill docs and housekeeping implementation summary": [
-      21096
+      21100
     ],
     "skill docs and housekeeping plan": [
-      21097
+      21101
     ],
     "skill docs and housekeeping tasks": [
-      21099
+      21103
     ],
     "skill docs audit": [
       15165,
@@ -153341,7 +153348,7 @@
       1388
     ],
     "sort refusals order test": [
-      20903
+      20907
     ],
     "source balanced fan in": [
       11053
@@ -153723,28 +153730,28 @@
       20332
     ],
     "spec authoring recipe chronology": [
-      20967
+      20971
     ],
     "spec authoring speed research": [
       20368
     ],
     "spec auto healing recommendations": [
-      20899
+      20903
     ],
     "spec auto healing research": [
-      20794
+      20798
     ],
     "spec auto healing research acceptance criteria": [
-      20791
+      20795
     ],
     "spec auto healing research implementation summary": [
-      20792
+      20796
     ],
     "spec auto healing research plan": [
-      20793
+      20797
     ],
     "spec auto healing research tasks": [
-      20795
+      20799
     ],
     "spec check protocol": [
       2529
@@ -153809,7 +153816,7 @@
       18358
     ],
     "spec corpus healing tooling": [
-      20794
+      20798
     ],
     "spec corpus quality": [
       18558
@@ -154184,13 +154191,13 @@
       3289
     ],
     "spec folder location policy": [
-      20966
+      20970
     ],
     "spec folder mis location": [
       16150
     ],
     "spec folder move destination": [
-      20958
+      20962
     ],
     "spec folder mutex": [
       3407,
@@ -154236,38 +154243,38 @@
       2529
     ],
     "spec folder tooling": [
-      20932
+      20936
     ],
     "spec folder tooling deep review findings": [
-      20918
+      20922
     ],
     "spec folder tooling deep review remediation changelog": [
-      20930
+      20934
     ],
     "spec folder tooling epic docs alignment changelog": [
-      20928
+      20932
     ],
     "spec folder tooling epic follow up fixes changelog": [
-      20929
+      20933
     ],
     "spec folder tooling follow up defect fixes changelog": [
-      20931
+      20935
     ],
     "spec folder tooling follow up defects": [
-      20923
-    ],
-    "spec folder tooling heal cli and compat yaml simplification changelog": [
       20927
     ],
+    "spec folder tooling heal cli and compat yaml simplification changelog": [
+      20931
+    ],
     "spec folder tooling research recommendations changelog": [
-      20926
+      20930
     ],
     "spec folder tooling timeline": [
-      20933,
-      20967
+      20937,
+      20971
     ],
     "spec folder tooling trigger index ci rebuild changelog": [
-      20925
+      20929
     ],
     "spec folder upgrades": [
       3076
@@ -154279,13 +154286,13 @@
       1194,
       3124,
       3374,
-      20960
+      20964
     ],
     "spec folder write recipe system spec kit": [
       7598
     ],
     "spec folder write recipe timeline": [
-      20961
+      20965
     ],
     "spec folders no longer hold changelogs": [
       3141
@@ -155118,7 +155125,7 @@
       12488
     ],
     "spec kit sub track design": [
-      21018
+      21022
     ],
     "spec kit tasks": [
       18640
@@ -155452,16 +155459,16 @@
       19119
     ],
     "spec packet lands in opencode specs": [
-      20731,
-      20732,
-      20733,
-      20734
+      20735,
+      20736,
+      20737,
+      20738
     ],
     "spec packet merge gate": [
       19180
     ],
     "spec packet numbering and archive tooling": [
-      20966
+      20970
     ],
     "spec packet path leak fix": [
       16435
@@ -155503,28 +155510,28 @@
       3253
     ],
     "spec root resolution hardening": [
-      20695
+      20699
     ],
     "spec root topology flip": [
-      20703
+      20707
     ],
     "spec scripts": [
       3399
     ],
     "spec template anchor nesting": [
-      20805
+      20809
     ],
     "spec template anchor nesting acceptance criteria": [
-      20801
+      20805
     ],
     "spec template anchor nesting implementation summary": [
-      20803
+      20807
     ],
     "spec template anchor nesting plan": [
-      20804
+      20808
     ],
     "spec template anchor nesting tasks": [
-      20806
+      20810
     ],
     "spec template context optimization": [
       19131
@@ -155608,7 +155615,7 @@
       4065
     ],
     "spec write recipe checks": [
-      20966
+      20970
     ],
     "specdoc frontmatter 004": [
       19309
@@ -155721,7 +155728,7 @@
       16822
     ],
     "speckit code graph index cleanup": [
-      20712
+      20716
     ],
     "speckit code graph index skills": [
       16971
@@ -156256,7 +156263,7 @@
       5943
     ],
     "speckit skip prepush track gate": [
-      20742
+      20746
     ],
     "speckit soft delete tombstones default off": [
       17365,
@@ -156321,6 +156328,18 @@
     "speckit worktreebase config": [
       10793
     ],
+    "specloop learnings research": [
+      20682
+    ],
+    "specloop learnings research implementation summary": [
+      20680
+    ],
+    "specloop learnings research plan": [
+      20681
+    ],
+    "specloop learnings research tasks": [
+      20683
+    ],
     "specs alias runbook": [
       3391
     ],
@@ -156340,10 +156359,10 @@
       20258
     ],
     "specs folder outside opencode": [
-      20730
+      20734
     ],
     "specs folder research": [
-      20698
+      20702
     ],
     "specs folder symlink graph metadata": [
       3264
@@ -156352,31 +156371,31 @@
       3127
     ],
     "specs root atomic flip": [
-      20726
+      20730
     ],
     "specs root doc drift": [
-      20728
+      20732
     ],
     "specs root migration changelog": [
-      20723
+      20727
     ],
     "specs root migration design": [
-      20702
+      20706
     ],
     "specs root migration diff": [
-      20714
+      20718
     ],
     "specs root migration execution": [
-      20708
+      20712
     ],
     "specs root migration plan": [
-      20703
+      20707
     ],
     "specs root relocation before after": [
-      20729
+      20733
     ],
     "specs symlink retirement": [
-      20695
+      20699
     ],
     "specs system skilled advisor track move": [
       12665
@@ -157714,10 +157733,10 @@
       16224
     ],
     "step 5 of the spec folder write recipe": [
-      20936
+      20940
     ],
     "step 7 of the write recipe told authors": [
-      20940
+      20944
     ],
     "step fanout spawn": [
       2499,
@@ -157791,7 +157810,7 @@
       19169
     ],
     "stop healer writing rejected phrases": [
-      20829
+      20833
     ],
     "stop hint evaluator plan": [
       4155
@@ -158556,34 +158575,34 @@
       3353
     ],
     "sub track acceptance criteria": [
-      21013
-    ],
-    "sub track doc corrections": [
-      20984
-    ],
-    "sub track implementation plan": [
       21017
     ],
+    "sub track doc corrections": [
+      20988
+    ],
+    "sub track implementation plan": [
+      21021
+    ],
     "sub track inside a sub track": [
-      21112
+      21116
     ],
     "sub track parity verification": [
-      20972
+      20976
     ],
     "sub track predicate implementation": [
-      20972
+      20976
     ],
     "sub track proposal": [
       3294
     ],
     "sub track rule parity plan": [
-      20973
+      20977
     ],
     "sub track track segment alignment": [
-      20988
+      20992
     ],
     "sub track track segment parity": [
-      20990
+      20994
     ],
     "subagent": [
       6383
@@ -158777,52 +158796,52 @@
       19281
     ],
     "subtrack archive and numbering": [
-      21045
+      21049
     ],
     "subtrack archive and numbering acceptance criteria": [
-      21041
+      21045
     ],
     "subtrack archive and numbering goal": [
-      21042
-    ],
-    "subtrack archive and numbering implementation summary": [
-      21043
-    ],
-    "subtrack archive and numbering plan": [
-      21044
-    ],
-    "subtrack archive and numbering tasks": [
       21046
     ],
+    "subtrack archive and numbering implementation summary": [
+      21047
+    ],
+    "subtrack archive and numbering plan": [
+      21048
+    ],
+    "subtrack archive and numbering tasks": [
+      21050
+    ],
     "subtrack predicate": [
-      20974
+      20978
     ],
     "subtrack predicate plan": [
-      20973
+      20977
     ],
     "subtrack predicate tasks": [
-      20975
+      20979
     ],
     "subtrack proposal": [
-      21039
+      21043
     ],
     "subtrack proposal acceptance criteria": [
-      21035
+      21039
     ],
     "subtrack proposal and archive reach phase parent spec": [
-      21102
+      21106
     ],
     "subtrack proposal goal": [
-      21036
+      21040
     ],
     "subtrack proposal implementation summary": [
-      21037
+      21041
     ],
     "subtrack proposal plan": [
-      21038
+      21042
     ],
     "subtrack proposal tasks": [
-      21040
+      21044
     ],
     "subtree root scan deletion": [
       16980
@@ -158863,7 +158882,7 @@
       3294
     ],
     "suggest subtracks mjs whole track map": [
-      21039
+      21043
     ],
     "suggested order eval verdict": [
       4109
@@ -159391,10 +159410,10 @@
     ],
     "sweep track roots": [
       3299,
-      20742
+      20746
     ],
     "sweep unreadable sub track metadata repair": [
-      20978
+      20982
     ],
     "sweep verification checklist": [
       19583
@@ -159527,13 +159546,13 @@
       5536
     ],
     "symlink retirement": [
-      20693
+      20697
     ],
     "symlink retirement plan": [
-      20692
+      20696
     ],
     "symlink retirement tasks": [
-      20694
+      20698
     ],
     "symlink run folder collision": [
       5535
@@ -163170,7 +163189,7 @@
       19036
     ],
     "template default judge class": [
-      20759
+      20763
     ],
     "template default text in finished packets": [
       19943
@@ -163179,7 +163198,7 @@
       3297
     ],
     "template default trigger phrases": [
-      20755
+      20759
     ],
     "template drift census and baseline": [
       20309
@@ -163412,46 +163431,46 @@
       10420
     ],
     "template phrase census and cleanup": [
-      20779
-    ],
-    "template phrase census and cleanup acceptance criteria": [
-      20776
-    ],
-    "template phrase census and cleanup implementation summary": [
-      20777
-    ],
-    "template phrase census and cleanup plan": [
-      20778
-    ],
-    "template phrase census and cleanup tasks": [
-      20780
-    ],
-    "template phrase cleanup atomic writes": [
-      20896
-    ],
-    "template phrase cleanup atomicity": [
-      20895
-    ],
-    "template phrase cleanup round two": [
-      20784
-    ],
-    "template phrase cleanup round two acceptance criteria": [
-      20781
-    ],
-    "template phrase cleanup round two implementation summary": [
-      20782
-    ],
-    "template phrase cleanup round two plan": [
       20783
     ],
-    "template phrase cleanup round two tasks": [
+    "template phrase census and cleanup acceptance criteria": [
+      20780
+    ],
+    "template phrase census and cleanup implementation summary": [
+      20781
+    ],
+    "template phrase census and cleanup plan": [
+      20782
+    ],
+    "template phrase census and cleanup tasks": [
+      20784
+    ],
+    "template phrase cleanup atomic writes": [
+      20900
+    ],
+    "template phrase cleanup atomicity": [
+      20899
+    ],
+    "template phrase cleanup round two": [
+      20788
+    ],
+    "template phrase cleanup round two acceptance criteria": [
       20785
     ],
+    "template phrase cleanup round two implementation summary": [
+      20786
+    ],
+    "template phrase cleanup round two plan": [
+      20787
+    ],
+    "template phrase cleanup round two tasks": [
+      20789
+    ],
     "template phrase cleanup summary": [
-      20893
+      20897
     ],
     "template phrase cleanup verification": [
-      20891
+      20895
     ],
     "template phrase lint commit gate": [
       3297
@@ -163598,13 +163617,13 @@
       16547
     ],
     "template version stamping evidence": [
-      20835
+      20839
     ],
     "template version stamping plan": [
-      20834
+      20838
     ],
     "template version stamping tasks": [
-      20836
+      20840
     ],
     "template version workflow": [
       3454
@@ -164074,22 +164093,22 @@
       3712
     ],
     "tests and closeout": [
-      21058
+      21062
     ],
     "tests and closeout acceptance criteria": [
-      21053
-    ],
-    "tests and closeout goal": [
-      21055
-    ],
-    "tests and closeout implementation summary": [
-      21056
-    ],
-    "tests and closeout plan": [
       21057
     ],
-    "tests and closeout tasks": [
+    "tests and closeout goal": [
       21059
+    ],
+    "tests and closeout implementation summary": [
+      21060
+    ],
+    "tests and closeout plan": [
+      21061
+    ],
+    "tests and closeout tasks": [
+      21063
     ],
     "tests that cannot fail": [
       1389
@@ -164195,7 +164214,7 @@
       4354
     ],
     "the first bullet of step 7 cited": [
-      20944
+      20948
     ],
     "the folder suggestion scorer shows each option": [
       4389
@@ -164204,7 +164223,7 @@
       11710
     ],
     "the gate told the author to confirm": [
-      20952
+      20956
     ],
     "the gpt 5 6 model roster": [
       469
@@ -165066,13 +165085,13 @@
       16449
     ],
     "topology flip decision": [
-      20700
+      20704
     ],
     "topology flip runbook": [
-      20708
+      20712
     ],
     "topology flip steps": [
-      20707
+      20711
     ],
     "topology tree": [
       14326
@@ -165187,11 +165206,11 @@
       3982
     ],
     "track aware archive": [
-      20744,
-      20745,
-      20746,
-      20747,
-      20932
+      20748,
+      20749,
+      20750,
+      20751,
+      20936
     ],
     "track b code remediation": [
       17733
@@ -165265,10 +165284,10 @@
       19018
     ],
     "track numbering restarts at 001": [
-      20731,
-      20732,
-      20733,
-      20734
+      20735,
+      20736,
+      20737,
+      20738
     ],
     "track prefix identity heal": [
       18233
@@ -165277,35 +165296,35 @@
       2519
     ],
     "track root children": [
-      20932
+      20936
     ],
     "track root children ids": [
       3299,
-      20739,
-      20740,
-      20741,
-      20742,
-      20743
+      20743,
+      20744,
+      20745,
+      20746,
+      20747
     ],
     "track root children timeline": [
-      20933
+      20937
     ],
     "track root drift": [
-      20742
+      20746
     ],
     "track root packet listings": [
-      20966
+      20970
     ],
     "track root pointer store only": [
       19972
     ],
     "track root pre push gate": [
       3299,
-      20739,
-      20740,
-      20741,
-      20742,
-      20743
+      20743,
+      20744,
+      20745,
+      20746,
+      20747
     ],
     "track root spec md rule": [
       3170
@@ -165335,19 +165354,19 @@
       19374
     ],
     "track subtrack regrouping": [
-      21001
+      21005
     ],
     "track subtrack regrouping acceptance criteria": [
-      20997
+      21001
     ],
     "track subtrack regrouping implementation summary": [
-      20999
+      21003
     ],
     "track subtrack regrouping plan": [
-      21000
+      21004
     ],
     "track subtrack regrouping tasks": [
-      21002
+      21006
     ],
     "track the never committed code mode server manifest": [
       7326
@@ -165356,7 +165375,7 @@
       885
     ],
     "track z archive": [
-      20746
+      20750
     ],
     "tracker shows status across periods": [
       1589
@@ -165766,16 +165785,16 @@
       3344
     ],
     "trigger index ci rebuild": [
-      20774
+      20778
     ],
     "trigger index ci rebuild implementation summary": [
-      20772
+      20776
     ],
     "trigger index ci rebuild plan": [
-      20773
+      20777
     ],
     "trigger index ci rebuild tasks": [
-      20775
+      20779
     ],
     "trigger index determinism regenerate": [
       19369
@@ -165834,19 +165853,19 @@
       19302
     ],
     "trigger index rebuild hardening": [
-      20823
+      20827
     ],
     "trigger index rebuild hardening acceptance criteria": [
-      20819
+      20823
     ],
     "trigger index rebuild hardening implementation summary": [
-      20821
+      20825
     ],
     "trigger index rebuild hardening plan": [
-      20822
+      20826
     ],
     "trigger index rebuild hardening tasks": [
-      20824
+      20828
     ],
     "trigger index rebuild refused": [
       4058
@@ -165915,7 +165934,7 @@
       19956
     ],
     "trigger index skips git ignored files": [
-      20799
+      20803
     ],
     "trigger index stale warning": [
       19339
@@ -166341,7 +166360,7 @@
       15917
     ],
     "two level sub tracks": [
-      21112
+      21116
     ],
     "two lineage devin research": [
       3627
@@ -166389,7 +166408,7 @@
       4489
     ],
     "two post check rows of the write recipe": [
-      20948
+      20952
     ],
     "two root gate resolution": [
       19798
@@ -166790,7 +166809,7 @@
       14634
     ],
     "un nest questions anchor": [
-      20865
+      20869
     ],
     "un skip launcher lease suite": [
       16938
@@ -167407,7 +167426,7 @@
       3302
     ],
     "upgrade legacy playbook scenarios": [
-      20908
+      20912
     ],
     "upgrade legacy results": [
       19996
@@ -167416,7 +167435,7 @@
       3302
     ],
     "upgrade legacy reversibility record": [
-      20859
+      20863
     ],
     "upgrade legacy spec folders": [
       44
@@ -167425,19 +167444,19 @@
       20000
     ],
     "upgrade level anchor insert": [
-      21023
+      21027
     ],
     "upgrade level anchor insert implementation summary": [
-      21021
+      21025
     ],
     "upgrade level anchor insert plan": [
-      21022
+      21026
     ],
     "upgrade level anchor insert tasks": [
-      21024
+      21028
     ],
     "upgrade level breaks anchors valid": [
-      21023
+      21027
     ],
     "upgrade level fragments": [
       19140,
@@ -167499,19 +167518,19 @@
       9196
     ],
     "upgrade reversibility": [
-      20859
+      20863
     ],
     "upgrade reversibility acceptance criteria": [
-      20855
+      20859
     ],
     "upgrade reversibility implementation summary": [
-      20857
+      20861
     ],
     "upgrade reversibility plan": [
-      20858
+      20862
     ],
     "upgrade reversibility tasks": [
-      20860
+      20864
     ],
     "upgrade safety audit": [
       14122,
@@ -168742,7 +168761,7 @@
       19018
     ],
     "validate symlinked description sub track": [
-      20974
+      20978
     ],
     "validate ts hex mismatch": [
       1743
@@ -168872,10 +168891,10 @@
       2719
     ],
     "validation matrix plan": [
-      20692
+      20696
     ],
     "validation matrix tasks": [
-      20694
+      20698
     ],
     "validation orchestrator": [
       3376,
@@ -171825,8 +171844,8 @@
       4058
     ],
     "whole linked skilled specs limit": [
-      20980,
-      20982
+      20984,
+      20986
     ],
     "whole system gate": [
       11420,
@@ -172873,19 +172892,19 @@
       19227
     ],
     "write recipe commit step": [
-      20960
+      20964
     ],
     "write recipe commit step timeline": [
-      20961
+      20965
     ],
     "write recipe fixes": [
-      20960
+      20964
     ],
     "write recipe fixes timeline": [
-      20961
+      20965
     ],
     "write recipe verification gate": [
-      20960
+      20964
     ],
     "write safety and guards plan": [
       17636
@@ -172936,19 +172955,19 @@
       16974
     ],
     "writer canonicalization": [
-      20687
+      20691
     ],
     "writer canonicalization plan": [
-      20686
+      20690
     ],
     "writer canonicalization tasks": [
-      20688
+      20692
     ],
     "writer freeze": [
-      20684
+      20688
     ],
     "writer freeze plan": [
-      20683
+      20687
     ],
     "writer lock reproduction tasks": [
       12589
@@ -173088,7 +173107,7 @@
       16665
     ],
     "z archive on every subtrack": [
-      21102
+      21106
     ],
     "z archive parent id resolution": [
       18541

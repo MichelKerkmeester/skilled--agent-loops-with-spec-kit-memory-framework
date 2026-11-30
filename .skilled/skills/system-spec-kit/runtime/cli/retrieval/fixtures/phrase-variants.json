@@ -1,5 +1,5 @@
 {
-  "manifestHash": "c8572bd8ad308f94e33c5d6694b3ba54f45ab14b85617ae267947c13cf521db4",
+  "manifestHash": "c38c3f42c4dc2c74d270e501d41c21bdbc5a0f66f8b0c154159ad5fce30dd90f",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -103197,6 +103197,9 @@
     "research verification checklist": [
       "research verification checklist"
     ],
+    "research what system spec kit can learn": [
+      "research what system spec kit can learn"
+    ],
     "resend reminder": [
       "resend reminder"
     ],
@@ -126817,6 +126820,18 @@
     ],
     "speckit worktreebase config": [
       "speckit worktreeBase config"
+    ],
+    "specloop learnings research": [
+      "specloop learnings research"
+    ],
+    "specloop learnings research implementation summary": [
+      "specloop learnings research implementation summary"
+    ],
+    "specloop learnings research plan": [
+      "specloop learnings research plan"
+    ],
+    "specloop learnings research tasks": [
+      "specloop learnings research tasks"
     ],
     "specs alias runbook": [
       "specs alias runbook"
