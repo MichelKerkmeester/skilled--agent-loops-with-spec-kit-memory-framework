@@ -1158,6 +1158,17 @@ fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
                         .any(|line| matches!(line, bots_tui::state::ChatLine::Text(_))),
                     "{label} rows={rows} s={s}: no message text drawn: {window:?}"
                 );
+                // A scroll kept from a smaller terminal must not draw a newer marker over a
+                // transcript that fits.
+                if len <= rows {
+                    assert!(
+                        !window
+                            .iter()
+                            .any(|line| matches!(line, bots_tui::state::ChatLine::Newer(_))),
+                        "{label} rows={rows} s={s}: a newer marker over a transcript that fits: \
+                         {window:?}"
+                    );
+                }
             }
         }
     }
