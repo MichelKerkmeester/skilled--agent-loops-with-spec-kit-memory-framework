@@ -1,11 +1,11 @@
 {
   "counts": {
     "duplicate-phrase": 49,
-    "missing-frontmatter": 7461,
-    "ok": 21077,
+    "missing-frontmatter": 7462,
+    "ok": 21078,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 30168,
+  "documentsScanned": 30170,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "0c42e3971ad7a206efb1b78cd217542bd9978498e4eb623cfafa418cc22b721e",
+  "manifestHash": "1ccfcd1f2b5061ab9785669eccb489b511a371ba808738d9306c77969075b70d",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 47283,
+      "ok": 47287,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -35452,6 +35452,12 @@
       "category": "missing-frontmatter",
       "line": 2,
       "path": ".skilled/skills/system-spec-kit/manual-testing-playbook/template-authoring/authoring-card-sync-guard.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
+      "path": ".skilled/skills/system-spec-kit/manual-testing-playbook/template-authoring/decision-carried-by-warns-unlinked.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {

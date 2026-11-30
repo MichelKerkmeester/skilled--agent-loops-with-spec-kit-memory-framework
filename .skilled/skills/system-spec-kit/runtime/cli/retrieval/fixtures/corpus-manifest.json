@@ -1,5 +1,5 @@
 {
-  "corpusHash": "4653361460ac6fcaa8331ff0bd622b1bf62488622c1eaaa6d24c5a1f0255bda8",
+  "corpusHash": "53c5eb2259d7c1eefbe552f3218955c9f04f268b21e5fac7e9f083ef662cb953",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30168,
+  "includedPathCount": 30170,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -9114,6 +9114,7 @@
     ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/completion-verification-workflow.md",
     ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/core-workflow-infrastructure.md",
     ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/debug-delegation-scaffold-generator.md",
+    ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/decision-carried-by-rule.md",
     ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/derived-packet-repair.md",
     ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/dist-freshness-enforcement.md",
     ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/draft-auto-repair.md",
@@ -9208,6 +9209,7 @@
     ".skilled/skills/system-spec-kit/manual-testing-playbook/retrieval/trigger-lookup-total-candidates.md",
     ".skilled/skills/system-spec-kit/manual-testing-playbook/template-authoring/authoring-card-router-intents.md",
     ".skilled/skills/system-spec-kit/manual-testing-playbook/template-authoring/authoring-card-sync-guard.md",
+    ".skilled/skills/system-spec-kit/manual-testing-playbook/template-authoring/decision-carried-by-warns-unlinked.md",
     ".skilled/skills/system-spec-kit/manual-testing-playbook/template-authoring/draft-auto-repair-rewrites-derived.md",
     ".skilled/skills/system-spec-kit/manual-testing-playbook/template-authoring/example-drift-guard-catches-leak.md",
     ".skilled/skills/system-spec-kit/manual-testing-playbook/template-authoring/golden-render-all-levels.md",
@@ -30200,7 +30202,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "0c42e3971ad7a206efb1b78cd217542bd9978498e4eb623cfafa418cc22b721e",
+  "manifestHash": "1ccfcd1f2b5061ab9785669eccb489b511a371ba808738d9306c77969075b70d",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [

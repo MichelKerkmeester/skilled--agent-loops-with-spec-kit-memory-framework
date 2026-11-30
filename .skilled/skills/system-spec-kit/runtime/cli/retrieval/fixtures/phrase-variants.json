@@ -1,5 +1,5 @@
 {
-  "manifestHash": "0c42e3971ad7a206efb1b78cd217542bd9978498e4eb623cfafa418cc22b721e",
+  "manifestHash": "1ccfcd1f2b5061ab9785669eccb489b511a371ba808738d9306c77969075b70d",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -37056,8 +37056,14 @@
     "decision capture timeline": [
       "decision capture timeline"
     ],
+    "decision carried by": [
+      "DECISION_CARRIED_BY"
+    ],
     "decision carried by referent": [
       "decision carried by referent"
+    ],
+    "decision carried by rule": [
+      "decision carried by rule"
     ],
     "decision diamond exits": [
       "decision diamond exits"
@@ -82801,6 +82807,9 @@
     ],
     "operator decision capture tests": [
       "operator decision capture tests"
+    ],
+    "operator decision carried by": [
+      "operator decision carried by"
     ],
     "operator decision carried by check": [
       "operator decision carried by check"
@@ -136861,6 +136870,9 @@
     ],
     "unlink tasks": [
       "unlink tasks"
+    ],
+    "unlinked operator decision": [
+      "unlinked operator decision"
     ],
     "unmarked repo unique content": [
       "unmarked repo unique content"
