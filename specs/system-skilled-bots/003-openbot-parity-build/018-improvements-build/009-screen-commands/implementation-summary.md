@@ -50,7 +50,7 @@ Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
 
 ### Phase 9: screen-commands
 
-The screen runs operator verbs from its command menu, filters its lists and greets a new repository with a check page. It becomes a place to act: a palette that runs those verbs, lists you can drive, a first-run page and a conversation picker.
+The screen runs operator verbs from its command menu, filters and drills into its lists and greets a new repository with a check page. It becomes a place to act: a palette that runs those verbs, lists you can drive, a first-run page and a conversation picker.
 
 ### Files Changed
 
@@ -91,7 +91,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Decision | Why |
 |----------|-----|
-| The new keys are listed in the parity key map before the crate wave opens. It follows the approved parity key map and interaction spec of `016.004` | The crate wave opens only when the parity key map holds a row `\| **Approved** \| Met \|`. `016.004`'s `design/key-map.md` replaces 009's planned delta (Q042), and `r` and `Enter` on Activity and Routines are not bound |
+| The new keys are listed in the parity key map before the crate wave opens. It follows the approved parity key map and interaction spec of `016.004` | The crate wave opens only when the parity key map holds a row `\| **Approved** \| Met \|`. `016.004`'s `design/key-map.md` replaces 009's approved delta (Q042), and keeps every key it approved |
 | Palette verbs call the existing `run`, `pause`, `resume`, `enable` and `disable` through the write worker | Each verb sits behind a confirm line |
 | The first-run page draws only when the repository has no bot | The page is for a new repository, so a repository that already has a bot does not draw it |
 | `bots chat <id> --list [--json]` is a read | It stays open inside a bot run |

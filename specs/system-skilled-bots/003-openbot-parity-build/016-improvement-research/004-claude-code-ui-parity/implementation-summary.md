@@ -54,7 +54,7 @@ This child is complete. `research/research.md` ranks 32 UI rows against Claude C
 - UI-02: a help panel on the question mark that lists the keys of the current context.
 - UI-03: a type-an-answer row on every choice item.
 
-`design/interaction-spec.md` turns each row into one rule, with 26 frames at 80x24 and at 24x8. `design/key-map.md` holds the 81 keys after parity with four rule changes against today's key map.
+`design/interaction-spec.md` turns each row into one rule, with 26 frames at 80x24 and at 24x8. `design/key-map.md` holds the 84 keys after parity with four rule changes against today's key map. Three of them, `r`, `Enter` on Activity and Routines and `y` on a menu confirm line, are kept from 009's approved delta (Q040).
 
 ### Phase 4: claude-code-ui-parity
 
@@ -72,7 +72,7 @@ This child gives you one evidence-ranked list of UI and UX parity rows against C
 | `implementation-summary.md` | Created | This record |
 | `research/` | Created | The run's state, five iteration files and `research.md` with the 32 ranked UI rows |
 | `design/interaction-spec.md` | Created | 32 rules and 26 frames, written by Fable high and revised twice |
-| `design/key-map.md` | Created | The 81 keys after parity and the approval record |
+| `design/key-map.md` | Created | The 84 keys after parity and the approval record |
 | `design/review.md` | Created | The Opus high review, two re-checks and `Final verdict: PASS` |
 | `../goal.md` | Modified | The 004 row for this child |
 | `../spec.md` | Modified | The 004 rows for this child |
@@ -119,7 +119,7 @@ A Fable high agent then wrote the interaction spec and the key map. A fresh Opus
 | The scaffold that a stopped earlier run left in this folder is kept | It was the raw `create.sh` output, all files written in one second with no content filled. Re-running append mode would have made 005 |
 | The run is a plain `cli-claude-code` executor run with `--max-iterations=5` | The workflow routes zero or one `--executor` group to the single-executor path. A direct call of the fan-out runner that expands to one research lineage is refused, so `--iters` has no stated binding and the budget is passed as `--max-iterations=5` |
 | 018's screen facts come from `plan-018-fable.md` | 018 is uncommitted in another unit's worktree |
-| 009's delta is written as planned, not approved | It was planned and never approved, and `design/key-map.md` replaces it |
+| 009's delta was approved by the operator | It was approved by the operator on 2026-11-29 (Q040); `design/key-map.md` supersedes it, and keeps every key it approved. Corrected on 2026-11-30 from the 018 plan unit, a logged cross-folder edit |
 | The 016 goal's two 003 record criteria merge into one, and the new 004 criterion takes the freed slot | The goal checker allows three to seven criteria and the parent already had seven |
 | The research dispatch sets `SPECKIT_ALLOW_HOST_SESSION_EXECUTOR=1` on the dispatch command only | The first dispatch was refused with `recursion-guard-ancestry`, because the run is driven from inside a Claude Code session. The runtime documents the switch for an operator who runs a CLI executor from its own session on purpose. It relaxes only the ancestry and session checks, and the leaf does not inherit it |
 | The compile step renames `## Not recommended` to `## Eliminated Alternatives` and adds a Divergence Map and Open Questions | The compile step requires both sections. Every UI row was left byte for byte |
@@ -141,7 +141,7 @@ A Fable high agent then wrote the interaction spec and the key map. A fresh Opus
 | Ranked table | One header and 32 complete rows, each of the five field checks prints `32` |
 | Sources and exclusions | `74`, `3`, `5` and `67` citations, exclusions `0` |
 | Interaction spec | 6 sections, 15 frames at 80x24 and 11 at 24x8, the same 32 UI ids as the research |
-| Key map | One key table of 81 rows, every row that changes the key map named, last line the Approved row reading Met |
+| Key map | One key table of 84 rows, every row that changes the key map named, last line the Approved row reading Met |
 | Review | One `Final verdict: PASS` |
 | Outside phase 16 | `0` changed paths |
 | Strict validation | `RESULT: PASSED` on this folder, and 5 PASSED lines on the 016 recursive run |
@@ -154,7 +154,7 @@ A Fable high agent then wrote the interaction spec and the key map. A fresh Opus
 ## Known Limitations
 
 1. **Phase 018 is not on this branch.** Its screen facts come from the Fable plan file, so a reader who needs the built screen has to read that file rather than the code.
-2. **018 child 009's key-map delta was never approved.** The parity key map replaces it.
+2. **018 child 009's key-map delta.** It was approved by the operator on 2026-11-29 (Q040); `design/key-map.md` supersedes it, and keeps every key it approved.
 3. **The key map approval is an auto-decision.** The top orchestrator made it under the operator's overnight standing order, so it is open for the operator to confirm or revise.
 4. **UI-31 is deferred.** It is built only once an 018 child owns the steps field of the Activity payload.
 <!-- /ANCHOR:limitations -->

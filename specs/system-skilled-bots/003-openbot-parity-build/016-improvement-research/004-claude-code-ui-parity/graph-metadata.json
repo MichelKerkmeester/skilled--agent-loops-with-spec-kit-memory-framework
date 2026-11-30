@@ -204,7 +204,7 @@
     ],
     "causal_summary": "The skilled bots terminal app (`bots ui`, the bots-tui crate) has its own key map and frames, written from openhuman-tui and OpenGhost",
     "created_at": "2026-11-29T20:47:35Z",
-    "last_save_at": "2026-11-29T23:19:15.381Z",
+    "last_save_at": "2026-11-30T00:37:57.178Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,14 +216,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:9ac3f4a142c7c5ac145675a459e6de5fae22462960b0bad959e01d39d23b0d15",
+    "source_fingerprint": "sha256:10fbd960c33c374e81368a4f259af0d10f02cc40e4f544f150d8af92f080ebcc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "07b496e79793a6435a0ba48232d6b5a9209da178fbb66f17a77521efbc114d61",
-      "plan.md": "7a5a3c81d4672839279bd9d16a25027379fd8acf67fc4bf49ad1e6b9e97d0a19",
+      "spec.md": "185feba4b96f894ad8e279ae36ac1977ccae6e3fd25faac173561ab9e540534f",
+      "plan.md": "7021c6e46fa2a6b7f72efa11e6b8979dd847ea6b2ffc58fb3782c04b81de1148",
       "tasks.md": "95028ac403a3777b057b5ed2ca4453812b634dce834eba60f81a2da0cbcd757d",
-      "implementation-summary.md": "4553dfe5a44d88fc0766e72fa7716b636f88ceda9c554c3dc5904a2c90ccabbf",
-      "research/research.md": "65ce5ed5fa4842e743cfec1430d407c0a18946241daa25ae24eb628c01ddb92e"
+      "implementation-summary.md": "ede68dcff22f2a72dc138021ee3c41c571530c6da88dd92228dbca94a90b9497",
+      "research/research.md": "fa5ea24faa38e0e62712e552130d6066caf6110773cb6b9373bc392016191447"
     },
     "last_active_at": null
   }

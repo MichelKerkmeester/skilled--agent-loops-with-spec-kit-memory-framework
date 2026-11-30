@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An operator watching the screen can read state but cannot act on it, because the palette is not a command surface with run now, pause, resume, enable, disable, open item and go to bot",
     "created_at": "2026-11-29T18:41:04Z",
-    "last_save_at": "2026-11-30T00:07:08.057Z",
+    "last_save_at": "2026-11-30T00:37:16.099Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:38660ad1ae5a99dd3d4962608a70e6bd83a41ebb990c6d86f341d7c6f98599ed",
+    "source_fingerprint": "sha256:b2ef7ded239fd402e8e4768818aac3617a46fa6edf78cfd02bd95b5036113883",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b3f06b7bade9bc0bff457284c0ec34a67ffa5b1830edb7d37bc53e07717a7a37",
-      "plan.md": "2e4f1c1885de1f085eee9cc560d627848cc95f56de2d00c7702d7537665bb1c7",
-      "tasks.md": "d31308aeb70cd8dcfc57271abfabc8116b5f90a45df1d43293f48ba0c23f9edd",
-      "implementation-summary.md": "87371017dd37a921b929c429772d54105300cae6dd790d8ed30bf18b6e45af7c"
+      "spec.md": "f6eebc60e84cb6ddfb0eadbfd3e2918e98836ba1fea681b0df9852c100648426",
+      "plan.md": "2a9b95e69d9d10e773b7d528f59020106c88f720770c6226d8b49c0393613121",
+      "tasks.md": "c47a8a209958856221c6213759cec6f21cef165b98272d4abdf078fdd1e85ea0",
+      "implementation-summary.md": "65d066950f7425c59d71cca517b3be52e084b7f42efd6a9a0a2f3dd4c91cc241"
     },
     "last_active_at": null
   }

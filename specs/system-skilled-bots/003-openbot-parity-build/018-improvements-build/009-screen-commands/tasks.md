@@ -84,14 +84,14 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] `016.004`'s `design/key-map.md` replaces the planned delta, so this child writes no delta and `$F/design/key-map-delta.md` stays unchanged as the record of Q040 (Q042). Verify: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` (REQ-006). It passes today, because 016.004 merged as `7abc37ddf0d` and its approval is an AUTO-DECISION the operator is to confirm.
+- [ ] T001 [W1] [P] `016.004`'s `design/key-map.md` replaces the approved delta, so this child writes no delta and `$F/design/key-map-delta.md` stays unchanged as the record of Q040 (Q042). Verify: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` (REQ-006). It passes today, because 016.004 merged as `7abc37ddf0d` and its approval is an AUTO-DECISION the operator is to confirm.
 - [ ] T002 [W1] [P] `conversation.ts`, `bots.cjs` and tests (IO-33) (`$RT/lib/conversation.ts`, `$B`, `$RT/tests/cli-chat.vitest.ts`, `$RT/tests/conversation.vitest.ts`). Verify: `vt cli-chat.vitest.ts IO-33` prints `1` (REQ-004), and REQ-007 V-012 in `acceptance-criteria.md` prints nothing.
-- [ ] T003 [W2] IO-12: Turn the palette into a command menu of the five operator verbs, each behind a confirm line (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/cli.rs`, `$CR/tests/render_keys.rs`). It follows the approved parity key map and interaction spec of `016.004`, where the menu entries are `filter` and the five verbs. Verify: `ct io_12_` prints at least `1` (REQ-001).
-- [ ] T004 [W2] IO-25: The list filter, reached through the menu command `filter <text>` (`$CR/src/view/panes.rs`, `$CR/src/view/footer.rs`, `$CR/tests/panes.rs`). It follows the approved parity key map and interaction spec of `016.004`, so `r` and `Enter` on Activity and Routines are not bound and the filter is the menu command `filter <text>`. Verify: `ct io_25_` prints at least `1` (REQ-002).
+- [ ] T003 [W2] IO-12: Turn the palette into a command surface with operator verbs: run now, pause, resume, enable, disable, open item, go to bot (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/cli.rs`, `$CR/tests/render_keys.rs`). It follows the approved parity key map and interaction spec of `016.004`, where the menu holds `filter`, the five verbs and the read commands `open` and `bot`, and `y` or a second `Enter` sends a confirmed verb. Verify: `ct io_12_` prints at least `1` (REQ-001), and `ct io_12_read` and `ct io_12_confirm_y` each print at least `1` (REQ-019, REQ-022).
+- [ ] T004 [W2] IO-25: List ergonomics on every tab: `r` refresh, `Enter` drill-in from Activity and Routines, `j` and `k` to move, `?` for help and the menu command `filter <text>` as the filter (`$CR/src/view/panes.rs`, `$CR/src/view/footer.rs`, `$CR/tests/panes.rs`). It follows the approved parity key map and interaction spec of `016.004`, so the filter is the menu command `filter <text>`, and `r` refresh and `Enter` drill-in stay as 009's approved delta binds them (Q040). Verify: `ct io_25_` prints at least `1` (REQ-002), and `ct io_25_refresh` and `ct io_25_drill` each print at least `1` (REQ-020, REQ-021).
 - [ ] T005 [W2] IO-30: Add a first-run check page to the screen that names what is installed and what is missing (`$CR/src/view/mod.rs` and `$CR/tests/panes.rs`). Verify: `ct io_30_` prints at least `1` (REQ-003).
 - [ ] T006 [W2] IO-33 picker: List a bot's conversations and pick one on the chat tab (`$CR/src/data.rs`, `$CR/tests/chat.rs`). Verify: `ct io_33_` prints at least `1` (REQ-005).
 - [ ] T008 [W2] The eleven parity rows, one per commit in the order section 8 step 3 of `016.004`'s `design/interaction-spec.md` lands them, on the crate worker after T006. It binds only the keys `016.004`'s `design/key-map.md` lists for them, and UI-27 and UI-32 build after UI-02 and UI-18 after UI-19 and UI-20 (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/cli.rs`, `$CR/src/event.rs`, `$CR/src/app.rs`, `$CR/src/terminal.rs`, `$CR/src/view/mod.rs`, `$CR/src/view/footer.rs`, `$CR/src/view/panes.rs`, `$CR/src/view/overlay.rs`, `$CR/tests/render_keys.rs`, `$CR/tests/chat.rs`, `$CR/tests/chat/flow.rs`, `$CR/tests/pty_smoke.rs`). Verify: REQ-008 to REQ-017, `ct ui_02_`, `ct ui_07_`, `ct ui_17_`, `ct ui_09_`, `ct ui_26_`, `ct ui_27_`, `ct ui_32_`, `ct ui_20_`, `ct ui_15_` and `ct ui_18_` each print at least `1`, and REQ-018 `ct ui_19_` prints at least `1` unless UI-19 waits as its rule says.
-- [ ] T007 [W3] [P] `$CR/README.md` and contracts (`$CR/README.md`, `$P/contracts/cli-json.md`). Verify: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE" -- $CR/README.md | rg -c '^\+\| '` prints at least `8`, one added key-table row for each new key D1 names, where `Left`, `Right`, `Home` and `End` may share one row.
+- [ ] T007 [W3] [P] `$CR/README.md` and contracts (`$CR/README.md`, `$P/contracts/cli-json.md`). Verify: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE" -- $CR/README.md | rg -c '^\+\| '` prints at least `11`, one added key-table row for each new key D1 names, where `Left`, `Right`, `Home` and `End` may share one row.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -112,8 +112,8 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 1 | T001 confirms that `016.004`'s `design/key-map.md` replaces 009's planned delta (Q042). T002 `conversation.ts`, `bots.cjs` and tests (IO-33) | REQ-004, REQ-006, REQ-007. REQ-006 passes today, since 016.004 merged as `7abc37ddf0d` |
-| W2 | 1 | T003 to T006 and T008, one crate worker in sequence: IO-12, IO-25, IO-30, IO-33 picker, then the eleven parity rows | REQ-001, REQ-002, REQ-003, REQ-005 and REQ-008 to REQ-018 |
+| W1 | 1 | T001 confirms that `016.004`'s `design/key-map.md` replaces 009's approved delta (Q042). T002 `conversation.ts`, `bots.cjs` and tests (IO-33) | REQ-004, REQ-006, REQ-007. REQ-006 passes today, since 016.004 merged as `7abc37ddf0d` |
+| W2 | 1 | T003 to T006 and T008, one crate worker in sequence: IO-12, IO-25, IO-30, IO-33 picker, then the eleven parity rows | REQ-001, REQ-002, REQ-003, REQ-005 and REQ-008 to REQ-022 |
 | W3 | 2 | T007 `$CR/README.md` and contracts. Z1 runs after T007 | The README key table lists each new key |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 
@@ -131,6 +131,7 @@ The criteria in goal.md decide done. In helper form they are:
 - [ ] `ct io_30_` prints at least `1` (REQ-003).
 - [ ] `ct io_33_` prints at least `1` (REQ-005).
 - [ ] `ct ui_02_`, `ct ui_07_`, `ct ui_17_`, `ct ui_09_`, `ct ui_26_`, `ct ui_27_`, `ct ui_32_`, `ct ui_20_`, `ct ui_15_` and `ct ui_18_` each print at least `1` (REQ-008 to REQ-017).
+- [ ] `ct io_12_read`, `ct io_25_refresh`, `ct io_25_drill` and `ct io_12_confirm_y` each print at least `1` (REQ-019 to REQ-022).
 - [ ] S2: `cd $RT && npm test && npm run typecheck` exits 0.
 - [ ] S3: `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
 - [ ] S5: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
@@ -144,9 +145,9 @@ The criteria in goal.md decide done. In helper form they are:
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
 
-- **Specification**: `spec.md` holds the four rows, the eleven parity rows, the eighteen REQ rows, the four D rows and the Measured Behavior capture.
+- **Specification**: `spec.md` holds the four rows, the eleven parity rows, the twenty-two REQ rows, the four D rows and the Measured Behavior capture.
 - **Plan**: `plan.md` holds the six waves, the affected surfaces, the rollback plan and ADR-001.
-- **Acceptance**: `acceptance-criteria.md` holds the twenty-three AC rows that decide closure.
+- **Acceptance**: `acceptance-criteria.md` holds the twenty-seven AC rows that decide closure.
 - **Goal**: `goal.md` holds the durable directive and the seven criteria that decide done.
 - **Parent spec**: `../spec.md` holds the 018 improvements-build phase parent and its nineteen children.
 - **Build packet**: `../../spec.md` holds the 003-openbot-parity-build packet this phase belongs to.
@@ -180,8 +181,8 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 
 - [ ] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
 - [ ] CHK-004 [P0] 018.017, 018.007 and 018.008 have merged into `system-skilled-bots`, and each Measured Behavior check of `spec.md` still shows the gap.
-- [ ] CHK-005 [P0] The parity key map is approved, and its `design/key-map.md` replaces 009's planned delta (Q042): `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` (REQ-006). It passes today, since 016.004 merged as `7abc37ddf0d`.
-- [ ] CHK-006 [P1] `spec.md` scope is unchanged since the plan unit wrote it, so the four rows, the eleven parity rows and the eighteen REQ rows still read as planned.
+- [ ] CHK-005 [P0] The parity key map is approved, and its `design/key-map.md` replaces 009's approved delta (Q042): `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` (REQ-006). It passes today, since 016.004 merged as `7abc37ddf0d`.
+- [ ] CHK-006 [P1] `spec.md` scope is unchanged since the plan unit wrote it, so the four rows, the eleven parity rows and the twenty-two REQ rows still read as planned.
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -257,8 +258,8 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 | Item | Count | Done |
 |------|-------|------|
 | Tasks | 14 | 0 of 14 done |
-| REQ rows | 18 | 0 of 18 done |
-| Acceptance rows | 23 | 0 of 23 done |
+| REQ rows | 22 | 0 of 22 done |
+| Acceptance rows | 27 | 0 of 27 done |
 
 **Verification Date**: 2026-11-29
 <!-- /ANCHOR:summary -->
@@ -268,9 +269,10 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:arch-verify -->
 ## L3+: Architecture Verification
 
-- [ ] CHK-030 [P0] ADR-001 is followed: the crate wave opened only after the parity key map held the approved row, which replaces 009's planned delta (Q042), and REQ-006's check prints `1`.
+- [ ] CHK-030 [P0] ADR-001 is followed: the crate wave opened only after the parity key map held the approved row, which replaces 009's approved delta (Q042), and REQ-006's check prints `1`.
 - [ ] CHK-048 [P0] REQ-008 to REQ-017 pass: `ct ui_02_`, `ct ui_07_`, `ct ui_17_`, `ct ui_09_`, `ct ui_26_`, `ct ui_27_`, `ct ui_32_`, `ct ui_20_`, `ct ui_15_` and `ct ui_18_` each print at least `1`. These `ct` rows fail today, because no `ui_` test exists.
 - [ ] CHK-049 [P1] REQ-018 passes: `ct ui_19_` prints at least `1`, or UI-19 waits because the pty test shows `Ctrl+J` does not reach the screen as its own key. It fails today, because no `ui_19_` test exists.
+- [ ] CHK-050 [P0] REQ-019 to REQ-022 pass: `ct io_12_read`, `ct io_25_refresh`, `ct io_25_drill` and `ct io_12_confirm_y` each print at least `1`. These `ct` rows fail today, because no such test exists.
 - [ ] CHK-031 [P1] ADR-001 reads `Accepted` in `plan.md`'s ARCHITECTURE DECISION RECORD section: `rg -c 'Status.*: Accepted' $F/plan.md` prints `1`.
 - [ ] CHK-032 [P1] ADR-001 records its alternatives: `rg -c 'Alternatives Considered' $F/plan.md` prints `1`.
 - [ ] CHK-033 [P2] The rollback plan in `plan.md` section 7 still holds: the `--list --json` shape is additive under 018 D6, so `PAYLOAD_CONTRACT` stays 1 and `schemaVersion` stays `'2'`.
@@ -311,7 +313,7 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 ## L3+: Documentation Verification
 
 - [ ] CHK-042 [P1] `spec.md`, `plan.md` and `tasks.md` agree on the six waves and the four rows.
-- [ ] CHK-043 [P1] `acceptance-criteria.md` and `tasks.md` name the same eighteen REQ checks.
+- [ ] CHK-043 [P1] `acceptance-criteria.md` and `tasks.md` name the same twenty-two REQ checks.
 - [ ] CHK-044 [P2] `implementation-summary.md` keeps the `Base:` line T000 wrote.
 <!-- /ANCHOR:docs-verify -->
 

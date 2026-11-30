@@ -33,7 +33,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** The screen runs operator verbs from its command menu, filters its lists and greets a new repository with a check page, as phase 9 of the 018 improvements build.
+**Objective:** The screen runs operator verbs from its command menu, filters and drills into its lists and greets a new repository with a check page, as phase 9 of the 018 improvements build.
 
 ### Decisions
 
@@ -41,7 +41,7 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | The keys are the ones `016.004`'s `design/key-map.md` lists, and that file replaces the planned `design/key-map-delta.md`, which stays unchanged as the record of Q040. This child binds the keys of its parity rows: `/` and `Ctrl+P` open the command menu, `?` opens help, `j` and `k` move a list, `Ctrl+C` and `Ctrl+D` take two presses. `Ctrl+L`, `Ctrl+Z`, `Ctrl+U`, `Ctrl+J`, `Left`, `Right`, `Home` and `End` are new. `r` and `Enter` on Activity and Routines are not bound, and the row filter is the menu command `filter <text>`, by section 6 of that map. The crate wave opens on its Approved row. |
+| D1 | The keys are the ones `016.004`'s `design/key-map.md` lists, and that file replaces 009's approved `design/key-map-delta.md`, which stays unchanged as the record of Q040. This child binds the keys of its parity rows: `/` and `Ctrl+P` open the command menu, `?` opens help, `j` and `k` move a list, `Ctrl+C` and `Ctrl+D` take two presses. `Ctrl+L`, `Ctrl+Z`, `Ctrl+U`, `Ctrl+J`, `Left`, `Right`, `Home` and `End` are new. It keeps every key the operator approved in 009's delta (Q040): `r` refreshes the visible tab, `Enter` drills into a row on Activity and Routines and `y` sends a menu confirm line. `/` now opens the menu, so the row filter is the menu command `filter <text>`, a changed meaning the operator is to confirm. The crate wave opens on its Approved row. |
 | D2 | Palette verbs call the existing `run`, `pause`, `resume`, `enable` and `disable` through the write worker, each behind a confirm line. It follows the approved parity key map and interaction spec of `016.004`. |
 | D3 | The first-run page draws only when the repository has no bot. |
 | D4 | `bots chat <id> --list [--json]` is a read and stays open inside a bot run. |
@@ -86,5 +86,6 @@ and findings belong here.
 | Item | Note |
 |------|------|
 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
-| Eleven parity rows join on 2026-11-30 | Section 8 step 3 of `016.004`'s `design/interaction-spec.md` gives this child UI-02, UI-07, UI-17, UI-09, UI-26, UI-27, UI-32, UI-20, UI-19, UI-15 and UI-18. `016.004`'s `design/key-map.md` replaces the planned delta, and `r` and `Enter` on Activity and Routines are not bound. The P0 rows' tests join the crate loop of criterion 1. UI-19 is P1, because its rule lets it wait |
+| Eleven parity rows join on 2026-11-30 | Section 8 step 3 of `016.004`'s `design/interaction-spec.md` gives this child UI-02, UI-07, UI-17, UI-09, UI-26, UI-27, UI-32, UI-20, UI-19, UI-15 and UI-18. `016.004`'s `design/key-map.md` replaces the approved delta, and every key of that approved delta is kept. The P0 rows' tests join the crate loop of criterion 1. UI-19 is P1, because its rule lets it wait |
+| The approved delta keys are restored on 2026-11-30 | The operator approved 009's delta on 2026-11-29 (Q040), so no auto-decision may drop its keys. `r`, `Enter` on Activity and Routines, `y` on a menu confirm line and the read commands `open` and `bot` stay, with REQ-019 to REQ-022. `/` and the confirm line change meaning, for the operator to confirm |
 <!-- /ANCHOR:log -->

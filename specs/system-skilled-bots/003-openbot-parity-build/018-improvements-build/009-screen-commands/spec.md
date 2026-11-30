@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 9: screen-commands"
-description: "The screen runs operator verbs from its command menu, filters its lists and greets a new repository with a check page."
+description: "The screen runs operator verbs from its command menu, filters and drills into its lists and greets a new repository with a check page."
 trigger_phrases:
   - "screen commands"
   - "phase 9 screen commands"
@@ -59,7 +59,7 @@ This is **Phase 9** of the 018 improvements build, a phase parent with nineteen 
 - `018.007`: merged before this child starts.
 - `018.008`: merged before this child starts.
 - `018.003`: merged before this child starts, because UI-18 needs the multi-row draft of UI-06, which 018.003 builds.
-- `016.004`, the approved Claude Code parity key map and interaction spec, which this child's screen work follows. Its `design/key-map.md` replaces 009's planned delta (Q042). It merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm.
+- `016.004`, the approved Claude Code parity key map and interaction spec, which this child's screen work follows. Its `design/key-map.md` replaces 009's approved delta (Q042). It merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator is to confirm.
 
 **Deliverables**:
 - `.skilled/crates/bots-tui/src/keys.rs`, `state.rs`, `cli.rs`, `data.rs`, `event.rs`, `app.rs`, `terminal.rs`, `view/panes.rs`, `view/footer.rs`, `view/mod.rs` and `view/overlay.rs`.
@@ -68,7 +68,7 @@ This is **Phase 9** of the 018 improvements build, a phase parent with nineteen 
 - `.skilled/crates/bots-tui/design/chat-mockups.md` with its 010 packet copy when a frame changes.
 - `.skilled/bin/bots.cjs` and `.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts`, with the tests `cli-chat` and `conversation`.
 - `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md`.
-- No delta: `016.004`'s `design/key-map.md` replaces the planned `design/key-map-delta.md`, which stays unchanged as the record of Q040 (Q042).
+- No delta: `016.004`'s `design/key-map.md` replaces 009's approved `design/key-map-delta.md`, which stays unchanged as the record of Q040 (Q042).
 <!-- /ANCHOR:phase-context -->
 
 ---
@@ -80,7 +80,7 @@ This is **Phase 9** of the 018 improvements build, a phase parent with nineteen 
 An operator watching the screen can read state but cannot act on it, because the palette is not a command surface with run now, pause, resume, enable, disable, open item and go to bot. Lists on every tab cannot be filtered, drilled into, refreshed or moved through with the keyboard, and `?` opens no help view. A new repository gets no check page naming what is installed and what is missing, and the chat tab cannot list a bot's conversations or pick one.
 
 ### Purpose
-The screen runs operator verbs from its command menu, filters its lists and greets a new repository with a check page.
+The screen runs operator verbs from its command menu, filters and drills into its lists and greets a new repository with a check page.
 <!-- /ANCHOR:problem -->
 
 <!-- ANCHOR:measured-behavior -->
@@ -109,11 +109,11 @@ The key-map line was re-run on 2026-11-30, after 016.004 merged as `7abc37ddf0d`
 ## 3. SCOPE
 
 ### In Scope
-- IO-12: Turn the palette into a command menu of the five operator verbs, run, pause, resume, enable and disable, each behind a confirm line
-- IO-25: List ergonomics on every tab: `j` and `k` move a list, `?` opens help and the menu command `filter <text>` filters it
+- IO-12: Turn the palette into a command surface with operator verbs: run now, pause, resume, enable, disable, open item, go to bot
+- IO-25: List ergonomics on every tab: `r` refresh, `Enter` drill-in from Activity and Routines, `j` and `k` to move, `?` for help and the menu command `filter <text>` as the filter
 - IO-30: Add a first-run check page to the screen that names what is installed and what is missing
 - IO-33: List a bot's conversations and pick one on the chat tab
-- The eleven parity rows of section 8 step 3 of `016.004`'s `design/interaction-spec.md`, in the order it lands them: UI-02, UI-07, UI-17, UI-09, UI-26, UI-27, UI-32, UI-20, UI-19, UI-15 and UI-18. Under the parity key map `r` and `Enter` on Activity and Routines are not bound. The row filter of IO-25 is the menu command `filter <text>`, and the menu of IO-12 holds `filter` and the five verbs, so an item still opens with `Enter` in the inbox and a bot is still chosen with `b`
+- The eleven parity rows of section 8 step 3 of `016.004`'s `design/interaction-spec.md`, in the order it lands them: UI-02, UI-07, UI-17, UI-09, UI-26, UI-27, UI-32, UI-20, UI-19, UI-15 and UI-18. The parity key map keeps every key of 009's approved delta (Q040), `r` refresh and `Enter` drill-in on Activity and Routines among them. `/` now opens the menu, so the row filter of IO-25 is the menu command `filter <text>`, and the menu of IO-12 holds `filter`, the five verbs and the read commands `open` and `bot`, the open item and go to bot of the delta
 
 ### Rows
 
@@ -131,7 +131,7 @@ The parity rows this child builds, in the order section 8 step 3 of `016.004`'s 
 | Row | Rule | Key map | Files |
 |-----|------|---------|-------|
 | UI-02 | `?` in `main` and `inbox` opens the help panel, which lists the keys of the context it was opened from and runs nothing | `?` changes in `main` and `inbox`. New context `help` | `keys.rs`, `state.rs`, `view/mod.rs` and `README.md` |
-| UI-07 | `/` and `Ctrl+P` open the command menu of `filter` and the five verbs, and a verb waits on a confirm line | New `/`. `Ctrl+P` and `Enter` in `palette` change. New confirm mode in `palette` | `keys.rs`, `state.rs`, `cli.rs`, `view/mod.rs` and `view/footer.rs` |
+| UI-07 | `/` and `Ctrl+P` open the command menu of `filter`, the five verbs and the read commands `open` and `bot`, and a verb waits on a confirm line | New `/`. `Ctrl+P` and `Enter` in `palette` change. New confirm mode in `palette` | `keys.rs`, `state.rs`, `cli.rs`, `view/mod.rs` and `view/footer.rs` |
 | UI-17 | Matching is case-blind and a match at a word start ranks first. No row is armed when nothing matches at a word start | `Up` and `Down` in `palette` arm the first row when none is armed | `keys.rs`, `state.rs` and `view/mod.rs` |
 | UI-09 | `Ctrl+C` in `main` and `inbox` and `Ctrl+D` outside `too-small` quit only on a second press while the exit hint is drawn | `Ctrl+C` in `main` and `inbox`, and `Ctrl+D` outside `too-small`, change | `keys.rs`, `state.rs`, `view/footer.rs` and `README.md` |
 | UI-26 | `j` and `k` move the list selection as `Down` and `Up` do, and are text in a menu, an answer or a draft | New `j` and `k` in `list` | `keys.rs`, `view/footer.rs` and `README.md` |
@@ -146,7 +146,7 @@ The parity rows this child builds, in the order section 8 step 3 of `016.004`'s 
 
 | D | Decision |
 |---|---|
-| D1 | The keys are the ones `016.004`'s `design/key-map.md` lists, and that file replaces the planned `design/key-map-delta.md`, which stays unchanged as the record of Q040. This child binds the keys of its parity rows: `/` and `Ctrl+P` open the command menu, `?` opens help, `j` and `k` move a list, `Ctrl+C` and `Ctrl+D` take two presses. `Ctrl+L`, `Ctrl+Z`, `Ctrl+U`, `Ctrl+J`, `Left`, `Right`, `Home` and `End` are new. `r` and `Enter` on Activity and Routines are not bound, and the row filter is the menu command `filter <text>`, by section 6 of that map. The crate wave opens on its Approved row |
+| D1 | The keys are the ones `016.004`'s `design/key-map.md` lists, and that file replaces 009's approved `design/key-map-delta.md`, which stays unchanged as the record of Q040. This child binds the keys of its parity rows: `/` and `Ctrl+P` open the command menu, `?` opens help, `j` and `k` move a list, `Ctrl+C` and `Ctrl+D` take two presses. `Ctrl+L`, `Ctrl+Z`, `Ctrl+U`, `Ctrl+J`, `Left`, `Right`, `Home` and `End` are new. It keeps every key the operator approved in 009's delta (Q040): `r` refreshes the visible tab, `Enter` drills into a row on Activity and Routines and `y` sends a menu confirm line. `/` now opens the menu, so the row filter is the menu command `filter <text>`, a changed meaning the operator is to confirm. The crate wave opens on its Approved row |
 | D2 | Palette verbs call the existing `run`, `pause`, `resume`, `enable` and `disable` through the write worker, each behind a confirm line. It follows the approved parity key map and interaction spec of `016.004` |
 | D3 | The first-run page draws only when the repository has no bot |
 | D4 | `bots chat <id> --list [--json]` is a read and stays open inside a bot run |
@@ -163,10 +163,10 @@ The parity rows this child builds, in the order section 8 step 3 of `016.004`'s 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
 | `.skilled/crates/bots-tui/src/keys.rs` | Modify | The keys D1 names, as `016.004`'s `design/key-map.md` lists them (D1) |
-| `.skilled/crates/bots-tui/src/state.rs` | Modify | The palette runs operator verbs (D2) |
+| `.skilled/crates/bots-tui/src/state.rs` | Modify | The palette runs operator verbs (D2), `r` refreshes the visible tab and the read commands `open` and `bot` act at once |
 | `.skilled/crates/bots-tui/src/cli.rs` | Modify | Palette verbs call the existing `run`, `pause`, `resume`, `enable` and `disable` through the write worker (D2) |
 | `.skilled/crates/bots-tui/src/data.rs` | Modify | The chat tab lists a bot's conversations (IO-33) |
-| `.skilled/crates/bots-tui/src/view/panes.rs` | Modify | The menu command `filter pb-` on Activity draws only rows whose bot id contains `pb-` (REQ-002), and the caret and draft rows of UI-20, UI-19 and UI-18 |
+| `.skilled/crates/bots-tui/src/view/panes.rs` | Modify | The menu command `filter pb-` on Activity draws only rows whose bot id contains `pb-` (REQ-002), `Enter` drills into a selected Activity or Routines row (REQ-021), and the caret and draft rows of UI-20, UI-19 and UI-18 |
 | `.skilled/crates/bots-tui/src/view/footer.rs` | Modify | The exit hint of UI-09 and the labels of UI-07, UI-26 and UI-15 |
 | `.skilled/crates/bots-tui/src/view/mod.rs` | Modify | A repository with no bot draws the check page (REQ-003), and the help panel of UI-02 and the command menu of UI-07 draw |
 | `.skilled/crates/bots-tui/src/view/overlay.rs` | Modify | The caret of the typed answer (UI-20) |
@@ -204,7 +204,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-003 | IO-30 | A repository with no bot draws the check page | `ct io_30_` prints at least `1` |
 | REQ-004 | IO-33 | After two named conversations exist, `--list --json` prints both names with their last message time | `vt cli-chat.vitest.ts IO-33` prints `1` |
 | REQ-005 | IO-33 | The chat tab picks a conversation | `ct io_33_` prints at least `1` |
-| REQ-006 | IO-25 | The parity key map of `016.004` is approved, and its `design/key-map.md` replaces 009's planned delta (Q042) | `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`. It passes today, because 016.004 merged as `7abc37ddf0d`, and it stays as a pre-implementation gate |
+| REQ-006 | IO-25 | The parity key map of `016.004` is approved, and its `design/key-map.md` replaces 009's approved delta (Q042) | `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`. It passes today, because 016.004 merged as `7abc37ddf0d`, and it stays as a pre-implementation gate |
 | REQ-007 | IO-33 | `bots chat <id> --list` is a read and stays open inside a bot run (D4) | V-012 in `acceptance-criteria.md` prints nothing (it prints `1` today) |
 | REQ-008 | UI-02 | `?` on the Chat tab at 80 by 24 opens the help panel, which lists the `Enter type` and `b bot` entries and runs nothing, and a second `?` closes it | `ct ui_02_` prints at least `1`. It fails today, because no `ui_02_` test exists |
 | REQ-009 | UI-07 | `/` on Routines with a bot selected, then `pause` and `Enter`, draws a confirm line that names the command and sends nothing until a second `Enter` | `ct ui_07_` prints at least `1`. It fails today, because no `ui_07_` test exists |
@@ -216,6 +216,10 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-015 | UI-20 | Typing `ac`, then `Left`, then `b` gives the draft `abc` | `ct ui_20_` prints at least `1`. It fails today, because no `ui_20_` test exists |
 | REQ-016 | UI-15 | `Ctrl+U` on the draft `abc` leaves an empty draft, and `Up` then puts `abc` back | `ct ui_15_` prints at least `1`. It fails today, because no `ui_15_` test exists |
 | REQ-017 | UI-18 | With a two-row draft and the caret on row two, `Up` moves the caret to row one and the draft text is unchanged | `ct ui_18_` prints at least `1`. It fails today, because no `ui_18_` test exists |
+| REQ-019 | IO-12 | The menu lists the read commands `open` on Inbox and `bot` while the tab names a bot, the open item and go to bot of 009's approved delta (Q040), and each acts at once with no confirm line | `ct io_12_read` prints at least `1`. It fails today, because no `io_12_read` test exists |
+| REQ-020 | IO-25 | `r` on Activity refreshes the visible tab at once, as 009's approved delta binds it (Q040) | `ct io_25_refresh` prints at least `1`. It fails today, because no `io_25_refresh` test exists |
+| REQ-021 | IO-25 | `Enter` on a selected Activity or Routines row drills into that row, as 009's approved delta binds it (Q040) | `ct io_25_drill` prints at least `1`. It fails today, because no `io_25_drill` test exists |
+| REQ-022 | IO-12 | `y` on a shown menu confirm line sends the command as a second `Enter` does, as 009's approved delta binds it (Q040) | `ct io_12_confirm_y` prints at least `1`. It fails today, because no `io_12_confirm_y` test exists |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -238,7 +242,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 - **SC-004**: The manual testing playbook validator passes with 58 scenarios and no violation.
 - **SC-005**: The phase review records a Fable medium pass and no open failure.
 - **SC-006**: Strict validation of this folder passes and no acceptance row reads `Unmet`.
-- **SC-007**: The approved parity key map row is present in `016.004`'s `design/key-map.md`, which replaces 009's planned delta (Q042).
+- **SC-007**: The approved parity key map row is present in `016.004`'s `design/key-map.md`, which replaces 009's approved delta (Q042).
 - **SC-008**: The `ui_` test of each P0 parity row passes, and UI-19 passes or waits as its rule says.
 <!-- /ANCHOR:success-criteria -->
 

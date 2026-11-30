@@ -74,7 +74,7 @@ What Claude Code's menu does that ours does not: it matches from the start of a 
 
 The footer stays. It is generated from the key table, a bound key must be drawn, and at narrow widths it drops whole labels with the palette label the last to go. [SOURCE: .skilled/crates/bots-tui/src/view/footer.rs:33] [SOURCE: .skilled/crates/bots-tui/src/view/footer.rs:56] [SOURCE: .skilled/crates/bots-tui/src/view/footer.rs:175] The pages read show no permanent key line in Claude Code, which is an inference from four pages. The gain to take is a help panel that is complete, so a dropped label can always be found.
 
-Fit with the 018 child 009 delta, which is not yet approved:
+Fit with the 018 child 009 delta, which was approved by the operator on 2026-11-29 (Q040); `design/key-map.md` supersedes it, and keeps every key it approved:
 
 - The planned palette of operator verbs behind a confirm line is the doing job, and it matches the Claude Code pattern. [SOURCE: /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/plan-018-fable.md:460] The operator presses each verb, so no bot starts, queues, schedules or answers another bot.
 - The plan uses `/` as a row filter on Activity. [SOURCE: /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/plan-018-fable.md:467] In Claude Code `/` opens the command menu. One reading serves both: `/` opens the menu, and the row filter is a menu command that takes the text as its argument. This changes the planned check and is the operator's to decide at the gate.
@@ -208,7 +208,7 @@ Each approach below was investigated and left out. The reason for each is record
 ## Open Questions
 
 1. Does the operator want a stored grant at all? Row UI-30 draws its grant row only if the operator approves grants.
-2. The key-map delta that 018 child 009 plans is not approved, so every row marked `Key map: changes` waits on the reviewed and approved key map.
+2. The key-map delta of 018 child 009 was approved by the operator on 2026-11-29 (Q040); `design/key-map.md` supersedes it, and keeps every key it approved. Every row marked `Key map: changes` waits on the reviewed and approved key map.
 3. The Claude Code pages were read as public docs on 2026-11-29 and can change, so the phase that builds a row should re-read the page that row cites.
 
 ## Sources

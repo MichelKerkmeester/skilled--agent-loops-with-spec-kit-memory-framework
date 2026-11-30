@@ -91,7 +91,7 @@ and findings belong here.
 | The scaffold that a stopped earlier run left in this folder is kept | It was the raw `create.sh` output, all files written in one second with no content filled, and re-running append mode would have made 005 |
 | The run is a plain `cli-claude-code` executor run with `--max-iterations=5` | The workflow routes zero or one `--executor` group to the single-executor path, and a direct call of the fan-out runner that expands to one research lineage is refused, so the form the workflow accepts is the plain `cli-claude-code` executor run |
 | 018's screen facts come from `plan-018-fable.md` | 018 is uncommitted in another unit's worktree, which this unit does not read |
-| 009's delta is written as planned, not approved | It was planned and never approved, and `design/key-map.md` replaces it |
+| 009's delta was approved by the operator | It was approved by the operator on 2026-11-29 (Q040); `design/key-map.md` supersedes it, and keeps every key it approved. Corrected on 2026-11-30 from the 018 plan unit, a logged cross-folder edit |
 | The 016 goal's two 003 record criteria merge into one, and the new 004 criterion takes the freed slot | The goal checker allows three to seven criteria and the parent already had seven |
 | A second revision pass and a second re-check ran | D6 allows one of each. The first re-check failed on UR-12, a P1, so the top orchestrator ran a second short Fable high revision and a fresh Opus high re-check, which returned PASS |
 | The top orchestrator applied UR-14 itself | One P2 wording fix at `design/interaction-spec.md:838`, raised by the second re-check |

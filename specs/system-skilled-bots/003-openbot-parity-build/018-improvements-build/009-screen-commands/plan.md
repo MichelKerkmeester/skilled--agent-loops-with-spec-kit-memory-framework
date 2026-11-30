@@ -48,7 +48,7 @@ The screen becomes a place to act: a palette that runs operator verbs, lists you
 - [ ] The manual testing playbook validator passes with 58 scenarios and no violation
 - [ ] One Fable medium review records a pass and no open failure
 - [ ] Strict validation passes and no acceptance row reads `Unmet`
-- [ ] The parity key map of `016.004` is approved, and its `design/key-map.md` replaces 009's planned delta (Q042). It is, since 016.004 merged as `7abc37ddf0d`
+- [ ] The parity key map of `016.004` is approved, and its `design/key-map.md` replaces 009's approved delta (Q042). It is, since 016.004 merged as `7abc37ddf0d`
 - [ ] Every acceptance row reads `Met`, or `Waived` against a decision record
 <!-- /ANCHOR:quality-gates -->
 
@@ -82,7 +82,7 @@ Key-driven state and view layers
 - **The parity rows**: section 8 step 3 of `016.004`'s `design/interaction-spec.md` lands eleven rows on this child, in the order of the UI rows table in `spec.md`. They add `event.rs`, `app.rs`, `terminal.rs`, `view/overlay.rs`, `tests/chat/flow.rs` and `tests/pty_smoke.rs` to the crate files
 
 ### Data Flow
-`keys.rs` binds the keys D1 names, and the crate wave opens only because the parity key map of `016.004` holds the approved row (D1), which replaces 009's planned delta (Q042). `state.rs` and `cli.rs` turn a palette selection into the existing `run`, `pause`, `resume`, `enable` and `disable` through the write worker, each behind a confirm line (D2). `view/panes.rs` filters a list on `/`, `view/footer.rs` draws `?` as a help view and `view/mod.rs` draws the check page only when the repository has no bot (D3). `data.rs` lists a bot's conversations and the chat tab picks one, while `bots chat <id> --list [--json]` stays a read through `conversation.ts` and the contract page (D4).
+`keys.rs` binds the keys D1 names, and the crate wave opens only because the parity key map of `016.004` holds the approved row (D1), which replaces 009's approved delta (Q042). `state.rs` and `cli.rs` turn a palette selection into the existing `run`, `pause`, `resume`, `enable` and `disable` through the write worker, each behind a confirm line (D2). `view/panes.rs` filters a list on `/`, `view/footer.rs` draws `?` as a help view and `view/mod.rs` draws the check page only when the repository has no bot (D3). `data.rs` lists a bot's conversations and the chat tab picks one, while `bots chat <id> --list [--json]` stays a read through `conversation.ts` and the contract page (D4).
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -94,9 +94,9 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 
 | Surface | Current Role | Action | Verification |
 |---------|--------------|--------|--------------|
-| `$CR/src/keys.rs` | Owns the key map, which gains the keys D1 names | update | REQ-002 `ct io_25_` and REQ-008 to REQ-018 |
+| `$CR/src/keys.rs` | Owns the key map, which gains the keys D1 names | update | REQ-002 `ct io_25_` and REQ-008 to REQ-022 |
 | `$CR/src/state.rs` and `$CR/src/cli.rs` | Own the palette selection and the write worker call | update | REQ-001 `ct io_12_` |
-| `$CR/src/view/panes.rs` | Owns the list filter. No drill-in is built, because `Enter` on Activity and Routines is not bound | update | REQ-002 `ct io_25_` |
+| `$CR/src/view/panes.rs` | Owns the list filter and the drill-in of `Enter` on Activity and Routines | update | REQ-002 `ct io_25_` and REQ-021 `ct io_25_drill` |
 | `$CR/src/view/footer.rs` | Owns the `?` help view | update | REQ-002 `ct io_25_` |
 | `$CR/src/view/mod.rs` | Owns the first-run check page | update | REQ-003 `ct io_30_` |
 | `$CR/src/data.rs` | Owns the conversation list the chat tab picks from | update | REQ-005 `ct io_33_` |
@@ -110,7 +110,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 Required inventories:
 - Same-class producers: `rg -n 'label: "Enter' $CR/src/keys.rs` names every `Enter` binding the parity key map changes, and `rg -n 'pause|resume|enable|disable' $CR/src/cli.rs` names every existing verb the palette calls.
 - Consumers of changed symbols: `rg -n 'key-map-delta|Approved' $F/design/key-map-delta.md $CR/README.md` names every page that quotes the delta, and `rg -n 'chat|--list' $B $RT/lib/conversation.ts $P/contracts/cli-json.md` names every reader of the conversation list.
-- Matrix axes: the key (each key D1 names), the palette verb (`run`, `pause`, `resume`, `enable` and `disable`), the repository (no bot, at least one bot) and the conversation count (none, two named). The required rows are REQ-001 to REQ-006 and REQ-008 to REQ-018.
+- Matrix axes: the key (each key D1 names), the palette verb (`run`, `pause`, `resume`, `enable` and `disable`), the repository (no bot, at least one bot) and the conversation count (none, two named). The required rows are REQ-001 to REQ-006 and REQ-008 to REQ-022.
 - Algorithm invariant: a palette verb calls an existing verb through the write worker and adds none, the first-run page draws only when the repository has no bot and `bots chat <id> --list [--json]` is a read. The adversarial cases are a repository with no bot, a filter that matches no row, a conversation list with no conversation and a bot run marker around the chat list.
 <!-- /ANCHOR:affected-surfaces -->
 
@@ -124,8 +124,8 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 1 | T001 confirms that `016.004`'s `design/key-map.md` replaces 009's planned delta (Q042). T002 `conversation.ts`, `bots.cjs` and tests (IO-33) | REQ-004, REQ-006, REQ-007. REQ-006 passes today, since 016.004 merged as `7abc37ddf0d` |
-| W2 | 1 | T003 to T006 and T008, one crate worker in sequence: IO-12, IO-25, IO-30, IO-33 picker, then the eleven parity rows | REQ-001, REQ-002, REQ-003, REQ-005 and REQ-008 to REQ-018 |
+| W1 | 1 | T001 confirms that `016.004`'s `design/key-map.md` replaces 009's approved delta (Q042). T002 `conversation.ts`, `bots.cjs` and tests (IO-33) | REQ-004, REQ-006, REQ-007. REQ-006 passes today, since 016.004 merged as `7abc37ddf0d` |
+| W2 | 1 | T003 to T006 and T008, one crate worker in sequence: IO-12, IO-25, IO-30, IO-33 picker, then the eleven parity rows | REQ-001, REQ-002, REQ-003, REQ-005 and REQ-008 to REQ-022 |
 | W3 | 2 | T007 `$CR/README.md` and contracts. Z1 | The README key table lists each new key |
 | W4 to W6 | 1 | Z5, Z2, Z3, Z4 | Tail verifies |
 <!-- /ANCHOR:phases -->
@@ -154,6 +154,10 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | REQ-016 | `$CR/tests/chat/flow.rs` | A Rust test named `ui_15_...` | `ct ui_15_` prints at least `1` |
 | REQ-017 | `$CR/tests/chat.rs` | A Rust test named `ui_18_...` | `ct ui_18_` prints at least `1` |
 | REQ-018 | `$CR/tests/chat/flow.rs` | A Rust test named `ui_19_...` | `ct ui_19_` prints at least `1` |
+| REQ-019 | `$CR/tests/render_keys.rs` | A Rust test named `io_12_read...` | `ct io_12_read` prints at least `1` |
+| REQ-020 | `$CR/tests/render_keys.rs` | A Rust test named `io_25_refresh...` | `ct io_25_refresh` prints at least `1` |
+| REQ-021 | `$CR/tests/render_keys.rs` | A Rust test named `io_25_drill...` | `ct io_25_drill` prints at least `1` |
+| REQ-022 | `$CR/tests/render_keys.rs` | A Rust test named `io_12_confirm_y...` | `ct io_12_confirm_y` prints at least `1` |
 
 The whole-gate checks the goal names, run from the repository root:
 
@@ -290,12 +294,12 @@ Z4 gates
 
 **Context**: The screen can be read but not acted on, because the palette is not a command surface, lists cannot be filtered or drilled into, a new repository gets no check page and the chat tab cannot list or pick a conversation. The new keys of the parity rows land on keys the crate already binds, so the crate wave cannot open until the operator has approved the key map.
 
-**Decision**: The keys are the ones `016.004`'s `design/key-map.md` lists, and that file replaces the planned `design/key-map-delta.md`, which stays unchanged as the record of Q040. This child binds the keys of its parity rows: `/` and `Ctrl+P` open the command menu, `?` opens help, `j` and `k` move a list, `Ctrl+C` and `Ctrl+D` take two presses. `Ctrl+L`, `Ctrl+Z`, `Ctrl+U`, `Ctrl+J`, `Left`, `Right`, `Home` and `End` are new. `r` and `Enter` on Activity and Routines are not bound, and the row filter is the menu command `filter <text>`, by section 6 of that map. The crate wave opens on its Approved row.
+**Decision**: The keys are the ones `016.004`'s `design/key-map.md` lists, and that file replaces 009's approved `design/key-map-delta.md`, which stays unchanged as the record of Q040. This child binds the keys of its parity rows: `/` and `Ctrl+P` open the command menu, `?` opens help, `j` and `k` move a list, `Ctrl+C` and `Ctrl+D` take two presses. `Ctrl+L`, `Ctrl+Z`, `Ctrl+U`, `Ctrl+J`, `Left`, `Right`, `Home` and `End` are new. It keeps every key the operator approved in 009's delta (Q040): `r` refreshes the visible tab, `Enter` drills into a row on Activity and Routines and `y` sends a menu confirm line. `/` now opens the menu, so the row filter is the menu command `filter <text>`, a changed meaning the operator is to confirm. The crate wave opens on its Approved row.
 
 **Consequences**:
 - It rules out binding a key the parity key map does not list, so the crate keeps its current key map for every other key.
 - It rules out opening the crate wave before the operator approves the parity key map, so no new key lands first.
-- W2 opens only once the parity key map of `016.004` is approved, which it is by an AUTO-DECISION the operator is to confirm. Its `design/key-map.md` replaces 009's planned delta (Q042). The four crate rows and then the eleven parity rows run in sequence.
+- W2 opens only once the parity key map of `016.004` is approved, which it is by an AUTO-DECISION the operator is to confirm. Its `design/key-map.md` replaces 009's approved delta (Q042). The four crate rows and then the eleven parity rows run in sequence.
 
 **Alternatives Considered**:
 - None recorded in the 018 plan.
