@@ -205,7 +205,7 @@
     ],
     "causal_summary": "An operator whose bot fails the checker gets `checker-failed`, which names no invariant, so the refusal does not say what to fix",
     "created_at": "2026-11-29T18:40:56Z",
-    "last_save_at": "2026-11-30T08:02:15.665Z",
+    "last_save_at": "2026-11-30T08:05:37.041Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,12 +216,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:793f0458edc676bfc65ec1b84b1d1cd2c9a21d52635fa6a8a9a51d2032b92805",
+    "source_fingerprint": "sha256:2c6c8bbe8c87896822ac721104a4633576bd1f5d2d0bc6380d379d0d380ba8c0",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "f3776d76d6cd7560fd04c3c4f562a90daa2de2705d342e7e52f2461eebb7d9e4",
       "plan.md": "e81a61bc49393c102c4d4143d887c66c87e52b63e20c09704264403c563712a4",
-      "tasks.md": "6ef1a71c358dd91d408c538538bcf6b51ad0a5f828ddc422c8a37ac8599d4856",
+      "tasks.md": "85dceb3bbde3c0e4bbf775c044c8119f45a815e386b1a74e09c77b5c7b8a574d",
       "implementation-summary.md": "6c56286f9134d1bbb9b90daf98437a46348fb812adb73c1efb5449b35064c37b"
     },
     "last_active_at": null

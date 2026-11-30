@@ -87,7 +87,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [x] T003 [W2] [P] `bots.cjs`, six sequential briefs (`$B`). Verify: REQ-002 `vt cli-run.vitest.ts IO-04` prints `1`, REQ-005 `vt cli-run.vitest.ts IO-17` prints `1`, REQ-006 `vt cli-run.vitest.ts IO-09` and `vt cli-channel.vitest.ts IO-09` each print `1`, REQ-007 `vt cli-json-error.vitest.ts IO-26` prints `1`, REQ-008 `vt cli-ui.vitest.ts IO-07` prints `1`.
 - [x] T004 [W2] [P] `cli-run` and `cli-ui` tests (`$RT/tests/cli-run.vitest.ts`, `$RT/tests/cli-ui.vitest.ts`). Verify: REQ-002 `vt cli-run.vitest.ts IO-04` prints `1`, REQ-005 `vt cli-run.vitest.ts IO-17` prints `1`, REQ-006 `vt cli-run.vitest.ts IO-09` and `vt cli-channel.vitest.ts IO-09` each print `1`, REQ-007 `vt cli-json-error.vitest.ts IO-26` prints `1`, REQ-008 `vt cli-ui.vitest.ts IO-07` prints `1`.
 - [x] T005 [W2] [P] `cli-channel` and `cli-json-error` tests (`$RT/tests/cli-channel.vitest.ts`, `$RT/tests/cli-json-error.vitest.ts`). Verify: REQ-002 `vt cli-run.vitest.ts IO-04` prints `1`, REQ-005 `vt cli-run.vitest.ts IO-17` prints `1`, REQ-006 `vt cli-run.vitest.ts IO-09` and `vt cli-channel.vitest.ts IO-09` each print `1`, REQ-007 `vt cli-json-error.vitest.ts IO-26` prints `1`, REQ-008 `vt cli-ui.vitest.ts IO-07` prints `1`.
-- [ ] T006 [W3] [P] `cli-json.md` and `refusals.md` (`$P/contracts/cli-json.md`, `$P/contracts/refusals.md`). Verify: REQ-009 `rg -c -i '^## .*error object' $P/contracts/cli-json.md` prints `1`.
+- [x] T006 [W3] [P] `cli-json.md` and `refusals.md` (`$P/contracts/cli-json.md`, `$P/contracts/refusals.md`). Verify: REQ-009 `rg -c -i '^## .*error object' $P/contracts/cli-json.md` prints `1`.
 <!-- /ANCHOR:phase-2 -->
 
 ---

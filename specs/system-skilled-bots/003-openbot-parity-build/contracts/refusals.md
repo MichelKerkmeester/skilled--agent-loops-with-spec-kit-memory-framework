@@ -7,7 +7,7 @@ trigger_phrases:
   - "refusal causes registry"
 importance_tier: "important"
 contextType: "implementation"
-version: 1.0.0.0
+version: 1.1.0.0
 ---
 
 # Refusals and exit codes
@@ -44,7 +44,7 @@ The answer verb's own returns, line by line, are drawn in the screen's answer co
 | Definition parse | `parseDefinition` and the parsers it calls | At run time as the run refusal `definition-malformed` with the parse reason as its detail [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:125] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:789], and in the checker as `definition.<reason>` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-005] | 4 at run time, 1 in the checker | No. The parse reason is a detail of `definition-malformed` |
 | Checker invariant | `bot-check.cjs` | One `FAIL: <id>: <message>` line [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:110-113] | 1 | No |
 | Run refusal | `runBot` before dispatch | A run record whose exit names the cause, and no child started | 4 | Yes |
-| Verb refusal | `bots.cjs` or the runtime call a verb makes | `bots: <reason>` or `bots: <reason>: <detail>` on stderr [SOURCE: .skilled/bin/bots.cjs:208-214] | 2 when `bots.cjs` refuses before any runtime call, 4 when a runtime `Result` refused | No |
+| Verb refusal | `bots.cjs` or the runtime call a verb makes | `bots: <reason>` or `bots: <reason>: <detail>` on stderr [SOURCE: .skilled/bin/bots.cjs:208-214]. Under `--json` it is one JSON object on stderr instead, as [cli-json.md](cli-json.md) section 5 says [SOURCE: .skilled/bin/bots.cjs:600-608] | 2 when `bots.cjs` refuses before any runtime call, 4 when a runtime `Result` refused | No |
 | Post-run cause | `runBot` after the child exited | A named cause on the run record. The run's own outcome and exit stand | The run's own exit | No |
 
 A refusal's detail is a fixed phrase that may carry a name, a path, a count, an exit code or an errno code. It is never captured program output, because another program's output can echo part of a secret. 008's phrases are `008-vault/design/backends.md` section 6. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/design/backends.md, section "2.3 The line bound"]
@@ -245,7 +245,23 @@ These phases test, align and review. They add no refusal. 015 narrows one existi
 |------|-------|-------|------|------------------|--------|
 | `checker-failed` | Verb refusal | - | 4 `bots install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:603] |
 
-`bots install` returns `routine-floor-15-minutes` whenever the checker prints this bot's own floor line, as section 3.2 says, and returns `checker-failed` for a checker FAIL when none of its FAIL lines is this bot's own floor line.
+`bots install` returns `routine-floor-15-minutes` whenever the checker prints this bot's own floor line, as section 3.2 says. When the checker fails this bot's own `BOT.md` on exactly one other invariant, that invariant's id is the reason and the line after `FAIL: <id>: ` is the detail. Two or more invariants on this bot, or failures that name only other bots, keep `checker-failed`. The exit stays 4 in every case. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:620-630]
+
+### 3.12 The cli clarity phase of the improvements build
+
+This phase adds no refusal. It names the path tried and the fix in the details of two install refusals that exist today.
+
+| Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
+|------|-------|-------|------|------------------|--------|
+| `skilled-tree-refused` | Verb refusal | - | 4 `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:574] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:580] |
+| `runner-unresolved` | Verb refusal | - | 4 `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:427] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:496] |
+
+The details read:
+
+- `skilled-tree-refused`: `<run folder reason>: <path>; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json`, or `skilled-tree-missing: <path>;` and the same fix when the path does not exist.
+- `runner-unresolved`: `<path> not found; run bots from a checkout that holds .skilled/bin/bots.cjs or pass --repo <checkout>`, or `<runtime folder> has no installed dependencies; run npm ci there`.
+
+The CLI resolves the tree from `--skilled-tree` first, then the `skilledTree` key in `bots/config.json`, then its default. [SOURCE: .skilled/bin/bots.cjs:522-527] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:230-233]
 
 ---
 
