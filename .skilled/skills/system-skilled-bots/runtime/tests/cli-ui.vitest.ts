@@ -202,4 +202,25 @@ describe('IO-05 ui reads the skilledTree key', () => {
     expect(run.stderr).toContain(`bots: ui-unavailable: no .skilled/crates/bots-tui in ${flagged}.`);
     expect(run.stderr).not.toContain(keyed);
   });
+
+  it('resolves a relative key against the checkout', () => {
+    const repo = tempDir('bots-repo-');
+    mkdirSync(join(repo, 'tree', '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    mkdirSync(join(repo, 'bots'), { recursive: true });
+    writeFileSync(join(repo, 'bots', 'config.json'), JSON.stringify({ skilledTree: 'tree' }));
+    const run = runUi(['--repo', repo]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toContain(
+      `bots: ui-not-built: no bots-ui binary at ${join(repo, 'tree', '.skilled', 'crates', 'bots-tui', 'target', 'release', 'bots-ui')}.`,
+    );
+  });
+
+  it('falls back without a config file', () => {
+    const repo = tempDir('bots-repo-');
+    const run = runUi(['--repo', repo]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toMatch(/^bots: ui-(not-built|unavailable): /);
+    expect(run.stderr).not.toContain('Error');
+    expect(run.stderr).not.toContain('    at ');
+  });
 });
