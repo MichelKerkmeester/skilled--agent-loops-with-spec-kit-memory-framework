@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Architecture: system-skilled-bots
@@ -118,7 +118,7 @@ Three facts hold for every verb:
 
 **The planned two-stage start.** `bots setup` is dispatched before the runtime loads, the way `bots ui` is today. Stage one is `scripts/setup-bootstrap.cjs`, a script with no dependency that checks the Node range, `npm` on `PATH` and `tsx` in both runtime roots, then installs both after a yes. Stage two loads the runtime and runs the shared setup engine `[planned: first-run-setup]`.
 
-**Planned output changes.** A refusal under `--json` becomes one JSON object on stderr, a failed read prints what failed, and `bots/config.json` gains a `skilledTree` key that the CLI reads after the `--skilled-tree` flag `[planned: cli-clarity]`.
+**Output changes the cli clarity phase built.** A refusal under `--json` is one JSON object on stderr with `version`, `reason`, `class` and `detail`, where the class comes from the runner's `REFUSAL_CAUSES`. A failed read prints `bots: read failed: <what>` and never the empty line, and each empty `routines`, `inbox`, `status` and `channel list` prints one teaching line. `bots/config.json` takes a `skilledTree` key that the CLI reads after the `--skilled-tree` flag `[built: cli-clarity]`.
 
 ---
 

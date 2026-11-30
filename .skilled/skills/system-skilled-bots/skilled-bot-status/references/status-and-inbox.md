@@ -7,7 +7,7 @@ trigger_phrases:
   - "which bots are installed"
 importance_tier: normal
 contextType: reference
-version: 1.0.3.2
+version: 1.0.4.0
 ---
 
 # Bot Status and Inbox
@@ -71,7 +71,7 @@ The switch is one of five words, the first that applies: `fatigued` when ten fai
 
 `bots routines --json` prints one document with `version` and a `routines` array. Each row carries `botId`, `what`, `starts`, `does`, `until`, `untilMetAt`, `failureStreak` and `switch`. Each entry in `starts` carries `kind` and `summary`, plus `expression` on a cron start or `name` on a queue start. `summary` is the phrase the row prints. It is `null` when the table cannot phrase a cron expression.
 
-The verb reads the state root and never creates one, so a bot with no state yet is a bot whose routine has not run, which is a row and not an error. A routine state file that does not read prints `bots: routine state <id> did not read` on stderr, and that row's `untilMetAt` reads `-` with its switch taken from the switches alone, so it never claims an outcome was reached.
+The verb reads the state root and never creates one, so a bot with no state yet is a bot whose routine has not run, which is a row and not an error. A routine state file that does not read prints `bots: read failed: routine state <id>` on stderr, and that row prints `unknown` in the column for the time the outcome was met, with its switch taken from the switches alone, so it never claims an outcome was reached. A `BOT.md` that does not read prints `bots: read failed: <id> BOT.md: <reason>` and gives no row. When a read failed and no row prints, the verb prints no empty line.
 
 ### Exit Codes
 
@@ -84,7 +84,9 @@ Every read verb exits 0 when it printed its rows and 2 when the argv is wrong. B
 | `bots inbox` | The needs-you folder could not be listed | The repository config or identity was refused |
 | `bots routines` | A routine module did not load | The repository config or identity was refused |
 
-An inbox that cannot be listed is not an empty inbox, so that read exits 1 rather than printing the empty line. The empty lines are `no bots and no open needs-you items` for `bots status`, `bots: no activity` for `bots activity`, `bots: no open or expired needs-you items` for `bots inbox` and `bots: no routines` for `bots routines`, each at exit 0.
+Under `--json`, every exit 4 in this table and a status index or activity report failure at exit 1 write one JSON object on stderr with `version`, `reason`, `class` and `detail`, and no prose line. Its shape is in the packet's `cli-json.md` contract.
+
+An inbox that cannot be listed is not an empty inbox, so that read exits 1 with `bots: read failed: the needs-you folder (<error>); open items may be hidden` rather than printing the empty line. An item file that does not read prints `bots: read failed: item <id>`, and the inbox then prints no empty line. The empty lines are `no bots and no open needs-you items` for `bots status`, `bots: no activity` for `bots activity`, `bots: no open or expired needs-you items` for `bots inbox` and `bots: no routines` for `bots routines`, each at exit 0. Under each empty line but the activity one sits one teaching line: `A bot appears here once it has run or its schedule is installed.` for status, `A bot that needs an answer appears here.` for the inbox and `A routine is the four-part block in a BOT.md: what it does, when it starts, whether it acts or tells, and when it is done.` for routines.
 
 ### The Terminal Screen
 

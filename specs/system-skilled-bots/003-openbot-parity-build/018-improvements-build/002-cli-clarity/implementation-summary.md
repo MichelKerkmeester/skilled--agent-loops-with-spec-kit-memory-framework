@@ -83,6 +83,11 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 |---|-----------|----------|
 | 1 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 2 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
+| 3 | Z1 also searched and edited the screen contract, section 9 of `003-terminal-screen/002-architecture-and-contracts/design/contracts.md`, which sits outside Z1's named search set. The coordinator ruled it in, because Z1 edits every page that quotes a changed line. Four rows changed: the unreadable item line, the unlistable folder line, the exit 4 refusal row and the exit 1 index row, the last because it too writes the error object under `--json` | The coordinator's ruling at HANDOFF SURFACE. The rows now read `bots: read failed: ...` and name the error object of `contracts/cli-json.md` section 5 |
+| 4 | D5 says each teaching line is copied from the screen's pane copy. The screen has pane copy for routines and the inbox only, so the `status` and `channel list` lines are written in the same voice: `A bot appears here once it has run or its schedule is installed.` and `A channel appears here once a chat is linked with bots channel link <channel>.` | `.skilled/crates/bots-tui/src/view/panes.rs` holds no status or channel empty copy |
+| 5 | T003 ran five code briefs, not six. The IO-04 CLI line needed no edit, because the CLI already prints the installer's reason through `describeRefusal`, so REQ-002 is met by its test alone | `vt cli-run.vitest.ts IO-04` prints `1` with no edit to the refusal path |
+| 6 | D4 is applied to `bots inbox` as well as `bots routines`. Its unreadable item and unlistable folder lines read `bots: read failed: ...`, and an inbox with an unreadable item prints no empty line | D4 binds every failed read, and the inbox printed its empty line beside an unreadable item before |
+| 7 | One old line stays quoted in the screen contract: the REQ-003 amendment recipe for packet 001 (section 13.1, inside a fenced block) still names `bots: item <id> did not read` | That fence records the text an earlier amendment told packet 001 to write. It is history, not a description of today's CLI |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -118,6 +123,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 1. **The Level 3 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
 2. **The W21 bound of 3 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
+3. **The screen shows a refused `--json` read as raw JSON.** The terminal screen draws the first stderr line of a failed read as text (`.skilled/crates/bots-tui/src/cli.rs:631`), so a refusal now reaches its status row as the error object, for example `bots: status --json exited 4: {"version":1,"reason":"config-invalid",...}`. The plan keeps the crate unchanged in this phase and accepts this.
 <!-- /ANCHOR:limitations -->
 
 ---
