@@ -8,9 +8,9 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery"
-    last_updated_at: "2026-11-29T18:41:01Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Authored the durable directive"
+    last_updated_at: "2026-11-30T19:20:00Z"
+    last_updated_by: "018-005-unit-orchestrator"
+    recent_action: "Met every completion criterion at the close"
     next_safe_action: "Execute against the completion criteria"
     blockers: []
     key_files: []
@@ -18,7 +18,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "018-plan-goal-005"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -78,9 +78,9 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017 and 018.015 have not merged. 017 merged as `e96dc2fa237`. |
-| Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
-| Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
+| Depends on | Done | 018.017 merged as `e96dc2fa237` and 018.003 as `e85ab8a0a19` |
+| Build | Done | Built, reviewed twice and fixed. `evidence/review.md` holds every finding with its commit |
+| Acceptance criteria | Done | Every row of `acceptance-criteria.md` reads `Met` |
 
 ### Deviations and findings
 
