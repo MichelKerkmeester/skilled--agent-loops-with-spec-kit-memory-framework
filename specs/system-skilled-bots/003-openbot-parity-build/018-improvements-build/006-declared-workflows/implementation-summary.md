@@ -162,6 +162,10 @@ Round one read `afe33607c63..0e6b7ba20e0` and returned revise with 1 P1 and 10 P
 | P2 the three event start limits | `26ef2e5d32f` | cli-pi | Dropping the type length check, dropping the `equals` length check and widening the path pattern each fail `checks the event types and the one field` |
 | P2 the mapping check, the subverb check and the non-strict run | `7573ad2ebd2` | cli-devin | Dropping the mapping check, dropping the subverb check and passing `--strict` each fail their test |
 
+### Review round two
+
+A narrow round two read the round one fixes and returned VERDICT pass with 3 P2. It ruled that the second layer of the P1 fix is adequately proven, because every line the verb's pattern can see has already passed through `oneLine`. The three P2 were fixed: the checker test now loops over U+2028, U+2029, U+0085 and U+009B, the acceptance page header reads Complete, and the goal's seven criteria are ticked. Dropping U+2028 and U+2029 from the `oneLine` class fails the loop, and dropping the C1 range fails it too.
+
 ### Shapes the briefs fixed
 
 | Item | Shape |

@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An operator cannot declare a workflow today",
     "created_at": "2026-11-29T18:41:01Z",
-    "last_save_at": "2026-11-30T20:06:31.976Z",
+    "last_save_at": "2026-11-30T20:22:29.060Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:843306ef71250e64a4b32c54910050ab286cc9f8b802a60adacf79dc2d90462f",
+    "source_fingerprint": "sha256:4523fb009a6b62ee45f0936462aa5c93029f3ff5d2a4bd17fa77c0416c084f2a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "c2ffc626cd9f0ba397b75e6d7d5916e979591ed170568d1cf0ac09255ea5b8df",
       "plan.md": "43229fcff98ca68fd05d83feb3712de25ea4fbbc8039e57f60470a2343f3e84d",
       "tasks.md": "6684042c5af30753b887b01324f112e03763e3602fc92eae3b22ec0a9855c8e7",
-      "implementation-summary.md": "4c6db338c36a0d6277cbbbdf0493350be48a4e0966136abad72f85a21de4e7d0"
+      "implementation-summary.md": "79f9fb38739f594cf630d406960efcf1ce4e383a2c3dfce4a3eb8a594b750571"
     },
     "last_active_at": null
   }
