@@ -67,11 +67,11 @@ WhatsApp knows its window, an answered prompt says so in place, and one Slack th
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-The open tasks T000 to T004 are built, verified and committed. The unit waits at `HANDOFF SURFACE` for the surface set. Z4 completes this section after the review.
+T000 to T006, Z1 and Z5 are built, verified and committed. The unit waits at `HANDOFF REVIEW` for the Z2 review. Z4 completes this section after the review.
 
 Base: 384f58ee72311c20d31817b734388c1efbc9a53f
 
-At open on that base, 018.017, 018.007 and 018.008 had merged, and both Measured Behavior checks still showed the gap: `rg -c -e thread_ts -e "chat\.update" $RT/lib` found nothing with exit 1, and `rg -c 'edit: false' $RT/lib/channel.ts` printed `5`. T000 to T004 run at open. T005, T006, Z1 and Z5 are parked until the surface set reaches this unit, which takes the merges of 018.018, 018.009, 018.010 and 018.011 ahead of it in the surface order, or a pass the parallel rules allow.
+At open on that base, 018.017, 018.007 and 018.008 had merged, and both Measured Behavior checks still showed the gap: `rg -c -e thread_ts -e "chat\.update" $RT/lib` found nothing with exit 1, and `rg -c 'edit: false' $RT/lib/channel.ts` printed `5`. T000 to T004 ran at open. The surface set reached this unit once 018.011 merged as `6ea1189a742`, which the worktree took in as `b3213979fc4`, and T005, T006, Z1 and Z5 ran on that head.
 
 ### Deviations
 
@@ -85,8 +85,12 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 4 | D1 needed no change in `channel-queue.ts` | The WhatsApp send returns `whatsapp-window-closed` with retryable and sentBeforeError false before any secret read, and the drain's existing non-retryable branch ends the entry `failed`. `vt channel-transports.vitest.ts IO-28` proves the end state and zero fetch calls |
 | 5 | A chat with no recorded inbound is sent as before | `whatsappWindow` reads such a chat as `unknown`, because a chat linked before this change has no record and the runtime cannot judge its window. The provider still decides |
 | 6 | The WhatsApp wire-table test records a fresh inbound before its send | Its fixture messages carry a 2025 timestamp, so the window now reads closed for that chat. The window is read from the message's own timestamp, not the arrival time |
-| 7 | T005 also wires the drain hook in `bots.cjs` | An answer given on the host leaves the prompt in the approval index, and only a drain pass that calls `queueAnsweredPromptEdits` rewrites it. `drainHooks` in `bots.cjs` is in the surface set, so the wiring waits with T005. Until then a host answer is rewritten only where a caller passes `beforePass`, as the IO-27 tests do |
+| 7 | T005 also wires the drain hook in `bots.cjs` | An answer given on the host leaves the prompt in the approval index, and only a drain pass that calls `queueAnsweredPromptEdits` rewrites it. `drainHooks` in `bots.cjs` now passes `beforePass`, so every drain, send and listener pass queues the rewrite with the pass's own instant. `IO-27 the drain verb rewrites a prompt answered on the host` in `cli-channel.vitest.ts` fails when that line is removed |
 | 8 | The beforePass hook receives the pass's own instant | A first build queued the rewrite with the wall clock after the drain fixed its instant, so the edit was sometimes not due. Seven runs of `IO-27 slack` failed once before the fix. Reverting the fix fails two IO-27 cases every time |
+| 9 | `channel list` shows the window as one line per linked WhatsApp chat and a top-level `windows` key, not as a value on the channel row | The window belongs to a chat and the channel row counts a whole channel, so it follows the `held` line's per-chat form. No existing key changed and the payload contract stays `1`. CHK-030's wording names the row, so it stays open for Z2 |
+| 10 | Z1 re-anchored citations in the living pages only | 128 citations in `ARCHITECTURE.md`, `cli-json.md`, `records.md`, `refusals.md` and `versioning.md` moved. Each one maps to the code line it cited at `6ea1189a742`, six by hand: five where the cited line itself changed and one range widened to take in the new window lines. Citations in other units' closed records, the research and review lineages and this folder's Measured Behavior capture are pinned to the commits they record, so they were left, as were the screen's `design/contracts.md` and `design/architecture.md` |
+| 11 | Z5 corrected the map as well as moving its tags | The guide named `channel-queue.ts` as the module that ends a closed-window send. The WhatsApp transport does it. Z5 also added the new import edge from `channel-approval.ts` to `channel-queue.ts` and the `channels/inbound/whatsapp/` folder |
+| 12 | One T005 brief carried a defect | The first `cli-channel` brief updated the one whole-document `toEqual` it named and missed the second, in `IO-09`. The next brief on the same file fixed it, so the worker's retry was not spent |
 
 ### Build record
 
@@ -97,6 +101,10 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | T002 | cli-pi, two briefs | `channel-whatsapp.ts`, `channel-transports.vitest.ts` | `vt channel-transports.vitest.ts IO-28` prints `1` (3 tests). Removing the window check fails one of them |
 | T003 | cli-pi, five briefs | `channel-slack.ts`, `channel-transports.vitest.ts`, `channel-conformance.vitest.ts` | `vt ... IO-38` prints `1`. `vt ... IO-27` prints `1` (3 tests). Removing the `thread_ts` line fails IO-38, and removing the edit queued on a chat answer fails `IO-27 slack` |
 | T004 | cli-pi, six briefs | `channel-telegram.ts`, `channel-approval.ts`, `channel.ts`, `channel-queue.ts`, `channel.vitest.ts`, `channel-support.ts`, `channel-conformance.vitest.ts`, `channel-transports.vitest.ts` | `vt ... "IO-27 telegram"` prints `1`. Conformance 50 of 50 with `telegram edit R3 R4 R5` and `slack edit R3 R4 R5` |
+| T005 | Vibe `deepseek-flash`, four briefs | `bots.cjs`, `cli-channel.vitest.ts` | `vt cli-channel.vitest.ts IO-28` prints `1`. `cli-channel.vitest.ts` 23 of 23. Emptying the window list fails IO-28, and removing the `beforePass` line fails the IO-27 drain case. The child-write bar prints `2` |
+| T006 | Vibe `deepseek-flash`, two briefs | `contracts/records.md`, `contracts/refusals.md` | `rg -c 'whatsapp-window-closed'` prints `1` for each page |
+| Z1 | Vibe `deepseek-flash`, eleven briefs | The citations of `ARCHITECTURE.md`, `cli-json.md` and its `channel-list.json` golden, `runtime-architecture.md`, `versioning.md`, `records.md`, `refusals.md`, the lib and tests READMEs, the execution reference and two feature catalog pages | Each re-anchored page equals the checker's expected file byte for byte. The playbook validator prints `PASS` with `scenarios=58` and `violations=0` |
+| Z5 | Vibe `deepseek-flash`, three briefs | `ARCHITECTURE.md`, `assets/architecture-map.html` | `rg -c -F '[planned: channel-messages]'` finds nothing in either file |
 
 ### Pre-review fixes
 
@@ -126,12 +134,13 @@ One brief stopped on a defect in the brief itself: flipping the Telegram row mad
 | Check | Result |
 |-------|--------|
 | `cd .skilled/skills/system-skilled-bots/runtime && npm run typecheck` | Exit 0 |
-| `bash .skilled/skills/.state/openbot-build/suite-lock.sh <runtime> npm test` | Exit 0. 61 files and 1099 tests passed, against the base's 61 files and 1080 tests. The 19 new tests are 3 IO-28, 2 IO-38, 10 IO-27 and 4 IO-38 conformance cases, 8 of them from the pre-review fixes |
+| `bash .skilled/skills/.state/openbot-build/suite-lock.sh <runtime> npm test` | Exit 0 on the locked rerun at `2e1b71e7196`: 67 files and 1269 tests passed, against 1267 in the locked baseline run on `b3213979fc4`. The 2 new tests are IO-28 and the IO-27 drain case in `cli-channel.vitest.ts`. The first locked run at the same head exited 1 on one case, `chain.vitest.ts` WF-10, whose `afterEach` cleanup hook timed out at 10 s with the machine load near 10. The baseline run failed the same case the same way before this turn's changes, this unit does not touch that file, and the file alone passes 25 of 25 |
 | `rows_tested IO-28 IO-27 IO-38` and the filtered run of the three rows | Every row has a `describe('<row> ` test, and each filtered run passes |
 | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs` with `run x` and `drain` | 2 lines read `bots: child-write-refused` |
 | `validate-playbook-package.cjs --package system-skilled-bots` | `PASS` with `scenarios=58` and `violations=0` |
 | Crate | Not touched, so the cargo gates do not apply |
-| REQ-002, the contracts, Z1, Z5 and the review | Not run. They wait for the surface set |
+| `vt cli-channel.vitest.ts IO-28` and the contract checks | `1`, and `whatsapp-window-closed` is named in `records.md` and `refusals.md` |
+| The review | Not run. Z2 runs at `HANDOFF REVIEW` |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -140,10 +149,11 @@ One brief stopped on a defect in the brief itself: flipping the Telegram row mad
 ## Known Limitations
 
 1. **The Level 3 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
-2. **The receipt line that answers a chat message is not in the run's thread.** The receipt is queued when the message is turned into a request, before any run exists, so it carries no run id. The run's own messages thread under the run's first delivered message instead. Putting the run in the receipt's thread needs the request to carry the inbound Slack `ts`, because the request's `delivery` value `<channel>:<chatId>` carries no message id, and `request-record.ts` is not in this unit's Files to Change. The 007 pair review named the same gap. Z2 reads this pair.
+2. **The receipt line that answers a chat message is not in the run's thread.** The receipt is queued when the message is turned into a request, before any run exists, so it carries no run id. The run's own messages thread under the run's first delivered message instead. Putting the run in the receipt's thread needs the request to carry the inbound Slack `ts`. 018.010 has merged and changed `request-record.ts` only for the seen marker, so the request's `delivery` value is still `<channel>:<chatId>` with no message id, and that file is still outside this unit's Files to Change. The 007 pair review named the same gap. Z2 reads this pair.
 3. **A rewrite changes only the prompt's last message.** The rewrite edits the message that carries the buttons. It rebuilds that message with the cuts its send used and adds the answer line whole. When the result is over one Slack section or one Telegram message, code points are dropped from the start of the message and never from the line, so the start of a near-cap last message is lost from the rewrite. A prompt sent as several messages keeps its earlier messages as they were.
 4. **A resumed run's outcome does not join the parked run's thread.** A resumed run is a new run, so its outcome posts as a new top-level message rather than under the parked run's prompt. `noticeKey(runId, channel)` gives one run one notice per channel, and an answer resumes as a new run. REQ-004 holds for the answer receipt, the only later post one run makes in a chat. Z2 should rule on whether IO-38 needs a follow-up row.
 5. **The W29 bound of 3 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
+6. **The user guide still says no transport edits a prompt.** `USER-GUIDE.md` says a prompt already sent is never rewritten. Z1's page list does not name the guides, and the planned guide refresh takes up every change of this build, so the line is left for it.
 <!-- /ANCHOR:limitations -->
 
 ---
