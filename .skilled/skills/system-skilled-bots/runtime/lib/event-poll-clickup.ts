@@ -177,6 +177,7 @@ function msField(value: unknown): number | null {
  * @param token - The API token, which travels only in the Authorization header.
  * @param fetch - The caller's fetch.
  * @param sleep - The wait between a 429 and its retry.
+ * @param extraHeaders - The headers this request adds beyond the two every request sends, defaulting to none.
  * @returns The parsed body.
  * @throws PollFailure for a status outside 200 to 299, a body that does not parse or a 429 past the retry limit.
  */
@@ -185,11 +186,12 @@ async function getJson(
   token: string,
   fetch: PollFetch,
   sleep: (ms: number) => Promise<void>,
+  extraHeaders: Record<string, string> = {},
 ): Promise<unknown> {
   for (let attempt = 0; ; attempt += 1) {
     const response = await fetch(url, {
       method: 'GET',
-      headers: { Authorization: token, Accept: 'application/json' },
+      headers: { Authorization: token, Accept: 'application/json', ...extraHeaders },
       signal: AbortSignal.timeout(POLL_REQUEST_TIMEOUT_MS),
     });
 
@@ -221,6 +223,9 @@ async function getJson(
  *
  * The provider facts this rests on are inferred, not confirmed, so every
  * shape it does not expect fails the pass rather than being skipped.
+ *
+ * ClickUp documents `last_page` only on the List endpoint, so on the team
+ * endpoint a page of fewer than 100 tasks is what ends the list.
  *
  * @param input - The token, the team, the cursor, the caller's fetch and its sleep.
  * @returns The entries in the order the task list gave them, and the cursor the pass reached.
@@ -275,7 +280,8 @@ export async function fetchStatusEntries(input: {
     const url =
       `${CLICKUP_API_BASE}/task/bulk_time_in_status/task_ids?` +
       chunk.map((id) => `task_ids=${encodeURIComponent(id)}`).join('&');
-    const body = await getJson(url, input.token, input.fetch, input.sleep);
+    // The time-in-status endpoints list this header as required, and the task list does not.
+    const body = await getJson(url, input.token, input.fetch, input.sleep, { 'Content-Type': 'application/json' });
     if (!isPlainObject(body)) throw new PollFailure('time-in-status');
 
     for (const id of chunk) {

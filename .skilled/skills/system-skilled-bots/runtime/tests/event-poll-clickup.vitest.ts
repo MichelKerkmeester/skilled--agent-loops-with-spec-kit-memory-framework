@@ -190,6 +190,8 @@ describe('WF-17 ClickUp poll fetcher reads the provider and fails closed', () =>
       `${CLICKUP_API_BASE}/team/9001/task?page=0&order_by=updated&reverse=true&subtasks=true&include_closed=true&date_updated_gt=${T}`,
     );
     expect(calls[1].url).toBe(`${CLICKUP_API_BASE}/task/bulk_time_in_status/task_ids?task_ids=1vj37mc`);
+    expect(calls[0]?.headers['Content-Type']).toBeUndefined();
+    expect(calls[1]?.headers['Content-Type']).toBe('application/json');
     for (const call of calls) {
       expect(call.headers.Authorization).toBe(TOKEN);
       expect(call.signal).toBeInstanceOf(AbortSignal);
