@@ -60,7 +60,7 @@ import { cleanupTemp, isolatedEnv, tempDir, tempRepo, tempSkilledTree, writeConf
 
 import type { SpawnSyncReturns } from 'node:child_process';
 
-import type { ChannelSetupOptions } from '../lib/channel-setup.js';
+import type { ChannelSetupOptions, SetupJobs } from '../lib/channel-setup.js';
 import type { ConfiguredChannel } from '../lib/channel.js';
 import type { CommandResult, InstallerSeams, InstallInput, TunnelSpec } from '../lib/installer.js';
 import type { DrainInput } from '../lib/request-drain.js';
@@ -2066,5 +2066,62 @@ describe('CS-08 the listener, daemon and tunnel jobs install as kept-alive jobs'
     const written = existsSync(world.agentsDir) ? readdirSync(world.agentsDir) : [];
     expect(written.filter((name) => name.endsWith('.plist'))).toEqual([]);
     expect(world.scheduler.verbs()).not.toContain('bootstrap');
+  });
+
+  it('reads a held job as not installed', () => {
+    const world = installWorld();
+    const held = installSchedule(world.input('listen:telegram'));
+    if (!held.ok) throw new Error(`${held.reason}: ${held.detail ?? ''}`);
+    expect(held.value.hold).toBe('first-install');
+
+    const jobs = installerJobs({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      env: world.env,
+      seams: world.seams,
+    });
+    expect(jobs.installed('listen:telegram')).toBe(false);
+
+    const enabled = enableSchedule(world.input('listen:telegram'));
+    if (!enabled.ok) throw new Error(`${enabled.reason}: ${enabled.detail ?? ''}`);
+    expect(jobs.installed('listen:telegram')).toBe(true);
+  });
+
+  it('uninstalls a job whose enable failed and enables it on the rerun', async () => {
+    const world = installWorld();
+    const label = buildListenLabel(IDENTITY, 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+    const jobPath = join(world.agentsDir, `${label.value}.plist`);
+    const installer = installerJobs({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      env: world.env,
+      seams: world.seams,
+    });
+    // The first enable refuses and every later one is the installer's own, so the rerun proves the job was installed again.
+    let enables = 0;
+    const jobs: SetupJobs = {
+      ...installer,
+      enable: (id) => {
+        enables += 1;
+        if (enables === 1) return { ok: false, reason: 'install-step-failed', detail: 'forced' };
+        return installer.enable(id);
+      },
+    };
+
+    const failed = await setupChannel(setupOptions(world, 'telegram', [], [true, true], { jobs }));
+
+    expect(failed).toMatchObject({ kind: 'failed', step: 'job:listen:telegram' });
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')).toBeNull();
+    expect(existsSync(jobPath)).toBe(false);
+
+    const rerun = await setupChannel(setupOptions(world, 'telegram', [], [true], { jobs }));
+
+    expect(rerun).toMatchObject({ kind: 'waiting', step: 'link' });
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')?.hold).toBeNull();
   });
 });

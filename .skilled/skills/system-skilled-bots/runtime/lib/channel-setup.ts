@@ -106,7 +106,11 @@ export interface SetupHost {
 
 /** The launchd jobs a channel needs, so a test installs nothing and the CLI hands the installer in. */
 export interface SetupJobs {
-  /** Whether the job is installed and still carries labels, so a record with no job is not installed. */
+  /**
+   * Whether the job is installed, still carries labels and is not held. A
+   * first install lands held disabled, so a job that was never enabled does
+   * not count as installed and the step that owns it runs again.
+   */
   installed(id: string): boolean;
   /** Writes the job and its record, or refuses with the installer's own reason. */
   install(id: string, extra: { toolPath?: string; tunnel?: TunnelSpec }): Result<unknown>;
@@ -439,7 +443,12 @@ function jobStep(options: ChannelSetupOptions, id: string, warning: string | nul
       const installed = options.jobs.install(id, toolPath === null ? {} : { toolPath });
       if (!installed.ok) return { state: 'failed', detail: refusalText(installed) };
       const enabled = options.jobs.enable(id);
-      if (!enabled.ok) return { state: 'failed', detail: refusalText(enabled) };
+      if (!enabled.ok) {
+        // A job left in place under a refused enable would read as installed and stay unloaded,
+        // so the install is undone and the next run installs and enables the job again.
+        options.jobs.uninstall(id);
+        return { state: 'failed', detail: refusalText(enabled) };
+      }
       return { state: 'done', detail: null, undo: { kind: 'job', id } };
     },
   };
@@ -490,7 +499,12 @@ function tunnelStep(options: ChannelSetupOptions): SetupStep {
       const installed = options.jobs.install(id, { toolPath, tunnel });
       if (!installed.ok) return { state: 'failed', detail: refusalText(installed) };
       const enabled = options.jobs.enable(id);
-      if (!enabled.ok) return { state: 'failed', detail: refusalText(enabled) };
+      if (!enabled.ok) {
+        // A job left in place under a refused enable would read as installed and stay unloaded,
+        // so the install is undone and the next run installs and enables the job again.
+        options.jobs.uninstall(id);
+        return { state: 'failed', detail: refusalText(enabled) };
+      }
       return { state: 'done', detail: null, undo: { kind: 'job', id } };
     },
   };
@@ -1116,8 +1130,10 @@ export async function removeChannel(options: ChannelSetupOptions): Promise<RunOu
  *
  * A record whose labels are empty is a grant recorded for a bot with no job
  * file, so it answers like no record at all and the step installs the job the
- * channel needs. The seams stay with the caller so a test installs no job and
- * the CLI installs the host's own.
+ * channel needs. A record that still holds the job disabled names an install
+ * whose enable never finished, so it answers the same way and the step
+ * installs and enables the job in one run. The seams stay with the caller so a
+ * test installs no job and the CLI installs the host's own.
  *
  * @param input - The checkout, the Skilled tree, the identity and the optional installer seams.
  * @returns The job verb every channel step is built against.
@@ -1134,7 +1150,7 @@ export function installerJobs(input: {
   return {
     installed: (id) => {
       const record = readInstallRecord(input.stateRoot, input.identity, id);
-      return record !== null && record.labels.length > 0;
+      return record !== null && record.labels.length > 0 && record.hold === null;
     },
     install: (id, extra) =>
       installSchedule({
