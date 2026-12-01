@@ -853,6 +853,45 @@ export function readInstallRecord(stateRoot: string, identity: string, botId: st
   }
 }
 
+/**
+ * The id of another installed intake job in this state root that binds the
+ * port, as `<identity> <id>`, or null when no other job holds it.
+ *
+ * Every identity is read, because two repositories under one state root share
+ * the machine's ports. A record that does not read is skipped.
+ */
+function intakePortHolder(stateRoot: string, identity: string, botId: string, port: number): string | null {
+  let identities: string[];
+  try {
+    identities = readdirSync(stateRoot, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+  } catch {
+    return null;
+  }
+  for (const name of identities) {
+    const installs = join(stateRoot, name, 'installs');
+    let files: string[];
+    try {
+      files = readdirSync(installs);
+    } catch {
+      continue;
+    }
+    for (const file of files) {
+      if (!file.startsWith('intake.') || !file.endsWith('.json')) continue;
+      let record: InstallRecord;
+      try {
+        record = JSON.parse(readFileSync(join(installs, file), 'utf8')) as InstallRecord;
+      } catch {
+        continue;
+      }
+      if (record.agent !== 'intake' || typeof record.botId !== 'string' || typeof record.identity !== 'string') continue;
+      if (identityKey(record.identity) === identityKey(identity) && record.botId === botId) continue;
+      const held = typeof record.port === 'number' ? record.port : DEFAULT_INTAKE_PORT;
+      if (held === port) return `${record.identity} ${record.botId}`;
+    }
+  }
+  return null;
+}
+
 /** The checkout a job file runs against: its `--repo` argument. */
 function jobRepo(job: Record<string, unknown> | null): string | null {
   const args = Array.isArray(job?.ProgramArguments) ? (job.ProgramArguments as unknown[]) : [];
@@ -1112,6 +1151,9 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
   if (pre.agent === 'intake') {
     const recorded = readInstallRecord(pre.stateRoot, pre.identity, input.botId);
     port = input.port ?? recorded?.port ?? DEFAULT_INTAKE_PORT;
+    // Two intake jobs on one port would leave the second restarting every minute, so the clash is refused before anything is written.
+    const holder = intakePortHolder(pre.stateRoot, pre.identity, input.botId, port);
+    if (holder !== null) return { ok: false, reason: 'intake-port-taken', detail: `port ${port} is held by ${holder}; pick another with --port; nothing changed` };
   }
   // A bot whose trigger is not cron has no job file to write, so an install with the full-access
   // grant records the grant and stops: nothing is rendered, linted, moved or handed to the scheduler.

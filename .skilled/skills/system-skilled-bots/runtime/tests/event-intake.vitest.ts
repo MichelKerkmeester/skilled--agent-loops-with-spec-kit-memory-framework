@@ -9,7 +9,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -660,6 +660,33 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
     if (!again.ok) throw new Error(`${again.reason}: ${again.detail ?? ''}`);
     const args = plistJson(again.value.plistPaths[0] as string).ProgramArguments as string[];
     expect(args[args.indexOf('--port') + 1]).toBe('47800');
+  });
+
+  it('refuses a port another installed intake job holds and writes nothing', () => {
+    const w = intakeInstallWorld();
+    const first = installSchedule({ ...w.input('intake:clickup'), port: 47903 });
+    if (!first.ok) throw new Error(`${first.reason}: ${first.detail ?? ''}`);
+
+    const taken = installSchedule({ ...w.input('intake:linear'), port: 47903 });
+    expect(taken.ok).toBe(false);
+    if (taken.ok) throw new Error('a second intake job took a port another job holds');
+    expect(taken.reason).toBe('intake-port-taken');
+    expect(taken.detail).toContain(`${IDENTITY} intake:clickup`);
+    expect(readInstallRecord(w.stateRoot, IDENTITY, 'intake:linear')).toBeNull();
+
+    // Two repositories under one state root share the machine's ports, so another identity's record counts too.
+    const file = installFile(w.stateRoot, 'other/repo', 'intake.github');
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, JSON.stringify({ schemaVersion: 1, agent: 'intake', botId: 'intake:github', identity: 'other/repo', port: 47904 }));
+    const other = installSchedule({ ...w.input('intake:linear'), port: 47904 });
+    expect(other.ok).toBe(false);
+    if (other.ok) throw new Error('an intake job took a port another repository holds');
+    expect(other.reason).toBe('intake-port-taken');
+    expect(other.detail).toContain('other/repo intake:github');
+
+    // A job never clashes with itself, so a reinstall on its own port is fine.
+    const again = installSchedule({ ...w.input('intake:clickup'), port: 47903 });
+    if (!again.ok) throw new Error(`${again.reason}: ${again.detail ?? ''}`);
   });
 
   it('parses the intake label back to its provider and refuses a provider the intake does not serve', () => {
