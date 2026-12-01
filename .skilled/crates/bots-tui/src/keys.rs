@@ -69,15 +69,15 @@ pub const SHELL_ROWS: &[Row] = &[
         key: KeyMatch::Exact(Key::Ctrl('p')),
         when: &[],
         action: Action::OpenPalette,
-        label: "Ctrl+P/? commands",
-        line: FooterLine::Two,
+        label: "Ctrl+P commands",
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Main,
         key: KeyMatch::Exact(Key::Char('?')),
         when: &[],
-        action: Action::OpenPalette,
-        label: "Ctrl+P/? commands",
+        action: Action::OpenHelp,
+        label: "? help",
         line: FooterLine::Two,
     },
     Row {
@@ -157,15 +157,15 @@ pub const SHELL_ROWS: &[Row] = &[
         key: KeyMatch::Exact(Key::Ctrl('p')),
         when: &[],
         action: Action::OpenPalette,
-        label: "Ctrl+P/? commands",
-        line: FooterLine::Two,
+        label: "Ctrl+P commands",
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Inbox,
         key: KeyMatch::Exact(Key::Char('?')),
         when: &[],
-        action: Action::OpenPalette,
-        label: "Ctrl+P/? commands",
+        action: Action::OpenHelp,
+        label: "? help",
         line: FooterLine::Two,
     },
     Row {
@@ -274,6 +274,70 @@ pub const SHELL_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Palette,
+        key: KeyMatch::Exact(Key::Ctrl('d')),
+        when: &[],
+        action: Action::Quit,
+        label: "Ctrl+D exit",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Up),
+        when: &[],
+        action: Action::HelpUp,
+        label: "↑↓ scroll",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Down),
+        when: &[],
+        action: Action::HelpDown,
+        label: "↑↓ scroll",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::PageUp),
+        when: &[],
+        action: Action::HelpPageUp,
+        label: "PgUp/PgDn page",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::PageDown),
+        when: &[],
+        action: Action::HelpPageDown,
+        label: "PgUp/PgDn page",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Char('?')),
+        when: &[],
+        action: Action::Close,
+        label: "Esc/? close",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Esc),
+        when: &[],
+        action: Action::Close,
+        label: "Esc/? close",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Ctrl('c')),
+        when: &[],
+        action: Action::Close,
+        label: "Ctrl+C close",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Help,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
         action: Action::Quit,
@@ -651,6 +715,8 @@ pub enum Context {
     TooSmall,
     /// The chat pane's text entry and bot picker, on the chat tab.
     Chat,
+    /// The help panel, open.
+    Help,
 }
 
 /// A key after the event source maps it.
@@ -771,6 +837,16 @@ pub enum Action {
     Drill,
     /// Open the command palette.
     OpenPalette,
+    /// Open the help panel.
+    OpenHelp,
+    /// Scroll the help panel up one row.
+    HelpUp,
+    /// Scroll the help panel down one row.
+    HelpDown,
+    /// Scroll the help panel up one page.
+    HelpPageUp,
+    /// Scroll the help panel down one page.
+    HelpPageDown,
     /// Move the palette selection up one entry.
     PaletteUp,
     /// Move the palette selection down one entry.
@@ -907,11 +983,11 @@ pub fn row_holds(row: &Row, cond: &Cond) -> bool {
     row.when.iter().all(|when| when_holds(*when, cond))
 }
 
-/// The order a footer line keeps a label in: the exit key first, the palette key next, the other ways out, then the rest.
+/// The order a footer line keeps a label in: the exit key first, the help key next, the other ways out, then the rest.
 pub fn label_priority(row: &Row) -> u8 {
     match row.label {
         "Ctrl+D exit" => 1,
-        "Ctrl+P/? commands" | "? help" => 2,
+        "? help" => 2,
         _ => match row.action {
             Action::PaletteBack | Action::Close | Action::Quit => 3,
             _ => 4,
@@ -1286,7 +1362,7 @@ mod tests {
         assert!(row_holds(&open, &Cond::default()));
     }
 
-    /// Every row carries a label, and the shell's rows stay inside the four shell contexts.
+    /// Every row carries a label, and the shell's rows stay inside the five shell contexts.
     #[test]
     fn every_row_has_a_label() {
         for row in rows() {
@@ -1299,12 +1375,16 @@ mod tests {
             assert!(
                 matches!(
                     context,
-                    Context::Main | Context::Inbox | Context::Palette | Context::TooSmall
+                    Context::Main
+                        | Context::Inbox
+                        | Context::Palette
+                        | Context::TooSmall
+                        | Context::Help
                 ),
                 "shell row {key:?} sits in {context:?}"
             );
         }
-        assert_eq!(SHELL_ROWS.len(), 34);
+        assert_eq!(SHELL_ROWS.len(), 42);
     }
 
     /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.
@@ -1363,9 +1443,9 @@ mod tests {
         );
     }
 
-    /// Ctrl+P and the question mark open the palette from the main, the inbox and the chat stacks.
+    /// Ctrl+P opens the palette from the main, the inbox and the chat stacks, and the question mark opens help there.
     #[test]
-    fn ctrl_p_opens_palette() {
+    fn ctrl_p_opens_palette_and_question_mark_opens_help() {
         let cond = Cond::default();
         let stacks: [&[Context]; 3] = [
             &[Context::Main, Context::List],
@@ -1379,7 +1459,7 @@ mod tests {
             );
             assert_eq!(
                 resolve(stack, &Key::Char('?'), &cond),
-                Some(Action::OpenPalette)
+                Some(Action::OpenHelp)
             );
         }
     }

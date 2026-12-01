@@ -10,7 +10,7 @@
 
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
-use crate::keys::{self, Action, Cond, Context, Key};
+use crate::keys::{self, Action, Cond, Context, FooterLine, Key};
 use crate::model::{
     ActivityGroup, ActivityRow, ConversationSummary, InboxItem, ItemState, Role, Routine, RunState,
     StatusPayload, Transcript,
@@ -192,6 +192,13 @@ pub struct Palette {
     pub confirm: Option<(Verb, BotId)>,
 }
 
+/// The help panel's scroll, the first text row it draws.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Help {
+    /// The first text row the panel draws.
+    pub scroll: usize,
+}
+
 /// The send in flight: the bot it was addressed to, the text it carries, the hidden characters it
 /// removed and when it started.
 #[derive(Clone, Debug, PartialEq)]
@@ -318,6 +325,8 @@ pub struct State {
     pub overlay_view: OverlayView,
     /// The command palette, when open.
     pub palette: Option<Palette>,
+    /// The help panel, absent while it is closed.
+    pub help: Option<Help>,
     /// The row filter of each list tab.
     pub filters: RowFilters,
     /// What the status row draws, the newest failure or warning.
@@ -1157,8 +1166,8 @@ pub fn context_stack(state: &State) -> Vec<Context> {
     stack_with(state, state.palette.is_some())
 }
 
-/// The context stack, counting the palette as open or closed.
-fn stack_with(state: &State, palette_open: bool) -> Vec<Context> {
+/// The context stack, counting the palette and the help panel as open or closed.
+fn stack_of(state: &State, palette_open: bool, help_open: bool) -> Vec<Context> {
     if state.too_small() {
         return vec![Context::TooSmall];
     }
@@ -1168,6 +1177,9 @@ fn stack_with(state: &State, palette_open: bool) -> Vec<Context> {
     if palette_open {
         return vec![Context::Palette];
     }
+    if help_open {
+        return vec![Context::Help];
+    }
     match state.active_tab {
         Tab::Inbox => vec![Context::Inbox, Context::List],
         Tab::Activity | Tab::Routines => vec![Context::Main, Context::List],
@@ -1176,6 +1188,16 @@ fn stack_with(state: &State, palette_open: bool) -> Vec<Context> {
             ChatMode::Typing | ChatMode::Picking => vec![Context::Chat],
         },
     }
+}
+
+/// The context stack, counting the palette as open or closed.
+fn stack_with(state: &State, palette_open: bool) -> Vec<Context> {
+    stack_of(state, palette_open, state.help.is_some())
+}
+
+/// The context stack the help panel lists, the one it was opened from, with its own context left out.
+fn help_stack(state: &State) -> Vec<Context> {
+    stack_of(state, false, false)
 }
 
 /// The facts a row's conditions read.
@@ -1298,6 +1320,125 @@ pub fn palette_visible(state: &State) -> usize {
     state.body_rows().saturating_sub(4)
 }
 
+/// The labels one help group lists: the rows a stack and a set of facts bind, one footer line at a time, each label once.
+fn help_labels(stack: &[Context], facts: &[Cond]) -> Vec<&'static str> {
+    let mut labels: Vec<&'static str> = Vec::new();
+    for line in [FooterLine::One, FooterLine::Two, FooterLine::Help] {
+        for cond in facts {
+            for row in keys::rows() {
+                if row.line != line || !stack.contains(&row.context) || !keys::row_holds(row, cond)
+                {
+                    continue;
+                }
+                if labels.contains(&row.label) {
+                    continue;
+                }
+                labels.push(row.label);
+            }
+        }
+    }
+    labels
+}
+
+/// The groups the help panel lists, the context it was opened from first and then the modes that context draws beside it.
+pub fn help_groups(state: &State) -> Vec<(String, Vec<&'static str>)> {
+    let stack = help_stack(state);
+    let facts = cond_with(state, false);
+    let mut groups: Vec<(String, Vec<&'static str>)> =
+        vec![(String::new(), help_labels(&stack, &[facts]))];
+    // The ways out of the screen are named once, in the first group, so the groups below leave them out.
+    let exits = ["Ctrl+D exit", "Ctrl+L redraw", "Ctrl+Z suspend"];
+    // A mode group is drawn only where its keys bind, so the panel names no key the tab cannot reach.
+    if state.active_tab == Tab::Chat {
+        let typing = Cond {
+            chat_tab: true,
+            typing: true,
+            ..Cond::default()
+        };
+        let picking = Cond {
+            chat_tab: true,
+            picking: true,
+            ..Cond::default()
+        };
+        for (heading, facts) in [("Typing a message", typing), ("Choosing a bot", picking)] {
+            let labels = help_labels(&[Context::Chat], &[facts])
+                .into_iter()
+                .filter(|label| !exits.contains(label))
+                .collect();
+            groups.push((heading.to_string(), labels));
+        }
+    }
+    if state.active_tab == Tab::Inbox {
+        let list = Cond::default();
+        let options = Cond {
+            has_options: true,
+            ..Cond::default()
+        };
+        let typing = Cond {
+            typing: true,
+            ..Cond::default()
+        };
+        let labels = help_labels(&[Context::Overlay], &[list, options, typing])
+            .into_iter()
+            .filter(|label| !exits.contains(label))
+            .collect();
+        groups.push(("Answering a prompt".to_string(), labels));
+    }
+    let closed = Cond::default();
+    let confirming = Cond {
+        confirming: true,
+        ..Cond::default()
+    };
+    let labels = help_labels(&[Context::Palette], &[closed, confirming])
+        .into_iter()
+        .filter(|label| !exits.contains(label))
+        .collect();
+    groups.push(("Command menu".to_string(), labels));
+    groups
+}
+
+/// The help panel's title, the tab whose keys it lists.
+pub fn help_title(state: &State) -> String {
+    let tab = match state.active_tab {
+        Tab::Activity => "Activity",
+        Tab::Inbox => "Inbox",
+        Tab::Routines => "Routines",
+        Tab::Chat => "Chat",
+    };
+    format!("Keys \u{b7} {tab} tab")
+}
+
+/// The help panel's text rows at its inner width, a heading row before the labels each group lists.
+pub fn help_lines(state: &State) -> Vec<String> {
+    // The panel is the command palette's rectangle, less its two borders and its one padding column on each side.
+    let width = usize::from(state.size.cols)
+        .saturating_sub(2)
+        .min(100)
+        .saturating_sub(4);
+    // One cell holds a label at 24 columns, so a narrow panel still keeps one label per row.
+    let cells = (width.saturating_sub(2) / 24).max(1);
+    let mut rows: Vec<String> = Vec::new();
+    for (heading, labels) in help_groups(state) {
+        if !heading.is_empty() {
+            rows.push(heading);
+        }
+        for chunk in labels.chunks(cells) {
+            let mut row = String::from("  ");
+            for label in chunk {
+                row.push_str(label);
+                row.push_str(&" ".repeat(24usize.saturating_sub(UnicodeWidthStr::width(*label))));
+            }
+            rows.push(row.trim_end().to_string());
+        }
+    }
+    rows
+}
+
+/// The text rows the help panel draws at the state's size, the body less its two borders.
+pub fn help_visible(state: &State) -> usize {
+    state.body_rows().saturating_sub(2)
+}
+
 /// Routes one action to the arm that owns it.
 pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
     let chat = state.active_tab == Tab::Chat && state.overlay.is_none() && state.palette.is_none();
@@ -1307,6 +1448,11 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::PrevTab
         | Action::NextTab
         | Action::OpenPalette
+        | Action::OpenHelp
+        | Action::HelpUp
+        | Action::HelpDown
+        | Action::HelpPageUp
+        | Action::HelpPageDown
         | Action::PaletteUp
         | Action::PaletteDown
         | Action::PaletteType(_)
@@ -1315,7 +1461,8 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::PaletteConfirm
         | Action::PaletteBack => on_shell_action(state, action),
         Action::Close => {
-            if state.palette.is_some() {
+            // The panel draws over the palette, so the panel is the one a key closes first.
+            if state.help.is_some() || state.palette.is_some() {
                 on_shell_action(state, action)
             } else if state.overlay.is_some() {
                 on_overlay_action(state, action)
@@ -1650,7 +1797,20 @@ fn reconcile_picker(state: &mut State) {
     }
 }
 
-/// The shell's own actions: the tabs, the palette and the quit a palette entry can run.
+/// Moves the help panel's first row by one row or one page, kept between the first row and the last page.
+fn scroll_help(state: &mut State, up: bool, by: usize) {
+    // The text is read before the panel is borrowed, so the last page starts where a whole page still fits.
+    let last = help_lines(state).len().saturating_sub(help_visible(state));
+    if let Some(help) = state.help.as_mut() {
+        help.scroll = if up {
+            help.scroll.saturating_sub(by)
+        } else {
+            help.scroll.saturating_add(by).min(last)
+        };
+    }
+}
+
+/// The shell's own actions: the tabs, the palette, the help panel and the quit a palette entry can run.
 pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
     match action {
         Action::SelectTab(tab) => {
@@ -1670,6 +1830,26 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
         }
         Action::OpenPalette => {
             state.palette = Some(Palette::default());
+            Vec::new()
+        }
+        Action::OpenHelp => {
+            state.help = Some(Help::default());
+            Vec::new()
+        }
+        Action::HelpUp => {
+            scroll_help(state, true, 1);
+            Vec::new()
+        }
+        Action::HelpDown => {
+            scroll_help(state, false, 1);
+            Vec::new()
+        }
+        Action::HelpPageUp => {
+            scroll_help(state, true, help_visible(state));
+            Vec::new()
+        }
+        Action::HelpPageDown => {
+            scroll_help(state, false, help_visible(state));
             Vec::new()
         }
         Action::PaletteUp => {
@@ -1783,6 +1963,7 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
         }
         Action::Close => {
             state.palette = None;
+            state.help = None;
             Vec::new()
         }
         Action::Quit => vec![Effect::Quit { code: 0 }],
@@ -3943,7 +4124,7 @@ mod on_shell_action {
         }
     }
 
-    /// Ctrl+P and the question mark open the palette, Esc and Ctrl+C close it, and Ctrl+C quits once it is closed.
+    /// Ctrl+P opens the palette, Esc and Ctrl+C close it, and Ctrl+C quits once it is closed.
     #[test]
     fn palette_opens_and_closes() {
         let mut state = state_on(Tab::Activity);
@@ -3954,7 +4135,7 @@ mod on_shell_action {
         assert!(state.palette.is_none());
         assert!(effects.is_empty());
 
-        update(&mut state, Msg::Key(Key::Char('?')));
+        update(&mut state, Msg::Key(Key::Ctrl('p')));
         assert!(state.palette.is_some());
 
         let effects = update(&mut state, Msg::Key(Key::Ctrl('c')));

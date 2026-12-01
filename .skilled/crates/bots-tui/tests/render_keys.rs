@@ -14,7 +14,7 @@ use bots_tui::model::{
     RunState, StatusPayload, StatusRow,
 };
 use bots_tui::state::{
-    on_fetched, update, BotId, ChatMode, ChatSending, Command, Effect, FailKind, ItemId, Msg,
+    on_fetched, update, BotId, ChatMode, ChatSending, Command, Effect, FailKind, Help, ItemId, Msg,
     Overlay, Palette, Payload, Phase, Read, ReadError, Remote, Size, Source, State, StatusLine,
     Surface, Tab, Verb,
 };
@@ -161,7 +161,7 @@ const SHELL_80X24: [(usize, &str); 7] = [
         22,
         "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
     ),
-    (23, "Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit"),
+    (23, "? help · b bot · Ctrl+C exit · Ctrl+D exit"),
 ];
 
 /// The shell bands at 120x40, the same rows at the taller size.
@@ -172,7 +172,7 @@ const SHELL_120X40: [(usize, &str); 7] = [
     (36, ""),
     (37, ""),
     (38, "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type"),
-    (39, "Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit"),
+    (39, "? help · b bot · Ctrl+C exit · Ctrl+D exit"),
 ];
 
 /// Every row of the key table draws its label in the context it binds.
@@ -229,6 +229,11 @@ fn every_bound_label_is_drawn() {
                 } else {
                     ChatMode::Typing
                 };
+                (80, 24)
+            }
+            Context::Help => {
+                state.active_tab = Tab::Activity;
+                state.help = Some(Help::default());
                 (80, 24)
             }
             Context::Overlay => {
@@ -290,7 +295,7 @@ fn shell_snapshot_120x40() {
 
 /// The footer names the tab keys and the two quit keys on every tab that binds them.
 #[test]
-fn footer_names_alt_1_4_brackets_ctrl_p_ctrl_d() {
+fn footer_names_alt_1_4_brackets_help_ctrl_d() {
     for tab in [Tab::Activity, Tab::Inbox, Tab::Chat] {
         let state = State {
             active_tab: tab,
@@ -301,7 +306,7 @@ fn footer_names_alt_1_4_brackets_ctrl_p_ctrl_d() {
         for label in [
             "Alt+1..4 tabs",
             "[ ] cycle",
-            "Ctrl+P/? commands",
+            "? help",
             "Ctrl+C exit",
             "Ctrl+D exit",
         ] {
@@ -313,6 +318,86 @@ fn footer_names_alt_1_4_brackets_ctrl_p_ctrl_d() {
     }
 }
 
+/// The question mark opens the help panel on the Chat tab, Enter runs nothing there, and a second question mark closes it.
+#[test]
+fn ui_02_question_mark_on_chat_opens_help_and_a_second_closes_it() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+
+    assert!(press(&mut state, Key::Char('?')).is_empty());
+    assert!(
+        state.help.is_some(),
+        "the question mark opened no help panel"
+    );
+    assert!(
+        state.palette.is_none(),
+        "the question mark opened the command menu"
+    );
+    let drawn = draw(&state, 80, 24).join("\n");
+    for text in ["Keys \u{b7} Chat tab", "Enter type", "b bot"] {
+        assert!(
+            drawn.contains(text),
+            "the panel does not draw {text:?}:\n{drawn}"
+        );
+    }
+
+    assert!(press(&mut state, Key::Enter).is_empty());
+    assert!(state.help.is_some(), "Enter closed the panel");
+
+    assert!(press(&mut state, Key::Char('?')).is_empty());
+    assert!(
+        state.help.is_none(),
+        "a second question mark left the panel open"
+    );
+}
+
+/// The panel lists the command menu's keys on Activity, Esc closes it, and Ctrl+P still opens the menu.
+#[test]
+fn ui_02_help_lists_the_menu_and_esc_closes() {
+    let mut state = shell(80, 24);
+    assert!(press(&mut state, Key::Char('?')).is_empty());
+    let drawn = draw(&state, 80, 24).join("\n");
+    for text in ["Command menu", "Enter select"] {
+        assert!(
+            drawn.contains(text),
+            "the panel does not draw {text:?}:\n{drawn}"
+        );
+    }
+
+    assert!(press(&mut state, Key::Esc).is_empty());
+    assert!(state.help.is_none(), "Esc left the panel open");
+
+    press(&mut state, Key::Ctrl('p'));
+    assert!(state.palette.is_some(), "Ctrl+P opened no command menu");
+}
+
+/// A panel taller than the body hides rows and says how many, and the arrows move it one row at a time.
+#[test]
+fn ui_02_help_scrolls_when_it_does_not_fit() {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 12)
+    };
+    assert!(press(&mut state, Key::Char('?')).is_empty());
+    assert_eq!(state.help.as_ref().map(|help| help.scroll), Some(0));
+
+    let drawn = draw(&state, 80, 12);
+    let bottom = drawn
+        .iter()
+        .find(|row| row.contains('\u{2514}'))
+        .expect("the panel draws a bottom border");
+    assert!(
+        bottom.contains('\u{2193}'),
+        "the bottom border hides no row: {bottom:?}"
+    );
+
+    assert!(press(&mut state, Key::Down).is_empty());
+    assert_eq!(state.help.as_ref().map(|help| help.scroll), Some(1));
+}
+
 /// The chat tab draws its own two footer lines in each of its four modes, inside the footer width.
 #[test]
 fn chat_footer_draws_the_four_lines() {
@@ -321,7 +406,7 @@ fn chat_footer_draws_the_four_lines() {
             ChatMode::Main,
             None,
             "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
-            "Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit",
+            "? help · b bot · Ctrl+C exit · Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
@@ -382,7 +467,7 @@ fn ui_24_ctrl_d_exit_survives_a_narrow_footer() {
     assert!(narrow.contains("Ctrl+D exit"), "at 30 columns: {narrow:?}");
     assert_eq!(
         bots_tui::view::footer::key_line(&state, FooterLine::Two, 40),
-        "Ctrl+P/? commands \u{b7} b bot \u{b7} Ctrl+D exit"
+        "? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
     );
 
     let drawn = draw(&state, 30, 24);
@@ -764,7 +849,7 @@ fn palette_esc_closes() {
     press(&mut state, Key::Alt('1'));
     assert_eq!(state.active_tab, Tab::Activity);
 
-    press(&mut state, Key::Char('?'));
+    press(&mut state, Key::Ctrl('p'));
     assert!(state.palette.is_some());
     let effects = press(&mut state, Key::Ctrl('c'));
     assert!(state.palette.is_none());

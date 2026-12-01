@@ -117,7 +117,7 @@ Chat · hello
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -162,7 +162,7 @@ Chat · hello                                                            │Deta
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, empty
@@ -193,7 +193,7 @@ Chat · hello · 0 messages
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -238,7 +238,7 @@ Chat · hello · 0 messages                                               │Det
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, loaded
@@ -269,7 +269,7 @@ Chat · hello · 4 messages
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -314,7 +314,7 @@ Chat · hello · 4 messages                                               │Det
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, composing
@@ -497,7 +497,7 @@ Chat · hello · 6 messages
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -542,7 +542,7 @@ Chat · hello · 6 messages                                               │Det
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, parked with its item id
@@ -573,7 +573,7 @@ Chat · hello · 6 messages
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -618,7 +618,7 @@ Chat · hello · 6 messages                                               │Det
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, failed with its reason
@@ -649,7 +649,7 @@ Chat · hello · 6 messages
 ! 2 pending approvals · Alt+2 → inbox
 bots: chat --message exited 1: executor exited 1
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -694,7 +694,7 @@ Chat · hello · 6 messages                                               │Det
 ! 2 pending approvals · Alt+2 → inbox
 bots: chat --message exited 1: executor exited 1
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, redacted reply
@@ -725,7 +725,7 @@ Chat · hello · 6 messages
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -770,7 +770,7 @@ Chat · hello · 6 messages                                               │Det
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, unanswered message
@@ -801,7 +801,7 @@ Chat · hello · 5 messages
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -846,7 +846,7 @@ Chat · hello · 5 messages                                               │Det
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, stale with the rows kept
@@ -877,7 +877,7 @@ Chat · hello · 4 messages · stale 2m
 ! 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -922,7 +922,7 @@ Chat · hello · 4 messages · stale 2m                                    │De
 ! 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, load error with no rows
@@ -953,7 +953,7 @@ Chat · hello
 ! 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -998,7 +998,7 @@ Chat · hello                                                            │Deta
 ! 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit
+? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, bot picker

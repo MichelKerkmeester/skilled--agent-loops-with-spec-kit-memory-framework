@@ -144,7 +144,7 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
     }
 }
 
-/// Draws the seven bands, the overlay and the palette.
+/// Draws the seven bands, the overlay, the palette and the help panel.
 fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     let b = bands(area);
     draw_header(frame, b.header, state, theme);
@@ -163,6 +163,10 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     overlay::draw(frame, b.body, state, theme);
     if state.palette.is_some() {
         draw_palette(frame, b.body, state, theme);
+    }
+    // The panel draws over the palette, so the keys it lists never sit under another panel.
+    if state.help.is_some() {
+        draw_help(frame, b.body, state, theme);
     }
 }
 
@@ -351,6 +355,38 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
         ));
     }
     frame.render_widget(Paragraph::new(lines), inner);
+}
+
+/// Draws the help panel over the body, its border naming the tab and the rows it hides.
+pub fn draw_help(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
+    let rect = palette_rect(body);
+    // The body outside the panel draws blank, so no pane cell shows beside the panel.
+    frame.render_widget(Clear, body);
+    let lines = crate::state::help_lines(state);
+    let visible = crate::state::help_visible(state);
+    let scroll = state.help.as_ref().map_or(0, |help| help.scroll);
+    let start = scroll.min(lines.len());
+    let end = start.saturating_add(visible).min(lines.len());
+    let above = start;
+    let below = lines.len().saturating_sub(end);
+    let mut block = Block::bordered()
+        .title(format!(" {} ", crate::state::help_title(state)))
+        .padding(Padding::horizontal(1))
+        .style(Style::default().fg(theme.colors().text));
+    // A hidden row is counted on the border, so the panel says what it does not draw.
+    if above > 0 {
+        block = block.title_top(Line::from(format!(" \u{2191}{above} ")).right_aligned());
+    }
+    if below > 0 {
+        block = block.title_bottom(Line::from(format!(" \u{2193}{below} ")).right_aligned());
+    }
+    let inner = block.inner(rect);
+    frame.render_widget(block, rect);
+    let rows: Vec<Line> = lines[start..end]
+        .iter()
+        .map(|line| Line::from(crate::theme::printable(line)))
+        .collect();
+    frame.render_widget(Paragraph::new(rows), inner);
 }
 
 // ───────────────────────────────────────────────────────────────────

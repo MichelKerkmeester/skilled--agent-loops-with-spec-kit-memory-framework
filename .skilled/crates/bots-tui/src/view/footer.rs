@@ -229,13 +229,13 @@ mod tests {
         let activity = state_on(Tab::Activity);
         assert_eq!(
             key_line(&activity, FooterLine::Two, 80),
-            "Ctrl+P/? commands \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
+            "? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
         );
 
         let inbox = state_on(Tab::Inbox);
         assert_eq!(
             key_line(&inbox, FooterLine::Two, 80),
-            "Ctrl+P/? commands \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
+            "? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
         );
 
         let palette = State {
@@ -257,16 +257,11 @@ mod tests {
     fn key_line_drops_whole_labels() {
         let state = state_on(Tab::Activity);
         let line = |width: usize| key_line(&state, FooterLine::Two, width);
-        assert_eq!(line(10), "");
+        assert_eq!(line(10), "? help");
         assert_eq!(line(16), "Ctrl+D exit");
-        assert_eq!(line(24), "Ctrl+D exit");
-        assert_eq!(line(30), "Ctrl+C exit \u{b7} Ctrl+D exit");
-        assert_eq!(line(31), "Ctrl+P/? commands \u{b7} Ctrl+D exit");
-        assert_eq!(line(44), "Ctrl+P/? commands \u{b7} Ctrl+D exit");
-        assert_eq!(
-            line(45),
-            "Ctrl+P/? commands \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
-        );
+        assert_eq!(line(23), "? help \u{b7} Ctrl+D exit");
+        assert_eq!(line(33), "? help \u{b7} Ctrl+D exit");
+        assert_eq!(line(34), "? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit");
     }
 
     /// The status row draws the first stderr line only, with control characters made visible.
