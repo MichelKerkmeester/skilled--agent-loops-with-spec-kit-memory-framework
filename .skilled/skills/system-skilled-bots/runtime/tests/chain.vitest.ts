@@ -433,6 +433,18 @@ describe('WF-10 bounds', () => {
     expect(chainRequests(world)).toEqual([]);
     expect(readChainProgress(world.stateRoot, IDENTITY, 'pair', runId)).toBeNull();
   });
+
+  it('starts no chain from a chat message', () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'pair', PAIR);
+    const context: ChainContext = { checkoutRoot: world.checkoutRoot, stateRoot: world.stateRoot, identity: IDENTITY, approvedDigest: approvedOnly('pair', path) };
+    const chat = buildRequest({ workflowId: 'manual-ok', source: 'chat', eventId: 'm1', conversationId: 'c1', target: { identity: IDENTITY, path: world.checkoutRoot } });
+    if (!chat.ok) throw new Error(chat.reason);
+
+    expect(followChain(context, chat.value, 'run-chat')).toEqual([]);
+    expect(chainRequests(world)).toEqual([]);
+    expect(readChainProgress(world.stateRoot, IDENTITY, 'pair', 'run-chat')).toBeNull();
+  });
 });
 
 // ───────────────────────────────────────────────────────────────────
