@@ -24,6 +24,7 @@ Nothing here is a production entry point. Each consumer suite owns the assertion
 fixtures/
 ├── bots/                      # One folder per runner scenario, each with a BOT.md
 ├── channels/                  # Recorded platform replies for the chat transport tests
+├── channel-setup/             # Recorded provider replies for the channel setup probe
 ├── stub-executor/             # claude, codex, opencode and vibe stand-ins
 ├── naming-stub/               # Stand-ins for sk-git's worktree numbering script
 ├── drain-race-driver.cjs
@@ -89,6 +90,19 @@ fixtures/
 | `slack-` | Seven files: `auth.test`, `apps.connections.open`, Socket Mode frames, `chat.postMessage`, `channel_not_found`, `invalid_auth` and `ratelimited`. |
 | `telegram-` | Ten files: `getMe`, `getUpdates` with and without updates, `sendMessage`, `answerCallbackQuery`, `deleteWebhook`, bad request, conflict, too many requests and unauthorized. |
 | `whatsapp-` | Seven files: the Graph API send, a bad request, a rate limit and four webhook bodies for text, statuses, a failed status and another number. |
+
+### Setup Recordings
+
+`channel-setup.vitest.ts` is the only suite that reads these files. It resolves them through `FIXTURES`, which joins the test folder with `fixtures` and `channel-setup`. Each file holds one recorded provider reply as a status with its body, so a setup probe replays the provider's own bytes with no network call. Files are named `<platform>-<case>.json`.
+
+| File | What the file holds |
+|---|---|
+| `slack-auth-test.json` | `auth.test` accepted for the `skilled` user in team `Acme`. |
+| `slack-connections-open.json` | `apps.connections.open` returning a Socket Mode URL. |
+| `slack-invalid-auth.json` | `auth.test` answering `invalid_auth`, so the probe names both Slack secrets. |
+| `telegram-delete-webhook.json` | `deleteWebhook` accepted, so a rerun's webhook cleanup reads a success. |
+| `telegram-get-me.json` | `getMe` for a live bot whose username is `acme_bot`. |
+| `telegram-unauthorized.json` | A 401 `getMe` and `deleteWebhook`, so the probe names the token to replace. |
 
 ### Stand-ins and Drivers
 
