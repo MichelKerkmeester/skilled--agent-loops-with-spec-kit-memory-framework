@@ -112,7 +112,7 @@ const followers = new Set<number>();
  * @returns The child's exit code, its stdout and its stderr once it closed.
  */
 function startFollower(world: BotWorld, digest: string, runId: string, stepId: string, readyFile: string, startFile: string): Promise<{ code: number | null; stdout: string; stderr: string }> {
-  const args = [RACE_DRIVER, RUNTIME, world.checkoutRoot, world.stateRoot, IDENTITY, 'race', runId, stepId, digest, readyFile, startFile];
+  const args = [RACE_DRIVER, RUNTIME, world.checkoutRoot, world.stateRoot, IDENTITY, 'race', runId, stepId, digest, readyFile, startFile, String(process.pid)];
   const child = spawn(process.execPath, args, {
     cwd: world.checkoutRoot,
     env: world.env,
