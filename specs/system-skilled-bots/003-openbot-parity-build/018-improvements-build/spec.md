@@ -119,7 +119,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 | 7 | 007-channel-health/ | Kept-alive listeners with health, and the channel signals an operator lacks. Rows IO-13, IO-20, IO-10, IO-19 and IO-35 | Complete |
 | 8 | 008-record-provenance/ | Records name their surface, run, event and workflow, and runs and lost events get a verb. Rows IO-14, IO-15, WF-11, IO-22, IO-23, WF-14 and IO-34 | Complete |
 | 9 | 009-screen-commands/ | Palette verbs, list filters, a first-run page and a conversation picker. Rows IO-12, IO-25, IO-30 and IO-33, and eleven parity rows | Complete |
-| 10 | 010-event-intake/ | An operator-side loopback intake for ClickUp, GitHub and Linear events. Rows WF-09 and WF-18 | Pending |
+| 10 | 010-event-intake/ | An operator-side loopback intake for ClickUp, GitHub and Linear events. Rows WF-09 and WF-18 | Complete |
 | 11 | 011-declared-chain/ | The drain follows an approved chain under a stored hash and a step cap. Row WF-10 | Pending |
 | 12 | 012-channel-messages/ | The WhatsApp window, prompts edited in place and one Slack thread per run. Rows IO-28, IO-27 and IO-38 | Pending |
 | 13 | 013-grants-and-skills/ | An approved skill lands as a skill, and a bot-plus-kind grant that always expires. Rows IO-29 and IO-31, and the parity row UI-30 | Pending |

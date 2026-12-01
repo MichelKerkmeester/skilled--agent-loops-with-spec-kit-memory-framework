@@ -83,6 +83,7 @@ _memory:
 | Q049 | When Fable 5.2 is out of usage, Opus 5.5 high takes every review Fable held in the 018 build: pre-reviews, Z2 reviews and re-reviews. Its evidence row reads `opus \| high`, and every 018 child's review criterion accepts a `fable \| medium` or an `opus \| high` pass row. | The operator expects Fable usage to run out soon. Each 018 child goal greps its review evidence for a `fable \| medium \| pass` row, so a stand-in review would fail every close without the wider criterion. | 018 D5, the parent's Parallel units Review rule, and the review criterion in each 018 child goal | 018 `goal.md` D5 and D4, the parent `spec.md` Review bullet, the goals of 010 to 014, 016, 018 and 019 now; 004 to 009 at their own close |
 | Q050 | 018.010's D4 is amended: the seen marker is the replay defence for ClickUp only, whose event name and id both come from the signed body. GitHub's and Linear's delivery id and event name are unsigned headers, so the GitHub marker stops an honest redelivery and nothing more, and Linear's 60-second signed timestamp bounds its window. `github` may not join `EVENT_SOURCES` until its dedupe key includes a digest of the signed body. | 018.010's pre-review found D4's claim false for GitHub: anyone holding one signed delivery could resend it under a fresh delivery id. GitHub's docs confirm an honest redelivery keeps the same `X-GitHub-Delivery`. Nothing runs today, because only `clickup` is an event source. | 018.010 D4 and ADR-001 | 018.010 `spec.md` D4 and Out of Scope, `goal.md`, `plan.md`, ADR-001 and ADR-002 |
 | Q051 | A confirmed skill proposal whose name already exists under `.skilled/skills/` is refused with `skill-exists` before anything is written. The item stays open, so a reject still settles it. Bots can only add new skills, and changing an existing skill stays a manual edit. | 018.013's pre-review reproduced a confirm overwriting `sk-code/SKILL.md` with no copy kept, while the question read only "Propose skill sk-code?". | 018.013 D1 and its install path | 018.013 `decision-record.md`, `skill-proposal.ts` `readDraft` and `answerItem`'s refusal list |
+| Q052 | Each installed event-intake job binds its own port. `bots schedule install intake:<provider> --port <n>` records `port` in the install record and passes it to `bots intake listen`; a plain reinstall keeps the recorded port and a job with none takes 47800. A port outside 1024 to 65535, or `--port` on any other id, is refused `intake-port-invalid`. A port another installed intake job holds, or the Signal daemon's 8080 or the WhatsApp listener's 8787, is refused `intake-port-taken`, naming the holder. | 018.010's Z2 review found every installed intake job bound the fixed port 47800, so a second one on the same machine failed with EADDRINUSE and launchd restarted it every 60 seconds. The operator chose 'Port per install now' over documenting the one-job limit or carrying it to 016. The reserved 8080 and 8787 refusal followed from the r2 review, which found the clash check blind to the hub's own fixed-port jobs. | 018.010's install path and its intake job kind | 018.010 `installer.ts` (`intakePortHolder`, the reserved ports), `plist-render.ts`, `bots.cjs` `--port` parsing, `contracts/records.md` `port`, `contracts/refusals.md` both refusals, `schedule-lifecycle.md` |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1082,6 +1083,24 @@ Refuse existing names (Recommended) | Ask to replace, keep old
 Answer:
 ```text
 Refuse existing names (Recommended)
+```
+
+### Q052
+<!-- source: AskUserQuestion answer of 2026-12-01 on 018.010's fixed intake port -->
+
+Question:
+```text
+Every installed event-intake job (`bots intake listen`, run by launchd) binds the fixed port 47800. So one machine can run only one installed intake job: a second (ClickUp in another repo, or Linear beside ClickUp) fails with EADDRINUSE and launchd restarts it every 60 seconds. How should 018.010 handle this?
+```
+
+Options:
+```text
+Document the limit (Recommended) | Port per install now | Carry it to 016
+```
+
+Answer:
+```text
+Port per install now
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
