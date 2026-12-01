@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 9: nothing is built yet."
+description: "Phase 9 state: the crate wave is built, the surface tasks wait for the surface set."
 trigger_phrases:
   - "screen commands implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands"
-    last_updated_at: "2026-11-29T18:41:04Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017 and Depends on have merged"
+    last_updated_at: "2026-12-01T03:00:00Z"
+    last_updated_by: "018-009-unit-orchestrator"
+    recent_action: "Built and verified the crate wave T003 to T006 and T008"
+    next_safe_action: "Run the bots.cjs brief of T002, T007, Z1 and Z5 once the surface set reaches this unit"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-009-screen-commands"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 60
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 009-screen-commands |
-| **Status** | Draft |
+| **Status** | In Progress |
 | **Completed** | Not yet |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+The crate wave is built: the eleven parity rows, the command menu with the five operator verbs, the row filter, refresh and drill-in, the first-run page and the conversation list with its picker. The surface tasks wait for the surface set. The 018 plan unit wrote this folder's docs on 2026-11-29.
 
 ### Phase 9: screen-commands
 
@@ -77,6 +77,38 @@ Base: 9f9968b1d35a9b7af0361baeac409a0ca06cfa10
 T000 confirmed on 2026-11-30 that 018.017 (merge `aa8a3bbb016`) and 018.003 (merge `abbbca6e780`) are in this base, and that 016.004's key map still holds its Approved row. The Measured Behavior checks still show the gap. `rg -n 'label: "Enter' .skilled/crates/bots-tui/src/keys.rs` now prints seven lines, at 216, 292, 365, 389, 465, 489 and 553, because 018.003 added `Enter pick` to the overlay picker. No line binds `Enter` to a drill-in on Activity or Routines, no `io_` or `ui_` row test of this child exists in the crate, no `IO-33` describe exists in the runtime tests and V-012 prints `1`.
 
 Parked at open, with the merge that frees each: the crate wave T003 to T006 and T008 waits for 018.007. The `bots.cjs` brief of T002, the `cli-chat.vitest.ts` test that runs `bots.cjs`, T007, Z1 and Z5 wait for the surface set.
+
+### Crate wave
+
+018.007 merged into the integration head `77a99e0e7b2`, brought in as `c5b604803a4`, which freed the crate wave. It ran on cli-pi (`llmgateway/deepseek-v4.1-flash-1017`, thinking max) as the only executor, since Vibe is out of budget and cli-devin's daily quota is spent. Crate workers ran one at a time, because two workers compiling one source tree break each other's builds. Nineteen commits landed, from `81bf4ae9c7e` to `e911977d28e`: three for IO-12, two for IO-25, one for IO-30, three for IO-33 and one per parity row in the order of section 8 step 3: UI-02, UI-07, UI-17, UI-09, UI-26, UI-27, UI-32, UI-20 (the chat draft, then the typed answer), UI-19, UI-15 and UI-18. The picker needed one cli-pi retry, a short brief that made a bot row always land on the bot's own conversation.
+
+AUTO-DECISIONS made while briefing the wave, each where the specs left a choice open:
+
+| # | Decision | Why |
+|---|----------|-----|
+| 1 | `Enter` on a needs-you Activity row opens that bot's oldest open inbox item. On a routine it selects the routine's last run on Activity and reads it | The research names the drill-in targets but not what a row without one does. A done row and a routine with no last run do nothing |
+| 2 | The first-run page draws once a status read lands and names no bot, with three lines: the CLI answered, the index is built or how to build it, and no bot is installed with `/bots:create` | The page names what is present and what is missing, and each missing line carries the command that fills it |
+| 3 | The conversation list read is `bots chat --list --json --repo <repo> -- <bot>`, and its payload is `{"version":1,"botId":"<id>","conversations":[{"conversationId","lastMessageAt"}]}`, newest first | It matches `listConversations` in `conversation.ts`. The parked `bots.cjs` brief and T007's contract row must use the same argv and shape, and today's `bots.cjs` refuses `--json` without `--transcript`, so that brief must allow it |
+| 4 | The picker lists named conversations indented under their bot, and a bot row always returns to the bot's own conversation | The bot's own conversation is the bot row, so listing it again would draw two rows for one transcript |
+| 5 | `Ctrl+Z` raises `SIGSTOP` when the screen leads its own session and `SIGTSTP` otherwise | An orphaned process group drops `SIGTSTP`, so a session leader would never stop |
+| 6 | Footer label changes are copied into both crate design files and their packet copies in the same commit | CI keeps each pair byte-equal |
+
+### Deviations in the crate wave
+
+| # | Deviation | Evidence |
+|---|-----------|----------|
+| 1 | Workers changed test files and `view/footer.rs` test expectations outside their named lists where a footer string or a count moved | Each such edit only follows a changed label or row count, and the whole crate suite passed through the lock after each commit |
+| 2 | `pi-worker.sh` reported `outcome=failed` on runs that finished | Its `429` and `402` check matches test binary hashes in cargo output, such as `panes-f0429eac747875a7`. Each run was read and verified by hand. The launcher belongs to the top orchestrator and was not edited |
+| 3 | The IO-30 lines were aligned by removing one space after `bots CLI` | The briefed strings started that value one column right of the other two |
+| 4 | UI-17 ranks the five verbs ahead of `bot` when the filter is `bot` | Each verb's detail starts with the word `bots`, and the approved interaction spec ranks a label word match first in table order |
+
+Open items for the surface set and the review:
+
+- `.skilled/crates/bots-tui/README.md`, `tests/answer_flow/README.md` and `tests/chat/README.md` still describe the old palette, paste rule and test lists. T007 and Z1 own them.
+- `skilled-bot-status/references/terminal-screen.md`, `USER-GUIDE.md` and the 003 and 010 key-map files still print the old footer labels. Z1 owns them.
+- The "Palette and help, filtered" frame in `design/mockups.md` still draws the old filter line and entries. Only footer lines were in scope.
+- `Ctrl+L` and the resume after `Ctrl+Z` call ratatui's `Terminal::clear`, which asks the terminal for its cursor position first. A terminal that never answers leaves the repaint undone. The pseudo-terminal test answers the request as a real terminal does.
+- With a wrapped draft whose drawn row is exactly full, the composer hides the terminal cursor, as it did before the caret.
 
 ### Deviations
 
@@ -110,7 +142,13 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| Crate wave rows, run with the `ct` helper of tasks.md on `e911977d28e` | `io_12_` 3, `io_12_read` 1, `io_12_confirm_y` 1, `io_25_` 2, `io_25_refresh` 1, `io_25_drill` 1, `io_30_` 1, `io_33_` 3, `ui_02_` 1, `ui_07_` 1, `ui_17_` 1, `ui_09_` 1, `ui_26_` 1, `ui_27_` 2, `ui_32_` 2, `ui_20_` 2, `ui_15_` 1, `ui_18_` 1, `ui_19_` 2 |
+| `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` through `suite-lock.sh` | Exit 0, 10 suites ok: lib 168, answer_flow 37, chat 77, cli_client 15, end_to_end 5, panes 67, pty_smoke 5, render_keys 53. Baseline on `c5b604803a4`: lib 159, answer_flow 35, chat 61, cli_client 9, end_to_end 4, panes 58, pty_smoke 3, render_keys 23 |
+| `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D warnings` | Both exit 0 |
+| `npm test` through `suite-lock.sh` and `npm run typecheck` | 60 files and 1035 tests pass, typecheck exits 0, the same as the baseline on `c5b604803a4` |
+| Both design mockup pairs, crate copy against packet copy | `diff` prints nothing for either pair |
+| Revert proof per commit | Each crate commit was checked by undoing its core line in place and running its row filter, which failed, then restoring the file |
+| Remaining goal criteria and acceptance rows | Not run yet. T002's `bots.cjs` brief, T007, Z1, Z5 and the Z2 review wait for the surface set |
 <!-- /ANCHOR:verification -->
 
 ---
