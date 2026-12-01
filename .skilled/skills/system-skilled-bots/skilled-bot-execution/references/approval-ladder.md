@@ -7,7 +7,7 @@ trigger_phrases:
   - "grant scope"
 importance_tier: normal
 contextType: reference
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Bot Runs: The Approval Ladder
@@ -103,6 +103,6 @@ A bot may put one `[ACTION: <kind>]` token in its question, naming one of the se
 
 The token is a floor and never an override. The grant records the stricter of the declared kind and the kind the word lists find, where stricter means earlier in the order. `[ACTION: other]` on a question naming a delete records `delete`, so a declaration cannot lower a kind.
 
-A token naming a kind outside the seven fails the run `action-kind-invalid` and writes no item.
+Any token naming a kind outside the seven fails the run `action-kind-invalid` and writes no item, a later token as well as the first.
 
-A live standing grant for the bot and the question's kind answers at this rung for the operator, so the bot does not wait: the item is written answered `approve` by the operator who gave the grant, it names the grant in `grantId` and its resume is queued. Only a question with no options takes it, and only when its own words name exactly one kind, counting an inflected form such as `deletes` or `removing`, and that is the granted kind. A kind the bot's `[ACTION: <kind>]` declaration alone reached, or a question that also names a second kind, such as `Pay the invoice and delete the customer account?` under a `pay` grant, goes to the operator. The kind `other` never takes a grant. Section 6 gives how a grant is given.
+A live standing grant for the bot and the question's kind answers at this rung for the operator, so the bot does not wait: the item is written answered `approve` by the operator who gave the grant, it names the grant in `grantId` and its resume is queued. Only a question with no options takes it, and only when its own words name exactly one kind, counting an inflected form such as `deletes` or `removing`, and that is the granted kind, and every `[ACTION: <kind>]` token it carries names that kind too. A kind the bot's `[ACTION: <kind>]` declaration alone reached, or a question that also names a second kind, such as `Pay the invoice and delete the customer account?` under a `pay` grant, goes to the operator. The kind `other` never takes a grant. Section 6 gives how a grant is given.

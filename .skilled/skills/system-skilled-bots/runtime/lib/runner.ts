@@ -46,7 +46,7 @@ import {
   startHeartbeat,
   stopHeartbeat,
 } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
-import { classifyAction, clipAction, mentionedKinds, wordKind } from './action-kind.js';
+import { classifyAction, clipAction, declaredKinds, mentionedKinds, wordKind } from './action-kind.js';
 import { resolveActor } from './actor.js';
 import { decideApproval } from './approval-ladder.js';
 import { approveDefinition, checkApproval, digestOf } from './approval.js';
@@ -1652,8 +1652,13 @@ async function runSeeded(
         // question into a granted kind, and only when the words name that one kind alone, in any inflected form: a
         // question that also names another kind asks for an action the grant was never given for, so it goes to the operator.
         const named = mentionedKinds(signal.question);
+        // Every kind the bot declared must be the granted kind too, so a second token cannot ask for another action.
+        const declaredOnly = declaredKinds(signal.question).every((declared) => declared === classified.value);
         const checked =
-          (signal.options === null || signal.options.length === 0) && wordKind(signal.question) === classified.value && named.length === 1
+          (signal.options === null || signal.options.length === 0) &&
+          wordKind(signal.question) === classified.value &&
+          named.length === 1 &&
+          declaredOnly
             ? checkStandingGrant(context.stateRoot, context.identity, input.botId, classified.value, created)
             : { decision: decideApproval({ kind: classified.value }), grant: null };
         // A chat-started run names its conversation on the item, so the resumed answer is appended where the person asked.

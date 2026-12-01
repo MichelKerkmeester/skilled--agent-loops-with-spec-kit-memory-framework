@@ -17,6 +17,7 @@ import {
   ALL_ACTION_KINDS,
   classifyAction,
   clipAction,
+  declaredKinds,
   matchedKinds,
   mentionedKinds,
   stricterKind,
@@ -97,6 +98,16 @@ describe('the ACTION line', () => {
     }
 
     expect(stricterKind('post', 'pay')).toBe('pay');
+  });
+
+  it('checks every token, not only the first', () => {
+    expect(declaredKinds('Pay the invoice [ACTION: pay] and [ACTION: Delete ] it')).toEqual(['pay', 'delete']);
+    expect(declaredKinds('Pay the invoice')).toEqual([]);
+    expect(classifyAction('[ACTION: pay] Pay the invoice [ACTION: delete the customer account]')).toEqual({
+      ok: false,
+      reason: 'action-kind-invalid',
+      detail: 'delete the customer account',
+    });
   });
 });
 

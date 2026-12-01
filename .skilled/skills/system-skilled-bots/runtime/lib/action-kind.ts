@@ -148,6 +148,18 @@ export function wordKind(question: string): ActionKind {
 }
 
 /**
+ * Every kind the question declares, one per `[ACTION: <kind>]` token in the
+ * order written, trimmed and lower-cased, so a reader can check each token and
+ * not only the first.
+ *
+ * @param question - The question as the bot parked it.
+ * @returns The declared values, empty when the question carries no token.
+ */
+export function declaredKinds(question: string): string[] {
+  return [...question.matchAll(ACTION_TOKEN)].map((token) => (token[1] ?? '').trim().toLowerCase());
+}
+
+/**
  * Classify a parked question into the kind of action it asks for. Every token
  * is stripped before the scan, so a declaration's own words never feed the
  * word lists.
@@ -156,16 +168,11 @@ export function wordKind(question: string): ActionKind {
  * @returns The kind, or the refusal naming a declaration outside the seven.
  */
 export function classifyAction(question: string): Result<ActionKind> {
-  const tokens = [...question.matchAll(ACTION_TOKEN)];
-
-  let declared: ActionKind | null = null;
-  if (tokens.length > 0) {
-    const value = tokens[0][1].trim().toLowerCase();
-    if (!(ALL_ACTION_KINDS as readonly string[]).includes(value)) {
-      return { ok: false, reason: 'action-kind-invalid', detail: value.slice(0, DECLARED_DETAIL_MAX) };
-    }
-    declared = value as ActionKind;
-  }
+  const tokens = declaredKinds(question);
+  // Every token is checked, so a later token outside the seven is refused as the first one is.
+  const invalid = tokens.find((value) => !(ALL_ACTION_KINDS as readonly string[]).includes(value));
+  if (invalid !== undefined) return { ok: false, reason: 'action-kind-invalid', detail: invalid.slice(0, DECLARED_DETAIL_MAX) };
+  const declared: ActionKind | null = tokens.length > 0 ? (tokens[0] as ActionKind) : null;
 
   const classified = wordKind(question);
 

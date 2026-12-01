@@ -939,6 +939,32 @@ describe('IO-31 a live standing grant answers a parked question', () => {
     }
   }, 60_000);
 
+  it('leaves a question open whose second declaration names another kind', async () => {
+    const world = botWorld();
+    const question = 'Pay the invoice [ACTION: pay] and [ACTION: delete] it';
+    const kind = classifyAction(question);
+    if (!kind.ok) throw new Error(kind.reason);
+    expect(kind.value).toBe('pay');
+    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'manual-ok', kind: 'pay', grantedBy: 'ada', hours: 1 });
+    if (!granted.ok) throw new Error(granted.reason);
+
+    const outcome = await runBot(world.input('manual-ok', { buildCommand: speak(`[NEEDS-DECISION] ${question}\n`) }));
+    expect(outcome.kind).toBe('awaiting-decision');
+    if (outcome.kind !== 'awaiting-decision') throw new Error('expected a parked run');
+    const parked = readNeedsYouItem(world.stateRoot, IDENTITY, outcome.itemId);
+    if (!parked.ok) throw new Error(parked.reason);
+    expect(parked.value.answer).toBeNull();
+    expect(parked.value.resumeRequestId).toBeNull();
+
+    // A later token outside the seven kinds fails the run as a first one does, so it parks nothing to grant.
+    const invalidWorld = botWorld();
+    const invalidGrant = writeStandingGrant(invalidWorld.stateRoot, IDENTITY, { botId: 'manual-ok', kind: 'pay', grantedBy: 'ada', hours: 1 });
+    if (!invalidGrant.ok) throw new Error(invalidGrant.reason);
+    const invalid = await runBot(invalidWorld.input('manual-ok', { buildCommand: speak('[NEEDS-DECISION] [ACTION: pay] Pay the invoice [ACTION: delete the customer account]\n') }));
+    expect(invalid).toMatchObject({ kind: 'failed', reason: 'action-kind-invalid', class: 'author' });
+    expect(readdirSync(identityStatePaths(invalidWorld.stateRoot, IDENTITY).needsYou)).toEqual([]);
+  }, 30_000);
+
   it('leaves a choice question open even for a live grant on its kind', async () => {
     const world = botWorld();
     writeBot(world, 'grant-choice', grantBot('grant-choice', ['email it', 'hold it']));
