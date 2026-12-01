@@ -61,6 +61,15 @@ export type TunnelKind = 'quick' | 'named' | 'own';
 /** The name a named tunnel carries, so the callback URL a provider was given survives a restart. */
 export const TUNNEL_NAME = 'skilled-bots';
 
+/**
+ * The shape `--hostname` accepts: a host name with an optional port.
+ *
+ * A value that fails it is refused before any step runs, because a host with a
+ * space or a scheme reaches a fetch as an unparseable URL, and that error
+ * quotes the whole address the verify token travels in.
+ */
+export const HOSTNAME_PATTERN = /^[A-Za-z0-9.-]+(:[0-9]{1,5})?$/;
+
 /** How long the link step waits between polls, so a code is checked twice a minute without a busy loop. */
 export const LINK_POLL_MS = 2_000;
 
@@ -493,9 +502,16 @@ function tunnelStep(options: ChannelSetupOptions): SetupStep {
  *
  * The line carries the address without its query, because the query is where
  * the verify token travels and the operator reads the address to fix instead
- * of a value that is already stored.
+ * of a value that is already stored. A fetch that throws quotes the whole URL
+ * it was given, so the message keeps its reason and loses every copy of the
+ * address and of the token the address carried.
  */
-async function answerHandshake(options: ChannelSetupOptions, url: string, challenge: string): Promise<string | null> {
+async function answerHandshake(
+  options: ChannelSetupOptions,
+  url: string,
+  challenge: string,
+  token: string,
+): Promise<string | null> {
   const shown = url.split('?')[0];
   try {
     const response = await options.host.fetch(url, { method: 'GET' });
@@ -503,7 +519,14 @@ async function answerHandshake(options: ChannelSetupOptions, url: string, challe
     const body = await response.text();
     return body === challenge ? null : `bots: whatsapp handshake failed at ${shown}: HTTP ${response.status}`;
   } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
+    const message = error instanceof Error ? error.message : String(error);
+    const reason = message
+      .split(url)
+      .join(shown)
+      .split(token)
+      .join('<verify token>')
+      .split(encodeURIComponent(token))
+      .join('<verify token>');
     return `bots: whatsapp handshake failed at ${shown}: ${reason}`;
   }
 }
@@ -541,7 +564,7 @@ function handshakeStep(options: ChannelSetupOptions, base: string): SetupStep {
       const query = `/?hub.mode=subscribe&hub.verify_token=${encodeURIComponent(token.value)}&hub.challenge=${challenge}`;
       const local = `${WHATSAPP_LOCAL_URL}${query}`;
       for (const url of publicHost === null ? [local] : [local, `https://${publicHost}${query}`]) {
-        const miss = await answerHandshake(options, url, challenge);
+        const miss = await answerHandshake(options, url, challenge, token.value);
         if (miss !== null) {
           options.io.out(miss);
           return { state: 'failed', detail: miss };
@@ -854,15 +877,22 @@ function slackCreateLink(): string | null {
 /**
  * Take one channel from nothing to a linked chat.
  *
- * The manual half is printed once, before the first change, so the operator
- * can do the part only they can do while setup waits. Then the steps run in
- * order and stop at the first one that needs the operator. The next run checks
- * every step again and resumes there.
+ * A `--hostname` this run cannot fetch against is refused first, so a typo
+ * costs one line instead of the steps a partial run would have changed. The
+ * manual half is printed once, before the first change, so the operator can do
+ * the part only they can do while setup waits. Then the steps run in order and
+ * stop at the first one that needs the operator. The next run checks every
+ * step again and resumes there.
  *
  * @param options - The channel, the identity, the terminal and the host.
  * @returns Done once every step settled, else the step that stopped the run.
  */
 export async function setupChannel(options: ChannelSetupOptions): Promise<RunOutcome> {
+  if (typeof options.hostname === 'string' && !HOSTNAME_PATTERN.test(options.hostname)) {
+    options.io.out('bots: hostname-invalid: --hostname takes a host name such as bots.example.com, nothing changed');
+    return { kind: 'failed', step: 'hostname', detail: 'hostname-invalid' };
+  }
+
   const steps = channelSteps(options);
   const scope = channelScope(options.channel);
   const checked = await checkSteps({

@@ -8,7 +8,7 @@
 // straight off disk, because the setup text an operator pastes comes from
 // these files and nothing else.
 
-import { chmodSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -648,6 +648,37 @@ describe('CS-11 no secret outside the vault', () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  it('keeps the verify token out of a handshake error', async () => {
+    const verifyToken = 'ab'.repeat(32);
+    const world = setupWorld('whatsapp', { tunnel: 'own', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true];
+    // A fetch that refuses an address describes the whole URL it was given, which is where the verify token travels.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787')) throw new TypeError(`Failed to parse URL from ${url}`);
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'handshake' });
+    expect(world.out.filter((line) => line.includes(verifyToken))).toHaveLength(1);
+    expect(readFileSync(setupFile(world.stateRoot, world.options.identity), 'utf8')).not.toContain(verifyToken);
+  });
+
+  it('refuses a malformed hostname before any step runs', async () => {
+    const world = setupWorld('whatsapp', { hostname: 'bad host' });
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'hostname' });
+    expect(world.prompts).toEqual([]);
+    expect(world.confirms).toEqual([]);
+    expect(existsSync(setupFile(world.stateRoot, world.options.identity))).toBe(false);
   });
 });
 
