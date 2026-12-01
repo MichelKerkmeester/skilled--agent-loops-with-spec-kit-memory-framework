@@ -646,7 +646,11 @@ export function installProposalDraft(input: {
       writeFileSync(temp, bytes);
       renameSync(temp, target);
     } catch (error: unknown) {
-      rmSync(temp, { force: true });
+      try {
+        rmSync(temp, { force: true });
+      } catch {
+        // The temp is never created when its folder could not be, so a failed cleanup changes nothing.
+      }
       return { ok: false, reason: 'skill-unwritten', detail: errorDetail(error) };
     }
     status = 'installed';

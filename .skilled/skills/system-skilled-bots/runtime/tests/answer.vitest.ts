@@ -6,7 +6,7 @@
 // item, and the item can expire.
 
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { userInfo } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -1022,5 +1022,29 @@ describe('IO-29 a confirmed skill proposal lands as a skill', () => {
     expect(stored.value.answer).toBeNull();
     expect(existsSync(proposalFile(world.stateRoot, IDENTITY, runId, 'answer'))).toBe(false);
     expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+  }, 60_000);
+
+  it('refuses a failed install and installs when the same confirm is sent again', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    const folder = join(world.skilledTree, '.skilled', 'skills', 'report');
+    const target = join(folder, 'SKILL.md');
+    const draft = readFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'));
+    // A regular file where the skill folder belongs, so the install cannot make that folder.
+    writeFileSync(folder, 'not a folder');
+
+    // The answer is written before the install runs, so a failed install refuses rather than throwing past the answer.
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toMatchObject({ ok: false, reason: 'skill-unwritten' });
+    expect(existsSync(target)).toBe(false);
+
+    rmSync(folder);
+    const again = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(again).toMatchObject({
+      ok: true,
+      value: { status: 'reviewed', kind: 'skill-proposal', installedSkill: { status: 'installed', name: 'report', path: target } },
+    });
+    expect(existsSync(target)).toBe(true);
+    expect(readFileSync(target).equals(draft)).toBe(true);
   }, 60_000);
 });
