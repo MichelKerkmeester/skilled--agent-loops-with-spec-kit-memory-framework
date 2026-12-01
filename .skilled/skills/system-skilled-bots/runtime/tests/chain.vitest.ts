@@ -6,8 +6,8 @@
 //
 
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -18,7 +18,7 @@ import { followChain } from '../lib/request-drain.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { buildRequest } from '../lib/request-record.js';
 import { newRunId } from '../lib/runner.js';
-import { readWorkflowApproval } from '../lib/state-root.js';
+import { readWorkflowApproval, workflowApprovalFile } from '../lib/state-root.js';
 import { drain, entries, queueOf, records } from './queue-support.js';
 import { botWorld, commitAll, IDENTITY, runCli, waitFor } from './runner-support.js';
 import { cleanupTemp, tempDir } from './support.js';
@@ -313,6 +313,36 @@ describe('WF-10 drift', () => {
 
     expect(chainRequests(drifted)).toEqual([]);
     expect(readWorkflowApproval(drifted.stateRoot, IDENTITY, 'pair')).toBe(first.value.digest);
+  });
+
+  it('keeps the approval owner-only in its own folder and reads a tampered one as unapproved', async () => {
+    const world = botWorld();
+    writeWorkflow(world, 'pair', PAIR);
+    const approval = approveWorkflow({ stateRoot: world.stateRoot, identity: IDENTITY, checkoutRoot: world.checkoutRoot, workflowId: 'pair' });
+    if (!approval.ok) throw new Error(approval.reason);
+
+    const file = workflowApprovalFile(world.stateRoot, IDENTITY, 'pair');
+    expect(file.endsWith(join('approvals', 'workflows', 'pair.json'))).toBe(true);
+    expect(statSync(file).mode & 0o777).toBe(0o600);
+    expect(statSync(dirname(file)).mode & 0o777).toBe(0o700);
+
+    const good = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    const tampered = [
+      '{"schemaVersion":1',
+      JSON.stringify({ ...good, workflowId: 'other' }),
+      JSON.stringify({ ...good, schemaVersion: 2 }),
+      JSON.stringify({ ...good, digest: 'sha256:abc' }),
+    ];
+    for (const [index, text] of tampered.entries()) {
+      writeFileSync(file, text);
+      expect(readWorkflowApproval(world.stateRoot, IDENTITY, 'pair')).toBeNull();
+      queueStepOne(world, `evt-${index}`);
+      const drained = await drain(world, { runBot: completed });
+      if (!drained.ok) throw new Error(drained.reason);
+      expect(chainRequests(world)).toEqual([]);
+    }
+
+    expect(approveWorkflow({ stateRoot: world.stateRoot, identity: IDENTITY, checkoutRoot: world.checkoutRoot, workflowId: '../x' })).toEqual({ ok: false, reason: 'workflow-id-invalid', detail: '../x' });
   });
 
   it('hashes the bytes it parsed and refuses a linked workflow file', () => {
