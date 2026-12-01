@@ -1017,6 +1017,61 @@ describe('CS-07 the tunnel plan names commands that work', () => {
     expect(plan.value).toContain('bots schedule install tunnel:whatsapp');
     expect(plan.value).toContain('bots enable tunnel:whatsapp');
   });
+
+  it('reads a quick tunnel from its install record when the step detail names none', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'quick' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true, true];
+
+    // A quick tunnel answers on loopback alone, so the handshake passes and the run stops at the link.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787')) throw new TypeError(`unexpected fetch: ${url}`);
+      world.fetchUrls.push(url.split('?')[0]);
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const first = await setupChannel(world.options);
+
+    expect(first).toMatchObject({ kind: 'waiting', step: 'link' });
+
+    // The job's own record is what a run that wrote no kind into the detail still leaves behind.
+    const label = buildTunnelLabel(world.options.identity, 'whatsapp');
+    if (!label.ok) throw new Error(label.reason);
+    const install = installFile(world.stateRoot, world.options.identity, 'tunnel.whatsapp');
+    mkdirSync(dirname(install), { recursive: true });
+    writeFileSync(
+      install,
+      JSON.stringify({ schemaVersion: 1, labels: [label.value], tunnel: { kind: 'quick' }, hold: null }),
+    );
+
+    // A detail that names no kind is what a record written before the detail carried one holds.
+    const recordPath = setupFile(world.stateRoot, world.options.identity);
+    const record = JSON.parse(readFileSync(recordPath, 'utf8')) as {
+      scopes: Record<string, { steps: Record<string, { detail: string | null }> }>;
+    };
+    const tunnel = record.scopes[channelScope('whatsapp')]?.steps['job:tunnel:whatsapp'];
+    if (tunnel === undefined) throw new Error('the run recorded no tunnel step');
+    tunnel.detail = null;
+    writeFileSync(recordPath, JSON.stringify(record));
+
+    const checked = await checkChannel({ ...world.options, tunnel: undefined, hostname: undefined });
+
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    expect(checked.value.rows.find((row) => row.id === 'job:tunnel:whatsapp')).toMatchObject({
+      state: 'done',
+      detail: 'quick tunnel',
+    });
+
+    // A flagless plan walks the quick tunnel the install record names, never the named default.
+    const plan = await planChannel({ ...world.options, tunnel: undefined, hostname: undefined });
+
+    expect(plan.ok).toBe(true);
+    if (!plan.ok) return;
+    expect(plan.value.filter((line) => line.includes('--tunnel named'))).toEqual([]);
+  });
 });
 
 describe('CS-11 no secret outside the vault', () => {
