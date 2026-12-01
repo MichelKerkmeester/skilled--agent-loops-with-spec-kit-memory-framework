@@ -66,6 +66,8 @@ export interface ChannelOutboundIntent {
   choices: string[] | null;
   /** Set on an edit intent: the platform message id the edit rewrites. Absent or null on every other kind. */
   editMessageId?: string | null;
+  /** Set on an edit intent: the line the rewrite ends with, kept apart from the prompt text so the transport rebuilds the prompt's last message before it adds the line. Absent or null on every other kind. */
+  editSuffix?: string | null;
   /** The platform id of the first message the same run posted in this chat, so a transport that threads a run posts under it. Absent or null when the message starts the run or belongs to none. */
   threadId?: string | null;
 }

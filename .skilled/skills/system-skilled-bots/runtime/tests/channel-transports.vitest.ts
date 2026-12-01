@@ -3275,3 +3275,97 @@ describe('IO-27 an edit with no message id reaches no platform', () => {
     expect(wire.calls).toHaveLength(0);
   }, 120_000);
 });
+
+describe('IO-27 a rewrite keeps the prompt and the whole answer line', () => {
+  it('slack keeps a short prompt whole', async () => {
+    const line = answeredPromptLine({ answer: 'YES', actor: 'ada', surface: 'terminal' });
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+
+    const wire = recordedFetch({
+      'chat.update': { body: { ok: true, channel: 'D07ADA0001', ts: '1764104760.000100' } },
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+    const result = await transport.send({
+      kind: 'edit',
+      idempotencyKey: 'edit-io27-fit',
+      conversationId: 'D07ADA0001',
+      text: 'Which channel?',
+      itemId: null,
+      choices: null,
+      editMessageId: '1764104760.000100',
+      editSuffix: line,
+    });
+    expect(result.ok).toBe(true);
+
+    const sent = wire.calls[0];
+    if (sent === undefined) throw new Error('the rewrite never reached the wire');
+
+    // A prompt under the cap keeps every character, and the line follows it after one blank line.
+    const expected = `Which channel?\n\n${line}`;
+    expect(sent.payload.text).toBe(expected);
+    // The one section block carries the same text, so the message shows what the fallback text says.
+    const blocks = sent.payload.blocks as Array<{ text: { text: string } }>;
+    expect(blocks[0]?.text.text).toBe(expected);
+  }, 120_000);
+
+  it('slack trims a near-cap prompt from its head and keeps the line', async () => {
+    const line = answeredPromptLine({ answer: 'YES', actor: 'ada', surface: 'terminal' });
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+
+    const wire = recordedFetch({
+      'chat.update': { body: { ok: true, channel: 'D07ADA0001', ts: '1764104760.000100' } },
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+    const result = await transport.send({
+      kind: 'edit',
+      idempotencyKey: 'edit-io27-fit',
+      conversationId: 'D07ADA0001',
+      text: 'p'.repeat(2990),
+      itemId: null,
+      choices: null,
+      editMessageId: '1764104760.000100',
+      editSuffix: line,
+    });
+    expect(result.ok).toBe(true);
+
+    const sent = wire.calls[0];
+    if (sent === undefined) throw new Error('the rewrite never reached the wire');
+
+    // The section cap is held by dropping code points from the prompt's head, so the line arrives whole.
+    expect(sent.payload.text).toBe(`${'p'.repeat(3000 - 2 - [...line].length)}\n\n${line}`);
+  }, 120_000);
+
+  it('telegram trims a near-cap prompt from its head and keeps the line', async () => {
+    const line = answeredPromptLine({ answer: 'YES', actor: 'ada', surface: 'terminal' });
+    const world = botWorld();
+    storeSecret(world.stateRoot, IDENTITY, 'telegram', 'test-telegram-token-io27-3');
+
+    const wire = recordedFetch({
+      editMessageText: { body: { ok: true, result: { message_id: 601 } } },
+    });
+    const transport = telegramTransport(world, IDENTITY, wire);
+
+    const result = await transport.send({
+      kind: 'edit',
+      idempotencyKey: 'edit-io27-fit',
+      conversationId: '81234567',
+      text: 'p'.repeat(4080),
+      itemId: null,
+      choices: null,
+      editMessageId: '601',
+      editSuffix: line,
+    });
+    expect(result.ok).toBe(true);
+
+    const sent = wire.calls[0];
+    if (sent === undefined) throw new Error('the rewrite never reached the wire');
+
+    // The byte cap is held by dropping bytes from the prompt's head, so the line arrives whole.
+    expect(sent.payload.text).toBe(`${'p'.repeat(4096 - 2 - Buffer.byteLength(line, 'utf8'))}\n\n${line}`);
+    expect(sent.payload.message_id).toBe(601);
+  }, 120_000);
+});

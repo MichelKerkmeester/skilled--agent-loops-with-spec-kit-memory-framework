@@ -65,6 +65,8 @@ export interface QueueEntry {
   threadRunId: string | null;
   /** Set on an edit entry: the platform message id the edit rewrites. Null on every other entry. */
   editMessageId: string | null;
+  /** Set on an edit entry: the line the rewrite ends with. Null on every other entry. */
+  editSuffix: string | null;
   /** The platform ids the send produced, written when the entry goes delivered and empty until then. */
   platformMessageIds: string[];
   state: QueueState;
@@ -234,12 +236,14 @@ export function readQueueEntry(stateRoot: string, identity: string, key: string)
   const runId = file.runId === undefined ? null : file.runId;
   const threadRunId = file.threadRunId === undefined ? null : file.threadRunId;
   const editMessageId = file.editMessageId === undefined ? null : file.editMessageId;
+  const editSuffix = file.editSuffix === undefined ? null : file.editSuffix;
   const platformMessageIds = file.platformMessageIds === undefined ? [] : file.platformMessageIds;
   const nextAttemptAt = file.nextAttemptAt === undefined ? null : file.nextAttemptAt;
   if (!isNullableString(itemId)
     || !isNullableString(runId)
     || !isNullableString(threadRunId)
     || !isNullableString(editMessageId)
+    || !isNullableString(editSuffix)
     || !isStringArray(platformMessageIds)
     || !isNullableString(nextAttemptAt)) return invalidEntry(key);
 
@@ -258,6 +262,7 @@ export function readQueueEntry(stateRoot: string, identity: string, key: string)
       runId,
       threadRunId,
       editMessageId,
+      editSuffix,
       platformMessageIds,
       state: state as QueueState,
       attempts,
@@ -319,6 +324,7 @@ export interface EnqueueInput {
   runId?: string | null;
   threadRunId?: string | null;
   editMessageId?: string | null;
+  editSuffix?: string | null;
   now?: Date;
 }
 
@@ -351,6 +357,7 @@ export function enqueueChannel(input: EnqueueInput): ChannelResult<{ created: bo
     runId: input.runId ?? null,
     threadRunId: input.threadRunId ?? null,
     editMessageId: input.editMessageId ?? null,
+    editSuffix: input.editSuffix ?? null,
     platformMessageIds: [],
     state: 'queued',
     attempts: 0,
@@ -756,6 +763,7 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
         itemId: kind === 'buttons' ? entry.itemId : null,
         choices: kind === 'buttons' ? choices : null,
         editMessageId: edit ? entry.editMessageId : null,
+        editSuffix: edit ? entry.editSuffix : null,
         threadId: edit ? null : threadOf(entry, listed),
       };
 

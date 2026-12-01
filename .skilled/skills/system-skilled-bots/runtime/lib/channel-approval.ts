@@ -400,9 +400,9 @@ export function countNotApprover(
  * Queue the rewrite of every delivered prompt of one answered item.
  *
  * Each chat that declares an edit and holds a delivered prompt of the item gets one edit entry.
- * It rewrites the message that carries the buttons, the prompt's last message, to the prompt's
- * text and the line that says who answered and how. The key names the item and the chat, so a
- * second call queues nothing.
+ * It rewrites the message that carries the buttons, the prompt's last message, so it ends with the
+ * line that says who answered and how, which travels apart from the prompt text. The key names the
+ * item and the chat, so a second call queues nothing.
  *
  * @returns How many edit entries this call created, or a named refusal.
  */
@@ -423,8 +423,9 @@ export function queuePromptEdit(input: { stateRoot: string; identity: string; it
       key: promptEditKey(entry.channel, entry.conversationId, input.itemId),
       channel: entry.channel,
       conversationId: entry.conversationId,
-      text: `${entry.text}\n\n${line}`,
+      text: entry.text,
       editMessageId: entry.platformMessageIds[entry.platformMessageIds.length - 1],
+      editSuffix: line,
       now: input.now,
     });
     if (!queued.ok) return { ok: false, reason: queued.reason, detail: queued.detail };

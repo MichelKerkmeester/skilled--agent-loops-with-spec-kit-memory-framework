@@ -241,6 +241,25 @@ export function splitUtf8Bytes(text: string, limit: number): string[] {
 }
 
 /**
+ * Join one message and the line that ends it within `limit` UTF-8 bytes.
+ *
+ * Code points are dropped from the start of the message and never from the line, so the line
+ * always arrives whole and no character is split.
+ */
+export function fitUtf8Head(message: string, suffix: string, limit: number): string {
+  const room = limit - Buffer.byteLength(suffix, 'utf8');
+  if (room <= 0) return suffix;
+  const points = [...message];
+  let bytes = Buffer.byteLength(message, 'utf8');
+  let start = 0;
+  while (bytes > room && start < points.length) {
+    bytes -= Buffer.byteLength(points[start], 'utf8');
+    start += 1;
+  }
+  return `${points.slice(start).join('')}${suffix}`;
+}
+
+/**
  * The label of each button a prompt draws.
  *
  * A yes and no prompt keeps the two words, because the words are the answer.
@@ -811,14 +830,17 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
     }
     const token = secret.value;
 
-    // An answered prompt is rewritten in place. The rewrite ends with the answer line, so its last cut is the part sent, and no keyboard goes with it.
+    // An answered prompt is rewritten in place: its last message ends with the answer line, and no keyboard goes with it.
     if (intent.kind === 'edit' && typeof intent.editMessageId === 'string') {
       const target = intent.editMessageId;
-      const cuts = splitUtf8Bytes(intent.text, TELEGRAM_CHUNK_BYTES);
+      // The prompt's last message is rebuilt with the cut its send used, then the answer line is added whole.
+      const chunks = splitUtf8Bytes(intent.text, TELEGRAM_CHUNK_BYTES);
+      const suffix = typeof intent.editSuffix === 'string' && intent.editSuffix !== '' ? `\n\n${intent.editSuffix}` : '';
+      const text = fitUtf8Head(chunks[chunks.length - 1], suffix, TELEGRAM_CHUNK_BYTES);
       const result = await call('editMessageText', token, {
         chat_id: intent.conversationId,
         message_id: Number(target),
-        text: cuts[cuts.length - 1],
+        text,
       });
       if (result.kind !== 'ok') return { ok: false, error: sendError(result, token, false, 'editMessageText') };
       return { ok: true, receipt: { platformMessageIds: [target], primaryPlatformMessageId: target } };

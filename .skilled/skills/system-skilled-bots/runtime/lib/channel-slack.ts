@@ -237,6 +237,30 @@ export function splitSlackText(escaped: string, limit: number): string[] {
   return chunks;
 }
 
+/**
+ * Join one escaped message and the escaped line that ends it within `limit` code points.
+ *
+ * Code points are dropped from the start of the message and never from the line, so the line
+ * always arrives whole. A cut that would land inside an entity moves past the entity's
+ * semicolon, because half an entity renders as literal text.
+ */
+export function fitSlackHead(message: string, suffix: string, limit: number): string {
+  const tail = [...suffix];
+  const room = limit - tail.length;
+  if (room <= 0) return tail.slice(0, Math.max(0, limit)).join('');
+  const head = [...message];
+  if (head.length <= room) return `${message}${suffix}`;
+  let start = head.length - room;
+  for (let index = start - 1; index >= 0 && index >= start - 5; index -= 1) {
+    if (head[index] === ';') break;
+    if (head[index] !== '&') continue;
+    const end = entityEnd(head, index);
+    if (end >= start) start = end + 1;
+    break;
+  }
+  return `${head.slice(start).join('')}${suffix}`;
+}
+
 /** The label of each button a prompt draws, by the one rule the queue measures the cap against. */
 export function buttonLabels(choices: readonly string[]): string[] {
   return drawnButtonLabels(choices);
@@ -872,11 +896,18 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
     }
     const bot = secret.value;
 
-    // An answered prompt is rewritten in place. The rewrite ends with the answer line, so its last cut is the part sent, and the one section block replaces the buttons.
+    // An answered prompt is rewritten in place: its last message ends with the answer line, and the one section block replaces the buttons.
     if (intent.kind === 'edit' && typeof intent.editMessageId === 'string') {
       const target = intent.editMessageId;
-      const cuts = splitSlackText(escapeSlackText(intent.text), SLACK_SECTION_CHARS);
-      const cut = cuts[cuts.length - 1];
+      // The prompt's last message is rebuilt with the cuts its send used, the chunk cap and then the section cap a buttons message needs.
+      const chunks = splitSlackText(escapeSlackText(intent.text), SLACK_CHUNK_CHARS);
+      let last = chunks[chunks.length - 1];
+      if ([...last].length > SLACK_SECTION_CHARS) {
+        const pieces = splitSlackText(last, SLACK_SECTION_CHARS);
+        last = pieces[pieces.length - 1];
+      }
+      const suffix = typeof intent.editSuffix === 'string' && intent.editSuffix !== '' ? `\n\n${escapeSlackText(intent.editSuffix)}` : '';
+      const cut = fitSlackHead(last, suffix, SLACK_SECTION_CHARS);
       const result = await call('chat.update', bot, {
         channel: intent.conversationId,
         ts: target,
