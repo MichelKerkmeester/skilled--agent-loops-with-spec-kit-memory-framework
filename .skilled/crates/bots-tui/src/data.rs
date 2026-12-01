@@ -15,7 +15,7 @@ use std::sync::Arc;
 use std::thread::JoinHandle;
 
 use crate::cli::{self, Program};
-use crate::state::{BotId, Effect, FailKind, ItemId, Msg, ReadError, Scope, Surface};
+use crate::state::{BotId, Effect, FailKind, ItemId, Msg, ReadError, Scope, Surface, Verb};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
@@ -41,6 +41,13 @@ pub enum Job {
         text: String,
         /// The scope the answer carries.
         scope: Scope,
+    },
+    /// One operator verb on one bot, a write like the answer.
+    Verb {
+        /// The verb to run.
+        verb: Verb,
+        /// The bot the verb acts on.
+        bot: BotId,
     },
 }
 
@@ -119,6 +126,10 @@ impl Worker {
                 text: text.clone(),
                 scope: *scope,
             },
+            Effect::Verb { verb, bot } => Job::Verb {
+                verb: *verb,
+                bot: bot.clone(),
+            },
             Effect::ChatSend { .. } => return,
             Effect::Quit { .. } => return,
         };
@@ -146,7 +157,7 @@ impl Worker {
 ///
 /// One job runs at a time, so a reply always describes the state the next job
 /// starts from. Every waiting job moves into a local queue before the next one
-/// is picked, so an answer that arrived while a read ran is seen and taken
+/// is picked, so a write that arrived while a read ran is seen and taken
 /// ahead of the reads behind it.
 fn run(program: Program, jobs: Receiver<Job>, tx: Sender<Msg>, shutting_down: Arc<AtomicBool>) {
     let _guard = ThreadGuard::new(tx.clone(), "worker");
@@ -163,7 +174,7 @@ fn run(program: Program, jobs: Receiver<Job>, tx: Sender<Msg>, shutting_down: Ar
                 abandon(&program, queue);
                 return;
             }
-            let index = first_answer(&queue);
+            let index = first_write(&queue);
             if let Some(job) = queue.remove(index) {
                 run_job(&program, &tx, &shutting_down, job);
             }
@@ -179,11 +190,11 @@ fn drain_waiting(jobs: &Receiver<Job>, queue: &mut VecDeque<Job>) {
     }
 }
 
-/// The index of the first answer in the queue, or the front when none waits.
-fn first_answer(queue: &VecDeque<Job>) -> usize {
+/// The index of the first write in the queue, an answer or a verb, or the front when none waits.
+fn first_write(queue: &VecDeque<Job>) -> usize {
     queue
         .iter()
-        .position(|job| matches!(job, Job::Answer { .. }))
+        .position(|job| matches!(job, Job::Answer { .. } | Job::Verb { .. }))
         .unwrap_or(0)
 }
 
@@ -219,19 +230,29 @@ fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &AtomicBool, job:
                 outcome,
             });
         }
+        Job::Verb { verb, bot } => {
+            let outcome = cli::send_verb(program, verb, &bot, shutting_down);
+            let _ = tx.send(Msg::VerbSent { verb, bot, outcome });
+        }
     }
 }
 
-/// Ends the queue at quit: reads are dropped and answers are started detached.
+/// Ends the queue at quit: reads are dropped and writes, answers and verbs, are started detached.
 ///
-/// A detached answer is never waited for, because the write outlives the
+/// A detached write is never waited for, because the write outlives the
 /// screen and the quit path must not hold it open. A read that is already
 /// running is stopped by the flag the call watches, so nothing here waits on
 /// one either.
 fn abandon(program: &Program, queue: VecDeque<Job>) {
     for job in queue {
-        if let Job::Answer { id, text, scope } = job {
-            let _ = cli::answer_detached(program, &id, &text, scope);
+        match job {
+            Job::Answer { id, text, scope } => {
+                let _ = cli::answer_detached(program, &id, &text, scope);
+            }
+            Job::Verb { verb, bot } => {
+                let _ = cli::send_verb_detached(program, verb, &bot);
+            }
+            Job::Fetch { .. } => {}
         }
     }
 }

@@ -288,6 +288,8 @@ pub struct State {
     pub last_error: Option<StatusLine>,
     /// Items with an answer out and no reply back yet.
     pub pending_answers: Vec<ItemId>,
+    /// The operator verbs sent and not answered yet, oldest first.
+    pub pending_verbs: Vec<(Verb, BotId)>,
     /// Outcome words drawn on answered rows until a later inbox read.
     pub answered: Vec<AnsweredRow>,
     /// The checkout passed as `--repo`, which names this screen's own identity.
@@ -316,6 +318,8 @@ pub enum Source {
     Read(Surface),
     /// The one write.
     Answer,
+    /// An operator verb the command menu sent.
+    Verb,
     /// The chat pane's send.
     ChatSend,
     /// The loop's own message.
@@ -387,6 +391,15 @@ pub enum Msg {
         text: String,
         /// The scope the answer carried.
         scope: Scope,
+        /// The reply or the composed failure.
+        outcome: Result<AnswerOk, AnswerError>,
+    },
+    /// An operator verb's reply.
+    VerbSent {
+        /// The verb that was sent.
+        verb: Verb,
+        /// The bot it acted on.
+        bot: BotId,
         /// The reply or the composed failure.
         outcome: Result<AnswerOk, AnswerError>,
     },
@@ -512,6 +525,13 @@ pub enum Effect {
         text: String,
         /// The scope the answer carries.
         scope: Scope,
+    },
+    /// One operator verb on one bot, run on the write worker.
+    Verb {
+        /// The verb to send.
+        verb: Verb,
+        /// The bot it acts on.
+        bot: BotId,
     },
     /// One chat send, run on the chat worker.
     ChatSend {
@@ -762,6 +782,7 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             on_answered(state, id, text, scope, outcome);
             Vec::new()
         }
+        Msg::VerbSent { verb, bot, outcome } => on_verb_sent(state, verb, bot, outcome),
         Msg::ChatSent { bot, text, outcome } => on_chat_sent(state, bot, text, outcome),
         Msg::ThreadLost { .. } => vec![Effect::Quit { code: 1 }],
     }
@@ -982,6 +1003,50 @@ pub fn on_answered(
         }
     }
     overlay_on_answered(state, &id, &outcome);
+}
+
+/// Sends one operator verb on one bot and marks it pending, so its reply can be matched to it.
+pub fn send_verb(state: &mut State, verb: Verb, bot: BotId) -> Vec<Effect> {
+    state.pending_verbs.push((verb, bot.clone()));
+    vec![Effect::Verb { verb, bot }]
+}
+
+/// Takes one operator verb's reply: a refusal takes the status row and a landed verb reads again.
+pub fn on_verb_sent(
+    state: &mut State,
+    verb: Verb,
+    bot: BotId,
+    outcome: Result<AnswerOk, AnswerError>,
+) -> Vec<Effect> {
+    // One reply takes one pending entry, so two verbs on the same bot keep their own places.
+    if let Some(index) = state
+        .pending_verbs
+        .iter()
+        .position(|pending| pending.0 == verb && pending.1 == bot)
+    {
+        state.pending_verbs.remove(index);
+    }
+    match outcome {
+        Err(error) => {
+            state.last_error = Some(StatusLine {
+                source: Source::Verb,
+                text: error.line,
+            });
+            Vec::new()
+        }
+        Ok(ok) => {
+            if matches!(&state.last_error, Some(line) if line.source == Source::Verb) {
+                state.last_error = None;
+            }
+            if let Some(warning) = ok.warning {
+                state.last_error = Some(StatusLine {
+                    source: Source::Verb,
+                    text: warning,
+                });
+            }
+            refresh(state)
+        }
+    }
 }
 
 /// Turns one key press into the action it binds and applies it.
@@ -4557,5 +4622,92 @@ mod on_chat_action {
             update(&mut state, Msg::Key(Key::Down));
         }
         assert_eq!(state.chat_view.scroll_from_bottom, 0);
+    }
+}
+
+#[cfg(test)]
+mod verb_tests {
+    use super::*;
+
+    /// Sending a verb hands the worker one write and remembers it until its reply lands.
+    #[test]
+    fn io_12_send_verb_queues_one_write_and_marks_it_pending() {
+        let mut state = State::default();
+        let effects = send_verb(&mut state, Verb::Pause, BotId("digest".to_string()));
+        assert_eq!(
+            effects,
+            vec![Effect::Verb {
+                verb: Verb::Pause,
+                bot: BotId("digest".to_string()),
+            }]
+        );
+        assert_eq!(
+            state.pending_verbs,
+            vec![(Verb::Pause, BotId("digest".to_string()))]
+        );
+    }
+
+    /// A landed verb clears its pending entry, drops an old verb line and reads the tabs again.
+    #[test]
+    fn io_12_landed_verb_clears_pending_and_reads_again() {
+        let mut state = State {
+            pending_verbs: vec![(Verb::Pause, BotId("digest".to_string()))],
+            last_error: Some(StatusLine {
+                source: Source::Verb,
+                text: "old".to_string(),
+            }),
+            ..State::default()
+        };
+
+        let effects = update(
+            &mut state,
+            Msg::VerbSent {
+                verb: Verb::Pause,
+                bot: BotId("digest".to_string()),
+                outcome: Ok(AnswerOk { warning: None }),
+            },
+        );
+
+        assert!(
+            effects
+                .iter()
+                .any(|effect| matches!(effect, Effect::Fetch { .. })),
+            "{effects:?}"
+        );
+        assert!(state.pending_verbs.is_empty());
+        assert_eq!(state.last_error, None);
+    }
+
+    /// A refused verb draws its own line on the status row and asks for no read.
+    #[test]
+    fn io_12_refused_verb_draws_its_line_and_reads_nothing() {
+        let mut state = State {
+            pending_verbs: vec![(Verb::Pause, BotId("digest".to_string()))],
+            ..State::default()
+        };
+
+        let effects = update(
+            &mut state,
+            Msg::VerbSent {
+                verb: Verb::Pause,
+                bot: BotId("digest".to_string()),
+                outcome: Err(AnswerError {
+                    kind: FailKind::Exit(4),
+                    refusal: None,
+                    rerun: None,
+                    line: "bots: bot-disabled".to_string(),
+                }),
+            },
+        );
+
+        assert!(effects.is_empty(), "{effects:?}");
+        assert!(state.pending_verbs.is_empty());
+        assert_eq!(
+            state.last_error,
+            Some(StatusLine {
+                source: Source::Verb,
+                text: "bots: bot-disabled".to_string(),
+            })
+        );
     }
 }

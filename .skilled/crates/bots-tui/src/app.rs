@@ -119,7 +119,7 @@ impl<'t, B: Backend> App<'t, B> {
                     self.shutdown();
                     return Some(code);
                 }
-                Effect::Fetch { .. } | Effect::Answer { .. } => {
+                Effect::Fetch { .. } | Effect::Answer { .. } | Effect::Verb { .. } => {
                     if let Some(worker) = &self.worker {
                         worker.submit(&effect);
                     }
@@ -202,7 +202,8 @@ impl<'t, B: Backend> App<'t, B> {
         }
     }
 
-    /// Whether no read is out, no answer is waiting for its reply and no chat send is out.
+    /// Whether no read is out, no answer is waiting for its reply, no verb is waiting for its
+    /// reply and no chat send is out.
     fn idle(&self) -> bool {
         !self.state.status.in_flight
             && !self.state.activity.in_flight
@@ -211,6 +212,7 @@ impl<'t, B: Backend> App<'t, B> {
             && !self.state.chat.in_flight
             && self.state.chat_view.sending.is_none()
             && self.state.pending_answers.is_empty()
+            && self.state.pending_verbs.is_empty()
     }
 
     /// Draws one frame and reports a terminal that refused it.
