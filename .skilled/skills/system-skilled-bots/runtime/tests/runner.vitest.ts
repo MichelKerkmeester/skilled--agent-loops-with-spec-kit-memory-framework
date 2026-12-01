@@ -15,6 +15,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { buildExecutorDispatchEnv } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-audit.js';
 import { parseExecutorConfig } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
+import { classifyAction } from '../lib/action-kind.js';
 import { answerItem } from '../lib/answer.js';
 import {
   escapeRequestTags,
@@ -41,7 +42,7 @@ import { openResultLedger, sendResultEvent } from '../lib/result-ledger.js';
 import { EMPTY_ROUTINE_STATE, fatigueQuestion, readRoutineState, writeRoutineState } from '../lib/routine-state.js';
 import { setSecret } from '../lib/secrets.js';
 import { skillDigest, skillFile } from '../lib/skills.js';
-import { ensureIdentityState, identityStatePaths, receiptFolder, recordFile, sharedMemoryFile, sharedStatePaths } from '../lib/state-root.js';
+import { ensureIdentityState, identityStatePaths, receiptFolder, recordFile, sharedMemoryFile, sharedStatePaths, writeStandingGrant } from '../lib/state-root.js';
 import { readSwitch, setSwitch } from '../lib/switches.js';
 import { cleanupTemp, isolatedEnv, tempDir } from './support.js';
 import { approveBots, botWorld, filesUnder, FIXTURE_BOTS, IDENTITY, runCli, STUB_DIR, stubReceipt, stubRunCount, writeBot } from './runner-support.js';
@@ -755,6 +756,49 @@ describe('needs-you decisions', () => {
     // A run that resumed no granted item carries no grant key at all.
     expect(record(world, parked).request).not.toHaveProperty('grant');
   }, 30_000);
+});
+
+describe('IO-31 a live standing grant answers a parked question', () => {
+  it('settles the question approve by the granting operator and queues its resume', async () => {
+    const world = botWorld();
+    const kind = classifyAction('Merge the fix branch or open a PR?');
+    if (!kind.ok) throw new Error(kind.reason);
+    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'needs-decision', kind: kind.value, grantedBy: 'ada', hours: 1 });
+    if (!granted.ok) throw new Error(granted.reason);
+
+    const run = runCli(world, ['run', 'needs-decision']);
+    expect(run.status).toBe(EXIT_CODES.awaitingDecision);
+    const items = readdirSync(identityStatePaths(world.stateRoot, IDENTITY).needsYou);
+    expect(items).toHaveLength(1);
+    const itemId = (items[0] as string).replace(/\.json$/, '');
+    const parked = readNeedsYouItem(world.stateRoot, IDENTITY, itemId);
+    if (!parked.ok) throw new Error(parked.reason);
+    expect(parked.value.answer).toMatchObject({ text: 'approve', by: 'ada', scope: 'once' });
+    expect(parked.value.grants).toMatchObject({ kind: kind.value, scope: 'once', grantedBy: 'ada' });
+    const resumeRequestId = parked.value.resumeRequestId;
+    expect(typeof resumeRequestId).toBe('string');
+    expect(existsSync(join(identityStatePaths(world.stateRoot, IDENTITY).requests.inbox, `${String(resumeRequestId)}.json`))).toBe(true);
+  });
+
+  it('leaves the question open for a grant on another kind', async () => {
+    const world = botWorld();
+    const kind = classifyAction('Merge the fix branch or open a PR?');
+    if (!kind.ok) throw new Error(kind.reason);
+    const other = kind.value === 'send' ? 'post' : 'send';
+    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'needs-decision', kind: other, grantedBy: 'ada', hours: 1 });
+    if (!granted.ok) throw new Error(granted.reason);
+
+    const run = runCli(world, ['run', 'needs-decision']);
+    expect(run.status).toBe(EXIT_CODES.awaitingDecision);
+    const items = readdirSync(identityStatePaths(world.stateRoot, IDENTITY).needsYou);
+    expect(items).toHaveLength(1);
+    const itemId = (items[0] as string).replace(/\.json$/, '');
+    const parked = readNeedsYouItem(world.stateRoot, IDENTITY, itemId);
+    if (!parked.ok) throw new Error(parked.reason);
+    expect(parked.value.answer).toBeNull();
+    expect(parked.value.resumeRequestId).toBeNull();
+    expect(existsSync(join(identityStatePaths(world.stateRoot, IDENTITY).requests.inbox, `${itemId}.json`))).toBe(false);
+  });
 });
 
 describe('state the run cannot reach', () => {

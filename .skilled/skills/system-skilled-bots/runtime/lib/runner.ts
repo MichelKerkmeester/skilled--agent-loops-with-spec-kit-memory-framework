@@ -77,10 +77,11 @@ import { resolveIdentity } from './identity.js';
 import { checkoutBranch, createBotWorktree, finishBotWorktree, inspectWorktree, reopenBotWorktree } from './isolation.js';
 import { MEMORY_PROPOSALS_BOT_ID } from './label.js';
 import { botMemoryFile, collapseText, MEMORY_LIMITS, MEMORY_TYPES, readMemoryFile, renderMemoryBlock, sharedMemoryFile } from './memory.js';
-import { buildResumedPrompt, holdForBot, itemAwaitingResume, needsYouExpiry, needsYouState, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
+import { answerByGrant, buildResumedPrompt, checkStandingGrant, holdForBot, itemAwaitingResume, needsYouExpiry, needsYouState, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
 import { SCHEDULED_FIRE_ENV } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
+import { enqueueRequest } from './request-queue.js';
 import { openResultLedger, resultEventKey, sendResultEvent } from './result-ledger.js';
 import { disabledCause, evaluateFatigue, failureStreak, raiseFailureNotice, readRoutineState, recordLastRun, recordUntilOutcome, streakWasTold } from './routine-state.js';
 import { AWAITING_DECISION, readRunRecord, RESULT_EVENT_UNRECORDED, writeRunRecord } from './run-record.js';
@@ -1644,6 +1645,8 @@ async function runSeeded(
         observe(seed, 'action-kind', 'refused', { detail: classified.detail ?? null });
       } else {
         const created = new Date();
+        // The ladder reads the grant store first, so a live grant for this bot and kind answers for the operator.
+        const checked = checkStandingGrant(context.stateRoot, context.identity, input.botId, classified.value, created);
         // A chat-started run names its conversation on the item, so the resumed answer is appended where the person asked.
         const conversationId = request.kind === 'queued' || request.kind === 'resume' ? request.conversationId ?? null : null;
         const item: NeedsYouItem = {
@@ -1665,7 +1668,7 @@ async function runSeeded(
           grants: {
             kind: classified.value,
             action: clipAction(signal.question),
-            rung: decideApproval({ kind: classified.value }).rung,
+            rung: checked.decision.rung,
             scope: null,
             grantedBy: null,
             grantedAt: null,
@@ -1675,6 +1678,17 @@ async function runSeeded(
         const written = writeNeedsYouItem(context.stateRoot, item);
         if (written.ok) {
           writeGenerationStamp(context.stateRoot, context.identity);
+          if (checked.grant !== null) {
+            const granted = answerByGrant({
+              stateRoot: context.stateRoot,
+              item,
+              grant: checked.grant,
+              checkoutRoot: context.checkoutRoot,
+              enqueue: enqueueRequest,
+              now: created,
+            });
+            observe(seed, 'standing-grant', granted.ok ? 'applied' : 'refused', granted.ok ? { grantId: checked.grant.grantId } : { grantId: checked.grant.grantId, reason: granted.reason });
+          }
           exit = { reason: AWAITING_DECISION, class: 'operator', needsYouItemId: runId, refusal: null };
           result = { kind: 'awaiting-decision', runId, recordPath: null, itemId: runId };
         } else {

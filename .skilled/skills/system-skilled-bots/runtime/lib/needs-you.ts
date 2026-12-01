@@ -14,15 +14,19 @@ import { join } from 'node:path';
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
 import { ACTION_MAX, ALL_ACTION_KINDS } from './action-kind.js';
 import { ACTOR_PATTERN } from './actor.js';
-import { GRANT_RUNGS } from './approval-ladder.js';
+import { decideApproval, GRANT_RUNGS } from './approval-ladder.js';
 import { CHANNEL_NAMES } from './channel.js';
 import { IDENTITY_PATTERN } from './repo-config.js';
-import { ensureIdentityState, identityStatePaths, isSafeSegment, needsYouFile } from './state-root.js';
+import { ANSWER_SOURCE, buildRequest } from './request-record.js';
+import { ensureIdentityState, identityStatePaths, isSafeSegment, needsYouFile, readLiveGrant, writeGenerationStamp } from './state-root.js';
 
 import type { ActionKind } from './action-kind.js';
-import type { GrantRung } from './approval-ladder.js';
+import type { ApprovalDecision, GrantRung } from './approval-ladder.js';
 import type { ChannelName } from './channel.js';
 import type { Result } from './repo-config.js';
+import type { QueuedRequest } from './request-record.js';
+import type { EnqueueResult } from './request-queue.js';
+import type { StandingGrant } from './state-root.js';
 
 // ───────────────────────────────────────────────────────────────────
 // 1. TYPES
@@ -560,4 +564,56 @@ export function buildResumedPrompt(item: NeedsYouItem): Result<string> {
     lines.push('Continue the work from where that run stopped, following the answer.');
   }
   return { ok: true, value: lines.join('\n') };
+}
+
+/** What the ladder decided for one question, and the live grant that answered it, if one did. */
+export interface GrantCheck {
+  decision: ApprovalDecision;
+  grant: StandingGrant | null;
+}
+
+/**
+ * Ask the ladder about one question of one bot, reading the live standing
+ * grant for the question's kind first, so a grant stops the item asking.
+ *
+ * @returns The decision and the grant behind it, null when the bot asks.
+ */
+export function checkStandingGrant(stateRoot: string, identity: string, botId: string, kind: ActionKind, now: Date = new Date()): GrantCheck {
+  const grant = readLiveGrant(stateRoot, identity, botId, kind, now);
+  return { decision: decideApproval({ kind, grant }), grant };
+}
+
+/**
+ * Settle a question a live standing grant answers. The item is written
+ * answered `approve` by the operator who gave the grant, with scope once, and
+ * its resume is queued the way an operator's answer queues it, so the bot never
+ * waits on a question the operator already approved.
+ *
+ * @returns The answered item naming its resume request, or the write, request
+ *   or queue refusal. A refusal after the answer is written leaves the item
+ *   answered with no resume, which holds the bot until it is resolved.
+ */
+export function answerByGrant(input: {
+  stateRoot: string;
+  item: NeedsYouItem;
+  grant: StandingGrant;
+  checkoutRoot: string;
+  enqueue: (stateRoot: string, request: QueuedRequest) => Result<EnqueueResult>;
+  now?: Date;
+}): Result<NeedsYouItem> {
+  const now = input.now ?? new Date();
+  const answeredAt = now.toISOString();
+  const { item, grant } = input;
+  const answered: NeedsYouItem = { ...item, answer: { text: 'approve', answeredAt, by: grant.grantedBy, scope: 'once' }, grants: item.grants === undefined || item.grants === null ? null : { ...item.grants, scope: 'once', grantedBy: grant.grantedBy, grantedAt: answeredAt } };
+  const written = writeNeedsYouItem(input.stateRoot, answered);
+  if (!written.ok) return written;
+  const request = buildRequest({ kind: 'resume', workflowId: item.botId, source: ANSWER_SOURCE, eventId: item.id, origin: `standing grant ${grant.grantId} for needs-you item ${item.id}`, conversationId: item.conversationId ?? null, target: { identity: item.identity, path: input.checkoutRoot }, now });
+  if (!request.ok) return request;
+  const sent = input.enqueue(input.stateRoot, request.value);
+  if (!sent.ok) return sent;
+  const resumed: NeedsYouItem = { ...answered, resumeRequestId: sent.value.requestId };
+  const again = writeNeedsYouItem(input.stateRoot, resumed);
+  if (!again.ok) return again;
+  writeGenerationStamp(input.stateRoot, item.identity, now);
+  return { ok: true, value: resumed };
 }

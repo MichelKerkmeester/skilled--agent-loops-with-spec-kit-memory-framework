@@ -5,10 +5,10 @@
 // Proves the approval ladder asks at rung 1 or the bot fallback and that a
 // grant records only once or deny, with every matrix grant validating.
 
-import { readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import { ACTION_KINDS, ALL_ACTION_KINDS, classifyAction } from '../lib/action-kind.js';
 import {
@@ -21,12 +21,23 @@ import {
   grantScopeFor,
   isGrantScope,
 } from '../lib/approval-ladder.js';
-import { validateNeedsYouItem } from '../lib/needs-you.js';
-import { REAL_CHECKOUT } from './support.js';
+import {
+  answerByGrant,
+  checkStandingGrant,
+  itemAwaitingResume,
+  readNeedsYouItem,
+  validateNeedsYouItem,
+  writeNeedsYouItem,
+} from '../lib/needs-you.js';
+import { enqueueRequest } from '../lib/request-queue.js';
+import { grantFile, grantsFolder, readLiveGrant, writeStandingGrant } from '../lib/state-root.js';
+import { cleanupTemp, REAL_CHECKOUT, tempDir } from './support.js';
 
 import type { ActionKind } from '../lib/action-kind.js';
 import type { GrantScope } from '../lib/approval-ladder.js';
 import type { NeedsYouItem } from '../lib/needs-you.js';
+
+afterEach(cleanupTemp);
 
 const DESIGN = join(
   REAL_CHECKOUT,
@@ -74,6 +85,12 @@ const GOLDEN = JSON.parse(readFileSync(join(DESIGN, 'ladder-cases.json'), 'utf8'
 const ITEM = JSON.parse(readFileSync(join(DESIGN, 'item.with-grant.json'), 'utf8')) as NeedsYouItem;
 
 const ANSWERED_AT = '2026-11-25T21:13:10.000Z';
+
+/** The identity every grant test writes its state under. */
+const IDENTITY = 'acme/tool';
+
+/** The instant every grant test gives its grant at. */
+const T0 = new Date('2026-11-25T21:00:00.000Z');
 
 /** The item one matrix row builds, answered when the row names a scope. */
 function matrixItem(row: MatrixRow): NeedsYouItem {
@@ -190,5 +207,141 @@ describe('adversarial', () => {
       },
     });
     expect(valid.ok).toBe(true);
+  });
+});
+
+describe('IO-31 a one-hour send grant stops that bot asking about send until it ends', () => {
+  it('answers send for one hour and asks again at the hour', () => {
+    const root = tempDir();
+    const written = writeStandingGrant(root, IDENTITY, { botId: 'hello', kind: 'send', grantedBy: 'ada', hours: 1, now: T0 });
+    expect(written.ok).toBe(true);
+
+    const at = new Date(T0.getTime() + 10 * 60_000);
+    expect(checkStandingGrant(root, IDENTITY, 'hello', 'send', at).decision).toEqual({
+      asks: false,
+      rung: 'kind',
+      grantId: 'hello.send',
+    });
+
+    for (const [botId, kind] of [['digest', 'send'], ['hello', 'post']] as const) {
+      const check = checkStandingGrant(root, IDENTITY, botId, kind, at);
+      expect(check.decision.asks, `${botId} ${kind}`).toBe(true);
+      expect(check.grant, `${botId} ${kind}`).toBeNull();
+    }
+
+    for (const minutes of [60, 61]) {
+      const later = new Date(T0.getTime() + minutes * 60_000);
+      const check = checkStandingGrant(root, IDENTITY, 'hello', 'send', later);
+      expect(check.decision.asks, String(minutes)).toBe(true);
+      expect(check.grant, String(minutes)).toBeNull();
+    }
+
+    expect(decideApproval({ kind: 'send', grant: null })).toEqual({ asks: true, rung: 'kind' });
+    expect(decideApproval({ kind: 'other', grant: { grantId: 'x.other' } })).toEqual({
+      asks: false,
+      rung: 'kind',
+      grantId: 'x.other',
+    });
+  });
+});
+
+describe('IO-31 no grant exists without an expiry of 1 to 24 hours', () => {
+  it('refuses an expiry that is missing, below one hour or over the cap', () => {
+    const root = tempDir();
+    for (const hours of [undefined, null, 0, -1, 1.5]) {
+      const refused = writeStandingGrant(root, IDENTITY, { botId: 'hello', kind: 'send', grantedBy: 'ada', hours, now: T0 });
+      expect(refused, String(hours)).toEqual({ ok: false, reason: 'grant-expiry-required' });
+    }
+    for (const hours of [25, 48]) {
+      const refused = writeStandingGrant(root, IDENTITY, { botId: 'hello', kind: 'send', grantedBy: 'ada', hours, now: T0 });
+      expect(refused, String(hours)).toMatchObject({ ok: false, reason: 'grant-expiry-over-cap' });
+    }
+
+    const folder = grantsFolder(root, IDENTITY);
+    expect(!existsSync(folder) || readdirSync(folder).length === 0).toBe(true);
+
+    const day = writeStandingGrant(root, IDENTITY, { botId: 'hello', kind: 'send', grantedBy: 'ada', hours: 24, now: T0 });
+    expect(day.ok).toBe(true);
+    if (!day.ok) return;
+    expect(day.value.expiresAt).toBe(new Date(T0.getTime() + 24 * 3_600_000).toISOString());
+
+    const hour = writeStandingGrant(root, IDENTITY, { botId: 'digest', kind: 'send', grantedBy: 'ada', hours: 1, now: T0 });
+    expect(hour.ok).toBe(true);
+  });
+
+  it('reads no grant the writer would never write', () => {
+    const root = tempDir();
+    const path = grantFile(root, IDENTITY, 'hello.send');
+    mkdirSync(grantsFolder(root, IDENTITY), { recursive: true });
+    const at = new Date(T0.getTime() + 10 * 60_000);
+    const twoHours = new Date(T0.getTime() + 2 * 3_600_000).toISOString();
+    const pastCap = new Date(T0.getTime() + 25 * 3_600_000).toISOString();
+    const base = {
+      schemaVersion: 1,
+      grantId: 'hello.send',
+      botId: 'hello',
+      kind: 'send',
+      grantedBy: 'ada',
+      grantedAt: T0.toISOString(),
+    };
+    const cases = [
+      { name: 'an expiry past the cap', text: JSON.stringify({ ...base, expiresAt: pastCap }) },
+      { name: 'no expiry', text: JSON.stringify(base) },
+      { name: 'an expiry at the grant', text: JSON.stringify({ ...base, expiresAt: base.grantedAt }) },
+      { name: 'another bot', text: JSON.stringify({ ...base, botId: 'digest', expiresAt: twoHours }) },
+      { name: 'not JSON', text: '{not json' },
+    ];
+    for (const row of cases) {
+      writeFileSync(path, row.text);
+      expect(readLiveGrant(root, IDENTITY, 'hello', 'send', at), row.name).toBeNull();
+    }
+
+    writeFileSync(path, JSON.stringify({ ...base, expiresAt: twoHours }));
+    expect(readLiveGrant(root, IDENTITY, 'hello', 'send', at)).not.toBeNull();
+  });
+});
+
+describe('IO-31 a grant answers a parked question for the operator', () => {
+  it('answers the item and queues its resume', () => {
+    const root = tempDir();
+    const item: NeedsYouItem = {
+      ...ITEM,
+      identity: IDENTITY,
+      botId: 'hello',
+      answer: null,
+      resumeRequestId: null,
+      createdAt: T0.toISOString(),
+      expiresAt: new Date(T0.getTime() + 7 * 86_400_000).toISOString(),
+    };
+    const valid = validateNeedsYouItem(item);
+    if (!valid.ok) throw new Error(`item did not validate: ${valid.reason} ${valid.detail ?? ''}`);
+    const stored = writeNeedsYouItem(root, valid.value);
+    if (!stored.ok) throw new Error(`item was not written: ${stored.reason} ${stored.detail ?? ''}`);
+
+    const written = writeStandingGrant(root, IDENTITY, { botId: 'hello', kind: 'send', grantedBy: 'ada', hours: 1, now: T0 });
+    expect(written.ok).toBe(true);
+    const grant = readLiveGrant(root, IDENTITY, 'hello', 'send', new Date(T0.getTime() + 60_000));
+    expect(grant).not.toBeNull();
+    if (grant === null) return;
+
+    const answered = answerByGrant({
+      stateRoot: root,
+      item: valid.value,
+      grant,
+      checkoutRoot: root,
+      enqueue: enqueueRequest,
+      now: new Date(T0.getTime() + 60_000),
+    });
+    if (!answered.ok) throw new Error(`the grant did not answer the item: ${answered.reason} ${answered.detail ?? ''}`);
+    expect(answered.value.answer).toMatchObject({ text: 'approve', by: 'ada', scope: 'once' });
+    expect(typeof answered.value.resumeRequestId).toBe('string');
+
+    const read = readNeedsYouItem(root, IDENTITY, item.id);
+    if (!read.ok) throw new Error(`the answered item did not read: ${read.reason} ${read.detail ?? ''}`);
+    expect(read.value.answer).toMatchObject({ text: 'approve', by: 'ada', scope: 'once' });
+    expect(read.value.resumeRequestId).toBe(answered.value.resumeRequestId);
+
+    const waiting = itemAwaitingResume(root, IDENTITY, 'hello', new Date(T0.getTime() + 120_000));
+    expect(waiting?.id).toBe(item.id);
   });
 });

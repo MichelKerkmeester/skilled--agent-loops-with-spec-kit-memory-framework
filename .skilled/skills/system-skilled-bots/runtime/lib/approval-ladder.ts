@@ -7,8 +7,9 @@
 // extra vigilance. Only the first rung and the bot fallback are implemented,
 // because no store supplies a rule, an auto-review switch or an extra-vigilant
 // switch. Rungs 2 to 4 are not implemented, and this module never returns
-// them. A standing allow would attach to a kind and never to a phrase,
-// and none is recorded, so an answer grants once or deny. The module is pure,
+// them. A standing grant attaches to one bot and one kind, never to a phrase,
+// and the caller passes the live one it read, so this module still does no
+// I/O. An answer itself still records once or deny. The module is pure,
 // so it does no I/O and prints nothing.
 
 import type { ActionKind } from './action-kind.js';
@@ -52,20 +53,26 @@ export const NO_ANSWERS = ['deny', 'no', 'n', 'reject'] as const;
 // 3. DECISION
 // ───────────────────────────────────────────────────────────────────
 
-/** What the ladder decided: the bot asks, and the rung that made it ask. */
-export interface ApprovalDecision {
-  asks: true;
-  rung: 'kind' | 'bot';
-}
+/**
+ * What the ladder decided: the bot asks, at the rung that made it ask, or a
+ * live standing grant for its bot and kind answers for the operator.
+ */
+export type ApprovalDecision =
+  | { asks: true; rung: 'kind' | 'bot' }
+  | { asks: false; rung: 'kind'; grantId: string };
 
 /**
- * Decide why a bot asks before an action. The first answer wins, so a kind
- * other than `other` decides at rung 1 and never reaches a later rung.
+ * Decide why a bot asks before an action. The first answer wins, so a live
+ * standing grant answers at rung 1, and a kind other than `other` decides at
+ * rung 1 and never reaches a later rung.
  *
- * @param input - The kind of action the question names.
- * @returns The decision, always asking, at rung 1 or the bot fallback.
+ * @param input - The kind of action the question names, and the live standing
+ *   grant the caller read for the bot and that kind, or null when there is none.
+ * @returns The decision: asking at rung 1 or the bot fallback, or answered by the grant.
  */
-export function decideApproval(input: { kind: ActionKind }): ApprovalDecision {
+export function decideApproval(input: { kind: ActionKind; grant?: { grantId: string } | null }): ApprovalDecision {
+  // A grant names one bot and one kind, so it answers at the kind rung, before any later rung.
+  if (input.grant !== undefined && input.grant !== null) return { asks: false, rung: 'kind', grantId: input.grant.grantId };
   if (input.kind !== 'other') return { asks: true, rung: 'kind' };
   return { asks: true, rung: 'bot' };
 }
