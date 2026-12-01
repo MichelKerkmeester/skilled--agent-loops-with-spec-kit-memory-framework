@@ -11,7 +11,7 @@ _memory:
     last_updated_at: "2026-11-29T19:53:05Z"
     last_updated_by: "018-plan-writer"
     recent_action: "Met every completion criterion at the close"
-    next_safe_action: "Add the Fable medium re-review rows, then merge"
+    next_safe_action: "Merge the unit"
     blockers: []
     key_files: []
     session_dedup:
@@ -89,8 +89,8 @@ and findings belong here.
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup` prints `RESULT: PASSED (5/5 checks)` |
 | Depends on | Done | 018.017, 018.001, 018.002 and 018.007 have merged on base `77a99e0e7b2`. 018.012, 018.013 and 018.014 no longer gate this child |
 | Build | Done | T000 to T007 built and verified on 2026-12-01: every row test of CS-02 to CS-08, CS-10 and CS-11 passes, the suite runs 62 files and 1067 tests, the type check exits 0 and the playbook is 58/0. T008, T009, T010, Z1 and Z5 wait for the surface set after 018.008 merges. The pre-review's P1-1 to P1-4 and P2-7 to P2-16 were fixed on 2026-12-01, one commit each; the suite then ran 62 files and 1080 tests, exit 0. P2-5 and P2-6 wait on T008. On 2026-12-01, after 018.008 merged as `4706b2be8f8`, T008 to T010, Z1 and Z5 were built with P2-5, P2-6 and the hostname refusal in `--check` and the plan, one commit each; the suite ran 64 files and 1140 tests, exit 0, and the playbook is 58/0. Z2 to Z4 are open |
-| Review | Done | The pre-review and the Z2 round one ran on Opus 5.5 high under Q049, 4 P1 and 12 P2, then 13 P2. Round two ran on Fable 5.2 medium, 3 P2. Every finding is fixed in its own commit, and `evidence/review.md` holds 33 pass rows and no fail row. The re-review of the round two fixes adds its rows |
-| Acceptance criteria | Done | All 22 rows of `acceptance-criteria.md` read `Met`. At the close the suite through `suite-lock.sh` runs 64 files and 1153 tests after the round two fixes, exit 0, the type check exits 0, `cargo test --locked` exited 0 with 352 passed at the round one close and the playbook is 58/0 |
+| Review | Done | The pre-review and the Z2 round one ran on Opus 5.5 high under Q049, 4 P1 and 12 P2, then 13 P2. Round two ran on Fable 5.2 medium, 3 P2. The round three re-review on Fable 5.2 medium passed with 2 P2. Every finding is fixed in its own commit, and `evidence/review.md` holds 36 pass rows and no fail row |
+| Acceptance criteria | Done | All 22 rows of `acceptance-criteria.md` read `Met`. At the close the suite through `suite-lock.sh` runs 64 files and 1154 tests after the round three fixes, exit 0, the type check exits 0, `cargo test --locked` exited 0 with 352 passed at the round one close and the playbook is 58/0 |
 
 ### Deviations and findings
 

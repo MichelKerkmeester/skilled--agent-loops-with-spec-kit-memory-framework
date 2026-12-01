@@ -1,6 +1,6 @@
 # Review Record
 
-The pre-review and round one ran on Opus 5.5 high under operator decision Q049, because Fable was out when each was sent, and round two ran on Fable 5.2 medium. Each finding is fixed in its own commit, and each code or test fix carries a test that fails when the fix is reverted or its mutant is applied. The orchestrator ran every proof below and restored the file each time. The re-review of the round two fixes is still to come and adds its own rows.
+The pre-review and round one ran on Opus 5.5 high under operator decision Q049, because Fable was out when each was sent, and round two ran on Fable 5.2 medium. Each finding is fixed in its own commit, and each code or test fix carries a test that fails when the fix is reverted or its mutant is applied. The orchestrator ran every proof below and restored the file each time. The re-review of the round two fixes ran on Fable 5.2 medium and passed, and its two P2 are fixed in round three.
 
 ## Pre-review
 
@@ -58,3 +58,13 @@ The re-review of the round one fixes ran on Fable 5.2 medium. It read `git diff 
 | c1a13dc8982 | r2-2 P2: a host read back from the record skipped `HOSTNAME_PATTERN` | `CS-11 no secret outside the vault` case `reads no host with a slash back from the record` | Yes. Dropping the pattern test from the fill fails it with a fetch to `https://evil.example/x/` | fable | medium | pass |
 | c69fa38ceb8 | r2-3a P2: the install-record fallback for the tunnel kind had no test | `CS-07 the tunnel plan names commands that work` case `reads a quick tunnel from its install record when the step detail names none` | Yes. `const resolved = kind;` fails it on the row detail. Its plan assertion passes either way, because an installed job plans the schedule verbs whatever the kind | fable | medium | pass |
 | dd336abf5e0 | r2-3b P2: the value reset at `--` in the setup bar had no test | `CS-01 bar refuses every form inside a bot run` case `reads the leading words leniently`, the `--role --` assertion | Yes. Deleting `skipValue = false;` at `--` fails it with `expected null` | fable | medium | pass |
+
+## Round three
+
+The re-review of the round two fixes ran on Fable 5.2 medium. It read `git diff 9b51aff5bf3..0e1f70c1f00` and returned VERDICT pass with 2 P2 that do not block and no P0 or P1. All three round two fixes held under revert, its logging shims recorded 0 host calls and `npm test` passed 1153 tests with exit 0. The review is `.skilled/skills/.state/openbot-build/review-018-018-r3.md`. Both P2 are fixed below, and the coordinator checks their revert proof in place of another review.
+
+| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |
+|---|---|---|---|---|---|---|
+| 0e1f70c1f00 | Narrow re-review of the round two fixes, with 2 P2: a tunnel flag that contradicts the installed job stuck in the record, and the round two upkeep count was off by one | One fix per finding below | Yes | fable | medium | pass |
+| 7729ed46200 | r3-1 P2: the installed tunnel check wrote the run's `--tunnel` flag into the detail, so a rerun with named flags over a quick job sent later flagless runs to a host the job never serves | `CS-07 the tunnel plan names commands that work` case `keeps the installed quick kind when a rerun names another` | Yes. Putting back `tunnelDetail(kind, hostname)` in the installed branch fails it | fable | medium | pass |
+| 93e0ae8e417 | r3-2 P2: the round two section said the upkeep moved eight citations, and it moved nine | None, docs | Not applicable, docs. The sentence now reads "moved nine citations" | fable | medium | pass |

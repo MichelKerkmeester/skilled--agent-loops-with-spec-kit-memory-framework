@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Phase 18 complete: every task and every acceptance row is met, and the Fable medium re-review is to come."
+description: "Phase 18 complete: every task and every acceptance row is met, and the Fable medium re-review passed."
 trigger_phrases:
   - "channel setup implementation summary"
 importance_tier: "normal"
@@ -70,7 +70,7 @@ One command per channel takes an operator from nothing to a linked chat with a k
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Every task is built and verified. The pre-review and the Z2 round one ran on Opus 5.5 high under Q049 and round two on Fable 5.2 medium, and each of their findings is fixed in its own commit with its row in `evidence/review.md`. The re-review of the round two fixes is still to come.
+Every task is built and verified. The pre-review and the Z2 round one ran on Opus 5.5 high under Q049 and round two on Fable 5.2 medium, and each of their findings is fixed in its own commit with its row in `evidence/review.md`. The round three re-review on Fable 5.2 medium passed, and its two P2 are fixed.
 
 Base: 77a99e0e7b24fda54037d6903fb66bfc3f26ac33
 
@@ -145,6 +145,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Surface set, after 018.008 merged as `4706b2be8f8` | `vt cli-channel-setup.vitest.ts` prints `1` for `CS-01 bar`, `CS-01 no tty`, `CS-01 consent` and CS-09. The child-write loop prints `5`. The suite through `suite-lock.sh` runs 64 files and 1140 tests, exit 0, and the type check exits 0. The playbook validator prints `PASS` with `scenarios=58` and `violations=0`. `rg -c -F '[planned: channel-setup]'` over the architecture page and map prints nothing |
 | Close, after the round one fixes | Through `suite-lock.sh`: `npm test` exits 0 with 64 files and 1149 tests, `npm run typecheck` exits 0 and `cargo test --locked` exits 0 with 352 passed in 10 result lines. The playbook prints `PASS` with `scenarios=58` and `violations=0`. V-001 prints `5`, V-S4 prints `4`, every row filter prints `1`, `rows_tested` prints nothing, and all 22 acceptance rows read `Met` |
 | After the round two fixes | Through `suite-lock.sh`: `npm test` exits 0 with 64 files and 1153 tests and `npm run typecheck` exits 0. No Rust file changed, so cargo was not rerun. The revert proofs are in `evidence/review.md` |
+| After the round three fixes | Through `suite-lock.sh`: `npm test` exits 0 with 64 files and 1154 tests and `npm run typecheck` exits 0. No Rust file changed, so cargo was not rerun |
 <!-- /ANCHOR:verification -->
 
 ---
