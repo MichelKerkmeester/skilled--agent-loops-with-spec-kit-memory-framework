@@ -74,8 +74,8 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/012-channel-messages` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017, 018.007, 018.008 and 018.011 have not merged. 017 merged as `e96dc2fa237`. |
-| Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
+| Depends on | Partly met | 018.017, 018.007 and 018.008 merged before open. 018.011 holds only the surface files, so T005 and T006 wait for the surface set |
+| Build | In progress | T000 to T004 built and committed on base `384f58ee723`. Each row check passes, `npm test` 61 files and 1091 tests, typecheck exit 0, playbook 58 and 0, child-write bar 2. T005, T006, Z1 and Z5 wait for the surface set |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
 ### Deviations and findings
