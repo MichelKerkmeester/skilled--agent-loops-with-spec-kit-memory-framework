@@ -1437,4 +1437,32 @@ mod tests {
         }
         assert!(left.is_empty(), "{left:?}");
     }
+
+    /// A list payload that omits the version and carries an unknown key still parses, so a newer
+    /// bots build's extra field never blanks the picker. A payload with no conversations key
+    /// parses as an empty list, so a bot with no conversation still opens its picker.
+    #[test]
+    fn io_33_chat_list_tolerates_missing_and_unknown_keys() {
+        let bot = BotId("hello".to_string());
+        let payload = parse_conversations(
+            &bot,
+            r#"{"botId":"hello","extra":1,"conversations":[{"conversationId":"a"}]}"#,
+        )
+        .expect("the payload parses");
+        match payload {
+            Payload::Conversations(list) => {
+                assert_eq!(list.len(), 1);
+                assert_eq!(list[0].conversation_id, "a");
+                assert!(list[0].last_message_at.is_empty());
+            }
+            other => panic!("expected a conversation list, got {other:?}"),
+        }
+        // A payload with no conversations key is read as an empty list.
+        let empty = parse_conversations(&BotId("hello".to_string()), r#"{"botId":"hello"}"#)
+            .expect("the payload parses");
+        match empty {
+            Payload::Conversations(list) => assert!(list.is_empty(), "{list:?}"),
+            other => panic!("expected a conversation list, got {other:?}"),
+        }
+    }
 }

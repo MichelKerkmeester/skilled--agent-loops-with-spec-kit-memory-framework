@@ -5919,6 +5919,34 @@ mod conversation_tests {
         assert!(state.chat_view.conversations.is_empty());
         assert_eq!(state.chat_view.conversations_for, None);
     }
+
+    /// A refused list read draws its line and leaves the picker's rows as they were.
+    #[test]
+    fn io_33_a_refused_list_draws_its_line() {
+        let mut state = state_with_hello();
+        list_conversations(&mut state);
+        let rows = crate::state::picker_rows(&state);
+
+        let effects = on_conversations_listed(
+            &mut state,
+            BotId("hello".to_string()),
+            Err(ReadError {
+                kind: FailKind::Exit(2),
+                line: "bots: chat takes no --list".to_string(),
+            }),
+        );
+
+        assert!(effects.is_empty(), "{effects:?}");
+        assert_eq!(
+            state.last_error,
+            Some(StatusLine {
+                source: Source::Read(Surface::Chat),
+                text: "bots: chat takes no --list".to_string(),
+            })
+        );
+        assert!(!state.chat_view.listing);
+        assert_eq!(crate::state::picker_rows(&state), rows);
+    }
 }
 
 #[cfg(test)]
