@@ -135,7 +135,7 @@ An Opus high pre-review, standing in for Fable under Q049, returned revise with 
 | P2-10 the foreground listen dropped from the recipe | `ad4dadc37dd` | The recipe gate passes all six recipes |
 | P2-11 this summary | The commit that carries this table | `validate.sh --strict` |
 
-P1-4 parts 1 and 3 wait for the operator's ruling: the D4 amendment that GitHub's and Linear's event id and name headers are unsigned, and the rule that `github` may not join `EVENT_SOURCES` until its key includes a digest of the signed body. The provider facts G1 to L4 wait for the coordinator's check against the live docs.
+P1-4 parts 1 and 3 followed the operator's ruling Q050, "Amend D4, gate GitHub": D4 now names the replay defence per provider, and `github` may not join `EVENT_SOURCES` until its key includes a digest of the signed body. The coordinator checked the provider facts G1 to L4 against the live docs, and ADR-001 marks each row confirmed or unconfirmed. The ClickUp key already holds `webhook_id`: dropping it from the key fails `WF-09 clickup`.
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -149,12 +149,12 @@ P1-4 parts 1 and 3 wait for the operator's ruling: the D4 amendment that GitHub'
 | The listener binds 127.0.0.1 only | A public bind is out |
 | The intake is never a bot | `intake` joins `CHILD_REFUSED_VERBS`, and the bar is checked before the verb's own argument checks |
 | One adapter row per provider | The row holds the event name, event id, signature header, signed timestamp with tolerance and body limit, and the signature is checked over raw bytes |
-| Linear's tolerance is 60 seconds | ClickUp and GitHub sign no timestamp, so their seen marker is the replay defence |
+| Linear's tolerance is 60 seconds, and the replay defence is named per provider (Q050) | ClickUp's name and id come from the signed body, so its marker is the defence. GitHub's and Linear's id and name are unsigned headers, so GitHub's marker stops an honest redelivery only and Linear's signed timestamp bounds its window |
 | ClickUp's key is `<webhook_id>:<history_item_id>` | T001 reads GitHub's redelivery doc before the GitHub key is fixed |
 | The intake answers 2xx for a duplicate, a filtered event and a paused or disabled bot | None of the three is an error |
 | Prompt text goes through `renderEventFields` and the untrusted label | The label marks the event fields as untrusted |
 | `GET /healthz` answers 200 and `bots schedule install intake` reuses 007's kept-alive job | The `intake` job id is new, and 007's kept-alive job renderer renders it |
-| A prune removes only markers of sources that sign a timestamp, older than `retention.seenMarkerDays` | ClickUp and GitHub sign no timestamp, so their markers stay |
+| A prune removes only markers of sources that sign a timestamp, older than `retention.seenMarkerDays` | ClickUp and GitHub sign no timestamp, so their markers stay. `github` may not join `EVENT_SOURCES` until its key includes a digest of the signed body (Q050) |
 <!-- /ANCHOR:decisions -->
 
 ---

@@ -22,7 +22,7 @@ last_updated_by: "018-plan-writer"
 
 An operator has no way to turn a ClickUp, GitHub or Linear event into a bot run, and seen markers have no retention rule. This phase adds an operator-side loopback intake that verifies each provider signature over raw bytes, checks a signed timestamp where the provider sends one, dedupes on a domain-event key, filters and enqueues the matching bot. The proof is S1: every row of this phase has a named test and the WF-09 and WF-18 tests pass.
 
-**Key Decisions**: D1 loopback bind only, D2 intake is never a bot, D3 one adapter row per provider, D4 Linear tolerance 60 seconds, D5 ClickUp key from webhook and history, D6 2xx for duplicate and filtered, D7 untrusted label on prompt text, D8 healthz 200 and kept-alive job, D9 prune timestamp-signing sources only.
+**Key Decisions**: D1 loopback bind only, D2 intake is never a bot, D3 one adapter row per provider, D4 Linear tolerance 60 seconds and replay defence by provider, D5 ClickUp key from webhook and history, D6 2xx for duplicate and filtered, D7 untrusted label on prompt text, D8 healthz 200 and kept-alive job, D9 prune timestamp-signing sources only.
 
 **Critical Dependencies**: 018.017 and 018.001, both merged, and 018.006, 018.007 and 018.008, whose event start, kept-alive job and event key field this child builds on. 018.009 is file order only. It gates `bots.cjs` and `contracts/cli-json.md`, and not this child's start. 018.018 is file order only on `installer.ts`, `plist-render.ts`, `label.ts` and `state-root.ts`, and gates the briefs of T005 and T006 that write them.
 
@@ -116,7 +116,7 @@ bots: unknown verb: intake
 | D1 | The listener binds 127.0.0.1 only. A public bind is out |
 | D2 | The intake is never a bot. `intake` joins `CHILD_REFUSED_VERBS`, and the bar is checked before the verb's own argument checks |
 | D3 | One adapter row per provider: event name, event id, signature header, signed timestamp with tolerance, body limit. The signature is checked over raw bytes |
-| D4 | Linear's tolerance is 60 seconds. ClickUp and GitHub sign no timestamp, so their seen marker is the replay defence |
+| D4 | Linear's tolerance is 60 seconds. ClickUp's seen marker is the replay defence, because its event name and id both come from the signed body. GitHub's and Linear's delivery id and event name are unsigned headers, so GitHub's seen marker stops an honest redelivery and nothing more, and Linear's 60 second signed timestamp bounds its replay window. Amended by Q050 |
 | D5 | ClickUp's key is `<webhook_id>:<history_item_id>`. T001 reads GitHub's redelivery doc before the GitHub key is fixed |
 | D6 | The intake answers 2xx for a duplicate, a filtered event and a paused or disabled bot |
 | D7 | Prompt text goes through `renderEventFields` and the untrusted label |
@@ -130,6 +130,7 @@ bots: unknown verb: intake
 - Rows the other eighteen 018 children own
 - A public bind is out (D1)
 - The intake is never a bot (D2)
+- `github` may not join `EVENT_SOURCES` until its dedupe key includes a digest of the signed body (Q050). Until then a GitHub event is verified and answered as filtered
 
 ### Files to Change
 

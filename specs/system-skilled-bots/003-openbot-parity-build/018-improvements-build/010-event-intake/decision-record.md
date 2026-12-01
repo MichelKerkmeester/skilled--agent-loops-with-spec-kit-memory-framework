@@ -51,7 +51,7 @@ The intake serves three providers from one listener. It verifies each provider's
 ### Constraints
 
 - The build runs under a host-safety rule that bars every network call, so no provider page was fetched in this build.
-- The table records each provider's documented webhook contract as the orchestrator knows it, and it is marked inferred until a reviewer checks it against the live pages: ClickUp's webhook signature page, GitHub's "Validating webhook deliveries" and "Webhook events and payloads" delivery headers and its redelivery page and Linear's webhooks page.
+- The table recorded each provider's documented webhook contract as the orchestrator knew it. On 2026-12-01 the coordinator checked the facts against the live provider docs, and the confirmation table under the adapter table marks each one confirmed or unconfirmed. The workers stayed offline.
 <!-- /ANCHOR:adr-001-context -->
 
 ---
@@ -71,7 +71,24 @@ The intake serves three providers from one listener. It verifies each provider's
 
 The request's idempotency key is `<provider>:<event id>`, so a ClickUp key reads `clickup:<webhook_id>:<history_item_id>`. The prompt fields are top-level fields of the parsed body plus `event`, which holds the event name, and they reach the request prompt only through `renderEventFields`. GitHub documents a 25 MB payload cap, and the intake refuses anything over 1048576 bytes with HTTP 413, a deliberate tighter limit for a bot trigger.
 
-The table is inferred, not confirmed, until the five pages above are checked against it.
+Each fact below was checked by the coordinator against the live provider docs on 2026-12-01. A row marked unconfirmed stays inferred. The coordinator passed the page names and quotes, not full URLs, so the source names the host and page.
+
+| Fact | Status | Source and finding |
+|------|--------|--------------------|
+| G1 | Confirmed | docs.github.com, Best practices for using webhooks: "If you request a redelivery, the `X-GitHub-Delivery` header will be the same as in the original delivery." |
+| G2 | Confirmed | docs.github.com, Validating webhook deliveries: `X-Hub-Signature-256` is `sha256=` and an HMAC-SHA256 hex digest. The docs do not say lower case, and the adapter accepts either case |
+| G3 | Unconfirmed | The docs do not say whether the event name ever appears in the body |
+| G4 | Unconfirmed | The docs do not say whether a redelivery's body is byte-identical to the original |
+| C1 | Confirmed | ClickUp developer docs, webhook signature: `X-Signature` is the hex HMAC-SHA256 of the raw body |
+| C2 | Confirmed | ClickUp developer docs, webhooks: "If available, a `history_items` array will describe the event", and ClickUp's own idempotency key is `{{webhook_id}}:{{history_item_id}}`. The event id here holds both parts, and dropping `webhook_id` fails `WF-09 clickup` |
+| C3 | Unconfirmed | The docs do not say which events, such as `taskDeleted`, carry no `history_items` |
+| C4 | Unconfirmed | The docs do not state the retry policy or whether repeated 4xx answers suspend a webhook |
+| L1 | Confirmed | Linear developer docs, webhooks: `Linear-Signature` is the hex HMAC-SHA256 of the raw body |
+| L2 | Confirmed | Linear developer docs, webhooks: `webhookTimestamp` is in milliseconds, and the docs recommend checking it is within a minute |
+| L3 | Partly confirmed | Linear developer docs, webhooks: the `Linear-Delivery` and `Linear-Event` header names are confirmed. Whether a retry keeps `Linear-Delivery` is not stated. Linear's own sample shows the header `Issue` over a body with `type: Comment`, so the two can differ. The adapter reads the event name from the signed body `type`, so a bot's Linear event names must match the body `type` |
+| L4 | Confirmed | Linear developer docs, webhooks: `url` and `action` are top-level body fields |
+
+**The GitHub gate (Q050)**: `github` may not join `EVENT_SOURCES` until its dedupe key includes a digest of the signed body. G3 and G4 are not stated, so the digest is the only key part the signature protects.
 <!-- /ANCHOR:adr-001-decision -->
 
 ---
@@ -98,13 +115,14 @@ The table is inferred, not confirmed, until the five pages above are checked aga
 - The two open questions carry an impact grade and a closing check, so neither is lost.
 
 **What it costs**:
-- The table is inferred until a reviewer opens the five pages. Mitigation: it is marked inferred in this record and checked before the adapters ship.
+- G3, G4, C3, C4 and the retry half of L3 stay unconfirmed. Mitigation: each is marked in the confirmation table, and each fails closed or costs at most one duplicate run.
 
 **Risks**:
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
-| GitHub's redelivery keeps `X-GitHub-Delivery` is inferred | M | Z2 checks the redelivery page, and a changed id only costs one duplicate run |
+| GitHub's redelivery keeps `X-GitHub-Delivery` | L | Confirmed by G1, so an honest redelivery meets its marker |
+| GitHub's and Linear's delivery id and event name are unsigned headers, so a holder of one signed body can replay it under a fresh delivery id. GitHub's seen marker stops an honest redelivery and nothing more, and Linear's 60 second signed timestamp bounds its replay window. ClickUp's name and id both come from the signed body, so its marker is a real replay defence (Q050) | H | `github` stays out of `EVENT_SOURCES` until its key includes a digest of the signed body, and Linear reads its event name from the signed body |
 | Linear may give a retry a new `Linear-Delivery` | L | The 60 second window refuses a late replay, and a retry inside it is rare |
 <!-- /ANCHOR:adr-001-consequences -->
 
@@ -159,7 +177,7 @@ The build fixed the key, the seen marker and every listener answer. A wrong mark
 
 ### Constraints
 
-- The seen marker is the replay defence for `clickup` and `github`, which sign no timestamp.
+- The seen marker is the replay defence for `clickup`, whose event name and id come from the signed body. For `github` it stops an honest redelivery and nothing more, because its delivery id is an unsigned header (Q050).
 - A marker written by an older build has to stay readable, so an upgrade needs no migration.
 <!-- /ANCHOR:adr-002-context -->
 

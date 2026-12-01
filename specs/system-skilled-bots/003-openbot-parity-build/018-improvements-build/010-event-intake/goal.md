@@ -44,7 +44,7 @@ Frozen choices. Changing one is an amendment.
 | D1 | The listener binds 127.0.0.1 only. A public bind is out. |
 | D2 | The intake is never a bot. `intake` joins `CHILD_REFUSED_VERBS`, and the bar is checked before the verb's own argument checks. |
 | D3 | One adapter row per provider: event name, event id, signature header, signed timestamp with tolerance, body limit. The signature is checked over raw bytes. |
-| D4 | Linear's tolerance is 60 seconds. ClickUp and GitHub sign no timestamp, so their seen marker is the replay defence. |
+| D4 | Linear's tolerance is 60 seconds. ClickUp's seen marker is the replay defence, because its event name and id both come from the signed body. GitHub's and Linear's delivery id and event name are unsigned headers, so GitHub's seen marker stops an honest redelivery and nothing more, and Linear's 60 second signed timestamp bounds its replay window. Amended by Q050. |
 | D5 | ClickUp's key is `<webhook_id>:<history_item_id>`. T001 reads GitHub's redelivery doc before the GitHub key is fixed. |
 | D6 | The intake answers 2xx for a duplicate, a filtered event and a paused or disabled bot. |
 | D7 | Prompt text goes through `renderEventFields` and the untrusted label. |
@@ -92,4 +92,5 @@ and findings belong here.
 | Item | Note |
 |------|------|
 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
+| Q050, D4 amended and GitHub gated | The operator ruled "Amend D4, gate GitHub" on 2026-12-01 after the pre-review found GitHub's and Linear's delivery id and event name are unsigned headers. D4 now names the replay defence per provider, and `github` may not join `EVENT_SOURCES` until its dedupe key includes a digest of the signed body. The coordinator records Q050 in the parent decision record at the merge |
 <!-- /ANCHOR:log -->
