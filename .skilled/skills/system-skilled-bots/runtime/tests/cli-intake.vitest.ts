@@ -26,6 +26,7 @@ const {
   runIntakeVerb,
   DEFAULT_INTAKE_PORT: CLI_INTAKE_PORT,
   INTAKE_PROVIDERS: CLI_INTAKE_PROVIDERS,
+  parseArgs,
 } = createRequire(import.meta.url)(CHANNEL_BOTS_CLI) as {
   runIntakeVerb: (
     argv: string[],
@@ -38,6 +39,7 @@ const {
   ) => Promise<number>;
   DEFAULT_INTAKE_PORT: number;
   INTAKE_PROVIDERS: string[];
+  parseArgs: (argv: string[]) => Record<string, unknown>;
 };
 
 afterEach(cleanupTemp);
@@ -58,6 +60,13 @@ describe('WF-09 bots intake listen', () => {
     // The installed job passes no --port, so the CLI's copy is the port an installed listener binds.
     expect(CLI_INTAKE_PORT).toBe(DEFAULT_INTAKE_PORT);
     expect(CLI_INTAKE_PROVIDERS).toEqual([...INTAKE_PROVIDERS]);
+  });
+
+  it('parses the argument vector the installed job runs as the intake verb', () => {
+    // The installed job's plist runs this vector, so the CLI must read it as the intake verb with both paths.
+    const parsed = parseArgs(['intake', 'listen', 'clickup', '--repo', '/tmp/checkout', '--skilled-tree', '/tmp/tree']);
+    expect(parsed.error).toBeUndefined();
+    expect(parsed).toMatchObject({ verb: 'intake', args: ['listen', 'clickup'], options: { repo: '/tmp/checkout', 'skilled-tree': '/tmp/tree' } });
   });
 
   it('refuses every form inside a bot run before its own argument checks', () => {

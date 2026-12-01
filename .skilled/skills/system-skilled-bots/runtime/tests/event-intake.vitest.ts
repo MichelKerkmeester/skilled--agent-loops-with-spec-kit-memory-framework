@@ -607,8 +607,7 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
     expect(job.ThrottleInterval).toBe(LISTEN_THROTTLE_SECONDS);
     expect(job.StartCalendarInterval).toBeUndefined();
     const args = job.ProgramArguments as string[];
-    expect(args.slice(2, 5)).toEqual(['intake', 'listen', 'clickup']);
-    expect(args[args.indexOf('--repo') + 1]).toBe(w.checkoutRoot);
+    expect(args.slice(2)).toEqual(['intake', 'listen', 'clickup', '--repo', w.checkoutRoot, '--skilled-tree', w.skilledTree]);
 
     const record = readInstallRecord(w.stateRoot, IDENTITY, 'intake:clickup');
     expect(record).toMatchObject({ agent: 'intake', botId: 'intake:clickup', labels: [label.value] });
