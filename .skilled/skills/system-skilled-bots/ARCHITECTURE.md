@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.22.0
+version: 1.0.23.0
 ---
 
 # Architecture: system-skilled-bots
@@ -29,7 +29,7 @@ The package owns five main zones:
 
 - The hub root (`SKILL.md`, `ROUTER.md`, `mode-registry.json`, `hub-router.json`, `graph-metadata.json`) routes a request to one of four modes and holds no bot logic.
 - The four mode folders `skilled-bot-creation/`, `skilled-bot-execution/`, `skilled-bot-scheduling/` and `skilled-bot-status/` carry each mode's contract and its references.
-- `runtime/` carries the library of 51 flat modules, its tests and its own `node_modules`.
+- `runtime/` carries the library of 56 flat modules, its tests and its own `node_modules`.
 - `scripts/` carries the definition checker `bot-check.cjs` and its fixtures.
 - `assets/` carries the bot template and the architecture map.
 
@@ -60,7 +60,7 @@ Two parts live outside the skill folder: the CLI at `.skilled/bin/bots.cjs` and 
 │                                    ▼ tsx import                  │          │
 │                      ┌───────────────────────────┐      ┌────────┴────────┐ │
 │                      │ Runtime library           │─────▶│ Bot run         │ │
-│                      │ runtime/lib, 51 modules   │      │ one headless    │ │
+│                      │ runtime/lib, 56 modules   │      │ one headless    │ │
 │                      └──────┬─────────────┬──────┘      │ executor child  │ │
 │                             ▼             ▼             └─────────────────┘ │
 │           ┌──────────────────────┐ ┌──────────────────────┐                 │
@@ -101,12 +101,12 @@ Three facts hold for every verb:
 - **The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:581`, `.skilled/bin/bots.cjs:587`). A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:577`).
 - **Six exit codes.** 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision (`.skilled/bin/bots.cjs:148`, `runtime/lib/runner.ts:134`).
 
-**Planned verbs and forms.** The row tagged built has its verb in `VERB_SPECS` today. None of the others does yet.
+**Verb and form changes.** A row tagged built is in the code today. `bots runs` and `bots workflow check` are `VERB_SPECS` keys, and `bots channel setup` is a sub of the `channel` verb, so the CLI still has 21 verbs and gains no key (`.skilled/bin/bots.cjs:196`). None of the other rows exists yet.
 
-| Planned form | What it adds | Inside a bot run | Tag |
+| Form | What it adds | Inside a bot run | Tag |
 |---|---|---|---|
 | `bots setup [--check [--json]] [--remove]` | First-run setup of a repository: dependencies, state, a first bot, the drain job and a channel | Refused in every form | `[planned: first-run-setup]` |
-| `bots channel setup <channel>` | Guided setup of one channel: the secret, the link, the outside tool and the launchd jobs | Refused in every form | `[planned: channel-setup]` |
+| `bots channel setup <channel> [--check [--json]] [--remove] [--secret <name>] [--as <name>] [--tunnel quick\|named\|own] [--hostname <host>]` | Guided setup of one channel: the step sheet, the secret, the config, the provider probe, the first roster owner, the jobs and the link. `--check` reads local state only and `--remove` reverses what setup itself did | Refused in every form, `--check` included, before the arguments are parsed | `[built: channel-setup]` |
 | `bots runs` | Lists run records, newest first, with bot, exit, duration and cost | Open, a read | `[built: record-provenance]` |
 | `bots workflow check` | Checks the workflow files with the definition checker and prints only their lines | Open, a read | `[built: declared-workflows]` |
 | `bots workflow approve <workflow-id>` | Stores the hash of the workflow file an operator approved | Refused | `[planned: declared-chain]` |
@@ -144,7 +144,7 @@ Three facts hold for every verb:
     ├── assets/                       # bot-template.txt and the architecture map
     ├── scripts/bot-check.cjs         # The definition checker
     └── runtime/
-        ├── lib/                      # 51 flat TypeScript modules, no build step
+        ├── lib/                      # 56 flat TypeScript modules, no build step
         ├── tests/                    # Vitest suites, one per module and per CLI leg
         └── package.json              # Its own dependency root: tsx, yaml, better-sqlite3
 ```
@@ -163,7 +163,7 @@ Nothing in `runtime/lib/` imports the CLI or the crate.
 
 ### Runtime library modules
 
-The library is flat: every module sits in `runtime/lib/` and imports a sibling by file name. The tables below list all 51 files. "Calls into" and "Called by" count value imports between siblings. A type-only import is listed apart because it creates no call. The evidence column cites the module's sibling import lines, or its first export when it imports no sibling.
+The library is flat: every module sits in `runtime/lib/` and imports a sibling by file name. The tables below list all 56 files. "Calls into" and "Called by" count value imports between siblings. A type-only import is listed apart because it creates no call. The evidence column cites the module's sibling import lines, or its first export when it imports no sibling.
 
 **Contracts and state.**
 
@@ -247,6 +247,14 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 | `label.ts` | Builds and parses job labels and holds the reserved bot ids | `channel`, `definition`, `repo-config` | `installer`, `runner`, `skill-proposal`, `status` | `runtime/lib/label.ts:16-21` |
 | `launchctl-print.ts` | Reads three fields from `launchctl print` and answers unknown for the rest | `installer` | `status` | `runtime/lib/launchctl-print.ts:16-18` |
 
+**Setup.**
+
+| Module | What it owns | Calls into | Called by | Evidence |
+|---|---|---|---|---|
+| `channel-setup.ts` | One step table per channel, and the setup, check, plan and remove verbs around it | `channel`, `channel-link`, `channel-signal`, `channel-slack`, `channel-telegram`, `channel-whatsapp`, `host-tools`, `installer`, `plist-render`, `secrets`, `setup-steps`, `state-root`. Types only: `repo-config` | The CLI's `channel setup` form | `runtime/lib/channel-setup.ts:17-42` |
+| `setup-steps.ts` | The setup engine: the step runner, the setup record and the test seams | `channel`, `state-root`. Types only: `repo-config` | `channel-setup.ts` | `runtime/lib/setup-steps.ts:15-16` |
+| `host-tools.ts` | The table of outside tools and the brew install and uninstall plan for each | no sibling | `channel-setup.ts`, `installer.ts` | `runtime/lib/host-tools.ts:33` |
+
 **Status and reads.**
 
 | Module | What it owns | Calls into | Called by | Evidence |
@@ -257,22 +265,20 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 | `run-history.ts` | Reads every run record under the state root, newest first, and names one that does not read. The CLI's `bots runs` verb reads it | `status-index`. Types only: `run-record` | no sibling | `runtime/lib/run-history.ts:17-19` |
 | `better-sqlite3.d.ts` | Ambient types for the part of `better-sqlite3` the index calls | no sibling | no sibling | `runtime/lib/better-sqlite3.d.ts:12` |
 
-**What the CLI loads.** `loadRuntimeOnce` imports `runner`, `switches`, `needs-you`, `request-queue`, `request-drain`, `answer`, `installer`, `memory`, `actor`, `dispatch`, `repo-config`, `state-root`, `identity`, `secrets`, `skill-proposal` and `conversation` (`.skilled/bin/bots.cjs:587`). The channel group adds `channel`, `channel-link`, `channel-queue` and `channel-approval` (`.skilled/bin/bots.cjs:1230`). Each transport module loads only when its channel is named (`.skilled/bin/bots.cjs:1210`). The read verbs add `status`, `activity`, `definition`, `routine`, `routine-state`, `run-history` and `contract` (`.skilled/bin/bots.cjs:2171`, `.skilled/bin/bots.cjs:2272`, `.skilled/bin/bots.cjs:2316`).
+**What the CLI loads.** `loadRuntimeOnce` imports `runner`, `switches`, `needs-you`, `request-queue`, `request-drain`, `answer`, `installer`, `memory`, `actor`, `dispatch`, `repo-config`, `state-root`, `identity`, `secrets`, `skill-proposal` and `conversation` (`.skilled/bin/bots.cjs:587`). The channel group adds `channel`, `channel-link`, `channel-queue` and `channel-approval` (`.skilled/bin/bots.cjs:1230`). Each transport module loads only when its channel is named (`.skilled/bin/bots.cjs:1210`). The read verbs add `status`, `activity`, `definition`, `routine`, `routine-state`, `run-history` and `contract` (`.skilled/bin/bots.cjs:2171`, `.skilled/bin/bots.cjs:2272`, `.skilled/bin/bots.cjs:2316`). `bots channel setup` adds `channel-setup` and `setup-steps` (`.skilled/bin/bots.cjs:1764`).
 
-**Planned modules.** None of these files exists today.
+**Modules a tagged change adds.** A row tagged built is in the code today. A row tagged planned is not.
 
-| Planned file | What it will own | Called by | Tag |
+| File | What it owns | Called by | Tag |
 |---|---|---|---|
-| `runtime/lib/setup-steps.ts` | The setup engine: the step runner, the setup record and the test seams | `channel-setup.ts`, `first-run-setup.ts` | `[planned: channel-setup]` |
-| `runtime/lib/channel-setup.ts` | One step table per channel | The CLI's `channel setup` form, `first-run-setup.ts` | `[planned: channel-setup]` |
-| `runtime/lib/host-tools.ts` | The table of outside tools and the install plan for each | `setup-steps.ts` | `[planned: channel-setup]` |
 | `runtime/lib/first-run-setup.ts` | The first-run step table | The CLI's `setup` verb | `[planned: first-run-setup]` |
 | `scripts/setup-bootstrap.cjs` | Stage one of the two-stage start | The CLI's `setup` verb, before the runtime loads | `[planned: first-run-setup]` |
-| `assets/channels/` | The step sheets setup prints and the Slack app manifest | `channel-setup.ts` | `[planned: channel-setup]` |
 | `runtime/lib/workflow.ts` | Reads a workflow file and owns its shape | `bots workflow check`, `scripts/bot-check.cjs` | `[built: declared-workflows]` |
 | `runtime/lib/chain.ts` | Plans the steps of a workflow whose needs are complete. It holds no enqueue call | `request-drain.ts` | `[planned: declared-chain]` |
 | `runtime/lib/event-intake.ts` and `runtime/lib/event-adapters.ts` | The loopback event listener and one adapter row per provider | `bots intake listen` | `[planned: event-intake]` |
 | `runtime/lib/run-history.ts` | Reads run records for the run list | `bots runs` | `[built: record-provenance]` |
+
+**Files the channel setup added.** `assets/channels/` holds one step sheet per channel and the Slack app manifest. A setup run prints the sheet's manual steps before it starts work, and the Slack sheet's manifest becomes a prefilled app link (`runtime/lib/channel-setup.ts:888`, `runtime/lib/channel-setup.ts:916`) `[built: channel-setup]`.
 
 **Calls the trust gates added.** The Telegram, Slack, WhatsApp and Signal transports call `mayStartFromChat` first, before the address check and before their one `enqueueFromCheckout(` call, so a chat line from an actor the roster does not name queues nothing and gets reply `M24`, or `M17` when the host has no roster, whatever bot it names (`runtime/lib/channel-telegram.ts:547`, `runtime/lib/channel-link.ts:121`). `dispatch.ts` wraps the request text of every queued request whose source is not `answer` in a request block, the label `REQUEST_UNTRUSTED_LABEL` and the escaped text (`runtime/lib/dispatch.ts:544`). `renderEventFields` is the only path from an event field to a prompt (`runtime/lib/request-record.ts:256`) `[built: trust-gates]`.
 
@@ -282,9 +288,9 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 
 **Calls the channel health phase added.** `status.ts` reads each configured channel's listener health from the listen lease `channel.ts` writes, so a lease whose process is gone reads as down and one taken since boot reads as up (`runtime/lib/channel.ts:754`, `runtime/lib/status.ts:567`) `[built: channel-health]`.
 
-**Planned calls between modules.**
+**Calls between modules.**
 
-- `channel-setup.ts` and `first-run-setup.ts` call `setup-steps.ts`. The engine reaches `secrets.ts`, `channel-link.ts`, `channel.ts`, each transport's `probe()`, `installer.ts`, `plist-render.ts`, `state-root.ts`, `repo-config.ts`, `identity.ts` and `host-tools.ts` `[planned: channel-setup]`.
+- `channel-setup.ts` calls `setup-steps.ts` for the run, the check and the plan, and the engine records each step in `setup.json` (`runtime/lib/channel-setup.ts:32-41`, `runtime/lib/setup-steps.ts:306`) `[built: channel-setup]`. The step table reaches `secrets.ts`, `channel-link.ts`, `channel.ts`, each transport's `probe()`, `installer.ts`, `plist-render.ts`, `state-root.ts` and `host-tools.ts` (`runtime/lib/channel-setup.ts:17-42`, `runtime/lib/channel-setup.ts:368`) `[built: channel-setup]`. `first-run-setup.ts` calls the same engine when the first run lands `[planned: first-run-setup]`.
 - `first-run-setup.ts` also reaches `scripts/bot-check.cjs` through the installer's checker seam and `assets/recipes/` through the recipe script `[planned: first-run-setup]`.
 - `request-drain.ts` calls `chain.ts` after a completed outcome and queues each ready step itself `[planned: declared-chain]`.
 - `approval-ladder.ts` reads a grant store whose path `state-root.ts` names, so a live grant answers before an item asks `[planned: grants-and-skills]`.
@@ -326,6 +332,7 @@ Bot state lives outside every checkout, so a second clone of one repository shar
     ├── operators.json               # The roster of who may answer from a chat
     ├── drain-backoff.json           # The drain job's back-off after a setup fault
     ├── agent-logs/<label>.log       # Output of each launchd job
+    ├── setup.json                   # The setup record, one scope per channel, and setup.lock beside it
     └── generation.json              # A stamp the status index compares
 ```
 
@@ -357,12 +364,12 @@ A run folder is the one piece of bot state inside the Skilled tree: `.skilled/sk
 | `registered-roots` | `state-root.ts`, called by `installer.ts` | `runtime/lib/state-root.ts:453` |
 | `authority/` | `result-ledger.ts` | `runtime/lib/result-ledger.ts:140` |
 | Run folders in the Skilled tree | `runner.ts` | `runtime/lib/state-root.ts:532` |
+| `<identity key>/setup.json` with its lock file, one scope per channel. It holds secret names and never a value | `setup-steps.ts` | `runtime/lib/state-root.ts:230`, `runtime/lib/state-root.ts:240`, `runtime/lib/setup-steps.ts:192` |
 
 **Planned records.**
 
 | Planned record | Owner | Tag |
 |---|---|---|
-| `<identity key>/setup.json` with its lock file, one scope per channel. It holds secret names and never a value | The setup engine in `setup-steps.ts` | `[planned: channel-setup]` |
 | One more scope in `setup.json` for the first run | `first-run-setup.ts` | `[planned: first-run-setup]` |
 | A grant store under the state root | `state-root.ts` names the path and `approval-ladder.ts` reads it | `[planned: grants-and-skills]` |
 | The approved hash of a workflow file | `installer.ts` stores it and `state-root.ts` names the path | `[planned: declared-chain]` |
@@ -532,15 +539,17 @@ launchd starts `bots run <id> --schedule-index <n>` with a pinned environment. T
 
 ### The launchd jobs
 
-`installer.ts` is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl` (`runtime/lib/installer.ts:5`, `runtime/lib/installer.ts:428`). Every install reruns a preflight and refuses before it writes anything: the definition checker, the posture check, the stop switches and a run folder test (`runtime/lib/installer.ts:567`). The drain and listener jobs have no definition, so they skip the checker and the posture check. A first install is held disabled until `bots enable` lifts the hold (`runtime/lib/installer.ts:12`, `runtime/lib/installer.ts:1379`).
+`installer.ts` is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl` (`runtime/lib/installer.ts:5`, `runtime/lib/installer.ts:428`). Every install reruns a preflight and refuses before it writes anything: the definition checker, the posture check, the stop switches and a run folder test (`runtime/lib/installer.ts:567`). The drain, listener, daemon and tunnel jobs have no definition, so they skip the checker and the posture check (`runtime/lib/installer.ts:571`, `runtime/lib/installer.ts:701`). A first install is held disabled until `bots enable` lifts the hold (`runtime/lib/installer.ts:12`, `runtime/lib/installer.ts:1379`).
 
-There are exactly three kinds of job today, and `parseLabel` accepts only these three label shapes (`runtime/lib/label.ts:194`).
+There are exactly five kinds of job today, and `parseLabel` accepts only these five label shapes (`runtime/lib/label.ts:194`).
 
 | Job | Label | Process it starts | When it starts | Evidence |
 |---|---|---|---|---|
 | Schedule job, one per schedule of a bot | `com.skilled.bots.<identity slug>.<bot id>.<index>` | `bots run <id> --schedule-index <n> --repo <path> --skilled-tree <path>` | On an interval or on calendar entries translated from the bot's cron string. Never at load | `runtime/lib/label.ts:126`, `runtime/lib/plist-render.ts:161`, `runtime/lib/plist-render.ts:324` |
 | Drain job, one per repository | `com.skilled.bots.<identity slug>.drain` | `bots drain --scheduled` | When a file lands in `requests/inbox/`, at most once every 60 seconds | `runtime/lib/label.ts:136`, `runtime/lib/plist-render.ts:177`, `runtime/lib/plist-render.ts:361`, `runtime/lib/installer.ts:164` |
 | Listener job, one per channel whose listener is installed | `com.skilled.bots.<identity slug>.listen-<channel>` | `bots channel listen <channel>` | Whenever the job loads, at login among others, and again after any exit, at most once every 60 seconds. A first install is held disabled | `runtime/lib/label.ts:147`, `runtime/lib/plist-render.ts:402`, `runtime/lib/plist-render.ts:422`, `runtime/lib/installer.ts:167` |
+| Daemon job, one for the Signal daemon | `com.skilled.bots.<identity slug>.daemon-signal` | `<pinned signal-cli> daemon --http 127.0.0.1:8080`, with no account argument | Whenever the job loads, at login among others, and again after any exit, at most once every 60 seconds. A first install is held disabled, and `bots channel setup signal` installs and enables it in the same step `[built: channel-setup]` | `runtime/lib/label.ts:161`, `runtime/lib/plist-render.ts:210`, `runtime/lib/installer.ts:1177`, `runtime/lib/channel-setup.ts:430` |
+| Tunnel job, one for the WhatsApp tunnel | `com.skilled.bots.<identity slug>.tunnel-whatsapp` | `<pinned cloudflared> tunnel run skilled-bots`, the named tunnel and the default, or `<pinned cloudflared> tunnel --url http://127.0.0.1:8787` for a quick tunnel | Whenever the job loads, at login among others, and again after any exit, at most once every 60 seconds. A first install is held disabled, and `bots channel setup whatsapp` installs and enables it in the same step `[built: channel-setup]` | `runtime/lib/label.ts:175`, `runtime/lib/plist-render.ts:220`, `runtime/lib/channel-setup.ts:62`, `runtime/lib/installer.ts:1177` |
 
 - **Pinned environment.** A job file carries the state root, the identity and the operator name as fixed values, so a job never depends on a login shell (`runtime/lib/state-root.ts:44`, `runtime/lib/identity.ts:29`, `runtime/lib/actor.ts:31`). A schedule job also carries the fire marker that lets `--schedule-index` through (`runtime/lib/plist-render.ts:40`).
 - **Cron.** `cron-translator.ts` is the only cron reader. It turns a cron string into launchd calendar entries or an interval (`runtime/lib/cron-translator.ts:271`). A routine may not fire more often than every 900 seconds (`runtime/lib/routine.ts:45`).
@@ -548,15 +557,13 @@ There are exactly three kinds of job today, and `parseLabel` accepts only these 
 - **Reads.** `bots status` joins the install records with three fields of `launchctl print` and answers unknown for the rest (`runtime/lib/launchctl-print.ts:108`, `runtime/lib/status.ts:519`).
 - **One listener job per channel.** `bots schedule install listen:<channel>` writes `installs/listen.<channel>.json` and a job that starts `bots channel listen <channel>`, the same command an operator runs in the foreground (`.skilled/bin/bots.cjs:1456`, `runtime/lib/installer.ts:136`) `[built: channel-health]`.
 
-**Planned jobs.** Each needs a label shape `parseLabel` does not accept today.
+**Planned jobs.** The row below needs a label shape `parseLabel` does not accept today.
 
 | Planned job | Process it starts | Tag |
 |---|---|---|
-| `daemon:signal` | `signal-cli daemon --http 127.0.0.1:8080` | `[planned: channel-setup]` |
-| `tunnel:whatsapp` | `cloudflared tunnel run <name>`, or `cloudflared tunnel --url http://127.0.0.1:8787` for a quick tunnel | `[planned: channel-setup]` |
 | `intake`, installed by `bots schedule install intake` | The event listener, `bots intake listen <provider>` | `[planned: event-intake]` |
 
-Setup installs the listener job through the same verb and adds the daemon and tunnel jobs beside it. Each binary path is pinned at install `[planned: channel-setup]`. Several cron starts of one bot merge into one schedule job `[planned: trigger-extensions]`.
+`bots channel setup` installs the listener job through the same verb and adds the daemon and tunnel jobs beside it, each installed and enabled after one typed yes (`runtime/lib/channel-setup.ts:430`, `.skilled/bin/bots.cjs:1761`) `[built: channel-setup]`. Each binary path is pinned at install, and a plain `bots schedule install daemon:signal` or `tunnel:whatsapp` takes the tool found on `PATH`, while a tunnel reinstall keeps the kind its record holds (`runtime/lib/installer.ts:1061`, `runtime/lib/installer.ts:1073`) `[built: channel-setup]`. Several cron starts of one bot merge into one schedule job `[planned: trigger-extensions]`.
 
 ### The request queue and the drain
 
@@ -623,7 +630,7 @@ A channel is a chat network a conversation can travel over. `channel.ts` defines
 | `channel-telegram.ts` | Long polling of the Bot API | Outbound only | `runtime/lib/channel-telegram.ts:52`, `runtime/lib/channel-telegram.ts:270` |
 | `channel-slack.ts` | Socket Mode over one outbound socket, with an app token and a bot token | Outbound only | `runtime/lib/channel-slack.ts:48`, `runtime/lib/channel-slack.ts:255` |
 | `channel-signal.ts` | A local `signal-cli` daemon | Loopback, `127.0.0.1:8080` | `runtime/lib/channel-signal.ts:59`, `runtime/lib/channel-signal.ts:194` |
-| `channel-whatsapp.ts` | A webhook listener that checks the signature header of each request | Loopback bind, `127.0.0.1:8787`. The operator supplies the public route today | `runtime/lib/channel-whatsapp.ts:54`, `runtime/lib/channel-whatsapp.ts:57`, `runtime/lib/channel-whatsapp.ts:791` |
+| `channel-whatsapp.ts` | A webhook listener that checks the signature header of each request | Loopback bind, `127.0.0.1:8787`. The tunnel job carries the public route, and an `own` tunnel stays the operator's | `runtime/lib/channel-whatsapp.ts:54`, `runtime/lib/channel-whatsapp.ts:57`, `runtime/lib/channel-whatsapp.ts:791`, `runtime/lib/plist-render.ts:220`, `runtime/lib/channel-setup.ts:458` |
 | `channel-terminal.ts` | Lines on stdin | None | `runtime/lib/channel-terminal.ts:180` |
 
 - **Listeners.** `bots channel listen <channel>` takes the listen lease, probes the transport, starts it and drains the send queue on a 60-second tick. One listener per channel can hold the lease (`.skilled/bin/bots.cjs:1545`, `.skilled/bin/bots.cjs:1608`, `.skilled/bin/bots.cjs:1592`).
@@ -632,7 +639,7 @@ A channel is a chat network a conversation can travel over. `channel.ts` defines
 - **Prompts in a chat.** A parked question sent to a chat is indexed, so a short reply can be matched to the item it answers (`runtime/lib/channel-approval.ts:306`, `runtime/lib/channel-approval.ts:538`).
 - **The send queue.** Every outbound message is a file with a state: queued, sending, delivered, failed or unknown. A message whose send may have landed is never sent again (`runtime/lib/channel-queue.ts:305`, `runtime/lib/channel-queue.ts:48`).
 
-**The planned network edge.** Only one side of the system will face the public internet, and it does so through a tunnel:
+**The network edge.** Only one side of the system faces the public internet, and it does so through a tunnel `[built: channel-setup]`:
 
 ```text
  Meta (WhatsApp Cloud API) ──https──▶ cloudflared ──▶ 127.0.0.1:8787
@@ -644,7 +651,7 @@ A channel is a chat network a conversation can travel over. `channel.ts` defines
  channel-telegram.ts, channel-slack.ts ──▶ outbound connections only
 ```
 
-The tunnel and the daemon jobs are `[planned: channel-setup]`. Neither setup module binds a public address. The event listener binds `127.0.0.1` as well and answers a health request `[planned: event-intake]`.
+The tunnel and the daemon jobs are `[built: channel-setup]`, and the tunnel forwards a public hostname to the loopback listener the WhatsApp transport binds (`runtime/lib/plist-render.ts:48`, `runtime/lib/plist-render.ts:220`). Neither setup module binds a public address. The event listener binds `127.0.0.1` as well and answers a health request `[planned: event-intake]`.
 
 A chat may start a run only when `mayStartFromChat` allows the actor, and an unlink drops the channel's pending link code (`runtime/lib/channel-link.ts:121`, `runtime/lib/channel-link.ts:469`) `[built: trust-gates]`. `bots channel list` reports whether each listener is up, the prompts a chat holds and the actors a chat refused (`.skilled/bin/bots.cjs:1273`, `.skilled/bin/bots.cjs:1282`) `[built: channel-health]`. Other planned channel changes: an answered prompt is edited in place on Slack and Telegram, and Slack replies stay in one thread per run `[planned: channel-messages]`.
 
@@ -675,7 +682,7 @@ The Routines tab shows the switch, the streak, the next fire and the last run, a
 
 ### Setup
 
-All of setup is planned. Nothing in this subsection exists today.
+Half of setup is built. `bots channel setup` takes one channel from nothing to a linked chat today `[built: channel-setup]`. The first run, `bots setup`, is still planned `[planned: first-run-setup]`.
 
 ```text
  /doctor:install ──▶ /doctor:bots ──▶ bots setup --check --json      (reads only)
@@ -699,10 +706,12 @@ All of setup is planned. Nothing in this subsection exists today.
                                                                           cargo, signal-cli, cloudflared
 ```
 
-- **Verbs.** `bots channel setup <channel>` sets up one channel `[planned: channel-setup]`. `bots setup` sets up a repository and calls the channel setup as one of its steps `[planned: first-run-setup]`.
-- **Steps.** Each step can check itself, apply itself and undo itself. Every run checks every step again from the top and applies only the first that fails, so a rerun resumes and a finished setup changes nothing `[planned: channel-setup]`.
-- **Consent.** One function in the CLI prints the exact commands, asks for a typed yes and accepts nothing else. Every outside tool sits behind it: `brew` installs `signal-cli` and `cloudflared`, `npm` installs the two dependency roots, `cargo` builds the terminal app, and `signal-cli` and `cloudflared` start only as launchd jobs it has approved. The first roster owner needs the same yes `[planned: channel-setup]`. The `npm` and `cargo` steps and `brew` installing `rust` belong to the first run `[planned: first-run-setup]`.
-- **No tty.** Without a tty, only the check form runs. Any other form prints the pending commands, changes nothing and exits 4. This is why an AI session can check a setup and name the command, and cannot run it `[planned: channel-setup]`.
+The drawing follows `bots setup`. Its channel half is built and cited below, and the first-run half is planned.
+
+- **Verbs.** `bots channel setup <channel> [--check [--json]] [--remove]` sets up one channel, and it is a sub of the `channel` verb, so the CLI still has 21 verbs (`runtime/lib/channel-setup.ts:819`, `.skilled/bin/bots.cjs:1761`) `[built: channel-setup]`. `bots setup` sets up a repository and calls the channel setup as one of its steps `[planned: first-run-setup]`.
+- **Steps.** Each step can check itself, apply itself and undo itself. Every run checks every step again from the top and applies only the first that is not done, so a rerun resumes and a finished setup changes nothing (`runtime/lib/setup-steps.ts:306`) `[built: channel-setup]`.
+- **Consent.** One function in the CLI prints the exact commands, asks for a typed yes and accepts nothing else (`.skilled/bin/bots.cjs:1669`). The channel setup sits behind it: `brew` installs `signal-cli` and `cloudflared`, every launchd job is installed and enabled, and the first roster owner is written, each after one typed yes (`runtime/lib/channel-setup.ts:205`, `runtime/lib/channel-setup.ts:399`, `runtime/lib/channel-setup.ts:430`) `[built: channel-setup]`. The `npm` and `cargo` steps, `cargo` building the terminal app and `brew` installing `rust` belong to the first run, and they join the same function `[planned: first-run-setup]`.
+- **No tty.** Without a tty, only the check form runs. Any other form prints the pending commands, changes nothing and exits 4. This is why an AI session can check a setup and name the command, and cannot run it (`.skilled/bin/bots.cjs:1814`, `.skilled/bin/bots.cjs:1826`, `runtime/lib/setup-steps.ts:75`) `[built: channel-setup]`.
 - **Doctor.** `/doctor:install` gains a step that runs `/doctor:bots`, and `/doctor:bots` gains a read-only leg that runs `bots setup --check --json` and names the setup command. No doctor route runs setup `[planned: first-run-setup]`.
 
 ---
@@ -717,7 +726,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 | An AI session, through `/bots:create`, `/bots:run`, `/bots:schedule` or `/bots:status` | The CLI, within the mode's tool limits | What the mode's row in `mode-registry.json` allows | The command reports the CLI's refusal and its exit code | `mode-registry.json:50` |
 | The skill advisor | `graph-metadata.json`, `description.json` and the compiled route | Pick this hub and one of its modes for a prompt. It runs nothing | An unknown intent falls back to a checklist that asks which mode is meant | `ROUTER.md:108` |
 | `/doctor:bots` | `scripts/bot-check.cjs` | Read a repository's `bots/` folder and name each failed invariant. Exit 0 passes, 1 names a failed invariant, 2 is a usage or setup fault | Read-only, so a failure changes nothing | `.skilled/commands/doctor/bots.md:33`, `scripts/bot-check.cjs:115` |
-| launchd | The three job kinds in section 4 | Start `bots run`, `bots drain --scheduled` or `bots channel listen <channel>` with a pinned environment | A job that dies before the runner writes a record still leaves its output in `agent-logs/` | `runtime/lib/state-root.ts:357` |
+| launchd | The five job kinds in section 4 | Start `bots run`, `bots drain --scheduled`, `bots channel listen <channel>` or one of the two service jobs with a pinned environment | A job that dies before the runner writes a record still leaves its output in `agent-logs/` | `runtime/lib/state-root.ts:357` |
 | The terminal app | Seven CLI calls, listed in section 4 | Read four payloads and a transcript, answer an item and send a chat message | A failed read shows its first stderr line. A read times out after 10 seconds and a write after 30 | `.skilled/crates/bots-tui/src/cli.rs:69` |
 | A chat network | A transport inside `bots channel listen` | Link a chat, answer a prompt the chat holds or start one run | A direct chat with no link can only pair by sending back the one-time code. Anything else from it is dropped | `runtime/lib/channel-link.ts:531` |
 
@@ -734,7 +743,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 - `/doctor:install` runs `/doctor:bots`, which runs `bots setup --check --json`. The chain reads and never writes `[planned: first-run-setup]`.
 - `/doctor:bots` shows the workflow file findings in their own block `[built: declared-workflows]`.
 - Three event providers reach the intake listener: ClickUp, GitHub and Linear. The listener binds loopback only, so a provider reaches it through a route the operator supplies `[planned: event-intake]`. The user guide gains a section on that route `[planned: guide-refresh]`.
-- Setup calls five outside tools, each behind the consent function: `brew`, `npm`, `cargo`, `signal-cli` and `cloudflared` `[planned: channel-setup]`.
+- The channel setup needs two outside tools, each reaching this machine through the consent function: `brew` installs `signal-cli` or `cloudflared`, and the tool then runs only as the launchd job a typed yes approved (`runtime/lib/host-tools.ts:33`, `.skilled/bin/bots.cjs:1669`) `[built: channel-setup]`. The first run adds `npm`, `cargo` and `brew` installing `rust` behind the same function `[planned: first-run-setup]`.
 
 ---
 
@@ -746,7 +755,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 
 **How a bot run is recognised.** `buildGuardEnv` puts two markers into the child's copy of the environment: `AI_SESSION_CHILD=1` and `SKILLED_BOT_RUN_ID` with the run id (`runtime/lib/dispatch.ts:577`, `runtime/lib/dispatch.ts:44`). The parent process is not marked, which is why the drain can queue and run. `isBotChild` answers yes when the run id is a non-empty string or the child flag is `1` (`.skilled/bin/bots.cjs:280`).
 
-**Where it is enforced today.** There are exactly two enforcement points in the CLI, and one more in the commit hook.
+**Where it is enforced today.** There are exactly three enforcement points in the CLI, and one more in the commit hook.
 
 | Point | What it refuses inside a bot run | What stays open | Evidence |
 |---|---|---|---|
@@ -756,17 +765,18 @@ Nothing calls into the runtime library except the CLI and the definition checker
 | | Every form of ten verbs: `answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain`, `schedule` | Nothing | `.skilled/bin/bots.cjs:240`, `.skilled/bin/bots.cjs:2583` |
 | | `bots secret set` and `bots secret forget` | `secret list` | `.skilled/bin/bots.cjs:2590` |
 | 2. The check in `runChannelVerb` | Every `bots channel` form: link, unlink, roster add, roster remove, send, drain, listen | `channel list`, `channel roster list` | `.skilled/bin/bots.cjs:1865`, `.skilled/bin/bots.cjs:1866` |
+| The setup bar, before the arguments are parsed | Every form of `bots channel setup`, `--check` and a malformed form included | Nothing | `.skilled/bin/bots.cjs:1636`, `.skilled/bin/bots.cjs:2541`, `.skilled/bin/bots.cjs:1857` |
 | The post-commit hook | The enqueue for a commit made inside a bot run, so a bot that commits cannot queue itself | A commit by a dispatched session that is not a bot run | `.skilled/scripts/git-hooks/post-commit:136` |
 
 Every refusal prints `bots: child-write-refused`, with the verb named in most cases, and exits 2 before the runtime loads. The pure reads stay open on purpose: `bots inbox`, `bots activity`, `bots routines`, `bots workflow check` and `bots ui`.
 
-**What the bar is not.** It is a bar against the ordinary case and not an authentication. A child runs as the same OS user as the operator, so a child that clears the markers is not stopped by it (`.skilled/bin/bots.cjs:278`). The check lives in the CLI. No module in `runtime/lib/` refuses on the markers, so code that imports the library directly is outside the bar. Both checks also run after the arguments are parsed, so a malformed command from a child ends in a usage error before it reaches the bar (`.skilled/bin/bots.cjs:2551`). Nothing runs either way.
+**What the bar is not.** It is a bar against the ordinary case and not an authentication. A child runs as the same OS user as the operator, so a child that clears the markers is not stopped by it (`.skilled/bin/bots.cjs:278`). The check lives in the CLI. No module in `runtime/lib/` refuses on the markers, so code that imports the library directly is outside the bar. The per-verb and channel checks run after the arguments are parsed, so a malformed command from a child ends in a usage error before it reaches either of them (`.skilled/bin/bots.cjs:2551`). The setup bar is the exception, because it reads the words ahead of the parser. Nothing runs either way.
 
 **A second guard.** The audited executor command carries the deep-loop recursion guard. A run it refuses ends with exit code 3 (`runtime/lib/runner.ts:138`, `runtime/lib/dispatch.ts:128`).
 
 **Planned changes to the bar.**
 
-- A third enforcement point: a check that runs before the arguments are parsed, ahead of the per-verb checks in `main` and ahead of `runChannelVerb`. It refuses every form of `bots channel setup`, the check form and a malformed form included `[planned: channel-setup]`. `bots setup` uses the same check `[planned: first-run-setup]`.
+- `bots setup` uses the same pre-parse check `[planned: first-run-setup]`.
 - `bots workflow approve` joins the refused set `[planned: declared-chain]`. `bots intake` joins it too `[planned: event-intake]`.
 - `bots grants list`, `bots grants revoke` and the standing answer are refused `[planned: grants-and-skills]`.
 - The screen's new run, pause, resume, enable and disable commands go through the CLI, so the ten-verb check already covers them `[planned: screen-commands]`.
@@ -821,7 +831,7 @@ The numbers below belong to this document. A row marked Planned is not in the co
 | 9 | The terminal app reaches bot state only through the CLI (`.skilled/crates/bots-tui/src/cli.rs:69`) | Accepted |
 | 10 | Every listener binds loopback (`runtime/lib/channel-whatsapp.ts:54`, `runtime/lib/channel-signal.ts:59`) | Accepted |
 | 11 | The hub has four modes and one command for each (`mode-registry.json:23`) | Accepted |
-| 12 | Setup is refused in every form inside a bot run, before the arguments are parsed `[planned: channel-setup]` | Planned |
+| 12 | Setup is refused in every form inside a bot run, before the arguments are parsed (`.skilled/bin/bots.cjs:1636`) `[built: channel-setup]` | Built |
 | 13 | Setup adds no mode and no slash command `[planned: first-run-setup]` | Planned |
 | 14 | The drain queues the next step of a workflow. The bot's child never does `[planned: declared-chain]` | Planned |
 | 15 | A standing answer always carries an expiry of at most 24 hours `[planned: grants-and-skills]` | Planned |
