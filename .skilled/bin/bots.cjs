@@ -110,6 +110,11 @@ const USAGE = [
   '                 have landed, and never resends a message that may have landed',
   '  channel listen <channel>',
   '                 run one transport until stopped: telegram, slack, signal, whatsapp or terminal',
+  '  channel setup <channel> [--check [--json]] [--remove] [--secret <name>] [--as <name>]',
+  '                 [--tunnel quick|named|own] [--hostname <host>]',
+  '                 take a channel from nothing to a linked chat: store its secrets, start its jobs',
+  '                 and link this terminal\'s operator, asking a typed yes before any install;',
+  '                 --check reports each step and changes nothing, --remove undoes what setup did',
   '  secret set <name> [--store keychain|file]',
   '                 store one secret in the vault, read from a prompt with echo off,',
   '                 or one piped line, and never from an argument; --store picks',
@@ -150,7 +155,7 @@ const USAGE = [
 
 const COMMON_OPTIONS = ['repo', 'skilled-tree'];
 // Options that are switches and take no value.
-const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'list', 'transcript']);
+const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'list', 'transcript', 'check', 'remove']);
 const SCHEDULE_ACTIONS = ['install', 'uninstall', 'preview'];
 const SKILL_ACTIONS = ['propose'];
 // The name grammar a skill folder must match, mirroring SKILL_NAME_PATTERN in the runtime's skills
@@ -200,7 +205,7 @@ const VERB_SPECS = {
   answer: { ids: 2, options: ['as', 'scope'] },
   chat: { ids: 1, options: ['message', 'transcript', 'conversation', 'json'] },
   remember: { ids: 1, options: REMEMBER_OPTIONS },
-  channel: { ids: 0, options: ['role', 'secret', 'as', 'json'] },
+  channel: { ids: 0, options: ['role', 'secret', 'as', 'json', 'check', 'remove', 'tunnel', 'hostname'] },
   secret: { ids: 0, options: ['store'] },
   skill: { ids: 2, options: ['name'] },
   schedule: { ids: 2, options: ['full-access'] },
@@ -213,7 +218,7 @@ const VERB_SPECS = {
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume']);
-const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'bot', 'type', 'forget', 'role', 'secret', 'store', 'name', 'message', 'conversation', ...FLAG_OPTIONS]);
+const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'bot', 'type', 'forget', 'role', 'secret', 'store', 'name', 'message', 'conversation', 'tunnel', 'hostname', ...FLAG_OPTIONS]);
 // The marker a bot schedule's job file sets, the renderer's SCHEDULED_FIRE_ENV. A schedule index
 // moves the schedule's slot accounting, so only the installed job may pass one.
 const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
@@ -358,8 +363,12 @@ function readStdinText() {
 // the id count every other verb uses.
 function parseChannel(verb, ids, options) {
   const [sub, ...rest] = ids;
-  if (!sub) return { error: 'channel needs link, unlink, roster, list, send, drain or listen' };
-  if (options.json !== undefined && sub !== 'list') return { error: `channel ${sub} takes no --json` };
+  if (!sub) return { error: 'channel needs link, unlink, roster, list, send, drain, listen or setup' };
+  // setup reads --json itself, so the refusal every other sub gets must not take it first.
+  if (options.json !== undefined && sub !== 'list' && sub !== 'setup') return { error: `channel ${sub} takes no --json` };
+  // These options describe setup's own steps, so no other sub reads them as its own.
+  const setupOnly = ['check', 'remove', 'tunnel', 'hostname'].find((name) => options[name] !== undefined);
+  if (setupOnly !== undefined && sub !== 'setup') return { error: `channel ${sub} takes no --${setupOnly}` };
   if (sub === 'link' || sub === 'unlink') {
     if (rest.length === 0) return { error: `channel ${sub} needs a channel: ${CHANNEL_NAMES.join(', ')}` };
     if (rest.length > 1) return { error: `unexpected argument: ${rest[1]}` };
@@ -415,6 +424,23 @@ function parseChannel(verb, ids, options) {
     const given = ['role', 'secret', 'as'].find((name) => options[name] !== undefined);
     if (given) return { error: `channel listen takes no --${given}` };
     return { verb, id: undefined, args: ['listen', rest[0]], options };
+  }
+  if (sub === 'setup') {
+    if (rest.length === 0) return { error: `channel setup needs a channel: ${CHANNEL_NAMES.join(', ')}` };
+    if (!CHANNEL_NAMES.includes(rest[0])) return { error: `channel setup takes ${CHANNEL_NAMES.join(', ')}` };
+    if (rest.length > 1) return { error: `unexpected argument: ${rest[1]}` };
+    if (options.role !== undefined) return { error: 'channel setup takes no --role' };
+    if (options.check === true && options.remove === true) return { error: 'channel setup takes --check or --remove, not both' };
+    if (options.json === true && options.check !== true) return { error: 'channel setup takes --json only with --check' };
+    if (options.remove === true) {
+      const given = ['secret', 'tunnel', 'hostname'].find((name) => options[name] !== undefined);
+      if (given !== undefined) return { error: `channel setup --remove takes no --${given}` };
+    }
+    if (options.tunnel !== undefined && !['quick', 'named', 'own'].includes(options.tunnel)) return { error: '--tunnel takes quick, named or own' };
+    // A tunnel and its hostname describe WhatsApp's own connection, so only that channel takes them.
+    const own = ['tunnel', 'hostname'].find((name) => options[name] !== undefined);
+    if (own !== undefined && rest[0] !== 'whatsapp') return { error: `channel setup ${rest[0]} takes no --${own}` };
+    return { verb, id: undefined, args: ['setup', rest[0]], options };
   }
   return { error: `unknown channel verb: ${sub}` };
 }
@@ -1589,6 +1615,28 @@ async function listenVerb(rt, ctx, io) {
 }
 
 /**
+ * The refusal a bot child gets for bots channel setup, whatever form it takes.
+ *
+ * Every form is refused, --check included, because the check reads the state a bot run must not
+ * shape its answer on. The words are read leniently, an option skipped without asking whether it
+ * takes a value, so the bar holds whatever the parser would make of the same argv.
+ *
+ * @param {string[]} argv - The arguments after the script name
+ * @param {Object} env - The environment to read the bot child markers from
+ * @returns {string|null} The refusal line, or null when this is not a setup request
+ */
+function setupBarRefusal(argv, env) {
+  if (!isBotChild(env)) return null;
+  const words = [];
+  for (const token of argv) {
+    if (token === '--') break;
+    if (!token.startsWith('-')) words.push(token);
+  }
+  if (words[0] !== 'channel' || words[1] !== 'setup') return null;
+  return 'bots: child-write-refused: setup runs no write inside a bot run';
+}
+
+/**
  * The body of every channel verb. It takes the transport table and writes only to the streams it is
  * given, so this file passes the real table and a test passes a fake one without spawning the CLI.
  *
@@ -1601,6 +1649,9 @@ async function runChannelVerb(argv, transports, io = {}) {
   const env = io.env ?? process.env;
   const stdout = io.stdout ?? process.stdout;
   const stderr = io.stderr ?? process.stderr;
+  // A parsed setup must never run inside a bot run, so the bar answers before the parser does.
+  const setupBar = setupBarRefusal(argv, env);
+  if (setupBar !== null) { stderr.write(`${setupBar}\n`); return 2; }
   const parsed = parseArgs(argv);
   if (parsed.help) { stdout.write(`${USAGE}\n`); return 0; }
   const problem = parsed.error ?? (parsed.verb === 'channel' ? null : 'runChannelVerb takes the channel verb');
@@ -2280,6 +2331,12 @@ function describeOutcome(id, outcome) {
 }
 
 async function main(argv) {
+  // The setup bar runs before the parser, so no form of it is measured against usage first.
+  const setupBar = setupBarRefusal(argv, process.env);
+  if (setupBar !== null) {
+    process.stderr.write(`${setupBar}\n`);
+    return 2;
+  }
   const parsed = parseArgs(argv);
   if (parsed.help) {
     process.stdout.write(`${USAGE}\n`);
@@ -2564,4 +2621,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, runChannelVerb, CHANNEL_TRANSPORTS };
+module.exports = { parseArgs, USAGE, runChannelVerb, CHANNEL_TRANSPORTS, setupBarRefusal };
