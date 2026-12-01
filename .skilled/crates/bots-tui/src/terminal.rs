@@ -293,13 +293,15 @@ pub fn take_signal() -> Option<i32> {
 // 5. TESTS
 // ───────────────────────────────────────────────────────────────────
 
+/// The panic hook, `ACTIVE` and the signal flag are process-wide, so every test that touches
+/// them or runs the main loop takes this lock and runs alone.
+#[cfg(test)]
+pub(crate) static TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::state::Msg;
-
-    /// The panic hook and `ACTIVE` are process-wide, so the tests run one at a time.
-    static TEST_LOCK: Mutex<()> = Mutex::new(());
 
     struct RecordingModes {
         log: Mutex<Vec<(Mode, bool)>>,

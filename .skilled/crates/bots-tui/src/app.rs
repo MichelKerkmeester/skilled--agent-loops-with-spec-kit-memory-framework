@@ -357,6 +357,11 @@ mod tests {
 
     #[test]
     fn closed_input_writes_nothing() {
+        // The main loop reads the process-wide signal flag, so it must not run
+        // beside a test that raises one.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
         let dir = test_dir("closed-input-writes-nothing");
         let log = dir.join("argv.log");
         let program = test_program(&log, "ok");
@@ -449,6 +454,11 @@ mod tests {
 
     #[test]
     fn run_returns_the_quit_code() {
+        // The main loop reads the process-wide signal flag, so it must not run
+        // beside a test that raises one.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
         let dir = test_dir("run-returns-the-quit-code");
         let log = dir.join("argv.log");
 
