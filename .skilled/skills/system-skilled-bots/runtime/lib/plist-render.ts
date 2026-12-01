@@ -129,6 +129,8 @@ export interface IntakePlistInput {
   runnerPath: string;
   /** The provider the intake serves, such as clickup. */
   provider: string;
+  /** The port the listener binds, from the install record. */
+  port: number;
   checkoutRoot: string;
   skilledTree: string;
   logPath: string;
@@ -221,15 +223,18 @@ export function listenProgramArguments(input: Pick<ListenPlistInput, 'interprete
 /**
  * The argument vector of an event intake job. It names the provider and never
  * a secret: the listener reads its signing secret from the vault by name when
- * it starts.
+ * it starts. It names the port the install recorded, so each installed intake
+ * binds its own.
  */
-export function intakeProgramArguments(input: Pick<IntakePlistInput, 'interpreter' | 'runnerPath' | 'provider' | 'checkoutRoot' | 'skilledTree'>): string[] {
+export function intakeProgramArguments(input: Pick<IntakePlistInput, 'interpreter' | 'runnerPath' | 'provider' | 'port' | 'checkoutRoot' | 'skilledTree'>): string[] {
   return [
     input.interpreter,
     input.runnerPath,
     'intake',
     'listen',
     input.provider,
+    '--port',
+    String(input.port),
     '--repo',
     input.checkoutRoot,
     '--skilled-tree',

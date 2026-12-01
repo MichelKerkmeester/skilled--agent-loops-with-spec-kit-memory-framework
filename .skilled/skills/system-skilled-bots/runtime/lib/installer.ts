@@ -54,6 +54,7 @@ import { PINNED_OPERATOR_ENV, resolveActor } from './actor.js';
 import { approveDefinition, digestOf } from './approval.js';
 import { translateCron } from './cron-translator.js';
 import { parseDefinition } from './definition.js';
+import { DEFAULT_INTAKE_PORT } from './event-intake.js';
 import { findOnPath, HOST_TOOLS } from './host-tools.js';
 import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
 import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
@@ -318,6 +319,11 @@ export interface InstallRecord {
   executors?: ExecutorPin[];
   /** The tunnel a WhatsApp tunnel job runs. Absent on every other record. */
   tunnel?: TunnelSpec;
+  /**
+   * The port an intake job's listener binds. Absent on every other record, and
+   * an intake record written before the field reads as DEFAULT_INTAKE_PORT.
+   */
+  port?: number;
   schedule: { expression: string; scheduleIndex: number } | null;
   hold: Hold | null;
   installedAt: string;
@@ -357,6 +363,8 @@ export interface InstallInput {
   toolPath?: string;
   /** Which tunnel a tunnel job runs. Required for tunnel:whatsapp. */
   tunnel?: TunnelSpec;
+  /** The port an intake job's listener binds, from bots schedule install intake:<provider> --port. */
+  port?: number;
   /** The operator's full-access grant, from bots schedule install --full-access. The command line refuses it without a tty. */
   fullAccess?: boolean;
   seams?: Partial<InstallerSeams>;
@@ -1099,6 +1107,12 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     const valid = spec !== undefined && (spec.kind === 'quick' || (spec.kind === 'named' && typeof spec.name === 'string' && TUNNEL_NAME_PATTERN.test(spec.name)));
     if (!valid) return { ok: false, reason: 'tunnel-kind-invalid', detail: 'expected a quick tunnel or a named tunnel with a valid name: run bots channel setup whatsapp first; nothing changed' };
   }
+  // An intake job binds the port its install names, else the one its record holds, else the default, so a plain reinstall keeps it.
+  let port: number | undefined;
+  if (pre.agent === 'intake') {
+    const recorded = readInstallRecord(pre.stateRoot, pre.identity, input.botId);
+    port = input.port ?? recorded?.port ?? DEFAULT_INTAKE_PORT;
+  }
   // A bot whose trigger is not cron has no job file to write, so an install with the full-access
   // grant records the grant and stops: nothing is rendered, linted, moved or handed to the scheduler.
   if (pre.agent === 'bot' && pre.translation === null) {
@@ -1198,6 +1212,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
       interpreter: pre.interpreter,
       runnerPath,
       provider: intakeProvider(input.botId) ?? '',
+      port: port as number,
       checkoutRoot: pre.checkoutRoot,
       skilledTree: pre.skilledTree,
       logPath,
@@ -1363,6 +1378,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     executor: serviceExecutor ?? (pre.definition !== null ? pinExecutor(pre.definition.runtime.kind, input.env ?? process.env) : null),
     ...(pre.agent === 'drain' ? { executors: pinAllExecutors(input.env ?? process.env) } : {}),
     ...(pre.agent === 'tunnel' ? { tunnel: tunnel as TunnelSpec } : {}),
+    ...(pre.agent === 'intake' ? { port } : {}),
     schedule: pre.definition !== null && pre.definition.trigger.kind === 'cron' ? { expression: pre.definition.trigger.expression, scheduleIndex: 0 } : null,
     hold,
     installedAt: now.toISOString(),

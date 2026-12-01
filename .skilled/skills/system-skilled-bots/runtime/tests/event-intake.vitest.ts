@@ -607,7 +607,7 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
     expect(job.ThrottleInterval).toBe(LISTEN_THROTTLE_SECONDS);
     expect(job.StartCalendarInterval).toBeUndefined();
     const args = job.ProgramArguments as string[];
-    expect(args.slice(2)).toEqual(['intake', 'listen', 'clickup', '--repo', w.checkoutRoot, '--skilled-tree', w.skilledTree]);
+    expect(args.slice(2)).toEqual(['intake', 'listen', 'clickup', '--port', '47800', '--repo', w.checkoutRoot, '--skilled-tree', w.skilledTree]);
 
     const record = readInstallRecord(w.stateRoot, IDENTITY, 'intake:clickup');
     expect(record).toMatchObject({ agent: 'intake', botId: 'intake:clickup', labels: [label.value] });
@@ -620,6 +620,16 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
     if (!removed.ok) throw new Error(`${removed.reason}: ${removed.detail ?? ''}`);
     expect(removed.value.removed).toEqual([label.value]);
     expect(readInstallRecord(w.stateRoot, IDENTITY, 'intake:clickup')).toBeNull();
+  });
+
+  it('records the port an install names and passes it to the listener', () => {
+    const w = intakeInstallWorld();
+    const result = installSchedule({ ...w.input('intake:clickup'), port: 47901 });
+    if (!result.ok) throw new Error(`${result.reason}: ${result.detail ?? ''}`);
+
+    expect(readInstallRecord(w.stateRoot, IDENTITY, 'intake:clickup')?.port).toBe(47901);
+    const args = plistJson(result.value.plistPaths[0] as string).ProgramArguments as string[];
+    expect(args[args.indexOf('--port') + 1]).toBe('47901');
   });
 
   it('parses the intake label back to its provider and refuses a provider the intake does not serve', () => {
