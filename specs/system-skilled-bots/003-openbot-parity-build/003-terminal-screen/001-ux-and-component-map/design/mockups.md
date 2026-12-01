@@ -68,7 +68,7 @@ Trailing blanks are trimmed in this document. Each frame is exactly 24, 40 or 7 
 | 22 | Decision overlay, gone | Decision overlay, footer | The item closed under the overlay, every key but `Esc` and `Ctrl+C` disabled |
 | 23 | Decision overlay, grant present | Decision overlay, footer | The grant kind and rung drawn because the item carries them |
 | 24 | Choice overlay, numbered options | Choice overlay, footer | `1` to `9` pick, `n` denies, no `y` |
-| 25 | Palette and help, filtered | Palette | The filter line, the matched commands, the palette keys |
+| 25 | Palette and help, filtered | Palette | The filter line, the commands it matches, the menu keys |
 | 26 | Too-small screen, below 24 columns or 8 rows | Too-small screen | The one message drawn below 24 columns or 8 rows |
 | 27 | Inbox, answered row | Header, tab bar, inbox, banner, footer | The answered row's outcome word in place of its state word and no `!` mark, kept until the next successful inbox read. The row is not counted as open, so the pane title and the banner count one open item |
 
@@ -107,8 +107,8 @@ Failed
 Recurring
 ! 2 pending approvals · Alt+2 → inbox
 1 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -152,8 +152,8 @@ Recurring                                                               │
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
 1 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Shell, Inbox tab, open and expired items
@@ -183,8 +183,8 @@ Expired items stay listed and cannot be answered.
 
 ! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -228,8 +228,8 @@ Expired items stay listed and cannot be answered.                       │at   
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Shell, Routines tab, rows
@@ -259,8 +259,8 @@ Routines · 2 routines
 
 ! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -304,8 +304,8 @@ Routines · 2 routines                                                   │Deta
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Shell, Chat tab, placeholder
@@ -336,7 +336,7 @@ Chat
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -381,7 +381,7 @@ Chat                                                                    │
 ! 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Activity, loading
@@ -411,8 +411,8 @@ Activity
 
 ! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -456,8 +456,8 @@ Activity                                                                │
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Activity, empty
@@ -487,8 +487,8 @@ Activity
 
 
 0 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -532,8 +532,8 @@ Activity                                                                │Detai
                                                                         │
 
 0 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Activity, stale with the rows kept
@@ -563,8 +563,8 @@ Recurring
   ↻ digest           recurring   every 6h
 ! 2 pending approvals · Alt+2 → inbox
 bots: activity --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -608,8 +608,8 @@ Recurring                                                               │
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
 bots: activity --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Activity, error with no rows
@@ -639,8 +639,8 @@ Activity
 
 ! 2 pending approvals · Alt+2 → inbox
 bots: activity --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -684,8 +684,8 @@ Activity                                                                │
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
 bots: activity --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Inbox, loading
@@ -715,8 +715,8 @@ Inbox
 
 
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -760,8 +760,8 @@ Inbox                                                                   │
                                                                         │
 
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Inbox, empty, banner hidden
@@ -791,8 +791,8 @@ Inbox
 
 
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -836,8 +836,8 @@ Inbox                                                                   │
                                                                         │
 
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Inbox, stale with the rows kept
@@ -867,8 +867,8 @@ Expired items stay listed and cannot be answered.
 
 ! 2 pending approvals · Alt+2 → inbox
 bots: inbox --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -912,8 +912,8 @@ Expired items stay listed and cannot be answered.                       │at   
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
 bots: inbox --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Inbox, error with no rows
@@ -943,8 +943,8 @@ Inbox
 
 
 bots: inbox --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -988,8 +988,8 @@ Inbox                                                                   │
                                                                         │
 
 bots: inbox --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Routines, loading
@@ -1019,8 +1019,8 @@ Routines
 
 ! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -1064,8 +1064,8 @@ Routines                                                                │
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Routines, empty
@@ -1095,8 +1095,8 @@ Routines
 
 ! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -1140,8 +1140,8 @@ Routines                                                                │
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Routines, stale with the rows kept
@@ -1171,8 +1171,8 @@ Routines · stale 2m
 
 ! 2 pending approvals · Alt+2 → inbox
 bots: routines --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -1216,8 +1216,8 @@ Routines · stale 2m                                                     │Deta
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
 bots: routines --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Routines, error with no rows
@@ -1247,8 +1247,8 @@ Routines
 
 ! 2 pending approvals · Alt+2 → inbox
 bots: routines --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -1292,8 +1292,8 @@ Routines                                                                │
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
 bots: routines --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Header, status failed, rows kept
@@ -1323,8 +1323,8 @@ Failed
 Recurring
 ! 2 pending approvals · Alt+2 → inbox
 bots: status --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -1368,8 +1368,8 @@ Recurring                                                               │
                                                                         │
 ! 2 pending approvals · Alt+2 → inbox
 bots: status --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Decision overlay, idle
@@ -1476,7 +1476,7 @@ bots · 4 bots · index 12s ago
 
 1 working · read 0s ago
 type answer · Enter send · Bksp delete · Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1521,7 +1521,7 @@ bots · 4 bots · index 12s ago
 
 1 working · read 0s ago
 type answer · Enter send · Bksp delete · Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, sending
@@ -1910,13 +1910,13 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 
 ```text
 bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
 ────────────────────────────────────────────────────────────────────────────────
- ┌ Commands ────────────────────────────────────────────────────────── 1 of 2 ┐
- │ > ex                                                                       │
+ ┌ Commands ─────────────────────────────────────────────────────── 2 matches ┐
+ │ /able                                                                      │
  │                                                                            │
- │ › Ctrl+C exit                                                              │
- │   Ctrl+D exit                                                              │
+ │   enable   bots enable -- digest                                           │
+ │   disable  bots disable -- digest                                          │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1939,13 +1939,13 @@ Ctrl+C close · Ctrl+D exit
 
 ```text
 bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-          ┌ Commands ──────────────────────────────────────────────────────────────────────────────── 1 of 2 ┐
-          │ > ex                                                                                             │
+          ┌ Commands ───────────────────────────────────────────────────────────────────────────── 2 matches ┐
+          │ /able                                                                                            │
           │                                                                                                  │
-          │ › Ctrl+C exit                                                                                    │
-          │   Ctrl+D exit                                                                                    │
+          │   enable   bots enable -- digest                                                                 │
+          │   disable  bots disable -- digest                                                                │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
@@ -2021,8 +2021,8 @@ Expired items stay listed and cannot be answered.
 
 ! 1 pending approval · Alt+2 → inbox
 1 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
@@ -2066,8 +2066,8 @@ Expired items stay listed and cannot be answered.                       │at   
                                                                         │
 ! 1 pending approval · Alt+2 → inbox
 1 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page · Enter open
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ---

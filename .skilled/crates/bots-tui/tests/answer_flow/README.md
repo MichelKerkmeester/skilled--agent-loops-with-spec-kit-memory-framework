@@ -15,7 +15,7 @@ version: 1.0.0.0
 
 These files are modules of one integration target, `answer_flow`. The target root `../answer_flow.rs` loads each one through a `#[path = "answer_flow/..."]` line, because an integration test file is a crate root and cannot own a folder of its own. The root's doc comment states what the folder proves: the answer flow is proven from the fake CLI's argv log, so no test needs a terminal.
 
-`support.rs` runs the shared flow and reads that log. The other modules add the cases: the in-flight lock, the paths that must write nothing, the prompt's numbered list and its wrap, the quit path, the refusals and the answers that do write. A case ends by comparing the logged `answer` lines against the exact argv the screen should have sent.
+`support.rs` runs the shared flow and reads that log. The other modules add the cases: the in-flight lock, the paths that must write nothing, the prompt's numbered list and its wrap, the quit path, the refusals, the typed line's caret and the answers that do write. A case ends by comparing the logged `answer` lines against the exact argv the screen should have sent.
 
 ---
 
@@ -30,6 +30,7 @@ These files are modules of one integration target, `answer_flow`. The target roo
 | `prompt_list.rs` | The prompt's numbered list, its typed-answer row and its wrap and scroll, checked from the drawn frame and the argv log. | `ui_05_enter_twice_sends_nothing_and_a_digit_picks_the_shown_row`, `ui_05_a_digit_on_a_hidden_row_moves_the_cursor_and_sends_nothing`, `ui_03_a_choice_list_ends_with_type_an_answer_and_t_sends_a_typed_line_once`, `ui_04_a_long_question_with_twelve_options_pages_and_picks_the_last_option`, `ui_04_enter_on_a_partly_shown_row_pages_and_sends_nothing`, `ui_04_paging_a_cursor_row_out_of_view_drops_the_cursor`, `io_01_a_400_character_question_draws_every_word_at_80_by_24_and_long_options_wrap` and the private helpers `long_question`, `long_item`, `land` and `frame_text` |
 | `quit.rs` | A quit returns at once and never waits for the answer child, and a queued answer starts detached with its streams null. | `quit_does_not_wait_for_answer`, `quit_starts_a_queued_answer_detached` and the private `wait_for_line` poller |
 | `refusal.rs` | A refusal draws the runtime's own stderr line and keeps the item open, a gone item disables every answer key and an expired item cannot be answered. | `refusal_shows_stderr_and_keeps_item`, `item_busy_refusal_keeps_the_overlay`, `gone_class_refusal_moves_to_gone`, `gone_item_disables_keys`, `expired_item_cannot_be_answered` |
+| `typing.rs` | The typed line's caret: a character lands where the caret sits, a start of line `Backspace` deletes nothing, `End` reaches the length of the line and the drawn cursor follows the caret. | `ui_20_a_typed_answer_inserts_at_the_caret`, `ui_20_the_answer_cursor_follows_the_caret` and the private helpers `buffer`, `caret` and `cursor_column` |
 | `writes.rs` | The answers that do write, checked argv by argv: the deny and approve words, a numbered option, a typed line, a leading `y`, a dash-led line and a review reject. | `argv_is_exactly_answer_id_text_scope`, `digit_picks_option_inside_overlay_only`, `free_text_answer_writes_typed_line`, `text_mode_accepts_a_leading_y`, `dash_led_text_follows_the_terminator`, `review_reject_records_deny` |
 
 ---

@@ -30,11 +30,11 @@ tests/
 ├── panes.rs            # Target: the pane bodies, their states and the frames they match
 ├── pty_smoke.rs        # Target: the built binary answering one item on a real pseudo-terminal
 ├── render_keys.rs      # Target: every bound key drawn, and the shell bands at both sizes
-├── answer_flow/        # The modules `answer_flow.rs` loads: lock, no_write, prompt_list, quit, refusal, support, writes
+├── answer_flow/        # The modules `answer_flow.rs` loads: lock, no_write, prompt_list, quit, refusal, support, typing, writes
 ├── chat/               # The modules `chat.rs` loads: flow, snapshot, support
 ├── common/             # `common/fixture.rs` builds a fake CLI, `common/frames.rs` loads a design frame
 ├── fixtures/           # The fake bots CLI and the payloads it prints
-└── panes/              # The modules `panes.rs` loads: activity, budget, chat, clip, inbox, markers, reorder, routines, sanitize, snapshot, states, support, wide, and `end_to_end.rs` loads its support module
+└── panes/              # The modules `panes.rs` loads: activity, budget, chat, clip, filter, first_run, inbox, markers, reorder, routines, sanitize, snapshot, states, support, wide, and `end_to_end.rs` loads its support module
 ```
 
 ---
@@ -43,12 +43,12 @@ tests/
 
 | Target | What it proves | Command |
 |---|---|---|
-| `answer_flow` | The answer flow, proven from the fake CLI's argv log, so no test needs a terminal. The modules cover the in-flight lock, the paths that must write nothing, the prompt's numbered list and its wrap, the quit path, refusals and expired items and the argv each answer writes. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test answer_flow` |
+| `answer_flow` | The answer flow, proven from the fake CLI's argv log, so no test needs a terminal. The modules cover the in-flight lock, the paths that must write nothing, the prompt's numbered list and its wrap, the quit path, refusals and expired items, the typed line's caret and the argv each answer writes. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test answer_flow` |
 | `chat` | The chat tab's frames against the approved chat mockups, and the flows behind them: the send's exit routing, the footer lines each chat mode draws, the chat worker beside the reads and the quit with a send out. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test chat` |
 | `cli_client` | The argv `read` and `answer` build for each surface, and that a non-zero exit carries its stderr line while the next read still lands. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test cli_client` |
 | `end_to_end` | The scripted loop, from the fake CLI to a drawn frame, compared cell for cell with the design at 80x24 and 120x40. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test end_to_end` |
-| `panes` | The pane bodies, their states and the frames they must match, plus the row budget, the display-width cut and the control characters that must never reach the buffer. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes` |
-| `pty_smoke` | The built binary answering one inbox item on a real pseudo-terminal, with the answer written to the fake CLI's log and a clean exit on `Ctrl+D`. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --release --test pty_smoke` |
+| `panes` | The pane bodies, their states and the frames they must match, plus the row budget, the display-width cut, the control characters that must never reach the buffer, the `filter <text>` command and the first-run check page. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes` |
+| `pty_smoke` | The built binary on a real pseudo-terminal: it answers one inbox item and exits cleanly on `Ctrl+D`, keeps the terminal title, reads `Ctrl+J` as its own key and suspends to a job control shell on `Ctrl+Z`, its launcher parent included, while an orphaned screen keeps running. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --release --test pty_smoke` |
 | `render_keys` | Every bound key drawn in the context it binds, and the shell bands at both sizes, the header's failed, stale and listener flags included, with the body rows left to the panes. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test render_keys` |
 
 `pty_smoke` opens a pseudo-terminal with `posix_openpt`, sets it to 80x24 with `TIOCSWINSZ` and starts `CARGO_BIN_EXE_bots-ui` with the slave as its controlling terminal. It writes a shim at `<tree>/.skilled/bin/bots.cjs` that hands every call to the fake CLI, presses `]`, `Enter` and `y`, then checks the log holds one `answer --scope once` line before pressing `Ctrl+D` and checking exit code 0.
@@ -64,7 +64,7 @@ tests/
 | `common/fixture.rs` | `FIXTURE` names the fake CLI. `fixture(name, scenario)` makes a temp folder named after the process and the test, then returns a `Fixture` whose `program` runs `bash` with the fake CLI first, the log path and the scenario. `Fixture::logged()` returns the calls the fake CLI appended, and an empty list before the first call. |
 | `common/frames.rs` | `load_frame(heading, size)` reads `../design/mockups.md` and `load_frame_in(doc, heading, size)` reads a named document. Both find the `### <heading>` section, then the `**<size>**` line, then the `text` fence and pad every line to the declared width so a drawn line compares without trimming. |
 
-`fixtures/bots` is a bash script that stands in for the bots CLI. It appends each call to `--fixture-log` before it can fail or stall, prints the payload from `fixtures/payloads/` for `status`, `activity`, `inbox` and `routines` and answers `answer` with `bots: answered`. A `--fixture-scenario` name picks the behaviour: `ok`, `slow`, `hold-answer`, `slow-hold-answer`, `fail-VERB`, `refuse-REASON`, `empty`, `warn` and the `chat-*` names. A chat send appends to `chat-appended.jsonl` beside the log, and the transcript reads it back, so a test sees what it sent on the next call.
+`fixtures/bots` is a bash script that stands in for the bots CLI. It appends each call to `--fixture-log` before it can fail or stall, prints the payload from `fixtures/payloads/` for `status`, `activity`, `inbox`, `routines` and `chat --list`, answers `answer` with `bots: answered` and answers each of the five operator verbs with `bots: <verb> done`. A `--fixture-scenario` name picks the behaviour: `ok`, `slow`, `run-slow`, `hold-answer`, `slow-hold-answer`, `fail-VERB`, `refuse-REASON`, `verb-refuse-REASON`, `empty`, `warn` and the `chat-*` names. A chat send appends to `chat-appended.jsonl` beside the log, and the transcript reads it back, so a test sees what it sent on the next call.
 
 `fixtures/payloads/` holds the JSON the fake CLI prints. `panes/support.rs` builds each payload into the test binary with `include_str!`, and `chat/support.rs` reads each one at run time through `payload_path(name)` and `std::fs::read_to_string`. Both open a payload by its file name.
 

@@ -17,8 +17,8 @@ version: 1.2.0.0
 ## 1. THE RULE
 
 1. Every `--json` verb prints one JSON object with a top-level integer `version`. Version 1 is this file and the screen contract. A bare array is never a payload, because it has no place for a version or a later sibling key. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "12. DECISIONS TAKEN"]
-2. On a successful read stdout carries that one document and nothing else. Every human line, a progress note or a warning, goes to stderr. `status --json` already routes its info lines this way. [SOURCE: .skilled/bin/bots.cjs:2212] [SOURCE: .skilled/bin/bots.cjs:2217]
-3. A non-zero exit prints nothing on stdout. Under `--json`, a refusal from a runtime call and a status or activity index that does not read write the error object of section 5 as their only stderr line. Every other non-zero exit keeps its first stderr line in the `bots: <reason>: <detail>` form the exit table of the screen contract lists: a usage error, a runtime module that does not load and a needs-you folder that cannot be listed. `workflow check --json` and `bots channel setup <channel> --check --json` are the two exceptions: exit 1 is their verdict, so each still prints its document on stdout. Only exit 2 prints nothing there for `workflow check`, and only a refusal, which exits 4, prints nothing there for the setup check. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "9. A FAILED READ"] [SOURCE: .skilled/bin/bots.cjs:638-643] [SOURCE: .skilled/bin/bots.cjs:1803-1808]
+2. On a successful read stdout carries that one document and nothing else. Every human line, a progress note or a warning, goes to stderr. `status --json` already routes its info lines this way. [SOURCE: .skilled/bin/bots.cjs:2236] [SOURCE: .skilled/bin/bots.cjs:2241]
+3. A non-zero exit prints nothing on stdout. Under `--json`, a refusal from a runtime call and a status or activity index that does not read write the error object of section 5 as their only stderr line. Every other non-zero exit keeps its first stderr line in the `bots: <reason>: <detail>` form the exit table of the screen contract lists: a usage error, a runtime module that does not load and a needs-you folder that cannot be listed. `workflow check --json` and `bots channel setup <channel> --check --json` are the two exceptions: exit 1 is their verdict, so each still prints its document on stdout. Only exit 2 prints nothing there for `workflow check`, and only a refusal, which exits 4, prints nothing there for the setup check. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "9. A FAILED READ"] [SOURCE: .skilled/bin/bots.cjs:644-649] [SOURCE: .skilled/bin/bots.cjs:1827-1832]
 4. Instants are ISO 8601 UTC with a `Z`, as `toISOString` writes them. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "Instants"]
 5. A reader ignores keys it does not know and reads an absent `version` as `1`. How a version moves is `versioning.md` rule 5.
 
@@ -33,6 +33,7 @@ D2 in `decisions.md` records this rule as taken for the verbs outside the screen
 | `bots inbox --json [--all]` | `items` | `{"version": 1, "items": []}` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "Sample"] | screen contract section 6 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "6. `bots inbox --json`"] | 001 |
 | `bots routines --json` | `routines` | `{"version": 1, "routines": []}` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "Sample"] | screen contract section 7 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "7. `bots routines --json`"] | 002 |
 | `bots chat <id> --transcript --json` | `messages` | `{"version": 1, "conversationId": "<id>", "messages": []}` | section 3.1 below | 010 |
+| `bots chat <id> --list --json` | `conversations` | `{"version": 1, "botId": "<id>", "conversations": []}` | section 3.7 below | 018.009 |
 | `bots remember --list [--bot <id>] --json` | `entries` | `{"version": 1, "botId": null, "path": "<path>", "entries": [], "entryCount": 0, "byteCount": 0, "skippedLines": 0}` | section 3.2 below | 005 |
 | `bots channel list --json` | `channels` | `{"version": 1, "channels": [], "notApprover": []}` | section 3.3 below | 011 |
 | `bots workflow check --json` | `findings` | `{"version": 1, "findings": []}` | section 3.4 below | 018.006 |
@@ -47,7 +48,7 @@ A start of kind `event` in `bots routines --json` carries `source`, `events` and
 
 A `bots routines --json` row carries four more keys between `failureStreak` and `switch`, each of which may be `null`. `nextFireAt` is the ISO instant of the next fire of the bot's installed unheld schedule, or `null` for a start that is not cron, an `event` start among them, a schedule that is not installed and a held one. `lastRun` is an object `{runId, at, outcome}` holding the routine state's last run, `outcome` one of `completed`, `failed`, `refused` or `awaiting-decision`. It is `null` until a run is recorded. `lastFire` is an object `{scheduledAt, firedAt, latenessSeconds, latenessClass}` holding the last schedule fire from the slot snapshot and its run record, or `null` when the schedule never fired. `missed` is an object `{count, first, last}` holding the slots the last fire stood in for and never ran, or `null` when the schedule never fired or its run record does not read. `failureStreak` counts up to the repository's `fatigueThreshold`, 10 by default, from one listing of the records folder per call. The payload contract stays `1`, because the keys are additive. [SOURCE: .skilled/bin/bots.cjs, routinesVerb] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts, readLastFire] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/spec.md, REQ-003]
 
-A `bots status --json` report carries a last top-level key `listeners`, an array holding one entry per channel each identity's `channels/config.json` names, each `{identity, channel, state, since}`. `state` is `up` or `down`, and `since` is the ISO instant the live listener took its lease, or `null` while it is down. The entries follow the order `telegram`, `slack`, `signal`, `whatsapp`. The screen reads the array for the header's listener warning, which names each channel whose listener is down. A reader of a report written before this key existed reads a missing key as empty, and the payload contract stays `1`, because the key is additive. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:560-585] [SOURCE: .skilled/crates/bots-tui/src/model.rs:63-72] [SOURCE: .skilled/crates/bots-tui/src/view/header.rs:102-118]
+A `bots status --json` report carries a last top-level key `listeners`, an array holding one entry per channel each identity's `channels/config.json` names, each `{identity, channel, state, since}`. `state` is `up` or `down`, and `since` is the ISO instant the live listener took its lease, or `null` while it is down. The entries follow the order `telegram`, `slack`, `signal`, `whatsapp`. The screen reads the array for the header's listener warning, which names each channel whose listener is down. A reader of a report written before this key existed reads a missing key as empty, and the payload contract stays `1`, because the key is additive. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:560-590] [SOURCE: .skilled/crates/bots-tui/src/model.rs:63-72] [SOURCE: .skilled/crates/bots-tui/src/view/header.rs:102-118]
 
 A `bots status --json` report carries a last top-level key `quarantined`, an array holding one entry per identity and quarantine reason, each `{identity, reason, count, requestIds}`. The entries sort by reason within an identity, each `requestIds` is sorted, and a reason file that does not read groups under `reason-unreadable`. Each bot row's `lastRun` carries `durationMinutes`, the run's measured elapsed minutes, or `null` when none was measured or the index row predates the key. Both keys are additive and the payload contract stays `1`, because a reader of a report written before them reads a missing `quarantined` as empty and a missing `durationMinutes` as `null`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:154-158] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:180] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:489] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:97] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:103] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:310]
 
@@ -98,15 +99,15 @@ Every channel `channels/config.json` names, sorted by name. A channel the file d
 | `channels[].secret` | string | no | the secret name, never a value |
 | `channels[].linkedChats` | integer | no | links in `links.json` for that channel |
 | `channels[].queueDepth` | integer | no | queue entries for that channel whose `state` is `queued` or `sending` |
-| `channels[].held` | integer | no | prompts that channel's chats hold in `approvals.json`, expired ones dropped [SOURCE: .skilled/bin/bots.cjs:1256] |
-| `channels[].listener` | string | no | `up` or `down`, from the listen lease [SOURCE: .skilled/bin/bots.cjs:1257-1258] |
-| `channels[].listenerSince` | string | yes, while down | the lease start while up, as an ISO instant [SOURCE: .skilled/bin/bots.cjs:1257-1258] |
-| `notApprover` | array | no | sorted by `actor`, one entry per actor with at least one refusal, `[]` when there is none [SOURCE: .skilled/bin/bots.cjs:1261-1264] |
-| `notApprover[].actor` | string | no | the actor name [SOURCE: .skilled/bin/bots.cjs:1264] |
-| `notApprover[].failures` | integer | no | refusals on record for that actor [SOURCE: .skilled/bin/bots.cjs:1264] |
-| `notApprover[].lastAttemptAt` | string | no | the ISO instant of the latest refusal [SOURCE: .skilled/bin/bots.cjs:1264] |
+| `channels[].held` | integer | no | prompts that channel's chats hold in `approvals.json`, expired ones dropped [SOURCE: .skilled/bin/bots.cjs:1280] |
+| `channels[].listener` | string | no | `up` or `down`, from the listen lease [SOURCE: .skilled/bin/bots.cjs:1281-1282] |
+| `channels[].listenerSince` | string | yes, while down | the lease start while up, as an ISO instant [SOURCE: .skilled/bin/bots.cjs:1281-1282] |
+| `notApprover` | array | no | sorted by `actor`, one entry per actor with at least one refusal, `[]` when there is none [SOURCE: .skilled/bin/bots.cjs:1285-1288] |
+| `notApprover[].actor` | string | no | the actor name [SOURCE: .skilled/bin/bots.cjs:1288] |
+| `notApprover[].failures` | integer | no | refusals on record for that actor [SOURCE: .skilled/bin/bots.cjs:1288] |
+| `notApprover[].lastAttemptAt` | string | no | the ISO instant of the latest refusal [SOURCE: .skilled/bin/bots.cjs:1288] |
 
-The new keys are additive, so the payload contract stays `1`, and the text form prints a `listener <channel> up since <instant>` or `listener <channel> down` line after each row and one `held <channel> <conversation> <count>` line per chat that holds a prompt. [SOURCE: .skilled/bin/bots.cjs:1271-1283]
+The new keys are additive, so the payload contract stays `1`, and the text form prints a `listener <channel> up since <instant>` or `listener <channel> down` line after each row and one `held <channel> <conversation> <count>` line per chat that holds a prompt. [SOURCE: .skilled/bin/bots.cjs:1295-1307]
 
 Golden: `fixtures/channel-list.json`.
 
@@ -126,7 +127,7 @@ The exit code is the text form's: 0 when no finding is `FAIL`, 1 when one is, an
 
 ### 3.5 `bots runs --json`
 
-Every run record under the state root, newest first by dispatch instant then by run id. The verb is a pure read that creates nothing, so it stays open inside a bot run, and a record that does not read is listed in `skipped` and named on stderr. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-history.ts:82-92] [SOURCE: .skilled/bin/bots.cjs:2276-2277] [SOURCE: .skilled/bin/bots.cjs:2304]
+Every run record under the state root, newest first by dispatch instant then by run id. The verb is a pure read that creates nothing, so it stays open inside a bot run, and a record that does not read is listed in `skipped` and named on stderr. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-history.ts:82-92] [SOURCE: .skilled/bin/bots.cjs:2300-2301] [SOURCE: .skilled/bin/bots.cjs:2328]
 
 | Key | Type | Null | Format |
 |-----|------|------|--------|
@@ -137,11 +138,11 @@ Every run record under the state root, newest first by dispatch instant then by 
 | `runs[].costUsd` | number | yes, the cost is unknown | never `0` for an unknown cost [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-history.ts:63] |
 | `skipped` | array | no | absolute paths of record files that did not read |
 
-The text form prints one tab-separated line per run holding the dispatch instant, identity, bot, run, exit, `duration <n>m` or `duration -` and `cost $<n>` or `cost -`, and with no run it prints `bots: no runs recorded` and `A run appears here once a bot has run.` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-history.ts:102-108] [SOURCE: .skilled/bin/bots.cjs:2309-2314]
+The text form prints one tab-separated line per run holding the dispatch instant, identity, bot, run, exit, `duration <n>m` or `duration -` and `cost $<n>` or `cost -`, and with no run it prints `bots: no runs recorded` and `A run appears here once a bot has run.` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-history.ts:102-108] [SOURCE: .skilled/bin/bots.cjs:2333-2338]
 
 ### 3.6 `bots channel setup <channel> --check --json`
 
-Every step of one channel in step order, each one read live from this machine and written by no run. The check makes no provider call, asks no question and writes nothing, so it answers the same way with no terminal and no network. The verb is refused inside a bot run like every other setup form. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1088-1109] [SOURCE: .skilled/bin/bots.cjs:1798-1808]
+Every step of one channel in step order, each one read live from this machine and written by no run. The check makes no provider call, asks no question and writes nothing, so it answers the same way with no terminal and no network. The verb is refused inside a bot run like every other setup form. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1088-1109] [SOURCE: .skilled/bin/bots.cjs:1822-1832]
 
 | Key | Type | Null | Format |
 |-----|------|------|--------|
@@ -154,7 +155,28 @@ Every step of one channel in step order, each one read live from this machine an
 | `steps[].detail` | string, one line | yes, most steps | a refusal reason on a step whose state is `unavailable`, such as `secret-store-unreadable`, or `own tunnel at <host>` on a skipped own tunnel. An installed tunnel job reads `quick tunnel` or `named tunnel at <host>`, the kind and the host a later run reads back [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:262] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:560] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:565] |
 | `next` | string | yes, once every step is `done` or `skipped` | `bots channel setup <channel>`, the verb that resumes the work [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:396] |
 
-The exit is 0 when every step is `done` or `skipped` and 1 otherwise, and the document is printed on stdout at both. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:401-403] The text form drops the document and prints one line per step, `<id> <state>`, followed by `: <detail>` on a step that has one. [SOURCE: .skilled/bin/bots.cjs:1810-1814]
+The exit is 0 when every step is `done` or `skipped` and 1 otherwise, and the document is printed on stdout at both. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:401-403] The text form drops the document and prints one line per step, `<id> <state>`, followed by `: <detail>` on a step that has one. [SOURCE: .skilled/bin/bots.cjs:1834-1838]
+
+### 3.7 `bots chat <id> --list --json`
+
+Every conversation that holds at least one message of the bot, newest first by the time of its newest message and ties by name. A conversation belongs to the identity rather than to one bot, so the list is the files that hold one of the bot's messages. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/conversation.ts, listConversations] [SOURCE: .skilled/bin/bots.cjs, listVerb]
+
+| Key | Type | Null | Format |
+|-----|------|------|--------|
+| `version` | integer | no | `1` |
+| `botId` | string | no | the bot the verb listed |
+| `conversations` | array | no | newest first, ties by name. Each entry is `{conversationId, lastMessageAt}` |
+
+One entry of `conversations`:
+
+| Key | Type | Null | Format |
+|-----|------|------|--------|
+| `conversationId` | string | no | the conversation's name, the value `--conversation` takes |
+| `lastMessageAt` | string | no | ISO 8601 UTC with milliseconds, the time of the conversation's newest message |
+
+A bot with no conversation prints the empty shape and creates nothing. The read stays open inside a bot run, and the screen reads it for its conversation picker. [SOURCE: .skilled/crates/bots-tui/src/cli.rs, chat_list_argv]
+
+Golden: none. The shape is pinned by `tests/cli-chat.vitest.ts` and the crate fixture `tests/fixtures/payloads/chat-list.json`.
 
 ## 4. FOUR VOCABULARIES UNDER ONE KEY NAME
 
@@ -171,7 +193,7 @@ The exit is 0 when every step is `done` or `skipped` and 1 otherwise, and the do
 
 ## 5. THE ERROR OBJECT
 
-Under `--json` a refusal writes one line to stderr, one JSON object, and no prose line. stdout stays empty, and the exit code is the one the prose form returns. [SOURCE: .skilled/bin/bots.cjs:654-656]
+Under `--json` a refusal writes one line to stderr, one JSON object, and no prose line. stdout stays empty, and the exit code is the one the prose form returns. [SOURCE: .skilled/bin/bots.cjs:660-662]
 
 | Key | Type | Meaning |
 |-----|------|---------|
@@ -189,10 +211,10 @@ Samples, one per line as the CLI writes them:
 {"version":1,"reason":"config-invalid","class":null,"detail":"not valid JSON"}
 ```
 
-The verbs that write it are `status`, `activity`, `routines`, `inbox`, `channel list`, `remember --list`, `chat --transcript` and `channel setup --check`, each under `--json`. `status` and `activity` also write it when their index does not read, with exit 1. Every other refusal exits 4.
+The verbs that write it are `status`, `activity`, `routines`, `inbox`, `channel list`, `remember --list`, `chat --transcript`, `chat --list` and `channel setup --check`, each under `--json`. `status` and `activity` also write it when their index does not read, with exit 1. Every other refusal exits 4.
 
 `workflow check` writes it under `--json` when the checker cannot finish, with the checker's own id as `reason`, `class` `null`, the checker's message as `detail` and exit 2.
 
 A usage error, a runtime module that does not load and a needs-you folder that cannot be listed keep their prose line. So do the `bots: read failed: <what>` lines a read prints with exit 0.
 
-The object is additive. The payload version stays `1`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/contract.ts:15] The screen shows the first stderr line of a failed read as text, so its status row shows this object as written. [SOURCE: .skilled/crates/bots-tui/src/cli.rs:631]
+The object is additive. The payload version stays `1`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/contract.ts:15] The screen shows the first stderr line of a failed read as text, so its status row shows this object as written. [SOURCE: .skilled/crates/bots-tui/src/cli.rs:925]

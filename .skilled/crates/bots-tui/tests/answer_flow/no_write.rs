@@ -61,6 +61,8 @@ fn ctrl_c_closes_overlay_and_writes_nothing() {
             assert_reads_logged(fx);
             let written = answers(fx);
             assert!(written.is_empty(), "{written:?}");
+            // The first press draws the exit hint, and the second one quits.
+            assert_eq!(press(app, Key::Ctrl('c')), None);
             assert_eq!(press(app, Key::Ctrl('c')), Some(0));
         },
     );

@@ -15,10 +15,12 @@ use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
-use crate::model::{ActivityPayload, InboxPayload, RoutinesPayload, StatusPayload, Transcript};
+use crate::model::{
+    ActivityPayload, ConversationList, InboxPayload, RoutinesPayload, StatusPayload, Transcript,
+};
 use crate::state::{
     AnswerError, AnswerOk, BotId, ChatError, ChatOk, FailKind, ItemId, Payload, Read, ReadError,
-    Scope, Surface,
+    Scope, Surface, Verb,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -103,11 +105,50 @@ impl Program {
         argv
     }
 
+    /// The argv of one operator verb. The `--` ends the options, so a bot id is never read as a flag.
+    pub fn verb_argv(&self, verb: Verb, bot: &BotId) -> Vec<String> {
+        let mut argv = self.leading.clone();
+        argv.push(verb.word().to_string());
+        argv.push("--repo".to_string());
+        argv.push(self.repo.to_string_lossy().into_owned());
+        argv.push("--".to_string());
+        argv.push(bot.0.clone());
+        argv
+    }
+
     /// The argv of the chat transcript read. The `--` ends the options, so a bot id is never read as a flag.
     pub fn chat_transcript_argv(&self, bot: &BotId) -> Vec<String> {
         let mut argv = self.leading.clone();
         argv.push("chat".to_string());
         argv.push("--transcript".to_string());
+        argv.push("--json".to_string());
+        argv.push("--repo".to_string());
+        argv.push(self.repo.to_string_lossy().into_owned());
+        argv.push("--".to_string());
+        argv.push(bot.0.clone());
+        argv
+    }
+
+    /// The argv of a read of one named conversation of a bot. The `--` ends the options, so a bot id is never read as a flag.
+    pub fn chat_transcript_in_argv(&self, bot: &BotId, conversation: &str) -> Vec<String> {
+        let mut argv = self.leading.clone();
+        argv.push("chat".to_string());
+        argv.push("--transcript".to_string());
+        argv.push("--json".to_string());
+        argv.push("--conversation".to_string());
+        argv.push(conversation.to_string());
+        argv.push("--repo".to_string());
+        argv.push(self.repo.to_string_lossy().into_owned());
+        argv.push("--".to_string());
+        argv.push(bot.0.clone());
+        argv
+    }
+
+    /// The argv of the chat conversation list read. The `--` ends the options, so a bot id is never read as a flag.
+    pub fn chat_list_argv(&self, bot: &BotId) -> Vec<String> {
+        let mut argv = self.leading.clone();
+        argv.push("chat".to_string());
+        argv.push("--list".to_string());
         argv.push("--json".to_string());
         argv.push("--repo".to_string());
         argv.push(self.repo.to_string_lossy().into_owned());
@@ -122,6 +163,21 @@ impl Program {
         argv.push("chat".to_string());
         argv.push("--message".to_string());
         argv.push("-".to_string());
+        argv.push("--repo".to_string());
+        argv.push(self.repo.to_string_lossy().into_owned());
+        argv.push("--".to_string());
+        argv.push(bot.0.clone());
+        argv
+    }
+
+    /// The argv of one chat send to a named conversation. `--message -` reads the text from stdin, so the draft is never in a process table.
+    pub fn chat_send_in_argv(&self, bot: &BotId, conversation: &str) -> Vec<String> {
+        let mut argv = self.leading.clone();
+        argv.push("chat".to_string());
+        argv.push("--message".to_string());
+        argv.push("-".to_string());
+        argv.push("--conversation".to_string());
+        argv.push(conversation.to_string());
         argv.push("--repo".to_string());
         argv.push(self.repo.to_string_lossy().into_owned());
         argv.push("--".to_string());
@@ -375,7 +431,52 @@ pub fn chat_transcript(
     )
 }
 
-/// Runs one write and reports whether it landed.
+/// Reads one named conversation of the chosen bot on the read worker, under the read deadline.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start. A read that passes its deadline or sees
+/// the quit flag set fails, and so does a child that exits non-zero or prints a transcript
+/// that does not parse or names another conversation.
+pub fn chat_transcript_in(
+    program: &Program,
+    bot: &BotId,
+    conversation: &str,
+    cancel: &AtomicBool,
+) -> Result<Read, ReadError> {
+    read_call(
+        program,
+        program.chat_transcript_in_argv(bot, conversation),
+        "chat --transcript --json",
+        "chat",
+        cancel,
+        |stdout| parse_transcript_as(conversation, stdout),
+    )
+}
+
+/// Reads one bot's conversation list on the read worker, under the read deadline.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start. A read that passes its deadline or sees
+/// the quit flag set fails, and so does a child that exits non-zero or prints a list
+/// that does not parse or names another bot.
+pub fn chat_list(program: &Program, bot: &BotId, cancel: &AtomicBool) -> Result<Read, ReadError> {
+    read_call(
+        program,
+        program.chat_list_argv(bot),
+        "chat --list --json",
+        "chat",
+        cancel,
+        |stdout| parse_conversations(bot, stdout),
+    )
+}
+
+/// Runs one write and reports whether it landed, with every composed line naming `call`.
+///
+/// Both write calls share this path, so the deadline, the quit flag and the stderr line behave
+/// the same for an answer as for an operator verb. A call given no deadline waits until its
+/// child exits or the screen quits.
 ///
 /// The child is left running when the deadline passes or the screen quits,
 /// because a kill could land between the item write and the print and turn a
@@ -384,18 +485,17 @@ pub fn chat_transcript(
 /// # Errors
 ///
 /// Returns an error when the child does not start or exits non-zero. A write that passes its
-/// deadline or sees the quit flag set fails with a line that says it may have landed, and the
-/// error carries the command that re-runs it.
+/// deadline, or one given no deadline that sees the quit flag set, fails with a line that says
+/// it may have landed, and the error carries the command that re-runs it.
 #[allow(clippy::zombie_processes)]
-pub fn answer(
+fn write_call(
     program: &Program,
-    id: &ItemId,
-    text: &str,
-    scope: Scope,
+    argv: &[String],
+    call: &str,
+    deadline: Option<Duration>,
     cancel: &AtomicBool,
 ) -> Result<AnswerOk, AnswerError> {
-    let argv = program.answer_argv(id, text, scope);
-    let mut child = command(program, &argv)
+    let mut child = command(program, argv)
         .stdout(Stdio::null())
         .stderr(Stdio::piped())
         .process_group(0)
@@ -404,7 +504,7 @@ pub fn answer(
             kind: FailKind::Spawn,
             refusal: None,
             rerun: None,
-            line: format!("bots-ui: answer did not start: {error}"),
+            line: format!("bots-ui: {call} did not start: {error}"),
         })?;
 
     let stderr_pipe = child.stderr.take();
@@ -421,15 +521,31 @@ pub fn answer(
         })
     });
 
-    match wait_for(&mut child, program.answer_timeout, cancel) {
-        Stop::Timeout | Stop::Cancel => Err(AnswerError {
+    // A call given no deadline waits until its child exits, so it only ever stops at quit.
+    let timeout = deadline.unwrap_or(Duration::MAX);
+    match wait_for(&mut child, timeout, cancel) {
+        Stop::Timeout => Err(AnswerError {
             kind: FailKind::Timeout,
             refusal: None,
-            rerun: Some(rerun_command(program, &argv)),
+            rerun: Some(rerun_command(program, argv)),
             line: format!(
-                "bots-ui: answer timed out after {}s, it may have landed",
-                program.answer_timeout.as_secs()
+                "bots-ui: {call} timed out after {}s, it may have landed",
+                timeout.as_secs()
             ),
+        }),
+        Stop::Cancel => Err(AnswerError {
+            kind: FailKind::Timeout,
+            refusal: None,
+            rerun: Some(rerun_command(program, argv)),
+            line: match deadline {
+                Some(_) => format!(
+                    "bots-ui: {call} timed out after {}s, it may have landed",
+                    timeout.as_secs()
+                ),
+                None => format!(
+                    "bots-ui: {call} was left running when the screen quit, it may have landed"
+                ),
+            },
         }),
         Stop::Exited(code) => {
             let stderr = stderr_reader
@@ -447,12 +563,83 @@ pub fn answer(
                     rerun: None,
                     line: match first_line(&stderr) {
                         Some(line) => line,
-                        None => format!("bots-ui: answer exited {code}"),
+                        None => format!("bots-ui: {call} exited {code}"),
                     },
                 })
             }
         }
     }
+}
+
+/// Runs one write and reports whether it landed.
+///
+/// The child is left running when the deadline passes or the screen quits,
+/// because a kill could land between the item write and the print and turn a
+/// landed answer into a reported failure.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start or exits non-zero. A write that passes its
+/// deadline or sees the quit flag set fails with a line that says it may have landed, and the
+/// error carries the command that re-runs it.
+pub fn answer(
+    program: &Program,
+    id: &ItemId,
+    text: &str,
+    scope: Scope,
+    cancel: &AtomicBool,
+) -> Result<AnswerOk, AnswerError> {
+    let argv = program.answer_argv(id, text, scope);
+    write_call(
+        program,
+        &argv,
+        "answer",
+        Some(program.answer_timeout),
+        cancel,
+    )
+}
+
+/// Runs one operator verb on one bot as a write, with the deadline, quit flag and stderr line an answer has.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start or exits non-zero. A write that passes its
+/// deadline or sees the quit flag set fails with a line that says it may have landed, and the
+/// error carries the command that re-runs it.
+pub fn send_verb(
+    program: &Program,
+    verb: Verb,
+    bot: &BotId,
+    cancel: &AtomicBool,
+) -> Result<AnswerOk, AnswerError> {
+    let argv = program.verb_argv(verb, bot);
+    write_call(
+        program,
+        &argv,
+        verb.word(),
+        Some(program.answer_timeout),
+        cancel,
+    )
+}
+
+/// Runs one operator verb on one bot with no deadline, so a run that outlasts the write bound still reports.
+///
+/// A bot run lasts as long as its own bound, so the call waits with no
+/// deadline and returns on the quit flag with the child left running.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start or exits non-zero. A call that sees the quit
+/// flag set fails with a line that says it may have landed, and the error carries the command
+/// that re-runs it.
+pub fn send_verb_unbounded(
+    program: &Program,
+    verb: Verb,
+    bot: &BotId,
+    cancel: &AtomicBool,
+) -> Result<AnswerOk, AnswerError> {
+    let argv = program.verb_argv(verb, bot);
+    write_call(program, &argv, verb.word(), None, cancel)
 }
 
 /// Runs one write on a thread of its own, so a closed overlay still completes it.
@@ -471,6 +658,26 @@ pub fn answer_detached(
     scope: Scope,
 ) -> std::io::Result<()> {
     let argv = program.answer_argv(id, text, scope);
+    command(program, &argv)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .process_group(0)
+        .spawn()?;
+    Ok(())
+}
+
+/// Runs one operator verb on a thread of its own, so a closed overlay still completes it.
+///
+/// The child is never waited for, because the write outlives the screen and a
+/// wait here would hold the quit path open.
+///
+/// # Errors
+///
+/// Returns an error when the child cannot be spawned.
+#[allow(clippy::zombie_processes)]
+pub fn send_verb_detached(program: &Program, verb: Verb, bot: &BotId) -> std::io::Result<()> {
+    let argv = program.verb_argv(verb, bot);
     command(program, &argv)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
@@ -510,7 +717,18 @@ fn without_progress(stderr: &str) -> String {
         .join("\n")
 }
 
-/// Runs one chat send and waits for it with no deadline, because a bot run lasts as long as its own bound.
+/// Runs one chat send to the bot's own conversation and waits for it with no deadline, because a bot run lasts as long as its own bound.
+///
+/// # Errors
+///
+/// Returns an error when the stderr file cannot be created or the child does not start, and
+/// when the child exits 2 or 4, which are the usage and refusal codes.
+pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, ChatError> {
+    chat_send_in(program, bot, None, text)
+}
+
+/// Runs one chat send to the bot's own conversation or to the named one the caller chose. The send
+/// is waited for with no deadline, because a bot run lasts as long as its own bound.
 ///
 /// The child leads its own process group, so a signal to the screen's group does not stop the
 /// run. Its stdout is null, because the reply is read from the transcript. The draft goes to its
@@ -521,7 +739,12 @@ fn without_progress(stderr: &str) -> String {
 ///
 /// Returns an error when the stderr file cannot be created or the child does not start, and
 /// when the child exits 2 or 4, which are the usage and refusal codes.
-pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, ChatError> {
+pub fn chat_send_in(
+    program: &Program,
+    bot: &BotId,
+    conversation: Option<&str>,
+    text: &str,
+) -> Result<ChatOk, ChatError> {
     let stderr_path = chat_stderr_path();
     let file = std::fs::OpenOptions::new()
         .write(true)
@@ -532,7 +755,12 @@ pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, C
             line: format!("bots-ui: chat send did not start: {error}"),
         })?;
 
-    let mut child = match command(program, &program.chat_send_argv(bot))
+    // Only a named send carries `--conversation`, so the bot's own conversation keeps the argv it had.
+    let argv = match conversation {
+        Some(conversation) => program.chat_send_in_argv(bot, conversation),
+        None => program.chat_send_argv(bot),
+    };
+    let mut child = match command(program, &argv)
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
         .stderr(Stdio::from(file))
@@ -633,16 +861,47 @@ pub fn parse_payload(surface: Surface, stdout: &str) -> Result<Payload, String> 
 /// version newer than this build reads. A transcript that names another conversation is an
 /// error too.
 pub fn parse_transcript(bot: &BotId, stdout: &str) -> Result<Payload, String> {
+    parse_transcript_as(&bot.0, stdout)
+}
+
+/// Parses the transcript payload of one named conversation and checks it is that conversation in
+/// a version this build reads.
+///
+/// # Errors
+///
+/// Returns an error when the stdout does not parse as a transcript or speaks a contract
+/// version newer than this build reads. A transcript that names another conversation is an
+/// error too.
+pub fn parse_transcript_as(conversation: &str, stdout: &str) -> Result<Payload, String> {
     let payload: Transcript =
         serde_json::from_str(stdout).map_err(|error| no_payload("chat --transcript", &error))?;
     check_version("chat --transcript", payload.version)?;
-    if payload.conversation_id != bot.0 {
+    if payload.conversation_id != conversation {
         return Err(format!(
             "bots-ui: chat --transcript --json printed conversation {}, not {}",
-            payload.conversation_id, bot.0
+            payload.conversation_id, conversation
         ));
     }
     Ok(Payload::Chat(payload))
+}
+
+/// Parses the conversation list payload and checks it is the chosen bot's list in a version this build reads.
+///
+/// # Errors
+///
+/// Returns an error when the stdout does not parse as a conversation list or speaks a contract
+/// version newer than this build reads. A list that names another bot is an error too.
+pub fn parse_conversations(bot: &BotId, stdout: &str) -> Result<Payload, String> {
+    let payload: ConversationList =
+        serde_json::from_str(stdout).map_err(|error| no_payload("chat --list", &error))?;
+    check_version("chat --list", payload.version)?;
+    if payload.bot_id != bot.0 {
+        return Err(format!(
+            "bots-ui: chat --list --json printed bot {}, not {}",
+            payload.bot_id, bot.0
+        ));
+    }
+    Ok(Payload::Conversations(payload.conversations))
 }
 
 /// The line a read composes when its stdout does not parse.
@@ -1177,5 +1436,33 @@ mod tests {
             left = chat_stderr_files(&prefix);
         }
         assert!(left.is_empty(), "{left:?}");
+    }
+
+    /// A list payload that omits the version and carries an unknown key still parses, so a newer
+    /// bots build's extra field never blanks the picker. A payload with no conversations key
+    /// parses as an empty list, so a bot with no conversation still opens its picker.
+    #[test]
+    fn io_33_chat_list_tolerates_missing_and_unknown_keys() {
+        let bot = BotId("hello".to_string());
+        let payload = parse_conversations(
+            &bot,
+            r#"{"botId":"hello","extra":1,"conversations":[{"conversationId":"a"}]}"#,
+        )
+        .expect("the payload parses");
+        match payload {
+            Payload::Conversations(list) => {
+                assert_eq!(list.len(), 1);
+                assert_eq!(list[0].conversation_id, "a");
+                assert!(list[0].last_message_at.is_empty());
+            }
+            other => panic!("expected a conversation list, got {other:?}"),
+        }
+        // A payload with no conversations key is read as an empty list.
+        let empty = parse_conversations(&BotId("hello".to_string()), r#"{"botId":"hello"}"#)
+            .expect("the payload parses");
+        match empty {
+            Payload::Conversations(list) => assert!(list.is_empty(), "{list:?}"),
+            other => panic!("expected a conversation list, got {other:?}"),
+        }
     }
 }

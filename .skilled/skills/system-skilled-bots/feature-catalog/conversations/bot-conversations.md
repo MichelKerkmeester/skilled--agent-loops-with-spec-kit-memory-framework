@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots chat"
   - "chat transcript"
   - "at-bot routing"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Bot conversations (bots chat)
@@ -23,9 +23,9 @@ A person talks to a bot from a terminal instead of writing a request file, and t
 
 ### One Message, One Run
 
-`bots chat <id>` sends one message to one bot, and each message is one run. The message is appended to the conversation file first and then exactly that request is drained, so the reply printed at the terminal answers this message and never another conversation's. `--message -` reads the text from stdin, so a pasted token never sits in a process table. With neither `--message` nor `--transcript` the verb opens a loop that `/exit` or `/quit` leaves, and a line that starts with `/` is a command, so a message that must start with a slash is sent with `--message`.
+`bots chat <id>` sends one message to one bot, and each message is one run. The message is appended to the conversation file first and then exactly that request is drained, so the reply printed at the terminal answers this message and never another conversation's. `--message -` reads the text from stdin, so a pasted token never sits in a process table. With neither `--message`, `--transcript` nor `--list` the verb opens a loop that `/exit` or `/quit` leaves, and a line that starts with `/` is a command, so a message that must start with a slash is sent with `--message`.
 
-The exit of a send is the run's own: 0 when it completed, 1 on a run failure, 2 on a usage error, 4 when the message was refused and 5 when the run parked a question. A parked run prints the command that answers it, and the loop itself exits 0 however its runs ended, because each outcome is already a message in the file. Inside a bot run a send is refused `child-write-refused` with exit 2, while `--transcript` stays open because it writes nothing.
+The exit of a send is the run's own: 0 when it completed, 1 on a run failure, 2 on a usage error, 4 when the message was refused and 5 when the run parked a question. A parked run prints the command that answers it, and the loop itself exits 0 however its runs ended, because each outcome is already a message in the file. Inside a bot run a send is refused `child-write-refused` with exit 2, while `--transcript` and `--list` stay open because they write nothing.
 
 ### The Conversation File
 
@@ -45,7 +45,7 @@ Three refusals run before the append: the address, a stored secret literal and t
 
 ### The Transcript
 
-`bots chat <id> --transcript` prints the stored messages verbatim, one line each, and `--transcript --json` prints one object carrying the version, the conversation id and the messages. A human message that no bot message follows reads `(no reply yet)`, so a message appended before its run was enqueued is reported rather than dispatched a second time. A line that did not parse is counted on stderr and never printed as a message.
+`bots chat <id> --transcript` prints the stored messages verbatim, one line each, and `--transcript --json` prints one object carrying the version, the conversation id and the messages. `bots chat <id> --list` prints the conversations that hold one of the bot's messages, newest first, one line each naming the conversation and the time of its newest message, and `--list --json` prints one object carrying the version, the bot id and the conversations, each with its id and that time. A human message that no bot message follows reads `(no reply yet)`, so a message appended before its run was enqueued is reported rather than dispatched a second time. A line that did not parse is counted on stderr and never printed as a message.
 
 ---
 
@@ -55,7 +55,7 @@ Three refusals run before the append: the address, a stored secret literal and t
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/bin/bots.cjs` | Handler | The `chat` verb: the request refusals, the one-message send, the loop and the transcript |
+| `.skilled/bin/bots.cjs` | Handler | The `chat` verb: the request refusals, the one-message send, the loop, the transcript and the conversation list |
 | `.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts` | Shared | The message record, the append-only file, the address parser, the prompt block and the transcript read |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | Shared | The one bot message a run from a conversation appends, taken from its own outcome |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts` | Shared | The queued request a message becomes, with the message id as its event id |

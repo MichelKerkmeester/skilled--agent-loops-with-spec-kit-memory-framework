@@ -28,7 +28,7 @@ import { buildActivity } from './activity.js';
 import { CONFIGURED_CHANNELS, readChannelConfig, readListenerHealth } from './channel.js';
 import { translateCron } from './cron-translator.js';
 import { identityGuard, identityKey } from './identity.js';
-import { checkInstalls, checkInstallsFor, defaultSeams, DRAIN_ID, jobCheckout, jobEnv, listenChannel, readInstallRecord } from './installer.js';
+import { checkInstalls, checkInstallsFor, defaultSeams, isBotId, jobCheckout, jobEnv, readInstallRecord } from './installer.js';
 import { printLabel, UNKNOWN } from './launchctl-print.js';
 import { parseLabel } from './label.js';
 import { DEFAULT_RETENTION, IDENTITY_PATTERN } from './repo-config.js';
@@ -551,8 +551,8 @@ export function statusReport(input: StatusInput): Result<StatusReport> {
 
     const installed = installedFor(input, identity, agentsDir, notes);
     const botIds = new Set<string>(snapshot.runs.filter((run) => run.identityKey === key).map((run) => run.botId));
-    // A listener job is a channel's, not a bot's, so it is shown as a listener and never as a bot row.
-    for (const check of installed.checks) if (check.botId !== DRAIN_ID && listenChannel(check.botId) === null) botIds.add(check.botId);
+    // Listener and service jobs are a channel's, not a bot's, so neither is drawn as a bot row.
+    for (const check of installed.checks) if (isBotId(check.botId)) botIds.add(check.botId);
     const context = { key, identity, retired, roots, snapshot, installed, now };
     for (const botId of [...botIds].sort()) rows.push(botRow(input, context, botId));
     rows.push(...itemRows(snapshot, key, identity, now));
@@ -859,7 +859,7 @@ export function unregisterIdentity(input: StatusInput & { identity: string }): R
     const now = input.now ?? new Date();
     refreshStale(opened.value, input.stateRoot, readIndex(opened.value), now);
     const installed = installedFor(input, input.identity, input.seams?.agentsDir ?? defaultSeams().agentsDir, []);
-    const ids = installed.checks.filter((check) => check.botId !== DRAIN_ID && listenChannel(check.botId) === null).map((check) => check.botId);
+    const ids = installed.checks.filter((check) => isBotId(check.botId)).map((check) => check.botId);
     hidden = identityRowCount(opened.value, input.identity, ids);
     retireIdentity(opened.value, input.identity, retiredAt);
   } catch (error: unknown) {

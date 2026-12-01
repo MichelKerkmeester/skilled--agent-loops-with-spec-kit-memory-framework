@@ -15,7 +15,9 @@ use std::sync::Arc;
 use std::thread::JoinHandle;
 
 use crate::cli::{self, Program};
-use crate::state::{BotId, Effect, FailKind, ItemId, Msg, ReadError, Scope, Surface};
+use crate::state::{
+    AnswerError, BotId, Effect, FailKind, ItemId, Msg, ReadError, Scope, Surface, Verb,
+};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
@@ -33,6 +35,15 @@ pub enum Job {
         /// The generation the read is issued at.
         generation: u64,
     },
+    /// One read of a named conversation.
+    FetchConversation {
+        /// The bot the conversation belongs to.
+        bot: BotId,
+        /// The named conversation to read.
+        conversation: String,
+        /// The generation the read is issued at.
+        generation: u64,
+    },
     /// The one write.
     Answer {
         /// The answered item.
@@ -41,6 +52,18 @@ pub enum Job {
         text: String,
         /// The scope the answer carries.
         scope: Scope,
+    },
+    /// One operator verb on one bot, a write like the answer.
+    Verb {
+        /// The verb to run.
+        verb: Verb,
+        /// The bot the verb acts on.
+        bot: BotId,
+    },
+    /// One read of a bot's conversation list.
+    Conversations {
+        /// The bot the list belongs to.
+        bot: BotId,
     },
 }
 
@@ -56,6 +79,8 @@ pub struct Worker {
 pub struct ChatJob {
     /// The bot the send is addressed to.
     pub bot: BotId,
+    /// The named conversation, absent for the bot's own.
+    pub conversation: Option<String>,
     /// The trimmed draft.
     pub text: String,
 }
@@ -119,7 +144,26 @@ impl Worker {
                 text: text.clone(),
                 scope: *scope,
             },
+            Effect::Verb { verb, bot } => Job::Verb {
+                verb: *verb,
+                bot: bot.clone(),
+            },
             Effect::ChatSend { .. } => return,
+            Effect::FetchConversation {
+                bot,
+                conversation,
+                generation,
+            } => Job::FetchConversation {
+                bot: bot.clone(),
+                conversation: conversation.clone(),
+                generation: *generation,
+            },
+            Effect::ChatSendTo { .. } => return,
+            Effect::ListConversations { bot } => Job::Conversations { bot: bot.clone() },
+            // The loop clears the terminal itself, so no worker ever runs this effect.
+            Effect::Redraw => return,
+            // The loop stops the process itself, so no worker ever runs this effect.
+            Effect::Suspend => return,
             Effect::Quit { .. } => return,
         };
         if let Some(jobs) = &self.jobs {
@@ -146,7 +190,7 @@ impl Worker {
 ///
 /// One job runs at a time, so a reply always describes the state the next job
 /// starts from. Every waiting job moves into a local queue before the next one
-/// is picked, so an answer that arrived while a read ran is seen and taken
+/// is picked, so a write that arrived while a read ran is seen and taken
 /// ahead of the reads behind it.
 fn run(program: Program, jobs: Receiver<Job>, tx: Sender<Msg>, shutting_down: Arc<AtomicBool>) {
     let _guard = ThreadGuard::new(tx.clone(), "worker");
@@ -163,7 +207,7 @@ fn run(program: Program, jobs: Receiver<Job>, tx: Sender<Msg>, shutting_down: Ar
                 abandon(&program, queue);
                 return;
             }
-            let index = first_answer(&queue);
+            let index = first_write(&queue);
             if let Some(job) = queue.remove(index) {
                 run_job(&program, &tx, &shutting_down, job);
             }
@@ -179,16 +223,16 @@ fn drain_waiting(jobs: &Receiver<Job>, queue: &mut VecDeque<Job>) {
     }
 }
 
-/// The index of the first answer in the queue, or the front when none waits.
-fn first_answer(queue: &VecDeque<Job>) -> usize {
+/// The index of the first write in the queue, an answer or a verb, or the front when none waits.
+fn first_write(queue: &VecDeque<Job>) -> usize {
     queue
         .iter()
-        .position(|job| matches!(job, Job::Answer { .. }))
+        .position(|job| matches!(job, Job::Answer { .. } | Job::Verb { .. }))
         .unwrap_or(0)
 }
 
 /// Runs one job and sends its reply, ignoring a send nobody reads.
-fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &AtomicBool, job: Job) {
+fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &Arc<AtomicBool>, job: Job) {
     match job {
         Job::Fetch {
             surface,
@@ -197,12 +241,14 @@ fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &AtomicBool, job:
         } => {
             // The chat read is the one read that names a bot, so it takes its own call.
             let outcome = match (surface, bot) {
-                (Surface::Chat, Some(bot)) => cli::chat_transcript(program, &bot, shutting_down),
+                (Surface::Chat, Some(bot)) => {
+                    cli::chat_transcript(program, &bot, shutting_down.as_ref())
+                }
                 (Surface::Chat, None) => Err(ReadError {
                     kind: FailKind::Spawn,
                     line: "bots-ui: chat --transcript --json needs a bot".to_string(),
                 }),
-                (surface, _) => cli::read(program, surface, shutting_down),
+                (surface, _) => cli::read(program, surface, shutting_down.as_ref()),
             };
             let _ = tx.send(Msg::Fetched {
                 surface,
@@ -211,7 +257,7 @@ fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &AtomicBool, job:
             });
         }
         Job::Answer { id, text, scope } => {
-            let outcome = cli::answer(program, &id, &text, scope, shutting_down);
+            let outcome = cli::answer(program, &id, &text, scope, shutting_down.as_ref());
             let _ = tx.send(Msg::Answered {
                 id,
                 text,
@@ -219,19 +265,84 @@ fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &AtomicBool, job:
                 outcome,
             });
         }
+        Job::FetchConversation {
+            bot,
+            conversation,
+            generation,
+        } => {
+            let outcome =
+                cli::chat_transcript_in(program, &bot, &conversation, shutting_down.as_ref());
+            let _ = tx.send(Msg::Fetched {
+                surface: Surface::Chat,
+                generation,
+                outcome,
+            });
+        }
+        Job::Verb {
+            verb: Verb::Run,
+            bot,
+        } => {
+            // The run gets its own thread, so the worker takes the next job at once.
+            let thread_program = program.clone();
+            let thread_tx = tx.clone();
+            let thread_bot = bot.clone();
+            let thread_flag = Arc::clone(shutting_down);
+            let started = std::thread::Builder::new()
+                .name("bots-ui-run".to_string())
+                .spawn(move || {
+                    let outcome = cli::send_verb_unbounded(
+                        &thread_program,
+                        Verb::Run,
+                        &thread_bot,
+                        &thread_flag,
+                    );
+                    let _ = thread_tx.send(Msg::VerbSent {
+                        verb: Verb::Run,
+                        bot: thread_bot,
+                        outcome,
+                    });
+                });
+            // A run whose thread cannot start reports at once, so the menu never waits on it.
+            if let Err(error) = started {
+                let _ = tx.send(Msg::VerbSent {
+                    verb: Verb::Run,
+                    bot,
+                    outcome: Err(AnswerError {
+                        kind: FailKind::Spawn,
+                        refusal: None,
+                        rerun: None,
+                        line: format!("bots-ui: run did not start: {error}"),
+                    }),
+                });
+            }
+        }
+        Job::Verb { verb, bot } => {
+            let outcome = cli::send_verb(program, verb, &bot, shutting_down.as_ref());
+            let _ = tx.send(Msg::VerbSent { verb, bot, outcome });
+        }
+        Job::Conversations { bot } => {
+            let outcome = cli::chat_list(program, &bot, shutting_down.as_ref());
+            let _ = tx.send(Msg::ConversationsListed { bot, outcome });
+        }
     }
 }
 
-/// Ends the queue at quit: reads are dropped and answers are started detached.
+/// Ends the queue at quit: reads are dropped and writes, answers and verbs, are started detached.
 ///
-/// A detached answer is never waited for, because the write outlives the
+/// A detached write is never waited for, because the write outlives the
 /// screen and the quit path must not hold it open. A read that is already
 /// running is stopped by the flag the call watches, so nothing here waits on
 /// one either.
 fn abandon(program: &Program, queue: VecDeque<Job>) {
     for job in queue {
-        if let Job::Answer { id, text, scope } = job {
-            let _ = cli::answer_detached(program, &id, &text, scope);
+        match job {
+            Job::Answer { id, text, scope } => {
+                let _ = cli::answer_detached(program, &id, &text, scope);
+            }
+            Job::Verb { verb, bot } => {
+                let _ = cli::send_verb_detached(program, verb, &bot);
+            }
+            Job::Fetch { .. } | Job::FetchConversation { .. } | Job::Conversations { .. } => {}
         }
     }
 }
@@ -258,6 +369,16 @@ impl ChatWorker {
         let job = match effect {
             Effect::ChatSend { bot, text } => ChatJob {
                 bot: bot.clone(),
+                conversation: None,
+                text: text.clone(),
+            },
+            Effect::ChatSendTo {
+                bot,
+                conversation,
+                text,
+            } => ChatJob {
+                bot: bot.clone(),
+                conversation: Some(conversation.clone()),
                 text: text.clone(),
             },
             _ => return,
@@ -281,7 +402,7 @@ impl ChatWorker {
 fn run_chat(program: Program, jobs: Receiver<ChatJob>, tx: Sender<Msg>) {
     let _guard = ThreadGuard::new(tx.clone(), "chat");
     while let Ok(job) = jobs.recv() {
-        let outcome = cli::chat_send(&program, &job.bot, &job.text);
+        let outcome = cli::chat_send_in(&program, &job.bot, job.conversation.as_deref(), &job.text);
         let _ = tx.send(Msg::ChatSent {
             bot: job.bot,
             text: job.text,
@@ -407,6 +528,133 @@ mod tests {
             logged_verbs(&log),
             vec!["status", "answer", "activity", "inbox"]
         );
+        worker.shutdown();
+    }
+
+    /// A run waits on its own thread, so a read submitted behind it is answered first.
+    #[test]
+    fn io_12_a_read_behind_a_run_is_answered_first() {
+        let dir = test_dir("io_12_a_read_behind_a_run_is_answered_first");
+        let log = dir.join("argv.log");
+        let mut program = test_program(&log, "run-slow");
+        program.answer_timeout = Duration::from_secs(1);
+        let (tx, rx) = mpsc::channel::<Msg>();
+        let worker = Worker::spawn(program, tx);
+
+        worker.submit(&Effect::Verb {
+            verb: Verb::Run,
+            bot: BotId("digest".to_string()),
+        });
+        // Long enough for the worker to have started the run on its own thread, so
+        // the read below is queued behind a run that is already in flight.
+        std::thread::sleep(Duration::from_millis(300));
+        worker.submit(&Effect::Fetch {
+            surface: Surface::Status,
+            bot: None,
+            generation: 1,
+        });
+
+        let first = next(&rx);
+        assert!(
+            matches!(
+                &first,
+                Msg::Fetched {
+                    surface: Surface::Status,
+                    ..
+                }
+            ),
+            "{first:?}"
+        );
+        let second = next(&rx);
+        assert!(
+            matches!(
+                &second,
+                Msg::VerbSent {
+                    verb: Verb::Run,
+                    outcome: Ok(_),
+                    ..
+                }
+            ),
+            "{second:?}"
+        );
+        worker.shutdown();
+    }
+
+    /// A verb is a write, so it is taken ahead of a read that waits in front of it.
+    #[test]
+    fn io_12_first_write_takes_a_verb_ahead_of_a_read() {
+        let mut queue: VecDeque<Job> = VecDeque::new();
+        queue.push_back(Job::Fetch {
+            surface: Surface::Status,
+            bot: None,
+            generation: 1,
+        });
+        queue.push_back(Job::Verb {
+            verb: Verb::Pause,
+            bot: BotId("digest".to_string()),
+        });
+
+        assert_eq!(first_write(&queue), 1);
+    }
+
+    /// A verb still queued at quit is started detached, so it outlives the worker that took it.
+    #[test]
+    fn io_12_a_pause_queued_at_shutdown_still_runs() {
+        let dir = test_dir("io_12_a_pause_queued_at_shutdown_still_runs");
+        let log = dir.join("argv.log");
+        let program = test_program(&log, "slow");
+        let (tx, _rx) = mpsc::channel::<Msg>();
+        let worker = Worker::spawn(program, tx);
+
+        worker.submit(&Effect::Fetch {
+            surface: Surface::Status,
+            bot: None,
+            generation: 1,
+        });
+        // Long enough for the status read to be running, so the pause below is
+        // still waiting when the worker is told to quit.
+        std::thread::sleep(Duration::from_millis(300));
+        worker.submit(&Effect::Verb {
+            verb: Verb::Pause,
+            bot: BotId("digest".to_string()),
+        });
+        worker.shutdown();
+
+        // The detached write outlives the worker, so its line lands after the shutdown returned.
+        let deadline = Instant::now() + Duration::from_secs(10);
+        loop {
+            let ran = logged_verbs(&log).iter().any(|verb| verb == "pause");
+            if ran {
+                break;
+            }
+            assert!(Instant::now() < deadline, "the pause never ran");
+            std::thread::sleep(Duration::from_millis(100));
+        }
+    }
+
+    /// The named read passes `--conversation`, so a swap to the bot's own read fails here.
+    #[test]
+    fn io_33_the_worker_reads_the_named_conversation() {
+        let dir = test_dir("io_33_the_worker_reads_the_named_conversation");
+        let log = dir.join("argv.log");
+        let program = test_program(&log, "ok");
+        let (tx, rx) = mpsc::channel::<Msg>();
+        let worker = Worker::spawn(program, tx);
+
+        worker.submit(&Effect::FetchConversation {
+            bot: BotId("digest".to_string()),
+            conversation: "standup".to_string(),
+            generation: 1,
+        });
+        let _ = next(&rx);
+
+        let calls = std::fs::read_to_string(&log).expect("the fixture logs its call");
+        let named = calls.lines().find(|line| {
+            let verb = line.find("chat");
+            let flag = line.find("--conversation standup");
+            matches!((verb, flag), (Some(verb), Some(flag)) if verb < flag)
+        });
+        assert!(named.is_some(), "{calls}");
         worker.shutdown();
     }
 

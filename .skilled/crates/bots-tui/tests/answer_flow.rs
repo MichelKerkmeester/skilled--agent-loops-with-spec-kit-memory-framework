@@ -18,6 +18,8 @@ mod quit;
 mod refusal;
 #[path = "answer_flow/support.rs"]
 mod support;
+#[path = "answer_flow/typing.rs"]
+mod typing;
 #[path = "answer_flow/writes.rs"]
 mod writes;
 
@@ -112,6 +114,7 @@ fn io_16_f105_a_timed_out_answer_names_the_command_to_re_run() {
         item,
         phase: Phase::Sending,
         buffer: String::new(),
+        caret: 0,
         rerun: None,
     });
     on_answered(
