@@ -78,7 +78,7 @@ One measured baseline and one evidence-ranked list of RAM and CPU improvements a
 ## 3. SCOPE
 
 ### In Scope
-- A measurement harness and a baseline over the four surfaces, the runtime and CLI, the long-lived launchd jobs, the `bots-ui` screen and the npm and cargo suites. Every run takes a temp state root through `SKILLED_BOTS_STATE_ROOT` and the installer's `launchctl` seam, never a real job [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:44] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:288]. Then one `/deep:research:auto` fan-out, `vibe` on `cli-mistral-vibe` with `deepseek-flash` at max for 12 iterations beside `fable` on `cli-claude-code` with `claude-fable-5-2` at `high` for 1 (child 001)
+- A measurement harness and a baseline over the four surfaces, the runtime and CLI, the long-lived launchd jobs, the `bots-ui` screen and the npm and cargo suites. Every run takes a temp checkout through `--repo` and a temp state root through `SKILLED_BOTS_STATE_ROOT`, never a real job [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:44]. Then one `/deep:research:auto` fan-out, `vibe` on `cli-mistral-vibe` with `deepseek-flash` at max for 12 iterations beside `fable` on `cli-claude-code` with `claude-fable-5-2` at `high` for 1 (child 001)
 - A re-measure on the head 003 builds from, a Fable 5.2 high synthesis that ranks the findings by value and cost with evidence and a plan seed, a fresh Opus high peer review and the operator's approval (child 002)
 - The build of the approved rows, each shown against 001's baseline with the same harness case (child 003)
 
