@@ -588,16 +588,20 @@ fn start_shell(dir: &Path) -> Screen {
 /// leaves the alternate screen and is named stopped by the shell.
 ///
 /// A `fg` after that must draw the frame whole again, and the presses that follow must leave the
-/// screen with the shell's prompt written once more.
-fn suspend_the_job_and_continue_it(dir: &Path, line: &str) {
+/// screen with the shell's prompt written once more. `answer` says whether a thread answers the
+/// screen's cursor position requests, so a test can leave them unanswered the way a terminal that
+/// never reports its cursor would.
+fn suspend_the_job_and_continue_it(dir: &Path, line: &str, answer: bool) {
     let mut session = start_shell(dir);
     let stop = Arc::new(AtomicBool::new(false));
-    let answering = answer_cursor_requests(
-        &session.output,
-        &session.keys,
-        &stop,
-        Duration::from_secs(120),
-    );
+    let answering = answer.then(|| {
+        answer_cursor_requests(
+            &session.output,
+            &session.keys,
+            &stop,
+            Duration::from_secs(120),
+        )
+    });
 
     // The prompt is the shell's own first write, so waiting for it proves the shell reads a
     // command line before the typed line reaches it.
@@ -658,7 +662,9 @@ fn suspend_the_job_and_continue_it(dir: &Path, line: &str) {
     }
     let _ = session.reader.join();
     stop.store(true, Ordering::SeqCst);
-    let _ = answering.join();
+    if let Some(answering) = answering {
+        let _ = answering.join();
+    }
 }
 
 /// Proves the built binary answers one inbox item when it runs on a real terminal.
@@ -844,7 +850,30 @@ fn ui_32_ctrl_z_stops_the_screen_and_a_continue_redraws_it() {
         repo.display(),
         tree.display(),
     );
-    suspend_the_job_and_continue_it(&dir, &line);
+    suspend_the_job_and_continue_it(&dir, &line, true);
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Proves a terminal that never answers a cursor position request still gets the whole frame back
+/// after a continue, because the repaint asks the terminal nothing.
+#[test]
+fn ui_32_a_terminal_that_never_answers_still_gets_its_frame_back() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-silent-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let repo = dir.join("repo");
+    let tree = dir.join("tree");
+    let line = format!(
+        "'{}' --repo '{}' --skilled-tree '{}'\n",
+        env!("CARGO_BIN_EXE_bots-ui"),
+        repo.display(),
+        tree.display(),
+    );
+    suspend_the_job_and_continue_it(&dir, &line, false);
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
@@ -875,7 +904,7 @@ fn ui_32_ctrl_z_stops_a_launcher_parent_with_the_screen() {
     // and opened again, and `sh` reads back the same command line.
     let quoted = screen.replace('\'', r"'\''");
     let line = format!("sh -c '{quoted}; :'\n");
-    suspend_the_job_and_continue_it(&dir, &line);
+    suspend_the_job_and_continue_it(&dir, &line, true);
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }

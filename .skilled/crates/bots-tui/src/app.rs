@@ -12,7 +12,7 @@ use std::io::Write;
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::time::{Duration, Instant};
 
-use ratatui::backend::Backend;
+use ratatui::backend::{Backend, ClearType};
 use ratatui::Terminal;
 
 use crate::cli::Program;
@@ -106,6 +106,16 @@ impl<'t, B: Backend> App<'t, B> {
         self.title = Some(open);
     }
 
+    /// Paints every cell of the next frame again without asking the terminal anything.
+    ///
+    /// The clear asks for no cursor position and leaves both buffers blank, so a terminal that
+    /// never answers a cursor request still gets every cell back rather than the cells that
+    /// changed.
+    fn repaint(&mut self) {
+        let _ = self.terminal.backend_mut().clear_region(ClearType::All);
+        self.terminal.swap_buffers();
+    }
+
     /// Reduces one message, hands off its effects and reports a quit.
     pub fn handle(&mut self, msg: Msg) -> Option<i32> {
         let before = self.state.open_count;
@@ -119,16 +129,14 @@ impl<'t, B: Backend> App<'t, B> {
                     self.shutdown();
                     return Some(code);
                 }
-                // The clear resets ratatui's last buffer, so the next draw paints every cell.
-                Effect::Redraw => {
-                    let _ = self.terminal.clear();
-                }
-                // The modes are off across the stop, so the terminal is cleared and the tab read
+                // The repaint leaves both buffers blank, so the next draw paints every cell.
+                Effect::Redraw => self.repaint(),
+                // The modes are off across the stop, so the screen is repainted and the tab read
                 // again once the shell hands it back. A screen with no shell to stop to says so
                 // and keeps drawing, because nothing would continue a screen that stopped itself.
                 Effect::Suspend => {
                     if crate::terminal::suspend() {
-                        let _ = self.terminal.clear();
+                        self.repaint();
                         for effect in crate::state::refresh(&mut self.state) {
                             if let Some(worker) = &self.worker {
                                 worker.submit(&effect);
