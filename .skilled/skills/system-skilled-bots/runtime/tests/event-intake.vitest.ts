@@ -21,7 +21,7 @@ import { defaultRepoConfig } from '../lib/repo-config.js';
 import { enqueueRequest, queueFolders, queuePaths } from '../lib/request-queue.js';
 import { buildRequest, eventDigest } from '../lib/request-record.js';
 import { setSecret } from '../lib/secrets.js';
-import { identityStatePaths, userStateRoot } from '../lib/state-root.js';
+import { identityStatePaths, installFile, userStateRoot } from '../lib/state-root.js';
 import { setSwitch } from '../lib/switches.js';
 import { botWorld, IDENTITY, writeBot } from './runner-support.js';
 import { cleanupTemp, isolatedEnv, tempDir, tempRepo, tempSkilledTree, writeConfig } from './support.js';
@@ -643,6 +643,23 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
     expect(readInstallRecord(w.stateRoot, IDENTITY, 'intake:clickup')?.port).toBe(47902);
     const args = plistJson(again.value.plistPaths[0] as string).ProgramArguments as string[];
     expect(args[args.indexOf('--port') + 1]).toBe('47902');
+  });
+
+  it('binds the default port on a first install and over a record that holds none', () => {
+    const w = intakeInstallWorld();
+    const first = installSchedule(w.input('intake:clickup'));
+    if (!first.ok) throw new Error(`${first.reason}: ${first.detail ?? ''}`);
+    expect(readInstallRecord(w.stateRoot, IDENTITY, 'intake:clickup')?.port).toBe(47800);
+
+    // A record written before the port field existed carries none, so the reinstall has to fall back to the default.
+    const path = installFile(w.stateRoot, IDENTITY, 'intake.clickup');
+    const { port: _port, ...old } = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+    writeFileSync(path, JSON.stringify(old));
+
+    const again = installSchedule(w.input('intake:clickup'));
+    if (!again.ok) throw new Error(`${again.reason}: ${again.detail ?? ''}`);
+    const args = plistJson(again.value.plistPaths[0] as string).ProgramArguments as string[];
+    expect(args[args.indexOf('--port') + 1]).toBe('47800');
   });
 
   it('parses the intake label back to its provider and refuses a provider the intake does not serve', () => {
