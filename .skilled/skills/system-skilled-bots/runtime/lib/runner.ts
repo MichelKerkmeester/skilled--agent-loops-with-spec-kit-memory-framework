@@ -46,7 +46,7 @@ import {
   startHeartbeat,
   stopHeartbeat,
 } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
-import { classifyAction, clipAction, declaredKinds, mentionedKinds, wordKind } from './action-kind.js';
+import { classifyAction, clipAction, declaredKinds, grantKinds, mentionedKinds, wordKind } from './action-kind.js';
 import { resolveActor } from './actor.js';
 import { decideApproval } from './approval-ladder.js';
 import { approveDefinition, checkApproval, digestOf } from './approval.js';
@@ -1658,7 +1658,9 @@ async function runSeeded(
           (signal.options === null || signal.options.length === 0) &&
           wordKind(signal.question) === classified.value &&
           named.length === 1 &&
-          declaredOnly
+          declaredOnly &&
+          // A word that also has a common sense outside its kind classifies the question but never earns it a grant.
+          grantKinds(signal.question).includes(classified.value)
             ? checkStandingGrant(context.stateRoot, context.identity, input.botId, classified.value, created)
             : { decision: decideApproval({ kind: classified.value }), grant: null };
         // A chat-started run names its conversation on the item, so the resumed answer is appended where the person asked.

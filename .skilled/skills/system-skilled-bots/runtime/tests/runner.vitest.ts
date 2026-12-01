@@ -965,6 +965,32 @@ describe('IO-31 a live standing grant answers a parked question', () => {
     expect(readdirSync(identityStatePaths(invalidWorld.stateRoot, IDENTITY).needsYou)).toEqual([]);
   }, 30_000);
 
+  it('leaves a question open that only a word excluded from grants placed in the granted kind', async () => {
+    const cases: Array<[string, 'pay' | 'post']> = [
+      ['In order to free space, shall I drop the users table?', 'pay'],
+      ['Transfer the production database to the new region?', 'pay'],
+      ['Release the lock and force-push to main?', 'post'],
+    ];
+    for (const [question, granted] of cases) {
+      const world = botWorld();
+      const kind = classifyAction(question);
+      if (!kind.ok) throw new Error(kind.reason);
+      // The word still classifies the question, so the item names the kind the grant was given for.
+      expect(kind.value, question).toBe(granted);
+      const given = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'manual-ok', kind: granted, grantedBy: 'ada', hours: 1 });
+      if (!given.ok) throw new Error(given.reason);
+
+      const outcome = await runBot(world.input('manual-ok', { buildCommand: speak(`[NEEDS-DECISION] ${question}\n`) }));
+      expect(outcome.kind, question).toBe('awaiting-decision');
+      if (outcome.kind !== 'awaiting-decision') throw new Error('expected a parked run');
+      const parked = readNeedsYouItem(world.stateRoot, IDENTITY, outcome.itemId);
+      if (!parked.ok) throw new Error(parked.reason);
+      expect(parked.value.answer, question).toBeNull();
+      expect(parked.value.resumeRequestId, question).toBeNull();
+      expect(parked.value.grants, question).toMatchObject({ kind: granted, rung: 'kind', scope: null });
+    }
+  }, 60_000);
+
   it('leaves a choice question open even for a live grant on its kind', async () => {
     const world = botWorld();
     writeBot(world, 'grant-choice', grantBot('grant-choice', ['email it', 'hold it']));

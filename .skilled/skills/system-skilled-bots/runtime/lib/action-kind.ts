@@ -94,6 +94,17 @@ const ACTION_PATTERNS = new Map<(typeof ACTION_KINDS)[number], readonly RegExp[]
   ACTION_KINDS.map((kind) => [kind, ACTION_WORDS[kind].map(wordPattern)] as const),
 );
 
+/**
+ * Listed words that still place a question in a kind but never earn it a
+ * grant, because each has a common sense outside that kind: `in order to`,
+ * moving a database, a phone charge, a version upgrade, releasing a lock.
+ */
+export const GRANT_EXCLUDED_WORDS: readonly string[] = ['order', 'transfer', 'charge', 'upgrade', 'release'];
+
+const GRANT_PATTERNS = new Map<(typeof ACTION_KINDS)[number], readonly RegExp[]>(
+  ACTION_KINDS.map((kind) => [kind, ACTION_WORDS[kind].filter((entry) => !GRANT_EXCLUDED_WORDS.includes(entry)).map(wordPattern)] as const),
+);
+
 // ───────────────────────────────────────────────────────────────────
 // 3. CLASSIFY
 // ───────────────────────────────────────────────────────────────────
@@ -133,6 +144,18 @@ export function matchedKinds(question: string): ActionKind[] {
 export function mentionedKinds(question: string): ActionKind[] {
   const text = question.replace(ACTION_TOKEN, ' ').toLowerCase();
   return ACTION_KINDS.filter((kind) => (MENTION_PATTERNS.get(kind) ?? []).some((pattern) => pattern.test(text)));
+}
+
+/**
+ * Every kind a question's own words place it in through a word that may earn
+ * a grant, so a question placed only by an excluded word goes to the operator.
+ *
+ * @param question - The question as the bot parked it, declaration tokens included.
+ * @returns The kinds, in the ladder's order, empty when only excluded words or none match.
+ */
+export function grantKinds(question: string): ActionKind[] {
+  const text = question.replace(ACTION_TOKEN, ' ').toLowerCase();
+  return ACTION_KINDS.filter((kind) => (GRANT_PATTERNS.get(kind) ?? []).some((pattern) => pattern.test(text)));
 }
 
 /**

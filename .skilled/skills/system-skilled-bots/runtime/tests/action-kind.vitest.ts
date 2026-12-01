@@ -18,6 +18,8 @@ import {
   classifyAction,
   clipAction,
   declaredKinds,
+  GRANT_EXCLUDED_WORDS,
+  grantKinds,
   matchedKinds,
   mentionedKinds,
   stricterKind,
@@ -98,6 +100,13 @@ describe('the ACTION line', () => {
     }
 
     expect(stricterKind('post', 'pay')).toBe('pay');
+  });
+
+  it('places a question by an excluded word but grants it only through another word', () => {
+    expect(GRANT_EXCLUDED_WORDS).toEqual(['order', 'transfer', 'charge', 'upgrade', 'release']);
+    expect(classifyAction('Transfer the production database to the new region?')).toEqual({ ok: true, value: 'pay' });
+    expect(grantKinds('Transfer the production database to the new region?')).toEqual([]);
+    expect(grantKinds('Pay the invoice for the order?')).toEqual(['pay']);
   });
 
   it('checks every token, not only the first', () => {
