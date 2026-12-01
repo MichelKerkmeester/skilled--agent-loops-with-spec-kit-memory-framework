@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 18: nothing is built yet."
+description: "Phase 18 in progress: T000 to T007 are built; T008 to T010 wait for the surface set."
 trigger_phrases:
   - "channel setup implementation summary"
 importance_tier: "normal"
@@ -10,7 +10,7 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup"
     last_updated_at: "2026-11-29T19:53:05Z"
     last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
+    recent_action: "Built T000 to T007 and fixed the pre-review findings"
     next_safe_action: "Build from tasks.md T000 once Depends on has merged"
     blockers: []
     key_files: []
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+T000 to T007 are built; T008 to T010 wait for the surface set. The 018 plan unit wrote this folder's docs on 2026-11-29.
 
 ### Phase 18: channel-setup
 
@@ -56,10 +56,12 @@ One command per channel takes an operator from nothing to a linked chat with a k
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts`, `channel-setup.ts`, `host-tools.ts` | Planned | The step engine, the record, the seams, one step table per channel and the brew plan |
-| `.skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml`, `telegram.md`, `slack.md`, `signal.md`, `whatsapp.md`, `README.md` | Planned | The shipped Slack manifest and the step sheets |
-| `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `plist-render.ts`, `label.ts`, `state-root.ts`, `lib/README.md` | Planned | The verb, the jobs, the plists, the identity folder and the module index |
-| `.skilled/skills/system-skilled-bots/runtime/tests/setup-steps.vitest.ts`, `channel-setup.vitest.ts`, `cli-channel-setup.vitest.ts`, `installer.vitest.ts`, `fixtures/channel-setup/` | Planned | One named test per row and the recorded probe replies |
+| `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts`, `channel-setup.ts`, `host-tools.ts` | Built | The step engine, the record, the seams, one step table per channel and the brew plan |
+| `.skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml`, `telegram.md`, `slack.md`, `signal.md`, `whatsapp.md`, `README.md` | Built | The shipped Slack manifest and the step sheets |
+| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `plist-render.ts`, `label.ts`, `state-root.ts` | Built | The daemon and tunnel jobs, their plists and label kinds, and the record's place in the identity folder |
+| `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/README.md` | Planned | The verb, its bar, `confirmChange` and the module index |
+| `.skilled/skills/system-skilled-bots/runtime/tests/setup-steps.vitest.ts`, `channel-setup.vitest.ts`, `installer.vitest.ts`, `fixtures/channel-setup/` | Built | One named test per row and the recorded probe replies |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-channel-setup.vitest.ts` | Planned | The bar, the no-tty exit and `--check` |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md`, `cli-json.md`, `records.md` | Planned | The refusal, the check document and the `setup.json` record |
 <!-- /ANCHOR:what-built -->
 

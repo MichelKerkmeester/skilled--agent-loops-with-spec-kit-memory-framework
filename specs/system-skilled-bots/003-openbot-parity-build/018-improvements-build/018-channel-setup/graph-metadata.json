@@ -47,17 +47,17 @@
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
       ".skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml",
-      ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
-      "lib/README.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
       ".skilled/skills/system-skilled-bots/runtime/tests/setup-steps.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
+      "lib/README.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts",
       ".skilled/skills/system-skilled-bots/assets/channels/telegram.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts"
     ],
     "entities": [
       {
@@ -115,21 +115,21 @@
         "source": "derived"
       },
       {
-        "name": "bots.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
-        "source": "derived"
-      },
-      {
         "name": "installer.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
         "source": "derived"
       },
       {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
         "name": "README.md",
         "kind": "doc",
-        "path": "lib/README.md",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
         "source": "derived"
       },
       {
@@ -175,12 +175,6 @@
         "source": "derived"
       },
       {
-        "name": "state-root.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -203,11 +197,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "An operator has no one command that takes a channel from nothing to a linked chat, so the verb, the setup record and the resume are missing",
     "created_at": "2026-11-29T19:53:05Z",
-    "last_save_at": "2026-12-01T00:35:37.784Z",
+    "last_save_at": "2026-12-01T01:02:35.255Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +219,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9844394a101b6e35074be9547020ab58bf99f4b16efb2cf50ce1a8c813f1041d",
+    "source_fingerprint": "sha256:fc52f9c1166df45e03fabda6aac6f337890a8c5dce59c3b22287bb66a12fad6a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "2313a212e618838c8ee9baabb7ef577883cedb60dc71e21f5811a9a828ae3c13",
       "plan.md": "47d77da6f16f73aee635937cd4e6f55ec9fb486db381fdc9b06fa1bd0135175e",
       "tasks.md": "64f61a39e48904a977a455d5fcd1fc2f2c17bd4d0402220b18c9efd579386995",
       "decision-record.md": "f93ca2102512a86357393c385bc876bf45e9c9dc0914250c1676f49fd0101e80",
-      "implementation-summary.md": "180cdef8d493f29af08ede20f846c3b11f29ffaf96e393b275f763f9beb2fd53"
+      "implementation-summary.md": "63e4dbc05fa5c677cc7e9d3903bc08246f0b7e36c6f61704ccf1150f55aaa596"
     },
     "last_active_at": null
   }
