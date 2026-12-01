@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/003-worklist-signal-quality",
+  "description": "Phase 3: worklist-signal-quality",
+  "keywords": [
+    "phase",
+    "worklist-signal-quality"
+  ],
+  "lastUpdated": "2026-11-30T21:36:03.154Z",
+  "specId": "003",
+  "folderSlug": "worklist-signal-quality",
+  "parentChain": [
+    "system-speckit",
+    "spec-authoring-and-continuity",
+    "008-specloop-learnings-research"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots channel"
   - "chat channel transports"
   - "answer a bot from chat"
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Messaging channels
@@ -31,11 +31,13 @@ Signal and WhatsApp add one kept-alive job each, `daemon:signal` and `tunnel:wha
 
 `bots channel setup <channel>` takes a channel from nothing to a linked chat in one command. It prints the channel's step sheet, installs a missing `signal-cli` or `cloudflared` with brew, stores the secrets with echo off, writes the channel config, probes the provider, adds the operator as the first roster owner, installs and enables the channel's jobs and links the chat, and every brew install and launchd job waits for one typed yes. A rerun re-checks every step from the top and resumes at the first that is not done, and `--check` reports each step's state from local state alone. `--remove` reverses the steps setup itself did. Progress sits in `setup.json` under the identity's state folder, holding secret names and never a value. The step sheets under `assets/channels/` hold the lines only the operator can follow.
 
-A listener's state comes from that channel's listen lease, which is up only while the lease's process is alive and started since boot, otherwise down. `bots channel list` prints `listener <channel> up since <instant>` or `listener <channel> down` after each channel row, then one `held <channel> <conversation> <count>` line per chat holding a prompt and one `notApprover <actor> <count>` line per actor a chat refused. `--json` rows carry `held`, `listener` and `listenerSince`, and the document carries a top-level `notApprover` list of `{actor, failures, lastAttemptAt}`.
+A listener's state comes from that channel's listen lease, which is up only while the lease's process is alive and started since boot, otherwise down. `bots channel list` prints `listener <channel> up since <instant>` or `listener <channel> down` after each channel row, then one `held <channel> <conversation> <count>` line per chat holding a prompt, one `window whatsapp <chatId> open until <instant>`, `closed since <instant>` or `unknown` line per linked WhatsApp chat and one `notApprover <actor> <count>` line per actor a chat refused. `--json` rows carry `held`, `listener` and `listenerSince`, and the document carries a top-level `notApprover` list of `{actor, failures, lastAttemptAt}` and a top-level `windows` list of `{channel, chatId, state, until, since}`.
 
 A message that starts a run is answered once with `Received, run started.` before the run's own reply, so the person knows it arrived. Telegram also shows its typing action once and Signal sends one typing notice in a direct chat. Slack has no bot typing method and WhatsApp's would mark the message read, so those two send none.
 
 Every prompt gets an approval index entry before it is sent, so a restart cannot lose the question a chat holds. Telegram and Slack show buttons and Signal, WhatsApp and the terminal take a numbered or YES or NO reply. A prompt holding a stored secret literal is withheld and never sent.
+
+Slack and Telegram rewrite an answered prompt in place, so its last message ends with `Answered <answer> by <actor> from <where>.` and loses its buttons, whether the answer came from the chat or from the host. Every drain queues the rewrite of a prompt answered on the host before its pass. On Slack a run's later messages post in the thread of its first message. A WhatsApp send to a chat that has not written in 24 hours ends `failed` with `whatsapp-window-closed` before any call, and a chat with no recorded inbound is sent as before.
 
 Every outbound message is a file in the send queue before it is sent, and `bots channel drain` sends due entries. A send whose result is uncertain is `unknown` and never retried. An operation a transport does not declare returns the explicit unsupported result and reaches no provider, which the conformance suite checks on every transport.
 
@@ -48,15 +50,15 @@ Every outbound message is a file in the send queue before it is sent, and `bots 
 | File | Layer | Role |
 |---|---|---|
 | `.skilled/bin/bots.cjs` | Script | The `channel` verb group: link, unlink, roster, list, send, drain, listen and setup |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel.ts` | Shared | The adapter contract, the capability matrix, the config entry, the listen lease, its health read and the run receipt line |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel.ts` | Shared | The adapter contract, the capability matrix, the config entry, the listen lease, its health read, the run receipt line, the WhatsApp last inbound record and window read and the line an answered prompt ends with |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts` | Shared | The pairing code, the link record, the operators.json roster and the group link warning |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts` | Shared | The approval index and the reply grammar a press or a typed line resolves |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts` | Shared | The send queue, its idempotency keys and the forward-only state moves |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts` | Shared | The approval index, the reply grammar a press or a typed line resolves and the rewrite of an answered prompt |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts` | Shared | The send queue, its idempotency keys, the forward-only state moves, the edit entries and the Slack thread of a run |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts` | Shared | The terminal transport, a line on stdin as the whole inbound path |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts` | Shared | The Telegram transport over a long poll, with its typing action |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts` | Shared | The Slack transport over Socket Mode |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts` | Shared | The Telegram transport over a long poll, with its typing action and the prompt rewrite |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts` | Shared | The Slack transport over Socket Mode, with the prompt rewrite and the run thread |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts` | Shared | The Signal transport over a local signal-cli daemon, with its typing notice |
-| `.skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts` | Shared | The WhatsApp transport over the Cloud API webhook |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts` | Shared | The WhatsApp transport over the Cloud API webhook, which records each chat's last inbound and refuses a send outside its window |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts` | Shared | One ordered step table per channel, the check document, the plan a run with no tty prints and the removal that reverses what setup itself did |
 | `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` | Shared | The step engine and the `setup.json` record, with one locked read and write per identity |
 | `.skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts` | Shared | The host tool table, its PATH lookup, the brew install plan and the uninstall plan |
@@ -69,8 +71,8 @@ Every outbound message is a file in the send queue before it is sent, and `bots 
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-link.vitest.ts` | Vitest | The pairing code lockout, the actor a chat answers as and the group link warning |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-approval.vitest.ts` | Vitest | The approval index and the reply grammar against a temp state root |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-queue.vitest.ts` | Vitest | The send queue against a temp state root and a fake transport |
-| `.skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts` | Vitest | The link, unlink, roster and list verbs through the CLI, with each listener, held count and refused actor |
-| `.skilled/skills/system-skilled-bots/runtime/tests/channel-transports.vitest.ts` | Vitest | The transports against recorded wire fixtures and loopback servers |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts` | Vitest | The link, unlink, roster, list and drain verbs through the CLI, with each listener, held count, refused actor and WhatsApp window, and the drain's rewrite of a prompt answered on the host |
+| `.skilled/skills/system-skilled-bots/runtime/tests/channel-transports.vitest.ts` | Vitest | The transports against recorded wire fixtures and loopback servers, with the WhatsApp window, the prompt rewrite and the Slack run thread |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts` | Vitest | The conformance rules over every transport and operation, with the run receipt and the typing action |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-support.ts` | Test harness | The temp state root, the scripted fake transport and the capability-matrix driver |
 | `.skilled/skills/system-skilled-bots/runtime/tests/setup-steps.vitest.ts` | Vitest | The step engine and the record's shape, mode and lock, with the rule that a run re-checks every step live |

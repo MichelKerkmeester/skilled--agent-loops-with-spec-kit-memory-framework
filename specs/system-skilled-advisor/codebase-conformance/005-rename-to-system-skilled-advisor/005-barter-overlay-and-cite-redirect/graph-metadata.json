@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/005-barter-overlay-and-cite-redirect",
+  "spec_folder": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/005-barter-overlay-and-cite-redirect",
+  "parent_id": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "barter overlay and cite redirect",
+      "phase 5 barter overlay and cite redirect",
+      "barter overlay and cite redirect plan",
+      "barter overlay and cite redirect tasks",
+      "005-barter-overlay-and-cite-redirect operator decisions",
+      "barter overlay and cite redirect implementation summary"
+    ],
+    "key_topics": [
+      "barter",
+      "overlay",
+      "cite",
+      "redirect",
+      "phase",
+      "plan",
+      "tasks",
+      "005-barter-overlay-and-cite-redirect",
+      "operator",
+      "decisions",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
+      "barter/ai-speckit/overlays/overlay-manifest.json",
+      "scratch/repin.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "cite-drift-redirects.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-manifest.json",
+        "kind": "config",
+        "path": "barter/ai-speckit/overlays/overlay-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "repin.txt",
+        "kind": "file",
+        "path": "scratch/repin.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Frozen",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Barter",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Redirect",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "both",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Frozen docs under `specs/` keep citing `.skilled/skills/system-skill-advisor/...` on purpose, and none of the 43 redirect rows that mention the old id maps the live root, so those citations stop resolving after the move",
+    "created_at": "2026-11-29T11:38:28Z",
+    "last_save_at": "2026-11-30T05:20:09.037Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:8f61681a37d6bf08a343c3c8ae1fd1bac091a786f92aa2133fc9d9761f5b5b86",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ebd70e0501be3f47675170cd1cdb38b3c91b2024d1367b6f12a1702f6066031d",
+      "plan.md": "84802d215a46dbc7616bfd693a9b738b370d131861cf326aff6cd8972209f723",
+      "tasks.md": "6905fa9e7dd7f4f3bc95afbc61d70dd26108196b47205fdcabd38c4dc30b7d86",
+      "decision-record.md": "cf5e13c1ba6b401019bd6025ea22eae2db15caa41a79f297a943d861f045ceaf",
+      "implementation-summary.md": "af4b6d255f2ae0a406f91bf7115ee774cc726b99011765860e171059aeffbe2d"
+    },
+    "last_active_at": null
+  }
+}

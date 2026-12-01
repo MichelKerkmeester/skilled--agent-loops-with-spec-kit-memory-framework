@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist",
+  "description": "Phase 2: decision-worklist",
+  "keywords": [
+    "phase",
+    "decision-worklist"
+  ],
+  "lastUpdated": "2026-11-30T07:32:17.450Z",
+  "specId": "002",
+  "folderSlug": "decision-worklist",
+  "parentChain": [
+    "system-speckit",
+    "spec-authoring-and-continuity",
+    "008-specloop-learnings-research"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

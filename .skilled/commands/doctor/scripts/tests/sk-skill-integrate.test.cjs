@@ -42,7 +42,7 @@ const PACKAGE_SKILL = path.join(SKILL_DOC_SCRIPTS, 'package_skill.py');
 const REACH = path.join(SKILL_DOC_SCRIPTS, 'ci-router-vocabulary-reach.cjs');
 
 const ADVISOR_SCRIPTS = path.join(
-  REPO_ROOT, '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'scripts',
+  REPO_ROOT, '.skilled', 'skills', 'system-skilled-advisor', 'runtime', 'scripts',
 );
 const REGRESSION_RUNNER = path.join(ADVISOR_SCRIPTS, 'skill_advisor_regression.py');
 const SPAWN_TIMEOUT_MS = 300000;
@@ -328,7 +328,7 @@ function writeSkillPackage(skillRoot, options = {}) {
 function writeStubs(repoRoot) {
   writeFile(path.join(repoRoot, '.skilled', 'bin', 'skill-advisor.cjs'), ADVISOR_STUB);
   writeFile(
-    path.join(repoRoot, '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'scripts', 'skill_graph_compiler.py'),
+    path.join(repoRoot, '.skilled', 'skills', 'system-skilled-advisor', 'runtime', 'scripts', 'skill_graph_compiler.py'),
     COMPILER_STUB,
   );
 }
@@ -512,7 +512,7 @@ test('I2 refreshes the tracked compiled graph and the freshness panel exits 0', 
 
   assert.equal(outcomeOf(result, 'I2').status, 'DONE');
   const compiled = path.join(
-    repo.repoRoot, '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'scripts', 'skill-graph.json',
+    repo.repoRoot, '.skilled', 'skills', 'system-skilled-advisor', 'runtime', 'scripts', 'skill-graph.json',
   );
   assert.equal(outcomeOf(result, 'I2').writes[0].file, compiled);
   assert.ok(fs.existsSync(compiled), 'the compiled graph was not written');
@@ -524,7 +524,7 @@ test('I2 refreshes the tracked compiled graph and the freshness panel exits 0', 
     env: {
       ...process.env,
       SKILL_GRAPH_FRESHNESS_ROOT: repo.repoRoot,
-      SYSTEM_SKILL_ADVISOR_DB_DIR: path.join(repo.repoRoot, 'no-database'),
+      SYSTEM_SKILLED_ADVISOR_DB_DIR: path.join(repo.repoRoot, 'no-database'),
     },
   });
   assert.equal(freshness.status, 0, `freshness --strict failed:\n${freshness.stdout}${freshness.stderr}`);
@@ -534,7 +534,7 @@ test('I2 refreshes the tracked compiled graph and the freshness panel exits 0', 
 test('I2 reports n/a when the compiler is absent', (t) => {
   const repo = makeRepo(t);
   fs.unlinkSync(path.join(
-    repo.repoRoot, '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'scripts', 'skill_graph_compiler.py',
+    repo.repoRoot, '.skilled', 'skills', 'system-skilled-advisor', 'runtime', 'scripts', 'skill_graph_compiler.py',
   ));
 
   const result = apply(repo);
@@ -607,7 +607,7 @@ test('I3 reports n/a and probes no phrase when the advisor CLI is absent', (t) =
 
 function writeCorpus(repoRoot) {
   const corpus = path.join(
-    repoRoot, '.skilled', 'skills', 'system-skill-advisor', 'runtime', 'scripts', 'fixtures',
+    repoRoot, '.skilled', 'skills', 'system-skilled-advisor', 'runtime', 'scripts', 'fixtures',
     'skill-advisor-regression-cases.jsonl',
   );
   writeFile(corpus, '{"id":"P0-KEEP-001","priority":"P0","prompt":"keep this row","confidence_only":false,'

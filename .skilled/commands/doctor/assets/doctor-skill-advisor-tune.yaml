@@ -33,7 +33,7 @@ skill_advisor_doctor_invariant: |
 upstream_assets:
   contract: "local command design contract"
   cli_health_command: "node .skilled/bin/skill-advisor.cjs skill_graph_status --format json --warm-only"
-  cli_health_policy: "Warm-only: probe the existing system-skill-advisor IPC socket first. The --warm-only flag guarantees the CLI never starts a daemon; if the socket is absent or dead it exits 75 (backend unavailable) — report CLI availability as retryable-unavailable."
+  cli_health_policy: "Warm-only: probe the existing system-skilled-advisor IPC socket first. The --warm-only flag guarantees the CLI never starts a daemon; if the socket is absent or dead it exits 75 (backend unavailable) — report CLI availability as retryable-unavailable."
   files:
     spec: "spec.md"  # advisor system requirements
     decision_record: "decision-record.md"  # ADRs for scoring lanes + thresholds
@@ -73,13 +73,13 @@ field_handling:
 # ─────────────────────────────────────────────────────────────────
 mutation_boundaries:
   allowed_targets:
-    - ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts"
-    - ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/lexical.ts"
+    - ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts"
+    - ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/lexical.ts"
     - ".skilled/skills/*/graph-metadata.json"
   # Graph structure and causal edges are read context. Only the two authoring lanes and graph metadata are writable.
   forbidden_targets:
     - ".skilled/skills/*/SKILL.md (content)"
-    - ".skilled/skills/system-skill-advisor/runtime/lib/scorer/weights-config.ts"
+    - ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/weights-config.ts"
     - "Any fusion scorer or daemon code"
   enforcement: "Phase 3 first activity (validate_targets) runs canonical-path validation BEFORE any write. Failure halts before mutation."
   validator:
@@ -201,13 +201,13 @@ approval_gates:
 # ─────────────────────────────────────────────────────────────────
 scoring_sources:
   explicit_ts:
-    path: ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts"
+    path: ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts"
     fields: ["TOKEN_BOOSTS", "PHRASE_BOOSTS"]
   lexical_ts:
-    path: ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/lexical.ts"
+    path: ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/lexical.ts"
     fields: ["CATEGORY_HINTS"]
   weights_config_ts:
-    path: ".skilled/skills/system-skill-advisor/runtime/lib/scorer/weights-config.ts"
+    path: ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/weights-config.ts"
     fields: ["read-only - lane weights"]
   graph_metadata_per_skill:
     path: ".skilled/skills/{skill}/graph-metadata.json"
@@ -294,13 +294,13 @@ workflow:
     activities:
       - "STEP 1 validate_targets: run mutation_boundaries.validator on every proposal target; abort phase 3 on first violation (no writes performed)"
       - "STEP 2 capture_baseline: run `git status --porcelain` scoped to allowed_targets paths; if any unrelated WIP detected, abort with diagnostic and offer rollback option D"
-      - "STEP 3 generate_rollback_script: write <packet_scratch>/rollback-{timestamp}.sh containing exact `git restore --source=HEAD --` commands for the resolved file list, plus `npm --prefix .skilled/skills/system-skill-advisor/runtime run build`; chmod 0700"
+      - "STEP 3 generate_rollback_script: write <packet_scratch>/rollback-{timestamp}.sh containing exact `git restore --source=HEAD --` commands for the resolved file list, plus `npm --prefix .skilled/skills/system-skilled-advisor/runtime run build`; chmod 0700"
       - "STEP 4 dry_run check: If dry_run = TRUE: write diff to packet-local scratch (umask 077), skip ALL writes AND skip phase_4 entirely (set verification_status=skipped, exit with STATUS=OK)"
       - "STEP 5 user-choice routing: If user chose 'B per-skill': loop through skills, prompt per-skill approval (per_skill_loop). If user chose 'C <lane>': validate <lane> in [explicit|derived|lexical] and filter proposal to that lane only"
       - "STEP 6 edit explicit.ts (only when approved scoped diff contains explicit changes)"
       - "STEP 7 edit lexical.ts (only when approved scoped diff contains lexical changes)"
       - "STEP 8 update graph-metadata.json per skill (only when approved scoped diff contains derived changes)"
-      - "STEP 9 rebuild dist: npm --prefix .skilled/skills/system-skill-advisor/runtime run build"
+      - "STEP 9 rebuild dist: npm --prefix .skilled/skills/system-skilled-advisor/runtime run build"
       - "STEP 10 track applied changes per file for audit trail"
       - "STEP 11 display summary, then trigger pre_phase_4 approval gate"
     outputs:

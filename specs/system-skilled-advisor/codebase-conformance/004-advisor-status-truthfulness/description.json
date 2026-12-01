@@ -1,0 +1,28 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/codebase-conformance/004-advisor-status-truthfulness",
+  "description": "The doctor command audit (`specs/commands/002-doctor-audit-and-fixes/001-doctor-command-audit`) recorded that several advisor reporting surfaces",
+  "keywords": [
+    "doctor",
+    "command",
+    "audit",
+    "specs",
+    "commands",
+    "002-doctor-audit-and-fixes",
+    "001-doctor-command-audit",
+    "recorded",
+    "several",
+    "advisor",
+    "reporting",
+    "surfaces"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.233Z",
+  "specId": "004",
+  "folderSlug": "advisor-status-truthfulness",
+  "parentChain": [
+    "system-skilled-advisor",
+    "codebase-conformance"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

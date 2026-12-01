@@ -1,0 +1,23 @@
+Iteration 8’s research record was appended through the gateway. **Packet-level completion remains blocked** because the required strict validator returned `RESULT: FAILED`.
+
+## Findings
+
+- The active Barter manifest has **23 old-name occurrences**, including four overlay source/destination rows, five generated paths, three regeneration rows and two verification rows.
+- Re-pin copies changed paths under `.skilled`, every file in the configured runtime folders and deletions under those roots, subject to exclusions. The exact rename path list is **UNKNOWN** without a target `--to` commit.
+- Stale old-root overlay destinations can block live apply after the copy. A staged pass skips regeneration and verification. `/doctor:update apply` checks overlay status; it does not rebase the manifest.
+- The broader linked-project question remains open. No staged or live re-pin was run.
+
+## Artifacts and verification
+
+- [Iteration narrative](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/iterations/iteration-008.md)
+- [Iteration delta](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/deltas/iter-008.jsonl)
+- [Progressive synthesis](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/research.md)
+- [Research state log](/Users/michelkerkme/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/deep-research-state.jsonl)
+
+The gateway returned exit 0, issued receipt sequence 20 and refreshed the state projection. It contains exactly one iteration 8 record with status `complete`. The delta has 21 valid JSONL rows, four cited findings and the canonical iteration record first. All 65 narrative source tags resolve. The one-use event file was removed.
+
+The strict validator returned exit 2 with three errors: six placeholders in `implementation-summary.md`, a generated source fingerprint mismatch, and drift in generated `description` and `causal_summary`. Its suggested repair would write outside this iteration’s allowed paths, so it was not run; the scope violation is recorded in the narrative. The final workspace status matches the starting status, with no additional out-of-scope changes.
+
+**Status:** `complete` for the iteration record. Packet-level completion is not validated. An authorized follow-up must address the validator findings and rerun `validate.sh --strict`.
+
+**Routing:** `COMMAND: [/deep:research] → started`. `SKILL ROUTING: User specified → @deep-research`; the advisor also surfaced `system-skilled-doctor`, whose overlay documentation was loaded. `REPO RULES: scope-discipline.md, evidence-and-proof.md, uncertainty-and-honesty.md, communication.md, communication-handoff.md`.

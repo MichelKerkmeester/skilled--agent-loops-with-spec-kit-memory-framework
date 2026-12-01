@@ -1,7 +1,7 @@
 ---
 title: "LS-006: SKILLED Rust Sub-Detection"
 description: "Verify that within SKILLED surface, Rust evidence (.rs, then the Cargo markers and napi-rs or wasm-bindgen vocabulary) loads the rust/* references, and that Rust never displaces the TypeScript trio on a parity task that touches both languages."
-version: 1.5.3.0
+version: 1.5.4.0
 ---
 
 # LS-006: SKILLED Rust Sub-Detection
@@ -63,7 +63,7 @@ The language-shared folder `sk-code-skilled/references/shared/` is not expected.
 
 1. **Advisor probe**:
    ```
-   bash: python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "In .skilled/skills/.state/skc-LS006-sandbox I have lib.rs and client.ts, a napi-rs binding and the TypeScript client it has to match byte for byte. Review both together and tell me which standards you applied to each." --threshold 0.8 > /tmp/skc-LS006-advisor.txt
+   bash: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "In .skilled/skills/.state/skc-LS006-sandbox I have lib.rs and client.ts, a napi-rs binding and the TypeScript client it has to match byte for byte. Review both together and tell me which standards you applied to each." --threshold 0.8 > /tmp/skc-LS006-advisor.txt
    ```
 2. **Verify**: sk-code is the top-1 candidate and its `passes_threshold` is true.
 3. **Invoke sk-code** with the exact prompt.

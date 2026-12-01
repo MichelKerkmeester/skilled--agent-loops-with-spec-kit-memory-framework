@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor",
+  "spec_folder": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor",
+  "parent_id": "system-skilled-advisor/codebase-conformance",
+  "children_ids": [
+    "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/001-skill-folder-move-and-identity",
+    "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/002-outside-path-consumers",
+    "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/003-prose-path-citations",
+    "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/004-rebuilds-and-runtime-verification",
+    "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/005-barter-overlay-and-cite-redirect",
+    "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/006-spec-track-rename"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "rename to system skilled advisor",
+      "rename system skill advisor to system skilled advisor",
+      "system-skilled-advisor rename inventory",
+      "system-skilled-advisor rename plan",
+      "rename to system skilled advisor plan",
+      "system-skilled-advisor cutover order",
+      "rename to system skilled advisor tasks",
+      "005-rename-to-system-skilled-advisor operator decisions",
+      "rename to system skilled advisor implementation summary"
+    ],
+    "key_topics": [
+      "rename",
+      "system",
+      "skilled",
+      "advisor",
+      "skill",
+      "system-skilled-advisor",
+      "inventory",
+      "plan",
+      "cutover",
+      "order",
+      "tasks",
+      "005-rename-to-system-skilled-advisor"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md",
+      ".skilled/bin/system-skilled-advisor-launcher.cjs",
+      ".opencode/plugins/system-skilled-advisor.js",
+      "004-rebuilds-and-runtime-verification/scratch/primary-daemon.txt",
+      ".skilled/bin/skill-advisor.cjs",
+      "001-skill-folder-move-and-identity/scratch/scope-symlinks.txt",
+      "barter/ai-speckit/overlays/overlay-manifest.json",
+      "runtime/package.json",
+      "001-skill-folder-move-and-identity/scratch/scope-files.txt",
+      "002-outside-path-consumers/scratch/scope-files.txt",
+      "003-prose-path-citations/scratch/scope-files.txt",
+      ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
+      "research/deep-research-config.json",
+      "001-skill-folder-move-and-identity/tasks.md",
+      "002-outside-path-consumers/tasks.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "system-skilled-advisor-launcher.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/system-skilled-advisor-launcher.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "system-skilled-advisor.js",
+        "kind": "code",
+        "path": ".opencode/plugins/system-skilled-advisor.js",
+        "source": "derived"
+      },
+      {
+        "name": "primary-daemon.txt",
+        "kind": "file",
+        "path": "004-rebuilds-and-runtime-verification/scratch/primary-daemon.txt",
+        "source": "derived"
+      },
+      {
+        "name": "skill-advisor.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/skill-advisor.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "scope-symlinks.txt",
+        "kind": "file",
+        "path": "001-skill-folder-move-and-identity/scratch/scope-symlinks.txt",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-manifest.json",
+        "kind": "config",
+        "path": "barter/ai-speckit/overlays/overlay-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "package.json",
+        "kind": "config",
+        "path": "runtime/package.json",
+        "source": "derived"
+      },
+      {
+        "name": "scope-files.txt",
+        "kind": "file",
+        "path": "001-skill-folder-move-and-identity/scratch/scope-files.txt",
+        "source": "derived"
+      },
+      {
+        "name": "cite-drift-redirects.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
+        "source": "derived"
+      },
+      {
+        "name": "deep-research-config.json",
+        "kind": "config",
+        "path": "research/deep-research-config.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Rename",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Recommended Level",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The advisor skill is named `system-skill-advisor`, while its siblings are `system-skilled-bots` and `system-skilled-doctor`",
+    "created_at": "2026-11-29T07:42:19Z",
+    "last_save_at": "2026-11-29T21:26:24.546Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:6ecf4e55d1c61b238147f3841679b0bf7bda85bdacc613809237fad26e7a571d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c1dd1b9b7a2ff43c9e18aff4f02b8f0c416cee29d5b914f1cd221442bf7e5b45",
+      "plan.md": "f1b14d19d7cc49044a134bdb68afb5c8a306105251775e84d7940e34a46b6fee",
+      "tasks.md": "1555958c6062ece1e34d66a700fc7f0d31d09a67711593f7668484e13c0d7f05",
+      "decision-record.md": "c92753045d901bff62b7429d752d96b5cd537d18cd3292572e222faf63e7473a",
+      "implementation-summary.md": "f814ca6ef45fb74a2f3cf2bbb65e7bc931d11d9a163a66267929ecb00dc1ecbf",
+      "research/research.md": "b1bcef166d29b32f37b2f49564fe156bf1c21d3f786dd768b0885e053b8ab0ea"
+    },
+    "last_active_at": null
+  }
+}

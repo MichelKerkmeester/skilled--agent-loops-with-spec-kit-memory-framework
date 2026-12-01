@@ -1,0 +1,28 @@
+{
+  "level": "1",
+  "parent_id": "system-skilled-advisor",
+  "specFolder": "system-skilled-advisor/z_archive/014-skill-advisor-frontmatter-alignment",
+  "description": "system-skill-advisor reference/asset frontmatter is inconsistent with the repo-wide contract: 14 of 15 references and 0 of 0 assets carry the detailed",
+  "keywords": [
+    "system-skill-advisor",
+    "reference",
+    "asset",
+    "frontmatter",
+    "inconsistent",
+    "repo-wide",
+    "contract",
+    "references",
+    "assets",
+    "carry",
+    "detailed"
+  ],
+  "lastUpdated": "2026-11-13T10:05:03.132Z",
+  "specId": "014",
+  "folderSlug": "skill-advisor-frontmatter-alignment",
+  "parentChain": [
+    "system-skilled-advisor",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

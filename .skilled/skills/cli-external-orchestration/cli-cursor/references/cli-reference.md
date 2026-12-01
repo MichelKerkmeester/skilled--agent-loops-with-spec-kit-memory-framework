@@ -10,7 +10,7 @@ trigger_phrases:
   - "cursor session resume"
 importance_tier: important
 contextType: implementation
-version: 1.4.2.0
+version: 1.4.3.0
 ---
 
 # Cursor CLI - Complete Command Reference
@@ -279,7 +279,7 @@ Cursor CLI reads project rules from multiple sources, applied automatically: `.c
 | Task ran but no files changed | `--mode plan`/`--mode ask` used, or neither `--auto-review` nor `--force` was passed | Use the default agent mode with an approval flag for edit tasks |
 | `command not found: cursor-agent` | Not installed or PATH not updated | `curl https://cursor.com/install -fsS \| bash`; verify with `which cursor-agent` |
 | Unexpected hook fires, or dispatch behaves per operator's editor config | Shared `.cursor/`/`~/.cursor/` config surface | See `shared-editor-config.md` for the isolation implications |
-| Under `--sandbox enabled`, a dispatched command that calls the skill-advisor CLI gets `degraded: true`, `source: "local-scorer"` and no `freshness` | The CLI answers from its local scorer only when it cannot reach the advisor daemon. The live daemon listens on a Unix socket under `/tmp/system-skill-advisor/`, outside the workspace (resolved by `.skilled/bin/lib/launcher-ipc-bridge.cjs`), and the sandboxed command did not reach it. Three Grok 4.7 dispatches showed this, and the same calls with the sandbox disabled got the live answer | Dispatch with `--sandbox disabled` when the task needs the live advisor answer. Otherwise treat the degraded answer as the sandbox's limit, not an advisor fault |
+| Under `--sandbox enabled`, a dispatched command that calls the skill-advisor CLI gets `degraded: true`, `source: "local-scorer"` and no `freshness` | The CLI answers from its local scorer only when it cannot reach the advisor daemon. The live daemon listens on a Unix socket under `/tmp/system-skilled-advisor/`, outside the workspace (resolved by `.skilled/bin/lib/launcher-ipc-bridge.cjs`), and the sandboxed command did not reach it. Three Grok 4.7 dispatches showed this, and the same calls with the sandbox disabled got the live answer | Dispatch with `--sandbox disabled` when the task needs the live advisor answer. Otherwise treat the degraded answer as the sandbox's limit, not an advisor fault |
 
 ---
 

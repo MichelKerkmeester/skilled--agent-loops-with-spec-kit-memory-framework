@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/006-gate-2-binding-and-runtime-pointers",
+  "spec_folder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/006-gate-2-binding-and-runtime-pointers",
+  "parent_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "gate 2 binding and runtime pointers",
+      "phase 6 gate 2 binding and runtime pointers",
+      "command in the brief gate 2 bullet",
+      "gate 2 binding and runtime pointers plan",
+      "gate 2 binding and runtime pointers tasks",
+      "gate 2 binding and runtime pointers acceptance criteria",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "gate 2 binding and runtime pointers implementation summary"
+    ],
+    "key_topics": [
+      "gate",
+      "binding",
+      "runtime",
+      "pointers",
+      "phase",
+      "command",
+      "brief",
+      "bullet",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scratch/bullet-draft.txt",
+      ".cursor/rules/skill-routing.md",
+      ".skilled/commands/doctor/assets/agents-md-manifest.json",
+      ".skilled/skills/sk-doc/ROUTER.md",
+      ".skilled/skills/sk-design/ROUTER.md",
+      ".skilled/skills/system-deep-loop/ROUTER.md",
+      "scratch/verification-evidence.txt",
+      "scratch/after-check.txt",
+      "scratch/suite-after.txt",
+      "scratch/before.txt",
+      ".skilled/CROSS-CLI.md",
+      ".devin/SYNC.md",
+      "scratch/hook-first-line.sh",
+      ".skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-gate1-pointers.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "bullet-draft.txt",
+        "kind": "file",
+        "path": "scratch/bullet-draft.txt",
+        "source": "derived"
+      },
+      {
+        "name": "skill-routing.md",
+        "kind": "doc",
+        "path": ".cursor/rules/skill-routing.md",
+        "source": "derived"
+      },
+      {
+        "name": "agents-md-manifest.json",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/assets/agents-md-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "ROUTER.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-doc/ROUTER.md",
+        "source": "derived"
+      },
+      {
+        "name": "verification-evidence.txt",
+        "kind": "file",
+        "path": "scratch/verification-evidence.txt",
+        "source": "derived"
+      },
+      {
+        "name": "after-check.txt",
+        "kind": "file",
+        "path": "scratch/after-check.txt",
+        "source": "derived"
+      },
+      {
+        "name": "suite-after.txt",
+        "kind": "file",
+        "path": "scratch/suite-after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "before.txt",
+        "kind": "file",
+        "path": "scratch/before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "CROSS-CLI.md",
+        "kind": "doc",
+        "path": ".skilled/CROSS-CLI.md",
+        "source": "derived"
+      },
+      {
+        "name": "SYNC.md",
+        "kind": "doc",
+        "path": ".devin/SYNC.md",
+        "source": "derived"
+      },
+      {
+        "name": "hook-first-line.sh",
+        "kind": "script",
+        "path": "scratch/hook-first-line.sh",
+        "source": "derived"
+      },
+      {
+        "name": "sync-gate1-pointers.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-gate1-pointers.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "One Gate",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The advisor now attaches a command to a recommendation, but nothing in `AGENTS.md` says what a model does with it, so a surfaced command is a hint with no rule behind it",
+    "created_at": "2026-11-12T12:27:37Z",
+    "last_save_at": "2026-11-29T20:03:27.772Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:ab36500c2c933d3e5db53392966c3b4b69d052f0570eed4295c7db5e9e1102c4",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "046728a4ca560697c4235edda4f46163b62dc4f9ecffb1342b66b95e3823ffed",
+      "plan.md": "256bac48fd888d48ae2af9530424d88aa6a1609978068c4b5eb256481ef93d3a",
+      "tasks.md": "68e083e3237ee0c6c3d36a8c9a80589b0caa708d2209839ab73a4be489dabb7d",
+      "implementation-summary.md": "c7ba360ba6ccd6838d2661594cde3767ba100b653450794109ed46f0c2e42f25"
+    },
+    "last_active_at": null
+  }
+}

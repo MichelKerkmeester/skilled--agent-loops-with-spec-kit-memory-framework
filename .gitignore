@@ -63,24 +63,24 @@ dist/
 /.skilled/crates/bots-tui/target
 
 # ───────────────────────────────────────────
-# TypeScript compiler output: system-skill-advisor
+# TypeScript compiler output: system-skilled-advisor
 # ───────────────────────────────────────────
-.opencode/skills/system-skill-advisor/runtime/lib/**/*.js
-.skilled/skills/system-skill-advisor/runtime/lib/**/*.js
-.opencode/skills/system-skill-advisor/runtime/lib/**/*.js.map
-.skilled/skills/system-skill-advisor/runtime/lib/**/*.js.map
-.opencode/skills/system-skill-advisor/runtime/lib/**/*.d.ts
-.skilled/skills/system-skill-advisor/runtime/lib/**/*.d.ts
-.opencode/skills/system-skill-advisor/runtime/lib/**/*.d.ts.map
-.skilled/skills/system-skill-advisor/runtime/lib/**/*.d.ts.map
-.opencode/skills/system-skill-advisor/runtime/schemas/**/*.js
-.skilled/skills/system-skill-advisor/runtime/schemas/**/*.js
-.opencode/skills/system-skill-advisor/runtime/schemas/**/*.js.map
-.skilled/skills/system-skill-advisor/runtime/schemas/**/*.js.map
-.opencode/skills/system-skill-advisor/runtime/schemas/**/*.d.ts
-.skilled/skills/system-skill-advisor/runtime/schemas/**/*.d.ts
-.opencode/skills/system-skill-advisor/runtime/schemas/**/*.d.ts.map
-.skilled/skills/system-skill-advisor/runtime/schemas/**/*.d.ts.map
+.opencode/skills/system-skilled-advisor/runtime/lib/**/*.js
+.skilled/skills/system-skilled-advisor/runtime/lib/**/*.js
+.opencode/skills/system-skilled-advisor/runtime/lib/**/*.js.map
+.skilled/skills/system-skilled-advisor/runtime/lib/**/*.js.map
+.opencode/skills/system-skilled-advisor/runtime/lib/**/*.d.ts
+.skilled/skills/system-skilled-advisor/runtime/lib/**/*.d.ts
+.opencode/skills/system-skilled-advisor/runtime/lib/**/*.d.ts.map
+.skilled/skills/system-skilled-advisor/runtime/lib/**/*.d.ts.map
+.opencode/skills/system-skilled-advisor/runtime/schemas/**/*.js
+.skilled/skills/system-skilled-advisor/runtime/schemas/**/*.js
+.opencode/skills/system-skilled-advisor/runtime/schemas/**/*.js.map
+.skilled/skills/system-skilled-advisor/runtime/schemas/**/*.js.map
+.opencode/skills/system-skilled-advisor/runtime/schemas/**/*.d.ts
+.skilled/skills/system-skilled-advisor/runtime/schemas/**/*.d.ts
+.opencode/skills/system-skilled-advisor/runtime/schemas/**/*.d.ts.map
+.skilled/skills/system-skilled-advisor/runtime/schemas/**/*.d.ts.map
 # The spec-kit runtime build writes these declarations beside the shared hook helpers.
 .skilled/hooks/shared/*.d.cts
 .skilled/hooks/shared/*.d.cts.map
@@ -158,24 +158,24 @@ dist/
 .skilled/skills/system-deep-loop/runtime/database/observability-events.jsonl
 
 # ───────────────────────────────────────────
-# Database: system-skill-advisor
+# Database: system-skilled-advisor
 # ───────────────────────────────────────────
-.opencode/skills/system-skill-advisor/runtime/database/*.db
-.skilled/skills/system-skill-advisor/runtime/database/*.db
-.opencode/skills/system-skill-advisor/runtime/database/*.db-*
-.skilled/skills/system-skill-advisor/runtime/database/*.db-*
-.opencode/skills/system-skill-advisor/runtime/database/*.sqlite
-.skilled/skills/system-skill-advisor/runtime/database/*.sqlite
-.opencode/skills/system-skill-advisor/runtime/database/*.sqlite-*
-.skilled/skills/system-skill-advisor/runtime/database/*.sqlite-*
-.opencode/skills/system-skill-advisor/runtime/database/*.sqlite.bak*
-.skilled/skills/system-skill-advisor/runtime/database/*.sqlite.bak*
-.opencode/skills/system-skill-advisor/runtime/database/.system-skill-advisor-launcher.json
-.skilled/skills/system-skill-advisor/runtime/database/.system-skill-advisor-launcher.json
-.opencode/skills/system-skill-advisor/runtime/database/.system-skill-advisor-launcher.lockdir/
-.skilled/skills/system-skill-advisor/runtime/database/.system-skill-advisor-launcher.lockdir/
-.opencode/skills/system-skill-advisor/runtime/database/skill-graph.json
-.skilled/skills/system-skill-advisor/runtime/database/skill-graph.json
+.opencode/skills/system-skilled-advisor/runtime/database/*.db
+.skilled/skills/system-skilled-advisor/runtime/database/*.db
+.opencode/skills/system-skilled-advisor/runtime/database/*.db-*
+.skilled/skills/system-skilled-advisor/runtime/database/*.db-*
+.opencode/skills/system-skilled-advisor/runtime/database/*.sqlite
+.skilled/skills/system-skilled-advisor/runtime/database/*.sqlite
+.opencode/skills/system-skilled-advisor/runtime/database/*.sqlite-*
+.skilled/skills/system-skilled-advisor/runtime/database/*.sqlite-*
+.opencode/skills/system-skilled-advisor/runtime/database/*.sqlite.bak*
+.skilled/skills/system-skilled-advisor/runtime/database/*.sqlite.bak*
+.opencode/skills/system-skilled-advisor/runtime/database/.system-skilled-advisor-launcher.json
+.skilled/skills/system-skilled-advisor/runtime/database/.system-skilled-advisor-launcher.json
+.opencode/skills/system-skilled-advisor/runtime/database/.system-skilled-advisor-launcher.lockdir/
+.skilled/skills/system-skilled-advisor/runtime/database/.system-skilled-advisor-launcher.lockdir/
+.opencode/skills/system-skilled-advisor/runtime/database/skill-graph.json
+.skilled/skills/system-skilled-advisor/runtime/database/skill-graph.json
 
 # ───────────────────────────────────────────
 # Daemon ownership/lease files
@@ -205,14 +205,14 @@ dist/
 sweep-reports/
 
 # ───────────────────────────────────────────
-# Runtime: system-skill-advisor
+# Runtime: system-skilled-advisor
 # ───────────────────────────────────────────
-.opencode/skills/system-skill-advisor/runtime/config/route-exclusions.local.json
-.skilled/skills/system-skill-advisor/runtime/config/route-exclusions.local.json
-.opencode/skills/system-skill-advisor/runtime/data/shadow-deltas.jsonl
-.skilled/skills/system-skill-advisor/runtime/data/shadow-deltas.jsonl
-.opencode/skills/system-skill-advisor/runtime/data/shadow-deltas.jsonl.*
-.skilled/skills/system-skill-advisor/runtime/data/shadow-deltas.jsonl.*
+.opencode/skills/system-skilled-advisor/runtime/config/route-exclusions.local.json
+.skilled/skills/system-skilled-advisor/runtime/config/route-exclusions.local.json
+.opencode/skills/system-skilled-advisor/runtime/data/shadow-deltas.jsonl
+.skilled/skills/system-skilled-advisor/runtime/data/shadow-deltas.jsonl
+.opencode/skills/system-skilled-advisor/runtime/data/shadow-deltas.jsonl.*
+.skilled/skills/system-skilled-advisor/runtime/data/shadow-deltas.jsonl.*
 
 # ───────────────────────────────────────────
 # Runtime: system-spec-kit
@@ -456,3 +456,49 @@ specs/**/context/
 coverage-graph-db/
 # A fan-out lineage keeps its own coverage graph inside its directory; it is run state too.
 **/lineages/*/graph-db/
+
+# ───────────────────────────────────────────
+# Legacy: system-skill-advisor (pre-rename paths)
+# ───────────────────────────────────────────
+# A checkout that ran the advisor before the rename keeps its ignored runtime state
+# under the old folder after the move, and the folder's own database/.gitignore moved
+# with the tracked files, so these rules keep that leftover state ignored.
+.opencode/skills/system-skill-advisor/runtime/config/route-exclusions.local.json
+.opencode/skills/system-skill-advisor/runtime/data/shadow-deltas.jsonl
+.opencode/skills/system-skill-advisor/runtime/data/shadow-deltas.jsonl.*
+.opencode/skills/system-skill-advisor/runtime/database/.system-skill-advisor-launcher.json
+.opencode/skills/system-skill-advisor/runtime/database/.system-skill-advisor-launcher.lockdir/
+.opencode/skills/system-skill-advisor/runtime/database/*.db
+.opencode/skills/system-skill-advisor/runtime/database/*.db-*
+.opencode/skills/system-skill-advisor/runtime/database/*.sqlite
+.opencode/skills/system-skill-advisor/runtime/database/*.sqlite-*
+.opencode/skills/system-skill-advisor/runtime/database/*.sqlite.bak*
+.opencode/skills/system-skill-advisor/runtime/database/skill-graph.json
+.opencode/skills/system-skill-advisor/runtime/lib/**/*.d.ts
+.opencode/skills/system-skill-advisor/runtime/lib/**/*.d.ts.map
+.opencode/skills/system-skill-advisor/runtime/lib/**/*.js
+.opencode/skills/system-skill-advisor/runtime/lib/**/*.js.map
+.opencode/skills/system-skill-advisor/runtime/schemas/**/*.d.ts
+.opencode/skills/system-skill-advisor/runtime/schemas/**/*.d.ts.map
+.opencode/skills/system-skill-advisor/runtime/schemas/**/*.js
+.opencode/skills/system-skill-advisor/runtime/schemas/**/*.js.map
+.skilled/skills/system-skill-advisor/runtime/config/route-exclusions.local.json
+.skilled/skills/system-skill-advisor/runtime/data/shadow-deltas.jsonl
+.skilled/skills/system-skill-advisor/runtime/data/shadow-deltas.jsonl.*
+.skilled/skills/system-skill-advisor/runtime/database/.system-skill-advisor-launcher.json
+.skilled/skills/system-skill-advisor/runtime/database/.system-skill-advisor-launcher.lockdir/
+.skilled/skills/system-skill-advisor/runtime/database/*.db
+.skilled/skills/system-skill-advisor/runtime/database/*.db-*
+.skilled/skills/system-skill-advisor/runtime/database/*.sqlite
+.skilled/skills/system-skill-advisor/runtime/database/*.sqlite-*
+.skilled/skills/system-skill-advisor/runtime/database/*.sqlite.bak*
+.skilled/skills/system-skill-advisor/runtime/database/skill-graph.json
+.skilled/skills/system-skill-advisor/runtime/lib/**/*.d.ts
+.skilled/skills/system-skill-advisor/runtime/lib/**/*.d.ts.map
+.skilled/skills/system-skill-advisor/runtime/lib/**/*.js
+.skilled/skills/system-skill-advisor/runtime/lib/**/*.js.map
+.skilled/skills/system-skill-advisor/runtime/schemas/**/*.d.ts
+.skilled/skills/system-skill-advisor/runtime/schemas/**/*.d.ts.map
+.skilled/skills/system-skill-advisor/runtime/schemas/**/*.js
+.skilled/skills/system-skill-advisor/runtime/schemas/**/*.js.map
+.skilled/skills/system-skill-advisor/runtime/database/*

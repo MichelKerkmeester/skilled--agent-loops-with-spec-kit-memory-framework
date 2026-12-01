@@ -190,7 +190,7 @@ const HUMAN_LIST_LIMIT = 50;
 /** Items printed per machine finding in the human summary. */
 const HUMAN_ITEM_LIMIT = 20;
 
-const ADVISOR_RUNTIME_SEGMENTS = Object.freeze(['.skilled', 'skills', 'system-skill-advisor', 'runtime']);
+const ADVISOR_RUNTIME_SEGMENTS = Object.freeze(['.skilled', 'skills', 'system-skilled-advisor', 'runtime']);
 const SPEC_KIT_SEGMENTS = Object.freeze(['.skilled', 'skills', 'system-spec-kit']);
 const MODEL_SERVER_SCRIPT_SEGMENTS = Object.freeze(['.skilled', 'bin', 'hf-model-server.cjs']);
 const MODEL_SERVER_SCRIPT_NAME = 'hf-model-server.cjs';
@@ -230,7 +230,7 @@ const DOTENV_FILES = Object.freeze(['.env', '.env.local']);
  * than restating it, keeps this check looking where the launcher wrote.
  */
 const IPC_BRIDGE_MODULE = path.resolve(SCRIPT_DIR, '..', '..', '..', '..', '..', 'bin', 'lib', 'launcher-ipc-bridge.cjs');
-const ADVISOR_SERVICE_NAME = 'system-skill-advisor';
+const ADVISOR_SERVICE_NAME = 'system-skilled-advisor';
 const requireCjs = createRequire(import.meta.url);
 
 /** The four files tsc writes for one source module. */
@@ -296,8 +296,8 @@ const MODEL_CACHE_BASES = Object.freeze(['advisorRuntime', 'specKit']);
  * the database tables, the model server and the model cache.
  */
 const LANE_SOURCE_PATHS = Object.freeze([
-  '.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/semantic-shadow.ts',
-  '.skilled/skills/system-skill-advisor/runtime/lib/embedders',
+  '.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/semantic-shadow.ts',
+  '.skilled/skills/system-skilled-advisor/runtime/lib/embedders',
   '.skilled/skills/system-spec-kit/shared/embeddings',
   '.skilled/bin/hf-model-server.cjs',
 ]);
@@ -348,7 +348,7 @@ export const LANE_ENV_KEYS = Object.freeze([
   'SPECKIT_ADVISOR_EXACT_SEMANTIC_RERANK',
   'SPECKIT_CONTEXT_SERVER_MAX_RSS_MB',
   'SPECKIT_SKILL_ADVISOR_MODEL_SERVER_ENABLED',
-  'SYSTEM_SKILL_ADVISOR_EMBED_REFRESH',
+  'SYSTEM_SKILLED_ADVISOR_EMBED_REFRESH',
   'VOYAGE_EMBEDDINGS_MODEL',
 ]);
 export const LANE_ENV_KEY_PREFIXES = Object.freeze([
@@ -419,6 +419,23 @@ export function attributeTerms(text, vocabulary) {
  */
 function nonEmpty(value) {
   return typeof value === 'string' && value.trim() !== '' ? value : undefined;
+}
+
+/**
+ * The advisor database folder an operator pinned through the environment. The
+ * skill was renamed, and daemons started from older checkouts keep exporting
+ * the pre-rename variable, so both names are read and the one that answered is
+ * reported as the source.
+ *
+ * @param {Record<string, string | undefined>} env Environment to read.
+ * @returns {{ value: string, source: string } | null} The pinned folder and the variable that named it.
+ */
+function advisorDbDirOverride(env) {
+  for (const name of ['SYSTEM_SKILLED_ADVISOR_DB_DIR', 'SYSTEM_SKILL_ADVISOR_DB_DIR']) {
+    const value = nonEmpty(env[name]);
+    if (value) return { value, source: name };
+  }
+  return null;
 }
 
 /**
@@ -957,7 +974,7 @@ export function resolveMachineContext(options = {}, env = process.env) {
   const serverDirs = resolveModelServerDirs(socketDir, env);
   return {
     ...checkout,
-    dbDir: path.resolve(options.dbDir ?? nonEmpty(env.SYSTEM_SKILL_ADVISOR_DB_DIR) ?? path.join(checkout.advisorRuntime, 'database')),
+    dbDir: path.resolve(options.dbDir ?? advisorDbDirOverride(env)?.value ?? path.join(checkout.advisorRuntime, 'database')),
     laneSources: findLaneSources(checkout.root),
     modelServerDirNotes: serverDirs.notes,
     modelServerDirs: serverDirs.dirs,
@@ -1023,16 +1040,16 @@ export function resolveModelServerDirs(socketDir, env) {
 
   // The launcher pins only when no explicit address is set and the IPC folder
   // is not a TCP address; the same conditions apply here.
-  const overrideDbDir = nonEmpty(env.SYSTEM_SKILL_ADVISOR_DB_DIR);
+  const overrideDbDir = advisorDbDirOverride(env);
   if (overrideDbDir && !serverUrl && !(ipcSocketDir ?? '').startsWith('tcp://')) {
     try {
       const bridge = requireCjs(IPC_BRIDGE_MODULE);
-      const pinned = bridge.resolveIpcSocketDir(ADVISOR_SERVICE_NAME, { dbDir: canonicalizePath(overrideDbDir), env });
+      const pinned = bridge.resolveIpcSocketDir(ADVISOR_SERVICE_NAME, { dbDir: canonicalizePath(overrideDbDir.value), env });
       if (typeof pinned === 'string' && !pinned.startsWith('tcp://')) {
-        candidates.push({ files: [], path: path.resolve(pinned), source: 'SYSTEM_SKILL_ADVISOR_DB_DIR' });
+        candidates.push({ files: [], path: path.resolve(pinned), source: overrideDbDir.source });
       }
     } catch (error) {
-      notes.push(`the model server folder a launcher pins to ${overrideDbDir} could not be derived: ${messageOf(error)}`);
+      notes.push(`the model server folder a launcher pins to ${overrideDbDir.value} could not be derived: ${messageOf(error)}`);
     }
   }
 

@@ -50,6 +50,8 @@ _memory:
 | Q014 | Update the shipped manual testing playbook in the same pass, so its memory, vault and skills scenarios match the amended plan. | | The scenarios describe unbuilt features, and left alone they would test the old plan. | None | .skilled/skills/system-skilled-bots/manual-testing-playbook |
 | Q015 | A Slack approval with an option label over 75 characters goes out in numbered text form, and a typed number answers it. | | Otherwise that prompt could not be answered from Slack at all. | The rule that a typed Slack line is always chat | 011-messaging-channels |
 | Q016 | Every phase is dispatched to cli-mistral-vibe with deepseek-flash at its fixed max thinking, and cli-pi becomes the first fallback. No build starts. | The operator chose DeepSeek Flash at max through Vibe for the build. | The cli-pi primary rows of the executor table | spec.md EXTERNAL ORCHESTRATION and BUILD ORCHESTRATION |
+| Q017 | Keep the 16-wave build schedule rather than early starts or split integration units. | The operator chose the planned schedule over a plan rewrite. | None | spec.md BUILD ORCHESTRATION |
+| Q018 | No cap on live Vibe workers: each unit runs as many as its tasks on disjoint files allow, and no two workers write one file. | The operator wants as many Vibe workers at once as the plan allows. | The 10-worker global cap in BUILD ORCHESTRATION | spec.md BUILD ORCHESTRATION Orchestrator loop |
 | Q019 | The folder architecture phase takes number 012, and the scenario, alignment and review phases shift to 013, 014 and 015. | The operator chose the renumber over a 015 folder whose number would not match the order it runs in. | The 012, 013 and 014 numbers of the three closing phases | spec.md PHASE DOCUMENTATION MAP and BUILD ORCHESTRATION, goal.md criteria 1 to 3 |
 | Q020 | The folder architecture phase covers all of `.skilled` the build touched: the system-skilled-bots skill, `.skilled/crates/bots-tui`, `.skilled/bin/bots.cjs` and the deep-loop executor audit files. | The operator chose the widest of the three offered scopes, so the pass reaches the crate, the CLI and the audit files as well as the skill tree. | None | 012-folder-architecture spec.md In Scope, REQ-001 and REQ-004 |
 | Q021 | The parent goal is amended to fifteen phases, and the operator resets the session goal from the new chat slice. | The new phase needs its own binding row and criteria that count it, and folding it into 013 was offered and not chosen. | goal.md criteria 1 to 3 at fourteen children | goal.md binding table and criteria 1 to 3 |
@@ -405,6 +407,46 @@ Only start the build with Vibe
 Answer:
 ```text
 Make Vibe primary in plan (Recommended)
+```
+
+### Q017
+<!-- source: claude:288e5251-49b6-487c-934d-a3aa36385901:toolu_01ACxPZ9uTcZUCByNuqenL6R:0 -->
+
+Question:
+```text
+How should the build get more Vibe workers running at once? Today the shared files bots.cjs (11 writers) and runner.ts (9 writers) force the runtime units into one per wave.
+```
+
+Options:
+```text
+Early start on own files (Recommended)
+Split out integration units
+Keep the schedule
+```
+
+Answer:
+```text
+Keep the schedule
+```
+
+### Q018
+<!-- source: claude:288e5251-49b6-487c-934d-a3aa36385901:toolu_01ACxPZ9uTcZUCByNuqenL6R:1 -->
+
+Question:
+```text
+What is the most Vibe workers to run at once? Vibe's rate limit above the planned 10 is unknown. A 429 or budget refusal drops that wave to cli-pi as the plan says.
+```
+
+Options:
+```text
+20 (Recommended)
+30
+As many as possible
+```
+
+Answer:
+```text
+As many as possible
 ```
 
 ### Q019

@@ -1,0 +1,19 @@
+# Primary-checkout daemon, read-only listing 2026-11-29. Stopping it and backing up its graph DB is outside this worktree, so it is an operator step before the merge lands.
+## primary launcher and server
+92906 /Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin/node /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/bin/system-skill-advisor-launcher.cjs
+93078 /Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin/node /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
+## other worktrees' launchers (old name until they rebase)
+34893 /Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin/node /Users/michelkerkmeester/worktrees/public/593-openbot-014-fu3-user-guides/.skilled/bin/system-skill-advisor-launcher.cjs
+43444 /Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin/node /Users/michelkerkmeester/worktrees/public/590-openbot-015-deep-review/.skilled/bin/system-skill-advisor-launcher.cjs
+## operator steps
+1. kill the primary launcher pid listed above (the server child exits with it)
+2. sqlite3 <primary>/.skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite ".backup <same dir>/skill-graph.sqlite.bak-<date>"
+3. merge, then npm run build in both runtimes and advisor_rebuild --trusted force:true in the primary checkout
+
+## done 2026-11-29 (operator go-ahead, decision-record Q015)
+1. backup: sqlite3 skill-graph.sqlite ".backup skill-graph.sqlite.bak-20261129" in the old database folder; integrity_check ok, 18 schema objects
+2. kill 92906; launcher and server 93078 both gone, no old-name process left in the primary checkout
+3. PR #109 merged with the admin bypass as merge commit 4e9db2e0a1b; the primary checkout was already fast-forwarded by live-follow
+4. primary: npm ci && npm run build in system-skilled-advisor/runtime (exit 0, advisor-server.js present), npm run build in system-spec-kit/runtime (exit 0, 0 dist hook files name the old path)
+5. advisor_rebuild --trusted force:true rebuilt; skill_graph_scan and skill_graph_validate ok; advisor_status freshness live; advisor_recommend returns system-skilled-advisor; the new launcher daemon runs from the new path
+The old folder keeps only ignored runtime files (node_modules, dist, database with the backup); nothing tracked remains there.

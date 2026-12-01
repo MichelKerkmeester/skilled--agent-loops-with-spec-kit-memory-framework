@@ -1,0 +1,23 @@
+{
+  "level": "1",
+  "specFolder": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule",
+  "description": "Phase 1: carried-by-rule",
+  "keywords": [
+    "phase",
+    "carried-by-rule"
+  ],
+  "lastUpdated": "2026-11-30T09:35:31.017Z",
+  "specId": "001",
+  "folderSlug": "carried-by-rule",
+  "parentChain": [
+    "system-speckit",
+    "spec-authoring-and-continuity",
+    "008-specloop-learnings-research"
+  ],
+  "memorySequence": 3,
+  "memoryNameHistory": [
+    "30-11-26_08-42__planned-phase-1-of-the-specloop-follow-up-a-warn.md",
+    "30-11-26_09-21__implemented-the-warn-only-decision-carried-by.md",
+    "30-11-26_10-35__rule-merged-as-pr-111-fable-review-returned.md"
+  ]
+}

@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 
 const requireCjs = createRequire(import.meta.url);
 const HERE = dirname(fileURLToPath(import.meta.url));
-const launcher = requireCjs(join(HERE, 'system-skill-advisor-launcher.cjs'));
+const launcher = requireCjs(join(HERE, 'system-skilled-advisor-launcher.cjs'));
 
 const KEY = 'SPECKIT_PRIVATE_SKILL_ROOTS';
 

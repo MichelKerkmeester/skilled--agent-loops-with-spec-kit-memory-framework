@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/routing-and-scoring/013-deep-loop-offer-in-hint",
+  "spec_folder": "system-skilled-advisor/routing-and-scoring/013-deep-loop-offer-in-hint",
+  "parent_id": "system-skilled-advisor/routing-and-scoring",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "deep loop offer in hint",
+      "carry the deep loop offer in the advisor",
+      "deep loop offer in hint plan",
+      "deep loop offer in hint tasks",
+      "013-deep-loop-offer-in-hint operator decisions",
+      "deep loop offer in hint implementation summary"
+    ],
+    "key_topics": [
+      "deep",
+      "loop",
+      "offer",
+      "hint",
+      "carry",
+      "advisor",
+      "plan",
+      "tasks",
+      "013-deep-loop-offer-in-hint",
+      "operator",
+      "decisions",
+      "implementation"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/hooks/injection-contract.md",
+      "scratch/behaviour/F6-1.md",
+      "scratch/typed-head-hook.txt",
+      "scratch/behaviour/F6-5.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "injection-contract.md",
+        "kind": "doc",
+        "path": ".skilled/hooks/injection-contract.md",
+        "source": "derived"
+      },
+      {
+        "name": "F6-1.md",
+        "kind": "doc",
+        "path": "scratch/behaviour/F6-1.md",
+        "source": "derived"
+      },
+      {
+        "name": "typed-head-hook.txt",
+        "kind": "file",
+        "path": "scratch/typed-head-hook.txt",
+        "source": "derived"
+      },
+      {
+        "name": "F6-5.md",
+        "kind": "doc",
+        "path": "scratch/behaviour/F6-5.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Measured Behavior",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Single",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The advisor brief names a deep-loop command as `system-deep-loop → /deep:review (ask)` and nothing more",
+    "created_at": "2026-11-23T16:22:57Z",
+    "last_save_at": "2026-11-29T20:03:37.710Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:d4e166cf7d9a332e62d493c172cadc262083856d07e0eb6101d204209edadeb1",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "4155897adb837b7701ca004c9f0b58375350a864d26183708419133d6e35ecae",
+      "plan.md": "7efbc044423a3b735d64704334dcd31f4fde77654da5e31a1585836d37706b3c",
+      "tasks.md": "20c2ad8a8ddbe3287a5aceef3400c97f46b674929ace5c5b3c0ed91cf12374b5",
+      "decision-record.md": "d231e56916a6b96e9ebc8d22c1f81f42910af4bc6acb5b93ce60651066f04c8b",
+      "implementation-summary.md": "1a4fc739b4ccce00ab2db0d0d976e8e37fce483833af2cb46aa8d5e067ab5b4b"
+    },
+    "last_active_at": null
+  }
+}

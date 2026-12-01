@@ -18,7 +18,7 @@ import {
   COMPILED_ROUTING_HUBS,
   DEFAULT_ON_HUBS as ADVISOR_DEFAULT_ON_HUBS,
   parseCompiledRoutingFlagMode,
-} from '../skills/system-skill-advisor/runtime/lib/compiled-routing-flag';
+} from '../skills/system-skilled-advisor/runtime/lib/compiled-routing-flag';
 
 const requireCjs = createRequire(import.meta.url);
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -48,7 +48,7 @@ const AUTHORED_RESOLVER = sync.AUTHORED_RESOLVER;
 const HUB_REGISTRY = join(RUNTIME, 'hub-registry.json');
 const ADVISOR_DIST_FLAG = join(
   REPO,
-  '.skilled/skills/system-skill-advisor/runtime/dist/runtime/lib/compiled-routing-flag.js',
+  '.skilled/skills/system-skilled-advisor/runtime/dist/runtime/lib/compiled-routing-flag.js',
 );
 
 const FLAG = 'SPECKIT_COMPILED_ROUTING';

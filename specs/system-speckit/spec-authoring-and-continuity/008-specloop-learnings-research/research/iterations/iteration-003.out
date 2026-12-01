@@ -1,0 +1,116 @@
+
+
+
+
+State read complete. Iteration 3 of 10, focus: Key Question 3 (nearest-spec resolution + git-revision spec diff). Session id: `2026-11-30T06:48:20.616Z`. Now reading the cited specloop regions and the system-spec-kit comparison surface.
+
+
+
+Core specloop mechanics captured. Now reading `find_root` (nearest-spec resolution) and the `diff` implementation, plus the system-spec-kit routing surface for comparison.
+
+
+
+All specloop mechanics for this question captured. Now mapping the system-spec-kit comparison surface: spec discovery/routing and continuity.
+
+
+
+
+
+
+
+Both sides mapped. Two quick precision checks before synthesis: whether system-spec-kit has any repo-wide spec-discovery or git-revision diff primitives (`track-roots.mjs`, `repo-era.mjs`).
+
+
+
+All comparison surfaces mapped. One negative claim to verify — whether system-spec-kit has any existing revision-diff capability — before writing findings.
+
+
+
+One changelog hit suggests a "list changed packets" capability exists. Verifying what it is before claiming a gap.
+
+
+
+Grep confirms: only infra-level git uses and a CI changed-folder *listing* (`git diff -z`), no semantic packet-state diff command. Negative claim is safe. Now reading `research.md` (progressive synthesis is on) before writing artifacts.
+
+
+
+Research complete. Before writing, checking the established delta conventions from prior iterations (source-path handling for the out-of-repo specloop clone).
+
+
+
+Conventions confirmed. Writing the iteration narrative now.
+
+
+
+Narrative written. Now creating the delta file and the gateway event record.
+
+
+
+Now the one-record event file for the gateway (outside the repo, in /tmp).
+
+
+
+
+
+Recording the iteration through the append gateway:
+
+
+
+Gateway receipt confirmed (exit 0, sequence 10, projection refreshed). Verifying exactly one new iteration record in the projection:
+
+
+
+Projection verified: exactly one iteration-3 record. Now updating `research.md` (progressive synthesis).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+All artifacts written. Running the final verification pass:
+
+
+
+## Iteration 3 Complete
+
+**Focus**: Key Question 3 — nearest-spec resolution in monorepos and git-revision spec diff (specloop `find_root`/`missing_spec`/`revision_text`/`side`/`diff` vs system-spec-kit folder routing, trigger index, continuity)
+
+**Findings**: 6 findings (4 new, 2 partially new, 0 redundant)
+
+**newInfoRatio**: 0.83
+
+**Questions answered**: 1 — *"What do specloop's nearest-spec resolution in monorepos and git-revision spec diff offer that system-spec-kit's folder routing, trigger index, continuity and handover lack?"*
+
+**Questions remaining**: 2 (KQ4 validate.sh rules; KQ5 not-to-adopt synthesis)
+
+**Edge cases**: none
+
+**Recommended next focus**: Key Question 4 — validate.sh rules; read `validator-registry.json` directly (schema differs from id-based grep expectations, per iteration-1 exhausted-approaches), map specloop's `check_links`/`locate`/`test` verification onto existing rule families with iteration-1 candidates A/B as the running adoptions.
+
+Key results:
+- **Adopt (fallback, not router)**: a nearest-packet resolution primitive (CWD walk-up, git-toplevel-bounded — system-spec-kit's `resolveSpecsRoot` stops at the specs root, not a packet); a repo-wide spec inventory rendered on Gate 1 miss (data already exists in the corpus walker, the miss path just renders nothing).
+- **Adopt (medium)**: a semantic, `rev-parse`-verified revision diff of packet state, default HEAD → working tree, per-document/per-anchor, applied state only.
+- **Not to adopt**: CWD resolution as routing authority (ambiguous in multi-track monorepos), proposal-state mixing in any diff, and the single-JSON-file diff shape.
+
+**Files written**:
+- `specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/research/iterations/iteration-003.md`
+- `specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/research/deltas/iter-003.jsonl` (10 valid rows: iteration record + 6 findings + 2 ruled_out + 1 observation), recorded through the append gateway (exit 0, ledger sequence 10, projection refreshed)
+- `specs/system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/research/research.md` (updated: KQ3 answered, iteration-3 findings, candidates E/F/G added to ranking, not-to-adopt extended, next focus set to KQ4)
+
+**Verification**:
+- Iteration file exists: yes (all required headings, 16 SOURCE + 2 INFERENCE tags)
+- Gateway receipt (exit 0) + new projection records: 1 (exactly one iteration-3 record in refreshed state log)
+- Findings citations complete: yes (every finding row carries `sources`)
+- Packet boundary respected: yes (only iteration file, delta, research.md, and the /tmp gateway event file)
+- Reducer-owned files untouched: yes (strategy/registry/dashboard/state-log never written directly)
+
+**Status**: complete

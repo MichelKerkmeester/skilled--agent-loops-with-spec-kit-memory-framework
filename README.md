@@ -24,7 +24,7 @@ Built for Claude Code, Codex, OpenCode, Pi Agent, Devin, Cursor CLI, DeepSeek Ha
 
 - **Gate System** - six gates check every request before the agent acts: prior context, the right skill, a spec folder and the repository rules
 - **Skill Advisor** - routes every prompt to the right skill and workflow using lane fusion and a live skill graph, so you never need to remember a command
-- **Spec Kit Framework** - spec folders with plans, tasks and a 42-rule validator, grouped into tracks, sub-tracks and phases, with progress saved into each folder and found again by keyword search after any reset or compaction
+- **Spec Kit Framework** - spec folders with plans, tasks and a 43-rule validator, grouped into tracks, sub-tracks and phases, with progress saved into each folder and found again by keyword search after any reset or compaction
 - **Session Handover** - endless sessions: near the context limit, the work moves to a fresh session in the same terminal, which keeps the goal, the session name, the running command, the launch flags and, except on Vibe, the model
 - **Autonomous Deep Loops** - research and review loops that run unattended and stop only when their own evidence says done
 - **CLI Orchestration** - hand work to another AI CLI on its own subscription, with any provider and model you have set up
@@ -51,8 +51,8 @@ cd skilled-agent-harness_spec-driven-loops
 npm --prefix .skilled/skills/system-spec-kit install
 npm --prefix .skilled/skills/system-spec-kit run build
 
-npm --prefix .skilled/skills/system-skill-advisor/runtime install
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime install
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 node .skilled/bin/skill-advisor.cjs list-tools --format json
 ```
 
@@ -179,7 +179,7 @@ From request to documented result:
          ┌──────────────────────────────────────────┐
          │     SPEC KIT (documentation framework)   │
          │  specs/<track>/###-feature/ - scratch/   │
-         │  4 levels - template set - 42 rules      │
+         │  4 levels - template set - 43 rules      │
          │  trigger index │ ripgrep retrieval       │
          └──────────────────────────────────────────┘
 ```
@@ -200,13 +200,13 @@ Four more rules run after the work. The agent checks the final state, proves com
 
 The skill advisor scores each prompt and puts a one-line routing brief in front of the agent. An emitted skill recommendation at a confidence of 0.8 or more must be loaded. The task-intent confidence floor is 0.82, but the prompt hook can withhold a confidence-floored route for a weak follow-up when it differs from the session's stored route, so the brief can say `Advisor: prompt skipped.` The scorer strips a recognized earlier reply pasted ahead of the task before scoring.
 
-The advisor is a resident daemon behind one command-line front door. When the daemon is down, a local scorer answers instead and marks its answer stale. A setup or health prompt with no match gets a pointer to `/doctor:setup`. The [Skill Advisor README](.skilled/skills/system-skill-advisor/README.md) has the scoring and the CLI.
+The advisor is a resident daemon behind one command-line front door. When the daemon is down, a local scorer answers instead and marks its answer stale. A setup or health prompt with no match gets a pointer to `/doctor:setup`. The [Skill Advisor README](.skilled/skills/system-skilled-advisor/README.md) has the scoring and the CLI.
 
 ### Spec Folders
 
 Every conversation that changes files gets a numbered folder in the specs tree, grouped by track. The depth of its documents scales with the task. There are four documentation levels (1, 2, 3 and 3+). Level 1 holds a spec, a plan, a task list and an implementation summary. Level 2 adds acceptance criteria, and each row must be met, or settled in a decision record, before the packet can close. Level 3 adds architecture sections and a decision record. Level 3+ adds governance for complex work.
 
-Beside those documents, each folder keeps two small metadata files that the save step refreshes and a scratch folder for temporary work. The validator runs 42 rules against a folder and reports what fails.
+Beside those documents, each folder keeps two small metadata files that the save step refreshes and a scratch folder for temporary work. The validator runs 43 rules against a folder and reports what fails.
 
 Folders nest in a fixed way. A track is the top folder, usually named after the skill or system the work touches. As a track grows, it can hold one level of named sub-tracks that group its packets by theme. Each sub-track numbers its own packets from 001 and keeps its own archive for finished work. A sub-track is always a proposal you approve.
 
@@ -302,7 +302,7 @@ Fifteen skills ship with Skilled. Gate 2 loads one when the advisor matches it t
 
 **[system-spec-kit](.skilled/skills/system-spec-kit/README.md)** owns spec folders, documentation levels, the validator, continuity and lexical search. Every file change goes through it.
 
-**[system-skill-advisor](.skilled/skills/system-skill-advisor/README.md)** routes each prompt to the skill that fits, through a daemon-backed CLI.
+**[system-skilled-advisor](.skilled/skills/system-skilled-advisor/README.md)** routes each prompt to the skill that fits, through a daemon-backed CLI.
 
 **[system-skilled-doctor](.skilled/skills/system-skilled-doctor/README.md)** gets Skilled into your own project and keeps it working there. It owns all seventeen doctor commands: eleven for installing, linking, updating and checking a project, including the overlays that carry a copied project's own changes through each update, and six that check one skill's own setup.
 
@@ -767,7 +767,7 @@ It runs as a resident daemon behind one command-line front door, so every runtim
 **Core systems**
 
 - **[Spec Kit README](.skilled/skills/system-spec-kit/README.md)** - spec folders, templates, the validator and continuity
-- **[Skill Advisor README](.skilled/skills/system-skill-advisor/README.md)** - the daemon-backed CLI and how routing scores a prompt
+- **[Skill Advisor README](.skilled/skills/system-skilled-advisor/README.md)** - the daemon-backed CLI and how routing scores a prompt
 - **[Deep Loop README](.skilled/skills/system-deep-loop/README.md)** - deep research, deep review and the shared runtime
 - **[Doctor README](.skilled/skills/system-skilled-doctor/README.md)** - the setup commands and overlays for a vendored copy
 - **[Code Mode README](.skilled/skills/mcp-code-mode/README.md)** - external tools through one TypeScript interface

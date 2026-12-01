@@ -19,7 +19,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-import { GIT_CHECKS, parseGitCommand } from './git-rule-checks.mjs';
+import { GIT_CHECKS, GIT_SHAPE, parseGitCommand, readAdvisoryRules } from './git-rule-checks.mjs';
 import { createGitContext } from './git-context.mjs';
 import { readHardRules, evaluate } from '../../../../hooks/cli-dispatch/lib/dispatch-rule-checks.mjs';
 
@@ -417,6 +417,45 @@ test('the shared engine still evaluates command-only rules unchanged', () => {
     { id: 'stdin-redirect-required', check: 'stdin-redirect-required', message: 'm', severity: 'warn' },
   ]);
   assert.deepEqual(violations.map((v) => v.id), ['stdin-redirect-required']);
+});
+
+test('the shape admits git and gh invocations and nothing that only contains the letters', () => {
+  for (const cmd of ['git status', 'gh pr create --fill', 'cd x && gh pr merge 3', 'FOO=1 gh pr view']) {
+    assert.ok(GIT_SHAPE.test(cmd), `${cmd} should reach the advisory`);
+  }
+  for (const cmd of ['echo high pr create', 'ls ghost', 'npm run gh-pages']) {
+    assert.ok(!GIT_SHAPE.test(cmd), `${cmd} should not reach the advisory`);
+  }
+});
+
+test('a command-pattern rule fires on its own pattern and stays silent when the pattern is unusable', () => {
+  const rule = (id, extra) => ({ id, check: 'command-pattern', message: 'm', severity: 'warn', ...extra });
+  const rules = [
+    rule('pattern', { match: 'gh\\s+pr\\s+create' }),
+    rule('broken-pattern', { match: '(' }),
+    rule('no-pattern', {}),
+  ];
+  const ids = (cmd) => evaluate(cmd, rules, { checks: GIT_CHECKS }).map((v) => v.id);
+  assert.deepEqual(ids('gh pr create --fill'), ['pattern']);
+  assert.deepEqual(ids('gh pr view 3'), []);
+});
+
+test('the advisory reads sk-git rules plus the pattern rules any other skill or mode packet declares', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'advisory-skills-'));
+  cleanup.push(root);
+  const declare = (dir, rules) => {
+    fs.mkdirSync(path.join(root, dir), { recursive: true });
+    fs.writeFileSync(path.join(root, dir, 'hard-rules.json'), JSON.stringify(rules));
+  };
+  const r = (id, check) => ({ id, check, message: 'm', severity: 'warn', match: 'x' });
+  declare('sk-git', [r('own-state', 'force-push-without-lease'), r('own-unknown', 'not-implemented')]);
+  declare('other-git', [r('other-pattern', 'command-pattern'), r('other-dispatch', 'stdin-redirect-required')]);
+  declare('other-git/finish-mode', [r('mode-pattern', 'command-pattern')]);
+  fs.mkdirSync(path.join(root, 'no-rules'));
+
+  assert.deepEqual(readAdvisoryRules(root).map((rule) => rule.id).sort(), ['mode-pattern', 'other-pattern', 'own-state']);
+  assert.equal(readAdvisoryRules(root)[0].id, 'own-state', 'sk-git rules come first');
+  assert.deepEqual(readAdvisoryRules(path.join(root, 'missing')), []);
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

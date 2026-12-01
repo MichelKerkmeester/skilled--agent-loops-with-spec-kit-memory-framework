@@ -1,0 +1,6 @@
+# Runtime reader of the deep-loop driftGuard field (2026-11-29)
+Search: git grep -n "driftGuard" outside specs, changelogs, benchmarks and markdown, excluding mode-registry.json.
+Reader: .skilled/commands/doctor/scripts/parent-skill-check.cjs:938 (cfg.driftGuard, invariant 3f) and :1006 (contract.driftGuard, invariant 4a).
+It reads the field as a test path (prose may follow the path) and fails when the path does not exist, so the two
+driftGuard paths in .skilled/skills/system-deep-loop/mode-registry.json must name the moved test file. No other
+runtime code reads the field; the remaining hits are this checker's own tests.

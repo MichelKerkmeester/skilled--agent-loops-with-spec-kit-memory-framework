@@ -151,7 +151,7 @@ describe('sync-hook-registrations.cjs', () => {
     const binding = { event: 'PreToolUse', runner: 'node', script: '.skilled/hooks/missing/claude/guard.mjs', fallback: 'envelope' };
     const guarded = renderProjectDirCommand('claude', registry.runtimes.claude, binding);
     const unguarded = renderProjectDirCommand('codex', registry.runtimes.codex, binding);
-    expect(guarded).toContain('{ [ -e .skilled/hooks ] || exit 0; } && node .skilled/hooks/missing/claude/guard.mjs');
+    expect(guarded).toContain('{ [ -e .skilled/hooks ] || { cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" && [ -e .skilled/hooks ] && export CLAUDE_PROJECT_DIR="$PWD"; } || exit 0; } && node .skilled/hooks/missing/claude/guard.mjs');
     expect(unguarded).not.toContain('[ -e .skilled');
 
     const empty = fs.mkdtempSync(path.join(tmpdir(), 'hook-guard-'));
@@ -173,6 +173,64 @@ describe('sync-hook-registrations.cjs', () => {
       expect(drift.stdout).toContain('mkHookDrift');
     } finally {
       fs.rmSync(empty, { recursive: true, force: true });
+    }
+  });
+
+  it('runs a guarded hook from a subfolder of a Skilled checkout and stays quiet in a subfolder of another checkout', () => {
+    // A session can start in a subfolder, and its hooks must still run there,
+    // while a checkout without the tree stays silent.
+    const registry = JSON.parse(fs.readFileSync(REGISTRY, 'utf8')) as { runtimes: Record<string, Record<string, unknown>> };
+    const binding = { event: 'PreToolUse', runner: 'node', script: '.skilled/hooks/missing/claude/guard.mjs', fallback: 'envelope' };
+    const guarded = renderProjectDirCommand('claude', registry.runtimes.claude, binding);
+    const gitEnv = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')));
+    const base = fs.mkdtempSync(path.join(tmpdir(), 'hook-guard-git-'));
+    const skilled = path.join(base, 'skilled');
+    const other = path.join(base, 'other');
+    for (const checkout of [skilled, other]) {
+      fs.mkdirSync(path.join(checkout, 'sub', 'deeper'), { recursive: true });
+      spawnSync('git', ['init', '-q', checkout], { env: gitEnv });
+    }
+    fs.mkdirSync(path.join(skilled, '.skilled', 'hooks'), { recursive: true });
+    const runFrom = (dir: string) => spawnSync('/bin/sh', ['-c', guarded], { encoding: 'utf8', env: { ...gitEnv, CLAUDE_PROJECT_DIR: dir } });
+    try {
+      const inSkilled = runFrom(path.join(skilled, 'sub', 'deeper'));
+      expect(inSkilled.stdout).toContain('mkHookDrift');
+
+      const inOther = runFrom(path.join(other, 'sub', 'deeper'));
+      expect(inOther.status).toBe(0);
+      expect(inOther.stdout + inOther.stderr).toBe('');
+    } finally {
+      fs.rmSync(base, { recursive: true, force: true });
+    }
+  });
+
+  it('hands the script the checkout root as CLAUDE_PROJECT_DIR from a subfolder and leaves a folder with its own tree alone', () => {
+    // A hook script that reads the variable first must see the folder the guard
+    // ran it in.
+    const registry = JSON.parse(fs.readFileSync(REGISTRY, 'utf8')) as { runtimes: Record<string, Record<string, unknown>> };
+    const binding = { event: 'PreToolUse', runner: 'node', script: '.skilled/hooks/probe/claude/env.mjs', fallback: 'none' };
+    const guarded = renderProjectDirCommand('claude', registry.runtimes.claude, binding);
+    const gitEnv = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')));
+    const base = fs.mkdtempSync(path.join(tmpdir(), 'hook-guard-env-'));
+    const skilled = path.join(base, 'skilled');
+    const nested = path.join(skilled, 'nested');
+    fs.mkdirSync(path.join(skilled, 'sub', 'deeper'), { recursive: true });
+    spawnSync('git', ['init', '-q', skilled], { env: gitEnv });
+    for (const dir of [skilled, nested]) {
+      fs.mkdirSync(path.join(dir, '.skilled', 'hooks', 'probe', 'claude'), { recursive: true });
+      fs.writeFileSync(path.join(dir, '.skilled', 'hooks', 'probe', 'claude', 'env.mjs'), "process.stdout.write(process.env.CLAUDE_PROJECT_DIR ?? '');");
+    }
+    const runFrom = (dir: string) => spawnSync('/bin/sh', ['-c', guarded], { encoding: 'utf8', env: { ...gitEnv, CLAUDE_PROJECT_DIR: dir } });
+    try {
+      const fromSub = runFrom(path.join(skilled, 'sub', 'deeper'));
+      expect(fromSub.status).toBe(0);
+      expect(fromSub.stdout.trim()).toBe(fs.realpathSync(skilled));
+
+      const fromNested = runFrom(nested);
+      expect(fromNested.status).toBe(0);
+      expect(fromNested.stdout.trim()).toBe(nested);
+    } finally {
+      fs.rmSync(base, { recursive: true, force: true });
     }
   });
 

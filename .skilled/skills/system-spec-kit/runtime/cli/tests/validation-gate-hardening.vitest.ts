@@ -151,7 +151,7 @@ describe('validation gate hardening', () => {
     // Regression coverage: adding "implemented" to the complete bucket must not
     // hijack the pre-existing "not implemented" / "not yet implemented" phrases
     // that the planned bucket already owns (real Status values use both forms,
-    // e.g. system-skill-advisor/008-skill-advisor-cli/*/spec.md).
+    // e.g. system-skilled-advisor/008-skill-advisor-cli/*/spec.md).
     const script = `source "${statusClassifier}"; for value in "Implemented" "Implementing" "Implemented, with broad-suite caveat documented in implementation-summary.md" "Implemented, verification-limited" "Not Implemented" "Planned (not implemented)" "Not Yet Implemented"; do classify_status "$value"; done`;
     const result = spawnSync('bash', ['-lc', script], { encoding: 'utf8' });
     expect(result.status).toBe(0);

@@ -76,7 +76,7 @@ function sessionIdFrom(input) {
  * Best-effort fetch of the session's last user-authored text, used ONLY when
  * extractPrompt(input) finds nothing in the chat.system.transform hook input
  * itself (that hook's typed input is `{ sessionID?, model }` -- no prompt
- * field is ever present). Mirrors system-skill-advisor.js's own ctx.client.session
+ * field is ever present). Mirrors system-skilled-advisor.js's own ctx.client.session
  * .messages() fallback so both plugins read the same transport the same way.
  *
  * Fully guarded: any missing client, rejected call, or unexpected response

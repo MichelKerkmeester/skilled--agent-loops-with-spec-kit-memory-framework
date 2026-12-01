@@ -9,7 +9,7 @@ trigger_phrases:
   - "template versus reference split"
 importance_tier: normal
 contextType: implementation
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Feature Catalog Common Pitfalls
@@ -80,7 +80,7 @@ A feature catalog fails quietly. Structure validation passes, links resolve, and
 
 **Why it breaks**: Long unbroken prose has no navigation anchors, so readers cannot scan to the aspect they need, and the section becomes write-only.
 
-**Fix**: Once the section exceeds three paragraphs, break it into H3 sub-headings — `### Core Behavior`, `### Configuration`, `### Edge Cases`, `### Async & Safety`. Short sections stay plain prose; the rule triggers only on length. The live `cli-surface/skill-advisor-cli.md` file in the `system-skill-advisor` catalog shows this applied well.
+**Fix**: Once the section exceeds three paragraphs, break it into H3 sub-headings — `### Core Behavior`, `### Configuration`, `### Edge Cases`, `### Async & Safety`. Short sections stay plain prose; the rule triggers only on length. The live `cli-surface/skill-advisor-cli.md` file in the `system-skilled-advisor` catalog shows this applied well.
 
 ### Missing trigger_phrases in frontmatter
 

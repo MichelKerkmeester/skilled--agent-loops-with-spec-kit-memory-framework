@@ -126,12 +126,12 @@ const DIRECTORY_ALLOWLIST = new Set([
 // point at ITS OWN drift-guard (advisorRoutingContract.driftGuard or the
 // advisor-projection extension); this is only the fallback for deep-loop.
 const DEEP_LOOP_DRIFT_GUARD =
-  '.skilled/skills/system-skill-advisor/runtime/tests/routing-registry-drift-guard.vitest.ts';
+  '.skilled/skills/system-skilled-advisor/runtime/tests/routing-registry-drift-guard.vitest.ts';
 
 // Advisor entrypoint for the dynamic cross-check of the registry's lexical
 // projection against the live hardcoded map.
 const ADVISOR_SCRIPT =
-  '.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py';
+  '.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py';
 
 // The advisor dump imports the scorer, which takes seconds on a cold cache.
 // Past this budget the cross-check is reported as unable to run.

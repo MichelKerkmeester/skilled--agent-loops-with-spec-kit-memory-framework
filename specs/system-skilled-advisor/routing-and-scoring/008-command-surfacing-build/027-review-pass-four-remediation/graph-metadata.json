@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/027-review-pass-four-remediation",
+  "spec_folder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/027-review-pass-four-remediation",
+  "parent_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "review pass four remediation",
+      "phase 27 review pass four remediation",
+      "or-list refusal mention reader",
+      "shell read command start",
+      "review pass four remediation plan",
+      "review pass four remediation tasks",
+      "review pass four remediation acceptance criteria",
+      "review pass four remediation goal",
+      "review pass four remediation implementation summary"
+    ],
+    "key_topics": [
+      "review",
+      "pass",
+      "four",
+      "remediation",
+      "phase",
+      "or-list",
+      "refusal",
+      "mention",
+      "reader",
+      "shell",
+      "read",
+      "command"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/hooks/shared/session-readers/codex.mjs",
+      ".skilled/hooks/shared/session-readers/codex.d.mts.map",
+      ".skilled/hooks/shared/tests/session-readers/codex.test.mjs",
+      ".skilled/commands/doctor/assets/doctor-agents-md-presentation.txt",
+      "scratch/repro-before.txt",
+      "scratch/repro-after-3.txt",
+      "scratch/floor-before.txt",
+      "scratch/after-3.txt",
+      "scratch/rescore-delta.txt",
+      ".skilled/commands/deep/review.md",
+      "scratch/eval-before.txt",
+      "scratch/fit-before.txt",
+      "scratch/repro-after.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "codex.mjs",
+        "kind": "file",
+        "path": ".skilled/hooks/shared/session-readers/codex.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "codex.d.mts.map",
+        "kind": "file",
+        "path": ".skilled/hooks/shared/session-readers/codex.d.mts.map",
+        "source": "derived"
+      },
+      {
+        "name": "codex.test.mjs",
+        "kind": "file",
+        "path": ".skilled/hooks/shared/tests/session-readers/codex.test.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-agents-md-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/assets/doctor-agents-md-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "repro-before.txt",
+        "kind": "file",
+        "path": "scratch/repro-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "repro-after-3.txt",
+        "kind": "file",
+        "path": "scratch/repro-after-3.txt",
+        "source": "derived"
+      },
+      {
+        "name": "floor-before.txt",
+        "kind": "file",
+        "path": "scratch/floor-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "after-3.txt",
+        "kind": "file",
+        "path": "scratch/after-3.txt",
+        "source": "derived"
+      },
+      {
+        "name": "rescore-delta.txt",
+        "kind": "file",
+        "path": "scratch/rescore-delta.txt",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": ".skilled/commands/deep/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "eval-before.txt",
+        "kind": "file",
+        "path": "scratch/eval-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "fit-before.txt",
+        "kind": "file",
+        "path": "scratch/fit-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "repro-after.txt",
+        "kind": "file",
+        "path": "scratch/repro-after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A reader who writes `do not run /create:agent or /create:readme` still gets `/create:readme (start)` on the top row, and a reader who asks `Is the /doctor:update command safe?` gets `/doctor:update (ask)`",
+    "created_at": "2026-11-14T16:35:21Z",
+    "last_save_at": "2026-11-29T20:03:34.086Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:cd138252fe18a8813d3049a1a9f1318ca6021c535844020d7d753a1c0dfdc12f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "4cb745059899514290d1677cd0963b41ec91fc3d63250dabae61e07148c1ee8f",
+      "plan.md": "4aafeb45b03aae83c48a99f45a79ed82c44254664a38f3fc144272cbe9f8fd4a",
+      "tasks.md": "6d8e83bae60416135973444fe885ac780a82538438191643db213d5eca3759eb",
+      "implementation-summary.md": "fbd2f2e84c2ab0159b5aad51cb585969623331963257e40da01e7a705d10e901"
+    },
+    "last_active_at": null
+  }
+}

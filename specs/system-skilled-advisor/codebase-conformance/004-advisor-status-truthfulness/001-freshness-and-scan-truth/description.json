@@ -1,0 +1,29 @@
+{
+  "level": "3",
+  "specFolder": "system-skilled-advisor/codebase-conformance/004-advisor-status-truthfulness/001-freshness-and-scan-truth",
+  "description": "Four reporting defects were recorded by the doctor command audit and re-verified live while planning this phase",
+  "keywords": [
+    "four",
+    "reporting",
+    "defects",
+    "recorded",
+    "doctor",
+    "command",
+    "audit",
+    "re-verified",
+    "live",
+    "while",
+    "planning",
+    "phase"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.229Z",
+  "specId": "001",
+  "folderSlug": "freshness-and-scan-truth",
+  "parentChain": [
+    "system-skilled-advisor",
+    "codebase-conformance",
+    "004-advisor-status-truthfulness"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

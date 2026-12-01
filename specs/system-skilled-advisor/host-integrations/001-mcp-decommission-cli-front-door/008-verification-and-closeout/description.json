@@ -1,0 +1,28 @@
+{
+  "level": "3",
+  "specFolder": "system-skilled-advisor/host-integrations/001-mcp-decommission-cli-front-door/008-verification-and-closeout",
+  "description": "Each earlier phase proves its own claim at the moment it makes it, on a tree that later phases keep changing",
+  "keywords": [
+    "earlier",
+    "phase",
+    "proves",
+    "own",
+    "claim",
+    "moment",
+    "tree",
+    "later",
+    "phases",
+    "keep",
+    "changing"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.248Z",
+  "specId": "008",
+  "folderSlug": "verification-and-closeout",
+  "parentChain": [
+    "system-skilled-advisor",
+    "host-integrations",
+    "001-mcp-decommission-cli-front-door"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

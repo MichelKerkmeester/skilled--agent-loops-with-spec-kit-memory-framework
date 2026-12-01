@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/005-skill-advisor-scoring-engine/005-routing-weight-sweep-harness",
+  "spec_folder": "system-skilled-advisor/z_archive/005-skill-advisor-scoring-engine/005-routing-weight-sweep-harness",
+  "parent_id": "system-skilled-advisor/z_archive/005-skill-advisor-scoring-engine",
+  "children_ids": [],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "lane weight sweep harness",
+      "advisor weight vector sweep",
+      "intent prompt corpus",
+      "skill advisor tuning",
+      "weight sweep harness plan",
+      "weight sweep harness tasks",
+      "weight sweep summary"
+    ],
+    "key_topics": [
+      "lane",
+      "weight",
+      "sweep",
+      "harness",
+      "advisor",
+      "vector",
+      "intent",
+      "prompt",
+      "corpus",
+      "skill",
+      "tuning",
+      "plan"
+    ],
+    "importance_tier": "important",
+    "status": "planned",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "research/sweep-results.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "sweep-results.md",
+        "kind": "doc",
+        "path": "research/sweep-results.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Phase",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Build",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Sweep Vitest",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Kit",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Depends On",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Run Vitest",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Safety No",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Author Vitest",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "All Phase",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "TASK NOTATION",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "PHASE 1: SETUP",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "PHASE 2: IMPLEMENTATION",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Phase 015/002 promoted the cosine lane to a live weight of 0.05 by following a single conservative weight vector",
+    "created_at": "2026-05-13T20:45:00Z",
+    "last_save_at": "2026-11-29T20:03:48.375Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": "2026-05-13T20:45:00Z",
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:2ab16fab900cf742090d1828437bb58e538e329603c883f048db1053e9aa819e",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "294c3fc5694f275afae8a972e8770eb94d89f020c445e8f8b357571531e4e8dc",
+      "plan.md": "3b65e5217564806febe418a3579eba7c370a4b42733d1bbbbb41f777838bcbec",
+      "tasks.md": "0d2589fecc632fd41419588e8e10ee539a59f0014d5d39abfaed8b38f6b7f003",
+      "implementation-summary.md": "ed3ff4382780b3a42b5b0fc341f68fbe250184709e27344aeb0e47c91e0f6687"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

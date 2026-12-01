@@ -20,7 +20,7 @@ trigger_phrases:
   - "delegate to vibe"
   - "cli dispatch"
   - "cross-ai delegation"
-version: 1.8.10.0
+version: 1.8.11.0
 ---
 
 # cli-external-orchestration
@@ -164,7 +164,7 @@ Reach for the hub when the work should run in another CLI. That covers a second 
 | `sk-code` | Owns application-code implementation and review, so a task with no CLI handoff stays there |
 | `sk-prompt` | Holds the canonical CLI prompt-quality card and its persona-injection contract |
 | `system-spec-kit` | Provides the spec folder and continuity contract a full-runtime `cli-opencode` session carries |
-| `system-skill-advisor` | Resolves an executor prompt to this hub and reads its registry for the executor-delegation scorer |
+| `system-skilled-advisor` | Resolves an executor prompt to this hub and reads its registry for the executor-delegation scorer |
 
 ---
 

@@ -1,0 +1,23 @@
+name: Feature request
+description: Something Skilled should do that it does not do yet.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do, and where Skilled gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+      description: The skill, command, hook or behavior you have in mind.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Skills, Commands, Hooks, Agents, Spec Kit, Skill Advisor, Doctor, Runtimes and CLI bridges, Other]

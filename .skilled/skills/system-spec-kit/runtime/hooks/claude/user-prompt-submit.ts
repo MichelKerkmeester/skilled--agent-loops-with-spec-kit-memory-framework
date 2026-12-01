@@ -3,7 +3,7 @@
 // MODULE: Claude User Prompt Submit Shim
 // ───────────────────────────────────────────────────────────────────
 // Thin process-boundary shim. The advisor implementation lives in
-// system-skill-advisor; this path stays for existing runtime settings.
+// system-skilled-advisor; this path stays for existing runtime settings.
 
 import { existsSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -14,7 +14,7 @@ import { dirname, isAbsolute, join } from 'node:path';
 // 1. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-const TARGET_REL = 'skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js';
+const TARGET_REL = 'skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js';
 const MAX_STDIN_BYTES = 1024 * 1024;
 const MAX_STDIO_BYTES = 1024 * 1024;
 const CHILD_TIMEOUT_MS = 2500;

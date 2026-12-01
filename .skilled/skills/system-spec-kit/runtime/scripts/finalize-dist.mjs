@@ -18,7 +18,7 @@ const {
 const FRESHNESS_PACKAGE_ID = 'system-spec-kit/runtime';
 const staleDistRoots = [
   'system-spec-kit',
-  'system-skill-advisor',
+  'system-skilled-advisor',
   'tests',
   'database',
 ];

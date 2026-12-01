@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/codebase-conformance",
+  "spec_folder": "system-skilled-advisor/codebase-conformance",
+  "parent_id": "system-skilled-advisor",
+  "children_ids": [
+    "system-skilled-advisor/codebase-conformance/001-advisor-audit-and-state-containment",
+    "system-skilled-advisor/codebase-conformance/002-advisor-test-drift",
+    "system-skilled-advisor/codebase-conformance/003-align-runtime-code-with-sk-code-skilled",
+    "system-skilled-advisor/codebase-conformance/004-advisor-status-truthfulness",
+    "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [],
+    "key_topics": [
+      "system-skilled-advisor/codebase-conformance"
+    ],
+    "causal_summary": "Container folder for system-skill-advisor/codebase-conformance."
+  }
+}

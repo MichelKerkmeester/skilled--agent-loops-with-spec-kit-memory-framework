@@ -1,0 +1,25 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement/016-pi-context-decisions-based-research-refinement/020-review-p1-fixes",
+  "description": "Phase 20: review-p1-fixes",
+  "keywords": [
+    "phase",
+    "review-p1-fixes"
+  ],
+  "lastUpdated": "2026-11-20T12:47:06.853Z",
+  "specId": "020",
+  "folderSlug": "review-p1-fixes",
+  "parentChain": [
+    "system-skilled-advisor",
+    "host-integrations",
+    "003-pi-skill-orchestrator-based-research-refinement",
+    "016-pi-context-decisions-based-research-refinement"
+  ],
+  "memorySequence": 4,
+  "memoryNameHistory": [
+    "20-11-26_13-03__planned-phase-020-fix-the-three-p1-defects-the.md",
+    "20-11-26_13-36__implemented-phase-020-the-three-p1-defects-from.md",
+    "20-11-26_13-43__implemented-phase-020-the-three-p1-defects-from.md",
+    "20-11-26_13-47__implemented-phase-020-the-three-p1-defects-from.md"
+  ]
+}

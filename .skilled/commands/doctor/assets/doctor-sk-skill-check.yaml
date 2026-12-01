@@ -38,7 +38,7 @@ upstream_assets:
   derived_validator: ".skilled/skills/sk-doc/sk-create-skill/scripts/regenerate-skill-derived.cjs, run with --root <dir> --dry-run"
   router_parser: ".skilled/skills/sk-code/sk-code-skilled/assets/scripts/router-replay-lib.cjs, required in process for the router-replay row and the stage-two hub rows"
   router_resolver: ".skilled/skills/sk-code/sk-code-skilled/assets/scripts/router-file-resolver.cjs"
-  hub_checkers: ".skilled/commands/doctor/scripts/parent-skill-check.cjs, .skilled/bin/compiled-route.cjs and .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py, each run once by the engine for the hub gap rows"
+  hub_checkers: ".skilled/commands/doctor/scripts/parent-skill-check.cjs, .skilled/bin/compiled-route.cjs and .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py, each run once by the engine for the hub gap rows"
   mirror_checkers: ".skilled/skills/system-spec-kit/runtime/cli/validate-command-tree-parity.sh, codex/sync-prompts.cjs --check and pi/sync-prompts-pi.cjs --check, run once each for the command-mirror row"
 
 # ─────────────────────────────────────────────────────────────────

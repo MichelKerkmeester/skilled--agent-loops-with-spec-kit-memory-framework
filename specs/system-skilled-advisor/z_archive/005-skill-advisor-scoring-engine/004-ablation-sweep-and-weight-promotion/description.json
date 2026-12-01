@@ -1,0 +1,22 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/z_archive/005-skill-advisor-scoring-engine/004-ablation-sweep-and-weight-promotion",
+  "description": "Child 001 wires the cosine lane shadow-only",
+  "keywords": [
+    "child",
+    "wires",
+    "cosine",
+    "lane",
+    "shadow-only"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.795Z",
+  "specId": "004",
+  "folderSlug": "ablation-sweep-and-weight-promotion",
+  "parentChain": [
+    "system-skilled-advisor",
+    "z_archive",
+    "005-skill-advisor-scoring-engine"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

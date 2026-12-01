@@ -114,11 +114,11 @@
       "reason": "Old-to-new spec folder path pairs whose folder names contain embedder. Spec paths, not the advisor lane."
     },
     {
-      "path": ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/run-command-behaviour.mjs",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy/run-command-behaviour.mjs",
       "reason": "Forwards the OLLAMA_ environment prefix to the external CLI children it runs, because Codex can use Ollama as its local model provider. A child process setting, not the advisor lane."
     },
     {
-      "path": ".skilled/skills/system-skill-advisor/runtime/tests/routing-parity-deep-skills.vitest.ts",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/tests/routing-parity-deep-skills.vitest.ts",
       "reason": "Two routing prompts name an embedder investigation as the research topic. Prompt text about a topic, not the advisor lane; rewording it would move the routing scores the test asserts."
     },
     {
@@ -126,15 +126,15 @@
       "reason": "The ollama-preserve guard keeps the sweeper from reaping an unrelated local Ollama runner or server. A guard kept on purpose, not the advisor lane; the file names no other lane term."
     },
     {
-      "path": ".skilled/skills/system-skill-advisor/runtime/tests/cli-exit-taxonomy.vitest.ts",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/tests/cli-exit-taxonomy.vitest.ts",
       "reason": "Two cases pass the removed includeSemanticHealth status flag to prove the CLI refuses it with exit 64. A refusal test for the removed lane."
     },
     {
-      "path": ".skilled/skills/system-skill-advisor/runtime/tests/handlers/advisor-status.vitest.ts",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/tests/handlers/advisor-status.vitest.ts",
       "reason": "A case loops over the two removed health flags, includeSemanticHealth among them, to prove the status handler refuses each. A refusal test for the removed lane."
     },
     {
-      "path": ".skilled/skills/system-skill-advisor/runtime/tests/parity/fixtures/local-native-approved-divergences.json",
+      "path": ".skilled/skills/system-skilled-advisor/runtime/tests/parity/fixtures/local-native-approved-divergences.json",
       "reason": "It holds a dated reviewer reason for an approved parity divergence, written when the semantic lane weight was 0. A frozen record of the removed lane."
     },
     {

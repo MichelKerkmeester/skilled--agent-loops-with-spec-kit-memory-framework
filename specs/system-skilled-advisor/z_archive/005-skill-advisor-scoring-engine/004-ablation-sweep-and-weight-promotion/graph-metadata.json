@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/005-skill-advisor-scoring-engine/004-ablation-sweep-and-weight-promotion",
+  "spec_folder": "system-skilled-advisor/z_archive/005-skill-advisor-scoring-engine/004-ablation-sweep-and-weight-promotion",
+  "parent_id": "system-skilled-advisor/z_archive/005-skill-advisor-scoring-engine",
+  "children_ids": [],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "advisor ablation sweep",
+      "semantic lane promote",
+      "lane weight rebalance",
+      "advisor evaluation harness",
+      "ablation sweep plan",
+      "ablation sweep tasks",
+      "semantic lane promotion adr",
+      "advisor lane weight decision",
+      "semantic_shadow live",
+      "ablation sweep summary"
+    ],
+    "key_topics": [
+      "advisor",
+      "ablation",
+      "sweep",
+      "semantic",
+      "lane",
+      "promote",
+      "weight",
+      "rebalance",
+      "evaluation",
+      "harness",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Child",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Use",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Existing Vitest",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "no",
+        "kind": "key_phrase",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Kit",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Run Vitest",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Depends On",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Safety No",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "promoted",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-opencode",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "TASK NOTATION",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "PHASE 1: SETUP",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "PHASE 2: IMPLEMENTATION",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "PHASE 3: VERIFICATION",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decision Record",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Child 001 wires the cosine lane shadow-only",
+    "created_at": "2026-05-13T19:30:00Z",
+    "last_save_at": "2026-11-29T20:03:48.329Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": "2026-05-13T19:30:00Z",
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:85d3f308d705ba57c89dfbae5a2f694ed52a6f6b409d494093f2c4a2d1a3931a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "4d6df60d4625c465999dc3d546df61fa92b1bca5e8c5c7eef948db607f570bc9",
+      "plan.md": "cca4d50293f9d062fb1b65d0775fa229808c5055cde57c91be151c5f4547abac",
+      "tasks.md": "c72c6972ba0350b4be440ad2440bc45d7a36d6817e3e42190929b772d6d9b7e0",
+      "decision-record.md": "6562830ed8c1c5650ab38d7073c8d19bdc05064de08072375dd67a3efeaa124c",
+      "implementation-summary.md": "bde349f1ed5a4293db25980ff13f584e5469996e0c33ed13879f7f181d98d3e8"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}
