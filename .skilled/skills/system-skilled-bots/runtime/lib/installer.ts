@@ -52,6 +52,7 @@ import { PINNED_OPERATOR_ENV, resolveActor } from './actor.js';
 import { approveDefinition, digestOf } from './approval.js';
 import { translateCron } from './cron-translator.js';
 import { parseDefinition } from './definition.js';
+import { findOnPath, HOST_TOOLS } from './host-tools.js';
 import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
 import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
 import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, stateHomeFromPlist, TUNNEL_NAME_PATTERN } from './plist-render.js';
@@ -1035,6 +1036,9 @@ function holdingClone(seams: InstallerSeams, plistPath: string, checkoutRoot: st
  * first install is held disabled and nothing fires until `bots enable`. A
  * reinstall keeps the previous hold, and stops on a kill switch.
  *
+ * A service job with no tool path takes the one on PATH, and a tunnel with no
+ * spec keeps the kind its last install recorded.
+ *
  * @returns The report, a preflight refusal, `label-kill-switch`,
  *   `label-held-by-clone`, or `install-step-failed` naming the step and the
  *   state it left.
@@ -1046,18 +1050,30 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
   if (!checked.ok) return checked;
   const pre = checked.value;
   // Both service jobs run a host tool the job file pins by absolute path: launchd starts a job with
-  // a bare PATH, so a bare name would resolve another version, or nothing at all.
-  const toolPath = input.toolPath;
+  // a bare PATH, so a bare name would resolve another version, or nothing at all. A verb that names
+  // no path pins the tool the installing shell finds, and a tunnel that names no spec keeps the kind
+  // its last install recorded, so a plain reinstall changes neither.
+  const service = serviceJob(input.botId);
+  let toolPath = input.toolPath;
+  let tunnel = input.tunnel;
   if (pre.agent === 'daemon' || pre.agent === 'tunnel') {
+    const tool = HOST_TOOLS[pre.agent === 'daemon' ? 'signal-cli' : 'cloudflared'].name;
+    toolPath = input.toolPath ?? findOnPath(tool, input.env ?? process.env) ?? undefined;
     if (typeof toolPath !== 'string' || !isAbsolute(toolPath) || !isExecutableFile(toolPath)) {
-      return { ok: false, reason: 'tool-path-invalid', detail: `${input.botId} needs the absolute path of its host tool; nothing changed` };
+      const channel = service?.channel ?? '';
+      return {
+        ok: false,
+        reason: 'tool-path-invalid',
+        detail: `${input.botId} needs its host tool on PATH or an absolute path to it: run bots channel setup ${channel}; nothing changed`,
+      };
     }
   }
   if (pre.agent === 'tunnel') {
     // The spec can arrive from a caller that read a record, so it is checked as data rather than trusted.
-    const spec = input.tunnel as { kind: string; name?: unknown } | undefined;
+    tunnel = input.tunnel ?? readInstallRecord(pre.stateRoot, pre.identity, input.botId)?.tunnel;
+    const spec = tunnel as { kind: string; name?: unknown } | undefined;
     const valid = spec !== undefined && (spec.kind === 'quick' || (spec.kind === 'named' && typeof spec.name === 'string' && TUNNEL_NAME_PATTERN.test(spec.name)));
-    if (!valid) return { ok: false, reason: 'tunnel-kind-invalid', detail: 'expected a quick tunnel or a named tunnel with a valid name; nothing changed' };
+    if (!valid) return { ok: false, reason: 'tunnel-kind-invalid', detail: 'expected a quick tunnel or a named tunnel with a valid name: run bots channel setup whatsapp first; nothing changed' };
   }
   // A bot whose trigger is not cron has no job file to write, so an install with the full-access
   // grant records the grant and stops: nothing is rendered, linted, moved or handed to the scheduler.
@@ -1162,7 +1178,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
       stateHome: pre.stateHome,
       pinned,
     };
-    rendered = pre.agent === 'daemon' ? renderDaemonPlist(shared) : renderTunnelPlist({ ...shared, tunnel: input.tunnel as TunnelSpec });
+    rendered = pre.agent === 'daemon' ? renderDaemonPlist(shared) : renderTunnelPlist({ ...shared, tunnel: tunnel as TunnelSpec });
   } else {
     rendered = renderBotPlist({
       label: pre.label,
@@ -1308,7 +1324,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     pinCommit: pre.tree.kind === 'vendored' ? pre.tree.pinCommit : null,
     executor: serviceExecutor ?? (pre.definition !== null ? pinExecutor(pre.definition.runtime.kind, input.env ?? process.env) : null),
     ...(pre.agent === 'drain' ? { executors: pinAllExecutors(input.env ?? process.env) } : {}),
-    ...(pre.agent === 'tunnel' ? { tunnel: input.tunnel as TunnelSpec } : {}),
+    ...(pre.agent === 'tunnel' ? { tunnel: tunnel as TunnelSpec } : {}),
     schedule: pre.definition !== null && pre.definition.trigger.kind === 'cron' ? { expression: pre.definition.trigger.expression, scheduleIndex: 0 } : null,
     hold,
     installedAt: now.toISOString(),

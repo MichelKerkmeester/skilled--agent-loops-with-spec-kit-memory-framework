@@ -1854,14 +1854,49 @@ describe('CS-08 the listener, daemon and tunnel jobs install as kept-alive jobs'
   it('refuses a service job with no tool path or no valid tunnel and writes no job file', () => {
     const world = installWorld();
     const tool = fakeTool('cloudflared');
+    // A PATH holding no host tool, so the refusal is the missing tool and not this machine's PATH.
+    const bare = { env: { ...world.env, PATH: tempDir('bots-bin-') } };
 
-    expect(installSchedule(world.input('daemon:signal'))).toMatchObject({ ok: false, reason: 'tool-path-invalid' });
+    expect(installSchedule(world.input('daemon:signal', bare))).toMatchObject({ ok: false, reason: 'tool-path-invalid' });
     expect(installSchedule(world.input('daemon:signal', { toolPath: 'signal-cli' }))).toMatchObject({ ok: false, reason: 'tool-path-invalid' });
     expect(installSchedule(world.input('tunnel:whatsapp', { toolPath: tool }))).toMatchObject({ ok: false, reason: 'tunnel-kind-invalid' });
     expect(installSchedule(world.input('tunnel:whatsapp', { toolPath: tool, tunnel: { kind: 'named', name: 'bad name' } }))).toMatchObject({ ok: false, reason: 'tunnel-kind-invalid' });
 
     const written = existsSync(world.agentsDir) ? readdirSync(world.agentsDir) : [];
     expect(written.filter((name) => name.includes('daemon-') || name.includes('tunnel-'))).toEqual([]);
+  });
+
+  it('installs the Signal daemon with the signal-cli found on PATH when no tool path is given', () => {
+    const world = installWorld();
+    const tool = fakeTool('signal-cli');
+
+    const installed = installSchedule(world.input('daemon:signal', { env: { ...world.env, PATH: dirname(tool) } }));
+
+    if (!installed.ok) throw new Error(`${installed.reason}: ${installed.detail ?? ''}`);
+    expect(installed.value.record.executor?.path).toBe(tool);
+  });
+
+  it('reinstalls the tunnel with the kind its last install recorded', () => {
+    const world = installWorld();
+    const tool = fakeTool('cloudflared');
+    const env = { ...world.env, PATH: dirname(tool) };
+    mustInstall(world, 'tunnel:whatsapp', { env, tunnel: { kind: 'quick' } });
+
+    const again = installSchedule(world.input('tunnel:whatsapp', { env }));
+
+    if (!again.ok) throw new Error(`${again.reason}: ${again.detail ?? ''}`);
+    expect(again.value.record.tunnel).toEqual({ kind: 'quick' });
+  });
+
+  it('refuses a tunnel with no recorded kind and names setup', () => {
+    const world = installWorld();
+    const tool = fakeTool('cloudflared');
+
+    const refused = installSchedule(world.input('tunnel:whatsapp', { env: { ...world.env, PATH: dirname(tool) } }));
+
+    if (refused.ok) throw new Error('expected the install to refuse');
+    expect(refused.reason).toBe('tunnel-kind-invalid');
+    expect(refused.detail).toContain('bots channel setup whatsapp');
   });
 
   it('keeps the service jobs when a bot is uninstalled and removes each by its own id', () => {
