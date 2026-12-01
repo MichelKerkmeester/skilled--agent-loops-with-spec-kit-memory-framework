@@ -237,6 +237,7 @@ The main loop now waits at most 250 ms for a message. On a quiet wait it takes a
 1. **The Level 3 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
 2. **The W26 bound of 2 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
 3. **A dead terminal that sends no SIGHUP still spins the input thread.** The follow-up rests on the hang-up signal. A terminal that dies without one leaves crossterm's read looping, and the screen spins until a termination signal arrives, which the timed wait now honours. The thorough fix is upstream in crossterm, or a read of our own that polls the terminal with `POLLHUP` in place of crossterm's read.
+4. **A hang-up while a start-up read reply is in flight exits 1, not 129.** The late reply fails its draw on the dead terminal, so the screen quits through the draw failure before it reads the hang-up signal. It still exits within 3 s with no SIGTERM, which is what REQ-023 asks. The code 129 holds when no read reply is still in flight, and the hang-up case waits for the start-up reads for that reason.
 <!-- /ANCHOR:limitations -->
 
 ---
