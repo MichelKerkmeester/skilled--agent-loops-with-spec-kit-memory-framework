@@ -415,6 +415,30 @@ describe('FS-04 a first bot from a recipe, then the checker', () => {
     expect(text).toContain('id: my-bot');
     expect(text).not.toContain('<your-bot-id>');
   });
+
+  it('a bot that appears between the check and the write is refused, not overwritten', async () => {
+    const checkout = tempRepo();
+    const run = world({ checkoutRoot: checkout, answers: ['yes', 'yes'] });
+    const bot = join(checkout, 'bots', 'nightly-report', 'BOT.md');
+    const confirm = run.options.io.confirm;
+    // The plant lands at the yes, so the file is there after the check and before the write.
+    run.options.io.confirm = async (commands) => {
+      if (commands.length === 1 && commands[0] === 'write bots/nightly-report/BOT.md') {
+        mkdirSync(dirname(bot), { recursive: true });
+        writeFileSync(bot, 'planted\n');
+      }
+      return confirm(commands);
+    };
+
+    const outcome = await setupFirstRun(run.options);
+
+    expect(outcome).toMatchObject({
+      kind: 'failed',
+      step: 'bot',
+      detail: 'bot-exists: bots/nightly-report/BOT.md',
+    });
+    expect(readFileSync(bot, 'utf8')).toBe('planted\n');
+  });
 });
 
 /**

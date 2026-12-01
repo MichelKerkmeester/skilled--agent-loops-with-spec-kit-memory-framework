@@ -654,7 +654,15 @@ function botStep(options: FirstRunOptions): SetupStep {
       if (!(await options.io.confirm([`write ${rel}`]))) return { state: 'waiting', detail: 'setup-waiting' };
 
       mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, text, { flag: 'wx' });
+      try {
+        writeFileSync(target, text, { flag: 'wx' });
+      } catch (error: unknown) {
+        // The file can appear between the check and the write, and the exclusive flag is what refuses it.
+        if ((error as NodeJS.ErrnoException | null)?.code === 'EEXIST') {
+          return { state: 'failed', detail: `bot-exists: ${rel}` };
+        }
+        throw error;
+      }
       return {
         state: 'done',
         detail: `wrote ${rel} from ${source}`,
