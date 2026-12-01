@@ -44,6 +44,7 @@
       "goal.md",
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/chain.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
       ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
       ".skilled/bin/bots.cjs",
@@ -97,6 +98,12 @@
         "name": "chain.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/chain.ts",
+        "source": "derived"
+      },
+      {
+        "name": "chain.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts",
         "source": "derived"
       },
       {
@@ -194,17 +201,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "An operator has no declared chain for the drain to follow",
     "created_at": "2026-11-29T18:41:05Z",
-    "last_save_at": "2026-12-01T01:51:52.483Z",
+    "last_save_at": "2026-12-01T02:02:04.741Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,13 +216,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2898c4bff309ee0eaad1d990be66304552b48b0e5783cc27b484a85774d15daf",
+    "source_fingerprint": "sha256:ed0fb5cc806311dd3ab708326b8bd191a04a14eb3ae8f0560e6d2dadd07d5b6d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "9266c3cb45b03f8f9ec278d1902d6d70fccf3fdebc43cbbbd264beca3c0eda4b",
       "plan.md": "7455393c79d64ab639fdc3f2f01d6123e40ea709dbe8dd0442c354f2a5d82f63",
-      "tasks.md": "377f5f41daa65e82f8b68a93672b825cb663e3e8742c6df40aff17804414098f",
-      "implementation-summary.md": "e670d4d9ac4d044e7719f76fccc510aba7d95284201ec1f2b0340babda50884e"
+      "tasks.md": "b09f8228cf7ecc5cc0f26f9e60ea14e7cb22bcd0c6701a7ea20dc4f90b23fcd1",
+      "implementation-summary.md": "9873766256dce21cd7a7effdc86556632c2f8f80dbc60726a0d9d582fb6a12af"
     },
     "last_active_at": null
   }

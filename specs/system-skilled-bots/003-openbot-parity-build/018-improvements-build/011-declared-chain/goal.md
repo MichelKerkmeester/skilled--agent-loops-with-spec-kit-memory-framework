@@ -78,8 +78,8 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017, 018.006, 018.008 and 018.010 have not merged. 017 merged as `e96dc2fa237`. |
-| Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
+| Depends on | Partly met | 018.017, 018.006 and 018.008 are merged on the base `384f58ee723`. 018.010 has not merged, which parks T002. T006, T007, Z1 and Z5 wait for the surface set |
+| Build | In progress | The open tasks T000, T001, T003, T004 and T005 run in the unit worktree on cli-pi. The unit stops at `HANDOFF SURFACE` once they are verified and committed |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
 ### Deviations and findings

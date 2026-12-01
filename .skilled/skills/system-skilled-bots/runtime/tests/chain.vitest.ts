@@ -1,0 +1,340 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Declared Chain Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// The drain follows an approved workflow chain step by step, under its hash, its step cap and no re-entry, and a bot run still cannot reach the queue.
+//
+
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { afterEach, describe, expect, it } from 'vitest';
+
+import { digestOf } from '../lib/approval.js';
+import { CHAIN_STEP_CAP, chainKey, planChain, readChainProgress } from '../lib/chain.js';
+import { followChain } from '../lib/request-drain.js';
+import { enqueueFromCheckout } from '../lib/request-queue.js';
+import { buildRequest } from '../lib/request-record.js';
+import { newRunId } from '../lib/runner.js';
+import { drain, entries, queueOf, records } from './queue-support.js';
+import { botWorld, commitAll, IDENTITY, runCli } from './runner-support.js';
+import { cleanupTemp } from './support.js';
+
+import type { ChainContext, DrainInput } from '../lib/request-drain.js';
+import type { QueuedRequest } from '../lib/request-record.js';
+import type { Workflow } from '../lib/workflow.js';
+import type { BotWorld } from './runner-support.js';
+
+afterEach(cleanupTemp);
+
+// ───────────────────────────────────────────────────────────────────
+// 1. HELPERS
+// ───────────────────────────────────────────────────────────────────
+
+/**
+ * Write one workflow file beside a world's bot folders and commit it, the way
+ * a declared chain reaches an operator's checkout.
+ *
+ * @returns The path of the file.
+ */
+function writeWorkflow(world: BotWorld, id: string, text: string): string {
+  const path = join(world.checkoutRoot, 'bots', `${id}.workflow.yaml`);
+  writeFileSync(path, text);
+  commitAll(world.checkoutRoot);
+  return path;
+}
+
+/**
+ * Approve the bytes one workflow file holds now, and no other workflow, so a
+ * later edit of that file reads as drift.
+ *
+ * @returns A reader of the approval the drain is handed.
+ */
+function approvedOnly(id: string, path: string): (workflowId: string) => string | null {
+  const digest = digestOf(readFileSync(path));
+  return (workflowId: string) => (workflowId === id ? digest : null);
+}
+
+/** A runner that reports every run as completed, so only the drain's own choices move the chain. */
+const completed: DrainInput['runBot'] = async () => ({ kind: 'completed', runId: newRunId(), recordPath: null, answer: null });
+
+/** A runner that reports every run as failed on the executor's own exit. */
+const failed: DrainInput['runBot'] = async () => ({ kind: 'failed', reason: 'executor-exit', class: null, runId: newRunId(), recordPath: null, recursionGuard: false });
+
+/** Queue one plain request for the bot a chain's first step names, which is what starts a chain run. */
+function queueStepOne(world: BotWorld, eventId: string): void {
+  const sent = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: 'webhook', eventId }, world.env);
+  if (!sent.ok) throw new Error(sent.reason);
+}
+
+/** Every request in a world's watched folder that a chain queued. */
+function chainRequests(world: BotWorld): QueuedRequest[] {
+  const inbox = queueOf(world).inbox;
+  return entries(inbox)
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => JSON.parse(readFileSync(join(inbox, name), 'utf8')) as QueuedRequest)
+    .filter((request) => request.source === 'chain');
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 2. WORKFLOW FILES
+// ───────────────────────────────────────────────────────────────────
+
+/** Two steps, the second needing the first. */
+const PAIR = [
+  'what: tidy the notes twice',
+  'steps:',
+  '  - id: one',
+  '    bot: manual-ok',
+  '  - id: two',
+  '    bot: manual-ok',
+  '    needs: [one]',
+].join('\n');
+
+/** Three steps, the third needing both of the others. */
+const JOIN = [
+  'what: tidy the notes three ways',
+  'steps:',
+  '  - id: one',
+  '    bot: manual-ok',
+  '  - id: two',
+  '    bot: manual-ok',
+  '    needs: [one]',
+  '  - id: three',
+  '    bot: manual-ok',
+  '    needs: [one, two]',
+].join('\n');
+
+/** One first step and eight steps that each need it, one more than a chain run may start. */
+const FAN = [
+  'what: tidy the notes in parallel',
+  'steps:',
+  '  - id: one',
+  '    bot: manual-ok',
+  '  - id: s2',
+  '    bot: manual-ok',
+  '    needs: [one]',
+  '  - id: s3',
+  '    bot: manual-ok',
+  '    needs: [one]',
+  '  - id: s4',
+  '    bot: manual-ok',
+  '    needs: [one]',
+  '  - id: s5',
+  '    bot: manual-ok',
+  '    needs: [one]',
+  '  - id: s6',
+  '    bot: manual-ok',
+  '    needs: [one]',
+  '  - id: s7',
+  '    bot: manual-ok',
+  '    needs: [one]',
+  '  - id: s8',
+  '    bot: manual-ok',
+  '    needs: [one]',
+  '  - id: s9',
+  '    bot: manual-ok',
+  '    needs: [one]',
+].join('\n');
+
+// ───────────────────────────────────────────────────────────────────
+// 3. FOLLOW
+// ───────────────────────────────────────────────────────────────────
+
+describe('WF-10 follows', () => {
+  it('queues step two exactly once after step one completes', async () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'pair', PAIR);
+    queueStepOne(world, 'evt-1');
+    const drained = await drain(world, { runBot: completed, approvedWorkflowDigest: approvedOnly('pair', path) });
+    if (!drained.ok) throw new Error(drained.reason);
+    const runId = drained.value.lines[0]?.runId as string;
+    expect(drained.value.lines[0]?.outcome).toBe('ran');
+
+    const firstPass = chainRequests(world);
+    expect(firstPass).toHaveLength(1);
+    expect(firstPass[0]).toMatchObject({ workflowId: 'manual-ok', source: 'chain', idempotencyKey: chainKey('pair', runId, 'two') });
+
+    const second = await drain(world, { runBot: completed, approvedWorkflowDigest: approvedOnly('pair', path) });
+    if (!second.ok) throw new Error(second.reason);
+    expect(chainRequests(world)).toEqual([]);
+
+    const third = await drain(world, { runBot: completed, approvedWorkflowDigest: approvedOnly('pair', path) });
+    if (!third.ok) throw new Error(third.reason);
+    expect(third.value.lines).toEqual([]);
+  });
+
+  it('waits for every step a step needs', async () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'join', JOIN);
+    queueStepOne(world, 'evt-1');
+    const first = await drain(world, { runBot: completed, approvedWorkflowDigest: approvedOnly('join', path) });
+    if (!first.ok) throw new Error(first.reason);
+    const runId = first.value.lines[0]?.runId as string;
+
+    expect(chainRequests(world).map((request) => request.idempotencyKey)).toEqual([chainKey('join', runId, 'two')]);
+
+    const second = await drain(world, { runBot: completed, approvedWorkflowDigest: approvedOnly('join', path) });
+    if (!second.ok) throw new Error(second.reason);
+
+    expect(chainRequests(world).map((request) => request.idempotencyKey)).toEqual([chainKey('join', runId, 'three')]);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// 4. DRIFT
+// ───────────────────────────────────────────────────────────────────
+
+describe('WF-10 drift', () => {
+  it('queues nothing when the workflow file changed after approval', async () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'pair', PAIR);
+    const approvedWorkflowDigest = approvedOnly('pair', path);
+    writeWorkflow(world, 'pair', PAIR.replace('tidy the notes twice', 'tidy the notes three times'));
+    queueStepOne(world, 'evt-1');
+
+    const drained = await drain(world, { runBot: completed, approvedWorkflowDigest });
+    if (!drained.ok) throw new Error(drained.reason);
+    const runId = drained.value.lines[0]?.runId as string;
+
+    expect(drained.value.lines[0]?.outcome).toBe('ran');
+    expect(chainRequests(world)).toEqual([]);
+    expect(readChainProgress(world.stateRoot, IDENTITY, runId)).toBeNull();
+  });
+
+  it('queues nothing when no workflow is approved', async () => {
+    const world = botWorld();
+    writeWorkflow(world, 'pair', PAIR);
+    queueStepOne(world, 'evt-1');
+
+    const drained = await drain(world, { runBot: completed });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    expect(chainRequests(world)).toEqual([]);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// 5. BOUNDS
+// ───────────────────────────────────────────────────────────────────
+
+describe('WF-10 bounds', () => {
+  it('queues nothing after a failed step', async () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'pair', PAIR);
+    queueStepOne(world, 'evt-1');
+
+    const drained = await drain(world, { runBot: failed, approvedWorkflowDigest: approvedOnly('pair', path) });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    expect(chainRequests(world)).toEqual([]);
+  });
+
+  it('refuses a ninth step', async () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'fan', FAN);
+    queueStepOne(world, 'evt-1');
+
+    const drained = await drain(world, { runBot: completed, approvedWorkflowDigest: approvedOnly('fan', path) });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    const queued = chainRequests(world);
+    expect(queued).toHaveLength(7);
+    expect(queued.filter((request) => request.idempotencyKey.endsWith(':s9'))).toEqual([]);
+
+    const steps = Array.from({ length: 9 }, (_, index) => ({
+      id: `n${index + 1}`,
+      bot: 'manual-ok',
+      precheck: null,
+      needs: index === 0 ? [] : [`n${index}`],
+    }));
+    const linear: Workflow = { id: 'nine', what: 'tidy the notes nine times', start: null, steps };
+    const plan = planChain({
+      workflow: linear,
+      fileDigest: 'sha256:aa',
+      approvedDigest: 'sha256:aa',
+      progress: { started: steps.slice(0, 8).map((step) => step.id), completed: steps.slice(0, 8).map((step) => step.id) },
+    });
+
+    expect(plan).toMatchObject({ ok: true, ready: [] });
+    if (!plan.ok) throw new Error(plan.reason);
+    expect(plan.capped.map((step) => step.id)).toEqual(['n9']);
+    expect(CHAIN_STEP_CAP).toBe(8);
+  });
+
+  it('never queues a step twice', async () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'pair', PAIR);
+    queueStepOne(world, 'evt-1');
+
+    const drained = await drain(world, { runBot: completed, approvedWorkflowDigest: approvedOnly('pair', path) });
+    if (!drained.ok) throw new Error(drained.reason);
+    const runId = drained.value.lines[0]?.runId as string;
+    expect(chainRequests(world)).toHaveLength(1);
+
+    const context: ChainContext = { checkoutRoot: world.checkoutRoot, stateRoot: world.stateRoot, identity: IDENTITY, approvedDigest: approvedOnly('pair', path) };
+    const built = buildRequest({ workflowId: 'manual-ok', source: 'webhook', eventId: 'evt-1', target: { identity: IDENTITY, path: world.checkoutRoot } });
+    if (!built.ok) throw new Error(built.reason);
+
+    expect(followChain(context, built.value, runId)).toEqual([]);
+    expect(followChain(context, built.value, runId)).toEqual([]);
+    expect(chainRequests(world)).toHaveLength(1);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// 6. BAR
+// ───────────────────────────────────────────────────────────────────
+
+describe('WF-10 bar', () => {
+  it('refuses bots enqueue inside a bot run with exit 2', () => {
+    const world = botWorld({ SKILLED_BOT_RUN_ID: 'x' });
+    const refused = runCli(world, ['enqueue', 'manual-ok', '--source', 't', '--key', 'k']);
+    const firstLine = (refused.stderr + refused.stdout).trim().split(/\r?\n/)[0] ?? '';
+
+    expect(refused.status).toBe(2);
+    expect(firstLine.startsWith('bots: child-write-refused')).toBe(true);
+    expect(entries(queueOf(world).inbox)).toEqual([]);
+  });
+
+  it('refuses bots drain inside a bot run with exit 2', () => {
+    const world = botWorld({ SKILLED_BOT_RUN_ID: 'x' });
+    const refused = runCli(world, ['drain']);
+    const firstLine = (refused.stderr + refused.stdout).trim().split(/\r?\n/)[0] ?? '';
+
+    expect(refused.status).toBe(2);
+    expect(firstLine.startsWith('bots: child-write-refused')).toBe(true);
+    expect(entries(queueOf(world).inbox)).toEqual([]);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// 7. RECORD
+// ───────────────────────────────────────────────────────────────────
+
+describe('WF-10 record', () => {
+  it('records the workflow and step on a run the chain queued', async () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'pair', PAIR);
+    const approvedWorkflowDigest = approvedOnly('pair', path);
+    queueStepOne(world, 'evt-1');
+
+    const first = await drain(world, { approvedWorkflowDigest });
+    if (!first.ok) throw new Error(first.reason);
+    const firstLine = first.value.lines[0];
+    expect(firstLine?.outcome).toBe('ran');
+    const runId = firstLine?.runId as string;
+    const queued = chainRequests(world);
+    expect(queued).toHaveLength(1);
+    const requestId = queued[0]?.id as string;
+
+    const second = await drain(world, { approvedWorkflowDigest });
+    if (!second.ok) throw new Error(second.reason);
+
+    const all = records(world);
+    const chained = all.find((record) => record.request.requestId === requestId);
+    expect(chained?.workflow).toEqual({ workflowId: 'pair', step: 'two' });
+    const started = all.find((record) => record.identity.runId === runId);
+    expect(started?.workflow).toBeNull();
+  }, 120_000);
+});

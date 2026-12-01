@@ -57,7 +57,7 @@ export type ChainRefusal = 'chain-unapproved' | 'chain-hash-drift';
 /**
  * What one chain run may start next. `ready` holds the steps to queue now, in
  * file order. `capped` holds ready steps refused because the chain run reached
- * CHAIN_STEP_CAP, so the drain can report them rather than drop them silently.
+ * CHAIN_STEP_CAP, so a caller can tell a capped step from one still waiting.
  */
 export type ChainPlan =
   | { ok: true; ready: WorkflowStep[]; capped: WorkflowStep[] }
