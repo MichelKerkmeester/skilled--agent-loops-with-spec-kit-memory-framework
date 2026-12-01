@@ -91,6 +91,8 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] T005 [W2] [P] `bot-check.cjs`, fixtures and template (`$SK/scripts/bot-check.cjs` and its fixtures, `$SK/assets/bot-template.txt`, `$RT/tests/bot-check.vitest.ts`). Verify: `vt bot-check.vitest.ts IO-37` prints `1` (REQ-004).
 - [x] T006 [W3] [P] The reconcile leg in `event-intake.ts` (`$RT/lib/event-intake.ts`). Verify: `vt event-intake.vitest.ts WF-17` prints `1` (REQ-003).
 - [ ] T007 [W3] [P] The reconcile leg's tests and contracts (`$RT/tests/event-intake.vitest.ts`, `$P/contracts/records.md`). Verify: `vt event-intake.vitest.ts WF-17` prints `1`, and `rg -c -i 'cursor' $P/contracts/records.md` prints at least `1`.
+- [x] T008 [W3] The ClickUp poll fetcher and its tests, operator decision 2026-12-01 (`$RT/lib/event-poll-clickup.ts`, `$RT/tests/event-poll-clickup.vitest.ts`). It runs inside the operator-side intake, reads the token by vault name, sends every request through an injected fetch and fails closed. Verify: `vt event-poll-clickup.vitest.ts WF-17` prints `1`.
+- [ ] T009 [W3] The poll's cron wiring inside the intake job, the runner passing every cron expression to slot accounting, the `intake-poll-failed` and `intake-poll-team-invalid` rows in `$P/contracts/refusals.md` and the doc sync, operator decision 2026-12-01. Runs with T004 and the surface turn. Verify: the intake job's poll timer test and `vt event-poll-clickup.vitest.ts WF-17` print `1`.
 <!-- /ANCHOR:phase-2 -->
 
 ---

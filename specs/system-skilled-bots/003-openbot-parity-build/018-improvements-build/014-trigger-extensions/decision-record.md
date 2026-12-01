@@ -11,8 +11,8 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions"
     last_updated_at: "2026-12-01T12:30:00Z"
     last_updated_by: "018-014-orchestrator"
-    recent_action: "Recorded the shared key"
-    next_safe_action: "Build the poll leg from ADR-001"
+    recent_action: "Recorded the ClickUp poll fetcher"
+    next_safe_action: "Build event-poll-clickup.ts from ADR-002"
     blockers: []
     key_files: []
     session_dedup:
@@ -153,5 +153,123 @@ A coordinator with network access checks P1 to P4 against the live ClickUp docs 
 **How to roll back**: delete the poll leg and the status-entry marker write. The event intake's key and its markers stay, so nothing else needs a revert.
 <!-- /ANCHOR:adr-001-impl -->
 <!-- /ANCHOR:adr-001 -->
+
+---
+
+<!-- ANCHOR:adr-002 -->
+## ADR-002: The ClickUp poll fetcher
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-01 |
+| **Deciders** | the operator, who asked for the fetcher in this phase (2026-12-01), and the 018.014 unit orchestrator |
+
+---
+
+<!-- ANCHOR:adr-002-context -->
+### Context
+
+ADR-001 built a poll leg that takes the status entries a fetch returns, but no code read them from ClickUp. The operator chose on 2026-12-01 to build the real fetcher and its cron wiring in this phase. The poller still runs inside the operator-side intake job and never in a bot or a precheck.
+
+### Constraints
+
+- The host-safety rule bars every network call in the build, so every request goes through a fetch the caller passes in and the tests drive it with recorded-shape answers.
+<!-- /ANCHOR:adr-002-context -->
+
+---
+
+<!-- ANCHOR:adr-002-decision -->
+### Decision
+
+**We chose**: a separate module, `event-poll-clickup.ts`, that reads the workspace's updated tasks and the time each entered its current status, then hands the entries to the poll leg.
+
+| Item | Decision |
+|------|----------|
+| **Requests** | `GET <base>/team/<team_id>/task` with `page`, `order_by=updated`, `reverse=true`, `subtasks=true`, `include_closed=true` and `date_updated_gt=<cursor>`, then `GET <base>/task/bulk_time_in_status/task_ids` with up to 100 `task_ids`. The base is `https://api.clickup.com/api/v2` |
+| **Token** | Read from the vault by name, `clickup-api` unless the operator names another, and sent only as the `Authorization` header. It never reaches a file, argv, plist, install record, log line or refusal |
+| **Team id** | Digits only, 1 to 20 of them. Any other value is refused `intake-poll-team-invalid` before any request |
+| **Paging** | At most 5 pages of 100 tasks a pass. A page ends the list when `last_page` is true, or when `last_page` is absent and the page held fewer than 100 tasks. A list still open after 5 pages fails the pass |
+| **Timeout and backoff** | Each request has 10 seconds. A 429 is retried up to 3 times after its `Retry-After` seconds, at most 60, or after 1, 2 and 4 seconds when the header is missing |
+| **Fail closed** | A non-2xx answer, a 429 past the retries, a body that does not parse or has an unexpected shape, a task with no time in status and a failed request all answer `intake-poll-failed` with no detail. Nothing is queued |
+| **Cursor** | The largest `date_updated` the pass read, stored per team under the identity's state folder. It is written only after the whole pass succeeded. A first pass with no cursor only records the current time, so a first poll never replays the workspace's history |
+| **Where it runs** | Inside the `intake:clickup` job's process, on the cron start that sits beside the bot's event start. That wiring lands with the installer task and the surface turn |
+
+| Fact | Status | Source and finding |
+|------|--------|--------------------|
+| P5 | Unconfirmed | `GET /team/{team_id}/task` pages with `page` from 0, returns at most 100 tasks a page and a `last_page` flag, and takes `date_updated_gt` in UNIX milliseconds |
+| P6 | Unconfirmed | Each task carries `id` and `date_updated` in UNIX milliseconds as a string |
+| P7 | Unconfirmed | `GET /task/bulk_time_in_status/task_ids` takes up to 100 `task_ids` and answers an object keyed by task id, each with `current_status.status` and `current_status.total_time.since` |
+| P8 | Unconfirmed | A personal API token goes in the `Authorization` header as it is, with no scheme word |
+| P9 | Unconfirmed | ClickUp answers a rate limit with 429 and may send `Retry-After` in seconds |
+
+P1 to P4 of ADR-001 still hold as unconfirmed, and a coordinator with network access checks P1 to P9 before the poll runs against a real workspace.
+<!-- /ANCHOR:adr-002-decision -->
+
+---
+
+<!-- ANCHOR:adr-002-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **A separate fetcher module behind an injected fetch** | Every test drives it with recorded shapes, and no test can reach the network | The provider shapes stay inferred until checked | 8/10 |
+| One time-in-status request per task | Simpler requests | Up to 500 requests a pass against ClickUp's rate limit | 3/10 |
+| Polling inside the bot as a precheck | No intake change | The bot would hold the token and poll, which the phase bars | 1/10 |
+
+**Why this one**: it keeps the token and the network inside the intake and keeps every test offline.
+<!-- /ANCHOR:adr-002-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-002-consequences -->
+### Consequences
+
+**What improves**:
+- A lost webhook is found by the next pass without a new actor.
+- A failed pass loses nothing because the cursor stays.
+
+**What it costs**:
+- At most 10 requests a pass, five list pages and five bulk requests.
+- One cursor file per team.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A provider shape differs from P5 to P9 | M | The pass fails closed with `intake-poll-failed`, so nothing runs on a misread answer |
+| More than 500 tasks change between two passes | L | The pass fails and the cursor stays, so the operator sees the refusal rather than a silent gap |
+<!-- /ANCHOR:adr-002-consequences -->
+
+---
+
+<!-- ANCHOR:adr-002-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | ADR-001's poll leg takes the status entries a fetch returns, and no code read them from ClickUp, so the fetcher is what makes the leg run. |
+| 2 | **Beyond Local Maxima?** | PASS | Three alternatives were scored, a per-task time-in-status request, polling inside the bot and the injected-fetch module. |
+| 3 | **Sufficient?** | PASS | The request shapes, the paging bound, the retry rule, the fail-closed answer and the cursor cover one pass end to end. |
+| 4 | **Fits Goal?** | PASS | The poller runs inside the operator-side intake and its token is a vault name, which is what the phase requires. |
+| 5 | **Open Horizons?** | PASS | A second provider field costs one more confirmation row and no new module. |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-002-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-002-impl -->
+### Implementation
+
+**What changes**:
+- `event-poll-clickup.ts` is the new module, and its test file drives it with recorded-shape answers.
+- The `intake:clickup` job's cron wiring lands later, with the installer task and the surface turn.
+
+**How to roll back**: delete the module and its tests. The poll leg and its key stay, so nothing else needs a revert.
+<!-- /ANCHOR:adr-002-impl -->
+<!-- /ANCHOR:adr-002 -->
 
 ---
