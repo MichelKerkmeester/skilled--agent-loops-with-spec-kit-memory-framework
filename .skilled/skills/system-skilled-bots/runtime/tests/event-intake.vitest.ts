@@ -689,6 +689,22 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
     if (!again.ok) throw new Error(`${again.reason}: ${again.detail ?? ''}`);
   });
 
+  it('refuses an out-of-range port and a port on a job that is not an intake, writing nothing', () => {
+    const w = intakeInstallWorld();
+    for (const port of [80, 65536, 1.5]) {
+      const result = installSchedule({ ...w.input('intake:clickup'), port });
+      expect(result.ok).toBe(false);
+      if (result.ok) throw new Error(`an intake job took the port ${port}`);
+      expect(result.reason).toBe('intake-port-invalid');
+      expect(readInstallRecord(w.stateRoot, IDENTITY, 'intake:clickup')).toBeNull();
+    }
+
+    const misplaced = installSchedule({ ...w.input('drain'), port: 47901 });
+    expect(misplaced.ok).toBe(false);
+    if (misplaced.ok) throw new Error('a drain job took a port');
+    expect(misplaced.reason).toBe('intake-port-invalid');
+  });
+
   it('parses the intake label back to its provider and refuses a provider the intake does not serve', () => {
     const label = buildIntakeLabel(IDENTITY, 'linear');
     if (!label.ok) throw new Error(label.reason);

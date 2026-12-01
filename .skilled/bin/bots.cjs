@@ -52,11 +52,13 @@ const USAGE = [
   '  drain [--scheduled]',
   '                 claim every queued request once, run it, and route the outcome;',
   '                 --scheduled backs off after a setup fault (the drain job uses it)',
-  '  schedule install <id> [--full-access]',
+  '  schedule install <id> [--full-access] [--port <n>]',
   '                 install a cron bot\'s schedule, held disabled until bots enable;',
   '                 the id drain installs this repository\'s queue-drain job',
   '                 the id listen:<channel> a kept-alive listener for that channel',
   '                 and the id intake:<provider> a kept-alive webhook listener',
+  '                 that binds --port, from 1024 to 65535, else the port its last install',
+  '                 recorded, else 47800; a port another installed intake holds is refused',
   '                 --full-access lets a definition\'s danger-full-access sandbox run',
   '                 and needs a tty',
   '  schedule uninstall <id>',
@@ -181,6 +183,9 @@ const INTAKE_PROVIDERS = ['clickup', 'github', 'linear'];
 // The port the intake binds when the operator names none, mirroring DEFAULT_INTAKE_PORT in the
 // runtime's event intake module. The number is repeated here for the same reason.
 const DEFAULT_INTAKE_PORT = 47800;
+// The lowest port an installed intake may bind, mirroring INTAKE_PORT_MIN in the runtime's
+// installer, repeated because this refusal runs before the runtime loads.
+const INTAKE_PORT_MIN = 1024;
 // The line each empty read prints under its empty line, so an empty list says what would fill it.
 // The routines and inbox lines copy the screen's own empty-pane copy.
 const EMPTY_TEACHING = Object.freeze({
@@ -220,7 +225,7 @@ const VERB_SPECS = {
   intake: { ids: 2, options: ['port', 'secret'] },
   secret: { ids: 0, options: ['store'] },
   skill: { ids: 2, options: ['name'] },
-  schedule: { ids: 2, options: ['full-access'] },
+  schedule: { ids: 2, options: ['full-access', 'port'] },
   status: { ids: 0, options: STATUS_OPTIONS },
   activity: { ids: 0, options: ['json'] },
   routines: { ids: 0, options: ['json'] },
@@ -537,6 +542,8 @@ function parseArgs(argv) {
     if (!ids[1]) return { error: `schedule ${ids[0]} needs a bot id, or drain` };
     if (ids.length > 2) return { error: `unexpected argument: ${ids[2]}` };
     if (ids[0] === 'preview' && options['full-access'] === true) return { error: 'schedule preview takes no --full-access' };
+    if (options.port !== undefined && (ids[0] !== 'install' || !ids[1].startsWith('intake:'))) return { error: '--port is taken only by schedule install intake:<provider>' };
+    if (options.port !== undefined && (!/^[1-9]\d{3,4}$/.test(options.port) || Number(options.port) < INTAKE_PORT_MIN || Number(options.port) > 65535)) return { error: 'intake-port-invalid: --port takes a whole number from 1024 to 65535' };
     return { verb, id: ids[1], args: [ids[0]], options };
   }
   if (verb === 'skill') {
@@ -2247,7 +2254,11 @@ function scheduleVerb(rt, parsed, checkoutRoot, skilledTree) {
     process.stdout.write('bots: run folders and run records were left in place\n');
     return 0;
   }
-  const result = rt.installer.installSchedule({ ...input, fullAccess: parsed.options['full-access'] === true });
+  const result = rt.installer.installSchedule({
+    ...input,
+    fullAccess: parsed.options['full-access'] === true,
+    ...(parsed.options.port === undefined ? {} : { port: Number(parsed.options.port) }),
+  });
   if (!result.ok) return installerRefusal(rt, result);
   if (result.value.recordedOnly !== undefined) {
     process.stdout.write(`bots: ${parsed.id} has a ${result.value.recordedOnly.triggerKind} trigger, so full access is recorded and no schedule is installed\n`);

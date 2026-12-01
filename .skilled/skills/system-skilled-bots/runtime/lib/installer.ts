@@ -110,6 +110,12 @@ export const TUNNEL_ID_PREFIX = 'tunnel:';
 /** The prefix of the id an install, enable or uninstall uses for one provider's event intake job, as in `intake:clickup`. */
 export const INTAKE_ID_PREFIX = 'intake:';
 
+/** The lowest port an installed intake job may bind, since a lower one needs a privilege the job does not hold. */
+export const INTAKE_PORT_MIN = 1024;
+
+/** The highest port an installed intake job may bind. */
+export const INTAKE_PORT_MAX = 65535;
+
 /** The channel a `listen:<channel>` id names, or null for any other id. The listener label refuses a channel no listener job runs. */
 export function listenChannel(botId: string): string | null {
   return botId.startsWith(LISTEN_ID_PREFIX) ? botId.slice(LISTEN_ID_PREFIX.length) : null;
@@ -1146,11 +1152,14 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     const valid = spec !== undefined && (spec.kind === 'quick' || (spec.kind === 'named' && typeof spec.name === 'string' && TUNNEL_NAME_PATTERN.test(spec.name)));
     if (!valid) return { ok: false, reason: 'tunnel-kind-invalid', detail: 'expected a quick tunnel or a named tunnel with a valid name: run bots channel setup whatsapp first; nothing changed' };
   }
+  if (input.port !== undefined && pre.agent !== 'intake') return { ok: false, reason: 'intake-port-invalid', detail: 'only an intake:<provider> id takes a port; nothing changed' };
   // An intake job binds the port its install names, else the one its record holds, else the default, so a plain reinstall keeps it.
   let port: number | undefined;
   if (pre.agent === 'intake') {
     const recorded = readInstallRecord(pre.stateRoot, pre.identity, input.botId);
     port = input.port ?? recorded?.port ?? DEFAULT_INTAKE_PORT;
+    // A recorded port is data, so it is checked like a typed one.
+    if (!Number.isInteger(port) || port < INTAKE_PORT_MIN || port > INTAKE_PORT_MAX) return { ok: false, reason: 'intake-port-invalid', detail: `expected a whole number from ${INTAKE_PORT_MIN} to ${INTAKE_PORT_MAX}, got ${port}; nothing changed` };
     // Two intake jobs on one port would leave the second restarting every minute, so the clash is refused before anything is written.
     const holder = intakePortHolder(pre.stateRoot, pre.identity, input.botId, port);
     if (holder !== null) return { ok: false, reason: 'intake-port-taken', detail: `port ${port} is held by ${holder}; pick another with --port; nothing changed` };

@@ -103,6 +103,25 @@ describe('WF-09 bots intake listen', () => {
     }
   });
 
+  it('refuses a schedule port out of range or on an id that is not an intake', () => {
+    // These refusals run before the runtime loads, so no scheduler is reached.
+    const world = temporaryStateRoot();
+    for (const value of ['80', '1023', '65536', 'abc']) {
+      const run = runBots(world, ['schedule', 'install', 'intake:clickup', '--port', value]);
+      expect(run.status).toBe(2);
+      expect(run.stderr).toContain('bots: intake-port-invalid: --port takes a whole number from 1024 to 65535');
+    }
+    const misplaced: string[][] = [
+      ['schedule', 'install', 'drain', '--port', '47901'],
+      ['schedule', 'uninstall', 'intake:clickup', '--port', '47901'],
+    ];
+    for (const args of misplaced) {
+      const run = runBots(world, args);
+      expect(run.status).toBe(2);
+      expect(run.stderr).toContain('bots: --port is taken only by schedule install intake:<provider>');
+    }
+  });
+
   it('listens on loopback under the default secret name and stops when aborted', async () => {
     const world = temporaryStateRoot();
     const VALUE = 'planted-cli-secret-5e2a';
