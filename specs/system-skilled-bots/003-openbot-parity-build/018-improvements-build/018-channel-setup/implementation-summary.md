@@ -78,6 +78,8 @@ T000 confirmed on that base that 018.017 (`6213ab5252a`), 018.001 (`9cf3ad843fa`
 
 Parked at open, per the hold table of the parent spec: T008, T009, T010, Z1 and Z5 wait for the surface set, which passes from 018.007 (merged) to 018.008 and then to this unit. They run once 018.008 has merged and this worktree holds that `system-skilled-bots` head.
 
+T008 also carries two pre-review findings that touch `bots.cjs`, which 018.008 holds until it merges: P2-5, the schedule verb must pass the tool path and tunnel spec for `daemon:signal` and `tunnel:whatsapp`, and P2-6, the `listen:signal` job must stop logging the account number as its ready name.
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
