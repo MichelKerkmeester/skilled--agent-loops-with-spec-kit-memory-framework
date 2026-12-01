@@ -13,16 +13,19 @@ import { pathToFileURL } from 'node:url';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { classifyAction, clipAction } from '../lib/action-kind.js';
 import { answerItem } from '../lib/answer.js';
+import { decideApproval } from '../lib/approval-ladder.js';
 import { rosterAdd } from '../lib/channel-link.js';
 import { appendMemoryEntry, botMemoryFile, forgetMemoryEntry, MEMORY_LIMITS, readMemoryFile } from '../lib/memory.js';
-import { itemAwaitingResume, needsYouExpiry, needsYouState, readNeedsYouItem, validateNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
+import { checkStandingGrant, itemAwaitingResume, needsYouExpiry, needsYouState, readNeedsYouItem, validateNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { requestIdFor } from '../lib/request-record.js';
+import { fatigueQuestion } from '../lib/routine-state.js';
 import { readRunRecord, writeRunRecord } from '../lib/run-record.js';
 import { generationStampFile, newRunId, runBot } from '../lib/runner.js';
 import { proposalFile, writeProposal } from '../lib/skill-proposal.js';
 import { loadSkills } from '../lib/skills.js';
-import { identityStatePaths, needsYouFile } from '../lib/state-root.js';
+import { grantsFolder, identityStatePaths, needsYouFile, readLiveGrant } from '../lib/state-root.js';
 import { botWorld, IDENTITY, runCli } from './runner-support.js';
 import { entries, queueOf, records, writeItem } from './queue-support.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir, writeConfig } from './support.js';
@@ -1183,5 +1186,133 @@ describe('IO-29 a confirmed skill proposal lands as a skill', () => {
     if (!stored.ok) throw new Error(stored.reason);
     expect(stored.value.answer).toBeNull();
     expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+  }, 60_000);
+});
+
+/** One plain question the question gate raised for manual-ok, with no options and its born grant. */
+function questionItem(world: BotWorld, overrides: Partial<NeedsYouItem> = {}): NeedsYouItem {
+  const now = new Date();
+  const id = newRunId(now);
+  const question = overrides.question ?? 'Email the weekly notes to the team?';
+  const kind = classifyAction(question);
+  if (!kind.ok) throw new Error(kind.reason);
+  const item: NeedsYouItem = {
+    id,
+    runId: id,
+    botId: 'manual-ok',
+    identity: IDENTITY,
+    question,
+    options: null,
+    createdAt: now.toISOString(),
+    expiresAt: needsYouExpiry(now, 7),
+    evidence: [],
+    prompt: 'The parked prompt.',
+    specFolder: null,
+    answer: null,
+    resumeRequestId: null,
+    grants: { kind: kind.value, action: clipAction(question), rung: decideApproval({ kind: kind.value }).rung, scope: null, grantedBy: null, grantedAt: null },
+    ...overrides,
+  };
+  const written = writeNeedsYouItem(world.stateRoot, item);
+  if (!written.ok) throw new Error(written.reason);
+  return item;
+}
+
+/** The item as stored, so a refusal can be shown to leave it open. */
+function storedItem(world: BotWorld, itemId: string): NeedsYouItem {
+  const read = readNeedsYouItem(world.stateRoot, IDENTITY, itemId);
+  if (!read.ok) throw new Error(read.reason);
+  return read.value;
+}
+
+describe('IO-31 expiry a standing grant always ends within 24 hours', () => {
+  it('refuses --scope always with no --expires or with 25 hours, and writes nothing', () => {
+    const world = botWorld();
+    const item = questionItem(world);
+
+    const missing = runCli(world, ['answer', item.id, 'approve', '--scope', 'always']);
+    expect(missing.status).toBe(4);
+    expect(missing.stderr.split('\n')[0]).toBe('bots: grant-expiry-required');
+
+    const over = runCli(world, ['answer', item.id, 'approve', '--scope', 'always', '--expires', '25']);
+    expect(over.status).toBe(4);
+    expect(over.stderr.split('\n')[0]).toBe('bots: grant-expiry-over-cap: 25');
+
+    for (const expires of [0, 1.5, Number.NaN, null]) {
+      const refused = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'approve', env: world.env, surface: 'terminal', scope: 'always', expires });
+      expect(refused, String(expires)).toMatchObject({ ok: false, reason: 'grant-expiry-required' });
+    }
+
+    expect(storedItem(world, item.id).answer).toBeNull();
+    expect(existsSync(grantsFolder(world.stateRoot, IDENTITY))).toBe(false);
+
+    // An item already answered once is refused the same way, so a re-sent answer never skips the expiry.
+    expect(runCli(world, ['answer', item.id, 'approve']).status).toBe(0);
+    const resent = runCli(world, ['answer', item.id, 'approve', '--scope', 'always']);
+    expect(resent.status).toBe(4);
+    expect(resent.stderr.split('\n')[0]).toBe('bots: grant-expiry-required');
+    const resentOver = runCli(world, ['answer', item.id, 'approve', '--scope', 'always', '--expires', '25']);
+    expect(resentOver.status).toBe(4);
+    expect(resentOver.stderr.split('\n')[0]).toBe('bots: grant-expiry-over-cap: 25');
+  }, 60_000);
+
+  it('approves the item once and gives its bot a grant for the kind that ends after the hours given', () => {
+    const world = botWorld();
+    const item = questionItem(world);
+
+    const given = runCli(world, ['answer', item.id, 'approve', '--scope', 'always', '--expires', '2']);
+    expect(given.status).toBe(0);
+    expect(given.stdout).toMatch(/^bots: grant manual-ok\.send lets manual-ok send without asking until \S+Z\n/);
+    expect(given.stdout).toMatch(/resume request rq-[0-9a-f]{32} enqueued/);
+
+    const stored = storedItem(world, item.id);
+    expect(stored.answer).toMatchObject({ text: 'approve', scope: 'once' });
+    expect(stored.grants).toMatchObject({ kind: 'send', scope: 'once' });
+    const grant = readLiveGrant(world.stateRoot, IDENTITY, 'manual-ok', 'send');
+    if (grant === null) throw new Error('expected a live grant');
+    expect(Date.parse(grant.expiresAt) - Date.parse(grant.grantedAt)).toBe(2 * 3_600_000);
+    expect(grant.grantedBy).toBe(stored.answer?.by);
+    expect(checkStandingGrant(world.stateRoot, IDENTITY, 'manual-ok', 'send').decision.asks).toBe(false);
+  }, 60_000);
+
+  it('refuses a NO given with --scope always, so no denial is stored as a grant', () => {
+    const world = botWorld();
+    const item = questionItem(world);
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'no', env: world.env, surface: 'terminal', scope: 'always', expires: 1 });
+    expect(refused).toMatchObject({ ok: false, reason: 'grant-answer-is-no' });
+    expect(storedItem(world, item.id).answer).toBeNull();
+    expect(existsSync(grantsFolder(world.stateRoot, IDENTITY))).toBe(false);
+  }, 60_000);
+});
+
+describe('IO-31 a standing grant answers only a question the question gate raised', () => {
+  it('refuses --scope always on a review item, the fatigue question and a choice question, and leaves each open', () => {
+    const world = botWorld();
+    const review = proposal(world);
+    const fatigue = questionItem(world, { question: fatigueQuestion(10, null) });
+    const choice = questionItem(world, { options: ['email it', 'hold it'] });
+
+    const cases: Array<[NeedsYouItem, string]> = [
+      [review, 'kind memory-proposal'],
+      [fatigue, 'fatigue'],
+      [choice, 'options'],
+    ];
+    for (const [item, detail] of cases) {
+      const refused = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'approve', env: world.env, surface: 'terminal', scope: 'always', expires: 1 });
+      expect(refused, detail).toEqual({ ok: false, reason: 'grant-item-unsupported', detail });
+      expect(storedItem(world, item.id).answer, detail).toBeNull();
+    }
+    expect(existsSync(grantsFolder(world.stateRoot, IDENTITY))).toBe(false);
+  }, 60_000);
+
+  it('refuses a grant on the kind other before the answer is written', () => {
+    const world = botWorld();
+    const item = questionItem(world, { question: 'Shall I tidy the notes folder?' });
+    expect(item.grants?.kind).toBe('other');
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'approve', env: world.env, surface: 'terminal', scope: 'always', expires: 1 });
+    expect(refused).toMatchObject({ ok: false, reason: 'grant-kind-too-wide' });
+    expect(storedItem(world, item.id).answer).toBeNull();
   }, 60_000);
 });

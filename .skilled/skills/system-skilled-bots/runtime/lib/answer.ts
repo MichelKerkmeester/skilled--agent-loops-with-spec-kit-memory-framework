@@ -24,7 +24,12 @@
 // the caller passes, never from a terminal, so a channel daemon or a test
 // answers with no tty in sight. The answer writes its scope, its actor and its
 // instant on the item's grant in the same write, and the no-resume option
-// drops a resume still queued for the item.
+// drops a resume still queued for the item. The scope always approves the item
+// once and also writes a standing grant for the item's bot and action kind,
+// which ends after the hours the caller names. It is refused on any item the
+// question gate did not raise, so a review item, a fatigue question or a
+// choice question never gains a grant, and the grant is written before the
+// answer, so a refused grant leaves the item open.
 //
 // The item and the queue are found under `resolveEnv` when it is given; the
 // secret check reads `env`. A library caller passes the job's environment
@@ -44,10 +49,11 @@ import { appendMemoryEntry, botMemoryFile, checkMemoryAppend, readMemoryFile } f
 import { ANSWER_SCOPES, isAnswerOrigin, itemKind, needsYouState, normalizeAnswer, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
 import { ANSWER_SOURCE, buildRequest, requestIdFor } from './request-record.js';
 import { enqueueRequest, listInbox, queueContext, queueFolders } from './request-queue.js';
+import { isFatigueQuestion } from './routine-state.js';
 import { readRunRecord, writeRunRecord } from './run-record.js';
 import { writeGenerationStamp } from './runner.js';
 import { checkProposalDraft, claimProposalAnswer, DEFAULT_SKILLED_TREE, installProposalDraft, settleProposalAnswer } from './skill-proposal.js';
-import { identityStatePaths, isSafeSegment } from './state-root.js';
+import { GRANT_MAX_HOURS, identityStatePaths, isSafeSegment, writeStandingGrant } from './state-root.js';
 
 import type { KnownSecrets } from './dispatch.js';
 import type { MemoryEntryInput } from './memory.js';
@@ -55,6 +61,7 @@ import type { AnswerOrigin, AnswerScope, NeedsYouGrant, NeedsYouItem } from './n
 import type { Result } from './repo-config.js';
 import type { EnqueueResult } from './request-queue.js';
 import type { InstalledSkill } from './skill-proposal.js';
+import type { StandingGrant } from './state-root.js';
 
 // ───────────────────────────────────────────────────────────────────
 // 1. TYPES
@@ -65,6 +72,9 @@ export type AnswerSurface = 'terminal' | 'channel';
 
 /** Every surface an answer may name. */
 export const ANSWER_SURFACES: readonly AnswerSurface[] = ['terminal', 'channel'];
+
+/** The scope that approves the item once and gives its bot a standing grant for the item's action kind. */
+export const STANDING_SCOPE = 'always';
 
 /** The arguments one answer takes. */
 export interface AnswerInput {
@@ -87,8 +97,10 @@ export interface AnswerInput {
    * roster refuses the answer, and on terminal it refuses nothing. A present roster must name the actor on both.
    */
   surface: AnswerSurface | AnswerOrigin;
-  /** Once or deny. Absent records once, never an allow beyond this run. */
-  scope?: AnswerScope;
+  /** Once, deny or always. Absent records once, never an allow beyond this run. Always records once and writes a standing grant. */
+  scope?: AnswerScope | typeof STANDING_SCOPE;
+  /** How many hours a standing grant lasts, a whole number from 1 to `GRANT_MAX_HOURS`. Read only with the scope always. */
+  expires?: number | null;
   /** False records the answer and queues nothing. Absent or true queues the resume. */
   resume?: boolean;
   /** Replaces the queue write; only tests use it. */
@@ -105,6 +117,8 @@ export interface AnswerResult {
   kind: string | null;
   /** The skill a confirmed proposal installed, absent for every other answer. */
   installedSkill?: InstalledSkill;
+  /** The standing grant an answer with the scope always wrote, absent for every other answer. */
+  grant?: StandingGrant;
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -312,7 +326,10 @@ function answeredGrant(item: NeedsYouItem, scope: AnswerScope, by: string, at: s
  *   value), `review-answer-invalid`, `memory-full`, `memory-secret`,
  *   `proposal-stale`, `proposal-draft-missing`, `proposal-hidden-character`,
  *   `proposal-secret`, `skill-target-unsafe`, `skill-exists`,
- *   `skill-too-large`, `skill-unwritten` or a queue refusal.
+ *   `skill-too-large`, `skill-unwritten` or a queue refusal. The scope
+ *   always adds `grant-expiry-required`, `grant-expiry-over-cap`,
+ *   `grant-answer-is-no`, `grant-item-unsupported`, `grant-kind-too-wide` and
+ *   `grant-unwritten`.
  */
 export function answerItem(input: AnswerInput): Result<AnswerResult> {
   const env = input.env ?? process.env;
@@ -321,13 +338,24 @@ export function answerItem(input: AnswerInput): Result<AnswerResult> {
   const noResume = input.resume === false;
   if (input.text.trim() === '') return { ok: false, reason: 'answer-empty' };
 
-  if (input.scope !== undefined && !ANSWER_SCOPES.includes(input.scope)) return { ok: false, reason: 'scope-invalid', detail: String(input.scope) };
+  const standingAsked = input.scope === STANDING_SCOPE;
+  if (input.scope !== undefined && !standingAsked && !ANSWER_SCOPES.includes(input.scope as AnswerScope)) return { ok: false, reason: 'scope-invalid', detail: String(input.scope) };
+  // A standing grant always ends, so its hours are checked before anything is read or written.
+  let standing: StandingAsk | null = null;
+  if (standingAsked) {
+    const hours = input.expires;
+    if (hours === null || hours === undefined || !Number.isInteger(hours) || hours < 1) return { ok: false, reason: 'grant-expiry-required' };
+    if (hours > GRANT_MAX_HOURS) return { ok: false, reason: 'grant-expiry-over-cap', detail: String(hours) };
+    // A grant approves, so a NO given with the scope always is refused rather than stored as a standing denial.
+    if (grantScopeFor(input.text, 'once') === 'deny') return { ok: false, reason: 'grant-answer-is-no', detail: input.text.trim() };
+    standing = { hours };
+  }
   // A caller that names no surface is refused rather than read as terminal, so a chat transport cannot skip the roster by omission.
   const resolved = resolveSurface(input.surface);
   if (resolved === null) return { ok: false, reason: 'surface-invalid', detail: String(input.surface) };
   const { kind: surface, origin } = resolved;
-  // A NO records deny even when once was given, so a refusal is never recorded as an approval.
-  const scope = grantScopeFor(input.text, input.scope ?? null);
+  // A NO records deny even when once was given, so a refusal is never recorded as an approval. Always records once.
+  const scope = grantScopeFor(input.text, standingAsked ? 'once' : ((input.scope as AnswerScope | undefined) ?? null));
   const actor = resolveActor({ as: input.actor ?? null, env, scheduled: input.scheduled === true });
   if (!actor.ok) return actor;
 
@@ -345,10 +373,28 @@ export function answerItem(input: AnswerInput): Result<AnswerResult> {
   const lock = acquireItemLock(stateRoot, identity, input.itemId);
   if (!lock.ok) return lock;
   try {
-    return answerLocked(input, { env, now, enqueue, noResume, scope, actor: actor.value, identity, stateRoot, origin });
+    return answerLocked(input, { env, now, enqueue, noResume, scope, actor: actor.value, identity, stateRoot, origin, standing });
   } finally {
     releaseItemLock(lock.value);
   }
+}
+
+/** A standing grant the answer asked for, with the hours it lasts. */
+interface StandingAsk {
+  hours: number;
+}
+
+/**
+ * Why an item cannot take a standing grant, or null when it can. Only a plain
+ * question the question gate raised, with no options, takes one: a review item
+ * carries a kind, the fatigue question is the runtime's own and a grant's
+ * approve is no option of a choice question.
+ */
+function standingRefusal(item: NeedsYouItem): string | null {
+  if (itemKind(item) !== 'decision') return `kind ${itemKind(item)}`;
+  if (isFatigueQuestion(item.question)) return 'fatigue';
+  if (item.options !== null && item.options.length > 0) return 'options';
+  return null;
 }
 
 /** What answerItem resolved before it took the lock, so the locked half reads it from one place. */
@@ -363,6 +409,8 @@ interface LockedContext {
   stateRoot: string;
   /** The surface the answer came from, or null when the caller named a bare channel that stores none. */
   origin: AnswerOrigin | null;
+  /** The standing grant the answer asked for, or null for every answer but the scope always. */
+  standing: StandingAsk | null;
 }
 
 /**
@@ -370,12 +418,16 @@ interface LockedContext {
  * held and two answers that both found the item open cannot both land.
  */
 function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResult> {
-  const { env, now, enqueue, noResume, scope, identity, stateRoot, origin } = ctx;
+  const { env, now, enqueue, noResume, scope, identity, stateRoot, origin, standing } = ctx;
   const read = readNeedsYouItem(stateRoot, identity, input.itemId);
   if (!read.ok) {
     return read.reason === 'item-missing' ? { ok: false, reason: 'item-unknown', detail: input.itemId } : read;
   }
   let item: NeedsYouItem = read.value;
+  if (standing !== null) {
+    const unsupported = standingRefusal(item);
+    if (unsupported !== null) return { ok: false, reason: 'grant-item-unsupported', detail: unsupported };
+  }
   const review = reviewFor(item);
   const claimed = review !== null ? review.claim(item, input.text) : null;
   // A review item's answer decides its own scope, so the duplicate check below compares the scope it will record.
@@ -406,7 +458,16 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
   }
 
   let changed = false;
+  let granted: StandingGrant | null = null;
   if (state === 'open') {
+    if (standing !== null) {
+      // The grant is written before the answer, so a refused grant leaves the item open and the answer can be sent again.
+      const born = answeredGrant(item, 'once', ctx.actor ?? 'unknown', now.toISOString());
+      if (born === null) return { ok: false, reason: 'grant-item-unsupported', detail: 'kind' };
+      const written = writeStandingGrant(stateRoot, identity, { botId: item.botId, kind: born.kind, grantedBy: ctx.actor ?? 'unknown', hours: standing.hours, now });
+      if (!written.ok) return written;
+      granted = written.value;
+    }
     const answeredAt = now.toISOString();
     item = {
       ...item,
@@ -459,13 +520,13 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
       changed = true;
     }
     if (changed) writeGenerationStamp(stateRoot, identity, now);
-    return { ok: true, value: { status: 'reviewed', requestId, itemId: item.id, kind: null } };
+    return { ok: true, value: { status: 'reviewed', requestId, itemId: item.id, kind: null, ...(granted !== null ? { grant: granted } : {}) } };
   }
 
   // An item that already names a resume request has had it queued, so a re-sent answer names that request instead of queueing a second one.
   if (item.resumeRequestId !== null) {
     if (changed) writeGenerationStamp(stateRoot, identity, now);
-    return { ok: true, value: { status: 'duplicate', requestId: item.resumeRequestId, itemId: item.id, kind: null } };
+    return { ok: true, value: { status: 'duplicate', requestId: item.resumeRequestId, itemId: item.id, kind: null, ...(granted !== null ? { grant: granted } : {}) } };
   }
 
   const request = buildRequest({
@@ -490,7 +551,7 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
     changed = true;
   }
   if (changed) writeGenerationStamp(stateRoot, identity, now);
-  return { ok: true, value: { status: sent.value.status, requestId: sent.value.requestId, itemId: item.id, kind: null } };
+  return { ok: true, value: { status: sent.value.status, requestId: sent.value.requestId, itemId: item.id, kind: null, ...(granted !== null ? { grant: granted } : {}) } };
 }
 
 // ───────────────────────────────────────────────────────────────────

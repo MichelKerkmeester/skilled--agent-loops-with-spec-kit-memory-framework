@@ -17,11 +17,12 @@
 
 import { randomBytes } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
+import { ALL_ACTION_KINDS } from './action-kind.js';
 import { identityKey } from './identity.js';
 
 import type { ActionKind } from './action-kind.js';
@@ -462,6 +463,66 @@ export function readLiveGrant(stateRoot: string, identity: string, botId: string
   if (expires - granted > GRANT_MAX_HOURS * 3_600_000) return null;
   if (now.getTime() >= expires) return null;
   return record as unknown as StandingGrant;
+}
+
+/**
+ * The bot and the action kind a grant id names, or null when the id is not one
+ * `grantIdFor` would write.
+ */
+function grantIdParts(grantId: string): { botId: string; kind: ActionKind } | null {
+  if (!isSafeSegment(grantId)) return null;
+  const dot = grantId.lastIndexOf('.');
+  if (dot < 1) return null;
+  const botId = grantId.slice(0, dot);
+  const kind = grantId.slice(dot + 1);
+  if (!isSafeSegment(botId) || !(ALL_ACTION_KINDS as readonly string[]).includes(kind)) return null;
+  return { botId, kind: kind as ActionKind };
+}
+
+/**
+ * List every live standing grant one identity holds, oldest grant id first.
+ * Each file is read the way the ladder reads it, so a grant that has ended, or
+ * one the ladder would not honour, is not listed.
+ *
+ * @returns The live grants, none when the folder is missing, or
+ *   `grants-unreadable` when the folder exists but cannot be listed.
+ */
+export function listLiveGrants(stateRoot: string, identity: string, now: Date = new Date()): Result<StandingGrant[]> {
+  let names: string[];
+  try {
+    names = readdirSync(grantsFolder(stateRoot, identity));
+  } catch (error: unknown) {
+    if ((error as NodeJS.ErrnoException | null)?.code === 'ENOENT') return { ok: true, value: [] };
+    return { ok: false, reason: 'grants-unreadable', detail: error instanceof Error ? error.message : String(error) };
+  }
+  const grants: StandingGrant[] = [];
+  for (const name of [...names].sort()) {
+    if (!name.endsWith('.json')) continue;
+    const parts = grantIdParts(name.slice(0, -'.json'.length));
+    if (parts === null) continue;
+    const grant = readLiveGrant(stateRoot, identity, parts.botId, parts.kind, now);
+    if (grant !== null) grants.push(grant);
+  }
+  return { ok: true, value: grants };
+}
+
+/**
+ * Revoke one standing grant by its id, so the bot asks again from its next
+ * question. A grant that has already ended is removed the same way.
+ *
+ * @returns The revoked grant id. `grant-id-invalid` when the id is not one a
+ *   grant is written under, `grant-unknown` when no grant has that id and
+ *   `grant-unrevoked` when the file could not be removed.
+ */
+export function revokeStandingGrant(stateRoot: string, identity: string, grantId: string): Result<string> {
+  if (grantIdParts(grantId) === null) return { ok: false, reason: 'grant-id-invalid', detail: grantId };
+  try {
+    unlinkSync(grantFile(stateRoot, identity, grantId));
+  } catch (error: unknown) {
+    if ((error as NodeJS.ErrnoException | null)?.code === 'ENOENT') return { ok: false, reason: 'grant-unknown', detail: grantId };
+    return { ok: false, reason: 'grant-unrevoked', detail: error instanceof Error ? error.message : String(error) };
+  }
+  return { ok: true, value: grantId };
 }
 
 /** The install record of one bot. Throws `bot-id-invalid` on an unsafe id. */

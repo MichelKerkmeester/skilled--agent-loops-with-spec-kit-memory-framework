@@ -43,8 +43,12 @@ export const SCOPES = ['once', 'deny'] as const;
 /** A scope an answer may grant. */
 export type GrantScope = (typeof SCOPES)[number];
 
-/** Named so a reader sees what is refused. The command line raises grant-scope-unsupported, because no rule store lands, so this module raises nothing. */
-export const UNSUPPORTED_SCOPES = ['always', 'conversation'] as const;
+/**
+ * Named so a reader sees what is refused. The command line raises grant-scope-unsupported for a conversation-wide
+ * allow, because no store holds one, so this module raises nothing. Always is no answer scope either: the answer
+ * records once and writes a standing grant beside it.
+ */
+export const UNSUPPORTED_SCOPES = ['conversation'] as const;
 
 /** The answers a NO reads as. */
 export const NO_ANSWERS = ['deny', 'no', 'n', 'reject'] as const;
