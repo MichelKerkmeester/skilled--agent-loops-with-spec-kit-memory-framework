@@ -10,6 +10,8 @@ import { createRequire } from 'node:module';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { INTAKE_PROVIDERS } from '../lib/event-adapters.js';
+import { DEFAULT_INTAKE_PORT } from '../lib/event-intake.js';
 import { setSecret } from '../lib/secrets.js';
 import { CHANNEL_BOTS_CLI, runBots, temporaryStateRoot } from './channel-support.js';
 import { cleanupTemp } from './support.js';
@@ -20,7 +22,11 @@ import { cleanupTemp } from './support.js';
  * A spawned CLI cannot be handed a signal or a port, so the listener cases
  * call this in process with a stream that collects what the verb printed.
  */
-const { runIntakeVerb } = createRequire(import.meta.url)(CHANNEL_BOTS_CLI) as {
+const {
+  runIntakeVerb,
+  DEFAULT_INTAKE_PORT: CLI_INTAKE_PORT,
+  INTAKE_PROVIDERS: CLI_INTAKE_PROVIDERS,
+} = createRequire(import.meta.url)(CHANNEL_BOTS_CLI) as {
   runIntakeVerb: (
     argv: string[],
     io: {
@@ -30,6 +36,8 @@ const { runIntakeVerb } = createRequire(import.meta.url)(CHANNEL_BOTS_CLI) as {
       port: number;
     },
   ) => Promise<number>;
+  DEFAULT_INTAKE_PORT: number;
+  INTAKE_PROVIDERS: string[];
 };
 
 afterEach(cleanupTemp);
@@ -46,6 +54,12 @@ async function listeningPort(read: () => string): Promise<number> {
 }
 
 describe('WF-09 bots intake listen', () => {
+  it('repeats the runtime\'s default port and providers, which the parser checks before the runtime loads', () => {
+    // The installed job passes no --port, so the CLI's copy is the port an installed listener binds.
+    expect(CLI_INTAKE_PORT).toBe(DEFAULT_INTAKE_PORT);
+    expect(CLI_INTAKE_PROVIDERS).toEqual([...INTAKE_PROVIDERS]);
+  });
+
   it('refuses every form inside a bot run before its own argument checks', () => {
     const world = temporaryStateRoot();
     const forms = [
