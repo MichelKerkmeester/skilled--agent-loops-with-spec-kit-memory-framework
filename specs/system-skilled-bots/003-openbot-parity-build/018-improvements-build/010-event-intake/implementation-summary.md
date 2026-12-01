@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Partial build of phase 10: the tasks open at the start are built and the surface tasks are parked."
+description: "Build of phase 10 up to the review: every task is built and Z2 to Z4 remain."
 trigger_phrases:
   - "event intake implementation summary"
 importance_tier: "normal"
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The tasks the hold table lets run at open are built: T000 to T004, T007 and the open briefs of T005. The parked briefs of T005 and T006, T008, Z1 and Z5 wait for 018.018 to merge or for the surface set. The 018 plan unit wrote this folder's docs on 2026-11-29.
+Every task is built: T000 to T008, Z1 and Z5. The briefs parked at open ran once 018.018 merged and once 009 handed this unit the surface set. Z2, Z3 and Z4 remain. The 018 plan unit wrote this folder's docs on 2026-11-29.
 
 ### Phase 10: event-intake
 
@@ -130,7 +130,21 @@ The coordinator merged 018.018 (`37c5629df9a`) into the worktree as `b60c56cd2d2
 The new test installs the job through the installer seams with a fake scheduler and a temp agents folder, with a planted secret in the vault. The value appears in no plist, install record or scheduler call. Choices the next briefs must keep:
 
 - The job runs `intake listen <provider> --repo <checkout> --skilled-tree <tree>` and passes no `--secret` or `--port`, so the parked `bots.cjs` verb must accept `--repo` and `--skilled-tree` and default the secret name to `<provider>-webhook` and the port to 47800.
-- `status.ts` counts every installed id that is not `drain` or `listen:<channel>` as a bot, so an `intake:<provider>` row would read as a bot there. 018.018's `daemon:` and `tunnel:` ids share that gap. `status.ts` is a surface file outside this unit's list, so this is handed to the surface turn.
+- `status.ts` counted every installed id that was not `drain` or `listen:<channel>` as a bot. The 009 merge closed the gap: `isBotId` now excludes intake ids, and `status.ts` and the `enable` and `disable` job path both call it. `07605625da7` proves it below.
+
+### Surface tasks built after the 009 merge
+
+The coordinator merged 009 (`7df3d5a1474`) into the worktree as `1d91fd48f0e`, with `isBotId` taking 009's exported form plus the intake exclusion. The surface briefs ran on Vibe `deepseek-flash`, four at once on disjoint files, then Z1 alone, and none failed.
+
+| Task | Commit | Proof |
+|------|--------|-------|
+| T006, the `bots.cjs` verb | `7adbea768ee` | V-005 prints `3` and S4 prints `5`. Turning the intake bar off fails the `WF-09 bots intake listen` child-bar case. The live case binds port 0 on loopback, answers `/healthz` and stops on abort |
+| An installed `intake:clickup` is never a bot | `07605625da7` | Dropping the intake clause from `isBotId` fails both new cases: status draws an `intake:clickup` bot row, and `bots enable intake:clickup` takes the bot path |
+| T008, contracts and `lib/README.md` | `4f3f72b0127` | `rg -c 'eventKey'` on records prints `3`, and the cli-json, refusals and README checks print counts |
+| Citation re-anchor in the contracts | `841a0029db7` | 92 citations into files this unit changed now match the code line they cited at `7df3d5a1474`, line for line |
+| The recipe gate counts six recipes | `354c88bf0c4` | `recipe-gate.vitest.ts` passes 24 tests |
+| Z5 | `0f83af80a9f` | `rg -c -F '[planned: event-intake]'` on both pages prints nothing. 138 citations in `ARCHITECTURE.md` re-anchored |
+| Z1 | `781cb440079` | The playbook validator prints `PASS`, `scenarios=58` and `violations=0` |
 
 ### Pre-review fixes
 
@@ -168,7 +182,7 @@ P1-4 parts 1 and 3 followed the operator's ruling Q050, "Amend D4, gate GitHub":
 | ClickUp's key is `<webhook_id>:<history_item_id>` | T001 reads GitHub's redelivery doc before the GitHub key is fixed |
 | The intake answers 2xx for a duplicate, a filtered event and a paused or disabled bot | None of the three is an error |
 | Prompt text goes through `renderEventFields` and the untrusted label | The label marks the event fields as untrusted |
-| `GET /healthz` answers 200 and `bots schedule install intake` reuses 007's kept-alive job | The `intake` job id is new, and 007's kept-alive job renderer renders it |
+| `GET /healthz` answers 200 and `bots schedule install intake:<provider>` reuses 007's kept-alive job | The `intake:<provider>` job id is new, and 007's kept-alive job renderer renders it |
 | A prune removes only markers of sources that sign a timestamp, older than `retention.seenMarkerDays` | ClickUp and GitHub sign no timestamp, so their markers stay. `github` may not join `EVENT_SOURCES` until its key includes a digest of the signed body (Q050) |
 <!-- /ANCHOR:decisions -->
 
@@ -182,6 +196,9 @@ P1-4 parts 1 and 3 followed the operator's ruling Q050, "Amend D4, gate GitHub":
 | Goal criteria and acceptance rows | Not run as a set. The surface tasks, the review and Z4 are still to come |
 | `suite-lock.sh <runtime> npm test`, at the surface stop | Exit 0, 62 files and 1107 tests passed after the pre-review fixes, against the base's 61 files and 1080 tests |
 | `npm run typecheck`, at the surface stop | Exit 0 |
+| `suite-lock.sh <runtime> npm test`, at the review stop | Exit 0, 66 files and 1203 tests passed |
+| `npm run typecheck`, at the review stop | Exit 0 |
+| Cargo | Not run. This unit changes no file in the crate |
 | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` | `PASS`, `scenarios=58`, `violations=0` |
 <!-- /ANCHOR:verification -->
 
