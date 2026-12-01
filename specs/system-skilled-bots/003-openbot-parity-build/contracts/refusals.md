@@ -262,7 +262,7 @@ The details read:
 - `skilled-tree-refused`: `<run folder reason>: <path>; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json`, or `skilled-tree-missing: <path>;` and the same fix when the path does not exist.
 - `runner-unresolved`: `<path> not found; run bots from a checkout that holds .skilled/bin/bots.cjs or pass --repo <checkout>`, or `<runtime folder> has no installed dependencies; run npm ci there`.
 
-The CLI resolves the tree from `--skilled-tree` first, then the `skilledTree` key in `bots/config.json`, then its default. [SOURCE: .skilled/bin/bots.cjs:601-605] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:233-236]
+The CLI resolves the tree from `--skilled-tree` first, then the `skilledTree` key in `bots/config.json`, then its default. [SOURCE: .skilled/bin/bots.cjs:601-605] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:245-250]
 
 ### 3.13 The declared workflows phase of the improvements build
 

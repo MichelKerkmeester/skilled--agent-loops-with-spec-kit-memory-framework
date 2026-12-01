@@ -201,7 +201,7 @@ A daemon or tunnel job runs one host tool, so its record pins that tool as `sign
 
 ## 5. REQUEST RECORD
 
-File: one JSON file per request under `<identity>/requests/<folder>/`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:51] The key list is closed and the drain quarantines a request that does not validate. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:84-98] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:250-251] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:258-264]
+File: one JSON file per request under `<identity>/requests/<folder>/`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:51] The key list is closed and the drain quarantines a request that does not validate. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:84-98] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:261-262] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:258-264]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
