@@ -323,11 +323,13 @@ export async function startIntake(options: IntakeOptions): Promise<Result<Intake
   const server = createServer((request: IncomingMessage, response: ServerResponse) => {
     const path = (request.url ?? '/').split('?')[0];
     const method = request.method ?? '';
+    // The log names only a route this listener serves, so no text the client chose reaches a log line.
+    const route = path === HEALTH_PATH || path === EVENT_PATH ? path : '-';
 
     // Every answer leaves by this one door, so a line is logged for each and no line can hold a header, a body or the secret.
     const reply = (answer: IntakeAnswer): void => {
       send(response, answer);
-      log(`intake: ${options.provider} ${method} ${path} ${answer.status} ${summary(answer)}`);
+      log(`intake: ${options.provider} ${method} ${route} ${answer.status} ${summary(answer)}`);
     };
 
     if (path === HEALTH_PATH) {

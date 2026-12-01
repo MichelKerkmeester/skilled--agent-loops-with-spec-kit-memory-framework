@@ -338,6 +338,9 @@ describe('WF-09 secret value stays out of every line', () => {
       await server.close();
     }
 
+    expect(lines).toContain('intake: clickup GET - 404 intake-not-found');
+    for (const entry of lines) expect(entry).not.toContain('/nope');
+
     for (const entry of [...lines, ...texts]) expect(entry).not.toContain(VALUE);
     expect(lines.some((line) => line.includes('listening on 127.0.0.1:'))).toBe(true);
   });
