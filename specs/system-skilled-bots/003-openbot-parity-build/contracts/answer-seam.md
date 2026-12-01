@@ -49,7 +49,7 @@ Every step runs inside `answerItem` unless its owner column says `bots.cjs` or a
 
 | Path | `status` | stdout of `bots answer` | Exit | Screen class |
 |------|----------|-------------------------|------|--------------|
-| A resume was queued | `enqueued` | `bots: item <id> answered; resume request <rid> enqueued` [SOURCE: .skilled/bin/bots.cjs:795-796] | 0 | `done` |
+| A resume was queued | `enqueued` | `bots: item <id> answered; resume request <rid> enqueued` [SOURCE: .skilled/bin/bots.cjs:805-806] | 0 | `done` |
 | The same answer again | `duplicate` | `bots: item <id> answered; resume request <rid> duplicate: already queued` | 0 | `done` |
 | A review kind settled it, or the no-resume option | `reviewed` | `bots: item <id> answered; <kind> review recorded` | 0 | `done` |
 | Any refusal | none | `bots: <reason>` or `bots: <reason>: <detail>` on stderr | 4, or 2 for step 1 | `gone` for `item-unknown`, `item-expired` and `item-answered-differently`, `refused` for the rest, as section 4.2 of the screen contract rules |

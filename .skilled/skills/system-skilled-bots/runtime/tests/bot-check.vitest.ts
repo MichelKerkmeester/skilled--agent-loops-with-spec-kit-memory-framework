@@ -315,6 +315,38 @@ describe('WF-08 workflow invariants', () => {
     expect(result.lines.some((line) => line.startsWith('FAIL:'))).toBe(false);
     expect(result.lines).toContain('PASS: workflow: bots/review-chain.workflow.yaml parses as review-chain with 2 step(s)');
     expect(result.lines.some((line) => line.startsWith('PASS: workflow-steps: bots/review-chain.workflow.yaml: '))).toBe(true);
+    expect(result.lines).toContain("PASS: workflow-chain: bots/review-chain.workflow.yaml: the drain follows 2 step(s) from sort under the step cap of 8, once an operator approves the file's sha256");
+  });
+
+  it('says the drain follows only eight steps of a nine-step workflow', () => {
+    const repo = copyFixture('workflow-clean');
+    const steps = ['what: sort the open issues nine times', 'steps:', '  - id: sort', '    bot: triage'];
+    for (let index = 2; index <= 9; index += 1) {
+      steps.push(`  - id: s${index}`, '    bot: triage', `    needs: [${index === 2 ? 'sort' : `s${index - 1}`}]`);
+    }
+    writeFileSync(join(repo, 'bots', 'review-chain.workflow.yaml'), `${steps.join('\n')}\n`);
+    const result = run(repo);
+    expect(result.status).toBe(0);
+    expect(result.lines).toContain('INFO: workflow-chain: bots/review-chain.workflow.yaml: the drain follows 8 of its 9 steps from sort and refuses the rest, because the step cap is 8');
+  });
+
+  it('says the drain starts no chain from a workflow whose first step needs another step', () => {
+    const repo = copyFixture('workflow-clean');
+    const path = join(repo, 'bots', 'review-chain.workflow.yaml');
+    const fixture = readFileSync(path, 'utf8');
+    const steps = [
+      'steps:',
+      '  - id: check',
+      '    bot: review',
+      '    precheck: "test -f notes/ready.md"',
+      '    needs: [sort]',
+      '  - id: sort',
+      '    bot: triage',
+    ];
+    writeFileSync(path, `${fixture.slice(0, fixture.indexOf('steps:'))}${steps.join('\n')}\n`);
+    const result = run(repo);
+    expect(result.status).toBe(0);
+    expect(result.lines).toContain('INFO: workflow-chain: bots/review-chain.workflow.yaml: the drain starts no chain from it, because its first step check needs another step');
   });
 
   it('fails a step naming a missing bot with a FAIL line and exit 1', () => {

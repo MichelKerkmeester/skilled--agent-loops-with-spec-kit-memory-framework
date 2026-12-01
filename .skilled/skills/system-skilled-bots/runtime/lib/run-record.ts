@@ -16,7 +16,7 @@ import { createRequire } from 'node:module';
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
 import { ALL_ACTION_KINDS } from './action-kind.js';
 import { IDENTITY_PATTERN } from './repo-config.js';
-import { ensureIdentityState, isSafeSegment, recordFile } from './state-root.js';
+import { ensureIdentityState, isSafeSegment, recordFile, writeGenerationStamp } from './state-root.js';
 
 import type { ActionKind } from './action-kind.js';
 import type { Budget } from './definition.js';
@@ -543,6 +543,38 @@ export function readRunRecord(stateRoot: string, identity: string, runId: string
   };
   const folder = record.evidence.runFolder;
   return { ok: true, value: { record, runFolder: { path: folder, present: existsSync(folder) } } };
+}
+
+/**
+ * Set the workflow group of one run's record: the declared workflow and the
+ * step of it that produced the run. The drain calls it on the runs it queued
+ * for a chain, because the runner writes the group as null. The record is read
+ * as written, so no other field changes, and the generation stamp advances so a
+ * status index sees the new group.
+ *
+ * @returns The record file path, or a refusal (`run-id-invalid`, `record-missing`, `record-unreadable`, a validation reason); nothing is written on a refusal.
+ */
+export function setRunWorkflow(stateRoot: string, identity: string, runId: string, workflow: RunWorkflow): Result<string> {
+  let path: string;
+  try {
+    path = recordFile(stateRoot, identity, runId);
+  } catch {
+    return { ok: false, reason: 'run-id-invalid' };
+  }
+  let raw: unknown;
+  try {
+    raw = JSON.parse(readFileSync(path, 'utf8'));
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code === 'ENOENT') return { ok: false, reason: 'record-missing' };
+    return { ok: false, reason: 'record-unreadable', detail: code ?? 'not valid JSON' };
+  }
+  const valid = validateRunRecord(raw);
+  if (!valid.ok) return valid;
+  const written = writeRunRecord(stateRoot, { ...valid.value, workflow: { workflowId: workflow.workflowId, step: workflow.step } });
+  if (!written.ok) return written;
+  writeGenerationStamp(stateRoot, identity);
+  return written;
 }
 
 /** A record's post-run causes, an empty list for a record written before the field. */

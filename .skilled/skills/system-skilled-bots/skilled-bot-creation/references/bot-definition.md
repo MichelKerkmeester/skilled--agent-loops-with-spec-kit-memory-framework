@@ -7,7 +7,7 @@ trigger_phrases:
   - "bot template fields"
 importance_tier: normal
 contextType: reference
-version: 1.0.13.0
+version: 1.0.15.0
 ---
 
 # Bot Definition: Writing a BOT.md
@@ -38,7 +38,7 @@ A consumer repository holds only `bots/`:
 | Path | Holds |
 |------|-------|
 | `bots/<id>/BOT.md` | One bot: YAML frontmatter and the standing instructions in the body |
-| `bots/<workflow-id>.workflow.yaml` | One workflow: what it is for, an optional event start and its steps, each naming a bot and the precheck that bot declares. No step starts a run |
+| `bots/<workflow-id>.workflow.yaml` | One workflow: what it is for, an optional event start and its steps, each naming a bot and the precheck that bot declares. Once an operator approves the file, the drain queues each next step |
 | `bots/config.json` | Repository-level settings, such as `identity` for a repository with no remote |
 
 Run folders and control state never live in the consumer checkout. The runtime keeps them under the user-level state root and the Skilled tree's gitignored state folder.
@@ -51,7 +51,7 @@ Copy `assets/bot-template.txt` at the hub root. The template's comments name eve
 
 A start in the `routine` block, or the `trigger` itself, may be an event start: `{kind: event, source, events, field}`. `source` is `clickup`, and any other source is refused `routine-event-source-unknown`. `events` lists one to twenty event type names, each a letter followed by letters, digits, `_`, `.`, `:` or `-`, and any other list is refused `trigger-events-invalid`. `field` is optional and names one dotted `path` into the event, of one to eight segments, whose value must `equals` a string, such as `history_items.0.after.status` equal to `code review`. A bad field is refused `trigger-field-invalid`. An event start renders no schedule, because the queue feeds it. `bots schedule install` refuses it `trigger-not-cron`, as it refuses every start that is not cron, unless the install grants full access, which records the grant and writes no job.
 
-A workflow file sits beside the bot folders as `bots/<workflow-id>.workflow.yaml`, and its id is the file name. It holds `what`, the workflow's purpose in prose, an optional `start`, which is one event start, and `steps`. Each step has an `id`, the `bot` it names, the `precheck` that bot's `BOT.md` declares, written exactly as there and left out when the bot declares none, and `needs`, the ids of the steps it waits for. No step starts a run: every start stays with the operator or a schedule, and `needs` is checked for unknown ids and cycles but drives nothing yet.
+A workflow file sits beside the bot folders as `bots/<workflow-id>.workflow.yaml`, and its id is the file name. It holds `what`, the workflow's purpose in prose, an optional `start`, which is one event start, and `steps`. Each step has an `id`, the `bot` it names, the `precheck` that bot's `BOT.md` declares, written exactly as there and left out when the bot declares none, and `needs`, the ids of the steps it waits for. A chain run starts only when the drain completes a queued run of the first step's bot, such as one from `bots enqueue`, a commit or an intake event. A `bots run` or a scheduled fire of that bot starts no chain. Once an operator approves the file with `bots workflow approve <workflow-id>`, which stores the file's sha256 under the state root, the drain queues each later step after every step it needs completed, at most 8 steps per chain run and each once. An edit to the file stops the chain until it is approved again, and no bot run can approve one.
 
 `apps` names the connector servers the run may reach, by `manual_call_templates[].name` from the checkout's `.utcp_config.json`. Omit it and the run reaches no server. A name the config does not hold is refused `apps-unknown-server` by the checker and `apps-refused` by the run, never dropped. The field narrows a run with its own worktree: a shared run's child reads the repository config through the project pin, so a shared bot that declares `apps` is refused `apps-unenforceable` and a shared bot that declares none still reaches every server.
 

@@ -9,11 +9,12 @@
 // runner and installer use: the definition parser, the config reader, the
 // identity resolver, the executor bounds, the cron translator, the routine
 // floor, the label grammar, the worktree shared-path resolver, the
-// delivery channel list, the apps resolver, the skills loader and the
-// workflow file reader.
+// delivery channel list, the apps resolver, the skills loader, the workflow
+// file reader and the declared chain planner.
 // It restates no field rule, so it cannot pass a file the runtime would
-// refuse. Workflow files, `bots/<workflow-id>.workflow.yaml`, are checked the
-// same way and print under `workflow.<reason>`. It only reads.
+// refuse. Workflow files, `bots/<workflow-id>.workflow.yaml`, are checked
+// the same way and print under `workflow.<reason>`, and a `workflow-chain`
+// line says how the drain follows each one as a chain. It only reads.
 //
 // Usage:
 //   node bot-check.cjs <checkout-root> [--strict]
@@ -121,7 +122,7 @@ async function loadRuntime() {
   const loader = register({ namespace: 'bot-check' });
   const lib = (name) => loader.import(join(RUNTIME_DIR, 'lib', `${name}.ts`), __filename);
   try {
-    const [definition, repoConfig, identity, translator, label, isolation, delivery, posture, routine, slotAccounting, apps, skills, workflow, stateRoot] = await Promise.all([
+    const [definition, repoConfig, identity, translator, label, isolation, delivery, posture, routine, slotAccounting, apps, skills, workflow, chain, stateRoot] = await Promise.all([
       lib('definition'),
       lib('repo-config'),
       lib('identity'),
@@ -135,9 +136,10 @@ async function loadRuntime() {
       lib('apps'),
       lib('skills'),
       lib('workflow'),
+      lib('chain'),
       lib('state-root'),
     ]);
-    return { definition, repoConfig, identity, translator, label, isolation, delivery, posture, routine, slotAccounting, apps, skills, workflow, stateRoot };
+    return { definition, repoConfig, identity, translator, label, isolation, delivery, posture, routine, slotAccounting, apps, skills, workflow, chain, stateRoot };
   } finally {
     await loader.unregister();
   }
@@ -198,6 +200,17 @@ async function runCheck(checkoutRoot, options = {}) {
       const findings = runtime.workflow.checkWorkflowSteps(parsed.value, knownBots);
       for (const finding of findings) fail(`workflow.${finding.reason}`, `${shown}: ${finding.detail}`);
       if (findings.length === 0) pass('workflow-steps', `${shown}: every step names a parsed bot and the precheck it declares`);
+      // The drain starts a chain run when the first step completes and follows it under the step cap.
+      const steps = parsed.value.steps;
+      const start = runtime.chain.chainStartStep(parsed.value);
+      const cap = runtime.chain.CHAIN_STEP_CAP;
+      if (start === null) {
+        info('workflow-chain', `${shown}: the drain starts no chain from it, because its first step ${steps[0].id} needs another step`);
+      } else if (steps.length > cap) {
+        info('workflow-chain', `${shown}: the drain follows ${cap} of its ${steps.length} steps from ${start.id} and refuses the rest, because the step cap is ${cap}`);
+      } else {
+        pass('workflow-chain', `${shown}: the drain follows ${steps.length} step(s) from ${start.id} under the step cap of ${cap}, once an operator approves the file's sha256`);
+      }
     }
   };
 
