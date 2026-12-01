@@ -106,9 +106,26 @@ Open items for the surface set and the review:
 
 - `.skilled/crates/bots-tui/README.md`, `tests/answer_flow/README.md` and `tests/chat/README.md` still describe the old palette, paste rule and test lists. T007 and Z1 own them.
 - `skilled-bot-status/references/terminal-screen.md`, `USER-GUIDE.md` and the 003 and 010 key-map files still print the old footer labels. Z1 owns them.
-- The "Palette and help, filtered" frame in `design/mockups.md` still draws the old filter line and entries. Only footer lines were in scope.
-- `Ctrl+L` and the resume after `Ctrl+Z` call ratatui's `Terminal::clear`, which asks the terminal for its cursor position first. A terminal that never answers leaves the repaint undone. The pseudo-terminal test answers the request as a real terminal does.
 - With a wrapped draft whose drawn row is exactly full, the composer hides the terminal cursor, as it did before the caret.
+- `tests/panes/support.rs` keeps a `PANE_FRAMES` list of 16 headings that no code reads, and it does not name the redrawn filtered menu frame.
+
+### Pre-review fixes
+
+The Opus high pre-review (Q049) returned revise with 3 P1 and 6 P2 findings. Each was fixed in its own commit, and each code fix has a test that fails when the fix is undone:
+
+| Finding | Commit | Revert proof |
+|---------|--------|--------------|
+| P1 `Ctrl+Z` stopped the screen alone and froze a session leader | `a9312c6898e` | `raise` in place of the group stop fails `ui_32_ctrl_z_stops_a_launcher_parent_with_the_screen`. The old `SIGSTOP` branch fails `ui_32_an_orphaned_screen_keeps_running_after_ctrl_z` |
+| P1 `run` held the worker under the 30 second write deadline | `f8cf5a5a60a` | A deadline on the unbounded call fails `io_12_run_outlives_the_write_deadline`. Routing `run` through the worker fails `io_12_a_read_behind_a_run_is_answered_first` |
+| P1 a drill-in under a hidden filter opened another bot's prompt | `18c1bc1ed4b` | Removing the two filter clears fails `io_25_drill_under_an_inbox_filter_opens_its_own_item` and `io_25_drill_from_a_routine_clears_the_activity_filter` |
+| P2 the repaint asked the terminal for its cursor | `6fc0e859087` | `Terminal::clear` in place of the repaint fails `ui_32_a_terminal_that_never_answers_still_gets_its_frame_back` |
+| P2 a resume lost the terminal title | `10ab712f8db` | Removing the title write fails `ui_32_ctrl_z_stops_the_screen_and_a_continue_redraws_it` |
+| P2 a confirm sent while its line was clipped | `c071fd5e782` | Removing the fit guard fails `io_12_a_confirm_line_that_does_not_fit_sends_nothing`. An unwrapped panel line fails `io_12_a_long_confirm_line_wraps_in_the_full_panel` |
+| P2 the list read's refusal and lenient payload had no test | `a63fe0f6685` | Dropping the status line fails `io_33_a_refused_list_draws_its_line`. Dropping either payload default fails `io_33_chat_list_tolerates_missing_and_unknown_keys` |
+| P2 the filtered menu frame drew the old palette | `8352d6c3245` | The old frame fails `palette_filtered_80x24` and `palette_filtered_120x40` |
+| P2 the Files Changed rows read Planned | `d1595c383f5` | Doc only |
+
+The first four fixes ran on cli-pi. After Vibe got budget back, the rest ran on Vibe `deepseek-flash`. Two follow-up briefs added a test the first brief left out: the launcher parent case and the payload with no conversations key.
 
 ### Deviations
 
@@ -143,9 +160,9 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Check | Result |
 |-------|--------|
 | Crate wave rows, run with the `ct` helper of tasks.md on `e911977d28e` | `io_12_` 3, `io_12_read` 1, `io_12_confirm_y` 1, `io_25_` 2, `io_25_refresh` 1, `io_25_drill` 1, `io_30_` 1, `io_33_` 3, `ui_02_` 1, `ui_07_` 1, `ui_17_` 1, `ui_09_` 1, `ui_26_` 1, `ui_27_` 2, `ui_32_` 2, `ui_20_` 2, `ui_15_` 1, `ui_18_` 1, `ui_19_` 2 |
-| `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` through `suite-lock.sh` | Exit 0, 10 suites ok: lib 168, answer_flow 37, chat 77, cli_client 15, end_to_end 5, panes 67, pty_smoke 5, render_keys 53. Baseline on `c5b604803a4`: lib 159, answer_flow 35, chat 61, cli_client 9, end_to_end 4, panes 58, pty_smoke 3, render_keys 23 |
+| `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` through `suite-lock.sh` | Exit 0, 10 suites ok after the pre-review fixes: lib 171, answer_flow 37, chat 77, cli_client 17, end_to_end 5, panes 69, pty_smoke 8, render_keys 57. Baseline on `c5b604803a4`: lib 159, answer_flow 35, chat 61, cli_client 9, end_to_end 4, panes 58, pty_smoke 3, render_keys 23 |
 | `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D warnings` | Both exit 0 |
-| `npm test` through `suite-lock.sh` and `npm run typecheck` | 60 files and 1035 tests pass, typecheck exits 0, the same as the baseline on `c5b604803a4` |
+| `npm test` through `suite-lock.sh` and `npm run typecheck` | 61 files and 1083 tests pass after the merge of `384f58ee723`, typecheck exits 0. The baseline on `c5b604803a4` was 60 files and 1035 tests, and the new tests came in with that merge |
 | Both design mockup pairs, crate copy against packet copy | `diff` prints nothing for either pair |
 | Revert proof per commit | Each crate commit was checked by undoing its core line in place and running its row filter, which failed, then restoring the file |
 | Remaining goal criteria and acceptance rows | Not run yet. T002's `bots.cjs` brief, T007, Z1, Z5 and the Z2 review wait for the surface set |
