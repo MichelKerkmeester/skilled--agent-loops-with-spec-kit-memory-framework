@@ -237,12 +237,14 @@ export function readConfigObject(checkoutRoot: string): Result<Record<string, un
  * The identity a repository with no remote is offered.
  *
  * A repository with no remote still needs an owner/name that IDENTITY_PATTERN
- * accepts, and the folder name is the one name it already has. Every character
- * the pattern rejects becomes a dash, and a name that leaves nothing usable
- * falls back to `repo`, so the proposal is always writable.
+ * accepts, and the folder name is the one name it already has. The folder name
+ * alone collides across repositories, so a short digest of the real path keeps
+ * each one apart while the name stays readable. Every character the pattern
+ * rejects becomes a dash, and a name that leaves nothing usable falls back to
+ * `repo`, so the proposal is always writable.
  *
  * @param checkoutRoot - The repository checkout to name.
- * @returns A `local/<name>` identity.
+ * @returns A `local/<name>-<digest>` identity.
  */
 export function proposedIdentity(checkoutRoot: string): string {
   let real: string;
@@ -253,7 +255,7 @@ export function proposedIdentity(checkoutRoot: string): string {
   }
   const cleaned = basename(real).replace(/[^A-Za-z0-9._-]/g, '-');
   const name = cleaned === '' || /^\.+$/.test(cleaned) ? 'repo' : cleaned;
-  return `local/${name}`;
+  return `local/${name}-${sha256(real).slice(0, 8)}`;
 }
 
 /**

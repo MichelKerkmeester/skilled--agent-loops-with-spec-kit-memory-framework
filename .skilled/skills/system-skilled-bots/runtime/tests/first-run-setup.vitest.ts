@@ -8,6 +8,7 @@
 // The answer rule is the CLI's own confirmChange rather than a copy of it, so
 // a case proves the yes setup waits for is the shipped one.
 
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -208,6 +209,22 @@ describe('FS-03 config is shown and written only after yes', () => {
     expect(entry?.files).toEqual([{ path: CONFIG_FILE, sha256: sha256(text) }]);
 
     expect(run.lines).toContain(`bots: ${CONFIG_FILE} will read:`);
+  });
+
+  it('two remote-less repos with the same folder name get different identities', () => {
+    const a = join(tempDir('bots-a-'), 'app');
+    const b = join(tempDir('bots-b-'), 'app');
+    for (const dir of [a, b]) {
+      mkdirSync(dir);
+      execFileSync('git', ['-C', dir, 'init', '-q']);
+    }
+
+    expect(proposedIdentity(a)).not.toBe(proposedIdentity(b));
+    for (const dir of [a, b]) expect(proposedIdentity(dir)).toMatch(/^local\/app-[0-9a-f]{8}$/);
+    expect(firstRunIdentity({ checkoutRoot: a, env: isolatedEnv() })).toEqual({
+      ok: true,
+      value: { identity: proposedIdentity(a), write: true },
+    });
   });
 
   it('a repo whose origin resolves gets no identity key', async () => {
