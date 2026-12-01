@@ -13,7 +13,7 @@ use std::io::{Read as _, Write as _};
 use std::os::fd::{FromRawFd, OwnedFd, RawFd};
 use std::os::unix::process::CommandExt as _;
 use std::path::Path;
-use std::process::{Child, Command, Stdio};
+use std::process::{Child, Command, ExitStatus, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -1061,4 +1061,282 @@ fn version_exits_cleanly_when_the_reader_is_gone() {
         .expect("the version request runs");
 
     assert_eq!(status.code(), Some(0), "the version request exits cleanly");
+}
+
+/// How long the screen may take to quit after its terminal hangs up or a signal arrives.
+const HANGUP_LIMIT: Duration = Duration::from_secs(3);
+
+/// A screen running on a pseudo-terminal whose master one holder thread owns alone.
+struct HeldScreen {
+    /// The child the test drives.
+    running: Running,
+    /// Everything the terminal wrote.
+    output: Arc<Mutex<Vec<u8>>>,
+    /// Set when the test wants the holder to end, which closes the master.
+    stop: Arc<AtomicBool>,
+    /// The thread that owns the master and answers the screen's cursor requests.
+    holder: std::thread::JoinHandle<()>,
+}
+
+/// Starts the screen on a pseudo-terminal over the fixture CLI and returns what drives it.
+///
+/// The master has one holder and no other copy, so ending the holder thread hangs the terminal
+/// up the way a closed terminal does. The temp folder, the shim, the pseudo-terminal and the
+/// holder thread are all set up here, so a test only waits for a frame and then hangs up.
+///
+/// `stderr_on_terminal` puts stderr on the pseudo-terminal too, so a case can prove nothing
+/// written on the way out panics on the hung-up terminal.
+fn start_held_screen(dir: &Path, stderr_on_terminal: bool) -> HeldScreen {
+    let tree = dir.join("tree");
+    let repo = dir.join("repo");
+    std::fs::create_dir_all(&repo).expect("the repo folder is created");
+    let log = dir.join("argv.log");
+    write_shim(&tree.join(".skilled/bin/bots.cjs"), &log);
+
+    let (master, slave) = open_pty();
+    // The master must have one holder only, so no child may inherit a copy that would keep the
+    // terminal from hanging up when the holder closes it.
+    // SAFETY: `master` is the descriptor `open_pty` just returned and `F_SETFD` only sets its
+    // close-on-exec flag.
+    let flagged = unsafe { libc::fcntl(master, libc::F_SETFD, libc::FD_CLOEXEC) };
+    assert_eq!(
+        flagged,
+        0,
+        "setting close-on-exec on the pseudo-terminal master failed: {}",
+        std::io::Error::last_os_error()
+    );
+    set_size(slave);
+
+    let mut command = Command::new(env!("CARGO_BIN_EXE_bots-ui"));
+    command.arg("--repo").arg(&repo);
+    command.arg("--skilled-tree").arg(&tree);
+    command.stdin(slave_stdio(slave));
+    command.stdout(slave_stdio(slave));
+    // Stderr is not the terminal unless a case asks for it, so a write on the way out cannot
+    // panic on the hung-up terminal and change the exit code a case reads.
+    if stderr_on_terminal {
+        command.stderr(slave_stdio(slave));
+    } else {
+        command.stderr(Stdio::null());
+    }
+    // SAFETY: the closure runs in the child between `fork` and `exec`, and it only makes the
+    // two async-signal-safe calls that give the child the slave as its controlling terminal.
+    unsafe {
+        command.pre_exec(|| {
+            if libc::setsid() < 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            if libc::ioctl(0, libc::TIOCSCTTY as _, 0) < 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            Ok(())
+        });
+    }
+    let child = command.spawn().expect("the screen starts");
+    let running = Running { child };
+    // SAFETY: `slave` is the parent's own copy and the child holds its own duplicates, so
+    // closing it here only lets the master read end when the child exits.
+    unsafe {
+        libc::close(slave);
+    }
+
+    let output = Arc::new(Mutex::new(Vec::new()));
+    let stop = Arc::new(AtomicBool::new(false));
+    // SAFETY: `master` is the descriptor `open_pty` returned and the holder thread is its only
+    // owner.
+    let mut file = unsafe { File::from_raw_fd(master) };
+    let holder = {
+        let output = Arc::clone(&output);
+        let stop = Arc::clone(&stop);
+        std::thread::spawn(move || {
+            let mut chunk = [0u8; 4096];
+            let mut answered = 0usize;
+            'holder: loop {
+                if stop.load(Ordering::SeqCst) {
+                    break;
+                }
+                let mut polled = libc::pollfd {
+                    fd: master,
+                    events: libc::POLLIN,
+                    revents: 0,
+                };
+                // SAFETY: `polled` is one live `pollfd` and the call reads and writes only it.
+                let ready = unsafe { libc::poll(&mut polled, 1, 50) };
+                if ready < 0 {
+                    break;
+                }
+                if polled.revents != 0 {
+                    match file.read(&mut chunk) {
+                        Ok(0) => break,
+                        Ok(read) => {
+                            let mut bytes = output
+                                .lock()
+                                .unwrap_or_else(|poisoned| poisoned.into_inner());
+                            bytes.extend_from_slice(&chunk[..read]);
+                        }
+                        Err(_) => break,
+                    }
+                }
+                let requests = {
+                    let bytes = output
+                        .lock()
+                        .unwrap_or_else(|poisoned| poisoned.into_inner());
+                    count(&bytes, b"\x1b[6n")
+                };
+                while answered < requests {
+                    if file.write_all(b"\x1b[1;1R").is_err() || file.flush().is_err() {
+                        break 'holder;
+                    }
+                    answered += 1;
+                }
+            }
+        })
+    };
+
+    HeldScreen {
+        running,
+        output,
+        stop,
+        holder,
+    }
+}
+
+/// Waits until the screen exits, and returns its status, or `None` when `limit` passes first.
+fn wait_exit(running: &mut Running, limit: Duration) -> Option<ExitStatus> {
+    let started = Instant::now();
+    loop {
+        match running.child.try_wait() {
+            Ok(Some(status)) => return Some(status),
+            Ok(None) => {}
+            Err(error) => panic!("waiting for the screen failed: {error}"),
+        }
+        if started.elapsed() >= limit {
+            return None;
+        }
+        std::thread::sleep(POLL);
+    }
+}
+
+/// Kills the screen and fails the test, so the test never leaves a spinning screen behind and
+/// never hangs the suite.
+fn kill_and_fail(running: &mut Running, what: &str) -> ! {
+    // SAFETY: `running.child.id()` is the pid of the child this test spawned and `SIGKILL` only
+    // ends that process.
+    unsafe {
+        libc::kill(running.child.id() as libc::pid_t, libc::SIGKILL);
+    }
+    let _ = running.child.wait();
+    panic!("the screen was still running {HANGUP_LIMIT:?} after {what} and was killed");
+}
+
+/// Proves the screen quits by itself within three seconds once its terminal hangs up, with no
+/// SIGTERM needed.
+#[test]
+fn hangup_the_screen_exits_when_its_terminal_hangs_up() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-hangup-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut held = start_held_screen(&dir, false);
+
+    // The banner's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "pending approval", Duration::from_secs(15));
+
+    // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
+    // terminal, and the next poll is five seconds away.
+    std::thread::sleep(Duration::from_secs(1));
+
+    // The holder owned the only copy of the master, so ending it closes the master and the
+    // kernel hangs the terminal up.
+    held.stop.store(true, Ordering::SeqCst);
+    held.holder.join().expect("the holder thread ends");
+
+    let Some(status) = wait_exit(&mut held.running, HANGUP_LIMIT) else {
+        kill_and_fail(&mut held.running, "its terminal hung up")
+    };
+    assert_eq!(
+        status.code(),
+        Some(128 + libc::SIGHUP),
+        "the screen quits through the hang-up signal"
+    );
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Proves a SIGTERM still ends the screen while its terminal stays open.
+#[test]
+fn hangup_a_sigterm_with_the_terminal_open_still_ends_the_screen() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-sigterm-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut held = start_held_screen(&dir, false);
+
+    // The banner's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "pending approval", Duration::from_secs(15));
+
+    // SAFETY: `held.running.child.id()` is the pid of the child this test spawned and `SIGTERM`
+    // only asks that process to end.
+    let sent = unsafe { libc::kill(held.running.child.id() as libc::pid_t, libc::SIGTERM) };
+    assert_eq!(
+        sent,
+        0,
+        "the SIGTERM is sent: {}",
+        std::io::Error::last_os_error()
+    );
+
+    let Some(status) = wait_exit(&mut held.running, HANGUP_LIMIT) else {
+        kill_and_fail(&mut held.running, "a SIGTERM")
+    };
+    assert_eq!(
+        status.code(),
+        Some(128 + libc::SIGTERM),
+        "the screen quits with the signal's code"
+    );
+
+    held.stop.store(true, Ordering::SeqCst);
+    held.holder.join().expect("the holder thread ends");
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Proves a hang-up still ends the screen with the hang-up signal's code when stderr is the
+/// hung-up terminal too, so no write on the way out panics and turns the code into 101.
+#[test]
+fn hangup_with_stderr_on_the_terminal_still_quits_with_the_hangup_code() {
+    let dir =
+        std::env::temp_dir().join(format!("bots-tui-pty-hangup-stderr-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut held = start_held_screen(&dir, true);
+
+    // The banner's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "pending approval", Duration::from_secs(15));
+
+    // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
+    // terminal, and the next poll is five seconds away.
+    std::thread::sleep(Duration::from_secs(1));
+
+    // The holder owned the only copy of the master, so ending it closes the master and the
+    // kernel hangs the terminal up.
+    held.stop.store(true, Ordering::SeqCst);
+    held.holder.join().expect("the holder thread ends");
+
+    let Some(status) = wait_exit(&mut held.running, HANGUP_LIMIT) else {
+        kill_and_fail(&mut held.running, "its terminal hung up")
+    };
+    assert_eq!(
+        status.code(),
+        Some(128 + libc::SIGHUP),
+        "the screen quits through the hang-up signal, not through a panic on the dead terminal"
+    );
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }

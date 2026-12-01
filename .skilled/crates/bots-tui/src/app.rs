@@ -303,9 +303,15 @@ pub fn run<B: Backend>(
         return 1;
     }
     loop {
-        let msg = match app.rx.recv() {
+        // A hung-up terminal can leave the input thread stuck inside its read, so the loop wakes
+        // on its own and takes a pending termination signal itself.
+        let msg = match app.rx.recv_timeout(Duration::from_millis(250)) {
             Ok(msg) => msg,
-            Err(_) => {
+            Err(mpsc::RecvTimeoutError::Timeout) => match crate::event::signal_message() {
+                Some(msg) => msg,
+                None => continue,
+            },
+            Err(mpsc::RecvTimeoutError::Disconnected) => {
                 app.shutdown();
                 return 1;
             }
@@ -351,6 +357,11 @@ mod tests {
 
     #[test]
     fn closed_input_writes_nothing() {
+        // The main loop reads the process-wide signal flag, so it must not run
+        // beside a test that raises one.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
         let dir = test_dir("closed-input-writes-nothing");
         let log = dir.join("argv.log");
         let program = test_program(&log, "ok");
@@ -443,6 +454,11 @@ mod tests {
 
     #[test]
     fn run_returns_the_quit_code() {
+        // The main loop reads the process-wide signal flag, so it must not run
+        // beside a test that raises one.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
         let dir = test_dir("run-returns-the-quit-code");
         let log = dir.join("argv.log");
 

@@ -220,6 +220,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-020 | IO-25 | `r` on Activity refreshes the visible tab at once, as 009's approved delta binds it (Q040) | `ct io_25_refresh` prints at least `1`. It fails today, because no `io_25_refresh` test exists |
 | REQ-021 | IO-25 | `Enter` on a selected Activity or Routines row drills into that row, as 009's approved delta binds it (Q040) | `ct io_25_drill` prints at least `1`. It fails today, because no `io_25_drill` test exists |
 | REQ-022 | IO-12 | `y` on a shown menu confirm line sends the command as a second `Enter` does, as 009's approved delta binds it (Q040) | `ct io_12_confirm_y` prints at least `1`. It fails today, because no `io_12_confirm_y` test exists |
+| REQ-023 | Follow-up | The screen exits within 3 s when its terminal hangs up, and a SIGTERM after a hang-up is not needed. A SIGTERM with the terminal open still ends it. Added after the merge as a post-merge follow-up | `ct hangup_` prints at least `1` |
 
 ### P1 - Required (complete OR user-approved deferral)
 
