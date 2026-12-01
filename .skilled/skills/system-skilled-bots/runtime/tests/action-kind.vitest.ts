@@ -17,6 +17,7 @@ import {
   ALL_ACTION_KINDS,
   classifyAction,
   clipAction,
+  matchedKinds,
   stricterKind,
   wordKind,
 } from '../lib/action-kind.js';
@@ -103,5 +104,11 @@ describe('the words alone', () => {
     expect(wordKind('Post the release notes to the blog? [ACTION: send]')).toBe('post');
     expect(wordKind('Run the database migration on production now? [ACTION: send]')).toBe('other');
     expect(wordKind('Pay the invoice')).toBe('pay');
+  });
+
+  it('names every kind a question asks for, in the ladder order', () => {
+    expect(matchedKinds('Pay the invoice and delete the customer account?')).toEqual(['pay', 'delete']);
+    expect(matchedKinds('Pay the invoice? [ACTION: delete]')).toEqual(['pay']);
+    expect(matchedKinds('Which branch?')).toEqual([]);
   });
 });

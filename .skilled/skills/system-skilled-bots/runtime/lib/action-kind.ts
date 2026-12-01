@@ -95,6 +95,19 @@ export function stricterKind(a: ActionKind, b: ActionKind): ActionKind {
 }
 
 /**
+ * Every kind whose word list the question's own words match, in the ladder's
+ * order, with every declaration token stripped. A question that names two
+ * kinds asks for two actions, so a reader can tell it from one that names one.
+ *
+ * @param question - The question as the bot parked it, declaration tokens included.
+ * @returns The matching kinds, empty when no word list matches.
+ */
+export function matchedKinds(question: string): ActionKind[] {
+  const text = question.replace(ACTION_TOKEN, ' ').toLowerCase();
+  return ACTION_KINDS.filter((kind) => (ACTION_PATTERNS.get(kind) ?? []).some((pattern) => pattern.test(text)));
+}
+
+/**
  * The kind the question's own words name, with every declaration token
  * stripped, so a reader can tell a kind the words reached from one only the
  * bot's declaration reached.
@@ -103,11 +116,7 @@ export function stricterKind(a: ActionKind, b: ActionKind): ActionKind {
  * @returns The first kind whose word list matches, or `other` when none does.
  */
 export function wordKind(question: string): ActionKind {
-  const text = question.replace(ACTION_TOKEN, ' ').toLowerCase();
-  const found = ACTION_KINDS.find((kind) =>
-    (ACTION_PATTERNS.get(kind) ?? []).some((pattern) => pattern.test(text)),
-  );
-  return found ?? ACTION_KIND_FALLBACK;
+  return matchedKinds(question)[0] ?? ACTION_KIND_FALLBACK;
 }
 
 /**

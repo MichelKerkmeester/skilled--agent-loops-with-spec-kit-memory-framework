@@ -43,6 +43,7 @@ _memory:
 | **Scope** | One bot and one action kind, for any target. The operator's answer was "Bot + kind, with expiry" (Q040) |
 | **Cap** | Every grant carries an expiry of 1 to 24 hours, and there is no grant without one. The 24-hour cap is the orchestrator's default, not the operator's, so it is revisable in this record |
 | **Defaults** | `bots answer <item-id> <text> --scope always --expires <hours>` gives a grant. `bots grants list [--json]` lists live grants and `bots grants revoke <grant-id>` revokes one, and both are refused inside a bot run. The refusals are `grant-expiry-required` and `grant-expiry-over-cap`. A grant on the kind `other` is refused `grant-kind-too-wide` (Q057). The screen's grant row asks for one hour, the shortest grant, so `GRANT_HOURS` is 1. The approval prompt offers the grant as row 2 of its numbered list, naming the kind, the bot and the expiry, and row 2 opens a confirm line with no letter key. These are the orchestrator's defaults, revisable in this record |
+| **One kind only** | A grant answers a question only when the question's own words, with every declaration token stripped, name exactly one kind, and that kind is the granted one. A question that names two kinds goes to the operator as a normal needs-you item, and so does a kind only the bot's `[ACTION: <kind>]` declaration reached. The operator ruled "Exactly one kind (Recommended)" on the Z2 round one finding about mixed questions. The declaration rule is the coordinator's ruling on the finding about declared kinds, which composes with it |
 
 ---
 
@@ -101,6 +102,9 @@ The operator answered the IO-31 question "how wide is a standing grant?" with "B
 | Risk | Impact | Mitigation |
 |------|--------|------------|
 | A grant outlives the operator's intent | M | The 24-hour cap, and `bots grants revoke` |
+| A question that names a second kind is approved under a grant on the first | H | A grant answers only a question whose own words name exactly one kind, the granted one |
+| A bot's declaration lifts a question the words do not place into a granted kind | H | The words alone must name the granted kind, so a declaration raises the item's kind and never earns a grant |
+| The resume chain has no bound: a resumed run that asks the same kind again is answered again, one more run per drain pass | M | The chain ends with the grant, at most 24 hours after it was given, and `bots grants revoke` ends it at once. The Z2 round one review ruled this no finding and asked that it be recorded here |
 <!-- /ANCHOR:adr-001-consequences -->
 
 ---
@@ -141,6 +145,7 @@ The operator answered the IO-31 question "how wide is a standing grant?" with "B
 |----|---------|-----|------------|------------|
 | ADR-001 | One bot and one action kind for any target, and every grant expires (Q040) | The operator answered "Bot + kind, with expiry" through AskUserQuestion on 2026-11-29 | `006-approval-grants/spec.md:204` and its `grant-scope-unsupported` refusal | D2, D3, D4 and REQ-003 to REQ-009 |
 | Q051 | A confirm on a skill proposal whose name already holds a skill refuses `skill-exists` before anything is written. The item stays open, so a reject still settles it. Replacing a skill is not built | The 2026-12-01 pre-review found that a confirm on `Propose skill sk-code?` replaced the hub's SKILL.md with no copy kept, while the question never said replace. The operator ruled "Refuse existing names." The parent record adds Q051 when this unit merges | The install branch that overwrote an existing SKILL.md, an amendment to D1 | D1, REQ-001 and the `skill-exists` refusal in `answer.ts` |
+| One kind only | A standing grant answers only a question whose own words name exactly one kind, the granted kind. A question naming two kinds, or a kind only the bot's declaration reached, goes to the operator | The Z2 round one review found that a `pay` grant approved `Pay the invoice and delete the customer account?`, and that a `send` declaration let a `send` grant approve a question the words did not place. The operator ruled "Exactly one kind (Recommended)" for the first, and the coordinator ruled that the second composes with it. The parent record gives it an id when this unit merges | A grant answering every question its kind was classified as, an amendment to D3 | D3 and the runner's grant check |
 | Q057 | A standing grant may not name the kind `other`. `writeStandingGrant` refuses it `grant-kind-too-wide`, the ladder never treats `other` as granted and the screen draws no grant row for it | The 2026-12-01 pre-review found that a grant on `other` approves every question the word lists cannot place. The operator ruled "Refuse grants on 'other' (Recommended)". The parent record adds Q057 when this unit merges | A grant on any of the seven kinds, an amendment to D3 | D3, D4 and the `grant-kind-too-wide` refusal in `state-root.ts` |
 <!-- /ANCHOR:operator-decisions -->
 
@@ -201,5 +206,22 @@ Not passed to this record
 Answer:
 ```text
 Refuse grants on 'other' (Recommended)
+```
+### One kind only
+<!-- source: the operator's AskUserQuestion answer of 2026-12-01 on the Z2 round one finding about a question that names two kinds, passed in the coordinator's message to this unit's orchestrator. The question paraphrases the finding and the full option list was not passed to this record -->
+
+Question:
+```text
+A live pay grant approved "Pay the invoice and delete the customer account?". When should a grant answer a question that names more than one kind?
+```
+
+Options:
+```text
+Not passed to this record
+```
+
+Answer:
+```text
+Exactly one kind (Recommended)
 ```
 <!-- /ANCHOR:operator-answers-verbatim -->
