@@ -22,13 +22,15 @@ import { identityKey } from '../lib/identity.js';
 import { detectSkilledTree } from '../lib/installer.js';
 import { buildListenLabel } from '../lib/label.js';
 import { parseLaunchctlPrint, printLabel } from '../lib/launchctl-print.js';
+import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { writeRunRecord } from '../lib/run-record.js';
 import { identityStatePaths, installFile, needsYouFile, registerRoot, runRoot, statusIndexFile, writeGenerationStamp } from '../lib/state-root.js';
 import { checkPath, formatStatus, routineNextFire, statusReport, unregisterIdentity } from '../lib/status.js';
 import { rebuildIndex } from '../lib/status-index.js';
 import { setSwitch } from '../lib/switches.js';
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
-import { BOTS_CLI, filesUnder } from './runner-support.js';
+import { drain } from './queue-support.js';
+import { BOTS_CLI, botWorld, filesUnder, IDENTITY } from './runner-support.js';
 import { fakeInstall, linkedCheckout, printOutput, skilledTreeWithRunner, statusCheckout, statusWorld, writeRecord, writeStatusItem } from './status-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
@@ -343,7 +345,7 @@ describe('unregister', () => {
     rebuild(world);
     expect(bots(report(world))).toHaveLength(1);
     const filesBefore = filesUnder(world.stateRoot).sort();
-    expect(unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool' })).toEqual({ ok: true, value: { identity: 'acme/tool', createdFile: false } });
+    expect(unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams })).toEqual({ ok: true, value: { identity: 'acme/tool', createdFile: false, hidden: 1 } });
     expect(report(world).rows).toEqual([]);
     expect(bot(report(world, { includeRetired: true }), 'acme/tool', 'nightly')).toMatchObject({ state: 'retired' });
     expect(filesUnder(world.stateRoot).sort()).toEqual(filesBefore);
@@ -565,6 +567,7 @@ describe('working place', () => {
       delivery: [],
       branch: null,
       worktreePath: null,
+      durationMinutes: null,
       ...overrides,
     };
   }
@@ -659,6 +662,7 @@ describe('working place', () => {
       duplicateRoots: [],
       notes: [],
       listeners: [],
+      quarantined: [],
     };
     // The header names the index, so the seven row lines are what the golden holds.
     expect(formatStatus(value).slice(1)).toEqual(goldenRows);
@@ -674,8 +678,8 @@ describe('working place', () => {
     rebuild(world);
 
     const real = report(world);
-    expect(partsOf(real, 'acme/tool', 'shared').at(-1)).toBe('branch main');
-    expect(partsOf(real, 'acme/tool', 'tree').slice(-2)).toEqual(['branch worktrees/004-bot-hello', 'worktree /Users/ada/worktrees/004-bot-hello']);
+    expect(partsOf(real, 'acme/tool', 'shared').slice(-2)).toEqual(['branch main', 'duration 0.1m']);
+    expect(partsOf(real, 'acme/tool', 'tree').slice(-3)).toEqual(['branch worktrees/004-bot-hello', 'worktree /Users/ada/worktrees/004-bot-hello', 'duration 0.1m']);
     const neither = partsOf(real, 'acme/tool', 'plain');
     expect(neither.some((part) => part.startsWith('branch '))).toBe(false);
     expect(neither.some((part) => part.startsWith('worktree '))).toBe(false);
@@ -695,12 +699,15 @@ describe('working place', () => {
     const treeGolden = golden<LastRunGolden>('lastrun.worktree.json');
     const sharedRun = lastRunIn(value, 'acme/tool', 'shared');
     const treeRun = lastRunIn(value, 'acme/tool', 'tree');
-    expect(Object.keys(sharedRun).sort()).toEqual(Object.keys(sharedGolden).sort());
+    // The golden fixes the key set of a last run, and the row adds one key for the measured duration.
+    expect(Object.keys(sharedRun).sort()).toEqual([...Object.keys(sharedGolden).sort(), 'durationMinutes'].sort());
     expect(sharedRun.branch).toBe(sharedGolden.branch);
     expect(sharedRun.worktreePath).toBe(sharedGolden.worktreePath);
-    expect(Object.keys(treeRun).sort()).toEqual(Object.keys(treeGolden).sort());
+    expect(sharedRun.durationMinutes).toBe(0.1);
+    expect(Object.keys(treeRun).sort()).toEqual([...Object.keys(treeGolden).sort(), 'durationMinutes'].sort());
     expect(treeRun.branch).toBe(treeGolden.branch);
     expect(treeRun.worktreePath).toBe(treeGolden.worktreePath);
+    expect(treeRun.durationMinutes).toBe(0.1);
   });
 
   it('old index', () => {
@@ -726,7 +733,7 @@ describe('working place', () => {
     const value = report(world);
     const found = lastRunIn(value, 'acme/tool', 'hello');
     const oldGolden = golden<LastRunGolden>('lastrun.old-index.json');
-    expect(Object.keys(found).sort()).toEqual(Object.keys(oldGolden).sort());
+    expect(Object.keys(found).sort()).toEqual([...Object.keys(oldGolden).sort(), 'durationMinutes'].sort());
     expect(found.branch).toBeNull();
     expect(found.worktreePath).toBeNull();
     const parts = partsOf(value, 'acme/tool', 'hello');
@@ -841,5 +848,126 @@ describe('IO-13 status shows each listener and no bot row for it', () => {
     ]);
     expect(formatStatus(value)).toContain(`listener acme/tool telegram up since ${startedAt}`);
     expect(formatStatus(value)).toContain('listener acme/tool slack down');
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Duration
+// ───────────────────────────────────────────────────────────────────
+
+describe('IO-23 a status row prints its duration', () => {
+  it('carries the measured elapsed minutes and prints them as a duration part', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'd1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    rebuild(world);
+
+    const value = report(world);
+    expect(bot(value, 'acme/tool', 'nightly').lastRun?.durationMinutes).toBe(0.1);
+    const line = formatStatus(value).find((candidate) => candidate.includes('\tacme/tool\tnightly\t'));
+    if (line === undefined) throw new Error('no line for acme/tool nightly');
+    expect(line.endsWith('\tduration 0.1m')).toBe(true);
+  });
+
+  it('reads null and prints no duration part when the record measured none', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    const record = writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'd1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    // A run that measured nothing rewrites its record with every measured value absent.
+    const cleared = writeRunRecord(world.stateRoot, {
+      ...record,
+      budget: { ...record.budget, measured: { iterations: null, elapsedMinutes: null, costUsd: null, costSource: null } },
+    });
+    if (!cleared.ok) throw new Error(`${cleared.reason} ${cleared.detail ?? ''}`);
+    rebuild(world);
+
+    const value = report(world);
+    expect(bot(value, 'acme/tool', 'nightly').lastRun?.durationMinutes).toBeNull();
+    expect(formatStatus(value).some((line) => line.includes('duration'))).toBe(false);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Quarantine rows
+// ───────────────────────────────────────────────────────────────────
+
+describe('WF-11 status lists quarantined requests by reason', () => {
+  it('lists the paused request under its reason and prints one line for it', async () => {
+    const world = botWorld();
+    setSwitch(world.stateRoot, IDENTITY, 'manual-ok', 'paused');
+    const enqueued = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: 'webhook', eventId: 'evt-paused' }, world.env);
+    if (!enqueued.ok) throw new Error(`${enqueued.reason} ${enqueued.detail ?? ''}`);
+    const requestId = enqueued.value.requestId;
+    await drain(world);
+
+    const result = statusReport({ stateRoot: world.stateRoot, seams: { agentsDir: tempDir() } });
+    if (!result.ok) throw new Error(`${result.reason} ${result.detail ?? ''}`);
+    expect(result.value.quarantined).toEqual([{ identity: IDENTITY, reason: 'paused', count: 1, requestIds: [requestId] }]);
+    expect(formatStatus(result.value)).toContain(`quarantined\t${IDENTITY}\tpaused\t1\t${requestId}`);
+  }, 120_000);
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Retirement count
+// ───────────────────────────────────────────────────────────────────
+
+describe('IO-34 unregister reports the rows it hid', () => {
+  it('counts the rows a retirement hid and reads 0 for an identity already retired', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'h1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    rebuild(world);
+
+    const first = unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams });
+    if (!first.ok) throw new Error(`${first.reason} ${first.detail ?? ''}`);
+    expect(first.value.hidden).toBe(2);
+
+    const second = unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams });
+    if (!second.ok) throw new Error(`${second.reason} ${second.detail ?? ''}`);
+    expect(second.value.hidden).toBe(0);
+  });
+
+  it('counts a run that landed after the index was built', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 's1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    rebuild(world);
+
+    // The count brings a stale identity up to date first, from the same rows a status read
+    // draws, so a run written after the build is one of the rows the retirement hides.
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'weekly', runId: 's2', dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeGenerationStamp(world.stateRoot, 'acme/tool');
+
+    const result = unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams });
+    if (!result.ok) throw new Error(`${result.reason} ${result.detail ?? ''}`);
+    expect(result.value.hidden).toBe(2);
+  });
+
+  it('reads null when no index exists to count from', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'h1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+
+    const result = unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams });
+    if (!result.ok) throw new Error(`${result.reason} ${result.detail ?? ''}`);
+    expect(result.value.hidden).toBeNull();
+  });
+
+  it('bots status --unregister prints the count', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'c1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'weekly', runId: 'c2', dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    rebuild(world);
+
+    const first = cli(world, checkout, ['--unregister', 'acme/tool']);
+    expect(first.status).toBe(0);
+    expect(first.stdout).toContain('bots: acme/tool unregistered: 2 row(s) hidden from status; nothing was deleted');
+
+    // The identity is already retired, so the second run hid nothing and still deleted nothing.
+    const second = cli(world, checkout, ['--unregister', 'acme/tool']);
+    expect(second.status).toBe(0);
+    expect(second.stdout).toContain('bots: acme/tool unregistered: 0 row(s) hidden from status; nothing was deleted');
   });
 });

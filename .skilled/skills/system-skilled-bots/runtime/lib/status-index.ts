@@ -89,6 +89,8 @@ export interface RunSummary {
   worktreePath?: string | null;
   /** The branch the run worked on. Null on a detached HEAD or a failed read, and absent on an older summary. */
   branch?: string | null;
+  /** The run's measured elapsed minutes. Null when none was measured, and absent on a summary written before the field. */
+  durationMinutes?: number | null;
 }
 
 /** One run row as the index stores it. */
@@ -309,6 +311,7 @@ export function summarizeRecord(record: RunRecord, skippedSlotsPerSummary: numbe
     actor: record.actor ?? null,
     worktreePath: record.evidence.worktreePath ?? null,
     branch: record.evidence.branch ?? null,
+    durationMinutes: record.budget.measured.elapsedMinutes,
   };
 }
 

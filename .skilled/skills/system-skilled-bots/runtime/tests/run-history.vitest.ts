@@ -6,6 +6,8 @@
 // the order it answers in across identities, that an entry carries the bot,
 // exit and measures its record holds, that a record which does not parse is
 // named rather than dropped, and that the read creates and writes nothing.
+// The verb prints that same list. A bot's own child may read it because the
+// read writes nothing a run marker has to refuse.
 // Every case runs in a temp state root and is removed afterwards.
 
 import { existsSync, readdirSync, writeFileSync } from 'node:fs';
@@ -16,6 +18,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { formatRunLine, listRunHistory } from '../lib/run-history.js';
 import { writeRunRecord } from '../lib/run-record.js';
 import { identityStatePaths } from '../lib/state-root.js';
+import { botWorld, IDENTITY, runCli } from './runner-support.js';
 import { statusWorld, writeRecord } from './status-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
@@ -23,7 +26,6 @@ import type { RunHistoryEntry } from '../lib/run-history.js';
 
 afterEach(cleanupTemp);
 
-const IDENTITY = 'acme/tool';
 const OTHER = 'other/repo';
 
 /** Every path under a folder, recursively, so a read that made or removed anything shows as a difference. */
@@ -119,4 +121,42 @@ describe('IO-15 run records are listed newest first', () => {
     expect(listRunHistory(missing)).toEqual({ entries: [], skipped: [] });
     expect(existsSync(missing)).toBe(false);
   });
+
+  it('bots runs prints one line per record, newest first', () => {
+    const world = botWorld();
+    const one = runCli(world, ['run', 'manual-ok']);
+    expect(one.status).toBe(0);
+    const two = runCli(world, ['run', 'manual-ok']);
+    expect(two.status).toBe(0);
+
+    const listed = runCli(world, ['runs']);
+    expect(listed.status).toBe(0);
+    expect(listed.stderr).toBe('');
+    const lines = listed.stdout.split('\n').filter((line) => line !== '');
+    expect(lines).toHaveLength(2);
+    for (const line of lines) {
+      expect(line).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z\t/);
+      expect(line).toContain(`\t${IDENTITY}\tmanual-ok\t`);
+    }
+    // The newest record prints first. Two runs of one instant may tie, so the first line is never earlier.
+    const [firstLine, secondLine] = lines;
+    expect(Date.parse(firstLine.split('\t')[0])).toBeGreaterThanOrEqual(Date.parse(secondLine.split('\t')[0]));
+
+    const json = runCli(world, ['runs', '--json']);
+    expect(json.status).toBe(0);
+    const payload = JSON.parse(json.stdout) as { runs: RunHistoryEntry[]; skipped: string[] };
+    expect(payload.runs).toHaveLength(2);
+    expect(payload.skipped).toEqual([]);
+    expect(payload.runs[0].runId).toBe(firstLine.split('\t')[3]);
+  }, 120_000);
+
+  it('bots runs answers inside a bot run', () => {
+    const world = botWorld();
+    // The read writes nothing, so a run marker changes no answer it gives.
+    const child = { ...world, env: { ...world.env, SKILLED_BOT_RUN_ID: 'x' } };
+    const listed = runCli(child, ['runs']);
+    expect(listed.status).toBe(0);
+    expect(listed.stdout).toContain('bots: no runs recorded');
+    expect(listed.stderr).not.toContain('child-write-refused');
+  }, 120_000);
 });

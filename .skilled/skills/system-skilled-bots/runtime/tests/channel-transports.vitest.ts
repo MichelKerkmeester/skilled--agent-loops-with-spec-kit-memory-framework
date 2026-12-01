@@ -535,7 +535,7 @@ describe('transport telegram', () => {
     expect(chatRequests).toHaveLength(1);
     expect(chatRequests[0]?.workflowId).toBe('digest');
     expect(chatRequests[0]?.delivery).toBe('telegram:81234567');
-    expect(itemOf(world, itemId).answer).toMatchObject({ text: 'chat', by: 'ada' });
+    expect(itemOf(world, itemId).answer).toMatchObject({ text: 'chat', by: 'ada', surface: 'channel:telegram' });
 
     expect(transport.offset()).toBe(22);
     const second = await transport.pollOnce();
@@ -557,7 +557,7 @@ describe('transport telegram', () => {
     expect(replayed).toEqual({ ok: true, updates: 2, emitted: 0 });
     expect(inboxFiles(world)).toHaveLength(inboxBefore);
     expect(listQueueEntries(world.stateRoot, IDENTITY)).toHaveLength(entriesBefore);
-    expect(itemOf(world, itemId).answer).toMatchObject({ text: 'chat', by: 'ada' });
+    expect(itemOf(world, itemId).answer).toMatchObject({ text: 'chat', by: 'ada', surface: 'channel:telegram' });
     expect(replay.offset()).toBe(22);
 
     // A duplicate the seen record drops still moves the offset past it.
@@ -877,7 +877,7 @@ describe('transport slack', () => {
     expect(chatRequests).toHaveLength(1);
     expect(chatRequests[0]?.workflowId).toBe('digest');
     expect(chatRequests[0]?.delivery).toBe('slack:D07ADA0001');
-    expect(itemOf(world, itemId).answer).toMatchObject({ text: 'email', by: 'ada' });
+    expect(itemOf(world, itemId).answer).toMatchObject({ text: 'email', by: 'ada', surface: 'channel:slack' });
 
     // A redelivery is acknowledged again and enqueues nothing, because the seen record already holds the envelope.
     first.emit('message', JSON.stringify(frames.message));

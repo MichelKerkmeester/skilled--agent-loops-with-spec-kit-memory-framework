@@ -449,7 +449,7 @@ export function createWhatsAppTransport(options: WhatsAppTransportOptions): What
           env: options.env,
           resolveEnv: options.resolveEnv,
           actor,
-          surface: 'channel',
+          surface: `channel:${CHANNEL}`,
           now: now(),
         });
         return result.ok
