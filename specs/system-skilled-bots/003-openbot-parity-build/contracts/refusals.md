@@ -360,6 +360,15 @@ None of these is a run refusal, so none joins `REFUSAL_CAUSES`. A refusal from `
 
 The chain planner's own refusals, `chain-unapproved` and `chain-hash-drift`, are no line anyone sees: the drain queues no step and the request it ran keeps its route. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/chain.ts, planChain]
 
+### 3.19 The channel messages phase of the improvements build
+
+Neither name is a run refusal, so neither joins `REFUSAL_CAUSES`. Each is a send error kind a transport returns, which the queue entry records under `error.kind` with `retryable: false` and `sentBeforeError: false`, so the entry ends `failed` and is never retried. Neither is a CLI refusal: `channel send` and `channel drain` print the entry as `failed` and exit 1, as the drain's exit rule in section 3.10 gives.
+
+| Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
+|------|-------|-------|------|------------------|--------|
+| `whatsapp-window-closed` | Send error on the WhatsApp transport: the chat's last inbound is more than 24 hours old, so the send ends before any secret is read or any call is made. A chat with no recorded inbound is sent as before, and no template fallback is sent | - | 1 on `channel send` and `channel drain` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts, createWhatsAppTransport] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts, whatsappWindow] |
+| `edit-target-missing` | Send error on the Slack and Telegram transports: an edit entry names no message to rewrite, so the send ends before any secret is read and reaches no platform | - | 1 on `channel drain` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts, createSlackTransport] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts, createTelegramTransport] |
+
 ---
 
 ## 4. THE REGISTRY AFTER THE PACKET
