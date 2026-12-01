@@ -917,7 +917,7 @@ pub enum Context {
     List,
     /// The decision or choice overlay.
     Overlay,
-    /// The command palette.
+    /// The command menu.
     Palette,
     /// The too-small screen.
     TooSmall,
@@ -1074,7 +1074,7 @@ pub enum Action {
     Suspend,
     /// Drill into the selected Activity or Routines row.
     Drill,
-    /// Open the command palette.
+    /// Open the command menu.
     OpenPalette,
     /// Open the help panel.
     OpenHelp,

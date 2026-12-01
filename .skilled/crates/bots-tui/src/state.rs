@@ -181,7 +181,7 @@ pub enum Phase {
     Gone,
 }
 
-/// The command palette's filter, selection and scroll.
+/// The command menu's filter, selection and scroll.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Palette {
     /// The typed filter, matched against each entry's label.
@@ -338,7 +338,7 @@ pub struct State {
     pub overlay: Option<Overlay>,
     /// The prompt's cursor, reset each time a prompt opens or closes.
     pub overlay_view: OverlayView,
-    /// The command palette, when open.
+    /// The command menu, when open.
     pub palette: Option<Palette>,
     /// The help panel, absent while it is closed.
     pub help: Option<Help>,
@@ -1541,7 +1541,7 @@ pub fn help_title(state: &State) -> String {
 
 /// The help panel's text rows at its inner width, a heading row before the labels each group lists.
 pub fn help_lines(state: &State) -> Vec<String> {
-    // The panel is the command palette's rectangle, less its two borders and its one padding column on each side.
+    // The panel is the command menu's rectangle, less its two borders and its one padding column on each side.
     let width = usize::from(state.size.cols)
         .saturating_sub(2)
         .min(100)

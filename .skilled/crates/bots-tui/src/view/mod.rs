@@ -364,7 +364,7 @@ fn ascii_pass(frame: &mut Frame, area: Rect) {
     }
 }
 
-/// Draws the command palette panel over the body.
+/// Draws the command menu panel over the body.
 pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
     let Some(palette) = state.palette.as_ref() else {
         return;
