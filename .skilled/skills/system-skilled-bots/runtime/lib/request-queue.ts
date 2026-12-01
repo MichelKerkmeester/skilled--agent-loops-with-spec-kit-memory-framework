@@ -85,6 +85,17 @@ export interface QuarantineReason {
   quarantinedAt: string;
 }
 
+/** The quarantined requests that share one reason. */
+export interface QuarantineGroup {
+  reason: string;
+  count: number;
+  /** Each request's id, or the entry's name without .json when its reason file names no id. Sorted. */
+  requestIds: string[];
+}
+
+/** The group a reason file that does not read is counted under, so a torn file still shows as a lost event. */
+export const UNREADABLE_REASON = 'reason-unreadable';
+
 /** The owner a claim records in its sidecar: the drain's pid and when it claimed the request. */
 interface ClaimOwner {
   pid: number;
@@ -453,6 +464,29 @@ export function readQuarantineReasons(folders: QueueFolders): QuarantineReason[]
   return listFolder(folders.quarantine)
     .filter((name) => name.endsWith(REASON_SUFFIX))
     .map((name) => JSON.parse(readFileSync(join(folders.quarantine, name), 'utf8')) as QuarantineReason);
+}
+
+/** The quarantined requests grouped by reason, sorted by reason. A pure read that creates no folder. */
+export function quarantineByReason(folders: QueueFolders): QuarantineGroup[] {
+  const groups = new Map<string, string[]>();
+  for (const name of listFolder(folders.quarantine).filter((entry) => entry.endsWith(REASON_SUFFIX))) {
+    const fallbackId = name.slice(0, -REASON_SUFFIX.length).replace(/\.json$/, '');
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(readFileSync(join(folders.quarantine, name), 'utf8'));
+    } catch {
+      parsed = null;
+    }
+    const record = parsed as { reason?: unknown; requestId?: unknown } | null;
+    const reason = typeof record?.reason === 'string' && record.reason !== '' ? record.reason : UNREADABLE_REASON;
+    const requestId = typeof record?.requestId === 'string' && record.requestId !== '' ? record.requestId : fallbackId;
+    const ids = groups.get(reason);
+    if (ids === undefined) groups.set(reason, [requestId]);
+    else ids.push(requestId);
+  }
+  return [...groups.entries()]
+    .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
+    .map(([reason, requestIds]) => ({ reason, count: requestIds.length, requestIds: requestIds.sort() }));
 }
 
 /** The queue folders of one identity, without creating them. */

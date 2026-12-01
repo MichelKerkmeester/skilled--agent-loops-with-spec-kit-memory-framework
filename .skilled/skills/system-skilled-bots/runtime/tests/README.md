@@ -56,7 +56,7 @@ tests/
 | `identity-refusal.vitest.ts` | A repository with no remote and no declared identity cannot enqueue and writes nothing. |
 | `state-root.vitest.ts` | `userStateRoot`, the user-level layout, run folders and placement guards. |
 | `approval.vitest.ts` | Unattended runs refuse a bot nobody approved and a `BOT.md` or bots config changed since approval, never run a planted precheck and run again once a manual run approves the change. |
-| `run-record.vitest.ts` | Record validation, the `awaiting-decision` exit and worktree evidence. |
+| `run-record.vitest.ts` | Record validation, the `awaiting-decision` exit and worktree evidence. The event key and workflow fields. |
 | `switches.vitest.ts` | The disable and pause stop files. |
 | `needs-you.vitest.ts` | Needs-you item validation, derived state and the `failure-notice` kind that holds no bot. |
 | `cron-translator.vitest.ts` | Cron field forms expanded to calendar dictionaries with each refusal asserted by id, plus the preview of a cron string's next five fire times in its zone. |
@@ -83,22 +83,23 @@ tests/
 | File | Responsibility |
 |---|---|
 | `request-record.vitest.ts` | The idempotency key comes from the event, never the body, and a resume keys on its item. |
-| `request-queue.vitest.ts` | Every queue move is one rename between sibling folders. |
+| `request-queue.vitest.ts` | Every queue move is one rename between sibling folders. Quarantined requests grouped by reason. |
 | `dedupe.vitest.ts` | One source event sent twice with a changed payload runs once. |
 | `quarantine.vitest.ts` | Every refused request leaves the watched folder with its reason and is never replayed. |
 | `retry.vitest.ts` | A failing request runs at most the retry bound, then quarantines. A run that already ran or an author error quarantines at once, and a missing executor stops the pass without spending an attempt. |
 | `race.vitest.ts` | Two drain processes released together against one request leave exactly one run. |
 | `queued-run.vitest.ts` | A drained request's prompt reaches the run, and the runner writes its record once. |
 | `resume.vitest.ts` | Resume requests keyed by the needs-you item, drained like any request, and scheduled or queued runs held while an answered item waits for its resume. |
-| `answer.vitest.ts` | `bots answer` records the answer before one resume request, refuses any answer but `dismiss` on a failure notice, and items can expire. |
+| `answer.vitest.ts` | `bots answer` records the answer before one resume request, refuses any answer but `dismiss` on a failure notice, and items can expire. The surface stored on the answer. |
 
 ### Installer, Status and Checker
 
 | File | Responsibility |
 |---|---|
 | `installer.vitest.ts` | The install transaction, the disabled default, preflight with its `registered-roots-unreadable` refusal, uninstall, the drain job, the pinned state root and identity, the approval install and enable write, and job environments resolved from other shells. Also a channel listener's kept-alive job, its `listen.<channel>` record key and its refusal of a channel no listener job runs. |
-| `status-index.vitest.ts` | Index build and rebuild parity, retention bounds and what retention never deletes. |
-| `status.vitest.ts` | Reading `launchctl print`, every row state, needs-you rows, the routine next fire, the reinstall flag and unregister. Each configured channel's listener in the report and its text line. The rule that a listener job draws no bot row. |
+| `status-index.vitest.ts` | Index build and rebuild parity, retention bounds and what retention never deletes. The row count of one identity. |
+| `status.vitest.ts` | Reading `launchctl print`, every row state, needs-you rows, the routine next fire, the reinstall flag and unregister. Each configured channel's listener in the report and its text line. The rule that a listener job draws no bot row. The duration part on a row, quarantined requests by reason and the count `--unregister` hid. |
+| `run-history.vitest.ts` | Run records newest first with the tie order between two runs of one instant and an unmeasured duration or cost kept null, and the `bots runs` verb in text, in JSON and inside a bot run. |
 | `bot-check.vitest.ts` | Runs `../../scripts/bot-check.cjs` on a temp copy of every fixture under `../../scripts/fixtures/` and checks one defect per hard invariant, a folder that differs from its bot id included, and the workflow fixtures with their seven hard ids and two advisories. |
 | `post-commit-leg.test.sh` | Commits through the real post-commit hook in temp repositories and counts what lands in the watched folder of a temp state root. Vitest does not collect it. |
 
@@ -108,7 +109,7 @@ tests/
 |---|---|
 | `channel.vitest.ts` | The undeclared-operation refusal, the message model, the config entry, every reply golden and a token redacted in a URL. Listener health read from the listen lease, up while the lease's process is alive and started since boot. |
 | `channel-approval.vitest.ts` | A press resolved after a restart, refused past `expiresAt` and refused from a group, the fall-through to `answerItem`, the reply grammar and the rule that answers only a delivered prompt. |
-| `channel-conformance.vitest.ts` | The capability matrix walked one case per transport and operation, an undeclared operation returning the unsupported result without reaching a platform, a declared operation returning one receipt under one key, and the hardening rows. Every transport queues the receipt line before a started run's own reply. Telegram and Signal also send their typing action once. |
+| `channel-conformance.vitest.ts` | The capability matrix walked one case per transport and operation, an undeclared operation returning the unsupported result without reaching a platform, a declared operation returning one receipt under one key, and the hardening rows. Every transport queues the receipt line before a started run's own reply. Telegram and Signal also send their typing action once. Every chat transport answers on its own named surface. |
 | `channel-link.vitest.ts` | A chat locked after five wrong codes and a chat whose actor is off the roster refused. A link completed from a group carrying one warning line. |
 | `channel-queue.vitest.ts` | An uncertain send recorded as unknown, the backoff ladder, a prompt holding a secret withheld, the button and text forms and the reply target. |
 | `channel-transports.vitest.ts` | The Telegram, Slack, terminal, Signal and WhatsApp transports against their wire tables, the credential probe before the first poll, the shared send rules and the golden set. The receipt line a started run gets and the Signal typing notice. |
@@ -126,7 +127,7 @@ tests/
 
 | File | Responsibility |
 |---|---|
-| `memory.vitest.ts` | The shared and per-bot append, the bound, `list`, `forget`, the owner-only rule, the line grammar, a torn line, a stored secret refused and the state root. |
+| `memory.vitest.ts` | The shared and per-bot append, the bound, `list`, `forget`, the owner-only rule, the line grammar, a torn line, a stored secret refused and the state root. The optional run field. |
 | `skills.vitest.ts` | `parseSkillList` and its refusals, `loadSkills` with the per-skill and total caps and the pinned digest, and `renderSkillsPrompt` with a closing tag escaped. |
 | `skill-proposal.vitest.ts` | `writeProposal` writing the draft then the proposal then the item, its refusals, the repair of an interrupted proposal and the pin that refuses a stale target. |
 | `secret-matcher.vitest.ts` | The indexed matcher finding the same stretches as a per-value scan, overlapping matches merged and touching ones kept apart, and `findSecretLiteral` in one pass. |

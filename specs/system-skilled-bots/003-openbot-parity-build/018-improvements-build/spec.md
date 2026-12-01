@@ -117,7 +117,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 | 5 | 005-recipe-gallery/ | Five recipes, a create route that starts from one and a gate that keeps them valid. Rows WF-02, WF-04, WF-12 and WF-13 | Complete |
 | 6 | 006-declared-workflows/ | The workflow file, its steps and the event start, checked by the one checker. Rows WF-05, WF-07, WF-03, WF-08 and WF-19 | Complete |
 | 7 | 007-channel-health/ | Kept-alive listeners with health, and the channel signals an operator lacks. Rows IO-13, IO-20, IO-10, IO-19 and IO-35 | Complete |
-| 8 | 008-record-provenance/ | Records name their surface, run, event and workflow, and runs and lost events get a verb. Rows IO-14, IO-15, WF-11, IO-22, IO-23, WF-14 and IO-34 | Pending |
+| 8 | 008-record-provenance/ | Records name their surface, run, event and workflow, and runs and lost events get a verb. Rows IO-14, IO-15, WF-11, IO-22, IO-23, WF-14 and IO-34 | Complete |
 | 9 | 009-screen-commands/ | Palette verbs, list filters, a first-run page and a conversation picker. Rows IO-12, IO-25, IO-30 and IO-33, and eleven parity rows | Pending |
 | 10 | 010-event-intake/ | An operator-side loopback intake for ClickUp, GitHub and Linear events. Rows WF-09 and WF-18 | Pending |
 | 11 | 011-declared-chain/ | The drain follows an approved chain under a stored hash and a step cap. Row WF-10 | Pending |

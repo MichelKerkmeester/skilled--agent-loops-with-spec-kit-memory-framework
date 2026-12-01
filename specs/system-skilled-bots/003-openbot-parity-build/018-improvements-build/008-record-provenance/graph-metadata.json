@@ -35,7 +35,7 @@
       "summary"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -48,15 +48,15 @@
       ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "runtime/tests/README.md",
+      "lib/README.md",
+      "evidence/review.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/memory.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts"
     ],
     "entities": [
       {
@@ -126,6 +126,12 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
         "name": "answer.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
@@ -162,24 +168,6 @@
         "source": "derived"
       },
       {
-        "name": "request-queue.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
-        "source": "derived"
-      },
-      {
-        "name": "memory.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/memory.ts",
-        "source": "derived"
-      },
-      {
-        "name": "runner.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -202,11 +190,23 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "A stored answer does not say whether it came from the terminal or a chat, and a memory entry does not name the run that wrote it",
     "created_at": "2026-11-29T18:41:03Z",
-    "last_save_at": "2026-11-30T16:10:43.040Z",
+    "last_save_at": "2026-12-01T01:36:37.008Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ef25b5774716c66430aeafd58fccc782ceeaac813ceb9188e831ea937b7d3010",
+    "source_fingerprint": "sha256:871c861dd82f361537cccb2709ea053bc13adc46a0d9d516dac11275d35d7011",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b138705725aa2ff82e65b4de38e3ca583832c78cb26fc6b976244cdfd2e5a1b1",
+      "spec.md": "452cb204c3dc36af111681f733433cab6d0b9a643ba6727afe1b3e4073309c1a",
       "plan.md": "f610526a83ddf1a6796a902be18a1737c1752c8198a2aca186b4c0948a564a3a",
-      "tasks.md": "b8ce75755806f39b50ba6a7f34b0c4f9c3e79a422ed557cdda192ca01fc8347a",
-      "implementation-summary.md": "4a0dafdf455abcf793e3b573b59e8dcaa2b0a1a5a83ec2c05753b1f258a920ec"
+      "tasks.md": "032098095d8340582474dad8b3d4dd1b530eaf40a038b7a5e0abe4a15e10377e",
+      "implementation-summary.md": "35452356e713b20b904322519866f00faa8905ce4386e5c5640eefc0900fc83c"
     },
     "last_active_at": null
   }

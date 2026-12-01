@@ -7,7 +7,7 @@ trigger_phrases:
   - "which bots are installed"
 importance_tier: normal
 contextType: reference
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # Bot Status and Inbox
@@ -36,8 +36,8 @@ Give the status mode the four read verbs and the flags that change what they sho
 
 | Command | Shows | Run by the status mode |
 |---------|-------|------------------------|
-| `bots status` | Every installed bot, its last run and delivery, and open needs-you items, read from the status index, then one `listener` line per configured channel | Yes |
-| `bots status --json` | The same rows as JSON, with a last top-level `listeners` array | Yes |
+| `bots status` | Every installed bot, its last run and delivery, and open needs-you items, read from the status index, then one `listener` line per configured channel and one `quarantined` line per identity and quarantine reason | Yes |
+| `bots status --json` | The same rows as JSON, with a top-level `listeners` array and a last top-level `quarantined` array | Yes |
 | `bots inbox` | Open and expired needs-you items | Yes |
 | `bots inbox --json` | Open and expired needs-you items as one JSON document | Yes |
 | `bots inbox --all` | Also the answered items, with who answered and the scope | Yes, read only |
@@ -47,13 +47,19 @@ Give the status mode the four read verbs and the flags that change what they sho
 | `bots activity --json` | The same groups as one JSON document | Yes |
 | `bots routines` | Every bot with a routine block: its start, what it does, its outcome, the switch it reads as and its failure streak | Yes |
 | `bots routines --json` | The same rows as one JSON document | Yes |
+| `bots runs` | Every run record under the state root, newest first, one tab-separated line per run: the dispatch instant, identity, bot, run id, exit reason, a `duration <n>m` or `duration -` column and a `cost $<n>` or `cost -` column | No: this mode's Bash grant covers only the status reads, so name it as the operator's command |
+| `bots runs --json` | The same runs as one document with `version`, `runs` and `skipped` | No: the same grant, so name it for the operator |
 | `bots ui` | The interactive terminal screen, drawn from the four read verbs' payloads | No: the operator runs it in a terminal |
 
 Each verb takes `--repo <path>` for the consumer checkout. A row can also report a missing checkout, a changed runner path that needs a reinstall, or a run folder that vanished. `bots status` and `bots activity` bring the index up to date on every read with no retention, so a run that ended after the build shows without `--rebuild`.
 
-A `bots status` row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, after every part the row already shows. `bots status --json` carries the same two facts as `lastRun.branch` and `lastRun.worktreePath`, each a string or null. A run on a detached HEAD records no branch, so its row shows neither part.
+`bots runs` writes nothing and stays open inside a bot run. An unknown cost reads `cost -` and never `$0`, a record that does not read is named on stderr as `bots: <path> did not read and was left out`, and with no run it prints `bots: no runs recorded` and `A run appears here once a bot has run.`
 
-A `bots status` report also prints one `listener <identity> <channel> up since <instant>` or `listener <identity> <channel> down` line for each channel the identity's `channels/config.json` names, after the bot and item rows. A listener is up while its listen lease names a process that is alive and started since boot, and `since` is the instant that lease took. A listener job is a channel's, not a bot's, so it never shows as a bot row. `bots status --json` carries the same facts in a last top-level `listeners` array of `{identity, channel, state, since}`, where `state` is `up` or `down` and `since` is `null` while it is down.
+A `bots status` row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, after every part the row already shows, and it ends with `duration <n>m` after those parts when the last run measured its elapsed minutes, at most one decimal, such as `duration 2.5m`. `bots status --json` carries the same facts as `lastRun.branch`, `lastRun.worktreePath` and `lastRun.durationMinutes`, the first two a string or null and the last a number or null. A run on a detached HEAD records no branch, so its row shows neither part.
+
+A `bots status` report also prints one `listener <identity> <channel> up since <instant>` or `listener <identity> <channel> down` line for each channel the identity's `channels/config.json` names, after the bot and item rows. A listener is up while its listen lease names a process that is alive and started since boot, and `since` is the instant that lease took. A listener job is a channel's, not a bot's, so it never shows as a bot row. `bots status --json` carries the same facts in a top-level `listeners` array of `{identity, channel, state, since}`, where `state` is `up` or `down` and `since` is `null` while it is down.
+
+After the listener lines and before the notes, the report prints one line per identity and quarantine reason, tab-separated: `quarantined <identity> <reason> <count> <id,id,...>`. A reason file that does not read groups under `reason-unreadable`. `bots status --json` carries the same facts in a last top-level `quarantined` array of `{identity, reason, count, requestIds}`.
 
 A `bots inbox` item line carries three columns after the bot id: the grant's kind, its rung and its scope. A scope not yet granted reads `-`, and an item with no grant reads `-` in all three. For example:
 
@@ -102,4 +108,4 @@ An inbox that cannot be listed is not an empty inbox, so that read exits 1 with 
 
 ## 3. BOUNDARY
 
-The four read verbs read the consumer checkout and the state root, and none of them writes. `--rebuild` rewrites the status index under the user-level state root, and `--unregister <owner/name>` hides an identity's rows and deletes nothing. Neither flag is run from the status mode. Answering an inbox item is a run action: use `bots answer` through the run mode.
+The four read verbs read the consumer checkout and the state root, and none of them writes. `--rebuild` rewrites the status index under the user-level state root, and `--unregister <owner/name>` hides an identity's rows and deletes nothing. `--unregister` prints `bots: <owner/name> unregistered: <n> row(s) hidden from status; nothing was deleted`, and the count comes from the same rows a status read draws, so an installed bot that never ran counts too. With no status index yet it prints `bots: <owner/name> unregistered: its rows are hidden from status; no status index exists yet, so none were counted; nothing was deleted`. Neither flag is run from the status mode. Answering an inbox item is a run action: use `bots answer` through the run mode.

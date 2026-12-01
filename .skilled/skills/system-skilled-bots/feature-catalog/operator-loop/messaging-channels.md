@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots channel"
   - "chat channel transports"
   - "answer a bot from chat"
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # Messaging channels
@@ -21,7 +21,7 @@ A team that works in a chat client answers where the question was asked instead 
 
 ## 2. HOW IT WORKS
 
-`bots channel link <channel>` prints a one-time code on the host that lasts five minutes. Sending it from the chat links that chat to the actor who ran the verb, and `bots channel roster` names the owner and the members. A message whose sender is not the person the chat linked is dropped in silence, and a line from a linked actor the roster does not name queues nothing, and it is answered `M24` when it tries to start a run or `M14` when it answers.
+`bots channel link <channel>` prints a one-time code on the host that lasts five minutes. Sending it from the chat links that chat to the actor who ran the verb, and `bots channel roster` names the owner and the members. A message whose sender is not the person the chat linked is dropped in silence, and a line from a linked actor the roster does not name queues nothing, and it is answered `M24` when it tries to start a run or `M14` when it answers. An answer from a chat records its surface on the item as `channel:<name>`, `channel:terminal` included, while `bots answer` and the screen record `terminal`.
 
 A link completed from a group can carry one warning line beside the link reply, so the chat hears at link time that a prompt sent to a group cannot be answered there. Each of the four chat transports passes whether its chat is a group and sends the line after the link reply. A group message is still dropped before pairing, so today no reply carries it: the path is wired and latent.
 

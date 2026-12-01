@@ -456,3 +456,18 @@ describe('IO-20 a direct link from each chat transport queues the link confirmat
     }
   });
 });
+
+describe('IO-14 every chat transport answers on its own named surface', () => {
+  it('passes channel:<name> to answerItem and never a bare channel', () => {
+    // A chat channel is the only surface that answers an item on a chat, so each transport names its own.
+    for (const name of ['telegram', 'slack', 'signal', 'whatsapp']) {
+      const source = readFileSync(resolve(import.meta.dirname, '..', 'lib', `channel-${name}.ts`), 'utf8');
+      expect(source.split('surface: `channel:${CHANNEL}`,'), name).toHaveLength(2);
+      expect(source, name).not.toContain("surface: 'channel',");
+    }
+
+    const terminal = readFileSync(resolve(import.meta.dirname, '..', 'lib', 'channel-terminal.ts'), 'utf8');
+    expect(terminal).toContain("surface: 'channel:terminal',");
+    expect(terminal).not.toContain("surface: 'channel',");
+  });
+});

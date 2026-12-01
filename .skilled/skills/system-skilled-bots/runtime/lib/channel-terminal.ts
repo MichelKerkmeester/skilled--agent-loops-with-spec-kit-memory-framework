@@ -6,7 +6,7 @@
 // transport that needs no public URL and no local daemon: a line on stdin is
 // the whole inbound path. A line that answers the newest open needs-you prompt
 // is answered by the reply grammar with the OS user as the actor on the
-// channel surface, and every other line goes through the same chat path
+// channel:terminal surface, and every other line goes through the same chat path
 // `bots chat` uses, so a terminal session and a chat session leave the same
 // record and a reply reaches the terminal the same way.
 //
@@ -227,7 +227,7 @@ export function createTerminalTransport(options: TerminalTransportOptions): Term
       env: options.env,
       resolveEnv: options.resolveEnv,
       actor: osUser,
-      surface: 'channel',
+      surface: 'channel:terminal',
       now: now(),
     });
 

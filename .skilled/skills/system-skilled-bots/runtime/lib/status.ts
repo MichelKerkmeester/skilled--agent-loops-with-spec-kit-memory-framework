@@ -33,12 +33,14 @@ import { printLabel, UNKNOWN } from './launchctl-print.js';
 import { parseLabel } from './label.js';
 import { DEFAULT_RETENTION, IDENTITY_PATTERN } from './repo-config.js';
 import { validateRequest } from './request-record.js';
+import { quarantineByReason, queuePaths } from './request-queue.js';
 import { describeStart } from './routine.js';
 import { listSlots } from './slot-lister.js';
 import { identityStatePaths, isSafeSegment, readRegisteredRoots, readRetiredIdentities, recordFile, retireIdentityRoots } from './state-root.js';
 import { readSwitch } from './switches.js';
 import {
   identityKeys,
+  identityRowCount,
   indexRunRecord,
   openIndex,
   readGeneration,
@@ -97,6 +99,8 @@ export interface LastRun {
   branch: string | null;
   /** The tree the run worked in, or null for a run in the shared checkout. */
   worktreePath: string | null;
+  /** The run's measured elapsed minutes, or null when none was measured or its summary predates the field. */
+  durationMinutes: number | null;
 }
 
 /** One bot row: its state, its path, its install checks and its last run. */
@@ -146,6 +150,14 @@ export interface ListenerStatusRow {
   since: string | null;
 }
 
+/** The quarantined requests of one identity that share one reason. */
+export interface QuarantineStatusRow {
+  identity: string;
+  reason: string;
+  count: number;
+  requestIds: string[];
+}
+
 /** The status payload: the index state, the rows and the notes a read produced. */
 export interface StatusReport {
   /** The payload version, so a reader can refuse a shape it does not know. */
@@ -164,6 +176,8 @@ export interface StatusReport {
   notes: string[];
   /** Each configured channel's listener per identity, up since its lease start or down. */
   listeners: ListenerStatusRow[];
+  /** Each identity's quarantined requests, grouped by reason. */
+  quarantined: QuarantineStatusRow[];
 }
 
 /** What a status read takes: the state root, the caller's environment and the seams. */
@@ -293,6 +307,7 @@ function lastRunOf(runs: RunRow[], snapshot: IndexSnapshot): LastRun | null {
     // A summary stored before these fields existed has neither key, and each must read as null rather than vanish from the payload.
     branch: typeof summary.branch === 'string' ? summary.branch : null,
     worktreePath: typeof summary.worktreePath === 'string' ? summary.worktreePath : null,
+    durationMinutes: typeof summary.durationMinutes === 'number' ? summary.durationMinutes : null,
   };
 }
 
@@ -520,6 +535,7 @@ export function statusReport(input: StatusInput): Result<StatusReport> {
   const duplicateRoots: StatusReport['duplicateRoots'] = [];
   const staleIdentities: string[] = [];
   const listeners: ListenerStatusRow[] = [];
+  const quarantined: QuarantineStatusRow[] = [];
 
   for (const key of keys) {
     const identity = identityForKey(snapshot, key);
@@ -551,6 +567,12 @@ export function statusReport(input: StatusInput): Result<StatusReport> {
         listeners.push({ identity, channel, state: health.state, since: health.state === 'up' ? health.since : null });
       }
     }
+    // One unreadable quarantine folder must not hide every other identity's report, the way an unreadable channel config already reads as a note.
+    try {
+      for (const group of quarantineByReason(queuePaths(input.stateRoot, identity))) quarantined.push({ identity, ...group });
+    } catch (error: unknown) {
+      notes.push(`quarantine for ${identity} did not read: ${error instanceof Error ? error.message : String(error)}`);
+    }
   }
 
   return {
@@ -566,6 +588,7 @@ export function statusReport(input: StatusInput): Result<StatusReport> {
       duplicateRoots,
       notes,
       listeners,
+      quarantined,
     },
   };
 }
@@ -802,6 +825,8 @@ export interface UnregisterResult {
   identity: string;
   /** True when no registered-roots file existed, so retiring wrote the first one. */
   createdFile: boolean;
+  /** How many status rows the retirement hid: 0 when the identity was already retired, null when no status index exists to count from. */
+  hidden: number | null;
 }
 
 /**
@@ -812,7 +837,7 @@ export interface UnregisterResult {
  * An index already in place gets the same row, so status hides the identity
  * at once.
  *
- * @returns The identity retired, or `identity-invalid`, `registered-roots-unreadable` or an index refusal.
+ * @returns The identity retired and how many status rows it hid, or `identity-invalid`, `registered-roots-unreadable` or an index refusal.
  */
 export function unregisterIdentity(input: StatusInput & { identity: string }): Result<UnregisterResult> {
   if (!IDENTITY_PATTERN.test(input.identity)) return { ok: false, reason: 'identity-invalid', detail: 'expected owner/name' };
@@ -825,16 +850,24 @@ export function unregisterIdentity(input: StatusInput & { identity: string }): R
     return { ok: false, reason: 'registered-roots-unreadable', detail: error instanceof Error ? error.message : String(error) };
   }
   const opened = openIndex(input.stateRoot, input);
-  if (!opened.ok && opened.reason === 'index-missing') return { ok: true, value: { identity: input.identity, createdFile: !fileExisted } };
+  if (!opened.ok && opened.reason === 'index-missing') return { ok: true, value: { identity: input.identity, createdFile: !fileExisted, hidden: null } };
   if (!opened.ok) return withHint(opened);
+  let hidden: number | null = null;
   try {
+    // The count is read before the index learns of the retirement, from the same rows a status
+    // read draws, so it is the number of rows the retirement hides.
+    const now = input.now ?? new Date();
+    refreshStale(opened.value, input.stateRoot, readIndex(opened.value), now);
+    const installed = installedFor(input, input.identity, input.seams?.agentsDir ?? defaultSeams().agentsDir, []);
+    const ids = installed.checks.filter((check) => check.botId !== DRAIN_ID && listenChannel(check.botId) === null).map((check) => check.botId);
+    hidden = identityRowCount(opened.value, input.identity, ids);
     retireIdentity(opened.value, input.identity, retiredAt);
   } catch (error: unknown) {
     return withHint({ ok: false, reason: 'index-unreadable', detail: `${opened.value.path}: ${error instanceof Error ? error.message : String(error)}` });
   } finally {
     opened.value.close();
   }
-  return { ok: true, value: { identity: input.identity, createdFile: !fileExisted } };
+  return { ok: true, value: { identity: input.identity, createdFile: !fileExisted, hidden } };
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -861,11 +894,15 @@ export function formatStatus(report: StatusReport): string[] {
     // Appended after every existing part, so no consumer reading the row by position sees a part move.
     if (row.lastRun !== null && row.lastRun.branch !== null) parts.push(`branch ${row.lastRun.branch}`);
     if (row.lastRun !== null && row.lastRun.worktreePath !== null) parts.push(`worktree ${row.lastRun.worktreePath}`);
+    if (row.lastRun !== null && row.lastRun.durationMinutes !== null) parts.push(`duration ${Number(row.lastRun.durationMinutes.toFixed(1))}m`);
     lines.push(parts.join('\t'));
   }
   for (const duplicate of report.duplicateRoots) lines.push(`two checkouts for ${duplicate.identity}: ${duplicate.paths.join(' and ')}; no row was moved`);
   for (const listener of report.listeners) {
     lines.push(`listener ${listener.identity} ${listener.channel} ${listener.state === 'up' ? `up since ${listener.since ?? '?'}` : 'down'}`);
+  }
+  for (const row of report.quarantined) {
+    lines.push(`quarantined\t${row.identity}\t${row.reason}\t${row.count}\t${row.requestIds.join(',')}`);
   }
   for (const note of report.notes) lines.push(`note: ${note}`);
   return lines;

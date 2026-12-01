@@ -282,7 +282,7 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
         entry.state === 'delivered',
     );
 
-  /** The answer call one chat makes, bound to the actor its link names and to the channel surface. */
+  /** The answer call one chat makes, bound to the actor its link names and to the channel:signal surface. */
   const answerAs = (actor: string): ChannelAnswerFn => (input) => {
     const result = answerItem({
       checkoutRoot: options.checkoutRoot,
@@ -291,7 +291,7 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
       env: options.env,
       resolveEnv: options.resolveEnv,
       actor,
-      surface: 'channel',
+      surface: `channel:${CHANNEL}`,
       now: now(),
     });
     return result.ok

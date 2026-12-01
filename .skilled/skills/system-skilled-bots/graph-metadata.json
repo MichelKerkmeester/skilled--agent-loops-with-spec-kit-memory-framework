@@ -156,7 +156,10 @@
     "schedule the bot",
     "installed bots",
     "bot recipe",
-    "make a bot that triggers when"
+    "make a bot that triggers when",
+    "bots runs",
+    "bot run history",
+    "list bot runs"
   ],
   "derived": {
     "trigger_phrases": [
@@ -354,7 +357,10 @@
     "schedule the bot",
     "installed bots",
     "bot recipe",
-    "make a bot that triggers when"
+    "make a bot that triggers when",
+    "bots runs",
+    "bot run history",
+    "list bot runs"
   ],
   "intent_signals_keep": [
     "drain the bot",
