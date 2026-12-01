@@ -336,3 +336,81 @@ describe('bots chat', () => {
     expect(messages[0].text).toBe('one\ntwo\nthree');
   }, 120_000);
 });
+
+describe('IO-33 chat --list', () => {
+  it('lists two conversations newest first with their last message time', () => {
+    const world = botWorld();
+    approveBots(world);
+
+    const first = appendMessage(
+      fileOf(world, 'manual-ok'),
+      humanMessage({ id: 'msg-list-1', conversationId: 'manual-ok', botId: 'manual-ok', text: 'hello', by: 'ada', at: new Date('2026-11-25T21:04:00.000Z') }),
+    );
+    expect(first.ok).toBe(true);
+    const second = appendMessage(
+      fileOf(world, 'standup'),
+      humanMessage({ id: 'msg-list-2', conversationId: 'standup', botId: 'manual-ok', text: 'standup notes', by: 'ada', at: new Date('2026-11-25T21:10:00.000Z') }),
+    );
+    expect(second.ok).toBe(true);
+
+    // The screen passes its own options before the `--`, so the bot id is the only word after it.
+    const run = spawnSync(
+      process.execPath,
+      [BOTS_CLI, 'chat', '--list', '--json', '--repo', world.checkoutRoot, '--skilled-tree', world.skilledTree, '--', 'manual-ok'],
+      { cwd: world.checkoutRoot, env: world.env, encoding: 'utf8', timeout: 90_000 },
+    );
+    expect(run.status).toBe(0);
+    expect(run.stderr).toBe('');
+    expect(JSON.parse(run.stdout)).toEqual({
+      version: 1,
+      botId: 'manual-ok',
+      conversations: [
+        { conversationId: 'standup', lastMessageAt: '2026-11-25T21:10:00.000Z' },
+        { conversationId: 'manual-ok', lastMessageAt: '2026-11-25T21:04:00.000Z' },
+      ],
+    });
+
+    const text = chat(world, ['chat', 'manual-ok', '--list']);
+    expect(text.status).toBe(0);
+    expect(text.stdout).toBe('standup  2026-11-25T21:10:00Z\nmanual-ok  2026-11-25T21:04:00Z\n');
+  }, 120_000);
+
+  it('a bot with no conversation prints an empty array and creates nothing', () => {
+    const world = botWorld();
+    approveBots(world);
+
+    const listed = chat(world, ['chat', 'manual-ok', '--list', '--json']);
+    expect(listed.status).toBe(0);
+    expect(JSON.parse(listed.stdout)).toEqual({ version: 1, botId: 'manual-ok', conversations: [] });
+    expect(existsSync(fileOf(world, 'manual-ok'))).toBe(false);
+  }, 120_000);
+
+  it('an unknown bot is refused with exit 4 and reads nothing', () => {
+    const world = botWorld();
+    approveBots(world);
+
+    const refused = chat(world, ['chat', 'ghost', '--list', '--json']);
+    expect(refused.status).toBe(4);
+    expect(refused.stdout).toBe('');
+    expect(refused.stderr).toContain('bot-unknown');
+  }, 120_000);
+
+  it('the list is a read inside a bot run, and its misuse exits 2', () => {
+    const world = botWorld({ SKILLED_BOT_RUN_ID: 'x' });
+    approveBots(world);
+
+    const listed = chat(world, ['chat', 'manual-ok', '--list']);
+    expect(listed.status).toBe(0);
+    expect(listed.stderr).not.toContain('child-write-refused');
+
+    delete world.env.SKILLED_BOT_RUN_ID;
+
+    const both = chat(world, ['chat', 'manual-ok', '--list', '--transcript']);
+    expect(both.status).toBe(2);
+    expect(both.stderr).toContain('chat --list takes no --message or --transcript');
+
+    const named = chat(world, ['chat', 'manual-ok', '--list', '--conversation', 'standup']);
+    expect(named.status).toBe(2);
+    expect(named.stderr).toContain('chat --list takes no --conversation');
+  }, 120_000);
+});

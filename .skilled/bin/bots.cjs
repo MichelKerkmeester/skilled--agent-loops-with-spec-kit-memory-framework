@@ -75,7 +75,7 @@ const USAGE = [
   '                 into the state root and raise one review item to answer with',
   '                 confirm or reject; --name defaults to the run\'s bot id, and you',
   '                 move a confirmed draft into .skilled/skills/<name>/ yourself',
-  '  chat <id> [--message <text> | --transcript [--json]] [--conversation <name>]',
+  '  chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]',
   '                 talk to a bot: each message is one run, and its reply is the next',
   '                 line of the conversation file. With neither option it opens a loop',
   '                 that /exit or /quit leaves. --message - reads the text from stdin,',
@@ -203,7 +203,7 @@ const VERB_SPECS = {
   enqueue: { ids: 1, options: ENQUEUE_OPTIONS },
   drain: { ids: 0, options: ['scheduled'] },
   answer: { ids: 2, options: ['as', 'scope'] },
-  chat: { ids: 1, options: ['message', 'transcript', 'conversation', 'json'] },
+  chat: { ids: 1, options: ['message', 'transcript', 'list', 'conversation', 'json'] },
   remember: { ids: 1, options: REMEMBER_OPTIONS },
   channel: { ids: 0, options: ['role', 'secret', 'as', 'json', 'check', 'remove', 'tunnel', 'hostname'] },
   secret: { ids: 0, options: ['store'] },
@@ -346,8 +346,14 @@ function checkEnqueue(options, ids) {
 function checkChat(ids, options) {
   if (ids.length === 0) return 'chat needs a bot id';
   if (ids.length > 1) return `unexpected argument: ${ids[1]}`;
+  // A list names no conversation and sends nothing, so the options that would do either are refused
+  // rather than quietly ignored.
+  if (options.list === true) {
+    if (options.message !== undefined || options.transcript === true) return 'chat --list takes no --message or --transcript';
+    if (options.conversation !== undefined) return 'chat --list takes no --conversation';
+  }
   if (options.message !== undefined && options.transcript === true) return 'chat takes --message or --transcript, not both';
-  if (options.json === true && options.transcript !== true) return '--json needs --transcript';
+  if (options.json === true && options.transcript !== true && options.list !== true) return '--json needs --transcript or --list';
   if (options.message !== undefined && options.message !== '-' && options.message.trim() === '') return 'chat needs a message';
   return null;
 }
@@ -813,6 +819,8 @@ async function chatVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
     writeRefusal(process.stderr, rt, { reason: 'bot-unknown', detail: rt.conversation.cleanMessageText(parsed.id) }, parsed.options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
+  // The list names no conversation, so it runs before one is resolved and reads the folder itself.
+  if (parsed.options.list === true) return listVerb(rt, context.value, parsed.id, parsed.options.json === true);
   const { stateRoot, identity } = context.value;
   const file = rt.conversation.conversationFile(stateRoot, identity, conversationId);
   if (!file.ok) return usageExit('--conversation takes a safe name');
@@ -844,6 +852,22 @@ function transcriptVerb(chat, json) {
     const head = message.role === 'human' ? `${at} ${message.by} → ${message.botId}: ` : `${at} ${message.botId} › `;
     const text = message.role === 'human' && unanswered.has(message.id) ? `${message.text} (no reply yet)` : message.text;
     printMessageLine(process.stdout, head, text);
+  }
+  return 0;
+}
+
+// The list is a read: it names the conversations that hold one of the bot's messages and creates
+// nothing, so a missing folder prints an empty list rather than making one. The time is printed to
+// the second, the way the transcript prints it.
+function listVerb(rt, contextValue, botId, json) {
+  const conversations = rt.conversation.listConversations(contextValue.stateRoot, contextValue.identity, botId);
+  if (json) {
+    process.stdout.write(`${JSON.stringify({ version: 1, botId, conversations }, null, 2)}\n`);
+    return 0;
+  }
+  for (const conversation of conversations) {
+    const at = conversation.lastMessageAt.replace(/\.\d+Z$/, 'Z');
+    process.stdout.write(`${conversation.conversationId}  ${at}\n`);
   }
   return 0;
 }
@@ -2573,8 +2597,8 @@ async function main(argv) {
     }
   }
   // A chat send appends a message under the operator's name and queues a run, so it runs no write
-  // inside a bot run. --transcript is a read and stays open.
-  if (parsed.verb === 'chat' && parsed.options.transcript !== true && isBotChild(process.env)) {
+  // inside a bot run. --transcript and --list are reads and stay open.
+  if (parsed.verb === 'chat' && parsed.options.transcript !== true && parsed.options.list !== true && isBotChild(process.env)) {
     process.stderr.write('bots: child-write-refused: chat runs no write inside a bot run\n');
     return 2;
   }
