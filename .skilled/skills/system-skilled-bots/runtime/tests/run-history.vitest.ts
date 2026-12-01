@@ -150,6 +150,19 @@ describe('IO-15 run records are listed newest first', () => {
     expect(payload.runs[0].runId).toBe(firstLine.split('\t')[3]);
   }, 120_000);
 
+  it('bots runs names a record that does not read on stderr', () => {
+    const world = botWorld();
+    const ran = runCli(world, ['run', 'manual-ok']);
+    expect(ran.status).toBe(0);
+    // A record that does not read is named on stderr, so a short list never reads as the whole history.
+    writeFileSync(join(identityStatePaths(world.stateRoot, IDENTITY).records, 'broken.json'), 'not json');
+
+    const listed = runCli(world, ['runs']);
+    expect(listed.status).toBe(0);
+    expect(listed.stdout.split('\n').filter((line) => line !== '')).toHaveLength(1);
+    expect(listed.stderr).toContain('broken.json did not read and was left out');
+  }, 120_000);
+
   it('bots runs answers inside a bot run', () => {
     const world = botWorld();
     // The read writes nothing, so a run marker changes no answer it gives.
