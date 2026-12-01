@@ -37,7 +37,9 @@
 // A channel listener's kept-alive job, installed as `listen:<channel>`, goes
 // through the same transaction as the drain job. It has no definition, so
 // the preflight checks only what every job needs, and its install record
-// sits under a key no bot id can take.
+// sits under a key no bot id can take. The Signal daemon and the WhatsApp
+// tunnel go through the same transaction, and each pins the absolute path
+// of the tool it runs.
 
 import { spawnSync } from 'node:child_process';
 import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -50,9 +52,10 @@ import { PINNED_OPERATOR_ENV, resolveActor } from './actor.js';
 import { approveDefinition, digestOf } from './approval.js';
 import { translateCron } from './cron-translator.js';
 import { parseDefinition } from './definition.js';
+import { findOnPath, HOST_TOOLS } from './host-tools.js';
 import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
-import { buildBotLabel, buildDrainLabel, buildListenLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
-import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDrainPlist, renderListenPlist, sameSchedule, scheduleFromPlist, stateHomeFromPlist } from './plist-render.js';
+import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
+import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, stateHomeFromPlist, TUNNEL_NAME_PATTERN } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
 import { drainQueue } from './request-drain.js';
@@ -80,7 +83,7 @@ import { readSwitch } from './switches.js';
 
 import type { Translation } from './cron-translator.js';
 import type { BotDefinition } from './definition.js';
-import type { PinnedJobValues } from './plist-render.js';
+import type { PinnedJobValues, TunnelSpec } from './plist-render.js';
 import type { ParsedLabel } from './label.js';
 import type { RepoConfig, Result } from './repo-config.js';
 import type { DrainInput, DrainReport } from './request-drain.js';
@@ -95,38 +98,65 @@ export const DRAIN_ID = RESERVED_BOT_IDS[0] as string;
 /** The prefix of the id an install, enable or uninstall uses for one channel listener's kept-alive job, as in `listen:telegram`. */
 export const LISTEN_ID_PREFIX = 'listen:';
 
+/** The prefix of the id an install, enable or uninstall uses for the Signal daemon's kept-alive job, as in `daemon:signal`. */
+export const DAEMON_ID_PREFIX = 'daemon:';
+
+/** The prefix of the id an install, enable or uninstall uses for the WhatsApp tunnel's kept-alive job, as in `tunnel:whatsapp`. */
+export const TUNNEL_ID_PREFIX = 'tunnel:';
+
 /** The channel a `listen:<channel>` id names, or null for any other id. The listener label refuses a channel no listener job runs. */
 export function listenChannel(botId: string): string | null {
   return botId.startsWith(LISTEN_ID_PREFIX) ? botId.slice(LISTEN_ID_PREFIX.length) : null;
 }
 
-/** Whether an id names a bot, rather than the drain job or a listener job. */
+/**
+ * The kind of service job an id names, with the channel it serves, or null
+ * for any other id. `daemon:x` names the Signal daemon's job and `tunnel:x`
+ * the WhatsApp tunnel's.
+ */
+export function serviceJob(botId: string): { kind: 'daemon' | 'tunnel'; channel: string } | null {
+  if (botId.startsWith(DAEMON_ID_PREFIX)) return { kind: 'daemon', channel: botId.slice(DAEMON_ID_PREFIX.length) };
+  if (botId.startsWith(TUNNEL_ID_PREFIX)) return { kind: 'tunnel', channel: botId.slice(TUNNEL_ID_PREFIX.length) };
+  return null;
+}
+
+/** Which tunnel a tunnel job runs: a quick tunnel to the local listener or a named tunnel the operator created. */
+export type { TunnelSpec } from './plist-render.js';
+
+/** Whether an id names a bot, rather than the drain job, a listener job or a service job. */
 function isBotId(botId: string): boolean {
-  return botId !== DRAIN_ID && listenChannel(botId) === null;
+  return botId !== DRAIN_ID && listenChannel(botId) === null && serviceJob(botId) === null;
 }
 
 /**
- * The install record key of an id. A listener id's colon becomes a dot,
- * which no bot id may hold, so the key is a safe file name that never
+ * The install record key of an id. A listener or service id's colon becomes
+ * a dot, which no bot id may hold, so the key is a safe file name that never
  * names a bot.
  */
 function recordKey(botId: string): string {
   const channel = listenChannel(botId);
-  return channel === null ? botId : `listen.${channel}`;
+  if (channel !== null) return `listen.${channel}`;
+  const service = serviceJob(botId);
+  return service === null ? botId : `${service.kind}.${service.channel}`;
 }
 
-/** The id a parsed hub label stands for: a bot id, `drain` or `listen:<channel>`. */
+/** The id a parsed hub label stands for: a bot id, `drain`, `listen:<channel>`, `daemon:<channel>` or `tunnel:<channel>`. */
 function idOfLabel(parsed: ParsedLabel): string {
   if (parsed.kind === 'drain') return DRAIN_ID;
   if (parsed.kind === 'listen') return `${LISTEN_ID_PREFIX}${parsed.channel}`;
+  if (parsed.kind === 'daemon') return `${DAEMON_ID_PREFIX}${parsed.channel}`;
+  if (parsed.kind === 'tunnel') return `${TUNNEL_ID_PREFIX}${parsed.channel}`;
   return parsed.botId;
 }
 
-/** The label an id is installed under for one identity: a bot's first schedule, the drain job or a listener job. */
+/** The label an id is installed under for one identity: a bot's first schedule, the drain job, a listener job or a service job. */
 function labelFor(identity: string, botId: string): Result<string> {
   if (botId === DRAIN_ID) return buildDrainLabel(identity);
   const channel = listenChannel(botId);
   if (channel !== null) return buildListenLabel(identity, channel);
+  const service = serviceJob(botId);
+  if (service?.kind === 'daemon') return buildDaemonLabel(identity, service.channel);
+  if (service?.kind === 'tunnel') return buildTunnelLabel(identity, service.channel);
   return buildBotLabel(identity, botId, 0);
 }
 
@@ -135,6 +165,9 @@ export const DRAIN_THROTTLE_SECONDS = 60;
 
 /** Least seconds between two starts of a channel listener's job, so a listener that exits at once is relaunched at most once a minute. */
 export const LISTEN_THROTTLE_SECONDS = 60;
+
+/** Least seconds between two starts of a service job, so a Signal daemon or a WhatsApp tunnel that exits at once is relaunched at most once a minute. */
+export const SERVICE_THROTTLE_SECONDS = 60;
 
 /** A scheduled drain that stopped on a setup fault waits this long, doubling per fault, up to the cap. */
 export const DRAIN_BACKOFF_BASE_SECONDS = 300;
@@ -232,10 +265,10 @@ export interface SkilledTreeInfo {
   pinCommit: string | null;
 }
 
-/** One install record per bot, one for the drain job and one per channel listener job. */
+/** One install record per bot, one for the drain job, one per channel listener job and one per service job. */
 export interface InstallRecord {
   schemaVersion: 1;
-  agent: 'bot' | 'drain' | 'listen';
+  agent: 'bot' | 'drain' | 'listen' | 'daemon' | 'tunnel';
   botId: string;
   identity: string;
   labels: string[];
@@ -264,6 +297,8 @@ export interface InstallRecord {
    * on a bot's record.
    */
   executors?: ExecutorPin[];
+  /** The tunnel a WhatsApp tunnel job runs. Absent on every other record. */
+  tunnel?: TunnelSpec;
   schedule: { expression: string; scheduleIndex: number } | null;
   hold: Hold | null;
   installedAt: string;
@@ -294,11 +329,15 @@ export interface InstallInput {
   checkoutRoot: string;
   /** The Skilled tree the job's runs use; never a linked worktree. */
   skilledTree: string;
-  /** A bot id, `drain` for the repository's queue-drain job or `listen:<channel>` for one channel listener's kept-alive job. */
+  /** A bot id, `drain` for the repository's queue-drain job, `listen:<channel>` for one channel listener's kept-alive job, `daemon:<channel>` for the Signal daemon's job or `tunnel:<channel>` for the WhatsApp tunnel's job. */
   botId: string;
   env?: NodeJS.ProcessEnv;
   /** The interpreter written into the job; defaults to this process's own. */
   interpreter?: string;
+  /** The absolute path of the host tool a daemon or tunnel job runs, resolved from the installing shell's PATH and pinned in the job. */
+  toolPath?: string;
+  /** Which tunnel a tunnel job runs. Required for tunnel:whatsapp. */
+  tunnel?: TunnelSpec;
   /** The operator's full-access grant, from bots schedule install --full-access. The command line refuses it without a tty. */
   fullAccess?: boolean;
   seams?: Partial<InstallerSeams>;
@@ -329,7 +368,7 @@ export interface InstallCheck {
 }
 
 interface Preflight {
-  agent: 'bot' | 'drain' | 'listen';
+  agent: 'bot' | 'drain' | 'listen' | 'daemon' | 'tunnel';
   identity: string;
   stateRoot: string;
   /**
@@ -528,7 +567,8 @@ function isExecutableFile(path: string): boolean {
 function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight> {
   const env = input.env ?? process.env;
   const checkoutRoot = resolve(input.checkoutRoot);
-  const agent: Preflight['agent'] = input.botId === DRAIN_ID ? 'drain' : listenChannel(input.botId) !== null ? 'listen' : 'bot';
+  const service = serviceJob(input.botId);
+  const agent: Preflight['agent'] = input.botId === DRAIN_ID ? 'drain' : listenChannel(input.botId) !== null ? 'listen' : service !== null ? service.kind : 'bot';
 
   const config = readRepoConfig(checkoutRoot);
   if (!config.ok) return config;
@@ -654,6 +694,13 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
   }
   if (agent === 'listen') {
     const label = buildListenLabel(identity.value.identity, listenChannel(input.botId) ?? '');
+    if (!label.ok) return label;
+    return { ok: true, value: { ...base, definition: null, definitionDigest: null, skillDigests: null, translation: null, label: label.value } };
+  }
+  // A service job has no definition either, so the label is all that is left to vet here.
+  if (agent === 'daemon' || agent === 'tunnel') {
+    const channel = service?.channel ?? '';
+    const label = agent === 'daemon' ? buildDaemonLabel(identity.value.identity, channel) : buildTunnelLabel(identity.value.identity, channel);
     if (!label.ok) return label;
     return { ok: true, value: { ...base, definition: null, definitionDigest: null, skillDigests: null, translation: null, label: label.value } };
   }
@@ -799,7 +846,7 @@ interface CheckoutJob {
   plistPath: string;
   job: Record<string, unknown>;
   parsed: ParsedLabel;
-  /** The bot id, `drain` for the queue-drain job or `listen:<channel>` for a listener job. */
+  /** The bot id, `drain` for the queue-drain job, `listen:<channel>` for a listener job or a service job's own id. */
   botId: string;
 }
 
@@ -983,11 +1030,14 @@ function holdingClone(seams: InstallerSeams, plistPath: string, checkoutRoot: st
 }
 
 /**
- * Install or reinstall one bot's schedule, the repository's drain job or one channel listener's kept-alive job.
+ * Install or reinstall one bot's schedule, the repository's drain job, one channel listener's kept-alive job or one service job.
  *
  * A refusal before the move leaves the agents folder exactly as it was. A
  * first install is held disabled and nothing fires until `bots enable`. A
  * reinstall keeps the previous hold, and stops on a kill switch.
+ *
+ * A service job with no tool path takes the one on PATH, and a tunnel with no
+ * spec keeps the kind its last install recorded.
  *
  * @returns The report, a preflight refusal, `label-kill-switch`,
  *   `label-held-by-clone`, or `install-step-failed` naming the step and the
@@ -999,6 +1049,32 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
   const checked = preflight(input, seams);
   if (!checked.ok) return checked;
   const pre = checked.value;
+  // Both service jobs run a host tool the job file pins by absolute path: launchd starts a job with
+  // a bare PATH, so a bare name would resolve another version, or nothing at all. A verb that names
+  // no path pins the tool the installing shell finds, and a tunnel that names no spec keeps the kind
+  // its last install recorded, so a plain reinstall changes neither.
+  const service = serviceJob(input.botId);
+  let toolPath = input.toolPath;
+  let tunnel = input.tunnel;
+  if (pre.agent === 'daemon' || pre.agent === 'tunnel') {
+    const tool = HOST_TOOLS[pre.agent === 'daemon' ? 'signal-cli' : 'cloudflared'].name;
+    toolPath = input.toolPath ?? findOnPath(tool, input.env ?? process.env) ?? undefined;
+    if (typeof toolPath !== 'string' || !isAbsolute(toolPath) || !isExecutableFile(toolPath)) {
+      const channel = service?.channel ?? '';
+      return {
+        ok: false,
+        reason: 'tool-path-invalid',
+        detail: `${input.botId} needs its host tool on PATH or an absolute path to it: run bots channel setup ${channel}; nothing changed`,
+      };
+    }
+  }
+  if (pre.agent === 'tunnel') {
+    // The spec can arrive from a caller that read a record, so it is checked as data rather than trusted.
+    tunnel = input.tunnel ?? readInstallRecord(pre.stateRoot, pre.identity, input.botId)?.tunnel;
+    const spec = tunnel as { kind: string; name?: unknown } | undefined;
+    const valid = spec !== undefined && (spec.kind === 'quick' || (spec.kind === 'named' && typeof spec.name === 'string' && TUNNEL_NAME_PATTERN.test(spec.name)));
+    if (!valid) return { ok: false, reason: 'tunnel-kind-invalid', detail: 'expected a quick tunnel or a named tunnel with a valid name: run bots channel setup whatsapp first; nothing changed' };
+  }
   // A bot whose trigger is not cron has no job file to write, so an install with the full-access
   // grant records the grant and stops: nothing is rendered, linted, moved or handed to the scheduler.
   if (pre.agent === 'bot' && pre.translation === null) {
@@ -1058,6 +1134,9 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
   const operator = installer.ok ? installer.value : null;
   const fullAccess = pre.agent === 'bot' && input.fullAccess === true;
   const pinned: PinnedJobValues = { stateRoot: pre.stateRoot, identity: pre.identity, operator, fullAccess };
+  // A service job runs one host tool, so its record pins that tool and a removed binary then reads executor-missing in the check.
+  const serviceKind = pre.agent === 'daemon' ? 'signal-cli' : pre.agent === 'tunnel' ? 'cloudflared' : null;
+  const serviceExecutor: ExecutorPin | null = serviceKind === null ? null : { kind: serviceKind, path: toolPath as string };
   let rendered: Result<string>;
   if (pre.agent === 'drain') {
     const queue = identityStatePaths(pre.stateRoot, pre.identity).requests;
@@ -1088,6 +1167,18 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
       stateHome: pre.stateHome,
       pinned,
     });
+  } else if (pre.agent === 'daemon' || pre.agent === 'tunnel') {
+    // No interpreter and no runner reach a service job's argument vector: it runs its host tool and nothing else.
+    const shared = {
+      label: pre.label,
+      toolPath: toolPath as string,
+      checkoutRoot: pre.checkoutRoot,
+      logPath,
+      throttleSeconds: SERVICE_THROTTLE_SECONDS,
+      stateHome: pre.stateHome,
+      pinned,
+    };
+    rendered = pre.agent === 'daemon' ? renderDaemonPlist(shared) : renderTunnelPlist({ ...shared, tunnel: tunnel as TunnelSpec });
   } else {
     rendered = renderBotPlist({
       label: pre.label,
@@ -1231,8 +1322,9 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     skilledTree: pre.skilledTree,
     skilledKind: pre.tree.kind,
     pinCommit: pre.tree.kind === 'vendored' ? pre.tree.pinCommit : null,
-    executor: pre.definition !== null ? pinExecutor(pre.definition.runtime.kind, input.env ?? process.env) : null,
+    executor: serviceExecutor ?? (pre.definition !== null ? pinExecutor(pre.definition.runtime.kind, input.env ?? process.env) : null),
     ...(pre.agent === 'drain' ? { executors: pinAllExecutors(input.env ?? process.env) } : {}),
+    ...(pre.agent === 'tunnel' ? { tunnel: tunnel as TunnelSpec } : {}),
     schedule: pre.definition !== null && pre.definition.trigger.kind === 'cron' ? { expression: pre.definition.trigger.expression, scheduleIndex: 0 } : null,
     hold,
     installedAt: now.toISOString(),
@@ -1451,9 +1543,9 @@ function hubJobLabels(agentsDir: string): string[] {
 }
 
 /**
- * Remove one bot's schedule, the drain job or a listener job, and sweep this
- * identity's bot labels whose definition is gone. Neither the drain label nor
- * a listener label is ever swept, because neither has a definition by design.
+ * Remove one bot's schedule, the drain job, a listener job or a service job, and sweep this
+ * identity's bot labels whose definition is gone. No drain label, listener label or service
+ * label is ever swept, because none has a definition by design.
  * Run folders and run records are never touched.
  *
  * @returns The report, `identity-unknown` or a config refusal, or `install-step-failed`.

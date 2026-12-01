@@ -81,6 +81,8 @@ _memory:
 | Q047 | 018.004 keeps D1's local-only inbox notice with a new inbox item kind, `failure-notice`, that holds no bot, names the bot and the failure reason, and can be dismissed. 018.004 gains `needs-you.ts` and `answer.ts` for that kind. 018.008, which also edits `needs-you.ts`, takes 004's change after 004 merges, since both edits add to lists. | The only inbox kind a bot raises today is a decision, and an open decision holds the bot, so a decision notice would stop a local-only bot after its first failure. The two proposal kinds already hold nothing, so a third non-holding kind fits the existing rule. The operator chose 'New notice kind' over amending D1 or moving the notice to the activity feed. | 018.004 D1's inbox notice, held by the unit at its surface stop | 018.004 files to change (`needs-you.ts`, `answer.ts`), and the needs-you owner order for 018.008 |
 | Q048 | 018.007 keeps the group link warning latent: groups stay refused before pairing, as today, and the warning is wired end to end, with the transports passing `isGroup` and queueing the warning after the link reply, so it fires the day a group link is allowed. AC-004 reads that pairing returns the warning. | The pre-review found REQ-004 and D3 contradict each other: D3's trigger, a link completed from a group, cannot happen under D3's own 'no pairing rule changes', because every transport drops a group's code before pairing. The operator chose 'Keep latent, wire it' over allowing group links or dropping the warning. | 018.007 REQ-004, AC-004 and D3 | 018.007 acceptance-criteria.md AC-004 and the four chat transports |
 | Q049 | When Fable 5.2 is out of usage, Opus 5.5 high takes every review Fable held in the 018 build: pre-reviews, Z2 reviews and re-reviews. Its evidence row reads `opus \| high`, and every 018 child's review criterion accepts a `fable \| medium` or an `opus \| high` pass row. | The operator expects Fable usage to run out soon. Each 018 child goal greps its review evidence for a `fable \| medium \| pass` row, so a stand-in review would fail every close without the wider criterion. | 018 D5, the parent's Parallel units Review rule, and the review criterion in each 018 child goal | 018 `goal.md` D5 and D4, the parent `spec.md` Review bullet, the goals of 010 to 014, 016, 018 and 019 now; 004 to 009 at their own close |
+| Q050 | 018.010's D4 is amended: the seen marker is the replay defence for ClickUp only, whose event name and id both come from the signed body. GitHub's and Linear's delivery id and event name are unsigned headers, so the GitHub marker stops an honest redelivery and nothing more, and Linear's 60-second signed timestamp bounds its window. `github` may not join `EVENT_SOURCES` until its dedupe key includes a digest of the signed body. | 018.010's pre-review found D4's claim false for GitHub: anyone holding one signed delivery could resend it under a fresh delivery id. GitHub's docs confirm an honest redelivery keeps the same `X-GitHub-Delivery`. Nothing runs today, because only `clickup` is an event source. | 018.010 D4 and ADR-001 | 018.010 `spec.md` D4 and Out of Scope, `goal.md`, `plan.md`, ADR-001 and ADR-002 |
+| Q051 | A confirmed skill proposal whose name already exists under `.skilled/skills/` is refused with `skill-exists` before anything is written. The item stays open, so a reject still settles it. Bots can only add new skills, and changing an existing skill stays a manual edit. | 018.013's pre-review reproduced a confirm overwriting `sk-code/SKILL.md` with no copy kept, while the question read only "Propose skill sk-code?". | 018.013 D1 and its install path | 018.013 `decision-record.md`, `skill-proposal.ts` `readDraft` and `answerItem`'s refusal list |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1044,6 +1046,42 @@ Keep latent, wire it (Recommended)
 Message:
 ```text
 Fable will be out if usage soon, if it happens switch to opus high for those
+```
+
+### Q050
+<!-- source: AskUserQuestion answer of 2026-12-01 on 018.010's D4 replay claim -->
+
+Question:
+```text
+Unit 018.010's decision D4 says the webhook seen marker is the replay defence for ClickUp and GitHub. The pre-review found that's false for GitHub and Linear. Their delivery id and event name are unsigned headers, and the HMAC covers only the body. Anyone holding one signed delivery can resend it with a fresh delivery id, and it runs again; GitHub signs no timestamp, so there's no time limit. GitHub's docs confirm an honest redelivery keeps the same id, so honest retries are caught. Today nothing runs, because only `clickup` is an allowed event source. ClickUp is safe because its id comes from the signed body. Which truth should D4 follow?
+```
+
+Options:
+```text
+Amend D4, gate GitHub (Recommended) | Build body-digest key now | Keep D4, note risk only
+```
+
+Answer:
+```text
+Amend D4, gate GitHub (Recommended)
+```
+
+### Q051
+<!-- source: AskUserQuestion answer of 2026-12-01 on 018.013's skill name clash -->
+
+Question:
+```text
+Unit 018.013 lets an operator confirm a bot's skill proposal, which then installs `.skilled/skills/<name>/SKILL.md`. The pre-review reproduced a problem: a proposal named after an existing skill, such as `sk-code`, overwrote that skill's SKILL.md with the draft and kept no copy. The question the operator answers just reads "Propose skill sk-code?". What should a confirm do when the name already exists?
+```
+
+Options:
+```text
+Refuse existing names (Recommended) | Ask to replace, keep old
+```
+
+Answer:
+```text
+Refuse existing names (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

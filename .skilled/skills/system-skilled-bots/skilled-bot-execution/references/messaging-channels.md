@@ -10,7 +10,7 @@ trigger_phrases:
   - "whatsapp webhook channel"
 importance_tier: normal
 contextType: reference
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Bot Runs: Messaging Channels
@@ -23,9 +23,13 @@ Every command on this page runs on the host as the operator, and each transport 
 
 ### Purpose
 
-Give the operator the credentials to create, the secret names to set, the setup commands to run and the checks that prove a chat transport is ready, for the four transports that need a secret, Telegram, Slack, Signal and WhatsApp, plus the terminal transport, which needs no secret and runs through `bots channel listen terminal`. `bots channel` holds the verbs `roster`, `link`, `unlink`, `list`, `listen`, `send` and `drain`, and `bots` means `node .skilled/bin/bots.cjs`. A secret value is never an argument: `bots secret set <name>` reads one line from stdin when stdin is not a terminal and prompts with echo off when it is.
+Give the operator the credentials to create, the secret names to set, the setup commands to run and the checks that prove a chat transport is ready, for the four transports that need a secret, Telegram, Slack, Signal and WhatsApp, plus the terminal transport, which needs no secret and runs through `bots channel listen terminal`. `bots channel` holds the verbs `roster`, `link`, `unlink`, `list`, `listen`, `send`, `drain` and `setup`, and `bots` means `node .skilled/bin/bots.cjs`. A secret value is never an argument: `bots secret set <name>` reads one line from stdin when stdin is not a terminal and prompts with echo off when it is.
 
 `bots channel listen <channel>` runs one transport until it is stopped. A listener that must outlive the terminal runs as a kept-alive launchd job instead: `bots schedule install listen:<channel>` installs it, held disabled until `bots enable listen:<channel>`, and `bots disable listen:<channel>` or `bots schedule uninstall listen:<channel>` stops it. The job runs `bots channel listen <channel>`, starts at login and restarts after any exit, with at least 60 seconds between starts, and a channel name other than telegram, slack, signal or whatsapp is refused `listen-channel-invalid`.
+
+Signal and WhatsApp also need a second kept-alive job. `bots schedule install daemon:signal` runs `signal-cli daemon --http 127.0.0.1:8080` with no account flag, and `bots schedule install tunnel:whatsapp` runs the WhatsApp tunnel, the named `skilled-bots` tunnel by default and a quick tunnel on request. A plain install of either pins the host tool the installing shell finds on PATH, and an install with no tool, or a tunnel with no recorded kind, is refused `tool-path-invalid` or `tunnel-kind-invalid` and names `bots channel setup <channel>`.
+
+`bots channel setup <channel>` walks one channel from nothing to a linked chat: it prints the channel's step sheet, installs a missing `signal-cli` or `cloudflared` with brew, stores the secrets with echo off, writes the channel config, probes the provider, adds the operator as the first roster owner, installs and enables the channel's jobs and links the chat. Every brew install and launchd job waits for one typed yes, so there is no `--yes` flag, and a rerun re-checks every step from the top and resumes at the first that is not done. `--check` prints `<id> <state>` per step and changes nothing, and `--check --json` prints the same as one document. `--remove` reverses the steps setup itself did. On WhatsApp it also generates the verify token, which it prints once, runs the handshake on loopback and, when `--hostname` names the public host, through the tunnel, and prints the callback URL to enter in the Meta app. Progress sits in `setup.json` under the identity's state folder, which holds secret names and never a value. The step sheets under [`assets/channels/`](../../assets/channels/) hold the lines only the operator can follow, and the sections below are the same walk by hand.
 
 ### When to Use
 
@@ -54,6 +58,8 @@ A link completed from a group carries one warning line after the link reply, tha
 | 1 | `bots channel roster add ada --role owner` | Creates `operators.json`. `bots channel link` refuses `channel-roster-missing` until this has run |
 | 2 | `bots channel roster add grace --role member` | Adds a person who may also answer from a chat and start a run from one |
 | 3 | `bots channel roster list` | Prints `owner ada` and `member grace` |
+
+`bots channel setup <channel>` writes the first owner itself, so a channel set up with it skips step 1, and the roster is still where a member is added by hand.
 
 A member links their own chat, so the link record names them and not the operator. `bots channel link <channel> --as <actor>` takes the actor, and refuses a link whose actor is neither the `owner` nor a `member` with `answer-not-approver` and exit 4. The member runs it from a terminal on the host, because the state root is owner-only:
 
@@ -87,7 +93,7 @@ With the contract's sample, Slack reads `slack-app-token` and `slack-app-token-b
 
 **The length bound.** A derived name must stay within the 64 characters of the secret-name grammar. The longest suffix is `-phone-number-id`, 16 characters, so a `whatsapp` entry's `secret` is at most 48 characters. `bots channel link whatsapp --secret <name>` refuses a name longer than 48 characters with `secret-name-invalid` and exit 4, before it writes the entry, so the bound is checked where the name is chosen rather than discovered at the first `listen`. A name that reaches the vault anyway derives a name the vault cannot hold: `bots secret set` refuses it `secret-name-invalid`, and `bots channel listen whatsapp` then refuses `secret-unknown`.
 
-**The fixed addresses.** Two addresses are fixed rather than configured: the Signal daemon at `http://127.0.0.1:8080` and the WhatsApp webhook listener at `127.0.0.1:8787`. Start the daemon and the tunnel on those addresses. `channels/config.json` gains no key for either, so a later key for either counts as an added key.
+**The fixed addresses.** Two addresses are fixed rather than configured: the Signal daemon at `http://127.0.0.1:8080` and the WhatsApp webhook listener at `127.0.0.1:8787`. Start the daemon and the tunnel on those addresses, and the `daemon:signal` and `tunnel:whatsapp` jobs keep them there. `channels/config.json` gains no key for either, so a later key for either counts as an added key.
 
 ---
 
@@ -148,7 +154,7 @@ $ bots channel listen slack
 |------|--------|
 | Credential | None held by this runtime. A local `signal-cli` daemon holds the registered or linked account |
 | The account | Stored as the secret `signal`, the number in E.164 form, because the config has no other place for it (section 3 of this page) |
-| The daemon | `signal-cli daemon --http 127.0.0.1:8080`, the fixed address this phase reads. It listens on localhost only, so no public URL |
+| The daemon | `signal-cli daemon --http 127.0.0.1:8080`, the fixed address this phase reads and the command the `daemon:signal` job runs. It listens on localhost only, so no public URL |
 | Lost messages | A message that arrives while `listen signal` is stopped may be lost, and whether signal-cli keeps events for a client that was away is UNKNOWN |
 
 ```text
@@ -162,7 +168,7 @@ $ bots channel listen signal
 | Check | How | Pass |
 |-------|-----|------|
 | Preflight | `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/api/v1/check` | Prints `200` |
-| Health | `listen signal` calls the same check first | The first stderr line reads `bots: signal ready as +15550100`. A refused connection exits 4 with `bots: channel-daemon-unreachable` |
+| Health | `listen signal` calls the same check first | The first stderr line reads `bots: signal ready`, without the account number, because the listener job writes that line to its log. A refused connection exits 4 with `bots: channel-daemon-unreachable` |
 | Rotation | A new number is a new registration in signal-cli. Set the secret to the new number and restart `listen signal` | The SSE query names the account, so the restart is what applies it |
 
 ---
@@ -173,7 +179,7 @@ $ bots channel listen signal
 |------|--------|
 | Credentials | A Cloud API access token, the Meta app secret, a verify token the operator invents and the sending number's `phone_number_id` |
 | Permissions | `whatsapp_business_messaging` and `whatsapp_business_management` on the token |
-| Public URL | Required. The webhook listener binds `127.0.0.1:8787`, and an operator-run HTTPS tunnel forwards the public URL to it. This is the one transport with that prerequisite |
+| Public URL | Required. The webhook listener binds `127.0.0.1:8787`, and the `tunnel:whatsapp` job runs the HTTPS tunnel that forwards the public URL to it. This is the one transport with that prerequisite |
 | Business account | A Meta business account with the number added. Without it no webhook is delivered |
 | The 24-hour window | Meta delivers a free-form message only within 24 hours of the person's last message. Outside it the API accepts the call and then reports the send as `failed` on a `statuses` entry, which the queue entry and the run record carry. A prompt sent outside the window therefore reads `failed` in `bots status` rather than `delivered`, and the person never saw it. Template messages would reach them and this phase does not send any, so the advice is to answer inside the window or to ask the operator to run `bots answer` on the host |
 

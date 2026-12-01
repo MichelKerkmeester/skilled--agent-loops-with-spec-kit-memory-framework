@@ -221,6 +221,27 @@ export function operatorsFile(stateRoot: string, identity: string): string {
 }
 
 /**
+ * The setup record of one identity: what setup did per scope, holding secret
+ * names and never a value. Creates nothing.
+ *
+ * @param stateRoot - The resolved user-level state root.
+ * @param identity - An `owner/name` identity.
+ */
+export function setupFile(stateRoot: string, identity: string): string {
+  return join(identityStatePaths(stateRoot, identity).base, 'setup.json');
+}
+
+/**
+ * The lock a setup record write holds, beside the record. Creates nothing.
+ *
+ * @param stateRoot - The resolved user-level state root.
+ * @param identity - An `owner/name` identity.
+ */
+export function setupLockFile(stateRoot: string, identity: string): string {
+  return join(identityStatePaths(stateRoot, identity).base, 'setup.lock');
+}
+
+/**
  * Create the channel folder with its queue and seen folders owner-only.
  *
  * @param stateRoot - The resolved user-level state root.
