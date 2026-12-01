@@ -1,7 +1,7 @@
 ---
 title: "skilled-bot-execution"
 description: "Run mode of system-skilled-bots: run, queue, drain or answer a bot, chat, link a channel and write memory or a skill proposal."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # skilled-bot-execution
@@ -42,7 +42,7 @@ bots channel <action> --repo <path>
 
 `bots run` starts one bot now, in the shared checkout or, for a bot whose isolation is `worktree`, in its own worktree. `bots enqueue` queues one request, and an event sent twice is a duplicate. `bots drain` claims every queued request once and routes each outcome. `bots answer` answers a needs-you item and queues the run that continues it. Read the item id from `bots inbox`, which the status mode owns.
 
-`bots remember` appends one fact to the shared memory file, or to the bot's own file with `--bot`, and `--list` reads the facts and `--forget` removes one. `bots skill propose` writes a draft `SKILL.md` and a `proposal.json` from one finished run into the state root and raises one review item to answer with `confirm` or `reject`. `bots chat` sends each message as one run and appends the message and the reply to a conversation file under the state root. `bots channel` holds `roster`, `link`, `unlink`, `list`, `listen`, `send` and `drain`, and its setup per transport is in [`references/messaging-channels.md`](./references/messaging-channels.md).
+`bots remember` appends one fact to the shared memory file, or to the bot's own file with `--bot`, and `--list` reads the facts and `--forget` removes one. `bots skill propose` writes a draft `SKILL.md` and a `proposal.json` from one finished run into the state root and raises one review item to answer with `confirm` or `reject`. `bots chat` sends each message as one run and appends the message and the reply to a conversation file under the state root. `bots channel` holds `roster`, `link`, `unlink`, `list`, `listen`, `send`, `drain` and `setup`, and its setup per transport is in [`references/messaging-channels.md`](./references/messaging-channels.md). `bots channel setup <channel>` runs the whole of one channel's setup from the stored secret to the linked chat and asks for one typed yes before it installs a tool or a job.
 
 ---
 

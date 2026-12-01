@@ -32,11 +32,11 @@ Use this hub for a request about a file-defined bot: writing one, running one, p
 
 `bots chat` belongs to run as well. Each message it sends is one bot run, and the thread is kept in a conversation file under the state root.
 
-`bots channel` belongs to run as well. It links a chat on Telegram, Slack, Signal or WhatsApp to a roster member, so a needs-you item is answered from the chat where it was asked.
+`bots channel` belongs to run as well. It links a chat on Telegram, Slack, Signal or WhatsApp to a roster member, so a needs-you item is answered from the chat where it was asked, and `bots channel setup <channel>` takes one channel from nothing to that linked chat.
 
 `bots ui` belongs to status too. It opens the terminal screen, a live status surface over the same reads that can also answer a needs-you item.
 
-`bots schedule install listen:<channel>` belongs to schedule. It installs a kept-alive job that runs `bots channel listen <channel>` for one bot channel, and `bots status` prints one `listener` line per configured channel.
+`bots schedule install listen:<channel>` belongs to schedule. It installs a kept-alive job that runs `bots channel listen <channel>` for one bot channel, and `bots status` prints one `listener` line per configured channel. `bots schedule install daemon:signal` and `bots schedule install tunnel:whatsapp` install the Signal daemon and the WhatsApp tunnel, and `bots enable`, `bots disable` and `bots schedule uninstall` take those ids too.
 
 ### When NOT to Use
 

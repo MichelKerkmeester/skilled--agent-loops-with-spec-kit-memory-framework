@@ -49,7 +49,7 @@ An operator has no one command that takes a channel from nothing to a linked cha
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | `../spec.md` |
@@ -295,7 +295,7 @@ None. Every requirement above is P0.
 - **SC-002**: The runtime tests and the type check pass.
 - **SC-003**: All four write shapes are refused `child-write-refused` inside a bot run.
 - **SC-004**: The manual testing playbook validator passes with 58 scenarios and no violation.
-- **SC-005**: One Fable medium review records a pass and no open failure.
+- **SC-005**: One Fable medium review, or an Opus high review under Q049, records a pass and no open failure.
 - **SC-006**: Strict validation passes and no acceptance row reads `Unmet`.
 - **SC-007**: The Slack manifest holds the four pinned strings and neither setup module binds `0.0.0.0`.
 <!-- /ANCHOR:success-criteria -->
