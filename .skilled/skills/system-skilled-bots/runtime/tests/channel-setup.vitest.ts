@@ -15,7 +15,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse as parseYaml } from 'yaml';
 
 import { LINK_CODE_TTL_MS, pairChat, readLinks } from '../lib/channel-link.js';
-import { acquireListenLease } from '../lib/channel.js';
+import { acquireListenLease, readChannelConfig } from '../lib/channel.js';
 import { channelScope, removeChannel, setupChannel } from '../lib/channel-setup.js';
 import { readSecretsIndex, resolveSecret, setSecret } from '../lib/secrets.js';
 import { outcomeExit, readSetupRecord, SETUP_EXIT } from '../lib/setup-steps.js';
@@ -763,6 +763,12 @@ describe('CS-11 no secret outside the vault', () => {
       signal.answers.secrets = [signalNumber];
 
       expect(await setupChannel(signal.options)).toMatchObject({ kind: 'waiting', step: 'job:daemon:signal' });
+
+      // One channel's setup never switches off another, so the config the listener reads keeps every channel it saw.
+      const config = readChannelConfig(stateRoot, 'acme/widgets');
+      expect(config.ok).toBe(true);
+      if (!config.ok) return;
+      expect(Object.keys(config.value.channels).sort()).toEqual(['signal', 'telegram', 'whatsapp']);
 
       for (const world of [telegram, whatsapp, signal]) {
         for (const value of planted) {
