@@ -291,6 +291,7 @@ describe('IO-31 no grant exists without an expiry of 1 to 24 hours', () => {
         text: JSON.stringify({ ...base, grantedAt: monthOn, expiresAt: monthOnPlusHour }),
       },
       { name: 'another bot', text: JSON.stringify({ ...base, botId: 'digest', expiresAt: twoHours }) },
+      { name: 'another kind', text: JSON.stringify({ ...base, kind: 'post', expiresAt: twoHours }) },
       { name: 'not JSON', text: '{not json' },
     ];
     for (const row of cases) {
