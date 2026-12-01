@@ -1119,4 +1119,21 @@ describe('IO-29 a confirmed skill proposal lands as a skill', () => {
     expect(rejected.value.installedSkill).toBeUndefined();
     expect(readFileSync(hub).equals(before)).toBe(true);
   }, 60_000);
+
+  it('refuses a repeat confirm after the installed skill was edited', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    const target = join(world.skilledTree, '.skilled', 'skills', 'report', 'SKILL.md');
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    if (!answered.ok) throw new Error(answered.reason);
+    expect(answered.value.installedSkill?.status).toBe('installed');
+
+    writeFileSync(target, '---\nname: report\ndescription: "Edited by the operator."\n---\n');
+    const edited = readFileSync(target);
+
+    const again = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(again).toEqual({ ok: false, reason: 'proposal-stale', detail: 'report' });
+    expect(readFileSync(target).equals(edited)).toBe(true);
+  }, 60_000);
 });

@@ -672,7 +672,9 @@ export interface InstalledSkill {
  * On approval the reviewed draft is written to its skill folder in the Skilled
  * tree and read back by the loader, a draft over budget is refused by name
  * before anything is written, a proposal whose target already existed refuses
- * `skill-exists`, and installing twice writes once.
+ * `skill-exists`, and installing twice writes once. A target that changed since
+ * the install refuses `proposal-stale`, so a repeat answer leaves the edited body
+ * alone.
  *
  * @returns What landed and whether it was written, null for an item that is not a proposal, or the first refusal.
  */
@@ -694,8 +696,10 @@ export function installProposalDraft(input: {
   } catch {
     current = null;
   }
+  // A body that differs from the draft was edited or replaced after the install, so a repeat answer leaves it alone.
+  if (current !== null && !current.equals(bytes)) return { ok: false, reason: 'proposal-stale', detail: name };
   let status: InstalledSkill['status'] = 'unchanged';
-  if (current === null || !current.equals(bytes)) {
+  if (current === null) {
     const temp = `${target}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`;
     try {
       if (!folderExists) mkdirSync(folder, { mode: 0o755 });
