@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import * as dispatchRules from '../../../../../hooks/cli-dispatch/lib/dispatch-rule-checks.mjs';
 import { isHookEnabled } from '../../../../../hooks/shared/hook-flags.mjs';
 import { createGitContext } from '../../lib/git-context.mjs';
-import { GIT_CHECKS, GIT_SHAPE } from '../../lib/git-rule-checks.mjs';
+import { GIT_CHECKS, GIT_SHAPE, readAdvisoryRules } from '../../lib/git-rule-checks.mjs';
 import { loadDshLlm } from '../../../../../hooks/shared/dsh/dsh-llm.mjs';
 
 // A dsh session can run outside the checkout, so repository rules come from this file's location.
@@ -33,9 +33,10 @@ function resolveSuppression(env) {
 function formatAdvisory(command, violations) {
   const shown = violations.slice(0, MAX_ADVISORIES);
   const omitted = violations.length - shown.length;
-  const subcommand = (command.match(/git\s+(?:-C\s+\S+\s+)?([a-z-]+)/) ?? [])[1] ?? 'git';
+  const invoked = command.match(/(?:^|[;&|\s])(git|gh)\s+(?:-C\s+\S+\s+)?([a-z-]+)/);
+  const operation = invoked ? `${invoked[1]} ${invoked[2]}` : 'git';
   const lines = [
-    `⚠ sk-git advisory: this \`git ${subcommand}\` may not do what it appears to:`,
+    `⚠ sk-git advisory: this \`${operation}\` may not do what it appears to:`,
     ...shown.map((violation) => `  • [${violation.id}] ${violation.message}`),
   ];
   if (omitted > 0) lines.push(`  • ${omitted} more advisories were omitted.`);
@@ -62,7 +63,7 @@ async function makeNotice(text) {
 
 /** Register non-blocking git guidance on tool results. */
 export function registerGitPreflightAdvisory(ctx, {
-  core = { ...dispatchRules, GIT_SHAPE, GIT_CHECKS, createGitContext },
+  core = { ...dispatchRules, GIT_SHAPE, GIT_CHECKS, readAdvisoryRules, createGitContext },
   isEnabled = isHookEnabled,
   env = process.env,
   cwd = process.cwd(),
@@ -82,9 +83,8 @@ export function registerGitPreflightAdvisory(ctx, {
       if (suppression.isOff) return downstream;
 
       const projectDir = exec.agent?.session?.header?.cwd ?? exec.cwd ?? cwd;
-      const skillPath = join(repoRoot, '.skilled', 'skills', 'sk-git', 'SKILL.md');
-      const rules = core.readHardRules(skillPath)
-        .filter((rule) => core.GIT_CHECKS[rule.check] && !suppression.isSilenced(rule.id));
+      const rules = core.readAdvisoryRules(join(repoRoot, '.skilled', 'skills'))
+        .filter((rule) => !suppression.isSilenced(rule.id));
       if (rules.length === 0) return downstream;
 
       const context = core.createGitContext(projectDir);

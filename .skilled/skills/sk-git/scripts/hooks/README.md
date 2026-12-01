@@ -29,7 +29,7 @@ trigger_phrases:
   - "sk-git advisory plugin"
   - "SKGIT_ADVISORY_SKIP"
   - "tool result advisory"
-version: 1.0.13.0
+version: 1.0.14.0
 ---
 
 # Git Message Gate and Preflight Advisory: sk-git Command Hooks
@@ -54,7 +54,7 @@ The message gate exports `evaluateCommand(command, cwd)`. It parses shell input 
 
 A failed rule returns refusal text. The gate allows a command it cannot parse or a message it cannot read. A malformed contract is refused by the runtime entry.
 
-The preflight entry matches commands with `GIT_SHAPE`. It reads `hard-rules.json` beside sk-git's `SKILL.md` through `readHardRules`. `GIT_CHECKS` filters the rules to checks the code implements. The `evaluate` function runs those checks with repository state from `createGitContext`. The advisory reports up to three findings and a count for any it omits.
+The preflight entry matches `git` and `gh` commands with `GIT_SHAPE`. It loads rules through `readAdvisoryRules`: every rule in sk-git's `hard-rules.json` that `GIT_CHECKS` implements, plus the `command-pattern` rules any other skill or mode packet declares in its own `hard-rules.json`. A `command-pattern` rule carries a `match` regex and fires when the command matches it, which is how a repository declares a decision point, such as the finish step at `gh pr create`, without code. The `evaluate` function runs those checks with repository state from `createGitContext`. The advisory reports up to three findings and a count for any it omits.
 
 ---
 

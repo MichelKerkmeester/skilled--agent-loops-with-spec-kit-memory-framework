@@ -23,9 +23,10 @@ function resolveSuppression(env: NodeJS.ProcessEnv) {
 function formatAdvisory(command: string, violations: Array<{ id: string; message: string }>): string {
   const shown = violations.slice(0, MAX_ADVISORIES);
   const omitted = violations.length - shown.length;
-  const subcommand = (command.match(/git\s+(?:-C\s+\S+\s+)?([a-z-]+)/) || [])[1] || "git";
+  const invoked = command.match(/(?:^|[;&|\s])(git|gh)\s+(?:-C\s+\S+\s+)?([a-z-]+)/);
+  const operation = invoked ? `${invoked[1]} ${invoked[2]}` : "git";
   const lines = [
-    `⚠ sk-git advisory — this \`git ${subcommand}\` may not do what it appears to:`,
+    `⚠ sk-git advisory — this \`${operation}\` may not do what it appears to:`,
     ...shown.map((violation) => `  • [${violation.id}] ${violation.message}`),
   ];
   if (omitted > 0) lines.push(`  • …and ${omitted} more; the rule set may need narrowing.`);
@@ -62,9 +63,8 @@ export default function gitPreflightAdvisory(pi: ExtensionAPI): void {
       const suppression = resolveSuppression(process.env);
       if (suppression.isOff) return;
 
-      const skillMd = join(ctx.cwd, ".skilled", "skills", "sk-git", "SKILL.md");
-      const rules = lint.readHardRules(skillMd)
-        .filter((rule) => gitChecks.GIT_CHECKS[rule.check] && !suppression.isSilenced(rule.id));
+      const rules = gitChecks.readAdvisoryRules(join(ctx.cwd, ".skilled", "skills"))
+        .filter((rule) => !suppression.isSilenced(rule.id));
       if (rules.length === 0) return;
 
       const context = gitContext.createGitContext(ctx.cwd);

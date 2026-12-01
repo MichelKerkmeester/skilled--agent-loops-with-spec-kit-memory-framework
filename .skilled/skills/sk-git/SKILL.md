@@ -335,7 +335,7 @@ produce the same subject again.
 
 1. **Force push to main/master** - Protected branches must never receive force pushes
 2. **Never create branches directly** - Via `git worktree add -b ...`. Never `git branch`, `git checkout` plus `-b`, or `git switch` plus `-c`
-3. **Commit directly to protected branches WITHOUT operator authorization** - Default to feature branches + PRs, except when the operator has bypass authority and explicitly directs a direct commit/push (see ALWAYS #13). Don't force a PR detour.
+3. **Commit directly to protected branches WITHOUT operator authorization** - Work on a feature branch and leave how it lands to the operator's finish choice (see OPERATOR DECISIONS below), except when the operator has bypass authority and explicitly directs a direct commit/push (see ALWAYS #13). Don't force a PR detour.
 4. **Leave worktrees uncleaned** - Remove worktree directories after merge
 5. **Commit secrets or credentials** - Use environment variables or secret management
 6. **Create PRs without description** - Always include context, changes, and testing notes
@@ -355,6 +355,14 @@ produce the same subject again.
 6. **Branch divergence exceeds 50 commits** - Suggests an incremental merging strategy
 7. **Submodule conflicts detected** - Updates require careful coordination
 8. **Strict-validate run inside a bare worktree** - Its exit code is meaningless (ALWAYS #8: missing gitignored deps). Re-run on `main` post-merge before trusting any result. See [large-reorg-playbook.md](references/large-reorg-playbook.md).
+
+### ⏸️ OPERATOR DECISIONS
+
+These choices belong to the operator. Present the options, wait for an explicit answer and treat each answer as covering only the change it was given for. AGENTS.md makes each one a mandatory wait, so no default in this skill, a handoff note or an earlier answer stands in for it.
+
+1. **Workspace** - A) Create a git worktree or B) Work on current branch. See Workspace Choice Enforcement in §3.
+2. **Finish method** - Merge locally, push and open a PR, keep the branch or discard the work, presented once tests pass per [finish-workflows.md](references/finish-workflows.md) Step 3. The `finish-needs-operator-choice` advisory rule in `hard-rules.json` warns at `gh pr create` and `gh pr merge`.
+3. **Push outside the allowlist** - A fresh go-ahead for that push. See Remote Push Permission Enforcement in §3.
 
 ---
 

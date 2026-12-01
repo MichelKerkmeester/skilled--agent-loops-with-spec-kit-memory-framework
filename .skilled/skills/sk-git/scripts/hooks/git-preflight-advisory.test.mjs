@@ -187,3 +187,34 @@ test('a Cursor Shell git command outside a repository stays silent', () => {
   });
   assert.equal(out, '', 'no repository at the resolved root must fail open');
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 6. DECLARED DECISION POINTS — PATTERN RULES AND gh COMMANDS
+// ─────────────────────────────────────────────────────────────────────────────
+
+test('opening a pull request reaches the shipped finish rule, and reading one stays silent', () => {
+  const dir = violatingRepo();
+  const out = runHook({ tool_name: 'Bash', tool_input: { command: 'gh pr create --fill' }, cwd: dir });
+  assert.match(out, /finish-needs-operator-choice/, 'the finish step must name its rule');
+  assert.match(out, /`gh pr`/, 'the advisory must name the gh operation the reader typed');
+  assert.equal(
+    runHook({ tool_name: 'Bash', tool_input: { command: 'gh pr view 12' }, cwd: dir }),
+    '',
+    'a read-only gh command must never advise',
+  );
+});
+
+test('a pattern rule another skill declares reaches the reader without naming sk-git', () => {
+  const dir = violatingRepo();
+  const modeDir = path.join(dir, '.skilled', 'skills', 'team-git', 'release-mode');
+  fs.mkdirSync(modeDir, { recursive: true });
+  fs.writeFileSync(path.join(modeDir, 'hard-rules.json'), JSON.stringify([{
+    id: 'release-tag-needs-choice',
+    check: 'command-pattern',
+    match: 'git\\s+tag\\s+v',
+    message: 'Tagging a release is the operator\'s call for this change.',
+    severity: 'warn',
+  }]));
+  const out = runHook({ tool_name: 'Bash', tool_input: { command: 'git tag v1.2.0' }, cwd: dir });
+  assert.match(out, /release-tag-needs-choice/, 'a rule from a mode packet of another skill must fire');
+});

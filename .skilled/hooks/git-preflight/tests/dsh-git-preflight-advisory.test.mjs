@@ -17,7 +17,7 @@ test('git preflight attaches advisory context without changing the tool result',
     core: {
       GIT_SHAPE: /git/,
       GIT_CHECKS: { fixture: true },
-      readHardRules: () => [{ id: 'fixture-rule', check: 'fixture' }],
+      readAdvisoryRules: () => [{ id: 'fixture-rule', check: 'fixture' }],
       createGitContext: () => ({ isRepo: () => true }),
       evaluate: () => [{ id: 'fixture-rule', message: 'Check this command.' }],
     },
@@ -41,7 +41,7 @@ test('git preflight logs and continues when its core throws', async () => {
     core: {
       GIT_SHAPE: /git/,
       GIT_CHECKS: { fixture: true },
-      readHardRules: () => [{ id: 'fixture-rule', check: 'fixture' }],
+      readAdvisoryRules: () => [{ id: 'fixture-rule', check: 'fixture' }],
       createGitContext: () => ({ isRepo: () => true }),
       evaluate() { throw new Error('fixture failure'); },
     },

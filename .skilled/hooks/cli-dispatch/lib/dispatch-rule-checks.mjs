@@ -1085,7 +1085,9 @@ export const KNOWN_CHECKS = Object.keys(CHECKS);
  * describing state the command has not yet touched. Dispatch rules are answerable from the
  * command text alone, but rules about a *repository* are not: whether `git reset` is worth a
  * word depends entirely on whether the commit actually moves. Checks receive the context as a
- * second parameter, which the command-only checks above simply ignore.
+ * second parameter, which the command-only checks above simply ignore. They also receive the
+ * rule itself as a third parameter, so a declarative check can read its own data from the rule
+ * (a pattern, for example) instead of every rule needing its own function.
  *
  * @param {string} command
  * @param {Array<object>} rules
@@ -1124,7 +1126,7 @@ export function evaluate(command, rules, options = {}) {
     if (filterByVersion && !unresolved && !appliesTo.includes(version)) continue;
     let passed = true;
     try {
-      passed = fn(String(command || ''), context);
+      passed = fn(String(command || ''), context, rule);
     } catch {
       passed = true; // a check that throws must never block a dispatch (fail-open)
     }

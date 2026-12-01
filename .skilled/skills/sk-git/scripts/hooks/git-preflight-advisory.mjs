@@ -25,12 +25,9 @@
 
 import path from 'node:path';
 
-import {
-  evaluate,
-  readHardRules,
-} from '../../../../hooks/cli-dispatch/lib/dispatch-rule-checks.mjs';
+import { evaluate } from '../../../../hooks/cli-dispatch/lib/dispatch-rule-checks.mjs';
 import { createGitContext } from '../lib/git-context.mjs';
-import { GIT_CHECKS, GIT_SHAPE } from '../lib/git-rule-checks.mjs';
+import { GIT_CHECKS, GIT_SHAPE, readAdvisoryRules } from '../lib/git-rule-checks.mjs';
 import { readStdin } from '../../../../hooks/shared/hook-adapter-shared.cjs';
 import { isHookEnabled } from '../../../../hooks/shared/hook-flags.mjs';
 
@@ -104,8 +101,8 @@ async function main() {
   const cursorRoot = payload?.workspace_roots?.[0];
   const cursorRootDir = typeof cursorRoot === 'string' && cursorRoot.trim() ? cursorRoot : '';
   const projectDir = payload?.cwd || cursorRootDir || process.env.CLAUDE_PROJECT_DIR || process.env.CODEX_PROJECT_DIR || process.cwd();
-  const rules = readHardRules(path.join(projectDir, '.skilled', 'skills', 'sk-git', 'SKILL.md'))
-    .filter((r) => GIT_CHECKS[r.check] && !tiers.silenced(r.id));
+  const rules = readAdvisoryRules(path.join(projectDir, '.skilled', 'skills'))
+    .filter((r) => !tiers.silenced(r.id));
   if (rules.length === 0) return approve();
 
   const ctx = createGitContext(projectDir);
@@ -120,9 +117,10 @@ async function main() {
   // The line has to name the operation the reader just invoked. A correct warning that reads as
   // a non-sequitur gets dismissed exactly like a wrong one, and that failure is about framing
   // rather than frequency.
-  const subcommand = (command.match(/git\s+(?:-C\s+\S+\s+)?([a-z-]+)/) || [])[1] || 'git';
+  const invoked = command.match(/(?:^|[;&|\s])(git|gh)\s+(?:-C\s+\S+\s+)?([a-z-]+)/);
+  const operation = invoked ? `${invoked[1]} ${invoked[2]}` : 'git';
   const lines = [
-    `⚠ sk-git advisory — this \`git ${subcommand}\` may not do what it appears to:`,
+    `⚠ sk-git advisory — this \`${operation}\` may not do what it appears to:`,
     ...shown.map((v) => `  • [${v.id}] ${v.message}`),
   ];
   if (omitted > 0) lines.push(`  • …and ${omitted} more; the rule set may need narrowing.`);

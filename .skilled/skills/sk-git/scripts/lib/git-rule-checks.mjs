@@ -22,10 +22,16 @@
 // 1. CONSTANTS
 // ─────────────────────────────────────────────────────────────────────────────
 
+import fs from 'node:fs';
 import path from 'node:path';
 
+import { readHardRules } from '../../../../hooks/cli-dispatch/lib/dispatch-rule-checks.mjs';
+
 // Adapters share this narrow gate so unrelated shell commands never collect repository state.
-export const GIT_SHAPE = /(?:^|[;&|]\s*)(?:\w+=\S+\s+)*git\s+(?:-C\s+\S+\s+)?[a-z-]+/;
+// It admits `gh` as well as `git`, because a repository's finish step (opening or merging a
+// pull request) runs through `gh`, and a declared decision point there would otherwise never
+// reach the reader. The state checks below parse only `git`, so a `gh` command passes them.
+export const GIT_SHAPE = /(?:^|[;&|]\s*)(?:\w+=\S+\s+)*(?:git\s+(?:-C\s+\S+\s+)?|gh\s+)[a-z-]+/;
 
 const GIT_INVOCATION = /(?:^|[;&|]\s*)(?:\w+=\S+\s+)*git\s+(?:-C\s+(\S+)\s+)?([a-z-]+)((?:\s+[^;&|]*)?)/;
 
@@ -516,6 +522,24 @@ export const GIT_CHECKS = {
     const leased = p.flags.some((f) => f.startsWith('--force-with-lease'));
     return !plainForce || leased;
   },
+
+  /**
+   * A decision point a repository declares as data: the rule carries a `match` regular
+   * expression, and the advisory fires when the command matches it. This is the one check keyed
+   * to a verb rather than to state, so it suits commands rare enough to stay worth reading, such
+   * as opening or merging a pull request, which is a choice the operator makes once per change.
+   * A rule with no usable pattern stays silent rather than guessing.
+   */
+  'command-pattern': (cmd, _ctx, rule) => {
+    if (!rule || typeof rule.match !== 'string' || rule.match === '') return true;
+    let pattern;
+    try {
+      pattern = new RegExp(rule.match);
+    } catch {
+      return true;
+    }
+    return !pattern.test(cmd);
+  },
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -523,3 +547,68 @@ export const GIT_CHECKS = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const GIT_CHECK_IDS = Object.keys(GIT_CHECKS);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 5. RULE LOADING
+// ─────────────────────────────────────────────────────────────────────────────
+
+const HARD_RULES_FILENAME = 'hard-rules.json';
+const OWN_SKILL = 'sk-git';
+
+function isDirectory(target) {
+  try {
+    return fs.statSync(target).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+function childDirectories(dir) {
+  let entries;
+  try {
+    entries = fs.readdirSync(dir);
+  } catch {
+    return [];
+  }
+  return entries
+    .filter((name) => !name.startsWith('.') && name !== 'node_modules')
+    .map((name) => path.join(dir, name))
+    .filter(isDirectory);
+}
+
+/**
+ * Every `SKILL.md` under the skills root, at the skill root or one level down in a mode packet,
+ * that has a rules file beside it.
+ */
+function skillManifestsWithRules(skillsRoot) {
+  const manifests = [];
+  for (const skillDir of childDirectories(skillsRoot)) {
+    for (const dir of [skillDir, ...childDirectories(skillDir)]) {
+      if (fs.existsSync(path.join(dir, HARD_RULES_FILENAME))) manifests.push(path.join(dir, 'SKILL.md'));
+    }
+  }
+  return manifests;
+}
+
+/**
+ * The rules the git advisory evaluates: every rule sk-git declares that a check here implements,
+ * plus the `command-pattern` rules any other skill or mode packet declares.
+ *
+ * The second half is what keeps the advisory from depending on one skill's name. A repository
+ * whose git skill is called something else, or which keeps its finish step in a mode packet,
+ * declares its decision points in its own rules file and they reach the reader the same way.
+ * Another skill's rules with any other check belong to that skill's own preflight, so they are
+ * left alone here. Every read fails open: a missing root or an unreadable file adds nothing.
+ *
+ * @param {string} skillsRoot - The `.skilled/skills` directory of the repository.
+ * @returns {Array<object>} Rules in declaration order, sk-git's first.
+ */
+export function readAdvisoryRules(skillsRoot) {
+  if (typeof skillsRoot !== 'string' || skillsRoot === '') return [];
+  const ownManifest = path.join(skillsRoot, OWN_SKILL, 'SKILL.md');
+  const own = readHardRules(ownManifest).filter((rule) => GIT_CHECKS[rule.check]);
+  const declared = skillManifestsWithRules(skillsRoot)
+    .filter((manifest) => manifest !== ownManifest)
+    .flatMap((manifest) => readHardRules(manifest).filter((rule) => rule.check === 'command-pattern'));
+  return [...own, ...declared];
+}
