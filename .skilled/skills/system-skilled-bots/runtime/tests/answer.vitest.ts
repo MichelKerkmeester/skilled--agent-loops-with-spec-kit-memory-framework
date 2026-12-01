@@ -1378,6 +1378,21 @@ describe('IO-31 a standing grant answers only a question the question gate raise
     expect(existsSync(grantsFolder(world.stateRoot, IDENTITY))).toBe(false);
   }, 60_000);
 
+  it('refuses --scope always on an item already answered, and writes no grant', () => {
+    const world = botWorld();
+    const item = questionItem(world);
+    expect(runCli(world, ['answer', item.id, 'approve']).status).toBe(0);
+    const before = storedItem(world, item.id);
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'approve', env: world.env, surface: 'terminal', scope: 'always', expires: 1 });
+    expect(refused).toEqual({ ok: false, reason: 'grant-item-unsupported', detail: 'answered' });
+    const cli = runCli(world, ['answer', item.id, 'approve', '--scope', 'always', '--expires', '1']);
+    expect(cli.status).toBe(4);
+    expect(cli.stderr.split('\n')[0]).toBe('bots: grant-item-unsupported: answered');
+    expect(storedItem(world, item.id)).toEqual(before);
+    expect(existsSync(grantsFolder(world.stateRoot, IDENTITY))).toBe(false);
+  }, 60_000);
+
   it('refuses a grant on the kind other before the answer is written', () => {
     const world = botWorld();
     const item = questionItem(world, { question: 'Shall I tidy the notes folder?' });
