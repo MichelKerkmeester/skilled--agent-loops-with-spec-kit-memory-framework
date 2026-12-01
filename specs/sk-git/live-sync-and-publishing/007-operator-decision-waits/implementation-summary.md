@@ -130,7 +130,8 @@ The six affected suites and both `--check` commands ran first as a baseline: 66,
 
 1. **A local merge into `main` gets no warning.** A pattern cannot see the current branch. The AGENTS.md wait and sk-git's `OPERATOR DECISIONS` list still cover it, but no hook does.
 2. **Barter adopts this on its next re-pin, partly by hand.** The handoff text, the advisory code and sk-git's `hard-rules.json` arrive with the vendored tree. Barter's AGENTS.md and its sk-git copy are whole-file overlays, so the wait line and the `OPERATOR DECISIONS` subsection need adding to those overlays.
-3. **The operator's global `~/.claude/CLAUDE.md` copy is unchanged.** It lives outside this repository and still lacks the new wait line until it is refreshed.
+
+The operator's global `~/.claude/CLAUDE.md` is a symlink to this repository's `AGENTS.md`, so it carries the new wait line with no separate step.
 <!-- /ANCHOR:limitations -->
 
 ---

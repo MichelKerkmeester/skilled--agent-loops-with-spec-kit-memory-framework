@@ -66,7 +66,6 @@ The hook printed nothing for `gh pr create`, and sk-git's rules file holds 17 ru
 - A blocking gate on the finish step. The advisory warns and never blocks, because a false block costs more than a missed warning and blocking belongs to the git hooks.
 - A state check for a local merge into `main`. A pattern cannot see the current branch, and the advisory module accepts only state-gated checks for verbs this common.
 - Editing Barter's AGENTS.md overlay or its sk-git copy. Barter owns those files and adopts the change on its next re-pin.
-- Editing the operator's global `~/.claude/CLAUDE.md` copy. It lives outside this repository.
 
 ### Files to Change
 
