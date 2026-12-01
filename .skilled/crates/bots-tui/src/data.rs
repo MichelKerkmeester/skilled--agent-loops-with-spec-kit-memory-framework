@@ -580,6 +580,58 @@ mod tests {
         worker.shutdown();
     }
 
+    /// A verb is a write, so it is taken ahead of a read that waits in front of it.
+    #[test]
+    fn io_12_first_write_takes_a_verb_ahead_of_a_read() {
+        let mut queue: VecDeque<Job> = VecDeque::new();
+        queue.push_back(Job::Fetch {
+            surface: Surface::Status,
+            bot: None,
+            generation: 1,
+        });
+        queue.push_back(Job::Verb {
+            verb: Verb::Pause,
+            bot: BotId("digest".to_string()),
+        });
+
+        assert_eq!(first_write(&queue), 1);
+    }
+
+    /// A verb still queued at quit is started detached, so it outlives the worker that took it.
+    #[test]
+    fn io_12_a_pause_queued_at_shutdown_still_runs() {
+        let dir = test_dir("io_12_a_pause_queued_at_shutdown_still_runs");
+        let log = dir.join("argv.log");
+        let program = test_program(&log, "slow");
+        let (tx, _rx) = mpsc::channel::<Msg>();
+        let worker = Worker::spawn(program, tx);
+
+        worker.submit(&Effect::Fetch {
+            surface: Surface::Status,
+            bot: None,
+            generation: 1,
+        });
+        // Long enough for the status read to be running, so the pause below is
+        // still waiting when the worker is told to quit.
+        std::thread::sleep(Duration::from_millis(300));
+        worker.submit(&Effect::Verb {
+            verb: Verb::Pause,
+            bot: BotId("digest".to_string()),
+        });
+        worker.shutdown();
+
+        // The detached write outlives the worker, so its line lands after the shutdown returned.
+        let deadline = Instant::now() + Duration::from_secs(10);
+        loop {
+            let ran = logged_verbs(&log).iter().any(|verb| verb == "pause");
+            if ran {
+                break;
+            }
+            assert!(Instant::now() < deadline, "the pause never ran");
+            std::thread::sleep(Duration::from_millis(100));
+        }
+    }
+
     /// The named read passes `--conversation`, so a swap to the bot's own read fails here.
     #[test]
     fn io_33_the_worker_reads_the_named_conversation() {
