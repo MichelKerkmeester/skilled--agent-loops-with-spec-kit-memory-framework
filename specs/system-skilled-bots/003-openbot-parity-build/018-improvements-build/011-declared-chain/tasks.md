@@ -85,7 +85,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 ## Phase 2: Implementation
 
 - [x] T001 [W1] [P] `chain.ts` reader and planner (`$RT/lib/chain.ts`). Verify: `ls $RT/lib/chain.ts` exits 0.
-- [ ] T002 [W1] [P] Approval store in `installer.ts` and `state-root.ts` (`$RT/lib/installer.ts`, `$RT/lib/state-root.ts`). Verify: REQ-002 `vt chain.vitest.ts "WF-10 drift"` prints `1`.
+- [ ] T002 [W1] [P] Approval store in `installer.ts` and `state-root.ts`, made the default of the drain's `approvedWorkflowDigest` seam in `request-drain.ts` (`$RT/lib/installer.ts`, `$RT/lib/state-root.ts`, `$RT/lib/request-drain.ts`). Verify: REQ-002 `vt chain.vitest.ts "WF-10 drift"` prints `1`, and `rg -c 'approvedWorkflowDigest \?\? \(\(\) => null\)' $RT/lib/request-drain.ts` prints nothing.
 - [x] T003 [W1] [P] `bot-check.cjs` chain fixture (`$SK/scripts/bot-check.cjs` and its chain fixture). Verify: `rg -c 'chain' $SK/scripts/bot-check.cjs` prints at least `1`.
 - [x] T004 [W2] [P] The drain hook and `run-record.ts` (`$RT/lib/request-drain.ts`, `$RT/lib/run-record.ts`). Verify: REQ-001 `vt chain.vitest.ts "WF-10 follows"` prints `1`, REQ-003 `vt chain.vitest.ts "WF-10 bounds"` prints `1`, and REQ-006 `vt chain.vitest.ts "WF-10 record"` prints `1`.
 - [x] T005 [W2] [P] `chain` tests (`$RT/tests/chain.vitest.ts`). Verify: REQ-004 `vt chain.vitest.ts "WF-10 bar"` prints `1`.
