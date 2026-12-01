@@ -95,6 +95,22 @@ export function stricterKind(a: ActionKind, b: ActionKind): ActionKind {
 }
 
 /**
+ * The kind the question's own words name, with every declaration token
+ * stripped, so a reader can tell a kind the words reached from one only the
+ * bot's declaration reached.
+ *
+ * @param question - The question as the bot parked it, declaration tokens included.
+ * @returns The first kind whose word list matches, or `other` when none does.
+ */
+export function wordKind(question: string): ActionKind {
+  const text = question.replace(ACTION_TOKEN, ' ').toLowerCase();
+  const found = ACTION_KINDS.find((kind) =>
+    (ACTION_PATTERNS.get(kind) ?? []).some((pattern) => pattern.test(text)),
+  );
+  return found ?? ACTION_KIND_FALLBACK;
+}
+
+/**
  * Classify a parked question into the kind of action it asks for. Every token
  * is stripped before the scan, so a declaration's own words never feed the
  * word lists.
@@ -114,11 +130,7 @@ export function classifyAction(question: string): Result<ActionKind> {
     declared = value as ActionKind;
   }
 
-  const text = question.replace(ACTION_TOKEN, ' ').toLowerCase();
-  const found = ACTION_KINDS.find((kind) =>
-    (ACTION_PATTERNS.get(kind) ?? []).some((pattern) => pattern.test(text)),
-  );
-  const classified = found ?? ACTION_KIND_FALLBACK;
+  const classified = wordKind(question);
 
   if (declared === null) return { ok: true, value: classified };
   // The declaration is a floor and never an override, so the stricter kind wins.

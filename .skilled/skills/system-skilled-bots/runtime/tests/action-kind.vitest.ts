@@ -18,6 +18,7 @@ import {
   classifyAction,
   clipAction,
   stricterKind,
+  wordKind,
 } from '../lib/action-kind.js';
 import { REAL_CHECKOUT } from './support.js';
 
@@ -94,5 +95,13 @@ describe('the ACTION line', () => {
     }
 
     expect(stricterKind('post', 'pay')).toBe('pay');
+  });
+});
+
+describe('the words alone', () => {
+  it('names the kind the words reach and ignores a declaration', () => {
+    expect(wordKind('Post the release notes to the blog? [ACTION: send]')).toBe('post');
+    expect(wordKind('Run the database migration on production now? [ACTION: send]')).toBe('other');
+    expect(wordKind('Pay the invoice')).toBe('pay');
   });
 });

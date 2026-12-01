@@ -879,6 +879,28 @@ describe('IO-31 a live standing grant answers a parked question', () => {
     expect(existsSync(join(identityStatePaths(world.stateRoot, IDENTITY).requests.inbox, `${itemId}.json`))).toBe(false);
   });
 
+  it('leaves a question open whose granted kind only the bot\'s own declaration reached', async () => {
+    // The words place the first question nowhere and the second as post, so only the declaration raises each to send.
+    const cases = ['Run the database migration on production now? [ACTION: send]', 'Post the release notes to the blog? [ACTION: send]'];
+    for (const question of cases) {
+      const world = botWorld();
+      const kind = classifyAction(question);
+      if (!kind.ok) throw new Error(kind.reason);
+      expect(kind.value, question).toBe('send');
+      const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'manual-ok', kind: 'send', grantedBy: 'ada', hours: 1 });
+      if (!granted.ok) throw new Error(granted.reason);
+
+      const outcome = await runBot(world.input('manual-ok', { buildCommand: speak(`[NEEDS-DECISION] ${question}\n`) }));
+      expect(outcome.kind, question).toBe('awaiting-decision');
+      if (outcome.kind !== 'awaiting-decision') throw new Error('expected a parked run');
+      const parked = readNeedsYouItem(world.stateRoot, IDENTITY, outcome.itemId);
+      if (!parked.ok) throw new Error(parked.reason);
+      expect(parked.value.answer, question).toBeNull();
+      expect(parked.value.resumeRequestId, question).toBeNull();
+      expect(parked.value.grants, question).toMatchObject({ kind: 'send', rung: 'kind' });
+    }
+  }, 30_000);
+
   it('leaves a choice question open even for a live grant on its kind', async () => {
     const world = botWorld();
     writeBot(world, 'grant-choice', grantBot('grant-choice', ['email it', 'hold it']));

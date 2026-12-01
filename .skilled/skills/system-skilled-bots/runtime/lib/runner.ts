@@ -46,7 +46,7 @@ import {
   startHeartbeat,
   stopHeartbeat,
 } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
-import { classifyAction, clipAction } from './action-kind.js';
+import { classifyAction, clipAction, wordKind } from './action-kind.js';
 import { resolveActor } from './actor.js';
 import { decideApproval } from './approval-ladder.js';
 import { approveDefinition, checkApproval, digestOf } from './approval.js';
@@ -1649,8 +1649,10 @@ async function runSeeded(
         const created = new Date();
         // The ladder reads the grant store first, so a live grant for this bot and kind answers for the operator.
         // A grant answers approve, which is no option of a choice question, so it answers only a question with none.
+        // It answers only a kind the question's own words name, so a bot's declaration cannot lift an unplaceable
+        // question into a granted kind.
         const checked =
-          signal.options === null || signal.options.length === 0
+          (signal.options === null || signal.options.length === 0) && wordKind(signal.question) === classified.value
             ? checkStandingGrant(context.stateRoot, context.identity, input.botId, classified.value, created)
             : { decision: decideApproval({ kind: classified.value }), grant: null };
         // A chat-started run names its conversation on the item, so the resumed answer is appended where the person asked.
