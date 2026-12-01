@@ -141,17 +141,17 @@ The text form prints one tab-separated line per run holding the dispatch instant
 
 ### 3.6 `bots channel setup <channel> --check --json`
 
-Every step of one channel in step order, each one read live from this machine and written by no run. The check makes no provider call, asks no question and writes nothing, so it answers the same way with no terminal and no network. The verb is refused inside a bot run like every other setup form. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1079-1100] [SOURCE: .skilled/bin/bots.cjs:1798-1808]
+Every step of one channel in step order, each one read live from this machine and written by no run. The check makes no provider call, asks no question and writes nothing, so it answers the same way with no terminal and no network. The verb is refused inside a bot run like every other setup form. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1088-1109] [SOURCE: .skilled/bin/bots.cjs:1798-1808]
 
 | Key | Type | Null | Format |
 |-----|------|------|--------|
 | `version` | integer | no | `1` |
-| `scope` | string | no | `channel:<channel>`, the scope the record and `--remove` use [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:867-869] |
+| `scope` | string | no | `channel:<channel>`, the scope the record and `--remove` use [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:876-878] |
 | `steps` | array | no | step order, one entry per step, each `{id, state, by, detail}` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:115-120] |
 | `steps[].id` | string | no | the step id, such as `secret:telegram` or `job:listen:telegram` |
 | `steps[].state` | string: `done`, `missing`, `manual`, `skipped`, `failed`, `unavailable` | no | what the live check found, and a check reports only `done`, `missing`, `skipped` or `unavailable` today [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:28] |
 | `steps[].by` | string: `setup`, `found` | yes, a step with no record that the check did not find done | `setup` when setup did it, `found` when the live check found it already done, `null` otherwise [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:34] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:374] |
-| `steps[].detail` | string, one line | yes, most steps | a refusal reason on a step whose state is `unavailable`, such as `secret-store-unreadable`, or `own tunnel at <host>` on a skipped own tunnel [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:262] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:554] |
+| `steps[].detail` | string, one line | yes, most steps | a refusal reason on a step whose state is `unavailable`, such as `secret-store-unreadable`, or `own tunnel at <host>` on a skipped own tunnel. An installed tunnel job reads `quick tunnel` or `named tunnel at <host>`, the kind and the host a later run reads back [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:262] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:560] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:564] |
 | `next` | string | yes, once every step is `done` or `skipped` | `bots channel setup <channel>`, the verb that resumes the work [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:396] |
 
 The exit is 0 when every step is `done` or `skipped` and 1 otherwise, and the document is printed on stdout at both. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:401-403] The text form drops the document and prints one line per step, `<id> <state>`, followed by `: <detail>` on a step that has one. [SOURCE: .skilled/bin/bots.cjs:1810-1814]
