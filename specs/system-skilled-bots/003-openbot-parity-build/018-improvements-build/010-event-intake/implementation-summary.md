@@ -70,6 +70,19 @@ An operator-side loopback intake will verify, dedupe and filter ClickUp, GitHub 
 
 Not delivered yet. Z4 fills this section after the build.
 
+Base: 384f58ee72311c20d31817b734388c1efbc9a53f
+
+T000 ran on 2026-12-01 in the worktree cut from `system-skilled-bots` at that commit. 018.017, 018.001, 018.006, 018.007 and 018.008 read `Complete` in their `spec.md` and have merged. The Measured Behavior check still shows the gap: `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs intake listen clickup 2>&1 | head -1` prints `bots: unknown verb: intake`.
+
+Parked at open, by the hold table of the parent `spec.md`:
+
+| Parked brief | What frees it |
+|--------------|---------------|
+| The `state-root.ts` brief of T005 | 018.018 merged |
+| The `installer.ts`, `plist-render.ts` and `label.ts` briefs of T006 | 018.018 merged |
+| The `bots.cjs` brief of T006 | The surface set |
+| T008, Z1 and Z5 | The surface set |
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.

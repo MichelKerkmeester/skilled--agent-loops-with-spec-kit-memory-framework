@@ -76,7 +76,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit this child waits for by behaviour, `018.017`, `018.001`, `018.006`, `018.007` and `018.008`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [x] T000 Confirm every unit this child waits for by behaviour, `018.017`, `018.001`, `018.006`, `018.007` and `018.008`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -84,13 +84,13 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] Read the three signing docs and GitHub's redelivery doc, and record the adapter table in `decision-record.md` (`$F/decision-record.md`). Verify: `rg -c '^\| (clickup|github|linear) \|' $F/decision-record.md` prints `3`.
+- [x] T001 [W1] Read the three signing docs and GitHub's redelivery doc, and record the adapter table in `decision-record.md` (`$F/decision-record.md`). Verify: `rg -c '^\| (clickup|github|linear) \|' $F/decision-record.md` prints `3`.
 - [ ] T002 [W2] [P] `event-adapters.ts` (`$RT/lib/event-adapters.ts`). Verify: REQ-002 `vt event-intake.vitest.ts "WF-09 linear"` prints `1`, and REQ-003 `vt event-intake.vitest.ts "WF-09 github"` prints `1`.
 - [ ] T003 [W2] [P] `event-intake.ts` (`$RT/lib/event-intake.ts`). Verify: REQ-001 `vt event-intake.vitest.ts "WF-09 clickup"` prints `1`.
 - [ ] T004 [W2] [P] Fixtures and tests (`$RT/tests/event-intake.vitest.ts` and its fixtures). Verify: REQ-004 `vt event-intake.vitest.ts "WF-09 paused"` prints `1`, and REQ-008 `vt event-intake.vitest.ts "WF-09 secret"` prints `1`.
 - [ ] T005 [W2] [P] `request-queue.ts` prune, `repo-config.ts` key, the event key and seen marker in `request-record.ts` and the marker folder in `state-root.ts` (`$RT/lib/request-queue.ts`, `$RT/lib/repo-config.ts`, `$RT/lib/request-record.ts`, `$RT/lib/state-root.ts`, `$RT/tests/request-queue.vitest.ts`, `$RT/tests/repo-config.vitest.ts`). Verify: REQ-006 `vt request-queue.vitest.ts WF-18` prints `1`.
 - [ ] T006 [W3] [P] `bots.cjs` verb `bots intake listen <provider> [--port <n>] [--secret <name>]`, whose secret is a vault name, and the `intake` job (`$B`, `$RT/lib/installer.ts`, `$RT/lib/plist-render.ts`, `$RT/lib/label.ts`). Verify: REQ-005 V-005 in `acceptance-criteria.md` prints `3`.
-- [ ] T007 [W3] [P] The recipe (`$SK/assets/recipes/clickup-code-review/`). Verify: REQ-007 `vt recipe-gate.vitest.ts WF-13` prints `1`, `ls -d $SK/assets/recipes/clickup-code-review` exits 0, and `ls -d $SK/assets/recipes/*/ | rg -c .` prints `6`.
+- [x] T007 [W3] [P] The recipe (`$SK/assets/recipes/clickup-code-review/`). Verify: REQ-007 `vt recipe-gate.vitest.ts WF-13` prints `1`, `ls -d $SK/assets/recipes/clickup-code-review` exits 0, and `ls -d $SK/assets/recipes/*/ | rg -c .` prints `6`.
 - [ ] T008 [W3] [P] Contracts and `lib/README.md` (`$P/contracts/records.md`, `$P/contracts/cli-json.md`, `$P/contracts/refusals.md`, `$RT/lib/README.md`). Verify: `rg -c 'intake-timestamp-stale' $P/contracts/refusals.md` prints at least `1`, and `rg -c 'intake' $P/contracts/cli-json.md` prints at least `1`.
 <!-- /ANCHOR:phase-2 -->
 

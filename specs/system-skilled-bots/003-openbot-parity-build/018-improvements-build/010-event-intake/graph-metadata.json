@@ -18,6 +18,8 @@
       "event intake tasks",
       "event intake acceptance criteria",
       "event intake goal",
+      "event intake decision record",
+      "intake adapter table",
       "event intake implementation summary"
     ],
     "key_topics": [
@@ -31,8 +33,8 @@
       "acceptance",
       "criteria",
       "goal",
-      "implementation",
-      "summary"
+      "decision",
+      "record"
     ],
     "importance_tier": "normal",
     "status": "draft",
@@ -42,21 +44,21 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
       ".skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts",
-      "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md"
+      ".skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts"
     ],
     "entities": [
       {
@@ -87,6 +89,12 @@
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
         "source": "derived"
       },
       {
@@ -123,6 +131,12 @@
         "name": "records.md",
         "kind": "doc",
         "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+        "source": "derived"
+      },
+      {
+        "name": "event-adapters.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts",
         "source": "derived"
       },
       {
@@ -168,18 +182,6 @@
         "source": "derived"
       },
       {
-        "name": "cli-json.md",
-        "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
-        "source": "derived"
-      },
-      {
-        "name": "refusals.md",
-        "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,7 +208,7 @@
     ],
     "causal_summary": "An operator has no way to turn a ClickUp, GitHub or Linear event into a bot run",
     "created_at": "2026-11-29T18:41:04Z",
-    "last_save_at": "2026-11-30T19:02:53.631Z",
+    "last_save_at": "2026-12-01T01:56:02.578Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,15 +217,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f8138641fcf11ad9f8628ee53437ee164e71a71d3bbdaa7295cf1631544f0f83",
+    "source_fingerprint": "sha256:da09597176e9a69a1e72e0d1ac5df21cddc2f44eedc2a8886411e4db142dbf7c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "a7f7e290e14e4a3b7b1cd4f99f42267d882bf05736ef1b82da7c324f0195d344",
       "plan.md": "875a57cf6a3ac51494a34d01e7d98a748a34c1063ffa5b3f946e8f29018dd01a",
-      "tasks.md": "7649ecadf9b16f89ed6641003e6ecbfc47067503eed6b00f517ba08a70429a78",
-      "implementation-summary.md": "1bc6ad703f60a308b18c8c264d95dc67cf47532370bbadbadcf6d192064fa330"
+      "tasks.md": "81abe670b43c0c81ecbfa61378679c0f7645cdb7db5cff145acdd977e7b2a520",
+      "decision-record.md": "bf83965bdcdb8937bdfebd2f99d911704b8af651dfa2d9042069469afa66037e",
+      "implementation-summary.md": "fd87bc33696764a728fe843dd5dd46fcffe04d27320ae6818661b261e7cba795"
     },
     "last_active_at": null
   }
