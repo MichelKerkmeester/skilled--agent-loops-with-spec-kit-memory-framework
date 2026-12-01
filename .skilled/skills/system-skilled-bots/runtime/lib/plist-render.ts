@@ -122,6 +122,22 @@ export interface ListenPlistInput {
   pinned?: PinnedJobValues | null;
 }
 
+/** The fields one provider's kept-alive event intake job is rendered from. */
+export interface IntakePlistInput {
+  label: string;
+  interpreter: string;
+  runnerPath: string;
+  /** The provider the intake serves, such as clickup. */
+  provider: string;
+  checkoutRoot: string;
+  skilledTree: string;
+  logPath: string;
+  /** Least seconds between two starts of the job. */
+  throttleSeconds: number;
+  stateHome?: string | null;
+  pinned?: PinnedJobValues | null;
+}
+
 /** The fields a kept-alive Signal daemon job is rendered from. */
 export interface DaemonPlistInput {
   label: string;
@@ -195,6 +211,25 @@ export function listenProgramArguments(input: Pick<ListenPlistInput, 'interprete
     'channel',
     'listen',
     input.channel,
+    '--repo',
+    input.checkoutRoot,
+    '--skilled-tree',
+    input.skilledTree,
+  ];
+}
+
+/**
+ * The argument vector of an event intake job. It names the provider and never
+ * a secret: the listener reads its signing secret from the vault by name when
+ * it starts.
+ */
+export function intakeProgramArguments(input: Pick<IntakePlistInput, 'interpreter' | 'runnerPath' | 'provider' | 'checkoutRoot' | 'skilledTree'>): string[] {
+  return [
+    input.interpreter,
+    input.runnerPath,
+    'intake',
+    'listen',
+    input.provider,
     '--repo',
     input.checkoutRoot,
     '--skilled-tree',
@@ -418,6 +453,45 @@ export function renderListenPlist(input: ListenPlistInput): Result<string> {
   const top: Record<string, PlistValue> = {
     Label: input.label,
     ProgramArguments: listenProgramArguments(input),
+    WorkingDirectory: input.checkoutRoot,
+    RunAtLoad: true,
+    KeepAlive: true,
+  };
+  const environment = environmentValue(input.stateHome, input.pinned, false);
+  if (environment !== null) top.EnvironmentVariables = environment;
+  top.ThrottleInterval = input.throttleSeconds;
+  top.StandardOutPath = input.logPath;
+  top.StandardErrorPath = input.logPath;
+  return { ok: true, value: renderDocument(top) };
+}
+
+/**
+ * Render the kept-alive job of one provider's event intake. It is the same
+ * kept-alive job as a channel listener's, RunAtLoad and KeepAlive with no
+ * schedule, so the intake outlives a crash and a reboot. The job names the
+ * provider and never a secret.
+ *
+ * @returns The property-list text, or `path-not-absolute` naming the field or `throttle-invalid`.
+ */
+export function renderIntakePlist(input: IntakePlistInput): Result<string> {
+  const checked = checkPaths(
+    withStateHome(
+      {
+        interpreter: input.interpreter,
+        runnerPath: input.runnerPath,
+        checkoutRoot: input.checkoutRoot,
+        skilledTree: input.skilledTree,
+        logPath: input.logPath,
+      },
+      input.stateHome,
+      input.pinned,
+    ),
+  );
+  if (!checked.ok) return checked;
+  if (!Number.isSafeInteger(input.throttleSeconds) || input.throttleSeconds < 1) return { ok: false, reason: 'throttle-invalid' };
+  const top: Record<string, PlistValue> = {
+    Label: input.label,
+    ProgramArguments: intakeProgramArguments(input),
     WorkingDirectory: input.checkoutRoot,
     RunAtLoad: true,
     KeepAlive: true,

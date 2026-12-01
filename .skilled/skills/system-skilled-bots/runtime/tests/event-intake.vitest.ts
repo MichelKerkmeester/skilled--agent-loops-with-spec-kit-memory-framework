@@ -6,24 +6,29 @@
 // signing every body with a test secret so no vault is read and no real one
 // is ever needed.
 
+import { spawnSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { adapterFor } from '../lib/event-adapters.js';
 import { defaultSecretName, handleIntakeEvent, INTAKE_HOST, startIntake } from '../lib/event-intake.js';
+import { installSchedule, LISTEN_THROTTLE_SECONDS, readInstallRecord, uninstallSchedule } from '../lib/installer.js';
+import { buildIntakeLabel, parseLabel } from '../lib/label.js';
+import { defaultRepoConfig } from '../lib/repo-config.js';
 import { enqueueRequest, queueFolders, queuePaths } from '../lib/request-queue.js';
 import { buildRequest, eventDigest } from '../lib/request-record.js';
 import { setSecret } from '../lib/secrets.js';
-import { identityStatePaths } from '../lib/state-root.js';
+import { identityStatePaths, userStateRoot } from '../lib/state-root.js';
 import { setSwitch } from '../lib/switches.js';
 import { botWorld, IDENTITY, writeBot } from './runner-support.js';
-import { cleanupTemp, writeConfig } from './support.js';
+import { cleanupTemp, isolatedEnv, tempDir, tempRepo, tempSkilledTree, writeConfig } from './support.js';
 
 import type { IntakeProvider } from '../lib/event-adapters.js';
 import type { IntakeContext } from '../lib/event-intake.js';
+import type { CommandResult, InstallerSeams } from '../lib/installer.js';
 import type { BotWorld } from './runner-support.js';
 
 afterEach(cleanupTemp);
@@ -76,6 +81,106 @@ function inbox(world: BotWorld): string[] {
 function linearBody(timestamp: number): Buffer {
   const payload = JSON.parse(fixture('linear-issue.json').toString('utf8')) as Record<string, unknown>;
   return Buffer.from(JSON.stringify({ ...payload, webhookTimestamp: timestamp }));
+}
+
+// ───────────────────────────────────────────────────────────────────
+// INSTALL WORLD
+// ───────────────────────────────────────────────────────────────────
+
+// Mirrors the installer suite's fake, so no test here reaches the real scheduler.
+class FakeScheduler {
+  loaded = new Set<string>();
+  disabled = new Map<string, boolean>();
+  calls: string[][] = [];
+  /** Verbs forced to fail with a status. */
+  failures = new Map<string, number>();
+  /** Whether bootstrap loads a disabled label anyway. */
+  loadsDisabled = false;
+
+  launchctl = (args: string[]): CommandResult => {
+    this.calls.push(['launchctl', ...args]);
+    const [verb = '', target = '', path = ''] = args;
+    const forced = this.failures.get(verb);
+    if (forced !== undefined) return { status: forced, stdout: '', stderr: `forced ${verb} failure` };
+    const label = target.split('/').slice(2).join('/');
+    switch (verb) {
+      case 'print-disabled': {
+        const lines = [...this.disabled].map(([name, off]) => `\t"${name}" => ${off ? 'disabled' : 'enabled'}`);
+        return { status: 0, stdout: `disabled services = {\n${lines.join('\n')}\n}\n`, stderr: '' };
+      }
+      case 'print':
+        return this.loaded.has(label) ? { status: 0, stdout: `${label} = { state = waiting }`, stderr: '' } : { status: 113, stdout: '', stderr: 'Could not find service' };
+      case 'bootout':
+        if (!this.loaded.delete(label)) return { status: 3, stdout: '', stderr: 'No such process' };
+        return { status: 0, stdout: '', stderr: '' };
+      case 'bootstrap': {
+        const name = path.split('/').at(-1)?.replace(/\.plist$/, '') ?? '';
+        if (this.disabled.get(name) === true && !this.loadsDisabled) return { status: 5, stdout: '', stderr: 'Bootstrap failed: 5: Input/output error' };
+        this.loaded.add(name);
+        return { status: 0, stdout: '', stderr: '' };
+      }
+      case 'enable':
+        this.disabled.set(label, false);
+        return { status: 0, stdout: '', stderr: '' };
+      case 'disable':
+        this.disabled.set(label, true);
+        return { status: 0, stdout: '', stderr: '' };
+      default:
+        return { status: 64, stdout: '', stderr: `unknown verb ${verb}` };
+    }
+  };
+
+  verbs(): string[] {
+    return this.calls.filter((call) => call[0] === 'launchctl').map((call) => call[1] as string);
+  }
+}
+
+/** A folder holding `.skilled/bin/bots.cjs` and an installed runtime, as a real tree would. */
+function makeRunnerTree(root: string): string {
+  mkdirSync(join(root, '.skilled', 'bin'), { recursive: true });
+  writeFileSync(join(root, '.skilled', 'bin', 'bots.cjs'), '// stand-in runner\n');
+  const tsx = join(root, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'node_modules', 'tsx');
+  mkdirSync(tsx, { recursive: true });
+  writeFileSync(join(tsx, 'package.json'), '{}');
+  return root;
+}
+
+/** A job file read back as JSON by the real plutil, run only on a file in a temp folder. */
+function plistJson(path: string): Record<string, unknown> {
+  const run = spawnSync('/usr/bin/plutil', ['-convert', 'json', '-o', '-', path], { encoding: 'utf8' });
+  return JSON.parse(run.stdout) as Record<string, unknown>;
+}
+
+/** A temp world whose install reaches a temp agents folder and the in-memory scheduler. */
+function intakeInstallWorld() {
+  const checkoutRoot = tempRepo();
+  writeConfig(checkoutRoot, { identity: IDENTITY });
+  makeRunnerTree(checkoutRoot);
+  const skilledTree = tempSkilledTree(true);
+  const agentsDir = tempDir('bots-agents-');
+  const stateHome = tempDir('bots-state-');
+  const env = isolatedEnv(stateHome);
+  const stateRoot = userStateRoot(defaultRepoConfig(), env);
+  const scheduler = new FakeScheduler();
+  const seams: Partial<InstallerSeams> = {
+    agentsDir,
+    accountHome: tempDir('bots-account-'),
+    domain: 'gui/501',
+    launchctl: scheduler.launchctl,
+    plutil: (args) => {
+      const run = spawnSync('/usr/bin/plutil', args, { encoding: 'utf8' });
+      return { status: run.status, stdout: run.stdout, stderr: run.stderr };
+    },
+    checker: () => ({ exitCode: 0, lines: ['PASS: stub: checker stubbed'] }),
+  };
+  return {
+    checkoutRoot,
+    skilledTree,
+    stateRoot,
+    env,
+    scheduler,
+    input: (botId: string) => ({ checkoutRoot, skilledTree, botId, env, seams }),
+  };
 }
 
 describe('WF-09 clickup signed event enqueues once and dedupes', () => {
@@ -456,5 +561,60 @@ describe('WF-18 listener prunes old seen markers when it starts', () => {
     } finally {
       await started.value.close();
     }
+  });
+});
+
+describe('WF-09 intake job installs kept alive and never holds the secret', () => {
+  it('installs intake:clickup as a held kept-alive job that names the provider and never the secret value', () => {
+    const VALUE = 'planted-job-secret-3d71';
+    const w = intakeInstallWorld();
+    const stored = setSecret({
+      stateRoot: w.stateRoot,
+      identity: IDENTITY,
+      name: defaultSecretName('clickup'),
+      value: VALUE,
+      store: 'file',
+      setBy: null,
+    });
+    expect(stored.ok).toBe(true);
+
+    const label = buildIntakeLabel(IDENTITY, 'clickup');
+    if (!label.ok) throw new Error(label.reason);
+
+    const result = installSchedule(w.input('intake:clickup'));
+    if (!result.ok) throw new Error(`${result.reason}: ${result.detail ?? ''}`);
+    expect(result.value.labels).toEqual([label.value]);
+    expect(result.value.hold).toBe('first-install');
+
+    const job = plistJson(result.value.plistPaths[0] as string);
+    expect(job.Label).toBe(label.value);
+    expect(job.KeepAlive).toBe(true);
+    expect(job.RunAtLoad).toBe(true);
+    expect(job.ThrottleInterval).toBe(LISTEN_THROTTLE_SECONDS);
+    expect(job.StartCalendarInterval).toBeUndefined();
+    const args = job.ProgramArguments as string[];
+    expect(args.slice(2, 5)).toEqual(['intake', 'listen', 'clickup']);
+    expect(args[args.indexOf('--repo') + 1]).toBe(w.checkoutRoot);
+
+    const record = readInstallRecord(w.stateRoot, IDENTITY, 'intake:clickup');
+    expect(record).toMatchObject({ agent: 'intake', botId: 'intake:clickup', labels: [label.value] });
+
+    expect(readFileSync(result.value.plistPaths[0] as string, 'utf8')).not.toContain(VALUE);
+    expect(JSON.stringify(record)).not.toContain(VALUE);
+    expect(JSON.stringify(w.scheduler.calls)).not.toContain(VALUE);
+
+    const removed = uninstallSchedule(w.input('intake:clickup'));
+    if (!removed.ok) throw new Error(`${removed.reason}: ${removed.detail ?? ''}`);
+    expect(removed.value.removed).toEqual([label.value]);
+    expect(readInstallRecord(w.stateRoot, IDENTITY, 'intake:clickup')).toBeNull();
+  });
+
+  it('parses the intake label back to its provider and refuses a provider the intake does not serve', () => {
+    const label = buildIntakeLabel(IDENTITY, 'linear');
+    if (!label.ok) throw new Error(label.reason);
+    expect(parseLabel(label.value)).toEqual({ ok: true, value: { kind: 'intake', identity: IDENTITY, provider: 'linear' } });
+
+    expect(buildIntakeLabel(IDENTITY, 'gitlab')).toMatchObject({ ok: false, reason: 'intake-provider-invalid' });
+    expect(installSchedule(intakeInstallWorld().input('intake:gitlab'))).toMatchObject({ ok: false, reason: 'intake-provider-invalid' });
   });
 });

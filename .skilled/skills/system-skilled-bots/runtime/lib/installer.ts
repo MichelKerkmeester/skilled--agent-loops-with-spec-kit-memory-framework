@@ -39,7 +39,9 @@
 // the preflight checks only what every job needs, and its install record
 // sits under a key no bot id can take. The Signal daemon and the WhatsApp
 // tunnel go through the same transaction, and each pins the absolute path
-// of the tool it runs.
+// of the tool it runs. One provider's event intake, installed as
+// `intake:<provider>`, goes through the same transaction as a listener, and
+// its job names the provider and never its signing secret.
 
 import { spawnSync } from 'node:child_process';
 import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -54,8 +56,8 @@ import { translateCron } from './cron-translator.js';
 import { parseDefinition } from './definition.js';
 import { findOnPath, HOST_TOOLS } from './host-tools.js';
 import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
-import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
-import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, stateHomeFromPlist, TUNNEL_NAME_PATTERN } from './plist-render.js';
+import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
+import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderIntakePlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, stateHomeFromPlist, TUNNEL_NAME_PATTERN } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
 import { drainQueue } from './request-drain.js';
@@ -104,9 +106,17 @@ export const DAEMON_ID_PREFIX = 'daemon:';
 /** The prefix of the id an install, enable or uninstall uses for the WhatsApp tunnel's kept-alive job, as in `tunnel:whatsapp`. */
 export const TUNNEL_ID_PREFIX = 'tunnel:';
 
+/** The prefix of the id an install, enable or uninstall uses for one provider's event intake job, as in `intake:clickup`. */
+export const INTAKE_ID_PREFIX = 'intake:';
+
 /** The channel a `listen:<channel>` id names, or null for any other id. The listener label refuses a channel no listener job runs. */
 export function listenChannel(botId: string): string | null {
   return botId.startsWith(LISTEN_ID_PREFIX) ? botId.slice(LISTEN_ID_PREFIX.length) : null;
+}
+
+/** The provider an `intake:<provider>` id names, or null for any other id. The intake label refuses a provider the intake does not serve. */
+export function intakeProvider(botId: string): string | null {
+  return botId.startsWith(INTAKE_ID_PREFIX) ? botId.slice(INTAKE_ID_PREFIX.length) : null;
 }
 
 /**
@@ -123,37 +133,42 @@ export function serviceJob(botId: string): { kind: 'daemon' | 'tunnel'; channel:
 /** Which tunnel a tunnel job runs: a quick tunnel to the local listener or a named tunnel the operator created. */
 export type { TunnelSpec } from './plist-render.js';
 
-/** Whether an id names a bot, rather than the drain job, a listener job or a service job. */
+/** Whether an id names a bot, rather than the drain job, a listener job, a service job or an event intake job. */
 function isBotId(botId: string): boolean {
-  return botId !== DRAIN_ID && listenChannel(botId) === null && serviceJob(botId) === null;
+  return botId !== DRAIN_ID && listenChannel(botId) === null && serviceJob(botId) === null && intakeProvider(botId) === null;
 }
 
 /**
- * The install record key of an id. A listener or service id's colon becomes
- * a dot, which no bot id may hold, so the key is a safe file name that never
- * names a bot.
+ * The install record key of an id. A listener, service or intake id's colon
+ * becomes a dot, which no bot id may hold, so the key is a safe file name that
+ * never names a bot.
  */
 function recordKey(botId: string): string {
   const channel = listenChannel(botId);
   if (channel !== null) return `listen.${channel}`;
+  const provider = intakeProvider(botId);
+  if (provider !== null) return `intake.${provider}`;
   const service = serviceJob(botId);
   return service === null ? botId : `${service.kind}.${service.channel}`;
 }
 
-/** The id a parsed hub label stands for: a bot id, `drain`, `listen:<channel>`, `daemon:<channel>` or `tunnel:<channel>`. */
+/** The id a parsed hub label stands for: a bot id, `drain`, `listen:<channel>`, `daemon:<channel>`, `tunnel:<channel>` or `intake:<provider>`. */
 function idOfLabel(parsed: ParsedLabel): string {
   if (parsed.kind === 'drain') return DRAIN_ID;
   if (parsed.kind === 'listen') return `${LISTEN_ID_PREFIX}${parsed.channel}`;
   if (parsed.kind === 'daemon') return `${DAEMON_ID_PREFIX}${parsed.channel}`;
   if (parsed.kind === 'tunnel') return `${TUNNEL_ID_PREFIX}${parsed.channel}`;
+  if (parsed.kind === 'intake') return `${INTAKE_ID_PREFIX}${parsed.provider}`;
   return parsed.botId;
 }
 
-/** The label an id is installed under for one identity: a bot's first schedule, the drain job, a listener job or a service job. */
+/** The label an id is installed under for one identity: a bot's first schedule, the drain job, a listener job, a service job or an event intake job. */
 function labelFor(identity: string, botId: string): Result<string> {
   if (botId === DRAIN_ID) return buildDrainLabel(identity);
   const channel = listenChannel(botId);
   if (channel !== null) return buildListenLabel(identity, channel);
+  const provider = intakeProvider(botId);
+  if (provider !== null) return buildIntakeLabel(identity, provider);
   const service = serviceJob(botId);
   if (service?.kind === 'daemon') return buildDaemonLabel(identity, service.channel);
   if (service?.kind === 'tunnel') return buildTunnelLabel(identity, service.channel);
@@ -265,10 +280,10 @@ export interface SkilledTreeInfo {
   pinCommit: string | null;
 }
 
-/** One install record per bot, one for the drain job, one per channel listener job and one per service job. */
+/** One install record per bot, one for the drain job, one per channel listener job, one per service job and one per event intake job. */
 export interface InstallRecord {
   schemaVersion: 1;
-  agent: 'bot' | 'drain' | 'listen' | 'daemon' | 'tunnel';
+  agent: 'bot' | 'drain' | 'listen' | 'daemon' | 'tunnel' | 'intake';
   botId: string;
   identity: string;
   labels: string[];
@@ -329,7 +344,7 @@ export interface InstallInput {
   checkoutRoot: string;
   /** The Skilled tree the job's runs use; never a linked worktree. */
   skilledTree: string;
-  /** A bot id, `drain` for the repository's queue-drain job, `listen:<channel>` for one channel listener's kept-alive job, `daemon:<channel>` for the Signal daemon's job or `tunnel:<channel>` for the WhatsApp tunnel's job. */
+  /** A bot id, `drain` for the repository's queue-drain job, `listen:<channel>` for one channel listener's kept-alive job, `daemon:<channel>` for the Signal daemon's job, `tunnel:<channel>` for the WhatsApp tunnel's job or `intake:<provider>` for one provider's event intake job. */
   botId: string;
   env?: NodeJS.ProcessEnv;
   /** The interpreter written into the job; defaults to this process's own. */
@@ -368,7 +383,7 @@ export interface InstallCheck {
 }
 
 interface Preflight {
-  agent: 'bot' | 'drain' | 'listen' | 'daemon' | 'tunnel';
+  agent: 'bot' | 'drain' | 'listen' | 'daemon' | 'tunnel' | 'intake';
   identity: string;
   stateRoot: string;
   /**
@@ -568,7 +583,7 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
   const env = input.env ?? process.env;
   const checkoutRoot = resolve(input.checkoutRoot);
   const service = serviceJob(input.botId);
-  const agent: Preflight['agent'] = input.botId === DRAIN_ID ? 'drain' : listenChannel(input.botId) !== null ? 'listen' : service !== null ? service.kind : 'bot';
+  const agent: Preflight['agent'] = input.botId === DRAIN_ID ? 'drain' : listenChannel(input.botId) !== null ? 'listen' : intakeProvider(input.botId) !== null ? 'intake' : service !== null ? service.kind : 'bot';
 
   const config = readRepoConfig(checkoutRoot);
   if (!config.ok) return config;
@@ -694,6 +709,11 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
   }
   if (agent === 'listen') {
     const label = buildListenLabel(identity.value.identity, listenChannel(input.botId) ?? '');
+    if (!label.ok) return label;
+    return { ok: true, value: { ...base, definition: null, definitionDigest: null, skillDigests: null, translation: null, label: label.value } };
+  }
+  if (agent === 'intake') {
+    const label = buildIntakeLabel(identity.value.identity, intakeProvider(input.botId) ?? '');
     if (!label.ok) return label;
     return { ok: true, value: { ...base, definition: null, definitionDigest: null, skillDigests: null, translation: null, label: label.value } };
   }
@@ -1160,6 +1180,20 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
       interpreter: pre.interpreter,
       runnerPath,
       channel: listenChannel(input.botId) ?? '',
+      checkoutRoot: pre.checkoutRoot,
+      skilledTree: pre.skilledTree,
+      logPath,
+      throttleSeconds: LISTEN_THROTTLE_SECONDS,
+      stateHome: pre.stateHome,
+      pinned,
+    });
+  } else if (pre.agent === 'intake') {
+    // The intake reuses the listener's throttle, since it is the same kept-alive job.
+    rendered = renderIntakePlist({
+      label: pre.label,
+      interpreter: pre.interpreter,
+      runnerPath,
+      provider: intakeProvider(input.botId) ?? '',
       checkoutRoot: pre.checkoutRoot,
       skilledTree: pre.skilledTree,
       logPath,
