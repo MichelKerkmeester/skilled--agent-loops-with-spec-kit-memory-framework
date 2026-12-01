@@ -133,8 +133,12 @@ export function serviceJob(botId: string): { kind: 'daemon' | 'tunnel'; channel:
 /** Which tunnel a tunnel job runs: a quick tunnel to the local listener or a named tunnel the operator created. */
 export type { TunnelSpec } from './plist-render.js';
 
-/** Whether an id names a bot, rather than the drain job, a listener job, a service job or an event intake job. */
-function isBotId(botId: string): boolean {
+/**
+ * Whether an id names a bot, rather than the drain job, a listener job, a
+ * service job or an event intake job. This is the one rule for which installed
+ * ids are bots, so a new job kind is added here and nowhere else.
+ */
+export function isBotId(botId: string): boolean {
   return botId !== DRAIN_ID && listenChannel(botId) === null && serviceJob(botId) === null && intakeProvider(botId) === null;
 }
 

@@ -26,6 +26,7 @@ The folder is flat and holds no code. Every reader opens a file by name, so noth
 | `activity.json` | `bots activity --json` | yes | `tests/panes/support.rs` `activity_fixture`, `src/model.rs` `sample_payloads_parse`, the fake CLI `activity` |
 | `chat-empty.json` | `bots chat --transcript --json` with no messages | no | `tests/chat/support.rs` `frame_state` for `Chat, empty`, the fake CLI `chat-empty` |
 | `chat-failed.json` | `bots chat --transcript --json` with a failed reply | no | `tests/chat/support.rs` `frame_state` for `Chat, failed with its reason` |
+| `chat-list.json` | `bots chat --list --json` with the two conversations of the hello bot, newest first | no | the fake CLI `chat --list`, `tests/cli_client.rs` |
 | `chat-parked.json` | `bots chat --transcript --json` with a needs-you reply | no | `tests/chat/support.rs` `frame_state` for `Chat, parked with its item id` |
 | `chat-redacted.json` | `bots chat --transcript --json` with a redacted reply | no | `tests/chat/support.rs` `frame_state` for `Chat, redacted reply` |
 | `chat-reply.json` | `bots chat --transcript --json` with the reply appended | no | `tests/chat/support.rs` `frame_state` for `Chat, reply arrived` |
@@ -45,7 +46,7 @@ The workflow step "Keep the shipped design copy equal to the packet copies" in `
 
 A change to one of the four is made in its source first and here in the same change. Editing only the copy leaves the workflow red.
 
-The other nine payloads, the eight chat samples and `inbox.grant.json`, have no copy elsewhere that CI checks. They are owned here, and a change to one is made here alone.
+The other ten payloads, the nine chat samples and `inbox.grant.json`, have no copy elsewhere that CI checks. They are owned here, and a change to one is made here alone.
 
 ---
 
@@ -58,7 +59,7 @@ Every reader opens a payload by its file name. Nothing lists the folder, so a fi
 | `tests/panes/support.rs` | `include_str!`, so the bytes are compiled into the test target | `activity.json`, `inbox.json`, `routines.json`, `status.json`, `chat-transcript.json` |
 | `tests/chat/support.rs` | `payload_path(name)` joins `CARGO_MANIFEST_DIR` with the folder, then `parse_fixture` reads and parses the file | `status.json`, `inbox.json` and the chat sample `frame_state` picks |
 | `src/model.rs` | `include_str!` in the `sample_payloads_parse` unit test | `status.json`, `activity.json`, `inbox.json`, `routines.json` |
-| `../bots` | `cat` on the file the verb names | `status.json`, `activity.json`, `inbox.json`, `routines.json`, `chat-transcript.json`, `chat-empty.json` |
+| `../bots` | `cat` on the file the verb names | `status.json`, `activity.json`, `inbox.json`, `routines.json`, `chat-transcript.json`, `chat-empty.json`, `chat-list.json` |
 
 The pane helpers are `activity_fixture`, `inbox_fixture`, `routines_fixture`, `status_fixture` and `chat_fixture`. The chat helpers are `transcript(name)`, `status_fixture` and `inbox_items`, and `frame_state` picks one chat sample per frame heading.
 

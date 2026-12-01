@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # Skilled Bots User Guide
@@ -530,7 +530,8 @@ The rest of the verb:
 - `--message -` reads the text from stdin, so a long message or a piped file needs no quoting.
 - A message that starts with `@<bot-id>` goes to that bot instead of the one you named. The address stays in the stored text, so the bot reads who was addressed.
 - `--conversation <name>` keeps the messages in a conversation of that name instead of one named after the bot. A name that is not a safe segment is refused `bots: --conversation takes a safe name` and exits 2.
-- With neither `--message` nor `--transcript`, `bots chat <id>` opens a loop. Each line you type is one message and one run. `/exit` or `/quit` leaves with exit 0, and so do `Ctrl+D` and `Ctrl+C` at an empty prompt. `/help` lists the commands. A line that starts with `/` is a command, so send such a message with `--message`.
+- `--list` names the conversations that hold one of the bot's messages, newest first, one `<conversationId>  <at>` line each, and `--list --json` prints `{version, botId, conversations: [{conversationId, lastMessageAt}]}`. It is a read, so it stays open inside a bot run, and it refuses `--message`, `--transcript` and `--conversation`. The verb's usage line is `chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]`.
+- With none of `--message`, `--transcript` and `--list`, `bots chat <id>` opens a loop. Each line you type is one message and one run. `/exit` or `/quit` leaves with exit 0, and so do `Ctrl+D` and `Ctrl+C` at an empty prompt. `/help` lists the commands. A line that starts with `/` is a command, so send such a message with `--message`.
 
 ---
 
@@ -735,8 +736,8 @@ Failed
 Recurring
 ! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ select · PgUp/PgDn page
-Ctrl+P/? commands · Ctrl+C exit · Ctrl+D exit
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 The header reads `bots · <n> bots · index <age>`. The active tab is wrapped in `[ ]`, the banner counts the items waiting on an answer and the footer holds two lines of key labels. The body holds 17 rows at this size, and the pane's title and its blank line leave 15 for the list, so the two Recurring rows sit one page-step below the `Recurring` heading. `PgDn` reaches them.
@@ -747,49 +748,69 @@ A failed read never blanks a pane that has rows. The rows from the last good rea
 
 Every key below is bound in one context, and a key outside its context does nothing. A key with no binding never approves and never denies, so a mistyped key cannot answer an item.
 
-**The main screen**, on the Activity, Routines and Chat tabs with no overlay and no palette:
+**The main screen**, on the Activity, Routines and Chat tabs with no overlay and no command menu:
 
 | Key | Action |
 |---|---|
 | `Alt+1` to `Alt+4` | Pick the Activity, Inbox, Routines or Chat tab |
 | `[` and `]` | Cycle tabs, the fallback where Alt does not reach the terminal, such as macOS Terminal |
-| `Ctrl+P` or `?` | Open the command palette |
-| `Ctrl+C` | Exit |
-| `Ctrl+D` | Exit |
+| `Ctrl+P` or `/` | Open the command menu |
+| `?` | Open the key help panel |
+| `r` | Read the visible tab again at once |
+| `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint |
+| `Ctrl+L` | Repaint the whole screen |
+| `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
 
-**The Inbox tab**, with no overlay and no palette:
+**The Inbox tab**, with no overlay and no command menu:
 
 | Key | Action |
 |---|---|
 | `Alt+1` to `Alt+4` | Pick the Activity, Inbox, Routines or Chat tab |
 | `[` and `]` | Cycle tabs |
-| `Ctrl+P` or `?` | Open the command palette |
-| `Ctrl+C` | Exit |
-| `Ctrl+D` | Exit |
+| `Ctrl+P` or `/` | Open the command menu |
+| `?` | Open the key help panel |
+| `r` | Read the visible tab again at once |
+| `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint |
+| `Ctrl+L` | Repaint the whole screen |
+| `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
 
 **A list**, on any tab that draws rows:
 
 | Key | Action |
 |---|---|
 | `Up` and `Down` | Select the row above or below |
+| `j` and `k` | Select the row below or above |
 | `PgUp` and `PgDn` | Page up or down |
-| `Enter` | Open the selected item, on the Inbox tab only |
+| `Enter` | Open the selected item on the Inbox tab, the bot's open prompt from a needs-you Activity row and a routine's last run on Activity from Routines |
 
-`Enter` is bound on the Inbox tab alone, and a list offers select, page and open with no filter, refresh or help view.
+`Enter` opens on every tab that draws rows, and a list offers select, page and open with no filter of its own. The row filter is the menu command `filter <text>`.
 
-**The command palette**:
+**The command menu**:
 
 | Key | Action |
 |---|---|
 | `Up` and `Down` | Select the entry above or below |
-| Any printable character | Filter the list |
+| Any printable character | Filter the commands, those whose name or a detail word starts with the text first |
 | `Backspace` | Delete the last filter character |
-| `Enter` | Run the selected entry |
-| `Esc` | Close the palette |
-| `Ctrl+C` | Close the palette |
+| `Enter` | Run a read command at once, and draw a confirm line for `run`, `pause`, `resume`, `enable` and `disable` |
+| `Enter` or `y`, on the confirm line | Send the confirmed verb, only while its line is shown whole |
+| `Esc`, on the confirm line | Go back to the list, sending nothing |
+| `Esc` | Close the menu |
+| `Ctrl+C` | Close the menu |
 | `Ctrl+D` | Exit |
 
-The palette lists one entry per key label, and only the entries that run where you opened it. The Inbox tab lists all eight: `Alt+1..4 tabs`, `[ ] cycle`, `Ctrl+P/? commands`, `Ctrl+C exit`, `Ctrl+D exit`, `↑↓ select`, `PgUp/PgDn page` and `Enter open`. The Activity and Routines tabs list seven, because `Enter open` is bound on the Inbox tab alone, and the Chat tab lists six, because `↑↓ select` and `Enter open` are list rows and no list is on that tab. It lists key labels rather than commands, so you filter by the label you already know. `Enter` runs the first row with that label that is bound where you opened the palette, so `Alt+1..4 tabs` selects the Activity tab from either the main screen or the Inbox tab. The panel fills the body, its top border carries `<armed> of <matches>`, and a filter that matches nothing draws `Nothing matches <filter>.` under the blank line. While the filter is open every printable key is text, so `[`, `]` and `?` filter the list instead of cycling tabs.
+The menu lists one entry per command, and only the commands that run where you opened it. The five operator verbs come first, `run`, `pause`, `resume`, `enable` and `disable`, each drawn with the `bots <verb> -- <bot>` line it sends, and they are offered only when the tab you opened the menu from names a bot. `open` follows on the Inbox tab while an item is selected, `bot` follows when that bot is one the status read lists, and `filter` follows on the Activity, Inbox and Routines tabs. Typing narrows the list to the commands whose name or a detail word starts with the text, then to the ones that hold it anywhere. `Enter` runs the armed row, and a filter that matches only inside a word arms none until you press an arrow. The panel fills the body, its title reads `Commands`, its top border carries `<n> matches` or `<selected> of <n>`, and a filter that matches nothing draws `Nothing matches <filter>.` under the blank line. While the filter is open every printable key is text, so `[`, `]` and `?` filter the list instead of cycling tabs.
+
+**The help panel**, opened by `?`:
+
+| Key | Action |
+|---|---|
+| `Up` and `Down` | Scroll one row |
+| `PgUp` and `PgDn` | Page by the panel's own height |
+| `?` or `Esc` | Close the panel |
+| `Ctrl+C` | Close the panel |
+
+The panel's title reads `Keys · <tab> tab`, and it lists the labels bound on that tab, with the ways out named once at the top.
 
 **The Chat tab**:
 
@@ -806,8 +827,12 @@ The palette lists one entry per key label, and only the entries that run where y
 |---|---|
 | Any printable character | Add it to the message |
 | `Enter` | Send the message, unless a send is already out |
-| `Up` and `Down` | Recall an earlier sent line, or go back to the draft |
-| `Backspace` | Delete the last character |
+| `Left` and `Right` | Move the caret one character |
+| `Home` and `End` | Move the caret to the start or the end of its line |
+| `Up` and `Down` | Move the caret between draft rows, and recall a sent line from the first or the last row |
+| `Ctrl+J` | Add a line feed |
+| `Ctrl+U` | Clear the draft and keep it as the newest history line |
+| `Backspace` | Delete the character before the caret |
 | `Esc` or `Ctrl+C` | Leave typing and keep the draft |
 | `Ctrl+D` | Exit |
 
@@ -815,8 +840,8 @@ The palette lists one entry per key label, and only the entries that run where y
 
 | Key | Action |
 |---|---|
-| `Up` and `Down` | Select the bot above or below |
-| `Enter` | Choose the bot and read its conversation |
+| `Up` and `Down` | Select the bot above or below, and the conversations listed under the chosen bot |
+| `Enter` | Choose the bot and read its conversation, or read the conversation under the cursor by name |
 | `Esc` or `Ctrl+C` | Close the picker and keep the bot chosen before |
 | `Ctrl+D` | Exit |
 
@@ -832,7 +857,9 @@ The palette lists one entry per key label, and only the entries that run where y
 | `t` | Start a typed answer |
 | Any printable character, while typing | Add it to the typed answer |
 | `Enter`, while typing | Send the typed answer |
-| `Backspace`, while typing | Delete the last character |
+| `Left` and `Right`, while typing | Move the caret in the typed answer |
+| `Home` and `End`, while typing | Move the caret to the start or the end of its line |
+| `Backspace`, while typing | Delete the character before the caret |
 | `PgUp` and `PgDn` | Move the view up or down its own height |
 | `Esc` | Close the overlay |
 | `Ctrl+C` | Close the overlay |
@@ -846,7 +873,7 @@ Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and 
 |---|---|
 | `Ctrl+D` | Exit |
 
-`[`, `]`, `?` and the tab keys are text while you type, so press `Esc` first to change tabs. A paste is added to the message with each line break as a space and never sends it.
+`[`, `]`, `?`, `/`, `j`, `k`, `r` and the tab keys are text while you type, so press `Esc` first to change tabs. A paste into the message keeps its line feeds and never sends it, while a paste into a typed answer joins its lines with spaces.
 
 ### 6.4 Answer an item from the Inbox tab
 
@@ -870,15 +897,15 @@ The panel is capped at 100 columns and 17 rows, and it draws the question and ea
 You get one conversation with one bot, read and written from the screen, and the reply lands in the same conversation file the CLI reads.
 
 1. Press `Alt+4` to open the Chat tab. With no bot chosen the pane reads `No bot chosen. Press b to choose one.`
-2. Press `b` to open the bot picker. It lists every bot row of the last status read, sorted and without repeats. `Up` and `Down` select. `Enter` chooses the bot and reads its conversation. `Esc` closes the picker and keeps the bot chosen before.
+2. Press `b` to open the bot picker. It lists every bot row of the last status read, sorted and without repeats, and the named conversations that hold one of the chosen bot's messages under it. `Up` and `Down` select the bot above or below and the conversations listed under it. `Enter` chooses the bot and reads its conversation, or reads the conversation under the cursor by name. `Esc` closes the picker and keeps the bot chosen before.
 3. Press `Enter` to start typing. In a pane of 6 rows or more the composer sits between two rules, the top one reading `── <bot> ───`, and the draft row starts `> `. Outside typing it reads `> (Enter to type)`, an empty draft while typing shows the dim hint `Enter sends`, and the draft wraps to at most 5 rows. A smaller pane keeps the one row, `[<bot>] > (Enter to type)` in main mode and `[<bot>] > <draft>` while typing.
-4. Type the message and press `Enter` to send. `Up` and `Down` recall an earlier sent line or go back to the draft. `Backspace` deletes the last character. `Esc` or `Ctrl+C` leaves typing and keeps the draft.
+4. Type the message and press `Enter` to send. `Left` and `Right` move the caret one character, `Home` and `End` move it to the start or the end of its line, and `Up` and `Down` move it between draft rows and recall a sent line from the first or the last row. `Ctrl+J` adds a line feed, `Ctrl+U` clears the draft and keeps it as the newest history line, and `Backspace` deletes the character before the caret. `Esc` or `Ctrl+C` leaves typing and keeps the draft.
 
 The first visit chooses the bot for you when the status read lists one and opens the picker when it lists more.
 
 Each send is one `bots chat <bot> --message -` call with the line on stdin, so the message never sits in a process table. The send runs on a thread of its own, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the conversation again. A send that exits 2 or 4 appended nothing, so the line goes back into the draft and its first stderr line shows in the status row. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
 
-The pane reads the conversation when the tab opens, when you choose a bot, every 5 seconds while the tab is open and after each send, each with a 10-second deadline. A read that fails keeps the messages from the last successful read on screen and says so.
+The pane reads the conversation when the tab opens, when you choose a bot, every 5 seconds while the tab is open and after each send, each with a 10-second deadline, and it reads the conversation list when the picker opens. A read that fails keeps the messages from the last successful read on screen and says so.
 
 Two things to know before you rely on it. A send in flight stays bound to the bot and the conversation it was sent to, so that bot's title carries `sending… <t>` and its transcript ends with `working… <t>` until the reply lands, and switching bots leaves the new bot's title without either. The picker selects by bot id, so a status refresh that adds or removes a bot keeps the selection on the same bot.
 
@@ -892,13 +919,13 @@ You get a screen that reads on a terminal without colour, without Unicode glyphs
 bots ui --ascii
 ```
 
-`*` is `working`, `+` is `done`, `x` is `failed`, `-` is `stopped`, `o` is `scheduled`, `r` is `recurring`, `>` is the focus mark and `-` is the rule. A last pass over the frame replaces whatever is left, so the footer separator draws ` - `, the palette and overlay borders draw `+`, `-` and `|`, and a symbol with no fallback of its own draws `?`. No path that draws can leave a byte at or above 0x80 on the screen.
+`*` is `working`, `+` is `done`, `x` is `failed`, `-` is `stopped`, `o` is `scheduled`, `r` is `recurring`, `>` is the focus mark and `-` is the rule. A last pass over the frame replaces whatever is left, so the footer separator draws ` - `, the command menu and overlay borders draw `+`, `-` and `|`, and a symbol with no fallback of its own draws `?`. No path that draws can leave a byte at or above 0x80 on the screen.
 
 `--mono` draws the screen without colour, and the binary also draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`. `bots ui` passes `--mono` when `NO_COLOR` is set, and the binary reads both variables itself, so a direct run draws mono too. In Mono all thirteen colours reset. The frame keeps the same glyphs and the same labels, so a Mono frame reads the same as a System one.
 
 The screen draws in a terminal of at least 24 columns and 8 rows. Below either bound the frame draws one line, `Too small · Ctrl+D exit`, and nothing else. `Ctrl+D` is the only key bound there. At 24 by 8 the seven bands draw with a one-row body. At 119 columns the list draws across the whole width, and at 120 columns or wider a 47-column detail column draws beside a `│` rule.
 
-A narrow terminal loses whole labels rather than cutting one in half, and it keeps them by priority rather than from the right: `Ctrl+D exit` first, then `Ctrl+P/? commands`, then the other close and quit keys, then the rest in the line's order. So `Ctrl+D exit` survives a footer too narrow for the palette key, and a label that does not fit is skipped rather than ending the line. The Chat tab's first footer line is 67 columns and its second is 53. The chat keys all carry the same priority, so below 67 columns they drop from the right: `Enter type` first, then `PgUp/PgDn page`, then `↑↓ scroll`. The Inbox line is 67 columns too, and `Enter open` is the first label it loses below that width.
+A narrow terminal loses whole labels rather than cutting one in half, and it keeps them by priority rather than from the right: `Ctrl+D exit` first, then `? help`, then the other close and quit keys, then the rest in the line's order. So `Ctrl+D exit` survives a footer too narrow for the help key, and a label that does not fit is skipped rather than ending the line. The Chat tab's first footer line is 67 columns and its second is 55. The chat keys all carry the same priority, so below 67 columns they drop from the right: `Enter type` first, then `PgUp/PgDn page`, then `↑↓ scroll`. The Inbox line is 70 columns, and `Enter open` is the first label it loses below that width.
 
 ### 6.7 When it will not open
 
@@ -1154,7 +1181,7 @@ The nine `Yes` rows are the parts you build with. The five `No` rows are the sha
 
 A `BOT.md` holds sixteen frontmatter keys and none of them names a second bot: `id`, `trigger`, `routine`, `runtime`, `budget`, `enabled`, `memory`, `delivery`, `isolation`, `sandbox`, `secrets`, `apps`, `skills`, `precheck`, `spec_folder` and `version`. A key outside that set is refused `unknown-key`, so a workflow key is never quietly ignored.
 
-The refusal is the same for every verb that would change another bot's state. `run`, `enqueue`, `drain`, `schedule`, `answer`, `enable`, `disable`, `pause`, `resume` and `skill` print `bots: child-write-refused` and exit 2 when they are called from inside a run. `remember`, `chat`, `status --unregister`, `status --rebuild`, `secret` and `channel` add their own detail after the same name, such as `bots: child-write-refused: remember runs no write inside a bot run`. The read forms stay open, so a bot can still read `bots status`, `bots inbox`, `bots remember --list`, `bots chat --transcript`, `bots secret list` and `bots channel list`.
+The refusal is the same for every verb that would change another bot's state. `run`, `enqueue`, `drain`, `schedule`, `answer`, `enable`, `disable`, `pause`, `resume` and `skill` print `bots: child-write-refused` and exit 2 when they are called from inside a run. `remember`, `chat`, `status --unregister`, `status --rebuild`, `secret` and `channel` add their own detail after the same name, such as `bots: child-write-refused: remember runs no write inside a bot run`. The read forms stay open, so a bot can still read `bots status`, `bots inbox`, `bots remember --list`, `bots chat --transcript`, `bots chat --list`, `bots secret list` and `bots channel list`.
 
 ### Recipe 1: A nightly job that ends itself
 
