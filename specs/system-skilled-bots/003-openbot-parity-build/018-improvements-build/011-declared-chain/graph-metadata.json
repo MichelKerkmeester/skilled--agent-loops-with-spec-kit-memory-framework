@@ -35,7 +35,7 @@
       "implementation"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -43,17 +43,20 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/chain.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/fixtures/chain-race-driver.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
       ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
       ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-      "lib/README.md",
-      ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
-      "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/skills/system-skilled-bots/feature-catalog/requests/queue-drain.md",
+      "feature-catalog/feature-catalog.md",
+      "evidence/review.md"
     ],
     "entities": [
       {
@@ -93,9 +96,33 @@
         "source": "derived"
       },
       {
+        "name": "chain.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/chain.ts",
+        "source": "derived"
+      },
+      {
+        "name": "chain.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "chain-race-driver.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/fixtures/chain-race-driver.cjs",
+        "source": "derived"
+      },
+      {
         "name": "request-drain.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+        "source": "derived"
+      },
+      {
+        "name": "installer.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
         "source": "derived"
       },
       {
@@ -111,6 +138,12 @@
         "source": "derived"
       },
       {
+        "name": "workflow.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts",
+        "source": "derived"
+      },
+      {
         "name": "records.md",
         "kind": "doc",
         "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
@@ -123,33 +156,27 @@
         "source": "derived"
       },
       {
-        "name": "installer.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
-        "source": "derived"
-      },
-      {
-        "name": "state-root.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-        "source": "derived"
-      },
-      {
-        "name": "run-record.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
-        "source": "derived"
-      },
-      {
-        "name": "refusals.md",
-        "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
-        "source": "derived"
-      },
-      {
         "name": "ARCHITECTURE.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "queue-drain.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/feature-catalog/requests/queue-drain.md",
+        "source": "derived"
+      },
+      {
+        "name": "feature-catalog.md",
+        "kind": "doc",
+        "path": "feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
         "source": "derived"
       },
       {
@@ -175,35 +202,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Parent Packet",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Handoff Criteria",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "An operator has no declared chain for the drain to follow",
     "created_at": "2026-11-29T18:41:05Z",
-    "last_save_at": "2026-11-30T19:02:57.061Z",
+    "last_save_at": "2026-12-01T13:08:36.296Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8ceecac2d4785af22120618e62d44a83188f07f663090772cc7863cb5e124411",
+    "source_fingerprint": "sha256:e24d2f488a7a8b9f15f1b8a20da710e2221cb9cb28374fbd18a53ba9287dbc33",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9266c3cb45b03f8f9ec278d1902d6d70fccf3fdebc43cbbbd264beca3c0eda4b",
+      "spec.md": "bb7ff1b307425c62c51ea51f200e2aa154e1682d2fcb08ea52416538b75e744a",
       "plan.md": "7455393c79d64ab639fdc3f2f01d6123e40ea709dbe8dd0442c354f2a5d82f63",
-      "tasks.md": "377f5f41daa65e82f8b68a93672b825cb663e3e8742c6df40aff17804414098f",
-      "implementation-summary.md": "55f5c9a38e6791f2a0d7ac30b9e767ea098059b6002232153e09b86684da394a"
+      "tasks.md": "df1b7c0f38835c41a457e51a1b7de699708b3b903706c7f0721c4a27ae68d1e3",
+      "implementation-summary.md": "f8b647330fabeccc6ac4712308ff86b02f2352ab66e1afc2b12571478b24caff"
     },
     "last_active_at": null
   }
