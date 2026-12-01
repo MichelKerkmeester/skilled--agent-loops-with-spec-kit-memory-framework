@@ -1,7 +1,7 @@
 ---
 title: "BOT-029 -- A denied scope records a denial and an unsupported scope is refused"
 description: "This scenario proves that `--scope deny` records a denial on the item's grant, that `--scope conversation` is refused `grant-scope-unsupported` with exit 2 and leaves the item open, and that a bare `no` records a denial with no scope flag."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-029 -- A denied scope records a denial and an unsupported scope is refused
@@ -168,7 +168,7 @@ The park line with its exit, the `item` dumps after turns 2, 4 and 5, the refusa
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Writes and lists the item |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
-The requirement this scenario proves is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:162]. The unsupported-scope refusal is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:163]. The refusal row with its exit code is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md:68].
+The requirement this scenario proves is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:162]. The unsupported-scope refusal is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:163]. The refusal row with its exit code is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md:67].
 
 ---
 
