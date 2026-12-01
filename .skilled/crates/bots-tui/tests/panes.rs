@@ -16,6 +16,8 @@ mod clip;
 mod common;
 #[path = "panes/filter.rs"]
 mod filter;
+#[path = "panes/first_run.rs"]
+mod first_run;
 #[path = "panes/inbox.rs"]
 mod inbox;
 #[path = "panes/markers.rs"]

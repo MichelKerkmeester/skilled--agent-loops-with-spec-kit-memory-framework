@@ -101,6 +101,9 @@ const INBOX_EMPTY_LINES: [&str; 2] = [
     "  A bot that needs an answer appears here.",
 ];
 
+/// The title the three list panes draw while the repository holds no bot.
+const FIRST_RUN_TITLE: &str = "First run \u{b7} no bot in this repository yet";
+
 /// The line a pane draws under a failed read, so the reader knows why the list is empty.
 const ERROR_NOTE: &str = "  No rows yet. The last read failed.";
 
@@ -486,14 +489,24 @@ fn filter_miss_body(theme: &Theme, area: Rect, title: &str, filter: &str) -> Bod
     }
 }
 
+/// Whether the screen draws the first-run page: a status read has landed and it names no bot.
+pub fn first_run(state: &State) -> bool {
+    state.status.last_ok_at.is_some() && !state.status.rows.rows.iter().any(|row| row.kind == "bot")
+}
+
 /// Draws the active tab's pane into the body and returns the list lines it built.
 pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) -> usize {
     // The three list panes draw the filtered lists, so a row the filter hides never draws beside a
     // selection that walked past it.
     let shown = crate::state::filtered_view(state);
+    // A repository with no bot has no list to draw, so the three list panes show what is missing.
+    let check = first_run(state);
     let (body, composer) = match state.active_tab {
+        Tab::Activity if check => (first_run_body(state, theme, area), None),
         Tab::Activity => (activity_pane(&shown, theme, area), None),
+        Tab::Inbox if check => (first_run_body(state, theme, area), None),
         Tab::Inbox => (inbox_pane(&shown, theme, area), None),
+        Tab::Routines if check => (first_run_body(state, theme, area), None),
         Tab::Routines => (routines_pane(&shown, theme, area), None),
         Tab::Chat => chat_pane(state, theme, area),
     };
@@ -562,6 +575,41 @@ fn activity_empty_body(theme: &Theme, area: Rect, title: &str) -> Body {
     ];
     Body {
         title: Line::from(clip(title, g.width, theme.ascii)),
+        lines,
+        detail,
+    }
+}
+
+/// The body the three list panes draw while no bot is installed, naming what answered and what
+/// is still missing.
+fn first_run_body(state: &State, theme: &Theme, area: Rect) -> Body {
+    let g = geometry(area);
+    let ok = theme.marker(&RunState::Done);
+    let miss = theme.marker(&RunState::Failed);
+    // A missing index is the one gap the reader can close before the first bot exists.
+    let index = match state.status.rows.built_at {
+        Some(_) => format!("  {ok} status index   built"),
+        None => format!("  {miss} status index   not built yet: bots status --rebuild builds it"),
+    };
+    let text = [
+        String::new(),
+        format!("  {ok} bots CLI       answered the status read"),
+        index,
+        format!("  {miss} bot            none installed: /bots:create writes the first one"),
+        String::new(),
+        "  The tabs fill in once a bot is installed.".to_string(),
+    ];
+    let lines = text
+        .iter()
+        .map(|line| Line::from(clip(line, g.width, theme.ascii)))
+        .collect();
+    let detail = vec![
+        Line::from(clip("Detail", DETAIL_WIDTH, theme.ascii)),
+        Line::from(""),
+        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, theme.ascii)),
+    ];
+    Body {
+        title: Line::from(clip(FIRST_RUN_TITLE, g.width, theme.ascii)),
         lines,
         detail,
     }
