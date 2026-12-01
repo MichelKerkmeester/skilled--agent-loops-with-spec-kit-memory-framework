@@ -55,7 +55,7 @@ import { buildRequest } from './request-record.js';
 import { RESULT_EVENT_UNRECORDED, setRunWorkflow } from './run-record.js';
 import { resolveBotContext, runBot as defaultRunBot } from './runner.js';
 
-import type { ChainProgress, WorkflowRead } from './chain.js';
+import type { ChainLink, ChainProgress, WorkflowRead } from './chain.js';
 import type { ConversationMessage } from './conversation.js';
 import type { Result } from './repo-config.js';
 import type { QueuedRequest } from './request-record.js';
@@ -241,6 +241,24 @@ export interface ChainContext {
 }
 
 /**
+ * The chain link of a request, only when its key parses and the step it names runs the request's own bot. A request
+ * whose bot is not its step's bot is no part of that chain, so it neither moves the chain on nor names the step in its
+ * record.
+ *
+ * @returns The link and the workflow read once with its digest, or null.
+ */
+function chainLinkOf(checkoutRoot: string, request: QueuedRequest): { link: ChainLink; read: WorkflowRead } | null {
+  if (request.source !== CHAIN_SOURCE) return null;
+  const link = parseChainKey(request.idempotencyKey);
+  if (link === null) return null;
+  const read = readWorkflowWithDigest(workflowFilePath(checkoutRoot, link.workflowId));
+  if (!read.ok) return null;
+  const step = read.value.workflow.steps.find((entry) => entry.id === link.stepId);
+  if (step === undefined || step.bot !== request.workflowId) return null;
+  return { link, read: read.value };
+}
+
+/**
  * Queue the steps of one chain run that are ready, and record each as started. Nothing is queued and no progress
  * is written when the workflow was never approved or its file changed since. The digest a plan compares against the
  * approval is the one of the same read the workflow was parsed from, so no file is read twice.
@@ -280,14 +298,15 @@ function queueReadySteps(context: ChainContext, read: WorkflowRead, progress: Ch
 export function followChain(context: ChainContext, request: QueuedRequest, runId: string): string[] {
   try {
     if (request.source === CHAIN_SOURCE) {
-      const link = parseChainKey(request.idempotencyKey);
-      if (link === null) return [];
+      const chained = chainLinkOf(context.checkoutRoot, request);
+      if (chained === null) return [];
+      const { link, read } = chained;
       const progress = readChainProgress(context.stateRoot, context.identity, link.workflowId, link.chainRunId);
       if (progress === null || progress.workflowId !== link.workflowId) return [];
-      const read = readWorkflowWithDigest(workflowFilePath(context.checkoutRoot, link.workflowId));
-      if (!read.ok) return [];
+      // Only a step this chain run started can complete in it.
+      if (!progress.started.includes(link.stepId)) return [];
       if (!progress.completed.includes(link.stepId)) progress.completed.push(link.stepId);
-      return queueReadySteps(context, read.value, progress);
+      return queueReadySteps(context, read, progress);
     }
     if (request.kind !== 'run' || request.source === CHAT_SOURCE) return [];
     const queued: string[] = [];
@@ -385,10 +404,10 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     }
     const runId = outcome?.runId ?? null;
     // A run the drain queued for a chain names its workflow and step in its record, whatever its outcome.
-    const link = request.source === CHAIN_SOURCE ? parseChainKey(request.idempotencyKey) : null;
-    if (link !== null && runId !== null) {
+    const chained = chainLinkOf(input.checkoutRoot, request);
+    if (chained !== null && runId !== null) {
       try {
-        setRunWorkflow(stateRoot, identity, runId, { workflowId: link.workflowId, step: link.stepId });
+        setRunWorkflow(stateRoot, identity, runId, { workflowId: chained.link.workflowId, step: chained.link.stepId });
       } catch {
         // A record that cannot be rewritten keeps the group the runner wrote, and the request's route stands.
       }

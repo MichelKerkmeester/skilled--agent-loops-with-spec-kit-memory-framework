@@ -318,6 +318,28 @@ describe('WF-10 bounds', () => {
     expect(followChain(context, built.value, runId)).toEqual([]);
     expect(chainRequests(world)).toHaveLength(1);
   });
+
+  it('ignores a chain request from another bot or for a step not started', async () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'lin', LINE('linear'));
+    const approved = approvedOnly('lin', path);
+    queueStepOne(world, 'evt-1');
+    const drained = await drain(world, { runBot: completed, approvedWorkflowDigest: approved });
+    if (!drained.ok) throw new Error(drained.reason);
+    const runId = drained.value.lines[0]?.runId as string;
+    expect(chainRequests(world)).toHaveLength(1);
+
+    const context: ChainContext = { checkoutRoot: world.checkoutRoot, stateRoot: world.stateRoot, identity: IDENTITY, approvedDigest: approved };
+    const target = { identity: IDENTITY, path: world.checkoutRoot };
+    const otherBot = buildRequest({ workflowId: 'claude-ok', source: 'chain', key: chainKey('lin', runId, 'two'), target });
+    const notStarted = buildRequest({ workflowId: 'manual-ok', source: 'chain', key: chainKey('lin', runId, 'three'), target });
+    if (!otherBot.ok || !notStarted.ok) throw new Error('request refused');
+
+    expect(followChain(context, otherBot.value, 'x')).toEqual([]);
+    expect(followChain(context, notStarted.value, 'x')).toEqual([]);
+    expect(chainRequests(world)).toHaveLength(1);
+    expect(readChainProgress(world.stateRoot, IDENTITY, 'lin', runId)?.completed).toEqual(['one']);
+  });
 });
 
 // ───────────────────────────────────────────────────────────────────
