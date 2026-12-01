@@ -1072,6 +1072,56 @@ describe('CS-07 the tunnel plan names commands that work', () => {
     if (!plan.ok) return;
     expect(plan.value.filter((line) => line.includes('--tunnel named'))).toEqual([]);
   });
+
+  it('keeps the installed quick kind when a rerun names another', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'quick' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true, true];
+
+    // A quick tunnel answers on loopback alone, so the handshake passes and the run stops at the link.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787')) throw new TypeError(`unexpected fetch: ${url}`);
+      world.fetchUrls.push(url.split('?')[0]);
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const first = await setupChannel(world.options);
+
+    expect(first).toMatchObject({ kind: 'waiting', step: 'link' });
+
+    // The job's own record is what a run that wrote no kind into the detail still leaves behind.
+    const label = buildTunnelLabel(world.options.identity, 'whatsapp');
+    if (!label.ok) throw new Error(label.reason);
+    const install = installFile(world.stateRoot, world.options.identity, 'tunnel.whatsapp');
+    mkdirSync(dirname(install), { recursive: true });
+    writeFileSync(
+      install,
+      JSON.stringify({ schemaVersion: 1, labels: [label.value], tunnel: { kind: 'quick' }, hold: null }),
+    );
+
+    // A rerun that names another kind never reinstalls the job, so the installed record is the kind it keeps.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://h.example.com/')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    // The rerun's own outcome is not the point, only that it settles without throwing.
+    await setupChannel({ ...world.options, tunnel: 'named', hostname: 'h.example.com' });
+
+    const checked = await checkChannel({ ...world.options, tunnel: undefined, hostname: undefined });
+
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    const row = checked.value.rows.find((entry) => entry.id === 'job:tunnel:whatsapp');
+    expect(row?.state).toBe('done');
+    expect(row?.detail).toMatch(/^quick tunnel/);
+  });
 });
 
 describe('CS-11 no secret outside the vault', () => {

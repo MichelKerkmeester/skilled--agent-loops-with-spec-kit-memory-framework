@@ -559,10 +559,10 @@ function tunnelStep(options: ChannelSetupOptions): SetupStep {
           ? { state: 'missing', detail: null }
           : { state: 'skipped', detail: tunnelDetail(kind, hostname) };
       }
-      // The detail is what a later run reads the kind and the host back from, so an installed job keeps naming both.
-      return options.jobs.installed(id)
-        ? { state: 'done', detail: tunnelDetail(kind, hostname) }
-        : { state: 'missing', detail: null };
+      if (!options.jobs.installed(id)) return { state: 'missing', detail: null };
+      // The installed job's own record names its kind, because a flag that differs never reinstalls the job.
+      const installedKind = readInstallRecord(options.stateRoot, options.identity, id)?.tunnel?.kind ?? kind;
+      return { state: 'done', detail: tunnelDetail(installedKind, installedKind === 'quick' ? null : hostname) };
     },
     apply: async () => {
       if (kind === 'own' && hostname === null) {
