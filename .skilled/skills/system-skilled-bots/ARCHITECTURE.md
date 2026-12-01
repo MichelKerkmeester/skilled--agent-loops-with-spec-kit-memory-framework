@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.24.0
+version: 1.0.25.0
 ---
 
 # Architecture: system-skilled-bots
@@ -743,7 +743,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 - `/doctor:install` runs `/doctor:bots`, which runs `bots setup --check --json`. The chain reads and never writes `[planned: first-run-setup]`.
 - `/doctor:bots` shows the workflow file findings in their own block `[built: declared-workflows]`.
 - Three event providers reach the intake listener: ClickUp, GitHub and Linear. The listener binds loopback only, so a provider reaches it through a route the operator supplies `[planned: event-intake]`. The user guide gains a section on that route `[planned: guide-refresh]`.
-- The channel setup needs two outside tools, each reaching this machine through the consent function: `brew` installs `signal-cli` or `cloudflared`, and the tool then runs only as the launchd job a typed yes approved (`runtime/lib/host-tools.ts:33`, `.skilled/bin/bots.cjs:1675`) `[built: channel-setup]`. The first run adds `npm`, `cargo` and `brew` installing `rust` behind the same function `[planned: first-run-setup]`.
+- The channel setup needs two outside tools, each reaching this machine through the consent function: `brew` installs `signal-cli` or `cloudflared`, and the tool then runs as the launchd job a typed yes approved, and `signal-cli link` runs once on the terminal so the operator can scan its code (`runtime/lib/channel-setup.ts:321`) (`runtime/lib/host-tools.ts:33`, `.skilled/bin/bots.cjs:1675`) `[built: channel-setup]`. The first run adds `npm`, `cargo` and `brew` installing `rust` behind the same function `[planned: first-run-setup]`.
 
 ---
 
