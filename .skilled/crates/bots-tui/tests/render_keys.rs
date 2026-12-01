@@ -1397,6 +1397,53 @@ fn io_25_drill_under_an_inbox_filter_opens_its_own_item() {
     assert!(state.filters.inbox.is_empty(), "the drill kept the filter");
 }
 
+/// Enter on a needs-you row with two open items on its bot opens the oldest, since the inbox
+/// lists newest first.
+#[test]
+fn io_25_drill_with_two_open_items_opens_the_oldest() {
+    let mut state = shell(80, 24);
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::NeedsYou,
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    };
+    state.activity_view.selected = Some(bots_tui::state::activity_key(&group, &group.rows[0]));
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state.inbox.rows = vec![
+        InboxItem {
+            id: ItemId("newest".to_string()),
+            bot_id: "digest".to_string(),
+            state: ItemState::Open,
+            at: "2026-11-25T12:00:00Z".to_string(),
+            ..InboxItem::default()
+        },
+        InboxItem {
+            id: ItemId("oldest".to_string()),
+            bot_id: "digest".to_string(),
+            state: ItemState::Open,
+            at: "2026-11-25T08:00:00Z".to_string(),
+            ..InboxItem::default()
+        },
+    ];
+    state.inbox.last_ok_at = Some(state.now);
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.active_tab, Tab::Inbox);
+    assert_eq!(
+        state.inbox_view.selected,
+        Some(ItemId("oldest".to_string()))
+    );
+    let overlay = state.overlay.as_ref().expect("the drill opened no prompt");
+    assert_eq!(overlay.item_id, ItemId("oldest".to_string()));
+}
+
 /// Enter on a routine moves to Activity and selects the row of the routine's last run.
 #[test]
 fn io_25_drill_on_a_routine_selects_its_last_run() {

@@ -2257,7 +2257,8 @@ pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
                     .inbox
                     .rows
                     .iter()
-                    .find(|item| item.bot_id == bot && item.state == ItemState::Open)
+                    .filter(|item| item.bot_id == bot && item.state == ItemState::Open)
+                    .min_by(|left, right| left.at.cmp(&right.at))
                     .map(|item| item.id.clone());
                 let Some(item) = item else {
                     return Vec::new();
