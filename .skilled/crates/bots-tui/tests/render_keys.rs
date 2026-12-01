@@ -1286,6 +1286,49 @@ fn io_25_drill_on_a_needs_you_row_opens_its_inbox_item() {
     assert_eq!(overlay.item_id, ItemId("i1".to_string()));
 }
 
+/// Enter on a needs-you row under an inbox filter opens that row's own item and clears the filter.
+#[test]
+fn io_25_drill_under_an_inbox_filter_opens_its_own_item() {
+    let mut state = shell(80, 24);
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::NeedsYou,
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    };
+    state.activity_view.selected = Some(bots_tui::state::activity_key(&group, &group.rows[0]));
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state.inbox.rows = vec![
+        InboxItem {
+            id: ItemId("other".to_string()),
+            bot_id: "pb-deploy".to_string(),
+            state: ItemState::Open,
+            ..InboxItem::default()
+        },
+        InboxItem {
+            id: ItemId("i1".to_string()),
+            bot_id: "digest".to_string(),
+            state: ItemState::Open,
+            ..InboxItem::default()
+        },
+    ];
+    state.inbox.last_ok_at = Some(state.now);
+    state.filters.inbox = "pb-".to_string();
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.active_tab, Tab::Inbox);
+    let overlay = state.overlay.as_ref().expect("the drill opened no prompt");
+    assert_eq!(overlay.item_id, ItemId("i1".to_string()));
+    assert_eq!(state.inbox_view.selected, Some(ItemId("i1".to_string())));
+    assert!(state.filters.inbox.is_empty(), "the drill kept the filter");
+}
+
 /// Enter on a routine moves to Activity and selects the row of the routine's last run.
 #[test]
 fn io_25_drill_on_a_routine_selects_its_last_run() {
@@ -1311,6 +1354,38 @@ fn io_25_drill_on_a_routine_selects_its_last_run() {
     press(&mut state, Key::Enter);
     assert_eq!(state.active_tab, Tab::Activity);
     assert_eq!(state.activity_view.selected, Some(key));
+}
+
+/// Enter on a routine under an activity filter selects the run's row and clears the filter.
+#[test]
+fn io_25_drill_from_a_routine_clears_the_activity_filter() {
+    let mut state = routines_state();
+    state.routines.rows[0].last_run = Some(LastRun {
+        run_id: "r1".to_string(),
+        ..LastRun::default()
+    });
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::Done,
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    };
+    let key = bots_tui::state::activity_key(&group, &group.rows[0]);
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state.filters.activity = "zzz".to_string();
+
+    press(&mut state, Key::Enter);
+    assert_eq!(state.active_tab, Tab::Activity);
+    assert_eq!(state.activity_view.selected, Some(key));
+    assert!(
+        state.filters.activity.is_empty(),
+        "the drill kept the filter"
+    );
 }
 
 /// Enter on a done activity row drills nowhere.

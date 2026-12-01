@@ -2258,6 +2258,10 @@ pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
                 let Some(item) = item else {
                     return Vec::new();
                 };
+                // A row filter could hide the item the drill names. Clearing it first keeps the
+                // selection on that item instead of moving to another bot's item and opening its
+                // prompt.
+                state.filters.inbox.clear();
                 state.active_tab = Tab::Inbox;
                 state.inbox_view.selected = Some(item);
                 reconcile_selection(state, Surface::Inbox);
@@ -2276,6 +2280,9 @@ pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
                 let Some(run) = run else {
                     return Vec::new();
                 };
+                // A row filter could hide the run row the drill names, so it is cleared before the
+                // selection looks for that row.
+                state.filters.activity.clear();
                 state.active_tab = Tab::Activity;
                 // The first row carrying the run id is the row the run moved to, so the selection
                 // follows the run rather than the slot the routine fired from.
