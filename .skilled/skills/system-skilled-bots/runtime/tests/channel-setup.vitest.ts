@@ -462,6 +462,24 @@ describe('CS-05 secrets walked through the vault', () => {
     });
     expect(world.out.filter((line) => line.includes(verifyToken))).toHaveLength(1);
   });
+
+  it('stops when signal-cli link fails and asks for no number', async () => {
+    const world = setupWorld('signal');
+    writeFakeTool(world, 'signal-cli');
+    // The link is what makes the number usable, so a link that exited non-zero leaves nothing worth asking for.
+    world.options.io.runInteractive = (argv) => {
+      world.interactive.push(argv);
+      return 1;
+    };
+    world.answers.secrets = ['+15550000000'];
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'secret:signal' });
+    expect(world.interactive).toEqual([[join(world.binDir, 'signal-cli'), 'link', '-n', 'skilled-bots']]);
+    expect(world.prompts).toEqual([]);
+    expect(storedNames(world)).toEqual([]);
+  });
 });
 
 describe('CS-06 the probe names the exact failure', () => {
