@@ -42,7 +42,7 @@ _memory:
 | **Deciders** | The operator chose the scope (Q040). The orchestrator chose the cap and the names |
 | **Scope** | One bot and one action kind, for any target. The operator's answer was "Bot + kind, with expiry" (Q040) |
 | **Cap** | Every grant carries an expiry of 1 to 24 hours, and there is no grant without one. The 24-hour cap is the orchestrator's default, not the operator's, so it is revisable in this record |
-| **Defaults** | `bots answer <item-id> <text> --scope always --expires <hours>` gives a grant. `bots grants list [--json]` lists live grants and `bots grants revoke <grant-id>` revokes one, and both are refused inside a bot run. The refusals are `grant-expiry-required` and `grant-expiry-over-cap`. The approval prompt offers the grant as row 2 of its numbered list, naming the kind, the bot and the expiry, and row 2 opens a confirm line with no letter key. These are the orchestrator's defaults, revisable in this record |
+| **Defaults** | `bots answer <item-id> <text> --scope always --expires <hours>` gives a grant. `bots grants list [--json]` lists live grants and `bots grants revoke <grant-id>` revokes one, and both are refused inside a bot run. The refusals are `grant-expiry-required` and `grant-expiry-over-cap`. A grant on the kind `other` is refused `grant-kind-too-wide` (Q057). The screen's grant row asks for one hour, the shortest grant, so `GRANT_HOURS` is 1. The approval prompt offers the grant as row 2 of its numbered list, naming the kind, the bot and the expiry, and row 2 opens a confirm line with no letter key. These are the orchestrator's defaults, revisable in this record |
 
 ---
 
@@ -58,6 +58,7 @@ The operator answered the IO-31 question "how wide is a standing grant?" with "B
 - Every grant expires, and there is no grant without one.
 - The cap is 24 hours.
 - Both grant verbs and the grant answer are refused inside a bot run.
+- A grant never names the kind `other`, which covers every question the word lists cannot place (Q057).
 <!-- /ANCHOR:adr-001-context -->
 
 ---
@@ -140,6 +141,7 @@ The operator answered the IO-31 question "how wide is a standing grant?" with "B
 |----|---------|-----|------------|------------|
 | ADR-001 | One bot and one action kind for any target, and every grant expires (Q040) | The operator answered "Bot + kind, with expiry" through AskUserQuestion on 2026-11-29 | `006-approval-grants/spec.md:204` and its `grant-scope-unsupported` refusal | D2, D3, D4 and REQ-003 to REQ-009 |
 | Q051 | A confirm on a skill proposal whose name already holds a skill refuses `skill-exists` before anything is written. The item stays open, so a reject still settles it. Replacing a skill is not built | The 2026-12-01 pre-review found that a confirm on `Propose skill sk-code?` replaced the hub's SKILL.md with no copy kept, while the question never said replace. The operator ruled "Refuse existing names." The parent record adds Q051 when this unit merges | The install branch that overwrote an existing SKILL.md, an amendment to D1 | D1, REQ-001 and the `skill-exists` refusal in `answer.ts` |
+| Q057 | A standing grant may not name the kind `other`. `writeStandingGrant` refuses it `grant-kind-too-wide`, the ladder never treats `other` as granted and the screen draws no grant row for it | The 2026-12-01 pre-review found that a grant on `other` approves every question the word lists cannot place. The operator ruled "Refuse grants on 'other' (Recommended)". The parent record adds Q057 when this unit merges | A grant on any of the seven kinds, an amendment to D3 | D3, D4 and the `grant-kind-too-wide` refusal in `state-root.ts` |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -182,5 +184,22 @@ Not passed to this record
 Answer:
 ```text
 Refuse existing names.
+```
+### Q057
+<!-- source: the operator's AskUserQuestion answer of 2026-12-01 on the pre-review's finding about the kind other, passed in the coordinator's message to this unit's orchestrator. The question paraphrases the finding and the full option list was not passed to this record -->
+
+Question:
+```text
+May a standing grant name the fallback kind other, which approves every question the word lists cannot place?
+```
+
+Options:
+```text
+Not passed to this record
+```
+
+Answer:
+```text
+Refuse grants on 'other' (Recommended)
 ```
 <!-- /ANCHOR:operator-answers-verbatim -->
