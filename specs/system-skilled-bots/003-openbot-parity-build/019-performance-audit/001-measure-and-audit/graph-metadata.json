@@ -196,7 +196,7 @@
     ],
     "causal_summary": "Seven orphaned `bots-ui` processes from a review's pty tests ran at about 90% CPU each for 5.5 hours and ignored SIGTERM",
     "created_at": "2026-12-01T13:38:56Z",
-    "last_save_at": "2026-12-01T14:56:27.644Z",
+    "last_save_at": "2026-12-01T14:57:07.282Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,12 +207,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:599877ffc65eb33ed7d7b1d20d37f40dfbd680756dac48c3efda9eec802b0c76",
+    "source_fingerprint": "sha256:58a37337188a1933843f998d325486ea8e00b15855fdcd6970f1a02427b6622a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "79b101bb009784c8f58da2a38876fd1add815dd4f56b9ef03e5081d1fd7db0ac",
       "plan.md": "67a18f150ef7e4dc1da2e66e34890d7c03ba10b5406282629f821a2b2a48e6d7",
-      "tasks.md": "a370584541a2f7d129226bfa65bb437633184fa25ef6677cd598114ccec5bc96",
+      "tasks.md": "2ba0000d59b1b3aadc9b07502dcc2c87f69e1d38f7b12a4fb43afb8125fede42",
       "implementation-summary.md": "3902461648c7024949907f16dd5c1238ac7f450f0a4909f672ad571f0c20ed5e"
     },
     "last_active_at": null
