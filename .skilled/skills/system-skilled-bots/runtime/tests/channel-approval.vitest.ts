@@ -8,7 +8,7 @@
 // it, and a press or a typed line is answered the way a chat answers it, so
 // the file on disk is the only thing a restart carries.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -17,6 +17,7 @@ import {
   actionIdFor,
   answerFromChat,
   approvalsFile,
+  queueAnsweredPromptEdits,
   queuePromptEdit,
   readApprovalIndex,
   removePromptEntry,
@@ -24,10 +25,11 @@ import {
   writePromptEntry,
 } from '../lib/channel-approval.js';
 import { rosterAdd } from '../lib/channel-link.js';
-import { drainQueue, enqueueChannel, noticeKey, promptEditKey, readQueueEntry } from '../lib/channel-queue.js';
+import { drainQueue, enqueueChannel, listQueueEntries, noticeKey, promptEditKey, readQueueEntry } from '../lib/channel-queue.js';
 import { REPLIES } from '../lib/channel.js';
 import { needsYouExpiry, readNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { newRunId } from '../lib/runner.js';
+import { needsYouFile } from '../lib/state-root.js';
 import { fakeTransport } from './channel-support.js';
 import { entries, queueOf } from './queue-support.js';
 import { botWorld, IDENTITY } from './runner-support.js';
@@ -633,5 +635,58 @@ describe('IO-27 a rewrite records the form its prompt went out in', () => {
     if (!edit.ok) throw new Error(edit.reason);
     // A drawn label past the cap sends the prompt as text, so the rewrite must not claim buttons.
     expect(edit.value.editForm).toBe('text');
+  });
+});
+
+describe('IO-27 the rewrite path skips what it cannot rewrite', () => {
+  it('queues no rewrite of a delivered WhatsApp prompt', async () => {
+    const made = world();
+    const asked = item(made, null);
+    const key = 'send-io27-whatsapp-no-edit';
+    const queued = enqueueChannel({ stateRoot: made.stateRoot, identity: IDENTITY, key, channel: 'whatsapp', conversationId: '15550122', text: 'Which channel?', itemId: asked.id });
+    if (!queued.ok) throw new Error(queued.reason);
+    const fake = fakeTransport({ name: 'whatsapp' });
+    await drainQueue({ stateRoot: made.stateRoot, identity: IDENTITY, transports: { whatsapp: fake } });
+    expect(readQueueEntry(made.stateRoot, IDENTITY, key)).toMatchObject({ ok: true, value: { state: 'delivered' } });
+
+    const answered = writeNeedsYouItem(made.stateRoot, { ...asked, answer: { text: 'YES', answeredAt: new Date().toISOString(), by: 'ada', surface: 'terminal' } });
+    if (!answered.ok) throw new Error(answered.reason);
+
+    // WhatsApp declares no edit, so its prompt stays as sent.
+    expect(queuePromptEdit({ stateRoot: made.stateRoot, identity: IDENTITY, itemId: asked.id })).toEqual({ ok: true, value: 0 });
+    expect(listQueueEntries(made.stateRoot, IDENTITY).filter((entry) => entry.editMessageId !== null)).toEqual([]);
+  });
+
+  it('keeps rewriting after an item it cannot read', async () => {
+    const made = world();
+    const first = item(made, null);
+    // An id sorts by the instant it was made, so the second item waits a moment and the first one sorts first.
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    const second = item(made, null);
+
+    const firstKey = 'send-io27-telegram-first';
+    const queuedFirst = enqueueChannel({ stateRoot: made.stateRoot, identity: IDENTITY, key: firstKey, channel: 'telegram', conversationId: '81234561', text: 'Which channel?', itemId: first.id });
+    if (!queuedFirst.ok) throw new Error(queuedFirst.reason);
+    const secondKey = 'send-io27-telegram-second';
+    const queuedSecond = enqueueChannel({ stateRoot: made.stateRoot, identity: IDENTITY, key: secondKey, channel: 'telegram', conversationId: '81234562', text: 'Which channel?', itemId: second.id });
+    if (!queuedSecond.ok) throw new Error(queuedSecond.reason);
+
+    const fake = fakeTransport();
+    await drainQueue({ stateRoot: made.stateRoot, identity: IDENTITY, transports: { telegram: fake } });
+    expect(readQueueEntry(made.stateRoot, IDENTITY, firstKey)).toMatchObject({ ok: true, value: { state: 'delivered' } });
+    expect(readQueueEntry(made.stateRoot, IDENTITY, secondKey)).toMatchObject({ ok: true, value: { state: 'delivered' } });
+
+    prompt(made, first.id, 'telegram', '81234561');
+    prompt(made, second.id, 'telegram', '81234562');
+
+    const answered = writeNeedsYouItem(made.stateRoot, { ...second, answer: { text: 'YES', answeredAt: new Date().toISOString(), by: 'ada', surface: 'terminal' } });
+    if (!answered.ok) throw new Error(answered.reason);
+
+    // The first item's file is damaged after its index entry is written, so the sweep meets it first and cannot read it.
+    writeFileSync(needsYouFile(made.stateRoot, IDENTITY, first.id), '{not json');
+
+    // One unreadable item must never stop the rewrites after it.
+    expect(queueAnsweredPromptEdits({ stateRoot: made.stateRoot, identity: IDENTITY })).toEqual({ ok: true, value: 1 });
+    expect(readQueueEntry(made.stateRoot, IDENTITY, promptEditKey('telegram', '81234562', second.id))).toMatchObject({ ok: true });
   });
 });
