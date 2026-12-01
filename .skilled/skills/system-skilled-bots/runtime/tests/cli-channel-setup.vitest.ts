@@ -226,7 +226,7 @@ function lines(printed: string): string[] {
 // 3. THE BAR INSIDE A BOT RUN
 // ───────────────────────────────────────────────────────────────────
 
-describe('CS-01 bar: a bot run cannot set a channel up', () => {
+describe('CS-01 bar refuses every form inside a bot run', () => {
   it('refuses all five shapes inside a bot run before any argument check', async () => {
     const world = temporaryStateRoot();
     const before = snapshot(world.root);
@@ -275,7 +275,7 @@ describe('CS-01 bar: a bot run cannot set a channel up', () => {
 // 4. NO TTY: THE PLAN AND NOTHING ELSE
 // ───────────────────────────────────────────────────────────────────
 
-describe('CS-01 no tty: setup prints its plan and changes nothing', () => {
+describe('CS-01 no tty prints the plan and changes nothing', () => {
   it('prints the pending commands, exits 4 and leaves the state root byte-identical', async () => {
     const world = temporaryStateRoot();
     const before = snapshot(world.root);
@@ -380,7 +380,7 @@ describe('CS-09 --check reports every step and changes nothing', () => {
 // 6. THE ONE TYPED YES
 // ───────────────────────────────────────────────────────────────────
 
-describe('CS-01 consent: only a typed yes runs a change', () => {
+describe('CS-01 consent accepts only a typed yes', () => {
   it('accepts only yes', () => {
     const commands = ['brew install cloudflared'];
 
