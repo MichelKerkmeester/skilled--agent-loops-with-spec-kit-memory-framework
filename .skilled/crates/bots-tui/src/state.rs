@@ -2893,9 +2893,14 @@ pub fn list_rows(overlay: &Overlay) -> Vec<ListRow> {
     if overlay.options.is_empty() {
         // The grant row is offered only on a decision item that carries a grant, and never beside
         // a typed answer, because a typed line always sends once. An item the runtime raised
-        // itself carries a kind, and no grant answers one.
+        // itself carries a kind, and no grant answers one. The fallback kind other covers every
+        // question the word lists cannot place, so no grant names it.
         if overlay.item.kind.is_none()
-            && overlay.item.grants.is_some()
+            && overlay
+                .item
+                .grants
+                .as_ref()
+                .is_some_and(|grant| grant.kind != "other")
             && overlay.phase != Phase::Typing
         {
             return vec![
@@ -5617,6 +5622,18 @@ mod on_overlay_action {
         bare.item.grants = None;
         assert_eq!(
             list_rows(&bare),
+            vec![ListRow::Approve, ListRow::Deny, ListRow::Type]
+        );
+
+        let mut other = overlay.clone();
+        let grant = other
+            .item
+            .grants
+            .as_mut()
+            .expect("the item carries a grant");
+        grant.kind = "other".to_string();
+        assert_eq!(
+            list_rows(&other),
             vec![ListRow::Approve, ListRow::Deny, ListRow::Type]
         );
 
