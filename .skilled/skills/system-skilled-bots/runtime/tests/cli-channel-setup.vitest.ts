@@ -17,6 +17,7 @@ import { join, relative } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { channelSteps } from '../lib/channel-setup.js';
+import { setSecret } from '../lib/secrets.js';
 import { STEP_STATES } from '../lib/setup-steps.js';
 import { setupFile } from '../lib/state-root.js';
 import { CHANNEL_BOTS_CLI, temporaryStateRoot } from './channel-support.js';
@@ -328,6 +329,17 @@ describe('CS-01 no tty prints the plan and changes nothing', () => {
 describe('CS-09 --check reports every step and changes nothing', () => {
   it('prints one line per step and exits 1 while a step is missing', async () => {
     const world = temporaryStateRoot();
+    // A stored token is what a probe would spend, so a check that probed fails here instead of passing on an empty root.
+    const stored = setSecret({
+      stateRoot: world.stateRoot,
+      identity: world.identity,
+      name: 'telegram',
+      value: 'x',
+      store: 'file',
+      setBy: null,
+      env: { PATH: '' },
+    });
+    expect(stored.ok).toBe(true);
     const before = snapshot(world.root);
     const steps = channelSteps(stepOptions(world));
 
@@ -339,8 +351,8 @@ describe('CS-09 --check reports every step and changes nothing', () => {
     expect(printed).toHaveLength(steps.length);
     expect(printed.map((line) => line.split(' ')[0])).toEqual(steps.map((step) => step.id));
     for (const line of printed) expect(line).toMatch(STEP_LINE);
-    // A fresh state root leaves every step open, so the report refuses to call itself done.
-    expect(printed.every((line) => !line.includes(' done'))).toBe(true);
+    // The stored token is the one step that reads done, and every other step stays open, so the report refuses to call itself done.
+    expect(printed.filter((line) => line.includes(' done'))).toEqual(['secret:telegram done']);
     expect(run.fetch).not.toHaveBeenCalled();
     expect(snapshot(world.root)).toEqual(before);
   }, 120_000);
