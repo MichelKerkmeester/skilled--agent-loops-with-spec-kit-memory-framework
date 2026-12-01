@@ -7,11 +7,12 @@
 // and so is the rule that a run re-checks every step live instead of trusting
 // what the record says about the host.
 
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { basename, dirname } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { setSecret } from '../lib/secrets.js';
 import {
   checkDocument,
   checkExit,
@@ -85,7 +86,35 @@ describe('CS-02 the setup record and resume', () => {
     const PLANTED = 'planted-secret-value-7f3a';
     const calls: string[] = [];
 
-    const outcome = await runSteps({ stateRoot, identity: IDENTITY, scope: SCOPE, steps: firstSteps(calls), now: fixedNow });
+    // The secret step really stores the value, so the record's own silence about it
+    // is checked against a value the secrets folder does hold.
+    const steps: SetupStep[] = [
+      {
+        id: 'secret:telegram',
+        commands: () => ['run secret:telegram'],
+        check: async () => {
+          calls.push('check:secret:telegram');
+          return { state: 'missing', detail: null };
+        },
+        apply: async () => {
+          calls.push('apply:secret:telegram');
+          const stored = setSecret({
+            stateRoot,
+            identity: IDENTITY,
+            name: 'telegram',
+            value: PLANTED,
+            store: 'file',
+            setBy: null,
+            env: { PATH: '' },
+          });
+          expect(stored.ok).toBe(true);
+          return { state: 'done', detail: 'stored telegram', undo: { kind: 'secret', name: 'telegram' } };
+        },
+      },
+      fakeStep('config', [{ state: 'done', detail: null }], { state: 'done', detail: null }, calls),
+    ];
+
+    const outcome = await runSteps({ stateRoot, identity: IDENTITY, scope: SCOPE, steps, now: fixedNow });
 
     expect(outcome).toEqual({ kind: 'done' });
     expect(calls).toEqual(['check:secret:telegram', 'apply:secret:telegram', 'check:config']);
@@ -96,6 +125,9 @@ describe('CS-02 the setup record and resume', () => {
     expect(basename(setupLockFile(stateRoot, IDENTITY))).toBe('setup.lock');
     expect(statSync(setupFile(stateRoot, IDENTITY)).mode & 0o777).toBe(0o600);
     expect(readFileSync(setupFile(stateRoot, IDENTITY), 'utf8')).not.toContain(PLANTED);
+    const secrets = identityStatePaths(stateRoot, IDENTITY).secrets;
+    const holding = readdirSync(secrets).filter((name) => readFileSync(join(secrets, name), 'utf8').includes(PLANTED));
+    expect(holding).toContain('telegram.value');
 
     const record = requireRecord(stateRoot);
     expect(record.schemaVersion).toBe(1);
@@ -253,6 +285,22 @@ describe('CS-02 the setup record and resume', () => {
 
     expect(outcome).toEqual({ kind: 'failed', step: 'secret:telegram', detail: 'setup-record-malformed' });
     expect(calls).toEqual([]);
+
+    // A record of another schema version is refused too, so an older shape is never read as this one.
+    writeFileSync(path, '{"schemaVersion":2,"scopes":{}}');
+    expect(readSetupRecord(stateRoot, IDENTITY)).toEqual({ ok: false, reason: 'setup-record-malformed', detail: path });
+
+    const laterCalls: string[] = [];
+    const refused = await runSteps({
+      stateRoot,
+      identity: IDENTITY,
+      scope: SCOPE,
+      steps: firstSteps(laterCalls),
+      now: fixedNow,
+    });
+
+    expect(refused).toEqual({ kind: 'failed', step: 'secret:telegram', detail: 'setup-record-malformed' });
+    expect(laterCalls).toEqual([]);
   });
 
   it(
