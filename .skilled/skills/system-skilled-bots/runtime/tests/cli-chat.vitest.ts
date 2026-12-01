@@ -7,7 +7,7 @@
 // the paste.
 
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -379,10 +379,13 @@ describe('IO-33 chat --list', () => {
     const world = botWorld();
     approveBots(world);
 
+    // The whole state tree is the snapshot, so a list that creates the conversations folder fails here.
+    const before = readdirSync(world.stateRoot, { recursive: true }).map(String).sort();
+
     const listed = chat(world, ['chat', 'manual-ok', '--list', '--json']);
     expect(listed.status).toBe(0);
     expect(JSON.parse(listed.stdout)).toEqual({ version: 1, botId: 'manual-ok', conversations: [] });
-    expect(existsSync(fileOf(world, 'manual-ok'))).toBe(false);
+    expect(readdirSync(world.stateRoot, { recursive: true }).map(String).sort()).toEqual(before);
   }, 120_000);
 
   it('an unknown bot is refused with exit 4 and reads nothing', () => {
