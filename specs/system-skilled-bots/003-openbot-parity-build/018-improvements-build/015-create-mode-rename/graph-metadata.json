@@ -207,7 +207,7 @@
     ],
     "causal_summary": "The hub's authoring mode is named `author`, so an operator who wants to create a bot does not reach for the name the hub offers",
     "created_at": "2026-11-29T18:41:10Z",
-    "last_save_at": "2026-12-01T11:46:38.182Z",
+    "last_save_at": "2026-12-01T12:45:40.533Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +219,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4f34a014bd73e99e5eee60ed31e1048fa1bcc1b1aaa10f00cd9413126a27825f",
+    "source_fingerprint": "sha256:697146ca8fc853f5cadb092124ed68a5fc615c76708036cf4940f9a4b7a4eea0",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "2c6efb59e82b2ac6c0127265b594b48f6b3dce5d3c8123c1f014da8172528f5e",
       "plan.md": "d36a380d0562936c1630da5e5edd718243a9da1815a09e939d8a2b6db1ac157f",
       "tasks.md": "1e3c42879ea3108810adafafe6358cc496f404f97ae931f618087b173897e2a3",
       "decision-record.md": "778febdf38676ed0078916ec280fb9d56861ab39fe0112b182fad5dc40f5f41c",
-      "implementation-summary.md": "4196fc4cd5d650d3d7a1216a51d3f81523444e5fbb24af5d31b6431500824d59"
+      "implementation-summary.md": "5f4504b9fb152d20b7e113052663f88fc3818ea87f99a1047572147a4152f107"
     },
     "last_active_at": null
   }
