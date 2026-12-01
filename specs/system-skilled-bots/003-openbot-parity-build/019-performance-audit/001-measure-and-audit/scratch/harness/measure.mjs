@@ -706,8 +706,16 @@ function renderReport(opts) {
   const suiteLines = good.filter((line) => line.case === 'npm-suite');
   const newestSuite = suiteLines[suiteLines.length - 1];
   if (newestSuite !== undefined && Array.isArray(newestSuite.slowest) && newestSuite.slowest.length > 0) {
-    out.push('', '## Ten slowest npm suite files', '', '| File | Duration ms |', '|------|-------------|');
-    for (const entry of newestSuite.slowest) out.push(`| ${entry.file} | ${entry.ms} |`);
+    out.push(
+      '',
+      '## Ten slowest npm suite files',
+      '',
+      "Ranked by the summed duration of each file's tests in the newest good run. Span is the file's start to end time, which counts the time it waited to be collected.",
+      '',
+      '| File | Test time ms | Span ms |',
+      '|------|--------------|---------|',
+    );
+    for (const entry of newestSuite.slowest) out.push(`| ${entry.file} | ${entry.testMs} | ${entry.spanMs} |`);
   }
   writeFileSync(join(opts.out, opts.name + '.md'), out.join('\n') + '\n');
 }
@@ -1342,18 +1350,28 @@ function assertionResults(report) {
   return results;
 }
 
-// The ten slowest files are what a reader acts on, so the list is sorted by the
-// span the reporter recorded and cut to ten.
+// The ten slowest files are what a reader acts on, so the list is ranked by the
+// summed duration of each file's tests and cut to ten. A file's span starts when
+// the run collects it rather than when its first test starts, so the span alone
+// ranks nothing and is kept only as context.
 function slowestFiles(report) {
   return testFiles(report)
-    .map((file) => ({ file: basename(String(file.name)), ms: Number(file.endTime) - Number(file.startTime) }))
-    .filter((entry) => Number.isFinite(entry.ms))
-    .sort((left, right) => right.ms - left.ms)
+    .map((file) => {
+      const assertions = Array.isArray(file.assertionResults) ? file.assertionResults : [];
+      const testMs = assertions.reduce((sum, assertion) => sum + (Number(assertion.duration) || 0), 0);
+      return {
+        file: basename(String(file.name)),
+        testMs: round(testMs, 0),
+        spanMs: round(Number(file.endTime) - Number(file.startTime), 0),
+      };
+    })
+    .sort((left, right) => right.testMs - left.testMs)
     .slice(0, 10);
 }
 
 // The whole suite reports its own test time, its timeouts and its failures, so
-// a reader can tell a slow suite from a suite that is waiting on a clock.
+// a reader can tell a slow suite from a suite that is waiting on a clock. The
+// failed test names are kept because a count alone does not say which test broke.
 function checkVitestSuite(ctx) {
   const report = readVitestReport(ctx);
   if (report === null || !(Number(report.numTotalTests) > 0)) {
@@ -1374,6 +1392,10 @@ function checkVitestSuite(ctx) {
   ctx.metrics.timeouts = timeouts;
   ctx.metrics.failed = Number(report.numFailedTests) || 0;
   ctx.extras.numTotalTests = report.numTotalTests;
+  ctx.extras.failedTests = assertions
+    .filter((assertion) => assertion.status === 'failed')
+    .slice(0, 20)
+    .map((assertion) => assertion.fullName);
   ctx.extras.slowest = slowestFiles(report);
 }
 
