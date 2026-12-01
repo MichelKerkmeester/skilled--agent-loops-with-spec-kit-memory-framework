@@ -5,8 +5,8 @@
 // The drain follows an approved workflow chain step by step, under its hash, its step cap and no re-entry, and a bot run still cannot reach the queue.
 //
 
-import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -84,6 +84,21 @@ const RUNTIME = resolve(import.meta.dirname, '..');
 
 /** The one chain follower a round starts twice. */
 const RACE_DRIVER = resolve(import.meta.dirname, 'fixtures', 'chain-race-driver.cjs');
+
+/**
+ * One `withChainLock` call in its own process, so a lock wait that never ends
+ * is killed by a timeout instead of hanging the suite. It prints the outcome,
+ * or the code of the error the call threw, as JSON.
+ */
+const LOCK_PROBE = [
+  "import { withChainLock } from './lib/chain.ts';",
+  'const [stateRoot, identity, waitMs] = process.argv.slice(1);',
+  'try {',
+  "  process.stdout.write(JSON.stringify({ outcome: withChainLock(stateRoot, identity, 'pair', 'run-1', 'fallback', () => 'ran', Number(waitMs)) }));",
+  '} catch (error) {',
+  '  process.stdout.write(JSON.stringify({ error: error.code }));',
+  '}',
+].join('\n');
 
 /** How many rounds two followers race in, each on a fresh world. */
 const RACE_ROUNDS = 8;
@@ -527,6 +542,28 @@ describe('WF-10 bounds', () => {
     expect(withChainLock(world.stateRoot, IDENTITY, 'pair', 'run-1', 'fallback', () => 'ran', 200)).toBe('ran');
     expect(existsSync(lock)).toBe(false);
     expect(readdirSync(dirname(lock)).filter((name) => name.startsWith(`${basename(lock)}.`))).toEqual([]);
+  });
+
+  it("throws rather than spins when a dead holder's lock cannot be renamed", () => {
+    const world = botWorld();
+    const lock = `${chainRunFile(world.stateRoot, IDENTITY, 'pair', 'run-1')}.lock`;
+    mkdirSync(dirname(lock), { recursive: true });
+    const gone = spawnSync(process.execPath, ['-e', '']);
+    writeFileSync(lock, String(gone.pid));
+    chmodSync(dirname(lock), 0o500);
+    try {
+      const child = spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', LOCK_PROBE, world.stateRoot, IDENTITY, '200'], {
+        cwd: RUNTIME,
+        env: world.env,
+        encoding: 'utf8',
+        timeout: 15_000,
+      });
+      expect(child.signal, child.stderr).toBeNull();
+      expect(JSON.parse(child.stdout)).toEqual({ error: 'EACCES' });
+    } finally {
+      chmodSync(dirname(lock), 0o700);
+    }
+    expect(existsSync(lock)).toBe(true);
   });
 
   it('queues nothing after a step parks on a question', async () => {

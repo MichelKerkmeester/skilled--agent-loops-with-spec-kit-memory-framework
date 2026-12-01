@@ -366,7 +366,8 @@ export function withChainLock<T>(stateRoot: string, identity: string, workflowId
       const stale = `${lock}.${process.pid}.stale`;
       try {
         renameSync(lock, stale);
-      } catch {
+      } catch (error: unknown) {
+        if ((error as NodeJS.ErrnoException | null)?.code !== 'ENOENT') throw error;
         continue;
       }
       rmSync(stale, { force: true });
