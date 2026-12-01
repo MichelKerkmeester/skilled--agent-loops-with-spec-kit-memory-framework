@@ -316,16 +316,39 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
     let start = window_start(palette.selected, palette.scroll, visible);
     let end = start.saturating_add(visible).min(entries.len());
     for (i, entry) in entries.iter().enumerate().take(end).skip(start) {
-        let label = entry.label;
         if i == palette.selected {
             // The mark sits beside the reverse video, so the selection still reads without it.
             lines.push(Line::styled(
-                format!("{} {}", theme.focus_mark(), label),
+                format!(
+                    "{} {:<9}{}",
+                    theme.focus_mark(),
+                    entry.command.name(),
+                    crate::theme::printable(&entry.detail)
+                ),
                 text.add_modifier(Modifier::REVERSED),
             ));
         } else {
-            lines.push(Line::styled(format!("  {label}"), text));
+            lines.push(Line::styled(
+                format!(
+                    "  {:<9}{}",
+                    entry.command.name(),
+                    crate::theme::printable(&entry.detail)
+                ),
+                text,
+            ));
         }
+    }
+    // A command that acts on a bot says so before it runs, so the panel names what the next key sends.
+    if let Some((verb, bot)) = &palette.confirm {
+        lines.push(Line::from(""));
+        lines.push(Line::styled(
+            format!(
+                "confirm  Send bots {} -- {}? Nothing is sent before Enter or y.",
+                verb.word(),
+                crate::theme::printable(&bot.0)
+            ),
+            text,
+        ));
     }
     frame.render_widget(Paragraph::new(lines), inner);
 }
@@ -476,24 +499,32 @@ mod tests {
     /// The panel lands on the rows the frame position names, with the selection marked.
     #[test]
     fn palette_panel_draws_at_the_frame_position() {
-        let state = State {
-            palette: Some(Palette {
-                filter: "ex".to_string(),
-                selected: 0,
-                scroll: 0,
-            }),
-            ..sized(80, 24)
-        };
+        let mut state = sized(80, 24);
+        state.active_tab = crate::state::Tab::Routines;
+        // A landed routine names the bot its verbs act on, so the filter has two commands to count.
+        state.routines.rows = vec![crate::model::Routine {
+            bot_id: crate::state::BotId("digest".to_string()),
+            ..crate::model::Routine::default()
+        }];
+        state.routines_view.selected = Some(crate::state::BotId("digest".to_string()));
+        state.palette = Some(Palette {
+            filter: "r".to_string(),
+            ..Palette::default()
+        });
         let drawn = rows(&state, 80, 24);
         assert!(drawn[3].contains("\u{250c} Commands "), "{}", drawn[3]);
         assert!(drawn[3].contains(" 1 of 2 \u{2510}"), "{}", drawn[3]);
-        assert!(drawn[4].contains("\u{2502} > ex"), "{}", drawn[4]);
+        assert!(drawn[4].contains("\u{2502} > r"), "{}", drawn[4]);
         assert!(
-            drawn[6].contains("\u{2502} \u{203a} Ctrl+C exit"),
+            drawn[6].contains("\u{2502} \u{203a} run      bots run -- digest"),
             "{}",
             drawn[6]
         );
-        assert!(drawn[7].contains("\u{2502}   Ctrl+D exit"), "{}", drawn[7]);
+        assert!(
+            drawn[7].contains("\u{2502}   resume   bots resume -- digest"),
+            "{}",
+            drawn[7]
+        );
         assert!(drawn[19].contains("\u{2514}"), "{}", drawn[19]);
         assert!(!drawn[2].contains('\u{250c}'), "{}", drawn[2]);
     }

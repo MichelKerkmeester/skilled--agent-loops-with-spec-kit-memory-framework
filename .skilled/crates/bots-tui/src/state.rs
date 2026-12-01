@@ -187,6 +187,8 @@ pub struct Palette {
     pub selected: usize,
     /// The first visible entry.
     pub scroll: usize,
+    /// The verb and bot the confirm line names, absent while the list holds the keys.
+    pub confirm: Option<(Verb, BotId)>,
 }
 
 /// The send in flight: the bot it was addressed to, the text it carries, the hidden characters it
@@ -571,6 +573,26 @@ pub enum Verb {
     Disable,
 }
 
+/// One command the menu lists.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Command {
+    /// An operator verb on the bot the opening tab names, sent after a confirm line.
+    Verb(Verb),
+    /// Open the selected inbox item's prompt.
+    Open,
+    /// Choose the named bot and show it on the Chat tab.
+    Bot,
+}
+
+/// One entry the menu draws: its command and the line beside the command's name.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MenuEntry {
+    /// The command Enter runs.
+    pub command: Command,
+    /// What the command does, written out.
+    pub detail: String,
+}
+
 /// How many rows a payload holds, so a pane state can tell empty from full.
 pub trait RowCount {
     /// The number of rows the payload holds.
@@ -687,6 +709,17 @@ impl Verb {
             Verb::Resume => "resume",
             Verb::Enable => "enable",
             Verb::Disable => "disable",
+        }
+    }
+}
+
+impl Command {
+    /// The name the menu draws and the filter matches.
+    pub fn name(self) -> &'static str {
+        match self {
+            Command::Verb(verb) => verb.word(),
+            Command::Open => "open",
+            Command::Bot => "bot",
         }
     }
 }
@@ -1062,11 +1095,6 @@ pub fn context_stack(state: &State) -> Vec<Context> {
     stack_with(state, state.palette.is_some())
 }
 
-/// The context stack the palette was opened from, which is the stack with the palette closed.
-fn opening_stack(state: &State) -> Vec<Context> {
-    stack_with(state, false)
-}
-
 /// The context stack, counting the palette as open or closed.
 fn stack_with(state: &State, palette_open: bool) -> Vec<Context> {
     if state.too_small() {
@@ -1093,11 +1121,6 @@ pub fn cond(state: &State) -> Cond {
     cond_with(state, state.palette.is_some())
 }
 
-/// The facts the palette was opened under, which are the facts with the palette closed.
-fn opening_cond(state: &State) -> Cond {
-    cond_with(state, false)
-}
-
 /// The facts a row's conditions read, counting the palette as open or closed.
 fn cond_with(state: &State, palette_open: bool) -> Cond {
     let overlay = state.overlay.as_ref();
@@ -1113,20 +1136,91 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
             || (chat && state.chat_view.sending.is_some()),
         chat_tab: state.active_tab == Tab::Chat,
         picking: chat && state.chat_view.mode == ChatMode::Picking,
+        confirming: palette_open
+            && state
+                .palette
+                .as_ref()
+                .is_some_and(|palette| palette.confirm.is_some()),
     }
 }
 
-/// The palette's entries that run where it was opened, so the panel lists only what the opening context binds.
-pub fn palette_listed(state: &State) -> Vec<&'static keys::Row> {
+/// The bot the opening tab names: its selected row on Activity, Inbox and Routines and the chosen bot on Chat.
+pub fn menu_bot(state: &State) -> Option<BotId> {
+    let bot = match state.active_tab {
+        Tab::Activity => state.activity.rows.iter().find_map(|group| {
+            group
+                .rows
+                .iter()
+                .find(|row| {
+                    state.activity_view.selected.as_ref() == Some(&activity_key(group, row))
+                })
+                .map(|row| BotId(row.bot_id.clone()))
+        }),
+        Tab::Inbox => state
+            .inbox
+            .rows
+            .iter()
+            .find(|item| state.inbox_view.selected.as_ref() == Some(&item.id))
+            .map(|item| BotId(item.bot_id.clone())),
+        Tab::Routines => state
+            .routines
+            .rows
+            .iter()
+            .find(|routine| state.routines_view.selected.as_ref() == Some(&routine.bot_id))
+            .map(|routine| routine.bot_id.clone()),
+        Tab::Chat => state.chat_view.bot.clone(),
+    };
+    // An empty id names no bot, so no command can act on it.
+    bot.filter(|bot| !bot.0.is_empty())
+}
+
+/// The commands the menu lists where it was opened, kept when their name holds the filter's first word.
+pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
+    let bot = menu_bot(state);
+    let mut entries: Vec<MenuEntry> = Vec::new();
+    if let Some(bot) = &bot {
+        for verb in [
+            Verb::Run,
+            Verb::Pause,
+            Verb::Resume,
+            Verb::Enable,
+            Verb::Disable,
+        ] {
+            entries.push(MenuEntry {
+                command: Command::Verb(verb),
+                detail: format!("bots {} -- {}", verb.word(), bot.0),
+            });
+        }
+    }
+    if state.active_tab == Tab::Inbox
+        && state
+            .inbox
+            .rows
+            .iter()
+            .any(|item| state.inbox_view.selected.as_ref() == Some(&item.id))
+    {
+        entries.push(MenuEntry {
+            command: Command::Open,
+            detail: "open the selected item's prompt".to_string(),
+        });
+    }
+    if let Some(bot) = &bot {
+        if chat_bots(state).contains(bot) {
+            entries.push(MenuEntry {
+                command: Command::Bot,
+                detail: format!("go to {} on the Chat tab", bot.0),
+            });
+        }
+    }
     let filter = state
         .palette
         .as_ref()
         .map_or("", |palette| palette.filter.as_str());
-    let stack = opening_stack(state);
-    let facts = opening_cond(state);
-    keys::palette_filtered(filter)
+    // The first word of the filter is the command name being typed, so a detail word cannot match it.
+    let needle = filter.split(' ').next().unwrap_or("").to_lowercase();
+    entries
         .into_iter()
-        .filter(|row| keys::palette_action(row.label, &stack, &facts).is_some())
+        .filter(|entry| entry.command.name().to_lowercase().contains(&needle))
         .collect()
 }
 
@@ -1148,7 +1242,9 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::PaletteDown
         | Action::PaletteType(_)
         | Action::PaletteDelete
-        | Action::PaletteRun => on_shell_action(state, action),
+        | Action::PaletteRun
+        | Action::PaletteConfirm
+        | Action::PaletteBack => on_shell_action(state, action),
         Action::Close => {
             if state.palette.is_some() {
                 on_shell_action(state, action)
@@ -1469,19 +1565,53 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
         }
         Action::PaletteRun => {
             let entries = palette_listed(state);
-            let Some(palette) = state.palette.take() else {
+            let Some(selected) = state.palette.as_ref().map(|palette| palette.selected) else {
                 return Vec::new();
             };
-            let Some(row) = entries.get(palette.selected) else {
+            let Some(entry) = entries.get(selected) else {
                 return Vec::new();
             };
-            // The stack is read after the palette closes, so Enter runs the row bound where the palette was opened.
-            let stack = context_stack(state);
-            let facts = cond(state);
-            match keys::palette_action(row.label, &stack, &facts) {
-                Some(next) => apply(state, next),
-                None => Vec::new(),
+            match entry.command {
+                // A verb waits on the confirm line, so one stray Enter never acts on a bot.
+                Command::Verb(verb) => {
+                    let confirm = menu_bot(state).map(|bot| (verb, bot));
+                    if let Some(palette) = state.palette.as_mut() {
+                        palette.confirm = confirm;
+                    }
+                    Vec::new()
+                }
+                Command::Open => {
+                    state.palette = None;
+                    apply(state, Action::OpenItem)
+                }
+                Command::Bot => {
+                    let Some(bot) = menu_bot(state) else {
+                        return Vec::new();
+                    };
+                    state.palette = None;
+                    // The bot is chosen before the tab changes, so the tab opens on it and not on the picker.
+                    let effects = choose_chat_bot(state, bot);
+                    state.active_tab = Tab::Chat;
+                    effects
+                }
             }
+        }
+        Action::PaletteConfirm => {
+            let Some((verb, bot)) = state
+                .palette
+                .as_ref()
+                .and_then(|palette| palette.confirm.clone())
+            else {
+                return Vec::new();
+            };
+            state.palette = None;
+            send_verb(state, verb, bot)
+        }
+        Action::PaletteBack => {
+            if let Some(palette) = state.palette.as_mut() {
+                palette.confirm = None;
+            }
+            Vec::new()
         }
         Action::Close => {
             state.palette = None;
@@ -1566,6 +1696,26 @@ pub fn on_list_action(state: &mut State, action: Action) -> Vec<Effect> {
     }
     clamp_scroll(state);
     Vec::new()
+}
+
+/// Chooses one bot for the Chat tab and reads its conversation, as the picker's Enter does.
+fn choose_chat_bot(state: &mut State, bot: BotId) -> Vec<Effect> {
+    if state.chat_view.bot.as_ref() != Some(&bot) {
+        state.chat_view.bot = Some(bot);
+        // The generation is kept, so a reply for the bot left behind is dropped.
+        state.chat.rows = Transcript::default();
+        state.chat.last_ok_at = None;
+        state.chat.error = None;
+        state.chat.in_flight = false;
+        state.chat_view.scroll_from_bottom = 0;
+        if matches!(&state.last_error, Some(line) if line.source == Source::Read(Surface::Chat)) {
+            state.last_error = None;
+        }
+    }
+    state.chat_view.mode = ChatMode::Main;
+    issue_fetch(&mut state.chat, Surface::Chat, state.chat_view.bot.clone())
+        .into_iter()
+        .collect()
 }
 
 /// The chat pane's own actions: the transcript window, the draft and its history, the send and the bot picker.
@@ -1728,23 +1878,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                     else {
                         return Vec::new();
                     };
-                    if state.chat_view.bot.as_ref() != Some(&bot) {
-                        state.chat_view.bot = Some(bot);
-                        // The generation is kept, so a reply for the bot left behind is dropped.
-                        state.chat.rows = Transcript::default();
-                        state.chat.last_ok_at = None;
-                        state.chat.error = None;
-                        state.chat.in_flight = false;
-                        state.chat_view.scroll_from_bottom = 0;
-                        if matches!(&state.last_error, Some(line) if line.source == Source::Read(Surface::Chat))
-                        {
-                            state.last_error = None;
-                        }
-                    }
-                    state.chat_view.mode = ChatMode::Main;
-                    issue_fetch(&mut state.chat, Surface::Chat, state.chat_view.bot.clone())
-                        .into_iter()
-                        .collect()
+                    choose_chat_bot(state, bot)
                 }
                 Action::Close => {
                     // The bot chosen before is kept, so Esc leaves the picker without changing the conversation.
@@ -3499,31 +3633,46 @@ mod on_shell_action {
         assert_eq!(state.active_tab, Tab::Chat);
     }
 
-    /// Enter runs the row bound where the palette was opened, not the row the same label names elsewhere.
+    /// Enter runs the command the menu holds where it was opened, and the same name elsewhere runs nothing.
     #[test]
     fn palette_run_takes_the_row_bound_where_it_opened() {
+        // The inbox lists its open command once an item is selected there, and Enter raises that prompt.
         let mut state = state_on(Tab::Inbox);
+        state.inbox.rows = vec![InboxItem {
+            id: ItemId("i1".to_string()),
+            ..InboxItem::default()
+        }];
+        state.inbox_view.selected = Some(ItemId("i1".to_string()));
         update(&mut state, Msg::Key(Key::Ctrl('p')));
-        for c in ['t', 'a', 'b', 's'] {
+        for c in ['o', 'p', 'e', 'n'] {
             update(&mut state, Msg::Key(Key::Char(c)));
         }
         update(&mut state, Msg::Key(Key::Enter));
         assert!(state.palette.is_none());
-        assert_eq!(state.active_tab, Tab::Activity);
+        assert!(state.overlay.is_some());
 
+        // Activity holds no item, so the same filter finds no command and Enter leaves the menu open.
         let mut state = state_on(Tab::Activity);
         update(&mut state, Msg::Key(Key::Ctrl('p')));
-        for c in ['e', 'x'] {
+        for c in ['o', 'p', 'e', 'n'] {
             update(&mut state, Msg::Key(Key::Char(c)));
         }
         let effects = update(&mut state, Msg::Key(Key::Enter));
-        assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
+        assert!(effects.is_empty());
+        assert!(state.palette.is_some());
+        assert!(state.overlay.is_none());
     }
 
-    /// The palette selection stops at the last entry and the scroll keeps it inside the drawn window.
+    /// The menu selection stops at the last command and the scroll keeps it inside the drawn window.
     #[test]
     fn palette_selection_stays_in_view() {
-        let mut state = state_on(Tab::Activity);
+        let mut state = state_on(Tab::Routines);
+        // A landed routine names the bot its five verbs act on, so the menu holds rows to walk.
+        state.routines.rows = vec![Routine {
+            bot_id: BotId("digest".to_string()),
+            ..Routine::default()
+        }];
+        state.routines_view.selected = Some(BotId("digest".to_string()));
         update(&mut state, Msg::Key(Key::Ctrl('p')));
         for _ in 0..10 {
             update(&mut state, Msg::Key(Key::Down));

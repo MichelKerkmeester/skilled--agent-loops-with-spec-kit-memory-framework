@@ -179,7 +179,7 @@ pub const SHELL_ROWS: &[Row] = &[
     Row {
         context: Context::Palette,
         key: KeyMatch::Exact(Key::Up),
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::PaletteUp,
         label: "↑↓ select",
         line: FooterLine::One,
@@ -187,7 +187,7 @@ pub const SHELL_ROWS: &[Row] = &[
     Row {
         context: Context::Palette,
         key: KeyMatch::Exact(Key::Down),
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::PaletteDown,
         label: "↑↓ select",
         line: FooterLine::One,
@@ -195,7 +195,7 @@ pub const SHELL_ROWS: &[Row] = &[
     Row {
         context: Context::Palette,
         key: KeyMatch::Printable,
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::PaletteType(' '),
         label: "type to filter",
         line: FooterLine::One,
@@ -203,7 +203,7 @@ pub const SHELL_ROWS: &[Row] = &[
     Row {
         context: Context::Palette,
         key: KeyMatch::Exact(Key::Backspace),
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::PaletteDelete,
         label: "Bksp delete",
         line: FooterLine::One,
@@ -211,7 +211,7 @@ pub const SHELL_ROWS: &[Row] = &[
     Row {
         context: Context::Palette,
         key: KeyMatch::Exact(Key::Enter),
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::PaletteRun,
         label: "Enter select",
         line: FooterLine::One,
@@ -219,10 +219,34 @@ pub const SHELL_ROWS: &[Row] = &[
     Row {
         context: Context::Palette,
         key: KeyMatch::Exact(Key::Esc),
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::Close,
         label: "Esc close",
         line: FooterLine::One,
+    },
+    Row {
+        context: Context::Palette,
+        key: KeyMatch::Exact(Key::Enter),
+        when: &[When::Confirming],
+        action: Action::PaletteConfirm,
+        label: "Enter confirm",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Palette,
+        key: KeyMatch::Exact(Key::Esc),
+        when: &[When::Confirming],
+        action: Action::PaletteBack,
+        label: "Esc back",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Palette,
+        key: KeyMatch::Exact(Key::Char('y')),
+        when: &[When::Confirming],
+        action: Action::PaletteConfirm,
+        label: "y run",
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Palette,
@@ -664,6 +688,10 @@ pub enum When {
     ChatTab,
     /// The chat pane's bot picker is open.
     Picking,
+    /// The menu's confirm line is drawn.
+    Confirming,
+    /// The menu's confirm line is not drawn.
+    NotConfirming,
 }
 
 /// The footer line a label lands on.
@@ -673,6 +701,8 @@ pub enum FooterLine {
     One,
     /// The second footer line.
     Two,
+    /// Listed in help only, never drawn on a footer line.
+    Help,
 }
 
 /// One row of the key map.
@@ -723,6 +753,10 @@ pub enum Action {
     PaletteDelete,
     /// Run the selected palette entry.
     PaletteRun,
+    /// Send the command the menu's confirm line names.
+    PaletteConfirm,
+    /// Leave the menu's confirm line for the list, sending nothing.
+    PaletteBack,
     /// Close the overlay or the palette.
     Close,
     /// Start typing a line in the overlay.
@@ -770,6 +804,8 @@ pub struct Cond {
     pub chat_tab: bool,
     /// The chat pane's bot picker is open.
     pub picking: bool,
+    /// The menu's confirm line is drawn.
+    pub confirming: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -849,7 +885,7 @@ pub fn label_priority(row: &Row) -> u8 {
         "Ctrl+D exit" => 1,
         "Ctrl+P/? commands" | "? help" => 2,
         _ => match row.action {
-            Action::Close | Action::Quit => 3,
+            Action::PaletteBack | Action::Close | Action::Quit => 3,
             _ => 4,
         },
     }
@@ -909,6 +945,8 @@ fn when_holds(when: When, cond: &Cond) -> bool {
         When::NotSending => !cond.sending,
         When::ChatTab => cond.chat_tab,
         When::Picking => cond.picking,
+        When::Confirming => cond.confirming,
+        When::NotConfirming => !cond.confirming,
     }
 }
 
@@ -1238,7 +1276,7 @@ mod tests {
                 "shell row {key:?} sits in {context:?}"
             );
         }
-        assert_eq!(SHELL_ROWS.len(), 29);
+        assert_eq!(SHELL_ROWS.len(), 32);
     }
 
     /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.
@@ -1395,10 +1433,18 @@ mod tests {
         // A 0x0 size is the too-small context, where only Ctrl+D is bound, so the size is set here.
         let mut state = crate::state::State {
             size: crate::state::Size { cols: 80, rows: 24 },
+            active_tab: Tab::Routines,
             ..crate::state::State::default()
         };
+        // A landed routine names the bot its five verbs act on, so the menu holds more than two entries.
+        state.routines.rows = vec![crate::model::Routine {
+            bot_id: crate::state::BotId("digest".to_string()),
+            ..crate::model::Routine::default()
+        }];
+        state.routines_view.selected = Some(crate::state::BotId("digest".to_string()));
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
         let count = crate::state::palette_listed(&state).len();
+        assert_eq!(count, 5);
 
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Down));
         let palette = state.palette.as_ref().expect("the palette is open");

@@ -10,13 +10,13 @@ use ratatui::Terminal;
 
 use bots_tui::keys::{self, Action, Cond, Context, FooterLine, Key, KeyMatch, Row, When};
 use bots_tui::model::{
-    parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, ListenerRow, RunState,
+    parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, ListenerRow, Routine, RunState,
     StatusPayload, StatusRow,
 };
 use bots_tui::state::{
-    on_fetched, update, BotId, ChatMode, ChatSending, Effect, FailKind, ItemId, Msg, Overlay,
-    Palette, Payload, Phase, Read, ReadError, Remote, Size, Source, State, StatusLine, Surface,
-    Tab,
+    on_fetched, update, BotId, ChatMode, ChatSending, Command, Effect, FailKind, ItemId, Msg,
+    Overlay, Palette, Payload, Phase, Read, ReadError, Remote, Size, Source, State, StatusLine,
+    Surface, Tab, Verb,
 };
 use bots_tui::theme::Theme;
 use bots_tui::view;
@@ -98,6 +98,55 @@ fn press(state: &mut State, key: Key) -> Vec<Effect> {
     update(state, Msg::Key(key))
 }
 
+/// A state on the routines tab with one landed routine selected, so the menu names the `digest` bot.
+fn routines_state() -> State {
+    let mut state = State {
+        active_tab: Tab::Routines,
+        ..shell(80, 24)
+    };
+    state.routines.rows = vec![Routine {
+        bot_id: BotId("digest".to_string()),
+        ..Routine::default()
+    }];
+    state.routines.last_ok_at = Some(state.now);
+    state.routines_view.selected = Some(BotId("digest".to_string()));
+    state
+}
+
+/// Adds the status bot row the `bot` command reads, so the Chat tab can open on the same bot.
+fn with_bot_row(mut state: State) -> State {
+    state.status.rows.rows.push(StatusRow {
+        kind: "bot".to_string(),
+        bot_id: "digest".to_string(),
+        ..StatusRow::default()
+    });
+    state
+}
+
+/// A state on the inbox tab with one open item landed and selected, so the menu lists the open command.
+fn inbox_with_item() -> State {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
+    on_fetched(
+        &mut state,
+        Surface::Inbox,
+        0,
+        Ok(Read {
+            payload: Payload::Inbox(vec![InboxItem {
+                id: ItemId("i1".to_string()),
+                bot_id: "digest".to_string(),
+                question: "Ship the release?".to_string(),
+                state: ItemState::Open,
+                ..InboxItem::default()
+            }]),
+            warning: None,
+        }),
+    );
+    state
+}
+
 /// The shell bands at 80x24, the rows the panes do not own.
 const SHELL_80X24: [(usize, &str); 7] = [
     (0, "bots · 4 bots · index 12s ago"),
@@ -130,6 +179,10 @@ const SHELL_120X40: [(usize, &str); 7] = [
 #[test]
 fn every_bound_label_is_drawn() {
     for row in keys::rows() {
+        // The help panel lists a row that no footer line draws, so this frame cannot show it.
+        if row.line == FooterLine::Help {
+            continue;
+        }
         let mut state = shell(80, 24);
         let (cols, rows) = match row.context {
             Context::Main => {
@@ -156,6 +209,12 @@ fn every_bound_label_is_drawn() {
             Context::Palette => {
                 state.active_tab = Tab::Activity;
                 state.palette = Some(Palette::default());
+                if row.when.contains(&When::Confirming) {
+                    state.palette = Some(Palette {
+                        confirm: Some((Verb::Pause, BotId("hello".to_string()))),
+                        ..Palette::default()
+                    });
+                }
                 (80, 24)
             }
             Context::TooSmall => {
@@ -591,55 +650,51 @@ fn ui_29_the_status_row_names_the_working_count_and_the_read_age() {
     assert_eq!(drawn[21], "");
 }
 
-/// The palette lists one row per bound label, and every entry scrolls into the panel.
+/// The menu lists each command once with its own line, and every entry is drawn in the panel.
 #[test]
 fn palette_lists_every_binding() {
-    // The inbox is the one tab where every entry runs, so the whole table is listed there.
-    let mut state = State {
-        active_tab: Tab::Inbox,
-        ..shell(80, 24)
-    };
+    // Routines names a listed bot, so the menu holds every command that can run there.
+    let mut state = with_bot_row(routines_state());
     press(&mut state, Key::Ctrl('p'));
-    let entries = keys::palette_entries();
-    let mut labels: Vec<&str> = Vec::new();
-    for entry in &entries {
+    let entries = bots_tui::state::palette_listed(&state);
+    let names: Vec<&str> = entries.iter().map(|entry| entry.command.name()).collect();
+    assert_eq!(
+        names,
+        ["run", "pause", "resume", "enable", "disable", "bot"]
+    );
+    for (index, name) in names.iter().enumerate() {
         assert!(
-            !labels.contains(&entry.label),
-            "two rows share the label {:?}",
-            entry.label
+            !names[..index].contains(name),
+            "two commands share the name {name:?}"
         );
-        labels.push(entry.label);
     }
-    assert_eq!(keys::palette_filtered("").len(), entries.len());
     for entry in &entries {
         let drawn = draw(&state, 80, 24);
         let panel = drawn[3..=19].join("\n");
         assert!(
-            panel.contains(entry.label),
-            "the palette does not draw {:?}:\n{panel}",
-            entry.label
+            panel.contains(entry.detail.as_str()),
+            "the menu does not draw {:?}:\n{panel}",
+            entry.detail
         );
         press(&mut state, Key::Down);
     }
 }
 
-/// Typing narrows the palette to the labels that match, and the footer names the palette keys.
+/// Typing narrows the menu to the commands that match, and the footer names the menu keys.
 #[test]
 fn palette_filters_as_the_operator_types() {
-    let mut state = shell(80, 24);
+    let mut state = routines_state();
     press(&mut state, Key::Ctrl('p'));
-    press(&mut state, Key::Char('e'));
-    press(&mut state, Key::Char('x'));
+    press(&mut state, Key::Char('p'));
+    press(&mut state, Key::Char('a'));
     let palette = state.palette.as_ref().expect("the palette is open");
-    assert_eq!(palette.filter, "ex");
-    assert_eq!(state.active_tab, Tab::Activity);
+    assert_eq!(palette.filter, "pa");
+    assert_eq!(state.active_tab, Tab::Routines);
 
     let drawn = draw(&state, 80, 24);
     let panel = drawn[3..=19].join("\n");
-    assert!(panel.contains("Ctrl+C exit"), "{panel}");
-    assert!(panel.contains("Ctrl+D exit"), "{panel}");
-    assert!(!panel.contains("[ ] cycle"), "{panel}");
-    assert!(!panel.contains("Alt+1..4 tabs"), "{panel}");
+    assert!(panel.contains("bots pause -- digest"), "{panel}");
+    assert!(!panel.contains("bots run -- digest"), "{panel}");
     assert_eq!(
         drawn[22],
         "↑↓ select · type to filter · Bksp delete · Enter select · Esc close"
@@ -648,34 +703,33 @@ fn palette_filters_as_the_operator_types() {
 
     press(&mut state, Key::Char(']'));
     let palette = state.palette.as_ref().expect("the palette is open");
-    assert_eq!(state.active_tab, Tab::Activity);
-    assert_eq!(palette.filter, "ex]");
+    assert_eq!(state.active_tab, Tab::Routines);
+    assert_eq!(palette.filter, "pa]");
 }
 
-/// Enter runs the first row bound where the palette opened, and a row bound elsewhere runs nothing.
+/// Enter runs the command the menu selected, and a menu that lists nothing runs nothing.
 #[test]
 fn palette_enter_runs_the_selected_action() {
-    let mut state = State {
-        active_tab: Tab::Inbox,
-        ..shell(80, 24)
-    };
-    press(&mut state, Key::Ctrl('p'));
-    for c in ['t', 'a', 'b', 's'] {
-        press(&mut state, Key::Char(c));
-    }
-    press(&mut state, Key::Enter);
-    assert!(state.palette.is_none());
-    assert_eq!(state.active_tab, Tab::Activity);
-
+    // Activity names no bot and holds no item, so its menu is empty and Enter leaves it open.
     let mut state = shell(80, 24);
     press(&mut state, Key::Ctrl('p'));
-    press(&mut state, Key::Char('e'));
-    press(&mut state, Key::Char('x'));
-    press(&mut state, Key::Down);
     let effects = press(&mut state, Key::Enter);
-    assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
+    assert!(effects.is_empty(), "{effects:?}");
+    assert!(state.palette.is_some(), "an empty menu closed on Enter");
+    assert_eq!(state.active_tab, Tab::Activity);
 
-    // A row bound in another context, so the palette finds nothing to run here.
+    // The inbox lists its open command once an item is selected, and Enter raises that prompt.
+    let mut inbox = inbox_with_item();
+    press(&mut inbox, Key::Ctrl('p'));
+    for c in ['o', 'p', 'e', 'n'] {
+        press(&mut inbox, Key::Char(c));
+    }
+    let effects = press(&mut inbox, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    assert!(inbox.palette.is_none());
+    assert!(inbox.overlay.is_some(), "the menu opened no prompt");
+
+    // A row bound in another context, so the keys lookup finds nothing to run here.
     const ELSEWHERE: &[Row] = &[Row {
         context: Context::List,
         key: KeyMatch::Exact(Key::Down),
@@ -695,18 +749,15 @@ fn palette_enter_runs_the_selected_action() {
     );
 }
 
-/// Esc closes the palette and leaves the context it opened from live.
+/// Esc closes the menu and leaves the context it opened from live, whether or not it lists a command.
 #[test]
 fn palette_esc_closes() {
-    let mut state = State {
-        active_tab: Tab::Inbox,
-        ..shell(80, 24)
-    };
+    let mut state = routines_state();
     press(&mut state, Key::Ctrl('p'));
     let effects = press(&mut state, Key::Esc);
     assert!(effects.is_empty());
     assert!(state.palette.is_none());
-    assert_eq!(state.active_tab, Tab::Inbox);
+    assert_eq!(state.active_tab, Tab::Routines);
     press(&mut state, Key::Alt('1'));
     assert_eq!(state.active_tab, Tab::Activity);
 
@@ -719,31 +770,30 @@ fn palette_esc_closes() {
         .any(|effect| matches!(effect, Effect::Quit { .. })));
 }
 
-/// The palette lists only the entries that run where it was opened, and names a filter that matches nothing.
+/// The menu lists only the commands that run where it was opened, and names a filter that matches nothing.
 #[test]
 fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
+    // Activity names no bot and holds no item, so its menu lists no command at all.
     let mut state = shell(80, 24);
     press(&mut state, Key::Ctrl('p'));
     let listed = bots_tui::state::palette_listed(&state);
     assert!(
-        !listed.iter().any(|row| row.label == "Enter open"),
-        "the Activity palette lists a row that does not run there"
+        listed.is_empty(),
+        "the Activity menu lists commands that do not run there: {listed:?}"
     );
     let drawn = draw(&state, 80, 24).join("\n");
     assert!(
-        !drawn.contains("Enter open"),
-        "the Activity palette draws a row that does not run there:\n{drawn}"
+        !drawn.contains("open the selected item's prompt"),
+        "the Activity menu draws the inbox's command:\n{drawn}"
     );
 
-    let mut inbox = State {
-        active_tab: Tab::Inbox,
-        ..shell(80, 24)
-    };
+    // The inbox lists the open command once an item is selected there.
+    let mut inbox = inbox_with_item();
     press(&mut inbox, Key::Ctrl('p'));
     let listed = bots_tui::state::palette_listed(&inbox);
     assert!(
-        listed.iter().any(|row| row.label == "Enter open"),
-        "the Inbox palette drops a row that runs there"
+        listed.iter().any(|entry| entry.command == Command::Open),
+        "the Inbox menu drops the command that runs there: {listed:?}"
     );
 
     for c in ['z', 'z', 'z'] {
@@ -752,37 +802,22 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
     let drawn = draw(&state, 80, 24).join("\n");
     assert!(
         drawn.contains("Nothing matches zzz."),
-        "the palette does not name a filter that matches nothing:\n{drawn}"
+        "the menu does not name a filter that matches nothing:\n{drawn}"
     );
 }
 
-/// The palette fills the body, and its top border carries the armed position out of the matches.
+/// The menu panel fills the body, and its top border carries the armed position out of the matches.
 #[test]
 fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
-    // The tab whose palette lists the most entries, so the drawn window has to hold them all.
-    let mut widest: Option<(Tab, usize)> = None;
-    for tab in [Tab::Activity, Tab::Inbox, Tab::Routines, Tab::Chat] {
-        let mut state = State {
-            active_tab: tab,
-            ..shell(80, 24)
-        };
-        press(&mut state, Key::Ctrl('p'));
-        let count = bots_tui::state::palette_listed(&state).len();
-        if widest.is_none_or(|(_, most)| count > most) {
-            widest = Some((tab, count));
-        }
-    }
-    let (tab, matches) = widest.expect("a tab lists the palette");
-    assert_eq!(matches, 8, "the {tab:?} palette lists {matches} entries");
-
-    let mut state = State {
-        active_tab: tab,
-        ..shell(80, 24)
-    };
+    // The routines menu holds the five verbs and the chat command, so the drawn window must hold six rows.
+    let mut state = with_bot_row(routines_state());
     press(&mut state, Key::Ctrl('p'));
-    let listed: Vec<&str> = bots_tui::state::palette_listed(&state)
-        .iter()
-        .map(|row| row.label)
+    let matches = bots_tui::state::palette_listed(&state).len();
+    assert_eq!(matches, 6, "the Routines menu lists {matches} commands");
+
+    let details: Vec<String> = bots_tui::state::palette_listed(&state)
+        .into_iter()
+        .map(|entry| entry.detail)
         .collect();
     let drawn = draw(&state, 80, 24);
     let top = drawn
@@ -793,6 +828,7 @@ fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
         .iter()
         .position(|row| row.contains('\u{2514}'))
         .expect("the panel draws a bottom border");
+    assert_eq!((top, bottom), (3, 19), "the panel does not fill the body");
     let position = format!(" 1 of {matches} ");
     assert!(
         drawn[top].contains(position.as_str()),
@@ -801,11 +837,11 @@ fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
     );
     let entries = drawn[top + 1..bottom]
         .iter()
-        .filter(|row| listed.iter().any(|label| row.contains(label)))
+        .filter(|row| details.iter().any(|detail| row.contains(detail.as_str())))
         .count();
     assert!(
         entries > 4,
-        "the panel draws {entries} entry rows, not more than 4:\n{}",
+        "the panel draws {entries} command rows, not more than 4:\n{}",
         drawn[top..=bottom].join("\n")
     );
 
@@ -821,6 +857,133 @@ fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
         drawn[top].contains(" 0 matches "),
         "the top border does not name the empty match: {}",
         drawn[top]
+    );
+}
+
+/// A verb command waits on the confirm line, and Enter there sends exactly one verb.
+#[test]
+fn io_12_pause_on_a_routine_waits_for_confirm_then_sends_pause() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(
+        palette.confirm,
+        Some((Verb::Pause, BotId("digest".to_string())))
+    );
+
+    let drawn = draw(&state, 80, 24).join("\n");
+    assert!(
+        drawn.contains("confirm  Send bots pause -- digest? Nothing is sent before Enter or y."),
+        "{drawn}"
+    );
+
+    let effects = press(&mut state, Key::Enter);
+    assert_eq!(
+        effects,
+        vec![Effect::Verb {
+            verb: Verb::Pause,
+            bot: BotId("digest".to_string()),
+        }]
+    );
+    assert!(state.palette.is_none());
+}
+
+/// The confirm line takes y as well as Enter, and both send the one verb and close the menu.
+#[test]
+fn io_12_confirm_y_sends_like_a_second_enter() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+    press(&mut state, Key::Enter);
+
+    let effects = press(&mut state, Key::Char('y'));
+    assert_eq!(
+        effects,
+        vec![Effect::Verb {
+            verb: Verb::Pause,
+            bot: BotId("digest".to_string()),
+        }]
+    );
+    assert!(state.palette.is_none());
+}
+
+/// Esc on the confirm line goes back to the list and sends nothing.
+#[test]
+fn io_12_esc_on_the_confirm_line_goes_back_and_sends_nothing() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+    press(&mut state, Key::Enter);
+
+    let effects = press(&mut state, Key::Esc);
+    assert!(effects.is_empty(), "{effects:?}");
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(palette.confirm, None);
+
+    let effects = press(&mut state, Key::Ctrl('c'));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert!(state.palette.is_none());
+}
+
+/// The read commands act at once: bot opens the Chat tab on the named bot and open raises the prompt.
+#[test]
+fn io_12_read_commands_act_at_once() {
+    let mut state = with_bot_row(routines_state());
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['b', 'o', 't'] {
+        press(&mut state, Key::Char(c));
+    }
+    let effects = press(&mut state, Key::Enter);
+    assert!(state.palette.is_none());
+    assert_eq!(state.active_tab, Tab::Chat);
+    assert_eq!(state.chat_view.bot, Some(BotId("digest".to_string())));
+    assert!(
+        effects.iter().any(|effect| matches!(
+            effect,
+            Effect::Fetch {
+                surface: Surface::Chat,
+                ..
+            }
+        )),
+        "{effects:?}"
+    );
+    assert!(
+        !effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::Verb { .. })),
+        "{effects:?}"
+    );
+
+    let mut inbox = inbox_with_item();
+    press(&mut inbox, Key::Ctrl('p'));
+    for c in ['o', 'p', 'e', 'n'] {
+        press(&mut inbox, Key::Char(c));
+    }
+    press(&mut inbox, Key::Enter);
+    assert!(inbox.palette.is_none());
+    assert!(inbox.overlay.is_some(), "the open command raised no prompt");
+}
+
+/// With no bot named the menu lists no verb, so no operator key can act on nothing.
+#[test]
+fn io_12_no_bot_lists_no_verb() {
+    let mut state = shell(80, 24);
+    press(&mut state, Key::Ctrl('p'));
+    let listed = bots_tui::state::palette_listed(&state);
+    assert!(
+        !listed
+            .iter()
+            .any(|entry| matches!(entry.command, Command::Verb(_))),
+        "the Activity menu lists a verb with no bot named: {listed:?}"
     );
 }
 

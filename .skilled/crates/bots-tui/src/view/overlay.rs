@@ -537,6 +537,8 @@ mod tests {
                 let line = match row.line {
                     FooterLine::One => &drawn[22],
                     FooterLine::Two => &drawn[23],
+                    // A help row is listed in the help panel alone, so no footer line draws it.
+                    FooterLine::Help => continue,
                 };
                 assert!(
                     line.contains(row.label),
