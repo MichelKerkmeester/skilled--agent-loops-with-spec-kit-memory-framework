@@ -11,8 +11,8 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions"
     last_updated_at: "2026-12-01T12:30:00Z"
     last_updated_by: "018-014-orchestrator"
-    recent_action: "Recorded the ClickUp poll fetcher"
-    next_safe_action: "Build event-poll-clickup.ts from ADR-002"
+    recent_action: "Recorded the ClickUp docs check of P1 to P9"
+    next_safe_action: "Read X-RateLimit-Reset and send Content-Type in the fetcher"
     blockers: []
     key_files: []
     session_dedup:
@@ -78,16 +78,16 @@ A poll reads ClickUp's REST API. As the orchestrator knows that API, `GET /api/v
 | **Reconcile cadence** | The cron start beside an event start is when the operator-side intake polls. It never runs the bot by itself, and the bot's trigger stays the event start |
 | **Credential** | The ClickUp API token is read from the vault by name, `clickup-api` unless the operator names another. It is never a value in a file, argv or plist |
 
-Each fact below is inferred from the orchestrator's knowledge of the ClickUp API, and no page was fetched in this build. A row marked unconfirmed stays inferred.
+On 2026-12-01 a coordinator's agent checked each fact against the public ClickUp developer docs. It made no API call. No fact is contradicted. A row that is not confirmed stays inferred, and the fallback it names covers it.
 
 | Fact | Status | Source and finding |
 |------|--------|--------------------|
-| P1 | Unconfirmed | A `taskStatusUpdated` webhook carries `history_items.0.date`, the change time in UNIX milliseconds as a string, as the ClickUp webhook samples show it |
-| P2 | Unconfirmed | `GET /api/v2/task/{task_id}/time_in_status` returns `current_status.total_time.since` in UNIX milliseconds as a string, and needs the Total time in Status ClickApp |
-| P3 | Unconfirmed | `current_status.total_time.since` equals the `history_items.0.date` of the webhook for the same entry. If the two differ, both legs enqueue and the bot runs once more. No status move is ever lost |
-| P4 | Unconfirmed | No ClickUp poll endpoint returns a webhook id or a history item id |
+| P1 | Confirmed | https://developer.clickup.com/docs/webhooktaskpayloads says `date` is "The date and time when the event ocurred, displayed in Unix time in milliseconds", and its `taskStatusUpdated` example shows `"field": "status"` with `"date": "1642734631523"` as a string |
+| P2 | Confirmed for path and shape | https://developer.clickup.com/reference/gettaskstimeinstatus gives `since` as a string, for example `"1604004423494"`, and says the Total time in Status ClickApp must be enabled. The docs do not state that the unit is milliseconds |
+| P3 | Not documented | Neither time-in-status page says what `since` means or that it equals the webhook's `date`. If the two differ, both legs enqueue and the bot runs once more, and no status move is lost. An operator compares one real webhook with its poll `since` before relying on the dedupe |
+| P4 | Not documented | The bulk time-in-status answer holds `current_status` and `status_history` with no id, and https://developer.clickup.com/docs/webhooks names `{{webhook_id}}:{{history_item_id}}` as the webhook's own idempotency key. A docs page cannot prove a negative, so the second marker stays the design |
 
-A coordinator with network access checks P1 to P4 against the live ClickUp docs before the poll leg runs against a real workspace.
+P3 is the one fact the shared key rests on that no page states, and its failure costs one extra run, never a lost move.
 <!-- /ANCHOR:adr-001-decision -->
 
 ---
@@ -188,24 +188,24 @@ ADR-001 built a poll leg that takes the status entries a fetch returns, but no c
 
 | Item | Decision |
 |------|----------|
-| **Requests** | `GET <base>/team/<team_id>/task` with `page`, `order_by=updated`, `reverse=true`, `subtasks=true`, `include_closed=true` and `date_updated_gt=<cursor>`, then `GET <base>/task/bulk_time_in_status/task_ids` with up to 100 `task_ids`. The base is `https://api.clickup.com/api/v2` |
-| **Token** | Read from the vault by name, `clickup-api` unless the operator names another, and sent only as the `Authorization` header. It never reaches a file, argv, plist, install record, log line or refusal |
+| **Requests** | `GET <base>/team/<team_id>/task` with `page`, `order_by=updated`, `reverse=true`, `subtasks=true`, `include_closed=true` and `date_updated_gt=<cursor>`, then `GET <base>/task/bulk_time_in_status/task_ids` with up to 100 `task_ids`. The base is `https://api.clickup.com/api/v2`. The bulk request also sends `Content-Type: application/json` |
+| **Token** | Read from the vault by name, `clickup-api` unless the operator names another, and sent only as the `Authorization` header. It never reaches a file, argv, plist, install record, log line or refusal. The vault entry must hold a personal token that starts `pk_`, because an OAuth token would need a `Bearer` word this header does not send |
 | **Team id** | Digits only, 1 to 20 of them. Any other value is refused `intake-poll-team-invalid` before any request |
-| **Paging** | At most 5 pages of 100 tasks a pass. A page ends the list when `last_page` is true, or when `last_page` is absent and the page held fewer than 100 tasks. A list still open after 5 pages fails the pass |
-| **Timeout and backoff** | Each request has 10 seconds. A 429 is retried up to 3 times after its `Retry-After` seconds, at most 60, or after 1, 2 and 4 seconds when the header is missing |
+| **Paging** | At most 5 pages of 100 tasks a pass. A page ends the list when `last_page` is true, or when `last_page` is absent and the page held fewer than 100 tasks. A list still open after 5 pages fails the pass. `last_page` is documented only on the List endpoint, so the short page is the stop signal the team endpoint gives |
+| **Timeout and backoff** | Each request has 10 seconds. A 429 is retried up to 3 times. Each wait runs until `X-RateLimit-Reset` when that time lies in the future, at most 60 seconds, else for `Retry-After` seconds, at most 60, else 1, 2 and 4 seconds. On a plan limited to 100 requests a minute a pass that still meets a 429 fails closed and keeps its cursor |
 | **Fail closed** | A non-2xx answer, a 429 past the retries, a body that does not parse or has an unexpected shape, a task with no time in status and a failed request all answer `intake-poll-failed` with no detail. Nothing is queued |
 | **Cursor** | The largest `date_updated` the pass read, stored per team under the identity's state folder. It is written only after the whole pass succeeded. A first pass with no cursor only records the current time, so a first poll never replays the workspace's history |
 | **Where it runs** | Inside the `intake:clickup` job's process, on the cron start that sits beside the bot's event start. That wiring lands with the installer task and the surface turn |
 
 | Fact | Status | Source and finding |
 |------|--------|--------------------|
-| P5 | Unconfirmed | `GET /team/{team_id}/task` pages with `page` from 0, returns at most 100 tasks a page and a `last_page` flag, and takes `date_updated_gt` in UNIX milliseconds |
-| P6 | Unconfirmed | Each task carries `id` and `date_updated` in UNIX milliseconds as a string |
-| P7 | Unconfirmed | `GET /task/bulk_time_in_status/task_ids` takes up to 100 `task_ids` and answers an object keyed by task id, each with `current_status.status` and `current_status.total_time.since` |
-| P8 | Unconfirmed | A personal API token goes in the `Authorization` header as it is, with no scheme word |
-| P9 | Unconfirmed | ClickUp answers a rate limit with 429 and may send `Retry-After` in seconds |
+| P5 | Confirmed for path, `page` from 0, 100 a page and `date_updated_gt` in milliseconds | https://developer.clickup.com/reference/getfilteredteamtasks: "Responses are limited to 100 tasks per page." and "Filter by date updated greater than Unix time in milliseconds." Its answer lists only `tasks`. `last_page` is documented only on the List endpoint, https://developer.clickup.com/reference/gettasks, so on the team endpoint a page of fewer than 100 tasks is the real end of the list and `last_page` is read only when present. A last page of exactly 100 costs one more empty page request |
+| P6 | Confirmed for shape | https://developer.clickup.com/reference/getfilteredteamtasks gives `id` and `date_updated` as strings, for example `"1567780450202"`. The unit of `date_updated` is not stated, and it matches the milliseconds of the `date_updated_gt` filter |
+| P7 | Confirmed | https://developer.clickup.com/reference/getbulktaskstimeinstatus: "You can include up to 100 task ids per request", one `task_ids` parameter per id, and the answer is keyed by task id with `current_status.status` and `current_status.total_time.since`. The page marks `Content-Type: application/json` as a required header, so the bulk request sends it |
+| P8 | Confirmed | https://developer.clickup.com/docs/authentication: "Add the token to the header: `Authorization: {personal_token}`", while an OAuth token needs `Bearer`. So the `clickup-api` vault entry must hold a personal token that starts `pk_`, never an OAuth access token |
+| P9 | 429 confirmed, `Retry-After` not documented | https://developer.clickup.com/docs/rate-limits: "If you exceed the rate limit, the API returns a `HTTP 429` status code", with the headers `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`, the reset "in Unix timestamp format". The limit is per token per minute: 100 on the Free, Unlimited and Business plans, 1,000 on Business Plus and 10,000 on Enterprise. So a 429 first waits until `X-RateLimit-Reset` when it lies in the future, at most 60 seconds, then `Retry-After`, then 1, 2 and 4 seconds |
 
-P1 to P4 of ADR-001 still hold as unconfirmed, and a coordinator with network access checks P1 to P9 before the poll runs against a real workspace.
+The same docs check covered P5 to P9 on 2026-12-01 and contradicted none.
 <!-- /ANCHOR:adr-002-decision -->
 
 ---
