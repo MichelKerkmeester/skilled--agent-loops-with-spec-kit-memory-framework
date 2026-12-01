@@ -272,6 +272,8 @@ describe('CS-01 bar refuses every form inside a bot run', () => {
     // A -- ends the options the way the parser ends them, so the words after it are still read.
     expect(setupBarRefusal(['--', 'channel', 'setup', 'telegram'], child)).toBe(SETUP_BAR_LINE);
     expect(setupBarRefusal(['channel', '--', 'setup', 'telegram'], child)).toBe(SETUP_BAR_LINE);
+    // A value still pending when the -- arrives is not skipped, so the words after it are still read.
+    expect(setupBarRefusal(['--role', '--', 'channel', 'setup', 'telegram'], child)).toBe(SETUP_BAR_LINE);
 
     const world = temporaryStateRoot();
     const before = snapshot(world.root);
