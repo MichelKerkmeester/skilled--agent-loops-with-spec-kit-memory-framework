@@ -284,7 +284,7 @@ export function followChain(context: ChainContext, request: QueuedRequest, runId
     if (request.source === CHAIN_SOURCE) {
       const link = parseChainKey(request.idempotencyKey);
       if (link === null) return [];
-      const progress = readChainProgress(context.stateRoot, context.identity, link.chainRunId);
+      const progress = readChainProgress(context.stateRoot, context.identity, link.workflowId, link.chainRunId);
       if (progress === null || progress.workflowId !== link.workflowId) return [];
       const workflow = readWorkflow(workflowFilePath(context.checkoutRoot, link.workflowId));
       if (!workflow.ok) return [];

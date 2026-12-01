@@ -137,6 +137,9 @@ const FAN = [
   '    needs: [one]',
 ].join('\n');
 
+/** Three steps in a line, each needing the one before. */
+const LINE = (what: string) => ['what: ' + what, 'steps:', '  - id: one', '    bot: manual-ok', '  - id: two', '    bot: manual-ok', '    needs: [one]', '  - id: three', '    bot: manual-ok', '    needs: [two]'].join('\n');
+
 // ───────────────────────────────────────────────────────────────────
 // 3. FOLLOW
 // ───────────────────────────────────────────────────────────────────
@@ -179,6 +182,28 @@ describe('WF-10 follows', () => {
 
     expect(chainRequests(world).map((request) => request.idempotencyKey)).toEqual([chainKey('join', runId, 'three')]);
   });
+
+  it('keeps apart two workflows one run starts', async () => {
+    const world = botWorld();
+    const pa = writeWorkflow(world, 'aa', LINE('first chain'));
+    const pb = writeWorkflow(world, 'bb', LINE('second chain'));
+    const da = digestOf(readFileSync(pa));
+    const db = digestOf(readFileSync(pb));
+    const approved = (id: string) => (id === 'aa' ? da : id === 'bb' ? db : null);
+    queueStepOne(world, 'evt-1');
+
+    const first = await drain(world, { runBot: completed, approvedWorkflowDigest: approved });
+    if (!first.ok) throw new Error(first.reason);
+    const runId = first.value.lines[0]?.runId as string;
+
+    const queuedKeys = () => chainRequests(world).map((request) => request.idempotencyKey).sort();
+    expect(queuedKeys()).toEqual([chainKey('aa', runId, 'two'), chainKey('bb', runId, 'two')]);
+
+    const second = await drain(world, { runBot: completed, approvedWorkflowDigest: approved });
+    if (!second.ok) throw new Error(second.reason);
+
+    expect(queuedKeys()).toEqual([chainKey('aa', runId, 'three'), chainKey('bb', runId, 'three')]);
+  });
 });
 
 // ───────────────────────────────────────────────────────────────────
@@ -199,7 +224,7 @@ describe('WF-10 drift', () => {
 
     expect(drained.value.lines[0]?.outcome).toBe('ran');
     expect(chainRequests(world)).toEqual([]);
-    expect(readChainProgress(world.stateRoot, IDENTITY, runId)).toBeNull();
+    expect(readChainProgress(world.stateRoot, IDENTITY, 'pair', runId)).toBeNull();
   });
 
   it('queues nothing when no workflow is approved', async () => {

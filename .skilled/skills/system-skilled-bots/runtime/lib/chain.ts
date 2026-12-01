@@ -177,44 +177,50 @@ export function workflowsStartedBy(checkoutRoot: string, botId: string): Workflo
 // ───────────────────────────────────────────────────────────────────
 
 /**
- * The progress file of one chain run. Throws `chain-run-id-invalid` on an
- * unsafe id, the rule every other state path applies. Creates nothing.
+ * The progress file of one chain run of one workflow. The workflow and the
+ * chain run together name the file, so the several workflows one run starts
+ * never share progress and never overwrite each other. Throws
+ * `chain-workflow-id-invalid` or `chain-run-id-invalid` on an unsafe id, the
+ * rule every other state path applies. Creates nothing.
  *
  * @param stateRoot - The resolved user-level state root.
  * @param identity - An `owner/name` identity.
+ * @param workflowId - The workflow the chain run follows.
  * @param chainRunId - The chain run, which is the id of the run that started it.
  * @returns The path, whether or not the file is there.
  */
-export function chainRunFile(stateRoot: string, identity: string, chainRunId: string): string {
+export function chainRunFile(stateRoot: string, identity: string, workflowId: string, chainRunId: string): string {
+  if (!BOT_ID_PATTERN.test(workflowId)) throw new Error('chain-workflow-id-invalid');
   if (!isSafeSegment(chainRunId)) throw new Error('chain-run-id-invalid');
-  return join(identityStatePaths(stateRoot, identity).base, 'chains', `${chainRunId}.json`);
+  return join(identityStatePaths(stateRoot, identity).base, 'chains', workflowId, `${chainRunId}.json`);
 }
 
 /**
- * Read the progress of one chain run. A file that is missing, damaged or about
- * another chain run reads as null, which plans nothing rather than starting a
- * step twice.
+ * Read the progress of one chain run of one workflow. A file that is missing,
+ * damaged, about another chain run or naming another workflow reads as null,
+ * which plans nothing rather than starting a step twice.
  *
  * @param stateRoot - The resolved user-level state root.
  * @param identity - An `owner/name` identity.
+ * @param workflowId - The workflow the chain run follows.
  * @param chainRunId - The chain run to read.
  * @returns The progress, or null when there is none to trust.
  */
-export function readChainProgress(stateRoot: string, identity: string, chainRunId: string): ChainProgress | null {
+export function readChainProgress(stateRoot: string, identity: string, workflowId: string, chainRunId: string): ChainProgress | null {
   let parsed: unknown;
   try {
-    parsed = JSON.parse(readFileSync(chainRunFile(stateRoot, identity, chainRunId), 'utf8'));
+    parsed = JSON.parse(readFileSync(chainRunFile(stateRoot, identity, workflowId, chainRunId), 'utf8'));
   } catch {
     return null;
   }
   if (!isPlainObject(parsed)) return null;
   if (parsed.schemaVersion !== 1) return null;
-  if (typeof parsed.workflowId !== 'string') return null;
+  if (parsed.workflowId !== workflowId) return null;
   if (parsed.chainRunId !== chainRunId) return null;
   if (!isStringArray(parsed.started) || !isStringArray(parsed.completed)) return null;
   return {
     schemaVersion: 1,
-    workflowId: parsed.workflowId,
+    workflowId,
     chainRunId,
     started: parsed.started,
     completed: parsed.completed,
@@ -229,7 +235,7 @@ export function readChainProgress(stateRoot: string, identity: string, chainRunI
  * @param progress - The whole progress of the chain run, not a patch.
  */
 export function writeChainProgress(stateRoot: string, identity: string, progress: ChainProgress): void {
-  writeStateFile(chainRunFile(stateRoot, identity, progress.chainRunId), progress);
+  writeStateFile(chainRunFile(stateRoot, identity, progress.workflowId, progress.chainRunId), progress);
 }
 
 // ───────────────────────────────────────────────────────────────────
