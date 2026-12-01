@@ -93,7 +93,7 @@ The final nineteen-key shape after 010, the same item answered with a denial, is
 
 ## 2. ANSWER OBJECT
 
-The value of the item's `answer` key. It holds `text` and `answeredAt`, and optionally `by`, `scope` and `surface`, and the validator checks each key that is present. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:63-72] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:232-245]
+The value of the item's `answer` key. It holds `text` and `answeredAt`, and optionally `by`, `scope`, `surface` and `grantId`, and the validator checks each key that is present. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:63-72] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:232-245]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
@@ -102,10 +102,13 @@ The value of the item's `answer` key. It holds `text` and `answeredAt`, and opti
 | `by` | string, an actor name, compared by exact match after trimming | yes, an answer stored before 001 | 001 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-004] | 001 | `null` |
 | `scope` | string: `once`, `deny` | no once written | 001, extended by 006 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-010] | 001 | `once` |
 | `surface` | string: `terminal` or `channel:<name>`, `<name>` one of `terminal`, `telegram`, `slack`, `signal`, `whatsapp` | absent, never null | 018.008 | 018.008 | no surface |
+| `grantId` | string, the id of the standing grant that answered, `<botId>.<kind>` as section 18 gives it | absent, never null | 018.013 | 018.013 | a person answered |
 
 An answer with no `--scope` records `once`, except a NO (`deny`, `no`, `n` or `reject`, case-insensitive and trimmed), which records `deny` from 006 on. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-005] A NO records `deny` even when `--scope once` is given, and on a claimed review item `reject` forces `deny` while `confirm` forces `once`, so a refusal is never recorded as an approval. An answer's identity is its text and its scope together. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-013]
 
 Every answer records the surface it came from when the caller names one. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:72] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:45-49] `bots answer` at a terminal and the screen's answer both name `terminal`, and each chat transport names `channel:<its name>`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:255] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:81-86] A caller that names a bare `channel` stores no surface, because that value picks the roster check and names no transport. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:256] An answer stored without one reads with no surface key at all, never with `null`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:342-350] A value outside that list makes the item read refuse `item-field-invalid` with detail `answer.surface`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:243-245] A repeat answer from another surface is a duplicate, so the first surface stays. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:369-375]
+
+Only a standing grant writes `grantId`: when a live grant answers a parked question for the operator, the answer reads `approve`, scope `once`, by the operator who gave the grant, and names the grant. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:614] Every answer a person gives leaves the key out. A value that is not a safe name, `null` included, makes the item read refuse `item-field-invalid` with detail `answer.grantId`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:252-253]
 
 Sample:
 
@@ -154,7 +157,7 @@ File: `<identity>/records/<runId>.json`. [SOURCE: .skilled/skills/system-skilled
 | `posture.apps` | string array, the honored server names, `[]` when none declared or when the refusal lands before the apps step | no | 007 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md, REQ-004] | 007 | `[]` |
 | `posture.secretsUsed` | string array, secret names, never values | no | 008 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-008] | 008 | `[]` |
 | `posture.skills` | array of `{name, digest}`, `digest` the SHA-256 hex of the loaded body | no | 009 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-011] | 009 | `[]` |
-| `request.grant` | object `{itemId, kind, scope, by}` | absent or `null` on every run that is not a resume of a granted item | 006 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-005] | 006 | `null`. Name decided below |
+| `request.grant` | object `{itemId, kind, scope, by}`, plus `grantId` when a standing grant answered the item | absent or `null` on every run that is not a resume of a granted item. `grantId` is absent, never null, when a person answered | 006 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-005], and 018.013 for `grantId` | 006, and 018.013 for `grantId` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1234-1236] | `null`. Name decided below. The validator takes four keys, or five when the fifth is a safe `grantId` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:411-412] |
 | `request.eventKey` | string, the idempotency key of the queued request, such as `webhook:evt-1` | yes, every manual, scheduled or resumed run | 018.008 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:99-100] | 018.008 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:444] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:403] | `null` |
 | `postRunCauses` | array of `{cause, names, detail}`. `cause` is a post-run cause name from `refusals.md` (`secret-in-output`, `memory-proposal-secret`, `remember-type-invalid`, `remember-fact-too-long`), `names` lists secret names, or the known-secret map key for an environment or dotenv value, and never values, `detail` is a string or `null` | no, `[]` when nothing was found | 005, which lands the field and its three causes [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011], then 008 for `secret-in-output` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-014], reused by 010 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-014] | 005 | `[]`. Name decided below |
 | `delivery[].state` value `unknown` | existing enum value | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-013] | today, `unknown` is already in `DELIVERY_STATES` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:58] | not applicable |
@@ -700,14 +703,40 @@ Sample, one channel's first step done:
 
 ---
 
-## 18. DECISIONS TAKEN
+## 18. STANDING GRANT
+
+File: `<identity>/grants/<grantId>.json`, written at 0600 by `writeStandingGrant`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:375-377] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:426] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:271-277] The id is `<botId>.<kind>`, so one bot holds at most one grant per action kind and a new grant for the pair replaces the old one. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:383-385] `bots answer <item-id> <text> --scope always --expires <hours>` writes one before it writes the answer, `bots grants list [--json]` reads them and `bots grants revoke <grant-id>` removes one. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:467] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:490] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:517]
+
+| Key | Type | Null | Owner | Lands | Absent reads as |
+|-----|------|------|-------|-------|-----------------|
+| `schemaVersion` | integer `1` | no | 018.013 | 018.013 | a file whose value is not `1` grants nothing |
+| `grantId` | string, `<botId>.<kind>` | no | 018.013 | 018.013 | a file whose id is not the one its bot and kind give grants nothing |
+| `botId` | string, a safe bot id | no | 018.013 | 018.013 | required |
+| `kind` | string: `pay`, `credentials`, `delete`, `send`, `share`, `post`. Never `other`, which the writer refuses `grant-kind-too-wide` (Q057) | no | 018.013 | 018.013 | required [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:413] |
+| `grantedBy` | string, the operator who gave the grant | no | 018.013 | 018.013 | required |
+| `grantedAt` | string, ISO 8601 UTC | no | 018.013 | 018.013 | required |
+| `expiresAt` | string, ISO 8601 UTC, 1 to 24 whole hours after `grantedAt` | no | 018.013 | 018.013 | required. There is no grant without one [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:408-411] |
+
+The ladder reads the grant for a question's bot and kind before the bot asks, so a live grant answers the item for the operator. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:587-590] A doubtful file grants nothing and the bot asks: the reader returns no grant for the kind `other`, for a file that does not parse, names another bot or kind, was given after now, does not end within 24 hours of when it was given, or has ended. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:441-465] The list holds exactly the grants the reader would honour, oldest id first. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:490-506] A revoke removes the file whether the grant has ended or not, so the bot asks again from its next question. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:517-526]
+
+Sample, a two-hour `send` grant:
+
+```json
+{ "schemaVersion": 1, "grantId": "hello.send", "botId": "hello", "kind": "send", "grantedBy": "ada", "grantedAt": "2026-11-25T21:14:04.000Z", "expiresAt": "2026-11-25T23:14:04.000Z" }
+```
+
+**schemaVersion rule.** The record carries `1`, as `versioning.md` rule 3 asks of every new state file, and the reader grants nothing for a file with another number.
+
+---
+
+## 19. DECISIONS TAKEN
 
 Keys the phase documents leave open, the choice made here and why. Each is open for the owner phase to override in this file.
 
 | Key or rule | Choice | Why |
 |-------------|--------|-----|
 | Where `actor` and `answeredBy` sit on the run record | Top level, beside `schemaVersion` | 001 says only "every run record carries `actor`". [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-005] 002's `until` is top level too [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/acceptance-criteria.md, AC-004], and no field group means "who". The validator ignores an extra top-level key, so the place costs no version |
-| The name of 006's per-grant line on the request join | `request.grant`, one object `{itemId, kind, scope, by}` | 006 names "one line per grant" as an optional field on the request join and gives no name. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/tasks.md, T022] A resumed run continues one item, the one `request.resumedItemId` names [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:95-96], so one object, not an array |
+| The name of 006's per-grant line on the request join | `request.grant`, one object `{itemId, kind, scope, by}`, which 018.013 extends with an optional `grantId` | 006 names "one line per grant" as an optional field on the request join and gives no name. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/tasks.md, T022] A resumed run continues one item, the one `request.resumedItemId` names [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:95-96], so one object, not an array |
 | Which run-record field holds a post-run cause | A new top-level `postRunCauses` array of `{cause, names, detail}` | The run is dispatched and finished, so `exit.refusal` (refused before dispatch) is the wrong place [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:168-169] and `exit.reason` keeps the stop reason verbatim [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:162-163]. `refusals.md` records three post-run causes on the run record beside each other, so one array holds every one and one run can carry more than one |
 | `skillDigests` on a record installed before 009 | `{}`, so a named skill refuses `skill-changed` until reinstall | A missing digest cannot prove the body unchanged, and 009 makes a differing body refuse before dispatch [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-011] |
 | Extra credentials and the Signal and WhatsApp addresses | Derived secret names by suffix and two fixed loopback addresses, with no new key in `channels/config.json` | 011 chose the suffix rule inside the frozen shape [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/002-adapter-and-record-contracts/design/records.md, section "1.1 Secret names a transport derives"]. One `secret` per channel keeps the config free of credentials, and the vault already resolves and redacts every name |

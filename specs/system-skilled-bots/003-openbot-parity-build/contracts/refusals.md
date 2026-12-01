@@ -369,6 +369,30 @@ Neither name is a run refusal, so neither joins `REFUSAL_CAUSES`. Each is a send
 | `whatsapp-window-closed` | Send error on the WhatsApp transport: the chat's last inbound is more than 24 hours old, so the send ends before any secret is read or any call is made. A chat with no recorded inbound is sent as before, and no template fallback is sent | - | 1 on `channel send` and `channel drain` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts, createWhatsAppTransport] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts, whatsappWindow] |
 | `edit-target-missing` | Send error on the Slack and Telegram transports: an edit entry names no message to rewrite, so the send ends before any secret is read and reaches no platform | - | 1 on `channel drain` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts, createSlackTransport] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts, createTelegramTransport] |
 
+### 3.20 The grants and skills phase of the improvements build
+
+None of these is a run refusal, so none joins `REFUSAL_CAUSES`. Each answer refusal is checked before the answer is written, so the item stays open and the same answer can be sent again once the cause is gone. A grant refusal writes no grant, because the grant is written before the answer. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:462-469]
+
+| Name or message | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
+|-----------------|-------|-------|------|------------------|--------|
+| `grant-expiry-required` | Verb refusal (`answer --scope always`), the hours are missing, below 1 or not a whole number. It is checked before the item is read, so a re-sent answer on an answered item is refused too | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:347] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:408-410] |
+| `grant-expiry-over-cap` | Verb refusal (`answer --scope always`), the hours pass the 24-hour cap. The detail is the hours given | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:348] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:411] |
+| `grant-answer-is-no` | Verb refusal (`answer --scope always`), the text is a NO, so no denial is stored as a grant | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:350] |
+| `grant-item-unsupported` | Verb refusal (`answer --scope always`), the item is one the question gate did not raise. The detail is `kind <kind>` for a review item, `fatigue` for the fatigue question and `options` for a choice question | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:393-398] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:429] |
+| `grant-kind-too-wide` | Verb refusal (`answer --scope always`), the item's action kind is `other`, which covers every question the word lists cannot place (Q057) | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:413] |
+| `grant-unwritten` | Verb refusal (`answer --scope always`), the grant file could not be written | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:425-429] |
+| `grant-id-invalid` | Verb refusal (`grants revoke`), the id is not `<botId>.<kind>` with a safe bot id and one of the seven kinds | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:518] |
+| `grant-unknown` | Verb refusal (`grants revoke`), no grant has that id | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:522] |
+| `grant-unrevoked` | Verb refusal (`grants revoke`), the grant file could not be removed | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:523] |
+| `grants-unreadable` | Verb refusal (`grants list`), the grants folder exists but cannot be listed, so the list is not read as empty | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:496] |
+| `bots: --expires needs --scope always` | Verb refusal (`answer`), only a standing grant has a length | - | 2 | No | [SOURCE: .skilled/bin/bots.cjs:331] |
+| `skill-exists` | Verb refusal (`answer` on a `skill-proposal` item), the proposal's name already held a skill when it was proposed, and a confirm never replaces one (Q051) | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts:636] |
+| `skill-target-unsafe` | Verb refusal (`answer` on a `skill-proposal` item), the skill folder or its `SKILL.md` is a symbolic link or not a plain folder or file | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts:573-600] |
+| `proposal-draft-missing` | Verb refusal (`answer` on a `skill-proposal` item), the draft file is gone | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts:630] |
+| `skill-unwritten` | Verb refusal (`answer` on a `skill-proposal` item), the install could not write `SKILL.md`. The answer is already written, so the same confirm sent again retries the install | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts:726] |
+
+The confirm also refuses `skill-too-large`, `proposal-hidden-character` and `proposal-secret` before the answer is written, the names section 3.8 already gives the run and the propose step. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:327-329]
+
 ---
 
 ## 4. THE REGISTRY AFTER THE PACKET
