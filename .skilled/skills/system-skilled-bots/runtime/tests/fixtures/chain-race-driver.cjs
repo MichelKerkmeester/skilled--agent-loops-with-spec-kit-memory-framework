@@ -5,6 +5,8 @@
 // moments of each other rather than a module load apart. It completes one step
 // of one chain run in its own process, so two of them race over that chain
 // run's progress. It prints the pass's listed request ids as JSON.
+// It stops spinning once the test process that started it is gone, so an
+// aborted case leaves no follower behind.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -27,8 +29,10 @@ async function main() {
   if (!built.ok) throw new Error(`request refused: ${built.reason}`);
   fs.writeFileSync(readyFile, String(process.pid));
   const deadline = Date.now() + 60_000;
+  const parent = process.ppid;
   while (!fs.existsSync(startFile)) {
     if (Date.now() > deadline) throw new Error('start file never appeared');
+    if (process.ppid !== parent) throw new Error('the test process that started this follower is gone');
   }
   const result = drain.followChain(
     { checkoutRoot, stateRoot, identity, approvedDigest: (id) => (id === workflowId ? digest : null) },
