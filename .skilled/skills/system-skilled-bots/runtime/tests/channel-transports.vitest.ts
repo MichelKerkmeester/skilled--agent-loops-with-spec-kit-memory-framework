@@ -3340,6 +3340,72 @@ describe('IO-27 a rewrite keeps the prompt and the whole answer line', () => {
     expect(sent.payload.text).toBe(`${'p'.repeat(3000 - 2 - [...line].length)}\n\n${line}`);
   }, 120_000);
 
+  for (const length of [3001, 3800]) {
+    it(`slack keeps a ${length}-character text-form prompt whole`, async () => {
+      const line = answeredPromptLine({ answer: 'YES', actor: 'ada', surface: 'terminal' });
+      const world = botWorld();
+      storeSlackTokens(world.stateRoot, IDENTITY);
+
+      const wire = recordedFetch({
+        'chat.update': { body: { ok: true, channel: 'D07ADA0001', ts: '1764104760.000100' } },
+      });
+      const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+      const result = await transport.send({
+        kind: 'edit',
+        idempotencyKey: 'edit-io27-fit',
+        conversationId: 'D07ADA0001',
+        text: 'p'.repeat(length),
+        itemId: null,
+        choices: null,
+        editMessageId: '1764104760.000100',
+        editSuffix: line,
+        editForm: 'text',
+      });
+      expect(result.ok).toBe(true);
+
+      const sent = wire.calls[0];
+      if (sent === undefined) throw new Error('the rewrite never reached the wire');
+
+      // A text-form prompt went out whole up to the chunk cap, so its rewrite is rebuilt to that cap and nothing is cut.
+      expect(sent.payload.text).toBe(`${'p'.repeat(length)}\n\n${line}`);
+      // The result is over one section, so no block rides the rewrite.
+      expect('blocks' in sent.payload).toBe(false);
+    }, 120_000);
+  }
+
+  it('slack sends a section block with a short text-form rewrite', async () => {
+    const line = answeredPromptLine({ answer: 'YES', actor: 'ada', surface: 'terminal' });
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+
+    const wire = recordedFetch({
+      'chat.update': { body: { ok: true, channel: 'D07ADA0001', ts: '1764104760.000100' } },
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+    const result = await transport.send({
+      kind: 'edit',
+      idempotencyKey: 'edit-io27-fit',
+      conversationId: 'D07ADA0001',
+      text: 'Which channel?',
+      itemId: null,
+      choices: null,
+      editMessageId: '1764104760.000100',
+      editSuffix: line,
+      editForm: 'text',
+    });
+    expect(result.ok).toBe(true);
+
+    const sent = wire.calls[0];
+    if (sent === undefined) throw new Error('the rewrite never reached the wire');
+
+    // A text-form rewrite that fits one section carries the block, so the message shows what the fallback text says.
+    const expected = `Which channel?\n\n${line}`;
+    expect(sent.payload.text).toBe(expected);
+    expect((sent.payload.blocks as Array<{ text: { text: string } }>)[0]?.text.text).toBe(expected);
+  }, 120_000);
+
   it('telegram trims a near-cap prompt from its head and keeps the line', async () => {
     const line = answeredPromptLine({ answer: 'YES', actor: 'ada', surface: 'terminal' });
     const world = botWorld();

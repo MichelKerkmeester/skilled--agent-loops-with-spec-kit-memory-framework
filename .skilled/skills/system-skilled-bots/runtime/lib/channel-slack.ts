@@ -899,21 +899,25 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
     // An answered prompt is rewritten in place: its last message ends with the answer line, and the one section block replaces the buttons.
     if (intent.kind === 'edit' && typeof intent.editMessageId === 'string') {
       const target = intent.editMessageId;
-      // The prompt's last message is rebuilt with the cuts its send used, the chunk cap and then the section cap a buttons message needs.
       const chunks = splitSlackText(escapeSlackText(intent.text), SLACK_CHUNK_CHARS);
       let last = chunks[chunks.length - 1];
-      if ([...last].length > SLACK_SECTION_CHARS) {
-        const pieces = splitSlackText(last, SLACK_SECTION_CHARS);
-        last = pieces[pieces.length - 1];
-      }
       const suffix = typeof intent.editSuffix === 'string' && intent.editSuffix !== '' ? `\n\n${escapeSlackText(intent.editSuffix)}` : '';
-      const cut = fitSlackHead(last, suffix, SLACK_SECTION_CHARS);
-      const result = await call('chat.update', bot, {
-        channel: intent.conversationId,
-        ts: target,
-        text: cut,
-        blocks: [{ type: 'section', text: { type: 'mrkdwn', text: cut } }],
-      });
+      let payload: Record<string, unknown>;
+      if (intent.editForm === 'text') {
+        // A text-form prompt went out whole up to the chunk cap with no block, so it is rebuilt to that cap, and a section block goes with it only when the text fits one.
+        const cut = fitSlackHead(last, suffix, SLACK_CHUNK_CHARS);
+        payload = { channel: intent.conversationId, ts: target, text: cut };
+        if ([...cut].length <= SLACK_SECTION_CHARS) payload.blocks = [{ type: 'section', text: { type: 'mrkdwn', text: cut } }];
+      } else {
+        // A buttons prompt was cut again to the section cap its block allows, so its last message is rebuilt with both cuts.
+        if ([...last].length > SLACK_SECTION_CHARS) {
+          const pieces = splitSlackText(last, SLACK_SECTION_CHARS);
+          last = pieces[pieces.length - 1];
+        }
+        const cut = fitSlackHead(last, suffix, SLACK_SECTION_CHARS);
+        payload = { channel: intent.conversationId, ts: target, text: cut, blocks: [{ type: 'section', text: { type: 'mrkdwn', text: cut } }] };
+      }
+      const result = await call('chat.update', bot, payload);
       if (result.kind !== 'ok') return { ok: false, error: sendError(result, bot, false, 'chat.update') };
       return { ok: true, receipt: { platformMessageIds: [target], primaryPlatformMessageId: target } };
     }

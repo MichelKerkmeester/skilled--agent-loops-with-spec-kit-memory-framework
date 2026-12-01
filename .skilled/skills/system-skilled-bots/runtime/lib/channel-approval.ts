@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { enqueueChannel, listQueueEntries, promptEditKey } from './channel-queue.js';
+import { enqueueChannel, listQueueEntries, promptEditKey, promptForm } from './channel-queue.js';
 import { BUTTON_LABEL_MAX, CAPABILITY_MATRIX, CHANNEL_NAMES, REPLIES, answeredPromptLine, channelLockFile, drawnButtonLabels, withStateLock } from './channel.js';
 import { readNeedsYouItem } from './needs-you.js';
 import { channelFolder, ensureChannelState, isSafeSegment, writeStateFile } from './state-root.js';
@@ -426,6 +426,7 @@ export function queuePromptEdit(input: { stateRoot: string; identity: string; it
       text: entry.text,
       editMessageId: entry.platformMessageIds[entry.platformMessageIds.length - 1],
       editSuffix: line,
+      editForm: promptForm(entry.channel, choicesFor(item.value)),
       now: input.now,
     });
     if (!queued.ok) return { ok: false, reason: queued.reason, detail: queued.detail };

@@ -67,6 +67,8 @@ export interface QueueEntry {
   editMessageId: string | null;
   /** Set on an edit entry: the line the rewrite ends with. Null on every other entry. */
   editSuffix: string | null;
+  /** Set on an edit entry: the form the prompt went out in, buttons or text. Null on every other entry. */
+  editForm: PromptForm | null;
   /** The platform ids the send produced, written when the entry goes delivered and empty until then. */
   platformMessageIds: string[];
   state: QueueState;
@@ -237,6 +239,7 @@ export function readQueueEntry(stateRoot: string, identity: string, key: string)
   const threadRunId = file.threadRunId === undefined ? null : file.threadRunId;
   const editMessageId = file.editMessageId === undefined ? null : file.editMessageId;
   const editSuffix = file.editSuffix === undefined ? null : file.editSuffix;
+  const editForm = file.editForm === undefined ? null : file.editForm;
   const platformMessageIds = file.platformMessageIds === undefined ? [] : file.platformMessageIds;
   const nextAttemptAt = file.nextAttemptAt === undefined ? null : file.nextAttemptAt;
   if (!isNullableString(itemId)
@@ -244,6 +247,7 @@ export function readQueueEntry(stateRoot: string, identity: string, key: string)
     || !isNullableString(threadRunId)
     || !isNullableString(editMessageId)
     || !isNullableString(editSuffix)
+    || !(editForm === null || editForm === 'buttons' || editForm === 'text')
     || !isStringArray(platformMessageIds)
     || !isNullableString(nextAttemptAt)) return invalidEntry(key);
 
@@ -263,6 +267,7 @@ export function readQueueEntry(stateRoot: string, identity: string, key: string)
       threadRunId,
       editMessageId,
       editSuffix,
+      editForm: editForm as PromptForm | null,
       platformMessageIds,
       state: state as QueueState,
       attempts,
@@ -325,6 +330,7 @@ export interface EnqueueInput {
   threadRunId?: string | null;
   editMessageId?: string | null;
   editSuffix?: string | null;
+  editForm?: PromptForm | null;
   now?: Date;
 }
 
@@ -358,6 +364,7 @@ export function enqueueChannel(input: EnqueueInput): ChannelResult<{ created: bo
     threadRunId: input.threadRunId ?? null,
     editMessageId: input.editMessageId ?? null,
     editSuffix: input.editSuffix ?? null,
+    editForm: input.editForm ?? null,
     platformMessageIds: [],
     state: 'queued',
     attempts: 0,
@@ -764,6 +771,7 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
         choices: kind === 'buttons' ? choices : null,
         editMessageId: edit ? entry.editMessageId : null,
         editSuffix: edit ? entry.editSuffix : null,
+        editForm: edit ? entry.editForm : null,
         threadId: edit ? null : threadOf(entry, listed),
       };
 

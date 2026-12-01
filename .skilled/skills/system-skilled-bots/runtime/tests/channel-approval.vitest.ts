@@ -593,3 +593,45 @@ describe('IO-27 a rewrite edits the last message of a prompt sent as several', (
     });
   }
 });
+
+describe('IO-27 a rewrite records the form its prompt went out in', () => {
+  it('a short option label records buttons', async () => {
+    const made = world();
+    const asked = item(made, ['merge', 'open a PR']);
+    const key = 'send-io27-slack-buttons';
+    const queued = enqueueChannel({ stateRoot: made.stateRoot, identity: IDENTITY, key, channel: 'slack', conversationId: 'C1', text: 'Which channel?', itemId: asked.id });
+    if (!queued.ok) throw new Error(queued.reason);
+    const fake = fakeTransport({ name: 'slack' });
+    await drainQueue({ stateRoot: made.stateRoot, identity: IDENTITY, transports: { slack: fake } });
+    expect(readQueueEntry(made.stateRoot, IDENTITY, key)).toMatchObject({ ok: true, value: { state: 'delivered' } });
+
+    const answered = writeNeedsYouItem(made.stateRoot, { ...asked, answer: { text: 'YES', answeredAt: new Date().toISOString(), by: 'ada', surface: 'terminal' } });
+    if (!answered.ok) throw new Error(answered.reason);
+
+    expect(queuePromptEdit({ stateRoot: made.stateRoot, identity: IDENTITY, itemId: asked.id })).toEqual({ ok: true, value: 1 });
+    const edit = readQueueEntry(made.stateRoot, IDENTITY, promptEditKey('slack', 'C1', asked.id));
+    if (!edit.ok) throw new Error(edit.reason);
+    // Every drawn label fits the cap, so the prompt went out as buttons and the rewrite says so.
+    expect(edit.value.editForm).toBe('buttons');
+  });
+
+  it('an option label over the cap records text', async () => {
+    const made = world();
+    const asked = item(made, ['x'.repeat(80), 'no']);
+    const key = 'send-io27-slack-text';
+    const queued = enqueueChannel({ stateRoot: made.stateRoot, identity: IDENTITY, key, channel: 'slack', conversationId: 'C1', text: 'Which channel?', itemId: asked.id });
+    if (!queued.ok) throw new Error(queued.reason);
+    const fake = fakeTransport({ name: 'slack' });
+    await drainQueue({ stateRoot: made.stateRoot, identity: IDENTITY, transports: { slack: fake } });
+    expect(readQueueEntry(made.stateRoot, IDENTITY, key)).toMatchObject({ ok: true, value: { state: 'delivered' } });
+
+    const answered = writeNeedsYouItem(made.stateRoot, { ...asked, answer: { text: 'YES', answeredAt: new Date().toISOString(), by: 'ada', surface: 'terminal' } });
+    if (!answered.ok) throw new Error(answered.reason);
+
+    expect(queuePromptEdit({ stateRoot: made.stateRoot, identity: IDENTITY, itemId: asked.id })).toEqual({ ok: true, value: 1 });
+    const edit = readQueueEntry(made.stateRoot, IDENTITY, promptEditKey('slack', 'C1', asked.id));
+    if (!edit.ok) throw new Error(edit.reason);
+    // A drawn label past the cap sends the prompt as text, so the rewrite must not claim buttons.
+    expect(edit.value.editForm).toBe('text');
+  });
+});

@@ -282,7 +282,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 ## L3+: Deployment Readiness
 
 - [ ] CHK-029 [P0] The rollback reverts this child's commits newest first, so the contracts and the tests come back before the runtime modules they describe
-- [ ] CHK-030 [P1] `channel list` shows the closed window as one more value on the row it already prints, so no existing key changes (REQ-002, 018 D6)
+- [x] CHK-030 [P1] `channel list` shows each linked WhatsApp chat's window as one `window whatsapp <chatId> open until <instant>`, `closed since <instant>` or `unknown` line and as a top-level `windows` key under `--json`, so no existing line or key changes (REQ-002, 018 D6)
 <!-- /ANCHOR:deploy-ready -->
 
 ---
