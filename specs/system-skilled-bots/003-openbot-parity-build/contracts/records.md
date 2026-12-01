@@ -9,7 +9,7 @@ trigger_phrases:
   - "secrets index shape"
 importance_tier: "important"
 contextType: "implementation"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Durable records of the OpenBot parity build
@@ -33,33 +33,33 @@ Samples use the screen's one data set: clock `2026-11-25T21:14:04Z`, identity `s
 
 ## 1. NEEDS-YOU ITEM
 
-File: `<identity>/needs-you/<item id>.json`, written by temp file and rename. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:181-182] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:159-166] The key list is closed: a key outside `ITEM_KEYS` refuses the whole item as `unknown-key`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:51-65] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:97-98] So every key a phase adds goes into `ITEM_KEYS` and `validateNeedsYouItem` in the same commit as its writer. State (`open`, `answered`, `expired`) is derived on read and never stored. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:135-138]
+File: `<identity>/needs-you/<item id>.json`, written by temp file and rename. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:181-182] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:317-330] The key list is closed: a key outside `ITEM_KEYS` refuses the whole item as `unknown-key`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:131-151] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:213-214] So every key a phase adds goes into `ITEM_KEYS` and `validateNeedsYouItem` in the same commit as its writer. State (`open`, `answered`, `expired`) is derived on read and never stored. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:299-302]
 
 Thirteen keys ship today. Four phases add six more: 001 lands `kind` as a key, 005 gives `kind` its values and adds three proposal keys, 006 adds `grants` and 010 adds `conversationId`. 009 adds a `kind` value and no key. 002's fatigue item uses today's keys.
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
-| `id` | string, a safe segment | no | today | today | required. Equals `runId` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:103-104] |
+| `id` | string, a safe segment | no | today | today | required. Equals `runId` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:219] |
 | `runId` | string | no | today | today | required |
 | `botId` | string, a bot id or a reserved sentinel (`memory-proposals`, `skill-proposals`) | no | today, sentinels 005 and 009 | today | required |
 | `identity` | string, `owner/name` | no | today | today | required |
 | `question` | string | no | today | today | required |
 | `options` | string array | yes, no options | today | today | required |
 | `createdAt` | string, ISO 8601 UTC | no | today | today | required |
-| `expiresAt` | string, ISO 8601 UTC, `createdAt` plus `needsYou.expiryDays` | no | today | today | required [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:145-147] |
+| `expiresAt` | string, ISO 8601 UTC, `createdAt` plus `needsYou.expiryDays` | no | today | today | required [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:309-311] |
 | `evidence` | string array | no | today | today | required |
 | `prompt` | string, the parked run's exact prompt | no | today | today | required |
 | `specFolder` | string | yes, an unbound run | today | today | required |
 | `answer` | object, section 2 | yes, until answered | today, `by` and `scope` 001 | today | required |
 | `resumeRequestId` | string | yes, until the resume is queued | today | today | required |
-| `kind` | string: `decision`, `memory-proposal`, `skill-proposal`, `failure-notice` | yes, read as `decision` | 005 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "Shared Records"], `failure-notice` 018.004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/spec.md, REQ-001] | 001 as a key [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, section "Files to Change"], values 005, 009 and 018.004 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:38] | `decision` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] |
+| `kind` | string: `decision`, `memory-proposal`, `skill-proposal`, `failure-notice` | yes, read as `decision` | 005 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "Shared Records"], `failure-notice` 018.004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/spec.md, REQ-001] | 001 as a key [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, section "Files to Change"], values 005, 009 and 018.004 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:55] | `decision` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] |
 | `proposalType` | string: `user`, `general`, `feedback`, `reference` | yes, on every item whose `kind` is not `memory-proposal` | 005 | 005 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-007] | `null` |
 | `proposalFact` | string, at most 400 characters | yes, as `proposalType` | 005 | 005 | `null` |
 | `proposalBotId` | string, the bot the fact is for | yes, as `proposalType` | 005 | 005 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-009] | `null` |
 | `grants` | object, section 3 | yes, an item written before 006 | 006 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "Shared Records"] | 006 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-001] | `null` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-008] |
 | `conversationId` | string, a safe segment | yes, a run that came from no conversation | 010 | 010 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, section "Files to Change", row `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts`] | `null` |
 
-Two reading rules for `kind`, both binding. `bots inbox --json` prints the stored value, so a stored `null` or an absent key prints `null` and the screen draws it as `decision`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-003] Every runtime filter (`holdForBot`, `itemAwaitingResume`, the review seam) reads `null` and absent as `decision`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-009] A `failure-notice` is a review kind that holds no bot and needs no resume: it is raised once for a local-only bot on the first failure in a row with the question `Bot <id> failed with <reason> in run <runId>. Reply dismiss once you have looked.` and takes `dismiss` as its only answer, so an answer queues no run. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:582] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:222-230]
+Two reading rules for `kind`, both binding. `bots inbox --json` prints the stored value, so a stored `null` or an absent key prints `null` and the screen draws it as `decision`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-003] Every runtime filter (`holdForBot`, `itemAwaitingResume`, the review seam) reads `null` and absent as `decision`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-009] A `failure-notice` is a review kind that holds no bot and needs no resume: it is raised once for a local-only bot on the first failure in a row with the question `Bot <id> failed with <reason> in run <runId>. Reply dismiss once you have looked.` and takes `dismiss` as its only answer, so an answer queues no run. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:582] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:226-234]
 
 Two keys named `kind` sit in one item and do not share a vocabulary. `kind` is the review kind above. `grants.kind` is the action kind in section 3. A reader that means the action says `grants.kind`. The status report's row `kind` (`bot`, `needs-you`) and the request's `kind` are a third and a fourth vocabulary in other records.
 
@@ -93,7 +93,7 @@ The final nineteen-key shape after 010, the same item answered with a denial, is
 
 ## 2. ANSWER OBJECT
 
-The value of the item's `answer` key. Today it holds `text` and `answeredAt` and the validator checks only those two. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:24-27] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:116-121]
+The value of the item's `answer` key. Today it holds `text` and `answeredAt` and the validator checks only those two. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:63-66] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:232-236]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
@@ -101,13 +101,16 @@ The value of the item's `answer` key. Today it holds `text` and `answeredAt` and
 | `answeredAt` | string, ISO 8601 UTC | no | today | today | required |
 | `by` | string, an actor name, compared by exact match after trimming | yes, an answer stored before 001 | 001 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-004] | 001 | `null` |
 | `scope` | string: `once`, `deny` | no once written | 001, extended by 006 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-010] | 001 | `once` |
+| `surface` | string: `terminal` or `channel:<name>`, `<name>` one of `terminal`, `telegram`, `slack`, `signal`, `whatsapp` | absent, never null | 018.008 | 018.008 | no surface |
 
 An answer with no `--scope` records `once`, except a NO (`deny`, `no`, `n` or `reject`, case-insensitive and trimmed), which records `deny` from 006 on. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-005] A NO records `deny` even when `--scope once` is given, and on a claimed review item `reject` forces `deny` while `confirm` forces `once`, so a refusal is never recorded as an approval. An answer's identity is its text and its scope together. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-013]
+
+Every answer records the surface it came from when the caller names one. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:72] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:45-49] `bots answer` at a terminal and the screen's answer both name `terminal`, and each chat transport names `channel:<its name>`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:255] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:81-86] A caller that names a bare `channel` stores no surface, because that value picks the roster check and names no transport. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:256] An answer stored without one reads with no surface key at all, never with `null`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:342-350] A value outside that list makes the item read refuse `item-field-invalid` with detail `answer.surface`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:243-245] A repeat answer from another surface is a duplicate, so the first surface stays. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:369-375]
 
 Sample:
 
 ```json
-{ "text": "no", "answeredAt": "2026-11-25T21:13:10.000Z", "by": "ada", "scope": "deny" }
+{ "text": "no", "answeredAt": "2026-11-25T21:13:10.000Z", "by": "ada", "scope": "deny", "surface": "channel:telegram" }
 ```
 
 **schemaVersion rule.** None of its own. It is part of the item.
@@ -139,26 +142,28 @@ The grant's lifecycle (born open, granted, denied, expired with its item) is `an
 
 ## 4. RUN RECORD ADDITIONS
 
-File: `<identity>/records/<runId>.json`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:176-178] The record has a version (`schemaVersion: 1`) and its validator checks the eight field groups and named fields only, so a key it does not know is kept and ignored. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:196-206] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:237-245] That is why every addition below keeps `schemaVersion` at `1`.
+File: `<identity>/records/<runId>.json`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:176-178] The record has a version (`schemaVersion: 1`) and its validator checks the eight field groups and named fields only, so a key it does not know is kept and ignored. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:284] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:316-323] That is why every addition below keeps `schemaVersion` at `1`.
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
 | `actor` | string, an actor name | yes, a record written before 001 | 001 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-005] | 001 | `null`. Top level, see Decisions taken |
 | `answeredBy` | string | yes, every run no answer continued | 001 | 001 | `null`. Top level |
 | `until` | object `{met}` with `met` a boolean and no other key | absent on a run with no `until_check` | 002 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-004] | 002 | no observation |
-| `evidence.branch` | string | yes, only on a detached HEAD or when git does not answer | 004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md, REQ-003] | today, 004 widens the fill from worktree runs to every dispatched run [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:155-156] | `null` |
+| `evidence.branch` | string | yes, only on a detached HEAD or when git does not answer | 004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md, REQ-003] | today, 004 widens the fill from worktree runs to every dispatched run [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:419-420] | `null` |
 | `evidence.worktreePath` | string, absolute | yes, a shared run | today | today | `null` |
 | `posture.apps` | string array, the honored server names, `[]` when none declared or when the refusal lands before the apps step | no | 007 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md, REQ-004] | 007 | `[]` |
 | `posture.secretsUsed` | string array, secret names, never values | no | 008 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-008] | 008 | `[]` |
 | `posture.skills` | array of `{name, digest}`, `digest` the SHA-256 hex of the loaded body | no | 009 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-011] | 009 | `[]` |
 | `request.grant` | object `{itemId, kind, scope, by}` | absent or `null` on every run that is not a resume of a granted item | 006 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-005] | 006 | `null`. Name decided below |
+| `request.eventKey` | string, the idempotency key of the queued request, such as `webhook:evt-1` | yes, every manual, scheduled or resumed run | 018.008 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:99-100] | 018.008 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:444] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:284] | `null` |
 | `postRunCauses` | array of `{cause, names, detail}`. `cause` is a post-run cause name from `refusals.md` (`secret-in-output`, `memory-proposal-secret`, `remember-type-invalid`, `remember-fact-too-long`), `names` lists secret names, or the known-secret map key for an environment or dotenv value, and never values, `detail` is a string or `null` | no, `[]` when nothing was found | 005, which lands the field and its three causes [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011], then 008 for `secret-in-output` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-014], reused by 010 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-014] | 005 | `[]`. Name decided below |
-| `delivery[].state` value `unknown` | existing enum value | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-013] | today, `unknown` is already in `DELIVERY_STATES` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:55] | not applicable |
+| `delivery[].state` value `unknown` | existing enum value | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-013] | today, `unknown` is already in `DELIVERY_STATES` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:58] | not applicable |
 | `delivery[].channel` values `telegram`, `slack`, `signal`, `whatsapp` | string | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-016] | 011, on `DELIVERY_CHANNELS` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:45] | not applicable |
+| `workflow` | object `{workflowId, step}`, exactly those two non-empty strings | yes, every run, until 011 sets it | 018.008, set by 011 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:246-249] | 018.008 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:475] | `null` |
 
-A refusal record carries the posture the seed held when the refusal was written. A refusal that lands before the apps step records `posture.apps` as `[]`, and a refusal that lands after it records the honored names. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:854] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1341] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:454]
+A refusal record carries the posture the seed held when the refusal was written. A refusal that lands before the apps step records `posture.apps` as `[]`, and a refusal that lands after it records the honored names. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:466] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1349] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:868]
 
-011 adds no state value: an uncertain send writes the `unknown` that already exists. The status index carries `actor`, `branch` and `worktreePath` inside each run row's `summary` JSON, so `SCHEMA_VERSION` stays `'2'`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:55] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-007] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md, REQ-006]
+011 adds no state value: an uncertain send writes the `unknown` that already exists. The status index carries `actor`, `branch` and `worktreePath` inside each run row's `summary` JSON, so `SCHEMA_VERSION` stays `'2'`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:55] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-007] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md, REQ-006] It also carries `durationMinutes`, the run's `budget.measured.elapsedMinutes`, inside the same `summary` JSON, so `SCHEMA_VERSION` stays `'2'`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:92-93] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:314]
 
 Sample of the added keys on one resumed run (`fixtures/run-record.additions.json` holds the full record):
 
@@ -168,7 +173,8 @@ Sample of the added keys on one resumed run (`fixtures/run-record.additions.json
   "answeredBy": "ada",
   "until": { "met": false },
   "posture": { "apps": [], "secretsUsed": ["demo"], "skills": [{ "name": "sk-doc", "digest": "3b1f0c4e9a2d7b6e5f8c1a0d9e4b7c2f6a3d8e1b0c5f9a2e7d4b6c1f8a3e0d5b" }] },
-  "request": { "grant": { "itemId": "20261125T211204Z-7c1e9a40", "kind": "post", "scope": "deny", "by": "ada" } },
+  "request": { "grant": { "itemId": "20261125T211204Z-7c1e9a40", "kind": "post", "scope": "deny", "by": "ada" }, "eventKey": null },
+  "workflow": null,
   "postRunCauses": []
 }
 ```
@@ -191,7 +197,7 @@ File: `<identity>/installs/<key>.json`, where the key is a bot id, `drain` for t
 
 ## 5. REQUEST RECORD
 
-File: one JSON file per request under `<identity>/requests/<folder>/`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:51] The key list is closed and the drain quarantines a request that does not validate. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:82-96] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:192-193] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:200-205]
+File: one JSON file per request under `<identity>/requests/<folder>/`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:51] The key list is closed and the drain quarantines a request that does not validate. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:82-96] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:192-193] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:258-264]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
@@ -277,10 +283,11 @@ Sample (`fixtures/routine-state.json`):
 
 ## 7. MEMORY ENTRY LINE
 
-Files: the shared file `<stateRoot>/memory/shared.md` and the per-bot file `<identity>/memory/<botId>.md`, a 0700 folder and 0600 files. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-001 and REQ-002] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-012] One entry is one line with five fields. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/plan.md, section "Key Components"]
+Files: the shared file `<stateRoot>/memory/shared.md` and the per-bot file `<identity>/memory/<botId>.md`, a 0700 folder and 0600 files. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-001 and REQ-002] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-012] One entry is one line with five fields and an optional sixth. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/plan.md, section "Key Components"] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/memory.ts:118-121]
 
 ```text
 - <type> | <YYYY-MM-DD> | <actor> | <source> | <text>
+- <type> | <YYYY-MM-DD> | <actor> | <source> | <text> | run:<runId>
 ```
 
 | Field | Format | Owner |
@@ -290,14 +297,16 @@ Files: the shared file `<stateRoot>/memory/shared.md` and the per-bot file `<ide
 | `actor` | an actor name, which holds no `|` | 005 |
 | `source` | `bots remember`, or `bot:<botId> (run <runId>)` for a confirmed proposal | 005 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-008] |
 | `text` | at most 400 characters, every whitespace run collapsed to one space, so the entry is one line | 005, the collapse rule from OpenGhost's `clean` [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/memory.js:17] |
+| run field | `run:<runId>`, the run that proposed the entry, written only for a confirmed proposal | 018.008 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/memory.ts:99] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:148] |
 
-The parser splits on the first four ` | ` delimiters, so a `|` inside the text needs no escape. Indexes are 1-based in file order and shift down after a forget, so a forget takes an entry's id and never its index. The id is the first 8 hex characters of the SHA-256 of the line's UTF-8 bytes without the line feed. It is computed on every read and never stored, so the line keeps its five fields. Two identical lines share an id, and a forget removes the first of them in file order. The two sample lines below have the ids `94a99780` and `7071ee7d`. A line that does not split into five fields is skipped and counted. A torn last line is one such line.
+The parser reads the last part as the run field when it matches `run:<id>`, and every part between the fourth delimiter and that one is the text, so a `|` inside the text needs no escape. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/memory.ts:133-134] An append with no run id refuses a text whose last part reads as a run field (`memory-entry-invalid`, detail `text`). [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/memory.ts:257-260] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/memory.ts:277-278] A line written before the field whose text ends in such a part now reads with that run id, and the repair is `bots remember --forget <entry-id>`, then remember the fact again. Indexes are 1-based in file order and shift down after a forget, so a forget takes an entry's id and never its index. The id is the first 8 hex characters of the SHA-256 of the line's UTF-8 bytes without the line feed. It is computed on every read and never stored, so the line keeps its five fields and the optional run field. Two identical lines share an id, and a forget removes the first of them in file order. The three sample lines below have the ids `94a99780`, `7071ee7d` and `02278557`. A line that does not split into five fields is skipped and counted. A torn last line is one such line.
 
 Sample:
 
 ```text
 - general | 2026-11-25 | ada | bots remember | the sales sheet is Q3 | not Q2
 - user | 2026-11-25 | ada | bot:hello (run 20261125T210204Z-0b6e5f72) | Prefers ISO dates.
+- general | 2026-11-25 | ada | bot:hello (run 20261125T210204Z-0b6e5f72) | the release train ships on Thursdays | run:20261125T210204Z-0b6e5f72
 ```
 
 The first line's text is `the sales sheet is Q3 | not Q2`. `bots remember --list --json` prints these entries in the shape `cli-json.md` section 3 fixes.
@@ -591,8 +600,8 @@ Keys the phase documents leave open, the choice made here and why. Each is open 
 | Key or rule | Choice | Why |
 |-------------|--------|-----|
 | Where `actor` and `answeredBy` sit on the run record | Top level, beside `schemaVersion` | 001 says only "every run record carries `actor`". [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-005] 002's `until` is top level too [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/acceptance-criteria.md, AC-004], and no field group means "who". The validator ignores an extra top-level key, so the place costs no version |
-| The name of 006's per-grant line on the request join | `request.grant`, one object `{itemId, kind, scope, by}` | 006 names "one line per grant" as an optional field on the request join and gives no name. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/tasks.md, T022] A resumed run continues one item, the one `request.resumedItemId` names [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:78-79], so one object, not an array |
-| Which run-record field holds a post-run cause | A new top-level `postRunCauses` array of `{cause, names, detail}` | The run is dispatched and finished, so `exit.refusal` (refused before dispatch) is the wrong place [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:137-138] and `exit.reason` keeps the stop reason verbatim [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:131-132]. `refusals.md` records three post-run causes on the run record beside each other, so one array holds every one and one run can carry more than one |
+| The name of 006's per-grant line on the request join | `request.grant`, one object `{itemId, kind, scope, by}` | 006 names "one line per grant" as an optional field on the request join and gives no name. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/tasks.md, T022] A resumed run continues one item, the one `request.resumedItemId` names [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:95-96], so one object, not an array |
+| Which run-record field holds a post-run cause | A new top-level `postRunCauses` array of `{cause, names, detail}` | The run is dispatched and finished, so `exit.refusal` (refused before dispatch) is the wrong place [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:168-169] and `exit.reason` keeps the stop reason verbatim [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:162-163]. `refusals.md` records three post-run causes on the run record beside each other, so one array holds every one and one run can carry more than one |
 | `skillDigests` on a record installed before 009 | `{}`, so a named skill refuses `skill-changed` until reinstall | A missing digest cannot prove the body unchanged, and 009 makes a differing body refuse before dispatch [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-011] |
 | Extra credentials and the Signal and WhatsApp addresses | Derived secret names by suffix and two fixed loopback addresses, with no new key in `channels/config.json` | 011 chose the suffix rule inside the frozen shape [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/002-adapter-and-record-contracts/design/records.md, section "1.1 Secret names a transport derives"]. One `secret` per channel keeps the config free of credentials, and the vault already resolves and redacts every name |
 | `channels.terminal` | Not a key of `channels/config.json` | The terminal transport reads stdin and needs no token, while `secret` is required on every entry [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md, REQ-015] |
@@ -601,7 +610,7 @@ Keys the phase documents leave open, the choice made here and why. Each is open 
 | `posture.apps` on a record written before 007 | `[]` | A bot before 007 declared no app, which is what `[]` means [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md, REQ-004] |
 | `posture.skills` key shape | `{name, digest}` with `digest` the full SHA-256 hex | 009 says "each loaded body's name and digest". [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, section "Files to Change"] The install record's `skillDigests` uses the same digest, so the two compare by string |
 | `enabledAt` in the routine state file | An ISO instant written by `bots enable`, the streak counts runs after it | D9 in `decisions.md`, from OpenBot's restart of the count at re-enable [SOURCE: specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:118-123] |
-| Memory line grammar | `- <type> \| <YYYY-MM-DD> \| <actor> \| <source> \| <text>`, split on the first four delimiters, whitespace collapsed | WO-04's recommended default. A pipe in the text is the adversarial case 005 lists [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/plan.md, section "FIX ADDENDUM: AFFECTED SURFACES"] |
+| Memory line grammar | `- <type> \| <YYYY-MM-DD> \| <actor> \| <source> \| <text>`, split on the first four delimiters, whitespace collapsed, with an optional sixth field ` \| run:<runId>` on an entry a confirmed proposal wrote, read as the run field only when the last part is `run:<id>` | WO-04's recommended default. A pipe in the text is the adversarial case 005 lists [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/plan.md, section "FIX ADDENDUM: AFFECTED SURFACES"]. The run field is the last part and reads only in that shape [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/memory.ts:99] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/memory.ts:133] |
 | The memory files carry no version | No version line | A version line would reach the prompt or need a second parser rule. A changed grammar reads as skipped lines, never as wrong facts |
 | Secret name grammar and environment key | `^[a-z0-9][a-z0-9-]*$` up to 64 characters, upper-case and hyphen to underscore | WO-06's recommended default. 011 already uses `slack-app-token` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/002-adapter-and-record-contracts/design/records.md, section "1.1 Secret names a transport derives"] |
 | `proposal.json` `targetPath` form | Checkout-relative path | The proposal lives in the state root and the checkout path can move. `revisionRead` is the digest or `null`, per WO-07 |

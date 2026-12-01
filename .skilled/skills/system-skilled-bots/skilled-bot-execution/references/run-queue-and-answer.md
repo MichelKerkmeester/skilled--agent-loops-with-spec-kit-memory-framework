@@ -7,7 +7,7 @@ trigger_phrases:
   - "answer the bot"
 importance_tier: normal
 contextType: reference
-version: 1.0.9.0
+version: 1.0.10.0
 ---
 
 # Bot Runs: Run, Queue, Drain and Answer
@@ -56,6 +56,8 @@ Give the run mode every verb this reference covers, `run`, `enqueue`, `drain`, `
 | `bots schedule install <id> --full-access` | The only way a definition's `danger-full-access` sandbox is honored. Without it a declared `danger-full-access` runs at `workspace-write`. It needs a tty (`bots: --full-access needs a tty`). For a bot whose trigger is not cron it records the grant in the install record and installs no schedule, printing `bots: <id> has a <kind> trigger, so full access is recorded and no schedule is installed`. Without the flag such a bot is still refused `trigger-not-cron` |
 
 Each verb takes `--repo <path>` for the consumer checkout. Read the item id for `bots answer` from `bots inbox`, which the status mode owns.
+
+The answer stored on the item carries `surface`, which reads `terminal` from `bots answer` and the screen and `channel:<name>` from a chat transport: `channel:telegram`, `channel:slack`, `channel:signal`, `channel:whatsapp` and `channel:terminal` for the terminal transport.
 
 The grant records why the bot asked and what the answer allowed: [approval-ladder.md](approval-ladder.md) explains the ladder's rungs and the two scopes.
 

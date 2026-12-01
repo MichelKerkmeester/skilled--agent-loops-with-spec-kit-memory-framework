@@ -7,7 +7,7 @@ trigger_phrases:
   - "bots module import groups"
 importance_tier: "important"
 contextType: "implementation"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Target runtime architecture
@@ -80,8 +80,8 @@ Today's group membership is the README's file table. [SOURCE: .skilled/skills/sy
 
 No new edge closes a cycle. The edges that come closest, checked by hand:
 
-- `answer` imports `skill-proposal`, which imports `dispatch`. `answer` already imports `dispatch` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:20], and neither `skill-proposal` nor `dispatch` imports `answer`.
-- A transport imports `answer`, which imports `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:23], which imports `delivery`. `delivery` imports `channel-queue` and never a transport, so the loop through a transport does not close.
+- `answer` imports `skill-proposal`, which imports `dispatch`. `answer` already imports `dispatch` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:40], and neither `skill-proposal` nor `dispatch` imports `answer`.
+- A transport imports `answer`, which imports `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:46], which imports `delivery`. `delivery` imports `channel-queue` and never a transport, so the loop through a transport does not close.
 - `answer` imports `channel-link`, which imports only `channel`, `state-root` and `actor`.
 - `conversation` imports `dispatch` for the literal check and `definition` for the bot-exists test. Neither imports `conversation`, and `request-drain` imports `conversation` beside `runner`, which already reaches `dispatch`.
 - `definition` imports `routine`, and `routine` imports `definition` for types only, which the compiler erases.
@@ -150,9 +150,9 @@ Folder modes are 0700, the mode the state root gives every folder it makes. [SOU
 | `index/`, `status.sqlite` | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:135-140] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:249-250] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:50] |
 | `registered-roots` | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:347] |
 | Identity folders | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:117-131] |
-| Request and marker files 0600 | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:51] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:133-135] |
+| Request and marker files 0600 | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:51] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:161-164] |
 | Switch files and the `completed` kind | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/switches.ts:25] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/switches.ts:42] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"] |
-| Items and records | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:164] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:367] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:176-183] |
+| Items and records | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:323] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:500] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:176-183] |
 | Delivery claims 0600 | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:255] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:292] |
 | Approvals, installs, slots, drain backoff, agent logs, generation | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:199-255] |
 | `routines/` | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"] |
@@ -177,7 +177,7 @@ Evidence a child may read without harm lives in the Skilled tree, under its giti
     utcp.json                                   umask         007
 ```
 
-[SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:36] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:361-367] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:334-345] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1062] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Data Flow"]
+[SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:36] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:361-367] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:414-418] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1584] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Data Flow"]
 
 A worktree run also gets `<worktree>/.utcp_config.json`, the filtered config the project pin reads, restored after the child exits. That file is in the run's tree, not in either root. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Key Components"]
 
@@ -299,7 +299,7 @@ sequenceDiagram
   Tr->>Lk: resolve the chat through links.json, refuse unlinked or locked
   alt a press, or a reply that matches an open prompt
     Tr->>Ap: resolve the action id or the reply through approvals.json
-    Ap->>An: answerItem with the linked actor and the surface channel
+    Ap->>An: answerItem with the linked actor and the surface channel:<name>
   else any other text
     Tr->>Lk: mayStartFromChat, refuse an actor the roster does not name with M24, or M17 when the host has no roster
     Tr->>Qu: enqueue a run request with the provider message id as event id

@@ -48,15 +48,15 @@
       ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "runtime/tests/README.md",
+      "lib/README.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/memory.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts"
     ],
     "entities": [
       {
@@ -168,18 +168,6 @@
         "source": "derived"
       },
       {
-        "name": "memory.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/memory.ts",
-        "source": "derived"
-      },
-      {
-        "name": "runner.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -202,11 +190,23 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "A stored answer does not say whether it came from the terminal or a chat, and a memory entry does not name the run that wrote it",
     "created_at": "2026-11-29T18:41:03Z",
-    "last_save_at": "2026-11-30T22:40:28.565Z",
+    "last_save_at": "2026-12-01T00:44:55.380Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b91821ddd6e827b82ed345400ca1c9332cbf100c08c1363569571d90cca94448",
+    "source_fingerprint": "sha256:ab0abde82f70418899d161911917a494a2f8176586e6f485537c1d5420bbce69",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b138705725aa2ff82e65b4de38e3ca583832c78cb26fc6b976244cdfd2e5a1b1",
       "plan.md": "f610526a83ddf1a6796a902be18a1737c1752c8198a2aca186b4c0948a564a3a",
-      "tasks.md": "4e609a8b5479430d9b64426ec821d3d5d592987327333b2b7b8239e0433c6a76",
-      "implementation-summary.md": "006010bcae330a7145a35b246b8cf35d1dcede63fd706f485a055f88aef49883"
+      "tasks.md": "98ac06284335f5f24797e75cca3795625bd226367cd2b06f1738167cbf9764c3",
+      "implementation-summary.md": "55bf0f9373aeab3f83fd5be97eeb362870203f1737ea8120f887fd13a129ac36"
     },
     "last_active_at": null
   }
