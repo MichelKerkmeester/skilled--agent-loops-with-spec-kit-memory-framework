@@ -103,18 +103,23 @@ const LOCK_PROBE = [
 /** How many rounds two followers race in, each on a fresh world. */
 const RACE_ROUNDS = 8;
 
+/** The pid of every chain follower a case started that has not closed yet. */
+const followers = new Set<number>();
+
 /**
  * Start one chain follower for one step of one chain run, without waiting for it.
  *
  * @returns The child's exit code, its stdout and its stderr once it closed.
  */
 function startFollower(world: BotWorld, digest: string, runId: string, stepId: string, readyFile: string, startFile: string): Promise<{ code: number | null; stdout: string; stderr: string }> {
-  const args = [RACE_DRIVER, RUNTIME, world.checkoutRoot, world.stateRoot, IDENTITY, 'race', runId, stepId, digest, readyFile, startFile];
+  const args = [RACE_DRIVER, RUNTIME, world.checkoutRoot, world.stateRoot, IDENTITY, 'race', runId, stepId, digest, readyFile, startFile, String(process.pid)];
   const child = spawn(process.execPath, args, {
     cwd: world.checkoutRoot,
     env: world.env,
     stdio: ['ignore', 'pipe', 'pipe'],
   });
+  const pid = child.pid;
+  if (pid !== undefined) followers.add(pid);
   let stdout = '';
   let stderr = '';
   child.stdout.on('data', (chunk: Buffer) => {
@@ -123,8 +128,27 @@ function startFollower(world: BotWorld, digest: string, runId: string, stepId: s
   child.stderr.on('data', (chunk: Buffer) => {
     stderr += chunk.toString();
   });
-  return new Promise((done) => child.on('close', (code) => done({ code, stdout, stderr })));
+  return new Promise((done) =>
+    child.on('close', (code) => {
+      if (pid !== undefined) followers.delete(pid);
+      done({ code, stdout, stderr });
+    }),
+  );
 }
+
+// A case that ends or times out while its followers spin on the start file
+// would leave them running, so every follower still live when a case ends is
+// killed by its pid.
+afterEach(() => {
+  for (const pid of followers) {
+    try {
+      process.kill(pid, 'SIGKILL');
+    } catch {
+      // It closed between the end of the case and this hook.
+    }
+  }
+  followers.clear();
+});
 
 // ───────────────────────────────────────────────────────────────────
 // 2. WORKFLOW FILES
@@ -502,8 +526,10 @@ describe('WF-10 bounds', () => {
       const progress = readChainProgress(world.stateRoot, IDENTITY, 'race', runId);
       expect(progress?.completed).toContain('a');
       expect(progress?.completed).toContain('b');
+      // Each round deletes its own temp folders, so the file's last hook never removes eight rounds at once.
+      cleanupTemp();
     }
-  }, 120_000);
+  }, 180_000);
 
   it('gives up on a live holder after the wait', () => {
     const world = botWorld();
