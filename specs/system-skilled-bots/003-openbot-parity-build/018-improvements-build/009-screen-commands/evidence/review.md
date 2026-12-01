@@ -44,3 +44,23 @@ The narrow re-review read the fixes at `3a3a70d9488` and returned VERDICT pass w
 | Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |
 |---|---|---|---|---|---|---|
 | 3a3a70d9488 | Narrow re-review of the ten round one fixes, no finding | The ten fix tests above, each reverted again | Yes, all six code and test fixes | fable | medium | pass |
+
+## Post-merge follow-up round one
+
+The Opus high review read the hang-up follow-up at `bb678f9b3a5` and returned VERDICT revise with 1 P1 and 2 P2 and no P0. The fix itself held: the timed wait, the idle cost and the bounded test all checked out. The review is `.skilled/skills/.state/openbot-build/review-018-009-fu1-r1.md`.
+
+| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |
+|---|---|---|---|---|---|---|
+| bb678f9b3a5 | Whole-diff review of the hang-up follow-up, with 1 P1 and 2 P2 | The follow-up's pty cases, then one test per finding below | Yes | opus | high | revise |
+| dd1ef5ad360 | fu1-r1 P1: the hang-up case passed without the timed wait, because it hung up before the start-up reads landed and accepted any exit code | `hangup_the_screen_exits_when_its_terminal_hangs_up`, now with stderr off the terminal, a 1 s settle and exit code 129 | Yes. With the timed wait undone it fails at the 3 s deadline in 6 of 6 runs and leaves no `bots-ui` behind, and with the wait it passes in 6 of 6 | opus | high | pass |
+| 427b2494608 | fu1-r1 P2-1: after a hang-up the screen exited 101 through a panic in ratatui's terminal drop, not 129 | `hangup_with_stderr_on_the_terminal_still_quits_with_the_hangup_code` | Yes. The plain terminal drop fails it with exit 101 in 6 of 6 runs, and the guard passes in 6 of 6 | opus | high | pass |
+| 274188860b4 | fu1-r1 P2-2: the two app tests that run the main loop could take the signal the terminal signal test raised | None, the race is latent | Not applicable. Both tests now take the crate-level `TEST_LOCK` the signal test holds, and the lib suite passes 174 of 174 | opus | high | pass |
+
+## Post-merge follow-up round two re-review
+
+The narrow Opus high re-review read the round one fixes at `f13fcfab153` and returned VERDICT pass with one P2. AC-028 promised exit code 129 for any hang-up, but a hang-up while a start-up read reply is still in flight exits 1 in 12 of 12 runs with no settle, because the late reply fails its draw on the dead terminal. REQ-023 promises only the exit within 3 s, which holds. The coordinator chose the wording fix over a code fix.
+
+| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |
+|---|---|---|---|---|---|---|
+| f13fcfab153 | Narrow re-review of the three round one fixes, with one P2 | The round one fix tests above | Yes, as round one records for the P1 and P2-1 fixes | opus | high | pass |
+| 21216c84b5a | fu1-r2 P2: AC-028 promised code 129 for a hang-up with a read reply still in flight, which exits 1 | None, docs | Not applicable, docs. AC-028 now promises 129 only when no read reply is still in flight, limitation 4 records the exit 1 and strict validation prints `RESULT: PASSED` | opus | high | pass |

@@ -177,6 +177,21 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 2 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 3 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
 
+### Post-merge follow-up: the terminal hang-up
+
+The operator approved this follow-up after the merge, on 2026-12-01. When the terminal went away while the screen ran, the process spun at about one core and ignored SIGTERM until a SIGKILL. A closed window or tab, a dropped SSH session or a dead pty holder each did it. The input thread stayed inside crossterm 0.29's read, which never returns on a dead terminal, so it never read the signal flag the hang-up set. The main loop blocked on its channel with no timeout, so nothing else read the flag.
+
+The main loop now waits at most 250 ms for a message. On a quiet wait it takes a pending termination signal itself and handles it as a received terminate message, so the screen restores the terminal and quits. A closed channel still returns 1. REQ-023 and AC-028 record the behaviour. No citation into `app.rs` named a line the fix shifted, so none moved. After the review's round one fixes the screen also exits 129 when stderr is the hung-up terminal, because `lib.rs` drops ratatui's terminal only when showing the cursor succeeds and forgets it otherwise. Before that, ratatui's drop reported its failed cursor restore on the dead terminal and panicked, so the screen exited 101.
+
+| Task | Commit | Revert proof |
+|------|--------|--------------|
+| T-FU1 the main loop's timed wait | `7faa5bd3dd1` | Once the case waits for the start-up reads (round one P1), undoing it fails `hangup_the_screen_exits_when_its_terminal_hangs_up` at the 3 s deadline in 6 of 6 runs, and `pgrep -lx bots-ui` prints nothing after each. With it the case passes in 6 of 6. The case as first committed hung up before the start-up reads landed and accepted any exit code, so it could pass without the fix |
+| T-FU2 the hang-up case and the SIGTERM case | `f7288a48122` | The hang-up case is the proof above. The SIGTERM case passes with and without the fix, as a guard that a live signal still ends the screen with code 143 |
+| T-FU3 these records | The docs commit after `f7288a48122` | Doc only. Strict validation passes |
+| Round one P1, the hang-up case passed without the timed wait | `dd1ef5ad360` | The proof in the T-FU1 row |
+| Round one P2-1, a hang-up exited 101 through a panic in ratatui's drop | `427b2494608` | The plain drop fails `hangup_with_stderr_on_the_terminal_still_quits_with_the_hangup_code` with exit 101 in 6 of 6 runs, and the guard passes in 6 of 6 |
+| Round one P2-2, the main loop tests shared the signal flag | `274188860b4` | None, the race is latent. Both app tests that run the loop now take the crate-level `TEST_LOCK` the signal test holds |
+
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -210,6 +225,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Row filters after the review fixes, with the `ct` helper on `ef73591c701` | `io_12_` 3, `io_12_read` 1, `io_12_confirm_y` 1, `io_25_` 2, `io_25_refresh` 1, `io_25_drill` 1, `io_30_` 1, `io_33_` 3, `ui_02_` 1, `ui_07_` 1, `ui_17_` 1, `ui_09_` 1, `ui_26_` 1, `ui_27_` 2, `ui_32_` 2, `ui_20_` 2, `ui_15_` 1, `ui_18_` 1, `ui_19_` 2. `vt cli-chat.vitest.ts IO-33` prints `1`, V-012 prints nothing and the key map's approval row prints `1` |
 | Full suites after the review fixes, from the final state on `ef73591c701` | `npm test` through `suite-lock.sh` exit 0 with 64 files and 1167 tests, against 1163 at `c0aaf753bd9`. Typecheck exit 0. `cargo test` through `suite-lock.sh` with the absolute manifest path exit 0: lib 174, answer_flow 37, chat 77, cli_client 17, end_to_end 5, panes 69 with 1 ignored, pty_smoke 8 and render_keys 58, against lib 171 and render_keys 57 at `c0aaf753bd9`. `cargo fmt --check` exit 0 and `cargo clippy --locked --all-targets -- -D warnings` exit 0. The playbook validator prints `PASS` with `scenarios=58` and `violations=0`, exit 0. Both mockup pairs are byte-equal |
 | Acceptance rows and goal criteria | All 27 rows read `Met` with the evidence observed at the close, and every goal criterion is ticked. `check-goal.cjs` and strict validation are in the closing commit's proof |
+| Post-merge follow-up gates, from the final state on `f7288a48122` | `cargo fmt --check` exit 0 and `cargo clippy --locked --all-targets -- -D warnings` exit 0. `cargo test` through `suite-lock.sh` exit 0: lib 174, answer_flow 37, chat 77, cli_client 17, end_to_end 5, panes 69 with 1 ignored, pty_smoke 10 and render_keys 58, against pty_smoke 8 at `6ea1189a742`. `npm test` through `suite-lock.sh` exit 0 with 67 files and 1248 tests. The playbook validator prints `PASS` with `scenarios=58` and `violations=0`. `ct hangup_` prints `1` |
+| Follow-up round one gates, from `427b2494608` | `cargo fmt --check` exit 0 and `cargo clippy --locked --all-targets -- -D warnings` exit 0. `cargo test` through `suite-lock.sh` exit 0: lib 174, answer_flow 37, chat 77, cli_client 17, end_to_end 5, panes 69 with 1 ignored, pty_smoke 11 and render_keys 58. `npm test` through `suite-lock.sh` held: four locked runs at load 8 to 15, each taking 370 to 515 s against 177 s at the earlier pass, failed 2 to 4 tests on timeouts in `chain.vitest.ts`, `race.vitest.ts` and `isolation.vitest.ts`. Those files and the rest of the runtime and `.skilled/bin` are unchanged since `6ea1189a742`, each passes alone, and the same runtime passed 67 files and 1248 tests at `f7288a48122`. The playbook validator prints `PASS` with `scenarios=58` and `violations=0`. `ct hangup_` prints `1` |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -219,6 +236,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 1. **The Level 3 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
 2. **The W26 bound of 2 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
+3. **A dead terminal that sends no SIGHUP still spins the input thread.** The follow-up rests on the hang-up signal. A terminal that dies without one leaves crossterm's read looping, and the screen spins until a termination signal arrives, which the timed wait now honours. The thorough fix is upstream in crossterm, or a read of our own that polls the terminal with `POLLHUP` in place of crossterm's read.
+4. **A hang-up while a start-up read reply is in flight exits 1, not 129.** The late reply fails its draw on the dead terminal, so the screen quits through the draw failure before it reads the hang-up signal. It still exits within 3 s with no SIGTERM, which is what REQ-023 asks. The code 129 holds when no read reply is still in flight, and the hang-up case waits for the start-up reads for that reason.
 <!-- /ANCHOR:limitations -->
 
 ---
