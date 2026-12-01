@@ -660,7 +660,7 @@ fn palette_lists_every_binding() {
     let names: Vec<&str> = entries.iter().map(|entry| entry.command.name()).collect();
     assert_eq!(
         names,
-        ["run", "pause", "resume", "enable", "disable", "bot"]
+        ["run", "pause", "resume", "enable", "disable", "bot", "filter"]
     );
     for (index, name) in names.iter().enumerate() {
         assert!(
@@ -710,9 +710,12 @@ fn palette_filters_as_the_operator_types() {
 /// Enter runs the command the menu selected, and a menu that lists nothing runs nothing.
 #[test]
 fn palette_enter_runs_the_selected_action() {
-    // Activity names no bot and holds no item, so its menu is empty and Enter leaves it open.
+    // A menu the filter empties leaves the palette open on Enter.
     let mut state = shell(80, 24);
     press(&mut state, Key::Ctrl('p'));
+    for c in ['z', 'z', 'z'] {
+        press(&mut state, Key::Char(c));
+    }
     let effects = press(&mut state, Key::Enter);
     assert!(effects.is_empty(), "{effects:?}");
     assert!(state.palette.is_some(), "an empty menu closed on Enter");
@@ -773,12 +776,13 @@ fn palette_esc_closes() {
 /// The menu lists only the commands that run where it was opened, and names a filter that matches nothing.
 #[test]
 fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
-    // Activity names no bot and holds no item, so its menu lists no command at all.
+    // Activity names no bot and holds no item, so its menu lists the filter command alone.
     let mut state = shell(80, 24);
     press(&mut state, Key::Ctrl('p'));
     let listed = bots_tui::state::palette_listed(&state);
-    assert!(
-        listed.is_empty(),
+    assert_eq!(
+        listed.iter().map(|entry| entry.command).collect::<Vec<_>>(),
+        vec![Command::Filter],
         "the Activity menu lists commands that do not run there: {listed:?}"
     );
     let drawn = draw(&state, 80, 24).join("\n");
@@ -809,11 +813,12 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
 /// The menu panel fills the body, and its top border carries the armed position out of the matches.
 #[test]
 fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
-    // The routines menu holds the five verbs and the chat command, so the drawn window must hold six rows.
+    // The routines menu holds the five verbs, the chat command and the filter command, so the drawn
+    // window must hold seven rows.
     let mut state = with_bot_row(routines_state());
     press(&mut state, Key::Ctrl('p'));
     let matches = bots_tui::state::palette_listed(&state).len();
-    assert_eq!(matches, 6, "the Routines menu lists {matches} commands");
+    assert_eq!(matches, 7, "the Routines menu lists {matches} commands");
 
     let details: Vec<String> = bots_tui::state::palette_listed(&state)
         .into_iter()

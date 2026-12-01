@@ -460,12 +460,41 @@ fn stale_title(state: &State, pane: &Pane, last_ok_at: Option<EpochMs>) -> Strin
     }
 }
 
+/// A pane title with the tab's filter appended, so a narrowed list says why it is short.
+fn filtered_title(title: &str, filter: &str) -> String {
+    if filter.is_empty() {
+        title.to_string()
+    } else {
+        format!("{title} \u{b7} filter {}", printable(filter))
+    }
+}
+
+/// The body a pane draws when its tab's filter hides every row of a payload that landed.
+fn filter_miss_body(theme: &Theme, area: Rect, title: &str, filter: &str) -> Body {
+    let g = geometry(area);
+    let line = format!("  Nothing matches {}.", printable(filter));
+    // The detail column is the one an empty list draws, so the widened body keeps its shape.
+    let detail = vec![
+        Line::from(clip("Detail", DETAIL_WIDTH, theme.ascii)),
+        Line::from(""),
+        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, theme.ascii)),
+    ];
+    Body {
+        title: Line::from(clip(title, g.width, theme.ascii)),
+        lines: vec![Line::from(clip(&line, g.width, theme.ascii))],
+        detail,
+    }
+}
+
 /// Draws the active tab's pane into the body and returns the list lines it built.
 pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) -> usize {
+    // The three list panes draw the filtered lists, so a row the filter hides never draws beside a
+    // selection that walked past it.
+    let shown = crate::state::filtered_view(state);
     let (body, composer) = match state.active_tab {
-        Tab::Activity => (activity_pane(state, theme, area), None),
-        Tab::Inbox => (inbox_pane(state, theme, area), None),
-        Tab::Routines => (routines_pane(state, theme, area), None),
+        Tab::Activity => (activity_pane(&shown, theme, area), None),
+        Tab::Inbox => (inbox_pane(&shown, theme, area), None),
+        Tab::Routines => (routines_pane(&shown, theme, area), None),
         Tab::Chat => chat_pane(state, theme, area),
     };
     // The caret marks where typing lands, so an open overlay or palette keeps it hidden.
@@ -491,29 +520,31 @@ fn activity_pane(state: &State, theme: &Theme, area: Rect) -> Body {
     let pane = ACTIVITY;
     let kept = kept_groups(state);
     let rows: usize = kept.iter().map(|group| group.rows.len()).sum();
-    let title = format!(
-        "{} \u{b7} {} \u{b7} {}",
-        pane.name,
-        count(kept.len(), "group", "groups"),
-        count(rows, "row", "rows")
+    let filter = crate::state::tab_filter(state, Tab::Activity);
+    let title = filtered_title(
+        &format!(
+            "{} \u{b7} {} \u{b7} {}",
+            pane.name,
+            count(kept.len(), "group", "groups"),
+            count(rows, "row", "rows")
+        ),
+        filter,
     );
+    let stale = filtered_title(
+        &stale_title(state, &pane, state.activity.last_ok_at),
+        filter,
+    );
+    // A filter that keeps no row says so, so a narrowed list never reads as an empty payload.
+    let miss = !filter.is_empty() && rows == 0;
     match state.activity.pane_state() {
         PaneState::Loading => loading_body(theme, area, &pane),
         PaneState::Error => error_body(theme, area, &pane, state.activity.error.as_deref()),
+        PaneState::Empty if miss => filter_miss_body(theme, area, &title, filter),
         PaneState::Empty => activity_empty_body(theme, area, pane.name),
         PaneState::Rows => activity_body(state, theme, area, &title, &kept),
-        PaneState::Stale if rows == 0 => activity_empty_body(
-            theme,
-            area,
-            &stale_title(state, &pane, state.activity.last_ok_at),
-        ),
-        PaneState::Stale => activity_body(
-            state,
-            theme,
-            area,
-            &stale_title(state, &pane, state.activity.last_ok_at),
-            &kept,
-        ),
+        PaneState::Stale if miss => filter_miss_body(theme, area, &stale, filter),
+        PaneState::Stale if rows == 0 => activity_empty_body(theme, area, &stale),
+        PaneState::Stale => activity_body(state, theme, area, &stale, &kept),
     }
 }
 
@@ -776,23 +807,23 @@ fn inbox_pane(state: &State, theme: &Theme, area: Rect) -> Body {
         .iter()
         .filter(|item| item.state == ItemState::Expired)
         .count();
-    let title = format!("{} \u{b7} {open} open \u{b7} {expired} expired", pane.name);
+    let filter = crate::state::tab_filter(state, Tab::Inbox);
+    let title = filtered_title(
+        &format!("{} \u{b7} {open} open \u{b7} {expired} expired", pane.name),
+        filter,
+    );
+    let stale = filtered_title(&stale_title(state, &pane, state.inbox.last_ok_at), filter);
+    // A filter that keeps no item says so, so a narrowed list never reads as an empty payload.
+    let miss = !filter.is_empty() && items.is_empty();
     match state.inbox.pane_state() {
         PaneState::Loading => loading_body(theme, area, &pane),
         PaneState::Error => error_body(theme, area, &pane, state.inbox.error.as_deref()),
+        PaneState::Empty if miss => filter_miss_body(theme, area, &title, filter),
         PaneState::Empty => inbox_empty_body(theme, area, pane.name),
         PaneState::Rows => inbox_body(state, theme, area, &title),
-        PaneState::Stale if items.is_empty() => inbox_empty_body(
-            theme,
-            area,
-            &stale_title(state, &pane, state.inbox.last_ok_at),
-        ),
-        PaneState::Stale => inbox_body(
-            state,
-            theme,
-            area,
-            &stale_title(state, &pane, state.inbox.last_ok_at),
-        ),
+        PaneState::Stale if miss => filter_miss_body(theme, area, &stale, filter),
+        PaneState::Stale if items.is_empty() => inbox_empty_body(theme, area, &stale),
+        PaneState::Stale => inbox_body(state, theme, area, &stale),
     }
 }
 
@@ -1067,27 +1098,30 @@ fn routines_detail(routine: &Routine, width: usize, ascii: bool) -> Vec<Line<'st
 fn routines_pane(state: &State, theme: &Theme, area: Rect) -> Body {
     let pane = ROUTINES;
     let routines = &state.routines.rows;
-    let title = format!(
-        "{} \u{b7} {}",
-        pane.name,
-        count(routines.len(), "routine", "routines")
+    let filter = crate::state::tab_filter(state, Tab::Routines);
+    let title = filtered_title(
+        &format!(
+            "{} \u{b7} {}",
+            pane.name,
+            count(routines.len(), "routine", "routines")
+        ),
+        filter,
     );
+    let stale = filtered_title(
+        &stale_title(state, &pane, state.routines.last_ok_at),
+        filter,
+    );
+    // A filter that keeps no routine says so, so a narrowed list never reads as an empty payload.
+    let miss = !filter.is_empty() && routines.is_empty();
     match state.routines.pane_state() {
         PaneState::Loading => loading_body(theme, area, &pane),
         PaneState::Error => error_body(theme, area, &pane, state.routines.error.as_deref()),
+        PaneState::Empty if miss => filter_miss_body(theme, area, &title, filter),
         PaneState::Empty => routines_empty_body(theme, area, pane.name),
         PaneState::Rows => routines_body(state, theme, area, &title),
-        PaneState::Stale if routines.is_empty() => routines_empty_body(
-            theme,
-            area,
-            &stale_title(state, &pane, state.routines.last_ok_at),
-        ),
-        PaneState::Stale => routines_body(
-            state,
-            theme,
-            area,
-            &stale_title(state, &pane, state.routines.last_ok_at),
-        ),
+        PaneState::Stale if miss => filter_miss_body(theme, area, &stale, filter),
+        PaneState::Stale if routines.is_empty() => routines_empty_body(theme, area, &stale),
+        PaneState::Stale => routines_body(state, theme, area, &stale),
     }
 }
 

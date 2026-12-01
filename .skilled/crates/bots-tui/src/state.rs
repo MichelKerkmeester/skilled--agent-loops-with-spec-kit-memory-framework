@@ -251,6 +251,17 @@ pub enum ChatMode {
     Picking,
 }
 
+/// The row filter of each list tab, empty when that list shows every row.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct RowFilters {
+    /// The Activity tab's row filter.
+    pub activity: String,
+    /// The Inbox tab's row filter.
+    pub inbox: String,
+    /// The Routines tab's row filter.
+    pub routines: String,
+}
+
 /// Everything the reducer reads and the view draws.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct State {
@@ -286,6 +297,8 @@ pub struct State {
     pub overlay_view: OverlayView,
     /// The command palette, when open.
     pub palette: Option<Palette>,
+    /// The row filter of each list tab.
+    pub filters: RowFilters,
     /// What the status row draws, the newest failure or warning.
     pub last_error: Option<StatusLine>,
     /// Items with an answer out and no reply back yet.
@@ -582,6 +595,8 @@ pub enum Command {
     Open,
     /// Choose the named bot and show it on the Chat tab.
     Bot,
+    /// Keep the opening list's rows whose bot id contains the argument.
+    Filter,
 }
 
 /// One entry the menu draws: its command and the line beside the command's name.
@@ -720,6 +735,7 @@ impl Command {
             Command::Verb(verb) => verb.word(),
             Command::Open => "open",
             Command::Bot => "bot",
+            Command::Filter => "filter",
         }
     }
 }
@@ -1212,6 +1228,13 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
             });
         }
     }
+    // A list tab narrows its own rows, so the command is offered wherever a list draws.
+    if matches!(state.active_tab, Tab::Activity | Tab::Inbox | Tab::Routines) {
+        entries.push(MenuEntry {
+            command: Command::Filter,
+            detail: "rows whose bot id contains <text>".to_string(),
+        });
+    }
     let filter = state
         .palette
         .as_ref()
@@ -1594,6 +1617,27 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
                     state.active_tab = Tab::Chat;
                     effects
                 }
+                Command::Filter => {
+                    // The argument is everything after the command word, so a bare `filter` clears the tab.
+                    let argument = state
+                        .palette
+                        .as_ref()
+                        .and_then(|palette| palette.filter.split_once(' '))
+                        .map_or("", |(_, rest)| rest.trim())
+                        .to_string();
+                    state.palette = None;
+                    match state.active_tab {
+                        Tab::Activity => state.filters.activity = argument,
+                        Tab::Inbox => state.filters.inbox = argument,
+                        Tab::Routines => state.filters.routines = argument,
+                        Tab::Chat => {}
+                    }
+                    if let Some(surface) = state.active_tab.surface() {
+                        reconcile_selection(state, surface);
+                    }
+                    clamp_scroll(state);
+                    Vec::new()
+                }
             }
         }
         Action::PaletteConfirm => {
@@ -1891,6 +1935,39 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
     }
 }
 
+/// The row filter of one tab, empty on Chat.
+pub fn tab_filter(state: &State, tab: Tab) -> &str {
+    match tab {
+        Tab::Activity => &state.filters.activity,
+        Tab::Inbox => &state.filters.inbox,
+        Tab::Routines => &state.filters.routines,
+        Tab::Chat => "",
+    }
+}
+
+/// A copy whose three list payloads hold only the rows whose bot id contains their tab's filter, so
+/// the panes and the list keys read one list.
+pub fn filtered_view(state: &State) -> State {
+    let filters = &state.filters;
+    let mut shown = state.clone();
+    // An empty filter is contained in every bot id, so it keeps every row.
+    shown.activity.rows.retain_mut(|group| {
+        group
+            .rows
+            .retain(|row| row.bot_id.contains(&filters.activity));
+        !group.rows.is_empty()
+    });
+    shown
+        .inbox
+        .rows
+        .retain(|item| item.bot_id.contains(&filters.inbox));
+    shown
+        .routines
+        .rows
+        .retain(|routine| routine.bot_id.0.contains(&filters.routines));
+    shown
+}
+
 /// Keeps the selection when it survives a read, else falls to the nearest row.
 pub fn reconcile_selection(state: &mut State, surface: Surface) {
     match surface {
@@ -2030,8 +2107,9 @@ pub fn activity_key(group: &ActivityGroup, row: &ActivityRow) -> ActivityKey {
 
 /// The selection keys of the activity pane, in the order the pane draws its rows.
 fn activity_keys(state: &State) -> Vec<ActivityKey> {
+    let shown = filtered_view(state);
     let mut keys = Vec::new();
-    for group in state
+    for group in shown
         .activity
         .rows
         .iter()
@@ -2046,7 +2124,8 @@ fn activity_keys(state: &State) -> Vec<ActivityKey> {
 
 /// The selection keys of the inbox pane, in the order the pane draws its rows.
 fn inbox_keys(state: &State) -> Vec<ItemId> {
-    state
+    let shown = filtered_view(state);
+    shown
         .inbox
         .rows
         .iter()
@@ -2056,7 +2135,8 @@ fn inbox_keys(state: &State) -> Vec<ItemId> {
 
 /// The selection keys of the routines pane, in the order the pane draws its rows.
 fn routine_keys(state: &State) -> Vec<BotId> {
-    state
+    let shown = filtered_view(state);
+    shown
         .routines
         .rows
         .iter()
@@ -2066,9 +2146,10 @@ fn routine_keys(state: &State) -> Vec<BotId> {
 
 /// The first display line of one activity row, counting the heading line each kept group draws.
 fn activity_line(state: &State, index: usize) -> usize {
+    let shown = filtered_view(state);
     let mut line = 0;
     let mut seen = 0;
-    for group in state
+    for group in shown
         .activity
         .rows
         .iter()

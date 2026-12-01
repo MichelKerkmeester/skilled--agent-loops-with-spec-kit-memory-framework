@@ -1444,7 +1444,7 @@ mod tests {
         state.routines_view.selected = Some(crate::state::BotId("digest".to_string()));
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
         let count = crate::state::palette_listed(&state).len();
-        assert_eq!(count, 5);
+        assert_eq!(count, 6);
 
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Down));
         let palette = state.palette.as_ref().expect("the palette is open");

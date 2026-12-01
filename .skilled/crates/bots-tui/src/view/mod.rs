@@ -501,7 +501,7 @@ mod tests {
     fn palette_panel_draws_at_the_frame_position() {
         let mut state = sized(80, 24);
         state.active_tab = crate::state::Tab::Routines;
-        // A landed routine names the bot its verbs act on, so the filter has two commands to count.
+        // A landed routine names the bot its verbs act on, so the filter has three commands to count.
         state.routines.rows = vec![crate::model::Routine {
             bot_id: crate::state::BotId("digest".to_string()),
             ..crate::model::Routine::default()
@@ -513,7 +513,7 @@ mod tests {
         });
         let drawn = rows(&state, 80, 24);
         assert!(drawn[3].contains("\u{250c} Commands "), "{}", drawn[3]);
-        assert!(drawn[3].contains(" 1 of 2 \u{2510}"), "{}", drawn[3]);
+        assert!(drawn[3].contains(" 1 of 3 \u{2510}"), "{}", drawn[3]);
         assert!(drawn[4].contains("\u{2502} > r"), "{}", drawn[4]);
         assert!(
             drawn[6].contains("\u{2502} \u{203a} run      bots run -- digest"),
