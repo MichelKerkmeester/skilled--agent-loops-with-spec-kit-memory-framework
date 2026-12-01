@@ -325,6 +325,36 @@ export function approvalFile(stateRoot: string, identity: string, botId: string)
   return join(identityStatePaths(stateRoot, identity).base, 'approvals', `${segmentOrThrow('bot-id', botId)}.json`);
 }
 
+/**
+ * The sha256 digest an operator approved for one workflow file, beside the
+ * definition approvals. The drain follows a workflow's chain only while the
+ * file still hashes to it. Throws `workflow-id-invalid` on an unsafe id.
+ */
+export function workflowApprovalFile(stateRoot: string, identity: string, workflowId: string): string {
+  return join(identityStatePaths(stateRoot, identity).base, 'approvals', 'workflows', `${segmentOrThrow('workflow-id', workflowId)}.json`);
+}
+
+/**
+ * Read the sha256 digest an operator approved for one workflow file.
+ *
+ * @returns The digest, `sha256:` and 64 hex characters, or null when none was
+ *   approved or the file is unsafe, unreadable, damaged or about another workflow,
+ *   so a doubtful approval approves nothing.
+ */
+export function readWorkflowApproval(stateRoot: string, identity: string, workflowId: string): string | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(workflowApprovalFile(stateRoot, identity, workflowId), 'utf8'));
+  } catch {
+    return null;
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return null;
+  const record = parsed as Record<string, unknown>;
+  if (record.schemaVersion !== 1 || record.workflowId !== workflowId) return null;
+  const digest = record.digest;
+  return typeof digest === 'string' && /^sha256:[0-9a-f]{64}$/.test(digest) ? digest : null;
+}
+
 /** The install record of one bot. Throws `bot-id-invalid` on an unsafe id. */
 export function installFile(stateRoot: string, identity: string, botId: string): string {
   return join(identityStatePaths(stateRoot, identity).installs, `${segmentOrThrow('bot-id', botId)}.json`);
