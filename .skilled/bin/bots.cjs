@@ -1627,7 +1627,8 @@ async function listenVerb(rt, ctx, io) {
  * takes a value, so the bar holds whatever the parser would make of the same argv. A known option
  * that does take a value skips its value too, so the value is never read as one of the words. An
  * unknown option is skipped alone, because guessing that it takes a value could hide the words
- * after it.
+ * after it. A `--` ends the options the way the parser ends them, so every token after it is read
+ * as a word and a value still pending is not skipped.
  *
  * @param {string[]} argv - The arguments after the script name
  * @param {Object} env - The environment to read the bot child markers from
@@ -1637,13 +1638,18 @@ function setupBarRefusal(argv, env) {
   if (!isBotChild(env)) return null;
   const words = [];
   let skipValue = false;
+  let optionsDone = false;
   for (const token of argv) {
-    if (token === '--') break;
+    if (!optionsDone && token === '--') {
+      optionsDone = true;
+      skipValue = false;
+      continue;
+    }
     if (skipValue) {
       skipValue = false;
       continue;
     }
-    if (token.startsWith('-')) {
+    if (!optionsDone && token.startsWith('-')) {
       const name = token.slice(2);
       skipValue = token.startsWith('--') && KNOWN_OPTIONS.has(name) && !FLAG_OPTIONS.has(name);
       continue;
