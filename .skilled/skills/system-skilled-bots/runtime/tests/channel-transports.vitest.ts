@@ -3663,3 +3663,163 @@ describe('IO-27 a rewrite rebuilds the last message of a prompt sent as several'
     expect(sent.payload.message_id).toBe(602);
   }, 120_000);
 });
+
+describe('IO-38 a run thread names its own run and its first message', () => {
+  it('threads a reply under the first message of its own run when two runs share a chat', async () => {
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+
+    const runa = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      key: 'send-io38-runa',
+      channel: 'slack',
+      conversationId: 'D07ADA0001',
+      text: 'First message of run a.',
+      runId: 'run-io38-a',
+      now: new Date('2026-11-28T12:00:00.000Z'),
+    });
+    expect(runa.ok).toBe(true);
+
+    const runb = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      key: 'send-io38-runb',
+      channel: 'slack',
+      conversationId: 'D07ADA0001',
+      text: 'First message of run b.',
+      runId: 'run-io38-b',
+      now: new Date('2026-11-28T12:00:01.000Z'),
+    });
+    expect(runb.ok).toBe(true);
+
+    const wire = recordedFetch({
+      'chat.postMessage': [
+        { body: { ok: true, channel: 'D07ADA0001', ts: '1764104760.000100' } },
+        { body: { ok: true, channel: 'D07ADA0001', ts: '1764104800.000200' } },
+        { body: { ok: true, channel: 'D07ADA0001', ts: '1764104900.000300' } },
+      ],
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport } });
+    expect(entryOf(world, 'send-io38-runa').state).toBe('delivered');
+    expect(entryOf(world, 'send-io38-runb').state).toBe('delivered');
+
+    const reply = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      key: 'reply-io38-runb',
+      channel: 'slack',
+      conversationId: 'D07ADA0001',
+      text: 'A reply in run b.',
+      threadRunId: 'run-io38-b',
+      now: new Date('2026-11-28T12:00:02.000Z'),
+    });
+    expect(reply.ok).toBe(true);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport } });
+
+    // Two runs share the chat, so the reply threads under run b's own first message and not run a's.
+    const posts = wire.calls.filter((call) => call.method === 'chat.postMessage');
+    expect(posts).toHaveLength(3);
+    const third = posts[2];
+    if (third === undefined) throw new Error('the reply send never reached the wire');
+    expect(third.payload.thread_ts).toBe('1764104800.000200');
+  }, 120_000);
+
+  it("threads under the first chunk when the run's first message was split", async () => {
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+
+    const split = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      key: 'send-io38-split',
+      channel: 'slack',
+      conversationId: 'D07ADA0001',
+      text: 'a'.repeat(3900) + 'b'.repeat(200),
+      runId: 'run-io38-c',
+    });
+    expect(split.ok).toBe(true);
+
+    const wire = recordedFetch({
+      'chat.postMessage': [
+        { body: { ok: true, channel: 'D07ADA0001', ts: '1764104760.000100' } },
+        { body: { ok: true, channel: 'D07ADA0001', ts: '1764104760.000200' } },
+        { body: { ok: true, channel: 'D07ADA0001', ts: '1764104800.000300' } },
+      ],
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport } });
+    expect(entryOf(world, 'send-io38-split').state).toBe('delivered');
+
+    const reply = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      key: 'reply-io38-split',
+      channel: 'slack',
+      conversationId: 'D07ADA0001',
+      text: 'A reply in run c.',
+      threadRunId: 'run-io38-c',
+    });
+    expect(reply.ok).toBe(true);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport } });
+
+    // The run's first message went out as two chunks, so the thread starts at the first chunk and not the last.
+    const posts = wire.calls.filter((call) => call.method === 'chat.postMessage');
+    expect(posts).toHaveLength(3);
+    const third = posts[2];
+    if (third === undefined) throw new Error('the reply send never reached the wire');
+    expect(third.payload.thread_ts).toBe('1764104760.000100');
+  }, 120_000);
+
+  it('threads a reply drained on its own key', async () => {
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+
+    const first = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      key: 'send-io38-first',
+      channel: 'slack',
+      conversationId: 'D07ADA0001',
+      text: 'First message of run d.',
+      runId: 'run-io38-d',
+    });
+    expect(first.ok).toBe(true);
+
+    const wire = recordedFetch({
+      'chat.postMessage': [
+        { body: { ok: true, channel: 'D07ADA0001', ts: '1764104760.000100' } },
+        { body: { ok: true, channel: 'D07ADA0001', ts: '1764104800.000200' } },
+      ],
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport } });
+    expect(entryOf(world, 'send-io38-first').state).toBe('delivered');
+
+    const reply = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      key: 'reply-io38-only',
+      channel: 'slack',
+      conversationId: 'D07ADA0001',
+      text: 'A reply in run d.',
+      threadRunId: 'run-io38-d',
+    });
+    expect(reply.ok).toBe(true);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport }, only: 'reply-io38-only' });
+
+    // A drain of one key still reads the whole queue, so the reply finds the first message of its run.
+    const posts = wire.calls.filter((call) => call.method === 'chat.postMessage');
+    expect(posts).toHaveLength(2);
+    const second = posts[1];
+    if (second === undefined) throw new Error('the reply send never reached the wire');
+    expect(second.payload.thread_ts).toBe('1764104760.000100');
+  }, 120_000);
+});
