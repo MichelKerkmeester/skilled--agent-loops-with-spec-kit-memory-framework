@@ -14,6 +14,7 @@ use std::os::fd::{FromRawFd, OwnedFd, RawFd};
 use std::os::unix::process::CommandExt as _;
 use std::path::Path;
 use std::process::{Child, Command, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -312,6 +313,138 @@ fn find(bytes: &[u8], needle: &[u8]) -> Option<usize> {
         .position(|window| window == needle)
 }
 
+/// How many times `needle` appears in `bytes`.
+fn count(bytes: &[u8], needle: &[u8]) -> usize {
+    bytes
+        .windows(needle.len())
+        .filter(|window| *window == needle)
+        .count()
+}
+
+/// The number of bytes the terminal has written so far, so a later read holds only newer bytes.
+fn written(output: &Arc<Mutex<Vec<u8>>>) -> usize {
+    output
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .len()
+}
+
+/// A copy of the bytes the terminal wrote after `offset`.
+fn after(output: &Arc<Mutex<Vec<u8>>>, offset: usize) -> Vec<u8> {
+    let bytes = output
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    bytes.get(offset..).unwrap_or_default().to_vec()
+}
+
+/// Waits until the bytes written after `offset` hold `needle`, and returns those bytes.
+///
+/// A timeout prints everything written after `offset`, so the panic names what the terminal drew
+/// rather than only the sequence that never came.
+fn wait_bytes(
+    output: &Arc<Mutex<Vec<u8>>>,
+    offset: usize,
+    needle: &[u8],
+    limit: Duration,
+) -> Vec<u8> {
+    let started = Instant::now();
+    loop {
+        let tail = after(output, offset);
+        if find(&tail, needle).is_some() {
+            return tail;
+        }
+        let wanted = String::from_utf8_lossy(needle);
+        assert!(
+            started.elapsed() < limit,
+            "the terminal never wrote {wanted:?} within {limit:?}. Wrote:\n{}",
+            String::from_utf8_lossy(&tail)
+        );
+        std::thread::sleep(POLL);
+    }
+}
+
+/// Waits until the frame drawn from the bytes after `offset` holds `text`, and returns those bytes.
+///
+/// Only the bytes after `offset` are drawn into a frame, so a text the frame before already held
+/// never counts as this frame's text.
+fn wait_frame_after(
+    output: &Arc<Mutex<Vec<u8>>>,
+    offset: usize,
+    text: &str,
+    limit: Duration,
+) -> Vec<u8> {
+    let started = Instant::now();
+    loop {
+        let tail = after(output, offset);
+        let rows = screen(&tail);
+        if rows.iter().any(|row| row.contains(text)) {
+            return tail;
+        }
+        assert!(
+            started.elapsed() < limit,
+            "the screen never drew {text:?} within {limit:?}. Wrote:\n{}",
+            String::from_utf8_lossy(&tail)
+        );
+        std::thread::sleep(POLL);
+    }
+}
+
+/// Answers every cursor position request the screen sends, until the test asks it to stop.
+///
+/// A real terminal answers that request itself, and a pseudo-terminal leaves it to the test. The
+/// screen asks for the cursor before it clears the terminal, so an unanswered request turns its
+/// clear into an error and the next frame paints only the cells that changed.
+fn answer_cursor_requests(
+    output: &Arc<Mutex<Vec<u8>>>,
+    keys: &File,
+    stop: &Arc<AtomicBool>,
+    limit: Duration,
+) -> std::thread::JoinHandle<()> {
+    let mut writer = keys.try_clone().expect("the key writer clones");
+    let output = Arc::clone(output);
+    let stop = Arc::clone(stop);
+    std::thread::spawn(move || {
+        let started = Instant::now();
+        let mut answered = 0usize;
+        while !stop.load(Ordering::SeqCst) && started.elapsed() < limit {
+            let requests = count(&after(&output, 0), b"\x1b[6n");
+            while answered < requests {
+                if writer.write_all(b"\x1b[1;1R").is_err() || writer.flush().is_err() {
+                    return;
+                }
+                answered += 1;
+            }
+            std::thread::sleep(POLL);
+        }
+    })
+}
+
+/// Waits until the child is stopped by a signal, and returns the status it was stopped with.
+///
+/// Every wait here asks without blocking, so the child is left for the spawned guard to reap.
+fn wait_stopped(pid: libc::pid_t, limit: Duration) -> libc::c_int {
+    let started = Instant::now();
+    loop {
+        let mut status = 0;
+        // SAFETY: `status` is a live integer and `pid` is the child this test spawned, so the call
+        // writes only into `status`.
+        let waited = unsafe { libc::waitpid(pid, &mut status, libc::WUNTRACED | libc::WNOHANG) };
+        assert!(
+            waited >= 0,
+            "waiting for the screen failed: {}",
+            std::io::Error::last_os_error()
+        );
+        if waited == pid && libc::WIFSTOPPED(status) {
+            return status;
+        }
+        assert!(
+            started.elapsed() < limit,
+            "the screen was never stopped within {limit:?}"
+        );
+        std::thread::sleep(POLL);
+    }
+}
+
 /// The open items the fixture's inbox payload lists, which is the count the title names.
 fn fixture_open_items() -> usize {
     let text = std::fs::read_to_string(INBOX).expect("the fixture inbox payload is readable");
@@ -538,6 +671,84 @@ fn ui_16_the_title_names_the_waiting_count_and_exit_restores_it() {
         "the screen names itself before the first read names the count"
     );
     assert!(named < restored, "the title is restored after it is set");
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Proves Ctrl+Z stops the screen, leaves the alternate screen and draws the tab whole again on a
+/// continue.
+#[test]
+fn ui_32_ctrl_z_stops_the_screen_and_a_continue_redraws_it() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-suspend-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut session = start_screen(&dir);
+    let pid = session.running.child.id() as libc::pid_t;
+    let stop = Arc::new(AtomicBool::new(false));
+    let answering = answer_cursor_requests(
+        &session.output,
+        &session.keys,
+        &stop,
+        Duration::from_secs(30),
+    );
+
+    // The banner's count comes from the inbox read, so waiting for it proves the first frame
+    // landed.
+    wait_screen(&session.output, "pending approval", Duration::from_secs(15));
+
+    let pressed = written(&session.output);
+    press(&mut session.keys, &[0x1a]);
+    let stopped = wait_stopped(pid, Duration::from_secs(5));
+    assert!(
+        libc::WIFSTOPPED(stopped),
+        "Ctrl+Z left the screen running, status {stopped}"
+    );
+    let left = wait_bytes(
+        &session.output,
+        pressed,
+        b"\x1b[?1049l",
+        Duration::from_secs(5),
+    );
+    assert!(
+        find(&left, b"\x1b[?1049l").is_some(),
+        "the stopped screen never left the alternate screen"
+    );
+
+    let continued = written(&session.output);
+    // SAFETY: `pid` is the child this test spawned and `SIGCONT` only resumes it.
+    unsafe {
+        libc::kill(pid, libc::SIGCONT);
+    }
+    let redrawn = wait_frame_after(
+        &session.output,
+        continued,
+        "pending approval",
+        Duration::from_secs(10),
+    );
+    assert!(
+        find(&redrawn, b"\x1b[?1049h").is_some(),
+        "the continued screen never took the alternate screen again. Wrote:\n{}",
+        String::from_utf8_lossy(&redrawn)
+    );
+
+    // The first press draws the exit hint, and the second one leaves.
+    press(&mut session.keys, b"\x04");
+    std::thread::sleep(Duration::from_millis(200));
+    press(&mut session.keys, b"\x04");
+    let started = Instant::now();
+    while !session.reader.is_finished() {
+        assert!(
+            started.elapsed() < Duration::from_secs(10),
+            "the screen did not exit after Ctrl+D"
+        );
+        std::thread::sleep(POLL);
+    }
+    let _ = session.reader.join();
+    stop.store(true, Ordering::SeqCst);
+    let _ = answering.join();
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }

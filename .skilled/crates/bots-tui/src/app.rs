@@ -123,6 +123,17 @@ impl<'t, B: Backend> App<'t, B> {
                 Effect::Redraw => {
                     let _ = self.terminal.clear();
                 }
+                // The modes are off across the stop, so the terminal is cleared and the tab read
+                // again once the shell hands it back.
+                Effect::Suspend => {
+                    crate::terminal::suspend();
+                    let _ = self.terminal.clear();
+                    for effect in crate::state::refresh(&mut self.state) {
+                        if let Some(worker) = &self.worker {
+                            worker.submit(&effect);
+                        }
+                    }
+                }
                 Effect::Fetch { .. }
                 | Effect::FetchConversation { .. }
                 | Effect::Answer { .. }

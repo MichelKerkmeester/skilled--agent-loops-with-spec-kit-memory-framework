@@ -160,6 +160,8 @@ impl Worker {
             Effect::ListConversations { bot } => Job::Conversations { bot: bot.clone() },
             // The loop clears the terminal itself, so no worker ever runs this effect.
             Effect::Redraw => return,
+            // The loop stops the process itself, so no worker ever runs this effect.
+            Effect::Suspend => return,
             Effect::Quit { .. } => return,
         };
         if let Some(jobs) = &self.jobs {

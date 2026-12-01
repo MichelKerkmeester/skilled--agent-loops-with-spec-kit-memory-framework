@@ -114,6 +114,14 @@ pub const SHELL_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Main,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Main,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
         action: Action::Exit(ExitKey::CtrlD),
@@ -218,6 +226,14 @@ pub const SHELL_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Inbox,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Inbox,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
         action: Action::Exit(ExitKey::CtrlD),
@@ -314,6 +330,14 @@ pub const SHELL_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Palette,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Palette,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
         action: Action::Exit(ExitKey::CtrlD),
@@ -382,6 +406,14 @@ pub const SHELL_ROWS: &[Row] = &[
         when: &[],
         action: Action::Redraw,
         label: "Ctrl+L redraw",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
         line: FooterLine::Help,
     },
     Row {
@@ -599,6 +631,14 @@ pub const OVERLAY_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Overlay,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
         action: Action::Exit(ExitKey::CtrlD),
@@ -759,6 +799,14 @@ pub const CHAT_ROWS: &[Row] = &[
         when: &[],
         action: Action::Redraw,
         label: "Ctrl+L redraw",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
         line: FooterLine::Help,
     },
     Row {
@@ -934,6 +982,8 @@ pub enum Action {
     Refresh,
     /// Clear the terminal and draw the whole frame again, changing no state.
     Redraw,
+    /// Suspend the screen to the shell.
+    Suspend,
     /// Drill into the selected Activity or Routines row.
     Drill,
     /// Open the command palette.
@@ -1487,7 +1537,7 @@ mod tests {
                 "shell row {key:?} sits in {context:?}"
             );
         }
-        assert_eq!(SHELL_ROWS.len(), 48);
+        assert_eq!(SHELL_ROWS.len(), 52);
     }
 
     /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.
@@ -1818,7 +1868,7 @@ mod tests {
     /// Every overlay row binds in the overlay context and carries a label the footer can draw.
     #[test]
     fn overlay_bindings_carry_labels() {
-        assert_eq!(OVERLAY_ROWS.len(), 16);
+        assert_eq!(OVERLAY_ROWS.len(), 17);
         for row in OVERLAY_ROWS {
             let key = row.key;
             assert_eq!(row.context, Context::Overlay, "row {key:?}");
@@ -1855,6 +1905,7 @@ mod tests {
                 "PgUp/PgDn page",
                 "Ctrl+C close",
                 "Ctrl+L redraw",
+                "Ctrl+Z suspend",
                 "Ctrl+D exit"
             ]
         );
@@ -1951,8 +2002,8 @@ mod tests {
 
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
-    fn chat_rows_hold_twenty_rows() {
-        assert_eq!(CHAT_ROWS.len(), 20);
+    fn chat_rows_hold_twenty_one_rows() {
+        assert_eq!(CHAT_ROWS.len(), 21);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -1965,7 +2016,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            14
+            15
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS

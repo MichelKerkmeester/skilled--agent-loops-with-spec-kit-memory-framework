@@ -1712,3 +1712,29 @@ fn ui_27_too_small_binds_no_ctrl_l() {
     let effects = press(&mut state, Key::Ctrl('l'));
     assert!(effects.is_empty(), "{effects:?}");
 }
+
+/// Ctrl+Z in a chat draft asks for exactly one suspend and moves nothing, and the too-small
+/// screen binds no Ctrl+Z.
+#[test]
+fn ui_32_ctrl_z_changes_no_state() {
+    let mut chat = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    chat.chat_view.bot = Some(BotId("hello".to_string()));
+    chat.chat_view.mode = ChatMode::Typing;
+    chat.chat_view.draft = "abc".to_string();
+    let before = chat.clone();
+    let effects = press(&mut chat, Key::Ctrl('z'));
+    assert_eq!(
+        effects,
+        vec![Effect::Suspend],
+        "Ctrl+Z did not ask for exactly one suspend"
+    );
+    assert_eq!(chat, before, "Ctrl+Z moved the state");
+
+    let mut small = shell(30, 7);
+    assert!(small.too_small(), "the 30x7 state is not the too-small one");
+    let effects = press(&mut small, Key::Ctrl('z'));
+    assert!(effects.is_empty(), "{effects:?}");
+}

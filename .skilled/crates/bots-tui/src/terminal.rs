@@ -205,6 +205,46 @@ impl Drop for Guard {
     }
 }
 
+/// Stops the screen so the shell takes the terminal, and turns the modes on again on return.
+///
+/// The kernel drops `SIGTSTP` for a process group with no parent in the session, which is the case
+/// when the screen leads its own session, so such a group is stopped with `SIGSTOP` and every other
+/// group with `SIGTSTP`. A screen that installed no guard holds no mode to turn off, so it stops
+/// nothing and a test without a terminal stays up.
+pub fn suspend() {
+    let active = match ACTIVE.lock() {
+        Ok(active) => active,
+        Err(poisoned) => poisoned.into_inner(),
+    };
+    let Some((modes, _)) = active.as_ref() else {
+        return;
+    };
+    leave_all(modes.as_ref());
+    // SAFETY: both calls take no pointer and read this process's own session and group ids only.
+    let leads_session = unsafe { libc::getsid(0) == libc::getpgrp() };
+    let signal = if leads_session {
+        libc::SIGSTOP
+    } else {
+        libc::SIGTSTP
+    };
+    // SAFETY: `raise` sends this signal to this process, which installs no handler for a stop
+    // signal, so the default action stops it until the shell continues it.
+    unsafe {
+        libc::raise(signal);
+    }
+    // The shell may have changed the modes while the screen was stopped, so every mode is set
+    // again in the order the guard installs them, and one failure cannot skip the rest.
+    for mode in [
+        Mode::Raw,
+        Mode::AlternateScreen,
+        Mode::BracketedPaste,
+        Mode::CursorHidden,
+        Mode::Title,
+    ] {
+        let _ = modes.set(mode, true);
+    }
+}
+
 /// Records the signal number and returns. It writes nothing to the terminal, because a handler
 /// that wrote while the UI thread holds the output lock could deadlock.
 extern "C" fn on_signal(signal: libc::c_int) {

@@ -637,6 +637,8 @@ pub enum Effect {
     },
     /// Clear the terminal so the next frame is drawn whole.
     Redraw,
+    /// Suspend to the shell, then draw whole and read again on return.
+    Suspend,
 }
 
 /// The two scopes the screen writes.
@@ -1563,6 +1565,8 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         Action::Quit => vec![Effect::Quit { code: 0 }],
         // The loop clears the terminal on this effect, so no field of the state moves.
         Action::Redraw => vec![Effect::Redraw],
+        // The loop stops the process and reads again on return, so no field of the state moves.
+        Action::Suspend => vec![Effect::Suspend],
         Action::Exit(key) => match state.exit_hint {
             // A second exit press while the hint is drawn is the one that leaves the screen.
             Some(_) => vec![Effect::Quit { code: 0 }],
