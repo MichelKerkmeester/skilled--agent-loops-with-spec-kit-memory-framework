@@ -229,13 +229,13 @@ mod tests {
         let activity = state_on(Tab::Activity);
         assert_eq!(
             key_line(&activity, FooterLine::Two, 80),
-            "? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
+            "/ commands \u{b7} ? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
         );
 
         let inbox = state_on(Tab::Inbox);
         assert_eq!(
             key_line(&inbox, FooterLine::Two, 80),
-            "? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
+            "/ commands \u{b7} ? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
         );
 
         let palette = State {
@@ -260,7 +260,7 @@ mod tests {
         assert_eq!(line(10), "? help");
         assert_eq!(line(16), "Ctrl+D exit");
         assert_eq!(line(23), "? help \u{b7} Ctrl+D exit");
-        assert_eq!(line(33), "? help \u{b7} Ctrl+D exit");
+        assert_eq!(line(33), "/ commands \u{b7} ? help \u{b7} Ctrl+D exit");
         assert_eq!(line(34), "? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit");
     }
 

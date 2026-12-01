@@ -161,7 +161,10 @@ const SHELL_80X24: [(usize, &str); 7] = [
         22,
         "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
     ),
-    (23, "? help · b bot · Ctrl+C exit · Ctrl+D exit"),
+    (
+        23,
+        "/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit",
+    ),
 ];
 
 /// The shell bands at 120x40, the same rows at the taller size.
@@ -172,7 +175,7 @@ const SHELL_120X40: [(usize, &str); 7] = [
     (36, ""),
     (37, ""),
     (38, "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type"),
-    (39, "? help · b bot · Ctrl+C exit · Ctrl+D exit"),
+    (39, "/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit"),
 ];
 
 /// Every row of the key table draws its label in the context it binds.
@@ -406,7 +409,7 @@ fn chat_footer_draws_the_four_lines() {
             ChatMode::Main,
             None,
             "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
-            "? help · b bot · Ctrl+C exit · Ctrl+D exit",
+            "/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
@@ -948,6 +951,95 @@ fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
         "the top border does not name the empty match: {}",
         drawn[top]
     );
+}
+
+/// A slash opens the command menu on Routines, and the confirm line holds the verb until a second Enter
+/// sends it, so one stray Enter never acts on the bot.
+#[test]
+fn ui_07_slash_on_routines_pauses_only_after_a_second_enter() {
+    let mut state = routines_state();
+    press(&mut state, Key::Char('/'));
+    assert!(state.palette.is_some(), "the slash opened no command menu");
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(
+        palette.confirm,
+        Some((Verb::Pause, BotId("digest".to_string())))
+    );
+
+    let frame = draw(&state, 80, 24).join("\n");
+    for text in [
+        "/pause",
+        "confirm  Send bots pause -- digest? Nothing is sent before Enter or y.",
+        "Enter confirm · Esc back",
+    ] {
+        assert!(
+            frame.contains(text),
+            "the frame holds no {text:?}:\n{frame}"
+        );
+    }
+
+    let effects = press(&mut state, Key::Enter);
+    assert_eq!(
+        effects,
+        vec![Effect::Verb {
+            verb: Verb::Pause,
+            bot: BotId("digest".to_string()),
+        }]
+    );
+}
+
+/// A slash typed while the menu is open is filter text, so it opens no second menu and no panel.
+#[test]
+fn ui_07_slash_is_text_inside_the_menu() {
+    let mut state = routines_state();
+    press(&mut state, Key::Char('/'));
+
+    let effects = press(&mut state, Key::Char('/'));
+    assert!(effects.is_empty(), "{effects:?}");
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(palette.filter, "/");
+    assert!(state.help.is_none(), "the slash opened the help panel");
+    assert_eq!(state.active_tab, Tab::Routines);
+
+    let drawn = draw(&state, 80, 24);
+    assert!(
+        drawn.iter().any(|row| row.contains("│ //")),
+        "the filter line holds no second slash:\n{}",
+        drawn.join("\n")
+    );
+}
+
+/// A panel too short for the confirm line under its entries gives the line the whole view, so the
+/// command the next Enter sends is read whole at the floor size.
+#[test]
+fn ui_07_a_short_panel_gives_the_confirm_line_the_whole_view() {
+    let mut state = routines_state();
+    state.size = Size { cols: 24, rows: 8 };
+    press(&mut state, Key::Char('/'));
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+    press(&mut state, Key::Enter);
+
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(
+        palette.confirm,
+        Some((Verb::Pause, BotId("digest".to_string())))
+    );
+
+    let frame = draw(&state, 24, 8).join("\n");
+    for text in ["Send bots pause --", "Enter or y"] {
+        assert!(
+            frame.contains(text),
+            "the short panel drops {text:?}:\n{frame}"
+        );
+    }
 }
 
 /// A verb command waits on the confirm line, and Enter there sends exactly one verb.

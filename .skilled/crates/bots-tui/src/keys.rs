@@ -66,6 +66,14 @@ pub const SHELL_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Main,
+        key: KeyMatch::Exact(Key::Char('/')),
+        when: &[],
+        action: Action::OpenPalette,
+        label: "/ commands",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Main,
         key: KeyMatch::Exact(Key::Ctrl('p')),
         when: &[],
         action: Action::OpenPalette,
@@ -151,6 +159,14 @@ pub const SHELL_ROWS: &[Row] = &[
         action: Action::NextTab,
         label: "[ ] cycle",
         line: FooterLine::One,
+    },
+    Row {
+        context: Context::Inbox,
+        key: KeyMatch::Exact(Key::Char('/')),
+        when: &[],
+        action: Action::OpenPalette,
+        label: "/ commands",
+        line: FooterLine::Two,
     },
     Row {
         context: Context::Inbox,
@@ -692,7 +708,7 @@ pub const CHAT_ROWS: &[Row] = &[
 ];
 
 /// The SHELL_ROWS rows that come before the chat rows: the main context's tab and palette keys, ahead of its two quit keys.
-const SHELL_SPLIT: usize = 9;
+const SHELL_SPLIT: usize = 10;
 
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
@@ -1384,7 +1400,7 @@ mod tests {
                 "shell row {key:?} sits in {context:?}"
             );
         }
-        assert_eq!(SHELL_ROWS.len(), 42);
+        assert_eq!(SHELL_ROWS.len(), 44);
     }
 
     /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.

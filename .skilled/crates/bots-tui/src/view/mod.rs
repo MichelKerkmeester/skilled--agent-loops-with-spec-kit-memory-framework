@@ -18,11 +18,11 @@ pub mod tabs;
 use ratatui::layout::{Alignment, Rect};
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Clear, Padding, Paragraph};
+use ratatui::widgets::{Block, Clear, Padding, Paragraph, Wrap};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
-use crate::state::{Size, State};
+use crate::state::{BotId, Size, State, Verb};
 use crate::theme::Theme;
 use crate::Options;
 
@@ -300,10 +300,21 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
         .padding(Padding::horizontal(1))
         .style(text);
     let inner = block.inner(rect);
+    let visible = (inner.height as usize).saturating_sub(2);
+    let start = window_start(palette.selected, palette.scroll, visible);
+    let end = start.saturating_add(visible).min(entries.len());
+    // A panel too short to hold the confirm line under its entries gives the line the whole view, so
+    // the command it names is read in full before the next key sends it.
+    if let Some(confirm) = &palette.confirm {
+        if usize::from(inner.height) < end.saturating_sub(start) + 4 {
+            draw_confirm_line(frame, body, confirm, text);
+            return;
+        }
+    }
     frame.render_widget(block, rect);
 
     let mut lines = vec![
-        Line::from(format!("> {}", crate::theme::printable(&palette.filter))),
+        Line::from(format!("/{}", crate::theme::printable(&palette.filter))),
         Line::from(""),
     ];
     // A filter that matches nothing says so, so an empty panel never reads as a slow one.
@@ -316,9 +327,6 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
             text,
         ));
     }
-    let visible = (inner.height as usize).saturating_sub(2);
-    let start = window_start(palette.selected, palette.scroll, visible);
-    let end = start.saturating_add(visible).min(entries.len());
     for (i, entry) in entries.iter().enumerate().take(end).skip(start) {
         if i == palette.selected {
             // The mark sits beside the reverse video, so the selection still reads without it.
@@ -355,6 +363,25 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
         ));
     }
     frame.render_widget(Paragraph::new(lines), inner);
+}
+
+/// Draws the confirm line alone over the view a short panel covers, with no frame and no label.
+///
+/// The view is the body and the two rows under it, because a panel's own inner rows are gone at the
+/// smallest sizes and the line must still be read whole before the next key sends it.
+fn draw_confirm_line(frame: &mut Frame, body: Rect, confirm: &(Verb, BotId), style: Style) {
+    let view = Rect::new(body.x, body.y, body.width, body.height.saturating_add(2));
+    frame.render_widget(Clear, view);
+    let (verb, bot) = confirm;
+    let line = format!(
+        "Send bots {} -- {}? Nothing is sent before Enter or y.",
+        verb.word(),
+        crate::theme::printable(&bot.0)
+    );
+    frame.render_widget(
+        Paragraph::new(line).style(style).wrap(Wrap { trim: true }),
+        view,
+    );
 }
 
 /// Draws the help panel over the body, its border naming the tab and the rows it hides.
@@ -550,7 +577,7 @@ mod tests {
         let drawn = rows(&state, 80, 24);
         assert!(drawn[3].contains("\u{250c} Commands "), "{}", drawn[3]);
         assert!(drawn[3].contains(" 1 of 3 \u{2510}"), "{}", drawn[3]);
-        assert!(drawn[4].contains("\u{2502} > r"), "{}", drawn[4]);
+        assert!(drawn[4].contains("\u{2502} /r"), "{}", drawn[4]);
         assert!(
             drawn[6].contains("\u{2502} \u{203a} run      bots run -- digest"),
             "{}",
