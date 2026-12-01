@@ -98,8 +98,7 @@ describe('WF-09 clickup signed event enqueues once and dedupes', () => {
     const stored = JSON.parse(readFileSync(join(queuePaths(w.stateRoot, IDENTITY).inbox, waiting[0]), 'utf8')) as Record<string, unknown>;
     expect(stored.source).toBe('clickup');
     expect(stored.idempotencyKey).toBe('clickup:7fa3ec74-69a8-4530-a251-8a13730bd204:2800763136717140857');
-    expect(stored.prompt).toContain('task_id: 1vj37mc');
-    expect(stored.prompt).toContain('event: taskStatusUpdated');
+    expect(stored.prompt).toBe('event: taskStatusUpdated\ntask_id: 1vj37mc');
     expect(stored.workflowId).toBe('review-bot');
   });
 
