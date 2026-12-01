@@ -462,6 +462,11 @@ function tunnelKind(options: ChannelSetupOptions): TunnelKind {
 /** The detail a tunnel step records, so a later run reads the kind and the host back out of it. */
 const TUNNEL_DETAIL = /^(quick|named|own) tunnel(?: at (\S+))?$/;
 
+/** The detail a tunnel step records, so a later run reads the kind and the host back out of this text. */
+function tunnelDetail(kind: TunnelKind, hostname: string | null): string {
+  return hostname === null ? `${kind} tunnel` : `${kind} tunnel at ${hostname}`;
+}
+
 /**
  * The tunnel kind and the public host a run reads back from the record when
  * its flags name neither.
@@ -551,9 +556,12 @@ function tunnelStep(options: ChannelSetupOptions): SetupStep {
       if (kind === 'own') {
         return hostname === null
           ? { state: 'missing', detail: null }
-          : { state: 'skipped', detail: `own tunnel at ${hostname}` };
+          : { state: 'skipped', detail: tunnelDetail(kind, hostname) };
       }
-      return options.jobs.installed(id) ? { state: 'done', detail: null } : { state: 'missing', detail: null };
+      // The detail is what a later run reads the kind and the host back from, so an installed job keeps naming both.
+      return options.jobs.installed(id)
+        ? { state: 'done', detail: tunnelDetail(kind, hostname) }
+        : { state: 'missing', detail: null };
     },
     apply: async () => {
       if (kind === 'own' && hostname === null) {
@@ -589,7 +597,7 @@ function tunnelStep(options: ChannelSetupOptions): SetupStep {
       // The detail is what a later run reads the kind and the host back from, so it names both.
       return {
         state: 'done',
-        detail: hostname === null ? `${kind} tunnel` : `${kind} tunnel at ${hostname}`,
+        detail: tunnelDetail(kind, hostname),
         undo: { kind: 'job', id },
       };
     },

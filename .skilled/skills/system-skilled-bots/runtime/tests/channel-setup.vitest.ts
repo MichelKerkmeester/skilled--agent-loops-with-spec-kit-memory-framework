@@ -833,6 +833,114 @@ describe('CS-07 the handshake and the callback URL', () => {
     expect(world.fetchUrls).toEqual(['http://127.0.0.1:8787/', 'https://bots.example.com/']);
     expect(world.out).toContain('bots: whatsapp callback URL: https://bots.example.com/');
   });
+
+  it('keeps the named host through two flagless reruns', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true, true];
+
+    // The listener answers on loopback while the tunnel is not up yet, so the first run stops at the handshake.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://bots.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      if (url.startsWith('https://bots.example.com')) return new Response('bad gateway', { status: 502 });
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const first = await setupChannel(world.options);
+
+    expect(first).toMatchObject({ kind: 'failed', step: 'handshake' });
+
+    // The first flagless rerun reads the host back from the record, so it must leave that host in the record for the next one.
+    const second = await setupChannel({ ...world.options, tunnel: undefined, hostname: undefined });
+
+    expect(second).toMatchObject({ kind: 'failed', step: 'handshake' });
+
+    // The third run names no flag either, so a host the second run erased would send the handshake to loopback alone.
+    world.fetchUrls.length = 0;
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://bots.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const third = await setupChannel({ ...world.options, tunnel: undefined, hostname: undefined });
+
+    expect(third).toMatchObject({ kind: 'waiting', step: 'link' });
+    expect(world.fetchUrls).toEqual(['http://127.0.0.1:8787/', 'https://bots.example.com/']);
+    expect(world.out).toContain('bots: whatsapp callback URL: https://bots.example.com/');
+  });
+
+  it('uses a host changed on a rerun in the next flagless run', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true, true];
+
+    // The listener answers on loopback while the tunnel is not up yet, so the first run stops at the handshake.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://bots.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      if (url.startsWith('https://bots.example.com')) return new Response('bad gateway', { status: 502 });
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const first = await setupChannel(world.options);
+
+    expect(first).toMatchObject({ kind: 'failed', step: 'handshake' });
+
+    // A rerun that names a new host keeps the installed job, so the check is what carries the new host into the record.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://b.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      if (url.startsWith('https://b.example.com')) return new Response('bad gateway', { status: 502 });
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const second = await setupChannel({ ...world.options, tunnel: 'named', hostname: 'b.example.com' });
+
+    expect(second).toMatchObject({ kind: 'failed', step: 'handshake' });
+
+    // A check names no flag, so the host it reports is the one the record holds.
+    const checked = await checkChannel({ ...world.options, tunnel: undefined, hostname: undefined });
+
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    expect(checked.value.rows.find((row) => row.id === 'job:tunnel:whatsapp')).toMatchObject({
+      state: 'done',
+      detail: 'named tunnel at b.example.com',
+    });
+
+    // The next flagless run walks the host the record holds and never the one the first run named.
+    world.fetchUrls.length = 0;
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://b.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const third = await setupChannel({ ...world.options, tunnel: undefined, hostname: undefined });
+
+    expect(third).toMatchObject({ kind: 'waiting', step: 'link' });
+    expect(world.fetchUrls).toEqual(['http://127.0.0.1:8787/', 'https://b.example.com/']);
+    expect(world.out).toContain('bots: whatsapp callback URL: https://b.example.com/');
+  });
 });
 
 describe('CS-07 the tunnel plan names commands that work', () => {
