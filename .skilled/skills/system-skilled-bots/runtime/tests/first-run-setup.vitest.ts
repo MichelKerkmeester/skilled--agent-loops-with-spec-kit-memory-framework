@@ -670,6 +670,42 @@ describe('FS-07 the screen is built from source after a yes', () => {
     expect(entry?.by).toBe('found');
     expect(run.runs).toEqual([]);
   });
+
+  it('brew install rust waits for its own yes', async () => {
+    const bin = binWith('brew');
+    const tree = crateTree();
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: ['yes', 'no'],
+      skilledTree: tree,
+      pathDirs: [bin],
+    });
+
+    const outcome = await setupFirstRun(run.options);
+
+    // The install is its own question, so a declined brew leaves the tool step waiting rather than the build.
+    expect(run.runs).toEqual([]);
+    expect(run.interactive).toEqual([]);
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'tool:cargo' });
+    expect(run.confirms).toContainEqual(['brew install rust']);
+  });
+
+  it('a tree with no crate leaves nothing open once the channels are answered', async () => {
+    const checkout = readyRepo('{kind: manual}');
+    const run = world({ checkoutRoot: checkout, answers: ['yes'], replies: ['no', 'no', 'no', 'no'] });
+    await setupFirstRun(run.options);
+
+    const fresh = world({ checkoutRoot: checkout, stateRoot: run.options.stateRoot });
+    fresh.installed.add('drain');
+    const checked = await checkFirstRun(fresh.options);
+
+    // A tree with no crate can never build, so the screen must not keep the document's next command set.
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    expect(checked.value.exit).toBe(0);
+    expect(checked.value.document.next).toBeNull();
+    expect(checked.value.document.steps.find((step) => step.id === 'screen')).toMatchObject({ state: 'unavailable' });
+  });
 });
 
 describe('FS-08 one question per channel', () => {
@@ -999,5 +1035,142 @@ describe('FS-10 remove reverses only what setup did', () => {
     expect(record.ok).toBe(true);
     if (!record.ok) return;
     expect(record.value.scopes[FIRST_RUN_SCOPE]).toBeDefined();
+  });
+
+  it('remove walks the table backwards so a trim goes before the delete of the file it trims', async () => {
+    const checkout = tempRepo();
+    mkdirSync(join(checkout, 'bots', 'one'), { recursive: true });
+    writeFileSync(
+      join(checkout, 'bots', 'one', 'BOT.md'),
+      [
+        '---',
+        'id: one',
+        'trigger: {kind: git-hook}',
+        'runtime: {kind: cli-codex}',
+        'isolation: shared',
+        'delivery: local-only',
+        'version: 1.0.0.0',
+        '---',
+        'Write a short note.',
+        '',
+      ].join('\n'),
+    );
+
+    const setup = world({
+      checkoutRoot: checkout,
+      answers: ['yes', 'yes', 'yes'],
+      replies: ['no', 'no', 'no', 'no'],
+    });
+    await setupFirstRun(setup.options);
+
+    const config = JSON.parse(readConfigText(checkout)) as Record<string, unknown>;
+    expect(config.gitHookTrigger).toBe(true);
+
+    const remove = world({ checkoutRoot: checkout, stateRoot: setup.options.stateRoot, answers: ['yes'] });
+    await removeFirstRun(remove.options);
+
+    // The commit trigger edited the config the config step wrote, so the trim has to run before the delete.
+    expect(existsSync(join(checkout, 'bots', 'config.json'))).toBe(false);
+    expect(existsSync(join(checkout, 'bots', 'one', 'BOT.md'))).toBe(true);
+    expect(remove.confirms[0]).toEqual([
+      'remove gitHookTrigger from bots/config.json',
+      'bots schedule uninstall drain',
+      'delete bots/config.json',
+    ]);
+  });
+
+  it('an entry setup only found is never undone, even with an undo and files', async () => {
+    const { checkout, w } = await fullSetup();
+    const bin = binWith('brew');
+    updateSetupScope(w.options.stateRoot, w.options.identity, FIRST_RUN_SCOPE, (s) => ({
+      ...s!,
+      steps: {
+        ...s!.steps,
+        'tool:cargo': {
+          state: 'done',
+          by: 'found',
+          at: '2026-12-01T10:00:00.000Z',
+          detail: null,
+          undo: { kind: 'brew', tool: 'cargo' },
+        },
+        bot: { ...s!.steps.bot, by: 'found' },
+      },
+    }));
+
+    const remove = world({
+      checkoutRoot: checkout,
+      stateRoot: w.options.stateRoot,
+      answers: ['yes', 'yes'],
+      pathDirs: [bin],
+    });
+    await removeFirstRun(remove.options);
+
+    // A step a live check found is not setup's own, so its undo and its files are never reversed.
+    expect(remove.runs).toEqual([]);
+    expect(existsSync(join(checkout, 'bots', 'nightly-report', 'BOT.md'))).toBe(true);
+    expect(remove.confirms.flat()).not.toContain('delete bots/nightly-report/BOT.md');
+    expect(remove.confirms.flat()).not.toContain('brew uninstall rust');
+  });
+
+  it('a config edited after the plan was shown keeps the keys setup added', async () => {
+    const checkout = tempRepo();
+    writeConfig(checkout, { defaultIsolation: 'shared' });
+    const setup = world({ checkoutRoot: checkout, answers: ['yes', 'yes', 'yes'] });
+    await setupFirstRun(setup.options);
+
+    const remove = world({ checkoutRoot: checkout, stateRoot: setup.options.stateRoot, answers: ['yes'] });
+    const confirm = remove.options.io.confirm;
+    remove.options.io = {
+      ...remove.options.io,
+      confirm: async (commands) => {
+        const value = { ...(JSON.parse(readConfigText(checkout)) as Record<string, unknown>), note: 'edited' };
+        writeFileSync(join(checkout, 'bots', 'config.json'), `${JSON.stringify(value, null, 2)}\n`);
+        return confirm(commands);
+      },
+    };
+
+    await removeFirstRun(remove.options);
+
+    // The edit lands between the plan and the trim, so only the check just before the trim can catch it.
+    expect(remove.lines).toContain('bots: kept bots/config.json: it changed since setup wrote it');
+    const config = JSON.parse(readConfigText(checkout)) as Record<string, unknown>;
+    expect(config.note).toBe('edited');
+    expect(config.identity).toBe(proposedIdentity(checkout));
+  });
+
+  it('files survive a rerun, so remove still deletes what the first run wrote', async () => {
+    const { checkout, w } = await fullSetup();
+
+    const rerun = world({ checkoutRoot: checkout, stateRoot: w.options.stateRoot, answers: ['yes'] });
+    await setupFirstRun(rerun.options);
+
+    const remove = world({ checkoutRoot: checkout, stateRoot: w.options.stateRoot, answers: ['yes'] });
+    await removeFirstRun(remove.options);
+
+    // A rerun re-checks every step, so the record has to keep the files the first apply wrote.
+    expect(existsSync(join(checkout, 'bots', 'config.json'))).toBe(false);
+    expect(existsSync(join(checkout, 'bots', 'nightly-report', 'BOT.md'))).toBe(false);
+  });
+
+  it('a declined re-apply keeps the files the first apply recorded', async () => {
+    const { checkout, w } = await fullSetup();
+    const record = readSetupRecord(w.options.stateRoot, w.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    const files = record.value.scopes[FIRST_RUN_SCOPE]?.steps.config?.files;
+
+    const config = JSON.parse(readConfigText(checkout)) as Record<string, unknown>;
+    delete config.defaultIsolation;
+    writeFileSync(join(checkout, 'bots', 'config.json'), `${JSON.stringify(config, null, 2)}\n`);
+
+    const rerun = world({ checkoutRoot: checkout, stateRoot: w.options.stateRoot, answers: ['no'] });
+    const outcome = await setupFirstRun(rerun.options);
+
+    // A declined re-apply writes nothing, so the files the first apply recorded have to survive it.
+    expect(outcome).toMatchObject({ step: 'config' });
+    const after = readSetupRecord(rerun.options.stateRoot, rerun.options.identity);
+    expect(after.ok).toBe(true);
+    if (!after.ok) return;
+    expect(after.value.scopes[FIRST_RUN_SCOPE]?.steps.config?.files).toEqual(files);
   });
 });

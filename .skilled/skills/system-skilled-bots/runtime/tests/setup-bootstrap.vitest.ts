@@ -8,7 +8,7 @@
 // real tree: the fixture tree and the fake npm live in temp folders, and the
 // answer rule is the CLI's own confirmChange rather than a copy of it.
 
-import { chmodSync, mkdirSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
@@ -400,6 +400,24 @@ describe('FS-02 consent runs both npm ci calls only after yes', () => {
       resolve: missing,
     }));
     expect(inside.some((line) => line.includes('is outside this repository'))).toBe(false);
+  });
+
+  it("consent names the tree's real path when it is reached through a link", () => {
+    const tree = fixtureTree();
+    const bin = binWithNpm();
+    const hop = tempDir('bots-hop-');
+    symlinkSync(tree, join(hop, 'tree'));
+    const repo = tempDir('bots-repo-');
+    const lines = consentLines(bootstrapReport({
+      skilledTree: join(hop, 'tree'),
+      checkoutRoot: repo,
+      env: { PATH: bin },
+      nodeVersion: GOOD_NODE,
+      resolve: missing,
+    }));
+    // The install runs in the real folder, so a line naming the link would send the operator somewhere else.
+    expect(lines[0]).toContain(realpathSync(tree));
+    expect(lines.some((line) => line.includes(join(hop, 'tree')))).toBe(false);
   });
 
   it('a failed first npm ci stops before the second', async () => {
