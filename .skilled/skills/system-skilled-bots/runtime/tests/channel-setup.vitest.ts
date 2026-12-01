@@ -636,6 +636,61 @@ describe('CS-07 the handshake and the callback URL', () => {
     );
     expect(ingress).toHaveLength(1);
   });
+
+  it('sends the handshake to loopback and then through the named tunnel', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true, true];
+
+    // The listener answers the challenge on loopback and the tunnel carries the same request on the public host.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://bots.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'link' });
+    // A passing public request proves the address the provider will call reaches the listener, so it follows the local one.
+    const local = world.fetchUrls.indexOf('http://127.0.0.1:8787/');
+    expect(world.fetchUrls.indexOf('https://bots.example.com/')).toBeGreaterThan(local);
+    expect(local).toBeGreaterThanOrEqual(0);
+    expect(world.out).toContain('bots: whatsapp callback URL: https://bots.example.com/');
+
+    const setup = readSetupRecord(world.stateRoot, world.options.identity);
+    expect(setup.ok).toBe(true);
+    if (!setup.ok) return;
+    expect(setup.value.scopes[channelScope('whatsapp')]?.steps.handshake?.state).toBe('done');
+  });
+
+  it('fails the handshake when the body is not the challenge', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true, true];
+
+    // A reply that is not the challenge the run sent proves nothing about the token the listener holds.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://bots.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      return new Response('nope', { status: 200 });
+    };
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'handshake' });
+    expect(world.out.some((line) => line.startsWith('bots: whatsapp handshake failed at http://127.0.0.1:8787/'))).toBe(
+      true,
+    );
+  });
 });
 
 describe('CS-11 no secret outside the vault', () => {
