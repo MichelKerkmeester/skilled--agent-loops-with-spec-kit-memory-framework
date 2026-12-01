@@ -91,6 +91,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-025 | REQ-020 | Given the Activity tab, When `r` is pressed, Then a refresh of the visible tab is issued at once | `ct io_25_refresh` prints at least `1`. It fails today, because no `io_25_refresh` test exists Observed at the close: prints `1`, `.skilled/crates/bots-tui/tests/render_keys.rs:1291` | Met | - |
 | AC-026 | REQ-021 | Given a selected row on Activity and one on Routines, When `Enter` is pressed on each, Then the screen drills into that row | `ct io_25_drill` prints at least `1`. It fails today, because no `io_25_drill` test exists Observed at the close: prints `1`, `.skilled/crates/bots-tui/tests/render_keys.rs:1326`, `.skilled/crates/bots-tui/tests/render_keys.rs:1403` and `.skilled/crates/bots-tui/tests/render_keys.rs:1449` | Met | - |
 | AC-027 | REQ-022 | Given a menu confirm line for `pause`, When `y` is pressed while the line is shown, Then `pause -- <bot id>` is sent once | `ct io_12_confirm_y` prints at least `1`. It fails today, because no `io_12_confirm_y` test exists Observed at the close: prints `1`, `.skilled/crates/bots-tui/tests/render_keys.rs:1093` | Met | - |
+| AC-028 | REQ-023 | Given the screen drawn on a pseudo-terminal, When its terminal hangs up, Then it exits within 3 s with no SIGTERM, and a SIGTERM with the terminal open still ends it | `ct hangup_` prints at least `1` Observed at the post-merge follow-up: prints `1`, `.skilled/crates/bots-tui/tests/pty_smoke.rs:1226` and `.skilled/crates/bots-tui/tests/pty_smoke.rs:1256`. With the main loop's timed wait undone, the hang-up case fails after 3 s and no `bots-ui` process is left | Met | - |
 
 The row checks fail today, because each names code, a test or an evidence file the build has not written yet. The regression gates pass today and must still pass: the full runtime suite, the type check, the crate gate where this child has one, the playbook validator, and any child-write loop that holds only verbs that exist today.
 
@@ -125,5 +126,5 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 **Closeable:** Yes
 
-Every row reads `Met` with the evidence observed at the close. The pre-review ran on Opus high under Q049 and round one on Fable medium. Every finding is fixed in its own commit with its row in `evidence/review.md`. The Fable medium re-review of the round one fixes is next.
+Every row reads `Met` with the evidence observed at the close. The pre-review ran on Opus high under Q049 and round one on Fable medium. Every finding is fixed in its own commit with its row in `evidence/review.md`. The Fable medium re-review of the round one fixes is next. A post-merge follow-up added AC-028 for the terminal hang-up, and it reads `Met`.
 <!-- /ANCHOR:closure -->
