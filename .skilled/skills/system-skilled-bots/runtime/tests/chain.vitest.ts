@@ -418,6 +418,21 @@ describe('WF-10 bounds', () => {
       expect(progress?.completed).toContain('b');
     }
   }, 120_000);
+
+  it('queues nothing after a step parks on a question', async () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'pair', PAIR);
+    queueStepOne(world, 'evt-1');
+    const parked: DrainInput['runBot'] = async () => ({ kind: 'awaiting-decision', runId: newRunId(), recordPath: null, itemId: 'item-1' });
+
+    const drained = await drain(world, { runBot: parked, approvedWorkflowDigest: approvedOnly('pair', path) });
+    if (!drained.ok) throw new Error(drained.reason);
+    const runId = drained.value.lines[0]?.runId as string;
+
+    expect(drained.value.lines[0]?.outcome).toBe('ran');
+    expect(chainRequests(world)).toEqual([]);
+    expect(readChainProgress(world.stateRoot, IDENTITY, 'pair', runId)).toBeNull();
+  });
 });
 
 // ───────────────────────────────────────────────────────────────────
