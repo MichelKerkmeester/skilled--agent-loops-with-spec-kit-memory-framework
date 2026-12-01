@@ -1476,7 +1476,7 @@ bots · 4 bots · index 12s ago
 
 1 working · read 0s ago
 type answer · Enter send · Bksp delete · Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1521,7 +1521,7 @@ bots · 4 bots · index 12s ago
 
 1 working · read 0s ago
 type answer · Enter send · Bksp delete · Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, sending

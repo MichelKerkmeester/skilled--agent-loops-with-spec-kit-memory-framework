@@ -316,6 +316,7 @@ mod tests {
             item: InboxItem::default(),
             phase: Phase::Refused(line.to_string()),
             buffer: String::new(),
+            caret: 0,
             rerun: Some(command.to_string()),
         });
         let whole = format!("{line} Re-run: {command}");

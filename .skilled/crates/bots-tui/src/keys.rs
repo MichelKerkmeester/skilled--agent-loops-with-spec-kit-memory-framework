@@ -591,6 +591,38 @@ pub const OVERLAY_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Left),
+        when: &[When::Typing],
+        action: Action::CaretLeft,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Right),
+        when: &[When::Typing],
+        action: Action::CaretRight,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Home),
+        when: &[When::Typing],
+        action: Action::CaretHome,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::End),
+        when: &[When::Typing],
+        action: Action::CaretEnd,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Overlay,
         key: KeyMatch::Exact(Key::Enter),
         when: &[When::NotTyping, When::NotGone, When::NotSending],
         action: Action::PickRow,
@@ -1916,7 +1948,7 @@ mod tests {
     /// Every overlay row binds in the overlay context and carries a label the footer can draw.
     #[test]
     fn overlay_bindings_carry_labels() {
-        assert_eq!(OVERLAY_ROWS.len(), 17);
+        assert_eq!(OVERLAY_ROWS.len(), 21);
         for row in OVERLAY_ROWS {
             let key = row.key;
             assert_eq!(row.context, Context::Overlay, "row {key:?}");
@@ -1949,6 +1981,10 @@ mod tests {
                 "Enter send",
                 "Bksp delete",
                 "Esc close",
+                "←→ Home End move",
+                "←→ Home End move",
+                "←→ Home End move",
+                "←→ Home End move",
                 "PgUp/PgDn page",
                 "PgUp/PgDn page",
                 "Ctrl+C close",

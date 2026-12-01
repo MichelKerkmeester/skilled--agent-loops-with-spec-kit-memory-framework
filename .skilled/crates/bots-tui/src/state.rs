@@ -151,6 +151,8 @@ pub struct Overlay {
     pub phase: Phase,
     /// The typed line, kept through a refusal so a retry does not retype it.
     pub buffer: String,
+    /// The caret, a character index into the typed line from 0 to its length.
+    pub caret: usize,
     /// The command that re-runs the write, kept when the failure left the outcome unknown.
     pub rerun: Option<String>,
 }
@@ -1629,10 +1631,12 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
                 on_overlay_action(state, action)
             }
         }
-        // The typed line's caret is the chat pane's own, so one of these keys pressed elsewhere
-        // moves nothing.
+        // The prompt's typed line and the chat draft each hold a caret, so the open panel takes
+        // the key first and the chat pane takes it on every tab without one.
         Action::CaretLeft | Action::CaretRight | Action::CaretHome | Action::CaretEnd => {
-            if chat {
+            if state.overlay.is_some() {
+                on_overlay_action(state, action)
+            } else if chat {
                 on_chat_action(state, action)
             } else {
                 Vec::new()
@@ -2865,6 +2869,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                 item,
                 phase,
                 buffer: String::new(),
+                caret: 0,
                 rerun: None,
             });
             Vec::new()
@@ -2946,9 +2951,33 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                     // The buffer is kept, so a refused line comes back to be edited.
                     overlay.phase = Phase::Typing;
                 }
-                Action::TypeChar(c) if overlay.phase == Phase::Typing => overlay.buffer.push(c),
+                Action::TypeChar(c) if overlay.phase == Phase::Typing => {
+                    // The character lands at the caret, so typing into the middle of a line keeps
+                    // the tail that follows it.
+                    let at = draft_byte(&overlay.buffer, overlay.caret);
+                    overlay.buffer.insert(at, c);
+                    overlay.caret += 1;
+                }
                 Action::DeleteChar if overlay.phase == Phase::Typing => {
-                    overlay.buffer.pop();
+                    // A caret at the start of the line has nothing before it, so the key leaves the
+                    // line and the caret alone.
+                    if overlay.caret > 0 {
+                        let from = draft_byte(&overlay.buffer, overlay.caret - 1);
+                        let to = draft_byte(&overlay.buffer, overlay.caret);
+                        overlay.buffer.replace_range(from..to, "");
+                        overlay.caret -= 1;
+                    }
+                }
+                Action::CaretLeft if overlay.phase == Phase::Typing => {
+                    overlay.caret = overlay.caret.saturating_sub(1);
+                }
+                Action::CaretRight if overlay.phase == Phase::Typing => {
+                    let len = overlay.buffer.chars().count();
+                    overlay.caret = overlay.caret.saturating_add(1).min(len);
+                }
+                Action::CaretHome if overlay.phase == Phase::Typing => overlay.caret = 0,
+                Action::CaretEnd if overlay.phase == Phase::Typing => {
+                    overlay.caret = overlay.buffer.chars().count();
                 }
                 Action::SendText if overlay.phase == Phase::Typing => {
                     if !overlay.buffer.trim().is_empty() && !state.pending_answers.contains(&id) {
@@ -3145,7 +3174,7 @@ pub fn overlay_on_answered(
     state.overlay = Some(overlay);
 }
 
-/// Appends a pasted text to the typed line, and does nothing anywhere else.
+/// Inserts a pasted text at the typed line's caret, and does nothing anywhere else.
 fn overlay_on_paste(state: &mut State, text: &str) {
     let Some(overlay) = state.overlay.as_mut() else {
         return;
@@ -3153,12 +3182,17 @@ fn overlay_on_paste(state: &mut State, text: &str) {
     if overlay.phase != Phase::Typing {
         return;
     }
-    for c in text.chars() {
-        overlay.buffer.push(match c {
+    // The paste lands where the caret is, and each line break becomes one space.
+    let pasted: String = text
+        .chars()
+        .map(|c| match c {
             '\r' | '\n' => ' ',
             other => other,
-        });
-    }
+        })
+        .collect();
+    let at = draft_byte(&overlay.buffer, overlay.caret);
+    overlay.buffer.insert_str(at, &pasted);
+    overlay.caret += pasted.chars().count();
 }
 
 /// The status line a send draws when it removed hidden characters from the draft.
@@ -3759,6 +3793,7 @@ mod tests {
             item: item("x"),
             phase,
             buffer: String::new(),
+            caret: 0,
             rerun: None,
         }
     }
@@ -4588,6 +4623,7 @@ mod on_overlay_action {
             item: item("i1", ItemState::Open, &[]),
             phase,
             buffer: String::new(),
+            caret: 0,
             rerun: None,
         });
         state
@@ -4986,6 +5022,7 @@ mod on_overlay_action {
                 item: item("i1", ItemState::Open, options),
                 phase: phase.clone(),
                 buffer: buffer.to_string(),
+                caret: buffer.chars().count(),
                 rerun: None,
             });
 
@@ -5244,7 +5281,9 @@ mod on_overlay_action {
     #[test]
     fn paste_appends_only_while_typing() {
         let mut state = state_with(Phase::Typing, vec![item("i1", ItemState::Open, &[])]);
-        state.overlay.as_mut().expect("the overlay is open").buffer = "a".to_string();
+        let open = state.overlay.as_mut().expect("the overlay is open");
+        open.buffer = "a".to_string();
+        open.caret = open.buffer.chars().count();
         let effects = update(&mut state, Msg::Paste("y\nz\r".to_string()));
         assert!(effects.is_empty());
         assert_eq!(buffer_of(&state), "ay z ");
