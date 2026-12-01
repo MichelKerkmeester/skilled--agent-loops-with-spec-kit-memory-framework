@@ -175,9 +175,20 @@ fi
 if [ "$VERB" = "chat" ]; then
   CHAT_SHAPE=""
   CHAT_BOT=""
+  CHAT_CONV=""
+  CHAT_CONV_NEXT=0
   CHAT_AFTER_DASH=0
   for ARG in "$@"; do
+    # `--conversation` takes the argument after it, so that one is read here and never as a bot.
+    if [ "$CHAT_CONV_NEXT" = "1" ]; then
+      CHAT_CONV="$ARG"
+      CHAT_CONV_NEXT=0
+      continue
+    fi
     case "$ARG" in
+      --conversation)
+        CHAT_CONV_NEXT=1
+        ;;
       --transcript|--message|--list)
         CHAT_SHAPE="$ARG"
         ;;
@@ -204,6 +215,10 @@ if [ "$VERB" = "chat" ]; then
   if [ "$CHAT_SHAPE" = "--transcript" ]; then
     if [ "$SCENARIO" = "empty" ] || [ "$SCENARIO" = "chat-empty" ]; then
       cat "$PAYLOADS/chat-empty.json"
+      exit 0
+    fi
+    if [ -n "$CHAT_CONV" ] && [ "$CHAT_CONV" != "$CHAT_BOT" ]; then
+      sed "1,/conversationId/s/\"conversationId\": \"hello\"/\"conversationId\": \"$CHAT_CONV\"/" "$PAYLOADS/chat-transcript.json"
       exit 0
     fi
     if [ -n "$CHAT_STATE" ] && [ -s "$CHAT_STATE" ]; then

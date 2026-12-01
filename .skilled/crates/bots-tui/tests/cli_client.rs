@@ -14,7 +14,7 @@ use ratatui::style::Color;
 use ratatui::Terminal;
 use unicode_width::UnicodeWidthStr;
 
-use bots_tui::cli::{answer, chat_list, read, send_verb};
+use bots_tui::cli::{answer, chat_list, chat_send_in, chat_transcript_in, read, send_verb};
 use bots_tui::model::{StatusPayload, StatusRow};
 use bots_tui::state::{BotId, FailKind, Payload, Remote, Scope, Size, State, Surface, Verb};
 use bots_tui::view;
@@ -324,5 +324,49 @@ fn io_33_chat_list_for_another_bot_is_an_error() {
     assert!(
         error.line.contains("printed bot hello, not digest"),
         "{error:?}"
+    );
+}
+
+/// A named read names its conversation on the argv and keeps the transcript that conversation printed.
+#[test]
+fn io_33_a_named_transcript_passes_the_conversation() {
+    let fx = fixture("io_33_named_transcript", "ok");
+    let outcome = chat_transcript_in(
+        &fx.program,
+        &BotId("hello".to_string()),
+        "standup",
+        &AtomicBool::new(false),
+    )
+    .expect("the fixture answers a named read");
+    assert_eq!(
+        fx.logged(),
+        vec![format!(
+            "chat --transcript --json --conversation standup --repo {} -- hello",
+            fx.dir.display()
+        )]
+    );
+    match outcome.payload {
+        Payload::Chat(transcript) => assert_eq!(transcript.conversation_id, "standup"),
+        other => panic!("expected a chat payload, got {other:?}"),
+    }
+}
+
+/// A named send names its conversation on the argv, so the reply lands in the conversation it was written for.
+#[test]
+fn io_33_a_named_send_passes_the_conversation() {
+    let fx = fixture("io_33_named_send", "ok");
+    let outcome = chat_send_in(
+        &fx.program,
+        &BotId("hello".to_string()),
+        Some("standup"),
+        "hi",
+    );
+    assert!(outcome.is_ok(), "{outcome:?}");
+    let lines = fx.logged();
+    assert!(
+        lines
+            .iter()
+            .any(|line| line.starts_with("chat --message - --conversation standup --repo ")),
+        "{lines:?}"
     );
 }

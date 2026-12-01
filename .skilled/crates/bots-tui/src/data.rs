@@ -33,6 +33,15 @@ pub enum Job {
         /// The generation the read is issued at.
         generation: u64,
     },
+    /// One read of a named conversation.
+    FetchConversation {
+        /// The bot the conversation belongs to.
+        bot: BotId,
+        /// The named conversation to read.
+        conversation: String,
+        /// The generation the read is issued at.
+        generation: u64,
+    },
     /// The one write.
     Answer {
         /// The answered item.
@@ -68,6 +77,8 @@ pub struct Worker {
 pub struct ChatJob {
     /// The bot the send is addressed to.
     pub bot: BotId,
+    /// The named conversation, absent for the bot's own.
+    pub conversation: Option<String>,
     /// The trimmed draft.
     pub text: String,
 }
@@ -136,6 +147,16 @@ impl Worker {
                 bot: bot.clone(),
             },
             Effect::ChatSend { .. } => return,
+            Effect::FetchConversation {
+                bot,
+                conversation,
+                generation,
+            } => Job::FetchConversation {
+                bot: bot.clone(),
+                conversation: conversation.clone(),
+                generation: *generation,
+            },
+            Effect::ChatSendTo { .. } => return,
             Effect::ListConversations { bot } => Job::Conversations { bot: bot.clone() },
             Effect::Quit { .. } => return,
         };
@@ -236,6 +257,18 @@ fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &AtomicBool, job:
                 outcome,
             });
         }
+        Job::FetchConversation {
+            bot,
+            conversation,
+            generation,
+        } => {
+            let outcome = cli::chat_transcript_in(program, &bot, &conversation, shutting_down);
+            let _ = tx.send(Msg::Fetched {
+                surface: Surface::Chat,
+                generation,
+                outcome,
+            });
+        }
         Job::Verb { verb, bot } => {
             let outcome = cli::send_verb(program, verb, &bot, shutting_down);
             let _ = tx.send(Msg::VerbSent { verb, bot, outcome });
@@ -262,7 +295,7 @@ fn abandon(program: &Program, queue: VecDeque<Job>) {
             Job::Verb { verb, bot } => {
                 let _ = cli::send_verb_detached(program, verb, &bot);
             }
-            Job::Fetch { .. } | Job::Conversations { .. } => {}
+            Job::Fetch { .. } | Job::FetchConversation { .. } | Job::Conversations { .. } => {}
         }
     }
 }
@@ -289,6 +322,16 @@ impl ChatWorker {
         let job = match effect {
             Effect::ChatSend { bot, text } => ChatJob {
                 bot: bot.clone(),
+                conversation: None,
+                text: text.clone(),
+            },
+            Effect::ChatSendTo {
+                bot,
+                conversation,
+                text,
+            } => ChatJob {
+                bot: bot.clone(),
+                conversation: Some(conversation.clone()),
                 text: text.clone(),
             },
             _ => return,
@@ -312,7 +355,7 @@ impl ChatWorker {
 fn run_chat(program: Program, jobs: Receiver<ChatJob>, tx: Sender<Msg>) {
     let _guard = ThreadGuard::new(tx.clone(), "chat");
     while let Ok(job) = jobs.recv() {
-        let outcome = cli::chat_send(&program, &job.bot, &job.text);
+        let outcome = cli::chat_send_in(&program, &job.bot, job.conversation.as_deref(), &job.text);
         let _ = tx.send(Msg::ChatSent {
             bot: job.bot,
             text: job.text,

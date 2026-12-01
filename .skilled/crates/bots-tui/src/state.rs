@@ -211,6 +211,8 @@ pub struct ChatSending {
 pub struct ChatView {
     /// The chosen bot, which is also the conversation id.
     pub bot: Option<BotId>,
+    /// The named conversation of the chosen bot, absent for the bot's own conversation.
+    pub conversation: Option<String>,
     /// Where the pane is.
     pub mode: ChatMode,
     /// The line being written, kept across Esc and tab switches.
@@ -548,6 +550,15 @@ pub enum Effect {
         /// The generation the read is issued at.
         generation: u64,
     },
+    /// One read of a named conversation of the chosen bot.
+    FetchConversation {
+        /// The bot the conversation belongs to.
+        bot: BotId,
+        /// The named conversation to read.
+        conversation: String,
+        /// The generation the read is issued at.
+        generation: u64,
+    },
     /// The one write.
     Answer {
         /// The answered item.
@@ -568,6 +579,15 @@ pub enum Effect {
     ChatSend {
         /// The bot the send is addressed to.
         bot: BotId,
+        /// The trimmed draft.
+        text: String,
+    },
+    /// One chat send to a named conversation, run on the chat worker.
+    ChatSendTo {
+        /// The bot the conversation belongs to.
+        bot: BotId,
+        /// The named conversation the send goes to.
+        conversation: String,
         /// The trimmed draft.
         text: String,
     },
@@ -816,11 +836,7 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             let mut effects = Vec::new();
             // The first status read names the bots, so the chat pane can choose one and read it.
             if surface == Surface::Status && chat_first_choice(state) {
-                effects.extend(issue_fetch(
-                    &mut state.chat,
-                    Surface::Chat,
-                    state.chat_view.bot.clone(),
-                ));
+                effects.extend(issue_chat_fetch(state));
             }
             // A status read that ends the pending state is the first one that can filter the other
             // reads, so the panes' own reads are issued now instead of at the next poll.
@@ -834,9 +850,7 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
                         effects.extend(issue_fetch(&mut state.routines, Surface::Routines, None));
                     }
                     Tab::Chat => {
-                        if let Some(bot) = state.chat_view.bot.clone() {
-                            effects.extend(issue_fetch(&mut state.chat, Surface::Chat, Some(bot)));
-                        }
+                        effects.extend(issue_chat_fetch(state));
                     }
                     Tab::Inbox => {}
                 }
@@ -895,10 +909,8 @@ pub fn refresh(state: &mut State) -> Vec<Effect> {
                 }
             }
             Tab::Chat => {
-                if let Some(bot) = state.chat_view.bot.clone() {
-                    if let Some(effect) = issue_fetch(&mut state.chat, Surface::Chat, Some(bot)) {
-                        effects.push(effect);
-                    }
+                if let Some(effect) = issue_chat_fetch(state) {
+                    effects.push(effect);
                 }
             }
             Tab::Inbox => {}
@@ -1418,6 +1430,26 @@ fn issue_fetch<T>(remote: &mut Remote<T>, surface: Surface, bot: Option<BotId>) 
     })
 }
 
+/// Issues the chat read of the chosen conversation: the named one when the picker chose one, the
+/// bot's own otherwise.
+fn issue_chat_fetch(state: &mut State) -> Option<Effect> {
+    let bot = state.chat_view.bot.clone()?;
+    let conversation = match state.chat_view.conversation.clone() {
+        Some(conversation) => conversation,
+        None => return issue_fetch(&mut state.chat, Surface::Chat, Some(bot)),
+    };
+    if state.chat.in_flight {
+        return None;
+    }
+    state.chat.generation += 1;
+    state.chat.in_flight = true;
+    Some(Effect::FetchConversation {
+        bot,
+        conversation,
+        generation: state.chat.generation,
+    })
+}
+
 /// Keeps the answered marks a read issued after the answer can clear, and the rows they mark.
 fn keep_answered_rows(state: &mut State, generation: u64, previous: Vec<InboxItem>) {
     state
@@ -1847,6 +1879,8 @@ pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
 fn choose_chat_bot(state: &mut State, bot: BotId) -> Vec<Effect> {
     if state.chat_view.bot.as_ref() != Some(&bot) {
         state.chat_view.bot = Some(bot);
+        // A named conversation belongs to the bot it was chosen on, so another bot starts on its own.
+        state.chat_view.conversation = None;
         // The generation is kept, so a reply for the bot left behind is dropped.
         state.chat.rows = Transcript::default();
         state.chat.last_ok_at = None;
@@ -1858,9 +1892,7 @@ fn choose_chat_bot(state: &mut State, bot: BotId) -> Vec<Effect> {
         }
     }
     state.chat_view.mode = ChatMode::Main;
-    issue_fetch(&mut state.chat, Surface::Chat, state.chat_view.bot.clone())
-        .into_iter()
-        .collect()
+    issue_chat_fetch(state).into_iter().collect()
 }
 
 /// The chat pane's own actions: the transcript window, the draft and its history, the send and the bot picker.
@@ -1986,7 +2018,14 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                     removed,
                     started_at: state.now,
                 });
-                vec![Effect::ChatSend { bot, text }]
+                match state.chat_view.conversation.clone() {
+                    Some(conversation) => vec![Effect::ChatSendTo {
+                        bot,
+                        conversation,
+                        text,
+                    }],
+                    None => vec![Effect::ChatSend { bot, text }],
+                }
             }
             Action::Close => {
                 // The draft is kept, so a half-written message survives a look at another tab.
@@ -2697,9 +2736,7 @@ pub fn on_chat_sent(
                 }
             }
             if state.chat_view.bot.as_ref() == Some(&bot) {
-                issue_fetch(&mut state.chat, Surface::Chat, Some(bot))
-                    .into_iter()
-                    .collect()
+                issue_chat_fetch(state).into_iter().collect()
             } else {
                 Vec::new()
             }
@@ -5171,5 +5208,96 @@ mod conversation_tests {
         assert!(!state.chat_view.listing);
         assert!(state.chat_view.conversations.is_empty());
         assert_eq!(state.chat_view.conversations_for, None);
+    }
+}
+
+#[cfg(test)]
+mod named_conversation_tests {
+    use super::*;
+
+    /// A state on the chat tab with the hello bot chosen and one named conversation picked.
+    fn state_on_chat(conversation: Option<&str>) -> State {
+        let mut state = State {
+            size: Size { cols: 80, rows: 24 },
+            active_tab: Tab::Chat,
+            ..State::default()
+        };
+        state.chat_view.bot = Some(BotId("hello".to_string()));
+        state.chat_view.conversation = conversation.map(str::to_string);
+        state
+    }
+
+    /// The chat read one effect list carries, so a test names the read the pane issued.
+    fn chat_read(effects: &[Effect]) -> Vec<&Effect> {
+        effects
+            .iter()
+            .filter(|effect| {
+                matches!(
+                    effect,
+                    Effect::Fetch {
+                        surface: Surface::Chat,
+                        ..
+                    } | Effect::FetchConversation { .. }
+                )
+            })
+            .collect()
+    }
+
+    /// A chosen conversation is read and sent by its own name, never as the bot's own conversation.
+    #[test]
+    fn io_33_a_named_conversation_reads_and_sends_by_name() {
+        let mut state = state_on_chat(Some("standup"));
+        let effects = refresh(&mut state);
+        assert_eq!(
+            chat_read(&effects),
+            vec![&Effect::FetchConversation {
+                bot: BotId("hello".to_string()),
+                conversation: "standup".to_string(),
+                generation: 1,
+            }]
+        );
+
+        update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(state.chat_view.mode, ChatMode::Typing);
+        for c in "hi".chars() {
+            update(&mut state, Msg::Key(Key::Char(c)));
+        }
+        let effects = update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(
+            effects,
+            vec![Effect::ChatSendTo {
+                bot: BotId("hello".to_string()),
+                conversation: "standup".to_string(),
+                text: "hi".to_string(),
+            }]
+        );
+    }
+
+    /// With no name picked the chat pane reads and sends to the bot's own conversation as it did before.
+    #[test]
+    fn io_33_the_bots_own_conversation_reads_as_before() {
+        let mut state = state_on_chat(None);
+        let effects = refresh(&mut state);
+        assert_eq!(
+            chat_read(&effects),
+            vec![&Effect::Fetch {
+                surface: Surface::Chat,
+                bot: Some(BotId("hello".to_string())),
+                generation: 1,
+            }]
+        );
+
+        update(&mut state, Msg::Key(Key::Enter));
+        for c in "hi".chars() {
+            update(&mut state, Msg::Key(Key::Char(c)));
+        }
+        let effects = update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(
+            effects,
+            vec![Effect::ChatSend {
+                bot: BotId("hello".to_string()),
+                text: "hi".to_string(),
+            }]
+        );
     }
 }

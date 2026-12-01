@@ -120,6 +120,7 @@ impl<'t, B: Backend> App<'t, B> {
                     return Some(code);
                 }
                 Effect::Fetch { .. }
+                | Effect::FetchConversation { .. }
                 | Effect::Answer { .. }
                 | Effect::Verb { .. }
                 | Effect::ListConversations { .. } => {
@@ -127,7 +128,7 @@ impl<'t, B: Backend> App<'t, B> {
                         worker.submit(&effect);
                     }
                 }
-                Effect::ChatSend { .. } => {
+                Effect::ChatSend { .. } | Effect::ChatSendTo { .. } => {
                     if let Some(chat) = &self.chat {
                         chat.submit(&effect);
                     }

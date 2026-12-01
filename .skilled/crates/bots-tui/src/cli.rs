@@ -129,6 +129,21 @@ impl Program {
         argv
     }
 
+    /// The argv of a read of one named conversation of a bot. The `--` ends the options, so a bot id is never read as a flag.
+    pub fn chat_transcript_in_argv(&self, bot: &BotId, conversation: &str) -> Vec<String> {
+        let mut argv = self.leading.clone();
+        argv.push("chat".to_string());
+        argv.push("--transcript".to_string());
+        argv.push("--json".to_string());
+        argv.push("--conversation".to_string());
+        argv.push(conversation.to_string());
+        argv.push("--repo".to_string());
+        argv.push(self.repo.to_string_lossy().into_owned());
+        argv.push("--".to_string());
+        argv.push(bot.0.clone());
+        argv
+    }
+
     /// The argv of the chat conversation list read. The `--` ends the options, so a bot id is never read as a flag.
     pub fn chat_list_argv(&self, bot: &BotId) -> Vec<String> {
         let mut argv = self.leading.clone();
@@ -148,6 +163,21 @@ impl Program {
         argv.push("chat".to_string());
         argv.push("--message".to_string());
         argv.push("-".to_string());
+        argv.push("--repo".to_string());
+        argv.push(self.repo.to_string_lossy().into_owned());
+        argv.push("--".to_string());
+        argv.push(bot.0.clone());
+        argv
+    }
+
+    /// The argv of one chat send to a named conversation. `--message -` reads the text from stdin, so the draft is never in a process table.
+    pub fn chat_send_in_argv(&self, bot: &BotId, conversation: &str) -> Vec<String> {
+        let mut argv = self.leading.clone();
+        argv.push("chat".to_string());
+        argv.push("--message".to_string());
+        argv.push("-".to_string());
+        argv.push("--conversation".to_string());
+        argv.push(conversation.to_string());
         argv.push("--repo".to_string());
         argv.push(self.repo.to_string_lossy().into_owned());
         argv.push("--".to_string());
@@ -401,6 +431,29 @@ pub fn chat_transcript(
     )
 }
 
+/// Reads one named conversation of the chosen bot on the read worker, under the read deadline.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start. A read that passes its deadline or sees
+/// the quit flag set fails, and so does a child that exits non-zero or prints a transcript
+/// that does not parse or names another conversation.
+pub fn chat_transcript_in(
+    program: &Program,
+    bot: &BotId,
+    conversation: &str,
+    cancel: &AtomicBool,
+) -> Result<Read, ReadError> {
+    read_call(
+        program,
+        program.chat_transcript_in_argv(bot, conversation),
+        "chat --transcript --json",
+        "chat",
+        cancel,
+        |stdout| parse_transcript_as(conversation, stdout),
+    )
+}
+
 /// Reads one bot's conversation list on the read worker, under the read deadline.
 ///
 /// # Errors
@@ -614,7 +667,18 @@ fn without_progress(stderr: &str) -> String {
         .join("\n")
 }
 
-/// Runs one chat send and waits for it with no deadline, because a bot run lasts as long as its own bound.
+/// Runs one chat send to the bot's own conversation and waits for it with no deadline, because a bot run lasts as long as its own bound.
+///
+/// # Errors
+///
+/// Returns an error when the stderr file cannot be created or the child does not start, and
+/// when the child exits 2 or 4, which are the usage and refusal codes.
+pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, ChatError> {
+    chat_send_in(program, bot, None, text)
+}
+
+/// Runs one chat send to the bot's own conversation or to the named one the caller chose. The send
+/// is waited for with no deadline, because a bot run lasts as long as its own bound.
 ///
 /// The child leads its own process group, so a signal to the screen's group does not stop the
 /// run. Its stdout is null, because the reply is read from the transcript. The draft goes to its
@@ -625,7 +689,12 @@ fn without_progress(stderr: &str) -> String {
 ///
 /// Returns an error when the stderr file cannot be created or the child does not start, and
 /// when the child exits 2 or 4, which are the usage and refusal codes.
-pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, ChatError> {
+pub fn chat_send_in(
+    program: &Program,
+    bot: &BotId,
+    conversation: Option<&str>,
+    text: &str,
+) -> Result<ChatOk, ChatError> {
     let stderr_path = chat_stderr_path();
     let file = std::fs::OpenOptions::new()
         .write(true)
@@ -636,7 +705,12 @@ pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, C
             line: format!("bots-ui: chat send did not start: {error}"),
         })?;
 
-    let mut child = match command(program, &program.chat_send_argv(bot))
+    // Only a named send carries `--conversation`, so the bot's own conversation keeps the argv it had.
+    let argv = match conversation {
+        Some(conversation) => program.chat_send_in_argv(bot, conversation),
+        None => program.chat_send_argv(bot),
+    };
+    let mut child = match command(program, &argv)
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
         .stderr(Stdio::from(file))
@@ -737,13 +811,25 @@ pub fn parse_payload(surface: Surface, stdout: &str) -> Result<Payload, String> 
 /// version newer than this build reads. A transcript that names another conversation is an
 /// error too.
 pub fn parse_transcript(bot: &BotId, stdout: &str) -> Result<Payload, String> {
+    parse_transcript_as(&bot.0, stdout)
+}
+
+/// Parses the transcript payload of one named conversation and checks it is that conversation in
+/// a version this build reads.
+///
+/// # Errors
+///
+/// Returns an error when the stdout does not parse as a transcript or speaks a contract
+/// version newer than this build reads. A transcript that names another conversation is an
+/// error too.
+pub fn parse_transcript_as(conversation: &str, stdout: &str) -> Result<Payload, String> {
     let payload: Transcript =
         serde_json::from_str(stdout).map_err(|error| no_payload("chat --transcript", &error))?;
     check_version("chat --transcript", payload.version)?;
-    if payload.conversation_id != bot.0 {
+    if payload.conversation_id != conversation {
         return Err(format!(
             "bots-ui: chat --transcript --json printed conversation {}, not {}",
-            payload.conversation_id, bot.0
+            payload.conversation_id, conversation
         ));
     }
     Ok(Payload::Chat(payload))
