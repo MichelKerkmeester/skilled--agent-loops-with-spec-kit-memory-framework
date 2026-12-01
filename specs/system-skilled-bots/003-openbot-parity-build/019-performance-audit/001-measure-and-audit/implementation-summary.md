@@ -85,30 +85,35 @@ Not delivered yet. The close fills this section.
 
 ### Harness
 
-The harness is three files in `scratch/harness/`: `cases.json` holds the fourteen minimum cases, `measure.mjs` runs one case at a time and renders the report, and `pty-open.py` gives the screen cases their pty. No case was added beyond the minimum set.
+The harness is three files in `scratch/harness/`: `cases.json` holds sixteen cases, `measure.mjs` runs one case at a time and renders the report, and `pty-open.py` gives the screen cases their pty. The sixteen are the fourteen minimum cases plus the Slack and WhatsApp listener soaks a review asked for.
 
 | Decision | What the harness does | Why |
 |----------|-----------------------|-----|
-| Lock per run | Each run starts the holder `bash suite-lock.sh <cwd> sh -c 'echo locked; exec cat >/dev/null'`, waits for its `locked` line and ends the holder's stdin after the run | The plan's lock-holder design. A harness that dies closes the holder's stdin, `cat` ends and the lock's exit trap frees the lock |
+| Lock per run | Each run starts the holder `bash suite-lock.sh <cwd> sh -c 'echo locked; exec cat >/dev/null'` with its TMPDIR pinned to `getconf DARWIN_USER_TEMP_DIR`, waits for its `locked` line and ends the holder's stdin after the run. Every JSON line records that folder as `lockTmpdir` | The plan's lock-holder design. A harness that dies closes the holder's stdin, `cat` ends and the lock's exit trap frees the lock. The pinned TMPDIR gives every caller the same machine-wide lock |
 | Temp state | Each run gets a fresh root under `os.tmpdir()` with its own HOME, XDG_STATE_HOME, SKILLED_BOTS_STATE_ROOT and TMPDIR. The harness refuses a child whose three variables point anywhere else | Plan section 3 |
 | Child environment | Only named variables reach a child, and the working `node` comes first on PATH | The Homebrew `node` on this machine fails to load `libsimdjson`, and the stub executor broke when it ran first |
 | Own group | Every measured child starts with `detached: true`, so it leads its own session and process group. A kill targets that pid or `-pgid` only | Other units run `bots-ui` pty tests on this machine |
-| Leftover check | After a run the harness polls `pgrep -g <pgid>` for up to 2 s. Every pid still there is killed by its pid, written to `leftover` and fails the run | A killed screen's last node read can outlive the screen by milliseconds |
+| Leftover check | After a run the harness polls `pgrep -g <pgid>` for up to 2 s. Pids still there go to `leftover`, fail the run and get one SIGKILL sent to the whole group. Then `pgrep -f` on the run's unique temp root name finds any process that left the group for its own session, records it in `strays` and `leftover` and kills that pid. A `pgrep` error stops the harness instead of reading as an empty group | A killed screen's last node read can outlive the screen by milliseconds, and a detached precheck or a pty test's screen leaves the group |
+| Time budget | Every case carries `timeoutMs`. A one-shot still running at its budget gets one SIGKILL sent to its group and fails with `timeout`. After the child exits the harness waits at most 2 s for its pipes to close before the group check. A soak is capped at its soak seconds plus `timeoutMs`. SIGINT, SIGTERM and SIGHUP stop the run and an exit handler kills a group still live | A run that never ends would hold the suite lock and the machine |
 | Tree usage | `max-rss` of a one-shot case is the largest single process in its tree and `cpu` sums the tree | macOS `wait4` usage counts every descendant the child reaped: `/usr/bin/time -l` over a node child that filled 300 MB reported 352485376 bytes |
-| Screen's own usage | The screen cases take the screen's own peak RSS and CPU from `ps` every half second and keep the tree values as extras | The screen starts one short-lived node read per refresh, whose 55 MB peak hid the screen's own 4 MB |
+| Screen's own usage | The screen cases take the screen's own peak RSS and CPU from `ps` on every pump pass until the first frame and every half second after that, and keep the tree values as extras | The screen starts one short-lived node read per refresh, whose 55 MB peak hid the screen's own 4 MB. Sampling every pass at start-up keeps the start-up peak |
 | Screen start tab | The screen opens on Activity. Ready means its title reads `waiting - bots`, `ui-inbox-large` presses Alt+2 and waits for the first `perfq-` item and `ui-redraw` alternates down and up arrows on the Activity list | The screen writes each word with a cursor move before it, so only a single token is a reliable marker |
 | Queue setup | `queue-drain-10` runs `bots run manual-ok` once before it queues ten requests | A queued run uses only approved bytes. Without the manual run every request was quarantined `definition-unapproved` |
-| Secrets | The intake and Telegram secrets are stored with `--store file` | The keychain store would be a host call |
+| Secrets | The intake, Telegram, Slack and WhatsApp secrets are stored with `--store file` | The keychain store would be a host call |
 | Soak length | `--soak-seconds` defaults to 300, and only the harness checks used 20 | The baseline uses the plan's 5 minutes |
 
 ### Harness deviations
 
 | # | Deviation | Evidence |
 |---|-----------|----------|
-| 1 | `soak-listener-idle` runs the Telegram listener only, through the exported `runChannelVerb` with an injected fetch whose `getUpdates` holds each long poll for its timeout | Slack needs its socket-mode connection, Signal its daemon and WhatsApp its webhook port behind a tunnel, so 001 records them as a gap for 002 |
-| 2 | `chain-file` records the two-drain case's duration and no separate `afterEach(cleanupTemp)` duration | The Vitest JSON reporter carries no hook field, and Vitest's runner counts `afterEach` inside the case duration |
-| 3 | `idle-wakeups` reads `top -l 2 -s 5` and is mostly 0 | `top` printed 0 even for a node process with a 10 ms timer, so the column is weak evidence on this macOS |
+| 1 | `soak-listener-idle`, `soak-listener-slack` and `soak-listener-whatsapp` run the Telegram, Slack and WhatsApp listeners through the exported `runChannelVerb` with an injected fetch and a fake socket. Signal is not measured | Telegram and Slack start against recorded replies and the WhatsApp listener binds 127.0.0.1 with no network. Signal needs its daemon, so 001 records it as a gap for 002 |
+| 2 | `chain-file` records the two-drain case's duration and no separate `afterEach(cleanupTemp)` duration. The report prints the same note under `## Chain cleanup hook` in `baseline.md` | The Vitest JSON reporter carries no hook field, and Vitest's runner counts `afterEach` inside the case duration |
+| 3 | `idle-wakeups` reads `proc_pid_rusage(pid, RUSAGE_INFO_V2)` through python3 ctypes when sampling starts and ends, and reports `ri_pkg_idle_wkups` plus `ri_interrupt_wkups` per second. The `top` reading stays only as the extra `topIdleWakeups` | `top` printed 0 for a node process with a 10 ms timer. Over 10 s on 2026-12-01 the kernel counters read 178.9 per second for that timer and 0 for a 1 h timer |
 | 4 | The npm suite runs with SKILLED_BOTS_STATE_ROOT pinned to the run's temp root | Plan section 3 gives every child the three temp variables. The `failed` count shows whether that changed a test |
+
+### Test-isolation defect
+
+The smoke run of `npm-suite` reports `failed = 1`, and the baseline keeps that count and the name. The failing test is `IO-05 ui reads the skilledTree key > falls back without a config file` in `tests/cli-ui.vitest.ts`. It is a test-isolation defect and not a performance finding. With no config file the `ui` verb falls back to the worktree's own Skilled tree, finds the release `bots-ui` this unit built, passes the exit-4 refusals and returns the binary's own status, while the test expects 4. The fix is a temp `--skilled-tree` in that test. This phase is read-only on the product, so the test stays as it is.
 
 ### Deviations
 

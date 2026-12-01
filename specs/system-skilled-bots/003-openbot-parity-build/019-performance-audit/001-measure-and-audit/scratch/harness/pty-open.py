@@ -4,9 +4,16 @@
 The helper opens a pty, hands the slave to the screen as stdin, stdout and stderr and keeps the
 master. It never calls setsid and never claims the terminal, so the pty stays a plain pair of file
 descriptors. Closing the master therefore sends no hang-up signal, which is what a dead terminal
-without a hang-up looks like. One scenario runs per invocation and every result is a JSON line on
-stdout. maxRssBytes and cpuMs count the screen with every child it reaped, while screenPeakRssBytes
-and screenCpuMs count the screen alone, sampled with ps every half second.
+without a hang-up looks like. The controlling terminal is checked again once the pty is open, so the
+started line rests on a second observation and not on the first check alone. One scenario runs per
+invocation and every result is a JSON line on stdout. maxRssBytes and cpuMs count the screen with
+every child it reaped, while screenPeakRssBytes and screenCpuMs count the screen alone, sampled with
+ps on every pump pass until the first frame is drawn and every half second after that.
+cpuAfterCloseMs in the dead-tty scenario is the difference between two ps samples of the screen
+alone, so it never mixes the screen's own time with the time of the children it reaped. sighup
+reports whether the screen was ended by a hang-up, read from the status it was reaped with. The
+screen is killed and reaped on every exit path, a broken stdout included, so no run leaves it
+behind.
 """
 
 import argparse
@@ -38,6 +45,10 @@ TAIL = 64
 
 # How often the screen is sampled with ps for its own resident size and CPU time.
 SAMPLE_INTERVAL = 0.5
+
+# True until the screen has drawn its first frame, so every pump pass takes a sample and the
+# start-up peak is not missed.
+SAMPLE_EVERY_PASS = True
 
 # How long the inbox tab gets to draw its first frame.
 INBOX_TIMEOUT = 30.0
@@ -186,12 +197,12 @@ def pump(state, master, seconds, until, child):
     """Reads the master and stdin until the seconds pass or until() returns true.
 
     A seconds of None waits with no deadline, which is what the idle scenario needs. The screen is
-    sampled with ps every half second, so its own resident size and CPU time are known while the
-    pump is the only thing running.
+    sampled with ps on every pass until its first frame is drawn and every half second after that,
+    so its own resident size and CPU time are known while the pump is the only thing running.
     """
     deadline = None if seconds is None else time.monotonic() + seconds
     while True:
-        sample_screen(child)
+        sample_screen(child, force=SAMPLE_EVERY_PASS)
         if until is not None and until():
             return True
         if deadline is None:
@@ -292,7 +303,8 @@ def sample_screen(child, force=False):
         return
     rss_bytes, cpu_ms = sample
     screen_peak_rss_bytes = max(screen_peak_rss_bytes, rss_bytes)
-    screen_cpu_ms = cpu_ms
+    # CPU time never goes down, and ps reads 0 for a screen that exited but is not yet reaped.
+    screen_cpu_ms = cpu_ms if screen_cpu_ms is None else max(screen_cpu_ms, cpu_ms)
 
 
 def scenario_idle(state, master, args, result, t0, child):
@@ -303,6 +315,7 @@ def scenario_idle(state, master, args, result, t0, child):
 
 def scenario_inbox(state, master, args, result, t0, child):
     """Switches to the inbox tab and times the first frame that names an item."""
+    global SAMPLE_EVERY_PASS
     try:
         os.write(master, b'\x1b2')
     except OSError:
@@ -317,6 +330,7 @@ def scenario_inbox(state, master, args, result, t0, child):
     if not hit:
         result.reason = 'no-inbox-frame'
         return master
+    SAMPLE_EVERY_PASS = False
     result.first_frame_ms = int((time.monotonic() - t0) * 1000)
     pump(state, master, args.hold, lambda: stopped(state), child)
     if stopped(state):
@@ -361,14 +375,15 @@ def scenario_dead_tty(state, master, args, result, t0, child):
     if stopped(state):
         result.reason = 'stopped'
         return master
-    cpu_at_close = ps_cpu_ms(child.pid)
+    sample_screen(child, force=True)
+    cpu_at_close = screen_cpu_ms
     os.close(master)
     master = None
     state.master_gone = True
     closed = time.monotonic()
     deadline = closed + args.after
     while time.monotonic() < deadline:
-        sample_screen(child)
+        sample_screen(child, force=True)
         if stopped(state):
             result.reason = 'stopped'
             return master
@@ -383,9 +398,8 @@ def scenario_dead_tty(state, master, args, result, t0, child):
             child.sync_returncode()
             result.exited = True
             result.exit_after_s = round(time.monotonic() - closed, 3)
-            if cpu_at_close is not None and rusage is not None:
-                result.cpu_after_close_ms = round(
-                    ((rusage.ru_utime + rusage.ru_stime) * 1000.0) - cpu_at_close, 3)
+            if cpu_at_close is not None and screen_cpu_ms is not None:
+                result.cpu_after_close_ms = round(screen_cpu_ms - cpu_at_close, 3)
             result.exit_signal = os.WTERMSIG(status) if os.WIFSIGNALED(status) else None
             return master
         time.sleep(POLL)
@@ -409,7 +423,10 @@ SCENARIOS = {
 def finish(child, result, master):
     """Kills and reaps the screen if it is still running, then prints the done line."""
     sample_screen(child, force=True)
-    _status, rusage = child.kill_and_reap()
+    status, rusage = child.kill_and_reap()
+    # The dead-tty scenario watches the screen exit itself, so its own reading of the signal stands.
+    if result.exited is None:
+        result.exit_signal = os.WTERMSIG(status) if os.WIFSIGNALED(status) else None
     if master is not None:
         try:
             os.close(master)
@@ -422,7 +439,7 @@ def finish(child, result, master):
         'scenario': result.scenario,
         'pid': child.pid,
         'ctty': 'none',
-        'sighup': False,
+        'sighup': result.exit_signal == signal.SIGHUP,
         'reason': result.reason,
         'readyMs': result.ready_ms,
         'firstFrameMs': result.first_frame_ms,
@@ -441,13 +458,22 @@ def finish(child, result, master):
 
 def run(args):
     """Checks the controlling terminal, starts the screen and runs the scenario."""
-    global CHILD
+    global CHILD, SAMPLE_EVERY_PASS
+    SAMPLE_EVERY_PASS = True
     reason = ctty_reason()
     if reason is not None:
         emit({'event': 'error', 'reason': reason})
         return 3
 
     master, slave = open_pty()
+    # The started line claims no controlling terminal, so the claim is checked once the pty exists.
+    reason = ctty_reason()
+    if reason is not None:
+        emit({'event': 'error', 'reason': reason})
+        os.close(master)
+        os.close(slave)
+        return 3
+
     state = Screen()
     t0 = time.monotonic()
     process = subprocess.Popen(args.screen, stdin=slave, stdout=slave, stderr=slave,
@@ -463,6 +489,9 @@ def run(args):
     result.ready_ms = int((time.monotonic() - t0) * 1000)
     emit({'event': 'ready', 'readyMs': result.ready_ms})
     sample_screen(CHILD)
+    # The inbox scenario keeps sampling every pass until its first frame names an item.
+    if args.scenario != 'inbox':
+        SAMPLE_EVERY_PASS = False
 
     state.stdin_open_at_start = not state.stdin_closed
     master = SCENARIOS[args.scenario](state, master, args, result, t0, CHILD)
@@ -509,6 +538,10 @@ def main(argv):
         if CHILD is not None:
             CHILD.kill_and_reap()
         return 5
+    finally:
+        # A broken stdout or any other error must not leave the screen running behind the caller.
+        if CHILD is not None and CHILD.reaped is None:
+            CHILD.kill_and_reap()
 
 
 if __name__ == '__main__':

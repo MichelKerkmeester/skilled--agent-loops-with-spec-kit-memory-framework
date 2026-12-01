@@ -36,6 +36,16 @@ const HEAD = gitText(['-C', WT, 'rev-parse', '--short=11', 'HEAD']);
 const RUNTIME = join(WT, '.skilled', 'skills', 'system-skilled-bots', 'runtime');
 const BOTS = join(WT, '.skilled', 'bin', 'bots.cjs');
 const LOCK = '/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh';
+
+// The lock lives in the machine's own temp folder, so every harness run takes
+// the same lock whatever TMPDIR its caller happened to have.
+function getconfText(name) {
+  const result = spawnSync('getconf', [name], { encoding: 'utf8' });
+  if (result.status !== 0) refuse(`getconf ${name} failed: ${(result.stderr || '').trim()}`);
+  return result.stdout.trim();
+}
+
+const LOCK_TMPDIR = getconfText('DARWIN_USER_TEMP_DIR');
 const SCREEN_BIN = join(WT, '.skilled', 'crates', 'bots-tui', 'target', 'release', 'bots-ui');
 const SCREEN_FIXTURE = join(WT, '.skilled', 'crates', 'bots-tui', 'tests', 'fixtures', 'bots');
 const STUB_DIR = join(RUNTIME, 'tests', 'fixtures', 'stub-executor');
@@ -99,8 +109,8 @@ function printableCommand(kase) {
 // suite lock and never touches a temp root.
 
 const USAGE = [
-  'usage: node measure.mjs --case <id> --runs <n> [--out <dir>] [--name <name>] [--soak-seconds <s>]',
-  'usage: node measure.mjs --report [--out <dir>] [--name <name>]',
+  'usage: node measure.mjs --case <id> --runs <n> [--out <dir>] [--name <name>] [--soak-seconds <s>] [--cases <path>]',
+  'usage: node measure.mjs --report [--out <dir>] [--name <name>] [--cases <path>]',
 ];
 
 function usage(message) {
@@ -122,14 +132,21 @@ function soakSeconds(raw) {
 }
 
 function parseArgs(argv) {
-  const opts = { caseId: null, runs: null, out: null, name: null, soakSeconds: null, report: false };
+  const opts = { caseId: null, runs: null, out: null, name: null, soakSeconds: null, cases: null, report: false };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (arg === '--report') {
       opts.report = true;
       continue;
     }
-    if (arg !== '--case' && arg !== '--runs' && arg !== '--out' && arg !== '--name' && arg !== '--soak-seconds') {
+    if (
+      arg !== '--case' &&
+      arg !== '--runs' &&
+      arg !== '--out' &&
+      arg !== '--name' &&
+      arg !== '--soak-seconds' &&
+      arg !== '--cases'
+    ) {
       usage(`unknown option ${arg}`);
     }
     const value = argv[index + 1];
@@ -139,10 +156,12 @@ function parseArgs(argv) {
     else if (arg === '--runs') opts.runs = value;
     else if (arg === '--out') opts.out = value;
     else if (arg === '--name') opts.name = value;
+    else if (arg === '--cases') opts.cases = value;
     else opts.soakSeconds = value;
   }
   opts.out = opts.out === null ? resolve(HARNESS, '..') : resolve(opts.out);
   opts.name = opts.name === null ? 'baseline' : opts.name;
+  opts.cases = opts.cases === null ? join(HARNESS, 'cases.json') : resolve(opts.cases);
   opts.soakSeconds = soakSeconds(opts.soakSeconds);
   if (opts.report) return opts;
   if (opts.caseId === null) usage('--case is required unless --report is given');
@@ -153,8 +172,10 @@ function parseArgs(argv) {
   return opts;
 }
 
-function readCases() {
-  return JSON.parse(readFileSync(join(HARNESS, 'cases.json'), 'utf8'));
+// The case table is a path rather than a fixed file, so the harness can be
+// checked against a table of test cases without touching the real one.
+function readCases(opts) {
+  return JSON.parse(readFileSync(opts.cases, 'utf8'));
 }
 
 async function main() {
@@ -165,7 +186,7 @@ async function main() {
     renderReport(opts);
     return;
   }
-  const kase = readCases().find((entry) => entry.id === opts.caseId);
+  const kase = readCases(opts).find((entry) => entry.id === opts.caseId);
   if (kase === undefined) usage(`unknown case ${opts.caseId}`);
   preflight(kase);
   process.exitCode = await runCase(kase, opts);
@@ -329,12 +350,15 @@ function assertTempEnv(env) {
 
 // ── Section 3.3: the suite lock ─────────────────────────────────────────────
 // The lock script frees the lock from its exit trap, so the holder is a child
-// whose stdin the harness closes rather than a pid the harness kills.
+// whose stdin the harness closes rather than a pid the harness kills. The
+// holder's TMPDIR is pinned to the machine's own temp folder, so a caller's
+// TMPDIR cannot put the lock where another run would not look for it.
 
 async function takeLock(ctx) {
   const started = Date.now();
   const holder = spawn('bash', [LOCK, process.cwd(), 'sh', '-c', 'echo locked; exec cat >/dev/null'], {
     stdio: ['pipe', 'pipe', 'inherit'],
+    env: { ...process.env, TMPDIR: LOCK_TMPDIR },
   });
   const grace = setTimeout(() => {
     process.stderr.write('waiting for the suite lock\n');
@@ -421,6 +445,22 @@ function readRusage(file) {
   return { user: Number(cpu[2]), sys: Number(cpu[3]), rssBytes: Number(rss[1]) };
 }
 
+// A case that never ends would hold the suite lock and the machine for as long
+// as it runs, so every child is killed by its own group when its budget passes.
+function startBudget(ms, onFire) {
+  let stopped = false;
+  const timer = setTimeout(() => {
+    if (stopped) return;
+    onFire();
+  }, ms);
+  return {
+    stop() {
+      stopped = true;
+      clearTimeout(timer);
+    },
+  };
+}
+
 async function runOneShot(ctx) {
   if (ctx.case.check === 'pty-done') return runScreenOneShot(ctx);
   const argv = caseArgv(ctx);
@@ -450,9 +490,19 @@ async function runOneShot(ctx) {
   CURRENT.result = result;
   const out = collect(child.stdout, 64 * 1024 * 1024);
   const err = collect(child.stderr, 64 * 1024 * 1024);
+  const budget = startBudget(ctx.case.timeoutMs, () => {
+    if (result.exit !== null || result.signal !== null) return;
+    killGroup(result.pgid);
+    ctx.failure = 'timeout';
+    ctx.extras.timedOut = true;
+  });
+  let groupChecked = false;
   try {
     const exited = new Promise((done, fail) => {
-      child.once('exit', (code, signal) => done({ code, signal }));
+      child.once('exit', (code, signal) => {
+        budget.stop();
+        done({ code, signal });
+      });
       child.once('error', fail);
     });
     const closed = new Promise((done) => child.once('close', done));
@@ -460,7 +510,8 @@ async function runOneShot(ctx) {
     result.wallMs = Number(process.hrtime.bigint() - started) / 1e6;
     result.exit = code;
     result.signal = signal;
-    await closed;
+    await settleClose(ctx, closed);
+    groupChecked = true;
     result.stdout = out.text;
     result.stderr = err.text;
     if (ctx.failure === null) {
@@ -474,7 +525,8 @@ async function runOneShot(ctx) {
       }
     }
   } finally {
-    await checkGroup(ctx);
+    budget.stop();
+    if (!groupChecked) await checkGroup(ctx);
   }
 }
 
@@ -482,24 +534,53 @@ async function runOneShot(ctx) {
 // A leftover process would keep spending the machine after the measurement
 // ends, so a run that leaves one is a failed run, not a slow one.
 
+const CLOSE_GRACE_MS = 2000;
+
+// A descendant can inherit the child's stdout and hold the pipe open after the
+// child is gone, so close is given a short grace, then the group check kills
+// whatever still holds the pipe, and only then is close awaited.
+async function settleClose(ctx, closed) {
+  let timer = null;
+  const grace = new Promise((done) => {
+    timer = setTimeout(done, CLOSE_GRACE_MS);
+  });
+  await Promise.race([closed, grace]);
+  clearTimeout(timer);
+  await checkGroup(ctx);
+  await closed;
+}
+
+// One signal to the run's own group reaches the child and every descendant it
+// left in that group, so no single pid is ever signalled here. The run root is
+// swept afterwards, because a child that made its own session left the group.
 async function checkGroup(ctx) {
   const result = ctx.result;
   if (result === null || result.pgid === null) return;
   const leftover = [];
   const stuck = await pollGroup(result.pgid, 2000);
   if (stuck.length > 0) {
-    for (const pid of stuck) {
-      killPid(pid);
-      leftover.push(pid);
-    }
+    leftover.push(...stuck);
     ctx.failure = 'leftover';
-    const again = await pollGroup(result.pgid, 0);
-    for (const pid of again) {
-      killPid(pid);
-      leftover.push(pid);
-    }
+    killGroup(result.pgid);
+    const again = await pollGroup(result.pgid, 1000);
+    leftover.push(...again);
   }
   result.leftover = leftover;
+  sweepRoot(ctx);
+  CURRENT.result = null;
+}
+
+// A child that left the group with its own session still carries the run's temp
+// root in its argv, so the root name finds it where the group check cannot.
+function sweepRoot(ctx) {
+  const strays = pgrepStrict(['-f', basename(ctx.paths.root)]);
+  ctx.extras.strays = strays;
+  if (strays.length === 0) return;
+  ctx.failure = 'leftover';
+  for (const pid of strays) {
+    ctx.result.leftover.push(pid);
+    killPid(pid);
+  }
 }
 
 async function pollGroup(pgid, budgetMs) {
@@ -521,10 +602,19 @@ function parsePids(text) {
     .filter((pid) => Number.isInteger(pid) && pid > 0);
 }
 
-function groupPids(pgid) {
-  const result = spawnSync('pgrep', ['-g', String(pgid)], { encoding: 'utf8' });
-  if (result.status !== 0) return [];
+// A pgrep that fails for any reason other than "no match" is an error, because
+// an empty list from a broken pgrep would hide a process that is still running.
+function pgrepStrict(args) {
+  const result = spawnSync('pgrep', args, { encoding: 'utf8' });
+  if (result.error !== undefined || (result.status !== 0 && result.status !== 1)) {
+    throw new Error(`pgrep failed: ${result.status} ${(result.stderr || '').trim()}`);
+  }
+  if (result.status === 1) return [];
   return parsePids(result.stdout);
+}
+
+function groupPids(pgid) {
+  return pgrepStrict(['-g', String(pgid)]);
 }
 
 function killPid(pid) {
@@ -579,24 +669,38 @@ async function endSoak(ctx) {
 
 // ── Section 5.3: host snapshots ─────────────────────────────────────────────
 // The snapshots record what else was running on the machine. They are records
-// only, and no pid from a snapshot is ever killed.
+// only, and no pid from a snapshot is ever killed. A snapshot that cannot be
+// read records null, because the machine's other work is not this run's failure.
 
-function pgrepPids(args) {
+function pgrepLenient(args) {
   const result = spawnSync('pgrep', args, { encoding: 'utf8' });
-  if (result.status !== 0) return [];
+  if (result.error !== undefined || (result.status !== 0 && result.status !== 1)) return null;
+  if (result.status === 1) return [];
   return parsePids(result.stdout);
 }
 
 function hostSnapshot() {
   return {
-    ui: pgrepPids(['-x', 'bots-ui']),
-    listen: pgrepPids(['-f', 'bots[.]cjs.*(intake|channel) listen']),
+    ui: pgrepLenient(['-x', 'bots-ui']),
+    listen: pgrepLenient(['-f', 'bots[.]cjs.*(intake|channel) listen']),
   };
 }
 
 // ── Section 5.4: kill rules ─────────────────────────────────────────────────
 // Every kill targets the run's own pid, the negative of the run's own group,
 // or a literal pid that pgrep printed for that group. Nothing else, ever.
+
+// The negative pid is the run's own group, so one signal reaches the child and
+// every descendant it left behind. A null group is never signalled, because
+// pid zero would reach the harness's own group.
+function killGroup(pgid) {
+  if (pgid === null || pgid === undefined) return;
+  try {
+    process.kill(-pgid, 'SIGKILL');
+  } catch (error) {
+    if (error.code !== 'ESRCH') throw error;
+  }
+}
 
 // ── Section 6: JSON lines ───────────────────────────────────────────────────
 // One line per metric keeps the file appendable, so a later run adds to the
@@ -621,6 +725,7 @@ function writeLines(ctx, opts) {
     leftover: ctx.result === null ? [] : ctx.result.leftover,
     forcedKill: ctx.result === null ? false : ctx.result.forcedKill,
     lockWaitMs: ctx.lockWaitMs,
+    lockTmpdir: LOCK_TMPDIR,
     hostBefore: ctx.hostBefore,
     hostAfter: ctx.hostAfter,
     ...ctx.extras,
@@ -680,14 +785,29 @@ function renderReport(opts) {
     .map((line) => JSON.parse(line));
   const good = lines.filter((line) => line.ok === true);
   const rows = [];
-  for (const kase of readCases()) {
+  let censored = false;
+  let chainPrinted = false;
+  for (const kase of readCases(opts)) {
     for (const metric of kase.metrics) {
       const group = good.filter((line) => line.case === kase.id && line.metric === metric.name);
       if (group.length === 0) continue;
       const newest = group[group.length - 1];
+      // A group that spans two commits mixes two builds, so only the runs at the
+      // newest head are reported. A group too short to median is named on stderr
+      // rather than printed as a number.
+      const kept = group.filter((line) => line.head === newest.head);
+      if (kept.length < 3) {
+        process.stderr.write(`skipped ${kase.id} ${metric.name}: ${kept.length} runs at ${newest.head}\n`);
+        continue;
+      }
+      // Only the exit time is censored: a screen that never exits reports the window length, so its median is a lower bound printed with a >= prefix.
+      const groupCensored = metric.name === 'exit-after-close' && kept.some((line) => line.censored === true);
+      if (groupCensored) censored = true;
+      if (kase.id === 'chain-file') chainPrinted = true;
+      const censoredPrefix = groupCensored ? '>= ' : '';
       const command = printableCommand(kase).replaceAll('|', '\\|');
       rows.push(
-        `| ${kase.id} | ${kase.surface} | ${metric.name} | ${formatNumber(median(group.map((line) => line.value)))} | ${metric.unit} | ${group.length} | ${newest.head} | ${median(group.map((line) => line.load)).toFixed(2)} | \`${command}\` |`,
+        `| ${kase.id} | ${kase.surface} | ${metric.name} | ${censoredPrefix}${formatNumber(median(kept.map((line) => line.value)))} | ${metric.unit} | ${kept.length} | ${newest.head} | ${median(kept.map((line) => line.load)).toFixed(2)} | \`${command}\` |`,
       );
     }
   }
@@ -703,6 +823,20 @@ function renderReport(opts) {
     '|------|---------|--------|--------|------|------|------|------|---------|',
     ...rows,
   ];
+  if (censored) {
+    out.push(
+      '',
+      'A median that starts with >= is censored: in at least one run the screen had not exited when the window closed, so the true value is larger.',
+    );
+  }
+  if (chainPrinted) {
+    out.push(
+      '',
+      '## Chain cleanup hook',
+      '',
+      "The Vitest JSON reporter carries no hook duration, and Vitest counts afterEach inside the case duration, so the two-drain case's case-duration includes its afterEach(cleanupTemp) hook and no separate hook time is recorded.",
+    );
+  }
   const suiteLines = good.filter((line) => line.case === 'npm-suite');
   const newestSuite = suiteLines[suiteLines.length - 1];
   if (newestSuite !== undefined && Array.isArray(newestSuite.slowest) && newestSuite.slowest.length > 0) {
@@ -807,6 +941,30 @@ async function setupWorldTelegramSecret(ctx) {
   );
 }
 
+// The Slack listener reads an app token and a bot token, so both are stored in
+// the temp state root before the soak starts and the probe never reaches the
+// host's own store.
+async function setupWorldSlackSecrets(ctx) {
+  await setupWorld(ctx);
+  await runStep(ctx, 'secret', () => {
+    botsCall(ctx, ['secret', 'set', 'slack', '--store', 'file'], 'xapp-perf-app-token\n');
+    botsCall(ctx, ['secret', 'set', 'slack-bot', '--store', 'file'], 'xoxb-perf-bot-token\n');
+  });
+}
+
+// The WhatsApp listener reads four values, so all four are stored in the temp
+// state root before the soak starts and the probe never reaches the host's own
+// store.
+async function setupWorldWhatsappSecrets(ctx) {
+  await setupWorld(ctx);
+  await runStep(ctx, 'secret', () => {
+    botsCall(ctx, ['secret', 'set', 'whatsapp', '--store', 'file'], 'perf-whatsapp-token\n');
+    botsCall(ctx, ['secret', 'set', 'whatsapp-app-secret', '--store', 'file'], 'perf-whatsapp-app-secret\n');
+    botsCall(ctx, ['secret', 'set', 'whatsapp-verify-token', '--store', 'file'], 'perf-whatsapp-verify-token\n');
+    botsCall(ctx, ['secret', 'set', 'whatsapp-phone-number-id', '--store', 'file'], '100000000000001\n');
+  });
+}
+
 // The screen cases measure a release binary, so a missing one fails the attempt
 // before the lock instead of refusing the whole run.
 function requireScreen(ctx) {
@@ -841,8 +999,26 @@ function checkExit0(ctx) {
   }
 }
 
+// The seeder gives record i to bot i % 4, so the last record of a bot is the
+// largest index below the seeded count that lands on it. Status shows one last
+// run per bot, so those ids are the proof the index read every seeded record.
+const SEEDED_BOTS = ['manual-ok', 'claude-ok', 'crash', 'slow'];
+const SEEDED_COUNT = 200;
+
+function seededRunId(index) {
+  return '20261101T000000Z-seed' + String(index).padStart(4, '0');
+}
+
+function lastSeededRunId(botIndex) {
+  let last = botIndex;
+  for (let index = botIndex; index < SEEDED_COUNT; index += SEEDED_BOTS.length) last = index;
+  return seededRunId(last);
+}
+
 // The status report is kept beside the measurements, so a reader can check the
-// index path and the rows the run actually saw without re-running the case.
+// index path and the rows the run actually saw without re-running the case. The
+// rows are checked against the seeded records, because a report that names the
+// right bots but the wrong last run has read only part of the index.
 function checkStatusIndex(ctx, opts) {
   let report = null;
   if (ctx.result !== null && ctx.result.exit === 0) {
@@ -853,13 +1029,36 @@ function checkStatusIndex(ctx, opts) {
     }
   }
   const indexPath = report === null || typeof report !== 'object' ? undefined : report.indexPath;
-  if (typeof indexPath !== 'string' || !indexPath.startsWith(ctx.paths.stateRoot)) {
+  if (typeof indexPath !== 'string' || !indexPath.startsWith(ctx.paths.stateRoot + sep)) {
     ctx.failure = 'index-outside-state-root';
     return;
   }
-  ctx.extras.seeded = 200;
+  ctx.extras.seeded = SEEDED_COUNT;
   ctx.extras.lastSeededRunId = ctx.extras.lastSeededRunId ?? null;
   ctx.extras.indexPath = indexPath;
+  const rows = Array.isArray(report.rows)
+    ? report.rows.filter((row) => row !== null && typeof row === 'object' && row.kind === 'bot')
+    : [];
+  const indexedLastRuns = {};
+  const rowStates = {};
+  for (const row of rows) {
+    indexedLastRuns[row.botId] = row.lastRun === null || row.lastRun === undefined ? null : row.lastRun.runId;
+    rowStates[row.botId] = row.state;
+  }
+  ctx.extras.indexedLastRuns = indexedLastRuns;
+  ctx.extras.rowStates = rowStates;
+  const matched =
+    rows.length === SEEDED_BOTS.length &&
+    SEEDED_BOTS.every((botId, index) => {
+      const row = rows.find((candidate) => candidate.botId === botId);
+      if (row === undefined || row.identity !== 'acme/tool') return false;
+      if (row.lastRun === null || row.lastRun === undefined) return false;
+      return row.lastRun.runId === lastSeededRunId(index);
+    });
+  if (!matched) {
+    ctx.failure = 'index-rows';
+    return;
+  }
   writeFileSync(join(opts.out, opts.name + '-cli-status-json.json'), ctx.result.stdout);
 }
 
@@ -974,8 +1173,44 @@ function rssSlope(samples) {
   return bottom === 0 ? 0 : top / bottom;
 }
 
-// The idle wakeup count is what separates a job that sleeps from one that
-// polls, so it is read from the second top sample, which is the settled one.
+// The kernel's own wakeup counters are what separate a job that sleeps from one
+// that polls, so they are read through proc_pid_rusage rather than sampled. The
+// program prints one JSON line, and exits 1 with the errno when the call fails.
+const WAKEUPS_CODE = String.raw`import ctypes, json, sys
+class RusageInfoV2(ctypes.Structure):
+    _fields_ = [('ri_uuid', ctypes.c_uint8 * 16)] + [(name, ctypes.c_uint64) for name in (
+        'ri_user_time', 'ri_system_time', 'ri_pkg_idle_wkups', 'ri_interrupt_wkups', 'ri_pageins',
+        'ri_wired_size', 'ri_resident_size', 'ri_phys_footprint', 'ri_proc_start_abstime', 'ri_proc_exit_abstime',
+        'ri_child_user_time', 'ri_child_system_time', 'ri_child_pkg_idle_wkups', 'ri_child_interrupt_wkups',
+        'ri_child_pageins', 'ri_child_elapsed_abstime', 'ri_diskio_bytesread', 'ri_diskio_byteswritten')]
+libproc = ctypes.CDLL('/usr/lib/libproc.dylib', use_errno=True)
+info = RusageInfoV2()
+if libproc.proc_pid_rusage(int(sys.argv[1]), 2, ctypes.byref(info)) != 0:
+    sys.stderr.write('proc_pid_rusage failed: errno %d\n' % ctypes.get_errno())
+    sys.exit(1)
+print(json.dumps({'pkgIdle': info.ri_pkg_idle_wkups, 'interrupt': info.ri_interrupt_wkups}))
+`;
+
+// A read that fails returns null rather than a zero, because a zero would read
+// as a job that never woke and hide a counter the kernel refused to give.
+function readWakeups(pid) {
+  const result = spawnSync('/usr/bin/python3', ['-I', '-c', WAKEUPS_CODE, String(pid)], { encoding: 'utf8' });
+  if (result.status !== 0) return null;
+  let parsed = null;
+  try {
+    parsed = JSON.parse(result.stdout);
+  } catch {
+    return null;
+  }
+  if (parsed === null || typeof parsed !== 'object') return null;
+  const pkgIdle = Number(parsed.pkgIdle);
+  const interrupt = Number(parsed.interrupt);
+  if (!Number.isFinite(pkgIdle) || !Number.isFinite(interrupt)) return null;
+  return { pkgIdle, interrupt, at: Date.now() };
+}
+
+// The top reading is kept beside the kernel counters as a cross-check, because
+// top reports the same counter over its own five second window.
 function idleWakeups(pid) {
   const result = spawnSync('top', ['-l', '2', '-s', '5', '-pid', String(pid), '-stats', 'pid,cpu,idlew'], {
     encoding: 'utf8',
@@ -993,24 +1228,44 @@ function idleWakeups(pid) {
 async function sampleSoak(ctx, opts, pid = ctx.result.pid) {
   const samples = [];
   const began = Date.now();
+  const wakeupsStart = readWakeups(pid);
   for (let elapsed = 0; ; elapsed += 5) {
     const sample = readSample(pid);
     if (sample === null) {
-      ctx.failure = 'exited-during-soak';
+      if (ctx.failure === null) ctx.failure = 'exited-during-soak';
       return;
     }
     samples.push({ seconds: (Date.now() - began) / 1000, ...sample });
     if (elapsed >= opts.soakSeconds) break;
     await sleep(5000);
   }
+  const wakeupsEnd = readWakeups(pid);
   ctx.metrics['cpu-pct'] = round(median(samples.map((sample) => sample.cpuPct)), 2);
   ctx.metrics.rss = round(median(samples.map((sample) => sample.rssMb)), 1);
   ctx.metrics['rss-slope'] = round(rssSlope(samples), 2);
   ctx.metrics['cpu-time'] = round(samples[samples.length - 1].cpuMs - samples[0].cpuMs, 0);
   ctx.extras.soakSeconds = opts.soakSeconds;
   ctx.extras.samples = samples.length;
-  const idle = idleWakeups(pid);
-  if (idle !== null) ctx.metrics['idle-wakeups'] = round(idle, 2);
+  ctx.extras.wakeupsSource = 'proc_pid_rusage';
+  ctx.extras.topIdleWakeups = idleWakeups(pid);
+  const seconds = wakeupsStart === null || wakeupsEnd === null ? 0 : (wakeupsEnd.at - wakeupsStart.at) / 1000;
+  if (wakeupsStart === null || wakeupsEnd === null || !(seconds > 0)) {
+    if (ctx.failure === null) ctx.failure = 'no-wakeups';
+    return;
+  }
+  const delta = wakeupsEnd.pkgIdle + wakeupsEnd.interrupt - (wakeupsStart.pkgIdle + wakeupsStart.interrupt);
+  ctx.metrics['idle-wakeups'] = round(delta / seconds, 2);
+}
+
+// A soak that never becomes ready would hold the lock for as long as the
+// machine is up, so the whole run is capped at its sampling window plus the
+// case's own budget.
+function startSoakLimit(ctx, opts, result) {
+  return startBudget(opts.soakSeconds * 1000 + ctx.case.timeoutMs, () => {
+    killGroup(result.pgid);
+    ctx.failure = 'timeout';
+    ctx.extras.timedOut = true;
+  });
 }
 
 async function runSoak(ctx, opts) {
@@ -1048,10 +1303,12 @@ async function runSoak(ctx, opts) {
   child.once('error', (error) => {
     ctx.failure = `error: ${error.message}`;
   });
+  const limit = startSoakLimit(ctx, opts, result);
   try {
     await resolveCheck(ctx.case.check)(ctx, opts);
     if (ctx.failure === null) await sampleSoak(ctx, opts);
   } finally {
+    limit.stop();
     await endSoak(ctx);
   }
 }
@@ -1165,6 +1422,7 @@ async function waitForExit(child, timeoutMs) {
 // bytes and would report its own cost.
 async function runScreenSoak(ctx, opts) {
   const { child, pty } = spawnPty(ctx);
+  const limit = startSoakLimit(ctx, opts, ctx.result);
   try {
     const deadline = Date.now() + PTY_READY_MS;
     const started = await waitForPty(ctx, pty, 'started', deadline);
@@ -1191,6 +1449,7 @@ async function runScreenSoak(ctx, opts) {
       screenExtras(ctx, pty.done);
     }
   } finally {
+    limit.stop();
     await endSoak(ctx);
   }
 }
@@ -1201,10 +1460,19 @@ async function runScreenOneShot(ctx) {
   ctx.ptyDone = null;
   const started = process.hrtime.bigint();
   const { child, closed, pty } = spawnPty(ctx);
+  const budget = startBudget(ctx.case.timeoutMs, () => {
+    if (ctx.result.exit !== null || ctx.result.signal !== null) return;
+    killGroup(ctx.result.pgid);
+    ctx.failure = 'timeout';
+    ctx.extras.timedOut = true;
+  });
+  let groupChecked = false;
   try {
     await Promise.race([exitPromise(child), closed]);
+    budget.stop();
     ctx.result.wallMs = Number(process.hrtime.bigint() - started) / 1e6;
-    await closed;
+    await settleClose(ctx, closed);
+    groupChecked = true;
     ctx.result.stdout = ctx.streams.out.text;
     ctx.result.stderr = ctx.streams.err.text;
     ctx.ptyDone = pty.done;
@@ -1215,7 +1483,8 @@ async function runScreenOneShot(ctx) {
     }
     if (pty.done !== null) screenMetrics(ctx, pty.done);
   } finally {
-    await checkGroup(ctx);
+    budget.stop();
+    if (!groupChecked) await checkGroup(ctx);
   }
 }
 
@@ -1250,6 +1519,9 @@ function screenMetrics(ctx, done) {
     ctx.extras.sighup = done.sighup === true;
     ctx.extras.exitSignal = done.exitSignal;
     ctx.extras.ctty = done.ctty;
+    // A screen that had not exited when the window closed gives a lower bound
+    // rather than a measurement, so the report marks the row as censored.
+    ctx.extras.censored = done.exited !== true;
     return;
   }
   ctx.failure = `unknown-screen-case-${ctx.case.id}`;
@@ -1437,6 +1709,8 @@ const SETUPS = {
   'world-queue-10': setupWorldQueue10,
   'world-intake-secret': setupWorldIntakeSecret,
   'world-telegram-secret': setupWorldTelegramSecret,
+  'world-slack-secrets': setupWorldSlackSecrets,
+  'world-whatsapp-secrets': setupWorldWhatsappSecrets,
   'screen-fixture': setupScreenFixture,
   'screen-inbox-5000': setupScreenInbox5000,
 };
@@ -1464,6 +1738,7 @@ function resolveCheck(name) {
 }
 
 function preflight(kase) {
+  if (!Number.isInteger(kase.timeoutMs) || kase.timeoutMs <= 0) usage(`case ${kase.id} has no timeoutMs`);
   const setup = SETUPS[kase.setup];
   if (setup === undefined) usage(`unknown setup ${kase.setup}`);
   if (setup.notBuilt !== undefined) refuse(`${setup.notBuilt} is not built yet`);
@@ -1477,22 +1752,28 @@ function preflight(kase) {
 
 // ── Section 13: the listener program ────────────────────────────────────────
 // The listener runs as a child of the harness on a fake wire, so the soak
-// measures the real long poll loop without opening a socket. The wire answers
-// the two setup calls from the recorded fixtures and holds the poll for the
-// timeout the listener asked for, the way the provider does.
+// measures the real listen loop without opening a network socket. The wire
+// answers the Telegram and Slack setup calls from the recorded fixtures, holds
+// each Telegram poll for the timeout the listener asked for and hands Slack a
+// socket that stays open and never pings. WhatsApp binds its loopback port.
 
-const LISTENER_CODE = `const [bots, checkout, fixtures] = process.argv.slice(1);
+const LISTENER_CODE = `const [channel, bots, checkout, fixtures, port] = process.argv.slice(1);
 const fs = require('node:fs');
 const path = require('node:path');
 const { runChannelVerb } = require(bots);
 const read = (name) => fs.readFileSync(path.join(fixtures, name), 'utf8');
 const reply = (text) => new Response(text, { status: 200, headers: { 'content-type': 'application/json' } });
+const recorded = {
+  telegram: { deleteWebhook: 'telegram-delete-webhook.json', getMe: 'telegram-get-me.json' },
+  slack: { 'auth.test': 'slack-auth-test.json', 'apps.connections.open': 'slack-connections-open.json' },
+  whatsapp: {},
+};
 const fetch = async (input, init = {}) => {
   const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
   const method = new URL(url).pathname.split('/').pop();
-  if (method === 'deleteWebhook') return reply(read('telegram-delete-webhook.json'));
-  if (method === 'getMe') return reply(read('telegram-get-me.json'));
-  if (method === 'getUpdates') {
+  const file = recorded[channel][method];
+  if (file !== undefined) return reply(read(file));
+  if (channel === 'telegram' && method === 'getUpdates') {
     const body = typeof init.body === 'string' ? JSON.parse(init.body) : {};
     const ms = (typeof body.timeout === 'number' ? body.timeout : 30) * 1000;
     await new Promise((resolve, reject) => {
@@ -1503,24 +1784,43 @@ const fetch = async (input, init = {}) => {
   }
   throw new Error('the soak opens no network: ' + method);
 };
-runChannelVerb(['channel', 'listen', 'telegram', '--repo', checkout], {}, { env: process.env, fetch }).then((code) => { process.exitCode = code; });
+const socket = () => {
+  const listeners = { open: [], message: [], close: [], error: [] };
+  let closed = false;
+  const hold = setInterval(() => {}, 0x7fffffff);
+  return {
+    send: () => {},
+    close: () => {
+      if (closed) return;
+      closed = true;
+      clearInterval(hold);
+      for (const listener of listeners.close) listener({});
+    },
+    addEventListener: (type, listener) => { listeners[type].push(listener); },
+  };
+};
+const io = { env: process.env, fetch, socket };
+if (channel === 'whatsapp') io.listenPort = Number(port);
+runChannelVerb(['channel', 'listen', channel, '--repo', checkout], {}, io).then((code) => { process.exitCode = code; });
 `;
 
 // ── Section 14: the seeder ──────────────────────────────────────────────────
 // The seeder writes run records through the runtime's own test support, so the
 // status index reads the same record shape a real run writes. It runs under
 // tsx because that support is TypeScript, and it prints the last run id so the
-// measurement can name the newest record it seeded.
+// measurement can name the newest record it seeded. Each record gets a real run
+// folder inside the run's temp Skilled tree, so the index sees the folder shape
+// a real run writes rather than a path that never existed.
 
 const SEED_CODE = `import { pathToFileURL } from 'node:url';
-const [stateRoot, checkout, count, runFolderRoot, supportPath] = process.argv.slice(1);
+const [stateRoot, checkout, count, tree, supportPath] = process.argv.slice(1);
 const { writeRecord } = await import(pathToFileURL(supportPath).href);
 const bots = ['manual-ok', 'claude-ok', 'crash', 'slow'];
 const base = Date.parse('2026-11-01T00:00:00Z');
 let last = null;
 for (let i = 0; i < Number(count); i += 1) {
   const runId = '20261101T000000Z-seed' + String(i).padStart(4, '0');
-  writeRecord(stateRoot, { identity: 'acme/tool', botId: bots[i % bots.length], runId, dispatchedAt: new Date(base + i * 60000).toISOString(), repositoryPath: checkout, runFolder: runFolderRoot + '/' + runId });
+  writeRecord(stateRoot, { identity: 'acme/tool', botId: bots[i % bots.length], runId, dispatchedAt: new Date(base + i * 60000).toISOString(), repositoryPath: checkout, skilledTree: tree });
   last = runId;
 }
 process.stdout.write(last + '\\n');
@@ -1538,7 +1838,7 @@ function seedWorld(ctx, count) {
       ctx.paths.stateRoot,
       ctx.paths.checkout,
       String(count),
-      join(ctx.paths.root, 'runs'),
+      ctx.paths.tree,
       join(RUNTIME, 'tests', 'status-support.ts'),
     ],
     { cwd: RUNTIME, env: ctx.env, encoding: 'utf8', timeout: 120000 },
@@ -1549,7 +1849,8 @@ function seedWorld(ctx, count) {
 
 // ── Section 15: signals ─────────────────────────────────────────────────────
 // A killed harness must not leave its own child group running, so the handler
-// kills that group and nothing else.
+// kills that group and nothing else. A hangup counts as a kill, because a
+// closed terminal is how a dispatched run usually loses its parent.
 
 function installSignals() {
   const stop = () => {
@@ -1566,6 +1867,17 @@ function installSignals() {
   };
   process.on('SIGINT', stop);
   process.on('SIGTERM', stop);
+  process.on('SIGHUP', stop);
+  // An uncaught error ends the process without a signal, so the exit handler
+  // kills the live group the same way the stop handler does.
+  process.on('exit', () => {
+    if (CURRENT.result === null || CURRENT.result.pgid === null) return;
+    try {
+      process.kill(-CURRENT.result.pgid, 'SIGKILL');
+    } catch {
+      // The group is already gone and an exit handler cannot report anything.
+    }
+  });
 }
 
 main().catch((error) => {
