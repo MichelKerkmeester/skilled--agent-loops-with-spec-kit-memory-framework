@@ -2892,8 +2892,12 @@ pub enum ListRow {
 pub fn list_rows(overlay: &Overlay) -> Vec<ListRow> {
     if overlay.options.is_empty() {
         // The grant row is offered only on a decision item that carries a grant, and never beside
-        // a typed answer, because a typed line always sends once.
-        if overlay.item.grants.is_some() && overlay.phase != Phase::Typing {
+        // a typed answer, because a typed line always sends once. An item the runtime raised
+        // itself carries a kind, and no grant answers one.
+        if overlay.item.kind.is_none()
+            && overlay.item.grants.is_some()
+            && overlay.phase != Phase::Typing
+        {
             return vec![
                 ListRow::Approve,
                 ListRow::Grant,
@@ -5590,6 +5594,7 @@ mod on_overlay_action {
     }
 
     /// A decision item that carries a grant lists the grant as row two, and no other shape does.
+    /// An item the runtime raised itself carries a kind, so it lists no grant row.
     #[test]
     fn ui_30_a_decision_item_with_a_grant_lists_the_grant_as_row_two() {
         let state = grant_state(80, 24);
@@ -5631,6 +5636,20 @@ mod on_overlay_action {
         typing.phase = Phase::Typing;
         assert_eq!(
             list_rows(&typing),
+            vec![ListRow::Approve, ListRow::Deny, ListRow::Type]
+        );
+
+        let mut failure = overlay.clone();
+        failure.item.kind = Some("failure-notice".to_string());
+        assert_eq!(
+            list_rows(&failure),
+            vec![ListRow::Approve, ListRow::Deny, ListRow::Type]
+        );
+
+        let mut proposal = overlay.clone();
+        proposal.item.kind = Some("memory-proposal".to_string());
+        assert_eq!(
+            list_rows(&proposal),
             vec![ListRow::Approve, ListRow::Deny, ListRow::Type]
         );
     }
