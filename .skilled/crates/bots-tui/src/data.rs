@@ -15,7 +15,9 @@ use std::sync::Arc;
 use std::thread::JoinHandle;
 
 use crate::cli::{self, Program};
-use crate::state::{BotId, Effect, FailKind, ItemId, Msg, ReadError, Scope, Surface, Verb};
+use crate::state::{
+    AnswerError, BotId, Effect, FailKind, ItemId, Msg, ReadError, Scope, Surface, Verb,
+};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
@@ -230,7 +232,7 @@ fn first_write(queue: &VecDeque<Job>) -> usize {
 }
 
 /// Runs one job and sends its reply, ignoring a send nobody reads.
-fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &AtomicBool, job: Job) {
+fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &Arc<AtomicBool>, job: Job) {
     match job {
         Job::Fetch {
             surface,
@@ -239,12 +241,14 @@ fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &AtomicBool, job:
         } => {
             // The chat read is the one read that names a bot, so it takes its own call.
             let outcome = match (surface, bot) {
-                (Surface::Chat, Some(bot)) => cli::chat_transcript(program, &bot, shutting_down),
+                (Surface::Chat, Some(bot)) => {
+                    cli::chat_transcript(program, &bot, shutting_down.as_ref())
+                }
                 (Surface::Chat, None) => Err(ReadError {
                     kind: FailKind::Spawn,
                     line: "bots-ui: chat --transcript --json needs a bot".to_string(),
                 }),
-                (surface, _) => cli::read(program, surface, shutting_down),
+                (surface, _) => cli::read(program, surface, shutting_down.as_ref()),
             };
             let _ = tx.send(Msg::Fetched {
                 surface,
@@ -253,7 +257,7 @@ fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &AtomicBool, job:
             });
         }
         Job::Answer { id, text, scope } => {
-            let outcome = cli::answer(program, &id, &text, scope, shutting_down);
+            let outcome = cli::answer(program, &id, &text, scope, shutting_down.as_ref());
             let _ = tx.send(Msg::Answered {
                 id,
                 text,
@@ -266,19 +270,58 @@ fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &AtomicBool, job:
             conversation,
             generation,
         } => {
-            let outcome = cli::chat_transcript_in(program, &bot, &conversation, shutting_down);
+            let outcome =
+                cli::chat_transcript_in(program, &bot, &conversation, shutting_down.as_ref());
             let _ = tx.send(Msg::Fetched {
                 surface: Surface::Chat,
                 generation,
                 outcome,
             });
         }
+        Job::Verb {
+            verb: Verb::Run,
+            bot,
+        } => {
+            // The run gets its own thread, so the worker takes the next job at once.
+            let thread_program = program.clone();
+            let thread_tx = tx.clone();
+            let thread_bot = bot.clone();
+            let thread_flag = Arc::clone(shutting_down);
+            let started = std::thread::Builder::new()
+                .name("bots-ui-run".to_string())
+                .spawn(move || {
+                    let outcome = cli::send_verb_unbounded(
+                        &thread_program,
+                        Verb::Run,
+                        &thread_bot,
+                        &thread_flag,
+                    );
+                    let _ = thread_tx.send(Msg::VerbSent {
+                        verb: Verb::Run,
+                        bot: thread_bot,
+                        outcome,
+                    });
+                });
+            // A run whose thread cannot start reports at once, so the menu never waits on it.
+            if let Err(error) = started {
+                let _ = tx.send(Msg::VerbSent {
+                    verb: Verb::Run,
+                    bot,
+                    outcome: Err(AnswerError {
+                        kind: FailKind::Spawn,
+                        refusal: None,
+                        rerun: None,
+                        line: format!("bots-ui: run did not start: {error}"),
+                    }),
+                });
+            }
+        }
         Job::Verb { verb, bot } => {
-            let outcome = cli::send_verb(program, verb, &bot, shutting_down);
+            let outcome = cli::send_verb(program, verb, &bot, shutting_down.as_ref());
             let _ = tx.send(Msg::VerbSent { verb, bot, outcome });
         }
         Job::Conversations { bot } => {
-            let outcome = cli::chat_list(program, &bot, shutting_down);
+            let outcome = cli::chat_list(program, &bot, shutting_down.as_ref());
             let _ = tx.send(Msg::ConversationsListed { bot, outcome });
         }
     }
@@ -484,6 +527,55 @@ mod tests {
         assert_eq!(
             logged_verbs(&log),
             vec!["status", "answer", "activity", "inbox"]
+        );
+        worker.shutdown();
+    }
+
+    /// A run waits on its own thread, so a read submitted behind it is answered first.
+    #[test]
+    fn io_12_a_read_behind_a_run_is_answered_first() {
+        let dir = test_dir("io_12_a_read_behind_a_run_is_answered_first");
+        let log = dir.join("argv.log");
+        let mut program = test_program(&log, "run-slow");
+        program.answer_timeout = Duration::from_secs(1);
+        let (tx, rx) = mpsc::channel::<Msg>();
+        let worker = Worker::spawn(program, tx);
+
+        worker.submit(&Effect::Verb {
+            verb: Verb::Run,
+            bot: BotId("digest".to_string()),
+        });
+        // Long enough for the worker to have started the run on its own thread, so
+        // the read below is queued behind a run that is already in flight.
+        std::thread::sleep(Duration::from_millis(300));
+        worker.submit(&Effect::Fetch {
+            surface: Surface::Status,
+            bot: None,
+            generation: 1,
+        });
+
+        let first = next(&rx);
+        assert!(
+            matches!(
+                &first,
+                Msg::Fetched {
+                    surface: Surface::Status,
+                    ..
+                }
+            ),
+            "{first:?}"
+        );
+        let second = next(&rx);
+        assert!(
+            matches!(
+                &second,
+                Msg::VerbSent {
+                    verb: Verb::Run,
+                    outcome: Ok(_),
+                    ..
+                }
+            ),
+            "{second:?}"
         );
         worker.shutdown();
     }

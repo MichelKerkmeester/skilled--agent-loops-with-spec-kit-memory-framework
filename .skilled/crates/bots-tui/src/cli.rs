@@ -475,7 +475,8 @@ pub fn chat_list(program: &Program, bot: &BotId, cancel: &AtomicBool) -> Result<
 /// Runs one write and reports whether it landed, with every composed line naming `call`.
 ///
 /// Both write calls share this path, so the deadline, the quit flag and the stderr line behave
-/// the same for an answer as for an operator verb.
+/// the same for an answer as for an operator verb. A call given no deadline waits until its
+/// child exits or the screen quits.
 ///
 /// The child is left running when the deadline passes or the screen quits,
 /// because a kill could land between the item write and the print and turn a
@@ -484,13 +485,14 @@ pub fn chat_list(program: &Program, bot: &BotId, cancel: &AtomicBool) -> Result<
 /// # Errors
 ///
 /// Returns an error when the child does not start or exits non-zero. A write that passes its
-/// deadline or sees the quit flag set fails with a line that says it may have landed, and the
-/// error carries the command that re-runs it.
+/// deadline, or one given no deadline that sees the quit flag set, fails with a line that says
+/// it may have landed, and the error carries the command that re-runs it.
 #[allow(clippy::zombie_processes)]
 fn write_call(
     program: &Program,
     argv: &[String],
     call: &str,
+    deadline: Option<Duration>,
     cancel: &AtomicBool,
 ) -> Result<AnswerOk, AnswerError> {
     let mut child = command(program, argv)
@@ -519,15 +521,31 @@ fn write_call(
         })
     });
 
-    match wait_for(&mut child, program.answer_timeout, cancel) {
-        Stop::Timeout | Stop::Cancel => Err(AnswerError {
+    // A call given no deadline waits until its child exits, so it only ever stops at quit.
+    let timeout = deadline.unwrap_or(Duration::MAX);
+    match wait_for(&mut child, timeout, cancel) {
+        Stop::Timeout => Err(AnswerError {
             kind: FailKind::Timeout,
             refusal: None,
             rerun: Some(rerun_command(program, argv)),
             line: format!(
                 "bots-ui: {call} timed out after {}s, it may have landed",
-                program.answer_timeout.as_secs()
+                timeout.as_secs()
             ),
+        }),
+        Stop::Cancel => Err(AnswerError {
+            kind: FailKind::Timeout,
+            refusal: None,
+            rerun: Some(rerun_command(program, argv)),
+            line: match deadline {
+                Some(_) => format!(
+                    "bots-ui: {call} timed out after {}s, it may have landed",
+                    timeout.as_secs()
+                ),
+                None => format!(
+                    "bots-ui: {call} was left running when the screen quit, it may have landed"
+                ),
+            },
         }),
         Stop::Exited(code) => {
             let stderr = stderr_reader
@@ -572,7 +590,13 @@ pub fn answer(
     cancel: &AtomicBool,
 ) -> Result<AnswerOk, AnswerError> {
     let argv = program.answer_argv(id, text, scope);
-    write_call(program, &argv, "answer", cancel)
+    write_call(
+        program,
+        &argv,
+        "answer",
+        Some(program.answer_timeout),
+        cancel,
+    )
 }
 
 /// Runs one operator verb on one bot as a write, with the deadline, quit flag and stderr line an answer has.
@@ -589,7 +613,33 @@ pub fn send_verb(
     cancel: &AtomicBool,
 ) -> Result<AnswerOk, AnswerError> {
     let argv = program.verb_argv(verb, bot);
-    write_call(program, &argv, verb.word(), cancel)
+    write_call(
+        program,
+        &argv,
+        verb.word(),
+        Some(program.answer_timeout),
+        cancel,
+    )
+}
+
+/// Runs one operator verb on one bot with no deadline, so a run that outlasts the write bound still reports.
+///
+/// A bot run lasts as long as its own bound, so the call waits with no
+/// deadline and returns on the quit flag with the child left running.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start or exits non-zero. A call that sees the quit
+/// flag set fails with a line that says it may have landed, and the error carries the command
+/// that re-runs it.
+pub fn send_verb_unbounded(
+    program: &Program,
+    verb: Verb,
+    bot: &BotId,
+    cancel: &AtomicBool,
+) -> Result<AnswerOk, AnswerError> {
+    let argv = program.verb_argv(verb, bot);
+    write_call(program, &argv, verb.word(), None, cancel)
 }
 
 /// Runs one write on a thread of its own, so a closed overlay still completes it.

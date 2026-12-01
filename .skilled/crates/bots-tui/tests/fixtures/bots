@@ -17,6 +17,7 @@
 # Scenarios:
 #   ok                answer normally, the default
 #   slow              sleep two seconds then answer normally
+#   run-slow          run sleeps three seconds then prints "bots: run done"
 #   hold-answer       answer logs how its stdout and stderr are open, sleeps two seconds, then answers
 #   slow-hold-answer  reads sleep two seconds first, answer as in hold-answer
 #   fail-VERB         exit 1 with "bots: index locked" for that one verb
@@ -122,6 +123,11 @@ fi
 if [ "$SCENARIO" = "slow" ]; then
   sleep 2
   SCENARIO="ok"
+fi
+
+# Only the run verb sleeps here, so every read and every other verb answers at once.
+if [ "$SCENARIO" = "run-slow" ] && [ "$VERB" = "run" ]; then
+  sleep 3
 fi
 
 if [ "$SCENARIO" = "fail-$VERB" ]; then

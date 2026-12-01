@@ -8,13 +8,16 @@ mod common;
 
 use std::ffi::OsStr;
 use std::sync::atomic::AtomicBool;
+use std::time::{Duration, Instant};
 
 use ratatui::backend::TestBackend;
 use ratatui::style::Color;
 use ratatui::Terminal;
 use unicode_width::UnicodeWidthStr;
 
-use bots_tui::cli::{answer, chat_list, chat_send_in, chat_transcript_in, read, send_verb};
+use bots_tui::cli::{
+    answer, chat_list, chat_send_in, chat_transcript_in, read, send_verb, send_verb_unbounded,
+};
 use bots_tui::model::{StatusPayload, StatusRow};
 use bots_tui::state::{BotId, FailKind, Payload, Remote, Scope, Size, State, Surface, Verb};
 use bots_tui::view;
@@ -194,6 +197,37 @@ fn io_12_verb_refusal_carries_the_first_stderr_line() {
     .expect_err("the fixture refuses the verb");
     assert_eq!(error.kind, FailKind::Exit(4));
     assert_eq!(error.line, "bots: bot-disabled");
+}
+
+/// A run waits past the write deadline, because a bot run lasts as long as its own bound.
+#[test]
+fn io_12_run_outlives_the_write_deadline() {
+    let mut fx = fixture("io_12_run_outlives_the_write_deadline", "run-slow");
+    fx.program.answer_timeout = Duration::from_secs(1);
+    let started = Instant::now();
+    let outcome = send_verb_unbounded(
+        &fx.program,
+        Verb::Run,
+        &BotId("digest".to_string()),
+        &AtomicBool::new(false),
+    );
+    let elapsed = started.elapsed();
+    assert!(outcome.is_ok(), "{outcome:?}");
+    assert!(elapsed >= Duration::from_secs(2), "{elapsed:?}");
+}
+
+/// A pause returns at once, so it stays under the write deadline the worker holds other verbs to.
+#[test]
+fn io_12_pause_keeps_the_write_deadline() {
+    let mut fx = fixture("io_12_pause_keeps_the_write_deadline", "run-slow");
+    fx.program.answer_timeout = Duration::from_secs(1);
+    let outcome = send_verb(
+        &fx.program,
+        Verb::Pause,
+        &BotId("digest".to_string()),
+        &AtomicBool::new(false),
+    );
+    assert!(outcome.is_ok(), "{outcome:?}");
 }
 
 /// The argv every case parses, so the case reads as the command line it names.
