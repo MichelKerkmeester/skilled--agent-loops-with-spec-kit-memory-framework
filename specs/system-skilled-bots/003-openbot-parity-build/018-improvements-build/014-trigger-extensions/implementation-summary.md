@@ -72,6 +72,19 @@ A polling bot resumes from its cursor, the intake reconciles by poll under one k
 
 Not delivered yet. Z4 fills this section after the build.
 
+Base: c794be3a0e7482113102506b3b3e514a98461ed2
+
+T000 ran on 2026-12-01 in the worktree cut from `system-skilled-bots` at that commit. 018.017 merged as `e96dc2fa237` and 018.010 merged as `c794be3a0e7`, and both are ancestors of the base. The Measured Behavior check still shows the gap: `rg -c 'routine-starts-multiple-cron' .skilled/skills/system-skilled-bots/runtime/lib/routine.ts` prints `1`.
+
+Parked at open, by the hold table of the parent `spec.md`:
+
+| Parked brief | What frees it |
+|--------------|---------------|
+| T002, the cursor in `definition.ts`, `state-root.ts` and `runner.ts` | 018.011 and 018.013 merged |
+| T004, the merged cron entries in `installer.ts` | 018.011 and 018.013 merged |
+| T005, `bot-check.cjs`, its fixtures and `bot-template.txt` | 018.011 and 018.013 merged |
+| The `records.md` brief of T007, Z1 and Z5 | The surface set |
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
