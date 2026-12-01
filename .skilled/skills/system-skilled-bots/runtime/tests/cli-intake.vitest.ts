@@ -118,7 +118,7 @@ describe('WF-09 bots intake listen', () => {
     for (const args of misplaced) {
       const run = runBots(world, args);
       expect(run.status).toBe(2);
-      expect(run.stderr).toContain('bots: --port is taken only by schedule install intake:<provider>');
+      expect(run.stderr).toContain('bots: intake-port-invalid: --port is taken only by schedule install intake:<provider>');
     }
   });
 

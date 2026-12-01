@@ -542,7 +542,7 @@ function parseArgs(argv) {
     if (!ids[1]) return { error: `schedule ${ids[0]} needs a bot id, or drain` };
     if (ids.length > 2) return { error: `unexpected argument: ${ids[2]}` };
     if (ids[0] === 'preview' && options['full-access'] === true) return { error: 'schedule preview takes no --full-access' };
-    if (options.port !== undefined && (ids[0] !== 'install' || !ids[1].startsWith('intake:'))) return { error: '--port is taken only by schedule install intake:<provider>' };
+    if (options.port !== undefined && (ids[0] !== 'install' || !ids[1].startsWith('intake:'))) return { error: 'intake-port-invalid: --port is taken only by schedule install intake:<provider>' };
     if (options.port !== undefined && (!/^[1-9]\d{3,4}$/.test(options.port) || Number(options.port) < INTAKE_PORT_MIN || Number(options.port) > 65535)) return { error: 'intake-port-invalid: --port takes a whole number from 1024 to 65535' };
     return { verb, id: ids[1], args: [ids[0]], options };
   }
