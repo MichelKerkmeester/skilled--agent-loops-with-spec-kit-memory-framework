@@ -46,7 +46,7 @@ import {
   startHeartbeat,
   stopHeartbeat,
 } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
-import { classifyAction, clipAction, matchedKinds, wordKind } from './action-kind.js';
+import { classifyAction, clipAction, mentionedKinds, wordKind } from './action-kind.js';
 import { resolveActor } from './actor.js';
 import { decideApproval } from './approval-ladder.js';
 import { approveDefinition, checkApproval, digestOf } from './approval.js';
@@ -1649,9 +1649,9 @@ async function runSeeded(
         // The ladder reads the grant store first, so a live grant for this bot and kind answers for the operator.
         // A grant answers approve, which is no option of a choice question, so it answers only a question with none.
         // It answers only a kind the question's own words name, so a bot's declaration cannot lift an unplaceable
-        // question into a granted kind, and only when the words name that one kind alone: a question that also names
-        // another kind asks for an action the grant was never given for, so it goes to the operator.
-        const named = matchedKinds(signal.question);
+        // question into a granted kind, and only when the words name that one kind alone, in any inflected form: a
+        // question that also names another kind asks for an action the grant was never given for, so it goes to the operator.
+        const named = mentionedKinds(signal.question);
         const checked =
           (signal.options === null || signal.options.length === 0) && wordKind(signal.question) === classified.value && named.length === 1
             ? checkStandingGrant(context.stateRoot, context.identity, input.botId, classified.value, created)

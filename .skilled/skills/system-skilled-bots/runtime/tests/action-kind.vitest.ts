@@ -18,6 +18,7 @@ import {
   classifyAction,
   clipAction,
   matchedKinds,
+  mentionedKinds,
   stricterKind,
   wordKind,
 } from '../lib/action-kind.js';
@@ -110,5 +111,12 @@ describe('the words alone', () => {
     expect(matchedKinds('Pay the invoice and delete the customer account?')).toEqual(['pay', 'delete']);
     expect(matchedKinds('Pay the invoice? [ACTION: delete]')).toEqual(['pay']);
     expect(matchedKinds('Which branch?')).toEqual([]);
+  });
+
+  it('mentions a kind in an inflected form the whole words miss', () => {
+    expect(matchedKinds('Send the report after removing the old customer records?')).toEqual(['send']);
+    expect(mentionedKinds('Send the report after removing the old customer records?')).toEqual(['delete', 'send']);
+    expect(mentionedKinds('Paying the invoice also deletes the customer account.')).toEqual(['pay', 'delete']);
+    expect(mentionedKinds('Which branch?')).toEqual([]);
   });
 });

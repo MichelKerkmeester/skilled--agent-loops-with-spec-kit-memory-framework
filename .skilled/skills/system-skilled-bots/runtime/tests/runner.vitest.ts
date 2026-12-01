@@ -914,23 +914,30 @@ describe('IO-31 a live standing grant answers a parked question', () => {
   }, 30_000);
 
   it('leaves a question open that names a second kind beside the granted one', async () => {
-    const world = botWorld();
-    const question = 'Pay the invoice and delete the customer account?';
-    const kind = classifyAction(question);
-    if (!kind.ok) throw new Error(kind.reason);
-    expect(kind.value).toBe('pay');
-    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'manual-ok', kind: 'pay', grantedBy: 'ada', hours: 1 });
-    if (!granted.ok) throw new Error(granted.reason);
+    // The second kind may be named in an inflected form the classifier's whole words do not match.
+    const cases: Array<[string, 'pay' | 'send']> = [
+      ['Pay the invoice and delete the customer account?', 'pay'],
+      ['Send the report after removing the old customer records?', 'send'],
+      ['Paying the invoice also deletes the customer account. Proceed with payment?', 'pay'],
+    ];
+    for (const [question, granted] of cases) {
+      const world = botWorld();
+      const kind = classifyAction(question);
+      if (!kind.ok) throw new Error(kind.reason);
+      expect(kind.value, question).toBe(granted);
+      const given = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'manual-ok', kind: granted, grantedBy: 'ada', hours: 1 });
+      if (!given.ok) throw new Error(given.reason);
 
-    const outcome = await runBot(world.input('manual-ok', { buildCommand: speak(`[NEEDS-DECISION] ${question}\n`) }));
-    expect(outcome.kind).toBe('awaiting-decision');
-    if (outcome.kind !== 'awaiting-decision') throw new Error('expected a parked run');
-    const parked = readNeedsYouItem(world.stateRoot, IDENTITY, outcome.itemId);
-    if (!parked.ok) throw new Error(parked.reason);
-    expect(parked.value.answer).toBeNull();
-    expect(parked.value.resumeRequestId).toBeNull();
-    expect(parked.value.grants).toMatchObject({ kind: 'pay', rung: 'kind', scope: null });
-  }, 30_000);
+      const outcome = await runBot(world.input('manual-ok', { buildCommand: speak(`[NEEDS-DECISION] ${question}\n`) }));
+      expect(outcome.kind, question).toBe('awaiting-decision');
+      if (outcome.kind !== 'awaiting-decision') throw new Error('expected a parked run');
+      const parked = readNeedsYouItem(world.stateRoot, IDENTITY, outcome.itemId);
+      if (!parked.ok) throw new Error(parked.reason);
+      expect(parked.value.answer, question).toBeNull();
+      expect(parked.value.resumeRequestId, question).toBeNull();
+      expect(parked.value.grants, question).toMatchObject({ kind: granted, rung: 'kind', scope: null });
+    }
+  }, 60_000);
 
   it('leaves a choice question open even for a live grant on its kind', async () => {
     const world = botWorld();

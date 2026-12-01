@@ -76,6 +76,20 @@ function wordPattern(entry: string): RegExp {
   return new RegExp(`(?<![a-z])${body}(?![a-z])`);
 }
 
+/**
+ * Build the pattern that also finds an inflected form of one entry, so `paying`,
+ * `deletes` and `removing` read as the kind their stem names. A final `e` may
+ * drop before the ending.
+ */
+function inflectedPattern(entry: string): RegExp {
+  const body = entry.split(' ').map(escapeMetacharacters).join('[ -]');
+  return new RegExp(`(?<![a-z])${body.replace(/e$/, 'e?')}(?:s|es|d|ed|ing)?(?![a-z])`);
+}
+
+const MENTION_PATTERNS = new Map<(typeof ACTION_KINDS)[number], readonly RegExp[]>(
+  ACTION_KINDS.map((kind) => [kind, ACTION_WORDS[kind].map(inflectedPattern)] as const),
+);
+
 const ACTION_PATTERNS = new Map<(typeof ACTION_KINDS)[number], readonly RegExp[]>(
   ACTION_KINDS.map((kind) => [kind, ACTION_WORDS[kind].map(wordPattern)] as const),
 );
@@ -105,6 +119,20 @@ export function stricterKind(a: ActionKind, b: ActionKind): ActionKind {
 export function matchedKinds(question: string): ActionKind[] {
   const text = question.replace(ACTION_TOKEN, ' ').toLowerCase();
   return ACTION_KINDS.filter((kind) => (ACTION_PATTERNS.get(kind) ?? []).some((pattern) => pattern.test(text)));
+}
+
+/**
+ * Every kind a question mentions in any inflected form of a listed word, in
+ * the ladder's order, with every declaration token stripped. It reads wider
+ * than the classifier, so a second kind named as `deletes` or `removing` is
+ * still seen; the classifier itself is unchanged.
+ *
+ * @param question - The question as the bot parked it, declaration tokens included.
+ * @returns The mentioned kinds, empty when no word list matches in any form.
+ */
+export function mentionedKinds(question: string): ActionKind[] {
+  const text = question.replace(ACTION_TOKEN, ' ').toLowerCase();
+  return ACTION_KINDS.filter((kind) => (MENTION_PATTERNS.get(kind) ?? []).some((pattern) => pattern.test(text)));
 }
 
 /**
