@@ -502,7 +502,8 @@ function recordedTunnel(options: ChannelSetupOptions): ChannelSetupOptions {
   const filled: ChannelSetupOptions = { ...options };
   const resolved = kind ?? installed;
   if (wantsKind && resolved !== null) filled.tunnel = resolved;
-  if (wantsHost && hostname !== null) filled.hostname = hostname;
+  // A host read from the record passes the same check a --hostname flag does, so an edited record cannot send the handshake to a host with a path in it.
+  if (wantsHost && hostname !== null && HOSTNAME_PATTERN.test(hostname)) filled.hostname = hostname;
   return filled;
 }
 

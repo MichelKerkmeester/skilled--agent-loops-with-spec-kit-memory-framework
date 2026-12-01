@@ -8,7 +8,7 @@
 // straight off disk, because the setup text an operator pastes comes from
 // these files and nothing else.
 
-import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -1161,6 +1161,51 @@ describe('CS-11 no secret outside the vault', () => {
     expect(await checkChannel(world.options)).toMatchObject({ ok: false, reason: 'hostname-invalid' });
     expect(await planChannel(world.options)).toMatchObject({ ok: false, reason: 'hostname-invalid' });
     expect(existsSync(setupFile(world.stateRoot, world.options.identity))).toBe(false);
+  });
+
+  it('reads no host with a slash back from the record', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true, true];
+
+    // The listener answers on loopback while the tunnel is not up yet, so the first run stops at the handshake.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://bots.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      if (url.startsWith('https://bots.example.com')) return new Response('bad gateway', { status: 502 });
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    expect(await setupChannel(world.options)).toMatchObject({ kind: 'failed', step: 'handshake' });
+
+    // An edited record is the one place a host arrives without a flag, so the detail is rewritten to carry a path.
+    const record = setupFile(world.stateRoot, world.options.identity);
+    const parsed = JSON.parse(readFileSync(record, 'utf8')) as {
+      scopes: Record<string, { steps: Record<string, { detail: string | null }> }>;
+    };
+    const tunnel = parsed.scopes[channelScope('whatsapp')].steps['job:tunnel:whatsapp'];
+    expect(tunnel.detail).toBe('named tunnel at bots.example.com');
+    tunnel.detail = 'named tunnel at evil.example/x';
+    writeFileSync(record, JSON.stringify(parsed), { mode: statSync(record).mode & 0o777 });
+
+    // The flagless rerun reads the kind back but must refuse the host, so the handshake stays on loopback.
+    world.fetchUrls.length = 0;
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      world.fetchUrls.push(url.split('?')[0]);
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    expect(await setupChannel({ ...world.options, tunnel: undefined, hostname: undefined })).toMatchObject({
+      kind: 'waiting',
+      step: 'link',
+    });
+    expect(world.fetchUrls).toEqual(['http://127.0.0.1:8787/']);
+    expect(world.fetchUrls.filter((url) => url.includes('evil.example'))).toEqual([]);
   });
 });
 
