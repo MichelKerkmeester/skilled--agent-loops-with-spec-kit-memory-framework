@@ -1211,6 +1211,52 @@ describe('FS-10 remove reverses only what setup did', () => {
     if (!after.ok) return;
     expect(after.value.scopes[FIRST_RUN_SCOPE]?.steps.config?.files).toEqual(files);
   });
+
+  it('a failed brew uninstall keeps the scope and the tool entry for a rerun', async () => {
+    const bin = binWith('brew');
+    const { checkout, w } = await fullSetup();
+    updateSetupScope(w.options.stateRoot, w.options.identity, FIRST_RUN_SCOPE, (s) => ({
+      ...s!,
+      steps: {
+        ...s!.steps,
+        'tool:cargo': {
+          state: 'done',
+          by: 'setup',
+          at: '2026-12-01T10:00:00.000Z',
+          detail: null,
+          undo: { kind: 'brew', tool: 'cargo' },
+        },
+      },
+    }));
+
+    const remove = world({
+      checkoutRoot: checkout,
+      stateRoot: w.options.stateRoot,
+      answers: ['yes', 'yes'],
+      pathDirs: [bin],
+    });
+    remove.options.host = {
+      ...remove.options.host,
+      run: (argv) => {
+        remove.runs.push(argv);
+        return { status: 1, stdout: '', stderr: '' };
+      },
+    };
+
+    const outcome = await removeFirstRun(remove.options);
+
+    expect(outcome).toEqual({ kind: 'failed', step: 'remove', detail: 'brew uninstall rust exited 1' });
+    const record = readSetupRecord(remove.options.stateRoot, remove.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    const scope = record.value.scopes[FIRST_RUN_SCOPE];
+    expect(scope).toBeDefined();
+    expect(scope?.steps['tool:cargo']?.undo).toEqual({ kind: 'brew', tool: 'cargo' });
+    // The steps before the tool were undone, so the tool entry is all a rerun has left to reverse.
+    expect(scope?.steps.bot).toBeUndefined();
+    expect(scope?.steps.config).toBeUndefined();
+    expect(remove.lines.some((line) => line.startsWith('bots: the state root stays at'))).toBe(false);
+  });
 });
 
 describe('FS-10 containment keeps every write and delete inside the checkout', () => {

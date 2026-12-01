@@ -1239,7 +1239,10 @@ export async function removeFirstRun(options: FirstRunOptions): Promise<RunOutco
       continue;
     }
     const run = options.host.run(uninstall.argv);
-    if (run.status !== 0) options.io.out(`bots: ${uninstall.command} exited ${String(run.status)}`);
+    // A failed uninstall keeps the scope and its tool entry, so a rerun still has something to undo.
+    if (run.status !== 0) {
+      return { kind: 'failed', step: 'remove', detail: `${uninstall.command} exited ${String(run.status)}` };
+    }
   }
 
   const deleted = deleteSetupScope(options.stateRoot, options.identity, FIRST_RUN_SCOPE);
