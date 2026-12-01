@@ -29,6 +29,8 @@ import type { ConfiguredChannel } from '../lib/channel.js';
 const ASSETS = resolve(import.meta.dirname, '..', '..', 'assets', 'channels');
 const MANIFEST = resolve(ASSETS, 'slack-app-manifest.yaml');
 const SLACK_SOURCE = resolve(import.meta.dirname, '..', 'lib', 'channel-slack.ts');
+/** The line setup prints with the prefilled Slack app create link, up to the encoded manifest it carries. */
+const CREATE_LINK = 'bots: create the Slack app from this link: https://api.slack.com/apps?new_app=1&manifest_yaml=';
 
 /**
  * The bot scope each Slack method needs. apps.connections.open runs on the
@@ -64,6 +66,22 @@ function slackManifest(): SlackManifest {
 /** The bot scopes the shipped manifest grants, or none when it grants none. */
 function botScopes(): string[] {
   return slackManifest().oauth_config?.scopes?.bot ?? [];
+}
+
+/**
+ * The lines setup prints from one channel's sheet: every non-empty line under
+ * its `## Manual steps` heading, up to the next heading.
+ */
+function manualSteps(channel: ConfiguredChannel): string[] {
+  const lines = readFileSync(resolve(ASSETS, `${channel}.md`), 'utf8').split(/\r?\n/);
+  const heading = lines.findIndex((line) => line.startsWith('## Manual steps'));
+  if (heading < 0) return [];
+  const section: string[] = [];
+  for (const line of lines.slice(heading + 1)) {
+    if (line.startsWith('## ')) break;
+    if (line.trim() !== '') section.push(line);
+  }
+  return section;
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -347,6 +365,26 @@ describe('CS-04 the shipped Slack manifest and step sheets', () => {
       const heading = text.indexOf('## Manual steps');
       expect(text.indexOf('\n1. ', heading), channel).toBeGreaterThan(heading);
     }
+  });
+
+  it('prints the Slack sheet and the create link before the first prompt', async () => {
+    const world = setupWorld('slack');
+    // No answer for the first token, so the run stops at that prompt and every
+    // line above it is the guidance setup prints before it changes anything.
+    world.answers.secrets = [];
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'secret:slack' });
+    expect(world.prompts).toEqual(['slack']);
+
+    const sheet = manualSteps('slack');
+    expect(sheet.length).toBeGreaterThan(0);
+    expect(world.out.slice(0, sheet.length)).toEqual(sheet);
+
+    const link = world.out.at(sheet.length) ?? '';
+    expect(link.startsWith(CREATE_LINK), link).toBe(true);
+    expect(decodeURIComponent(link.slice(CREATE_LINK.length))).toBe(readFileSync(MANIFEST, 'utf8'));
   });
 });
 
