@@ -2742,8 +2742,8 @@ async function main(argv) {
     return 0;
   }
 
-  // The drain job and a channel listener's job have no bot definition, so enable and disable act on the job alone.
-  const isJobOnly = parsed.id === rt.installer.DRAIN_ID || rt.installer.listenChannel(parsed.id) !== null;
+  // The drain job, a channel listener's job and a service job have no bot definition, so enable and disable act on the job alone.
+  const isJobOnly = !rt.installer.isBotId(parsed.id);
   if ((parsed.verb === 'enable' || parsed.verb === 'disable') && isJobOnly) {
     const result = parsed.verb === 'enable'
       ? rt.installer.enableSchedule({ checkoutRoot, skilledTree, botId: parsed.id, env })
