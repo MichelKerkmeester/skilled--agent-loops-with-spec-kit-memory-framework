@@ -92,7 +92,13 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [x] T006 [W3] [P] The reconcile leg in `event-intake.ts` (`$RT/lib/event-intake.ts`). Verify: `vt event-intake.vitest.ts WF-17` prints `1` (REQ-003).
 - [ ] T007 [W3] [P] The reconcile leg's tests and contracts (`$RT/tests/event-intake.vitest.ts`, `$P/contracts/records.md`). Verify: `vt event-intake.vitest.ts WF-17` prints `1`, and `rg -c -i 'cursor' $P/contracts/records.md` prints at least `1`.
 - [x] T008 [W3] The ClickUp poll fetcher and its tests, operator decision 2026-12-01 (`$RT/lib/event-poll-clickup.ts`, `$RT/tests/event-poll-clickup.vitest.ts`). It runs inside the operator-side intake, reads the token by vault name, sends every request through an injected fetch and fails closed. Verify: `vt event-poll-clickup.vitest.ts WF-17` prints `1`.
-- [ ] T009 [W3] The poll's cron wiring inside the intake job, the runner passing every cron expression to slot accounting, the `intake-poll-failed` and `intake-poll-team-invalid` rows in `$P/contracts/refusals.md` and the doc sync, operator decision 2026-12-01. Runs with T004 and the surface turn. Verify: the intake job's poll timer test and `vt event-poll-clickup.vitest.ts WF-17` print `1`.
+- [ ] T009 [W3] The poll's cron wiring inside the intake job, operator decision 2026-12-01. Runs with T004 and the surface turn. Its brief holds these decided points:
+  - The ClickUp team id follows the per-install port pattern (Q052). `bots schedule install intake:clickup --team <digits>` records `team` in the install record, and a plain reinstall keeps it.
+  - The plist argv passes `--team <id>` to `bots intake listen`, and the intake job's process runs `pollClickUp` on the slots of the cron start that sits beside an event start. The token stays a vault name and never reaches argv, the plist, the install record, a log line or a refusal.
+  - A clickup install with no team while a bot holds a poll start is refused `intake-poll-team-invalid` at install. `--team` on any id other than `intake:clickup` is refused.
+  - The runner passes every cron expression of a bot to slot accounting, so a fire at a second start's slot is accounted on time.
+  - `$P/contracts/refusals.md` gets rows for `intake-poll-failed` and `intake-poll-team-invalid`, and the doc sync covers `--team` and the poll.
+  Verify: `vt event-poll-clickup.vitest.ts WF-17` and `vt installer.vitest.ts WF-17` each print `1`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
