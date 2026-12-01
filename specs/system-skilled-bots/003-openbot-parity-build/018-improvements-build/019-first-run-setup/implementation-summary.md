@@ -122,8 +122,9 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Goal criteria and acceptance rows | Partly run at the surface stop. The rows T005, T006, T007 and T010 own still fail, because those tasks wait for the surface set or the 018.013 merge |
 | `vt` for FS-02, FS-02 consent, FS-03, FS-03 modes, FS-03 resume, FS-04, FS-05, FS-06, FS-07, FS-08, FS-10 and FS-11 | Each prints `1` |
 | `rows_tested FS-03 FS-04 FS-05 FS-06 FS-07 FS-08 FS-10` | Prints nothing |
-| `suite-lock.sh <runtime> npm test` | Exit 0, 67 files and 1229 tests pass, against 64 files and 1167 tests on the base |
-| `npm run typecheck` | Exit 0 |
+| `suite-lock.sh <runtime> npm test` | Exit 0, 67 files and 1270 tests pass after the pre-review fixes, against 64 files and 1167 tests on the base |
+| `suite-lock.sh <runtime> npm run typecheck` | Exit 0 |
+| Pre-review fixes | The pre-review, run on Fable at medium effort, found 3 P1 and 5 P2, each fixed in its own commit. Every code or test fix fails its test when the change is reverted, except the routine clause in the git-hook check, which repeats the trigger check because a routine holds one start |
 | `node --test .skilled/commands/doctor/scripts/tests/doctor-install-contract.test.cjs` | Exit 0, 17 pass |
 | `bash .skilled/commands/doctor/scripts/route-validate.sh` | Exit 0, 32 routes and 11 warnings, the same as the base |
 | `validate-playbook-package.cjs --package system-skilled-bots` | Exit 0, `scenarios=58` and `violations=0` |
