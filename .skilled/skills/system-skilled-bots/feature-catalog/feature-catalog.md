@@ -9,7 +9,7 @@ trigger_phrases:
   - "feature catalog"
   - "recipe gallery"
 last_updated: "2026-11-28"
-version: 1.0.16.0
+version: 1.0.17.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -96,11 +96,11 @@ See [`definition/definition-checker.md`](definition/definition-checker.md) for t
 
 #### Description
 
-Ships five BOT.md recipes that run on today's runtime, which /bots:create copies into a new bot with --recipe.
+Ships six BOT.md recipes that run on today's runtime, which /bots:create copies into a new bot with --recipe.
 
 #### Current Reality
 
-Five recipes ship under `assets/recipes/`: `nightly-report` (a cron report), `commit-reviewer` (a cron review of new commits that reads a vault token), `ci-queue-worker` (a queue bot CI feeds), `review-then-fix` (a manual bot that asks before it fixes) and `artifact-hand-off` (a queue bot gated by a precheck on a file an earlier step writes). Each folder holds a `BOT.md` with an origin comment and a `recipe.json` whose parameters are `{name, prompt, required}`. A recipe is copied when a bot is created, so no `BOT.md` points at one. The create route prints the recipe's operator commands and runs none. `scripts/recipe-instantiate.cjs --check` fills every recipe with its samples and runs the definition checker on each, and `runtime/tests/recipe-gate.vitest.ts` runs that gate in the suite.
+Six recipes ship under `assets/recipes/`: `nightly-report` (a cron report), `commit-reviewer` (a cron review of new commits that reads a vault token), `ci-queue-worker` (a queue bot CI feeds), `review-then-fix` (a manual bot that asks before it fixes), `artifact-hand-off` (a queue bot gated by a precheck on a file an earlier step writes) and `clickup-code-review` (an event bot the ClickUp intake feeds). Each folder holds a `BOT.md` with an origin comment and a `recipe.json` whose parameters are `{name, prompt, required}`. A recipe is copied when a bot is created, so no `BOT.md` points at one. The create route prints the recipe's operator commands and runs none. `scripts/recipe-instantiate.cjs --check` fills every recipe with its samples and runs the definition checker on each, and `runtime/tests/recipe-gate.vitest.ts` runs that gate in the suite.
 
 #### Source Files
 
@@ -130,11 +130,11 @@ See [`scheduling/cron-translation.md`](scheduling/cron-translation.md) for the e
 
 #### Description
 
-Installs a cron bot, the queue-drain job, a channel's kept-alive listener, the Signal daemon or the WhatsApp tunnel as a launchd agent through one preflighted transaction, held disabled on first install.
+Installs a cron bot, the queue-drain job, a channel's kept-alive listener, one provider's event intake, the Signal daemon or the WhatsApp tunnel as a launchd agent through one preflighted transaction, held disabled on first install.
 
 #### Current Reality
 
-Every install reruns its preflight, then renders, lints, boots out, moves, bootstraps and reads back the job in one transaction. Every job pins the state root and identity, and a bot job carries the scheduled-fire marker. The install record pins the bot's executor path, which a scheduled fire puts first on its otherwise bare PATH. The drain job pins every executor the shell resolves for the queued runs it starts. Install and enable approve the bot's definition. A first install stays disabled until `bots enable`. Labels carry the identity, bot id and schedule index. The id `drain` is the per-identity queue-drain job. The id `listen:<channel>` is one channel's kept-alive listener job, which runs `bots channel listen <channel>` under the label `com.skilled.bots.<identity key>.listen-<channel>` with `RunAtLoad` and `KeepAlive` true and a 60-second restart throttle, and a channel no listener job runs is refused `listen-channel-invalid`. The id `daemon:signal` is the Signal daemon job, which runs `signal-cli daemon --http 127.0.0.1:8080` with no account flag, and the id `tunnel:whatsapp` is the WhatsApp tunnel job, the named `skilled-bots` tunnel by default and a quick tunnel on request. Both pin their host tool's path at install, so an install with no tool is refused `tool-path-invalid` and a tunnel with no recorded kind is refused `tunnel-kind-invalid`. Install records let status name a stale install that needs a reinstall. `bots schedule preview <id>` is a pure read that prints the phrase, the cron, the local zone and the next five fire times, and it refuses `schedule-not-cron` for a start that is not cron or for `drain`.
+Every install reruns its preflight, then renders, lints, boots out, moves, bootstraps and reads back the job in one transaction. Every job pins the state root and identity, and a bot job carries the scheduled-fire marker. The install record pins the bot's executor path, which a scheduled fire puts first on its otherwise bare PATH. The drain job pins every executor the shell resolves for the queued runs it starts. Install and enable approve the bot's definition. A first install stays disabled until `bots enable`. Labels carry the identity, bot id and schedule index. The id `drain` is the per-identity queue-drain job. The id `listen:<channel>` is one channel's kept-alive listener job, which runs `bots channel listen <channel>` under the label `com.skilled.bots.<identity key>.listen-<channel>` with `RunAtLoad` and `KeepAlive` true and a 60-second restart throttle, and a channel no listener job runs is refused `listen-channel-invalid`. The id `intake:<provider>` is one provider's kept-alive webhook listener job, which runs `bots intake listen <provider>` under the label `com.skilled.bots.<identity key>.intake-<provider>` with the same `RunAtLoad`, `KeepAlive` and 60-second restart throttle, holds no secret value, and a provider the intake does not serve is refused `intake-provider-invalid`. The id `daemon:signal` is the Signal daemon job, which runs `signal-cli daemon --http 127.0.0.1:8080` with no account flag, and the id `tunnel:whatsapp` is the WhatsApp tunnel job, the named `skilled-bots` tunnel by default and a quick tunnel on request. Both pin their host tool's path at install, so an install with no tool is refused `tool-path-invalid` and a tunnel with no recorded kind is refused `tunnel-kind-invalid`. Install records let status name a stale install that needs a reinstall. `bots schedule preview <id>` is a pure read that prints the phrase, the cron, the local zone and the next five fire times, and it refuses `schedule-not-cron` for a start that is not cron or for `drain`.
 
 #### Source Files
 
