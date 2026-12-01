@@ -85,7 +85,7 @@ and findings belong here.
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake` prints `RESULT: PASSED (5/5 checks)` |
 | Depends on | Done | 018.017, 018.001, 018.006, 018.007 and 018.008 had merged at the base `384f58ee723`. 018.018 merged as `b60c56cd2d2` and 009 as `1d91fd48f0e`, which freed every parked brief |
 | Build | Done | T000 to T009 and Z1 to Z5 are built. T009 is the per-install intake port the operator chose on 2026-12-01. The round one review passed with 11 P2, each fixed in its own commit and recorded in `evidence/review.md` |
-| Acceptance criteria | Met | All 15 rows read `Met` with the evidence observed at the close on `a951160350e` and rechecked after the per-install port on `c6b15144a8d`, and each completion criterion above was run and passed |
+| Acceptance criteria | Met | All 15 rows read `Met` with the evidence observed at the close on `a951160350e` and rechecked after the per-install port and the round two fixes on `4816bbce270`, and each completion criterion above was run and passed |
 
 ### Deviations and findings
 

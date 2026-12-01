@@ -200,6 +200,20 @@ The operator answered "Port per install now" on 2026-12-01. Each behaviour is on
 | Citations the new lines moved | `ad6157d557c` | 196 citations re-pointed, one of them by hand. The checker reports nothing moved and nothing broken against `16cbf7ac8f0` |
 | The per-install port rule in the docs | `c6b15144a8d` and `b1aa236ddec` | Docs. The schedule lifecycle reference, the scheduling README, `ARCHITECTURE.md`, the launchd installer catalog page, `records.md` and `refusals.md` |
 
+### Round two fixes
+
+The narrow r2 review passed with 7 P2 and no P0 or P1. Each fix is one commit, and each code or test fix carries a revert proof run on the working tree, then restored.
+
+| Finding | Commit | Proof |
+|---|---|---|
+| r2-1 a record that reads as null is skipped by the port scan | `77401321c88` | Dropping the null and object checks throws `TypeError` in the clash case, which now plants a null record |
+| r2-2 the wrong-id `--port` refusal names `intake-port-invalid` | `f462438a0eb` | Restoring the old line fails the CLI schedule port case |
+| r2-3 four intake port pins | `59e949e3478` | A range check on a typed port only fails the tampered record case. Dropping the whole-number check fails the 47900.5 range case. A port-less record read as -1 fails the clash case. Dropping the port handoff in `bots.cjs` fails the CLI exit 4 case, refused on 47800 by a second planted holder, so it never reaches a scheduler |
+| r2-4 the CLI constants comment | `314cfa77dd0` | Comment only |
+| r2-5 ports 8080 and 8787 refused `intake-port-taken`, naming the Signal daemon or the WhatsApp listener | `4816bbce270` | Turning the reserved check off fails the reserved port case |
+| r2-6 two playbook citations into `records.md` | `623c7437828` | Docs. The `records.md:600` citation in the 018 channel setup unit's acceptance rows also moved one line, onto a table separator. That unit is outside this one's scope, so it is left for its owner |
+| r2-7 the review rows and AC-013's count | The commit that carries this table | `rg -c` on the review evidence prints `20` |
+
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -239,7 +253,10 @@ The operator answered "Port per install now" on 2026-12-01. Each behaviour is on
 | `suite-lock.sh <runtime> npm test`, after the per-install port on `c6b15144a8d` | Exit 0, 66 files and 1212 tests passed, six more than the close |
 | `suite-lock.sh <runtime> npm run typecheck`, after the per-install port | Exit 0 |
 | Playbook validator, after the per-install port | Exit 0, `PASS`, `scenarios=58`, `violations=0` |
-| Citation checker over every doc this unit touched and every contract page | Nothing moved and nothing broken against `62a776aac54` and against `7df3d5a1474`, and after the per-install port against `16cbf7ac8f0`, and no single-line citation into a changed file lands on a blank line or a brace |
+| `suite-lock.sh <runtime> npm test`, after the round two fixes on `4816bbce270` | Exit 0, 66 files and 1215 tests passed, three more than after the per-install port |
+| `suite-lock.sh <runtime> npm run typecheck`, after the round two fixes | Exit 0 |
+| Playbook validator, after the round two fixes | Exit 0, `PASS`, `scenarios=58`, `violations=0` |
+| Citation checker over every doc this unit touched and every contract page | Nothing moved and nothing broken against `62a776aac54` and against `7df3d5a1474`, after the per-install port against `16cbf7ac8f0` and after the round two fixes against `98d82a046d9`, and no single-line citation into a changed file lands on a blank line or a brace |
 | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` | `PASS`, `scenarios=58`, `violations=0` |
 <!-- /ANCHOR:verification -->
 

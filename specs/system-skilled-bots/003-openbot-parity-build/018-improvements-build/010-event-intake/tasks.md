@@ -128,10 +128,10 @@ The executor is Vibe `deepseek-flash` at max. A failed worker re-runs once on Vi
 The criteria in goal.md decide done. In helper form they are:
 
 - [x] **S1** `rows_tested WF-09 WF-18` prints nothing, and `(cd $RT && NO_COLOR=1 npx vitest run -t "^(WF-09|WF-18) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`. Observed: prints nothing and `1`.
-- [x] **S2** `cd $RT && npm test && npm run typecheck` exits 0. Observed: exit 0 through `suite-lock.sh` at `c6b15144a8d`, 66 files and 1212 tests after the per-install port, and the type check exits 0.
+- [x] **S2** `cd $RT && npm test && npm run typecheck` exits 0. Observed: exit 0 through `suite-lock.sh` at `4816bbce270`, 66 files and 1215 tests after the round two fixes, and the type check exits 0.
 - [x] **S4** `bash -c 'for v in "run x" drain "intake listen clickup" "intake listen" "intake listen --bogus"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`. Observed: prints `5`.
 - [x] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`. Observed: `PASS`, `scenarios=58`, `violations=0`.
-- [x] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Observed: prints `12` and nothing.
+- [x] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Observed: prints `20` and nothing.
 - [x] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing. Observed: `RESULT: PASSED` and nothing.
 - [x] **D1** `rg -c "127\.0\.0\.1" $RT/lib/event-intake.ts` prints at least `1`, and `rg -c "0\.0\.0\.0" $RT/lib/event-intake.ts` prints nothing. Observed: prints `2` and nothing.
 <!-- /ANCHOR:completion -->
@@ -187,7 +187,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 ## Code Quality
 
 - [x] CHK-007 [P0] `cd $RT && npm run typecheck` exits 0 Exit 0.
-- [x] CHK-008 [P0] `cd $RT && npm test` exits 0 Exit 0, 66 files and 1212 tests at `c6b15144a8d`.
+- [x] CHK-008 [P0] `cd $RT && npm test` exits 0 Exit 0, 66 files and 1215 tests at `4816bbce270`.
 - [x] CHK-009 [P0] D3: one adapter row per provider, each with an event name, an event id, a signature header, a signed timestamp with tolerance and a body limit: `rg -c '^\| (clickup|github|linear) \|' $F/decision-record.md` prints `3` Prints `3`.
 - [x] CHK-010 [P1] D2: `intake` joins `CHILD_REFUSED_VERBS` in `$B`: `rg -c 'intake' $B` prints at least `1` Prints `32`.
 <!-- /ANCHOR:code-quality -->
@@ -208,11 +208,11 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:fix-completeness -->
 ## FIX ADDENDUM: FIX COMPLETENESS
 
-- [x] CHK-015 [P0] `$F/evidence/review.md` holds Z2's row header: `rg -c '^\| Commit \| Finding \| Regression test \| Fails when reverted \| Model \| Effort \| Verdict \|$' $F/evidence/review.md` prints `1` Prints `3`, one header each for the pre-review, round one and per-install port tables.
+- [x] CHK-015 [P0] `$F/evidence/review.md` holds Z2's row header: `rg -c '^\| Commit \| Finding \| Regression test \| Fails when reverted \| Model \| Effort \| Verdict \|$' $F/evidence/review.md` prints `1` Prints `4`, one header each for the pre-review, round one, per-install port and round two tables.
 - [x] CHK-042 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: event-intake]' $SK/ARCHITECTURE.md` prints nothing Prints nothing.
 - [x] CHK-016 [P0] Every fix commit carries a test that fails when the fix is reverted: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing Prints nothing.
-- [x] CHK-017 [P1] Fable medium re-read each fix commit and added its row: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` Prints `12`.
-- [x] CHK-018 [P1] Evidence is pinned to a commit, not a moving branch range: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1` Prints `31`.
+- [x] CHK-017 [P1] Fable medium re-read each fix commit and added its row: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` Prints `20`.
+- [x] CHK-018 [P1] Evidence is pinned to a commit, not a moving branch range: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1` Prints `32`.
 <!-- /ANCHOR:fix-completeness -->
 
 ---
