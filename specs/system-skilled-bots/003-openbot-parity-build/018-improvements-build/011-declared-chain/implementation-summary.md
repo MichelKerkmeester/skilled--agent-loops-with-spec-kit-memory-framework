@@ -84,6 +84,8 @@ The pre-review ran on Opus 5.5 high. It read the open build at `b93357eca3f` and
 
 Round one ran on Fable 5.2 medium. It read `d2169582655` and returned revise with 1 P1 and 5 P2 and no P0. It killed 24 of 41 mutants. Every trust, bound and concurrency rule it probed held, and all ten pre-review fixes still held. Each finding was fixed in its own commit: r1-1 `b6b6e12ace2`, r1-2 `31e05a708e1`, r1-3 `33d3f877fe0`, r1-4 `2a54aa4b419`, r1-5 `ec93ec4586c` and r1-6 `36dcddf27fa`. `2228128f01b` re-anchored the citations those moved, and each code or test fix was proved by applying the reviewer's mutants. The full record is `evidence/review.md`.
 
+Round two, the narrow re-review, ran on Opus 5.5 high, so its rows read `opus | high`. It read `ae7c7f47319` and returned pass with 3 P2 and no P0 or P1. Each finding was fixed in its own commit: r2-1 `b2c62432254` makes the chain lock takeover fail closed on any rename error but a lost race, r2-2 `a099f6718ac` drops a stale sentence on the records heading and r2-3 `8e67a5e478b` ages the live holder's lock in the give-up case. The orchestrator proved r2-1 and r2-3 by reverting each fix, and `865e1f874f7` re-anchored the ten test citations they moved.
+
 ### Parked Tasks
 
 Each parked task was freed when 018.010 merged as `c794be3a0e7` and that head was merged into this worktree as `6b7f12c371a`. All of them are done.
@@ -157,7 +159,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Surfaces | Playbook validator `PASS ... scenarios=58 ... violations=0`. `rg -c -F '[planned: declared-chain]'` over `ARCHITECTURE.md` and the map printed nothing |
 | Host safety at the surface hand-off | No file under `~/Library/LaunchAgents` or the real state root is newer than this phase's first brief, and no `chains` or `approvals/workflows` folder exists under the real state root |
 | Round one fixes | Each fix was proved by applying the reviewer's mutants: S1, S2, S3, S5, I1, I5, B2, B8, B9, B12, C9, K3 and D9 each failed its new case, the old lock rule failed the takeover case, and C11 made the give-up case never return within 90 seconds |
-| Close-out gates | At `2228128f01b`: `npm test` through `suite-lock.sh` exit 0 with 67 files and 1247 tests (1240 before round one), `npm run typecheck` exit 0, every row's `vt` prints 1, V-S1 prints 1 with no `no test for` line, V-005 prints 2, V-S4 prints 5, the playbook validator prints PASS with scenarios=58 and violations=0, and `evidence/review.md` holds 6 `fable \| medium \| pass` rows and no `fail` row. The crate was not touched, so no cargo gate ran |
+| Close-out gates | At `865e1f874f7`: `npm test` through `suite-lock.sh` exit 0 with 67 files and 1248 tests (1247 before round two), `npm run typecheck` exit 0, every row's `vt` prints 1, V-S1 prints 1 with no `no test for` line, V-005 prints 2, V-S4 prints 5, the playbook validator prints PASS with scenarios=58 and violations=0, and `evidence/review.md` holds 6 `fable \| medium \| pass` rows and 14 `opus \| high \| pass` rows and no `fail` row. The crate was not touched, so no cargo gate ran |
 | Goal criteria and acceptance rows | All 13 acceptance rows read Met with the evidence observed at the close, and every goal criterion holds |
 <!-- /ANCHOR:verification -->
 
