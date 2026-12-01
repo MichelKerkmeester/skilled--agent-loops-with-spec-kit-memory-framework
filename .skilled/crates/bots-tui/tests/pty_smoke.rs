@@ -1109,7 +1109,9 @@ fn start_held_screen(dir: &Path) -> HeldScreen {
     command.arg("--skilled-tree").arg(&tree);
     command.stdin(slave_stdio(slave));
     command.stdout(slave_stdio(slave));
-    command.stderr(slave_stdio(slave));
+    // Stderr is not the terminal, so a write on the way out cannot panic on the hung-up
+    // terminal and change the exit code a case reads.
+    command.stderr(Stdio::null());
     // SAFETY: the closure runs in the child between `fork` and `exec`, and it only makes the
     // two async-signal-safe calls that give the child the slave as its controlling terminal.
     unsafe {
@@ -1235,6 +1237,10 @@ fn hangup_the_screen_exits_when_its_terminal_hangs_up() {
     // The banner's count comes from the inbox read, so the first frame has landed.
     wait_screen(&held.output, "pending approval", Duration::from_secs(15));
 
+    // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
+    // terminal, and the next poll is five seconds away.
+    std::thread::sleep(Duration::from_secs(1));
+
     // The holder owned the only copy of the master, so ending it closes the master and the
     // kernel hangs the terminal up.
     held.stop.store(true, Ordering::SeqCst);
@@ -1243,9 +1249,10 @@ fn hangup_the_screen_exits_when_its_terminal_hangs_up() {
     let Some(status) = wait_exit(&mut held.running, HANGUP_LIMIT) else {
         kill_and_fail(&mut held.running, "its terminal hung up")
     };
-    assert!(
-        status.code().is_some(),
-        "the screen was ended by a signal instead of quitting: {status:?}"
+    assert_eq!(
+        status.code(),
+        Some(128 + libc::SIGHUP),
+        "the screen quits through the hang-up signal"
     );
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
