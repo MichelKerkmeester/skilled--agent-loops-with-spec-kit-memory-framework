@@ -170,6 +170,19 @@ describe('WF-09 linear signed timestamp is checked', () => {
     expect(answer.body.bots).toEqual([]);
   });
 
+  it('reads the event name from the signed body, not the header', () => {
+    const w = eventWorld();
+    const body = linearBody(NOW.getTime() - 5_000);
+
+    const answer = handleIntakeEvent(contextFor(w, 'linear'), body, {
+      'linear-signature': sign(body),
+      'linear-event': 'Comment',
+      'linear-delivery': 'dlv-3',
+    });
+    expect(answer.status).toBe(200);
+    expect(answer.body.event).toBe('Issue');
+  });
+
   it('refuses an event with no signed timestamp', () => {
     const w = eventWorld();
     const body = Buffer.from(JSON.stringify({ action: 'update' }));

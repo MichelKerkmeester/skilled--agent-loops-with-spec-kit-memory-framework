@@ -8,7 +8,8 @@
 // provider may send. The signature is checked over the raw body bytes
 // before the body is parsed, so a reformatted body never verifies. A
 // provider that signs no timestamp relies on the seen marker as its replay
-// defence.
+// defence. An event name is read from the signed body wherever the provider
+// puts one there.
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
@@ -131,9 +132,11 @@ export const EVENT_ADAPTERS: Readonly<Record<IntakeProvider, EventAdapter>> = Ob
     toleranceSeconds: 60,
     bodyLimitBytes: INTAKE_BODY_LIMIT_BYTES,
     promptFields: ['event', 'action', 'url'],
-    readEvent(headers) {
+    // The signature covers only the body, so the event name is read from the
+    // signed body and the header is ignored.
+    readEvent(headers, payload) {
       return {
-        eventType: headerValue(headers, 'linear-event'),
+        eventType: typeof payload.type === 'string' ? payload.type : null,
         eventId: headerValue(headers, 'linear-delivery'),
       };
     },

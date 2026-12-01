@@ -208,7 +208,7 @@
     ],
     "causal_summary": "An operator has no way to turn a ClickUp, GitHub or Linear event into a bot run",
     "created_at": "2026-11-29T18:41:04Z",
-    "last_save_at": "2026-12-01T02:08:17.248Z",
+    "last_save_at": "2026-12-01T02:36:57.784Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,13 +220,13 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3e8a8bda20205e79d2956e737c581da71466104a6c6a878c5b8fed288d48aa02",
+    "source_fingerprint": "sha256:60077c1a9687cb8b34540795f5fdfcf15274be57ced5258d655cc7d59943a13a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "a7f7e290e14e4a3b7b1cd4f99f42267d882bf05736ef1b82da7c324f0195d344",
       "plan.md": "875a57cf6a3ac51494a34d01e7d98a748a34c1063ffa5b3f946e8f29018dd01a",
       "tasks.md": "23e9bba96b59c733716a75dacbec173b11ad926eb77a056fdc2afaf2ea98da4c",
-      "decision-record.md": "bf83965bdcdb8937bdfebd2f99d911704b8af651dfa2d9042069469afa66037e",
+      "decision-record.md": "4ef70bd01754e55556b7782e480b10b195d450cab67ded97e3f968b8ba34fe3c",
       "implementation-summary.md": "c9e66744d9a0e6f06a325cab04096bbe95d927102301dbecfec8ffe194fbc3cd"
     },
     "last_active_at": null
