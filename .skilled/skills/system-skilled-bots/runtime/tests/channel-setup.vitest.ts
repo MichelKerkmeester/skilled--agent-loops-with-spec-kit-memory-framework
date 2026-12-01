@@ -15,6 +15,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse as parseYaml } from 'yaml';
 
 import { LINK_CODE_TTL_MS, pairChat, readLinks } from '../lib/channel-link.js';
+import { acquireListenLease } from '../lib/channel.js';
 import { channelScope, removeChannel, setupChannel } from '../lib/channel-setup.js';
 import { readSecretsIndex, resolveSecret, setSecret } from '../lib/secrets.js';
 import { outcomeExit, readSetupRecord, SETUP_EXIT } from '../lib/setup-steps.js';
@@ -548,6 +549,62 @@ describe('CS-07 the link code and the wait', () => {
     expect(outcomeExit(outcome)).toBe(SETUP_EXIT.waiting);
     expect(world.out).toContain('bots: the code expired, run this again for a new one');
     expect(world.clock.now - started).toBeGreaterThanOrEqual(LINK_CODE_TTL_MS);
+  });
+});
+
+describe('CS-07 the handshake and the callback URL', () => {
+  /**
+   * An executable file named `name` in the world's PATH folder, so the tool
+   * lookup finds it there while no test ever runs it.
+   */
+  function writeFakeTool(world: SetupWorld, name: string): void {
+    const path = join(world.binDir, name);
+    writeFileSync(path, '#!/bin/sh\nexit 1\n');
+    chmodSync(path, 0o755);
+  }
+
+  it('runs the handshake even when the listener is already up, and prints the callback URL', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true, true];
+
+    // launchd takes the lease as soon as the listener job is enabled, so the listener reads up before the handshake is checked.
+    const jobs = world.options.jobs;
+    world.options.jobs = {
+      installed: jobs.installed,
+      install: jobs.install,
+      uninstall: jobs.uninstall,
+      enable: (id) => {
+        const enabled = jobs.enable(id);
+        if (id === 'listen:whatsapp') {
+          expect(acquireListenLease(world.stateRoot, 'acme/widgets', 'whatsapp').ok).toBe(true);
+        }
+        return enabled;
+      },
+    };
+
+    // The listener answers the challenge on loopback and the tunnel carries it on the public host.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://bots.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'link' });
+    expect(world.fetchUrls).toContain('http://127.0.0.1:8787/');
+    expect(world.fetchUrls).toContain('https://bots.example.com/');
+    expect(world.out).toContain('bots: whatsapp callback URL: https://bots.example.com/');
+
+    const setup = readSetupRecord(world.stateRoot, world.options.identity);
+    expect(setup.ok).toBe(true);
+    if (!setup.ok) return;
+    expect(setup.value.scopes[channelScope('whatsapp')]?.steps.handshake?.by).toBe('setup');
   });
 });
 

@@ -532,23 +532,46 @@ async function answerHandshake(
 }
 
 /**
+ * The line that hands the operator the address the provider's webhook calls.
+ *
+ * A named tunnel keeps one host across restarts, so the line names it. A quick
+ * tunnel answers on an address only its own log holds, so that case names the
+ * log instead of a host the next start would break.
+ */
+function callbackLine(options: ChannelSetupOptions): string {
+  const hostname = options.hostname ?? null;
+  const publicHost = hostname === null || tunnelKind(options) === 'quick' ? null : hostname;
+  return publicHost === null
+    ? "bots: whatsapp callback URL: the trycloudflare address in the tunnel job's log"
+    : `bots: whatsapp callback URL: https://${publicHost}/`;
+}
+
+/**
  * The handshake the provider sends before it delivers a webhook.
  *
  * The listener answers it with the stored verify token, so the request proves
- * that token and the listener agree without either value being printed. A run
- * that knows the public host sends the same request through the tunnel, so a
- * passing check says the address the provider will call reaches the listener,
- * and a run without one says where that address is found once the tunnel
- * starts.
+ * that token and the listener agree without either value being printed. A
+ * listener that is up does not prove the handshake ran, because launchd starts
+ * it before the first run reaches this step, so the check also needs a
+ * handshake the setup record calls setup's own. A run that knows the public
+ * host sends the same request through the tunnel, so a passing check says the
+ * address the provider will call reaches the listener.
  */
 function handshakeStep(options: ChannelSetupOptions, base: string): SetupStep {
   return {
     id: 'handshake',
     commands: () => [],
-    check: async () =>
-      readListenerHealth(options.stateRoot, options.identity, options.channel).state === 'up'
+    check: async () => {
+      if (readListenerHealth(options.stateRoot, options.identity, options.channel).state !== 'up') {
+        return { state: 'missing', detail: null };
+      }
+      const record = readSetupRecord(options.stateRoot, options.identity);
+      if (!record.ok) return { state: 'missing', detail: null };
+      const entry = record.value.scopes[channelScope(options.channel)]?.steps.handshake;
+      return entry !== undefined && entry.by === 'setup'
         ? { state: 'done', detail: null }
-        : { state: 'missing', detail: null },
+        : { state: 'missing', detail: null };
+    },
     apply: async () => {
       const token = resolveSecret(
         options.stateRoot,
@@ -571,11 +594,6 @@ function handshakeStep(options: ChannelSetupOptions, base: string): SetupStep {
         }
       }
 
-      options.io.out(
-        publicHost === null
-          ? "bots: whatsapp callback URL: the trycloudflare address in the tunnel job's log"
-          : `bots: whatsapp callback URL: https://${publicHost}/`,
-      );
       return { state: 'done', detail: 'handshake passed' };
     },
   };
@@ -588,6 +606,8 @@ function handshakeStep(options: ChannelSetupOptions, base: string): SetupStep {
  * the wait without sleeping and the five minutes are the code's own, not a
  * timer this module owns. An expired code leaves the step waiting, so the
  * next run starts here with a new code instead of redoing the earlier steps.
+ * WhatsApp prints the callback URL just before the code, because the operator
+ * needs it to set the provider's webhook while the code is still live.
  */
 function linkStep(options: ChannelSetupOptions, base: string, probed: ProbedName): SetupStep {
   return {
@@ -611,6 +631,7 @@ function linkStep(options: ChannelSetupOptions, base: string, probed: ProbedName
       });
       if (!started.ok) return { state: 'failed', detail: started.reason };
 
+      if (options.channel === 'whatsapp') options.io.out(callbackLine(options));
       options.io.out(`bots: send this code to the bot within five minutes: ${started.value.code}`);
       const handle = probed.name === null ? null : probed.name.replace(/^@/, '');
       if (options.channel === 'telegram' && handle !== null && handle !== '') {
