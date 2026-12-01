@@ -24,7 +24,6 @@
   "commands": [
     "bots secret set clickup-webhook",
     "bots enable {{bot_id}}",
-    "bots intake listen clickup --secret clickup-webhook",
     "bots schedule install intake",
     "bots schedule install drain"
   ]
