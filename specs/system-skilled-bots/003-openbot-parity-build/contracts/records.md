@@ -159,7 +159,9 @@ File: `<identity>/records/<runId>.json`. [SOURCE: .skilled/skills/system-skilled
 | `postRunCauses` | array of `{cause, names, detail}`. `cause` is a post-run cause name from `refusals.md` (`secret-in-output`, `memory-proposal-secret`, `remember-type-invalid`, `remember-fact-too-long`), `names` lists secret names, or the known-secret map key for an environment or dotenv value, and never values, `detail` is a string or `null` | no, `[]` when nothing was found | 005, which lands the field and its three causes [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011], then 008 for `secret-in-output` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-014], reused by 010 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-014] | 005 | `[]`. Name decided below |
 | `delivery[].state` value `unknown` | existing enum value | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-013] | today, `unknown` is already in `DELIVERY_STATES` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:58] | not applicable |
 | `delivery[].channel` values `telegram`, `slack`, `signal`, `whatsapp` | string | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-016] | 011, on `DELIVERY_CHANNELS` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:45] | not applicable |
-| `workflow` | object `{workflowId, step}`, exactly those two non-empty strings | yes, every run, until 011 sets it | 018.008, set by 011 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:246-249] | 018.008 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:475] | `null` |
+| `workflow` | object `{workflowId, step}`, exactly those two non-empty strings | yes, every run the drain did not queue for a chain | 018.008, set by 011 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts, RunWorkflow] | 018.008 writes `null` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts, buildRecord], 011 sets the group [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts, setRunWorkflow] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts, drainQueue] |
+
+A run the drain queued for a chain carries `workflow` `{workflowId, step}`. The drain sets it after the run through `setRunWorkflow`, which rewrites only that group and advances the generation stamp, and the run's `request.eventKey` is the chain key `chain:<workflowId>:<chain run id>:<step>`. One chain run starts at most `CHAIN_STEP_CAP` steps, 8, the first step included, and each step at most once. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts, setRunWorkflow] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/chain.ts, CHAIN_STEP_CAP]
 
 A refusal record carries the posture the seed held when the refusal was written. A refusal that lands before the apps step records `posture.apps` as `[]`, and a refusal that lands after it records the honored names. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:466] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1349] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:868]
 
@@ -272,6 +274,33 @@ The seen marker under `<identity>/requests/seen/` is named by `eventDigest(workf
 | `seenAt` | string, ISO 8601 UTC, the request's `enqueuedAt` | yes, a marker in the old one-line form | 018.010 | 018.010 | `null` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:179] |
 
 A marker in the old one-line form, the request id alone, reads as that request id with `source` `null` and is never pruned. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:179] `retention.seenMarkerDays` in `bots/config.json` is an optional positive whole number that defaults to `null`, which keeps every marker. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:38] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98] When it is a number, the listener removes, once as it starts, the markers older than that many days of the sources that sign a timestamp, today `linear` only. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:318] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:165] `pruneSeenMarkers` refuses `seen-prune-age-invalid` for an age that is not a positive whole number. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:295]
+
+### Chain request, chain progress and the workflow approval
+
+A chain request is a plain `run` request with source `chain`, idempotency key `chain:<workflowId>:<chain run id>:<step>`, origin `workflow:<workflowId>` and an empty prompt, and only the drain writes one. The chain run id is the id of the run of the workflow's first step that started the chain run. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts, queueReadySteps] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/chain.ts, chainKey]
+
+File: `<identity key>/chains/<workflowId>/<chain run id>.json`.
+
+| Key | Type | Meaning |
+|-----|------|---------|
+| `schemaVersion` | number, `1` | the file's version |
+| `workflowId` | string | the workflow the chain run follows |
+| `chainRunId` | string | the run id that started it |
+| `started` | string array | the step ids the chain run started or queued, the first step included |
+| `completed` | string array | the step ids whose run completed |
+
+A file that is torn, about another chain run or naming another workflow reads as no progress, so the chain stops there, and every read and rewrite happens under the lock `<progress file>.lock`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/chain.ts, readChainProgress] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/chain.ts, withChainLock]
+
+File: `<identity key>/approvals/workflows/<workflowId>.json`.
+
+| Key | Type | Meaning |
+|-----|------|---------|
+| `schemaVersion` | number, `1` | the file's version |
+| `workflowId` | string | the approved workflow |
+| `digest` | string, `sha256:` and 64 hex characters | the digest of the workflow file's bytes |
+| `approvedAt` | string, ISO 8601 UTC | when the operator approved the file |
+
+`bots workflow approve` writes it, and the drain follows a workflow's chain only while the file still hashes to `digest`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts, approveWorkflow] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts, readWorkflowApproval]
 
 ---
 

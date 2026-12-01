@@ -146,6 +146,9 @@ const USAGE = [
   '  workflow check [--json]',
   '                 check the workflow files under bots/ with the definition checker,',
   '                 read-only, and print only their lines; --json prints one document',
+  '  workflow approve <workflow-id> [--json]',
+  '                 approve one workflow file by its sha256 under the state root, so the',
+  '                 drain follows its chain until the file changes; refused inside a bot run',
   '  ui [--ascii] [--bell]',
   '                 open the terminal screen; the binary is built from .skilled/crates/bots-tui',
   '                 with cargo build --release, NO_COLOR draws it without colour and',
@@ -354,6 +357,8 @@ function checkEnqueue(options, ids) {
   }
   if (ids.length !== 1) return 'enqueue needs a bot id';
   if (options.source === undefined) return 'enqueue needs --source';
+  // Only the drain writes a chain request, so an operator's request cannot pose as a step of a workflow.
+  if (options.source === 'chain') return 'enqueue --source chain is written only by the drain';
   if (options['event-id'] === undefined && options.key === undefined) return 'enqueue needs --event-id or --key';
   return null;
 }
@@ -579,7 +584,12 @@ function parseArgs(argv) {
   if (verb === 'channel') return parseChannel(verb, ids, options);
   if (verb === 'secret') return parseSecret(verb, ids, options);
   if (verb === 'workflow') {
-    if (ids[0] !== 'check') return { error: 'workflow needs check' };
+    if (ids[0] === 'approve') {
+      if (ids[1] === undefined) return { error: 'workflow approve needs a workflow id' };
+      if (ids.length > 2) return { error: `unexpected argument: ${ids[2]}` };
+      return { verb, id: undefined, args: ['approve', ids[1]], options };
+    }
+    if (ids[0] !== 'check') return { error: 'workflow needs check or approve' };
     if (ids.length > 1) return { error: `unexpected argument: ${ids[1]}` };
     return { verb, id: undefined, args: ['check'], options };
   }
@@ -1751,6 +1761,23 @@ function intakeBarRefusal(argv, env) {
 }
 
 /**
+ * The refusal a bot child gets for bots workflow approve, whatever form it takes.
+ *
+ * Every form is refused, with or without an id, because an approval a bot run wrote would let the
+ * drain follow a chain the operator never read. The check is a read and stays open.
+ *
+ * @param {string[]} argv - The arguments after the script name
+ * @param {Object} env - The environment to read the bot child markers from
+ * @returns {string|null} The refusal line, or null when this is not an approve request
+ */
+function workflowBarRefusal(argv, env) {
+  if (!isBotChild(env)) return null;
+  const words = barWords(argv);
+  if (words[0] !== 'workflow' || words[1] !== 'approve') return null;
+  return 'bots: child-write-refused: workflow runs no write inside a bot run';
+}
+
+/**
  * Ask one typed yes before any command that changes this host and read the answer from the terminal.
  *
  * Every brew install, every launchd job and the first roster owner reaches this machine only
@@ -2587,8 +2614,9 @@ function configuredSkilledTree(checkoutRoot) {
 // The definition checker the workflow check runs. The verb spawns it and keeps the workflow lines,
 // so there is one checker and the verb writes nothing.
 const WORKFLOW_CHECKER = path.resolve(__dirname, '..', 'skills', 'system-skilled-bots', 'scripts', 'bot-check.cjs');
-// The ids a workflow file prints under: its parse line, its step line and each workflow.<reason>.
-const WORKFLOW_LINE = /^(PASS|FAIL|WARN|INFO): (workflow|workflow-steps|workflow\.[a-z-]+): ([\s\S]*)$/;
+// The ids a workflow file prints under: its parse line, its step line, its chain line and each
+// workflow.<reason>.
+const WORKFLOW_LINE = /^(PASS|FAIL|WARN|INFO): (workflow|workflow-steps|workflow-chain|workflow\.[a-z-]+): ([\s\S]*)$/;
 const CHECKER_LINE = /^(PASS|FAIL|WARN|INFO): ([\w.-]+): ([\s\S]*)$/;
 
 /**
@@ -2623,6 +2651,37 @@ function workflowVerb(parsed) {
     for (const finding of findings) process.stdout.write(`${finding.status}: ${finding.id}: ${finding.message}\n`);
   }
   return findings.some((finding) => finding.status === 'FAIL') ? 1 : 0;
+}
+
+/**
+ * Approve one workflow file by its sha256 under the state root, so the drain follows its chain
+ * until the file changes. The state root and identity resolve under the drain job's environment,
+ * the same one the drain reads the approval from.
+ *
+ * @param {Object} rt - The loaded runtime
+ * @param {Object} parsed - The parsed arguments
+ * @param {string} checkoutRoot - The repository the workflow file is read from
+ * @param {string} skilledTree - The Skilled tree the runtime resolves under
+ * @param {Object} resolveEnv - The environment the drain job runs with
+ * @returns {number} The exit code
+ */
+function workflowApproveVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
+  const json = parsed.options.json === true;
+  const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
+  if (!context.ok) {
+    writeRefusal(process.stderr, rt, context, json);
+    return rt.runner.EXIT_CODES.refused;
+  }
+  const { stateRoot, identity } = context.value;
+  const workflowId = parsed.args[1];
+  const result = rt.installer.approveWorkflow({ stateRoot, identity, checkoutRoot, workflowId });
+  if (!result.ok) {
+    writeRefusal(process.stderr, rt, result, json);
+    return rt.runner.EXIT_CODES.refused;
+  }
+  const { digest } = result.value;
+  process.stdout.write(json ? `${JSON.stringify({ version: 1, workflowId, digest })}\n` : `bots: approved workflow ${workflowId} ${digest}\n`);
+  return 0;
 }
 
 // The screen is a separate binary, so this verb resolves it, refuses when it is
@@ -2709,6 +2768,12 @@ async function main(argv) {
     process.stderr.write(`${intakeBar}\n`);
     return 2;
   }
+  // The workflow bar runs here too, so no form of approve is measured against usage first.
+  const workflowBar = workflowBarRefusal(argv, process.env);
+  if (workflowBar !== null) {
+    process.stderr.write(`${workflowBar}\n`);
+    return 2;
+  }
   const parsed = parseArgs(argv);
   if (parsed.help) {
     process.stdout.write(`${USAGE}\n`);
@@ -2719,7 +2784,7 @@ async function main(argv) {
   // the child refusals and before the runtime loads.
   if (parsed.verb === 'ui') return uiVerb(parsed);
   // The workflow check spawns the checker and only reads, so it stays open inside a bot run.
-  if (parsed.verb === 'workflow') return workflowVerb(parsed);
+  if (parsed.verb === 'workflow' && parsed.args[0] === 'check') return workflowVerb(parsed);
   if (parsed.verb === 'channel') return runChannelVerb(argv, CHANNEL_TRANSPORTS);
   if (parsed.verb === 'intake') return runIntakeVerb(argv);
   if (parsed.verb === 'remember') {
@@ -2785,6 +2850,7 @@ async function main(argv) {
   // the drain job's, which consumes the queue. A run still executes under the shell's environment.
   const resolveEnv = rt.installer.jobEnv({ checkoutRoot, botId: ON_ONE_BOT.has(parsed.verb) ? parsed.id : rt.installer.DRAIN_ID });
   const env = process.env;
+  if (parsed.verb === 'workflow') return workflowApproveVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv);
   if (parsed.verb === 'enqueue') return enqueueVerb(rt, parsed, checkoutRoot, resolveEnv);
   if (parsed.verb === 'drain') return drainVerb(rt, checkoutRoot, skilledTree, parsed.options.scheduled === true, resolveEnv);
   if (parsed.verb === 'answer') return answerVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv);

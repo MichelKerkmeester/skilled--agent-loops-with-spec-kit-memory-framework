@@ -37,6 +37,7 @@ D2 in `decisions.md` records this rule as taken for the verbs outside the screen
 | `bots remember --list [--bot <id>] --json` | `entries` | `{"version": 1, "botId": null, "path": "<path>", "entries": [], "entryCount": 0, "byteCount": 0, "skippedLines": 0}` | section 3.2 below | 005 |
 | `bots channel list --json` | `channels` | `{"version": 1, "channels": [], "notApprover": []}` | section 3.3 below | 011 |
 | `bots workflow check --json` | `findings` | `{"version": 1, "findings": []}` | section 3.4 below | 018.006 |
+| `bots workflow approve <workflow-id> --json` | `digest` | not applicable, the verb approves one file or refuses | section 3.9 below | 018.011 |
 | `bots runs --json` | `runs` | `{"version": 1, "runs": [], "skipped": []}` | section 3.5 below | 018.008 |
 | `bots channel setup <channel> --check --json` | `steps` | a settled channel carries one entry per step, each `done` or `skipped`, and `next` `null`: `{"version": 1, "scope": "channel:telegram", "steps": [{"id": "<step id>", "state": "done", "by": "setup", "detail": null}], "next": null}` | section 3.6 below | 018.018 |
 | `bots intake listen <provider> [--port <n>] [--secret <name>]` | none. The verb has no `--json` form: it answers the provider over HTTP, as section 3.8 below fixes, and it stops on SIGINT or SIGTERM with exit 0 | not applicable | section 3.8 below | 018.010 |
@@ -121,7 +122,7 @@ The workflow lines of one run of the definition checker, in the order it printed
 | `version` | integer | no | `1` |
 | `findings` | array | no | checker order. Each entry is `{status, id, message}` |
 | `findings[].status` | string | no | `PASS`, `FAIL`, `WARN` or `INFO` |
-| `findings[].id` | string | no | `workflow`, `workflow-steps` or `workflow.<reason>` |
+| `findings[].id` | string | no | `workflow`, `workflow-steps`, `workflow-chain` or `workflow.<reason>` |
 | `findings[].message` | string | no | one line, control characters printed as a space |
 
 The exit code is the text form's: 0 when no finding is `FAIL`, 1 when one is, and 2 when the checker cannot finish.
@@ -194,6 +195,16 @@ One answer per provider request, written to the provider over HTTP. The verb has
 | `bots[].requestId` | string | yes, a `paused` or `disabled` bot | the request the event became [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:60] |
 
 A filtered event, one no bot matches, answers 200 with an empty `bots` list. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:245] `GET /healthz` answers 200 `{"ok":true}` and reads no body. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:349] Every refusal answers `{"ok": false, "reason": "<reason>"}` with the status and the reason `refusals.md` section 3.17 lists. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:222]
+
+### 3.9 `bots workflow approve <workflow-id> --json`
+
+The one approval the verb wrote, on one line. A refusal from the runtime writes the error object of section 5 on stderr and exits 4, and inside a bot run every form is refused before the parser with exit 2 and nothing on stdout. [SOURCE: .skilled/bin/bots.cjs, workflowApproveVerb]
+
+| Key | Type | Null | Format |
+|-----|------|------|--------|
+| `version` | integer | no | `1` |
+| `workflowId` | string | no | the approved workflow id |
+| `digest` | string | no | `sha256:` and 64 hex characters, the digest of the workflow file's bytes |
 
 ## 4. FOUR VOCABULARIES UNDER ONE KEY NAME
 
