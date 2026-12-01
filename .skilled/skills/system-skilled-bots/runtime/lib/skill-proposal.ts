@@ -11,7 +11,7 @@
 // since refuses.
 
 import { createHash, randomBytes } from 'node:crypto';
-import { chmodSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -552,17 +552,66 @@ export function settleProposalAnswer(input: {
 }
 
 /**
+ * The skill folder one install would write into, checked so a link can never
+ * send that write outside the tree. The skills folder is resolved with realpath
+ * so a symlinked `.skilled` keeps working, the way the loader reads it, but the
+ * skill folder and its SKILL.md must be a real folder and a real file.
+ *
+ * @returns The folder, the target SKILL.md and whether the folder already exists, or `skill-target-unsafe`.
+ */
+function skillFolderCheck(
+  skilledTree: string,
+  name: string,
+): Result<{ folder: string; target: string; folderExists: boolean }> {
+  let skills: string;
+  try {
+    skills = realpathSync(join(skilledTree, '.skilled', 'skills'));
+  } catch (error: unknown) {
+    return { ok: false, reason: 'skill-target-unsafe', detail: `${name} (${errorDetail(error)})` };
+  }
+
+  const folder = join(skills, name);
+  const target = join(folder, 'SKILL.md');
+
+  let folderExists = false;
+  try {
+    const folderStat = lstatSync(folder);
+    if (folderStat.isSymbolicLink() || !folderStat.isDirectory()) {
+      return { ok: false, reason: 'skill-target-unsafe', detail: name };
+    }
+    folderExists = true;
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code !== 'ENOENT') return { ok: false, reason: 'skill-target-unsafe', detail: `${name} (${code ?? 'unknown error'})` };
+  }
+  // A folder the install has yet to make holds no SKILL.md, so there is nothing to check there.
+  if (!folderExists) return { ok: true, value: { folder, target, folderExists } };
+
+  try {
+    const targetStat = lstatSync(target);
+    if (targetStat.isSymbolicLink() || !targetStat.isFile()) {
+      return { ok: false, reason: 'skill-target-unsafe', detail: name };
+    }
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code !== 'ENOENT') return { ok: false, reason: 'skill-target-unsafe', detail: `${name} (${code ?? 'unknown error'})` };
+  }
+  return { ok: true, value: { folder, target, folderExists: true } };
+}
+
+/**
  * Read one proposal and its draft bytes in one place, shared by the check that
  * runs before an answer is written and the install that runs after it, so both
  * refuse the same body the same way. It writes nothing.
  *
- * @returns The proposal with its name and its draft bytes, null for an item that is not a proposal, or the refusal.
+ * @returns The proposal with its name and its draft bytes, the skill folder it would write into, null for an item that is not a proposal, or the refusal.
  */
 function readDraft(input: {
   stateRoot: string;
   identity: string;
+  skilledTree: string;
   item: NeedsYouItem;
-}): Result<{ proposal: ProposalRecord; name: string; bytes: Buffer } | null> {
+}): Result<{ proposal: ProposalRecord; name: string; bytes: Buffer; folder: string; target: string; folderExists: boolean } | null> {
   if (itemKind(input.item) !== 'skill-proposal') return { ok: true, value: null };
   // A damaged proposal reads as no proposal, the way the answer seam reads it.
   const read = readProposal(input.stateRoot, input.identity, input.item.runId);
@@ -579,7 +628,10 @@ function readDraft(input: {
   }
   const fits = checkSkillSize(name, bytes.length);
   if (!fits.ok) return fits;
-  return { ok: true, value: { proposal, name, bytes } };
+  const place = skillFolderCheck(input.skilledTree, name);
+  if (!place.ok) return place;
+  const { folder, target, folderExists } = place.value;
+  return { ok: true, value: { proposal, name, bytes, folder, target, folderExists } };
 }
 
 /**
@@ -592,6 +644,7 @@ function readDraft(input: {
 export function checkProposalDraft(input: {
   stateRoot: string;
   identity: string;
+  skilledTree: string;
   item: NeedsYouItem;
 }): Result<'fits' | 'not-a-proposal'> {
   const read = readDraft(input);
@@ -628,10 +681,9 @@ export function installProposalDraft(input: {
   const read = readDraft(input);
   if (!read.ok) return read;
   if (read.value === null) return { ok: true, value: null };
-  const { proposal, name, bytes } = read.value;
+  const { name, bytes, folder, target, folderExists } = read.value;
   if (input.item.answer === null) return { ok: false, reason: 'item-unanswered', detail: input.item.id };
 
-  const target = join(input.skilledTree, proposal.targetPath);
   let current: Buffer | null = null;
   try {
     current = readFileSync(target);
@@ -642,8 +694,8 @@ export function installProposalDraft(input: {
   if (current === null || !current.equals(bytes)) {
     const temp = `${target}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`;
     try {
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(temp, bytes);
+      if (!folderExists) mkdirSync(folder, { mode: 0o755 });
+      writeFileSync(temp, bytes, { flag: 'wx', mode: 0o644 });
       renameSync(temp, target);
     } catch (error: unknown) {
       try {

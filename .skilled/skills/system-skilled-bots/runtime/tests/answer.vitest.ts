@@ -6,7 +6,7 @@
 // item, and the item can expire.
 
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { userInfo } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -132,7 +132,7 @@ function completedRecord(runFolder: string, runId: string): RunRecord {
 }
 
 // A world holding one completed run of manual-ok and the skill proposal that run produced.
-function skillProposal(world: BotWorld): { runId: string; actor: string } {
+function skillProposal(world: BotWorld, name = 'report'): { runId: string; actor: string } {
   const runId = newRunId();
   const written = writeRunRecord(world.stateRoot, completedRecord(tempDir('bots-run-'), runId));
   if (!written.ok) throw new Error(written.reason);
@@ -142,7 +142,7 @@ function skillProposal(world: BotWorld): { runId: string; actor: string } {
     checkoutRoot: world.checkoutRoot,
     skilledTree: world.skilledTree,
     runId,
-    name: 'report',
+    name,
     expiryDays: 7,
     env: world.env,
   });
@@ -1027,18 +1027,23 @@ describe('IO-29 a confirmed skill proposal lands as a skill', () => {
   it('refuses a failed install and installs when the same confirm is sent again', () => {
     const world = botWorld();
     const { runId, actor } = skillProposal(world);
-    const folder = join(world.skilledTree, '.skilled', 'skills', 'report');
+    const skills = join(world.skilledTree, '.skilled', 'skills');
+    const folder = join(skills, 'report');
     const target = join(folder, 'SKILL.md');
     const draft = readFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'));
-    // A regular file where the skill folder belongs, so the install cannot make that folder.
-    writeFileSync(folder, 'not a folder');
 
-    // The answer is written before the install runs, so a failed install refuses rather than throwing past the answer.
-    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
-    expect(refused).toMatchObject({ ok: false, reason: 'skill-unwritten' });
-    expect(existsSync(target)).toBe(false);
+    // A read-only skills folder, so the install cannot make the skill folder inside it.
+    try {
+      chmodSync(skills, 0o555);
+      // The answer is written before the install runs, so a failed install refuses rather than throwing past the answer.
+      const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+      expect(refused).toMatchObject({ ok: false, reason: 'skill-unwritten' });
+      expect(existsSync(target)).toBe(false);
+    } finally {
+      chmodSync(skills, 0o755);
+    }
 
-    rmSync(folder);
+    chmodSync(skills, 0o755);
     const again = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
     expect(again).toMatchObject({
       ok: true,
@@ -1046,5 +1051,50 @@ describe('IO-29 a confirmed skill proposal lands as a skill', () => {
     });
     expect(existsSync(target)).toBe(true);
     expect(readFileSync(target).equals(draft)).toBe(true);
+  }, 60_000);
+
+  it('refuses a symlinked skill folder before the answer is written', () => {
+    const world = botWorld();
+    const outside = tempDir('bots-outside-');
+    symlinkSync(outside, join(world.skilledTree, '.skilled', 'skills', 'evil'));
+    const { runId, actor } = skillProposal(world, 'evil');
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toEqual({ ok: false, reason: 'skill-target-unsafe', detail: 'evil' });
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toBeNull();
+    expect(readdirSync(outside)).toEqual([]);
+  }, 60_000);
+
+  it('refuses a symlinked SKILL.md before the answer is written', () => {
+    const world = botWorld();
+    const outside = tempDir('bots-outside-');
+    const folder = join(world.skilledTree, '.skilled', 'skills', 'report');
+    mkdirSync(folder);
+    symlinkSync(join(outside, 'SKILL.md'), join(folder, 'SKILL.md'));
+    const { runId, actor } = skillProposal(world);
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toEqual({ ok: false, reason: 'skill-target-unsafe', detail: 'report' });
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toBeNull();
+    expect(readdirSync(outside)).toEqual([]);
+  }, 60_000);
+
+  it('refuses a file where the skill folder belongs before the answer is written', () => {
+    const world = botWorld();
+    writeFileSync(join(world.skilledTree, '.skilled', 'skills', 'report'), 'not a folder');
+    const { runId, actor } = skillProposal(world);
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toEqual({ ok: false, reason: 'skill-target-unsafe', detail: 'report' });
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toBeNull();
   }, 60_000);
 });

@@ -498,7 +498,7 @@ describe('IO-29 budget refuses an over-budget draft by name', () => {
     expect(bytes).toBeGreaterThan(16384);
     const refusal = { ok: false, reason: 'skill-too-large', detail: `report is ${bytes} bytes, over 16384` };
     const item = itemOf(world);
-    expect(checkProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, item })).toEqual(refusal);
+    expect(checkProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, skilledTree: world.skilledTree, item })).toEqual(refusal);
 
     const answered: NeedsYouItem = {
       ...item,
@@ -521,6 +521,6 @@ describe('IO-29 budget refuses an over-budget draft by name', () => {
     const written = writeProposal(proposalInput(world, { name: 'report' }));
     if (!written.ok) throw new Error(written.reason);
 
-    expect(checkProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, item: itemOf(world) })).toEqual({ ok: true, value: 'fits' });
+    expect(checkProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, skilledTree: world.skilledTree, item: itemOf(world) })).toEqual({ ok: true, value: 'fits' });
   });
 });

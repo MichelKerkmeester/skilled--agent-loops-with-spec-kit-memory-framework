@@ -219,7 +219,7 @@ const SKILL_PROPOSAL_REVIEW: ReviewKind = {
     if (!claimed.ok) return claimed;
     // A confirmed draft is size checked before the answer is written, so a refusal leaves the item open.
     if (verdict === 'confirm') {
-      const checked = checkProposalDraft({ stateRoot: context.stateRoot, identity: context.identity, item });
+      const checked = checkProposalDraft({ stateRoot: context.stateRoot, identity: context.identity, skilledTree: context.skilledTree, item });
       if (!checked.ok) return checked;
     }
     return { ok: true, value: null };
@@ -310,8 +310,8 @@ function answeredGrant(item: NeedsYouItem, scope: AnswerScope, by: string, at: s
  *   `item-unknown`, `item-busy`, `item-expired`,
  *   `item-answered-differently`, `answer-secret` (named by key, never by
  *   value), `review-answer-invalid`, `memory-full`, `memory-secret`,
- *   `proposal-stale`, `proposal-draft-missing`, `skill-too-large`,
- *   `skill-unwritten` or a queue refusal.
+ *   `proposal-stale`, `proposal-draft-missing`, `skill-target-unsafe`,
+ *   `skill-too-large`, `skill-unwritten` or a queue refusal.
  */
 export function answerItem(input: AnswerInput): Result<AnswerResult> {
   const env = input.env ?? process.env;
