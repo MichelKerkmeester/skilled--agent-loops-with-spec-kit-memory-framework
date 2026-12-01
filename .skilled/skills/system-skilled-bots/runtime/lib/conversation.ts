@@ -628,8 +628,9 @@ export function listConversations(stateRoot: string, identity: string, botId: st
     if (!isSafeSegment(conversationId)) continue;
     const messages = readConversation(join(folder, name)).messages;
     if (!messages.some((message) => message.botId === botId)) continue;
-    const last = messages[messages.length - 1] as ConversationMessage;
-    summaries.push({ conversationId, lastMessageAt: last.at });
+    // The file is in append order, which is not always time order, so the newest message is the latest by time.
+    const newest = messages.reduce((latest, message) => (Date.parse(message.at) > Date.parse(latest.at) ? message : latest));
+    summaries.push({ conversationId, lastMessageAt: newest.at });
   }
 
   summaries.sort((left, right) => {

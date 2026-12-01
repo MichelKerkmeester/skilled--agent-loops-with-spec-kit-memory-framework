@@ -540,6 +540,38 @@ describe('IO-33 conversation list', () => {
     ]);
   });
 
+  it('reports the newest message by time, not the last line', () => {
+    const stateRoot = tempDir();
+    const alpha = conversationFile(stateRoot, 'acme/tool', 'alpha');
+    if (!alpha.ok) throw new Error(alpha.reason);
+    const beta = conversationFile(stateRoot, 'acme/tool', 'beta');
+    if (!beta.ok) throw new Error(beta.reason);
+
+    expect(
+      appendMessage(
+        alpha.value,
+        botMessage({ conversationId: 'alpha', botId: 'hello', runId: 'run-a1', requestId: 'req-a1', text: 'late', at: new Date('2026-11-25T22:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+    expect(
+      appendMessage(
+        alpha.value,
+        botMessage({ conversationId: 'alpha', botId: 'hello', runId: 'run-a2', requestId: 'req-a2', text: 'early', at: new Date('2026-11-25T20:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+    expect(
+      appendMessage(
+        beta.value,
+        botMessage({ conversationId: 'beta', botId: 'hello', runId: 'run-b1', requestId: 'req-b1', text: 'middle', at: new Date('2026-11-25T21:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+
+    expect(listConversations(stateRoot, 'acme/tool', 'hello')).toEqual([
+      { conversationId: 'alpha', lastMessageAt: '2026-11-25T22:00:00.000Z' },
+      { conversationId: 'beta', lastMessageAt: '2026-11-25T21:00:00.000Z' },
+    ]);
+  });
+
   it('leaves out another bot\'s conversation and a file that is not a conversation', () => {
     const stateRoot = tempDir();
     const alpha = conversationFile(stateRoot, 'acme/tool', 'alpha');
