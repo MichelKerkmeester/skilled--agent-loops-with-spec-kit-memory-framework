@@ -303,9 +303,15 @@ pub fn run<B: Backend>(
         return 1;
     }
     loop {
-        let msg = match app.rx.recv() {
+        // A hung-up terminal can leave the input thread stuck inside its read, so the loop wakes
+        // on its own and takes a pending termination signal itself.
+        let msg = match app.rx.recv_timeout(Duration::from_millis(250)) {
             Ok(msg) => msg,
-            Err(_) => {
+            Err(mpsc::RecvTimeoutError::Timeout) => match crate::event::signal_message() {
+                Some(msg) => msg,
+                None => continue,
+            },
+            Err(mpsc::RecvTimeoutError::Disconnected) => {
                 app.shutdown();
                 return 1;
             }
