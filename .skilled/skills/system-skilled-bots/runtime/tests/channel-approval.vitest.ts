@@ -17,13 +17,14 @@ import {
   actionIdFor,
   answerFromChat,
   approvalsFile,
+  queuePromptEdit,
   readApprovalIndex,
   removePromptEntry,
   replyAmbiguous,
   writePromptEntry,
 } from '../lib/channel-approval.js';
 import { rosterAdd } from '../lib/channel-link.js';
-import { drainQueue, enqueueChannel, noticeKey, readQueueEntry } from '../lib/channel-queue.js';
+import { drainQueue, enqueueChannel, noticeKey, promptEditKey, readQueueEntry } from '../lib/channel-queue.js';
 import { REPLIES } from '../lib/channel.js';
 import { needsYouExpiry, readNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { newRunId } from '../lib/runner.js';
@@ -567,4 +568,28 @@ describe('bots channel approval', () => {
     };
     expect(file.prompts[i.id]).toMatchObject({ channel: 'signal', conversation: '99887766' });
   });
+});
+
+describe('IO-27 a rewrite edits the last message of a prompt sent as several', () => {
+  for (const channel of ['slack', 'telegram'] as const) {
+    it(`${channel} names the last platform id`, async () => {
+      const made = world();
+      const asked = item(made, null);
+      const key = `send-io27-${channel}-split`;
+      const queued = enqueueChannel({ stateRoot: made.stateRoot, identity: IDENTITY, key, channel, conversationId: 'C1', text: 'Which channel?', itemId: asked.id });
+      if (!queued.ok) throw new Error(queued.reason);
+      // The prompt went out as two messages and the buttons ride the second, so only that one is rewritten.
+      const fake = fakeTransport({ name: channel, sends: [{ ok: true, receipt: { platformMessageIds: ['m-1', 'm-2'], primaryPlatformMessageId: 'm-1' } }] });
+      await drainQueue({ stateRoot: made.stateRoot, identity: IDENTITY, transports: { [channel]: fake } });
+      expect(readQueueEntry(made.stateRoot, IDENTITY, key)).toMatchObject({ ok: true, value: { state: 'delivered' } });
+
+      const answered = writeNeedsYouItem(made.stateRoot, { ...asked, answer: { text: 'YES', answeredAt: new Date().toISOString(), by: 'ada', surface: 'terminal' } });
+      if (!answered.ok) throw new Error(answered.reason);
+
+      expect(queuePromptEdit({ stateRoot: made.stateRoot, identity: IDENTITY, itemId: asked.id })).toEqual({ ok: true, value: 1 });
+      const edit = readQueueEntry(made.stateRoot, IDENTITY, promptEditKey(channel, 'C1', asked.id));
+      if (!edit.ok) throw new Error(edit.reason);
+      expect(edit.value.editMessageId).toBe('m-2');
+    });
+  }
 });

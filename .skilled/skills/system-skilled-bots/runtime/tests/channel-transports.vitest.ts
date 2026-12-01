@@ -24,8 +24,8 @@ import { approvalsFile, queueAnsweredPromptEdits, readApprovalIndex, writePrompt
 import { pairChat, rosterAdd, startLink } from '../lib/channel-link.js';
 import { drainQueue, enqueueChannel, listQueueEntries, readQueueEntry, replyKey } from '../lib/channel-queue.js';
 import { BOT_UNKNOWN_REPLY as SIGNAL_BOT_UNKNOWN_REPLY, createSignalTransport, SIGNAL_RECONNECT_MS } from '../lib/channel-signal.js';
-import { BOT_UNKNOWN_REPLY as SLACK_BOT_UNKNOWN_REPLY, createSlackTransport } from '../lib/channel-slack.js';
-import { BOT_UNKNOWN_REPLY as TELEGRAM_BOT_UNKNOWN_REPLY, createTelegramTransport, TELEGRAM_CONFLICT_RETRY_MS } from '../lib/channel-telegram.js';
+import { BOT_UNKNOWN_REPLY as SLACK_BOT_UNKNOWN_REPLY, createSlackTransport, escapeSlackText, SLACK_CHUNK_CHARS, splitSlackText } from '../lib/channel-slack.js';
+import { BOT_UNKNOWN_REPLY as TELEGRAM_BOT_UNKNOWN_REPLY, createTelegramTransport, splitUtf8Bytes, TELEGRAM_CHUNK_BYTES, TELEGRAM_CONFLICT_RETRY_MS } from '../lib/channel-telegram.js';
 import { BOT_UNKNOWN_REPLY as TERMINAL_BOT_UNKNOWN_REPLY, createTerminalTransport } from '../lib/channel-terminal.js';
 import { BOT_UNKNOWN_REPLY as WHATSAPP_BOT_UNKNOWN_REPLY, createWhatsAppTransport } from '../lib/channel-whatsapp.js';
 import { acquireListenLease, answeredPromptLine, listenLeaseFile, readLastInbound, readSeenRecord, recordLastInbound, redactToken, releaseListenLease, REPLIES, RUN_RECEIPT_REPLY } from '../lib/channel.js';
@@ -3525,5 +3525,75 @@ describe('IO-28 the WhatsApp window holds its edges', () => {
 
     await transport.stop();
     await done;
+  }, 120_000);
+});
+
+describe('IO-27 a rewrite rebuilds the last message of a prompt sent as several', () => {
+  it('slack rebuilds the last chunk of a split prompt', async () => {
+    const line = answeredPromptLine({ answer: 'YES', actor: 'ada', surface: 'terminal' });
+    const text = 'a'.repeat(3900) + 'b'.repeat(200);
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+
+    const wire = recordedFetch({
+      'chat.update': { body: { ok: true, channel: 'D07ADA0001', ts: '1764104760.000200' } },
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+    const result = await transport.send({
+      kind: 'edit',
+      idempotencyKey: 'edit-io27-split',
+      conversationId: 'D07ADA0001',
+      text,
+      itemId: null,
+      choices: null,
+      editMessageId: '1764104760.000200',
+      editSuffix: line,
+    });
+    expect(result.ok).toBe(true);
+
+    const chunks = splitSlackText(escapeSlackText(text), SLACK_CHUNK_CHARS);
+    expect(chunks.length).toBe(2);
+
+    const sent = wire.calls[0];
+    if (sent === undefined) throw new Error('the rewrite never reached the wire');
+
+    // The buttons ride the last message, so only that one is rebuilt and the earlier chunks stay as they went out.
+    expect(sent.payload.text).toBe(`${chunks[1]}\n\n${line}`);
+    expect(sent.payload.ts).toBe('1764104760.000200');
+  }, 120_000);
+
+  it('telegram rebuilds the last chunk of a split prompt', async () => {
+    const line = answeredPromptLine({ answer: 'YES', actor: 'ada', surface: 'terminal' });
+    const text = 'a'.repeat(4096) + 'b'.repeat(200);
+    const world = botWorld();
+    storeSecret(world.stateRoot, IDENTITY, 'telegram', 'test-telegram-token-io27-split');
+
+    const wire = recordedFetch({
+      editMessageText: { body: { ok: true, result: { message_id: 602 } } },
+    });
+    const transport = telegramTransport(world, IDENTITY, wire);
+
+    const result = await transport.send({
+      kind: 'edit',
+      idempotencyKey: 'edit-io27-split',
+      conversationId: '81234567',
+      text,
+      itemId: null,
+      choices: null,
+      editMessageId: '602',
+      editSuffix: line,
+    });
+    expect(result.ok).toBe(true);
+
+    const chunks = splitUtf8Bytes(text, TELEGRAM_CHUNK_BYTES);
+    expect(chunks.length).toBe(2);
+
+    const sent = wire.calls[0];
+    if (sent === undefined) throw new Error('the rewrite never reached the wire');
+
+    // The buttons ride the last message, so only that one is rebuilt and the earlier chunks stay as they went out.
+    expect(sent.payload.text).toBe(`${chunks[1]}\n\n${line}`);
+    expect(sent.payload.message_id).toBe(602);
   }, 120_000);
 });
