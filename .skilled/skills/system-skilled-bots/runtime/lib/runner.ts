@@ -1646,7 +1646,11 @@ async function runSeeded(
       } else {
         const created = new Date();
         // The ladder reads the grant store first, so a live grant for this bot and kind answers for the operator.
-        const checked = checkStandingGrant(context.stateRoot, context.identity, input.botId, classified.value, created);
+        // A grant answers approve, which is no option of a choice question, so it answers only a question with none.
+        const checked =
+          signal.options === null || signal.options.length === 0
+            ? checkStandingGrant(context.stateRoot, context.identity, input.botId, classified.value, created)
+            : { decision: decideApproval({ kind: classified.value }), grant: null };
         // A chat-started run names its conversation on the item, so the resumed answer is appended where the person asked.
         const conversationId = request.kind === 'queued' || request.kind === 'resume' ? request.conversationId ?? null : null;
         const item: NeedsYouItem = {

@@ -758,15 +758,21 @@ describe('needs-you decisions', () => {
   }, 30_000);
 });
 
+/** A bot that asks one question, with the options it offers, so a grant is tested against a question with none. */
+function grantBot(id: string, options: string[] = []): string {
+  return `---\nid: ${id}\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\n---\nEmail the weekly notes when they are ready.\nSTUB:decide=Email the weekly notes to the team?\n${options.map((option) => `STUB:option=${option}\n`).join('')}`;
+}
+
 describe('IO-31 a live standing grant answers a parked question', () => {
   it('settles the question approve by the granting operator and queues its resume', async () => {
     const world = botWorld();
-    const kind = classifyAction('Merge the fix branch or open a PR?');
+    writeBot(world, 'grant-send', grantBot('grant-send'));
+    const kind = classifyAction('Email the weekly notes to the team?');
     if (!kind.ok) throw new Error(kind.reason);
-    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'needs-decision', kind: kind.value, grantedBy: 'ada', hours: 1 });
+    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'grant-send', kind: kind.value, grantedBy: 'ada', hours: 1 });
     if (!granted.ok) throw new Error(granted.reason);
 
-    const run = runCli(world, ['run', 'needs-decision']);
+    const run = runCli(world, ['run', 'grant-send']);
     expect(run.status).toBe(EXIT_CODES.awaitingDecision);
     const items = readdirSync(identityStatePaths(world.stateRoot, IDENTITY).needsYou);
     expect(items).toHaveLength(1);
@@ -782,13 +788,14 @@ describe('IO-31 a live standing grant answers a parked question', () => {
 
   it('leaves the question open for a grant on another kind', async () => {
     const world = botWorld();
-    const kind = classifyAction('Merge the fix branch or open a PR?');
+    writeBot(world, 'grant-send', grantBot('grant-send'));
+    const kind = classifyAction('Email the weekly notes to the team?');
     if (!kind.ok) throw new Error(kind.reason);
     const other = kind.value === 'send' ? 'post' : 'send';
-    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'needs-decision', kind: other, grantedBy: 'ada', hours: 1 });
+    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'grant-send', kind: other, grantedBy: 'ada', hours: 1 });
     if (!granted.ok) throw new Error(granted.reason);
 
-    const run = runCli(world, ['run', 'needs-decision']);
+    const run = runCli(world, ['run', 'grant-send']);
     expect(run.status).toBe(EXIT_CODES.awaitingDecision);
     const items = readdirSync(identityStatePaths(world.stateRoot, IDENTITY).needsYou);
     expect(items).toHaveLength(1);
@@ -798,6 +805,27 @@ describe('IO-31 a live standing grant answers a parked question', () => {
     expect(parked.value.answer).toBeNull();
     expect(parked.value.resumeRequestId).toBeNull();
     expect(existsSync(join(identityStatePaths(world.stateRoot, IDENTITY).requests.inbox, `${itemId}.json`))).toBe(false);
+  });
+
+  it('leaves a choice question open even for a live grant on its kind', async () => {
+    const world = botWorld();
+    writeBot(world, 'grant-choice', grantBot('grant-choice', ['email it', 'hold it']));
+    const kind = classifyAction('Email the weekly notes to the team?');
+    if (!kind.ok) throw new Error(kind.reason);
+    expect(kind.value).toBe('send');
+    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'grant-choice', kind: kind.value, grantedBy: 'ada', hours: 1 });
+    if (!granted.ok) throw new Error(granted.reason);
+
+    const run = runCli(world, ['run', 'grant-choice']);
+    expect(run.status).toBe(EXIT_CODES.awaitingDecision);
+    const items = readdirSync(identityStatePaths(world.stateRoot, IDENTITY).needsYou);
+    expect(items).toHaveLength(1);
+    const itemId = (items[0] as string).replace(/\.json$/, '');
+    const parked = readNeedsYouItem(world.stateRoot, IDENTITY, itemId);
+    if (!parked.ok) throw new Error(parked.reason);
+    expect(parked.value.answer).toBeNull();
+    expect(parked.value.resumeRequestId).toBeNull();
+    expect(parked.value.options).toEqual(['email it', 'hold it']);
   });
 });
 
