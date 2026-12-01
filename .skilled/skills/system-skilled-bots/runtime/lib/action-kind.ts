@@ -80,40 +80,75 @@ function wordPattern(entry: string): RegExp {
   return new RegExp(`(?<![a-z])${body}(?![a-z])`);
 }
 
+/** The prefixes a mention may carry before its first word, as in `resend`, `repay` and `unpublish`. */
+const MENTION_PREFIX = '(?:(?:re|un|pre|over|under)-?)?';
+
+/** A stem shorter than this reads only as its whole word plus an ending, so `pay` never reads `payload`. */
+const PREFIX_STEM_MIN = 4;
+
 /**
- * Build the pattern that also finds an inflected form of one entry, so `paying`,
- * `deletes`, `removing`, `transferring`, `notified` and `deletion` read as the
- * kind their stem names. An entry ending in `e` drops it only before an ending,
- * and every form keeps a full ending, so the stem alone, such as `wip` or
- * `eras`, never matches.
+ * Build the mention form of one word of an entry. The stem is the word less a
+ * final `e` or `y`. A stem of four letters or more matches any word that starts
+ * with it, so `deletions`, `notification` and `transferring` read as the kind
+ * their stem names. A shorter stem matches only its whole word plus an ending.
+ * Either way the stem alone of a word ending in `e` or `y` never matches, so
+ * `wip` and `eras` are not delete words.
  */
-function inflectedPattern(entry: string): RegExp {
-  const body = entry.split(' ').map(escapeMetacharacters).join('[ -]');
-  const endsInE = body.endsWith('e');
-  const stem = endsInE ? body.slice(0, -1) : body;
-  const forms = [endsInE ? `${stem}(?:e(?:s|d)?|ing)` : `${body}(?:s|es|ed|ing)?`];
-  // A final consonant may double before a past or a participle, as in `transferred` and `transferring`.
-  if (!endsInE && /[bcdfghjklmnpqrstvz]$/.test(body)) forms.push(`${body}${body.slice(-1)}(?:ed|ing)`);
-  // A final `y` turns to `i` before `es` or `ed`, as in `notifies` and `replied`.
-  if (body.endsWith('y')) forms.push(`${body.slice(0, -1)}(?:ies|ied)`);
-  // A noun built on the stem names the same action, as in `deletion`, `removal` and `erasure`.
-  forms.push(`${stem}(?:ion|al|ure|ation)`);
-  return new RegExp(`(?<![a-z])(?:${forms.join('|')})(?![a-z])`);
+function mentionWord(word: string): string {
+  const body = escapeMetacharacters(word);
+  const trimmed = /[ey]$/.test(word);
+  const stem = trimmed ? body.slice(0, -1) : body;
+  if (stem.length >= PREFIX_STEM_MIN) return `${stem}[a-z]${trimmed ? '+' : '*'}`;
+  if (word.endsWith('e')) return `${stem}(?:e(?:s|d)?|ing)`;
+  if (word.endsWith('y')) return `(?:${body}(?:s|ed|ing)?|${stem}(?:ies|ied))`;
+  return `${body}(?:s|es|ed|ing)?`;
 }
 
 /**
- * Forms no ending rule reaches: irregular pasts and a noun whose stem changes.
- * They count only toward the kinds a question mentions, never toward its class.
+ * Build the pattern that finds a mention of one entry: every word of the entry
+ * in its mention form, separated by one space or one hyphen, with an optional
+ * prefix before the first word, so `granting access` and `going live` read as
+ * the phrase they inflect.
+ */
+function mentionPattern(entry: string): RegExp {
+  const body = entry.split(' ').map(mentionWord).join('[ -]');
+  return new RegExp(`(?<![a-z])${MENTION_PREFIX}${body}(?![a-z])`);
+}
+
+/**
+ * Irregular forms no stem reaches, read exactly as written, with no prefix and
+ * no ending, so `sent` never reads `present` or `sentence`. They count only
+ * toward the kinds a question mentions, never toward its class.
  */
 const MENTION_ONLY_FORMS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number], readonly string[]>>> = {
-  pay: ['paid', 'bought'],
+  pay: ['paid', 'bought', 'withdrew', 'withdrawn', 'check out', 'checked out', 'checking out', 'checks out'],
   send: ['sent'],
+  post: ['went live'],
+};
+
+/**
+ * Action words the classifier does not list, and nouns whose stem changes, read
+ * in mention form like a listed entry. They count only toward the kinds a
+ * question mentions, so they only ever send a question to the operator.
+ */
+const MENTION_ONLY_WORDS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number], readonly string[]>>> = {
+  pay: ['wire'],
+  delete: ['drop', 'terminate', 'cancel', 'destruction'],
+  send: ['email', 'e-mail', 'response', 'notification'],
   post: ['publication'],
 };
 
 const MENTION_PATTERNS = new Map<(typeof ACTION_KINDS)[number], readonly RegExp[]>(
   ACTION_KINDS.map(
-    (kind) => [kind, [...ACTION_WORDS[kind].map(inflectedPattern), ...(MENTION_ONLY_FORMS[kind] ?? []).map(wordPattern)]] as const,
+    (kind) =>
+      [
+        kind,
+        [
+          ...ACTION_WORDS[kind].map(mentionPattern),
+          ...(MENTION_ONLY_WORDS[kind] ?? []).map(mentionPattern),
+          ...(MENTION_ONLY_FORMS[kind] ?? []).map(wordPattern),
+        ],
+      ] as const,
   ),
 );
 
@@ -160,10 +195,10 @@ export function matchedKinds(question: string): ActionKind[] {
 }
 
 /**
- * Every kind a question mentions in any inflected form of a listed word, in
- * the ladder's order, with every declaration token stripped. It reads wider
- * than the classifier, so a second kind named as `deletes` or `removing` is
- * still seen; the classifier itself is unchanged.
+ * Every kind a question mentions in any form of a listed word, in the ladder's
+ * order, with every declaration token stripped. It reads wider than the
+ * classifier, so a second kind named as `deletions`, `resend` or `granting
+ * access` is still seen. The classifier itself is unchanged.
  *
  * @param question - The question as the bot parked it, declaration tokens included.
  * @returns The mentioned kinds, empty when no word list matches in any form.

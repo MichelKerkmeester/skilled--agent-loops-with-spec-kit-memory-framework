@@ -148,6 +148,9 @@ describe('the words alone', () => {
     expect(mentionedKinds('Paying the invoice also deletes the customer account.')).toEqual(['pay', 'delete']);
     expect(mentionedKinds('Send the WIP report to the team?')).toEqual(['send']);
     expect(mentionedKinds('Send the newsletter about the two eras of the product?')).toEqual(['send']);
+    expect(mentionedKinds('Delete the payload and the present draft?')).toEqual(['delete']);
+    expect(matchedKinds('Drop the users table?')).toEqual([]);
+    expect(mentionedKinds('Drop the users table?')).toEqual(['delete']);
     expect(mentionedKinds('Which branch?')).toEqual([]);
   });
 });
