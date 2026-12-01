@@ -179,7 +179,7 @@ No refusal names a short value. A value under 8 characters is stored, but no lit
 | `skills-unknown` | Checker invariant | - | 1 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-007] |
 | `skills-too-large` | Checker invariant | - | 1 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-007] |
 | `skills-over-budget` | Checker invariant | - | 1 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-007] |
-| `skills-unreadable` | Checker invariant, the plural of the run refusal `skill-unreadable` | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:91] |
+| `skills-unreadable` | Checker invariant, the plural of the run refusal `skill-unreadable` | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:101] |
 | `skill-unknown` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-002] |
 | `skill-too-large` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-003] |
 | `skills-over-budget` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-003] |

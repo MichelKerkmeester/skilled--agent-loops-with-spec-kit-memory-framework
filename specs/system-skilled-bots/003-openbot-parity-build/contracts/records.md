@@ -204,7 +204,7 @@ A daemon or tunnel job runs one host tool, so its record pins that tool as `sign
 
 ## 5. REQUEST RECORD
 
-File: one JSON file per request under `<identity>/requests/<folder>/`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:51] The key list is closed and the drain quarantines a request that does not validate. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:84-98] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:261-262] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:377-383]
+File: one JSON file per request under `<identity>/requests/<folder>/`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:55] The key list is closed and the drain quarantines a request that does not validate. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:84-98] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:261-262] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:377-383]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
@@ -606,7 +606,7 @@ Sample:
 
 ## 15. SEEN RECORD
 
-File: one JSON file per inbound provider message under `<identity>/channels/seen/<channel>/`, named by the SHA-256 hex of the provider message id. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, section "Files to Change", row `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts`] It is not the request queue's `requests/seen/` folder. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:51]
+File: one JSON file per inbound provider message under `<identity>/channels/seen/<channel>/`, named by the SHA-256 hex of the provider message id. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, section "Files to Change", row `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts`] It is not the request queue's `requests/seen/` folder. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:55]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
