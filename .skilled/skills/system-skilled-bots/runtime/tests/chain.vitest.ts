@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { digestOf } from '../lib/approval.js';
-import { CHAIN_STEP_CAP, chainKey, planChain, readChainProgress, readWorkflowWithDigest } from '../lib/chain.js';
+import { CHAIN_STEP_CAP, chainKey, chainRunFile, planChain, readChainProgress, readWorkflowWithDigest } from '../lib/chain.js';
 import { followChain } from '../lib/request-drain.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { buildRequest } from '../lib/request-record.js';
@@ -444,6 +444,30 @@ describe('WF-10 bounds', () => {
     expect(followChain(context, chat.value, 'run-chat')).toEqual([]);
     expect(chainRequests(world)).toEqual([]);
     expect(readChainProgress(world.stateRoot, IDENTITY, 'pair', 'run-chat')).toBeNull();
+  });
+
+  it('stops a chain whose progress file is torn or names another chain run or workflow', async () => {
+    const foreign = [
+      '{"schemaVersion":1',
+      (runId: string) => JSON.stringify({ schemaVersion: 1, workflowId: 'lin', chainRunId: 'other-run', started: ['one', 'two'], completed: ['one'] }),
+      (runId: string) => JSON.stringify({ schemaVersion: 1, workflowId: 'other', chainRunId: runId, started: ['one', 'two'], completed: ['one'] }),
+    ];
+    for (const content of foreign) {
+      const world = botWorld();
+      const path = writeWorkflow(world, 'lin', LINE('linear'));
+      const approved = approvedOnly('lin', path);
+      queueStepOne(world, 'evt-1');
+      const first = await drain(world, { runBot: completed, approvedWorkflowDigest: approved });
+      if (!first.ok) throw new Error(first.reason);
+      const runId = first.value.lines[0]?.runId as string;
+      expect(chainRequests(world).map((request) => request.idempotencyKey)).toEqual([chainKey('lin', runId, 'two')]);
+
+      writeFileSync(chainRunFile(world.stateRoot, IDENTITY, 'lin', runId), typeof content === 'string' ? content : content(runId));
+      const second = await drain(world, { runBot: completed, approvedWorkflowDigest: approved });
+      if (!second.ok) throw new Error(second.reason);
+      expect(second.value.lines[0]?.outcome).toBe('ran');
+      expect(chainRequests(world)).toEqual([]);
+    }
   });
 });
 
