@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 10: nothing is built yet."
+description: "Partial build of phase 10: the tasks open at the start are built and the surface tasks are parked."
 trigger_phrases:
   - "event intake implementation summary"
 importance_tier: "normal"
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+The tasks the hold table lets run at open are built: T000 to T004, T007 and the open briefs of T005. The parked briefs of T005 and T006, T008, Z1 and Z5 wait for 018.018 to merge or for the surface set. The 018 plan unit wrote this folder's docs on 2026-11-29.
 
 ### Phase 10: event-intake
 
@@ -92,7 +92,7 @@ Every brief ran on cli-pi at `llmgateway/deepseek-v4.1-flash-1017` with `--think
 | T001 | `decision-record.md`, the adapter table and the intake shapes | `rg -c '^\| (clickup\|github\|linear) \|'` on it prints `3` |
 | T002 | `event-adapters.ts` | `vt event-intake.vitest.ts "WF-09 linear"` and `"WF-09 github"` each print `1` |
 | T003 | `event-intake.ts` | `vt event-intake.vitest.ts "WF-09 clickup"` prints `1`. `127.0.0.1` occurs twice and `0.0.0.0` never |
-| T004 | The fixtures and `event-intake.vitest.ts`, in two briefs | `"WF-09 paused"` and `"WF-09 secret"` each print `1`, and the file runs 13 tests, all passing |
+| T004 | The fixtures and `event-intake.vitest.ts`, in two briefs | `"WF-09 paused"` and `"WF-09 secret"` each print `1`, and the file ran 13 tests at the first surface stop, all passing |
 | T005 | The `repo-config.ts`, `request-record.ts` and `request-queue.ts` briefs, with their tests | `vt request-queue.vitest.ts WF-18` prints `1`. The task stays open for its parked `state-root.ts` brief |
 | T007 | `assets/recipes/clickup-code-review/` | The recipe gate prints `PASS` for all six recipes, `vt recipe-gate.vitest.ts WF-13` prints `1` and the gallery holds 6 folders |
 
@@ -103,7 +103,7 @@ Findings the surface turn and the review should read:
 - `requests/seen/` already exists in `state-root.ts`, so the parked `state-root.ts` brief of T005 may need no change. Read it again once 018.018 merges.
 - `EVENT_SOURCES` in `definition.ts` holds only `clickup`, and this phase does not own that file. A GitHub or Linear event is therefore verified and then answered as filtered.
 - The REQ-008 test covers the listener's log lines and answers today. The plist and argv leg joins it with the `installer.ts` and `plist-render.ts` briefs of T006.
-- `assets/recipes/README.md` still says the gallery holds five recipes. It is left for Z1, because 018.019 also writes the gallery.
+- `assets/recipes/README.md` still says the gallery holds five recipes, and `SHIPPED` in `runtime/tests/recipe-gate.vitest.ts` still lists five, under the title 'ships the five recipes'. Both are handed to Z1, because 018.019 also writes the gallery and the test file is outside this unit's file list.
 
 ### Deviations
 
@@ -113,6 +113,29 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 |---|-----------|----------|
 | 1 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 2 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
+| 3 | The ADR-001 adapter table was written without reading the provider pages | The host-safety rule bars every network call. The table is marked inferred, and the coordinator checks its facts against the live docs before merge |
+| 4 | A GitHub or Linear event is verified, then answered as filtered | `EVENT_SOURCES` in `definition.ts` holds only `clickup`, and this phase does not own that file |
+| 5 | The listener logged the request path as the client sent it | The pre-review ruled it not exploitable on the Node in use, and the log now names only a fixed route word |
+
+### Pre-review fixes
+
+An Opus high pre-review, standing in for Fable under Q049, returned revise with 4 P1 and 7 P2. Each finding landed in its own commit, every brief on cli-pi. Each code fix was proven by reverting its library hunk and watching the named test fail. Each test-only fix was proven by the reviewer's mutant, which the new test now kills.
+
+| Finding | Commit | Proof |
+|---------|--------|-------|
+| P1-1 the host reports the bound address | `ae51fd068f8` | Binding with no host fails `WF-09 secret` |
+| P1-2 a missing or empty signature | `24a904bdc2f` | Mutant M17, a missing header taken as valid, fails `WF-09 clickup` |
+| P1-3 the exact prompt | `bcb0575de91` | Mutant M16, every body field rendered, fails `WF-09 clickup` |
+| P1-4 part 2, the Linear event name from the signed body | `fb6b8846946` | Reverting the adapter fails `WF-09 linear` |
+| P2-5 the header and request timeouts and the live 413 | `bf0df05f0d9` | Dropping the timeouts fails `WF-09 secret`, and so does mutant M7, the listener's 413 branch dropped |
+| P2-6 the prune at start, with an ADR-002 note | `3f4bf21048e` | Mutant M10, the prune skipped, fails the new `WF-18` case |
+| P2-7 a fixed route word in the log | `b9ba222a85e` | Reverting fails `WF-09 secret` |
+| P2-8 an empty secret refused as `secret-empty` | `ad7538ca19c` | Reverting fails `WF-09 secret` |
+| P2-9 the event name before the event id | `912b6393583` | Reverting fails the new `taskDeleted` case |
+| P2-10 the foreground listen dropped from the recipe | `ad4dadc37dd` | The recipe gate passes all six recipes |
+| P2-11 this summary | The commit that carries this table | `validate.sh --strict` |
+
+P1-4 parts 1 and 3 wait for the operator's ruling: the D4 amendment that GitHub's and Linear's event id and name headers are unsigned, and the rule that `github` may not join `EVENT_SOURCES` until its key includes a digest of the signed body. The provider facts G1 to L4 wait for the coordinator's check against the live docs.
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -142,7 +165,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Check | Result |
 |-------|--------|
 | Goal criteria and acceptance rows | Not run as a set. The surface tasks, the review and Z4 are still to come |
-| `suite-lock.sh <runtime> npm test`, at the surface stop | Exit 0, 62 files and 1101 tests passed, against the base's 61 files and 1080 tests |
+| `suite-lock.sh <runtime> npm test`, at the surface stop | Exit 0, 62 files and 1107 tests passed after the pre-review fixes, against the base's 61 files and 1080 tests |
 | `npm run typecheck`, at the surface stop | Exit 0 |
 | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` | `PASS`, `scenarios=58`, `violations=0` |
 <!-- /ANCHOR:verification -->
