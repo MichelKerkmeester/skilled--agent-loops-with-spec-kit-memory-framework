@@ -10,8 +10,8 @@ use ratatui::Terminal;
 
 use bots_tui::keys::{self, Action, Cond, Context, FooterLine, Key, KeyMatch, Row, When};
 use bots_tui::model::{
-    parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, ListenerRow, Routine, RunState,
-    StatusPayload, StatusRow,
+    parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, LastRun, ListenerRow, Routine,
+    RunState, StatusPayload, StatusRow,
 };
 use bots_tui::state::{
     on_fetched, update, BotId, ChatMode, ChatSending, Command, Effect, FailKind, ItemId, Msg,
@@ -1030,4 +1030,129 @@ fn ui_23_the_palette_blanks_the_body_beside_it() {
             "row {y} draws a pane cell right of the palette"
         );
     }
+}
+
+/// Refreshing reads the visible tab now instead of waiting for the next poll.
+#[test]
+fn io_25_refresh_reads_the_visible_tab_now() {
+    let mut state = shell(80, 24);
+    state.next_poll_at = state.now + 60_000;
+    let effects = press(&mut state, Key::Char('r'));
+    assert!(
+        effects.iter().any(|effect| matches!(
+            effect,
+            Effect::Fetch {
+                surface: Surface::Activity,
+                ..
+            }
+        )),
+        "{effects:?}"
+    );
+
+    let mut inbox = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
+    inbox.next_poll_at = inbox.now + 60_000;
+    let effects = press(&mut inbox, Key::Char('r'));
+    assert!(
+        effects.iter().any(|effect| matches!(
+            effect,
+            Effect::Fetch {
+                surface: Surface::Inbox,
+                ..
+            }
+        )),
+        "{effects:?}"
+    );
+}
+
+/// Enter on a needs-you activity row opens that bot's inbox item.
+#[test]
+fn io_25_drill_on_a_needs_you_row_opens_its_inbox_item() {
+    let mut state = shell(80, 24);
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::NeedsYou,
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    };
+    state.activity_view.selected = Some(bots_tui::state::activity_key(&group, &group.rows[0]));
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state.inbox.rows = vec![InboxItem {
+        id: ItemId("i1".to_string()),
+        bot_id: "digest".to_string(),
+        state: ItemState::Open,
+        ..InboxItem::default()
+    }];
+    state.inbox.last_ok_at = Some(state.now);
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.active_tab, Tab::Inbox);
+    assert_eq!(state.inbox_view.selected, Some(ItemId("i1".to_string())));
+    let overlay = state.overlay.as_ref().expect("the drill opened no prompt");
+    assert_eq!(overlay.item_id, ItemId("i1".to_string()));
+}
+
+/// Enter on a routine moves to Activity and selects the row of the routine's last run.
+#[test]
+fn io_25_drill_on_a_routine_selects_its_last_run() {
+    let mut state = routines_state();
+    state.routines.rows[0].last_run = Some(LastRun {
+        run_id: "r1".to_string(),
+        ..LastRun::default()
+    });
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::Done,
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    };
+    let key = bots_tui::state::activity_key(&group, &group.rows[0]);
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+
+    press(&mut state, Key::Enter);
+    assert_eq!(state.active_tab, Tab::Activity);
+    assert_eq!(state.activity_view.selected, Some(key));
+}
+
+/// Enter on a done activity row drills nowhere.
+#[test]
+fn io_25_drill_on_a_done_row_does_nothing() {
+    let mut state = shell(80, 24);
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::Done,
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    };
+    state.activity_view.selected = Some(bots_tui::state::activity_key(&group, &group.rows[0]));
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state.inbox.rows = vec![InboxItem {
+        id: ItemId("i1".to_string()),
+        bot_id: "digest".to_string(),
+        state: ItemState::Open,
+        ..InboxItem::default()
+    }];
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.active_tab, Tab::Activity);
+    assert!(state.overlay.is_none(), "a done row opened a prompt");
 }

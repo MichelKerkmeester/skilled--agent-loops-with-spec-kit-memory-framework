@@ -82,6 +82,14 @@ pub const SHELL_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Main,
+        key: KeyMatch::Exact(Key::Char('r')),
+        when: &[],
+        action: Action::Refresh,
+        label: "r refresh",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Main,
         key: KeyMatch::Exact(Key::Ctrl('c')),
         when: &[],
         action: Action::Quit,
@@ -159,6 +167,14 @@ pub const SHELL_ROWS: &[Row] = &[
         action: Action::OpenPalette,
         label: "Ctrl+P/? commands",
         line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Inbox,
+        key: KeyMatch::Exact(Key::Char('r')),
+        when: &[],
+        action: Action::Refresh,
+        label: "r refresh",
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Inbox,
@@ -315,6 +331,14 @@ pub const LIST_ROWS: &[Row] = &[
         action: Action::OpenItem,
         label: "Enter open",
         line: FooterLine::One,
+    },
+    Row {
+        context: Context::List,
+        key: KeyMatch::Exact(Key::Enter),
+        when: &[],
+        action: Action::Drill,
+        label: "Enter open",
+        line: FooterLine::Help,
     },
 ];
 
@@ -604,7 +628,7 @@ pub const CHAT_ROWS: &[Row] = &[
 ];
 
 /// The SHELL_ROWS rows that come before the chat rows: the main context's tab and palette keys, ahead of its two quit keys.
-const SHELL_SPLIT: usize = 8;
+const SHELL_SPLIT: usize = 9;
 
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
@@ -741,6 +765,10 @@ pub enum Action {
     PageDown,
     /// Open the selected inbox item.
     OpenItem,
+    /// Read the visible tab again now.
+    Refresh,
+    /// Drill into the selected Activity or Routines row.
+    Drill,
     /// Open the command palette.
     OpenPalette,
     /// Move the palette selection up one entry.
@@ -1276,7 +1304,7 @@ mod tests {
                 "shell row {key:?} sits in {context:?}"
             );
         }
-        assert_eq!(SHELL_ROWS.len(), 32);
+        assert_eq!(SHELL_ROWS.len(), 34);
     }
 
     /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.
@@ -1532,7 +1560,7 @@ mod tests {
                 &Key::Enter,
                 &Cond::default()
             ),
-            None
+            Some(Action::Drill)
         );
 
         assert_eq!(
@@ -1715,7 +1743,7 @@ mod tests {
         assert_eq!(SHELL_ROWS[SHELL_SPLIT - 1].context, Context::Main);
         assert_eq!(
             SHELL_ROWS[SHELL_SPLIT - 1].key,
-            KeyMatch::Exact(Key::Char('?'))
+            KeyMatch::Exact(Key::Char('r'))
         );
     }
 

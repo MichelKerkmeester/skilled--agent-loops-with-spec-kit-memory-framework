@@ -12,7 +12,8 @@ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 use crate::keys::{self, Action, Cond, Context, Key};
 use crate::model::{
-    ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, StatusPayload, Transcript,
+    ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, RunState, StatusPayload,
+    Transcript,
 };
 use crate::view::overlay::ListLayout;
 
@@ -1300,6 +1301,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::ApproveOnce
         | Action::Pick(_)
         | Action::PickRow => on_overlay_action(state, action),
+        Action::Refresh | Action::Drill => on_drill_action(state, action),
         Action::ChatPick | Action::ChatChoose | Action::ChatHistoryUp | Action::ChatHistoryDown => {
             on_chat_action(state, action)
         }
@@ -1740,6 +1742,84 @@ pub fn on_list_action(state: &mut State, action: Action) -> Vec<Effect> {
     }
     clamp_scroll(state);
     Vec::new()
+}
+
+/// The two list keys of the main and inbox contexts: read again now and drill into a row.
+pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
+    match action {
+        Action::Refresh => {
+            // The poll due time moves back to now, so the next read runs at once rather than at the
+            // end of the wait the last refresh set.
+            state.next_poll_at = state.now;
+            refresh(state)
+        }
+        Action::Drill => match state.active_tab {
+            Tab::Activity => {
+                // The row the selection names carries the bot whose prompt the drill opens, so the
+                // row is read out before the inbox is touched.
+                let bot = state
+                    .activity
+                    .rows
+                    .iter()
+                    .flat_map(|group| group.rows.iter().map(move |row| (group, row)))
+                    .find(|(group, row)| {
+                        state.activity_view.selected.as_ref() == Some(&activity_key(group, row))
+                    })
+                    .filter(|(_, row)| row.state == RunState::NeedsYou)
+                    .map(|(_, row)| row.bot_id.clone());
+                let Some(bot) = bot else {
+                    return Vec::new();
+                };
+                // The oldest open item of that bot is the one the answer waits on, so it is the one
+                // the drill opens.
+                let item = state
+                    .inbox
+                    .rows
+                    .iter()
+                    .find(|item| item.bot_id == bot && item.state == ItemState::Open)
+                    .map(|item| item.id.clone());
+                let Some(item) = item else {
+                    return Vec::new();
+                };
+                state.active_tab = Tab::Inbox;
+                state.inbox_view.selected = Some(item);
+                reconcile_selection(state, Surface::Inbox);
+                clamp_scroll(state);
+                on_overlay_action(state, Action::OpenItem)
+            }
+            Tab::Routines => {
+                // A routine with no last run names no row on the list, so there is nothing to show.
+                let run = state
+                    .routines
+                    .rows
+                    .iter()
+                    .find(|routine| state.routines_view.selected.as_ref() == Some(&routine.bot_id))
+                    .and_then(|routine| routine.last_run.as_ref())
+                    .map(|run| run.run_id.clone());
+                let Some(run) = run else {
+                    return Vec::new();
+                };
+                state.active_tab = Tab::Activity;
+                // The first row carrying the run id is the row the run moved to, so the selection
+                // follows the run rather than the slot the routine fired from.
+                let key = state.activity.rows.iter().find_map(|group| {
+                    group
+                        .rows
+                        .iter()
+                        .find(|row| row.run_id.as_deref() == Some(run.as_str()))
+                        .map(|row| activity_key(group, row))
+                });
+                if let Some(key) = key {
+                    state.activity_view.selected = Some(key);
+                    reconcile_selection(state, Surface::Activity);
+                    clamp_scroll(state);
+                }
+                refresh(state)
+            }
+            Tab::Inbox | Tab::Chat => Vec::new(),
+        },
+        _ => Vec::new(),
+    }
 }
 
 /// Chooses one bot for the Chat tab and reads its conversation, as the picker's Enter does.
