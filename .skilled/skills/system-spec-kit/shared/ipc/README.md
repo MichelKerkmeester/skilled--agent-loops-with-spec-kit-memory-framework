@@ -1,7 +1,7 @@
 ---
 title: "IPC: canonical daemon socket-server bridge"
 description: "Shared bind, reclaim and multi-client serve logic for every MCP daemon's Unix-socket IPC bridge."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # IPC
@@ -35,7 +35,7 @@ The module also exports `canUnlinkExistingSocket`, `getIpcBridgeStats`, `parseMa
 
 Each daemon's local `lib/ipc/socket-server.ts` is a thin re-export of this module via the `@spec-kit/shared/ipc/socket-server.js` package export, not a separate copy:
 
-- `.skilled/skills/system-skill-advisor/runtime/lib/ipc/socket-server.ts` and `runtime/advisor-server.ts`
+- `.skilled/skills/system-skilled-advisor/runtime/lib/ipc/socket-server.ts` and `runtime/advisor-server.ts`
 
 ---
 

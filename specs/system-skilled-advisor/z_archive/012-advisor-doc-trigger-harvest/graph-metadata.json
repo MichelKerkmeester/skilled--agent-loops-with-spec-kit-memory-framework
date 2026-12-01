@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/012-advisor-doc-trigger-harvest",
+  "spec_folder": "system-skilled-advisor/z_archive/012-advisor-doc-trigger-harvest",
+  "parent_id": null,
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "advisor doc trigger harvest",
+      "skill_docs table",
+      "matched docs in advisor recommend",
+      "SPECKIT_ADVISOR_DOC_TRIGGERS",
+      "doc frontmatter routing signal",
+      "advisor doc harvest plan",
+      "skill_docs implementation plan",
+      "doc trigger scoring integration",
+      "advisor doc harvest tasks",
+      "skill_docs task list",
+      "advisor doc harvest summary",
+      "matchedDocs shipped"
+    ],
+    "key_topics": [
+      "advisor",
+      "doc",
+      "trigger",
+      "harvest",
+      "table",
+      "matched",
+      "docs",
+      "recommend",
+      "frontmatter",
+      "routing",
+      "signal",
+      "plan"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "handover.md",
+      ".github/workflows/skill-doc-frontmatter.yml",
+      ".claude/mcp.json",
+      ".codex/config.toml"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "handover.md",
+        "kind": "doc",
+        "path": "handover.md",
+        "source": "derived"
+      },
+      {
+        "name": "skill-doc-frontmatter.yml",
+        "kind": "config",
+        "path": ".github/workflows/skill-doc-frontmatter.yml",
+        "source": "derived"
+      },
+      {
+        "name": "mcp.json",
+        "kind": "config",
+        "path": ".claude/mcp.json",
+        "source": "derived"
+      },
+      {
+        "name": "config.toml",
+        "kind": "file",
+        "path": ".codex/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Advisor Doc",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Trigger Harvest",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Kit Memory",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Make",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Flag",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Python Gate",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The frontmatter-benefit investigation (`027-xce-research-based-refinement/000-release-cleanup/009-skill-frontmatter-alignment/001-frontmatter-benefit-investigation`) proved with code evidence that the detailed frontmatter block (`triggerphrases`, `importancetier`, `contextType`) carried by 103 of 369 skill reference/asset docs has zero runtime consumers: Spec Kit Memory's index gate (`memory-parser.ts` `isIndexablePath`) admits only spec documents and constitutional memories; the skill advisor compiles only each skill's root `graph-metadata.json` (`skillgraphcompiler.py`, `indexSkillMetadata`,",
+    "created_at": "2026-06-11T07:50:07Z",
+    "last_save_at": "2026-11-29T20:03:58.161Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "handover.md"
+    ],
+    "source_fingerprint": "sha256:df10e237a24ded6383676a96ddc2ab19818507efdff7244ff7389c3579d400e6",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "470bba29803ce2216e0e9ce791f14289f13d71ffa3688ed07cee3c958ffc5a77",
+      "plan.md": "8bf66f999d27dcfbef1ec57e84a2331194fc433610f8f1853ce7b6bf657d1cae",
+      "tasks.md": "6b5aab3417968217246bded8a117bc3fa4c5776fe16168d75ed9acbdf09dc000",
+      "implementation-summary.md": "0ce0c03841d886a866dcf970d4016abfdeb4ad1fca4e982056a9a9832a213cde",
+      "handover.md": "9452890b7906be643f098894f071a630244cb033daacce9a20cec13c36920a57"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

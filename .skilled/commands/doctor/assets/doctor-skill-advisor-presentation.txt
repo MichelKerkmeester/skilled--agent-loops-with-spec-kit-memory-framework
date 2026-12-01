@@ -117,7 +117,7 @@ Render the plan after the probe, before any write.
 ```text
 SKILL GRAPH REBUILD PLAN
 Advisor status: [live|stale|absent|unavailable] (daemon: [running|absent])
-Database: .skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite ([size], modified [time] | not present)
+Database: .skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite ([size], modified [time] | not present)
 Backup: [backup path | none, no database yet]
 Source: [N] graph-metadata.json files under .skilled/skills/
 Will run:

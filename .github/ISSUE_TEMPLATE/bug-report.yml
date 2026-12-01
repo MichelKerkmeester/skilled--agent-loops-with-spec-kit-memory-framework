@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in Skilled does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the open issues first, your bug may already be there.
+        Security problems go to the Security tab, never here.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The Skilled release tag, or the commit you run.
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options: [Claude Code, Codex, OpenCode, Pi Agent, Devin, Cursor CLI, DeepSeek Harness, Mistral Vibe, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The prompt, command or steps that lead to the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output
+      description: The error or command output. Remove any keys, tokens or private paths before you paste.
+      render: text

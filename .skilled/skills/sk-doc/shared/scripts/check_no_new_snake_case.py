@@ -67,6 +67,8 @@ TOOL_MANDATED_NAMES = frozenset(
     {
         ".utcp_config.json",
         "ARCHITECTURE.md",
+        "ISSUE_TEMPLATE",
+        "PULL_REQUEST_TEMPLATE.md",
         "README.md",
         "SKILL.md",
         "action.yaml",

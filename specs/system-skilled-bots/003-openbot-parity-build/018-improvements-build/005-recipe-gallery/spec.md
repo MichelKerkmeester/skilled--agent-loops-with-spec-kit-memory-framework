@@ -157,7 +157,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-004 | WF-04 | The create route names the recipe input and a step that prints commands | `rg -c 'recipe' .skilled/commands/bots/assets/bots-create-auto.yaml` prints at least `3`, and `rg -c -e '--recipe' $SK/command-metadata.json` prints `1` |
 | REQ-005 | WF-04 | One recorded authoring run from `commit-reviewer` writes a `BOT.md` that the checker passes and prints the `bots secret set` and schedule commands | `rg -c -e '^exit=0$' -e 'bots secret set' -e 'bots schedule install' $F/evidence/author-recipe-run.txt` prints at least `3` |
 | REQ-006 | WF-12 | The WF-12 prompt routes to create | V-006 in `acceptance-criteria.md` prints `1` |
-| REQ-007 | WF-12 | The advisor corpus holds the new plain row and its baseline is recaptured | `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `4`, and `cd .skilled/skills/system-skill-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts` exits 0 |
+| REQ-007 | WF-12 | The advisor corpus holds the new plain row and its baseline is recaptured | `rg -c '"expected_command":"/bots:create"' .skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl` prints `4`, and `cd .skilled/skills/system-skilled-advisor/runtime && npx vitest run tests/command-routing-slice.vitest.ts` exits 0 |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -191,7 +191,7 @@ None. Every requirement above is P0.
 | Dependency | 018.017 | The architecture map, which builds first and shows every connection this child adds | The child waits until 018.017 has merged |
 | Dependency | 017 merged | The dependency is unmet, so the child cannot start | The child waits until 017 has merged |
 | Dependency | 018.015 | The command, mode and packet folder are not yet named `create` | The child waits until 018.015 has merged |
-| Risk | Runtime mirrors and compiled routes | Med | Run the four prompt-mirror scripts (`codex/sync-prompts`, `pi/sync-prompts-pi`, `dsh/sync-prompts-dsh` and `vibe/sync-prompts-vibe` under `.skilled/skills/system-spec-kit/runtime/cli/`), each with `--check`, `node .skilled/bin/compiled-route-sync.cjs --check` and `node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` after each |
+| Risk | Runtime mirrors and compiled routes | Med | Run the four prompt-mirror scripts (`codex/sync-prompts`, `pi/sync-prompts-pi`, `dsh/sync-prompts-dsh` and `vibe/sync-prompts-vibe` under `.skilled/skills/system-spec-kit/runtime/cli/`), each with `--check`, `node .skilled/bin/compiled-route-sync.cjs --check` and `node .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` after each |
 | Risk | A Vibe worker invents a line or flag | High | Z2 and each child's row tests. Briefs name the exact REQ text |
 <!-- /ANCHOR:risks -->
 

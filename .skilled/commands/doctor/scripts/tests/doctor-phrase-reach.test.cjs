@@ -26,7 +26,7 @@ const SCRIPT = path.resolve(__dirname, '..', 'doctor-phrase-reach.cjs');
 // inside a throwaway root reads the stubs below instead of the repository.
 const SCRIPT_COPY = '.skilled/commands/doctor/scripts/doctor-phrase-reach.cjs';
 const FRESHNESS_LIB = '.skilled/skills/system-spec-kit/runtime/cli/lib/dist-freshness.cjs';
-const BUILT_SCORER = '.skilled/skills/system-skill-advisor/runtime/dist/runtime/lib/scorer/fusion.js';
+const BUILT_SCORER = '.skilled/skills/system-skilled-advisor/runtime/dist/runtime/lib/scorer/fusion.js';
 
 function runProbe(script, args = []) {
   return spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
@@ -67,7 +67,7 @@ test('a two-word manifest phrase is reported as missed without scoring it', (t) 
     '',
   ].join('\n'));
   writeFile(root,
-    '.skilled/skills/system-skill-advisor/runtime/dist/runtime/lib/utils/' +
+    '.skilled/skills/system-skilled-advisor/runtime/dist/runtime/lib/utils/' +
       'workspace-root.js',
     "export function findAdvisorWorkspaceRoot() { return '/tmp'; }\n");
   writeFile(root, FRESHNESS_LIB, [
@@ -91,11 +91,11 @@ test('a two-word manifest phrase is reported as missed without scoring it', (t) 
     standalone: [],
   }));
   writeFile(root,
-    '.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/' +
+    '.skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/' +
       'scoring-compatibility.json',
     JSON.stringify({ typescript: [{ inventoryId: 'command-doctor-status' }] }));
   writeFile(root,
-    '.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/' +
+    '.skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy/' +
       'scorer-eval-baseline.json',
     JSON.stringify({ capturedAt: '2026-10-16' }));
 

@@ -797,7 +797,7 @@ provision_worktree() {
   # and the advisor reports degraded health until a scan builds it. The scan runs
   # the built advisor, so it waits until every install and build succeeded, and a
   # non-empty database is never rescanned.
-  local graph_db="$dir/.skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite"
+  local graph_db="$dir/.skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite"
   if [ "$failed" -eq 0 ] && [ -f "$dir/.skilled/bin/skill-advisor.cjs" ] && [ ! -s "$graph_db" ]; then
     echo "  building the skill-graph database" >&2
     # The scan's output goes to a log for the same reason the installer's does:

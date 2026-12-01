@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/007-skill-advisor-production-hardening/006-codex-native-startup-advisor-hooks",
+  "spec_folder": "system-skilled-advisor/z_archive/007-skill-advisor-production-hardening/006-codex-native-startup-advisor-hooks",
+  "parent_id": "system-skilled-advisor/z_archive/007-skill-advisor-production-hardening",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "codex hook parity",
+      "codex cli hooks",
+      "codex startup context",
+      "codex advisor brief",
+      "codex userpromptsubmit",
+      "codex sessionstart",
+      "026/009/005",
+      "026/009/005 plan",
+      "codex hook parity plan",
+      "026/009/005 tasks",
+      "codex hook parity tasks",
+      "026/009/005 adr"
+    ],
+    "key_topics": [
+      "codex",
+      "hook",
+      "parity",
+      "cli",
+      "hooks",
+      "startup",
+      "context",
+      "advisor",
+      "brief",
+      "userpromptsubmit",
+      "sessionstart",
+      "plan"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "hooks/claude/user-prompt-submit.ts",
+      "hooks/codex/user-prompt-submit.ts",
+      "hooks/codex/session-start.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "user-prompt-submit.ts",
+        "kind": "code",
+        "path": "hooks/claude/user-prompt-submit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "session-start.ts",
+        "kind": "code",
+        "path": "hooks/codex/session-start.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Kit Memory",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Hook Parity Remediation",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "No Codex",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Existing Superset",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context Codex",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Spec Kit",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Contract Investigation Confirmed",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Breakdown",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Fetch Codex",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Inspect Superset",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Stabilize Claude",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Codex CLI sessions do not receive the two payloads Claude Code receives:",
+    "created_at": "2026-04-22T06:39:13.790Z",
+    "last_save_at": "2026-11-29T20:03:50.686Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:fb4470ef85590bf9eacca7606f68a94d71a0a4f937a0112f30a7223620ed57ca",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "95671d796a0e8b07aa9d6a0fd1d8586d40ac178236671e1a28409048bc8b7c49",
+      "plan.md": "cf334d425f34b3f45cc7be22d71986660d7ac87e816611ce57df270e1bd230ca",
+      "tasks.md": "66ccb7a0ecb6d8e11f63f777b7ccd3fe6103800f8ca4479d16dcc87340291f15",
+      "decision-record.md": "85d0e6e2b1b822a5a8f8520896654b0c899bfad824fb9e467dc1bc8c01f89e53",
+      "implementation-summary.md": "ab06a6831e36009911d00fe74e352af2c19fba7af77b4a583e07a8982378cb19",
+      "research/research.md": "fe148b5335193abece78c9dcde80d532175e10c896502eb1050de38538d19919"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

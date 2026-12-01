@@ -3903,6 +3903,12 @@
       "agreement": 1
     },
     {
+      "from": ".skilled/skills/system-skill-advisor/",
+      "to": ".skilled/skills/system-skilled-advisor/",
+      "records": 703,
+      "agreement": 0.9804
+    },
+    {
       "from": "crates/",
       "to": ".skilled/crates/",
       "records": 61,
@@ -4872,6 +4878,12 @@
       "from": "specs/system-deep-loop/049-deep-loop-alignment-review/",
       "to": "specs/system-deep-loop/036-deep-loop-innovation/006-runtime-docs-and-integrity-hardening/013-deep-loop-alignment-review/",
       "records": 314,
+      "agreement": 1
+    },
+    {
+      "from": "specs/system-skill-advisor/",
+      "to": "specs/system-skilled-advisor/",
+      "records": 14838,
       "agreement": 1
     },
     {

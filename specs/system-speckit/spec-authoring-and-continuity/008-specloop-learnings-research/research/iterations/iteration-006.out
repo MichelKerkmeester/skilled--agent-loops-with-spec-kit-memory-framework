@@ -1,0 +1,70 @@
+
+
+
+
+State files read: 5 iterations recorded, all 5 key questions resolved, convergence 0.9, stop policy max-iterations (10) with convergence as telemetry only. Iteration 6 has an `iteration_start` row but no record yet. Since all questions are answered, this iteration's focus: **deliverable and citation verification** — confirm the research packet's output is complete, internally consistent, and that load-bearing citations resolve (the FINAL-STATE standard: a tag only proves path+line exist, so cited lines must still say what they claim). Let me read the remaining state and the synthesis output.
+
+
+
+All state confirmed: 5/5 questions resolved, strategy "Next Focus" empty, progressive synthesis on, stop policy = max-iterations (run all 10; convergence is telemetry). Per the focus-selection protocol, with no remaining questions I investigate the lowest-coverage area: **the integrity of the final deliverable itself** — the ranked adoption catalog must be internally consistent with the rejection classes, and the load-bearing citations behind the final catalog must resolve. The synthesis reveals a candidate inconsistency already: adoption item 10 (`D/D' — export rendering, rank last`) coexists with iteration 5's formal Class B rejection of export. Let me verify the unverified citation surfaces.
+
+
+
+Two citation surfaces verified. Now the operator-decision-capture doc grounding the ranked items 1-3 (pending-decision worklist, decision status, rejected-options note).
+
+
+
+State fully loaded and citations verified. The operator-decision-capture doc confirms iteration 2's grounding (one-directional flow, bare-count nudge) and adds two new facts: `--scan-orphans` already lists pending-answer sessions, and the doc names 7 runtimes (Claude, Pi, OpenCode, Devin, DSH, Vibe, Codex) — a third independent source for the seven-runtime claim.
+
+I also found a deliverable inconsistency: research.md's ranked list item 10 still says "D/D' — export rendering (rank last)" while the final iteration-5 "Not to adopt" Class B formally rejects export. Before writing, verify the iteration file path is free.
+
+
+
+Boundary verified: `iteration-006.md` and `iter-006.jsonl` do not exist. Writing the iteration narrative.
+
+
+
+Iteration file written. Now the delta file, the gateway event file, and the progressive synthesis update.
+
+
+
+All artifacts written. Recording the iteration through the append gateway.
+
+
+
+Gateway receipt confirmed (exit 0, ledger sequence 18, projection refreshed). Verifying the projection and final artifacts.
+
+
+
+All verifications pass. Iteration 6 complete.
+
+## Iteration 6 Complete
+
+**Focus**: Final-deliverable integrity audit — reconcile the ranked adoption catalog with the rejection classes and re-verify the remaining load-bearing citations behind the final synthesis.
+**Findings**: 6 (2 fully new, 4 partially new confirmations/synthesis)
+**newInfoRatio**: 0.67
+**Questions answered**: none of the 5 strategy key questions (all already resolved); answered the meta-question — the deliverable is *not* fully consistent as written
+**Questions remaining**: 0 tracked; one deferred check (candidate C' cost tier) recorded for a future iteration
+**Edge cases**: contradictory evidence found and resolved (export ranked item 10 vs Class B rejection — the consolidated "Not to adopt" section is authoritative)
+
+Key results:
+
+1. **P1 — Export contradiction**: `research.md` ranked item 10 ("D/D' — export rendering, rank last") contradicts the final Class B rejection of export. Adoption list is now 9 candidates (A, B, C, E, F, G, A', B', C'), all 12 do-not-adopt items covered by Classes A-D.
+2. **P1 — Candidate A cost correction**: the "no schema change" claim is optimistic — `--scan-orphans` already covers half (a), and half (b) has no documented join key between decision-record rows and tasks.md rows.
+3. **Citations re-verified line-for-line**: SPEC_DOC_INTEGRITY/TEMPLATE_SOURCE/strict-only registry ranges (validator-registry.json:344-360, 402-433) and the `.md`-only extraction (check-spec-doc-integrity.sh:93,104) say exactly what the findings claim; operator-decision-capture.md is a third independent source for the seven-runtime count.
+
+**Files written**:
+- `research/iterations/iteration-006.md`
+- `research/deltas/iter-006.jsonl`, recorded through the append gateway (receipt: ledger sequence 18, exit 0); the gateway refreshed `research/deep-research-state.jsonl` — exactly one new iteration record
+- `research/research.md` (updated — progressive synthesis enabled)
+
+**Verification**:
+- Iteration file exists: yes (all required sections present, every finding cited)
+- Gateway receipt (exit 0) + new projection records: 1/1
+- Findings citations complete: yes
+- Packet boundary respected: yes (only the three allowed paths + temp event file)
+- Reducer-owned files untouched: yes
+
+**Status**: complete
+
+**Recommended next focus**: verify candidate C' (living current-state slice, rank 9) against the continuity-writer surface — it carries the same unverified cost claim finding 5 exposed for candidate A, and would close the last unverified cost assertion before the reducer's final synthesis.

@@ -2,7 +2,7 @@
 name: system-spec-kit
 description: "Spec-folder workflow + context preservation: Levels 1-3+, validation, trigger-index, ripgrep retrieval. Required for file changes."
 allowed-tools: [Bash, Edit, Glob, Grep, Read, Task, Write]
-version: 2.14.0.0
+version: 2.17.0.0
 ---
 
 <!-- Keywords: spec-kit, speckit, documentation-workflow, spec-folder, template-enforcement, context-preservation, progressive-documentation, validation, trigger-index, retrieval-conventions, ripgrep-retrieval, continuity-writer, handover, opencode-goal, goal-plugin, active_goal, session-goal, importance-tiers -->
@@ -171,7 +171,7 @@ The `SPECKIT_CROSS_ENCODER`/`RERANKER_LOCAL` flags are no longer wired.
 
 Run `.skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh <spec-folder> --strict` before completion claims.
 Validation errors block completion. Address or document warnings.
-Startup, resume, hook, goal plugin, code graph and Code Graph readiness details live in `references/config/hook-system.md`, `.skilled/skills/system-skill-advisor/hooks/skill-advisor-hook.md`, `.skilled/hooks/goal/goal-plugin.md`, `runtime/hooks/README.md` and code graph references.
+Startup, resume, hook, goal plugin, code graph and Code Graph readiness details live in `references/config/hook-system.md`, `.skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook.md`, `.skilled/hooks/goal/goal-plugin.md`, `runtime/hooks/README.md` and code graph references.
 That README covers Claude and OpenCode hook folders. OpenCode uses plugin-backed delivery.
 
 - **Eligibility:** A Draft packet repairs itself during a `--strict` run if every error is derived-metadata that `repair-derived.cjs` can fix.
@@ -179,6 +179,7 @@ That README covers Claude and OpenCode hook folders. OpenCode uses plugin-backed
 - **Disable conditions:** Auto-repair is disabled if `CI` is set, `SPECKIT_RULES` names a subset, or `SPECKIT_DRAFT_AUTO_REPAIR` is `0`, `false` or `off`.
 - **Child validator behavior:** Child validator runs inside read-only tools set it to `0`.
 - **Measured-behavior warning:** A `spec.md` stamped v2.4 or later warns under `MEASURED_BEHAVIOR` if the `measured-behavior` anchor is missing or holds neither command output nor a reasoned `N/A:`.
+- **Decision carrier warning:** A `decision-record.md` warns under `DECISION_CARRIED_BY` for each operator decision whose Carried by cell is the unlinked marker, names no task id, requirement id or doc path, or names one that does not exist.
 
 ### OpenCode Goal Plugin
 
@@ -218,8 +219,8 @@ That README covers Claude and OpenCode hook folders. OpenCode uses plugin-backed
     - A series parent is the exception. A different change to the same artifact as an existing packet in that track joins or creates a series parent (`references/structure/phase-definitions.md` §2).
 17. **Route all code creation/updates through `sk-code`** - Full surface alignment is mandatory before claiming completion
    - **Authoring-time vs review-time load**: `sk-code` is loaded at TWO distinct points in `/speckit:complete`.
-     - **(a) Authoring-time (Step 10 development):** For implementation targets under `.skilled/skills/`, `.skilled/agents/`, `.skilled/commands/` or `.opencode/specs/`, load the matching sk-code authoring checklist (`../sk-code/sk-code-skilled/assets/checklists/{surface}-authoring.md`) before the first write.
-       For `.opencode/specs/` targets, also load these system-spec-kit spec-folder docs before the first write: `references/workflows/spec-folder-authoring-checklist.md` and `references/workflows/spec-folder-write-recipe.md`.
+     - **(a) Authoring-time (Step 10 development):** For implementation targets under `.skilled/skills/`, `.skilled/agents/`, `.skilled/commands/` or `specs/`, load the matching sk-code authoring checklist (`../sk-code/sk-code-skilled/assets/checklists/{surface}-authoring.md`) before the first write.
+       For `specs/` targets, also load these system-spec-kit spec-folder docs before the first write: `references/workflows/spec-folder-authoring-checklist.md` and `references/workflows/spec-folder-write-recipe.md`.
      - **(b) Review-time (Step 11 review):** The existing `sk-code` code-review mode overlay runs after writes complete. It uses the findings-first baseline and router-selected surface evidence.
      - Authoring-time load surfaces invariants the writer needs to honor. Review-time load catches drift the writer did not honor.
      - See the `cross_skill_authoring_load` block in `speckit-complete.yaml` for the YAML contract.

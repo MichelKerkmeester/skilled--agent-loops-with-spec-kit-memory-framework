@@ -566,13 +566,24 @@ File: one JSON file per outbound message under `<identity>/channels/queue/`, wri
 | `idempotencyKey` | string, also the file name | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, REQ-002] | 011 | required |
 | `channel`, `conversationId`, `text` | string. `text` is the `deliveryMessage()` output after the literal check, in the button form for a channel whose capability says `buttons: yes` and in the text form otherwise | no | 011 | 011 | required |
 | `itemId`, `runId` | string | yes, a message for no item or no run | 011 | 011 | `null` |
+| `threadRunId` | string, the run whose Slack thread a message joins. A chat reply that answers a prompt names the prompt's run here | yes, a message that joins no thread | 018.012 | 018.012 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts, QueueEntry] | `null` |
+| `editMessageId` | string, the platform id of the delivered message an edit entry rewrites. An edit entry sends no new message | yes, every entry that is not an edit | 018.012 | 018.012 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts, QueueEntry] | `null` |
+| `editSuffix` | string, the line an edit entry adds to the prompt's last message, which says who answered and how. It travels apart from `text`, so a transport rebuilds the message with the cuts its send used before it adds the line | yes, every entry that is not an edit | 018.012 | 018.012 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts, queuePromptEdit] | `null` |
+| `editForm` | string, `buttons` or `text`, the form the prompt went out in, so a transport rebuilds its last message with the cuts its send used | yes, every entry that is not an edit, and an edit entry with none reads as `buttons` | 018.012 | 018.012 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts, queuePromptEdit] | `null` |
+| `platformMessageIds` | array of string, the platform ids the send produced, written when the entry goes delivered. An edit rewrites the last one, and a Slack run threads under the first one of its first message | no | 018.012 | 018.012 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts, QueueEntry] | `[]` |
 | `state` | string: `queued`, `sending`, `delivered`, `failed`, `unknown` | no | 011 | 011 | required |
 | `attempts` | integer | no | 011 | 011 | `0` |
 | `nextAttemptAt` | string, ISO 8601 UTC | yes, a terminal state | 011 | 011 | `null` |
 | `enqueuedAt`, `updatedAt` | string, ISO 8601 UTC | no | 011 | 011 | required |
 | `error` | object `{kind, message, unsupported, retryable, sentBeforeError}`, the send-error shape [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, REQ-002] | yes, no failure yet | 011 | 011 | `null` |
 
-`unknown` and `failed` are terminal and never retried. `delivered` is final until the platform's own later failure report moves the entry to `failed` with the error kind `platform-failed`, which is the one move out of `delivered`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:646] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:682] An error with `sentBeforeError: true` makes the entry `unknown` whatever `retryable` says, because one entry covers every chunk and a retry would send a landed chunk twice. A retryable failure waits by attempt from `BACKOFF_MS = [0, 5000, 25000, 120000, 600000]`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/tasks.md, T008] No token appears in `text` or `error.message`, and every URL renders the token as `bot<redacted>`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md, REQ-014]
+`unknown` and `failed` are terminal and never retried. `delivered` is final until the platform's own later failure report moves the entry to `failed` with the error kind `platform-failed`, which is the one move out of `delivered`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:723] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:759] An error with `sentBeforeError: true` makes the entry `unknown` whatever `retryable` says, because one entry covers every chunk and a retry would send a landed chunk twice. A retryable failure waits by attempt from `BACKOFF_MS = [0, 5000, 25000, 120000, 600000]`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/tasks.md, T008] No token appears in `text` or `error.message`, and every URL renders the token as `bot<redacted>`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md, REQ-014]
+
+**The WhatsApp window.** A WhatsApp entry sent to a chat whose last inbound is more than 24 hours old ends `failed` with the error kind `whatsapp-window-closed`, `retryable: false` and `sentBeforeError: false`. The transport decides before it reads a secret or makes any call, so the refusal costs no round trip, and no template fallback is sent. A chat with no recorded inbound is sent as before, and the provider decides. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts, createWhatsAppTransport] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts, whatsappWindow]
+
+**Edits.** Slack and Telegram declare `edit: true`, so an answered prompt is rewritten in place on any answer, a terminal answer included. The rewrite is one edit entry per chat that holds a delivered prompt of the item, keyed `edit-<hash>` over the channel, the chat and the item, so a prompt is rewritten once. It edits the prompt's last message, the one that carries the buttons, and the drain queues it at the start of each pass for an item answered on the host. An edit entry with no `editMessageId` ends `failed` with the error kind `edit-target-missing` and reaches no platform. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts, promptEditKey] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts, queueAnsweredPromptEdits]
+
+**Slack threads.** A Slack entry whose `runId` or `threadRunId` names a run is posted with `thread_ts` set to the first delivered message of that run in the same chat. The thread start is read from the queue, so no other record stores it, and an edit is never a thread start. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts, threadOf]
 
 The literal check always runs over the title, the body and the text choice block, whichever form is queued. The capability is `channel.ts`'s table, which `delivery.ts` reads through `channel-queue.ts`, the one channels module it imports. A channel whose capability says `buttons: no` queues the text form, so a transport never has to build a choice block of its own.
 
@@ -580,7 +591,7 @@ Sample: `fixtures/channel-queue-entry.json`. Its `text` is the M02 golden of `01
 
 ### Sent record
 
-File: `<identity>/channels/sent/<channel>/<sha256 of the platform message id>.json`, written by `writeSentRecord` before the next chunk is sent, so a platform's later failure report for that id finds its queue entry. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:607] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:617] The provider id is hashed, so no provider id reaches a path. Only the WhatsApp transport writes one, once per chunk. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:986]
+File: `<identity>/channels/sent/<channel>/<sha256 of the platform message id>.json`, written by `writeSentRecord` before the next chunk is sent, so a platform's later failure report for that id finds its queue entry. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:683] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:694] The provider id is hashed, so no provider id reaches a path. Only the WhatsApp transport writes one, once per chunk. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:1012]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
@@ -601,6 +612,19 @@ Sample:
   "sentAt": "2026-11-25T21:05:05.000Z"
 }
 ```
+
+### Last inbound record
+
+File: `<identity>/channels/inbound/whatsapp/<sha256 of the chat id>.json`, written by `recordLastInbound` after the webhook's signature check, once per inbound message. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts, recordLastInbound] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts, createWhatsAppTransport] The chat id is hashed, so no phone number reaches a path. The later instant is kept, so a redelivered or older message never shortens the window, and a timestamp in the future is held to now. The chat id is stored with any leading `+` removed.
+
+| Key | Type | Null | Owner | Lands | Absent reads as |
+|-----|------|------|-------|-------|-----------------|
+| `schemaVersion` | integer `1` | no | 018.012 | 018.012 | `1` |
+| `channel` | string `whatsapp` | no | 018.012 | 018.012 | required |
+| `chatId` | string, the chat id without a leading `+` | no | 018.012 | 018.012 | required |
+| `lastInboundAt` | string, ISO 8601 UTC, the message's own timestamp | no | 018.012 | 018.012 | a missing or unreadable file reads as no record, so the window reads `unknown` |
+
+`bots channel list` prints one `window whatsapp <chatId> open until <instant>`, `window whatsapp <chatId> closed since <instant>` or `window whatsapp <chatId> unknown` line per linked WhatsApp chat from this record. [SOURCE: .skilled/bin/bots.cjs, channelVerb]
 
 ---
 

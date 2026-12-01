@@ -36,7 +36,7 @@ Kill-switch names and wiring status live in the [`README.md` kill-switch index](
 Almost every asymmetry falls out of which of these a runtime uses:
 
 - **Config-invoked discrete hooks: Claude, Codex, Cursor, Devin.** Named events (`SessionStart`, `Stop`, `PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `PreCompact`, with Claude/Devin also `SessionEnd`/`PermissionRequest`) each run one file per matcher. The matcher runs a **shell command**, so every concern, including standalone `.sh` guards, is wired as its own discrete entry. → many small per-concern folders.
-- **In-process event-bus plugins: OpenCode.** One `event` handler per plugin, branching on `eventType`. Concern logic is factored **per plugin** (`system-skill-advisor`, `opencode-goal`, …). There are no per-event files. → session work distributed across plugins, few folders.
+- **In-process event-bus plugins: OpenCode.** One `event` handler per plugin, branching on `eventType`. Concern logic is factored **per plugin** (`system-skilled-advisor`, `opencode-goal`, …). There are no per-event files. → session work distributed across plugins, few folders.
 - **TS session-bound extensions: Pi.** Extensions register on `session_start`/`session_compact`/`prompt`/`tool_call`/`turn_end` and can shell out via `ctx.exec()`. Pi bundles several SessionStart advisories into one extension, but independently gates `git-worktree-guard`, `git-hooks-check`, `dist-freshness`, and `hook-install` by their own concerns. → few folders.
 - **One plugin bundle per host: DSH (Cordis).** DSH's guards patch inserts `.dsh/plugins/repo-guards/index.mjs`, which registers one adapter per concern on DSH events (`agent/created`, `agent/pre-step`, `tools/pre-execute`, `tools/post-execute`, `tools/result`, `agent/turn-stopping`, `agent/status`, `agent/disposed` and the `session/event` feed). Each adapter's real file sits in a `dsh/` folder in this tree or its owning skill, and the bundle reaches it through a link, the layout Pi uses. Like Pi, DSH bundles the session-start guards into one adapter and gates each by its own concern. The same bundle runs in two compositions. A fan-out leaf adds the lineage patch, whose marker row turns the writer and side-effect adapters off (advisor, goal management, session-start guards, stop autosave). An interactive session runs them all.
 
@@ -48,7 +48,7 @@ Only concerns whose coverage or wiring needs explaining appear. The eight covere
 
 ### `session-lifecycle`: folder on **all but opencode**
 **OpenCode has no per-event files. Its session events are already consumed by the concern plugins, so nothing is left to centralize.**
-The others wire one file per boundary (`SessionStart`/`Stop`/`PreCompact`). That file set *is* session-lifecycle. OpenCode's equivalent is distributed across `system-skill-advisor`, `opencode-goal`, etc.
+The others wire one file per boundary (`SessionStart`/`Stop`/`PreCompact`). That file set *is* session-lifecycle. OpenCode's equivalent is distributed across `system-skilled-advisor`, `opencode-goal`, etc.
 
 ### `git-worktree-guard` and `git-hooks-check`: folders on **claude, codex, cursor, devin**
 **OpenCode and Pi run the same `.sh` guards too, just bundled into one session-start adapter instead of a folder per guard.**
@@ -68,7 +68,7 @@ The folder holds `opencode/`, `claude/`, `cursor/` and `devin/`. Claude, Cursor 
 
 ### `directive-lifecycle`: folder only on **claude**
 **Everyone de-dups the directives in the prompt path. Only Claude needs a separate adapter because its host lifecycle events carry the de-dup's durable state.**
-Per the module: *"host lifecycle hooks advance durable policy state independently of prompt payloads."* Elsewhere the de-dup lives in `prompt-advisor.ts` (Pi), `prompt-advisor.mjs` (DSH), `system-skill-advisor` state (OpenCode), the shared `user-prompt-submit` (Codex/Cursor/Devin). The DSH adapter sends the full directive block once per session start or completed compaction and the `Advisor:` head alone while the block is unchanged, and the `directive-lifecycle` switch restores the full brief every turn.
+Per the module: *"host lifecycle hooks advance durable policy state independently of prompt payloads."* Elsewhere the de-dup lives in `prompt-advisor.ts` (Pi), `prompt-advisor.mjs` (DSH), `system-skilled-advisor` state (OpenCode), the shared `user-prompt-submit` (Codex/Cursor/Devin). The DSH adapter sends the full directive block once per session start or completed compaction and the `Advisor:` head alone while the block is unchanged, and the `directive-lifecycle` switch restores the full brief every turn.
 
 ### `permission-policy`: folder only on **devin**
 **Devin is the only runtime whose approval event isn't already covered by a `PreToolUse` deny.**

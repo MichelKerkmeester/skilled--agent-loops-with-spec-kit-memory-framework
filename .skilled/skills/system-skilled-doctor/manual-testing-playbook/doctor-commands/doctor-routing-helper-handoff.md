@@ -1,7 +1,7 @@
 ---
 title: "DOC-406 -- Doctor routing hands a reworded problem to /doctor:helper"
 description: "Manual scenario validating that a doctor problem worded unlike any bridge phrase reaches /doctor:helper, and that an ordinary request sharing doctor words gets no doctor line."
-version: 1.1.0.0
+version: 1.1.1.0
 id: doctor-commands-doctor-routing-helper-handoff
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -28,7 +28,7 @@ The scenario runs three prompts:
 - Real user request: `I have a problem and want the right repair path suggested with reasons`
 - Prompt: `I have a problem and want the right repair path suggested with reasons`
 - All three prompts: `I have a problem and want the right repair path suggested with reasons`, `Code Mode tools aren't showing up in my session` and `Use the deep-research workflow, not a manual loop, to investigate routing drift.`
-- Preconditions: The advisor runtime is built (`npm --prefix .skilled/skills/system-skill-advisor/runtime run build` exits 0) and the bridge projection is fresh (`node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"status": "fresh"`).
+- Preconditions: The advisor runtime is built (`npm --prefix .skilled/skills/system-skilled-advisor/runtime run build` exits 0) and the bridge projection is fresh (`node .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"status": "fresh"`).
 - Expected execution process: Run the hook command once per prompt from the repository root and read the first two lines of each brief.
 - Expected signals:
   - The first brief starts `Advisor: live; use system-skilled-doctor → /doctor:helper (run)`.
@@ -58,7 +58,7 @@ Use the deep-research workflow, not a manual loop, to investigate routing drift.
 for pair in "pb-doc-406a|I have a problem and want the right repair path suggested with reasons" "pb-doc-406b|Code Mode tools aren't showing up in my session" "pb-doc-406c|Use the deep-research workflow, not a manual loop, to investigate routing drift."; do
   id="${pair%%|*}"; prompt="${pair#*|}"
   echo "== $id"
-  printf '{"prompt":"%s","session_id":"%s","hook_event_name":"UserPromptSubmit","cwd":"%s"}' "$prompt" "$id" "$PWD" | node .skilled/skills/system-skill-advisor/runtime/dist/hooks/claude/user-prompt-submit.js 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['hookSpecificOutput']['additionalContext'])"
+  printf '{"prompt":"%s","session_id":"%s","hook_event_name":"UserPromptSubmit","cwd":"%s"}' "$prompt" "$id" "$PWD" | node .skilled/skills/system-skilled-advisor/runtime/dist/hooks/claude/user-prompt-submit.js 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['hookSpecificOutput']['additionalContext'])"
 done
 ```
 
@@ -85,15 +85,15 @@ Each hook run prints a brief and exits 0. The scores in the first line vary with
 
 ### Failure Triage
 
-If the first brief has no `/doctor:helper`, the ranker is not the cause, because it prints `"status": "no_match"` for that prompt. Check `GENERIC_REPAIR_CUE` in `.skilled/skills/system-skill-advisor/runtime/lib/scorer/doctor-helper-handoff.ts`, and check that no skill passes for the prompt. If the second brief has no `/doctor:helper`, run `node .skilled/commands/doctor/scripts/doctor-helper-match.cjs --json --top=1 -- "<prompt>"`. A score under 6 means the helper's ranker no longer reads the prompt as a doctor problem. If the third brief prints a doctor line, check the strong cue list in `.skilled/skills/system-skill-advisor/runtime/lib/scorer/doctor-helper-handoff.ts`, because a bare problem word must not count beside a passing skill.
+If the first brief has no `/doctor:helper`, the ranker is not the cause, because it prints `"status": "no_match"` for that prompt. Check `GENERIC_REPAIR_CUE` in `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/doctor-helper-handoff.ts`, and check that no skill passes for the prompt. If the second brief has no `/doctor:helper`, run `node .skilled/commands/doctor/scripts/doctor-helper-match.cjs --json --top=1 -- "<prompt>"`. A score under 6 means the helper's ranker no longer reads the prompt as a doctor problem. If the third brief prints a doctor line, check the strong cue list in `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/doctor-helper-handoff.ts`, because a bare problem word must not count beside a passing skill.
 
 ---
 
 ## 4. SOURCE FILES
 
 - Root playbook: [manual-testing-playbook.md](../manual-testing-playbook.md)
-- Feature catalog: [scorer-fusion/doctor-command-routing.md](../../../system-skill-advisor/feature-catalog/scorer-fusion/doctor-command-routing.md)
-- Hand-off module: [.skilled/skills/system-skill-advisor/runtime/lib/scorer/doctor-helper-handoff.ts](../../../system-skill-advisor/runtime/lib/scorer/doctor-helper-handoff.ts)
+- Feature catalog: [scorer-fusion/doctor-command-routing.md](../../../system-skilled-advisor/feature-catalog/scorer-fusion/doctor-command-routing.md)
+- Hand-off module: [.skilled/skills/system-skilled-advisor/runtime/lib/scorer/doctor-helper-handoff.ts](../../../system-skilled-advisor/runtime/lib/scorer/doctor-helper-handoff.ts)
 - Helper ranker: [.skilled/commands/doctor/scripts/doctor-helper-match.cjs](../../../../commands/doctor/scripts/doctor-helper-match.cjs)
 
 ---

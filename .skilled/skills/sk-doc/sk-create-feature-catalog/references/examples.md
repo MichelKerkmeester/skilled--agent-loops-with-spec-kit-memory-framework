@@ -1,6 +1,6 @@
 ---
 title: Feature Catalog Examples - Live Catalog Walkthrough
-description: Annotated walkthrough of the shipped system-skill-advisor feature catalog, showing root-catalog anatomy and a real per-feature file section by section.
+description: Annotated walkthrough of the shipped system-skilled-advisor feature catalog, showing root-catalog anatomy and a real per-feature file section by section.
 trigger_phrases:
   - "feature catalog example"
   - "feature catalog walkthrough"
@@ -9,7 +9,7 @@ trigger_phrases:
   - "worked feature catalog"
 importance_tier: normal
 contextType: implementation
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Feature Catalog Examples - Live Catalog Walkthrough
@@ -22,7 +22,7 @@ A section-by-section reading of a real, shipped feature catalog so a new catalog
 
 ### Purpose
 
-The packet `SKILL.md` states the contract. This reference shows a working instance of its content model. Everything below is drawn from the live catalog at `.skilled/skills/system-skill-advisor/feature-catalog/`: 45 features across 7 group folders, every claim carrying a real source and test path.
+The packet `SKILL.md` states the contract. This reference shows a working instance of its content model. Everything below is drawn from the live catalog at `.skilled/skills/system-skilled-advisor/feature-catalog/`: 45 features across 7 group folders, every claim carrying a real source and test path.
 
 ### When to Use
 
@@ -32,7 +32,7 @@ Read this alongside the two scaffolds in `../assets/`. The templates give you th
 
 ## 2. THE LIVE EXAMPLE
 
-Location: `.skilled/skills/system-skill-advisor/feature-catalog/`
+Location: `.skilled/skills/system-skilled-advisor/feature-catalog/`
 
 Canonical emitted shape, using content drawn from the live example:
 
@@ -65,7 +65,7 @@ The root `feature-catalog.md` opens with frontmatter carrying `title`, `descript
 # Skill Advisor: Feature Catalog
 
 This catalog is the current inventory for the skill advisor. The package source
-of truth is `.skilled/skills/system-skill-advisor/runtime/`, with adjacent
+of truth is `.skilled/skills/system-skilled-advisor/runtime/`, with adjacent
 OpenCode plugin docs included where the same hook/plugin ownership model applies.
 Each group links to per-feature files that cite the real implementation and test
 anchors.
@@ -152,4 +152,4 @@ Related references:
 - [common-pitfalls.md](common-pitfalls.md) - the defects this example avoids, with fixes
 - [../assets/feature-catalog-template.md](../assets/feature-catalog-template.md) - the empty root-catalog shape
 - [../assets/feature-catalog-snippet-template.md](../assets/feature-catalog-snippet-template.md) - the empty per-feature shape
-- `.skilled/skills/system-skill-advisor/feature-catalog/` - the full live catalog read here
+- `.skilled/skills/system-skilled-advisor/feature-catalog/` - the full live catalog read here

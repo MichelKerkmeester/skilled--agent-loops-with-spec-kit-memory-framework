@@ -8,7 +8,7 @@ trigger_phrases:
   - "cli dispatch resource map"
 importance_tier: important
 contextType: general
-version: 1.7.16.0
+version: 1.7.17.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -240,11 +240,11 @@ This router stays a separate document on purpose; [the parent-skill reference](.
 
 ### Executor Delegation
 
-A specific-executor prompt is resolved by the system-skill-advisor's executor-delegation scorer. Examples include:
+A specific-executor prompt is resolved by the system-skilled-advisor's executor-delegation scorer. Examples include:
 - "use cli-opencode", "delegate to opencode", and "get a claude code second opinion".
 - "delegate to codex", "delegate to cursor", "delegate to devin", "delegate to pi", "delegate to dsh" and "delegate to vibe".
 - A small model that dispatches through one. A DeepSeek model named with a runtime resolves to that runtime, so "use cli-opencode with deepseek-v4.1-flash" is `cli-opencode`, never `cli-deepseek-harness`.
 
 The scorer sources its alias table from THIS hub's `mode-registry.json`, keyed by each mode's `packetSkillName`.
 It resolves to `cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-deepseek-harness` or `cli-mistral-vibe`.
-See `system-skill-advisor/runtime/lib/scorer/executor-delegation.ts`.
+See `system-skilled-advisor/runtime/lib/scorer/executor-delegation.ts`.

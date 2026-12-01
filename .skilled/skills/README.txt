@@ -70,7 +70,7 @@ Each skill name links to its own README. One-line descriptions reflect current b
 | [`system-deep-loop`](system-deep-loop/README.md) | Routes research and review modes through registry-selected packets over nested `runtime/` infrastructure |
 | [`system-skilled-bots`](system-skilled-bots/README.md) | Parent hub for file-defined headless bots: author a `BOT.md` (`skilled-bot-creation`), run a bot or answer its needs-you item (`skilled-bot-execution`), manage its launchd schedule (`skilled-bot-scheduling`) and read status and the inbox (`skilled-bot-status`) |
 | [`system-skilled-doctor`](system-skilled-doctor/README.md) | Owns the doctor commands that put Skilled into a project repo and keep it current there, including `/doctor:overlay` for a vendored copy's own changes |
-| [`system-skill-advisor`](system-skill-advisor/README.md) | Routes non-trivial requests to matching skills through standalone MCP metadata and stable advisor tool ids, with the daemon-backed `skill-advisor` CLI as fallback |
+| [`system-skilled-advisor`](system-skilled-advisor/README.md) | Routes non-trivial requests to matching skills through standalone MCP metadata and stable advisor tool ids, with the daemon-backed `skill-advisor` CLI as fallback |
 | [`system-spec-kit`](system-spec-kit/README.md) | Unified spec-folder workflow plus context preservation: Levels 1-3+, strict validation, and packet continuity with lexical retrieval. Required for file modifications |
 
 ### Runtime Plugin Skills
@@ -96,7 +96,7 @@ Three paths reach a skill.
 **Route with Gate 2.** The advisor picks the match. You do not need to know which skill to open.
 
 ```bash
-python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "commit my changes" --threshold 0.8
+python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "commit my changes" --threshold 0.8
 # Output: [{"skill":"sk-git","confidence":0.92,"uncertainty":0.08,...}]
 ```
 
@@ -171,7 +171,7 @@ Yes. The advisor returns a ranked list. A review task might load `sk-code`'s cod
 
 **Q: What is the difference between skill-local scripts and the shared advisor scripts?**
 
-Skill-local scripts live in a skill's own `scripts/` directory and handle domain-specific automation. The shared advisor scripts live under `system-skill-advisor/runtime/scripts/` and handle routing, graph compilation, benchmarking and regression.
+Skill-local scripts live in a skill's own `scripts/` directory and handle domain-specific automation. The shared advisor scripts live under `system-skilled-advisor/runtime/scripts/` and handle routing, graph compilation, benchmarking and regression.
 
 **Q: Why does the advisor cap confidence at 0.95?**
 
@@ -188,7 +188,7 @@ The family is the prefix before the first hyphen: `cli-*`, `mcp-*`, `sk-*` or `s
 | Document | Purpose |
 |---|---|
 | [Main Framework README](../../README.md) | Root project overview and framework entry point |
-| [`system-skill-advisor/README.md`](system-skill-advisor/README.md) | Native advisor, MCP quick start, compatibility shim and runtime hooks |
+| [`system-skilled-advisor/README.md`](system-skilled-advisor/README.md) | Native advisor, MCP quick start, compatibility shim and runtime hooks |
 | [`system-spec-kit/README.md`](system-spec-kit/README.md) | Spec folder workflow, continuity foundation and context preservation |
 | [`sk-code/README.md`](sk-code/README.md) | Multi-stack coding standards with surface detection and verification |
 | [`sk-git/README.md`](sk-git/README.md) | Git workflow: worktrees, Conventional Commits and PR integration |

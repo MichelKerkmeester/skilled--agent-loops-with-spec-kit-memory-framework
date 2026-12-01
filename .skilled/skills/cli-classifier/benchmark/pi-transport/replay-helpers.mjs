@@ -26,7 +26,7 @@ const JEV_VERSION = 'jev 0.6.2';
 
 // The advisor's routing corpora and compiled scorer live under its own runtime;
 // the census loader reads both from there.
-const CORPORA_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../../../system-skill-advisor/runtime/scripts/routing-accuracy');
+const CORPORA_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../../../system-skilled-advisor/runtime/scripts/routing-accuracy');
 const DIST = resolve(CORPORA_DIR, '../../dist/runtime');
 const SENTINEL = '.skilled/skills/system-spec-kit/SKILL.md';
 const CORPORA = { labeled: ['labeled-prompts.jsonl', 195], holdout: ['holdout-prompts.jsonl', 70], ambiguity: ['ambiguity-prompts.jsonl', 24] };

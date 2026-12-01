@@ -24,7 +24,7 @@ import { join } from 'node:path';
 
 import { takeNudge } from '../../decision-capture/lib/capture-core.mjs';
 import { isHookEnabled } from '../../shared/hook-flags.mjs';
-import { buildAdvisorPart } from '../../../skills/system-skill-advisor/hooks/vibe/prompt-advisor.mjs';
+import { buildAdvisorPart } from '../../../skills/system-skilled-advisor/hooks/vibe/prompt-advisor.mjs';
 import { readStdin } from '../../shared/hook-adapter-shared.cjs';
 import { sessionDirFor } from '../../shared/payload-dir.mjs';
 import { buildCompactionPart } from './compaction-context.mjs';

@@ -1,0 +1,18 @@
+# Residue after phase 003 over the prose scope (git grep -n system-skill-advisor), one row per line with its keep class.
+# NOTE the added sentence naming the pre-rename forms that stay accepted. SPEC a specs/ path (the spec track keeps its name). KS a kill-switch name (only SYSTEM_SKILL_ADVISOR_ lines, not listed here).
+NOTE .env.example:349:# The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
+NOTE .skilled/bin/README.md:193:The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
+NOTE .skilled/commands/doctor/setup.md:77:The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
+NOTE .skilled/hooks/README.md:214:The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted.
+NOTE .skilled/hooks/hook-flags.env.example:52:# The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still acce
+NOTE .skilled/skills/.state/advisor/README.md:58:The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still acc
+NOTE .skilled/skills/system-skilled-advisor/INSTALL-GUIDE.md:178:The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, `/tmp/system-skill-advisor` and `system-skill-adviso
+NOTE .skilled/skills/system-skilled-advisor/SKILL.md:101:- The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, `/tmp/system-skill-advisor` and `system-skill-advisor.json
+NOTE .skilled/skills/system-skilled-advisor/feature-catalog/cli-surface/skill-advisor-cli.md:30:The pre-rename forms (`SYSTEM_SKILL_ADVISOR_*` variables, `/tmp/system-skill-ad
+NOTE .skilled/skills/system-skilled-advisor/references/config/db-path-policy.md:84:The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system
+NOTE .skilled/skills/system-skilled-advisor/references/runtime/daemon-lease-contract.md:133:The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor a
+NOTE .skilled/skills/system-skilled-advisor/runtime/database/README.md:25:The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-ad
+NOTE .skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/doctor-setup-run.md:18:The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-s
+NOTE .skilled/skills/system-spec-kit/references/config/environment-variables.md:52:The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system
+NOTE .skilled/skills/system-spec-kit/references/config/launcher-lease.md:51:The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-
+NOTE .skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md:373:The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.js

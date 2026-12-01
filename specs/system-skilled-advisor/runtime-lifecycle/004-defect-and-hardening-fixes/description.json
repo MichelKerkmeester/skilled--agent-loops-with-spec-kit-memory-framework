@@ -1,0 +1,23 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/runtime-lifecycle/004-defect-and-hardening-fixes",
+  "description": "Small advisor defects and gaps surfaced one at a time",
+  "keywords": [
+    "small",
+    "advisor",
+    "defects",
+    "gaps",
+    "surfaced",
+    "one",
+    "time"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.487Z",
+  "specId": "004",
+  "folderSlug": "defect-and-hardening-fixes",
+  "parentChain": [
+    "system-skilled-advisor",
+    "runtime-lifecycle"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

@@ -2,7 +2,7 @@
 id: doctor-commands-readme
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
-version: 2.4.1.0
+version: 2.4.2.0
 ---
 
 # Doctor Commands
@@ -104,4 +104,4 @@ See [the root playbook](../manual-testing-playbook.md) for the global preconditi
 
 Provenance: manual only - index document
 
-Manual only, index document. Each scenario listed here carries its own line. The scenarios moved here from the system-spec-kit, system-skill-advisor, sk-git, sk-code, mcp-code-mode and system-deep-loop playbooks, and their internal links now point at this package.
+Manual only, index document. Each scenario listed here carries its own line. The scenarios moved here from the system-spec-kit, system-skilled-advisor, sk-git, sk-code, mcp-code-mode and system-deep-loop playbooks, and their internal links now point at this package.

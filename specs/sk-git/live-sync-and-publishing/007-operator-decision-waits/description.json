@@ -1,0 +1,28 @@
+{
+  "specFolder": "sk-git/live-sync-and-publishing/007-operator-decision-waits",
+  "description": "Operator decision waits: make a repository's declared operator decisions (such as the git finish choice) mandatory per-change waits, generically",
+  "keywords": [
+    "operator",
+    "decision",
+    "waits",
+    "repository",
+    "declared",
+    "decisions",
+    "git",
+    "finish",
+    "choice",
+    "mandatory",
+    "per-change",
+    "generically"
+  ],
+  "lastUpdated": "2026-12-01T05:20:38.311Z",
+  "specId": "007",
+  "folderSlug": "operator-decision-waits",
+  "parentChain": [
+    "sk-git",
+    "live-sync-and-publishing"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

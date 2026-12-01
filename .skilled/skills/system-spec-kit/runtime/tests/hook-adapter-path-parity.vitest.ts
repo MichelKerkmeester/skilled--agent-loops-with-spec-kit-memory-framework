@@ -158,7 +158,7 @@ function piRegistrations(): Registration[] {
 // files discovered from `.opencode/plugins/`.
 function openCodeRegistrations(): Registration[] {
   return [
-    { runtime: 'opencode', event: 'plugin', path: resolve(repoRoot, '.opencode/plugins/system-skill-advisor.js') },
+    { runtime: 'opencode', event: 'plugin', path: resolve(repoRoot, '.opencode/plugins/system-skilled-advisor.js') },
     { runtime: 'opencode', event: 'plugin', path: resolve(repoRoot, '.opencode/plugins/system-spec-gate.js') },
   ];
 }

@@ -1,7 +1,7 @@
 ---
 title: "457 -- Cross-runtime directive-lifecycle dedup"
 description: "Validate lifecycle-scoped directive delivery through the canonical decision, registered runtime adapters, plugin and Pi seams, and separately classified native-host receipts."
-version: 1.7.8.0
+version: 1.7.9.0
 id: ux-hooks-directive-lifecycle-dedup
 expected_workflow_mode: system-spec-kit
 expected_leaf_resources:
@@ -59,19 +59,19 @@ Validate directive-lifecycle delivery across the canonical core, every registere
 1. Build both runtime owners:
 
 ```bash
-cd .skilled/skills/system-skill-advisor/runtime && npm run build
+cd .skilled/skills/system-skilled-advisor/runtime && npm run build
 cd ../../system-spec-kit/runtime && npm run build
 ```
 
 2. Run the canonical decision, store, boundary, Claude handler, and OpenCode plugin tests:
 
 ```bash
-cd .skilled/skills/system-skill-advisor/runtime
+cd .skilled/skills/system-skilled-advisor/runtime
 npx vitest run \
   tests/hooks/directive-lifecycle.vitest.ts \
   tests/hooks/directive-lifecycle-boundary.vitest.ts \
   tests/hooks/claude-user-prompt-submit-hook.vitest.ts \
-  tests/system-skill-advisor-plugin.vitest.ts \
+  tests/system-skilled-advisor-plugin.vitest.ts \
   --sequence.shuffle --sequence.seed=18018
 ```
 
@@ -132,7 +132,7 @@ A complete run stores:
 1. Canonical decision failure: inspect `hooks/lib/directive-lifecycle.ts`, the contract module, and the durable file-store module.
 2. Host-boundary failure: inspect the advisor boundary target and the system-spec-kit boundary bridge, then the registered session/compaction owner.
 3. Runtime-envelope failure: inspect the corresponding system-spec-kit adapter using its native payload shape.
-4. OpenCode identity failure: inspect primitive/conflicting identity classification and store-wide invalidation in `system-skill-advisor.js`.
+4. OpenCode identity failure: inspect primitive/conflicting identity classification and store-wide invalidation in `system-skilled-advisor.js`.
 5. Evidence failure: the persistence wrapper that hashed evidence and reserved append-only destinations is retired (see MTP-005 in `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/manual-testing-playbook/operator-contract/persist-scenario-result.md`). Check the hand-recorded report instead. Each evidence path must be repo-relative and present, its SHA-256 must match the file, provenance fields must name only observed values and no earlier report folder may be overwritten.
 
 ---
@@ -142,11 +142,11 @@ A complete run stores:
 - Root playbook: [manual-testing-playbook.md](../../manual-testing-playbook/manual-testing-playbook.md)
 - Feature catalog: [ux-hooks/directive-lifecycle-dedup.md](../../feature-catalog/ux-hooks/directive-lifecycle-dedup.md)
 - Operator contract: [hooks/injection-contract.md](../../../../hooks/injection-contract.md)
-- Canonical core: `.skilled/skills/system-skill-advisor/hooks/lib/directive-lifecycle.ts`
-- Durable store: `.skilled/skills/system-skill-advisor/hooks/lib/directive-lifecycle-file-store.ts`
-- Host boundary: `.skilled/skills/system-skill-advisor/hooks/claude/directive-lifecycle-boundary.ts`
+- Canonical core: `.skilled/skills/system-skilled-advisor/hooks/lib/directive-lifecycle.ts`
+- Durable store: `.skilled/skills/system-skilled-advisor/hooks/lib/directive-lifecycle-file-store.ts`
+- Host boundary: `.skilled/skills/system-skilled-advisor/hooks/claude/directive-lifecycle-boundary.ts`
 - Registered bridge: `.skilled/skills/system-spec-kit/runtime/hooks/claude/directive-lifecycle-boundary.ts`
-- OpenCode adapter: `.opencode/plugins/system-skill-advisor.js`
+- OpenCode adapter: `.opencode/plugins/system-skilled-advisor.js`
 - Persistence wrapper: retired with its benchmark lane, see MTP-005 in `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/manual-testing-playbook/operator-contract/persist-scenario-result.md`
 
 Provenance: manual only - follow the TEST EXECUTION sequence by hand

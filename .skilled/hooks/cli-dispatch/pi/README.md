@@ -35,7 +35,7 @@ The folder is flat. The table names every entry other than this README.
 | `dispatch-preflight-lint.ts` | The preflight adapter. It registers the `input` and `tool_call` handlers, decides whether the dispatch is authorized and then evaluates each packet's hard rules. |
 | `dispatch-audit.ts` | The audit adapter. It registers the `tool_result` handler and passes a finished `bash` call to `recordDispatch` in `.skilled/hooks/cli-dispatch/lib/dispatch-audit.mjs` with `runtime: 'pi'`. |
 | `dispatch-preflight-lint.test.ts` | The vitest suite for the preflight. It drives the extension through a fake Pi API and covers the deny matrix, refusal phrasings, reset forms, next-sentence retraction and the registered handler boundary. |
-| `directive-dedup.test.ts` | The vitest suite for the Pi prompt advisor's directive dedup. It imports the advisor at `.skilled/skills/system-skill-advisor/hooks/pi/prompt-advisor.ts` and no dispatch adapter. |
+| `directive-dedup.test.ts` | The vitest suite for the Pi prompt advisor's directive dedup. It imports the advisor at `.skilled/skills/system-skilled-advisor/hooks/pi/prompt-advisor.ts` and no dispatch adapter. |
 
 ---
 

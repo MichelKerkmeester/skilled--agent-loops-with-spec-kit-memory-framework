@@ -44,11 +44,14 @@ const DISABLED_ENV = 'MCP_ROUTE_GUARD_DISABLED';
 const BROAD_MODE_ENV = 'MCP_ROUTE_GUARD_BROAD_MODE';
 
 // Internal MCP servers this repo registers natively (never worth a routing
-// nudge -- Code Mode does not, and should not, wrap its own siblings).
+// nudge -- Code Mode does not, and should not, wrap its own siblings). The
+// advisor appears under both its current and pre-rename token because daemons
+// started from older checkouts keep registering the old one.
 const INTERNAL_RAW_TOKENS = [
   'code_mode',
   'sequential_thinking',
   'system_skill_advisor',
+  'system_skilled_advisor',
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -41,8 +41,8 @@ A missing build becomes step 0 of the checklist. Step 0 carries the README's bui
 ```bash
 npm --prefix .skilled/skills/system-spec-kit install
 npm --prefix .skilled/skills/system-spec-kit run build
-npm --prefix .skilled/skills/system-skill-advisor/runtime install
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime install
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 ```
 
 Step 0 runs from the Skilled checkout. Its why line is: `Why: the session hooks and the advisor read these builds, so nothing else works until they are there.` It has no mutation class because no doctor route owns it.

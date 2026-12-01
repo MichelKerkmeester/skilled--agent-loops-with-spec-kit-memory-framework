@@ -210,10 +210,18 @@ EOF
 
 classify_command() {
   local cmd="$1"
+  # The advisor was renamed, and daemons started from older checkouts still run
+  # under the pre-rename path, so both spellings classify to the same class.
   case "$cmd" in
-    *"system-skill-advisor-launcher.cjs"*) printf '%s\n' "system-skill-advisor-launcher"; return 0 ;;
+    *"system-skill-advisor-launcher.cjs"*|*"system-skilled-advisor-launcher.cjs"*)
+      printf '%s\n' "system-skilled-advisor-launcher"
+      return 0
+      ;;
     *"mcp-code-mode-launcher.cjs"*) printf '%s\n' "mcp-code-mode-launcher"; return 0 ;;
-    *"system-skill-advisor/runtime/dist/"*"advisor-server.js"*) printf '%s\n' "skill-advisor-server"; return 0 ;;
+    *"system-skill-advisor/runtime/dist/"*"advisor-server.js"*|*"system-skilled-advisor/runtime/dist/"*"advisor-server.js"*)
+      printf '%s\n' "skill-advisor-server"
+      return 0
+      ;;
     *"mcp-code-mode/mcp-server/dist/index.js"*) printf '%s\n' "mcp-code-mode"; return 0 ;;
     *"npm exec @taazkareem/clickup-mcp-server"*) printf '%s\n' "clickup-mcp-wrapper"; return 0 ;;
     *"clickup-mcp-server"*) printf '%s\n' "clickup-mcp-server"; return 0 ;;
@@ -493,7 +501,7 @@ preserve_reason() {
   # Its server is covered while that launcher is its parent; a server left behind by a dead
   # launcher is the orphan this sweeper exists for and stays sweepable.
   case "$class" in
-    system-skill-advisor-launcher)
+    system-skilled-advisor-launcher)
       printf '%s\n' "advisor-self-idle-timeout"
       return 0
       ;;
@@ -502,7 +510,7 @@ preserve_reason() {
       parent_pid="$(ps -p "$pid" -o ppid= 2>/dev/null | tr -d ' ' || true)"
       if [[ -n "$parent_pid" ]] && [[ "$parent_pid" != "1" ]]; then
         parent_cmd="$(ps -p "$parent_pid" -o command= 2>/dev/null || true)"
-        if [[ "$parent_cmd" = *"system-skill-advisor-launcher.cjs"* ]]; then
+        if [[ "$parent_cmd" = *"system-skill-advisor-launcher.cjs"* ]] || [[ "$parent_cmd" = *"system-skilled-advisor-launcher.cjs"* ]]; then
           printf '%s\n' "advisor-launcher-child"
           return 0
         fi

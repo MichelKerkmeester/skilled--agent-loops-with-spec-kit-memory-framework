@@ -1,1 +1,1 @@
-../../../skills/system-skill-advisor/hooks/claude/directive-lifecycle-boundary.ts
+../../../skills/system-skilled-advisor/hooks/claude/directive-lifecycle-boundary.ts

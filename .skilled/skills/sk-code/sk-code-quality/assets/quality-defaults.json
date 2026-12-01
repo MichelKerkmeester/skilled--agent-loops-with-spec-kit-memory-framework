@@ -17,8 +17,8 @@
     {"paths": [".skilled/skills/system-spec-kit/runtime/cli/dist/spec/is-phase-parent.js"]},
     {"paths": [".skilled/skills/system-spec-kit/runtime/dist/tsconfig.tsbuildinfo"]},
     {"paths": [".skilled/skills/system-spec-kit/runtime/dist/lib/validation/orchestrator.js"]},
-    {"paths": [".skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js"]},
-    {"paths": [".skilled/skills/system-skill-advisor/runtime/dist/runtime/skill-advisor-cli.js"]},
+    {"paths": [".skilled/skills/system-skilled-advisor/runtime/dist/runtime/advisor-server.js"]},
+    {"paths": [".skilled/skills/system-skilled-advisor/runtime/dist/runtime/skill-advisor-cli.js"]},
     {"paths": [".skilled/skills/sk-design/sk-design-md-generator/backend/dist/cli.js"]}
   ]
 }

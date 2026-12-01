@@ -46,7 +46,7 @@
 // process naming it, and a script path with spaces still counts.
 //
 // Isolation: machine and apply cases run in-process with fixture locations for
-// HOME, OLLAMA_HOST, OLLAMA_MODELS, SYSTEM_SKILL_ADVISOR_DB_DIR, the socket
+// HOME, OLLAMA_HOST, OLLAMA_MODELS, SYSTEM_SKILLED_ADVISOR_DB_DIR (and its pre-rename name), the socket
 // folder and the IPC folder, strip every variable in SCRUBBED_ENV, and pass a
 // fixture process list, so no case reads or changes real machine state. Repo
 // mode, argument errors, one machine run and the terminal case spawn the CLI;
@@ -90,13 +90,13 @@ const SERVER_FILES = ['hf-embed.sock', 'hf-embed.pid', 'hf-embed-respawn.lock', 
 const NO_PROCESSES = { processes: [] };
 
 /** The two packages that installed the model library, and the model's folder in the library's own cache. */
-const PACKAGE_ROOTS = ['.skilled/skills/system-skill-advisor/runtime', '.skilled/skills/system-spec-kit'];
+const PACKAGE_ROOTS = ['.skilled/skills/system-skilled-advisor/runtime', '.skilled/skills/system-spec-kit'];
 const MODEL_CACHE = 'node_modules/@huggingface/transformers/.cache/nomic-ai/nomic-embed-text-v1.5';
 const SERVER_SCRIPT = '.skilled/bin/hf-model-server.cjs';
 /** Paths whose presence means a checkout still runs the lane. */
 const LANE_SOURCES = [
-  '.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/semantic-shadow.ts',
-  '.skilled/skills/system-skill-advisor/runtime/lib/embedders',
+  '.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/semantic-shadow.ts',
+  '.skilled/skills/system-skilled-advisor/runtime/lib/embedders',
   '.skilled/skills/system-spec-kit/shared/embeddings',
   '.skilled/bin/hf-model-server.cjs',
 ];
@@ -113,6 +113,7 @@ const SCRUBBED_ENV = [
   'OLLAMA_HOST',
   'OLLAMA_MODELS',
   'SPECKIT_IPC_SOCKET_DIR',
+  'SYSTEM_SKILLED_ADVISOR_DB_DIR',
   'SYSTEM_SKILL_ADVISOR_DB_DIR',
   'XDG_CACHE_HOME',
 ];
@@ -329,7 +330,7 @@ function makeMachineFixture(): MachineFixture {
     OLLAMA_HOST: CLOSED_OLLAMA_HOST,
     OLLAMA_MODELS: path.join(home, 'ollama-models'),
   };
-  // The database folder travels as an option, not as SYSTEM_SKILL_ADVISOR_DB_DIR:
+  // The database folder travels as an option, not as SYSTEM_SKILLED_ADVISOR_DB_DIR:
   // that variable also makes the launcher's pinned model server folder a
   // candidate, which only the case about that folder sets on purpose.
   const options = { dbDir, ollamaHost: CLOSED_OLLAMA_HOST, root, socketDir };
@@ -792,6 +793,7 @@ describe('machine mode', () => {
   it.each([
     ['SPECKIT_IPC_SOCKET_DIR', (dir: string) => dir],
     ['HF_EMBED_SERVER_URL', (dir: string) => `unix://${path.join(dir, 'custom.sock')}`],
+    ['SYSTEM_SKILLED_ADVISOR_DB_DIR', (dir: string) => dir],
     ['SYSTEM_SKILL_ADVISOR_DB_DIR', (dir: string) => dir],
   ])('exits 1 for a model server pid file left in the folder %s points at', async (variable, valueFor) => {
     const fixture = makeMachineFixture();
@@ -1062,7 +1064,7 @@ describe('apply mode', () => {
     writeFile(fixture.dbDir, 'vectors/context-vectors__hf-local.sqlite', 'shard');
     writeFile(fixture.dbDir, 'notes.txt', 'unrelated');
 
-    const runtime = '.skilled/skills/system-skill-advisor/runtime/dist/runtime/lib';
+    const runtime = '.skilled/skills/system-skilled-advisor/runtime/dist/runtime/lib';
     writeFile(fixture.root, `${runtime}/scorer/lanes/semantic-shadow.js`, 'export {};\n');
     writeFile(fixture.root, `${runtime}/scorer/lanes/lexical.js`, 'export const lane = 1;\n');
     writeFile(fixture.root, `${runtime}/embedders/index.js`, 'export {};\n');
@@ -1086,9 +1088,9 @@ describe('apply mode', () => {
 
     expect(fs.readdirSync(fixture.dbDir).sort()).toEqual(['notes.txt', 'vectors']);
     expect(fs.readdirSync(path.join(fixture.dbDir, 'vectors'))).toEqual([]);
-    const lanes = path.join(fixture.root, '.skilled/skills/system-skill-advisor/runtime/dist/runtime/lib/scorer/lanes');
+    const lanes = path.join(fixture.root, '.skilled/skills/system-skilled-advisor/runtime/dist/runtime/lib/scorer/lanes');
     expect(fs.readdirSync(lanes)).toEqual(['lexical.js']);
-    expect(fs.existsSync(path.join(fixture.root, '.skilled/skills/system-skill-advisor/runtime/dist/runtime/lib/embedders'))).toBe(false);
+    expect(fs.existsSync(path.join(fixture.root, '.skilled/skills/system-skilled-advisor/runtime/dist/runtime/lib/embedders'))).toBe(false);
     expect(fs.existsSync(fixture.socketDir)).toBe(false);
     for (const folder of cacheFolders) expect(fs.existsSync(folder)).toBe(false);
     for (const sibling of siblings) expect(fs.existsSync(sibling)).toBe(true);
@@ -1382,7 +1384,7 @@ describe('a checkout that still holds a lane source', () => {
     const fixture = makeMachineFixture();
     writeAdvisorDb(path.join(fixture.dbDir, 'skill-graph.sqlite'), { lane: true });
     writeFile(fixture.dbDir, 'skill-graph.sqlite.1.bak', 'copy');
-    writeFile(fixture.root, '.skilled/skills/system-skill-advisor/runtime/dist/runtime/lib/embedders/index.js', 'export {};\n');
+    writeFile(fixture.root, '.skilled/skills/system-skilled-advisor/runtime/dist/runtime/lib/embedders/index.js', 'export {};\n');
     for (const name of SERVER_FILES) writeFile(fixture.socketDir, name, '');
     plantModelCache(fixture.root);
     plantLaneSource(fixture.root, source);
@@ -1449,7 +1451,7 @@ describe('goal proofs on fixtures', () => {
     const fixture = makeMachineFixture();
     writeAdvisorDb(path.join(fixture.dbDir, 'skill-graph.sqlite'), { lane: true });
     writeFile(fixture.dbDir, 'skill-graph.sqlite.pre-doctor-skill-advisor-rebuild.1.bak', 'copy');
-    writeFile(fixture.root, '.skilled/skills/system-skill-advisor/runtime/dist/runtime/lib/scorer/lanes/semantic-shadow.js', 'export {};\n');
+    writeFile(fixture.root, '.skilled/skills/system-skilled-advisor/runtime/dist/runtime/lib/scorer/lanes/semantic-shadow.js', 'export {};\n');
     for (const name of SERVER_FILES) writeFile(fixture.socketDir, name, '');
     plantModelCache(fixture.root);
     for (const pkg of PACKAGE_ROOTS) writeFile(fixture.root, `${pkg}/node_modules/onnxruntime-node/package.json`, '{}');

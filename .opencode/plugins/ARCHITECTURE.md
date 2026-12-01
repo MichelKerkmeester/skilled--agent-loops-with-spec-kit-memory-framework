@@ -75,7 +75,7 @@ The diagram shows the bridged plugins. Every entry file in the folder is one.
 ├── system-completion-sentinel.js
 ├── system-deep-loop-guard.js
 ├── system-dist-freshness-guard.js
-├── system-skill-advisor.js
+├── system-skilled-advisor.js
 ├── system-spec-gate.js
 ├── system-speckit-completion.js
 ├── lib/                       # shared modules the entry files import, never plugin sources

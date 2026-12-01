@@ -1,0 +1,28 @@
+# Headless advisor-hook checks, 2026-11-29: each host's prompt hook fed one prompt, with new env names, then with a legacy SYSTEM_SKILL_ADVISOR_ override. 'brief' = the output names an advisor brief with system-skilled-advisor.
+host=claude file=system-spec-kit/runtime/dist/hooks/claude/user-prompt-submit.js new: exit=0 brief_hits=1 | legacy-env: exit=0 brief_hits=1 | Advisor: live; use system-skilled-advisor 0.85/0.12 pass.
+host=codex file=system-spec-kit/runtime/dist/hooks/codex/user-prompt-submit.js new: exit=0 brief_hits=1 | legacy-env: exit=0 brief_hits=1 | Advisor: live; use system-skilled-advisor 0.85/0.12 pass.
+host=cursor file=system-spec-kit/runtime/dist/hooks/cursor/user-prompt-submit.js new: exit=0 brief_hits=1 | legacy-env: exit=0 brief_hits=1 | Advisor: live; use system-skilled-advisor 0.85/0.12 pass. (first try reused a session id the hook had already briefed, so it stayed silent; rerun with a fresh id)
+host=devin file=system-spec-kit/runtime/dist/hooks/devin/user-prompt-submit.js new: exit=0 brief_hits=1 | legacy-env: exit=0 brief_hits=1 | Advisor: live; use system-skilled-advisor 0.85/0.12 pass.
+host=pi file=system-skilled-advisor/hooks/pi/prompt-advisor.ts (loads, default export is a function) -> runtime/dist/hooks/claude/user-prompt-submit.js with runtime pi new: brief | legacy-env: brief | Advisor: live; use system-skilled-advisor 0.85/0.12 pass.
+host=vibe file=system-skilled-advisor/hooks/vibe/prompt-advisor.mjs buildAdvisorPart (event pre_agent) new: brief | legacy-env: brief | Advisor: live; use system-skilled-advisor 0.85/0.12 pass.
+host=dsh file=system-skilled-advisor/hooks/dsh/prompt-advisor.mjs runAdvisor new: brief | legacy-env: brief
+host=opencode file=.opencode/plugins/system-skilled-advisor.js: covered by .opencode/plugins/tests/system-skilled-advisor.test.cjs and runtime/tests/system-skilled-advisor-plugin.vitest.ts, both passing, config read from system-skilled-advisor.json with the old file as fallback.
+# The legacy run sets SYSTEM_SKILL_ADVISOR_MAX_TOKENS and shows the old name does not break delivery; the copy-to-new-name rule itself is proven by legacy-env-aliases.vitest.ts and legacy-advisor-env.vitest.ts.
+# OPERATOR STEP: a fresh interactive session on each of Claude Code, OpenCode, Pi, Cursor, Vibe and DSH after the merge, since a headless call exercises the hook file but not each host's loader.
+
+# Live sessions, 2026-11-29, started from the worktree root by the operator's choice of Pi, OpenCode, Vibe and Codex.
+# Each session got one read-only prompt asking it to quote the Advisor line from its injected context, else NO-ADVISOR-LINE.
+# Prompt 2 asked to route "the skill advisor recommends the wrong skill ... rebuild its skill graph and check the advisor daemon is fresh".
+host=codex    codex exec gpt-6-luna medium fast, read-only sandbox, exit 0 | brief: yes | Advisor: live; ambiguous: sk-code 0.86/0.16 vs system-spec-kit 0.86/0.16 pass.
+host=opencode opencode run --standalone llmgateway/deepseek-v4.1-flash-1017#max, exit 0 | brief: yes | Advisor: live; ambiguous: sk-code 0.86/0.16 vs system-spec-kit 0.86/0.16 pass.
+host=pi       pi -p --offline openai/gpt-6.1-terra --thinking low, exit 0 | brief: yes | Advisor: live; ambiguous: sk-code 0.86/0.16 vs system-spec-kit 0.86/0.16 pass.
+host=vibe     vibe -p deepseek-flash, fresh VIBE_HOME with rendered hooks, scratch cwd, exit 0 | brief: yes | Advisor: live; ambiguous: sk-code 0.86/0.16 vs system-spec-kit 0.86/0.16 pass.
+# Vibe with AI_SESSION_CHILD=1 replied NO-ADVISOR-LINE: prompt-advisor.mjs isChildSession() skips the brief for a dispatched child by design, so the live Vibe check ran without that flag (a read-only prompt, no writes).
+# Source check: the same prompt through the worktree CLI gives sk-code 0.86, system-spec-kit 0.86, system-skilled-advisor 0.83;
+# through the primary checkout it gives sk-code 0.87, system-spec-kit 0.86, system-skill-advisor 0.83. The briefs match the worktree.
+host=claude    claude -p claude-sonnet-5-5 from the worktree root, exit 0 | brief: yes | Advisor: live; ambiguous: sk-code 0.86/0.16 vs system-spec-kit 0.86/0.16 pass.
+host=dsh      dsh --profile headless, llmgateway route + lineage + guards patches, scratch cwd, exit 0, final reason completed | brief: no (by design) | NO-ADVISOR-LINE
+# The dispatch shape must carry lineage.patch.yml, which marks the run a fan-out leaf; hooks/dsh/prompt-advisor.mjs returns before the brief when isLeaf() is true.
+# A run without that patch is refused by the cli-deepseek-harness dispatch guard, so an operator-shaped DSH session is not reachable headlessly here.
+# The DSH advisor path itself is covered by the headless hook check above (runAdvisor new: brief | legacy-env: brief).
+# Cursor: skipped by the operator (decision-record Q013).

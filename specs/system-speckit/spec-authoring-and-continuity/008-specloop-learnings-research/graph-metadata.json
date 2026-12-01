@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research",
+  "spec_folder": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research",
+  "parent_id": "system-speckit/spec-authoring-and-continuity",
+  "children_ids": [
+    "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule",
+    "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist",
+    "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/003-worklist-signal-quality"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "specloop learnings research",
+      "research what system spec kit can learn",
+      "specloop learnings research plan",
+      "specloop learnings research tasks",
+      "008-specloop-learnings-research operator decisions",
+      "specloop learnings research implementation summary"
+    ],
+    "key_topics": [
+      "specloop",
+      "learnings",
+      "research",
+      "system",
+      "spec",
+      "kit",
+      "learn",
+      "plan",
+      "tasks",
+      "008-specloop-learnings-research",
+      "operator",
+      "decisions"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "001-carried-by-rule/spec.md",
+      "002-decision-worklist/spec.md",
+      "002-decision-worklist/tasks.md",
+      "research/inbox.jsonl",
+      "templates/core/spec.md.tmpl",
+      "templates/addons/acceptance-criteria.md.tmpl",
+      "templates/addons/decision-record.md.tmpl",
+      "runtime/cli/lib/validator-registry.json",
+      "runtime/cli/rules/check-ac-coverage.sh",
+      "runtime/cli/rules/check-spec-doc-integrity.sh",
+      "runtime/cli/utils/input-normalizer.ts",
+      "runtime/cli/continuity/generate-context.ts",
+      "references/memory/memory-system.md",
+      "references/structure/folder-routing.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "inbox.jsonl",
+        "kind": "file",
+        "path": "research/inbox.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "spec.md.tmpl",
+        "kind": "file",
+        "path": "templates/core/spec.md.tmpl",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md.tmpl",
+        "kind": "file",
+        "path": "templates/addons/acceptance-criteria.md.tmpl",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md.tmpl",
+        "kind": "file",
+        "path": "templates/addons/decision-record.md.tmpl",
+        "source": "derived"
+      },
+      {
+        "name": "validator-registry.json",
+        "kind": "config",
+        "path": "runtime/cli/lib/validator-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "check-ac-coverage.sh",
+        "kind": "script",
+        "path": "runtime/cli/rules/check-ac-coverage.sh",
+        "source": "derived"
+      },
+      {
+        "name": "check-spec-doc-integrity.sh",
+        "kind": "script",
+        "path": "runtime/cli/rules/check-spec-doc-integrity.sh",
+        "source": "derived"
+      },
+      {
+        "name": "input-normalizer.ts",
+        "kind": "code",
+        "path": "runtime/cli/utils/input-normalizer.ts",
+        "source": "derived"
+      },
+      {
+        "name": "generate-context.ts",
+        "kind": "code",
+        "path": "runtime/cli/continuity/generate-context.ts",
+        "source": "derived"
+      },
+      {
+        "name": "memory-system.md",
+        "kind": "doc",
+        "path": "references/memory/memory-system.md",
+        "source": "derived"
+      },
+      {
+        "name": "folder-routing.md",
+        "kind": "doc",
+        "path": "references/structure/folder-routing.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Change Type",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "specloop keeps a living product spec with checked links and a review loop, and the spec kit had no evidence-cited answer to which of its ideas would improve the kit and which would break it",
+    "created_at": "2026-11-30T06:45:58Z",
+    "last_save_at": "2026-11-30T22:00:06.168Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:887756ad5a15f5a7072ada679b06b1f017b36261dfb339db02f8c816e25f8b77",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "15ddbb27726bf13878aafc7f78a4487fc27c441b507386cf9fa8f56dd18d8c90",
+      "plan.md": "db7caa54bee6cbf494772ea5de864e418f69e2b9eba8dcc396916507de2df30d",
+      "tasks.md": "71bfa6723f3e6a3d6eae3fccec0c9b2b8fa9a9934c5f80e916049915fba9f0aa",
+      "decision-record.md": "d86c48afa90f87b950505f81e3d8c51979eb0c560767813dcd80e0ecfdc75497",
+      "implementation-summary.md": "f918ab002c6f822f5e5d0ee575010480e52bd9326fcbddc318af197305b50d4a",
+      "research/research.md": "2b890cc55f38a62346971a9190a0767225965fa32bd956433880e04499ad113b"
+    },
+    "last_active_child_id": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/001-carried-by-rule",
+    "last_active_at": "2026-11-30T09:35:31.035Z"
+  }
+}

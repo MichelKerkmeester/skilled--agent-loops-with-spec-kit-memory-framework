@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/003-prose-path-citations",
+  "description": "Phase 3: prose-path-citations",
+  "keywords": [
+    "phase",
+    "prose-path-citations"
+  ],
+  "lastUpdated": "2026-11-29T11:38:27.059Z",
+  "specId": "003",
+  "folderSlug": "prose-path-citations",
+  "parentChain": [
+    "system-skilled-advisor",
+    "codebase-conformance",
+    "005-rename-to-system-skilled-advisor"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

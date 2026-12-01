@@ -68,7 +68,7 @@ The table names each runtime's session-start entry. Section 2 names the compacti
 | Codex | `SessionStart` | `codex/session-start.js` | `.skilled/skills/system-spec-kit/runtime/dist/hooks/codex/session-start.js` | A `hookSpecificOutput.additionalContext` envelope. A handler error is logged to stderr and exits 0. |
 | Cursor | `sessionStart` | `cursor/session-start.js` | `.skilled/skills/system-spec-kit/runtime/dist/hooks/cursor/session-start.js` | `permission: allow` with optional `agent_message`. A handler error logs to stderr and returns allow. |
 | Devin | `SessionStart` | `devin/session-start.js` | `.skilled/skills/system-spec-kit/runtime/dist/hooks/devin/session-start.js` | A `hookSpecificOutput.additionalContext` envelope. A handler error is logged to stderr and exits 0. |
-| OpenCode | `session.created` and `session.compacted` | None | `.opencode/plugins/system-skill-advisor.js` | Session events stay inside the owning plugin. |
+| OpenCode | `session.created` and `session.compacted` | None | `.opencode/plugins/system-skilled-advisor.js` | Session events stay inside the owning plugin. |
 | Pi | `session_start` | `pi/session-start-context.ts` | `.skilled/skills/system-spec-kit/runtime/hooks/pi/session-start-context.ts` | Sends a hidden context message. A missing build warns in the Pi UI. Other errors return `undefined`. |
 | DSH | `agent/created` | `dsh/session-start-context.mjs` | `.skilled/skills/system-spec-kit/runtime/hooks/dsh/session-start-context.mjs` | Injects a user message. A failure is logged through `ctx.logger`. |
 | Vibe | `session_start` | `vibe/session-start.mjs` | `.skilled/hooks/session-lifecycle/vibe/session-start.mjs` | Returns an `additional_context` response. A failing part is skipped. |

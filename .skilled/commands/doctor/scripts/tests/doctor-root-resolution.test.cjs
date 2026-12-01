@@ -73,7 +73,7 @@ function isolatedEnv(overrides = {}) {
     const env = { ...process.env, ...overrides };
     for (const name of [
         'SKILL_GRAPH_FRESHNESS_ROOT',
-        'SYSTEM_SKILL_ADVISOR_DB_DIR',
+        'SYSTEM_SKILLED_ADVISOR_DB_DIR',
         'PARENT_HUB_CHECK_COMMANDS_DIR',
         'ROUTING_SHAPE_SKILLS_ROOT',
         'PARENT_HUB_CHECK_STRICT',
@@ -140,7 +140,7 @@ function buildFixture() {
         JSON.stringify({ skill: 'system-deep-loop' }, null, 2),
     );
     writeFixture(
-        'nested/.skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json',
+        'nested/.skilled/skills/system-skilled-advisor/runtime/scripts/skill-graph.json',
         JSON.stringify({
             generated_at: FIXTURE_STAMP,
             families: { 'deep-loop': ['system-deep-loop'], system: ['alpha-skill', 'beta-skill'] },

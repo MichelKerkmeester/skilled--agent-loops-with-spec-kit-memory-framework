@@ -548,7 +548,7 @@ function surfaceEntry(block, extra) {
 // is loaded from the advisor's own plain CommonJS module, which loads on every
 // supported Node version, so the readers cannot drift apart. When it cannot load,
 // every such link is skipped rather than trusted, and one stderr line says so.
-const PRIVATE_LINK_LIB_PATH = path.resolve(__dirname, '..', '..', '..', '..', 'system-skill-advisor', 'runtime', 'lib', 'private-skill-target.cjs');
+const PRIVATE_LINK_LIB_PATH = path.resolve(__dirname, '..', '..', '..', '..', 'system-skilled-advisor', 'runtime', 'lib', 'private-skill-target.cjs');
 let cachedPrivateLinkLib;
 function loadPrivateLinkLib() {
   if (cachedPrivateLinkLib !== undefined) return cachedPrivateLinkLib;

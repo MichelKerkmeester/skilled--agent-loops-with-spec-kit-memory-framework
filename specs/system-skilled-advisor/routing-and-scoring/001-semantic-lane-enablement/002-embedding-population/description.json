@@ -1,0 +1,23 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/routing-and-scoring/001-semantic-lane-enablement/002-embedding-population",
+  "description": "Nine of fourteen skill nodes carry a vector",
+  "keywords": [
+    "nine",
+    "fourteen",
+    "skill",
+    "nodes",
+    "carry",
+    "vector"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.425Z",
+  "specId": "002",
+  "folderSlug": "embedding-population",
+  "parentChain": [
+    "system-skilled-advisor",
+    "routing-and-scoring",
+    "001-semantic-lane-enablement"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

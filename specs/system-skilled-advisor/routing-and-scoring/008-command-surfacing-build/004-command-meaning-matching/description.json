@@ -1,0 +1,27 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/004-command-meaning-matching",
+  "description": "Phase 003 made a plain prompt reach its command when the prompt reuses the command's own words",
+  "keywords": [
+    "phase",
+    "plain",
+    "prompt",
+    "reach",
+    "command",
+    "reuses",
+    "own",
+    "words"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.621Z",
+  "specId": "004",
+  "folderSlug": "command-meaning-matching",
+  "parentChain": [
+    "system-skilled-advisor",
+    "routing-and-scoring",
+    "008-command-surfacing-build"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "12-11-26_20-56__built-meaning-based-matching-for-command-rows.md"
+  ]
+}

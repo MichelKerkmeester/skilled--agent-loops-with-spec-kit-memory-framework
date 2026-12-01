@@ -61,7 +61,7 @@ Trigger: EACH new user message (re-evaluate even in ongoing conversations)
 | **Override** | Blockers/conflicts → ask regardless of score |
 
 #### GATE 2: SKILL ROUTING [REQUIRED for non-trivial tasks]
-1. A) Primary: use the Skill Advisor Hook brief the runtime surfaced, when present. See `.skilled/skills/system-skill-advisor/hooks/skill-advisor-hook.md`.
+1. A) Primary: use the Skill Advisor Hook brief the runtime surfaced, when present. See `.skilled/skills/system-skilled-advisor/hooks/skill-advisor-hook.md`.
 2. B) Direct call: run `printf '%s' '{"prompt":"[request]"}' | node .skilled/bin/skill-advisor.cjs advisor_recommend --json - --format json` when no hook brief is present or when diagnosing hook behavior.
 3. C) Cite user's explicit direction: "User specified: [exact quote]"
 - Confidence ≥ 0.8 → MUST invoke skill | < 0.8 → general approach | User names skill → cite and proceed
@@ -186,7 +186,7 @@ Trigger: a session bound to a spec packet, on every turn.
 - **Settled stays settled.** Reopen a checked conclusion only for a reason you can name, such as a failing check, a contradicting fact, a counterexample or a changed state. Pushback with no new fact is not one: first check whether they could be right, and ask what backs it only if you cannot. Detail: [`uncertainty-and-honesty.md`](.skilled/repo-rules/uncertainty-and-honesty.md) §7.
 - **Plan before acting** on multi-step work: name the files, the tools and the observable check before the first edit.
 - **Do not stop early.** No "natural checkpoint" or "future work" on incomplete work when a safe path forward exists.
-- **Do not ask permission to continue an already-approved, in-scope step.** This never waives a mandatory wait: Gate 3, PLAN-WORKFLOW LOCK approval, the worktree-versus-branch choice, the remote-push go-ahead and the blast-radius stop-for-yes all still block. The §2 child-dispatch exemption is the one exception.
+- **Do not ask permission to continue an already-approved, in-scope step.** This never waives a mandatory wait: Gate 3, PLAN-WORKFLOW LOCK approval, the worktree-versus-branch choice, the remote-push go-ahead, the blast-radius stop-for-yes and any choice a loaded skill or repo rule says to present and wait on all still block. Such a choice binds per change: an answer given for another change, an earlier session or a handoff note never answers it, and a default the skill states never stands in for it. The §2 child-dispatch exemption is the one exception.
 - **Stop local retries after three failed fixes for the same symptom**, then escalate per §7. That count governs the debugging loop. §7's two-attempt bound governs confidence, not retries.
 
 ### Quality & Restraint

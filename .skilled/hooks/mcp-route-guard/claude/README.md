@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `.skilled/hooks/mcp-route-guard/claude/` holds the Claude Code adapter for the MCP route guard concern. It runs at `PreToolUse` on a native external MCP call and turns the shared core's route warning into an `additionalContext` advisory. The call still runs, because the adapter never writes `permissionDecision`.
 
-Claude registers the adapter in `.claude/settings.json` under the `PreToolUse` event. The matcher is `mcp__claude_ai_.*` and the timeout is 5 seconds. The command changes into `${CLAUDE_PROJECT_DIR:-$PWD}` and exits 0 when `.skilled/hooks` is absent. If the adapter file is missing or `node` fails, the fallback prints a drift line on stderr and a `hookSpecificOutput` envelope that tells Claude to rebuild the runtime.
+Claude registers the adapter in `.claude/settings.json` under the `PreToolUse` event. The matcher is `mcp__claude_ai_.*` and the timeout is 5 seconds. The command changes into `${CLAUDE_PROJECT_DIR:-$PWD}`. When `.skilled/hooks` is not there, it moves to the git top level, looks again and, when it finds the tree, sets `CLAUDE_PROJECT_DIR` to that top level before the adapter runs. It exits 0 when the tree is absent there too. If the adapter file is missing or `node` fails, the fallback prints a drift line on stderr and a `hookSpecificOutput` envelope that tells Claude to rebuild the runtime.
 
 The adapter checks the switch before it reads stdin. A call to `isHookEnabled('mcp-route-guard')` resolves `MCP_ROUTE_GUARD_DISABLED`, and a disabled guard exits 0 with no output.
 

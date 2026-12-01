@@ -1326,8 +1326,21 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
     // Only an actor with a refusal on record is listed, sorted by name so two reads print the same order.
     const notApprover = index.value.index.notApprover;
     const refusedActors = Object.keys(notApprover).sort().filter((actor) => notApprover[actor].failures > 0);
+    // A WhatsApp chat takes free text only inside its window, so each linked chat shows whether a send to it would go out now.
+    const now = new Date();
+    const windows = Object.values(links.value.links)
+      .filter((record) => record.channel === 'whatsapp')
+      .map((record) => ({ chatId: record.chatId, window: channel.whatsappWindow(stateRoot, identity, record.chatId.replace(/^\+/, ''), now) }))
+      .sort((left, right) => (left.chatId < right.chatId ? -1 : left.chatId > right.chatId ? 1 : 0))
+      .map(({ chatId, window }) => ({
+        channel: 'whatsapp',
+        chatId,
+        state: window.state,
+        until: window.state === 'open' ? window.until : null,
+        since: window.state === 'closed' ? window.since : null,
+      }));
     if (parsed.options.json === true) {
-      io.stdout.write(`${JSON.stringify({ version: 1, channels: rows, notApprover: refusedActors.map((actor) => ({ actor, failures: notApprover[actor].failures, lastAttemptAt: notApprover[actor].lastAt })) })}\n`);
+      io.stdout.write(`${JSON.stringify({ version: 1, channels: rows, notApprover: refusedActors.map((actor) => ({ actor, failures: notApprover[actor].failures, lastAttemptAt: notApprover[actor].lastAt })), windows })}\n`);
       return 0;
     }
     if (rows.length === 0) {
@@ -1346,6 +1359,10 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
     for (const [chatKey, count] of [...heldByChat.entries()].sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))) {
       const [heldChannel, conversation] = chatKey.split('\u0000');
       io.stdout.write(`held ${heldChannel} ${conversation} ${count}\n`);
+    }
+    for (const entry of windows) {
+      const detail = entry.state === 'open' ? ` until ${entry.until}` : entry.state === 'closed' ? ` since ${entry.since}` : '';
+      io.stdout.write(`window ${entry.channel} ${entry.chatId} ${entry.state}${detail}\n`);
     }
     for (const actor of refusedActors) {
       io.stdout.write(`notApprover ${actor} ${notApprover[actor].failures}\n`);
@@ -1456,6 +1473,7 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
 }
 
 // The drain writes a prompt's approval index entry before it goes sending and removes it when the send fails, because the queue module may not import the approval module.
+// Before each pass it queues the rewrite of every prompt answered on the host, with the pass's own instant, so the same pass sends it.
 function drainHooks(approval, stateRoot, identity) {
   return {
     beforeSend: (entry) => {
@@ -1463,6 +1481,7 @@ function drainHooks(approval, stateRoot, identity) {
       return written.ok ? { ok: true, value: { choices: written.value.choices } } : written;
     },
     afterFailed: (entry) => { approval.removePromptEntry(stateRoot, identity, entry.itemId, { channel: entry.channel, conversation: entry.conversationId }); },
+    beforePass: (now) => { approval.queueAnsweredPromptEdits({ stateRoot, identity, now }); },
   };
 }
 

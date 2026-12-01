@@ -1,7 +1,7 @@
 ---
 title: "LS-005: SKILLED JavaScript Sub-Detection"
 description: "Verify that within SKILLED surface, JavaScript file extensions trigger loading of javascript/* references (not typescript, python, shell, rust, or config)."
-version: 1.5.2.0
+version: 1.5.3.0
 ---
 
 # LS-005: SKILLED JavaScript Sub-Detection
@@ -56,7 +56,7 @@ The language-shared folder `sk-code-skilled/references/shared/` is not expected.
 
 1. **Advisor probe**:
    ```
-   bash: python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "Add a guard to main in .skilled/skills/sk-code/benchmark/scripts/render-report.cjs so an argv with neither --check nor a source path prints the usage line instead of throwing." --threshold 0.8 > /tmp/skc-LS005-advisor.txt
+   bash: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "Add a guard to main in .skilled/skills/sk-code/benchmark/scripts/render-report.cjs so an argv with neither --check nor a source path prints the usage line instead of throwing." --threshold 0.8 > /tmp/skc-LS005-advisor.txt
    ```
 2. **Verify**: sk-code is the top-1 candidate and its `passes_threshold` is true.
 3. **Invoke sk-code** with the exact prompt.

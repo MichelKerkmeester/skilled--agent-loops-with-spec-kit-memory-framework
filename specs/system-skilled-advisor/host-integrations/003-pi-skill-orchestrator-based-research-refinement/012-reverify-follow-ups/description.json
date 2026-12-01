@@ -1,0 +1,27 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement/012-reverify-follow-ups",
+  "description": "The goal re-verification after phase 11 proved all six criteria but left four things for the operator",
+  "keywords": [
+    "goal",
+    "re-verification",
+    "phase",
+    "proved",
+    "six",
+    "criteria",
+    "left",
+    "four",
+    "things",
+    "operator"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.386Z",
+  "specId": "012",
+  "folderSlug": "reverify-follow-ups",
+  "parentChain": [
+    "system-skilled-advisor",
+    "host-integrations",
+    "003-pi-skill-orchestrator-based-research-refinement"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

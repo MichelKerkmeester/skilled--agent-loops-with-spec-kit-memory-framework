@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/codebase-conformance/004-advisor-status-truthfulness",
+  "spec_folder": "system-skilled-advisor/codebase-conformance/004-advisor-status-truthfulness",
+  "parent_id": "system-skilled-advisor/codebase-conformance",
+  "children_ids": [
+    "system-skilled-advisor/codebase-conformance/004-advisor-status-truthfulness/001-freshness-and-scan-truth",
+    "system-skilled-advisor/codebase-conformance/004-advisor-status-truthfulness/002-router-reach-misroutes",
+    "system-skilled-advisor/codebase-conformance/004-advisor-status-truthfulness/003-status-contract-and-docs"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "advisor status truthfulness",
+      "skill graph freshness",
+      "router reach misroutes",
+      "advisor embeddings health"
+    ],
+    "key_topics": [
+      "advisor",
+      "status",
+      "truthfulness",
+      "skill",
+      "graph",
+      "freshness",
+      "router",
+      "reach",
+      "misroutes",
+      "embeddings",
+      "health",
+      "doctor"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      ".skilled/skills/cli-classifier/graph-metadata.json",
+      ".skilled/commands/doctor/scripts/skill-graph-freshness.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "graph-metadata.json",
+        "kind": "config",
+        "path": ".skilled/skills/cli-classifier/graph-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "skill-graph-freshness.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/skill-graph-freshness.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Make",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The doctor command audit (`specs/commands/002-doctor-audit-and-fixes/001-doctor-command-audit`) recorded that several advisor reporting surfaces disagree with what is actually on disk",
+    "created_at": "2026-10-03T05:27:36Z",
+    "last_save_at": "2026-11-29T20:03:10.122Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:6af91f2b3b9aab7a8f6c80c6daed4495ced9509a337196b3d916039a3cb9573c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "095342efc5c9eea5a943fa48619af7c219424e86544edd25e1d8c837f3f99ed6"
+    },
+    "last_active_at": null
+  }
+}

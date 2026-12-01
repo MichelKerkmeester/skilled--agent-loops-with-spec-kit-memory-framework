@@ -100,5 +100,12 @@
     "check": "force-push-without-lease",
     "message": "Plain `--force` overwrites the remote even if someone pushed after you last fetched; `--force-with-lease` fails instead — the entire difference between rewriting your own history and destroying someone else's.",
     "severity": "warn"
+  },
+  {
+    "id": "finish-needs-operator-choice",
+    "check": "command-pattern",
+    "match": "(?:^|[;&|]\\s*)(?:\\w+=\\S+\\s+)*gh\\s+pr\\s+(?:create|merge)\\b",
+    "message": "This is the finish step, and the finish method is the operator's choice for this change: merge locally, open a PR, keep the branch or discard it. Go ahead only if the operator picked this option for this change. An answer given for another change, an earlier session or a handoff note does not count.",
+    "severity": "warn"
   }
 ]

@@ -38,7 +38,7 @@ SKILL_FAMILIES = (
     'mcp-code-mode',
     'mcp-tooling',
     'system-deep-loop',
-    'system-skill-advisor',
+    'system-skilled-advisor',
     'system-spec-kit',
     'cli-external-orchestration',
 )

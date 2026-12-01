@@ -1,0 +1,26 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/010-reachability-and-attribution",
+  "description": "The before arm reports Codex at 0 of 12 started rows, but no Codex transcript in that arm carries an advisor brief",
+  "keywords": [
+    "arm",
+    "reports",
+    "codex",
+    "started",
+    "rows",
+    "transcript",
+    "carries",
+    "advisor",
+    "brief"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.202Z",
+  "specId": "010",
+  "folderSlug": "reachability-and-attribution",
+  "parentChain": [
+    "system-skilled-advisor",
+    "routing-and-scoring",
+    "008-command-surfacing-build"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

@@ -1,0 +1,91 @@
+
+
+
+
+
+
+
+
+State files read: config (sessionId `2026-11-30T06:48:20.616Z`, progressiveSynthesis=true, 24-call budget), state log (8 iterations recorded, iteration 9 start row present), strategy (Next Focus = Key Question 8). Exhausted-approach check: controller.ts:629-739 is BLOCKED; tests/test_cli.py is the unread surface. Boundary verified — writes go to `research/iterations/iteration-009.md` and `research/deltas/iter-009.jsonl` only.
+
+Now executing research: reading the uncompared surface (tests/test_cli.py, controller.ts ranges not previously read) plus the current ranking to test "do any change the ranking".
+
+
+
+test_cli.py read (399 lines) — key new surface: HTTP API optimistic-concurrency test (version-tagged PUT, stale replay → 409), `set` refusing `--status`/`--needs`, legacy `principles` conversion. Now locating the stale/conflict/queue machinery in controller.ts:
+
+
+
+Key discovery: `version_of` (cli.py:717) and the HTTP PUT 409 logic (cli.py:827-834) were never read in iterations 1-8 (those read 40-84, 340-599, 1-140, 575-656, 855-965). Reading the exact concurrency surfaces now:
+
+
+
+The concurrency machinery is now fully mapped: content-derived SHA-1 version (cli.py:717-718), locked PUT with 409-on-stale + atomic `os.replace` (cli.py:826-834), UI 3-attempt retry loop (controller.ts:370-378), version-gated undo (controller.ts:380-391), SSE change events (cli.py:769-794). Now comparing against system-spec-kit's lock/conflict surface and reading the ranked catalog to test ranking impact:
+
+
+
+Research.md gives the full ranked catalog (A, B, C, E, F, G, A', B', C' with iteration-8 verdicts). The runtime grep was dominated by the data index — narrowing to the actual lock/continuity code surfaces to ground the comparison:
+
+
+
+All research actions complete (7 batches, 15 calls). The comparison is grounded: specloop's concurrency machinery (cli.py:717-834, never read before) vs the kit's own atomic-write + lock surface (spec-gate-core.mjs). Writing the iteration narrative now:
+
+
+
+Iteration narrative written. Now creating the one-record gateway event file and the delta artifact:
+
+
+
+
+
+
+
+Gateway exit 0 with receipt (sequence 24, projection refreshed). Now writing the delta artifact:
+
+
+
+Delta written. Updating research.md (progressiveSynthesis is true) with the iteration 9 synthesis and coverage-table rows:
+
+
+
+
+
+
+
+All artifacts written. Final verification — confirming the projection shows exactly one new iteration record:
+
+
+
+All verification checks pass. Iteration 9 complete.
+
+## Iteration 9 Complete
+
+**Focus**: Key Question 8 — read tests/test_cli.py and ui/src/lib/controller.ts stale-proposal handling, review queue states and conflict/concurrency rules — the last uncompared specloop surface — and check whether any of them change the ranking
+
+**Findings**: 5 findings (3 new, 2 partially new, 0 redundant)
+**newInfoRatio**: 0.80
+
+**Questions answered**:
+- "Which specloop mechanisms in tests/test_cli.py and ui/src/lib/controller.ts (stale-proposal handling, review queue states, conflict or concurrency rules) have not yet been compared with system-spec-kit, and do any change the ranking?" — answered: the uncompared surface was `cli.py:656-855` (HTTP API + SHA-1 version machinery) and all 399 lines of `test_cli.py`; none of the mechanisms change the ranking.
+
+**Questions remaining**: 2 (Q6 residuals — exact landing spots, folds into Q9; Q9 — final ranked list, next iteration)
+
+**Edge cases**: none
+
+**Recommended next focus**: Key Question 9 — final ranked list synthesis with all cost corrections and verdicts in place (A reduced top, B folded into A, C template wording, E unchanged, F re-formed/dropped, G/A'/B'/C'), naming which claims rest on inference vs observed evidence; fold Q6 residuals in.
+
+**Files written**:
+- `research/iterations/iteration-009.md`
+- `research/deltas/iter-009.jsonl`, recorded through the append gateway (exactly one iteration record, exit 0, receipt sequence 24); the gateway refreshed `research/deep-research-state.jsonl` — verified 9 iteration records, last = 9 complete
+- `research/research.md` updated (progressiveSynthesis=true): coverage table rows for Q7/Q8 + iteration 9 synthesis section
+
+**Verification**:
+- Iteration file exists: yes (with all required sections and SOURCE markers on every finding)
+- Gateway receipt (exit 0) + new projection records: 1
+- Findings citations complete: yes
+- Packet boundary respected: yes (only allowed paths written; temp record file in /tmp)
+- Reducer-owned files untouched: yes
+
+**Status**: complete
+
+**Key conclusion**: specloop's version-based optimistic concurrency (409-on-stale + retry + atomic replace + SSE) serves a multi-writer single-file scenario the kit does not have; the kit already owns atomic tmp+rename writes (`writeGateStateAtomic`) and exclusive locks. The ranking is unchanged — but independently corroborated: specloop's own tests enforce removal of `status`/`needs` from the agreed record, confirming iteration 8's B-fold-into-A verdict.

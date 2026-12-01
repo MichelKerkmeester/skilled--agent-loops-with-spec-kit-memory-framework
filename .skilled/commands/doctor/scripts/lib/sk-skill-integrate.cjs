@@ -40,9 +40,9 @@ const DESCRIPTION_BUDGET = 130;
 const DEFAULT_VERSION = '1.0.0.0';
 const FOUR_PART_VERSION = /^\d+(?:\.\d+){3}$/;
 const CHANGELOG_INDEX = ['.skilled', 'changelog'];
-const SKILL_GRAPH_LABEL = '.skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json';
+const SKILL_GRAPH_LABEL = '.skilled/skills/system-skilled-advisor/runtime/scripts/skill-graph.json';
 const FRAMEWORK_CORPUS_LABEL =
-  '.skilled/skills/system-skill-advisor/runtime/scripts/fixtures/skill-advisor-regression-cases.jsonl';
+  '.skilled/skills/system-skilled-advisor/runtime/scripts/fixtures/skill-advisor-regression-cases.jsonl';
 // Runtimes whose skills folder is a whole-directory link to the canonical root.
 const LINKED_RUNTIMES = ['Claude', 'OpenCode', 'Pi', 'Devin'];
 

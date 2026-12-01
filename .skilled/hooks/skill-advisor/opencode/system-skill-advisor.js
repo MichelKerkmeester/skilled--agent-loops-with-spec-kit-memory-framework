@@ -1,1 +1,0 @@
-../../../../.opencode/plugins/system-skill-advisor.js

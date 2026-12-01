@@ -1,7 +1,7 @@
 ---
 title: "RD-002: sk-code vs sk-doc Anti-Pattern Routing"
 description: "Verify the skill advisor routes documentation-edit prompts to sk-doc, NOT sk-code, even when the prompt mentions code-related vocabulary."
-version: 1.5.1.0
+version: 1.5.2.0
 ---
 
 # RD-002: sk-code vs sk-doc Anti-Pattern Routing
@@ -53,7 +53,7 @@ Prompt: `Update the sk-code SKILL.md headline section to clarify the two-axis ro
 
 1. **Advisor probe**:
    ```
-   bash: python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "Update the sk-code SKILL.md headline section to clarify the two-axis routing model and add a one-line summary at the top." --threshold 0.8 > /tmp/skc-RD002-advisor.txt
+   bash: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "Update the sk-code SKILL.md headline section to clarify the two-axis routing model and add a one-line summary at the top." --threshold 0.8 > /tmp/skc-RD002-advisor.txt
    ```
 2. **Parse**: extract the top-1 skill, its `confidence` and `score`, `passes_threshold`, and sk-code's `score`.
 3. **Verify**: top-1 == `sk-doc` AND sk-doc's `passes_threshold` is true.
@@ -81,7 +81,7 @@ Evidence: `/tmp/skc-RD002-advisor.txt` (advisor probe output: the ordered candid
 ## 4. SOURCE FILES
 
 - `../manual-testing-playbook.md` — Root directory page and scenario summary.
-- `.skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json` — Skill signals for both sk-code and sk-doc.
+- `.skilled/skills/system-skilled-advisor/runtime/scripts/skill-graph.json` — Skill signals for both sk-code and sk-doc.
 - `.skilled/skills/sk-code/SKILL.md` — sk-code routing scope.
 - `.skilled/skills/sk-doc/SKILL.md` — sk-doc routing scope (markdown specialist).
 

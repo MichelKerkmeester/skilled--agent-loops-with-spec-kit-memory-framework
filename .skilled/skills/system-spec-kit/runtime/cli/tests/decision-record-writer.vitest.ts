@@ -486,6 +486,56 @@ describe('writeDecisionRecord with hand-written rows', () => {
   });
 });
 
+// An answer log inside the operator-decisions anchor holds Q rows that are not
+// decisions, so a new decision must land in the decision table above it.
+const ANSWER_LOG = [
+  '### Answer Log, 2026-11-30',
+  '',
+  '| ID | Date | Topic | Question | Options | Answer |',
+  '|----|------|-------|----------|---------|--------|',
+  '| Q002 | 2026-11-30 | Scope | Second question? | First; Second | Second |',
+].join('\n');
+
+function recordWithAnswerLog(withoutRow?: string): string {
+  const base = withoutRow
+    ? HAND_WRITTEN_RECORD.split('\n').filter((line) => !line.startsWith(`| ${withoutRow} |`)).join('\n')
+    : HAND_WRITTEN_RECORD;
+  return base.replace('\n\n<!-- /ANCHOR:operator-decisions -->', `\n\n${ANSWER_LOG}\n\n<!-- /ANCHOR:operator-decisions -->`);
+}
+
+describe('writeDecisionRecord with an answer log in the anchor', () => {
+  it('inserts a new decision under the last decision row, not below the answer log', () => {
+    writePacketFile('spec.md', LEVEL_TWO_SPEC);
+    writePacketFile('decision-record.md', recordWithAnswerLog());
+
+    writeDecisionRecord(PACKET, [entry({ sourceKey: 'decision:later', decided: 'Fourth choice' })]);
+
+    const lines = readRecord().split('\n');
+    const third = lines.findIndex((line) => line.startsWith('| Q003 |'));
+    expect(lines[third + 1].startsWith('| Q004 | Fourth choice |')).toBe(true);
+    expect(readRecord()).toContain(ANSWER_LOG);
+  });
+
+  it('adds a missing decision row to the table instead of replacing an answer log row with its id', () => {
+    writePacketFile('spec.md', LEVEL_TWO_SPEC);
+    writePacketFile('decision-record.md', recordWithAnswerLog('Q002'));
+
+    const result = writeDecisionRecord(PACKET, [entry({
+      sourceKey: 'claude:session:toolu_second:0',
+      decided: 'Second choice',
+      question: 'Second question?',
+      options: ['First', 'Second'],
+      answer: 'Second',
+    })]);
+
+    expect(result.ids).toEqual([{ sourceKey: 'claude:session:toolu_second:0', id: 'Q002' }]);
+    const lines = readRecord().split('\n');
+    const third = lines.findIndex((line) => line.startsWith('| Q003 |'));
+    expect(lines[third + 1].startsWith('| Q002 | Second choice |')).toBe(true);
+    expect(readRecord()).toContain(ANSWER_LOG);
+  });
+});
+
 describe('recordConsumedKeys', () => {
   it('records each source key once across repeated saves', () => {
     const consumedPath = consumedLogPath(PACKET);

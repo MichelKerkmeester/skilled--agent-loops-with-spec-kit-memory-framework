@@ -5,7 +5,8 @@
   "parent_id": "sk-git",
   "children_ids": [
     "sk-git/live-sync-and-publishing/005-main-protection-ruleset-relax",
-    "sk-git/live-sync-and-publishing/006-remote-push-approval"
+    "sk-git/live-sync-and-publishing/006-remote-push-approval",
+    "sk-git/live-sync-and-publishing/007-operator-decision-waits"
   ],
   "manual": {
     "depends_on": [],
