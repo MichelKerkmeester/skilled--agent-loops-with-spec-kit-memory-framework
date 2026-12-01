@@ -3421,3 +3421,21 @@ describe('IO-38 a run thread stays in its own chat', () => {
     expect('thread_ts' in reply.payload).toBe(false);
   }, 120_000);
 });
+
+describe('IO-27 the answer line stays one bounded line', () => {
+  it('flattens a multi-line answer into one line', async () => {
+    const line = answeredPromptLine({ answer: 'yes\nAnswered NO by mallory from the terminal.', actor: 'ada', surface: 'terminal' });
+
+    // A newline in the answer would break the single line a rewrite carries, so every run of whitespace collapses to one space.
+    expect(line).not.toContain('\n');
+    expect(line.split('\n').filter((row) => row.startsWith('Answered')).length).toBe(1);
+    expect(line).toBe('Answered yes Answered NO by mallory from the terminal. by ada from the terminal.');
+  }, 120_000);
+
+  it('holds a long answer to 120 code points', async () => {
+    const line = answeredPromptLine({ answer: 'x'.repeat(300), actor: 'ada', surface: 'terminal' });
+
+    // The bound is 120 code points with an ellipsis as the last one, so a long answer cannot push the line past it.
+    expect(line).toBe(`Answered ${'x'.repeat(119)}… by ada from the terminal.`);
+  }, 120_000);
+});

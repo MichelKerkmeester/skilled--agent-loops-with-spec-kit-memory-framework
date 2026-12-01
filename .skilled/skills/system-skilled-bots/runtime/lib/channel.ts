@@ -887,10 +887,13 @@ export const RUN_RECEIPT_REPLY = 'Received, run started.';
  * It is not in the reply table, because it is never sent as a message of its own.
  */
 export function answeredPromptLine(f: { answer: string; actor: string | null; surface: string | null }): string {
+  // The answer is free text, so it is flattened to one line and held to 120 code points, the bound a grant's action uses.
+  const shown = [...f.answer.replace(/\s+/g, ' ').trim()];
+  const answer = shown.length > 120 ? `${shown.slice(0, 119).join('')}…` : shown.join('');
   const where = f.surface === 'terminal'
     ? ' from the terminal'
     : f.surface !== null && f.surface.startsWith('channel:')
       ? ` from ${f.surface.slice('channel:'.length)}`
       : '';
-  return `Answered ${f.answer} by ${f.actor ?? 'an unnamed operator'}${where}.`;
+  return `Answered ${answer} by ${f.actor ?? 'an unnamed operator'}${where}.`;
 }
