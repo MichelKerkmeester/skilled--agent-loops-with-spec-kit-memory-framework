@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.26.0
+version: 1.0.27.0
 ---
 
 # Architecture: system-skilled-bots
@@ -101,7 +101,7 @@ Three facts hold for every verb:
 - **The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:581`, `.skilled/bin/bots.cjs:587`). A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:577`).
 - **Six exit codes.** 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision (`.skilled/bin/bots.cjs:148`, `runtime/lib/runner.ts:134`).
 
-**Verb and form changes.** A row tagged built is in the code today. `bots runs` and `bots workflow check` are `VERB_SPECS` keys, and `bots channel setup` is a sub of the `channel` verb, so the CLI still has 21 verbs and gains no key (`.skilled/bin/bots.cjs:196`). None of the other rows exists yet.
+**Verb and form changes.** A row tagged built is in the code today. `bots runs` and `bots workflow check` are `VERB_SPECS` keys, and `bots channel setup` is a sub of the `channel` verb, so the CLI still has 21 verbs and gains no key (`.skilled/bin/bots.cjs:196`). A row tagged planned does not exist yet.
 
 | Form | What it adds | Inside a bot run | Tag |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Three facts hold for every verb:
 | `bots intake listen <provider>` | Runs the loopback listener that turns a provider event into one queued request | Refused | `[planned: event-intake]` |
 | `bots grants list`, `bots grants revoke <grant-id>`, `bots answer --scope always --expires <hours>` | A standing answer for one bot and one kind of action, with an expiry | Refused | `[planned: grants-and-skills]` |
 | `bots schedule install intake` | Installs a kept-alive job for the intake listener | Refused | `[planned: event-intake]` |
-| `bots chat <id> --list --json` | Lists a bot's conversations for the screen's picker | Open, a read | `[planned: screen-commands]` |
+| `bots chat <id> --list --json` | Lists a bot's conversations for the screen's picker | Open, a read | `[built: screen-commands]` |
 
 **The planned two-stage start.** `bots setup` is dispatched before the runtime loads, the way `bots ui` is today. Stage one is `scripts/setup-bootstrap.cjs`, a script with no dependency that checks the Node range, `npm` on `PATH` and `tsx` in both runtime roots, then installs both after a yes. Stage two loads the runtime and runs the shared setup engine `[planned: first-run-setup]`.
 
@@ -676,7 +676,9 @@ The answer overlay draws one numbered list with a `❯` cursor, picks a row with
 
 A payload that lacks its envelope key is a parse error, not an empty view, because the four payload structs carry no container-level default (`.skilled/crates/bots-tui/src/model.rs:22`, `.skilled/crates/bots-tui/src/model.rs:60`, `.skilled/crates/bots-tui/src/model.rs:103`, `.skilled/crates/bots-tui/src/model.rs:149`). A read cancelled at quit is `FailKind::Cancelled` and its line says the read stopped at quit, so it is never shown as a timeout (`.skilled/crates/bots-tui/src/cli.rs:309`, `.skilled/crates/bots-tui/src/state.rs:490`). The binary reads two environment variables, `NO_COLOR` and `TERM`, and only to draw mono, so it still reads no state file (`.skilled/crates/bots-tui/src/main.rs:9`, `.skilled/crates/bots-tui/src/lib.rs:101`). Besides the frame it writes two kinds of bytes to the terminal: the title, saved on entry, set to `bots` or `! <n> waiting - bots` and restored on exit, and, with `--bell`, one bell byte when the open inbox count rises (`.skilled/crates/bots-tui/src/terminal.rs:92`, `.skilled/crates/bots-tui/src/terminal.rs:97`, `.skilled/crates/bots-tui/src/app.rs:49`, `.skilled/crates/bots-tui/src/app.rs:151`). Neither starts, queues or answers anything. A timed-out answer's error carries the `bots answer` command that re-runs it (`.skilled/crates/bots-tui/src/cli.rs:428`) and the prompt draws it (`.skilled/crates/bots-tui/src/view/overlay.rs:191`) `[built: screen-fixes]`. The header flags each channel whose listener is down `[built: channel-health]` (`.skilled/crates/bots-tui/src/view/header.rs:102`).
 
-Planned: the screen gains a command menu whose run, pause, resume, enable and disable commands each call the matching CLI verb behind a confirm line, a conversation picker fed by `bots chat <id> --list --json` and a first-run page shown when the repository has no bot `[planned: screen-commands]`. The first-run page names `bots setup` as text and starts nothing `[planned: first-run-setup]`. The answer overlay then gains a standing-answer row with a confirm line `[planned: grants-and-skills]`. No planned change moves the contract number or lets the crate read a file.
+The screen's command menu opens with `Ctrl+P` or `/` and lists `filter`, the read commands `open` and `bot` and the five verbs `run`, `pause`, `resume`, `enable` and `disable` (`.skilled/crates/bots-tui/src/keys.rs:69`, `.skilled/crates/bots-tui/src/keys.rs:77`, `.skilled/crates/bots-tui/src/state.rs:1329`). Each verb draws a confirm line and sends `bots <verb> --repo <checkout> -- <bot>` only on a second `Enter` or `y` while the line is shown (`.skilled/crates/bots-tui/src/cli.rs:109`, `.skilled/crates/bots-tui/src/state.rs:2078`, `.skilled/crates/bots-tui/src/keys.rs:293`, `.skilled/crates/bots-tui/src/keys.rs:309`) `[built: screen-commands]`. The Chat tab's bot picker lists the chosen bot's conversations from `bots chat --list --json --repo <checkout> -- <bot>` (`.skilled/crates/bots-tui/src/cli.rs:148`), which `listVerb` answers (`.skilled/bin/bots.cjs:862`), and the list is a read that stays open inside a bot run (`.skilled/bin/bots.cjs:2601`) `[built: screen-commands]`. The first-run page draws on the Activity, Inbox and Routines tabs once a status read lands and names no bot. It says the CLI answered, whether the status index is built and that no bot is installed, and names `bots status --rebuild` for the index and `/bots:create` for the first bot. It starts nothing (`.skilled/crates/bots-tui/src/view/panes.rs:498`, `.skilled/crates/bots-tui/src/view/panes.rs:590`) `[built: screen-commands]`.
+
+The first run, `bots setup`, is still planned `[planned: first-run-setup]`. The answer overlay then gains a standing-answer row with a confirm line `[planned: grants-and-skills]`. No planned change moves the contract number or lets the crate read a file.
 
 The Routines tab shows the switch, the streak, the next fire and the last run, and its detail column adds `nextFire`, `lastRun`, `lastFire` and `missed` `[built: routine-clock]`.
 
@@ -779,7 +781,7 @@ Every refusal prints `bots: child-write-refused`, with the verb named in most ca
 - `bots setup` uses the same pre-parse check `[planned: first-run-setup]`.
 - `bots workflow approve` joins the refused set `[planned: declared-chain]`. `bots intake` joins it too `[planned: event-intake]`.
 - `bots grants list`, `bots grants revoke` and the standing answer are refused `[planned: grants-and-skills]`.
-- The screen's new run, pause, resume, enable and disable commands go through the CLI, so the ten-verb check already covers them `[planned: screen-commands]`.
+- The screen's new run, pause, resume, enable and disable commands go through the CLI, so the ten-verb check already covers them `[built: screen-commands]`.
 - A workflow chain does not weaken the rule. The drain process queues the next step, and the drain is not a bot's child `[planned: declared-chain]`.
 - `bots runs` and `bots workflow check` are reads and stay open `[built: record-provenance]` `[built: declared-workflows]`.
 
