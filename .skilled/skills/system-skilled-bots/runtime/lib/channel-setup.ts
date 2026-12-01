@@ -497,7 +497,7 @@ function tunnelStep(options: ChannelSetupOptions): SetupStep {
       }
       if (kind === 'named' && hostname === null) {
         options.io.out(
-          `bots: a named tunnel needs --hostname <host>: run cloudflared tunnel login, cloudflared tunnel create ${TUNNEL_NAME} and cloudflared tunnel route dns ${TUNNEL_NAME} <host>, then run this again with --hostname <host>`,
+          `bots: a named tunnel needs --hostname <host>: run cloudflared tunnel login, cloudflared tunnel create ${TUNNEL_NAME} and cloudflared tunnel route dns ${TUNNEL_NAME} <host>, add an ingress rule that sends <host> to http://127.0.0.1:8787 in ~/.cloudflared/config.yml, then run this again with --hostname <host>`,
         );
         return { state: 'manual', detail: 'named tunnel needs --hostname' };
       }

@@ -621,6 +621,21 @@ describe('CS-07 the handshake and the callback URL', () => {
     );
     expect(world.fetchUrls.filter((url) => url.startsWith('http://127.0.0.1:8787'))).toEqual([]);
   });
+
+  it('names the ingress rule a named tunnel needs', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'named' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true];
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'job:tunnel:whatsapp' });
+    const ingress = world.out.filter((line) =>
+      line.includes('add an ingress rule that sends <host> to http://127.0.0.1:8787 in ~/.cloudflared/config.yml'),
+    );
+    expect(ingress).toHaveLength(1);
+  });
 });
 
 describe('CS-11 no secret outside the vault', () => {
