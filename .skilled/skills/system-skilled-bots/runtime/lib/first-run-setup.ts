@@ -325,7 +325,8 @@ export function firstRunIdentity(input: {
  * A job must run against a tree that outlives a linked worktree, so a linked
  * `.skilled` names the tree it resolves to and a linked worktree names the
  * main checkout its `.git` file points into. Both are pure file reads, so a
- * check answers the same way with no spawn and no network.
+ * check answers the same way with no spawn and no network. A worktree of a
+ * bare repository has no main checkout to name, so it names none.
  *
  * @param checkoutRoot - The repository checkout to read.
  * @returns The tree to name, else null when the checkout is self-contained.
@@ -347,6 +348,7 @@ export function configTreeFor(checkoutRoot: string): string | null {
   if (match === null) return null;
   const gitdir = resolve(checkoutRoot, match[1].trim());
   if (!gitdir.includes(`${sep}worktrees${sep}`)) return null;
+  if (basename(resolve(gitdir, '..', '..')) !== '.git') return null;
   return resolve(gitdir, '..', '..', '..');
 }
 

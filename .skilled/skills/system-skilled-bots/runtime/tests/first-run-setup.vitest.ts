@@ -285,6 +285,19 @@ describe('FS-03 config is shown and written only after yes', () => {
     expect(outcome).toMatchObject({ kind: 'waiting', step: 'config' });
     expect(existsSync(join(checkout, 'bots', 'config.json'))).toBe(false);
   });
+
+  it('a worktree of a bare repository names no tree', () => {
+    const root = tempDir('bots-bare-');
+    const bare = join(root, 'wt');
+    mkdirSync(bare);
+    writeFileSync(join(bare, '.git'), `gitdir: ${join(root, 'repo.git', 'worktrees', 'wt')}\n`);
+    expect(configTreeFor(bare)).toBeNull();
+
+    const linked = join(root, 'wt2');
+    mkdirSync(linked);
+    writeFileSync(join(linked, '.git'), `gitdir: ${join(root, 'main', '.git', 'worktrees', 'wt2')}\n`);
+    expect(configTreeFor(linked)).toBe(join(root, 'main'));
+  });
 });
 
 describe('FS-03 modes keep the state owner-only', () => {
