@@ -93,7 +93,7 @@ The final nineteen-key shape after 010, the same item answered with a denial, is
 
 ## 2. ANSWER OBJECT
 
-The value of the item's `answer` key. Today it holds `text` and `answeredAt` and the validator checks only those two. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:63-66] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:232-236]
+The value of the item's `answer` key. It holds `text` and `answeredAt`, and optionally `by`, `scope` and `surface`, and the validator checks each key that is present. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:63-66] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:232-236]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
