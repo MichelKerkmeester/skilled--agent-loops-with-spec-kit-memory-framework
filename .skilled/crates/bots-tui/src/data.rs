@@ -580,6 +580,32 @@ mod tests {
         worker.shutdown();
     }
 
+    /// The named read passes `--conversation`, so a swap to the bot's own read fails here.
+    #[test]
+    fn io_33_the_worker_reads_the_named_conversation() {
+        let dir = test_dir("io_33_the_worker_reads_the_named_conversation");
+        let log = dir.join("argv.log");
+        let program = test_program(&log, "ok");
+        let (tx, rx) = mpsc::channel::<Msg>();
+        let worker = Worker::spawn(program, tx);
+
+        worker.submit(&Effect::FetchConversation {
+            bot: BotId("digest".to_string()),
+            conversation: "standup".to_string(),
+            generation: 1,
+        });
+        let _ = next(&rx);
+
+        let calls = std::fs::read_to_string(&log).expect("the fixture logs its call");
+        let named = calls.lines().find(|line| {
+            let verb = line.find("chat");
+            let flag = line.find("--conversation standup");
+            matches!((verb, flag), (Some(verb), Some(flag)) if verb < flag)
+        });
+        assert!(named.is_some(), "{calls}");
+        worker.shutdown();
+    }
+
     #[test]
     fn child_past_timeout_is_killed() {
         let dir = test_dir("child-past-timeout-is-killed");
