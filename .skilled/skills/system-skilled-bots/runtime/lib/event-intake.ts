@@ -116,6 +116,10 @@ export interface IntakeServer {
   host: string;
   /** The port it bound, which is the one the system picked when 0 was asked for. */
   port: number;
+  /** Milliseconds a client has to send its headers, read back from the server. */
+  headersTimeout: number;
+  /** Milliseconds a client has to send its whole request, read back from the server. */
+  requestTimeout: number;
   /** Stop the listener and resolve once it has closed. */
   close(): Promise<void>;
 }
@@ -376,9 +380,21 @@ export async function startIntake(options: IntakeOptions): Promise<Result<Intake
     server.once('listening', () => {
       const { address, port } = server.address() as AddressInfo;
       log(`intake: listening on ${address}:${port} for ${options.provider}`);
-      resolve({ ok: true, value: { host: address, port, close } });
+      resolve({
+        ok: true,
+        value: {
+          host: address,
+          port,
+          headersTimeout: server.headersTimeout,
+          requestTimeout: server.requestTimeout,
+          close,
+        },
+      });
     });
 
+    // A client gets ten seconds for its headers and thirty for the whole request, so an oversized body that is drained cannot hold the listener for Node's five minute default.
+    server.headersTimeout = 10_000;
+    server.requestTimeout = 30_000;
     server.listen(options.port ?? DEFAULT_INTAKE_PORT, INTAKE_HOST);
   });
 }

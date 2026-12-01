@@ -302,6 +302,8 @@ describe('WF-09 secret value stays out of every line', () => {
     try {
       expect(server.host).toBe(INTAKE_HOST);
       expect(server.host).toBe('127.0.0.1');
+      expect(server.headersTimeout).toBe(10_000);
+      expect(server.requestTimeout).toBe(30_000);
       const base = `http://127.0.0.1:${server.port}`;
 
       const health = await fetch(`${base}/healthz`);
@@ -323,6 +325,10 @@ describe('WF-09 secret value stays out of every line', () => {
       const bad = await fetch(base + '/', { method: 'POST', body: sent, headers: { 'x-signature': sign(body, 'wrong-secret') } });
       texts.push(await bad.text());
       expect(bad.status).toBe(401);
+
+      const big = await fetch(base + '/', { method: 'POST', body: new Uint8Array(1_048_577), headers: { 'x-signature': '0'.repeat(64) } });
+      texts.push(await big.text());
+      expect(big.status).toBe(413);
 
       const missing = await fetch(`${base}/nope`);
       texts.push(await missing.text());
