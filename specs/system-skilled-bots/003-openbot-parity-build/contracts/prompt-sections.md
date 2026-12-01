@@ -22,7 +22,7 @@ Text in code blocks below is runtime text quoted exactly. The prose rules of thi
 
 ## 1. THE BLOCKS IN ORDER
 
-Lines are joined with one newline, as the builder joins them today. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:322-332] A block that spans several lines is one element of that list, so no blank line is added around it. The only blank lines are the two that exist today: one before the body and one before the request prompt header. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:329] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1050]
+Lines are joined with one newline, as the builder joins them today. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:322-332] A block that spans several lines is one element of that list, so no blank line is added around it. The only blank lines are the two that exist today: one before the body and one before the request prompt header. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:329] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:539]
 
 ### 1.1 Exemption
 
@@ -124,7 +124,7 @@ Owner: the bot author, through BOT.md. Always present, preceded by one blank lin
 
 ### 1.9 Conversation
 
-Owner: phase 010 renders it, and phase 011 reuses the renderer for an inbound channel message. Non-authored, so labelled untrusted. It rides in the request prompt slot: one blank line, the existing request header, then the block. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:179] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/plan.md, section "Data Flow"]
+Owner: phase 010 renders it, and phase 011 reuses the renderer for an inbound channel message. Non-authored, so labelled untrusted. It rides in the request prompt slot: one blank line, the existing request header, then the block. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:540-547] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/plan.md, section "Data Flow"]
 
 For a `bots chat` run:
 
@@ -166,7 +166,7 @@ Two texts the runtime already appends are not blocks of their own:
 
   A request whose source is `answer` keeps the old join: the header, then the text, unwrapped. In the runtime a resumed run re-sends its parked prompt and is never recomposed, so this form is reached only by a caller that names the source `answer`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:538-539]
 
-- **The resume trailer.** A resumed run is dispatched with the parked prompt followed by the question, the options and the answer. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:335-346] The parked prompt is not recomposed, so its nine blocks stay as they were parked.
+- **The resume trailer.** A resumed run is dispatched with the parked prompt followed by the question, the options and the answer. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:547-554] The parked prompt is not recomposed, so its nine blocks stay as they were parked.
 
 ---
 
@@ -269,7 +269,7 @@ An absent block contributes nothing: no line, no blank line and no label. [SOURC
 
 | Decision | Why |
 |----------|-----|
-| `buildBotPrompt` takes the request prompt as an input and does the header join itself, and the budget check runs on its joined output | 010 has the runner join the transcript after the builder returns [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/plan.md, section "Data Flow"] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1050], while 005 puts the bound check in `dispatch.ts` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/plan.md, section "FIX ADDENDUM: AFFECTED SURFACES"]. As written the check could never see the conversation, so it could never cut it |
+| `buildBotPrompt` takes the request prompt as an input and does the header join itself, and the budget check runs on its joined output | 010 has the runner join the transcript after the builder returns [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/plan.md, section "Data Flow"] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1539], while 005 puts the bound check in `dispatch.ts` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/plan.md, section "FIX ADDENDUM: AFFECTED SURFACES"]. As written the check could never see the conversation, so it could never cut it |
 | The resumed prompt is checked by the same exported `checkPromptBudget(prompt)`, and a resumed prompt over the bound names the block `resume` | A resume trailer can push a parked prompt over the bound, and the rule must hold for every dispatch. The builder is never called on a resume, so the check cannot live only in its return. A parked prompt is one string, so "the first block whose running total crossed the line" has no meaning there, and the block is named `resume` |
 | A plain queued request prompt and the resume trailer count toward the total and are never cut | Neither is a conversation, and cutting either would change what the requester or the operator asked |
 | The request text of every queued request whose source is not `answer` sits inside a request block that carries the request label | An event or a chat can write the request text, so it must read as data. The WF-01 research found the request header carried no trust line [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/research/research.md:116] |

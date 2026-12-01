@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-bots"
   - "skilled bots hub"
   - "headless bots"
-version: 1.0.13.0
+version: 1.0.14.0
 ---
 
 # system-skilled-bots
@@ -38,6 +38,7 @@ The runtime ships more than the four verbs the modes are named for. Each surface
 - **Status** opens the terminal screen with `bots ui`, a live surface over the same reads that can also answer a needs-you item.
 - **Status** reads the activity report with `bots activity`, which groups every bot as needs you, working, scheduled, done, stopped, failed or recurring.
 - **Status** lists routines with `bots routines`: each bot's purpose, its start, what it does, its outcome, the switch it reads as, its failure streak and, under `--json`, its next fire, last run, last fire and missed slots.
+- **Runs** lists every run record newest first with `bots runs`, its bot, exit, duration and cost, a read that writes nothing.
 - **Run** writes memory with `bots remember`, one fact at a time to the shared file or to a bot's own.
 - **Run** turns a finished run into a skill proposal with `bots skill propose`, a draft `SKILL.md` the operator confirms or rejects through one needs-you item.
 - **Run** keeps a conversation with `bots chat`, one append-only file per thread, where each message is one run.

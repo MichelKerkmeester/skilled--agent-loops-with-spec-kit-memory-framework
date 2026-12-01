@@ -535,7 +535,7 @@ describe('transport telegram', () => {
     expect(chatRequests).toHaveLength(1);
     expect(chatRequests[0]?.workflowId).toBe('digest');
     expect(chatRequests[0]?.delivery).toBe('telegram:81234567');
-    expect(itemOf(world, itemId).answer).toMatchObject({ text: 'chat', by: 'ada' });
+    expect(itemOf(world, itemId).answer).toMatchObject({ text: 'chat', by: 'ada', surface: 'channel:telegram' });
 
     expect(transport.offset()).toBe(22);
     const second = await transport.pollOnce();
@@ -557,7 +557,7 @@ describe('transport telegram', () => {
     expect(replayed).toEqual({ ok: true, updates: 2, emitted: 0 });
     expect(inboxFiles(world)).toHaveLength(inboxBefore);
     expect(listQueueEntries(world.stateRoot, IDENTITY)).toHaveLength(entriesBefore);
-    expect(itemOf(world, itemId).answer).toMatchObject({ text: 'chat', by: 'ada' });
+    expect(itemOf(world, itemId).answer).toMatchObject({ text: 'chat', by: 'ada', surface: 'channel:telegram' });
     expect(replay.offset()).toBe(22);
 
     // A duplicate the seen record drops still moves the offset past it.
@@ -877,7 +877,7 @@ describe('transport slack', () => {
     expect(chatRequests).toHaveLength(1);
     expect(chatRequests[0]?.workflowId).toBe('digest');
     expect(chatRequests[0]?.delivery).toBe('slack:D07ADA0001');
-    expect(itemOf(world, itemId).answer).toMatchObject({ text: 'email', by: 'ada' });
+    expect(itemOf(world, itemId).answer).toMatchObject({ text: 'email', by: 'ada', surface: 'channel:slack' });
 
     // A redelivery is acknowledged again and enqueues nothing, because the seen record already holds the envelope.
     first.emit('message', JSON.stringify(frames.message));
@@ -1012,7 +1012,7 @@ describe('transport terminal', () => {
   it('answers the newest open prompt', async () => {
     const world = botWorld();
     const osUser = userInfo().username;
-    // The terminal answers on the channel surface, so the roster must name the OS user.
+    // The terminal answers on the channel:terminal surface, so the roster must name the OS user.
     const added = rosterAdd(world.stateRoot, IDENTITY, osUser, 'owner');
     if (!added.ok) throw new Error(added.reason);
 
@@ -1057,6 +1057,7 @@ describe('transport terminal', () => {
     expect(answer).not.toBeNull();
     expect(answer?.text).toBe('email');
     expect(answer?.by).toBe(osUser);
+    expect(answer?.surface).toBe('channel:terminal');
     expect(out.text()).toContain(REPLIES.M07({ choice: '1', itemId, actor: osUser }));
     // The prompts come from the caller's open list, so the terminal writes no approval index entry.
     expect(existsSync(approvalsFile(world.stateRoot, IDENTITY))).toBe(false);

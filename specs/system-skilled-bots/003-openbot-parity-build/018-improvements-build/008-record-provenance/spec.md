@@ -41,7 +41,7 @@ A stored answer does not say whether it came from the terminal or a chat, a memo
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |

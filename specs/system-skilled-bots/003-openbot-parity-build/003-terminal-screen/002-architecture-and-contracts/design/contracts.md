@@ -295,6 +295,7 @@ The screen draws groups, rows, items and routines in payload order, and never re
 | `duplicateRoots` | array of `{identity, paths}` | no | | today | not drawn |
 | `notes` | string array | no | free text | today | not drawn |
 | `listeners` | array of `{identity, channel, state, since}` | no | `state` is `up` or `down`, `since` an ISO 8601 UTC instant or null while down | today | header `listener down: <channels>` |
+| `quarantined` | array of `{identity, reason, count, requestIds}` | no | one entry per identity and quarantine reason, sorted by reason, `requestIds` sorted, an unreadable reason under `reason-unreadable` | packet 018.008 | not drawn |
 
 Bot row (`kind` is `bot`):
 
@@ -318,6 +319,7 @@ Bot row (`kind` is `bot`):
 | `lastRun.exitClass`, `.needsYouItemId` | string | yes | | today | not drawn |
 | `lastRun.delivery` | array of `{channel, state}` | no | | today | not drawn |
 | `lastRun.branch`, `.worktreePath` | string | yes | | packet 004 | not drawn [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md:55] |
+| `lastRun.durationMinutes` | number | yes, none measured or an older index row | minutes, at most one decimal in the text form | packet 018.008 | not drawn |
 
 Item row (`kind` is `needs-you`): `kind`, `identity`, `itemId`, `botId`, `runId`, `state` (`needs-you` or `expired`), `createdAt`, `expiresAt`. All are non-null strings, the two times ISO 8601 UTC. None is drawn. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:90-99]
 

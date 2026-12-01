@@ -44,6 +44,8 @@ export interface MemoryEntryInput {
   actor: string;
   source: string;
   text: string;
+  /** The run that proposed the entry. Absent on an entry written by hand and on a line written before the field. */
+  runId?: string;
 }
 
 /** One entry read back, with its 1-based position in the file and its 8-hex id. */
@@ -80,7 +82,11 @@ export function botMemoryFile(stateRoot: string, identity: string, botId: string
 // 3. THE ENTRY LINE
 // ───────────────────────────────────────────────────────────────────
 
-/** The delimiter between two fields. The parser splits on the first four only, so a text may hold one. */
+/**
+ * The delimiter between two fields. A text may hold one: the parser reads the last part as
+ * the run field only when it matches RUN_FIELD_PATTERN, and every part between the fourth
+ * and that one is the text.
+ */
 const DELIMITER = ' | ';
 
 /** The one date form an entry carries, the UTC date of the append. */
@@ -89,6 +95,9 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 /** The id form a forget accepts, eight lowercase hex characters. */
 const ENTRY_ID_PATTERN = /^[0-9a-f]{8}$/;
 
+/** The sixth field of an entry line: the proposing run's id after the prefix run:. */
+export const RUN_FIELD_PATTERN = /^run:([0-9A-Za-z][0-9A-Za-z._-]*)$/;
+
 /** Collapse every whitespace run to one space and trim both ends, so an entry stays one line. */
 export function collapseText(text: string): string {
   return text.replace(/\s+/g, ' ').trim();
@@ -96,8 +105,8 @@ export function collapseText(text: string): string {
 
 /**
  * The id of one entry line: the first 8 hex characters of the SHA-256 of its
- * UTF-8 bytes. Computed on every read and never stored, so the line keeps its
- * five fields.
+ * UTF-8 bytes. Computed on every read and never stored, so a line holds its
+ * five fields and the optional run field and nothing else.
  *
  * @param line - The line without its line feed.
  */
@@ -107,24 +116,27 @@ export function entryId(line: string): string {
 
 /** One entry as its line, ending in one line feed. */
 export function serializeEntry(entry: MemoryEntryInput): string {
-  return `- ${entry.type} | ${entry.date} | ${entry.actor} | ${entry.source} | ${collapseText(entry.text)}\n`;
+  const line = `- ${entry.type} | ${entry.date} | ${entry.actor} | ${entry.source} | ${collapseText(entry.text)}`;
+  return typeof entry.runId === 'string' ? `${line}${DELIMITER}run:${entry.runId}\n` : `${line}\n`;
 }
 
 /**
- * Read one line into its five fields, or null when the line is not an entry.
- * A line is skipped rather than repaired, because a verb that rewrote a line
- * it did not understand would be a verb that guessed.
+ * Read one line into its five fields and its optional run field, or null when
+ * the line is not an entry. A line is skipped rather than repaired, because a
+ * verb that rewrote a line it did not understand would be a verb that guessed.
  */
 function parseLine(line: string): MemoryEntryInput | null {
   if (!line.startsWith('- ')) return null;
   const fields = line.slice(2).split(DELIMITER);
   if (fields.length < 5) return null;
   const [type, date, actor, source] = fields;
-  const text = fields.slice(4).join(DELIMITER);
+  const runMatch = fields.length >= 6 ? RUN_FIELD_PATTERN.exec(fields[fields.length - 1]) : null;
+  const text = runMatch === null ? fields.slice(4).join(DELIMITER) : fields.slice(4, -1).join(DELIMITER);
   if (!(MEMORY_TYPES as readonly string[]).includes(type)) return null;
   if (!DATE_PATTERN.test(date)) return null;
   if (actor === '' || source === '' || text === '') return null;
-  return { type: type as MemoryType, date, actor, source, text };
+  const parsed: MemoryEntryInput = { type: type as MemoryType, date, actor, source, text };
+  return runMatch === null ? parsed : { ...parsed, runId: runMatch[1] };
 }
 
 /**
@@ -238,6 +250,13 @@ function invalidField(entry: MemoryEntryInput, text: string): string | null {
   for (const field of ['actor', 'source'] as const) {
     const value = entry[field];
     if (value === '' || value.includes('|') || value.includes('\n')) return field;
+  }
+  if (entry.runId !== undefined && !RUN_FIELD_PATTERN.test(`run:${entry.runId}`)) return 'runId';
+  // Such a text would read back as a run id, so the append refuses it rather than store a line
+  // that reads as another entry.
+  if (entry.runId === undefined) {
+    const parts = text.split(DELIMITER);
+    if (parts.length >= 2 && RUN_FIELD_PATTERN.test(parts[parts.length - 1])) return 'text';
   }
   return null;
 }

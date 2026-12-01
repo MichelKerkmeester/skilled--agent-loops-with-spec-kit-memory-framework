@@ -9,7 +9,7 @@ trigger_phrases:
   - "feature catalog"
   - "recipe gallery"
 last_updated: "2026-11-28"
-version: 1.0.14.0
+version: 1.0.15.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -382,7 +382,7 @@ Keeps a derived SQLite index of run records and needs-you items under the user-l
 
 #### Current Reality
 
-The index is one SQLite file under the user-level state root. Run rows are written once and delivery and item changes live in their own tables. The generation stamp tells status when to suggest `bots status --rebuild`. Retention bounds rows, run folders and closed items per identity and bot, and a failed build deletes nothing.
+The index is one SQLite file under the user-level state root. Run rows are written once and delivery and item changes live in their own tables. The generation stamp tells status when to suggest `bots status --rebuild`. Retention bounds rows, run folders and closed items per identity and bot, and a failed build deletes nothing. `bots status --unregister <owner/name>` hides an identity's rows and reports how many it hid, read from the same rows a status read draws, and it deletes nothing.
 
 #### Source Files
 
@@ -398,7 +398,7 @@ Joins the status index, the install records and launchctl print into one bots st
 
 #### Current Reality
 
-`bots status` shows every installed bot with its last run, delivery and one row state such as `ok`, `never-run`, `held`, `completed`, `needs-reinstall` or `run-folder-gone`. A row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, and `bots status --json` carries both as `lastRun.branch` and `lastRun.worktreePath`. `bots status` also prints one line per configured channel, `listener <identity> <channel> up since <instant>` or `listener <identity> <channel> down`, and `--json` carries them as a last top-level key `listeners`, while a listener job never draws a bot row. Status reads three fields from `launchctl print` and answers `unknown` otherwise. `bots inbox` lists open and expired needs-you items. Neither opens a run folder. The status mode's other read, `bots activity`, groups what every bot is doing and has its own entry.
+`bots status` shows every installed bot with its last run, delivery and one row state such as `ok`, `never-run`, `held`, `completed`, `needs-reinstall` or `run-folder-gone`. A row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, and it ends with `duration <n>m` after those parts when the last run measured its elapsed minutes, at most one decimal. `bots status --json` carries both as `lastRun.branch` and `lastRun.worktreePath` and the measured minutes as `lastRun.durationMinutes`. `bots status` also prints one line per configured channel, `listener <identity> <channel> up since <instant>` or `listener <identity> <channel> down`, and one tab-separated `quarantined <identity> <reason> <count> <id,id,...>` line per identity and quarantine reason, while `--json` carries them as a top-level key `listeners` and a last top-level key `quarantined`, and a listener job never draws a bot row. Status reads three fields from `launchctl print` and answers `unknown` otherwise. `bots inbox` lists open and expired needs-you items. Neither opens a run folder. `bots runs` is the read over every run record, newest first, one line per run with its exit reason, `duration <n>m` or `duration -` and `cost $<n>` or `cost -`, and it writes nothing. The status mode's other read, `bots activity`, groups what every bot is doing and has its own entry.
 
 #### Source Files
 
@@ -524,7 +524,7 @@ Lets an operator record a fact once and have every bot read it, from a shared fi
 
 #### Current Reality
 
-`bots remember <fact>` appends one line to the shared memory file, and `--bot <id>` appends to that bot's own file instead. The line carries five fields: type, date, actor, source and text. A file holds at most 60 entries and 3,600 bytes, and one text holds at most 400 characters, and an append past either bound is refused `memory-full`. A fact holding a stored secret literal is refused `memory-secret`, and a bot run's own child may read memory and may not write it. A run whose definition sets `memory: true` receives the shared block and then its own file's block, each inside one labelled element. A completed run may print one `[REMEMBER] <type> <fact>` line, which writes a `memory-proposal` item rather than an entry, so the write stays with the operator.
+`bots remember <fact>` appends one line to the shared memory file, and `--bot <id>` appends to that bot's own file instead. The line carries five fields: type, date, actor, source and text. A file holds at most 60 entries and 3,600 bytes, and one text holds at most 400 characters, and an append past either bound is refused `memory-full`. A fact holding a stored secret literal is refused `memory-secret`, and a bot run's own child may read memory and may not write it. A run whose definition sets `memory: true` receives the shared block and then its own file's block, each inside one labelled element. A completed run may print one `[REMEMBER] <type> <fact>` line, which writes a `memory-proposal` item rather than an entry, so the write stays with the operator. An entry written from a confirmed memory proposal ends with a sixth field ` | run:<runId>`, the run that proposed it, while `bots remember` writes five fields, a five-field line still reads and `bots remember --list --json` carries `runId` when the line has the field.
 
 #### Source Files
 

@@ -16,7 +16,9 @@ import {
   enqueueRequest,
   finishRequest,
   queueFolders,
+  quarantineByReason,
   quarantineRequest,
+  queuePaths,
   readClaimed,
   readQuarantineReasons,
   retryRequest,
@@ -90,5 +92,66 @@ describe('request queue', () => {
     writeFileSync(join(folders.claimed, 'junk.json'), '{not json');
     expect(readClaimed(folders, 'junk.json')).toMatchObject({ ok: false, reason: 'request-invalid' });
     expect(readFileSync(join(folders.claimed, 'junk.json'), 'utf8')).toBe('{not json');
+  });
+});
+
+describe('WF-11 quarantined requests are grouped by reason', () => {
+  /** The suffix a reason file carries, beside the quarantined entry of the same name. */
+  const REASON_SUFFIX = '.reason.json';
+
+  /** Enqueue one request, claim it, then quarantine it under one reason. */
+  function quarantineOne(stateRoot: string, eventId: string, reason: string): string {
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const sent = request(eventId);
+    enqueueRequest(stateRoot, sent);
+    const name = `${sent.id}.json`;
+    claimRequest(folders, name);
+    quarantineRequest(folders, name, sent.id, reason, null);
+    return sent.id;
+  }
+
+  it('groups the requests by reason and sorts each group', () => {
+    const stateRoot = tempDir();
+    const pausedA = quarantineOne(stateRoot, 'evt-paused-a', 'paused');
+    const pausedB = quarantineOne(stateRoot, 'evt-paused-b', 'paused');
+    const disabled = quarantineOne(stateRoot, 'evt-disabled', 'disabled');
+    const folders = queueFolders(stateRoot, IDENTITY);
+    expect(quarantineByReason(folders)).toEqual([
+      { reason: 'disabled', count: 1, requestIds: [disabled] },
+      { reason: 'paused', count: 2, requestIds: [pausedA, pausedB].sort() },
+    ]);
+  });
+
+  it('sorts the groups by reason, not by file order', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const entries = [
+      { name: 'rq-a.json', requestId: 'rq-a', reason: 'paused' },
+      { name: 'rq-b.json', requestId: 'rq-b', reason: 'disabled' },
+      { name: 'rq-c.json', requestId: 'rq-c', reason: 'held-needs-you' },
+    ];
+    for (const { name, requestId, reason } of entries) {
+      const record = { name, requestId, reason, detail: null, quarantinedAt: '2026-11-30T00:00:00.000Z' };
+      writeFileSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`), JSON.stringify(record));
+    }
+    expect(quarantineByReason(folders)).toEqual([
+      { reason: 'disabled', count: 1, requestIds: ['rq-b'] },
+      { reason: 'held-needs-you', count: 1, requestIds: ['rq-c'] },
+      { reason: 'paused', count: 1, requestIds: ['rq-a'] },
+    ]);
+  });
+
+  it('counts a reason file that does not parse under the unreadable reason, without throwing', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    writeFileSync(join(folders.quarantine, `rq-torn.json${REASON_SUFFIX}`), 'torn');
+    expect(quarantineByReason(folders)).toEqual([{ reason: 'reason-unreadable', count: 1, requestIds: ['rq-torn'] }]);
+  });
+
+  it('reads a quarantine folder that does not exist as empty and leaves it absent', () => {
+    const stateRoot = tempDir();
+    const folders = queuePaths(stateRoot, IDENTITY);
+    expect(quarantineByReason(folders)).toEqual([]);
+    expect(existsSync(folders.quarantine)).toBe(false);
   });
 });
