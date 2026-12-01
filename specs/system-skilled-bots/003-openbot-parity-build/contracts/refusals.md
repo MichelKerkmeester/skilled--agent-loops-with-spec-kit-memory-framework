@@ -334,7 +334,7 @@ None of these is a run refusal, so none joins `REFUSAL_CAUSES`. A start refusal 
 |------|-------|-------|------|------------------|--------|
 | `intake-body-too-large` | HTTP answer of `bots intake listen`, status 413, a body over 1048576 bytes | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:222] |
 | `intake-signature-invalid` | HTTP answer of `bots intake listen`, status 401 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:223] |
-| `intake-timestamp-stale` | HTTP answer of `bots intake listen`, status 401, `linear`'s signed `webhookTimestamp` older than 60 seconds or missing | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:234] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:201] |
+| `intake-timestamp-stale` | HTTP answer of `bots intake listen`, status 401, `linear`'s signed `webhookTimestamp` more than 60 seconds from now, either way, or missing | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:234] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:201] |
 | `intake-body-invalid` | HTTP answer of `bots intake listen`, status 400 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:229] |
 | `intake-event-invalid` | HTTP answer of `bots intake listen`, status 400, no readable event name or event id | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:237] |
 | `intake-not-found` | HTTP answer of `bots intake listen`, status 404 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:382] |

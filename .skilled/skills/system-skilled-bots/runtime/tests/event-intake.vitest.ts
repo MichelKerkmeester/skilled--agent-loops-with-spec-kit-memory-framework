@@ -291,6 +291,20 @@ describe('WF-09 linear signed timestamp is checked', () => {
     expect(inbox(w)).toEqual([]);
   });
 
+  it('refuses a correctly signed event stamped ten minutes ahead as intake-timestamp-stale', () => {
+    const w = eventWorld();
+    const body = linearBody(NOW.getTime() + 600_000);
+
+    const answer = handleIntakeEvent(contextFor(w, 'linear'), body, {
+      'linear-signature': sign(body),
+      'linear-event': 'Issue',
+      'linear-delivery': 'dlv-2',
+    });
+    expect(answer.status).toBe(401);
+    expect(answer.body.reason).toBe('intake-timestamp-stale');
+    expect(inbox(w)).toEqual([]);
+  });
+
   it('takes a fresh event and answers it as filtered, since no bot starts on linear', () => {
     const w = eventWorld();
     const body = linearBody(NOW.getTime() - 5_000);
