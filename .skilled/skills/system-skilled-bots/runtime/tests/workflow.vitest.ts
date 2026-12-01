@@ -356,6 +356,11 @@ describe('WF-10 approve', () => {
       ['workflow', 'approve', 'pair'],
       ['workflow', 'approve'],
       ['workflow', '--json', 'approve', 'pair'],
+      ['--', 'workflow', 'approve', 'pair'],
+      ['workflow', '--', 'approve', 'pair'],
+      ['workflow', 'approve', '--', 'pair'],
+      ['--repo', 'workflow', 'workflow', 'approve', 'pair'],
+      ['workflow', 'approve', 'pair', '--json'],
     ];
     for (const form of forms) {
       const refused = runCli(world, form);
@@ -375,10 +380,25 @@ describe('WF-10 approve', () => {
     expect(missing.stderr).toContain('workflow.file-invalid');
     expect(readWorkflowApproval(world.stateRoot, IDENTITY, 'nope')).toBeNull();
 
+    const missingJson = runCli(world, ['workflow', 'approve', 'nope', '--json']);
+    expect(missingJson.status).toBe(4);
+    expect(missingJson.stdout).toBe('');
+    expect(JSON.parse(missingJson.stderr.trim())).toMatchObject({ reason: 'workflow.file-invalid', version: 1 });
+
     const noId = runCli(world, ['workflow', 'approve']);
     const firstLine = (noId.stderr + noId.stdout).trim().split(/\r?\n/)[0] ?? '';
     expect(noId.status).toBe(2);
     expect(firstLine).toBe('bots: workflow approve needs a workflow id');
+
+    const extra = runCli(world, ['workflow', 'approve', 'pair', 'extra']);
+    const extraLine = (extra.stderr + extra.stdout).trim().split(/\r?\n/)[0] ?? '';
+    expect(extra.status).toBe(2);
+    expect(extraLine).toBe('bots: unexpected argument: extra');
+
+    const bogus = runCli(world, ['workflow', 'bogus']);
+    const bogusLine = (bogus.stderr + bogus.stdout).trim().split(/\r?\n/)[0] ?? '';
+    expect(bogus.status).toBe(2);
+    expect(bogusLine).toBe('bots: workflow needs check or approve');
   });
 
   it('refuses bots enqueue --source chain with exit 2', () => {
