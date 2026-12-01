@@ -155,11 +155,13 @@ File: `<identity>/records/<runId>.json`. [SOURCE: .skilled/skills/system-skilled
 | `posture.secretsUsed` | string array, secret names, never values | no | 008 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-008] | 008 | `[]` |
 | `posture.skills` | array of `{name, digest}`, `digest` the SHA-256 hex of the loaded body | no | 009 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-011] | 009 | `[]` |
 | `request.grant` | object `{itemId, kind, scope, by}` | absent or `null` on every run that is not a resume of a granted item | 006 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-005] | 006 | `null`. Name decided below |
-| `request.eventKey` | string, the idempotency key of the queued request, such as `webhook:evt-1` | yes, every manual, scheduled or resumed run | 018.008 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:99-100] | 018.008 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:444] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:284] | `null` |
+| `request.eventKey` | string, the idempotency key of the queued request, such as `webhook:evt-1` | yes, every manual, scheduled or resumed run | 018.008 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:99-100] | 018.008 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:444] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:403] | `null` |
 | `postRunCauses` | array of `{cause, names, detail}`. `cause` is a post-run cause name from `refusals.md` (`secret-in-output`, `memory-proposal-secret`, `remember-type-invalid`, `remember-fact-too-long`), `names` lists secret names, or the known-secret map key for an environment or dotenv value, and never values, `detail` is a string or `null` | no, `[]` when nothing was found | 005, which lands the field and its three causes [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011], then 008 for `secret-in-output` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-014], reused by 010 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-014] | 005 | `[]`. Name decided below |
 | `delivery[].state` value `unknown` | existing enum value | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-013] | today, `unknown` is already in `DELIVERY_STATES` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:58] | not applicable |
 | `delivery[].channel` values `telegram`, `slack`, `signal`, `whatsapp` | string | no | 011 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-016] | 011, on `DELIVERY_CHANNELS` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:45] | not applicable |
-| `workflow` | object `{workflowId, step}`, exactly those two non-empty strings | yes, every run, until 011 sets it | 018.008, set by 011 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:246-249] | 018.008 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:475] | `null` |
+| `workflow` | object `{workflowId, step}`, exactly those two non-empty strings | yes, every run the drain did not queue for a chain | 018.008, set by 011 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts, RunWorkflow] | 018.008 writes `null` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts, buildRecord], 011 sets the group [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts, setRunWorkflow] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts, drainQueue] |
+
+A run the drain queued for a chain carries `workflow` `{workflowId, step}`. The drain sets it after the run through `setRunWorkflow`, which rewrites only that group and advances the generation stamp, and the run's `request.eventKey` is the chain key `chain:<workflowId>:<chain run id>:<step>`. One chain run starts at most `CHAIN_STEP_CAP` steps, 8, the first step included, and each step at most once. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts, setRunWorkflow] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/chain.ts, CHAIN_STEP_CAP]
 
 A refusal record carries the posture the seed held when the refusal was written. A refusal that lands before the apps step records `posture.apps` as `[]`, and a refusal that lands after it records the honored names. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:466] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1349] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:868]
 
@@ -183,26 +185,26 @@ Sample of the added keys on one resumed run (`fixtures/run-record.additions.json
 
 ### Install record addition
 
-File: `<identity>/installs/<key>.json`, where the key is a bot id, `drain` for the queue-drain job, `listen.<channel>` for a channel listener's kept-alive job, `daemon.<channel>` for the Signal daemon's job, `tunnel.<channel>` for the WhatsApp tunnel's job or `intake.<provider>` for an event intake's kept-alive job. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:167-174] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:329-331] Its reader checks `schemaVersion` and the labels and keeps any other key, so an added key needs no version. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:859-870] The record's `agent` key says which of the six it is, `bot`, `drain`, `listen`, `daemon`, `tunnel` or `intake`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:307]
+File: `<identity>/installs/<key>.json`, where the key is a bot id, `drain` for the queue-drain job, `listen.<channel>` for a channel listener's kept-alive job, `daemon.<channel>` for the Signal daemon's job, `tunnel.<channel>` for the WhatsApp tunnel's job or `intake.<provider>` for an event intake's kept-alive job. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:170-177] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:359-361] Its reader checks `schemaVersion` and the labels and keeps any other key, so an added key needs no version. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:862-873] The record's `agent` key says which of the six it is, `bot`, `drain`, `listen`, `daemon`, `tunnel` or `intake`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:310]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
 | `skillDigests` | object keyed by skill name, each value the SHA-256 hex of the body `bots install` read | no | 009 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-011] | 009 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, section "Files to Change"] | `{}`, so a bot installed before 009 that now names a skill refuses `skill-changed` until it is reinstalled |
 | `operator` | string, the installing operator as `resolveActor` gives it with no `--as` | yes, when no actor resolves | 001 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/design/data-model.md, section "9. RECORD DELTAS THIS PHASE WRITES"] | 001 | `null`, so a scheduled row's `actor` is null |
 | `fullAccess` | boolean, `true` only for a bot installed with `--full-access` | no | 001 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-009] | 001 | `false`, so a declared `danger-full-access` is capped at `workspace-write` |
-| `port` | integer from 1024 to 65535, the port an intake job's listener binds and its job passes as `--port` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:342] | absent, never null, on every record but an intake job's | 018.010 | 018.010 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1170] | `47800` on an intake record written before the field |
-| `tunnel` | object `{kind, name}`, `kind` `quick` or `named` and `name` the tunnel's name, present only on `named` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:55] | absent, never null, on every record but a tunnel job's | 018.018 | 018.018 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1443] | no tunnel, so a reinstall of a tunnel record refuses `tunnel-kind-invalid` and names `bots channel setup whatsapp` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1163] |
-| `executor.kind` values `signal-cli` and `cloudflared` | string, the one host tool a daemon or tunnel job runs, with `executor.path` the absolute path pinned at install | no on a daemon or tunnel record, and the path is absolute by the install refusal | 018.018 | 018.018 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1240] | a record with no pin reads `executor-missing` in the check [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1799-1800] |
+| `port` | integer from 1024 to 65535, the port an intake job's listener binds and its job passes as `--port` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:345] | absent, never null, on every record but an intake job's | 018.010 | 018.010 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1173] | `47800` on an intake record written before the field |
+| `tunnel` | object `{kind, name}`, `kind` `quick` or `named` and `name` the tunnel's name, present only on `named` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:55] | absent, never null, on every record but a tunnel job's | 018.018 | 018.018 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1446] | no tunnel, so a reinstall of a tunnel record refuses `tunnel-kind-invalid` and names `bots channel setup whatsapp` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1166] |
+| `executor.kind` values `signal-cli` and `cloudflared` | string, the one host tool a daemon or tunnel job runs, with `executor.path` the absolute path pinned at install | no on a daemon or tunnel record, and the path is absolute by the install refusal | 018.018 | 018.018 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1243] | a record with no pin reads `executor-missing` in the check [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1802-1803] |
 
 `skill-changed` compares each `posture.skills[].digest` the loader computes against `skillDigests[name]`. The job's environment carries the same operator as `SKILLED_BOTS_OPERATOR`, and the activity read takes a schedule row's `actor` from `operator`. Sample: `{ "operator": "ada", "fullAccess": false, "skillDigests": { "sk-doc": "3b1f0c4e9a2d7b6e5f8c1a0d9e4b7c2f6a3d8e1b0c5f9a2e7d4b6c1f8a3e0d5b" } }`.
 
-A daemon or tunnel job runs one host tool, so its record pins that tool as `signal-cli` or `cloudflared` and a bare `bots schedule install` of either id takes the tool on the installing shell's PATH. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1137-1146] A plain tunnel reinstall keeps the kind its record holds. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1160]
+A daemon or tunnel job runs one host tool, so its record pins that tool as `signal-cli` or `cloudflared` and a bare `bots schedule install` of either id takes the tool on the installing shell's PATH. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1140-1149] A plain tunnel reinstall keeps the kind its record holds. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1163]
 
 ---
 
 ## 5. REQUEST RECORD
 
-File: one JSON file per request under `<identity>/requests/<folder>/`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:51] The key list is closed and the drain quarantines a request that does not validate. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:84-98] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:261-262] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:258-264]
+File: one JSON file per request under `<identity>/requests/<folder>/`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:55] The key list is closed and the drain quarantines a request that does not validate. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:84-98] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:261-262] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:377-383]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
@@ -272,6 +274,33 @@ The seen marker under `<identity>/requests/seen/` is named by `eventDigest(workf
 | `seenAt` | string, ISO 8601 UTC, the request's `enqueuedAt` | yes, a marker in the old one-line form | 018.010 | 018.010 | `null` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:179] |
 
 A marker in the old one-line form, the request id alone, reads as that request id with `source` `null` and is never pruned. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:179] `retention.seenMarkerDays` in `bots/config.json` is an optional positive whole number that defaults to `null`, which keeps every marker. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:38] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98] When it is a number, the listener removes, once as it starts, the markers older than that many days of the sources that sign a timestamp, today `linear` only. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:318] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:165] `pruneSeenMarkers` refuses `seen-prune-age-invalid` for an age that is not a positive whole number. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:295]
+
+### Chain request, chain progress and the workflow approval
+
+A chain request is a plain `run` request with source `chain`, idempotency key `chain:<workflowId>:<chain run id>:<step>`, origin `workflow:<workflowId>` and an empty prompt, and only the drain writes one. The chain run id is the id of the run of the workflow's first step that started the chain run. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts, queueReadySteps] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/chain.ts, chainKey]
+
+File: `<identity key>/chains/<workflowId>/<chain run id>.json`.
+
+| Key | Type | Meaning |
+|-----|------|---------|
+| `schemaVersion` | number, `1` | the file's version |
+| `workflowId` | string | the workflow the chain run follows |
+| `chainRunId` | string | the run id that started it |
+| `started` | string array | the step ids the chain run started or queued, the first step included |
+| `completed` | string array | the step ids whose run completed |
+
+A file that is torn, about another chain run or naming another workflow reads as no progress, so the chain stops there, and every read and rewrite happens under the lock `<progress file>.lock`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/chain.ts, readChainProgress] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/chain.ts, withChainLock]
+
+File: `<identity key>/approvals/workflows/<workflowId>.json`.
+
+| Key | Type | Meaning |
+|-----|------|---------|
+| `schemaVersion` | number, `1` | the file's version |
+| `workflowId` | string | the approved workflow |
+| `digest` | string, `sha256:` and 64 hex characters | the digest of the workflow file's bytes |
+| `approvedAt` | string, ISO 8601 UTC | when the operator approved the file |
+
+`bots workflow approve` writes it, and the drain follows a workflow's chain only while the file still hashes to `digest`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts, approveWorkflow] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts, readWorkflowApproval]
 
 ---
 
@@ -577,7 +606,7 @@ Sample:
 
 ## 15. SEEN RECORD
 
-File: one JSON file per inbound provider message under `<identity>/channels/seen/<channel>/`, named by the SHA-256 hex of the provider message id. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, section "Files to Change", row `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts`] It is not the request queue's `requests/seen/` folder. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:51]
+File: one JSON file per inbound provider message under `<identity>/channels/seen/<channel>/`, named by the SHA-256 hex of the provider message id. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md, section "Files to Change", row `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts`] It is not the request queue's `requests/seen/` folder. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:55]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|

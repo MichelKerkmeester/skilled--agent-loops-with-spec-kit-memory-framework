@@ -52,9 +52,10 @@ import { writeStateAtomic, writeTextAtomic } from '../../../system-deep-loop/run
 import { EXECUTOR_ADAPTER_CAPABILITIES } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
 import { PINNED_OPERATOR_ENV, resolveActor } from './actor.js';
 import { approveDefinition, digestOf } from './approval.js';
+import { readWorkflowWithDigest, workflowFilePath } from './chain.js';
 import { WHATSAPP_LISTEN_PORT } from './channel-whatsapp.js';
 import { translateCron } from './cron-translator.js';
-import { parseDefinition } from './definition.js';
+import { BOT_ID_PATTERN, parseDefinition } from './definition.js';
 import { DEFAULT_INTAKE_PORT } from './event-intake.js';
 import { findOnPath, HOST_TOOLS } from './host-tools.js';
 import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
@@ -82,6 +83,8 @@ import {
   slotSnapshotFile,
   STATE_DIR_MODE,
   userStateRoot,
+  workflowApprovalFile,
+  writeStateFile,
 } from './state-root.js';
 import { readSwitch } from './switches.js';
 
@@ -1944,4 +1947,50 @@ export async function scheduledDrain(input: DrainInput & { now?: Date; drain?: (
   mkdirSync(dirname(path), { recursive: true, mode: STATE_DIR_MODE });
   writeStateAtomic(path, { failures, until, reason } satisfies DrainBackoff);
   return { kind: 'refused', reason: result.reason, detail: result.detail ?? null, backoffUntil: until };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 11. WORKFLOW APPROVAL
+// ───────────────────────────────────────────────────────────────────
+
+/** What one workflow approval file holds. */
+export interface WorkflowApproval {
+  schemaVersion: 1;
+  workflowId: string;
+  /** `sha256:` and the hex hash of the workflow file's bytes when it was approved. */
+  digest: string;
+  approvedAt: string;
+}
+
+/** What approving one workflow needs. */
+export interface WorkflowApprovalInput {
+  stateRoot: string;
+  identity: string;
+  checkoutRoot: string;
+  workflowId: string;
+  now?: Date;
+}
+
+/**
+ * Approve one workflow file by its sha256 under the state root, where no bot
+ * run writes. The drain follows the workflow's chain only while the file still
+ * hashes to this digest, so an edit after approval stops the chain until the
+ * operator approves again. The file is read once, so the digest is of the very
+ * bytes that parsed, and a link is refused.
+ *
+ * @returns The approval written, or `workflow-id-invalid`, or the workflow
+ *   reader's refusal as `workflow.<reason>`. Nothing is written on a refusal.
+ */
+export function approveWorkflow(input: WorkflowApprovalInput): Result<WorkflowApproval> {
+  if (!BOT_ID_PATTERN.test(input.workflowId)) return { ok: false, reason: 'workflow-id-invalid', detail: input.workflowId };
+  const read = readWorkflowWithDigest(workflowFilePath(input.checkoutRoot, input.workflowId));
+  if (!read.ok) return { ok: false, reason: `workflow.${read.reason}`, ...(read.detail !== undefined ? { detail: read.detail } : {}) };
+  const approval: WorkflowApproval = {
+    schemaVersion: 1,
+    workflowId: input.workflowId,
+    digest: read.value.digest,
+    approvedAt: (input.now ?? new Date()).toISOString(),
+  };
+  writeStateFile(workflowApprovalFile(input.stateRoot, input.identity, input.workflowId), approval);
+  return { ok: true, value: approval };
 }

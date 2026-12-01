@@ -20,11 +20,19 @@ import {
   AWAITING_DECISION_STOP_REASON,
   readRunRecord,
   RESULT_EVENT_UNRECORDED,
+  setRunWorkflow,
   validateRunRecord,
   writeRunRecord,
 } from '../lib/run-record.js';
 import { runBot } from '../lib/runner.js';
-import { identityStatePaths, recordFile, resolveRunFolder, userStateRoot } from '../lib/state-root.js';
+import {
+  generationStampFile,
+  identityStatePaths,
+  recordFile,
+  resolveRunFolder,
+  userStateRoot,
+  writeGenerationStamp,
+} from '../lib/state-root.js';
 import { drain } from './queue-support.js';
 import { botWorld } from './runner-support.js';
 import { cleanupTemp, tempDir, tempSkilledTree } from './support.js';
@@ -181,6 +189,33 @@ describe('run record', () => {
     for (const until of [{ met: 'yes' }, { met: true, extra: 1 }, 'met']) {
       expect(validateRunRecord({ ...fullRecord(runFolder), until })).toEqual({ ok: false, reason: 'record-field-invalid', detail: 'until' });
     }
+  });
+
+  it('sets only the workflow group and advances the generation stamp', () => {
+    const { stateRoot, runFolder } = setup();
+    const record: RunRecord = { ...fullRecord(runFolder), request: { ...fullRecord(runFolder).request, eventKey: 'chain:pair:r1:two' }, workflow: null };
+    const written = writeRunRecord(stateRoot, record);
+    if (!written.ok) throw new Error(written.reason);
+
+    writeGenerationStamp(stateRoot, IDENTITY);
+    const before = JSON.parse(readFileSync(generationStampFile(stateRoot, IDENTITY), 'utf8')) as { generation: number };
+
+    const set = setRunWorkflow(stateRoot, IDENTITY, 'r1', { workflowId: 'pair', step: 'two' });
+    expect(set.ok).toBe(true);
+
+    // Read the file, so a value the reader would fill in cannot pass.
+    const reread = JSON.parse(readFileSync(recordFile(stateRoot, IDENTITY, 'r1'), 'utf8')) as RunRecord;
+    expect(reread).toEqual({ ...JSON.parse(JSON.stringify(record)), workflow: { workflowId: 'pair', step: 'two' } });
+    expect(reread.request.eventKey).toBe('chain:pair:r1:two');
+
+    const after = JSON.parse(readFileSync(generationStampFile(stateRoot, IDENTITY), 'utf8')) as { generation: number };
+    expect(after.generation).toBe(before.generation + 1);
+  });
+
+  it('refuses an unknown run and an unsafe run id without writing', () => {
+    const { stateRoot } = setup();
+    expect(setRunWorkflow(stateRoot, IDENTITY, 'r-missing', { workflowId: 'pair', step: 'two' })).toEqual({ ok: false, reason: 'record-missing' });
+    expect(setRunWorkflow(stateRoot, IDENTITY, '../x', { workflowId: 'pair', step: 'two' })).toEqual({ ok: false, reason: 'run-id-invalid' });
   });
 });
 

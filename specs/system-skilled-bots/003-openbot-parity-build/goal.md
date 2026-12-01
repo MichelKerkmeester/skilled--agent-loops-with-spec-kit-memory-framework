@@ -129,6 +129,7 @@ and findings belong here.
 | D2 amended for the parallel build of 018, operator decisions Q045 and Q046 | Done | A phase now waits only for the phases whose behaviour it needs, and a shared file has one owner at a time in the BUILD ORCHESTRATION order. W22 to W34 become W22 to W26. `goal.cjs packet` prints `packet_durable_chars=3929` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
 | 018 parallel build, session 1ed3ca5d | 7 of 19 merged | 003 abbbca6e780, 005 84336640200, 006 34b46ecb852 pushed; Q46-Q49 recorded; Unmet files 12; 004 Z3 brief queued in unit-018-004-z3.md |
 | 018 build 004, 007, 008 merged; 010-013, 018 open | in progress | ea2b1897df2, Unmet 9 |
+| 018 build 018, 009, 010 merged; 011, 012, 013, 014, 019 open | in progress | c794be3a0e7, Unmet 6 |
 
 **Binding-row count.** It counts the numbered phase folders of the parent.
 
