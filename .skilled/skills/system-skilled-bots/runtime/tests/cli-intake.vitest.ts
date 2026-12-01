@@ -57,7 +57,7 @@ async function listeningPort(read: () => string): Promise<number> {
 
 describe('WF-09 bots intake listen', () => {
   it('repeats the runtime\'s default port and providers, which the parser checks before the runtime loads', () => {
-    // The installed job passes no --port, so the CLI's copy is the port an installed listener binds.
+    // A foreground listen with no --port binds the CLI's copy, so it must equal the runtime's default.
     expect(CLI_INTAKE_PORT).toBe(DEFAULT_INTAKE_PORT);
     expect(CLI_INTAKE_PROVIDERS).toEqual([...INTAKE_PROVIDERS]);
   });
