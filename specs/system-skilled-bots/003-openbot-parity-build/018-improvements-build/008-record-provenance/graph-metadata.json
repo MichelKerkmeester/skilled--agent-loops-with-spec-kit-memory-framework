@@ -35,7 +35,7 @@
       "summary"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -50,13 +50,13 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
       "runtime/tests/README.md",
       "lib/README.md",
+      "evidence/review.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts"
     ],
     "entities": [
       {
@@ -126,6 +126,12 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
         "name": "answer.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
@@ -159,12 +165,6 @@
         "name": "status-index.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts",
-        "source": "derived"
-      },
-      {
-        "name": "request-queue.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
         "source": "derived"
       },
       {
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "A stored answer does not say whether it came from the terminal or a chat, and a memory entry does not name the run that wrote it",
     "created_at": "2026-11-29T18:41:03Z",
-    "last_save_at": "2026-12-01T01:11:05.688Z",
+    "last_save_at": "2026-12-01T01:16:59.451Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0f5d349ec4510f22924ecfd698e53d9491364f1e833b9746040a17a15b7ee6d4",
+    "source_fingerprint": "sha256:f3b816b5eef01c3365f0b9c630457964fb087aab380eddf03da091e0f8e28186",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b138705725aa2ff82e65b4de38e3ca583832c78cb26fc6b976244cdfd2e5a1b1",
+      "spec.md": "452cb204c3dc36af111681f733433cab6d0b9a643ba6727afe1b3e4073309c1a",
       "plan.md": "f610526a83ddf1a6796a902be18a1737c1752c8198a2aca186b4c0948a564a3a",
-      "tasks.md": "98ac06284335f5f24797e75cca3795625bd226367cd2b06f1738167cbf9764c3",
-      "implementation-summary.md": "01bbeb01f5d79e5186a8f2ac91eeb70831384d35f7631c181db6620b8ea835f6"
+      "tasks.md": "032098095d8340582474dad8b3d4dd1b530eaf40a038b7a5e0abe4a15e10377e",
+      "implementation-summary.md": "7b366029f93f8e05dff7d13a6e14666d0011f74fdcfb06151bd2935914df590e"
     },
     "last_active_at": null
   }

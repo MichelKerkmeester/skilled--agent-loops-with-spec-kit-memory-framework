@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 8: nothing is built yet."
+description: "Built state of phase 8: answers name their surface, memory entries their run, run records their event and workflow, and bots runs and status list the runs and lost events."
 trigger_phrases:
   - "record provenance implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/008-record-provenance"
-    last_updated_at: "2026-11-29T18:41:03Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017 and Depends on have merged"
+    last_updated_at: "2026-12-01T03:00:00Z"
+    last_updated_by: "018-008-unit-orchestrator"
+    recent_action: "Closed the phase after the round one fixes"
+    next_safe_action: "Re-review the round one fixes, then merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-008-record-provenance"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 008-record-provenance |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-01 |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -100,6 +100,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 12 | The status mode keeps its four read verbs, and `bots runs` is named for the operator | The mode's Bash grant and the `/bots:status` command's grant cover only `status`, `activity`, `inbox` and `routines`. Widening a grant is outside this child's files, so `status-and-inbox.md` names `bots runs` as the operator's command. `ROUTER.md` is unchanged, because a router edit moves the hub's compiled activation hash |
 | 13 | Z1 wrote pages outside the Files to Change table | The table names only the contracts and `lib/README.md`. Each added page quoted a changed line, flag or key, and the screen contract gains two Fields rows because `cli-json.md` sends a change to a screen verb there first. CHK-022's path list grows by these pages |
 | 14 | A stale-index count case joins IO-34 | Reverting the `refreshStale` call before the count passed every IO-34 case, so a run that landed after the index was built went uncounted. The new case fails when that call is removed |
+| 15 | Two round one commits do not map one finding to one commit | The WF-11 test of r1-2 landed in `e67d579069a` beside the r1-3 case, one commit before its fix `2e66227de7f`, after a malformed patch failed to split the test file. The r1-5 and r1-7 doc fixes share `16a6d50d62f`, because the spec remint gate refused a commit staging one of two edited documents under one parent. Neither commit was rewritten, and `evidence/review.md` names both |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -126,8 +127,9 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run yet. Z4 marks each row with its evidence after the review. |
-| `npm test` in `runtime/`, through `suite-lock.sh` | 61 files and 1077 tests pass, exit 0, on the head before the docs commit |
+| Goal criteria and acceptance rows | Every goal criterion is checked and every acceptance row reads `Met` with its evidence |
+| Reviews | The Fable medium pre-review and the Opus high round one under Q049, with every finding's commit and revert proof in `evidence/review.md`. V-S6 prints `17` and the fail count prints nothing |
+| `npm test` in `runtime/`, through `suite-lock.sh` | 61 files and 1080 tests pass, `npm_exit=0`, on the head after the round one fixes |
 | `npm run typecheck` in `runtime/` | exit 0 |
 | The row checks `vt answer.vitest.ts IO-14`, `vt channel-conformance.vitest.ts IO-14`, `vt status.vitest.ts WF-11`, `vt status.vitest.ts IO-23`, `vt status.vitest.ts IO-34`, `vt run-history.vitest.ts IO-15` | each prints `1` |
 | Revert proofs for the transport surfaces, the duration part, the quarantine lines, the unregister count and its refresh, the CLI count line and the `runs` dispatch | each mutant fails its filtered test and the file is restored byte for byte |
