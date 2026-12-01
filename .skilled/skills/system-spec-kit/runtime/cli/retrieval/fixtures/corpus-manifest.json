@@ -1,5 +1,5 @@
 {
-  "corpusHash": "7540432872a20ff26b1a008cb983d75fbc0f3e251cf2ca98f238ef822ed439bf",
+  "corpusHash": "9fc51d8ebc289def256600f56779044250b69ab0bdbcdc2835f7ee2a4e2ee91e",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30183,
+  "includedPathCount": 30188,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -17515,6 +17515,11 @@
     "specs/sk-git/live-sync-and-publishing/006-remote-push-approval/plan.md",
     "specs/sk-git/live-sync-and-publishing/006-remote-push-approval/spec.md",
     "specs/sk-git/live-sync-and-publishing/006-remote-push-approval/tasks.md",
+    "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/acceptance-criteria.md",
+    "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/implementation-summary.md",
+    "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/plan.md",
+    "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/spec.md",
+    "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/tasks.md",
     "specs/sk-git/worktree-lifecycle/001-worktree-branch-naming-overhaul/decision-record.md",
     "specs/sk-git/worktree-lifecycle/001-worktree-branch-naming-overhaul/implementation-summary.md",
     "specs/sk-git/worktree-lifecycle/001-worktree-branch-naming-overhaul/plan.md",
@@ -30215,7 +30220,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "4318969a9530d779d5931de3c6062c9f740267c67d62200bf89b1aa511b7ff82",
+  "manifestHash": "440e7be562f2d4bd3c5cc3ece3aec2b5e048a71893bd52884ec1c02a9d76edf9",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -37855,6 +37860,10 @@
     },
     {
       "path": "specs/sk-git/commit-standards/z_archive",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/scratch",
       "reason": "excluded directory"
     },
     {
