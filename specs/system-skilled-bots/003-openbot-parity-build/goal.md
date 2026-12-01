@@ -128,6 +128,7 @@ and findings belong here.
 | Improvements build added and the closed phases folded into one ledger check, operator decisions Q039 to Q042 of 2026-11-29 | Done | `018-improvements-build` joins the binding table, and criterion 2 counts eighteen phases and nineteen children of 018. Criterion 1 also validates 018 with its children, because a recursive run stops at direct children. Criteria 5, 6 and 7, written for 015, 016 and 017, give way to criterion 5, which fails while any `acceptance-criteria.md` in the packet holds an `Unmet` row, and criterion 6 runs the crate tests. Phases 001 to 017 are closed: none holds an `Unmet` row at `d90d0bcfd1f`. The operator resends the session goal from the new chat slice. `goal.cjs packet` prints `packet_durable_chars=3863` and `packet_budget=ok` |
 | D2 amended for the parallel build of 018, operator decisions Q045 and Q046 | Done | A phase now waits only for the phases whose behaviour it needs, and a shared file has one owner at a time in the BUILD ORCHESTRATION order. W22 to W34 become W22 to W26. `goal.cjs packet` prints `packet_durable_chars=3929` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
 | 018 parallel build, session 1ed3ca5d | 7 of 19 merged | 003 abbbca6e780, 005 84336640200, 006 34b46ecb852 pushed; Q46-Q49 recorded; Unmet files 12; 004 Z3 brief queued in unit-018-004-z3.md |
+| 018 build 004, 007, 008 merged; 010-013, 018 open | in progress | ea2b1897df2, Unmet 9 |
 
 **Binding-row count.** It counts the numbered phase folders of the parent.
 

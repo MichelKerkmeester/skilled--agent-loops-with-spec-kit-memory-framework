@@ -17,6 +17,8 @@
 // account a schedule slot.
 // A channel listener's job is kept alive, so launchd starts it again after
 // any exit rather than on a schedule.
+// The Signal daemon and the WhatsApp tunnel jobs are kept alive the same way
+// and run the host tool directly, on loopback only.
 // The runner applies its own allowlist to everything else. The renderer only
 // builds text. It reads and writes nothing, so the module that installs a job
 // stays the one place that touches the scheduler.
@@ -39,6 +41,18 @@ export const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
 
 /** The marker a bot's job file carries when the operator installed it with full access. */
 export const FULL_ACCESS_ENV = 'SKILLED_BOTS_FULL_ACCESS';
+
+/** The loopback address the Signal daemon job serves its HTTP API on. The Signal transport reads the same address. */
+export const SIGNAL_DAEMON_ADDRESS = '127.0.0.1:8080';
+
+/** The loopback URL the WhatsApp listener serves, the one a quick tunnel forwards to. */
+export const WHATSAPP_LOCAL_URL = 'http://127.0.0.1:8787';
+
+/** A named tunnel's name: a letter or digit, then up to 62 letters, digits, underscores or hyphens. */
+export const TUNNEL_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$/;
+
+/** Which tunnel a WhatsApp tunnel job runs: a quick tunnel to the local listener or a named tunnel the operator created. */
+export type TunnelSpec = { kind: 'quick' } | { kind: 'named'; name: string };
 
 /** The calendar keys a job may carry, in the order they are written. */
 const CALENDAR_KEYS = ['Month', 'Day', 'Weekday', 'Hour', 'Minute'] as const;
@@ -108,6 +122,29 @@ export interface ListenPlistInput {
   pinned?: PinnedJobValues | null;
 }
 
+/** The fields a kept-alive Signal daemon job is rendered from. */
+export interface DaemonPlistInput {
+  label: string;
+  /** Absolute host tool path, resolved at install time. */
+  toolPath: string;
+  /** Absolute checkout that holds `bots/`, the folder the job runs in. */
+  checkoutRoot: string;
+  /** Absolute file the job's own stdout and stderr go to. */
+  logPath: string;
+  /** Least seconds between two starts of the job, so a daemon that exits at once is not relaunched in a tight loop. */
+  throttleSeconds: number;
+  /** Absolute XDG state home to carry into the job. Null or absent carries none. */
+  stateHome?: string | null;
+  /** The values the install resolved. Null or absent pins nothing. */
+  pinned?: PinnedJobValues | null;
+}
+
+/** The fields a kept-alive WhatsApp tunnel job is rendered from. */
+export interface TunnelPlistInput extends DaemonPlistInput {
+  /** Which tunnel this job runs. */
+  tunnel: TunnelSpec;
+}
+
 /** A value a rendered job can hold. */
 type PlistValue = string | number | boolean | PlistValue[] | { [key: string]: PlistValue };
 
@@ -163,6 +200,27 @@ export function listenProgramArguments(input: Pick<ListenPlistInput, 'interprete
     '--skilled-tree',
     input.skilledTree,
   ];
+}
+
+/**
+ * The argument vector of the Signal daemon job. The daemon runs in
+ * multi-account mode with no account argument, so the number never enters
+ * argv.
+ */
+export function daemonProgramArguments(input: Pick<DaemonPlistInput, 'toolPath'>): string[] {
+  return [input.toolPath, 'daemon', '--http', SIGNAL_DAEMON_ADDRESS];
+}
+
+/**
+ * The argument vector of the WhatsApp tunnel job. A quick tunnel forwards an
+ * unauthenticated hostname to the local listener. A named tunnel runs the one
+ * the operator created. The tunnel never takes a token argument, so no
+ * credential enters argv either.
+ */
+export function tunnelProgramArguments(input: Pick<TunnelPlistInput, 'toolPath' | 'tunnel'>): string[] {
+  return input.tunnel.kind === 'named'
+    ? [input.toolPath, 'tunnel', 'run', input.tunnel.name]
+    : [input.toolPath, 'tunnel', '--url', WHATSAPP_LOCAL_URL];
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -360,6 +418,83 @@ export function renderListenPlist(input: ListenPlistInput): Result<string> {
   const top: Record<string, PlistValue> = {
     Label: input.label,
     ProgramArguments: listenProgramArguments(input),
+    WorkingDirectory: input.checkoutRoot,
+    RunAtLoad: true,
+    KeepAlive: true,
+  };
+  const environment = environmentValue(input.stateHome, input.pinned, false);
+  if (environment !== null) top.EnvironmentVariables = environment;
+  top.ThrottleInterval = input.throttleSeconds;
+  top.StandardOutPath = input.logPath;
+  top.StandardErrorPath = input.logPath;
+  return { ok: true, value: renderDocument(top) };
+}
+
+/**
+ * Render the kept-alive job of the Signal daemon. RunAtLoad starts it whenever
+ * the job loads, at login among others, and KeepAlive starts it again after any
+ * exit, so the daemon outlives a crash and a reboot. The installer still holds
+ * a first install disabled, so nothing starts until the operator enables it.
+ *
+ * @returns The property-list text, or `path-not-absolute` naming the field or `throttle-invalid`.
+ */
+export function renderDaemonPlist(input: DaemonPlistInput): Result<string> {
+  const checked = checkPaths(
+    withStateHome(
+      {
+        toolPath: input.toolPath,
+        checkoutRoot: input.checkoutRoot,
+        logPath: input.logPath,
+      },
+      input.stateHome,
+      input.pinned,
+    ),
+  );
+  if (!checked.ok) return checked;
+  if (!Number.isSafeInteger(input.throttleSeconds) || input.throttleSeconds < 1) return { ok: false, reason: 'throttle-invalid' };
+  const top: Record<string, PlistValue> = {
+    Label: input.label,
+    ProgramArguments: daemonProgramArguments(input),
+    WorkingDirectory: input.checkoutRoot,
+    RunAtLoad: true,
+    KeepAlive: true,
+  };
+  const environment = environmentValue(input.stateHome, input.pinned, false);
+  if (environment !== null) top.EnvironmentVariables = environment;
+  top.ThrottleInterval = input.throttleSeconds;
+  top.StandardOutPath = input.logPath;
+  top.StandardErrorPath = input.logPath;
+  return { ok: true, value: renderDocument(top) };
+}
+
+/**
+ * Render the kept-alive job of the WhatsApp tunnel, kept alive the same way as
+ * the daemon's. Both the kind and a named tunnel's name are checked here,
+ * because the spec can arrive from an install record rather than from code.
+ *
+ * @returns The property-list text, or `path-not-absolute` naming the field,
+ * `throttle-invalid`, `tunnel-kind-invalid` or `tunnel-name-invalid`.
+ */
+export function renderTunnelPlist(input: TunnelPlistInput): Result<string> {
+  const spec: { kind: string; name?: unknown } = input.tunnel;
+  if (spec.kind !== 'quick' && spec.kind !== 'named') return { ok: false, reason: 'tunnel-kind-invalid' };
+  if (spec.kind === 'named' && (typeof spec.name !== 'string' || !TUNNEL_NAME_PATTERN.test(spec.name))) return { ok: false, reason: 'tunnel-name-invalid' };
+  const checked = checkPaths(
+    withStateHome(
+      {
+        toolPath: input.toolPath,
+        checkoutRoot: input.checkoutRoot,
+        logPath: input.logPath,
+      },
+      input.stateHome,
+      input.pinned,
+    ),
+  );
+  if (!checked.ok) return checked;
+  if (!Number.isSafeInteger(input.throttleSeconds) || input.throttleSeconds < 1) return { ok: false, reason: 'throttle-invalid' };
+  const top: Record<string, PlistValue> = {
+    Label: input.label,
+    ProgramArguments: tunnelProgramArguments(input),
     WorkingDirectory: input.checkoutRoot,
     RunAtLoad: true,
     KeepAlive: true,

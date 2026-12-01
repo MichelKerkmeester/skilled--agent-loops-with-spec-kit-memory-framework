@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots channel"
   - "chat channel transports"
   - "answer a bot from chat"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Messaging channels
@@ -27,6 +27,10 @@ A link completed from a group can carry one warning line beside the link reply, 
 
 `bots schedule install listen:<channel>` installs a kept-alive launchd job that runs `bots channel listen <channel>` for telegram, slack, signal or whatsapp, with `RunAtLoad` and `KeepAlive` true and a 60-second restart throttle. The label is `com.skilled.bots.<identity key>.listen-<channel>` and the install record is `installs/listen.<channel>.json`. As with a bot schedule, the first install is held disabled until `bots enable listen:<channel>`, and `bots disable listen:<channel>` and `bots schedule uninstall listen:<channel>` act on the job as they do on the drain job. A channel no listener job runs is refused `listen-channel-invalid`.
 
+Signal and WhatsApp add one kept-alive job each, `daemon:signal` and `tunnel:whatsapp`, under the labels `com.skilled.bots.<identity key>.daemon-signal` and `.tunnel-whatsapp`, with records at `installs/daemon.signal.json` and `installs/tunnel.whatsapp.json`, and `bots enable`, `bots disable` and `bots schedule uninstall` act on them as they do on a listener job. The daemon job runs `signal-cli daemon --http 127.0.0.1:8080` with no account flag. The tunnel job runs the named `skilled-bots` tunnel by default and a quick tunnel on request, and each job pins its host tool's path at install, so a plain install takes the tool found on PATH and an install with no tool, or a tunnel with no recorded kind, is refused `tool-path-invalid` or `tunnel-kind-invalid`.
+
+`bots channel setup <channel>` takes a channel from nothing to a linked chat in one command. It prints the channel's step sheet, installs a missing `signal-cli` or `cloudflared` with brew, stores the secrets with echo off, writes the channel config, probes the provider, adds the operator as the first roster owner, installs and enables the channel's jobs and links the chat, and every brew install and launchd job waits for one typed yes. A rerun re-checks every step from the top and resumes at the first that is not done, and `--check` reports each step's state from local state alone. `--remove` reverses the steps setup itself did. Progress sits in `setup.json` under the identity's state folder, holding secret names and never a value. The step sheets under `assets/channels/` hold the lines only the operator can follow.
+
 A listener's state comes from that channel's listen lease, which is up only while the lease's process is alive and started since boot, otherwise down. `bots channel list` prints `listener <channel> up since <instant>` or `listener <channel> down` after each channel row, then one `held <channel> <conversation> <count>` line per chat holding a prompt and one `notApprover <actor> <count>` line per actor a chat refused. `--json` rows carry `held`, `listener` and `listenerSince`, and the document carries a top-level `notApprover` list of `{actor, failures, lastAttemptAt}`.
 
 A message that starts a run is answered once with `Received, run started.` before the run's own reply, so the person knows it arrived. Telegram also shows its typing action once and Signal sends one typing notice in a direct chat. Slack has no bot typing method and WhatsApp's would mark the message read, so those two send none.
@@ -43,7 +47,7 @@ Every outbound message is a file in the send queue before it is sent, and `bots 
 
 | File | Layer | Role |
 |---|---|---|
-| `.skilled/bin/bots.cjs` | Script | The `channel` verb group: link, unlink, roster, list, send, drain and listen |
+| `.skilled/bin/bots.cjs` | Script | The `channel` verb group: link, unlink, roster, list, send, drain, listen and setup |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel.ts` | Shared | The adapter contract, the capability matrix, the config entry, the listen lease, its health read and the run receipt line |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts` | Shared | The pairing code, the link record, the operators.json roster and the group link warning |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts` | Shared | The approval index and the reply grammar a press or a typed line resolves |
@@ -53,6 +57,9 @@ Every outbound message is a file in the send queue before it is sent, and `bots 
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts` | Shared | The Slack transport over Socket Mode |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts` | Shared | The Signal transport over a local signal-cli daemon, with its typing notice |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts` | Shared | The WhatsApp transport over the Cloud API webhook |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts` | Shared | One ordered step table per channel, the check document, the plan a run with no tty prints and the removal that reverses what setup itself did |
+| `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` | Shared | The step engine and the `setup.json` record, with one locked read and write per identity |
+| `.skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts` | Shared | The host tool table, its PATH lookup, the brew install plan and the uninstall plan |
 
 ### Validation And Tests
 
@@ -66,7 +73,11 @@ Every outbound message is a file in the send queue before it is sent, and `bots 
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-transports.vitest.ts` | Vitest | The transports against recorded wire fixtures and loopback servers |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts` | Vitest | The conformance rules over every transport and operation, with the run receipt and the typing action |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-support.ts` | Test harness | The temp state root, the scripted fake transport and the capability-matrix driver |
+| `.skilled/skills/system-skilled-bots/runtime/tests/setup-steps.vitest.ts` | Vitest | The step engine and the record's shape, mode and lock, with the rule that a run re-checks every step live |
+| `.skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts` | Vitest | Each channel's step table against a fake host, a fake fetch and a fake job installer, with the step sheets and the Slack manifest read off disk |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-channel-setup.vitest.ts` | Vitest | The setup verb at its three boundaries: the bar a bot run meets, the plan a run with no tty prints and the typed yes |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/channels/` | Fixture | The recorded wire exchanges each transport replays |
+| `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/channel-setup/` | Fixture | Six recorded provider replies the setup probes replay |
 
 ---
 

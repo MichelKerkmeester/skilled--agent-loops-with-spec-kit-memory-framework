@@ -7,7 +7,7 @@ version: 1.0.0.0
 
 # Bots Run
 
-The run mode of the `system-skilled-bots` hub. It starts or continues a bot run through `.skilled/bin/bots.cjs`: one bot run, a queued request, a drain of the queue, or an answer to a needs-you item. `bots answer` lives here because answering queues the run that continues the parked one. `bots remember` lives here too, because it writes a bot's memory, and `bots answer` confirms or rejects a fact a bot proposed. It also turns a finished run into a skill proposal, a draft `SKILL.md` the operator reviews through one needs-you item that `bots answer` confirms or rejects. `bots chat <id>` lives here too, because each message it sends is one bot run: it keeps the thread in a conversation file under the state root and sends a message that starts with `@<bot-id>` to that bot. `bots channel` lives here too, because a chat on Telegram, Slack, Signal, WhatsApp or the terminal answers a needs-you item and starts a run the same way `bots answer` and `bots chat` do, and its setup is in `references/messaging-channels.md`.
+The run mode of the `system-skilled-bots` hub. It starts or continues a bot run through `.skilled/bin/bots.cjs`: one bot run, a queued request, a drain of the queue, or an answer to a needs-you item. `bots answer` lives here because answering queues the run that continues the parked one. `bots remember` lives here too, because it writes a bot's memory, and `bots answer` confirms or rejects a fact a bot proposed. It also turns a finished run into a skill proposal, a draft `SKILL.md` the operator reviews through one needs-you item that `bots answer` confirms or rejects. `bots chat <id>` lives here too, because each message it sends is one bot run: it keeps the thread in a conversation file under the state root and sends a message that starts with `@<bot-id>` to that bot. `bots channel` lives here too, because a chat on Telegram, Slack, Signal, WhatsApp or the terminal answers a needs-you item and starts a run the same way `bots answer` and `bots chat` do, and its setup, `bots channel setup` included, is in `references/messaging-channels.md`.
 
 ---
 
@@ -21,6 +21,7 @@ Use this packet when the `system-skilled-bots` hub selects the `skilled-bot-exec
 - A request to propose a skill from a finished run, or to answer that proposal's review.
 - A request to talk to a bot in a chat, where each message is one run.
 - A request to link a chat on Telegram, Slack, Signal or WhatsApp so it can answer a needs-you item, or to run the terminal transport, which needs no link.
+- A request to set a channel up from nothing with `bots channel setup <channel>`, or to check what a channel still needs with `--check`.
 - A request to add, list or forget a fact in a bot's memory.
 
 ### When NOT to Use

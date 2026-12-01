@@ -96,7 +96,7 @@ tests/
 
 | File | Responsibility |
 |---|---|
-| `installer.vitest.ts` | The install transaction, the disabled default, preflight with its `registered-roots-unreadable` refusal, uninstall, the drain job, the pinned state root and identity, the approval install and enable write, and job environments resolved from other shells. Also a channel listener's kept-alive job, its `listen.<channel>` record key and its refusal of a channel no listener job runs. |
+| `installer.vitest.ts` | The install transaction, the disabled default, preflight with its `registered-roots-unreadable` refusal, uninstall, the drain job, the pinned state root and identity, the approval install and enable write, and job environments resolved from other shells. Also a channel listener's kept-alive job, its `listen.<channel>` record key and its refusal of a channel no listener job runs. Also the held `daemon:signal` and `tunnel:whatsapp` jobs with their `daemon.signal` and `tunnel.whatsapp` records, the daemon's loopback address and its lack of an account argument, a quick and a named tunnel command line with no token, the tool taken from PATH, a tunnel reinstall keeping the kind its record holds, and the `tool-path-invalid` and `tunnel-kind-invalid` refusals. |
 | `status-index.vitest.ts` | Index build and rebuild parity, retention bounds and what retention never deletes. The row count of one identity. |
 | `status.vitest.ts` | Reading `launchctl print`, every row state, needs-you rows, the routine next fire, the reinstall flag and unregister. Each configured channel's listener in the report and its text line. The rule that a listener job draws no bot row. The duration part on a row, quarantined requests by reason and the count `--unregister` hid. |
 | `run-history.vitest.ts` | Run records newest first with the tie order between two runs of one instant and an unmeasured duration or cost kept null, and the `bots runs` verb in text, in JSON and inside a bot run. |
@@ -115,6 +115,14 @@ tests/
 | `channel-transports.vitest.ts` | The Telegram, Slack, terminal, Signal and WhatsApp transports against their wire tables, the credential probe before the first poll, the shared send rules and the golden set. The receipt line a started run gets and the Signal typing notice. |
 | `cli-channel.vitest.ts` | `bots channel link`, `unlink`, `roster`, `list`, `send` and `drain` with their exit codes. In `list`, the listener line, the held counts and the `notApprover` document, plus enable and disable of a listener id. |
 | `cli-json-error.vitest.ts` | A refusal under `--json` is one object on stderr with the prose reason, its class from `REFUSAL_CAUSES` and the same exit code. |
+
+### Channel Setup
+
+| File | Responsibility |
+|---|---|
+| `setup-steps.vitest.ts` | The setup record written at 0600 in the identity folder with `setup.lock` beside it and no secret value in it, the resume at the first step whose live check fails even when the record says it was done, a waiting step ending the walk before a later step is checked, setup kept as the author of a step a later check finds done, a check that applies nothing and writes nothing, the `setup-record-malformed` refusal for a bad record or a later schema version, and `setup-busy` while another setup holds the lock. |
+| `channel-setup.vitest.ts` | A stopped setup resumed at the probe with no stored secret asked for again, a host tool installed only after a typed yes and a second yes before `brew uninstall`, the shipped Slack manifest and a step sheet per channel, secrets walked through the vault with the WhatsApp verify token shown once, the probe naming the exact failing secret or daemon address, the link code and its wait, the handshake and callback URL on loopback and through a tunnel, every planted value kept inside the secrets folder under the state root and `--remove` reversing only what setup itself did. |
+| `cli-channel-setup.vitest.ts` | The verb driven in process with no tty and a fetch that throws, so no case reaches a network or a host change. `child-write-refused` with exit 2 for all five forms inside a bot run and no usage line printed, the pending commands with `setup-needs-tty` and exit 4 leaving the state root byte-identical, a line per step from `--check` with its exit and its `--json` document, a malformed hostname refused with exit 4 and `confirmChange` taking only a typed yes after the commands print. |
 
 ### Conversation and Chat
 

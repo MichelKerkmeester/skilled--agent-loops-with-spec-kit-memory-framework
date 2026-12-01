@@ -12,6 +12,8 @@ This command is a thin router. It separates execution routing from user-facing p
 
 `/bots:run` needs a verb and its arguments. The verb is one of `run`, `enqueue`, `drain`, `answer`, `chat`, `channel`, `remember` or `skill propose`. When `$ARGUMENTS` does not carry them, stop and ask for them. Never infer a bot id or an item id from context or conversation history.
 
+The `channel` verb takes its own action: `setup`, `link`, `unlink`, `roster`, `list`, `send`, `drain` or `listen`. `channel setup <channel>` is the one that takes a channel from nothing to a linked chat, and it asks for one typed yes before it installs a tool or a job.
+
 ---
 
 ## 1. ROUTER CONTRACT
