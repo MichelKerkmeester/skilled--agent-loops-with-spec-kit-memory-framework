@@ -121,7 +121,7 @@ Every write lands under the three children's own folders, except the product fil
 - Use `/speckit:resume [parent-folder]/[NNN-phase]/` to resume a specific phase
 - Run `validate.sh --recursive` on parent to validate all phases as integrated unit
 - 001 waits for no other phase. It starts now on the integration head and reads the product without changing it.
-- 002 opens once 001 closes and waits for no 018 unit. Its re-measure task runs on the head that holds 018.012, 018.013, 018.014, 018.019 and the 018.009 follow-up, the head 003 builds from.
+- 002 opens once 001 closes. Its re-measure waits for 018.012, 018.013, 018.014, 018.019 and the 018.009 follow-up, the head 003 builds from.
 - 003 opens once 002 closes and once every 018 code unit above has merged, so it never shares a file with a unit in flight. This timing is the coordinator's reading of Q054.
 - Every full `npm test`, `cargo test`, release build or soak runs through `suite-lock.sh`.
 

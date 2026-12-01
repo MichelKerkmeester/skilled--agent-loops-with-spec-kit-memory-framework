@@ -1134,7 +1134,7 @@ Question:
 Request: add a dedicated RAM and CPU performance audit, improvement and research phase. Where does it sit, when does it run and on which executors, and which surfaces does it cover?
 ```
 
-Options:
+Chosen (option lists not passed):
 ```text
 Placement: "019 phase parent (Recommended)"
 Timing and executors: "Research now, use deepseek flash max alongside 1 fable 5.2 high iter"
