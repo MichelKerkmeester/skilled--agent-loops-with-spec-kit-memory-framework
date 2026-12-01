@@ -9,14 +9,15 @@
 // writer of the file, and every read-modify-write holds
 // channels/approvals.lock, so two answer paths can never interleave.
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { enqueueChannel, listQueueEntries, promptEditKey, promptForm } from './channel-queue.js';
+import { enqueueChannel, listQueueEntries, promptEditKey, promptForm, queueEntryFile } from './channel-queue.js';
 import { BUTTON_LABEL_MAX, CAPABILITY_MATRIX, CHANNEL_NAMES, REPLIES, answeredPromptLine, channelLockFile, drawnButtonLabels, withStateLock } from './channel.js';
 import { readNeedsYouItem } from './needs-you.js';
 import { channelFolder, ensureChannelState, isSafeSegment, writeStateFile } from './state-root.js';
 
+import type { QueueEntry } from './channel-queue.js';
 import type { ChannelConversation, ChannelName, ChannelResult } from './channel.js';
 import type { NeedsYouItem } from './needs-you.js';
 
@@ -402,11 +403,11 @@ export function countNotApprover(
  * Each chat that declares an edit and holds a delivered prompt of the item gets one edit entry.
  * It rewrites the message that carries the buttons, the prompt's last message, so it ends with the
  * line that says who answered and how, which travels apart from the prompt text. The key names the
- * item and the chat, so a second call queues nothing.
+ * item and the chat, so a second call queues nothing. A caller may pass `list` so several calls share one listing.
  *
  * @returns How many edit entries this call created, or a named refusal.
  */
-export function queuePromptEdit(input: { stateRoot: string; identity: string; itemId: string; now?: Date }): ChannelResult<number> {
+export function queuePromptEdit(input: { stateRoot: string; identity: string; itemId: string; now?: Date; list?: () => readonly QueueEntry[] }): ChannelResult<number> {
   const item = readNeedsYouItem(input.stateRoot, input.identity, input.itemId);
   if (!item.ok) return { ok: false, reason: item.reason, detail: item.detail };
   const answer = item.value.answer;
@@ -414,7 +415,9 @@ export function queuePromptEdit(input: { stateRoot: string; identity: string; it
   const line = answeredPromptLine({ answer: answer.text, actor: answer.by ?? null, surface: answer.surface ?? null });
 
   let created = 0;
-  for (const entry of listQueueEntries(input.stateRoot, input.identity)) {
+  // A caller rewriting many prompts in one pass hands in one listing, because each listing reads every queue file.
+  const entries = input.list === undefined ? listQueueEntries(input.stateRoot, input.identity) : input.list();
+  for (const entry of entries) {
     if (entry.itemId !== input.itemId || entry.state !== 'delivered') continue;
     if (CAPABILITY_MATRIX[entry.channel].edit !== true || entry.platformMessageIds.length === 0) continue;
     const queued = enqueueChannel({
@@ -448,9 +451,19 @@ export function queueAnsweredPromptEdits(input: { stateRoot: string; identity: s
   const now = input.now ?? new Date();
   const read = readApprovalIndex(input.stateRoot, input.identity, now);
   if (!read.ok) return { ok: false, reason: read.reason, detail: read.detail };
+  const prompts = read.value.index.prompts;
+  // The queue is listed at most once a pass, and only when a prompt still needs its rewrite.
+  let listed: readonly QueueEntry[] | null = null;
+  const list = (): readonly QueueEntry[] => {
+    if (listed === null) listed = listQueueEntries(input.stateRoot, input.identity);
+    return listed;
+  };
   let created = 0;
-  for (const itemId of Object.keys(read.value.index.prompts).sort()) {
-    const queued = queuePromptEdit({ stateRoot: input.stateRoot, identity: input.identity, itemId, now });
+  for (const itemId of Object.keys(prompts).sort()) {
+    const held = prompts[itemId];
+    // A rewrite already queued for the chat the index names needs no item read and no listing.
+    if (existsSync(queueEntryFile(input.stateRoot, input.identity, promptEditKey(held.channel, held.conversation, itemId)))) continue;
+    const queued = queuePromptEdit({ stateRoot: input.stateRoot, identity: input.identity, itemId, now, list });
     if (queued.ok) created += queued.value;
   }
   return { ok: true, value: created };

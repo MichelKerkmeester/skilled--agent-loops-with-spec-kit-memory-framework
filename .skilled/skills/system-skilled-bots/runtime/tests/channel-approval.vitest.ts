@@ -10,7 +10,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { answerItem } from '../lib/answer.js';
 import {
@@ -39,6 +39,12 @@ import type { ApprovalPrompt, ChannelAnswerFn, ChatAnswerOutcome } from '../lib/
 import type { ChannelConversation, ChannelName } from '../lib/channel.js';
 import type { NeedsYouGrant, NeedsYouItem } from '../lib/needs-you.js';
 import type { BotWorld } from './runner-support.js';
+
+// The listing is wrapped, never replaced, so a test can count how often a pass reads the whole queue.
+vi.mock('../lib/channel-queue.js', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../lib/channel-queue.js')>();
+  return { ...actual, listQueueEntries: vi.fn(actual.listQueueEntries) };
+});
 
 afterEach(cleanupTemp);
 
@@ -688,5 +694,37 @@ describe('IO-27 the rewrite path skips what it cannot rewrite', () => {
     // One unreadable item must never stop the rewrites after it.
     expect(queueAnsweredPromptEdits({ stateRoot: made.stateRoot, identity: IDENTITY })).toEqual({ ok: true, value: 1 });
     expect(readQueueEntry(made.stateRoot, IDENTITY, promptEditKey('telegram', '81234562', second.id))).toMatchObject({ ok: true });
+  });
+});
+
+describe('IO-27 a rewrite pass lists the queue once', () => {
+  it('lists once for three answered prompts and not at all once their rewrites are queued', async () => {
+    const made = world();
+    const conversations = ['81234571', '81234572', '81234573'];
+    const asked: NeedsYouItem[] = [];
+    for (const conversation of conversations) {
+      const one = item(made, null);
+      asked.push(one);
+      const queued = enqueueChannel({ stateRoot: made.stateRoot, identity: IDENTITY, key: `send-io27-pass-${conversation}`, channel: 'telegram', conversationId: conversation, text: 'Which channel?', itemId: one.id });
+      if (!queued.ok) throw new Error(queued.reason);
+      await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    await drainQueue({ stateRoot: made.stateRoot, identity: IDENTITY, transports: { telegram: fakeTransport() } });
+    asked.forEach((one, index) => {
+      prompt(made, one.id, 'telegram', conversations[index]);
+      const answered = writeNeedsYouItem(made.stateRoot, { ...one, answer: { text: 'YES', answeredAt: new Date().toISOString(), by: 'ada', surface: 'terminal' } });
+      if (!answered.ok) throw new Error(answered.reason);
+    });
+
+    // Every queue file is read on each listing and the files are never pruned, so a pass pays for one listing at most.
+    const listing = vi.mocked(listQueueEntries);
+    listing.mockClear();
+    expect(queueAnsweredPromptEdits({ stateRoot: made.stateRoot, identity: IDENTITY })).toEqual({ ok: true, value: 3 });
+    expect(listing).toHaveBeenCalledTimes(1);
+
+    // Once each rewrite is queued, a later pass finds every edit entry on disk and reads no queue at all.
+    listing.mockClear();
+    expect(queueAnsweredPromptEdits({ stateRoot: made.stateRoot, identity: IDENTITY })).toEqual({ ok: true, value: 0 });
+    expect(listing).toHaveBeenCalledTimes(0);
   });
 });
