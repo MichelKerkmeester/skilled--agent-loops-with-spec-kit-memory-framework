@@ -45,7 +45,7 @@ launchd installer     installer ──▶ plist-render, label, cron-translator, 
 status index          status ──▶ status-index, launchctl-print, installer
 ```
 
-Allowed direction: a contracts module imports no `lib/` module outside its own group, and `repo-config.ts` imports no sibling at all. Every other group may import the contracts group, and the arrows show its main edges beyond that. No module imports the CLI under `../../../../bin/` or the checker under `../../scripts/`.
+Allowed direction: a contracts module imports no `lib/` module outside its own group, and `repo-config.ts` imports no sibling at all. One edge is allowed past that rule: a contracts module may import `request-record.ts`, whose only sibling imports are `repo-config.ts` and `state-root.ts`, so the edge closes no cycle. `definition.ts` reads its event-field pattern from it, and `needs-you.ts` builds with it the resume request a standing grant queues (`definition.ts:19`, `needs-you.ts:21`). Every other group may import the contracts group, and the arrows show its main edges beyond that. No module imports the CLI under `../../../../bin/` or the checker under `../../scripts/`.
 
 ---
 
