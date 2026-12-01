@@ -623,6 +623,22 @@ describe('IO-13 channel list shows each listener', () => {
     expect(disabled.stderr).toContain('bots: no listen:telegram job is installed; run bots schedule install listen:telegram');
     expect(disabled.stderr).not.toContain('no bot listen:telegram');
   }, 120_000);
+
+  it('routes enable and disable of a daemon or tunnel id to its job, and names the install when none is installed', () => {
+    const world = temporaryStateRoot();
+
+    for (const id of ['daemon:signal', 'tunnel:whatsapp']) {
+      const enabled = runBots(world, ['enable', id]);
+      expect(enabled.status).toBe(4);
+      expect(enabled.stderr).toContain(`bots: no ${id} job is installed; run bots schedule install ${id}`);
+      expect(enabled.stderr).not.toContain(`no bot ${id}`);
+
+      const disabled = runBots(world, ['disable', id]);
+      expect(disabled.status).toBe(4);
+      expect(disabled.stderr).toContain(`bots: no ${id} job is installed; run bots schedule install ${id}`);
+      expect(disabled.stderr).not.toContain(`no bot ${id}`);
+    }
+  }, 120_000);
 });
 
 describe('IO-10 channel list counts the prompts a chat holds', () => {

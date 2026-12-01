@@ -6,7 +6,7 @@
 // the block and its channel form.
 
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -20,6 +20,7 @@ import {
   failedText,
   humanMessage,
   listBots,
+  listConversations,
   needsYouText,
   parseAddress,
   prepareHumanMessage,
@@ -503,5 +504,144 @@ describe('adversarial appends', () => {
     const read = readConversation(path);
     expect(read.messages).toHaveLength(50);
     expect(read.skippedLines).toBe(0);
+  });
+});
+
+describe('IO-33 conversation list', () => {
+  it('lists two named conversations with their last message time, newest first', () => {
+    const stateRoot = tempDir();
+    const alpha = conversationFile(stateRoot, 'acme/tool', 'alpha');
+    if (!alpha.ok) throw new Error(alpha.reason);
+    const beta = conversationFile(stateRoot, 'acme/tool', 'beta');
+    if (!beta.ok) throw new Error(beta.reason);
+
+    expect(
+      appendMessage(
+        alpha.value,
+        humanMessage({ id: 'msg-a1', conversationId: 'alpha', botId: 'hello', text: 'hi', by: 'ada', at: new Date('2026-11-25T21:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+    expect(
+      appendMessage(
+        alpha.value,
+        botMessage({ conversationId: 'alpha', botId: 'hello', runId: 'run-a1', requestId: 'req-a1', text: 'done', at: new Date('2026-11-25T21:05:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+    expect(
+      appendMessage(
+        beta.value,
+        humanMessage({ id: 'msg-b1', conversationId: 'beta', botId: 'hello', text: 'hi', by: 'ada', at: new Date('2026-11-25T22:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+
+    expect(listConversations(stateRoot, 'acme/tool', 'hello')).toEqual([
+      { conversationId: 'beta', lastMessageAt: '2026-11-25T22:00:00.000Z' },
+      { conversationId: 'alpha', lastMessageAt: '2026-11-25T21:05:00.000Z' },
+    ]);
+  });
+
+  it('reports the newest message by time, not the last line', () => {
+    const stateRoot = tempDir();
+    const alpha = conversationFile(stateRoot, 'acme/tool', 'alpha');
+    if (!alpha.ok) throw new Error(alpha.reason);
+    const beta = conversationFile(stateRoot, 'acme/tool', 'beta');
+    if (!beta.ok) throw new Error(beta.reason);
+
+    expect(
+      appendMessage(
+        alpha.value,
+        botMessage({ conversationId: 'alpha', botId: 'hello', runId: 'run-a1', requestId: 'req-a1', text: 'late', at: new Date('2026-11-25T22:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+    expect(
+      appendMessage(
+        alpha.value,
+        botMessage({ conversationId: 'alpha', botId: 'hello', runId: 'run-a2', requestId: 'req-a2', text: 'early', at: new Date('2026-11-25T20:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+    expect(
+      appendMessage(
+        beta.value,
+        botMessage({ conversationId: 'beta', botId: 'hello', runId: 'run-b1', requestId: 'req-b1', text: 'middle', at: new Date('2026-11-25T21:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+
+    expect(listConversations(stateRoot, 'acme/tool', 'hello')).toEqual([
+      { conversationId: 'alpha', lastMessageAt: '2026-11-25T22:00:00.000Z' },
+      { conversationId: 'beta', lastMessageAt: '2026-11-25T21:00:00.000Z' },
+    ]);
+  });
+
+  it('breaks a tie in time by name', () => {
+    const stateRoot = tempDir();
+    const beta = conversationFile(stateRoot, 'acme/tool', 'b');
+    if (!beta.ok) throw new Error(beta.reason);
+    const alpha = conversationFile(stateRoot, 'acme/tool', 'a');
+    if (!alpha.ok) throw new Error(alpha.reason);
+
+    expect(
+      appendMessage(
+        beta.value,
+        humanMessage({ id: 'msg-b1', conversationId: 'b', botId: 'hello', text: 'hi', by: 'ada', at: new Date('2026-11-25T21:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+    expect(
+      appendMessage(
+        alpha.value,
+        humanMessage({ id: 'msg-a1', conversationId: 'a', botId: 'hello', text: 'hi', by: 'ada', at: new Date('2026-11-25T21:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+
+    // Both files hold one message at the same instant, so the name decides and the list is not in write order.
+    expect(listConversations(stateRoot, 'acme/tool', 'hello').map((summary) => summary.conversationId)).toEqual(['a', 'b']);
+  });
+
+  it('leaves out another bot\'s conversation and a file that is not a conversation', () => {
+    const stateRoot = tempDir();
+    const alpha = conversationFile(stateRoot, 'acme/tool', 'alpha');
+    if (!alpha.ok) throw new Error(alpha.reason);
+    const other = conversationFile(stateRoot, 'acme/tool', 'other');
+    if (!other.ok) throw new Error(other.reason);
+
+    expect(
+      appendMessage(
+        alpha.value,
+        humanMessage({ id: 'msg-a1', conversationId: 'alpha', botId: 'hello', text: 'hi', by: 'ada', at: new Date('2026-11-25T20:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+    expect(
+      appendMessage(
+        other.value,
+        humanMessage({ id: 'msg-o1', conversationId: 'other', botId: 'digest', text: 'hi', by: 'ada', at: new Date('2026-11-25T20:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+    writeFileSync(join(dirname(alpha.value), 'notes.txt'), 'not a conversation\n');
+
+    expect(listConversations(stateRoot, 'acme/tool', 'hello').map((summary) => summary.conversationId)).toEqual(['alpha']);
+  });
+
+  it('leaves out a file whose name is not a safe name', () => {
+    const stateRoot = tempDir();
+    const good = conversationFile(stateRoot, 'acme/tool', 'good');
+    if (!good.ok) throw new Error(good.reason);
+
+    expect(
+      appendMessage(
+        good.value,
+        humanMessage({ id: 'msg-g1', conversationId: 'good', botId: 'hello', text: 'hi', by: 'ada', at: new Date('2026-11-25T20:00:00.000Z') }),
+      ).ok,
+    ).toBe(true);
+    // The line is valid and names the bot, so only the file name keeps it out of the list.
+    const line = humanMessage({ id: 'msg-x1', conversationId: 'bad-name', botId: 'hello', text: 'hi', by: 'ada', at: new Date('2026-11-25T20:00:00.000Z') });
+    writeFileSync(join(dirname(good.value), 'bad name.jsonl'), `${JSON.stringify(line)}\n`);
+
+    expect(listConversations(stateRoot, 'acme/tool', 'hello').map((summary) => summary.conversationId)).toEqual(['good']);
+  });
+
+  it('a missing folder lists nothing and creates nothing', () => {
+    const dir = tempDir();
+    const stateRoot = join(dir, 'never-created');
+    expect(listConversations(stateRoot, 'acme/tool', 'hello')).toEqual([]);
+    expect(existsSync(join(stateRoot))).toBe(false);
   });
 });

@@ -66,33 +66,65 @@ pub const SHELL_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Main,
+        key: KeyMatch::Exact(Key::Char('/')),
+        when: &[],
+        action: Action::OpenPalette,
+        label: "/ commands",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Main,
         key: KeyMatch::Exact(Key::Ctrl('p')),
         when: &[],
         action: Action::OpenPalette,
-        label: "Ctrl+P/? commands",
-        line: FooterLine::Two,
+        label: "Ctrl+P commands",
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Main,
         key: KeyMatch::Exact(Key::Char('?')),
         when: &[],
-        action: Action::OpenPalette,
-        label: "Ctrl+P/? commands",
+        action: Action::OpenHelp,
+        label: "? help",
         line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Main,
+        key: KeyMatch::Exact(Key::Char('r')),
+        when: &[],
+        action: Action::Refresh,
+        label: "r refresh",
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Main,
         key: KeyMatch::Exact(Key::Ctrl('c')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlC),
         label: "Ctrl+C exit",
         line: FooterLine::Two,
     },
     Row {
         context: Context::Main,
+        key: KeyMatch::Exact(Key::Ctrl('l')),
+        when: &[],
+        action: Action::Redraw,
+        label: "Ctrl+L redraw",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Main,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Main,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
         line: FooterLine::Two,
     },
@@ -146,40 +178,72 @@ pub const SHELL_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Inbox,
+        key: KeyMatch::Exact(Key::Char('/')),
+        when: &[],
+        action: Action::OpenPalette,
+        label: "/ commands",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Inbox,
         key: KeyMatch::Exact(Key::Ctrl('p')),
         when: &[],
         action: Action::OpenPalette,
-        label: "Ctrl+P/? commands",
-        line: FooterLine::Two,
+        label: "Ctrl+P commands",
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Inbox,
         key: KeyMatch::Exact(Key::Char('?')),
         when: &[],
-        action: Action::OpenPalette,
-        label: "Ctrl+P/? commands",
+        action: Action::OpenHelp,
+        label: "? help",
         line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Inbox,
+        key: KeyMatch::Exact(Key::Char('r')),
+        when: &[],
+        action: Action::Refresh,
+        label: "r refresh",
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Inbox,
         key: KeyMatch::Exact(Key::Ctrl('c')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlC),
         label: "Ctrl+C exit",
         line: FooterLine::Two,
     },
     Row {
         context: Context::Inbox,
+        key: KeyMatch::Exact(Key::Ctrl('l')),
+        when: &[],
+        action: Action::Redraw,
+        label: "Ctrl+L redraw",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Inbox,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Inbox,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
         line: FooterLine::Two,
     },
     Row {
         context: Context::Palette,
         key: KeyMatch::Exact(Key::Up),
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::PaletteUp,
         label: "↑↓ select",
         line: FooterLine::One,
@@ -187,7 +251,7 @@ pub const SHELL_ROWS: &[Row] = &[
     Row {
         context: Context::Palette,
         key: KeyMatch::Exact(Key::Down),
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::PaletteDown,
         label: "↑↓ select",
         line: FooterLine::One,
@@ -195,7 +259,7 @@ pub const SHELL_ROWS: &[Row] = &[
     Row {
         context: Context::Palette,
         key: KeyMatch::Printable,
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::PaletteType(' '),
         label: "type to filter",
         line: FooterLine::One,
@@ -203,7 +267,7 @@ pub const SHELL_ROWS: &[Row] = &[
     Row {
         context: Context::Palette,
         key: KeyMatch::Exact(Key::Backspace),
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::PaletteDelete,
         label: "Bksp delete",
         line: FooterLine::One,
@@ -211,7 +275,7 @@ pub const SHELL_ROWS: &[Row] = &[
     Row {
         context: Context::Palette,
         key: KeyMatch::Exact(Key::Enter),
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::PaletteRun,
         label: "Enter select",
         line: FooterLine::One,
@@ -219,10 +283,34 @@ pub const SHELL_ROWS: &[Row] = &[
     Row {
         context: Context::Palette,
         key: KeyMatch::Exact(Key::Esc),
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::Close,
         label: "Esc close",
         line: FooterLine::One,
+    },
+    Row {
+        context: Context::Palette,
+        key: KeyMatch::Exact(Key::Enter),
+        when: &[When::Confirming],
+        action: Action::PaletteConfirm,
+        label: "Enter confirm",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Palette,
+        key: KeyMatch::Exact(Key::Esc),
+        when: &[When::Confirming],
+        action: Action::PaletteBack,
+        label: "Esc back",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Palette,
+        key: KeyMatch::Exact(Key::Char('y')),
+        when: &[When::Confirming],
+        action: Action::PaletteConfirm,
+        label: "y run",
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Palette,
@@ -234,9 +322,105 @@ pub const SHELL_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Palette,
+        key: KeyMatch::Exact(Key::Ctrl('l')),
+        when: &[],
+        action: Action::Redraw,
+        label: "Ctrl+L redraw",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Palette,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Palette,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlD),
+        label: "Ctrl+D exit",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Up),
+        when: &[],
+        action: Action::HelpUp,
+        label: "↑↓ scroll",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Down),
+        when: &[],
+        action: Action::HelpDown,
+        label: "↑↓ scroll",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::PageUp),
+        when: &[],
+        action: Action::HelpPageUp,
+        label: "PgUp/PgDn page",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::PageDown),
+        when: &[],
+        action: Action::HelpPageDown,
+        label: "PgUp/PgDn page",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Char('?')),
+        when: &[],
+        action: Action::Close,
+        label: "Esc/? close",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Esc),
+        when: &[],
+        action: Action::Close,
+        label: "Esc/? close",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Ctrl('c')),
+        when: &[],
+        action: Action::Close,
+        label: "Ctrl+C close",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Ctrl('l')),
+        when: &[],
+        action: Action::Redraw,
+        label: "Ctrl+L redraw",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Help,
+        key: KeyMatch::Exact(Key::Ctrl('d')),
+        when: &[],
+        action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
         line: FooterLine::Two,
     },
@@ -257,7 +441,7 @@ pub const LIST_ROWS: &[Row] = &[
         key: KeyMatch::Exact(Key::Up),
         when: &[],
         action: Action::MoveUp,
-        label: "↑↓ select",
+        label: "↑↓ jk select",
         line: FooterLine::One,
     },
     Row {
@@ -265,7 +449,23 @@ pub const LIST_ROWS: &[Row] = &[
         key: KeyMatch::Exact(Key::Down),
         when: &[],
         action: Action::MoveDown,
-        label: "↑↓ select",
+        label: "↑↓ jk select",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::List,
+        key: KeyMatch::Exact(Key::Char('k')),
+        when: &[],
+        action: Action::MoveUp,
+        label: "↑↓ jk select",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::List,
+        key: KeyMatch::Exact(Key::Char('j')),
+        when: &[],
+        action: Action::MoveDown,
+        label: "↑↓ jk select",
         line: FooterLine::One,
     },
     Row {
@@ -291,6 +491,14 @@ pub const LIST_ROWS: &[Row] = &[
         action: Action::OpenItem,
         label: "Enter open",
         line: FooterLine::One,
+    },
+    Row {
+        context: Context::List,
+        key: KeyMatch::Exact(Key::Enter),
+        when: &[],
+        action: Action::Drill,
+        label: "Enter open",
+        line: FooterLine::Help,
     },
 ];
 
@@ -383,6 +591,38 @@ pub const OVERLAY_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Left),
+        when: &[When::Typing],
+        action: Action::CaretLeft,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Right),
+        when: &[When::Typing],
+        action: Action::CaretRight,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Home),
+        when: &[When::Typing],
+        action: Action::CaretHome,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::End),
+        when: &[When::Typing],
+        action: Action::CaretEnd,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Overlay,
         key: KeyMatch::Exact(Key::Enter),
         when: &[When::NotTyping, When::NotGone, When::NotSending],
         action: Action::PickRow,
@@ -415,9 +655,25 @@ pub const OVERLAY_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Ctrl('l')),
+        when: &[],
+        action: Action::Redraw,
+        label: "Ctrl+L redraw",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Overlay,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
         line: FooterLine::Two,
     },
@@ -523,6 +779,54 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('u')),
+        when: &[When::Typing],
+        action: Action::ChatClear,
+        label: "Ctrl+U clear",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('j')),
+        when: &[When::Typing],
+        action: Action::TypeChar('\n'),
+        label: "Ctrl+J new line",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Left),
+        when: &[When::Typing],
+        action: Action::CaretLeft,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Right),
+        when: &[When::Typing],
+        action: Action::CaretRight,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Home),
+        when: &[When::Typing],
+        action: Action::CaretHome,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::End),
+        when: &[When::Typing],
+        action: Action::CaretEnd,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::Ctrl('c')),
         when: &[When::Typing],
         action: Action::Close,
@@ -571,16 +875,32 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('l')),
+        when: &[],
+        action: Action::Redraw,
+        label: "Ctrl+L redraw",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
         line: FooterLine::Two,
     },
 ];
 
 /// The SHELL_ROWS rows that come before the chat rows: the main context's tab and palette keys, ahead of its two quit keys.
-const SHELL_SPLIT: usize = 8;
+const SHELL_SPLIT: usize = 10;
 
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
@@ -597,12 +917,14 @@ pub enum Context {
     List,
     /// The decision or choice overlay.
     Overlay,
-    /// The command palette.
+    /// The command menu.
     Palette,
     /// The too-small screen.
     TooSmall,
     /// The chat pane's text entry and bot picker, on the chat tab.
     Chat,
+    /// The help panel, open.
+    Help,
 }
 
 /// A key after the event source maps it.
@@ -624,6 +946,14 @@ pub enum Key {
     Up,
     /// The Down arrow.
     Down,
+    /// The Left arrow.
+    Left,
+    /// The Right arrow.
+    Right,
+    /// The Home key.
+    Home,
+    /// The End key.
+    End,
     /// The Page Up key.
     PageUp,
     /// The Page Down key.
@@ -664,6 +994,10 @@ pub enum When {
     ChatTab,
     /// The chat pane's bot picker is open.
     Picking,
+    /// The menu's confirm line is drawn.
+    Confirming,
+    /// The menu's confirm line is not drawn.
+    NotConfirming,
 }
 
 /// The footer line a label lands on.
@@ -673,6 +1007,8 @@ pub enum FooterLine {
     One,
     /// The second footer line.
     Two,
+    /// Listed in help only, never drawn on a footer line.
+    Help,
 }
 
 /// One row of the key map.
@@ -690,6 +1026,25 @@ pub struct Row {
     pub label: &'static str,
     /// Where the footer draws it.
     pub line: FooterLine,
+}
+
+/// The two keys that leave the screen, the ones the exit hint names.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ExitKey {
+    /// Ctrl+C, the exit key of the main and inbox contexts.
+    CtrlC,
+    /// Ctrl+D, the exit key of every context but the too-small screen.
+    CtrlD,
+}
+
+impl ExitKey {
+    /// The key's name as the hint writes it.
+    pub fn name(self) -> &'static str {
+        match self {
+            ExitKey::CtrlC => "Ctrl+C",
+            ExitKey::CtrlD => "Ctrl+D",
+        }
+    }
 }
 
 /// What a key row does.
@@ -711,8 +1066,26 @@ pub enum Action {
     PageDown,
     /// Open the selected inbox item.
     OpenItem,
-    /// Open the command palette.
+    /// Read the visible tab again now.
+    Refresh,
+    /// Clear the terminal and draw the whole frame again, changing no state.
+    Redraw,
+    /// Suspend the screen to the shell.
+    Suspend,
+    /// Drill into the selected Activity or Routines row.
+    Drill,
+    /// Open the command menu.
     OpenPalette,
+    /// Open the help panel.
+    OpenHelp,
+    /// Scroll the help panel up one row.
+    HelpUp,
+    /// Scroll the help panel down one row.
+    HelpDown,
+    /// Scroll the help panel up one page.
+    HelpPageUp,
+    /// Scroll the help panel down one page.
+    HelpPageDown,
     /// Move the palette selection up one entry.
     PaletteUp,
     /// Move the palette selection down one entry.
@@ -723,6 +1096,10 @@ pub enum Action {
     PaletteDelete,
     /// Run the selected palette entry.
     PaletteRun,
+    /// Send the command the menu's confirm line names.
+    PaletteConfirm,
+    /// Leave the menu's confirm line for the list, sending nothing.
+    PaletteBack,
     /// Close the overlay or the palette.
     Close,
     /// Start typing a line in the overlay.
@@ -739,6 +1116,14 @@ pub enum Action {
     TypeChar(char),
     /// Delete the last character of the typed line.
     DeleteChar,
+    /// Move the typing caret one character left.
+    CaretLeft,
+    /// Move the typing caret one character right.
+    CaretRight,
+    /// Move the typing caret to the start of its line.
+    CaretHome,
+    /// Move the typing caret to the end of its line.
+    CaretEnd,
     /// Send the typed line.
     SendText,
     /// Open the chat pane's bot picker.
@@ -749,6 +1134,10 @@ pub enum Action {
     ChatHistoryUp,
     /// Put the next sent line, or the kept draft, in the chat draft.
     ChatHistoryDown,
+    /// Empty the chat draft, keeping a non-blank one as the newest history line.
+    ChatClear,
+    /// Press an exit key: the first press draws the hint, a second one quits.
+    Exit(ExitKey),
     /// Leave the screen.
     Quit,
 }
@@ -770,6 +1159,8 @@ pub struct Cond {
     pub chat_tab: bool,
     /// The chat pane's bot picker is open.
     pub picking: bool,
+    /// The menu's confirm line is drawn.
+    pub confirming: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -843,13 +1234,13 @@ pub fn row_holds(row: &Row, cond: &Cond) -> bool {
     row.when.iter().all(|when| when_holds(*when, cond))
 }
 
-/// The order a footer line keeps a label in: the exit key first, the palette key next, the other ways out, then the rest.
+/// The order a footer line keeps a label in: the exit key first, the help key next, the other ways out, then the rest.
 pub fn label_priority(row: &Row) -> u8 {
     match row.label {
         "Ctrl+D exit" => 1,
-        "Ctrl+P/? commands" | "? help" => 2,
+        "? help" => 2,
         _ => match row.action {
-            Action::Close | Action::Quit => 3,
+            Action::PaletteBack | Action::Close | Action::Quit | Action::Exit(_) => 3,
             _ => 4,
         },
     }
@@ -909,6 +1300,8 @@ fn when_holds(when: When, cond: &Cond) -> bool {
         When::NotSending => !cond.sending,
         When::ChatTab => cond.chat_tab,
         When::Picking => cond.picking,
+        When::Confirming => cond.confirming,
+        When::NotConfirming => !cond.confirming,
     }
 }
 
@@ -1220,7 +1613,7 @@ mod tests {
         assert!(row_holds(&open, &Cond::default()));
     }
 
-    /// Every row carries a label, and the shell's rows stay inside the four shell contexts.
+    /// Every row carries a label, and the shell's rows stay inside the five shell contexts.
     #[test]
     fn every_row_has_a_label() {
         for row in rows() {
@@ -1233,12 +1626,16 @@ mod tests {
             assert!(
                 matches!(
                     context,
-                    Context::Main | Context::Inbox | Context::Palette | Context::TooSmall
+                    Context::Main
+                        | Context::Inbox
+                        | Context::Palette
+                        | Context::TooSmall
+                        | Context::Help
                 ),
                 "shell row {key:?} sits in {context:?}"
             );
         }
-        assert_eq!(SHELL_ROWS.len(), 29);
+        assert_eq!(SHELL_ROWS.len(), 52);
     }
 
     /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.
@@ -1297,9 +1694,9 @@ mod tests {
         );
     }
 
-    /// Ctrl+P and the question mark open the palette from the main, the inbox and the chat stacks.
+    /// Ctrl+P opens the palette from the main, the inbox and the chat stacks, and the question mark opens help there.
     #[test]
-    fn ctrl_p_opens_palette() {
+    fn ctrl_p_opens_palette_and_question_mark_opens_help() {
         let cond = Cond::default();
         let stacks: [&[Context]; 3] = [
             &[Context::Main, Context::List],
@@ -1313,38 +1710,44 @@ mod tests {
             );
             assert_eq!(
                 resolve(stack, &Key::Char('?'), &cond),
-                Some(Action::OpenPalette)
+                Some(Action::OpenHelp)
             );
         }
     }
 
-    /// Ctrl+D quits from every context the shell binds, the too-small screen included.
+    /// Ctrl+D asks to leave from every context the shell binds, and only the too-small screen leaves on one press.
     #[test]
     fn ctrl_d_quits() {
         let cond = Cond::default();
-        let stacks: [&[Context]; 5] = [
+        let stacks: [&[Context]; 4] = [
             &[Context::Main],
             &[Context::Main, Context::List],
             &[Context::Inbox, Context::List],
             &[Context::Palette],
-            &[Context::TooSmall],
         ];
         for stack in stacks {
-            assert_eq!(resolve(stack, &Key::Ctrl('d'), &cond), Some(Action::Quit));
+            assert_eq!(
+                resolve(stack, &Key::Ctrl('d'), &cond),
+                Some(Action::Exit(ExitKey::CtrlD))
+            );
         }
+        assert_eq!(
+            resolve(&[Context::TooSmall], &Key::Ctrl('d'), &cond),
+            Some(Action::Quit)
+        );
     }
 
-    /// Ctrl+C quits outside the palette, closes the palette, and is unbound on the too-small screen.
+    /// Ctrl+C asks to leave outside the palette, closes the palette, and is unbound on the too-small screen.
     #[test]
     fn ctrl_c_quits_and_emits_no_answer() {
         let cond = Cond::default();
         assert_eq!(
             resolve(&[Context::Main, Context::List], &Key::Ctrl('c'), &cond),
-            Some(Action::Quit)
+            Some(Action::Exit(ExitKey::CtrlC))
         );
         assert_eq!(
             resolve(&[Context::Inbox, Context::List], &Key::Ctrl('c'), &cond),
-            Some(Action::Quit)
+            Some(Action::Exit(ExitKey::CtrlC))
         );
         assert_eq!(
             resolve(&[Context::Palette], &Key::Ctrl('c'), &cond),
@@ -1357,6 +1760,8 @@ mod tests {
             size: crate::state::Size { cols: 80, rows: 24 },
             ..crate::state::State::default()
         };
+        let effects = crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('c')));
+        assert!(effects.is_empty());
         let effects = crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('c')));
         assert_eq!(effects, vec![crate::state::Effect::Quit { code: 0 }]);
         assert!(!effects
@@ -1395,10 +1800,18 @@ mod tests {
         // A 0x0 size is the too-small context, where only Ctrl+D is bound, so the size is set here.
         let mut state = crate::state::State {
             size: crate::state::Size { cols: 80, rows: 24 },
+            active_tab: Tab::Routines,
             ..crate::state::State::default()
         };
+        // A landed routine names the bot its five verbs act on, so the menu holds more than two entries.
+        state.routines.rows = vec![crate::model::Routine {
+            bot_id: crate::state::BotId("digest".to_string()),
+            ..crate::model::Routine::default()
+        }];
+        state.routines_view.selected = Some(crate::state::BotId("digest".to_string()));
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
         let count = crate::state::palette_listed(&state).len();
+        assert_eq!(count, 6);
 
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Down));
         let palette = state.palette.as_ref().expect("the palette is open");
@@ -1486,7 +1899,7 @@ mod tests {
                 &Key::Enter,
                 &Cond::default()
             ),
-            None
+            Some(Action::Drill)
         );
 
         assert_eq!(
@@ -1494,7 +1907,7 @@ mod tests {
             [
                 "Alt+1..4 tabs",
                 "[ ] cycle",
-                "↑↓ select",
+                "↑↓ jk select",
                 "PgUp/PgDn page",
                 "Enter open"
             ]
@@ -1503,13 +1916,23 @@ mod tests {
         state.active_tab = Tab::Activity;
         assert_eq!(
             crate::view::footer::labels(&state, FooterLine::One),
-            ["Alt+1..4 tabs", "[ ] cycle", "↑↓ select", "PgUp/PgDn page"]
+            [
+                "Alt+1..4 tabs",
+                "[ ] cycle",
+                "↑↓ jk select",
+                "PgUp/PgDn page"
+            ]
         );
 
         state.active_tab = Tab::Routines;
         assert_eq!(
             crate::view::footer::labels(&state, FooterLine::One),
-            ["Alt+1..4 tabs", "[ ] cycle", "↑↓ select", "PgUp/PgDn page"]
+            [
+                "Alt+1..4 tabs",
+                "[ ] cycle",
+                "↑↓ jk select",
+                "PgUp/PgDn page"
+            ]
         );
 
         state.active_tab = Tab::Chat;
@@ -1543,7 +1966,7 @@ mod tests {
     /// Every overlay row binds in the overlay context and carries a label the footer can draw.
     #[test]
     fn overlay_bindings_carry_labels() {
-        assert_eq!(OVERLAY_ROWS.len(), 15);
+        assert_eq!(OVERLAY_ROWS.len(), 21);
         for row in OVERLAY_ROWS {
             let key = row.key;
             assert_eq!(row.context, Context::Overlay, "row {key:?}");
@@ -1576,9 +1999,15 @@ mod tests {
                 "Enter send",
                 "Bksp delete",
                 "Esc close",
+                "←→ Home End move",
+                "←→ Home End move",
+                "←→ Home End move",
+                "←→ Home End move",
                 "PgUp/PgDn page",
                 "PgUp/PgDn page",
                 "Ctrl+C close",
+                "Ctrl+L redraw",
+                "Ctrl+Z suspend",
                 "Ctrl+D exit"
             ]
         );
@@ -1623,7 +2052,7 @@ mod tests {
         );
         assert_eq!(
             resolve(&stack, &Key::Ctrl('d'), &shortcut),
-            Some(Action::Quit)
+            Some(Action::Exit(ExitKey::CtrlD))
         );
 
         let options = Cond {
@@ -1669,14 +2098,14 @@ mod tests {
         assert_eq!(SHELL_ROWS[SHELL_SPLIT - 1].context, Context::Main);
         assert_eq!(
             SHELL_ROWS[SHELL_SPLIT - 1].key,
-            KeyMatch::Exact(Key::Char('?'))
+            KeyMatch::Exact(Key::Char('r'))
         );
     }
 
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
-    fn chat_rows_hold_nineteen_rows() {
-        assert_eq!(CHAT_ROWS.len(), 19);
+    fn chat_rows_hold_twenty_seven_rows() {
+        assert_eq!(CHAT_ROWS.len(), 27);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -1689,7 +2118,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            13
+            21
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS
