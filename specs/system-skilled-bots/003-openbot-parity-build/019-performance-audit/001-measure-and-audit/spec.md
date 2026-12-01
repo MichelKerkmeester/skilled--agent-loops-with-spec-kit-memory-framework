@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 19.1: measure-and-audit"
-description: "A measurement harness and a baseline of RAM and CPU over four surfaces, then one expansive /deep:research:auto fan-out of thirteen iterations, twelve on Vibe deepseek-flash at max and one on Fable 5.2 high through cli-claude-code, that ranks RAM and CPU improvements by value and cost, each with evidence and a plan seed. Nothing in the product changes."
+description: "A measurement harness and a baseline of RAM and CPU over four surfaces, then one /deep:research:auto fan-out of thirteen iterations, twelve on Vibe deepseek-flash at max and one on Fable 5.2 high through cli-claude-code, that ranks RAM and CPU improvements by value and cost, each with evidence and a plan seed. Nothing in the product changes."
 trigger_phrases:
   - "performance audit"
   - "measure and audit"
@@ -91,7 +91,7 @@ No baseline and no research exist yet.
 - Run every minimum case at three runs or more into `scratch/baseline.md`, one row per case and metric with its median, the 11-character head sha and the load.
 - Re-check the dead-tty residual with case `ui-dead-tty`: the pty master closed with no SIGHUP, seconds until exit and CPU in the 30 s after.
 - Measure the two-drain chain case with case `chain-file`, its own duration and its `afterEach(cleanupTemp)` hook duration, and find why the cleanup waits under load [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/support.ts:25].
-- Run the one command in `plan.md` section 3: an expansive fan-out with two lineages, `vibe` on `cli-mistral-vibe` with model `deepseek-flash` at its fixed max for 12 iterations and `fable` on `cli-claude-code` with model `claude-fable-5-2` at effort `high` for 1 iteration, stop policy `max-iterations`, concurrency 2.
+- Run the one command in `plan.md` section 3: a fan-out at the default depth mode with two lineages, `vibe` on `cli-mistral-vibe` with model `deepseek-flash` at its fixed max for 12 iterations and `fable` on `cli-claude-code` with model `claude-fable-5-2` at effort `high` for 1 iteration, stop policy `max-iterations`, concurrency 2.
 - Rank every opportunity by value against cost in one table in `research/research.md`, with ids `PF-01` upward.
 
 ### Out of Scope
@@ -131,7 +131,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-002 | The harness never touches the host: it names no `launchctl`, `brew`, `/usr/bin/security`, URL or `LaunchAgents`, and every record in `scratch/baseline.jsonl` has a `stateRoot` under `os.tmpdir()`. |
 | REQ-003 | `scratch/baseline.md` has at least one row per surface and every row records its median over three runs or more, the 11-character head sha and the load. |
 | REQ-004 | The baseline holds every minimum case, `ui-dead-tty` among them: `cli-help`, `cli-status-json`, `cli-drain-empty`, `bot-run-stub`, `queue-drain-10`, `soak-intake-idle`, `soak-listener-idle`, `ui-idle`, `ui-inbox-large`, `ui-redraw`, `ui-dead-tty`, `npm-suite`, `cargo-suite` and `chain-file`. |
-| REQ-005 | The run is the one command in `plan.md` section 3, so its root config records stop policy `max-iterations`, depth mode `expansive` and the two-lineage matrix, and `implementation-summary.md` holds one Dispatches row per lineage. |
+| REQ-005 | The run is the one command in `plan.md` section 3, so its root config records stop policy `max-iterations`, depth mode `default` and the two-lineage matrix, and `implementation-summary.md` holds one Dispatches row per lineage. |
 | REQ-006 | The run records exactly thirteen iterations: the merged registry reads 13, the `fable` lineage's own registry reads 1 and thirteen iteration files sit across the lineages. |
 | REQ-007 | `research/research.md` holds one ranked table under the header row `\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|` with ids `PF-01` upward, every row filled. |
 | REQ-008 | Every row has an Area of runtime, jobs, screen or suites, a Value of High, Medium or Low, a Cost of S, M or L and at least one citation or baseline case in its Evidence cell. |

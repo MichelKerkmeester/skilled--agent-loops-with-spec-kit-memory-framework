@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 19.1: measure-and-audit"
-description: "Writes a measurement harness and a baseline of RAM and CPU over four surfaces, then runs one expansive /deep:research:auto fan-out of thirteen iterations, twelve on Vibe deepseek-flash at max and one on Fable 5.2 high through cli-claude-code, and synthesizes a ranked research.md of PF rows with evidence and plan seeds. Nothing in the product changes."
+description: "Writes a measurement harness and a baseline of RAM and CPU over four surfaces, then runs one /deep:research:auto fan-out of thirteen iterations, twelve on Vibe deepseek-flash at max and one on Fable 5.2 high through cli-claude-code, and synthesizes a ranked research.md of PF rows with evidence and plan seeds. Nothing in the product changes."
 trigger_phrases:
   - "performance audit plan"
   - "measure and audit plan"
@@ -22,12 +22,12 @@ contextType: "general"
 | Aspect | Value |
 |--------|-------|
 | **Language/Stack** | A Node ESM harness with no dependency outside Node, Markdown and JSONL state from the deep-research workflow |
-| **Framework** | `/deep:research:auto` from system-deep-loop, expansive two-lineage fan-out |
+| **Framework** | `/deep:research:auto` from system-deep-loop, two-lineage fan-out at the default depth mode |
 | **Storage** | `scratch/` for the harness and the baseline, `research/` for the run |
 | **Testing** | `validate.sh --strict`, `node -e` reads of the config and the registries, `rg -c` counts on `baseline.md` and `research.md` |
 
 ### Overview
-This phase measures first and researches second. The harness in `scratch/harness/` runs every minimum case at three runs or more over the four surfaces and renders `scratch/baseline.md`, then one expansive fan-out of thirteen iterations reads that baseline and the code, two lineages in parallel: `vibe` on Vibe deepseek-flash at max for 12 and `fable` on Fable 5.2 at high through `cli-claude-code` for 1. The proof is the baseline rows and the run's own state: the merged registry reads 13 iterations, the Fable lineage's own reads 1, and the ranked table the acceptance rows count.
+This phase measures first and researches second. The harness in `scratch/harness/` runs every minimum case at three runs or more over the four surfaces and renders `scratch/baseline.md`, then one fan-out of thirteen iterations reads that baseline and the code, two lineages in parallel: `vibe` on Vibe deepseek-flash at max for 12 and `fable` on Fable 5.2 at high through `cli-claude-code` for 1. The proof is the baseline rows and the run's own state: the merged registry reads 13 iterations, the Fable lineage's own reads 1, and the ranked table the acceptance rows count.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -52,18 +52,18 @@ This phase measures first and researches second. The harness in `scratch/harness
 ## 3. ARCHITECTURE
 
 ### Pattern
-Measure, then a two-lineage expansive fan-out
+Measure, then a two-lineage fan-out
 
 ### Key Components
 - **The harness**: `scratch/harness/measure.mjs` and `scratch/harness/cases.json`, one case at a time, three runs or more, one JSON line per run and metric
-- **The `/deep:research:auto` workflow**: setup, the frontier seed, the fan-out spawn, the merge, synthesis, the spec write-back and the continuity save
+- **The `/deep:research:auto` workflow**: setup, the fan-out spawn, the merge, synthesis, the spec write-back and the continuity save
 - **The fan-out runner**: starts each lineage as its own CLI process in `research/lineages/<label>/`, writes the child-dispatch preamble and the write fence into each lineage prompt, retries a failed lineage on the same executor
 - **The `vibe` lineage**: Vibe print mode on `deepseek-flash`, whose roster row fixes thinking at max, `--auto-approve`
 - **The `fable` lineage**: `claude -p` on `claude-fable-5-2` at `high` with `bypassPermissions`, Claude Code's own tools, web search among them
 - **The merge**: writes the merged `research/findings-registry.json` and `research/fanout-attribution.md`
 
 ### Data Flow
-The harness runs every case at three runs or more into `scratch/baseline.jsonl` and renders `scratch/baseline.md`. The run then reads that baseline and the code, seeds the frontier, spawns both lineages, merges them and compiles `research/research.md`.
+The harness runs every case at three runs or more into `scratch/baseline.jsonl` and renders `scratch/baseline.md`. The run then reads that baseline and the code, spawns both lineages, merges them and compiles `research/research.md`.
 
 ### The harness
 
@@ -98,7 +98,7 @@ The release binary for the screen cases is built once by T005 through the suite 
 Run this one command from the repository root of a checkout of `system-skilled-bots`, from the top orchestrator's Claude Code session, after T013 writes the baseline. It is the plan-named workflow, so no other path replaces it.
 
 ```text
-/deep:research:auto "Audit RAM and CPU use across four surfaces of skilled bots and rank improvement opportunities. Surface runtime: the bots CLI startup in .skilled/bin/bots.cjs and the drain, the runner, status and the request queue in .skilled/skills/system-skilled-bots/runtime/lib, for cold-start time, peak RSS and CPU per command and per bot run. Surface jobs: the launchd jobs that stay up, the drain job, the event intake listener, the channel listeners and the Signal daemon and tunnel jobs the installer renders, for idle CPU, wake-ups, memory growth and leaks. Surface screen: the bots-ui crate in .skilled/crates/bots-tui, for idle CPU, the 100 ms poll interval, redraw cost, memory with large inboxes and hang-up and orphan behaviour. Surface suites: the runtime npm suite and the crate cargo suite, for per-file cost, parallelism and the timeouts load causes. Find why the afterEach cleanupTemp hook of the two-drain chain case in chain.vitest.ts waits past its 10 s hook timeout under load. Read the measured baseline in specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md and the code, and use web search for the known costs of crossterm, ratatui, tsx, vitest and better-sqlite3. Run no full test suite, no soak and no measurement, and call no launchctl, brew, keychain or network service. Change no product file. Cite every product claim as [SOURCE: path:line], every web claim with its URL and every number with its baseline case id. No recommendation may let a bot start, queue, schedule or answer another bot, and none may add a desktop app, a research skip list or a browser computer per bot. In research.md Recommendations, give one table whose header row is exactly | ID | Opportunity | Area | Value | Cost | Evidence | Plan seed | with ids PF-01 upward in rank order of value against cost, Area as runtime, jobs, screen or suites, Value as High, Medium or Low, Cost as S, M or L, at least one citation in every Evidence cell and in every Plan seed cell a phase-shaped seed that names the scope, the files it touches, the baseline case that proves it and its first acceptance check." --spec-folder=specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit --depth-mode=expansive --stop-policy=max-iterations --executor=cli-mistral-vibe --model=deepseek-flash --iters=12 --label=vibe --executor=cli-claude-code --model=claude-fable-5-2 --reasoning-effort=high --sandbox-mode=danger-full-access --iters=1 --label=fable --concurrency=2
+/deep:research:auto "Audit RAM and CPU use across four surfaces of skilled bots and rank improvement opportunities. Surface runtime: the bots CLI startup in .skilled/bin/bots.cjs and the drain, the runner, status and the request queue in .skilled/skills/system-skilled-bots/runtime/lib, for cold-start time, peak RSS and CPU per command and per bot run. Surface jobs: the launchd jobs that stay up, the drain job, the event intake listener, the channel listeners and the Signal daemon and tunnel jobs the installer renders, for idle CPU, wake-ups, memory growth and leaks. Surface screen: the bots-ui crate in .skilled/crates/bots-tui, for idle CPU, the 100 ms poll interval, redraw cost, memory with large inboxes and hang-up and orphan behaviour. Surface suites: the runtime npm suite and the crate cargo suite, for per-file cost, parallelism and the timeouts load causes. Give each of the four surfaces at least two iterations. Find why the afterEach cleanupTemp hook of the two-drain chain case in chain.vitest.ts waits past its 10 s hook timeout under load. Read the measured baseline in specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md and the code, and use web search for the known costs of crossterm, ratatui, tsx, vitest and better-sqlite3. Run no full test suite, no soak and no measurement, and call no launchctl, brew, keychain or network service. Change no product file. Cite every product claim as [SOURCE: path:line], every web claim with its URL and every number with its baseline case id. No recommendation may let a bot start, queue, schedule or answer another bot, and none may add a desktop app, a research skip list or a browser computer per bot. In research.md Recommendations, give one table whose header row is exactly | ID | Opportunity | Area | Value | Cost | Evidence | Plan seed | with ids PF-01 upward in rank order of value against cost, Area as exactly one of the tokens runtime, jobs, screen or suites, Value as High, Medium or Low, Cost as S, M or L, at least one citation in every Evidence cell and in every Plan seed cell a phase-shaped seed that names the scope, the files it touches, the baseline case that proves it and its first acceptance check." --spec-folder=specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit --stop-policy=max-iterations --executor=cli-mistral-vibe --model=deepseek-flash --iters=12 --label=vibe --executor=cli-claude-code --model=claude-fable-5-2 --reasoning-effort=high --sandbox-mode=danger-full-access --iters=1 --label=fable --concurrency=2
 ```
 
 The two `--executor` groups select fan-out, and every fan-out lineage needs a `cli-*` kind because a native lineage is refused [SOURCE: .skilled/commands/deep/assets/deep-research-presentation.txt:146].
@@ -113,7 +113,7 @@ The two `--executor` groups select fan-out, and every fan-out lineage needs a `c
 
 | Flag | Value | Why |
 |------|-------|-----|
-| `--depth-mode` | `expansive` | The operator's "expanded deep research mode". It seeds 3 to 6 depth-1 frontier nodes from the topic and deals them round-robin across the lineages [SOURCE: .skilled/commands/deep/assets/deep-research.yaml:388] |
+| `--depth-mode` | not passed, so `default` | Q054 names no depth mode. The default gives every lineage the whole topic, so the one Fable iteration and the twelve Vibe ones each see all four surfaces [SOURCE: .skilled/commands/deep/assets/deep-research.yaml:75]. Expansive would deal 3 to 6 frontier nodes round-robin, and a lineage whose share drains stops rather than work the others' questions [SOURCE: .skilled/commands/deep/assets/deep-research.yaml:1132] |
 | `--stop-policy` | `max-iterations` | Convergence is telemetry only, so each lineage runs every one of its iterations and must close with `maxIterationsReached` |
 | `--executor` groups | one per lineage | Each group's `--iters` is kept as given, so the split is exact: 12 on `vibe` and 1 on `fable`. No `--max-iterations` is passed, so no lineage takes a second budget |
 | `--reasoning-effort` | `high` on Fable, none on Vibe | Vibe has no effort flag, its row fixes max [SOURCE: .vibe/config.toml:20] |
@@ -198,7 +198,7 @@ The fan-out runner cannot swap a lineage's model mid-run. Its retries and its pe
 2. Archive before every re-run: `mkdir -p specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/research_archive && mv specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/research/lineages/<label> specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/research_archive/<label>-<UTC stamp>`, where `<label>` is the failed lineage's label. The merge reads every folder under `research/lineages/`, so a folder left there would add its partial count.
 3. Step one, the same model on Vibe. Re-run the same command unchanged, so the `vibe` lineage runs again on `cli-mistral-vibe --model=deepseek-flash`. This covers a transient failure.
 4. Step two, the LLM Gateway route. Only if step one fails as well or if the first failure was a Mistral quota or provider error, which a re-run on the same provider would meet again: archive the failed lineage again, then re-run with the Vibe group replaced by `--executor=cli-pi --model=deepseek-v4.1-flash-1017 --reasoning-effort=max --iters=12 --label=pi-fallback`, every other flag unchanged.
-5. In both steps the finished `fable` lineage keeps its label and executor, so the runner skips it as finished, and the merge and synthesis rerun over both lineages. A re-run does not seed the frontier twice: the seed step skips a store that already holds depth-1 nodes. The runner deals the root store's open depth-1 nodes round-robin over the labels in matrix order, so the re-run lineage takes the share the dropped one held.
+5. In both steps the finished `fable` lineage keeps its label and executor, so the runner skips it as finished, and the merge and synthesis rerun over both lineages. With no frontier, the re-run lineage takes the whole topic, as the dropped one did.
 6. Record each step under `### Lineage fallbacks` in `implementation-summary.md`, one row per step: `| Dropped lineage | Cause | Archived to | Fallback lineage | Model | Iterations |`.
 
 If the `fable` lineage fails, the same command is re-run unchanged after archiving it, so its rerun keeps `claude-fable-5-2`.
