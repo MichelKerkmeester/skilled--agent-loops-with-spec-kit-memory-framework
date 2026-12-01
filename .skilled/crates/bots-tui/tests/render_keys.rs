@@ -1665,3 +1665,50 @@ fn ui_26_j_in_a_chat_draft_is_text() {
     );
     assert_eq!(state.chat_view.mode, ChatMode::Typing);
 }
+
+/// Asserts one Ctrl+L asks for exactly one redraw and leaves every field of the state as it was.
+fn ctrl_l_redraws_and_holds(state: &mut State) {
+    let before = state.clone();
+    let effects = press(state, Key::Ctrl('l'));
+    assert_eq!(
+        effects,
+        vec![Effect::Redraw],
+        "Ctrl+L did not ask for exactly one redraw"
+    );
+    assert_eq!(*state, before, "Ctrl+L moved the state");
+}
+
+/// Ctrl+L in a chat draft, in the open command menu and behind the help panel redraws and moves nothing.
+#[test]
+fn ui_27_ctrl_l_in_a_draft_changes_no_state() {
+    let mut chat = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    chat.chat_view.bot = Some(BotId("hello".to_string()));
+    chat.chat_view.mode = ChatMode::Typing;
+    chat.chat_view.draft = "abc".to_string();
+    ctrl_l_redraws_and_holds(&mut chat);
+
+    let mut menu = shell(80, 24);
+    press(&mut menu, Key::Ctrl('p'));
+    assert!(menu.palette.is_some(), "the command menu did not open");
+    ctrl_l_redraws_and_holds(&mut menu);
+
+    let mut help = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
+    press(&mut help, Key::Char('?'));
+    assert!(help.help.is_some(), "the help panel did not open");
+    ctrl_l_redraws_and_holds(&mut help);
+}
+
+/// The too-small screen binds no Ctrl+L, so the key asks for no redraw there.
+#[test]
+fn ui_27_too_small_binds_no_ctrl_l() {
+    let mut state = shell(30, 7);
+    assert!(state.too_small(), "the 30x7 state is not the too-small one");
+    let effects = press(&mut state, Key::Ctrl('l'));
+    assert!(effects.is_empty(), "{effects:?}");
+}

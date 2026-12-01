@@ -158,6 +158,8 @@ impl Worker {
             },
             Effect::ChatSendTo { .. } => return,
             Effect::ListConversations { bot } => Job::Conversations { bot: bot.clone() },
+            // The loop clears the terminal itself, so no worker ever runs this effect.
+            Effect::Redraw => return,
             Effect::Quit { .. } => return,
         };
         if let Some(jobs) = &self.jobs {

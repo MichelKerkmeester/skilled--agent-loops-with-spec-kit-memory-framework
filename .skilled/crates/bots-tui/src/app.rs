@@ -119,6 +119,10 @@ impl<'t, B: Backend> App<'t, B> {
                     self.shutdown();
                     return Some(code);
                 }
+                // The clear resets ratatui's last buffer, so the next draw paints every cell.
+                Effect::Redraw => {
+                    let _ = self.terminal.clear();
+                }
                 Effect::Fetch { .. }
                 | Effect::FetchConversation { .. }
                 | Effect::Answer { .. }

@@ -102,6 +102,10 @@ fn assert_labels_drawn(state: &State, one: &str, two: &str) {
     let stack = context_stack(state);
     let facts = cond(state);
     for row in keys::CHAT_ROWS {
+        // The help panel lists a row that no footer line draws, so this frame cannot show it.
+        if row.line == FooterLine::Help {
+            continue;
+        }
         if !stack.contains(&row.context) || !keys::row_holds(row, &facts) {
             continue;
         }

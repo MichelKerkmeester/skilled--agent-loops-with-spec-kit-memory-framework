@@ -635,6 +635,8 @@ pub enum Effect {
         /// The exit code.
         code: i32,
     },
+    /// Clear the terminal so the next frame is drawn whole.
+    Redraw,
 }
 
 /// The two scopes the screen writes.
@@ -1559,6 +1561,8 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
     let chat = state.active_tab == Tab::Chat && state.overlay.is_none() && state.palette.is_none();
     match action {
         Action::Quit => vec![Effect::Quit { code: 0 }],
+        // The loop clears the terminal on this effect, so no field of the state moves.
+        Action::Redraw => vec![Effect::Redraw],
         Action::Exit(key) => match state.exit_hint {
             // A second exit press while the hint is drawn is the one that leaves the screen.
             Some(_) => vec![Effect::Quit { code: 0 }],
