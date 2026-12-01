@@ -121,6 +121,20 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 15 | The fix rows in `evidence/review.md` carry the model and effort of the round that raised each finding, as 010's record does, and the orchestrator ran each revert proof | Round one re-read the ten pre-review fixes and found all held, and the r1 fixes are proved by the reviewer's own mutants. The narrow Opus high re-review reads the r1 fixes next |
 | 16 | Before the operator's Vibe-first rule of 2026-12-01 reached this unit, the orchestrator wrote some doc edits by hand: the r1-1 sentence and Known Limitation 7, the r1-6 records rows, the Known Limitation 5 extension, two citation fixes and `evidence/review.md` | The rule arrived during Z4. Every later doc write, this summary's close-out included, went to a Vibe worker |
 
+### Post-merge follow-up: the chain race case under load
+
+The operator approved this follow-up after the merge, on 2026-12-01, and kept the race at eight rounds. The two-drain race case in `WF-10 bounds` deleted nothing between its rounds, so the file's afterEach hook removed 96 folders and about 2,700 entries in one synchronous pass: the repositories with their git hook samples, a `tsx` compile cache per world and the state roots. Without load that took 0.16 to 0.49 s. Under other processes' frequent disk flushes it took 12.6 to 16.1 s, past the 10 s hook timeout, and the case failed. An aborted case also left its two followers re-parented and spinning on the start file at about half a core for up to 60 s.
+
+The case now deletes each round's temp folders at the end of the round and has its own 180 s budget, since that delete now runs inside the case. A hook kills every follower still live when a case ends by its pid, and the follower driver stops spinning once the test process that started it is gone. No library file changed and no REQ was added, because this is a test fix with no behaviour change. The ten `chain.vitest.ts` citations in `acceptance-criteria.md` moved down by 24 lines, or by 26 for the two cited lines after the race case.
+
+The case and hook times below come from a timing setup file kept outside the repository and run with Vitest's list hook order, so a hook time runs from the end of the case body to the end of the last afterEach hook.
+
+| Task | Commit | Proof |
+|------|--------|-------|
+| T-FU1 the per-round delete, the 180 s budget and the follower kill | `e2e280de03a` | The T-FU2 runs below |
+| T-FU2 the load proof | No file of its own. The runs are recorded here | Under eight node loops that write, flush and unlink 4 KB files: 5 of 5 passed, case times 62.9, 60.8, 65.7, 60.5 and 58.8 s, hook times 0, 0, 1, 0 and 0 ms. Without load: 5 of 5 passed, case times 9.8, 8.9, 9.9, 9.4 and 8.6 s, hook time 0 ms each. With the per-round delete undone under the same load: 2 of 2 failed with `Hook timed out in 10000ms`, the hook taking 17.9 s and 15.3 s. With a temporary 5 s timeout: 2 of 2 aborted with `Test timed out in 5000ms`, and `pgrep -fl chain-race-driver` printed nothing at once and at 1, 2 and 3 s after |
+| T-FU3 these records and the re-anchored citations | The docs commit after `e2e280de03a` | Doc only. Strict validation passes |
+
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -161,6 +175,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Round one fixes | Each fix was proved by applying the reviewer's mutants: S1, S2, S3, S5, I1, I5, B2, B8, B9, B12, C9, K3 and D9 each failed its new case, the old lock rule failed the takeover case, and C11 made the give-up case never return within 90 seconds |
 | Close-out gates | At `865e1f874f7`: `npm test` through `suite-lock.sh` exit 0 with 67 files and 1248 tests (1247 before round two), `npm run typecheck` exit 0, every row's `vt` prints 1, V-S1 prints 1 with no `no test for` line, V-005 prints 2, V-S4 prints 5, the playbook validator prints PASS with scenarios=58 and violations=0, and `evidence/review.md` holds 6 `fable \| medium \| pass` rows and 14 `opus \| high \| pass` rows and no `fail` row. The crate was not touched, so no cargo gate ran |
 | Goal criteria and acceptance rows | All 13 acceptance rows read Met with the evidence observed at the close, and every goal criterion holds |
+| Post-merge follow-up gates, from the final state on `e2e280de03a` | `npm test` through `suite-lock.sh` exit 0 with 67 files and 1248 tests, the same count as at the close. `npm run typecheck` exit 0. The playbook validator prints `PASS` with `scenarios=58` and `violations=0`. After every load run and aborted run `pgrep -fl chain-race-driver` printed nothing |
 <!-- /ANCHOR:verification -->
 
 ---

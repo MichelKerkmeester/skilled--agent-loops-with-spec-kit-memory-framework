@@ -107,6 +107,16 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 ---
 
+## Post-merge follow-up: the chain race case under load
+
+The operator approved this follow-up after the merge, on 2026-12-01. Under disk-flush load the two-drain race case failed with `Hook timed out in 10000ms`, because the file's afterEach hook deleted all eight rounds' temp folders, about 2,700 entries, in one synchronous pass that took 12 to 16 s. An aborted case also left its two followers spinning for up to 60 s.
+
+- [x] T-FU1 The race case deletes each round's temp folders at the end of the round and has its own 180 s budget, and `RACE_ROUNDS` stays 8. A hook kills every follower still live when a case ends by its pid, and the follower driver stops spinning once the test process that started it is gone (`$RT/tests/chain.vitest.ts`, `$RT/tests/fixtures/chain-race-driver.cjs`). No file under `$RT/lib` changed. Verify: `vt chain.vitest.ts "WF-10 bounds"` prints `1`.
+- [x] T-FU2 Under eight node loops that write, flush and unlink small files, the case passed 5 of 5 with case times of 58.8 to 65.7 s and an afterEach hook of 0 to 1 ms. Without load it passed 5 of 5 in 8.6 to 9.9 s. With the per-round delete undone under the same load it failed 2 of 2 with `Hook timed out in 10000ms`, the hook taking 17.9 s and 15.3 s. Aborted by a temporary 5 s timeout, 2 of 2 runs left no follower behind. Verify: `pgrep -fl chain-race-driver` printed nothing at once and for 3 s after each aborted run.
+- [x] T-FU3 This section, the follow-up paragraph in `implementation-summary.md` and the race case evidence in AC-003. The ten citations into `chain.vitest.ts` in `acceptance-criteria.md` moved by the lines the fix added. No REQ was added, because no behaviour changed. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+
+---
+
 ## Waves
 
 | Wave | Workers | Tasks | Verify |
