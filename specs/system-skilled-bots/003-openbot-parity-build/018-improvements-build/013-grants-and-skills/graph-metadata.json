@@ -46,18 +46,18 @@
       "decision-record.md",
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts",
       ".skilled/bin/bots.cjs",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/approval-ladder.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
       "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/skills.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-      ".skilled/crates/bots-tui/src/state.rs"
+      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts"
     ],
     "entities": [
       {
@@ -109,6 +109,12 @@
         "source": "derived"
       },
       {
+        "name": "approval-ladder.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts",
+        "source": "derived"
+      },
+      {
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
@@ -124,6 +130,12 @@
         "name": "skill-proposal.vitest.ts",
         "kind": "test",
         "path": ".skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "approval-ladder.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/approval-ladder.vitest.ts",
         "source": "derived"
       },
       {
@@ -145,12 +157,6 @@
         "source": "derived"
       },
       {
-        "name": "approval-ladder.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts",
-        "source": "derived"
-      },
-      {
         "name": "needs-you.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
@@ -166,12 +172,6 @@
         "name": "state-root.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-        "source": "derived"
-      },
-      {
-        "name": "state.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/state.rs",
         "source": "derived"
       },
       {
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "An approved skill proposal does not land as a skill",
     "created_at": "2026-11-29T18:41:07Z",
-    "last_save_at": "2026-12-01T04:43:20.734Z",
+    "last_save_at": "2026-12-01T05:00:07.794Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +219,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d105e943ba92dad58beb2d4614bc5be3bdb920be8797ead773a9a541b41aba30",
+    "source_fingerprint": "sha256:d7954fe00157512ec8c8fd6279063f077f845f6ef1b4847ed891bfb039a7413b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "44ec2fe5df112e82eba796d8bfe0e560275913c2d13379236fb929de060a7622",
       "plan.md": "57d7fa9239ca0e17abd9f8450df9e296a0000eb8665c1f6fc607d58eb8bbb96c",
-      "tasks.md": "becce84c551395076c8cdfd6a892b0997df31db0e2fef74ce494b9bcbf58076d",
+      "tasks.md": "81f2e8942f99005f5934a47b8842e9f3fa9bfdaee4e2ed293a06995b2f8fc8f0",
       "decision-record.md": "4db536f8e80e852dabf835ec84ed5a130e84792c44cc7ed831fc8e56421ac9ae",
-      "implementation-summary.md": "0bfb721162e8cbcbceddd094085b80c5d3791c6b71ddc92686b77bc2d78fd0e4"
+      "implementation-summary.md": "7d427ae0abed5fd0d26449cacf71a435651b4cd48e996905d98cd11928528571"
     },
     "last_active_at": null
   }

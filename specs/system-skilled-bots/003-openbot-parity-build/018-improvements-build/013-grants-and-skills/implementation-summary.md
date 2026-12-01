@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 13: nothing is built yet."
+description: "Partial state of phase 13: the decision record and the skill install are built."
 trigger_phrases:
   - "grants and skills implementation summary"
 importance_tier: "normal"
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+T000 to T002 and the `answer.ts` brief of T003 are built from base `384f58ee723`, with the eight pre-review fixes of 2026-12-01 applied. The rest waits on its holds.
 
 ### Phase 13: grants-and-skills
 
@@ -56,12 +56,14 @@ Approvals that stick: an approved skill lands as a skill, and the operator can g
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts`, `skills.ts`, `answer.ts`, `approval-ladder.ts`, `needs-you.ts`, `runner.ts`, `state-root.ts` | Planned | The draft install, the loader check, the grant store and the ladder rung |
+| `.skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts`, `skills.ts`, `answer.ts` | Built | The step-seeded draft, the shared size rule, the install a confirm runs and its refusals: `skill-too-large`, `skill-target-unsafe`, `skill-exists`, `proposal-stale`, `proposal-hidden-character`, `proposal-secret` and `skill-unwritten` |
+| `.skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts`, `needs-you.ts`, `runner.ts`, `state-root.ts` | Planned | The grant store and the ladder rung |
 | `.skilled/bin/bots.cjs` | Planned | `--scope always --expires`, `grants list` and `grants revoke` |
 | `.skilled/crates/bots-tui/src/keys.rs`, `src/state.rs`, `src/model.rs`, `src/cli.rs`, `src/view/overlay.rs`, `tests/answer_flow.rs` | Planned | The grant row of UI-30 and its confirm line |
-| `.skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts`, `answer.vitest.ts`, `approval-ladder.vitest.ts` | Planned | One named test per row |
+| `.skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts`, `answer.vitest.ts` | Built | The IO-29 tests, the pre-review cases included |
+| `.skilled/skills/system-skilled-bots/runtime/tests/approval-ladder.vitest.ts` | Planned | The IO-31 tests |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `refusals.md` | Planned | The grant record and the two expiry refusals |
-| `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md` | Planned | The IO-31 record T001 writes from the recorded answer |
+| `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md` | Built | The IO-31 record T001 wrote from the recorded answer, and the Q051 ruling on existing skill names |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -115,6 +117,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | T002 skill install | `vt skill-proposal.vitest.ts IO-29` prints `1`, `vt skill-proposal.vitest.ts "IO-29 budget"` prints `1`, `npx vitest run tests/skill-proposal.vitest.ts tests/skills.vitest.ts` passes 25 of 25 and `npm run typecheck` exits 0. Dropping the size check or the step seeding each fails one IO-29 test |
 | T003, the `answer.ts` brief | `vt answer.vitest.ts IO-29` prints `1`, and `npx vitest run tests/answer.vitest.ts tests/skill-proposal.vitest.ts tests/cli-run.vitest.ts` passes 95 of 95. Skipping the draft check before the answer is written fails the over-budget IO-29 test. The `bots.cjs` brief waits for the surface set |
 | Runtime gate after the open tasks | `suite-lock.sh $RT npm test` exits 0 with 61 files and 1088 tests passed, against the base's 61 and 1080. `npm run typecheck` exits 0 |
+| Pre-review fixes of 2026-12-01 | One commit each, each with a test that fails when its fix is reverted: P2-4 guarded temp cleanup, P1-1 `skill-target-unsafe`, P1-2 `skill-exists` (Q051), P1-3 `proposal-stale` on a changed install, P2-5 the answer-time recheck and the C0 set, P2-7 three mutant-killing tests. P2-6, the five chat transports passing `skilledTree`, waits for the surface turn after 018.012 merges |
+| Runtime gate after the fixes | `suite-lock.sh $RT npm test` exits 0 with 61 files and 1099 tests passed, against the base's 61 and 1080. `npm run typecheck` exits 0 |
 | Goal criteria and acceptance rows | Not run yet. The build is partial: the surface set and the 018.009 and 018.011 merges hold the rest |
 <!-- /ANCHOR:verification -->
 

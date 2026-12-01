@@ -89,6 +89,15 @@ BLOCKED with its output, holds the unit and stops the wave.
 - [ ] T005 [W3] [P] `--scope always --expires` and the grant verbs in `bots.cjs` and `answer.ts`, with tests (`$B`, `$RT/lib/answer.ts`, `$RT/tests/answer.vitest.ts`). Verify: REQ-005's check, `vt answer.vitest.ts "IO-31 expiry"` prints `1`, REQ-006's check, `vt approval-ladder.vitest.ts "IO-31 revoke"` prints `1` and REQ-007's check, `bash -c 'for v in "grants list" "grants revoke x" "grants revoke" "answer x yes --scope always"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
 - [ ] T006 [W3] [P] Following the parity interaction spec of `016.004`, the grant row of UI-30 in `keys.rs`, `state.rs`, `model.rs` and `view/overlay.rs`, a numbered row with a confirm line and no letter key, with crate tests (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/model.rs`, `$CR/src/cli.rs`, `$CR/src/view/overlay.rs`, `$CR/tests/answer_flow.rs`). Verify: REQ-008's check, `ct io_31_` prints at least `1`, REQ-009's check, `ct ui_30_` prints at least `1`, and S3, `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
 - [ ] T007 [W3] [P] Contracts and Z1 (`$P/contracts/records.md`, `$P/contracts/refusals.md`). Verify: `rg -c -e 'grant-expiry-required' -e 'grant-expiry-over-cap' $P/contracts/refusals.md` prints `2`, and Z1's check, `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+
+**Parked**, with what frees each:
+
+| Work | Freed by |
+|------|----------|
+| T004, the grant store in `state-root.ts` and the ladder rung | 018.011 merged |
+| T006, the crate grant row | 018.009 merged |
+| The `bots.cjs` briefs of T003 and T005, T007, Z1 and Z5 | The surface set |
+| The pre-review's P2-6: pass `skilledTree: options.skilledTree` in the answer calls of `channel-terminal.ts`, `channel-whatsapp.ts`, `channel-signal.ts`, `channel-slack.ts` and `channel-telegram.ts`, so a chat confirm installs into the tree the proposal read | 018.012 merged, then this unit's surface turn |
 <!-- /ANCHOR:phase-2 -->
 
 ---
