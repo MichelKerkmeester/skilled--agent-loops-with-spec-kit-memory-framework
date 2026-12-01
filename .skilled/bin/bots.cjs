@@ -1222,6 +1222,9 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
     return rt.runner.EXIT_CODES.refused;
   }
   const { identity, stateRoot } = context.value;
+  // Setup builds its own module table, terminal and host, so it dispatches here, before the other
+  // channel verbs load the modules only they read.
+  if (parsed.args[0] === 'setup') return setupVerb(parsed, { rt, checkoutRoot, stateRoot, identity }, io);
   const [channel, link, queue, approval] = await Promise.all([runtimeModule('channel'), runtimeModule('channel-link'), runtimeModule('channel-queue'), runtimeModule('channel-approval')]);
   const [sub, first, second] = parsed.args;
   const refused = rt.runner.EXIT_CODES.refused;
@@ -1637,6 +1640,192 @@ function setupBarRefusal(argv, env) {
 }
 
 /**
+ * Ask one typed yes before any command that changes this host and read the answer from the terminal.
+ *
+ * Every brew install, every launchd job and the first roster owner reaches this machine only
+ * through this one confirm, so only a typed `yes` lets a host change run. The commands are printed
+ * first, so the question is about the exact commands a yes would run, and there is no --yes flag
+ * that could answer it in advance.
+ *
+ * @param {string[]} commands - The exact commands a yes would run
+ * @param {Object} io - The streams to print on and the reader that answers
+ * @returns {boolean} True only when the answer is exactly `yes`
+ */
+function confirmChange(commands, io) {
+  for (const command of commands) io.stdout.write(`  ${command}\n`);
+  io.stderr.write('Type yes to run them: ');
+  const answer = io.readLine().replace(/\r+$/, '').trim();
+  return answer === 'yes';
+}
+
+// One typed line, read a byte at a time so the read stops at the answer instead of swallowing the
+// bytes of whatever the operator types next. Echo stays on, because this line is an answer the
+// operator should see and never a stored value.
+function readTerminalLine() {
+  const fs = require('node:fs');
+  const bytes = [];
+  const one = Buffer.alloc(1);
+  for (;;) {
+    const read = fs.readSync(0, one, 0, 1, null);
+    if (read === 0 || one[0] === 0x0a) break;
+    bytes.push(one[0]);
+  }
+  return Buffer.from(bytes).toString('utf8');
+}
+
+/**
+ * The terminal a channel setup step prints to and asks through.
+ *
+ * A caller that hands its own reader answers the yes from a string, so a test drives setup with no
+ * keyboard, and the real CLI reads the terminal. A prompt that refuses writes its reason and
+ * answers null, so the step waits for the operator instead of failing the run.
+ *
+ * @param {Object} io - The env, streams, reader and secret prompt of this run
+ * @returns {Object} The SetupIo the runtime's setup verbs take
+ */
+function setupTerminal(io) {
+  return {
+    out: (line) => io.stdout.write(`${line}\n`),
+    confirm: (commands) =>
+      confirmChange(commands, {
+        stdout: io.stdout,
+        stderr: io.stderr,
+        readLine: io.readLine ?? readTerminalLine,
+      }),
+    promptSecret: async (name) => {
+      const read = readSecretFromPrompt(name);
+      if (read.refusal !== undefined) {
+        io.stderr.write(`${read.refusal}\n`);
+        return null;
+      }
+      return read.value;
+    },
+    runInteractive: (argv) => spawnSync(argv[0], argv.slice(1), { stdio: 'inherit', env: io.env }).status,
+  };
+}
+
+/**
+ * The host a channel setup step probes and runs commands on.
+ *
+ * Each seam a step touches is built here, so the real CLI reads this machine's clock, package
+ * manager and network, and a test hands fakes in through io instead of touching any of them.
+ *
+ * @param {Object} io - The env, sleep and fetch of this run, plus the seams a test fakes
+ * @returns {Object} The SetupHost the runtime's setup verbs take
+ */
+function setupHostFor(io) {
+  return {
+    env: io.env,
+    run: (argv) => {
+      const run = spawnSync(argv[0], argv.slice(1), { encoding: 'utf8', env: io.env });
+      return { status: run.status, stdout: run.stdout, stderr: run.stderr };
+    },
+    now: () => new Date(),
+    sleep: io.sleep ?? ((ms) =>
+      new Promise((resolve) => {
+        setTimeout(resolve, ms);
+      })),
+    randomHex: (bytes) => require('node:crypto').randomBytes(bytes).toString('hex'),
+    fetch: io.fetch ?? globalThis.fetch,
+  };
+}
+
+/**
+ * Take one channel from nothing to a linked chat.
+ *
+ * A --check run reads only local state, so it answers with no tty, no network and no provider call.
+ * Without a tty and without --check nobody can answer the yes a host change needs, so the run
+ * prints every command that would run and stops. Nothing is written on that path, the setup record
+ * included.
+ *
+ * @param {Object} parsed - The parsed verb, with the channel second in args
+ * @param {Object} context - The runtime, the checkout, the state root and the identity
+ * @param {Object} io - The env, streams and seams this run uses
+ * @returns {Promise<number>} The exit code
+ */
+async function setupVerb(parsed, context, io) {
+  const { rt, checkoutRoot, stateRoot, identity } = context;
+  const channel = parsed.args[1];
+  const [setup, steps] = await Promise.all([runtimeModule('channel-setup'), runtimeModule('setup-steps')]);
+  // --as names the operator the first roster owner is attributed to. A name this machine cannot
+  // take is a usage mistake the run stops on. With no --as a refused actor is null, so the roster
+  // step fails with the line that names what is missing instead of writing an owner nobody answers to.
+  const resolved = rt.actor.resolveActor({
+    as: parsed.options.as === undefined ? null : parsed.options.as.trim(),
+    env: io.env,
+    scheduled: false,
+  });
+  if (!resolved.ok && parsed.options.as !== undefined) {
+    io.stderr.write(`${describeRefusal(resolved)}\n`);
+    return 2;
+  }
+  const options = {
+    stateRoot,
+    identity,
+    checkoutRoot,
+    channel,
+    actor: resolved.ok ? resolved.value : null,
+    secret: parsed.options.secret ?? null,
+    hostname: parsed.options.hostname ?? null,
+    io: setupTerminal(io),
+    host: setupHostFor(io),
+    jobs: setup.installerJobs({ checkoutRoot, skilledTree: io.skilledTree, stateRoot, identity, env: io.env }),
+  };
+  if (parsed.options.tunnel !== undefined) options.tunnel = parsed.options.tunnel;
+  const refused = rt.runner.EXIT_CODES.refused;
+
+  // A check reads only this machine's own state, so it asks nothing, starts nothing and makes no
+  // provider call. It is also the one form a script can run, so it needs no tty.
+  if (parsed.options.check === true) {
+    const checked = await setup.checkChannel(options);
+    if (!checked.ok) {
+      writeRefusal(io.stderr, rt, checked, parsed.options.json === true);
+      return refused;
+    }
+    if (parsed.options.json === true) {
+      io.stdout.write(`${JSON.stringify(checked.value.document)}\n`);
+      return checked.value.exit;
+    }
+    for (const row of checked.value.rows) {
+      const detail = row.detail === null ? '' : `: ${row.detail}`;
+      io.stdout.write(`${row.id} ${row.state}${detail}\n`);
+    }
+    return checked.value.exit;
+  }
+
+  // Without a tty nobody can answer the yes a brew install or a launchd job needs, so the run shows
+  // the commands that would need one and stops before the first write. Nothing reaches the state
+  // root on this path, so a piped or scheduled run can never half set a channel up.
+  const tty = typeof io.tty === 'boolean' ? io.tty : process.stdin.isTTY === true;
+  if (!tty) {
+    if (parsed.options.remove === true) {
+      io.stderr.write('bots: setup-needs-tty: nothing changed\n');
+      return steps.SETUP_EXIT.needsTty;
+    }
+    const plan = await setup.planChannel(options);
+    if (!plan.ok) {
+      writeRefusal(io.stderr, rt, plan, parsed.options.json === true);
+      return refused;
+    }
+    for (const command of plan.value) io.stdout.write(`  ${command}\n`);
+    io.stderr.write('bots: setup-needs-tty: nothing changed\n');
+    return steps.SETUP_EXIT.needsTty;
+  }
+
+  const removing = parsed.options.remove === true;
+  const outcome = removing ? await setup.removeChannel(options) : await setup.setupChannel(options);
+  const detail = outcome.kind !== 'done' && outcome.detail !== null ? `: ${outcome.detail}` : '';
+  if (outcome.kind === 'done') {
+    io.stdout.write(`bots: ${channel} ${removing ? 'removed' : 'setup done'}\n`);
+  } else if (outcome.kind === 'failed') {
+    io.stderr.write(`bots: setup-step-failed: ${outcome.step}${detail}\n`);
+  } else {
+    io.stderr.write(`bots: setup-waiting: ${outcome.step}${detail}\n`);
+  }
+  return steps.outcomeExit(outcome);
+}
+
+/**
  * The body of every channel verb. It takes the transport table and writes only to the streams it is
  * given, so this file passes the real table and a test passes a fake one without spawning the CLI.
  *
@@ -1674,6 +1863,8 @@ async function runChannelVerb(argv, transports, io = {}) {
       fetch: io.fetch,
       socket: io.socket,
       stdin: io.stdin,
+      tty: io.tty,
+      readLine: io.readLine,
       sleep: io.sleep,
       tickMs: io.tickMs,
       signal: io.signal,
@@ -2621,4 +2812,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, runChannelVerb, CHANNEL_TRANSPORTS, setupBarRefusal };
+module.exports = { parseArgs, USAGE, runChannelVerb, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange };
