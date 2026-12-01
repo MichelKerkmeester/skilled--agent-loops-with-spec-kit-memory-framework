@@ -150,6 +150,28 @@ function malformed(path: string): Result<SetupRecord> {
   return { ok: false, reason: 'setup-record-malformed', detail: path };
 }
 
+/** A caller reads these fields without checking, so a wrong shape must be refused here rather than throw there. */
+function isScopeShape(scopes: Record<string, unknown>): boolean {
+  const isObject = (value: unknown): value is Record<string, unknown> =>
+    typeof value === 'object' && value !== null && !Array.isArray(value);
+
+  return Object.values(scopes).every((scope) => {
+    if (!isObject(scope) || !isObject(scope.steps)) return false;
+    return Object.values(scope.steps).every((entry) => {
+      if (!isObject(entry)) return false;
+      if (entry.files === undefined) return true;
+      if (!Array.isArray(entry.files)) return false;
+      return entry.files.every(
+        (file) =>
+          isObject(file) &&
+          typeof file.path === 'string' &&
+          typeof file.sha256 === 'string' &&
+          (file.keys === undefined || (Array.isArray(file.keys) && file.keys.every((key) => typeof key === 'string'))),
+      );
+    });
+  });
+}
+
 /**
  * Read the setup record of one identity.
  *
@@ -184,6 +206,7 @@ export function readSetupRecord(stateRoot: string, identity: string): Result<Set
   if (file.schemaVersion !== SETUP_SCHEMA_VERSION) return malformed(path);
   const scopes = file.scopes;
   if (typeof scopes !== 'object' || scopes === null || Array.isArray(scopes)) return malformed(path);
+  if (!isScopeShape(scopes as Record<string, unknown>)) return malformed(path);
   return { ok: true, value: { schemaVersion: SETUP_SCHEMA_VERSION, scopes: scopes as Record<string, ScopeRecord> } };
 }
 
