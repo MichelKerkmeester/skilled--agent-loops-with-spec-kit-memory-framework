@@ -160,7 +160,7 @@ Every row test is a vitest test in `$RT/tests/` whose top-level `describe` start
 - **S2**: `cd $RT && npm test && npm run typecheck` exits 0.
 - **S4** with `"channel setup telegram"` and `"channel setup telegram --remove"` added to the loop, which prints `4` and prints `2` today.
 - **S5**: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- **S6**: the review holds at least one `| fable | medium | pass |` row and no `| fail |` row.
+- **S6**: the review holds at least one `| fable | medium | pass |` row, or an `| opus | high | pass |` row under Q049, and no `| fail |` row. The check is `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' $F/evidence/review.md`.
 - **S7**: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`.
 - **REQ-007's `rg`** prints `4`, and `rg -c '0\.0\.0\.0' $RT/lib/channel-setup.ts $RT/lib/setup-steps.ts` prints nothing.
 <!-- /ANCHOR:testing -->
