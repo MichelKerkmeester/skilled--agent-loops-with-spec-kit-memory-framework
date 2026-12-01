@@ -7,7 +7,7 @@ trigger_phrases:
   - "grant scope"
 importance_tier: normal
 contextType: reference
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Bot Runs: The Approval Ladder
@@ -83,7 +83,9 @@ An answer grants one of two scopes.
 
 A NO records `deny`. A text of `deny`, `no`, `n` or `reject`, trimmed and in any case, records `deny` even when the answer asks for `once`, so a refusal is never recorded as an approval. On a memory-proposal review item, `reject` records `deny` and `confirm` records `once` whatever the answer asks for.
 
-`always` and `conversation` are refused `grant-scope-unsupported`, because no rule store supplies them. Any other value is refused as a scope that takes `once` or `deny`.
+`always` is not a third scope. `bots answer <item-id> <text> --scope always --expires <hours>` records `once` on the item and also writes a standing grant for the item's bot and kind of action, which ends after 1 to 24 whole hours. It is refused `grant-expiry-required` with no `--expires`, `grant-expiry-over-cap` past 24 hours, `grant-answer-is-no` for a NO, `grant-kind-too-wide` for the kind `other` and `grant-item-unsupported` on an item the question gate did not raise. `bots grants list` shows each live grant and `bots grants revoke <bot>.<kind>` ends one, so the bot asks again.
+
+`conversation` is refused `grant-scope-unsupported`, because no store holds a conversation-wide allow. Any other value is refused as a scope that takes `once`, `deny` or `always`.
 
 ---
 
@@ -91,7 +93,7 @@ A NO records `deny`. A text of `deny`, `no`, `n` or `reject`, trimmed and in any
 
 Rung 2 is not implemented, because no rule store supplies a rule. The rule is written so the order is complete.
 
-When more than one rule matches one action, the strictest rule wins, so a deny rule beats an allow rule. A standing allow attaches to a kind of action and never to a phrase, so the same words in another context do not inherit it. A standing allow on an action whose kind is `other` would be refused `grant-kind-unknown`, because there is no kind to attach it to.
+When more than one rule matches one action, the strictest rule wins, so a deny rule beats an allow rule. A standing allow attaches to a kind of action and never to a phrase, so the same words in another context do not inherit it. A standing allow on an action whose kind is `other` would be refused `grant-kind-unknown`, because there is no kind to attach it to. The standing grant of section 6 follows the same rule and refuses that kind `grant-kind-too-wide`.
 
 ---
 
@@ -102,3 +104,5 @@ A bot may put one `[ACTION: <kind>]` token in its question, naming one of the se
 The token is a floor and never an override. The grant records the stricter of the declared kind and the kind the word lists find, where stricter means earlier in the order. `[ACTION: other]` on a question naming a delete records `delete`, so a declaration cannot lower a kind.
 
 A token naming a kind outside the seven fails the run `action-kind-invalid` and writes no item.
+
+A live standing grant for the bot and the question's kind answers at this rung for the operator, so the bot does not wait: the item is written answered `approve` by the operator who gave the grant, it names the grant in `grantId` and its resume is queued. Only a question with no options takes it, and the kind `other` never does. Section 6 gives how a grant is given.
