@@ -237,11 +237,7 @@ describe('IO-31 a one-hour send grant stops that bot asking about send until it 
     }
 
     expect(decideApproval({ kind: 'send', grant: null })).toEqual({ asks: true, rung: 'kind' });
-    expect(decideApproval({ kind: 'other', grant: { grantId: 'x.other' } })).toEqual({
-      asks: false,
-      rung: 'kind',
-      grantId: 'x.other',
-    });
+    expect(decideApproval({ kind: 'other', grant: { grantId: 'x.other' } })).toEqual({ asks: true, rung: 'bot' });
   });
 });
 
@@ -304,6 +300,34 @@ describe('IO-31 no grant exists without an expiry of 1 to 24 hours', () => {
 
     writeFileSync(path, JSON.stringify({ ...base, expiresAt: twoHours }));
     expect(readLiveGrant(root, IDENTITY, 'hello', 'send', at)).not.toBeNull();
+  });
+});
+
+describe('IO-31 a grant never names the kind other', () => {
+  it('refuses the fallback kind and reads no grant on it', () => {
+    const root = tempDir();
+    const refused = writeStandingGrant(root, IDENTITY, { botId: 'hello', kind: 'other', grantedBy: 'ada', hours: 1, now: T0 });
+    expect(refused).toEqual({ ok: false, reason: 'grant-kind-too-wide', detail: 'other' });
+    expect(existsSync(grantFile(root, IDENTITY, 'hello.other'))).toBe(false);
+
+    const path = grantFile(root, IDENTITY, 'hello.other');
+    mkdirSync(grantsFolder(root, IDENTITY), { recursive: true });
+    writeFileSync(
+      path,
+      JSON.stringify({
+        schemaVersion: 1,
+        grantId: 'hello.other',
+        botId: 'hello',
+        kind: 'other',
+        grantedBy: 'ada',
+        grantedAt: T0.toISOString(),
+        expiresAt: new Date(T0.getTime() + 3_600_000).toISOString(),
+      }),
+    );
+
+    const at = new Date(T0.getTime() + 10 * 60_000);
+    expect(readLiveGrant(root, IDENTITY, 'hello', 'other', at)).toBeNull();
+    expect(checkStandingGrant(root, IDENTITY, 'hello', 'other', at).decision).toEqual({ asks: true, rung: 'bot' });
   });
 });
 

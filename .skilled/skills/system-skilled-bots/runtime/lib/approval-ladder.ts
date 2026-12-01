@@ -71,8 +71,9 @@ export type ApprovalDecision =
  * @returns The decision: asking at rung 1 or the bot fallback, or answered by the grant.
  */
 export function decideApproval(input: { kind: ActionKind; grant?: { grantId: string } | null }): ApprovalDecision {
-  // A grant names one bot and one kind, so it answers at the kind rung, before any later rung.
-  if (input.grant !== undefined && input.grant !== null) return { asks: false, rung: 'kind', grantId: input.grant.grantId };
+  // A grant names one bot and one kind, so it answers at the kind rung, before any later rung. The fallback kind is
+  // never granted, because it covers every question the word lists cannot place.
+  if (input.grant !== undefined && input.grant !== null && input.kind !== 'other') return { asks: false, rung: 'kind', grantId: input.grant.grantId };
   if (input.kind !== 'other') return { asks: true, rung: 'kind' };
   return { asks: true, rung: 'bot' };
 }

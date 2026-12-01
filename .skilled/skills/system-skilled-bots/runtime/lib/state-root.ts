@@ -394,8 +394,9 @@ export function grantFile(stateRoot: string, identity: string, grantId: string):
  *
  * @returns The grant written. `grant-expiry-required` when the hours are
  *   missing, below 1 or not a whole number, `grant-expiry-over-cap` when they
- *   pass `GRANT_MAX_HOURS`, `bot-id-invalid` on an unsafe bot id and
- *   `grant-unwritten` when the file could not be written. A refusal writes nothing.
+ *   pass `GRANT_MAX_HOURS`, `grant-kind-too-wide` for the kind `other`,
+ *   `bot-id-invalid` on an unsafe bot id and `grant-unwritten` when the file
+ *   could not be written. A refusal writes nothing.
  */
 export function writeStandingGrant(
   stateRoot: string,
@@ -407,6 +408,8 @@ export function writeStandingGrant(
     return { ok: false, reason: 'grant-expiry-required' };
   }
   if (hours > GRANT_MAX_HOURS) return { ok: false, reason: 'grant-expiry-over-cap', detail: String(hours) };
+  // The fallback kind covers every question the word lists cannot place, so a grant on it would approve them all.
+  if (input.kind === 'other') return { ok: false, reason: 'grant-kind-too-wide', detail: 'other' };
   if (!isSafeSegment(input.botId)) return { ok: false, reason: 'bot-id-invalid', detail: input.botId };
   const now = input.now ?? new Date();
   const grant: StandingGrant = {
@@ -429,13 +432,13 @@ export function writeStandingGrant(
 /**
  * Read the live grant one bot holds for one action kind.
  *
- * @returns The grant, or null when there is none or it has ended, and when the
- *   file is unreadable, damaged, about another bot or kind, or was given after
- *   now, or does not end within `GRANT_MAX_HOURS` of when it was given, so a
- *   doubtful grant grants nothing and the bot asks.
+ * @returns The grant, or null when there is none or it has ended, for the kind
+ *   other, and when the file is unreadable, damaged, about another bot or kind,
+ *   or was given after now, or does not end within `GRANT_MAX_HOURS` of when it
+ *   was given, so a doubtful grant grants nothing and the bot asks.
  */
 export function readLiveGrant(stateRoot: string, identity: string, botId: string, kind: ActionKind, now: Date = new Date()): StandingGrant | null {
-  if (!isSafeSegment(botId)) return null;
+  if (kind === 'other' || !isSafeSegment(botId)) return null;
   const grantId = grantIdFor(botId, kind);
   let parsed: unknown;
   try {
