@@ -59,8 +59,12 @@ const REGEX_METACHARACTERS = /[.*+?^${}()|[\]\\]/g;
 /** The longest part of a declared kind a refusal detail repeats, so a long token never fills a log line. */
 const DECLARED_DETAIL_MAX = 40;
 
-/** A declaration token, matched anywhere because a parked question is one line. */
-const ACTION_TOKEN = /\[ACTION:\s*([^\]\r\n]*?)\s*\]/gi;
+/**
+ * A declaration token, matched anywhere because a parked question is one line.
+ * The value is one greedy run with no space pattern around it, so an unclosed
+ * token reads in linear time, and `declaredKinds` trims it.
+ */
+const ACTION_TOKEN = /\[ACTION:([^\]\r\n]*)\]/gi;
 
 function escapeMetacharacters(part: string): string {
   return part.replace(REGEX_METACHARACTERS, '\\$&');
