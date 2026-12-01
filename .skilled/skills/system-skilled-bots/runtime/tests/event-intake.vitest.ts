@@ -14,11 +14,12 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { adapterFor } from '../lib/event-adapters.js';
 import { defaultSecretName, handleIntakeEvent, INTAKE_HOST, startIntake } from '../lib/event-intake.js';
-import { queuePaths } from '../lib/request-queue.js';
+import { enqueueRequest, queueFolders, queuePaths } from '../lib/request-queue.js';
+import { buildRequest, eventDigest } from '../lib/request-record.js';
 import { setSecret } from '../lib/secrets.js';
 import { setSwitch } from '../lib/switches.js';
 import { botWorld, IDENTITY, writeBot } from './runner-support.js';
-import { cleanupTemp } from './support.js';
+import { cleanupTemp, writeConfig } from './support.js';
 
 import type { IntakeProvider } from '../lib/event-adapters.js';
 import type { IntakeContext } from '../lib/event-intake.js';
@@ -348,5 +349,59 @@ describe('WF-09 secret value stays out of every line', () => {
     expect(started.ok).toBe(false);
     if (started.ok) throw new Error('intake started with no stored secret');
     expect(started.reason).toBe('secret-unknown');
+  });
+});
+
+describe('WF-18 listener prunes old seen markers when it starts', () => {
+  it('removes a Linear marker older than seenMarkerDays as the listener starts', async () => {
+    const w = eventWorld();
+    writeConfig(w.checkoutRoot, { identity: IDENTITY, retention: { seenMarkerDays: 1 } });
+
+    const stored = setSecret({
+      stateRoot: w.stateRoot,
+      identity: IDENTITY,
+      name: defaultSecretName('clickup'),
+      value: 'prune-test-secret',
+      store: 'file',
+      setBy: null,
+    });
+    expect(stored.ok).toBe(true);
+
+    const old = buildRequest({
+      workflowId: 'review-bot',
+      source: 'linear',
+      eventId: 'dlv-old',
+      prompt: 'p',
+      target: { identity: IDENTITY, path: w.checkoutRoot },
+      now: new Date(Date.now() - 2 * 86_400_000),
+    });
+    expect(old.ok).toBe(true);
+    if (!old.ok) throw new Error(old.reason);
+    const queued = enqueueRequest(w.stateRoot, old.value);
+    expect(queued.ok).toBe(true);
+    if (!queued.ok) throw new Error(queued.reason);
+    expect(queued.value.status).toBe('enqueued');
+
+    const marker = join(queueFolders(w.stateRoot, IDENTITY).seen, eventDigest('review-bot', old.value.idempotencyKey));
+    expect(existsSync(marker)).toBe(true);
+
+    const lines: string[] = [];
+    const started = await startIntake({
+      provider: 'clickup',
+      checkoutRoot: w.checkoutRoot,
+      port: 0,
+      env: w.env,
+      log: (line) => {
+        lines.push(line);
+      },
+    });
+    expect(started.ok).toBe(true);
+    if (!started.ok) throw new Error(started.reason);
+    try {
+      expect(existsSync(marker)).toBe(false);
+      expect(lines).toContain('intake: pruned 1 seen markers');
+    } finally {
+      await started.value.close();
+    }
   });
 });
