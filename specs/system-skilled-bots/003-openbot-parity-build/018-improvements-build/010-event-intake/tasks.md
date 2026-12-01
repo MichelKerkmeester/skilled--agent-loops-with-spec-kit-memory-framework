@@ -85,9 +85,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 ## Phase 2: Implementation
 
 - [x] T001 [W1] Read the three signing docs and GitHub's redelivery doc, and record the adapter table in `decision-record.md` (`$F/decision-record.md`). Verify: `rg -c '^\| (clickup|github|linear) \|' $F/decision-record.md` prints `3`.
-- [ ] T002 [W2] [P] `event-adapters.ts` (`$RT/lib/event-adapters.ts`). Verify: REQ-002 `vt event-intake.vitest.ts "WF-09 linear"` prints `1`, and REQ-003 `vt event-intake.vitest.ts "WF-09 github"` prints `1`.
-- [ ] T003 [W2] [P] `event-intake.ts` (`$RT/lib/event-intake.ts`). Verify: REQ-001 `vt event-intake.vitest.ts "WF-09 clickup"` prints `1`.
-- [ ] T004 [W2] [P] Fixtures and tests (`$RT/tests/event-intake.vitest.ts` and its fixtures). Verify: REQ-004 `vt event-intake.vitest.ts "WF-09 paused"` prints `1`, and REQ-008 `vt event-intake.vitest.ts "WF-09 secret"` prints `1`.
+- [x] T002 [W2] [P] `event-adapters.ts` (`$RT/lib/event-adapters.ts`). Verify: REQ-002 `vt event-intake.vitest.ts "WF-09 linear"` prints `1`, and REQ-003 `vt event-intake.vitest.ts "WF-09 github"` prints `1`.
+- [x] T003 [W2] [P] `event-intake.ts` (`$RT/lib/event-intake.ts`). Verify: REQ-001 `vt event-intake.vitest.ts "WF-09 clickup"` prints `1`.
+- [x] T004 [W2] [P] Fixtures and tests (`$RT/tests/event-intake.vitest.ts` and its fixtures). Verify: REQ-004 `vt event-intake.vitest.ts "WF-09 paused"` prints `1`, and REQ-008 `vt event-intake.vitest.ts "WF-09 secret"` prints `1`.
 - [ ] T005 [W2] [P] `request-queue.ts` prune, `repo-config.ts` key, the event key and seen marker in `request-record.ts` and the marker folder in `state-root.ts` (`$RT/lib/request-queue.ts`, `$RT/lib/repo-config.ts`, `$RT/lib/request-record.ts`, `$RT/lib/state-root.ts`, `$RT/tests/request-queue.vitest.ts`, `$RT/tests/repo-config.vitest.ts`). Verify: REQ-006 `vt request-queue.vitest.ts WF-18` prints `1`.
 - [ ] T006 [W3] [P] `bots.cjs` verb `bots intake listen <provider> [--port <n>] [--secret <name>]`, whose secret is a vault name, and the `intake` job (`$B`, `$RT/lib/installer.ts`, `$RT/lib/plist-render.ts`, `$RT/lib/label.ts`). Verify: REQ-005 V-005 in `acceptance-criteria.md` prints `3`.
 - [x] T007 [W3] [P] The recipe (`$SK/assets/recipes/clickup-code-review/`). Verify: REQ-007 `vt recipe-gate.vitest.ts WF-13` prints `1`, `ls -d $SK/assets/recipes/clickup-code-review` exits 0, and `ls -d $SK/assets/recipes/*/ | rg -c .` prints `6`.

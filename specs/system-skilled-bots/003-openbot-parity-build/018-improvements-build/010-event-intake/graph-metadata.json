@@ -46,19 +46,19 @@
       "goal.md",
       "decision-record.md",
       "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
       ".skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/label.ts"
     ],
     "entities": [
       {
@@ -104,6 +104,12 @@
         "source": "derived"
       },
       {
+        "name": "event-intake.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts",
+        "source": "derived"
+      },
+      {
         "name": "request-record.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
@@ -140,6 +146,12 @@
         "source": "derived"
       },
       {
+        "name": "event-intake.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts",
+        "source": "derived"
+      },
+      {
         "name": "request-queue.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
@@ -170,18 +182,6 @@
         "source": "derived"
       },
       {
-        "name": "state-root.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-        "source": "derived"
-      },
-      {
-        "name": "repo-config.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "An operator has no way to turn a ClickUp, GitHub or Linear event into a bot run",
     "created_at": "2026-11-29T18:41:04Z",
-    "last_save_at": "2026-12-01T01:56:02.578Z",
+    "last_save_at": "2026-12-01T02:08:17.248Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,14 +220,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:da09597176e9a69a1e72e0d1ac5df21cddc2f44eedc2a8886411e4db142dbf7c",
+    "source_fingerprint": "sha256:3e8a8bda20205e79d2956e737c581da71466104a6c6a878c5b8fed288d48aa02",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "a7f7e290e14e4a3b7b1cd4f99f42267d882bf05736ef1b82da7c324f0195d344",
       "plan.md": "875a57cf6a3ac51494a34d01e7d98a748a34c1063ffa5b3f946e8f29018dd01a",
-      "tasks.md": "81abe670b43c0c81ecbfa61378679c0f7645cdb7db5cff145acdd977e7b2a520",
+      "tasks.md": "23e9bba96b59c733716a75dacbec173b11ad926eb77a056fdc2afaf2ea98da4c",
       "decision-record.md": "bf83965bdcdb8937bdfebd2f99d911704b8af651dfa2d9042069469afa66037e",
-      "implementation-summary.md": "fd87bc33696764a728fe843dd5dd46fcffe04d27320ae6818661b261e7cba795"
+      "implementation-summary.md": "c9e66744d9a0e6f06a325cab04096bbe95d927102301dbecfec8ffe194fbc3cd"
     },
     "last_active_at": null
   }

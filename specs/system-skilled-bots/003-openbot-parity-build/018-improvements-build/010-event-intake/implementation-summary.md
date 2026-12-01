@@ -83,6 +83,28 @@ Parked at open, by the hold table of the parent `spec.md`:
 | The `bots.cjs` brief of T006 | The surface set |
 | T008, Z1 and Z5 | The surface set |
 
+### Open tasks built before the surface stop
+
+Every brief ran on cli-pi at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, at most two live workers, because Vibe is out of budget and cli-devin's daily quota is spent. Each brief carried the host-safety rule. No brief failed, so no retry was spent.
+
+| Task | Brief | Verify, run by the orchestrator |
+|------|-------|---------------------------------|
+| T001 | `decision-record.md`, the adapter table and the intake shapes | `rg -c '^\| (clickup\|github\|linear) \|'` on it prints `3` |
+| T002 | `event-adapters.ts` | `vt event-intake.vitest.ts "WF-09 linear"` and `"WF-09 github"` each print `1` |
+| T003 | `event-intake.ts` | `vt event-intake.vitest.ts "WF-09 clickup"` prints `1`. `127.0.0.1` occurs twice and `0.0.0.0` never |
+| T004 | The fixtures and `event-intake.vitest.ts`, in two briefs | `"WF-09 paused"` and `"WF-09 secret"` each print `1`, and the file runs 13 tests, all passing |
+| T005 | The `repo-config.ts`, `request-record.ts` and `request-queue.ts` briefs, with their tests | `vt request-queue.vitest.ts WF-18` prints `1`. The task stays open for its parked `state-root.ts` brief |
+| T007 | `assets/recipes/clickup-code-review/` | The recipe gate prints `PASS` for all six recipes, `vt recipe-gate.vitest.ts WF-13` prints `1` and the gallery holds 6 folders |
+
+Four mutations each fail the intake tests and pass again once restored: dropping the paused check, signing a re-serialised body, skipping the timestamp check and logging the secret on start.
+
+Findings the surface turn and the review should read:
+
+- `requests/seen/` already exists in `state-root.ts`, so the parked `state-root.ts` brief of T005 may need no change. Read it again once 018.018 merges.
+- `EVENT_SOURCES` in `definition.ts` holds only `clickup`, and this phase does not own that file. A GitHub or Linear event is therefore verified and then answered as filtered.
+- The REQ-008 test covers the listener's log lines and answers today. The plist and argv leg joins it with the `installer.ts` and `plist-render.ts` briefs of T006.
+- `assets/recipes/README.md` still says the gallery holds five recipes. It is left for Z1, because 018.019 also writes the gallery.
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
@@ -119,7 +141,10 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| Goal criteria and acceptance rows | Not run as a set. The surface tasks, the review and Z4 are still to come |
+| `suite-lock.sh <runtime> npm test`, at the surface stop | Exit 0, 62 files and 1101 tests passed, against the base's 61 files and 1080 tests |
+| `npm run typecheck`, at the surface stop | Exit 0 |
+| `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` | `PASS`, `scenarios=58`, `violations=0` |
 <!-- /ANCHOR:verification -->
 
 ---
