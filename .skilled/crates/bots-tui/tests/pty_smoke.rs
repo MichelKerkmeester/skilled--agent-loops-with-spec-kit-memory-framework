@@ -1083,7 +1083,10 @@ struct HeldScreen {
 /// The master has one holder and no other copy, so ending the holder thread hangs the terminal
 /// up the way a closed terminal does. The temp folder, the shim, the pseudo-terminal and the
 /// holder thread are all set up here, so a test only waits for a frame and then hangs up.
-fn start_held_screen(dir: &Path) -> HeldScreen {
+///
+/// `stderr_on_terminal` puts stderr on the pseudo-terminal too, so a case can prove nothing
+/// written on the way out panics on the hung-up terminal.
+fn start_held_screen(dir: &Path, stderr_on_terminal: bool) -> HeldScreen {
     let tree = dir.join("tree");
     let repo = dir.join("repo");
     std::fs::create_dir_all(&repo).expect("the repo folder is created");
@@ -1109,9 +1112,13 @@ fn start_held_screen(dir: &Path) -> HeldScreen {
     command.arg("--skilled-tree").arg(&tree);
     command.stdin(slave_stdio(slave));
     command.stdout(slave_stdio(slave));
-    // Stderr is not the terminal, so a write on the way out cannot panic on the hung-up
-    // terminal and change the exit code a case reads.
-    command.stderr(Stdio::null());
+    // Stderr is not the terminal unless a case asks for it, so a write on the way out cannot
+    // panic on the hung-up terminal and change the exit code a case reads.
+    if stderr_on_terminal {
+        command.stderr(slave_stdio(slave));
+    } else {
+        command.stderr(Stdio::null());
+    }
     // SAFETY: the closure runs in the child between `fork` and `exec`, and it only makes the
     // two async-signal-safe calls that give the child the slave as its controlling terminal.
     unsafe {
@@ -1232,7 +1239,7 @@ fn hangup_the_screen_exits_when_its_terminal_hangs_up() {
     }
     std::fs::create_dir_all(&dir).expect("the temp folder is created");
 
-    let mut held = start_held_screen(&dir);
+    let mut held = start_held_screen(&dir, false);
 
     // The banner's count comes from the inbox read, so the first frame has landed.
     wait_screen(&held.output, "pending approval", Duration::from_secs(15));
@@ -1267,7 +1274,7 @@ fn hangup_a_sigterm_with_the_terminal_open_still_ends_the_screen() {
     }
     std::fs::create_dir_all(&dir).expect("the temp folder is created");
 
-    let mut held = start_held_screen(&dir);
+    let mut held = start_held_screen(&dir, false);
 
     // The banner's count comes from the inbox read, so the first frame has landed.
     wait_screen(&held.output, "pending approval", Duration::from_secs(15));
@@ -1293,6 +1300,43 @@ fn hangup_a_sigterm_with_the_terminal_open_still_ends_the_screen() {
 
     held.stop.store(true, Ordering::SeqCst);
     held.holder.join().expect("the holder thread ends");
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Proves a hang-up still ends the screen with the hang-up signal's code when stderr is the
+/// hung-up terminal too, so no write on the way out panics and turns the code into 101.
+#[test]
+fn hangup_with_stderr_on_the_terminal_still_quits_with_the_hangup_code() {
+    let dir =
+        std::env::temp_dir().join(format!("bots-tui-pty-hangup-stderr-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut held = start_held_screen(&dir, true);
+
+    // The banner's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "pending approval", Duration::from_secs(15));
+
+    // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
+    // terminal, and the next poll is five seconds away.
+    std::thread::sleep(Duration::from_secs(1));
+
+    // The holder owned the only copy of the master, so ending it closes the master and the
+    // kernel hangs the terminal up.
+    held.stop.store(true, Ordering::SeqCst);
+    held.holder.join().expect("the holder thread ends");
+
+    let Some(status) = wait_exit(&mut held.running, HANGUP_LIMIT) else {
+        kill_and_fail(&mut held.running, "its terminal hung up")
+    };
+    assert_eq!(
+        status.code(),
+        Some(128 + libc::SIGHUP),
+        "the screen quits through the hang-up signal, not through a panic on the dead terminal"
+    );
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }

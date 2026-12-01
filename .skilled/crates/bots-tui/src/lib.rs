@@ -194,7 +194,13 @@ pub fn run(args: Args) -> i32 {
         args.bell,
     );
 
-    drop(terminal);
+    // A hung-up terminal fails ratatui's own cursor restore, and its drop would then report the
+    // failure on the same dead terminal and panic. The guard shows the cursor either way.
+    if terminal.show_cursor().is_ok() {
+        drop(terminal);
+    } else {
+        std::mem::forget(terminal);
+    }
     drop(guard);
     code
 }
