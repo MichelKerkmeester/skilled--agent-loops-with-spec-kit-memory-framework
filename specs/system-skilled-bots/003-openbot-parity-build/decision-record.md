@@ -86,6 +86,10 @@ _memory:
 | Q050 | 018.010's D4 is amended: the seen marker is the replay defence for ClickUp only, whose event name and id both come from the signed body. GitHub's and Linear's delivery id and event name are unsigned headers, so the GitHub marker stops an honest redelivery and nothing more, and Linear's 60-second signed timestamp bounds its window. `github` may not join `EVENT_SOURCES` until its dedupe key includes a digest of the signed body. | 018.010's pre-review found D4's claim false for GitHub: anyone holding one signed delivery could resend it under a fresh delivery id. GitHub's docs confirm an honest redelivery keeps the same `X-GitHub-Delivery`. Nothing runs today, because only `clickup` is an event source. | 018.010 D4 and ADR-001 | 018.010 `spec.md` D4 and Out of Scope, `goal.md`, `plan.md`, ADR-001 and ADR-002 |
 | Q051 | A confirmed skill proposal whose name already exists under `.skilled/skills/` is refused with `skill-exists` before anything is written. The item stays open, so a reject still settles it. Bots can only add new skills, and changing an existing skill stays a manual edit. | 018.013's pre-review reproduced a confirm overwriting `sk-code/SKILL.md` with no copy kept, while the question read only "Propose skill sk-code?". | 018.013 D1 and its install path | 018.013 `decision-record.md`, `skill-proposal.ts` `readDraft` and `answerItem`'s refusal list |
 | Q052 | Each installed event-intake job binds its own port. `bots schedule install intake:<provider> --port <n>` records `port` in the install record and passes it to `bots intake listen`; a plain reinstall keeps the recorded port and a job with none takes 47800. A port outside 1024 to 65535, or `--port` on any other id, is refused `intake-port-invalid`. A port another installed intake job holds, or the Signal daemon's 8080 or the WhatsApp listener's 8787, is refused `intake-port-taken`, naming the holder. | 018.010's Z2 review found every installed intake job bound the fixed port 47800, so a second one on the same machine failed with EADDRINUSE and launchd restarted it every 60 seconds. The operator chose 'Port per install now' over documenting the one-job limit or carrying it to 016. The reserved 8080 and 8787 refusal followed from the r2 review, which found the clash check blind to the hub's own fixed-port jobs. | 018.010's install path and its intake job kind | 018.010 `installer.ts` (`intakePortHolder`, the reserved ports), `plist-render.ts`, `bots.cjs` `--port` parsing, `contracts/records.md` `port`, `contracts/refusals.md` both refusals, `schedule-lifecycle.md` |
+| Q053 | 018.014 builds the real ClickUp poll fetcher now and wires the poll to its cron start in its T004 and surface turn, tested only against fixtures. The ClickUp token is a vault name, never in argv or a plist. WF-17 then works end to end on the ClickUp API facts P1 to P4, which stay unconfirmed because the build may not call the network. | 018.014 built the poll reconcile leg with an injected fetch, and no task in its plan built the real fetcher or the job that runs the poll on its cron schedule, so in production nothing would poll. The operator chose "Build fetcher in 014 now" over shipping the leg and carrying the fetcher, and over a separate fetcher unit that would change the build's phase count. | None | 018.014 T004 and its surface turn |
+| Q054 | Phase 019, `019-performance-audit`, joins the packet as a phase parent with three children. 001 measures a baseline over four surfaces with its own harness, then runs one two-lineage `/deep:research:auto` fan-out: Vibe `deepseek-flash` at max for 12 iterations beside Fable 5.2 (`claude-fable-5-2`) at `high` for 1 through `cli-claude-code`. 002 re-measures on the head 003 builds from and ranks the findings by value and cost, each with evidence and a plan seed. 003 builds the ranked rows the operator approves. The four surfaces are the Node runtime and CLI, the long-lived jobs, the `bots-ui` screen and the test suites. The audit and the research start now on the integration head. Two choices are the coordinator's and revisable: the 12 Vibe iterations, three per surface, and 003 opening only after every 018 code unit (012, 013, 014, 019 and the 009 follow-up) has merged. | Seven orphaned `bots-ui` processes from a review's pty tests held about 90% CPU each for 5.5 hours and pushed the load to about 15, which made the npm suite's two-drain chain case take 49 s against 28 s and its cleanup hook time out. The full npm suite takes about 180 s wall and 2300 s summed test time. No phase had measured RAM or CPU. | None | 019 `spec.md` and `goal.md` and its three children, the parent `spec.md` map, orchestration and Waits for rows, and the parent `goal.md` binding row, objective and count criterion |
+| Q055 | The `bots-ui` hang-up spin is fixed now as a post-merge amendment to 018.009, REQ-023 and AC-028, built in WT 632. The main loop in `app.rs` waits with `recv_timeout` and then checks the signal flag, so closing the terminal window or tab, or dropping an SSH session, ends the process instead of leaving it spinning. | A probe confirmed a P1 bug in the merged screen: the process kept one core at 100% after its terminal went away and ignored kill, because the main loop waited with no timeout while crossterm's read loop spun on the dead terminal. The one-function fix exited in about 0.25 s in every case the probe tried, and no open unit's scope covered the file. The operator chose "009 follow-up now (Recommended)" over folding it into 013's crate turn or recording it only. | None | 018.009 REQ-023 and AC-028, built in WT 632 |
+| Q056 | The chain two-drain test in 011's `chain.vitest.ts` is fixed now as a post-merge follow-up to 018.011 and keeps its 8 rounds. Its cleanup runs after each round, the case timeout rises to 180 s and its followers are killed when the case is aborted. | The test failed 3 of the locked npm runs of 2026-12-01. A probe found a test defect, not a product bug: one synchronous cleanup hook deleted about 2,700 temp files and took over 10 s when other processes flushed to disk. Deleting after each round passed 5 of 5 under load, but the case then took up to 108 s of its 120 s budget under heavy load, and its followers kept spinning after an abort. The operator chose "011 follow-up, keep 8 rounds (Recommended)" over cutting to 4 rounds or leaving it to 019's build. | None | 018.011's post-merge follow-up. 019.001 re-measures the case |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1143,6 +1147,90 @@ Document the limit (Recommended) | Port per install now | Carry it to 016
 Answer:
 ```text
 Port per install now
+```
+
+### Q053
+<!-- source: AskUserQuestion answer of 2026-12-01T11:39:18Z, session 1ed3ca5d, on 018.014's poll fetcher. 018.014 carries it -->
+
+Question:
+```text
+Unit 018.014 built the intake's poll reconcile leg (WF-17): if a ClickUp status move arrives by webhook and is later found by a poll, the two share one key, so you get one run and one duplicate. But no task in its plan builds the real ClickUp API fetcher or the job that runs the poll on its cron schedule. Today the leg takes the fetch as an injected function, so in production nothing polls yet. The ClickUp API facts it relies on (P1 to P4) are unconfirmed because the build may not call the network. What should 014 do?
+```
+
+Options:
+```text
+Ship the leg, carry fetcher (Recommended): Merge the tested reconcile leg with its injected fetch, state plainly in the docs that no poll runs yet, and record the real fetcher and its cron job as a follow-up once the ClickUp API facts are confirmed. No unverified network code ships.
+Build fetcher in 014 now: Add a real ClickUp fetcher (vault-named token, never in argv or plist) and wire the poll to its cron start in 014's T004 and surface turn, tested only against fixtures. WF-17 works end to end, but on unconfirmed API facts and with more work and review before 014 merges.
+Fetcher as its own unit: Merge 014 as is, and add a new 018 child phase for the real fetcher and poll job. Changes the build's phase count, which the goal's count criterion (19 children) would then need amending for.
+```
+
+Answer:
+```text
+Build fetcher in 014 now
+```
+
+### Q054
+<!-- source: operator request and three AskUserQuestion answers of 2026-12-01, passed in the orchestrator task message. The question below paraphrases that exchange. The request and the two chosen labels are quoted as given, and the full option lists were not passed to this record. 019-performance-audit carries it -->
+
+Question:
+```text
+Request: add a dedicated RAM and CPU performance audit, improvement and research phase. Where does it sit, when does it run and on which executors, and which surfaces does it cover?
+```
+
+Chosen (option lists not passed):
+```text
+Placement: "019 phase parent (Recommended)"
+Timing and executors: "Research now, use deepseek flash max alongside 1 fable 5.2 high iter"
+Scope: all four surfaces, the option labels not passed to this record
+```
+
+Answer:
+```text
+lets add dedicated ram, cpu perfmance auudit, improvement, research phase
+019 phase parent (Recommended)
+Research now, use deepseek flash max alongside 1 fable 5.2 high iter
+```
+
+The request came in the operator's own message, dated 2026-12-01. The answers that follow were chosen through AskUserQuestion on the same day. "019 phase parent (Recommended)" makes `019-performance-audit` a new phase parent with three children, mirroring the 016 research and 018 build pair: `001-measure-and-audit` builds a baseline measurement harness and runs one `/deep:research:auto`, `002-synthesis` ranks the findings by value and cost with evidence and a plan seed, and `003-improvements-build` builds the ranked rows the operator approves. "Research now, use deepseek flash max alongside 1 fable 5.2 high iter" starts the audit and the research on the integration head without waiting for 018, as one two-lineage fan-out of a Vibe `deepseek-flash` lineage at max thinking beside one Fable 5.2 lineage at `high` for 1 iteration through `cli-claude-code`. Every heavy measurement run goes through `suite-lock.sh`.
+
+The scope question was answered with all four surfaces. The first is the Node runtime and CLI: `bots.cjs` startup, the drain, the runner, status and the request queue. The second is the long-lived jobs: the daemon, the intake listener, tunnels and channel listeners, run against temp state roots and seams only. The third is the `bots-ui` screen: idle CPU, the 100 ms poll interval, redraw cost, memory with large inboxes and hang-up and orphan behaviour. The fourth is the test suites: the npm suite and the cargo suite. The option labels were not passed to this record, so this paragraph names the surfaces rather than quoting them.
+
+Two choices are the coordinator's, not the operator's, and both are revisable. The operator did not give the Vibe iteration count, so the coordinator set 12, three per audited surface. The build child 003 opens only after every 018 code unit has merged (012, 013, 014, 019 and the 009 follow-up), so it never shares a file with a unit in flight. That was the recommended option's build timing, and the operator's answer did not change it. Before ranking, 002 re-measures on the head 003 will build from.
+
+### Q055
+<!-- source: AskUserQuestion answer of 2026-12-01 on the bots-ui hang-up spin. 018.009 carries it as a post-merge amendment -->
+
+Question:
+```text
+A probe confirmed a P1 bug in the merged screen (bots ui). Closing the terminal window or tab, or dropping an SSH session, while it runs leaves the process spinning at 100% of a core. It then ignores kill and only kill -9 stops it. The cause is that the main loop waits with no timeout, so it never sees the hang-up signal while crossterm's read loop spins on the dead terminal. A one-function fix in app.rs (recv_timeout, then check the signal flag) exits in about 0.25 s in every case the probe tried. No open unit's scope covers this file. Where should the fix go?
+```
+
+Options:
+```text
+009 follow-up now (Recommended) | Fold into 013's crate turn | Record only, no fix
+```
+
+Answer:
+```text
+009 follow-up now (Recommended)
+```
+
+### Q056
+<!-- source: AskUserQuestion answer of 2026-12-01 on the chain two-drain test. 018.011 carries it as a post-merge follow-up -->
+
+Question:
+```text
+The chain two-drain test (011's chain.vitest.ts) failed 3 of today's locked npm runs. A probe found a test defect, not a product bug. It runs 8 rounds and deletes about 2,700 temp files in one synchronous cleanup hook, which takes over 10 s when other processes flush to disk. Deleting after each round fixes that (5 of 5 under load), but the case then takes up to 108 s of its 120 s budget under heavy load. Its followers also keep spinning when the case is aborted. How should it be fixed?
+```
+
+Options:
+```text
+011 follow-up, keep 8 rounds (Recommended) | 011 follow-up, cut to 4 rounds | Leave it to 019's build
+```
+
+Answer:
+```text
+011 follow-up, keep 8 rounds (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
