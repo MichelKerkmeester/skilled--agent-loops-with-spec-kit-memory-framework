@@ -80,6 +80,7 @@ The harness lives in `scratch/harness/`: `cases.json` holds the case table and `
 - `cli-status-json` seeds 200 run records into the case's temp state root before its runs, and the harness keeps the last run's stdout as `<dir>/<name>-cli-status-json.json`.
 - `head` is read from the worktree, not the temp checkout.
 - A one-shot case runs under `/usr/bin/time -l` and records wall time, maximum resident set size and user plus system CPU. A soak case starts its process as a child, samples `ps -o rss=,%cpu=,time= -p <pid>` every 5 s for 5 minutes and records the median CPU, the RSS slope in MB per hour and the idle wake-ups per second from `top -l 2 -s 5 -pid <pid> -stats pid,cpu,idlew`.
+- Each run records its child pid and process group. At the end of the run the harness sends SIGTERM, waits 2 s, sends SIGKILL to the pid and its group and waits for exit. Before and after each case it snapshots `pgrep -x bots-ui` and `pgrep -f 'bots.cjs (intake|channel) listen'`. A pid present after the case but not before fails the case and is killed with -9.
 
 The minimum cases are below. The harness may add more and `implementation-summary.md` names each one it adds:
 
