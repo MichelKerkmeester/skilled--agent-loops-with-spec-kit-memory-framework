@@ -22,7 +22,7 @@ import { identityKey } from '../lib/identity.js';
 import { detectSkilledTree } from '../lib/installer.js';
 import { buildListenLabel } from '../lib/label.js';
 import { parseLaunchctlPrint, printLabel } from '../lib/launchctl-print.js';
-import { enqueueFromCheckout } from '../lib/request-queue.js';
+import { enqueueFromCheckout, queuePaths } from '../lib/request-queue.js';
 import { writeRunRecord } from '../lib/run-record.js';
 import { identityStatePaths, installFile, needsYouFile, registerRoot, runRoot, statusIndexFile, writeGenerationStamp } from '../lib/state-root.js';
 import { checkPath, formatStatus, routineNextFire, statusReport, unregisterIdentity } from '../lib/status.js';
@@ -905,6 +905,28 @@ describe('WF-11 status lists quarantined requests by reason', () => {
     expect(result.value.quarantined).toEqual([{ identity: IDENTITY, reason: 'paused', count: 1, requestIds: [requestId] }]);
     expect(formatStatus(result.value)).toContain(`quarantined\t${IDENTITY}\tpaused\t1\t${requestId}`);
   }, 120_000);
+
+  it('turns an unreadable quarantine folder into a note', async () => {
+    const world = botWorld();
+    setSwitch(world.stateRoot, IDENTITY, 'manual-ok', 'paused');
+    const enqueued = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: 'webhook', eventId: 'evt-locked-quarantine' }, world.env);
+    if (!enqueued.ok) throw new Error(`${enqueued.reason} ${enqueued.detail ?? ''}`);
+    await drain(world);
+
+    const folder = queuePaths(world.stateRoot, IDENTITY).quarantine;
+    // A recursive create leaves the folder the drain already made alone, so the locked case holds either way.
+    mkdirSync(folder, { recursive: true });
+    try {
+      chmodSync(folder, 0o000);
+      const result = statusReport({ stateRoot: world.stateRoot, seams: { agentsDir: tempDir() } });
+      if (!result.ok) throw new Error(`${result.reason} ${result.detail ?? ''}`);
+      expect(result.value.quarantined).toEqual([]);
+      expect(result.value.notes).toHaveLength(1);
+      expect(result.value.notes[0]).toContain(`quarantine for ${IDENTITY}`);
+    } finally {
+      chmodSync(folder, 0o700);
+    }
+  }, 120_000);
 });
 
 // ───────────────────────────────────────────────────────────────────
@@ -917,6 +939,33 @@ describe('IO-34 unregister reports the rows it hid', () => {
     const checkout = statusCheckout(world, 'acme/tool');
     writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'h1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
     fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const tree = detectSkilledTree(checkout);
+    if (!tree.ok) throw new Error(tree.reason);
+    const label = buildListenLabel('acme/tool', 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+    // A listener job is recorded like a bot job, so a retirement must not count its record as a hidden row.
+    const record: InstallRecord = {
+      schemaVersion: 1,
+      agent: 'listen',
+      botId: 'listen:telegram',
+      identity: 'acme/tool',
+      labels: [label.value],
+      plistPaths: [],
+      checkoutRoot: realpathSync(checkout),
+      interpreter: process.execPath,
+      plistRunnerPath: tree.value.repoRunnerRealPath,
+      repoRunnerPath: tree.value.repoRunnerPath,
+      repoRunnerRealPath: tree.value.repoRunnerRealPath,
+      treeRoot: tree.value.treeRoot,
+      skilledTree: world.skilledTree,
+      skilledKind: tree.value.kind,
+      pinCommit: tree.value.pinCommit,
+      schedule: null,
+      hold: 'first-install',
+      installedAt: '2026-11-20T09:00:00.000Z',
+      enabledAt: null,
+    };
+    writeStateAtomic(installFile(world.stateRoot, 'acme/tool', 'listen.telegram'), record);
     rebuild(world);
 
     const first = unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams });
