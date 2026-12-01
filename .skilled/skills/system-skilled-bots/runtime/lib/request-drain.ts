@@ -209,8 +209,9 @@ export function formatDrainLine(line: DrainLine): string {
 
 /**
  * Append the one bot message a run from a conversation leaves, from the run's own outcome, so every dispatched human
- * message is followed by exactly one reply: the answer, the parked question or the failure. A request from no
- * conversation appends nothing, and an append that fails leaves the run's routing as it was.
+ * message is followed by exactly one reply: the answer, the parked question or the failure. A question a standing grant
+ * already answered appends nothing, because its resume replies. A request from no conversation appends nothing, and an
+ * append that fails leaves the run's routing as it was.
  */
 function appendReply(stateRoot: string, identity: string, request: QueuedRequest, outcome: RunOutcome | null, route: Route): ConversationMessage | null {
   const conversationId = request.conversationId ?? null;
@@ -221,6 +222,8 @@ function appendReply(stateRoot: string, identity: string, request: QueuedRequest
   else if (outcome.kind === 'completed') text = replyText(outcome.answer);
   else if (outcome.kind === 'awaiting-decision') {
     const item = readNeedsYouItem(stateRoot, identity, outcome.itemId);
+    // A question a standing grant already answered resumes on its own, and that run's reply is the one the person gets.
+    if (item.ok && item.value.answer !== null) return null;
     text = needsYouText(item.ok ? item.value.question : 'see bots inbox', outcome.itemId);
   } else if (outcome.kind === 'failed') text = failedText(outcome.reason);
   else text = failedText(outcome.cause);

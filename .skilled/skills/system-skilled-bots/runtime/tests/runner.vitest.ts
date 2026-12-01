@@ -48,6 +48,7 @@ import { cleanupTemp, isolatedEnv, tempDir } from './support.js';
 import { approveBots, botWorld, filesUnder, FIXTURE_BOTS, IDENTITY, runCli, STUB_DIR, stubReceipt, stubRunCount, writeBot } from './runner-support.js';
 import { writeRecord } from './status-support.js';
 
+import type { DeliveryMessage, DeliverySenders } from '../lib/delivery.js';
 import type { CommandBuilder } from '../lib/dispatch.js';
 import type { MemoryEntryInput } from '../lib/memory.js';
 import type { NeedsYouItem } from '../lib/needs-you.js';
@@ -785,6 +786,35 @@ describe('IO-31 a live standing grant answers a parked question', () => {
     expect(typeof resumeRequestId).toBe('string');
     expect(existsSync(join(identityStatePaths(world.stateRoot, IDENTITY).requests.inbox, `${String(resumeRequestId)}.json`))).toBe(true);
   });
+
+  it('sends no decision notice for a question the grant answered', async () => {
+    const world = botWorld();
+    writeBot(world, 'grant-notify', '---\nid: grant-notify\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: {targets: [desktop:team]}\n---\nEmail the weekly notes when they are ready.\nSTUB:decide=Email the weekly notes to the team?\n');
+    const kind = classifyAction('Email the weekly notes to the team?');
+    if (!kind.ok) throw new Error(kind.reason);
+    expect(kind.value).toBe('send');
+    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'grant-notify', kind: kind.value, grantedBy: 'ada', hours: 1 });
+    if (!granted.ok) throw new Error(granted.reason);
+
+    // A real desktop sender would post a notice, so the stub records every message it is handed.
+    const messages: DeliveryMessage[] = [];
+    const senders: DeliverySenders = {
+      desktop: (message) => {
+        messages.push(message);
+        return { outcome: 'attempted', evidence: null };
+      },
+    };
+    const outcome = await runBot(world.input('grant-notify', { senders }));
+    expect(outcome.kind).toBe('awaiting-decision');
+    if (outcome.kind !== 'awaiting-decision') throw new Error('expected a parked run');
+    expect(messages).toEqual([]);
+    const read = readRunRecord(world.stateRoot, IDENTITY, outcome.runId);
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.record.delivery).toEqual([{ channel: 'local-only', target: 'local', state: 'not-attempted', evidence: null }]);
+    const parked = readNeedsYouItem(world.stateRoot, IDENTITY, outcome.itemId);
+    if (!parked.ok) throw new Error(parked.reason);
+    expect(parked.value.answer).toMatchObject({ text: 'approve', by: 'ada' });
+  }, 30_000);
 
   it('leaves the question open for a grant on another kind', async () => {
     const world = botWorld();

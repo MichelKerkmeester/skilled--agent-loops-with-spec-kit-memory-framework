@@ -1691,6 +1691,11 @@ async function runSeeded(
               enqueue: enqueueRequest,
               now: created,
             });
+            if (granted.ok) {
+              // The grant answered for the operator, so no notice asks them to decide, on a chat or anywhere else.
+              seed.delivery = null;
+              seed.replyTarget = null;
+            }
             observe(seed, 'standing-grant', granted.ok ? 'applied' : 'refused', granted.ok ? { grantId: checked.grant.grantId } : { grantId: checked.grant.grantId, reason: granted.reason });
           }
           exit = { reason: AWAITING_DECISION, class: 'operator', needsYouItemId: runId, refusal: null };
