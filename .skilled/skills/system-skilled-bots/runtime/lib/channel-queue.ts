@@ -394,8 +394,8 @@ export interface DrainHooks {
   beforeSend?: (entry: QueueEntry) => ChannelResult<{ choices: string[] }>;
   /** Runs after an entry that carries an item id ends failed. The caller removes the approval index entry here, so a reply never resolves against a prompt that never arrived. */
   afterFailed?: (entry: QueueEntry) => void;
-  /** Runs once at the start of each pass, before the queue is read. The caller queues the rewrite of every prompt answered on another surface here, so the same pass sends it. A throw is ignored, because a rewrite must never stop a send. */
-  beforePass?: () => void;
+  /** Runs once at the start of each pass, before the queue is read. The caller queues the rewrite of every prompt answered on another surface here, so the same pass sends it. A throw is ignored, because a rewrite must never stop a send. It is handed the pass's own instant, so an entry it queues with that instant is due in the same pass. */
+  beforePass?: (now: Date) => void;
 }
 
 /** What one drain asks for. */
@@ -658,7 +658,7 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
 
   // A rewrite must never stop a send, so a hook that throws is ignored.
   try {
-    hooks.beforePass?.();
+    hooks.beforePass?.(now);
   } catch {
     // The pass goes on without the rewrite.
   }

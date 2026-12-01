@@ -12,7 +12,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { BUTTON_LABEL_MAX, CAPABILITY_MATRIX, CHANNEL_NAMES, REPLIES, channelLockFile, drawnButtonLabels, withStateLock } from './channel.js';
+import { enqueueChannel, listQueueEntries, promptEditKey } from './channel-queue.js';
+import { BUTTON_LABEL_MAX, CAPABILITY_MATRIX, CHANNEL_NAMES, REPLIES, answeredPromptLine, channelLockFile, drawnButtonLabels, withStateLock } from './channel.js';
 import { readNeedsYouItem } from './needs-you.js';
 import { channelFolder, ensureChannelState, isSafeSegment, writeStateFile } from './state-root.js';
 
@@ -392,7 +393,69 @@ export function countNotApprover(
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 5. CHAT ANSWERS
+// 5. PROMPT REWRITES
+// ───────────────────────────────────────────────────────────────────
+
+/**
+ * Queue the rewrite of every delivered prompt of one answered item.
+ *
+ * Each chat that declares an edit and holds a delivered prompt of the item gets one edit entry.
+ * It rewrites the message that carries the buttons, the prompt's last message, to the prompt's
+ * text and the line that says who answered and how. The key names the item and the chat, so a
+ * second call queues nothing.
+ *
+ * @returns How many edit entries this call created, or a named refusal.
+ */
+export function queuePromptEdit(input: { stateRoot: string; identity: string; itemId: string; now?: Date }): ChannelResult<number> {
+  const item = readNeedsYouItem(input.stateRoot, input.identity, input.itemId);
+  if (!item.ok) return { ok: false, reason: item.reason, detail: item.detail };
+  const answer = item.value.answer;
+  if (answer === null) return { ok: true, value: 0 };
+  const line = answeredPromptLine({ answer: answer.text, actor: answer.by ?? null, surface: answer.surface ?? null });
+
+  let created = 0;
+  for (const entry of listQueueEntries(input.stateRoot, input.identity)) {
+    if (entry.itemId !== input.itemId || entry.state !== 'delivered') continue;
+    if (CAPABILITY_MATRIX[entry.channel].edit !== true || entry.platformMessageIds.length === 0) continue;
+    const queued = enqueueChannel({
+      stateRoot: input.stateRoot,
+      identity: input.identity,
+      key: promptEditKey(entry.channel, entry.conversationId, input.itemId),
+      channel: entry.channel,
+      conversationId: entry.conversationId,
+      text: `${entry.text}\n\n${line}`,
+      editMessageId: entry.platformMessageIds[entry.platformMessageIds.length - 1],
+      now: input.now,
+    });
+    if (!queued.ok) return { ok: false, reason: queued.reason, detail: queued.detail };
+    if (queued.value.created) created += 1;
+  }
+  return { ok: true, value: created };
+}
+
+/**
+ * Queue the rewrite of every prompt the index holds whose item is already answered.
+ *
+ * An answer given on the host leaves the prompt in the index, so the drain calls this before
+ * each pass and the rewrite goes out in that pass. A prompt settled from its chat queued its own
+ * rewrite. An item that cannot be read is skipped, so one bad item never stops the rest.
+ *
+ * @returns How many edit entries this call created, or the index read refusal.
+ */
+export function queueAnsweredPromptEdits(input: { stateRoot: string; identity: string; now?: Date }): ChannelResult<number> {
+  const now = input.now ?? new Date();
+  const read = readApprovalIndex(input.stateRoot, input.identity, now);
+  if (!read.ok) return { ok: false, reason: read.reason, detail: read.detail };
+  let created = 0;
+  for (const itemId of Object.keys(read.value.index.prompts).sort()) {
+    const queued = queuePromptEdit({ stateRoot: input.stateRoot, identity: input.identity, itemId, now });
+    if (queued.ok) created += queued.value;
+  }
+  return { ok: true, value: created };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 6. CHAT ANSWERS
 // ───────────────────────────────────────────────────────────────────
 
 /** The result of the caller's answer call, the shape answerItem returns. Declared here because this module may not import the answer module. */
@@ -465,6 +528,15 @@ function countRefusal(input: ChatAnswerInput, now: Date): void {
   }
 }
 
+/** Queue the rewrite of one answered prompt, ignoring a failure or a throw, because the answer is already recorded. */
+function queueEdit(input: ChatAnswerInput, itemId: string, now: Date): void {
+  try {
+    queuePromptEdit({ stateRoot: input.stateRoot, identity: input.identity, itemId, now });
+  } catch {
+    // The answer is already recorded, and a prompt left as it was still resolves to the duplicate row.
+  }
+}
+
 /**
  * Turn the caller's answer result into the reply the chat sees.
  *
@@ -472,6 +544,8 @@ function countRefusal(input: ChatAnswerInput, now: Date): void {
  * and a stale entry would only be read again. A failed removal is ignored,
  * because the answer is already recorded and a stale entry resolves to the
  * duplicate row on the next press.
+ *
+ * A settled answer, or one given on another surface, also queues the rewrite of the prompt in place.
  *
  * @param input - The chat, the actor and the caller's answer call.
  * @param itemId - The item the press named.
@@ -489,6 +563,7 @@ function settle(
   const now = input.now ?? new Date();
 
   if (result.ok) {
+    queueEdit(input, itemId, now);
     removeEntry(input, itemId, now);
     if (result.value.status === 'duplicate') return replyOutcome(REPLIES.M08({ itemId }), itemId, null);
     return replyOutcome(REPLIES.M07({ choice: label, itemId, actor: input.actor }), itemId, null);
@@ -504,6 +579,7 @@ function settle(
       removeEntry(input, itemId, now);
       return replyOutcome(REPLIES.M15({ itemId, instant: shortInstant(expiresAt) }), itemId, result.reason);
     case 'item-answered-differently': {
+      queueEdit(input, itemId, now);
       removeEntry(input, itemId, now);
       const item = readNeedsYouItem(input.stateRoot, input.identity, itemId);
       const answeredAt = item.ok && item.value.answer !== null ? item.value.answer.answeredAt : null;
@@ -642,7 +718,7 @@ export function answerFromChat(input: ChatAnswerInput): ChannelResult<ChatAnswer
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 6. REPLY GRAMMAR
+// 7. REPLY GRAMMAR
 // ───────────────────────────────────────────────────────────────────
 
 /** What one typed line means to the reply grammar. */

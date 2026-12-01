@@ -19,7 +19,8 @@ import { Readable } from 'node:stream';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { approvalsFile, readApprovalIndex, writePromptEntry } from '../lib/channel-approval.js';
+import { answerItem } from '../lib/answer.js';
+import { approvalsFile, queueAnsweredPromptEdits, readApprovalIndex, writePromptEntry } from '../lib/channel-approval.js';
 import { pairChat, rosterAdd, startLink } from '../lib/channel-link.js';
 import { drainQueue, enqueueChannel, listQueueEntries, readQueueEntry, replyKey } from '../lib/channel-queue.js';
 import { BOT_UNKNOWN_REPLY as SIGNAL_BOT_UNKNOWN_REPLY, createSignalTransport, SIGNAL_RECONNECT_MS } from '../lib/channel-signal.js';
@@ -27,7 +28,7 @@ import { BOT_UNKNOWN_REPLY as SLACK_BOT_UNKNOWN_REPLY, createSlackTransport } fr
 import { BOT_UNKNOWN_REPLY as TELEGRAM_BOT_UNKNOWN_REPLY, createTelegramTransport, TELEGRAM_CONFLICT_RETRY_MS } from '../lib/channel-telegram.js';
 import { BOT_UNKNOWN_REPLY as TERMINAL_BOT_UNKNOWN_REPLY, createTerminalTransport } from '../lib/channel-terminal.js';
 import { BOT_UNKNOWN_REPLY as WHATSAPP_BOT_UNKNOWN_REPLY, createWhatsAppTransport } from '../lib/channel-whatsapp.js';
-import { acquireListenLease, listenLeaseFile, readLastInbound, readSeenRecord, recordLastInbound, redactToken, releaseListenLease, REPLIES, RUN_RECEIPT_REPLY } from '../lib/channel.js';
+import { acquireListenLease, answeredPromptLine, listenLeaseFile, readLastInbound, readSeenRecord, recordLastInbound, redactToken, releaseListenLease, REPLIES, RUN_RECEIPT_REPLY } from '../lib/channel.js';
 import { appendMessage, conversationFile, CONVERSATION_LABEL, humanMessage, readConversation, TRANSCRIPT_MAX_MESSAGES } from '../lib/conversation.js';
 import { listNeedsYouItems, readNeedsYouItem } from '../lib/needs-you.js';
 import { queuePaths } from '../lib/request-queue.js';
@@ -3008,5 +3009,211 @@ describe('IO-28 the WhatsApp window refuses a send outside 24 hours', () => {
 
     expect(entryOf(world, 'send-io28open').state).toBe('delivered');
     expect(wire.calls).toHaveLength(1);
+  }, 120_000);
+});
+
+describe('IO-38 one Slack thread holds a run', () => {
+  it('posts the answer receipt under the prompt it answers', async () => {
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+    // The default actor is the roster owner, so a press from the linked sender is recorded.
+    linkChat(world.stateRoot, IDENTITY, 'slack', SLACK_CHAT, SLACK_SENDER);
+
+    const { runId, itemId } = await parked(world, 'ask-io38', '{targets: [slack:D07ADA0001]}');
+
+    const wire = recordedFetch({
+      'chat.postMessage': [
+        { body: { ok: true, channel: SLACK_CHAT, ts: '1764104760.000100' } },
+        { body: { ok: true, channel: SLACK_CHAT, ts: '1764104800.000200' } },
+      ],
+      'chat.update': { body: { ok: true, channel: SLACK_CHAT, ts: '1764104760.000100' } },
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport }, hooks: hooks(world) });
+
+    const prompt = listQueueEntries(world.stateRoot, IDENTITY).find(
+      (entry) => entry.channel === 'slack' && entry.itemId === itemId,
+    );
+    expect(prompt?.state).toBe('delivered');
+    expect(prompt?.runId).toBe(runId);
+    expect(prompt?.platformMessageIds).toEqual(['1764104760.000100']);
+
+    // The first message of a run starts the thread, so it is posted with no parent message.
+    const opened = wire.calls.filter((call) => call.method === 'chat.postMessage')[0];
+    if (opened === undefined) throw new Error('the prompt send never reached the wire');
+    expect('thread_ts' in opened.payload).toBe(false);
+
+    const frames = fixture('slack-frames.json') as SlackFramesFixture;
+    const envelopeId = 'envelope-io38-1';
+    expect(transport.receive(JSON.stringify(pressFrame(frames, itemId, 1, envelopeId, SLACK_SENDER)))).toBe(
+      JSON.stringify({ envelope_id: envelopeId }),
+    );
+
+    // The receipt names the run whose prompt it answers, so the drain threads it under that prompt.
+    const receipt = entryOf(world, replyKey('slack', SLACK_CHAT, `envelope:${envelopeId}`));
+    expect(receipt.threadRunId).toBe(runId);
+    expect(receipt.text.startsWith('Answer 1 recorded for item')).toBe(true);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport }, hooks: hooks(world) });
+
+    const posts = wire.calls.filter((call) => call.method === 'chat.postMessage');
+    expect(posts).toHaveLength(2);
+    expect(posts[1]?.payload.thread_ts).toBe('1764104760.000100');
+    expect(String(posts[1]?.payload.text).startsWith('Answer 1 recorded for item')).toBe(true);
+  }, 120_000);
+});
+
+describe('IO-27 slack rewrites an answered prompt in place', () => {
+  it('rewrites the prompt once after an answer from the terminal', async () => {
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+    linkChat(world.stateRoot, IDENTITY, 'slack', SLACK_CHAT, SLACK_SENDER);
+
+    const { itemId } = await parked(world, 'ask-io27', '{targets: [slack:D07ADA0001]}');
+
+    const wire = recordedFetch({
+      'chat.postMessage': { body: { ok: true, channel: SLACK_CHAT, ts: '1764104760.000100' } },
+      'chat.update': { body: { ok: true, channel: SLACK_CHAT, ts: '1764104760.000100' } },
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport }, hooks: hooks(world) });
+    expect(wire.calls.filter((call) => call.method === 'chat.postMessage')).toHaveLength(1);
+
+    const answered = answerItem({
+      checkoutRoot: world.checkoutRoot,
+      itemId,
+      text: 'email',
+      env: world.env,
+      resolveEnv: world.env,
+      actor: 'ada',
+      surface: 'terminal',
+    });
+    if (!answered.ok) throw new Error(answered.reason);
+
+    // An answer given on the host leaves the prompt in the approval index, so the drain queues the rewrite before its pass.
+    // The pass runs at an instant before the wall clock, so a rewrite queued with any later instant is not due and the case fails.
+    const passNow = new Date(Date.now() - 60_000);
+    const later = {
+      ...hooks(world),
+      beforePass: (now: Date) => {
+        queueAnsweredPromptEdits({ stateRoot: world.stateRoot, identity: IDENTITY, now });
+      },
+    };
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport }, hooks: later, now: passNow });
+
+    const edits = wire.calls.filter((call) => call.method === 'chat.update');
+    expect(edits).toHaveLength(1);
+    const edited = edits[0];
+    if (edited === undefined) throw new Error('the rewrite never reached the wire');
+    expect(edited.payload.ts).toBe('1764104760.000100');
+    expect(edited.payload.channel).toBe(SLACK_CHAT);
+    expect(String(edited.payload.text).endsWith(answeredPromptLine({ answer: 'email', actor: 'ada', surface: 'terminal' }))).toBe(true);
+    // The one section block replaces the buttons, so the rewritten message carries no action block.
+    const blocks = edited.payload.blocks as Array<{ type: string }>;
+    expect(blocks).toHaveLength(1);
+    expect(blocks[0]?.type).toBe('section');
+
+    // The key names the item and the chat, so a second pass queues no second rewrite of the same message.
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport }, hooks: later, now: passNow });
+    expect(wire.calls.filter((call) => call.method === 'chat.update')).toHaveLength(1);
+  }, 120_000);
+
+  it('rewrites the prompt after a press from the chat', async () => {
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+    linkChat(world.stateRoot, IDENTITY, 'slack', SLACK_CHAT, SLACK_SENDER);
+
+    const { itemId } = await parked(world, 'ask-io27', '{targets: [slack:D07ADA0001]}');
+
+    const wire = recordedFetch({
+      'chat.postMessage': { body: { ok: true, channel: SLACK_CHAT, ts: '1764104760.000100' } },
+      'chat.update': { body: { ok: true, channel: SLACK_CHAT, ts: '1764104760.000100' } },
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport }, hooks: hooks(world) });
+    expect(wire.calls.filter((call) => call.method === 'chat.postMessage')).toHaveLength(1);
+
+    const frames = fixture('slack-frames.json') as SlackFramesFixture;
+    transport.receive(JSON.stringify(pressFrame(frames, itemId, 1, 'envelope-io27-1', SLACK_SENDER)));
+    expect(itemOf(world, itemId).answer?.text).toBe('email');
+
+    // The press queued the rewrite itself, so this drain needs no beforePass hook.
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport }, hooks: hooks(world) });
+
+    const edits = wire.calls.filter((call) => call.method === 'chat.update');
+    expect(edits).toHaveLength(1);
+    const edited = edits[0];
+    if (edited === undefined) throw new Error('the rewrite never reached the wire');
+    expect(edited.payload.ts).toBe('1764104760.000100');
+    expect(String(edited.payload.text).endsWith(answeredPromptLine({ answer: 'email', actor: 'ada', surface: 'channel:slack' }))).toBe(true);
+  }, 120_000);
+});
+
+describe('IO-27 telegram rewrites an answered prompt in place', () => {
+  it('rewrites the prompt once after an answer from the terminal', async () => {
+    const world = botWorld();
+    storeSecret(world.stateRoot, IDENTITY, 'telegram', 'test-telegram-token-io27-1');
+    linkChat(world.stateRoot, IDENTITY, 'telegram', '81234567', '81234567');
+
+    const { itemId } = await parked(world, 'ask-io27-tg', '{targets: [telegram:81234567]}');
+
+    const wire = recordedFetch({
+      sendMessage: { body: fixture('telegram-send-message.json') },
+      editMessageText: {
+        body: {
+          ok: true,
+          result: { message_id: 601, date: 1764104760, chat: { id: 81234567, type: 'private' }, text: 'edited' },
+        },
+      },
+    });
+    const transport = telegramTransport(world, IDENTITY, wire);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: transport }, hooks: hooks(world) });
+
+    const prompt = listQueueEntries(world.stateRoot, IDENTITY).find(
+      (entry) => entry.channel === 'telegram' && entry.itemId === itemId,
+    );
+    expect(prompt?.state).toBe('delivered');
+    // The rewrite names the last platform message of the prompt, so the delivered id is what it edits.
+    expect(prompt?.platformMessageIds).toEqual(['601']);
+
+    const answered = answerItem({
+      checkoutRoot: world.checkoutRoot,
+      itemId,
+      text: 'email',
+      env: world.env,
+      resolveEnv: world.env,
+      actor: 'ada',
+      surface: 'terminal',
+    });
+    if (!answered.ok) throw new Error(answered.reason);
+
+    // An answer given on the host leaves the prompt in the approval index, so the drain queues the rewrite before its pass.
+    // The pass runs at an instant before the wall clock, so a rewrite queued with any later instant is not due and the case fails.
+    const passNow = new Date(Date.now() - 60_000);
+    const later = {
+      ...hooks(world),
+      beforePass: (now: Date) => {
+        queueAnsweredPromptEdits({ stateRoot: world.stateRoot, identity: IDENTITY, now });
+      },
+    };
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: transport }, hooks: later, now: passNow });
+
+    const edits = wire.calls.filter((call) => call.method === 'editMessageText');
+    expect(edits).toHaveLength(1);
+    const edited = edits[0];
+    if (edited === undefined) throw new Error('the rewrite never reached the wire');
+    expect(edited.payload.message_id).toBe(601);
+    expect(edited.payload.chat_id).toBe('81234567');
+    expect(String(edited.payload.text).endsWith(answeredPromptLine({ answer: 'email', actor: 'ada', surface: 'terminal' }))).toBe(true);
+    // The rewrite sends no keyboard, so the buttons are gone from the message it rewrites.
+    expect('reply_markup' in edited.payload).toBe(false);
+
+    // The key names the item and the chat, so a second pass queues no second rewrite of the same message.
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { telegram: transport }, hooks: later, now: passNow });
+    expect(wire.calls.filter((call) => call.method === 'editMessageText')).toHaveLength(1);
   }, 120_000);
 });

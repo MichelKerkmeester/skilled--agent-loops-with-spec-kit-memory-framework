@@ -16,6 +16,12 @@
 //
 // The acknowledge follows the seen record, so an envelope is acknowledged
 // only after the pipeline took it and a throw leaves it for a redelivery.
+//
+// A message of a run that already posted here carries the first message's
+// ts as thread_ts, so one thread holds the run.
+//
+// An answered prompt is rewritten in place with chat.update, so the chat
+// shows who answered and how and the buttons are gone.
 
 import { answerItem } from './answer.js';
 import { actionIdFor, answerFromChat } from './channel-approval.js';
@@ -23,6 +29,7 @@ import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
 import { enqueueChannel, listQueueEntries, replyKey } from './channel-queue.js';
 import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, drawnButtonLabels, readSeenRecord, redactToken, REPLIES, RUN_RECEIPT_REPLY, writeSeenRecord } from './channel.js';
 import { botDefined, CHAT_SOURCE, cleanMessageText, renderChannelBlock } from './conversation.js';
+import { readNeedsYouItem } from './needs-you.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
 
@@ -393,8 +400,10 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
    *
    * A reply that cannot be queued is logged and never thrown, because the seen
    * record is already written and a throw would only lose the acknowledge.
+   *
+   * A reply that answers a run's prompt names that run, so it joins the run's thread.
    */
-  const queueReply = (text: string | null, event: InboundEvent): void => {
+  const queueReply = (text: string | null, event: InboundEvent, threadRunId: string | null = null): void => {
     if (text === null) return;
     const queued = enqueueChannel({
       stateRoot: options.stateRoot,
@@ -403,6 +412,7 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
       channel: CHANNEL,
       conversationId: event.chatId,
       text,
+      threadRunId,
       now: now(),
     });
     if (!queued.ok) log(`bots: ${CHANNEL} reply not queued: ${queued.reason}`);
@@ -523,9 +533,16 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
 
     let requestId: string | null = null;
     let replyText: string | null = null;
+    let threadRunId: string | null = null;
 
     if (outcome.value.kind === 'reply') {
       replyText = outcome.value.text;
+      // The reply names the run whose prompt it answers, so it joins that run's thread.
+      const itemId = outcome.value.itemId;
+      if (itemId !== null) {
+        const item = readNeedsYouItem(options.stateRoot, options.identity, itemId);
+        if (item.ok) threadRunId = item.value.runId;
+      }
     } else {
       // P5. A chat message starts a run for the bot it addresses.
       const text = cleanMessageText(event.text);
@@ -577,7 +594,7 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
     markSeen(event.messageId, requestId);
 
     // P7. A reply that cannot be queued is logged and never thrown, because the seen record is already written.
-    queueReply(replyText, event);
+    queueReply(replyText, event, threadRunId);
 
     // P8. Only an event that reached the answer path is emitted.
     sink.push(inbound);
@@ -784,14 +801,14 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
   };
 
   /** One line naming what a failed send did, in the two forms a caller reads. */
-  const sendFailure = (result: CallResult): string => {
-    if (result.kind === 'transport') return `Slack chat.postMessage failed: ${result.message}`;
-    if (result.kind === 'unreadable') return `Slack chat.postMessage returned an unreadable body with HTTP ${result.status}`;
+  const sendFailure = (result: CallResult, method = 'chat.postMessage'): string => {
+    if (result.kind === 'transport') return `Slack ${method} failed: ${result.message}`;
+    if (result.kind === 'unreadable') return `Slack ${method} returned an unreadable body with HTTP ${result.status}`;
     const error = result.body.error;
     if (result.status === 200 && typeof error === 'string' && error !== '') {
-      return `Slack chat.postMessage answered ok false: ${error}`;
+      return `Slack ${method} answered ok false: ${error}`;
     }
-    return `Slack chat.postMessage rejected with HTTP ${result.status}`;
+    return `Slack ${method} rejected with HTTP ${result.status}`;
   };
 
   /**
@@ -803,8 +820,8 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
    * provider named. Every other refusal sets both flags false, and an earlier
    * chunk that landed makes sentBeforeError true whatever the later error is.
    */
-  const sendError = (result: CallResult, token: string, landed: boolean): SendErrorWithWait => {
-    const message = redactToken(sendFailure(result), token);
+  const sendError = (result: CallResult, token: string, landed: boolean, method = 'chat.postMessage'): SendErrorWithWait => {
+    const message = redactToken(sendFailure(result, method), token);
 
     if (result.kind === 'transport') {
       return { kind: 'transport-error', message, unsupported: false, retryable: false, sentBeforeError: true };
@@ -832,6 +849,14 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
     const refused = checkDeclared('slack', CAPABILITY_MATRIX.slack, intent);
     if (refused !== null) return refused;
 
+    // An edit names the message it rewrites, so one with no message id ends here before any secret is read.
+    if (intent.kind === 'edit' && (typeof intent.editMessageId !== 'string' || intent.editMessageId === '')) {
+      return {
+        ok: false,
+        error: { kind: 'edit-target-missing', message: 'Slack chat.update needs the ts of the message it rewrites', unsupported: false, retryable: false, sentBeforeError: false },
+      };
+    }
+
     const secret = resolveSecret(options.stateRoot, options.identity, `${options.secretName}-bot`, secretOptions);
     if (!secret.ok) {
       return {
@@ -846,6 +871,21 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
       };
     }
     const bot = secret.value;
+
+    // An answered prompt is rewritten in place. The rewrite ends with the answer line, so its last cut is the part sent, and the one section block replaces the buttons.
+    if (intent.kind === 'edit' && typeof intent.editMessageId === 'string') {
+      const target = intent.editMessageId;
+      const cuts = splitSlackText(escapeSlackText(intent.text), SLACK_SECTION_CHARS);
+      const cut = cuts[cuts.length - 1];
+      const result = await call('chat.update', bot, {
+        channel: intent.conversationId,
+        ts: target,
+        text: cut,
+        blocks: [{ type: 'section', text: { type: 'mrkdwn', text: cut } }],
+      });
+      if (result.kind !== 'ok') return { ok: false, error: sendError(result, bot, false, 'chat.update') };
+      return { ok: true, receipt: { platformMessageIds: [target], primaryPlatformMessageId: target } };
+    }
 
     // The text is sent as it was queued, never re-rendered, so the escape runs before the cut and no chunk passes the cap.
     const chunks = splitSlackText(escapeSlackText(intent.text), SLACK_CHUNK_CHARS);
@@ -866,6 +906,8 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
     for (let index = 0; index < chunks.length; index += 1) {
       const chunk = chunks[index];
       const payload: Record<string, unknown> = { channel: intent.conversationId, text: chunk };
+      // A later message of a run is posted under the run's first message, so one thread holds the run.
+      if (typeof intent.threadId === 'string' && intent.threadId !== '') payload.thread_ts = intent.threadId;
       if (labels !== null && itemId !== null && index === chunks.length - 1) {
         payload.blocks = blocksFor(chunk, itemId, labels);
       }

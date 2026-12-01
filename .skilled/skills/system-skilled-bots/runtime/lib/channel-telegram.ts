@@ -20,6 +20,9 @@
 //
 // A typed line that starts a run is answered with the receipt line and
 // Telegram's typing action, so the chat sees at once that it arrived.
+//
+// An answered prompt is rewritten in place with editMessageText, so the chat
+// shows who answered and how and the keyboard is gone.
 
 import { answerItem } from './answer.js';
 import { actionIdFor, answerFromChat } from './channel-approval.js';
@@ -739,11 +742,11 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
    * provider named. Every other refusal sets both flags false, and an earlier
    * chunk that landed makes sentBeforeError true whatever the later error is.
    */
-  const sendError = (result: CallFailure, token: string, landed: boolean): SendErrorWithWait => {
-    const url = shownUrl('sendMessage', token);
+  const sendError = (result: CallFailure, token: string, landed: boolean, method = 'sendMessage'): SendErrorWithWait => {
+    const url = shownUrl(method, token);
     const rejected = (kind: string, status: number, retryable: boolean, sentBeforeError: boolean): SendErrorWithWait => ({
       kind,
-      message: redactToken(`Telegram sendMessage rejected with HTTP ${status} at ${url}`, token),
+      message: redactToken(`Telegram ${method} rejected with HTTP ${status} at ${url}`, token),
       unsupported: false,
       retryable,
       sentBeforeError,
@@ -752,7 +755,7 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
     if (result.kind === 'transport') {
       return {
         kind: 'transport-error',
-        message: redactToken(`Telegram sendMessage failed at ${url}: ${result.message}`, token),
+        message: redactToken(`Telegram ${method} failed at ${url}: ${result.message}`, token),
         unsupported: false,
         retryable: false,
         sentBeforeError: true,
@@ -771,7 +774,7 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
       if (result.status !== 200) return rejected('rejected', result.status, false, landed);
       return {
         kind: 'unreadable-response',
-        message: redactToken(`Telegram sendMessage returned an unreadable body with HTTP ${result.status} at ${url}`, token),
+        message: redactToken(`Telegram ${method} returned an unreadable body with HTTP ${result.status} at ${url}`, token),
         unsupported: false,
         retryable: false,
         sentBeforeError: true,
@@ -784,6 +787,14 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
   const send = async (intent: ChannelOutboundIntent): Promise<ChannelSendResult> => {
     const refused = checkDeclared('telegram', CAPABILITY_MATRIX.telegram, intent);
     if (refused !== null) return refused;
+
+    // An edit names the message it rewrites, so one with no message id ends here before any secret is read.
+    if (intent.kind === 'edit' && (typeof intent.editMessageId !== 'string' || intent.editMessageId === '')) {
+      return {
+        ok: false,
+        error: { kind: 'edit-target-missing', message: 'Telegram editMessageText needs the id of the message it rewrites', unsupported: false, retryable: false, sentBeforeError: false },
+      };
+    }
 
     const secret = resolveSecret(options.stateRoot, options.identity, options.secretName, secretOptions);
     if (!secret.ok) {
@@ -799,6 +810,19 @@ export function createTelegramTransport(options: TelegramTransportOptions): Tele
       };
     }
     const token = secret.value;
+
+    // An answered prompt is rewritten in place. The rewrite ends with the answer line, so its last cut is the part sent, and no keyboard goes with it.
+    if (intent.kind === 'edit' && typeof intent.editMessageId === 'string') {
+      const target = intent.editMessageId;
+      const cuts = splitUtf8Bytes(intent.text, TELEGRAM_CHUNK_BYTES);
+      const result = await call('editMessageText', token, {
+        chat_id: intent.conversationId,
+        message_id: Number(target),
+        text: cuts[cuts.length - 1],
+      });
+      if (result.kind !== 'ok') return { ok: false, error: sendError(result, token, false, 'editMessageText') };
+      return { ok: true, receipt: { platformMessageIds: [target], primaryPlatformMessageId: target } };
+    }
 
     // The text is sent as it was queued, never re-rendered, as plain text with no parse mode.
     const chunks = splitUtf8Bytes(intent.text, TELEGRAM_CHUNK_BYTES);

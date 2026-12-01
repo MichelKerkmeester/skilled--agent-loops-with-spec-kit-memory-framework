@@ -86,9 +86,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 - [x] T001 [W1] `channel.ts` and `channel-queue.ts` shared shapes for all three rows (IO-28, IO-27, IO-38), in `$RT/lib/channel.ts` and `$RT/lib/channel-queue.ts`. Verify: `cd $RT && npm run typecheck` exits 0.
 - [x] T002 [W2] [P] `channel-whatsapp.ts` (IO-28), in `$RT/lib/channel-whatsapp.ts`. Verify: REQ-001 `vt channel-transports.vitest.ts IO-28` prints `1`.
-- [ ] T003 [W2] [P] `channel-slack.ts`, two briefs (IO-27, IO-38), in `$RT/lib/channel-slack.ts`. Verify: REQ-003 `vt channel-transports.vitest.ts IO-27` prints `1` and REQ-004 `vt channel-transports.vitest.ts IO-38` prints `1`.
-- [ ] T004 [W2] [P] `channel-telegram.ts` and `channel-approval.ts` (IO-27), in `$RT/lib/channel-telegram.ts` and `$RT/lib/channel-approval.ts`. Verify: REQ-005 `vt channel-transports.vitest.ts "IO-27 telegram"` prints `1`.
-- [ ] T005 [W3] [P] `bots.cjs` and the `cli-channel` test (IO-28), in `$B` and `$RT/tests/cli-channel.vitest.ts`. Verify: REQ-002 `vt cli-channel.vitest.ts IO-28` prints `1`.
+- [x] T003 [W2] [P] `channel-slack.ts`, two briefs (IO-27, IO-38), in `$RT/lib/channel-slack.ts`. Verify: REQ-003 `vt channel-transports.vitest.ts IO-27` prints `1` and REQ-004 `vt channel-transports.vitest.ts IO-38` prints `1`.
+- [x] T004 [W2] [P] `channel-telegram.ts` and `channel-approval.ts` (IO-27), in `$RT/lib/channel-telegram.ts` and `$RT/lib/channel-approval.ts`. Verify: REQ-005 `vt channel-transports.vitest.ts "IO-27 telegram"` prints `1`.
+- [ ] T005 [W3] [P] `bots.cjs` and the `cli-channel` test (IO-28), in `$B` and `$RT/tests/cli-channel.vitest.ts`. The same task passes `beforePass: (now) => approval.queueAnsweredPromptEdits({ stateRoot, identity, now })` in the `drainHooks` of `$B`, so a prompt answered on the host is rewritten by the listener and drain verbs (D2). Verify: REQ-002 `vt cli-channel.vitest.ts IO-28` prints `1`.
 - [ ] T006 [W3] [P] Contracts and Z1 (D1), in `$P/contracts/records.md` section 14 and `$P/contracts/refusals.md`. Verify: `rg -c 'whatsapp-window-closed' $P/contracts/records.md` prints at least `1` and `rg -c 'whatsapp-window-closed' $P/contracts/refusals.md` prints at least `1`.
 <!-- /ANCHOR:phase-2 -->
 
@@ -240,7 +240,7 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-023 [P1] The six runtime modules, the three tests, `bots.cjs` and the two contract files are the only files this child changes, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other path
+- [ ] CHK-023 [P1] The six runtime modules, the three tests, `tests/channel.vitest.ts`, `tests/channel-support.ts`, `bots.cjs` and the two contract files are the only files this child changes, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other path
 - [ ] CHK-024 [P1] `$F/scratch/` holds only working notes and is cleaned before completion
 <!-- /ANCHOR:file-org -->
 
