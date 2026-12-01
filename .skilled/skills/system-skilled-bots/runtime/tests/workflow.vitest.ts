@@ -11,13 +11,16 @@ import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { digestOf } from '../lib/approval.js';
 import { readDefinition } from '../lib/definition.js';
 import { readRunRecord } from '../lib/run-record.js';
 import { runBot } from '../lib/runner.js';
-import { identityStatePaths } from '../lib/state-root.js';
+import { identityStatePaths, readWorkflowApproval } from '../lib/state-root.js';
 import { checkWorkflowSteps, listWorkflowFiles, parseWorkflow, readWorkflow, workflowIdOf } from '../lib/workflow.js';
-import { botWorld, BOTS_CLI, IDENTITY, stubRunCount } from './runner-support.js';
+import { botWorld, BOTS_CLI, commitAll, IDENTITY, runCli, stubRunCount } from './runner-support.js';
 import { cleanupTemp, tempDir } from './support.js';
+
+import type { BotWorld } from './runner-support.js';
 
 const VALID = [
   'what: sort the open issues, then review them',
@@ -148,7 +151,7 @@ describe('WF-03 workflow file shape', () => {
     const clean = workflowCheck('workflow-clean');
     expect(clean.status).toBe(0);
     expect(clean.stdout).toContain('PASS: workflow: bots/review-chain.workflow.yaml parses as review-chain with 2 step(s)');
-    expect(clean.stdout.split('\n').filter((line) => line !== '').every((line) => /^\w+: workflow(-steps|\.[a-z-]+)?: /.test(line))).toBe(true);
+    expect(clean.stdout.split('\n').filter((line) => line !== '').every((line) => /^\w+: workflow(-steps|-chain|\.[a-z-]+)?: /.test(line))).toBe(true);
     const broken = workflowCheck('workflow-file-invalid');
     expect(broken.status).toBe(1);
     expect(broken.stdout).toContain('FAIL: workflow.file-invalid: ');
@@ -159,7 +162,7 @@ describe('WF-03 workflow file shape', () => {
     expect(clean.status).toBe(0);
     const doc = JSON.parse(clean.stdout) as { version: number; findings: { status: string; id: string }[] };
     expect(doc.version).toBe(1);
-    expect(doc.findings.map((finding) => `${finding.status} ${finding.id}`)).toEqual(['PASS workflow', 'PASS workflow-steps']);
+    expect(doc.findings.map((finding) => `${finding.status} ${finding.id}`)).toEqual(['PASS workflow', 'PASS workflow-steps', 'PASS workflow-chain']);
     const missing = workflowCheck(null, ['--json']);
     expect(missing.status).toBe(2);
     expect(missing.stdout).toBe('');
@@ -303,4 +306,106 @@ describe('WF-05 precheck gate', () => {
     },
     60_000,
   );
+});
+
+/** Two steps, the second needing the first. */
+const PAIR = [
+  'what: tidy the notes twice',
+  'steps:',
+  '  - id: one',
+  '    bot: manual-ok',
+  '  - id: two',
+  '    bot: manual-ok',
+  '    needs: [one]',
+].join('\n');
+
+/**
+ * Write one workflow file beside a world's bot folders and commit it, the way
+ * a declared chain reaches an operator's checkout.
+ *
+ * @returns The path of the file.
+ */
+function writeWorkflow(world: BotWorld, id: string, text: string): string {
+  const path = join(world.checkoutRoot, 'bots', `${id}.workflow.yaml`);
+  writeFileSync(path, text);
+  commitAll(world.checkoutRoot);
+  return path;
+}
+
+describe('WF-10 approve', () => {
+  it('approves a workflow file by its sha256 and prints the digest', () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'pair', PAIR);
+    const digest = digestOf(readFileSync(path));
+
+    const run = runCli(world, ['workflow', 'approve', 'pair']);
+    expect(run.status).toBe(0);
+    expect(run.stdout).toBe(`bots: approved workflow pair ${digest}\n`);
+    expect(readWorkflowApproval(world.stateRoot, IDENTITY, 'pair')).toBe(digest);
+
+    const json = runCli(world, ['workflow', 'approve', 'pair', '--json']);
+    expect(json.status).toBe(0);
+    expect(json.stdout.trimEnd().split('\n')).toHaveLength(1);
+    expect(JSON.parse(json.stdout)).toEqual({ version: 1, workflowId: 'pair', digest });
+  });
+
+  it('refuses every form inside a bot run before the parser', () => {
+    const world = botWorld({ SKILLED_BOT_RUN_ID: 'x' });
+    writeWorkflow(world, 'pair', PAIR);
+    const forms = [
+      ['workflow', 'approve', 'pair'],
+      ['workflow', 'approve'],
+      ['workflow', '--json', 'approve', 'pair'],
+      ['--', 'workflow', 'approve', 'pair'],
+      ['workflow', '--', 'approve', 'pair'],
+      ['workflow', 'approve', '--', 'pair'],
+      ['--repo', 'workflow', 'workflow', 'approve', 'pair'],
+      ['workflow', 'approve', 'pair', '--json'],
+    ];
+    for (const form of forms) {
+      const refused = runCli(world, form);
+      const firstLine = (refused.stderr + refused.stdout).trim().split(/\r?\n/)[0] ?? '';
+      expect(refused.status, form.join(' ')).toBe(2);
+      expect(firstLine, form.join(' ')).toBe('bots: child-write-refused: workflow runs no write inside a bot run');
+    }
+    expect(readWorkflowApproval(world.stateRoot, IDENTITY, 'pair')).toBeNull();
+  });
+
+  it('refuses a missing workflow file with exit 4 and writes nothing', () => {
+    const world = botWorld();
+    writeWorkflow(world, 'pair', PAIR);
+
+    const missing = runCli(world, ['workflow', 'approve', 'nope']);
+    expect(missing.status).toBe(4);
+    expect(missing.stderr).toContain('workflow.file-invalid');
+    expect(readWorkflowApproval(world.stateRoot, IDENTITY, 'nope')).toBeNull();
+
+    const missingJson = runCli(world, ['workflow', 'approve', 'nope', '--json']);
+    expect(missingJson.status).toBe(4);
+    expect(missingJson.stdout).toBe('');
+    expect(JSON.parse(missingJson.stderr.trim())).toMatchObject({ reason: 'workflow.file-invalid', version: 1 });
+
+    const noId = runCli(world, ['workflow', 'approve']);
+    const firstLine = (noId.stderr + noId.stdout).trim().split(/\r?\n/)[0] ?? '';
+    expect(noId.status).toBe(2);
+    expect(firstLine).toBe('bots: workflow approve needs a workflow id');
+
+    const extra = runCli(world, ['workflow', 'approve', 'pair', 'extra']);
+    const extraLine = (extra.stderr + extra.stdout).trim().split(/\r?\n/)[0] ?? '';
+    expect(extra.status).toBe(2);
+    expect(extraLine).toBe('bots: unexpected argument: extra');
+
+    const bogus = runCli(world, ['workflow', 'bogus']);
+    const bogusLine = (bogus.stderr + bogus.stdout).trim().split(/\r?\n/)[0] ?? '';
+    expect(bogus.status).toBe(2);
+    expect(bogusLine).toBe('bots: workflow needs check or approve');
+  });
+
+  it('refuses bots enqueue --source chain with exit 2', () => {
+    const world = botWorld();
+    const refused = runCli(world, ['enqueue', 'manual-ok', '--source', 'chain', '--key', 'k']);
+    const firstLine = (refused.stderr + refused.stdout).trim().split(/\r?\n/)[0] ?? '';
+    expect(refused.status).toBe(2);
+    expect(firstLine.startsWith('bots: enqueue --source chain is written only by the drain')).toBe(true);
+  });
 });
