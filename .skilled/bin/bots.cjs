@@ -839,9 +839,11 @@ function answerVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
 
 // A grant lives under the state root the jobs read, so the list and the revoke resolve it as the answer does.
 function grantsVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
+  // Under --json a refusal is the one error object on stderr, as every --json read writes it.
+  const json = parsed.options.json === true;
   const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
   if (!context.ok) {
-    process.stderr.write(`${describeRefusal(context)}\n`);
+    writeRefusal(process.stderr, rt, context, json);
     return rt.runner.EXIT_CODES.refused;
   }
   const { stateRoot, identity } = context.value;
@@ -856,11 +858,11 @@ function grantsVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
   }
   const listed = rt.stateRoot.listLiveGrants(stateRoot, identity);
   if (!listed.ok) {
-    process.stderr.write(`${describeRefusal(listed)}\n`);
+    writeRefusal(process.stderr, rt, listed, json);
     return rt.runner.EXIT_CODES.runFailure;
   }
   const grants = listed.value;
-  if (parsed.options.json === true) {
+  if (json) {
     const payload = grants.map((grant) => ({
       grantId: grant.grantId,
       botId: grant.botId,

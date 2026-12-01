@@ -417,6 +417,23 @@ describe('IO-31 revoke a listed grant ends it and the bot asks again', () => {
     expect(noKind.stderr.split('\n')[0]).toBe('bots: grant-id-invalid: manual-ok.sned');
   }, 60_000);
 
+  it('refuses a grants folder it cannot list, as one error object under --json', () => {
+    const world = botWorld();
+    // A file where the folder belongs cannot be listed, so the list is refused rather than read as empty.
+    const folder = grantsFolder(world.stateRoot, WORLD_IDENTITY);
+    mkdirSync(join(folder, '..'), { recursive: true });
+    writeFileSync(folder, 'not a folder');
+
+    const prose = runCli(world, ['grants', 'list']);
+    expect(prose.status).toBe(1);
+    expect(prose.stdout).toBe('');
+    expect(prose.stderr.split('\n')[0]).toMatch(/^bots: grants-unreadable: /);
+    const json = runCli(world, ['grants', 'list', '--json']);
+    expect(json.status).toBe(1);
+    expect(json.stdout).toBe('');
+    expect(JSON.parse(json.stderr.split('\n')[0] ?? '')).toMatchObject({ version: 1, reason: 'grants-unreadable', class: null });
+  }, 60_000);
+
   it('lists no grant that has ended or that the ladder would not honour', () => {
     const root = tempDir();
     const live = writeStandingGrant(root, IDENTITY, { botId: 'hello', kind: 'send', grantedBy: 'ada', hours: 2, now: T0 });
