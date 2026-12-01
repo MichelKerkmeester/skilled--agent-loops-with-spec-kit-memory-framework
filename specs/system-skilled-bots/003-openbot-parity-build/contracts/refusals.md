@@ -307,6 +307,25 @@ Neither name is a run refusal, so neither joins `REFUSAL_CAUSES`.
 
 The warning a chat link made from a group gets is a reply line beside the link reply, not a refusal, so the refusal rules do not change. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:562]
 
+### 3.16 The channel setup phase of the improvements build
+
+None of these is a run refusal, so none joins `REFUSAL_CAUSES`.
+
+| Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
+|------|-------|-------|------|------------------|--------|
+| `bots: child-write-refused: setup runs no write inside a bot run` | Verb refusal (`channel setup`), every form `--check` included, the bar reads the words before the parser does | - | 2 | No | [SOURCE: .skilled/bin/bots.cjs:1654] [SOURCE: .skilled/bin/bots.cjs:1857-1858] [SOURCE: .skilled/bin/bots.cjs:2541-2544] |
+| `bots: setup-needs-tty: nothing changed` | Verb refusal (`channel setup` without `--check`), the host has no tty, so the pending commands print and nothing is written, the setup record included | - | 4 | No | [SOURCE: .skilled/bin/bots.cjs:1817] [SOURCE: .skilled/bin/bots.cjs:1826] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:75] |
+| `bots: setup-step-failed: <step>` with `: <detail>` when the step has one | The run's stop line, when a step failed or the record refused during the run. The entry of every step the run reached stays written | - | 1 | No | [SOURCE: .skilled/bin/bots.cjs:1836] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:410-413] |
+| `bots: setup-waiting: <step>` with `: <detail>` when the step has one | The run's stop line, when a step waits for the operator: a declined yes, an empty prompt or an expired code | - | 5 | No | [SOURCE: .skilled/bin/bots.cjs:1838] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:75] |
+| `setup-record-malformed` | Verb refusal from `--check` and from the no-tty plan, and a step that stops a run: the record does not parse, its `schemaVersion` is not `1` or its `scopes` is not an object | - | 4 outside a run, 1 as a failed step | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:133] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:167] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:169] [SOURCE: .skilled/bin/bots.cjs:1797-1798] |
+| `setup-busy` | Verb refusal inside a run only: another setup holds `setup.lock` past the wait, so the run stops with `setup-step-failed` | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:215] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:330] |
+| `hostname-invalid` | Verb refusal on `--check` and on the no-tty plan, a `--hostname` that is no host name a fetch can parse. A run prints the same line and stops with `setup-step-failed` | - | 4 outside a run, 1 as a failed step | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:943] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:961-966] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1007-1008] |
+| `tool-path-invalid` | Install refusal (`schedule install daemon:<channel>` and `schedule install tunnel:<channel>`), the host tool is neither on PATH nor given as an absolute executable path. A setup job step tests PATH itself first, so it fails the step instead | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1066] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:439-440] |
+| `tunnel-kind-invalid` | Install refusal (`schedule install tunnel:<channel>`), the record holds no tunnel spec or one that is neither `quick` nor a named tunnel, and the render refusal of that spec | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1076] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:480] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1197] |
+| `tunnel-name-invalid` | Render refusal, a named tunnel whose name is not `^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$`, which only a record can carry | - | 4 through `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:481] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:52] |
+| `daemon-channel-invalid` | Verb refusal (`schedule install`, `schedule uninstall`), the id `daemon:<channel>` names a channel no daemon job serves | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:165] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:158] |
+| `tunnel-channel-invalid` | Verb refusal (`schedule install`, `schedule uninstall`), the id `tunnel:<channel>` names a channel no tunnel job serves | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:179] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:159] |
+
 ---
 
 ## 4. THE REGISTRY AFTER THE PACKET

@@ -183,15 +183,19 @@ Sample of the added keys on one resumed run (`fixtures/run-record.additions.json
 
 ### Install record addition
 
-File: `<identity>/installs/<key>.json`, where the key is a bot id, `drain` for the queue-drain job or `listen.<channel>` for a channel listener's kept-alive job. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:109-117] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:307-310] Its reader checks `schemaVersion` and the labels and keeps any other key, so an added key needs no version. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:765-775] The record's `agent` key says which of the three it is, `bot`, `drain` or `listen`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:236-238]
+File: `<identity>/installs/<key>.json`, where the key is a bot id, `drain` for the queue-drain job, `listen.<channel>` for a channel listener's kept-alive job, `daemon.<channel>` for the Signal daemon's job or `tunnel.<channel>` for the WhatsApp tunnel's job. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:136-141] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:329-331] Its reader checks `schemaVersion` and the labels and keeps any other key, so an added key needs no version. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:811-822] The record's `agent` key says which of the five it is, `bot`, `drain`, `listen`, `daemon` or `tunnel`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:271]
 
 | Key | Type | Null | Owner | Lands | Absent reads as |
 |-----|------|------|-------|-------|-----------------|
 | `skillDigests` | object keyed by skill name, each value the SHA-256 hex of the body `bots install` read | no | 009 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-011] | 009 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, section "Files to Change"] | `{}`, so a bot installed before 009 that now names a skill refuses `skill-changed` until it is reinstalled |
 | `operator` | string, the installing operator as `resolveActor` gives it with no `--as` | yes, when no actor resolves | 001 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/design/data-model.md, section "9. RECORD DELTAS THIS PHASE WRITES"] | 001 | `null`, so a scheduled row's `actor` is null |
 | `fullAccess` | boolean, `true` only for a bot installed with `--full-access` | no | 001 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-009] | 001 | `false`, so a declared `danger-full-access` is capped at `workspace-write` |
+| `tunnel` | object `{kind, name}`, `kind` `quick` or `named` and `name` the tunnel's name, present only on `named` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:55] | absent, never null, on every record but a tunnel job's | 018.018 | 018.018 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1327] | no tunnel, so a reinstall of a tunnel record refuses `tunnel-kind-invalid` and names `bots channel setup whatsapp` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1076] |
+| `executor.kind` values `signal-cli` and `cloudflared` | string, the one host tool a daemon or tunnel job runs, with `executor.path` the absolute path pinned at install | no on a daemon or tunnel record, and the path is absolute by the install refusal | 018.018 | 018.018 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1139] | a record with no pin reads `executor-missing` in the check [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1682-1683] |
 
 `skill-changed` compares each `posture.skills[].digest` the loader computes against `skillDigests[name]`. The job's environment carries the same operator as `SKILLED_BOTS_OPERATOR`, and the activity read takes a schedule row's `actor` from `operator`. Sample: `{ "operator": "ada", "fullAccess": false, "skillDigests": { "sk-doc": "3b1f0c4e9a2d7b6e5f8c1a0d9e4b7c2f6a3d8e1b0c5f9a2e7d4b6c1f8a3e0d5b" } }`.
+
+A daemon or tunnel job runs one host tool, so its record pins that tool as `signal-cli` or `cloudflared` and a bare `bots schedule install` of either id takes the tool on the installing shell's PATH. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1050-1059] A tunnel reinstall with no `--tunnel` keeps the kind its record holds. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1073]
 
 ---
 
@@ -593,7 +597,42 @@ Sample (`fixtures/operators.json`):
 
 ---
 
-## 17. DECISIONS TAKEN
+## 17. SETUP RECORD
+
+File: `<identity>/setup.json`, written at 0600 by `writeStateFile`, and every write is one locked read and write under `setup.lock` beside it. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:230-232] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:240-242] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:269-275] It holds secret names, never a value. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:5-9]
+
+| Key | Type | Null | Owner | Lands | Absent reads as |
+|-----|------|------|-------|-------|-----------------|
+| `schemaVersion` | integer `1` | no | 018.018 | 018.018 | a file whose value is not `1` reads as `setup-record-malformed` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:167] |
+| `scopes` | object keyed `channel:<name>`, one entry per channel, and `first-run`, the scope 019's first-run setup adds [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/spec.md, section "Names"] | no | 018.018, and 019 for `first-run` | 018.018 | `{}` for a missing file, so no scope has started [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:154] |
+| `scopes.<scope>.startedAt` | string, ISO 8601 UTC, the instant of the scope's first write | no | 018.018 | 018.018 | required [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:270] |
+| `scopes.<scope>.updatedAt` | string, ISO 8601 UTC, the instant of the scope's latest write | no | 018.018 | 018.018 | required [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:271] |
+| `scopes.<scope>.steps` | object keyed by step id, such as `secret:telegram` or `job:listen:telegram` | no | 018.018 | 018.018 | required |
+| `scopes.<scope>.steps.<id>.state` | string: `done`, `missing`, `manual`, `skipped`, `failed`, `unavailable` | no | 018.018 | 018.018 | required [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:28] |
+| `scopes.<scope>.steps.<id>.by` | string: `setup`, `found` | yes, a step nobody did | 018.018 | 018.018 | required [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:34] |
+| `scopes.<scope>.steps.<id>.at` | string, ISO 8601 UTC, the instant the entry was written | no | 018.018 | 018.018 | required |
+| `scopes.<scope>.steps.<id>.detail` | string, one line | yes, nothing to say | 018.018 | 018.018 | required |
+| `scopes.<scope>.steps.<id>.undo` | object or `null`, one of `{kind: 'job', id}`, `{kind: 'link', channel}`, `{kind: 'secret', name}` or `{kind: 'brew', tool}` | yes, a step with nothing to reverse | 018.018 | 018.018 | required [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:37-42] |
+
+The record never decides a state. Every run re-checks every step live, so a record that calls a step `done` never skips work, and a step that fails or waits stops the run where it stood. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:296-299]
+
+`by` is who did a step, and it is what `--remove` reads. `setup` means setup did it, so its `undo` can reverse it. `found` means the step was already done when setup first checked it, so it is stored with `undo` `null` and `--remove` never undoes it. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:243-249] The removal plan walks the step table backwards and holds only a step recorded `by: setup` with an undo, so a tool the operator already had is never uninstalled. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:419-420] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:430]
+
+A missing file is an empty record. A file that does not parse, whose `schemaVersion` is not `1` or whose `scopes` is not an object is refused `setup-record-malformed`, so a damaged record is never read as empty and never replaced. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:139-142] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:167] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:169]
+
+Every write is one locked read and write, so two setups of one identity never lose each other's progress. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:200] A lock another setup still holds past the wait is refused `setup-busy` naming the lock file. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:182-184] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:215]
+
+Sample, one channel's first step done:
+
+```json
+{"schemaVersion":1,"scopes":{"channel:telegram":{"startedAt":"2026-11-25T21:14:04.000Z","updatedAt":"2026-11-25T21:14:04.000Z","steps":{"secret:telegram":{"state":"done","by":"setup","at":"2026-11-25T21:14:04.000Z","detail":null,"undo":{"kind":"secret","name":"telegram"}}}}}}
+```
+
+**schemaVersion rule.** The record carries `1`, as `versioning.md` rule 3 asks of every new state file, and a file with another number is refused rather than read as empty.
+
+---
+
+## 18. DECISIONS TAKEN
 
 Keys the phase documents leave open, the choice made here and why. Each is open for the owner phase to override in this file.
 
