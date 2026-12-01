@@ -15,7 +15,7 @@
 // progress happens under that chain run's lock, so two drains never lose each
 // other's completed step.
 
-import { closeSync, lstatSync, mkdirSync, openSync, readFileSync, rmSync, writeSync } from 'node:fs';
+import { closeSync, lstatSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, statSync, writeSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 
 import { digestOf } from './approval.js';
@@ -301,20 +301,33 @@ export const CHAIN_LOCK_WAIT_MS = 10_000;
 /** How long a waiting drain sleeps between tries. */
 const CHAIN_LOCK_POLL_MS = 50;
 
-/** True when the lock names a pid that no process holds. A lock that cannot be read or names no pid is left alone. */
+/**
+ * True when the lock's holder is gone, by either of two rules. A lock naming a
+ * pid no process holds is gone, which is the ESRCH rule. A lock that cannot be
+ * read or names no positive integer pid is gone only once its mtime is older
+ * than CHAIN_LOCK_WAIT_MS, because a fresh empty lock may be a holder that has
+ * not written its pid yet, so it is left alone. A lock whose stat fails is left
+ * alone too.
+ */
 function lockHolderGone(lock: string): boolean {
   let pid: number;
   try {
     pid = Number.parseInt(readFileSync(lock, 'utf8').trim(), 10);
   } catch {
-    return false;
+    pid = Number.NaN;
   }
-  if (!Number.isInteger(pid) || pid <= 0) return false;
+  if (Number.isInteger(pid) && pid > 0) {
+    try {
+      process.kill(pid, 0);
+      return false;
+    } catch (error: unknown) {
+      return (error as NodeJS.ErrnoException | null)?.code === 'ESRCH';
+    }
+  }
   try {
-    process.kill(pid, 0);
+    return statSync(lock).mtimeMs < Date.now() - CHAIN_LOCK_WAIT_MS;
+  } catch {
     return false;
-  } catch (error: unknown) {
-    return (error as NodeJS.ErrnoException | null)?.code === 'ESRCH';
   }
 }
 
@@ -322,17 +335,19 @@ function lockHolderGone(lock: string): boolean {
  * Run `fn` while holding the lock of one chain run, so two drains never read
  * and rewrite its progress at once. The lock is the progress file's path plus
  * `.lock`, created exclusively, owner-only, holding the holder's pid. A lock
- * whose holder is gone is taken over. When a live drain holds it past
- * CHAIN_LOCK_WAIT_MS, `fn` never runs and `fallback` comes back, so that one
- * completion moves the chain on no further. The lock is always removed after
- * `fn`, whether it returns or throws.
+ * whose holder is gone is taken over by renaming it to a name only this waiter
+ * uses, so of two waiters that both see a dead holder only the one whose rename
+ * wins takes it over. When a live drain holds it past `waitMs`, `fn` never runs
+ * and `fallback` comes back, so that one completion moves the chain on no
+ * further. The lock is always removed after `fn`, whether it returns or throws.
  *
+ * @param waitMs - How long to wait for the lock before giving up, CHAIN_LOCK_WAIT_MS by default.
  * @returns What `fn` returned, or `fallback` after the wait ran out.
  */
-export function withChainLock<T>(stateRoot: string, identity: string, workflowId: string, chainRunId: string, fallback: T, fn: () => T): T {
+export function withChainLock<T>(stateRoot: string, identity: string, workflowId: string, chainRunId: string, fallback: T, fn: () => T, waitMs: number = CHAIN_LOCK_WAIT_MS): T {
   const lock = `${chainRunFile(stateRoot, identity, workflowId, chainRunId)}.lock`;
   mkdirSync(dirname(lock), { recursive: true, mode: STATE_DIR_MODE });
-  const deadline = Date.now() + CHAIN_LOCK_WAIT_MS;
+  const deadline = Date.now() + waitMs;
   const pause = new Int32Array(new SharedArrayBuffer(4));
   for (;;) {
     try {
@@ -347,7 +362,14 @@ export function withChainLock<T>(stateRoot: string, identity: string, workflowId
       if ((error as NodeJS.ErrnoException | null)?.code !== 'EEXIST') throw error;
     }
     if (lockHolderGone(lock)) {
-      rmSync(lock, { force: true });
+      // Only one waiter can win the rename, so two waiters never both take over.
+      const stale = `${lock}.${process.pid}.stale`;
+      try {
+        renameSync(lock, stale);
+      } catch {
+        continue;
+      }
+      rmSync(stale, { force: true });
       continue;
     }
     if (Date.now() >= deadline) return fallback;

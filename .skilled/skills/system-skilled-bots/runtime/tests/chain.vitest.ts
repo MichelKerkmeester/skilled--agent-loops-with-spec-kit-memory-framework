@@ -6,13 +6,13 @@
 //
 
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { digestOf } from '../lib/approval.js';
-import { CHAIN_STEP_CAP, chainKey, chainRunFile, planChain, readChainProgress, readWorkflowWithDigest } from '../lib/chain.js';
+import { CHAIN_STEP_CAP, chainKey, chainRunFile, planChain, readChainProgress, readWorkflowWithDigest, withChainLock } from '../lib/chain.js';
 import { approveWorkflow } from '../lib/installer.js';
 import { followChain } from '../lib/request-drain.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
@@ -489,6 +489,43 @@ describe('WF-10 bounds', () => {
       expect(progress?.completed).toContain('b');
     }
   }, 120_000);
+
+  it('gives up on a live holder after the wait', () => {
+    const world = botWorld();
+    const lock = `${chainRunFile(world.stateRoot, IDENTITY, 'pair', 'run-1')}.lock`;
+    mkdirSync(dirname(lock), { recursive: true });
+    writeFileSync(lock, String(process.pid));
+
+    const started = Date.now();
+    const outcome = withChainLock(world.stateRoot, IDENTITY, 'pair', 'run-1', 'fallback', () => 'ran', 200);
+
+    expect(outcome).toBe('fallback');
+    expect(existsSync(lock)).toBe(true);
+    expect(Date.now() - started).toBeLessThan(2000);
+  });
+
+  it('leaves a fresh lock with no pid alone', () => {
+    const world = botWorld();
+    const lock = `${chainRunFile(world.stateRoot, IDENTITY, 'pair', 'run-1')}.lock`;
+    mkdirSync(dirname(lock), { recursive: true });
+    writeFileSync(lock, '');
+
+    expect(withChainLock(world.stateRoot, IDENTITY, 'pair', 'run-1', 'fallback', () => 'ran', 200)).toBe('fallback');
+    expect(existsSync(lock)).toBe(true);
+  });
+
+  it('takes over an old lock with no pid', () => {
+    const world = botWorld();
+    const lock = `${chainRunFile(world.stateRoot, IDENTITY, 'pair', 'run-1')}.lock`;
+    mkdirSync(dirname(lock), { recursive: true });
+    writeFileSync(lock, '');
+    const past = new Date(Date.now() - 60_000);
+    utimesSync(lock, past, past);
+
+    expect(withChainLock(world.stateRoot, IDENTITY, 'pair', 'run-1', 'fallback', () => 'ran', 200)).toBe('ran');
+    expect(existsSync(lock)).toBe(false);
+    expect(readdirSync(dirname(lock)).filter((name) => name.startsWith(`${basename(lock)}.`))).toEqual([]);
+  });
 
   it('queues nothing after a step parks on a question', async () => {
     const world = botWorld();
