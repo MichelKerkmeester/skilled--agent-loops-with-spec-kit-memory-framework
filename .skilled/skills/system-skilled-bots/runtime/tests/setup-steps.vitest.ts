@@ -7,7 +7,7 @@
 // and so is the rule that a run re-checks every step live instead of trusting
 // what the record says about the host.
 
-import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -19,6 +19,7 @@ import {
   readSetupRecord,
   removalPlan,
   runSteps,
+  updateSetupScope,
 } from '../lib/setup-steps.js';
 import { identityStatePaths, setupFile, setupLockFile } from '../lib/state-root.js';
 import { cleanupTemp, tempDir } from './support.js';
@@ -253,4 +254,24 @@ describe('CS-02 the setup record and resume', () => {
     expect(outcome).toEqual({ kind: 'failed', step: 'secret:telegram', detail: 'setup-record-malformed' });
     expect(calls).toEqual([]);
   });
+
+  it(
+    'refuses with setup-busy while another setup holds the lock, and writes nothing',
+    () => {
+      const stateRoot = tempDir('bots-setup-');
+      const lockFile = setupLockFile(stateRoot, IDENTITY);
+      mkdirSync(dirname(lockFile), { recursive: true });
+      writeFileSync(lockFile, JSON.stringify({ pid: process.pid, nonce: 'held', createdAt: new Date().toISOString() }));
+
+      const written = updateSetupScope(stateRoot, IDENTITY, SCOPE, () => ({
+        startedAt: 'x',
+        updatedAt: 'x',
+        steps: {},
+      }));
+
+      expect(written).toMatchObject({ ok: false, reason: 'setup-busy' });
+      expect(existsSync(setupFile(stateRoot, IDENTITY))).toBe(false);
+    },
+    20_000,
+  );
 });

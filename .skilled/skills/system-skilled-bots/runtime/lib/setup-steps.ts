@@ -179,11 +179,15 @@ export function readSetupRecord(stateRoot: string, identity: string): Result<Set
  * mutation receives the scope's current value, or null when the scope is new,
  * and returning null deletes the scope.
  *
+ * A lock another setup still holds past the wait is refused as `setup-busy`
+ * and names the lock file, so a caller reports a refusal instead of a throw
+ * and never a write nobody proved safe.
+ *
  * @param stateRoot - The resolved user-level state root.
  * @param identity - An `owner/name` identity.
  * @param scope - The scope key, one per channel or subsystem.
  * @param mutate - Builds the scope's next value from its current one, or deletes it with null.
- * @returns The record as written, or the read refusal that stopped the write.
+ * @returns The record as written, or the refusal that stopped the write.
  */
 export function updateSetupScope(
   stateRoot: string,
@@ -191,19 +195,27 @@ export function updateSetupScope(
   scope: string,
   mutate: (current: ScopeRecord | null) => ScopeRecord | null,
 ): Result<SetupRecord> {
-  return withStateLock(setupLockFile(stateRoot, identity), () => {
-    const read = readSetupRecord(stateRoot, identity);
-    if (!read.ok) return read;
+  const lockFile = setupLockFile(stateRoot, identity);
+  try {
+    return withStateLock(lockFile, () => {
+      const read = readSetupRecord(stateRoot, identity);
+      if (!read.ok) return read;
 
-    const next = mutate(read.value.scopes[scope] ?? null);
-    const scopes: Record<string, ScopeRecord> = { ...read.value.scopes };
-    if (next === null) delete scopes[scope];
-    else scopes[scope] = next;
+      const next = mutate(read.value.scopes[scope] ?? null);
+      const scopes: Record<string, ScopeRecord> = { ...read.value.scopes };
+      if (next === null) delete scopes[scope];
+      else scopes[scope] = next;
 
-    const written: SetupRecord = { schemaVersion: SETUP_SCHEMA_VERSION, scopes };
-    writeStateFile(setupFile(stateRoot, identity), written);
-    return { ok: true, value: written };
-  });
+      const written: SetupRecord = { schemaVersion: SETUP_SCHEMA_VERSION, scopes };
+      writeStateFile(setupFile(stateRoot, identity), written);
+      return { ok: true, value: written };
+    });
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message.startsWith('channel-busy')) {
+      return { ok: false, reason: 'setup-busy', detail: lockFile };
+    }
+    throw error;
+  }
 }
 
 /**
