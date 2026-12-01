@@ -89,7 +89,7 @@ The plan unit wrote these docs from the 019 plan and recorded these deviations f
 | Opens after every 018 code unit | No shared file with a unit in flight. The coordinator's reading of Q054 |
 | Same harness case before and after | Phase goal D4: each row's gain is shown better than 002's re-measure past the noise margin, with 001's baseline kept beside it |
 | Vibe workers, at most 4 at once | The unit brief's executor and cap |
-| `cargo test --frozen` in the crate gates | `--frozen` is `--locked` plus `--offline`, so the gate still fails on a stale `Cargo.lock` and also never reaches the network, which goal D4 bars, and it matches the `--frozen` of 001's harness |
+| `cargo test --frozen` in the crate gates | `--frozen` is `--locked` plus `--offline`, so the gate still fails on a stale `Cargo.lock` and also never reaches the network, which this child's goal D4 bars, and it matches the `--frozen` of 001's harness |
 <!-- /ANCHOR:decisions -->
 
 ---
