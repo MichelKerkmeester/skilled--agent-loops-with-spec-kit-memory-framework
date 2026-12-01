@@ -632,6 +632,19 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
     expect(args[args.indexOf('--port') + 1]).toBe('47901');
   });
 
+  it('keeps the recorded port when a reinstall names none', () => {
+    const w = intakeInstallWorld();
+    const first = installSchedule({ ...w.input('intake:clickup'), port: 47902 });
+    if (!first.ok) throw new Error(`${first.reason}: ${first.detail ?? ''}`);
+
+    const again = installSchedule(w.input('intake:clickup'));
+    if (!again.ok) throw new Error(`${again.reason}: ${again.detail ?? ''}`);
+
+    expect(readInstallRecord(w.stateRoot, IDENTITY, 'intake:clickup')?.port).toBe(47902);
+    const args = plistJson(again.value.plistPaths[0] as string).ProgramArguments as string[];
+    expect(args[args.indexOf('--port') + 1]).toBe('47902');
+  });
+
   it('parses the intake label back to its provider and refuses a provider the intake does not serve', () => {
     const label = buildIntakeLabel(IDENTITY, 'linear');
     if (!label.ok) throw new Error(label.reason);
