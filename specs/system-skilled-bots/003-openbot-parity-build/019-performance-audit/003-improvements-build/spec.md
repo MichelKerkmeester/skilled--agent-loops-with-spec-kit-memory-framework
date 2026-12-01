@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 19.3: improvements-build"
-description: "Builds the PF rows of the 002 ranking that the operator approves, each with a test named after its row, and shows each one better than 001's baseline by the same harness case. It opens only after every 018 code unit has merged."
+description: "Builds the PF rows of the 002 ranking that the operator approves, each with a test named after its row, and shows each one better than 002's re-measure past the noise margin by the same harness case, with 001's baseline kept beside it. It opens only after every 018 code unit has merged."
 trigger_phrases:
   - "performance improvements build"
   - "phase 19 improvements build"
@@ -62,7 +62,7 @@ This is **Phase 19.3** of the OpenBot parity build: the third and last child of 
 The 002 ranking names RAM and CPU costs with a measured baseline and a plan seed each, and none is built. Without a build that measures each change with the same harness case, a change could be merged on belief rather than on a number.
 
 ### Purpose
-Each approved row ships with its own test and a measured improvement against 001's baseline.
+Each approved row ships with its own test and a measured improvement better than 002's re-measure past the noise margin, with 001's baseline kept beside it.
 <!-- /ANCHOR:problem -->
 
 <!-- ANCHOR:measured-behavior -->
@@ -150,7 +150,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
 
-- **SC-001**: Every approved row ships with its test and reads `better` against 001's baseline.
+- **SC-001**: Every approved row ships with its test and is shown better than 002's re-measure past the noise margin, with 001's baseline kept beside it, so it reads `better`.
 - **SC-002**: The runtime and crate gates pass at the close.
 - **SC-003**: No measurement or test touched the host.
 <!-- /ANCHOR:success-criteria -->

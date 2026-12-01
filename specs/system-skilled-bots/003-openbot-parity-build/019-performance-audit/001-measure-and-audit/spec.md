@@ -87,7 +87,7 @@ No baseline and no research exist yet.
 ## 3. SCOPE
 
 ### In Scope
-- Write the measurement harness in `scratch/harness/`: `cases.json` holds the case table and `measure.mjs` is a Node ESM script with no dependency outside Node.
+- Write the measurement harness in `scratch/harness/`: `cases.json` holds the case table and `measure.mjs` is a Node ESM script with no dependency outside Node, apart from the python3 `pty-open.py` helper.
 - Run every minimum case at three runs or more into `scratch/baseline.md`, one row per case and metric with its median, the 11-character head sha and the load.
 - Re-check the dead-tty residual with case `ui-dead-tty`: the pty master closed with no SIGHUP, seconds until exit and CPU in the 30 s after.
 - Measure the two-drain chain case with case `chain-file`, its own duration and its `afterEach(cleanupTemp)` hook duration. Its cause is known and the 018.011 follow-up of Q056 fixes it, so 001 re-measures it and records whether the head holds that fix [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/support.ts:25].
@@ -201,7 +201,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:edge-cases -->
 ## L2: EDGE CASES
 
-- Empty input: a case with fewer than three good runs is recorded with its failure in the implementation summary, and its AC-004 entry is waived against an ADR in this folder.
+- Empty input: a case with fewer than three good runs is recorded with its failure in the implementation summary, and its AC-004 entry is waived against an ADR in this folder. The waiver is also a goal amendment to criterion 1.
 - Maximum input: each lineage stops at its own iteration count whatever the convergence vote says, because the stop policy is `max-iterations`.
 - Failure path: the fallback of `plan.md` section 7: a dropped Vibe lineage re-runs on Vibe first, then on `cli-pi`, and a dropped Fable lineage re-runs unchanged.
 <!-- /ANCHOR:edge-cases -->

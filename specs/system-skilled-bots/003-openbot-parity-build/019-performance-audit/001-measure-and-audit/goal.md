@@ -86,7 +86,7 @@ and findings belong here.
 
 | Item | Note |
 |------|------|
-| Criteria merge acceptance rows | Criterion 1 carries AC-003 and AC-004, 2 is AC-002, 3 is AC-005, 4 is AC-006, 5 carries AC-007 and AC-008, 6 carries AC-010 and AC-011 and 7 is AC-012. AC-001, the probes, rides in D5 and AC-009, the sources, in D8, because the goal sits at its seven-criterion cap |
+| Criteria merge acceptance rows | Criterion 1 carries AC-003 and AC-004, 2 is AC-002, 3 is AC-005, 4 is AC-006, 6 carries AC-010 and AC-011 and 7 is AC-012. 5 carries AC-007 and AC-008's counts, and criterion 7 carries AC-008's per-surface check. AC-001, the probes, rides in D5 and AC-009, the sources, in D8, because the goal sits at its seven-criterion cap |
 | Count source | On a fan-out the root keeps no iteration state log, so criterion 4 reads the merged `findings-registry.json`, which sums each lineage's own count, and the Fable lineage's registry |
 | Chain cleanup seed fact | The coordinator added on 2026-12-01 that the two-drain chain case timed out twice in full locked runs with its cleanup hook at the 10 s limit, so D7 names it |
 | Chain case fix | Q056 of 2026-12-01: a probe found a test defect, and a post-merge follow-up to 018.011 moves the cleanup into each round, sets a 180 s case timeout and kills the followers on abort. D7 now re-measures the case rather than asking the research for its cause. The coordinator's update |

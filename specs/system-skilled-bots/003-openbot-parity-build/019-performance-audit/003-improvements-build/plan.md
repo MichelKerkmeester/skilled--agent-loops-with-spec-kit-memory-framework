@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 19.3: improvements-build"
-description: "Builds each PF row the operator approved, one Vibe worker per file and one test per row, then re-runs each row's harness case and shows it better than 001's baseline before one review and the merge."
+description: "Builds each PF row the operator approved, one Vibe worker per file and one test per row, then re-runs each row's harness case and shows it better than 002's re-measure past the noise margin, with 001's baseline kept beside it, before one review and the merge."
 trigger_phrases:
   - "performance improvements plan"
 importance_tier: "normal"
@@ -23,7 +23,7 @@ contextType: "implementation"
 | **Language/Stack** | TypeScript on Node for the runtime, Rust for the `bots-ui` crate, 001's Node harness |
 | **Framework** | Vitest and cargo test, the unit brief's Vibe workers |
 | **Storage** | The product files each row names, `scratch/` for the after run, `evidence/` for the review |
-| **Testing** | One test per row, the after run, `npm test`, `npm run typecheck` and `cargo test --locked` through the suite lock, `validate.sh --strict` |
+| **Testing** | One test per row, the after run, `npm test`, `npm run typecheck` and `cargo test --frozen` through the suite lock, `validate.sh --strict` |
 
 ### Overview
 This phase builds only the rows 002 ranks and the operator approves. Each row ships with a test named after it, and each one is measured before and after with the same harness case, so a merge rests on a number rather than on belief. The proof is `scratch/after.md`, a Verdict of `better` on every approved row and one review pass over the phase diff.
@@ -42,7 +42,7 @@ This phase builds only the rows 002 ranks and the operator approves. Each row sh
 ### Definition of Done
 - [ ] Every row in `acceptance-criteria.md` reads `Met`, or `Waived` against `ADR-001` when the operator approved no row
 - [ ] Every Verdict in the Approved rows table reads `better`
-- [ ] `npm test`, `npm run typecheck` and `cargo test --locked` pass, each full suite through the suite lock
+- [ ] `npm test`, `npm run typecheck` and `cargo test --frozen` pass, each full suite through the suite lock
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build --strict` prints `RESULT: PASSED`
 - [ ] One review pass is recorded in `evidence/review.md` as `fable | medium | pass`, or `opus | high | pass` when Fable is out (Q049), with no open fail
 <!-- /ANCHOR:quality-gates -->
@@ -97,7 +97,7 @@ node specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/00
 
 The first command appends one JSON line per run and metric to `scratch/after.jsonl`. The second writes `scratch/after.md` in the harness table format. T-close then fills After median and Verdict from `scratch/after.md`.
 
-Verdict is `better` when the after median beats 002's re-measure median in the metric's direction, where lower is better for time, RSS, CPU and wake-ups, by more than the larger max-minus-min spread of the two sets, with both taken at a 1-minute load within 2.0 of each other. Otherwise it reads `not better`. The Baseline median column stays in the table as the record of where 001 started. T004 writes each row's medians, margin and loads under `### Verdicts` in `implementation-summary.md`.
+Verdict is `better` when the after median beats 002's re-measure median in the metric's direction, where lower is better for time, RSS, CPU and wake-ups, by more than the larger max-minus-min spread of the two sets, with both taken at a 1-minute load within 2.0 of each other. Otherwise it reads `not better`. When the two loads differ by more than 2.0, T004 re-runs the case on 002's recorded head in a detached worktree beside the after run, and records both under `### Verdicts`, the re-run in the row's Re-measure columns and the after run in its After columns. The Baseline median column stays in the table as the record of where 001 started. T004 writes each row's medians, margin and loads under `### Verdicts` in `implementation-summary.md`.
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -125,8 +125,8 @@ Follow the ordered tasks in `tasks.md`. Setup checks the gates and fills the App
 | Test Type | Scope | Tools |
 |-----------|-------|-------|
 | Unit | One test per row, named after it | Vitest in the runtime, cargo test in the crate |
-| Integration | The after run of each row's harness case against 001's baseline | `measure.mjs` with `--runs 3` |
-| Suite | `npm test`, `npm run typecheck` and `cargo test --locked`, each full suite through the suite lock | The suite lock |
+| Integration | The after run of each row's harness case, better than 002's re-measure past the noise margin, with 001's baseline kept beside it | `measure.mjs` with `--runs 3` |
+| Suite | `npm test`, `npm run typecheck` and `cargo test --frozen`, each full suite through the suite lock | The suite lock |
 | Manual | The reviewer reads the diff | A text editor |
 <!-- /ANCHOR:testing -->
 

@@ -44,7 +44,7 @@ Every command runs from the repository root. Export the variables once: `P=specs
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Re-measure
 
-- [ ] T005 Re-measure every case of 001's baseline at three runs (`$C/scratch/remeasure.jsonl`): for each case id in `$C1/scratch/baseline.md`, run `node $H/measure.mjs --case <id> --runs 3 --out $C/scratch --name remeasure`, through `bash $L "$PWD"` for every case. Verify: `ls $C/scratch/remeasure.jsonl` exits 0.
+- [ ] T005 Re-measure every case of 001's baseline at three runs (`$C/scratch/remeasure.jsonl`): for each case id in `$C1/scratch/baseline.md`, run `node $H/measure.mjs --case <id> --runs 3 --out $C/scratch --name remeasure`, with every case through the suite lock that `measure.mjs` takes around each run itself as `$C1/plan.md` section 3 says, so no outer `bash $L` wraps it. Verify: `ls $C/scratch/remeasure.jsonl` exits 0.
 - [ ] T006 Render the re-measure (`$C/scratch/remeasure.md`) with `node $H/measure.mjs --report --out $C/scratch --name remeasure`. Verify: `diff <(rg -o '^\| [a-z0-9-]+ \|' $C1/scratch/baseline.md | sort -u) <(rg -o '^\| [a-z0-9-]+ \|' $C/scratch/remeasure.md | sort -u)` prints nothing, and `rg -c '^\| [a-z0-9-]+ \| (runtime|jobs|screen|suites) \|' $C/scratch/remeasure.md` prints the same number as `rg -c '^\| [a-z0-9-]+ \| (runtime|jobs|screen|suites) \|([^|]+\|){3} ([3-9]|[1-9][0-9]+) \| [0-9a-f]{11} \| [0-9]+[.][0-9]+ \|' $C/scratch/remeasure.md`.
 <!-- /ANCHOR:phase-2 -->
 

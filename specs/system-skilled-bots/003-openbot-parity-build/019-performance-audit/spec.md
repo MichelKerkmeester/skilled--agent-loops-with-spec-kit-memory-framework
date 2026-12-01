@@ -55,7 +55,7 @@ _memory:
 | **Phase** | 19 of 19 |
 | **Predecessor** | `018-improvements-build` |
 | **Successor** | None |
-| **Handoff Criteria** | Child 001 closes with a baseline over all four surfaces at three runs or more and a merged registry of 13 iterations, 1 of them Fable's. Child 002 closes with a ranked table on re-measured numbers, `research/peer-review.md` ending `Final verdict: PASS` and the operator's approved rows recorded. Child 003 closes with every approved row shown better than 001's baseline by the same harness case, and `validate.sh --recursive --strict` prints `RESULT: PASSED` for this folder. |
+| **Handoff Criteria** | Child 001 closes with a baseline over all four surfaces at three runs or more and a merged registry of 13 iterations, 1 of them Fable's. Child 002 closes with a ranked table on re-measured numbers, `research/peer-review.md` ending `Final verdict: PASS` and the operator's approved rows recorded. Child 003 closes with every approved row shown better than 002's re-measure past the noise margin by the same harness case, with 001's baseline kept beside it, and `validate.sh --recursive --strict` prints `RESULT: PASSED` for this folder. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -80,7 +80,7 @@ One measured baseline and one evidence-ranked list of RAM and CPU improvements a
 ### In Scope
 - A measurement harness and a baseline over the four surfaces, the runtime and CLI, the long-lived launchd jobs, the `bots-ui` screen and the npm and cargo suites. Every run takes a temp checkout through `--repo` and a temp state root through `SKILLED_BOTS_STATE_ROOT`, never a real job [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:44]. Then one `/deep:research:auto` fan-out, `vibe` on `cli-mistral-vibe` with `deepseek-flash` at max for 12 iterations beside `fable` on `cli-claude-code` with `claude-fable-5-2` at `high` for 1 (child 001)
 - A re-measure on the head 003 builds from, a Fable 5.2 high synthesis that ranks the findings by value and cost with evidence and a plan seed, a fresh Opus high peer review and the operator's approval (child 002)
-- The build of the approved rows, each shown against 001's baseline with the same harness case (child 003)
+- The build of the approved rows, each shown better than 002's re-measure past the noise margin with the same harness case, with 001's baseline kept beside it (child 003)
 
 ### Out of Scope
 - Any real `launchctl`, `brew`, network or keychain call and any write to the real state root or `~/Library/LaunchAgents`
@@ -112,7 +112,7 @@ Every write lands under the three children's own folders, except the product fil
 |-------|--------|-------|--------|
 | 1 | 001-measure-and-audit/ | A measurement harness and a baseline over the runtime, the long-lived jobs, the screen and the suites, then 13 research iterations, Vibe x12 beside Fable 5.2 high x1, ids `PF-01` upward | Pending |
 | 2 | 002-synthesis/ | A re-measure on the head 003 builds from, a Fable 5.2 high ranking by value and cost, a fresh Opus high review and the operator's approval | Pending |
-| 3 | 003-improvements-build/ | The approved `PF-` rows, built by Vibe workers and each shown against 001's baseline with the same harness case | Pending |
+| 3 | 003-improvements-build/ | The approved `PF-` rows, built by Vibe workers and each shown better than 002's re-measure past the noise margin with the same harness case, with 001's baseline kept beside it | Pending |
 
 ### Phase Transition Rules
 

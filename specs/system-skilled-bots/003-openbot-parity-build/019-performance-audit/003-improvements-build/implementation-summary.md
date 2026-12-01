@@ -50,7 +50,7 @@ Nothing is built yet. The 019 plan unit wrote this folder's docs on 2026-12-01.
 
 ### Phase 19.3: improvements-build
 
-The PF rows the operator approves are built, each with its own test, and each is shown better than 001's baseline by the same harness case.
+The PF rows the operator approves are built, each with its own test, and each is shown better than 002's re-measure past the noise margin by the same harness case, with 001's baseline kept beside it.
 
 ### Files Changed
 
@@ -87,8 +87,9 @@ The plan unit wrote these docs from the 019 plan and recorded these deviations f
 | Decision | Why |
 |----------|-----|
 | Opens after every 018 code unit | No shared file with a unit in flight. The coordinator's reading of Q054 |
-| Same harness case before and after | Phase goal D4: each row's gain is shown against 001's baseline |
+| Same harness case before and after | Phase goal D4: each row's gain is shown better than 002's re-measure past the noise margin, with 001's baseline kept beside it |
 | Vibe workers, at most 4 at once | The unit brief's executor and cap |
+| `cargo test --frozen` in the crate gates | `--frozen` is `--locked` plus `--offline`, so the gate still fails on a stale `Cargo.lock` and also never reaches the network, which goal D4 bars, and it matches the `--frozen` of 001's harness |
 <!-- /ANCHOR:decisions -->
 
 ---

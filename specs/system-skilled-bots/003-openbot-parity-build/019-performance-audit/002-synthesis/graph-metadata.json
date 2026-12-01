@@ -192,7 +192,7 @@
     ],
     "causal_summary": "001 measures on the head of 2026-12-01, while 018's last code units still change the runtime and the screen",
     "created_at": "2026-12-01T13:38:57Z",
-    "last_save_at": "2026-12-01T15:10:01.389Z",
+    "last_save_at": "2026-12-01T16:34:20.961Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,12 +203,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c5017e12bc705141b3422c061273961340d443697ea96186580d46dc1d714f12",
+    "source_fingerprint": "sha256:d0e2f3de0b9e330bbc93b8bb87fb4a286bc4b6f2472192d3c18e05da7fb573f2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "7ae73a621ecc13038e0d295cd6eb6ae9bce5a1cbb4207128ec62583a884b4d6e",
-      "plan.md": "ba6231382ae2923624265d4a62345be502e99fbfef6b36ecf0f016acd1cd535b",
-      "tasks.md": "a63ac0dd6a8ff17a9f8678d3789901b830af3c9aa30c40a2f6f69bc56b9e8308",
+      "plan.md": "3e49b4001c4d11ad8581db85c6b293480a286e2811b51f9c6e3f692caa1acd9d",
+      "tasks.md": "9b651e3a1d5e2c15732c9d1b0f670db6e8a0a949e8ed6308d004d6bb20ca11cf",
       "implementation-summary.md": "fb92f5d8c2380440b2b1737e6ecff0b1b6a6a9b489031205c8e8ab538fb94d9d"
     },
     "last_active_at": null
