@@ -32,6 +32,7 @@ use ratatui::Terminal;
 
 use bots_tui::cli::{answer, chat_transcript, read, Program};
 use bots_tui::keys::Key;
+use bots_tui::model::Grant;
 use bots_tui::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, StatusPayload, StatusRow};
 use bots_tui::state::{
     on_answered, update, BotId, Effect, FailKind, ItemId, Msg, Overlay, Payload, Phase, Read,
@@ -39,6 +40,10 @@ use bots_tui::state::{
 };
 use bots_tui::view;
 use bots_tui::Options;
+use support::{
+    answer_line, answers, draw, flow, inject_inbox, open, phase, press, rows_without, DIGEST,
+    HELLO, SETTLE,
+};
 use unicode_width::UnicodeWidthStr;
 
 /// The generation of the fetch the effects hold for one surface, absent when none is issued.
@@ -59,6 +64,33 @@ fn type_answer(state: &mut State, text: &str) {
     for c in text.chars() {
         update(state, Msg::Key(Key::Char(c)));
     }
+}
+
+/// Lands the open decision item again carrying a one-kind grant, so its prompt offers the grant row.
+fn land_grant(app: &mut bots_tui::app::App<'_, ratatui::backend::TestBackend>, id: &str) {
+    let mut item = app
+        .state
+        .inbox
+        .rows
+        .iter()
+        .find(|item| item.id == ItemId(id.to_string()))
+        .cloned()
+        .expect("the fixture lists the item");
+    item.grants = Some(Grant {
+        kind: "send".to_string(),
+        rung: "kind".to_string(),
+    });
+    let mut rows = rows_without(app, id);
+    rows.insert(0, item);
+    inject_inbox(app, rows);
+}
+
+/// The exact line the fake CLI logs for the standing grant the confirm line sends.
+fn standing_line(fx: &common::fixture::Fixture, id: &str) -> String {
+    format!(
+        "answer --scope always --expires 1 --repo {} -- {id} approve",
+        fx.dir.display()
+    )
 }
 
 /// A write that passes its deadline names the exact command that re-runs it, and the prompt draws
@@ -378,4 +410,183 @@ fn io_16_f109_the_first_poll_draws_no_foreign_rows() {
         .collect();
     assert!(rows.iter().any(|row| row.contains("hello")), "{rows:?}");
     assert!(!rows.iter().any(|row| row.contains("digest")), "{rows:?}");
+}
+
+/// The prompt offers the grant as row two, and picking it waits on a confirm line before it writes.
+#[test]
+fn io_31_the_prompt_offers_the_grant_as_row_two_and_waits_on_a_confirm_line() {
+    flow("io-31-grant-row", "ok", |app, fx| {
+        land_grant(app, HELLO);
+        open(app, HELLO);
+
+        let drawn = draw(app);
+        assert!(drawn[8].starts_with(" │   1. Approve once"), "{}", drawn[8]);
+        assert!(
+            drawn[9]
+                .starts_with(" │   2. Approve and stop asking for send from hello until 22:14 UTC"),
+            "{}",
+            drawn[9]
+        );
+        assert!(drawn[10].starts_with(" │   3. Deny"), "{}", drawn[10]);
+        assert!(
+            drawn[11].starts_with(" │   4. Type an answer…"),
+            "{}",
+            drawn[11]
+        );
+
+        assert_eq!(press(app, Key::Char('2')), None, "the digit sends no quit");
+        assert!(app.settle(SETTLE), "the digit sends nothing");
+        assert!(answers(fx).is_empty(), "{:?}", answers(fx));
+        assert_eq!(phase(app), Some(Phase::Idle));
+        assert!(app.state.overlay_view.confirm);
+
+        let drawn = draw(app);
+        assert!(
+            drawn.iter().any(|row| row.starts_with(
+                " │ confirm  Approve this and stop asking for send from hello until 22:14 UTC?"
+            )),
+            "{drawn:?}"
+        );
+        assert!(
+            drawn.iter().any(
+                |row| row.starts_with(" │ status   waiting for Enter · nothing is written yet")
+            ),
+            "{drawn:?}"
+        );
+        assert_eq!(drawn[22].trim_end(), "Enter confirm · Esc back");
+        assert_eq!(
+            drawn[23].trim_end(),
+            "PgUp/PgDn page · Ctrl+C close · Ctrl+D exit"
+        );
+
+        press(app, Key::Enter);
+        assert!(app.settle(SETTLE), "the standing answer lands");
+        assert_eq!(answers(fx), vec![standing_line(fx, HELLO)]);
+    });
+}
+
+/// Only a decision item that carries a grant draws the grant row, and typing hides it.
+#[test]
+fn ui_30_only_a_decision_item_with_a_grant_draws_the_grant_row() {
+    flow("ui-30-grant-row-only", "ok", |app, fx| {
+        open(app, HELLO);
+        let drawn = draw(app);
+        assert!(
+            !drawn
+                .iter()
+                .any(|row| row.contains("Approve and stop asking")),
+            "{drawn:?}"
+        );
+        assert!(drawn[9].starts_with(" │   2. Deny"), "{}", drawn[9]);
+        press(app, Key::Esc);
+
+        land_grant(app, DIGEST);
+        land_grant(app, HELLO);
+        open(app, DIGEST);
+        let drawn = draw(app);
+        assert!(
+            !drawn
+                .iter()
+                .any(|row| row.contains("Approve and stop asking")),
+            "{drawn:?}"
+        );
+        press(app, Key::Esc);
+
+        open(app, HELLO);
+        let drawn = draw(app);
+        assert!(
+            drawn[9]
+                .starts_with(" │   2. Approve and stop asking for send from hello until 22:14 UTC"),
+            "{}",
+            drawn[9]
+        );
+
+        press(app, Key::Char('t'));
+        assert_eq!(phase(app), Some(Phase::Typing));
+        let drawn = draw(app);
+        assert!(
+            !drawn
+                .iter()
+                .any(|row| row.contains("Approve and stop asking")),
+            "{drawn:?}"
+        );
+
+        assert!(app.settle(SETTLE), "no key here sends anything");
+        assert!(answers(fx).is_empty(), "{:?}", answers(fx));
+    });
+}
+
+/// The cursor or a digit opens the confirm line, and only Enter on it sends the standing answer.
+#[test]
+fn ui_30_the_cursor_or_a_digit_opens_the_confirm_line_and_only_enter_sends() {
+    flow("ui-30-cursor-or-digit", "ok", |app, fx| {
+        land_grant(app, HELLO);
+        open(app, HELLO);
+
+        press(app, Key::Down);
+        press(app, Key::Down);
+        assert_eq!(app.state.overlay_view.cursor, Some(1));
+
+        assert_eq!(press(app, Key::Enter), None, "the Enter sends no quit");
+        assert!(app.settle(SETTLE), "the Enter sends nothing");
+        assert!(answers(fx).is_empty(), "{:?}", answers(fx));
+        assert!(app.state.overlay_view.confirm);
+
+        assert_eq!(press(app, Key::Esc), None, "the Esc sends no quit");
+        assert!(app.settle(SETTLE), "the Esc sends nothing");
+        assert!(answers(fx).is_empty(), "{:?}", answers(fx));
+        assert!(!app.state.overlay_view.confirm);
+        assert_eq!(app.state.overlay_view.cursor, Some(1));
+        assert_eq!(phase(app), Some(Phase::Idle));
+        let drawn = draw(app);
+        assert_eq!(
+            drawn[22].trim_end(),
+            "↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close"
+        );
+
+        assert_eq!(press(app, Key::Char('2')), None, "the digit sends no quit");
+        assert!(app.settle(SETTLE), "the digit sends nothing");
+        assert!(answers(fx).is_empty(), "{:?}", answers(fx));
+        assert!(app.state.overlay_view.confirm);
+
+        press(app, Key::Enter);
+        assert!(app.settle(SETTLE), "the standing answer lands");
+        assert_eq!(answers(fx), vec![standing_line(fx, HELLO)]);
+    });
+}
+
+/// No letter key picks the grant row, and no letter key acts while its confirm line is open.
+#[test]
+fn ui_30_no_letter_key_picks_the_grant_row() {
+    flow("ui-30-no-letter-key", "ok", |app, fx| {
+        land_grant(app, HELLO);
+        open(app, HELLO);
+
+        for c in ('a'..='z').chain('A'..='Z') {
+            if matches!(c, 'n' | 't' | 'y') {
+                continue;
+            }
+            assert_eq!(press(app, Key::Char(c)), None, "{c} sends no quit");
+            assert!(!app.state.overlay_view.confirm, "{c} opens no confirm line");
+            assert_eq!(phase(app), Some(Phase::Idle), "{c} keeps the list");
+        }
+        assert!(app.settle(SETTLE), "no letter sends anything");
+        assert!(answers(fx).is_empty(), "{:?}", answers(fx));
+
+        press(app, Key::Char('2'));
+        assert!(app.state.overlay_view.confirm);
+
+        for c in ('a'..='z').chain('A'..='Z') {
+            assert_eq!(press(app, Key::Char(c)), None, "{c} sends no quit");
+            assert!(app.state.overlay_view.confirm, "{c} keeps the confirm line");
+            assert_eq!(phase(app), Some(Phase::Idle), "{c} keeps the list");
+        }
+        assert!(app.settle(SETTLE), "no letter sends anything");
+        assert!(answers(fx).is_empty(), "{:?}", answers(fx));
+
+        press(app, Key::Esc);
+        press(app, Key::Char('y'));
+        assert!(app.settle(SETTLE), "the once answer lands");
+        assert_eq!(answers(fx), vec![answer_line(fx, "once", HELLO, "approve")]);
+    });
 }

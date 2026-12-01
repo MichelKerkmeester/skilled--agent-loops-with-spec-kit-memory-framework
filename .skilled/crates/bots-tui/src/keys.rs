@@ -507,7 +507,12 @@ pub const OVERLAY_ROWS: &[Row] = &[
     Row {
         context: Context::Overlay,
         key: KeyMatch::Exact(Key::Up),
-        when: &[When::NotTyping, When::NotGone, When::NotSending],
+        when: &[
+            When::NotTyping,
+            When::NotGone,
+            When::NotSending,
+            When::NotConfirming,
+        ],
         action: Action::MoveUp,
         label: "↑↓ move",
         line: FooterLine::One,
@@ -515,7 +520,12 @@ pub const OVERLAY_ROWS: &[Row] = &[
     Row {
         context: Context::Overlay,
         key: KeyMatch::Exact(Key::Down),
-        when: &[When::NotTyping, When::NotGone, When::NotSending],
+        when: &[
+            When::NotTyping,
+            When::NotGone,
+            When::NotSending,
+            When::NotConfirming,
+        ],
         action: Action::MoveDown,
         label: "↑↓ move",
         line: FooterLine::One,
@@ -523,7 +533,12 @@ pub const OVERLAY_ROWS: &[Row] = &[
     Row {
         context: Context::Overlay,
         key: KeyMatch::Digit,
-        when: &[When::NotTyping, When::NotGone, When::NotSending],
+        when: &[
+            When::NotTyping,
+            When::NotGone,
+            When::NotSending,
+            When::NotConfirming,
+        ],
         action: Action::Pick(0),
         label: "1-9 pick",
         line: FooterLine::One,
@@ -531,7 +546,12 @@ pub const OVERLAY_ROWS: &[Row] = &[
     Row {
         context: Context::Overlay,
         key: KeyMatch::Exact(Key::Char('t')),
-        when: &[When::NotTyping, When::NotGone, When::NotSending],
+        when: &[
+            When::NotTyping,
+            When::NotGone,
+            When::NotSending,
+            When::NotConfirming,
+        ],
         action: Action::EnterText,
         label: "t type",
         line: FooterLine::One,
@@ -539,7 +559,12 @@ pub const OVERLAY_ROWS: &[Row] = &[
     Row {
         context: Context::Overlay,
         key: KeyMatch::Exact(Key::Char('n')),
-        when: &[When::NotTyping, When::NotGone, When::NotSending],
+        when: &[
+            When::NotTyping,
+            When::NotGone,
+            When::NotSending,
+            When::NotConfirming,
+        ],
         action: Action::Deny,
         label: "n deny",
         line: FooterLine::One,
@@ -552,9 +577,26 @@ pub const OVERLAY_ROWS: &[Row] = &[
             When::NotTyping,
             When::NotGone,
             When::NotSending,
+            When::NotConfirming,
         ],
         action: Action::ApproveOnce,
         label: "y approve once",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Enter),
+        when: &[When::Confirming],
+        action: Action::GrantConfirm,
+        label: "Enter confirm",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Esc),
+        when: &[When::Confirming],
+        action: Action::GrantBack,
+        label: "Esc back",
         line: FooterLine::One,
     },
     Row {
@@ -584,7 +626,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
     Row {
         context: Context::Overlay,
         key: KeyMatch::Exact(Key::Esc),
-        when: &[],
+        when: &[When::NotConfirming],
         action: Action::Close,
         label: "Esc close",
         line: FooterLine::One,
@@ -624,7 +666,12 @@ pub const OVERLAY_ROWS: &[Row] = &[
     Row {
         context: Context::Overlay,
         key: KeyMatch::Exact(Key::Enter),
-        when: &[When::NotTyping, When::NotGone, When::NotSending],
+        when: &[
+            When::NotTyping,
+            When::NotGone,
+            When::NotSending,
+            When::NotConfirming,
+        ],
         action: Action::PickRow,
         label: "Enter pick",
         line: FooterLine::Two,
@@ -994,9 +1041,9 @@ pub enum When {
     ChatTab,
     /// The chat pane's bot picker is open.
     Picking,
-    /// The menu's confirm line is drawn.
+    /// The menu's or the prompt's confirm line is drawn.
     Confirming,
-    /// The menu's confirm line is not drawn.
+    /// No confirm line is drawn.
     NotConfirming,
 }
 
@@ -1112,6 +1159,10 @@ pub enum Action {
     Pick(u8),
     /// Pick the prompt row under the cursor.
     PickRow,
+    /// Send the standing approval the prompt's confirm line names.
+    GrantConfirm,
+    /// Leave the prompt's confirm line for the list, sending nothing.
+    GrantBack,
     /// Append a character to the typed line.
     TypeChar(char),
     /// Delete the last character of the typed line.
@@ -1159,7 +1210,7 @@ pub struct Cond {
     pub chat_tab: bool,
     /// The chat pane's bot picker is open.
     pub picking: bool,
-    /// The menu's confirm line is drawn.
+    /// The menu's or the prompt's confirm line is drawn.
     pub confirming: bool,
 }
 
@@ -1240,7 +1291,11 @@ pub fn label_priority(row: &Row) -> u8 {
         "Ctrl+D exit" => 1,
         "? help" => 2,
         _ => match row.action {
-            Action::PaletteBack | Action::Close | Action::Quit | Action::Exit(_) => 3,
+            Action::PaletteBack
+            | Action::GrantBack
+            | Action::Close
+            | Action::Quit
+            | Action::Exit(_) => 3,
             _ => 4,
         },
     }
@@ -1966,11 +2021,79 @@ mod tests {
     /// Every overlay row binds in the overlay context and carries a label the footer can draw.
     #[test]
     fn overlay_bindings_carry_labels() {
-        assert_eq!(OVERLAY_ROWS.len(), 21);
+        assert_eq!(OVERLAY_ROWS.len(), 23);
         for row in OVERLAY_ROWS {
             let key = row.key;
             assert_eq!(row.context, Context::Overlay, "row {key:?}");
             assert!(!row.label.is_empty(), "row {key:?} has no label");
+        }
+    }
+
+    /// The prompt's confirm line binds Enter and Esc alone, so no letter key reaches the standing grant.
+    #[test]
+    fn ui_30_the_prompt_confirm_line_binds_only_enter_and_esc() {
+        let stack = [Context::Overlay];
+        let cond = Cond {
+            confirming: true,
+            ..Cond::default()
+        };
+        assert_eq!(
+            resolve(&stack, &Key::Enter, &cond),
+            Some(Action::GrantConfirm)
+        );
+        assert_eq!(resolve(&stack, &Key::Esc, &cond), Some(Action::GrantBack));
+        assert_eq!(resolve(&stack, &Key::Up, &cond), None);
+        assert_eq!(resolve(&stack, &Key::Down, &cond), None);
+        for c in ('a'..='z').chain('A'..='Z').chain('1'..='9') {
+            assert_eq!(resolve(&stack, &Key::Char(c), &cond), None, "key {c}");
+        }
+        assert_eq!(
+            resolve(&stack, &Key::PageDown, &cond),
+            Some(Action::PageDown)
+        );
+        assert_eq!(resolve(&stack, &Key::Ctrl('c'), &cond), Some(Action::Close));
+    }
+
+    /// The standing grant answers to Enter and Esc alone, so no letter key reaches it under any fact set.
+    #[test]
+    fn ui_30_no_letter_key_reaches_the_standing_grant() {
+        let mut confirms = 0;
+        let mut backs = 0;
+        for row in rows() {
+            match row.action {
+                Action::GrantConfirm => {
+                    confirms += 1;
+                    assert_eq!(row.key, KeyMatch::Exact(Key::Enter));
+                }
+                Action::GrantBack => {
+                    backs += 1;
+                    assert_eq!(row.key, KeyMatch::Exact(Key::Esc));
+                }
+                _ => {}
+            }
+        }
+        assert_eq!(confirms, 1);
+        assert_eq!(backs, 1);
+        let stack = [Context::Overlay];
+        let facts = [
+            Cond::default(),
+            Cond {
+                has_options: true,
+                ..Cond::default()
+            },
+            Cond {
+                confirming: true,
+                ..Cond::default()
+            },
+        ];
+        for cond in facts {
+            for c in ('a'..='z').chain('A'..='Z') {
+                let action = resolve(&stack, &Key::Char(c), &cond);
+                assert!(
+                    !matches!(action, Some(Action::GrantConfirm) | Some(Action::GrantBack)),
+                    "key {c} reached {action:?}"
+                );
+            }
         }
     }
 

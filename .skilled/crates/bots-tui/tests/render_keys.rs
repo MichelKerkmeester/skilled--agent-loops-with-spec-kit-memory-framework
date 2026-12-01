@@ -270,6 +270,10 @@ fn every_bound_label_is_drawn() {
                     caret: 0,
                     rerun: None,
                 });
+                // The prompt's confirm line is a mode of its own, drawn while its flag is set.
+                if row.when.contains(&When::Confirming) {
+                    state.overlay_view.confirm = true;
+                }
                 (80, 24)
             }
         };
