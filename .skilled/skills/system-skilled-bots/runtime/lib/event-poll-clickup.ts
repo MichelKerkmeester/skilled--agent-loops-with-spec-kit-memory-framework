@@ -1,0 +1,360 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: ClickUp Poll Fetcher
+// ───────────────────────────────────────────────────────────────────
+//
+// It runs inside the operator-side intake, never in a bot or a precheck.
+// It reads the ClickUp tasks updated since the last pass and the time each
+// entered its current status. Every request goes through a fetch its caller
+// passes in, the token travels only in the Authorization header, and a
+// failed pass queues nothing and leaves the cursor where it was.
+
+import { mkdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+
+import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
+import { pollIntake, STATUS_TASK_ID_PATTERN } from './event-intake.js';
+import { queueContext } from './request-queue.js';
+import { identityStatePaths, STATE_DIR_MODE } from './state-root.js';
+
+import type { ReconcileResult, StatusEntry } from './event-intake.js';
+import type { Result } from './repo-config.js';
+import type { SecretStoreOptions } from './secrets.js';
+
+// ───────────────────────────────────────────────────────────────────
+// 1. TYPES & CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
+/** The ClickUp REST base every request is built on. */
+export const CLICKUP_API_BASE = 'https://api.clickup.com/api/v2';
+
+/** The pages of the task list one pass reads at most. */
+export const POLL_PAGE_LIMIT = 5;
+
+/** The tasks ClickUp returns on a full page. */
+export const POLL_PAGE_SIZE = 100;
+
+/** The task ids one time-in-status request carries at most. */
+export const POLL_BULK_LIMIT = 100;
+
+/** How long one request may take before its signal aborts it, in milliseconds. */
+export const POLL_REQUEST_TIMEOUT_MS = 10_000;
+
+/** The retries of one request after a 429. */
+export const POLL_RETRY_LIMIT = 3;
+
+/** The largest Retry-After a pass honours, in seconds. */
+export const POLL_RETRY_AFTER_MAX_SECONDS = 60;
+
+/** A ClickUp team id: 1 to 20 digits. */
+export const CLICKUP_TEAM_ID_PATTERN = /^[0-9]{1,20}$/;
+
+/** The part of a response the fetcher reads. */
+export interface PollResponse {
+  /** The HTTP status the provider answered with. */
+  status: number;
+  /** The response headers, read by name. */
+  headers: { get(name: string): string | null };
+  /** The body as text, which is parsed only once the status is a success. */
+  text(): Promise<string>;
+}
+
+/** The fetch a caller passes in. It is required, so no request ever reaches the network by default. */
+export type PollFetch = (
+  url: string,
+  init: { method: 'GET'; headers: Record<string, string>; signal: AbortSignal },
+) => Promise<PollResponse>;
+
+/** What a caller gives to run one poll pass. */
+export interface ClickUpPollOptions {
+  /** The checkout whose bots the entries are filtered against. */
+  checkoutRoot: string;
+  /** The ClickUp team the tasks are read from. */
+  teamId: string;
+  /** The vault name of the API token, defaulting to the intake's own. */
+  tokenName?: string;
+  /** The environment identity and the state root are read from, defaulting to the process's own. */
+  env?: NodeJS.ProcessEnv;
+  /** Where the token store reads from, defaulting to that environment. */
+  secretStore?: SecretStoreOptions;
+  /** The clock, defaulting to the system one. */
+  now?: () => Date;
+  /** The fetch every request goes through. It is required, so the module never reaches the network on its own. */
+  fetch: PollFetch;
+  /** The wait between a 429 and its retry, defaulting to a timer, so a test passes one that records the wait. */
+  sleep?: (ms: number) => Promise<void>;
+}
+
+/** What one pass did: the results per bot and the cursor it advanced to. */
+export interface ClickUpPollPass {
+  /** One result per bot the entries reached. */
+  results: ReconcileResult[];
+  /** The cursor the pass reached, which the next pass reads from. */
+  cursor: number;
+}
+
+/**
+ * A failed request or a shape the pass does not take.
+ *
+ * The message is one fixed word, so it never carries a token, a URL or any
+ * text the provider sent.
+ */
+class PollFailure extends Error {
+  constructor(word: string) {
+    super(word);
+    this.name = 'PollFailure';
+  }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 2. HELPERS
+// ───────────────────────────────────────────────────────────────────
+
+/** Whether a value is a plain object, which is the only shape a provider body may take. */
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/**
+ * The file one team's poll cursor is kept in, under the identity's state root.
+ *
+ * @param stateRoot - The user-level state root.
+ * @param identity - The repository identity the cursor belongs to.
+ * @param teamId - The ClickUp team the cursor follows.
+ * @returns The cursor file path.
+ */
+export function pollCursorFile(stateRoot: string, identity: string, teamId: string): string {
+  return join(identityStatePaths(stateRoot, identity).base, 'intake-poll', `clickup-${teamId}.json`);
+}
+
+/**
+ * The cursor a previous pass wrote.
+ *
+ * @param path - The cursor file path.
+ * @returns The cursor when the file holds a safe integer of zero or more, else null for a missing or unreadable file.
+ */
+function readPollCursor(path: string): number | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(path, 'utf8'));
+  } catch {
+    return null;
+  }
+  if (!isPlainObject(parsed)) return null;
+  const cursor = parsed.cursor;
+  return typeof cursor === 'number' && Number.isSafeInteger(cursor) && cursor >= 0 ? cursor : null;
+}
+
+/**
+ * Write the cursor a pass reached, creating the folder it lives in.
+ *
+ * @param path - The cursor file path.
+ * @param cursor - The cursor to store.
+ */
+function writePollCursor(path: string, cursor: number): void {
+  mkdirSync(dirname(path), { recursive: true, mode: STATE_DIR_MODE });
+  writeStateAtomic(path, { cursor });
+}
+
+/**
+ * A provider time as UNIX milliseconds.
+ *
+ * @param value - The provider's digit string or whole number.
+ * @returns The time in milliseconds, or null when the value is neither.
+ */
+function msField(value: unknown): number | null {
+  if (typeof value === 'string') return /^\d{1,16}$/.test(value) ? Number(value) : null;
+  if (typeof value === 'number' && Number.isSafeInteger(value) && value >= 0) return value;
+  return null;
+}
+
+/**
+ * Read one JSON body, retrying a 429 within the retry limit.
+ *
+ * A throw from the fetch itself, such as the timeout abort, is left to
+ * propagate, so the caller sees the same failure the request did.
+ *
+ * @param url - The request URL.
+ * @param token - The API token, which travels only in the Authorization header.
+ * @param fetch - The caller's fetch.
+ * @param sleep - The wait between a 429 and its retry.
+ * @returns The parsed body.
+ * @throws PollFailure for a status outside 200 to 299, a body that does not parse or a 429 past the retry limit.
+ */
+async function getJson(
+  url: string,
+  token: string,
+  fetch: PollFetch,
+  sleep: (ms: number) => Promise<void>,
+): Promise<unknown> {
+  for (let attempt = 0; ; attempt += 1) {
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: { Authorization: token, Accept: 'application/json' },
+      signal: AbortSignal.timeout(POLL_REQUEST_TIMEOUT_MS),
+    });
+
+    if (response.status === 429) {
+      if (attempt >= POLL_RETRY_LIMIT) throw new PollFailure('rate-limit');
+      const header = response.headers.get('Retry-After');
+      const seconds = header !== null && /^\d+$/.test(header) ? Number(header) : null;
+      const wait = seconds !== null && seconds <= POLL_RETRY_AFTER_MAX_SECONDS ? seconds * 1000 : 1000 * 2 ** attempt;
+      await sleep(wait);
+      continue;
+    }
+    if (response.status < 200 || response.status > 299) throw new PollFailure('status');
+
+    const text = await response.text();
+    try {
+      return JSON.parse(text) as unknown;
+    } catch {
+      throw new PollFailure('body');
+    }
+  }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 3. FETCH
+// ───────────────────────────────────────────────────────────────────
+
+/**
+ * Read the status entries ClickUp holds for one team since a cursor.
+ *
+ * The provider facts this rests on are inferred, not confirmed, so every
+ * shape it does not expect fails the pass rather than being skipped.
+ *
+ * @param input - The token, the team, the cursor, the caller's fetch and its sleep.
+ * @returns The entries in the order the task list gave them, and the cursor the pass reached.
+ * @throws PollFailure for a status, a body, a page limit or a time-in-status shape it does not take.
+ */
+export async function fetchStatusEntries(input: {
+  token: string;
+  teamId: string;
+  since: number;
+  fetch: PollFetch;
+  sleep: (ms: number) => Promise<void>;
+}): Promise<{ entries: StatusEntry[]; cursor: number }> {
+  const collected: { id: string; updated: number }[] = [];
+  let done = false;
+
+  for (let page = 0; page < POLL_PAGE_LIMIT; page += 1) {
+    const url =
+      `${CLICKUP_API_BASE}/team/${encodeURIComponent(input.teamId)}/task` +
+      `?page=${page}&order_by=updated&reverse=true&subtasks=true&include_closed=true&date_updated_gt=${input.since}`;
+    const body = await getJson(url, input.token, input.fetch, input.sleep);
+    if (!isPlainObject(body) || !Array.isArray(body.tasks)) throw new PollFailure('body');
+
+    for (const task of body.tasks) {
+      if (!isPlainObject(task)) throw new PollFailure('body');
+      const id = task.id;
+      const updated = msField(task.date_updated);
+      if (typeof id !== 'string' || !STATUS_TASK_ID_PATTERN.test(id) || updated === null) throw new PollFailure('body');
+      collected.push({ id, updated });
+    }
+
+    if (body.last_page === true) {
+      done = true;
+      break;
+    }
+    if (typeof body.last_page !== 'boolean' && body.tasks.length < POLL_PAGE_SIZE) {
+      done = true;
+      break;
+    }
+  }
+  if (!done) throw new PollFailure('page-limit');
+
+  let cursor = input.since;
+  for (const task of collected) if (task.updated > cursor) cursor = task.updated;
+  if (collected.length === 0) return { entries: [], cursor };
+
+  const ids: string[] = [];
+  for (const task of collected) if (!ids.includes(task.id)) ids.push(task.id);
+
+  const entries: StatusEntry[] = [];
+  for (let start = 0; start < ids.length; start += POLL_BULK_LIMIT) {
+    const chunk = ids.slice(start, start + POLL_BULK_LIMIT);
+    const url =
+      `${CLICKUP_API_BASE}/task/bulk_time_in_status/task_ids?` +
+      chunk.map((id) => `task_ids=${encodeURIComponent(id)}`).join('&');
+    const body = await getJson(url, input.token, input.fetch, input.sleep);
+    if (!isPlainObject(body)) throw new PollFailure('time-in-status');
+
+    for (const id of chunk) {
+      if (!Object.prototype.hasOwnProperty.call(body, id)) throw new PollFailure('time-in-status');
+      const record = body[id];
+      if (!isPlainObject(record)) throw new PollFailure('time-in-status');
+      const current = record.current_status;
+      if (!isPlainObject(current)) throw new PollFailure('time-in-status');
+      const status = current.status;
+      if (typeof status !== 'string' || status === '') throw new PollFailure('time-in-status');
+      const total = current.total_time;
+      const enteredAt = isPlainObject(total) ? msField(total.since) : null;
+      if (enteredAt === null) throw new PollFailure('time-in-status');
+      entries.push({ taskId: id, status, enteredAt });
+    }
+  }
+
+  return { entries, cursor };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. THE PASS
+// ───────────────────────────────────────────────────────────────────
+
+/**
+ * Run one poll pass, which the intake runs on its cron start.
+ *
+ * The token is read from the vault by name inside `pollIntake` and travels
+ * only in the Authorization header. The cursor is written only after the
+ * pass succeeded, and a first pass with no cursor only records now, so a
+ * first poll never replays the workspace's history.
+ *
+ * @param options - The checkout, the team, the token name, the caller's fetch and the overrides.
+ * @returns The results per bot and the cursor the pass reached, or a refusal for a bad team id, a bad config, an unknown identity, an unreadable or empty token or a failed poll.
+ */
+export async function pollClickUp(options: ClickUpPollOptions): Promise<Result<ClickUpPollPass>> {
+  if (!CLICKUP_TEAM_ID_PATTERN.test(options.teamId)) return { ok: false, reason: 'intake-poll-team-invalid' };
+
+  const env = options.env ?? process.env;
+  const now = options.now ?? (() => new Date());
+  const sleep =
+    options.sleep ??
+    ((ms: number) =>
+      new Promise<void>((resolve) => {
+        setTimeout(resolve, ms);
+      }));
+
+  const queue = queueContext(options.checkoutRoot, env);
+  if (!queue.ok) return queue;
+  const { identity, stateRoot } = queue.value;
+
+  const path = pollCursorFile(stateRoot, identity, options.teamId);
+  const previous = readPollCursor(path);
+  let next = previous ?? now().getTime();
+
+  const fetchEntries = async (token: string): Promise<StatusEntry[]> => {
+    if (previous === null) return [];
+    const got = await fetchStatusEntries({
+      token,
+      teamId: options.teamId,
+      since: previous,
+      fetch: options.fetch,
+      sleep,
+    });
+    next = got.cursor;
+    return got.entries;
+  };
+
+  const result = await pollIntake({
+    provider: 'clickup',
+    checkoutRoot: options.checkoutRoot,
+    tokenName: options.tokenName,
+    env,
+    secretStore: options.secretStore,
+    now,
+    fetchEntries,
+  });
+  if (!result.ok) return result;
+
+  if (previous === null || next !== previous) writePollCursor(path, next);
+  return { ok: true, value: { results: result.value, cursor: next } };
+}
