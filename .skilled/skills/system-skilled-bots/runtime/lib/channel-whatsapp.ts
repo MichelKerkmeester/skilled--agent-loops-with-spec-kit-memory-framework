@@ -18,6 +18,10 @@
 // what drops a message already taken. A later failed status moves a delivered
 // entry to failed, so a reply never resolves against a prompt the person never
 // saw.
+//
+// A send to a chat that has not written in 24 hours ends with the named window
+// refusal before any call, because the provider takes only a template outside
+// that window.
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { createServer } from 'node:http';
@@ -26,7 +30,7 @@ import { answerItem } from './answer.js';
 import { answerFromChat, removePromptEntry } from './channel-approval.js';
 import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
 import { enqueueChannel, failDeliveredEntry, listQueueEntries, replyKey, writeSentRecord } from './channel-queue.js';
-import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, redactToken, REPLIES, RUN_RECEIPT_REPLY, writeSeenRecord } from './channel.js';
+import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, recordLastInbound, redactToken, REPLIES, RUN_RECEIPT_REPLY, whatsappWindow, writeSeenRecord } from './channel.js';
 import { botDefined, CHAT_SOURCE, cleanMessageText, renderChannelBlock } from './conversation.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
@@ -536,6 +540,13 @@ export function createWhatsAppTransport(options: WhatsAppTransportOptions): What
     if (typeof message.id !== 'string') return;
     const messageId = message.id;
 
+    // Any message from a chat opens its window, a message that is not text included, so the instant is kept before the type check.
+    if (typeof message.from === 'string' || typeof message.from === 'number') {
+      const sent = Number(message.timestamp) * 1000;
+      const at = Number.isFinite(sent) ? new Date(Math.min(sent, now().getTime())) : now();
+      recordLastInbound(options.stateRoot, options.identity, CHANNEL, String(message.from).replace(/^\+/, ''), at);
+    }
+
     const body = asRecord(message.text)?.body;
     if (message.type !== 'text' || typeof body !== 'string') {
       markSeen(messageId, null);
@@ -960,6 +971,21 @@ export function createWhatsAppTransport(options: WhatsAppTransportOptions): What
   const send = async (intent: ChannelOutboundIntent): Promise<ChannelSendResult> => {
     const refused = checkDeclared('whatsapp', CAPABILITY_MATRIX.whatsapp, intent);
     if (refused !== null) return refused;
+
+    // The provider takes free text only inside the chat's window, so a send outside it ends here before any secret is read or any call is made.
+    const window = whatsappWindow(options.stateRoot, options.identity, intent.conversationId.replace(/^\+/, ''), now());
+    if (window.state === 'closed') {
+      return {
+        ok: false,
+        error: {
+          kind: 'whatsapp-window-closed',
+          message: `WhatsApp window closed since ${window.since}: the chat has not written in 24 hours`,
+          unsupported: false,
+          retryable: false,
+          sentBeforeError: false,
+        },
+      };
+    }
 
     const accessToken = resolveSecret(options.stateRoot, options.identity, options.secretName, secretOptions);
     if (!accessToken.ok) return { ok: false, error: secretError(accessToken) };

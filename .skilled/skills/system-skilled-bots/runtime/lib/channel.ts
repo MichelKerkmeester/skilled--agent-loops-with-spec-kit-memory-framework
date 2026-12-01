@@ -64,6 +64,14 @@ export interface ChannelOutboundIntent {
   itemId: string | null;
   /** Set on a buttons intent, the item's options or ['YES', 'NO']. */
   choices: string[] | null;
+  /** Set on an edit intent: the platform message id the edit rewrites. Absent or null on every other kind. */
+  editMessageId?: string | null;
+  /** Set on an edit intent: the line the rewrite ends with, kept apart from the prompt text so the transport rebuilds the prompt's last message before it adds the line. Absent or null on every other kind. */
+  editSuffix?: string | null;
+  /** Set on an edit intent: the form the prompt went out in, so the transport rebuilds its last message with the cuts its send used. Absent or null reads as buttons, the cut that always fits a section. */
+  editForm?: 'buttons' | 'text' | null;
+  /** The platform id of the first message the same run posted in this chat, so a transport that threads a run posts under it. Absent or null when the message starts the run or belongs to none. */
+  threadId?: string | null;
 }
 
 /** What a successful send produced, so a later edit can address the same messages. */
@@ -157,7 +165,7 @@ export const CAPABILITY_MATRIX: Readonly<Record<ChannelName, ChannelCapabilities
     buttons: true,
     numberedReply: false,
     groupKnown: true,
-    edit: false,
+    edit: true,
     react: false,
     file: false,
   }),
@@ -167,7 +175,7 @@ export const CAPABILITY_MATRIX: Readonly<Record<ChannelName, ChannelCapabilities
     buttons: true,
     numberedReply: false,
     groupKnown: true,
-    edit: false,
+    edit: true,
     react: false,
     file: false,
   }),
@@ -758,7 +766,86 @@ export function readListenerHealth(stateRoot: string, identity: string, channel:
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 8. REPLY TABLE
+// 8. LAST INBOUND AND THE WHATSAPP WINDOW
+// ───────────────────────────────────────────────────────────────────
+
+/** How long a WhatsApp chat may be sent free text after its last inbound message: the provider's 24 hour customer service window. */
+export const WHATSAPP_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+/** The instant one chat last wrote to this host, kept so a send knows whether the chat's window is open. */
+export interface LastInboundRecord {
+  schemaVersion: 1;
+  channel: ChannelName;
+  chatId: string;
+  lastInboundAt: string;
+}
+
+/**
+ * The last inbound file of one chat. The chat id is hashed, so no provider id
+ * reaches a path. Creates nothing.
+ */
+export function lastInboundFile(stateRoot: string, identity: string, channel: ChannelName, chatId: string): string {
+  return join(channelFolder(stateRoot, identity), 'inbound', channel, `${createHash('sha256').update(chatId).digest('hex')}.json`);
+}
+
+/**
+ * Read the instant one chat last wrote to this host.
+ *
+ * @returns The instant, or null when the file is missing or does not hold one.
+ */
+export function readLastInbound(stateRoot: string, identity: string, channel: ChannelName, chatId: string): string | null {
+  let text: string;
+  try {
+    text = readFileSync(lastInboundFile(stateRoot, identity, channel, chatId), 'utf8');
+  } catch {
+    return null;
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (typeof parsed !== 'object' || parsed === null) return null;
+  const record = parsed as Partial<LastInboundRecord>;
+  if (typeof record.lastInboundAt !== 'string') return null;
+  if (Number.isNaN(Date.parse(record.lastInboundAt))) return null;
+  return record.lastInboundAt;
+}
+
+/**
+ * Record that a chat wrote to this host at one instant.
+ *
+ * The later instant is kept, so a redelivered or older message never moves the
+ * instant back and never shortens the window a send reads.
+ */
+export function recordLastInbound(stateRoot: string, identity: string, channel: ChannelName, chatId: string, at: Date): void {
+  const stored = readLastInbound(stateRoot, identity, channel, chatId);
+  if (stored !== null && Date.parse(stored) >= at.getTime()) return;
+  ensureChannelState(stateRoot, identity);
+  const record: LastInboundRecord = { schemaVersion: 1, channel, chatId, lastInboundAt: at.toISOString() };
+  writeStateFile(lastInboundFile(stateRoot, identity, channel, chatId), record);
+}
+
+/** Whether one WhatsApp chat may be sent free text now. A chat with no recorded inbound reads as unknown, so the provider decides. */
+export type ChatWindow = { state: 'open'; until: string } | { state: 'closed'; since: string } | { state: 'unknown' };
+
+/**
+ * Read whether one WhatsApp chat may be sent free text now, from the instant
+ * the chat last wrote. A chat with no recorded inbound reads as unknown, so the
+ * provider decides rather than the runtime refusing a send it cannot judge.
+ * Reads one file and writes nothing.
+ */
+export function whatsappWindow(stateRoot: string, identity: string, chatId: string, now: Date): ChatWindow {
+  const last = readLastInbound(stateRoot, identity, 'whatsapp', chatId);
+  if (last === null) return { state: 'unknown' };
+  const until = Date.parse(last) + WHATSAPP_WINDOW_MS;
+  if (now.getTime() < until) return { state: 'open', until: new Date(until).toISOString() };
+  return { state: 'closed', since: new Date(until).toISOString() };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 9. REPLY TABLE
 // ───────────────────────────────────────────────────────────────────
 
 /**
@@ -796,3 +883,19 @@ export type ReplyId = keyof typeof REPLIES;
  * bot nor the request.
  */
 export const RUN_RECEIPT_REPLY = 'Received, run started.';
+
+/**
+ * The line an answered prompt is rewritten to end with, so the chat shows who answered and how.
+ * It is not in the reply table, because it is never sent as a message of its own.
+ */
+export function answeredPromptLine(f: { answer: string; actor: string | null; surface: string | null }): string {
+  // The answer is free text, so it is flattened to one line and held to 120 code points, the bound a grant's action uses.
+  const shown = [...f.answer.replace(/\s+/g, ' ').trim()];
+  const answer = shown.length > 120 ? `${shown.slice(0, 119).join('')}…` : shown.join('');
+  const where = f.surface === 'terminal'
+    ? ' from the terminal'
+    : f.surface !== null && f.surface.startsWith('channel:')
+      ? ` from ${f.surface.slice('channel:'.length)}`
+      : '';
+  return `Answered ${answer} by ${f.actor ?? 'an unnamed operator'}${where}.`;
+}

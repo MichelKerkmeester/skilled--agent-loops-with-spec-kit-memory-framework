@@ -736,7 +736,7 @@
         <ul>
           <li>A chat may start a run only when the roster allows its actor, and an unlink drops the pending link code <span class="tag">[built: trust-gates]</span>.</li>
           <li><code>bots channel list</code> shows whether each listener is up, the prompts a chat holds and the actors a chat refused <span class="tag">[built: channel-health]</span>.</li>
-          <li>An answered prompt is edited in place on Slack and Telegram <span class="tag">[planned: channel-messages]</span>.</li>
+          <li>An answered prompt is edited in place on Slack and Telegram, a Slack run's later messages stay in its thread, and <code>bots channel list</code> shows the WhatsApp window of each linked chat <span class="tag">[built: channel-messages]</span>.</li>
         </ul>
       </section>
     </div>
@@ -1160,6 +1160,7 @@
         <tr><td><code>proposals/</code></td><td><code>skill-proposal.ts</code></td></tr>
         <tr><td><code>conversations/</code></td><td><code>conversation.ts</code></td></tr>
         <tr><td><code>channels/config.json, listen leases</code></td><td><code>channel.ts</code></td></tr>
+        <tr><td><code>channels/inbound/whatsapp/</code></td><td><code>channel.ts</code> <span class="tag">[built: channel-messages]</span></td></tr>
         <tr><td><code>channels/links.json, operators.json</code></td><td><code>channel-link.ts</code></td></tr>
         <tr><td><code>channels/approvals.json</code></td><td><code>channel-approval.ts</code></td></tr>
         <tr><td><code>channels/queue/</code></td><td><code>channel-queue.ts</code></td></tr>
@@ -1178,7 +1179,7 @@
         <tr><td><span class="tag">[built: screen-commands]</span></td><td>A command menu, a conversation picker and a first-run page in the terminal app</td><td>1, 7</td></tr>
         <tr><td><span class="tag">[built: event-intake]</span></td><td>A loopback listener that turns a signed provider event into one request</td><td>2, 4, 6</td></tr>
         <tr><td><span class="tag">[built: declared-chain]</span></td><td>The chain planner the drain calls after a completed run, and <code>bots workflow approve</code></td><td>2, 6</td></tr>
-        <tr><td><span class="tag">[planned: channel-messages]</span></td><td>Edited prompts, Slack threads and the WhatsApp reply window</td><td>5</td></tr>
+        <tr><td><span class="tag">[built: channel-messages]</span></td><td>Edited prompts, Slack threads and the WhatsApp reply window</td><td>5</td></tr>
         <tr><td><span class="tag">[planned: grants-and-skills]</span></td><td>A standing answer with an expiry and a confirmed skill that lands in its folder</td><td>3, 6</td></tr>
         <tr><td><span class="tag">[planned: trigger-extensions]</span></td><td>A stored cursor for a polling bot and several cron starts in one job</td><td>None</td></tr>
         <tr><td><span class="tag">[built: create-mode-rename]</span></td><td>The mode, its folder and its command took the name create</td><td>8</td></tr>

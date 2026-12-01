@@ -277,8 +277,8 @@ export interface ConformanceCase {
 export function capabilityMatrix(): Readonly<Record<ChannelName, Readonly<Record<ConformanceOperation, boolean>>>> {
   return Object.freeze({
     terminal: Object.freeze({ sendText: true, buttons: false, edit: false, react: false, file: false }),
-    telegram: Object.freeze({ sendText: true, buttons: true, edit: false, react: false, file: false }),
-    slack: Object.freeze({ sendText: true, buttons: true, edit: false, react: false, file: false }),
+    telegram: Object.freeze({ sendText: true, buttons: true, edit: true, react: false, file: false }),
+    slack: Object.freeze({ sendText: true, buttons: true, edit: true, react: false, file: false }),
     signal: Object.freeze({ sendText: true, buttons: false, edit: false, react: false, file: false }),
     whatsapp: Object.freeze({ sendText: true, buttons: false, edit: false, react: false, file: false }),
   });
@@ -400,6 +400,10 @@ export function fakePlatform(channel: ChannelName): FakePlatform {
         sent += 1;
         return json(200, { ok: true, result: { message_id: 1000 + sent } });
       }
+      if (path.endsWith('/editMessageText')) {
+        observe('edit', String(payload.chat_id));
+        return json(200, { ok: true, result: { message_id: Number(payload.message_id), text: payload.text } });
+      }
       if (path.endsWith('/getUpdates')) return json(200, { ok: true, result: telegramUpdates.shift() ?? [] });
       if (path.endsWith('/answerCallbackQuery')) return json(200, { ok: true, result: true });
       return json(404, { ok: false, error_code: 404, description: 'Not Found' });
@@ -409,6 +413,10 @@ export function fakePlatform(channel: ChannelName): FakePlatform {
         observe(payload.blocks !== undefined ? 'buttons' : 'sendText', String(payload.channel));
         sent += 1;
         return json(200, { ok: true, channel: payload.channel, ts: `1764104700.${String(sent).padStart(6, '0')}` });
+      }
+      if (path.endsWith('/chat.update')) {
+        observe('edit', String(payload.channel));
+        return json(200, { ok: true, channel: payload.channel, ts: payload.ts, text: payload.text });
       }
       return json(200, { ok: false, error: 'unknown_method' });
     }
@@ -544,6 +552,15 @@ export function keyedAdapter(transport: ChannelAdapter, platform: FakePlatform):
   };
 }
 
+/** The message an edit case rewrites, in the id form each channel's platform uses. */
+export const CONFORMANCE_EDIT_TARGET: Readonly<Record<ChannelName, string>> = Object.freeze({
+  terminal: 'terminal-1',
+  telegram: '1001',
+  slack: '1764104700.000001',
+  signal: '1764104700001',
+  whatsapp: 'wamid.conformance-1',
+});
+
 /** The intent one case sends, so every case sends the intent its operation names to the conversation its channel owns. */
 export function conformanceIntent(conformance: ConformanceCase): ChannelOutboundIntent {
   return {
@@ -553,5 +570,6 @@ export function conformanceIntent(conformance: ConformanceCase): ChannelOutbound
     text: 'Conformance check.',
     itemId: conformance.operation === 'buttons' ? 'ny-conformance-1' : null,
     choices: conformance.operation === 'buttons' ? ['email', 'chat'] : null,
+    editMessageId: conformance.operation === 'edit' ? CONFORMANCE_EDIT_TARGET[conformance.channel] : null,
   };
 }

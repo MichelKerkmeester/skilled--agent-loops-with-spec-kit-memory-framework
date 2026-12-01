@@ -12,7 +12,7 @@ import { dirname } from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { listenLeaseFile, readChannelConfig, writeChannelConfig } from '../lib/channel.js';
+import { answeredPromptLine, listenLeaseFile, readChannelConfig, recordLastInbound, writeChannelConfig } from '../lib/channel.js';
 import { countNotApprover, writePromptEntry } from '../lib/channel-approval.js';
 import { pairChat, readLinks, resolveLink, rosterAdd, startLink } from '../lib/channel-link.js';
 import { enqueueChannel, listQueueEntries, readQueueEntry, sendKey } from '../lib/channel-queue.js';
@@ -363,6 +363,28 @@ function linkChat(world: TemporaryStateRoot, chatId: string): void {
   if (paired.value.kind !== 'linked') throw new Error(`the chat did not link: ${paired.value.kind}`);
 }
 
+/**
+ * Link one WhatsApp chat to the operator's own name.
+ *
+ * Each chat takes its own code, because a code is removed on first use.
+ */
+function linkWhatsApp(world: TemporaryStateRoot, chatId: string): void {
+  const me = userInfo().username;
+  rosterAdd(world.stateRoot, world.identity, me, 'owner');
+  const started = startLink({ stateRoot: world.stateRoot, identity: world.identity, channel: 'whatsapp', actor: me, secret: null });
+  if (!started.ok) throw new Error(started.reason);
+  const paired = pairChat({
+    stateRoot: world.stateRoot,
+    identity: world.identity,
+    channel: 'whatsapp',
+    chatId,
+    senderId: chatId,
+    text: started.value.code,
+  });
+  if (!paired.ok) throw new Error(paired.reason);
+  if (paired.value.kind !== 'linked') throw new Error(`the chat did not link: ${paired.value.kind}`);
+}
+
 describe('bots channel list', () => {
   it('lists both channels', async () => {
     const world = temporaryStateRoot();
@@ -396,6 +418,7 @@ describe('bots channel list', () => {
         { name: 'telegram', enabled: true, secret: 'telegram', linkedChats: 1, queueDepth: 1, held: 0, listener: 'down', listenerSince: null },
       ],
       notApprover: [{ actor: 'mallory', failures: 2, lastAttemptAt: expect.any(String) }],
+      windows: [],
     });
     expect(json.stdout.trimEnd().split('\n')).toHaveLength(1);
 
@@ -548,7 +571,7 @@ describe('IO-09 channel list empty state teaches', () => {
 
     const json = await verb(world, ['list', '--json']);
     expect(json.code).toBe(0);
-    expect(JSON.parse(json.stdout)).toEqual({ version: 1, channels: [], notApprover: [] });
+    expect(JSON.parse(json.stdout)).toEqual({ version: 1, channels: [], notApprover: [], windows: [] });
     expect(json.stderr).not.toContain('A channel appears here');
   }, 120_000);
 });
@@ -719,5 +742,82 @@ describe('IO-35 channel list carries who keeps trying to answer', () => {
     expect(JSON.parse(json.stdout).notApprover).toEqual([
       { actor: 'mallory', failures: 2, lastAttemptAt: '2026-11-30T10:05:00.000Z' },
     ]);
+  }, 120_000);
+});
+
+describe('IO-28 channel list shows the WhatsApp window of each linked chat', () => {
+  it('prints a closed, an open and an unknown window and carries them in --json', async () => {
+    const world = temporaryStateRoot();
+    linkWhatsApp(world, '15550000001');
+    linkWhatsApp(world, '15550000002');
+    linkWhatsApp(world, '15550000003');
+    // The first chat last wrote 25 hours ago, the second one hour ago and the third never, so each window reads differently.
+    const day = 24 * 60 * 60 * 1000;
+    const closedLast = new Date(Date.now() - 25 * 60 * 60 * 1000);
+    const openLast = new Date(Date.now() - 60 * 60 * 1000);
+    recordLastInbound(world.stateRoot, world.identity, 'whatsapp', '15550000001', closedLast);
+    recordLastInbound(world.stateRoot, world.identity, 'whatsapp', '15550000002', openLast);
+    const closedSince = new Date(closedLast.getTime() + day).toISOString();
+    const openUntil = new Date(openLast.getTime() + day).toISOString();
+
+    const json = await verb(world, ['list', '--json']);
+    expect(json.code).toBe(0);
+    expect(JSON.parse(json.stdout).windows).toEqual([
+      { channel: 'whatsapp', chatId: '15550000001', state: 'closed', until: null, since: closedSince },
+      { channel: 'whatsapp', chatId: '15550000002', state: 'open', until: openUntil, since: null },
+      { channel: 'whatsapp', chatId: '15550000003', state: 'unknown', until: null, since: null },
+    ]);
+
+    const text = await verb(world, ['list']);
+    expect(text.code).toBe(0);
+    const lines = text.stdout.split('\n');
+    expect(lines).toContain(`window whatsapp 15550000001 closed since ${closedSince}`);
+    expect(lines).toContain(`window whatsapp 15550000002 open until ${openUntil}`);
+    expect(lines).toContain('window whatsapp 15550000003 unknown');
+  }, 120_000);
+});
+
+describe('IO-27 the drain verb rewrites a prompt answered on the host', () => {
+  it('sends one edit of the delivered prompt after a terminal answer', async () => {
+    const world = temporaryStateRoot();
+    linkChat(world, '81234567');
+    const item = writeOpenItem(world);
+    const key = sendKey('telegram', '81234567', item.question, new Date());
+    const queued = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: world.identity,
+      key,
+      channel: 'telegram',
+      conversationId: '81234567',
+      text: item.question,
+      itemId: item.id,
+    });
+    if (!queued.ok) throw new Error(queued.reason);
+    const fake = fakeTransport();
+
+    const first = await verb(world, ['drain'], { telegram: fake });
+    expect(first.code).toBe(0);
+    const prompt = readQueueEntry(world.stateRoot, world.identity, key);
+    if (!prompt.ok) throw new Error(prompt.reason);
+    expect(prompt.value.state).toBe('delivered');
+    expect(prompt.value.platformMessageIds).toEqual(['fake-1']);
+
+    // The answer is written on the host, so only the drain's own pass hook can queue the rewrite.
+    const answered = writeNeedsYouItem(world.stateRoot, {
+      ...item,
+      answer: { text: 'merge', answeredAt: new Date().toISOString(), by: 'ada', surface: 'terminal' },
+    });
+    if (!answered.ok) throw new Error(answered.reason);
+
+    const second = await verb(world, ['drain'], { telegram: fake });
+    expect(second.code).toBe(0);
+    const edits = fake.calls.filter((call) => call.op === 'send' && call.intent?.kind === 'edit');
+    expect(edits).toHaveLength(1);
+    expect(edits[0].intent?.editMessageId).toBe('fake-1');
+    expect(edits[0].intent?.editSuffix).toBe(answeredPromptLine({ answer: 'merge', actor: 'ada', surface: 'terminal' }));
+
+    // The rewrite is keyed by the item and the chat, so a third pass sends no second edit.
+    await verb(world, ['drain'], { telegram: fake });
+    expect(fake.calls.filter((call) => call.op === 'send' && call.intent?.kind === 'edit')).toHaveLength(1);
   }, 120_000);
 });

@@ -61,6 +61,16 @@ export interface QueueEntry {
   itemId: string | null;
   /** Set on a message a run produced, null otherwise. */
   runId: string | null;
+  /** Set on a reply that answers a run's prompt, so the reply joins that run's thread. Null otherwise. */
+  threadRunId: string | null;
+  /** Set on an edit entry: the platform message id the edit rewrites. Null on every other entry. */
+  editMessageId: string | null;
+  /** Set on an edit entry: the line the rewrite ends with. Null on every other entry. */
+  editSuffix: string | null;
+  /** Set on an edit entry: the form the prompt went out in, buttons or text. Null on every other entry. */
+  editForm: PromptForm | null;
+  /** The platform ids the send produced, written when the entry goes delivered and empty until then. */
+  platformMessageIds: string[];
   state: QueueState;
   attempts: number;
   /** When the next attempt is due, null once the entry reached a final state. */
@@ -143,6 +153,12 @@ export function replyKey(channel: ChannelName, conversationId: string, inboundMe
   return `reply-${digest.slice(0, 32)}`;
 }
 
+/** The key of the rewrite of one answered prompt in one chat, so a prompt is rewritten once. */
+export function promptEditKey(channel: ChannelName, conversationId: string, itemId: string): string {
+  const digest = createHash('sha256').update(`${channel}\n${conversationId}\n${itemId}`).digest('hex');
+  return `edit-${digest.slice(0, 32)}`;
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 3. READ
 // ───────────────────────────────────────────────────────────────────
@@ -155,6 +171,11 @@ function invalidEntry(key: string): ChannelResult<QueueEntry> {
 /** Whether a field is a string or an explicit null. An absent field reads as null. */
 function isNullableString(value: unknown): value is string | null {
   return value === null || typeof value === 'string';
+}
+
+/** Whether a field holds a list of platform ids, so a partly written list is refused rather than read short. */
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((element: unknown) => typeof element === 'string');
 }
 
 /** Whether a field holds a send error, every flag included, so a partial error is refused. */
@@ -215,8 +236,20 @@ export function readQueueEntry(stateRoot: string, identity: string, key: string)
 
   const itemId = file.itemId === undefined ? null : file.itemId;
   const runId = file.runId === undefined ? null : file.runId;
+  const threadRunId = file.threadRunId === undefined ? null : file.threadRunId;
+  const editMessageId = file.editMessageId === undefined ? null : file.editMessageId;
+  const editSuffix = file.editSuffix === undefined ? null : file.editSuffix;
+  const editForm = file.editForm === undefined ? null : file.editForm;
+  const platformMessageIds = file.platformMessageIds === undefined ? [] : file.platformMessageIds;
   const nextAttemptAt = file.nextAttemptAt === undefined ? null : file.nextAttemptAt;
-  if (!isNullableString(itemId) || !isNullableString(runId) || !isNullableString(nextAttemptAt)) return invalidEntry(key);
+  if (!isNullableString(itemId)
+    || !isNullableString(runId)
+    || !isNullableString(threadRunId)
+    || !isNullableString(editMessageId)
+    || !isNullableString(editSuffix)
+    || !(editForm === null || editForm === 'buttons' || editForm === 'text')
+    || !isStringArray(platformMessageIds)
+    || !isNullableString(nextAttemptAt)) return invalidEntry(key);
 
   const error = file.error === undefined ? null : file.error;
   if (error !== null && !isSendError(error)) return invalidEntry(key);
@@ -231,6 +264,11 @@ export function readQueueEntry(stateRoot: string, identity: string, key: string)
       text: body,
       itemId,
       runId,
+      threadRunId,
+      editMessageId,
+      editSuffix,
+      editForm: editForm as PromptForm | null,
+      platformMessageIds,
       state: state as QueueState,
       attempts,
       nextAttemptAt,
@@ -289,6 +327,10 @@ export interface EnqueueInput {
   text: string;
   itemId?: string | null;
   runId?: string | null;
+  threadRunId?: string | null;
+  editMessageId?: string | null;
+  editSuffix?: string | null;
+  editForm?: PromptForm | null;
   now?: Date;
 }
 
@@ -319,6 +361,11 @@ export function enqueueChannel(input: EnqueueInput): ChannelResult<{ created: bo
     text: input.text,
     itemId: input.itemId ?? null,
     runId: input.runId ?? null,
+    threadRunId: input.threadRunId ?? null,
+    editMessageId: input.editMessageId ?? null,
+    editSuffix: input.editSuffix ?? null,
+    editForm: input.editForm ?? null,
+    platformMessageIds: [],
     state: 'queued',
     attempts: 0,
     nextAttemptAt: stamp,
@@ -361,6 +408,8 @@ export interface DrainHooks {
   beforeSend?: (entry: QueueEntry) => ChannelResult<{ choices: string[] }>;
   /** Runs after an entry that carries an item id ends failed. The caller removes the approval index entry here, so a reply never resolves against a prompt that never arrived. */
   afterFailed?: (entry: QueueEntry) => void;
+  /** Runs once at the start of each pass, before the queue is read. The caller queues the rewrite of every prompt answered on another surface here, so the same pass sends it. A throw is ignored, because a rewrite must never stop a send. It is handed the pass's own instant, so an entry it queues with that instant is due in the same pass. */
+  beforePass?: (now: Date) => void;
 }
 
 /** What one drain asks for. */
@@ -581,6 +630,26 @@ function releaseClaim(stateRoot: string, identity: string, key: string): void {
 }
 
 /**
+ * The platform id of the first message one run posted in one chat, or null when it posted none.
+ *
+ * The queue lists entries in enqueue order, so the first delivered entry of the run in the same
+ * chat is the message every later one threads under. An edit is never a thread start.
+ */
+function threadOf(entry: QueueEntry, listed: readonly QueueEntry[]): string | null {
+  const run = entry.runId ?? entry.threadRunId;
+  if (run === null) return null;
+  for (const other of listed) {
+    if (other.idempotencyKey === entry.idempotencyKey) continue;
+    if (other.channel !== entry.channel || other.conversationId !== entry.conversationId) continue;
+    if ((other.runId ?? other.threadRunId) !== run) continue;
+    if (other.editMessageId !== null) continue;
+    if (other.state !== 'delivered' || other.platformMessageIds.length === 0) continue;
+    return other.platformMessageIds[0];
+  }
+  return null;
+}
+
+/**
  * Send every due entry once, in queue order.
  *
  * An entry is written as sending before the transport is called and its
@@ -601,13 +670,21 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
   const report: DrainReport = { lines: [], unknown: [], failed: 0, refusal: null };
   let recorded = false;
 
+  // A rewrite must never stop a send, so a hook that throws is ignored.
+  try {
+    hooks.beforePass?.(now);
+  } catch {
+    // The pass goes on without the rewrite.
+  }
+
   const write = (entry: QueueEntry): void => {
     entry.updatedAt = now.toISOString();
     writeStateFile(queueEntryFile(input.stateRoot, input.identity, entry.idempotencyKey), entry);
   };
 
-  const entries = listQueueEntries(input.stateRoot, input.identity)
-    .filter((entry) => only === undefined || entry.idempotencyKey === only);
+  // The whole queue is listed, so a drain of one key still finds the first message of its run.
+  const listed = listQueueEntries(input.stateRoot, input.identity);
+  const entries = listed.filter((entry) => only === undefined || entry.idempotencyKey === only);
 
   // A sending entry at the start belongs to a process that stopped mid-send, so it is never resent.
   for (const entry of entries) {
@@ -683,7 +760,8 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
       entry.attempts = before + 1;
       write(entry);
 
-      const kind: ChannelIntentKind = choices !== null && promptForm(entry.channel, choices) === 'buttons' ? 'buttons' : 'text';
+      const edit = entry.editMessageId !== null;
+      const kind: ChannelIntentKind = edit ? 'edit' : choices !== null && promptForm(entry.channel, choices) === 'buttons' ? 'buttons' : 'text';
       const intent: ChannelOutboundIntent = {
         kind,
         idempotencyKey: entry.idempotencyKey,
@@ -691,6 +769,10 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
         text: entry.text,
         itemId: kind === 'buttons' ? entry.itemId : null,
         choices: kind === 'buttons' ? choices : null,
+        editMessageId: edit ? entry.editMessageId : null,
+        editSuffix: edit ? entry.editSuffix : null,
+        editForm: edit ? entry.editForm : null,
+        threadId: edit ? null : threadOf(entry, listed),
       };
 
       let result: ChannelSendResult;
@@ -724,6 +806,8 @@ export async function drainQueue(input: DrainInput): Promise<DrainReport> {
         advance(entry, 'delivered');
         entry.error = null;
         entry.nextAttemptAt = null;
+        // The ids are kept so a later message of the run threads under them and an answer can rewrite the prompt in place.
+        entry.platformMessageIds = [...result.receipt.platformMessageIds];
       } else {
         const error = result.error;
         // The stored error is the five fields alone, so a provider wait is read and never written.

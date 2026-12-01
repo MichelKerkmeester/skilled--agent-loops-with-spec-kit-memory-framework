@@ -35,7 +35,7 @@
       "implementation"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -47,6 +47,8 @@
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/tests/channel-transports.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      "evidence/review.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
@@ -54,8 +56,7 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts",
       ".skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts",
-      "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
+      ".skilled/skills/system-skilled-bots/runtime/tests/channel.vitest.ts"
     ],
     "entities": [
       {
@@ -119,6 +120,18 @@
         "source": "derived"
       },
       {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
         "name": "channel-whatsapp.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
@@ -161,15 +174,9 @@
         "source": "derived"
       },
       {
-        "name": "refusals.md",
-        "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
-        "source": "derived"
-      },
-      {
-        "name": "ARCHITECTURE.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "name": "channel.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/channel.vitest.ts",
         "source": "derived"
       },
       {
@@ -195,17 +202,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Parent Spec",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "An operator cannot see the WhatsApp customer service window per linked chat, so a send outside it fails without a named refusal",
     "created_at": "2026-11-29T18:41:06Z",
-    "last_save_at": "2026-11-30T19:03:00.430Z",
+    "last_save_at": "2026-12-01T17:02:45.470Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:75d1eb85c553829453df8245076f013502d869c732f591e75797d2bac27e9644",
+    "source_fingerprint": "sha256:2ca523c4c86d4236064b7a0d10a2a7e6c17a75c7cdb34b22307742ceee807e1f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "05425f60a904fc467e34b747b57af639687f0fb1e2f98ac0d3045b533e12cd8c",
+      "spec.md": "d7f20b2cabca244fddc237c1303fdcef3c66141e6f79aff75ac5b7e92bcc5a3f",
       "plan.md": "a2ead6a185ab4b625467297cb9d422aa7860a325739eb247d504bdab22fe1875",
-      "tasks.md": "778e2fca08f5e6755703fe31c6d577815946843fa43a58a2797037012ec56c49",
-      "implementation-summary.md": "be811f31262cb0f9e4621e6156ae9638d2e8bf35d5a1a232ecd99b68c111856c"
+      "tasks.md": "15ec159a5263f92892827a05b5b5ddfd8742498889d0ece30e3c8b97dad89d8e",
+      "implementation-summary.md": "9894ebde86b8d1fe23e6c5e0c4e607803d690bca270da05c2c102848a2256f51"
     },
     "last_active_at": null
   }
