@@ -459,6 +459,48 @@ function tunnelKind(options: ChannelSetupOptions): TunnelKind {
   return options.tunnel ?? 'named';
 }
 
+/** The detail a tunnel step records, so a later run reads the kind and the host back out of it. */
+const TUNNEL_DETAIL = /^(quick|named|own) tunnel(?: at (\S+))?$/;
+
+/**
+ * The tunnel kind and the public host a run reads back from the record when
+ * its flags name neither.
+ *
+ * A tunnel is installed once and the record keeps what was installed, so a
+ * rerun and a check that name no flag walk the same tunnel instead of falling
+ * back to the default kind and to loopback. A flag the operator gave always
+ * wins, because a run that names a tunnel means it. A record that does not
+ * read fills nothing, so a damaged record costs the fill and never the run.
+ *
+ * @param options - The run whose tunnel flags this reads.
+ * @returns The same options with the missing fields filled, or the options unchanged.
+ */
+function recordedTunnel(options: ChannelSetupOptions): ChannelSetupOptions {
+  if (options.channel !== 'whatsapp') return options;
+  const wantsKind = options.tunnel === undefined;
+  const wantsHost = options.hostname === undefined || options.hostname === null;
+  if (!wantsKind && !wantsHost) return options;
+
+  const record = readSetupRecord(options.stateRoot, options.identity);
+  const detail = record.ok
+    ? (record.value.scopes[channelScope(options.channel)]?.steps['job:tunnel:whatsapp']?.detail ?? null)
+    : null;
+  const parsed = detail === null ? null : TUNNEL_DETAIL.exec(detail);
+  const kind = parsed === null ? null : (parsed[1] as TunnelKind);
+  const hostname = parsed === null ? null : (parsed[2] ?? null);
+  // A record written before the detail named the kind still names the job it installed, so the install record answers.
+  const installed =
+    kind === null && wantsKind
+      ? (readInstallRecord(options.stateRoot, options.identity, 'tunnel:whatsapp')?.tunnel?.kind ?? null)
+      : null;
+
+  const filled: ChannelSetupOptions = { ...options };
+  const resolved = kind ?? installed;
+  if (wantsKind && resolved !== null) filled.tunnel = resolved;
+  if (wantsHost && hostname !== null) filled.hostname = hostname;
+  return filled;
+}
+
 /**
  * The tunnel job the WhatsApp listener answers through.
  *
@@ -519,7 +561,12 @@ function tunnelStep(options: ChannelSetupOptions): SetupStep {
         options.jobs.uninstall(id);
         return { state: 'failed', detail: refusalText(enabled) };
       }
-      return { state: 'done', detail: null, undo: { kind: 'job', id } };
+      // The detail is what a later run reads the kind and the host back from, so it names both.
+      return {
+        state: 'done',
+        detail: hostname === null ? `${kind} tunnel` : `${kind} tunnel at ${hostname}`,
+        undo: { kind: 'job', id },
+      };
     },
   };
 }
@@ -810,7 +857,9 @@ export function channelScope(channel: ConfiguredChannel): string {
  * it. WhatsApp adds the most: the tool, the four values and the listener come
  * before the tunnel, because a tunnel forwards to a listener that already
  * runs, and the handshake comes after both because it proves the two answer
- * together.
+ * together. A run that names no tunnel flag reads the kind and the host back
+ * from the record, so a rerun and a check walk the tunnel the first run
+ * installed.
  *
  * @param options - The channel, the identity and the state every step reads.
  * @returns The steps in table order, and an empty table for a channel whose
@@ -825,58 +874,59 @@ export function channelSteps(options: ChannelSetupOptions): SetupStep[] {
   ) {
     return [];
   }
-  const base = baseName(options);
+  const filled = recordedTunnel(options);
+  const base = baseName(filled);
   const probed: ProbedName = { name: null };
-  if (options.channel === 'signal') {
+  if (filled.channel === 'signal') {
     return [
-      toolStep(options, HOST_TOOLS['signal-cli']),
-      signalNumberStep(options, base),
-      configStep(options, base),
-      jobStep(options, 'daemon:signal'),
-      probeStep(options, base, probed),
-      rosterStep(options),
-      jobStep(options, 'listen:signal'),
-      linkStep(options, base, probed),
+      toolStep(filled, HOST_TOOLS['signal-cli']),
+      signalNumberStep(filled, base),
+      configStep(filled, base),
+      jobStep(filled, 'daemon:signal'),
+      probeStep(filled, base, probed),
+      rosterStep(filled),
+      jobStep(filled, 'listen:signal'),
+      linkStep(filled, base, probed),
     ];
   }
-  if (options.channel === 'slack') {
+  if (filled.channel === 'slack') {
     return [
-      secretStep(options, base),
-      secretStep(options, `${base}${SLACK_BOT_SUFFIX}`),
-      configStep(options, base),
-      probeStep(options, base, probed),
-      rosterStep(options),
-      jobStep(options, 'listen:slack'),
-      linkStep(options, base, probed),
+      secretStep(filled, base),
+      secretStep(filled, `${base}${SLACK_BOT_SUFFIX}`),
+      configStep(filled, base),
+      probeStep(filled, base, probed),
+      rosterStep(filled),
+      jobStep(filled, 'listen:slack'),
+      linkStep(filled, base, probed),
     ];
   }
-  if (options.channel === 'whatsapp') {
+  if (filled.channel === 'whatsapp') {
     const ownWarning =
-      tunnelKind(options) === 'own'
+      tunnelKind(filled) === 'own'
         ? 'bots: warning: an own tunnel is yours to keep running; setup installs no tunnel job and checks only the handshake'
         : null;
     return [
-      toolStep(options, HOST_TOOLS.cloudflared),
-      secretStep(options, base),
-      secretStep(options, `${base}${WHATSAPP_APP_SECRET_SUFFIX}`),
-      verifyTokenStep(options, `${base}${WHATSAPP_VERIFY_TOKEN_SUFFIX}`),
-      secretStep(options, `${base}${WHATSAPP_PHONE_NUMBER_ID_SUFFIX}`),
-      configStep(options, base),
-      probeStep(options, base, probed),
-      rosterStep(options),
-      jobStep(options, 'listen:whatsapp', ownWarning),
-      tunnelStep(options),
-      handshakeStep(options, base),
-      linkStep(options, base, probed),
+      toolStep(filled, HOST_TOOLS.cloudflared),
+      secretStep(filled, base),
+      secretStep(filled, `${base}${WHATSAPP_APP_SECRET_SUFFIX}`),
+      verifyTokenStep(filled, `${base}${WHATSAPP_VERIFY_TOKEN_SUFFIX}`),
+      secretStep(filled, `${base}${WHATSAPP_PHONE_NUMBER_ID_SUFFIX}`),
+      configStep(filled, base),
+      probeStep(filled, base, probed),
+      rosterStep(filled),
+      jobStep(filled, 'listen:whatsapp', ownWarning),
+      tunnelStep(filled),
+      handshakeStep(filled, base),
+      linkStep(filled, base, probed),
     ];
   }
   return [
-    secretStep(options, base),
-    configStep(options, base),
-    probeStep(options, base, probed),
-    rosterStep(options),
-    jobStep(options, 'listen:telegram'),
-    linkStep(options, base, probed),
+    secretStep(filled, base),
+    configStep(filled, base),
+    probeStep(filled, base, probed),
+    rosterStep(filled),
+    jobStep(filled, 'listen:telegram'),
+    linkStep(filled, base, probed),
   ];
 }
 

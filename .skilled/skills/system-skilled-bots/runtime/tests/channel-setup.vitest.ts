@@ -747,6 +747,91 @@ describe('CS-07 the handshake and the callback URL', () => {
       true,
     );
   });
+
+  it('reads an own tunnel back on a flagless check', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'own', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true];
+
+    // launchd takes the lease as soon as the listener job is enabled, so the listener reads up before the handshake is checked.
+    const jobs = world.options.jobs;
+    world.options.jobs = {
+      installed: jobs.installed,
+      install: jobs.install,
+      uninstall: jobs.uninstall,
+      enable: (id) => {
+        const enabled = jobs.enable(id);
+        if (id === 'listen:whatsapp') {
+          expect(acquireListenLease(world.stateRoot, 'acme/widgets', 'whatsapp').ok).toBe(true);
+        }
+        return enabled;
+      },
+    };
+
+    // The listener answers the challenge on loopback and the operator's own tunnel carries it on the public host.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://bots.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'link' });
+
+    // A check names no tunnel flag, so the kind and the host come back from the record the run wrote.
+    const checked = await checkChannel({ ...world.options, tunnel: undefined, hostname: undefined });
+
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    expect(checked.value.rows.find((row) => row.id === 'job:tunnel:whatsapp')).toMatchObject({
+      state: 'skipped',
+      detail: 'own tunnel at bots.example.com',
+    });
+  });
+
+  it('reruns a named tunnel through the public host with no flags', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true, true];
+
+    // The listener answers on loopback while the tunnel is not up yet, so the first run stops at the handshake.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://bots.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      if (url.startsWith('https://bots.example.com')) return new Response('bad gateway', { status: 502 });
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const first = await setupChannel(world.options);
+
+    expect(first).toMatchObject({ kind: 'failed', step: 'handshake' });
+
+    // The rerun names no flag, so the kind and the host come back from the record the first run wrote.
+    world.fetchUrls.length = 0;
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://bots.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      return new Response(new URL(url).searchParams.get('hub.challenge') ?? '', { status: 200 });
+    };
+
+    const second = await setupChannel({ ...world.options, tunnel: undefined, hostname: undefined });
+
+    expect(second).toMatchObject({ kind: 'waiting', step: 'link' });
+    expect(world.fetchUrls).toEqual(['http://127.0.0.1:8787/', 'https://bots.example.com/']);
+    expect(world.out).toContain('bots: whatsapp callback URL: https://bots.example.com/');
+  });
 });
 
 describe('CS-11 no secret outside the vault', () => {
