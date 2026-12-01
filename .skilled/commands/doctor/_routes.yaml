@@ -721,10 +721,11 @@ routes:
     setup_vars: [execution_mode, root, strict]
     allowed_flags: ["--root <dir>", "--strict"]
     mutating: read-only
-    gate3_location: "n/a (read-only diagnostic; the definition checker reads the repository's bots/ folder and writes nothing)"
+    gate3_location: "n/a (read-only diagnostic; the definition checker reads the repository's bots/ folder and the setup check reads local state, and neither writes)"
     mcp_tools: []   # script-only; no MCP calls
     script_invocations:
       - 'node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>  # the workflow adds --strict only when the operator passed it; exit 0 = pass, 1 = an invariant failed, 2 = audit could not finish'
+      - 'node .skilled/bin/bots.cjs setup --check --json --repo <checkout-root>  # the read-only setup leg, run after the checker: local reads only, prints the setup check document; exit 0 = every step settled, 1 = a step is left; this route never runs setup itself'
     trigger_phrases:
       - "check my bot definitions"
       - "validate the bots folder"

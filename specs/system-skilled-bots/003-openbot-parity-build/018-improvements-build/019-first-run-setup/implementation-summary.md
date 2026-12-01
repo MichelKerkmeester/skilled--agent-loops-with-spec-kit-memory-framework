@@ -70,6 +70,10 @@ One guided command puts skilled bots to work in a repo, from dependencies and st
 
 Not delivered yet. Z4 fills this section after the build.
 
+Base: 7df3d5a1474c38c53c4bfea4ccdb417a2f9d6645
+
+T000 confirmed on that base that 017, 002, 005, 006, 009, 015 and 018 read `Complete` in the 018 phase map, and re-ran the Measured Behavior checks: `setup` is still an unknown verb, the child-write loop prints `2`, neither doctor line exists and `setup-bootstrap.cjs` is absent. One line reads differently from the capture: `setup --check` now prints `bots: unknown verb: setup` where it printed `bots: unknown option: --check`, so the gap still shows.
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
@@ -115,7 +119,14 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| Goal criteria and acceptance rows | Partly run at the surface stop. The rows T005, T006, T007 and T010 own still fail, because those tasks wait for the surface set or the 018.013 merge |
+| `vt` for FS-02, FS-02 consent, FS-03, FS-03 modes, FS-03 resume, FS-04, FS-05, FS-06, FS-07, FS-08, FS-10 and FS-11 | Each prints `1` |
+| `rows_tested FS-03 FS-04 FS-05 FS-06 FS-07 FS-08 FS-10` | Prints nothing |
+| `suite-lock.sh <runtime> npm test` | Exit 0, 67 files and 1229 tests pass, against 64 files and 1167 tests on the base |
+| `npm run typecheck` | Exit 0 |
+| `node --test .skilled/commands/doctor/scripts/tests/doctor-install-contract.test.cjs` | Exit 0, 17 pass |
+| `bash .skilled/commands/doctor/scripts/route-validate.sh` | Exit 0, 32 routes and 11 warnings, the same as the base |
+| `validate-playbook-package.cjs --package system-skilled-bots` | Exit 0, `scenarios=58` and `violations=0` |
 <!-- /ANCHOR:verification -->
 
 ---

@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.28.0
+version: 1.0.29.0
 ---
 
 # Architecture: system-skilled-bots
@@ -253,7 +253,7 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 |---|---|---|---|---|
 | `channel-setup.ts` | One step table per channel, and the setup, check, plan and remove verbs around it | `channel`, `channel-link`, `channel-signal`, `channel-slack`, `channel-telegram`, `channel-whatsapp`, `host-tools`, `installer`, `plist-render`, `secrets`, `setup-steps`, `state-root`. Types only: `repo-config` | The CLI's `channel setup` form | `runtime/lib/channel-setup.ts:17-42` |
 | `setup-steps.ts` | The setup engine: the step runner, the setup record and the test seams | `channel`, `state-root`. Types only: `repo-config` | `channel-setup.ts` | `runtime/lib/setup-steps.ts:15-16` |
-| `host-tools.ts` | The table of outside tools and the brew install and uninstall plan for each | no sibling | `channel-setup.ts`, `installer.ts` | `runtime/lib/host-tools.ts:33` |
+| `host-tools.ts` | The table of outside tools and the brew install and uninstall plan for each | no sibling | `channel-setup.ts`, `installer.ts` | `runtime/lib/host-tools.ts:36` |
 
 **Status and reads.**
 
@@ -290,7 +290,7 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 
 **Calls between modules.**
 
-- `channel-setup.ts` calls `setup-steps.ts` for the run, the check and the plan, and the engine records each step in `setup.json` (`runtime/lib/channel-setup.ts:32-41`, `runtime/lib/setup-steps.ts:306`) `[built: channel-setup]`. The step table reaches `secrets.ts`, `channel-link.ts`, `channel.ts`, each transport's `probe()`, `installer.ts`, `plist-render.ts`, `state-root.ts` and `host-tools.ts` (`runtime/lib/channel-setup.ts:17-42`, `runtime/lib/channel-setup.ts:368`) `[built: channel-setup]`. `first-run-setup.ts` calls the same engine when the first run lands `[planned: first-run-setup]`.
+- `channel-setup.ts` calls `setup-steps.ts` for the run, the check and the plan, and the engine records each step in `setup.json` (`runtime/lib/channel-setup.ts:32-41`, `runtime/lib/setup-steps.ts:332`) `[built: channel-setup]`. The step table reaches `secrets.ts`, `channel-link.ts`, `channel.ts`, each transport's `probe()`, `installer.ts`, `plist-render.ts`, `state-root.ts` and `host-tools.ts` (`runtime/lib/channel-setup.ts:17-42`, `runtime/lib/channel-setup.ts:368`) `[built: channel-setup]`. `first-run-setup.ts` calls the same engine when the first run lands `[planned: first-run-setup]`.
 - `first-run-setup.ts` also reaches `scripts/bot-check.cjs` through the installer's checker seam and `assets/recipes/` through the recipe script `[planned: first-run-setup]`.
 - `request-drain.ts` calls `chain.ts` after a completed outcome and queues each ready step itself `[planned: declared-chain]`.
 - `approval-ladder.ts` reads a grant store whose path `state-root.ts` names, so a live grant answers before an item asks `[planned: grants-and-skills]`.
@@ -364,7 +364,7 @@ A run folder is the one piece of bot state inside the Skilled tree: `.skilled/sk
 | `registered-roots` | `state-root.ts`, called by `installer.ts` | `runtime/lib/state-root.ts:453` |
 | `authority/` | `result-ledger.ts` | `runtime/lib/result-ledger.ts:140` |
 | Run folders in the Skilled tree | `runner.ts` | `runtime/lib/state-root.ts:532` |
-| `<identity key>/setup.json` with its lock file, one scope per channel. It holds secret names and never a value | `setup-steps.ts` | `runtime/lib/state-root.ts:230`, `runtime/lib/state-root.ts:240`, `runtime/lib/setup-steps.ts:192` |
+| `<identity key>/setup.json` with its lock file, one scope per channel. It holds secret names and never a value | `setup-steps.ts` | `runtime/lib/state-root.ts:230`, `runtime/lib/state-root.ts:240`, `runtime/lib/setup-steps.ts:209` |
 
 **Planned records.**
 
@@ -711,9 +711,9 @@ Half of setup is built. `bots channel setup` takes one channel from nothing to a
 The drawing follows `bots setup`. Its channel half is built and cited below, and the first-run half is planned.
 
 - **Verbs.** `bots channel setup <channel> [--check [--json]] [--remove]` sets up one channel, and it is a sub of the `channel` verb, so the CLI still has 21 verbs (`runtime/lib/channel-setup.ts:902`, `.skilled/bin/bots.cjs:1791`) `[built: channel-setup]`. `bots setup` sets up a repository and calls the channel setup as one of its steps `[planned: first-run-setup]`.
-- **Steps.** Each step can check itself, apply itself and undo itself. Every run checks every step again from the top and applies only the first that is not done, so a rerun resumes and a finished setup changes nothing (`runtime/lib/setup-steps.ts:306`) `[built: channel-setup]`.
+- **Steps.** Each step can check itself, apply itself and undo itself. Every run checks every step again from the top and applies only the first that is not done, so a rerun resumes and a finished setup changes nothing (`runtime/lib/setup-steps.ts:332`) `[built: channel-setup]`.
 - **Consent.** One function in the CLI prints the exact commands, asks for a typed yes and accepts nothing else (`.skilled/bin/bots.cjs:1699`). The channel setup sits behind it: `brew` installs `signal-cli` and `cloudflared`, every launchd job is installed and enabled, and the first roster owner is written, each after one typed yes (`runtime/lib/channel-setup.ts:205`, `runtime/lib/channel-setup.ts:399`, `runtime/lib/channel-setup.ts:430`) `[built: channel-setup]`. The `npm` and `cargo` steps, `cargo` building the terminal app and `brew` installing `rust` belong to the first run, and they join the same function `[planned: first-run-setup]`.
-- **No tty.** Without a tty, only the check form runs. Any other form prints the pending commands, changes nothing and exits 4. This is why an AI session can check a setup and name the command, and cannot run it (`.skilled/bin/bots.cjs:1844`, `.skilled/bin/bots.cjs:1856`, `runtime/lib/setup-steps.ts:75`) `[built: channel-setup]`.
+- **No tty.** Without a tty, only the check form runs. Any other form prints the pending commands, changes nothing and exits 4. This is why an AI session can check a setup and name the command, and cannot run it (`.skilled/bin/bots.cjs:1844`, `.skilled/bin/bots.cjs:1856`, `runtime/lib/setup-steps.ts:90`) `[built: channel-setup]`.
 - **Doctor.** `/doctor:install` gains a step that runs `/doctor:bots`, and `/doctor:bots` gains a read-only leg that runs `bots setup --check --json` and names the setup command. No doctor route runs setup `[planned: first-run-setup]`.
 
 ---
@@ -745,7 +745,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 - `/doctor:install` runs `/doctor:bots`, which runs `bots setup --check --json`. The chain reads and never writes `[planned: first-run-setup]`.
 - `/doctor:bots` shows the workflow file findings in their own block `[built: declared-workflows]`.
 - Three event providers reach the intake listener: ClickUp, GitHub and Linear. The listener binds loopback only, so a provider reaches it through a route the operator supplies `[planned: event-intake]`. The user guide gains a section on that route `[planned: guide-refresh]`.
-- The channel setup needs two outside tools, each reaching this machine through the consent function: `brew` installs `signal-cli` or `cloudflared`, and the tool then runs as the launchd job a typed yes approved, and `signal-cli link` runs once on the terminal so the operator can scan its code (`runtime/lib/channel-setup.ts:321`) (`runtime/lib/host-tools.ts:33`, `.skilled/bin/bots.cjs:1699`) `[built: channel-setup]`. The first run adds `npm`, `cargo` and `brew` installing `rust` behind the same function `[planned: first-run-setup]`.
+- The channel setup needs two outside tools, each reaching this machine through the consent function: `brew` installs `signal-cli` or `cloudflared`, and the tool then runs as the launchd job a typed yes approved, and `signal-cli link` runs once on the terminal so the operator can scan its code (`runtime/lib/channel-setup.ts:321`) (`runtime/lib/host-tools.ts:36`, `.skilled/bin/bots.cjs:1699`) `[built: channel-setup]`. The first run adds `npm`, `cargo` and `brew` installing `rust` behind the same function `[planned: first-run-setup]`.
 
 ---
 

@@ -1,0 +1,986 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: First-Run Setup Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Every case runs in a temp state root and a temp checkout with fake io, a
+// fake host and a fake job installer, so no test runs brew, cargo, launchctl
+// or a hook installer, reaches the network or writes the real state root.
+// The answer rule is the CLI's own confirmChange rather than a copy of it, so
+// a case proves the yes setup waits for is the shipped one.
+
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+
+import { afterEach, describe, expect, it } from 'vitest';
+
+import {
+  CHANNEL_NO,
+  CONFIG_FILE,
+  checkFirstRun,
+  configTreeFor,
+  firstRunIdentity,
+  firstRunSettled,
+  gitHookBots,
+  listBotIds,
+  planFirstRun,
+  proposedIdentity,
+  removeFirstRun,
+  setupFirstRun,
+  sha256,
+} from '../lib/first-run-setup.js';
+import { defaultSeams } from '../lib/installer.js';
+import { parseRepoConfig } from '../lib/repo-config.js';
+import { FIRST_RUN_SCOPE, readSetupRecord, updateSetupScope } from '../lib/setup-steps.js';
+import { identityStatePaths, setupFile } from '../lib/state-root.js';
+import { BOTS_CLI } from './runner-support.js';
+import { cleanupTemp, isolatedEnv, tempDir, tempRepo, writeConfig } from './support.js';
+
+import type { ChannelSeams, CheckerSeam, FirstRunOptions } from '../lib/first-run-setup.js';
+
+// ───────────────────────────────────────────────────────────────────
+// 1. THE CLI UNDER TEST
+// ───────────────────────────────────────────────────────────────────
+
+/** A stream the answer rule prints on, kept so a case reads no terminal. */
+interface Renderer {
+  write(text: string): void;
+}
+
+/** The CLI's own answer rule, so a case proves the yes a setup run waits for is the shipped one. */
+interface Cli {
+  confirmChange(commands: string[], io: { stdout: Renderer; stderr: Renderer; readLine(): string }): boolean;
+}
+
+const { confirmChange } = createRequire(import.meta.url)(BOTS_CLI) as Cli;
+
+// ───────────────────────────────────────────────────────────────────
+// 2. THE WORLD
+// ───────────────────────────────────────────────────────────────────
+
+/**
+ * Everything one first-run case reads and records: what the terminal was
+ * asked, what the host was told and which jobs the installer holds.
+ *
+ * Every fake answers "no" to anything a case did not script, so a step a later
+ * brief appends cannot pass by accident on a world that never heard of it.
+ */
+interface World {
+  options: FirstRunOptions;
+  lines: string[];
+  confirms: string[][];
+  asks: string[];
+  runs: string[][];
+  interactive: string[][];
+  jobCalls: string[];
+  installed: Set<string>;
+}
+
+/**
+ * A first-run world over fakes only: a temp state root, a scripted terminal, a
+ * recording host and a recording job installer, so a case drives the real step
+ * table without prompting, installing or reaching a network.
+ *
+ * The identity comes from the checkout itself, so a case proves the config
+ * setup writes is the one this repository resolves rather than one a test
+ * planted.
+ */
+function world(input: {
+  checkoutRoot: string;
+  stateRoot?: string;
+  answers?: string[];
+  replies?: string[];
+  skilledTree?: string;
+  configTree?: string | null;
+  checker?: CheckerSeam;
+  pathDirs?: string[];
+}): World {
+  const stateRoot = input.stateRoot ?? tempDir('bots-state-');
+  const resolved = firstRunIdentity({ checkoutRoot: input.checkoutRoot, env: isolatedEnv() });
+  if (!resolved.ok) throw new Error(resolved.reason);
+
+  const answers = [...(input.answers ?? [])];
+  const replies = [...(input.replies ?? [])];
+  const sink: Renderer = { write: () => true };
+
+  const options: FirstRunOptions = {
+    stateRoot,
+    identity: resolved.value.identity,
+    writeIdentity: resolved.value.write,
+    checkoutRoot: input.checkoutRoot,
+    skilledTree: input.skilledTree ?? tempDir('bots-tree-'),
+    // A null configTree is a case's own answer, so only an absent one falls back to the checkout.
+    configTree: input.configTree !== undefined ? input.configTree : configTreeFor(input.checkoutRoot),
+    actor: 'tester',
+    io: {
+      out: (line) => {
+        world.lines.push(line);
+      },
+      confirm: async (commands) => {
+        world.confirms.push(commands);
+        const answer = answers.shift() ?? 'no';
+        return confirmChange(commands, { stdout: sink, stderr: sink, readLine: () => answer });
+      },
+      ask: async (question) => {
+        world.asks.push(question);
+        return replies.shift() ?? '';
+      },
+      promptSecret: async () => null,
+      runInteractive: (argv) => {
+        world.interactive.push(argv);
+        return 0;
+      },
+    },
+    host: {
+      env: { PATH: (input.pathDirs ?? [tempDir('bots-bin-')]).join(':'), HOME: tempDir('bots-home-') },
+      run: (argv) => {
+        world.runs.push(argv);
+        return { status: 0, stdout: '', stderr: '' };
+      },
+      now: () => new Date('2026-12-01T10:00:00Z'),
+      sleep: async () => {},
+      randomHex: (bytes) => '0'.repeat(bytes * 2),
+      fetch: async () => {
+        throw new Error('no network in tests');
+      },
+    },
+    jobs: {
+      installed: (id) => world.installed.has(id),
+      install: (id) => {
+        world.jobCalls.push(`install ${id}`);
+        return { ok: true, value: null };
+      },
+      enable: (id) => {
+        world.jobCalls.push(`enable ${id}`);
+        world.installed.add(id);
+        return { ok: true, value: null };
+      },
+      uninstall: (id) => {
+        world.jobCalls.push(`uninstall ${id}`);
+        world.installed.delete(id);
+        return { ok: true, value: null };
+      },
+    },
+    checker: input.checker ?? (() => ({ exitCode: 0, lines: ['PASS: fake: checked'] })),
+  };
+
+  const world: World = {
+    options,
+    lines: [],
+    confirms: [],
+    asks: [],
+    runs: [],
+    interactive: [],
+    jobCalls: [],
+    installed: new Set<string>(),
+  };
+
+  return world;
+}
+
+/** The config as it reads on disk, so a case compares the bytes setup wrote rather than a summary of them. */
+function readConfigText(checkoutRoot: string): string {
+  return readFileSync(join(checkoutRoot, 'bots', 'config.json'), 'utf8');
+}
+
+afterEach(cleanupTemp);
+
+describe('FS-03 config is shown and written only after yes', () => {
+  it('a fresh repo with no remote gets a config the parser accepts', async () => {
+    const checkout = tempRepo();
+    const run = world({ checkoutRoot: checkout, answers: ['yes'] });
+
+    await setupFirstRun(run.options);
+
+    const text = readConfigText(checkout);
+    const parsed = parseRepoConfig(JSON.parse(text));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(parsed.value.defaultIsolation).toBe('worktree');
+    expect(parsed.value.identity).toBe(proposedIdentity(checkout));
+    expect(Object.keys(JSON.parse(text) as Record<string, unknown>)).not.toContain('skilledTree');
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    const entry = record.value.scopes[FIRST_RUN_SCOPE]?.steps.config;
+    expect(entry?.by).toBe('setup');
+    expect(entry?.files).toEqual([{ path: CONFIG_FILE, sha256: sha256(text) }]);
+
+    expect(run.lines).toContain(`bots: ${CONFIG_FILE} will read:`);
+  });
+
+  it('a repo whose origin resolves gets no identity key', async () => {
+    const checkout = tempRepo('https://github.com/acme/widget.git');
+    expect(firstRunIdentity({ checkoutRoot: checkout, env: isolatedEnv() })).toEqual({
+      ok: true,
+      value: { identity: 'acme/widget', write: false },
+    });
+
+    const run = world({ checkoutRoot: checkout, answers: ['yes'] });
+
+    await setupFirstRun(run.options);
+
+    const config = JSON.parse(readConfigText(checkout)) as Record<string, unknown>;
+    expect(Object.keys(config)).not.toContain('identity');
+    expect(config.defaultIsolation).toBe('worktree');
+  });
+
+  it('an existing key is kept and reported', async () => {
+    const checkout = tempRepo();
+    writeConfig(checkout, { defaultIsolation: 'shared' });
+    const run = world({ checkoutRoot: checkout, answers: ['yes'] });
+
+    await setupFirstRun(run.options);
+
+    const config = JSON.parse(readConfigText(checkout)) as Record<string, unknown>;
+    expect(config.defaultIsolation).toBe('shared');
+    expect(config.identity).toBe(proposedIdentity(checkout));
+    expect(run.lines).toContain('bots: kept defaultIsolation as "shared"');
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps.config?.files?.[0]?.keys).toEqual(['identity']);
+  });
+
+  it('a linked worktree gains skilledTree', async () => {
+    const main = tempDir('bots-main-');
+    const checkout = tempDir('bots-wt-');
+    writeFileSync(join(checkout, '.git'), `gitdir: ${join(main, '.git', 'worktrees', 'wt')}\n`);
+    expect(configTreeFor(checkout)).toBe(main);
+
+    const run = world({ checkoutRoot: checkout, answers: ['yes'] });
+
+    await setupFirstRun(run.options);
+
+    const config = JSON.parse(readConfigText(checkout)) as Record<string, unknown>;
+    expect(config.skilledTree).toBe(main);
+  });
+
+  it.each(['no', '', 'y', 'YES'])('the answer %j writes no config', async (answer) => {
+    const checkout = tempRepo();
+    const run = world({ checkoutRoot: checkout, answers: [answer] });
+
+    const outcome = await setupFirstRun(run.options);
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'config' });
+    expect(existsSync(join(checkout, 'bots', 'config.json'))).toBe(false);
+  });
+});
+
+describe('FS-03 modes keep the state owner-only', () => {
+  it('state folders are 0700 and setup.json is 0600', async () => {
+    const checkout = tempRepo();
+    const run = world({ checkoutRoot: checkout, answers: ['yes'] });
+
+    await setupFirstRun(run.options);
+
+    const paths = identityStatePaths(run.options.stateRoot, run.options.identity);
+    for (const folder of [paths.base, paths.records, paths.secrets, paths.installs, paths.requests.inbox]) {
+      expect(statSync(folder).mode & 0o777, folder).toBe(0o700);
+    }
+    expect(statSync(setupFile(run.options.stateRoot, run.options.identity)).mode & 0o777).toBe(0o600);
+  });
+});
+
+describe('FS-03 resume writes nothing twice', () => {
+  it('a rerun after the config step leaves the config alone', async () => {
+    const checkout = tempRepo();
+    const first = world({ checkoutRoot: checkout, answers: ['yes'] });
+    await setupFirstRun(first.options);
+
+    const config = join(checkout, 'bots', 'config.json');
+    const text1 = readConfigText(checkout);
+    const mtime1 = statSync(config).mtimeMs;
+
+    const second = world({ checkoutRoot: checkout, stateRoot: first.options.stateRoot });
+    await setupFirstRun(second.options);
+
+    expect(second.confirms.filter((commands) => commands.includes(`write ${CONFIG_FILE}`))).toEqual([]);
+    expect(readConfigText(checkout)).toBe(text1);
+    expect(statSync(config).mtimeMs).toBe(mtime1);
+
+    const record = readSetupRecord(second.options.stateRoot, second.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps.config?.by).toBe('setup');
+  });
+});
+
+describe('FS-04 a first bot from a recipe, then the checker', () => {
+  it('with no bot the default recipe lands and the real checker passes it', async () => {
+    const checkout = tempRepo();
+    // The real checker only reads, so it runs here over the temp checkout.
+    const run = world({
+      checkoutRoot: checkout,
+      answers: ['yes', 'yes'],
+      checker: (root) => defaultSeams().checker(root, isolatedEnv()),
+    });
+
+    await setupFirstRun(run.options);
+
+    const bot = join(checkout, 'bots', 'nightly-report', 'BOT.md');
+    expect(existsSync(bot)).toBe(true);
+    const text = readFileSync(bot, 'utf8');
+    expect(text).toContain('id: nightly-report');
+    expect(run.asks).toContain('Recipe [nightly-report]: ');
+    expect(run.confirms).toContainEqual(['write bots/nightly-report/BOT.md']);
+    expect(run.lines).toContain('bots: setup will write bots/nightly-report/BOT.md');
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    const steps = record.value.scopes[FIRST_RUN_SCOPE]?.steps;
+    expect(steps?.bot?.by).toBe('setup');
+    expect(steps?.bot?.files).toEqual([{ path: 'bots/nightly-report/BOT.md', sha256: sha256(text) }]);
+    expect(steps?.checker?.state).toBe('done');
+  }, 60_000);
+
+  it('a repo with a bot reads done by found and writes nothing', async () => {
+    const checkout = tempRepo();
+    mkdirSync(join(checkout, 'bots', 'existing'), { recursive: true });
+    writeFileSync(join(checkout, 'bots', 'existing', 'BOT.md'), 'id: existing\n');
+
+    const checked = await checkFirstRun(world({ checkoutRoot: checkout }).options);
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    expect(checked.value.rows.find((row) => row.id === 'bot')).toMatchObject({ state: 'done', by: 'found' });
+
+    const run = world({ checkoutRoot: checkout, answers: ['yes'] });
+    await setupFirstRun(run.options);
+
+    const writes = run.confirms.filter((commands) =>
+      commands.some((command) => command.startsWith('write bots/') && command.endsWith('BOT.md')),
+    );
+    expect(writes).toEqual([]);
+    expect(listBotIds(checkout)).toEqual(['existing']);
+  });
+
+  it.each(['no', '', 'y'])('the answer %j writes no bot', async (answer) => {
+    const checkout = tempRepo();
+    const run = world({ checkoutRoot: checkout, answers: ['yes', answer] });
+
+    const outcome = await setupFirstRun(run.options);
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'bot' });
+    expect(listBotIds(checkout)).toEqual([]);
+  });
+
+  it('a failed check prints its FAIL lines as written and stops before any job', async () => {
+    const checkout = tempRepo();
+    const failure = 'FAIL: definition.missing-trigger: bots/nightly-report/BOT.md has no trigger';
+    const run = world({
+      checkoutRoot: checkout,
+      answers: ['yes', 'yes'],
+      checker: () => ({ exitCode: 1, lines: ['PASS: config: ok', failure] }),
+    });
+
+    const outcome = await setupFirstRun(run.options);
+
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'checker' });
+    expect(run.lines).toContain(failure);
+    expect(run.lines).not.toContain('PASS: config: ok');
+    expect(run.jobCalls).toEqual([]);
+  });
+
+  it('with no gallery the template lands under the asked id', async () => {
+    const checkout = tempRepo();
+    const run = world({ checkoutRoot: checkout, answers: ['yes', 'yes'], replies: ['my-bot'] });
+    run.options.recipesDir = tempDir('bots-recipes-');
+
+    await setupFirstRun(run.options);
+
+    const bot = join(checkout, 'bots', 'my-bot', 'BOT.md');
+    expect(existsSync(bot)).toBe(true);
+    const text = readFileSync(bot, 'utf8');
+    expect(text).toContain('id: my-bot');
+    expect(text).not.toContain('<your-bot-id>');
+  });
+});
+
+/**
+ * A checkout that already has its config and one bot, so the first question a
+ * run asks is the drain job's.
+ *
+ * The bot text is the definition the parser reads, so a case that needs a
+ * git-hook bot proves the offer is made for a definition the parser accepts
+ * rather than one it silently drops.
+ *
+ * @param trigger - The trigger block the one bot declares, as YAML flow text.
+ * @returns The checkout root.
+ */
+function readyRepo(trigger: string): string {
+  const checkout = tempRepo('https://github.com/acme/widget.git');
+  writeConfig(checkout, { defaultIsolation: 'worktree' });
+  mkdirSync(join(checkout, 'bots', 'one'), { recursive: true });
+  writeFileSync(
+    join(checkout, 'bots', 'one', 'BOT.md'),
+    [
+      '---',
+      'id: one',
+      `trigger: ${trigger}`,
+      'runtime: {kind: cli-codex}',
+      'isolation: shared',
+      'delivery: local-only',
+      'version: 1.0.0.0',
+      '---',
+      'Write a short note.',
+      '',
+    ].join('\n'),
+  );
+  return checkout;
+}
+
+/** A Skilled tree that ships the screen's crate, so a build has a manifest to read. */
+function crateTree(): string {
+  const tree = tempDir('bots-tree-');
+  mkdirSync(join(tree, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+  writeFileSync(join(tree, '.skilled', 'crates', 'bots-tui', 'Cargo.toml'), '[package]\nname = "bots-tui"\n');
+  return tree;
+}
+
+/**
+ * A PATH folder holding the named commands as executable stubs, so a lookup
+ * finds them and nothing ever runs.
+ *
+ * @param names - The command names to place in the folder.
+ * @returns The folder to hand in as a PATH entry.
+ */
+function binWith(...names: string[]): string {
+  const bin = tempDir('bots-bin-');
+  for (const name of names) writeFileSync(join(bin, name), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+  return bin;
+}
+
+describe('FS-05 the drain job is installed and enabled after one yes', () => {
+  it('a yes sends install then enable to the job fake', async () => {
+    const run = world({ checkoutRoot: readyRepo('{kind: manual}'), answers: ['yes'] });
+
+    await setupFirstRun(run.options);
+
+    expect(run.jobCalls).toEqual(['install drain', 'enable drain']);
+    expect(run.confirms).toContainEqual(['bots schedule install drain', 'bots enable drain']);
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['job:drain']?.undo).toEqual({ kind: 'job', id: 'drain' });
+  });
+
+  it('a no sends nothing', async () => {
+    const run = world({ checkoutRoot: readyRepo('{kind: manual}'), answers: ['no'] });
+
+    const outcome = await setupFirstRun(run.options);
+
+    expect(run.jobCalls).toEqual([]);
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'job:drain' });
+  });
+
+  it('no bot run starts and no bot schedule is enabled', async () => {
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: ['yes', 'yes', 'yes', 'yes'],
+      replies: ['no', 'no', 'no', 'no'],
+    });
+
+    await setupFirstRun(run.options);
+
+    expect(run.jobCalls.every((call) => call.endsWith(' drain'))).toBe(true);
+    expect(run.runs).toEqual([]);
+    expect(run.interactive.filter((argv) => argv.includes('run'))).toEqual([]);
+  });
+});
+
+describe('FS-06 the commit trigger is offered only for a git-hook bot', () => {
+  it('no git-hook bot means no offer', async () => {
+    const run = world({ checkoutRoot: readyRepo('{kind: manual}'), answers: ['yes'] });
+
+    await setupFirstRun(run.options);
+
+    const offers = run.confirms.filter((commands) => commands.some((command) => command.includes('gitHookTrigger')));
+    expect(offers).toEqual([]);
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['commit-trigger']?.state).toBe('skipped');
+  });
+
+  it('a yes sets the key, names the doctor route and spawns nothing', async () => {
+    const checkout = readyRepo('{kind: git-hook}');
+    expect(gitHookBots(checkout)).toEqual(['one']);
+
+    const run = world({ checkoutRoot: checkout, answers: ['yes', 'yes'] });
+
+    await setupFirstRun(run.options);
+
+    const config = JSON.parse(readConfigText(checkout)) as Record<string, unknown>;
+    expect(config.gitHookTrigger).toBe(true);
+    expect(run.lines).toContain('bots: run /doctor:git setup to install the post-commit hook that queues these bots');
+    expect(run.runs).toEqual([]);
+    expect(run.interactive).toEqual([]);
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['commit-trigger']?.files?.[0]?.keys).toEqual(['gitHookTrigger']);
+  });
+
+  it('a no leaves the key unset', async () => {
+    const checkout = readyRepo('{kind: git-hook}');
+    const run = world({ checkoutRoot: checkout, answers: ['yes', 'no'] });
+
+    const outcome = await setupFirstRun(run.options);
+
+    const config = JSON.parse(readConfigText(checkout)) as Record<string, unknown>;
+    expect(Object.keys(config)).not.toContain('gitHookTrigger');
+    expect(outcome).toMatchObject({ step: 'commit-trigger' });
+  });
+});
+
+describe('FS-07 the screen is built from source after a yes', () => {
+  it('a yes spawns one cargo build with --release --locked', async () => {
+    const bin = binWith('cargo');
+    const tree = crateTree();
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: ['yes', 'yes'],
+      skilledTree: tree,
+      pathDirs: [bin],
+    });
+
+    await setupFirstRun(run.options);
+
+    expect(run.interactive).toEqual([
+      [
+        join(bin, 'cargo'),
+        'build',
+        '--release',
+        '--locked',
+        '--manifest-path',
+        join(tree, '.skilled/crates/bots-tui/Cargo.toml'),
+      ],
+    ]);
+    expect(run.runs).toEqual([]);
+  });
+
+  it('a tree with no crate reads unavailable and never asks', async () => {
+    const checkout = readyRepo('{kind: manual}');
+    const run = world({ checkoutRoot: checkout, answers: ['yes'] });
+
+    const before = await checkFirstRun(run.options);
+    expect(before.ok).toBe(true);
+    if (!before.ok) return;
+    expect(before.value.rows.find((row) => row.id === 'screen')).toMatchObject({ state: 'unavailable' });
+
+    await setupFirstRun(run.options);
+
+    const builds = run.confirms.filter((commands) => commands.some((command) => command.startsWith('cargo build')));
+    expect(builds).toEqual([]);
+
+    const after = await checkFirstRun(run.options);
+    expect(after.ok).toBe(true);
+    if (!after.ok) return;
+    expect(after.value.document.steps.find((step) => step.id === 'screen')).toMatchObject({ state: 'unavailable' });
+    // An unavailable step is settled, so the screen is never a row that keeps the document's next command set.
+    const unsettled = after.value.document.steps.filter((step) => !firstRunSettled(step.state));
+    expect(unsettled.map((step) => step.id)).not.toContain('screen');
+  });
+
+  it.each(['no', '', 'y'])('the answer %j spawns no build', async (answer) => {
+    const bin = binWith('cargo');
+    const tree = crateTree();
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: ['yes', answer],
+      skilledTree: tree,
+      pathDirs: [bin],
+    });
+
+    const outcome = await setupFirstRun(run.options);
+
+    expect(run.interactive).toEqual([]);
+    expect(outcome).toMatchObject({ step: 'screen' });
+  });
+
+  it('missing cargo plans brew install rust and records its undo at once', async () => {
+    const bin = binWith('brew');
+    const tree = crateTree();
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: ['yes', 'yes'],
+      skilledTree: tree,
+      pathDirs: [bin],
+    });
+
+    const plan = await planFirstRun(run.options);
+    expect(plan.ok).toBe(true);
+    if (!plan.ok) return;
+    expect(plan.value).toContain('brew install rust');
+
+    const outcome = await setupFirstRun(run.options);
+
+    expect(run.runs[0]).toEqual([join(bin, 'brew'), 'install', 'rust']);
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'screen', detail: 'cargo is not on PATH' });
+    expect(run.interactive).toEqual([]);
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    const entry = record.value.scopes[FIRST_RUN_SCOPE]?.steps['tool:cargo'];
+    expect(entry?.by).toBe('setup');
+    expect(entry?.undo).toEqual({ kind: 'brew', tool: 'cargo' });
+  });
+
+  it('cargo already on the machine records no brew undo', async () => {
+    const bin = binWith('cargo');
+    const tree = crateTree();
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: ['yes', 'yes'],
+      skilledTree: tree,
+      pathDirs: [bin],
+    });
+
+    await setupFirstRun(run.options);
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    const entry = record.value.scopes[FIRST_RUN_SCOPE]?.steps['tool:cargo'];
+    expect(entry?.undo).toBeNull();
+    expect(entry?.by).toBe('found');
+    expect(run.runs).toEqual([]);
+  });
+});
+
+describe('FS-08 one question per channel', () => {
+  it('a yes for telegram calls setupChannel once', async () => {
+    const setupCalls: string[] = [];
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: ['yes'],
+      replies: ['yes', 'no', 'no', 'no'],
+    });
+    // The fake check exits 1 for every channel, so no channel reads as done and every offer is made.
+    const channels: ChannelSeams = {
+      setup: async (options) => {
+        setupCalls.push(options.channel);
+        return { kind: 'done' };
+      },
+      check: async (options) => ({
+        ok: true,
+        value: {
+          rows: [],
+          document: { version: 1, scope: `channel:${options.channel}`, steps: [], next: 'x' },
+          exit: 1,
+        },
+      }),
+    };
+    run.options.channels = channels;
+
+    await setupFirstRun(run.options);
+
+    expect(setupCalls).toEqual(['telegram']);
+    expect(run.asks).toContain('Set up telegram now? yes, no or later [later]: ');
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['channel:telegram']?.state).toBe('done');
+  });
+
+  it('a no records skipped so the check stops counting it', async () => {
+    const setupCalls: string[] = [];
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: ['yes'],
+      replies: ['no', 'later', 'no', 'no'],
+    });
+    const channels: ChannelSeams = {
+      setup: async (options) => {
+        setupCalls.push(options.channel);
+        return { kind: 'done' };
+      },
+      check: async (options) => ({
+        ok: true,
+        value: {
+          rows: [],
+          document: { version: 1, scope: `channel:${options.channel}`, steps: [], next: 'x' },
+          exit: 1,
+        },
+      }),
+    };
+    run.options.channels = channels;
+
+    await setupFirstRun(run.options);
+
+    expect(setupCalls).toEqual([]);
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['channel:telegram']).toMatchObject({
+      state: 'skipped',
+      detail: CHANNEL_NO,
+    });
+
+    const checked = await checkFirstRun(run.options);
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    expect(checked.value.rows.find((row) => row.id === 'channel:telegram')).toMatchObject({ state: 'skipped' });
+    expect(checked.value.rows.find((row) => row.id === 'channel:slack')).toMatchObject({ state: 'missing' });
+  });
+
+  it('a later lets the run go on to the next channel', async () => {
+    const setupCalls: string[] = [];
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: ['yes'],
+      replies: ['later', 'yes', 'no', 'no'],
+    });
+    const channels: ChannelSeams = {
+      setup: async (options) => {
+        setupCalls.push(options.channel);
+        return { kind: 'done' };
+      },
+      check: async (options) => ({
+        ok: true,
+        value: {
+          rows: [],
+          document: { version: 1, scope: `channel:${options.channel}`, steps: [], next: 'x' },
+          exit: 1,
+        },
+      }),
+    };
+    run.options.channels = channels;
+
+    await setupFirstRun(run.options);
+
+    expect(setupCalls).toEqual(['slack']);
+  });
+
+  it('a channel that waits stops the run there', async () => {
+    const setupCalls: string[] = [];
+    const run = world({
+      checkoutRoot: readyRepo('{kind: manual}'),
+      answers: ['yes'],
+      replies: ['yes'],
+    });
+    const channels: ChannelSeams = {
+      setup: async (options) => {
+        setupCalls.push(options.channel);
+        return { kind: 'waiting', step: 'link', detail: 'setup-waiting' };
+      },
+      check: async (options) => ({
+        ok: true,
+        value: {
+          rows: [],
+          document: { version: 1, scope: `channel:${options.channel}`, steps: [], next: 'x' },
+          exit: 1,
+        },
+      }),
+    };
+    run.options.channels = channels;
+
+    const outcome = await setupFirstRun(run.options);
+
+    expect(setupCalls).toEqual(['telegram']);
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'channel:telegram' });
+    expect(run.asks).not.toContain('Set up slack now? yes, no or later [later]: ');
+  });
+});
+
+/**
+ * A checkout setup has already taken from nothing to a first bot, so a removal
+ * case starts from the record setup itself wrote.
+ *
+ * The checkout has no remote, so the config gains the identity key and a
+ * removal has a key of setup's own to trim. The three yes answers are the
+ * config, the bot and the drain job, and every channel is left for later.
+ *
+ * @returns The checkout root and the world that ran setup.
+ */
+async function fullSetup(): Promise<{ checkout: string; w: World }> {
+  const checkout = tempRepo();
+  const w = world({ checkoutRoot: checkout, answers: ['yes', 'yes', 'yes'] });
+  await setupFirstRun(w.options);
+  return { checkout, w };
+}
+
+describe('FS-10 remove reverses only what setup did', () => {
+  it('remove uninstalls the drain job, deletes unchanged files and leaves the state root', async () => {
+    const { checkout, w } = await fullSetup();
+    const remove = world({ checkoutRoot: checkout, stateRoot: w.options.stateRoot, answers: ['yes'] });
+
+    await removeFirstRun(remove.options);
+
+    expect(remove.jobCalls).toContain('uninstall drain');
+    expect(existsSync(join(checkout, 'bots', 'config.json'))).toBe(false);
+    expect(existsSync(join(checkout, 'bots', 'nightly-report', 'BOT.md'))).toBe(false);
+    expect(existsSync(identityStatePaths(remove.options.stateRoot, remove.options.identity).base)).toBe(true);
+    expect(remove.lines).toContain(
+      `bots: the state root stays at ${remove.options.stateRoot}; remove it by hand if you no longer need it`,
+    );
+
+    const record = readSetupRecord(remove.options.stateRoot, remove.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]).toBeUndefined();
+  });
+
+  it('an edited BOT.md is kept and says so', async () => {
+    const { checkout, w } = await fullSetup();
+    const bot = join(checkout, 'bots', 'nightly-report', 'BOT.md');
+    writeFileSync(bot, `${readFileSync(bot, 'utf8')}\nEdited.\n`);
+
+    const remove = world({ checkoutRoot: checkout, stateRoot: w.options.stateRoot, answers: ['yes'] });
+    await removeFirstRun(remove.options);
+
+    expect(existsSync(bot)).toBe(true);
+    expect(remove.lines).toContain('bots: kept bots/nightly-report/BOT.md: it changed since setup wrote it');
+    expect(existsSync(join(checkout, 'bots', 'config.json'))).toBe(false);
+  });
+
+  it('an edited BOT.md never appears in the plan the yes covers', async () => {
+    const { checkout, w } = await fullSetup();
+    const bot = join(checkout, 'bots', 'nightly-report', 'BOT.md');
+    writeFileSync(bot, `${readFileSync(bot, 'utf8')}\nEdited.\n`);
+
+    const remove = world({ checkoutRoot: checkout, stateRoot: w.options.stateRoot, answers: ['yes'] });
+    await removeFirstRun(remove.options);
+
+    // The plan is the whole of what the one yes approves, so an edit made before it is shown must not be in it.
+    expect(remove.confirms.flat()).not.toContain('delete bots/nightly-report/BOT.md');
+    expect(remove.confirms.flat()).toContain('delete bots/config.json');
+  });
+
+  it('a file edited after the plan was shown is still kept', async () => {
+    const { checkout, w } = await fullSetup();
+    const bot = join(checkout, 'bots', 'nightly-report', 'BOT.md');
+    const remove = world({ checkoutRoot: checkout, stateRoot: w.options.stateRoot, answers: ['yes'] });
+
+    // The edit lands between the plan and the delete, so only the check just before the delete can catch it.
+    const confirm = remove.options.io.confirm;
+    remove.options.io = {
+      ...remove.options.io,
+      confirm: async (commands) => {
+        writeFileSync(bot, `${readFileSync(bot, 'utf8')}\nEdited.\n`);
+        return confirm(commands);
+      },
+    };
+
+    await removeFirstRun(remove.options);
+
+    expect(existsSync(bot)).toBe(true);
+    expect(remove.lines).toContain('bots: kept bots/nightly-report/BOT.md: it changed since setup wrote it');
+    expect(readFileSync(bot, 'utf8').endsWith('Edited.\n')).toBe(true);
+  });
+
+  it('a config setup only added keys to loses just those keys', async () => {
+    const checkout = tempRepo();
+    writeConfig(checkout, { defaultIsolation: 'shared' });
+    const setup = world({ checkoutRoot: checkout, answers: ['yes', 'yes', 'yes'] });
+    await setupFirstRun(setup.options);
+
+    const remove = world({ checkoutRoot: checkout, stateRoot: setup.options.stateRoot, answers: ['yes'] });
+    await removeFirstRun(remove.options);
+
+    expect(JSON.parse(readConfigText(checkout))).toEqual({ defaultIsolation: 'shared' });
+  });
+
+  it('a brew tool setup installed is removed only after its own yes', async () => {
+    const bin = binWith('brew');
+    const first = await fullSetup();
+    updateSetupScope(first.w.options.stateRoot, first.w.options.identity, FIRST_RUN_SCOPE, (s) => ({
+      ...s!,
+      steps: {
+        ...s!.steps,
+        'tool:cargo': {
+          state: 'done',
+          by: 'setup',
+          at: '2026-12-01T10:00:00.000Z',
+          detail: null,
+          undo: { kind: 'brew', tool: 'cargo' },
+        },
+      },
+    }));
+
+    const declined = world({
+      checkoutRoot: first.checkout,
+      stateRoot: first.w.options.stateRoot,
+      answers: ['yes', 'no'],
+      pathDirs: [bin],
+    });
+    await removeFirstRun(declined.options);
+
+    expect(declined.runs.some((argv) => argv.includes('uninstall'))).toBe(false);
+    expect(declined.lines).toContain('bots: kept rust');
+
+    const second = await fullSetup();
+    updateSetupScope(second.w.options.stateRoot, second.w.options.identity, FIRST_RUN_SCOPE, (s) => ({
+      ...s!,
+      steps: {
+        ...s!.steps,
+        'tool:cargo': {
+          state: 'done',
+          by: 'setup',
+          at: '2026-12-01T10:00:00.000Z',
+          detail: null,
+          undo: { kind: 'brew', tool: 'cargo' },
+        },
+      },
+    }));
+
+    const accepted = world({
+      checkoutRoot: second.checkout,
+      stateRoot: second.w.options.stateRoot,
+      answers: ['yes', 'yes'],
+      pathDirs: [bin],
+    });
+    await removeFirstRun(accepted.options);
+
+    expect(accepted.runs).toContainEqual([join(bin, 'brew'), 'uninstall', 'rust']);
+  });
+
+  it('a tool that was there before setup is never removed', async () => {
+    const bin = binWith('brew');
+    const { checkout, w } = await fullSetup();
+    updateSetupScope(w.options.stateRoot, w.options.identity, FIRST_RUN_SCOPE, (s) => ({
+      ...s!,
+      steps: {
+        ...s!.steps,
+        'tool:cargo': { state: 'done', by: 'found', at: '2026-12-01T10:00:00.000Z', detail: null, undo: null },
+      },
+    }));
+
+    const remove = world({
+      checkoutRoot: checkout,
+      stateRoot: w.options.stateRoot,
+      answers: ['yes', 'yes'],
+      pathDirs: [bin],
+    });
+    await removeFirstRun(remove.options);
+
+    expect(remove.runs).toEqual([]);
+  });
+
+  it.each(['no', '', 'y'])('the answer %j changes nothing', async (answer) => {
+    const { checkout, w } = await fullSetup();
+    const remove = world({ checkoutRoot: checkout, stateRoot: w.options.stateRoot, answers: [answer] });
+
+    const outcome = await removeFirstRun(remove.options);
+
+    expect(existsSync(join(checkout, 'bots', 'config.json'))).toBe(true);
+    expect(existsSync(join(checkout, 'bots', 'nightly-report', 'BOT.md'))).toBe(true);
+    expect(remove.jobCalls).not.toContain('uninstall drain');
+    expect(remove.lines).toContain('bots: nothing changed');
+    expect(outcome).toMatchObject({ kind: 'waiting' });
+
+    const record = readSetupRecord(remove.options.stateRoot, remove.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]).toBeDefined();
+  });
+});

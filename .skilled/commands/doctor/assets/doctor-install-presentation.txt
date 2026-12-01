@@ -123,6 +123,9 @@ The class column is the manifest's `mutating` value for the route that owns the 
 
 5) /doctor:setup   [class]
    Why: confirms the result. Run it from the target repo.
+
+6) /doctor:bots --root <dir>   [class]
+   Why: checks the repo's bot definitions and runs the read-only bots setup check, which names node .skilled/bin/bots.cjs setup for any step left. Run it from the Skilled checkout.
 ```
 
 Run them in this order. Step 1 takes `--link-instructions` when the instruction choice is `link`.
