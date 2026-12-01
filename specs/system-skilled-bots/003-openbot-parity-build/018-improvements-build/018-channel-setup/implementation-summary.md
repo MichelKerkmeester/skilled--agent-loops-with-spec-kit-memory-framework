@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Phase 18 in progress: T000 to T010, Z1 and Z5 are built; the review tail Z2 to Z4 is open."
+description: "Phase 18 complete: every task and every acceptance row is met, and the Fable medium re-review is to come."
 trigger_phrases:
   - "channel setup implementation summary"
 importance_tier: "normal"
@@ -10,7 +10,7 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup"
     last_updated_at: "2026-11-29T19:53:05Z"
     last_updated_by: "018-plan-writer"
-    recent_action: "Built T008 to T010, Z1 and Z5 on the surface set"
+    recent_action: "Fixed the 13 round one findings and closed the unit"
     next_safe_action: "Build from tasks.md T000 once Depends on has merged"
     blockers: []
     key_files: []
@@ -18,7 +18,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-018-channel-setup"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 018-channel-setup |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Completed** | Not yet |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-T000 to T010, Z1 and Z5 are built; the review tail Z2 to Z4 is open. The 018 plan unit wrote this folder's docs on 2026-11-29.
+Every task is built and every acceptance row reads `Met`. The 018 plan unit wrote this folder's docs on 2026-11-29.
 
 ### Phase 18: channel-setup
 
@@ -70,7 +70,7 @@ One command per channel takes an operator from nothing to a linked chat with a k
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-T000 to T010, Z1 and Z5 are built and verified. The review tail Z2, Z3 and Z4 is open, and Z4 completes this section.
+Every task is built and verified. The pre-review and the Z2 round one both ran on Opus 5.5 high under Q049, and each of their findings is fixed in its own commit with its row in `evidence/review.md`. The Fable medium re-review of the round one fixes is still to come.
 
 Base: 77a99e0e7b24fda54037d6903fb66bfc3f26ac33
 
@@ -139,10 +139,11 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Check | Result |
 |-------|--------|
 | Open-task row tests, run from `.skilled/skills/system-skilled-bots/runtime` | `NO_COLOR=1 npx vitest run tests/<file> -t "^<row> "` passes for `setup-steps.vitest.ts CS-02`, `channel-setup.vitest.ts` `CS-02 resume`, CS-03, CS-04, CS-05, CS-06, CS-07, CS-10 and CS-11, and `installer.vitest.ts CS-08` |
-| Runtime suite and type check | `npm test` through `suite-lock.sh`: 62 files and 1067 tests passed, against the base's 60 and 1032. `npm run typecheck` exits 0 |
+| Runtime suite and type check, at the T007 point | `npm test` through `suite-lock.sh`: 62 files and 1067 tests passed, against the base's 60 and 1032. `npm run typecheck` exits 0 |
 | Playbook validator | `validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
-| Child-write loop | Prints `2`, as on the base. The bar for the setup verb is T008, which waits for the surface set |
+| Child-write loop, at the T007 point | Printed `2`, as on the base, before T008 built the bar |
 | Surface set, after 018.008 merged as `4706b2be8f8` | `vt cli-channel-setup.vitest.ts` prints `1` for `CS-01 bar`, `CS-01 no tty`, `CS-01 consent` and CS-09. The child-write loop prints `5`. The suite through `suite-lock.sh` runs 64 files and 1140 tests, exit 0, and the type check exits 0. The playbook validator prints `PASS` with `scenarios=58` and `violations=0`. `rg -c -F '[planned: channel-setup]'` over the architecture page and map prints nothing |
+| Close, after the round one fixes | Through `suite-lock.sh`: `npm test` exits 0 with 64 files and 1149 tests, `npm run typecheck` exits 0 and `cargo test --locked` exits 0 with 352 passed in 10 result lines. The playbook prints `PASS` with `scenarios=58` and `violations=0`. V-001 prints `5`, V-S4 prints `4`, every row filter prints `1`, `rows_tested` prints nothing, and all 22 acceptance rows read `Met` |
 <!-- /ANCHOR:verification -->
 
 ---

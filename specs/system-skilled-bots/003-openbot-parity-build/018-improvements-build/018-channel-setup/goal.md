@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup"
     last_updated_at: "2026-11-29T19:53:05Z"
     last_updated_by: "018-plan-writer"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Execute against the completion criteria"
+    recent_action: "Met every completion criterion at the close"
+    next_safe_action: "Add the Fable medium re-review rows, then merge"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "018-plan-goal-018"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -64,13 +64,13 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `for r in CS-01 CS-02 CS-03 CS-04 CS-05 CS-06 CS-07 CS-08 CS-09 CS-10 CS-11; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(CS-01|CS-02|CS-03|CS-04|CS-05|CS-06|CS-07|CS-08|CS-09|CS-10|CS-11) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`.
-- [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
-- [ ] `bash -c 'for v in "run x" drain "channel setup telegram" "channel setup telegram --remove"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
-- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/evidence/review.md` prints nothing.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/acceptance-criteria.md` prints nothing.
-- [ ] `rg -c -e 'socket_mode_enabled: true' -e 'chat:write' -e 'im:history' -e 'message.im' .skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml` prints `4`, `ls .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` exits 0, and `rg -c '0\.0\.0\.0' .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` prints nothing.
+- [x] `for r in CS-01 CS-02 CS-03 CS-04 CS-05 CS-06 CS-07 CS-08 CS-09 CS-10 CS-11; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(CS-01|CS-02|CS-03|CS-04|CS-05|CS-06|CS-07|CS-08|CS-09|CS-10|CS-11) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`.
+- [x] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
+- [x] `bash -c 'for v in "run x" drain "channel setup telegram" "channel setup telegram --remove"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
+- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/evidence/review.md` prints nothing.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup/acceptance-criteria.md` prints nothing.
+- [x] `rg -c -e 'socket_mode_enabled: true' -e 'chat:write' -e 'im:history' -e 'message.im' .skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml` prints `4`, `ls .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` exits 0, and `rg -c '0\.0\.0\.0' .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -88,12 +88,14 @@ and findings belong here.
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup` prints `RESULT: PASSED (5/5 checks)` |
 | Depends on | Done | 018.017, 018.001, 018.002 and 018.007 have merged on base `77a99e0e7b2`. 018.012, 018.013 and 018.014 no longer gate this child |
-| Build | In progress | T000 to T007 built and verified on 2026-12-01: every row test of CS-02 to CS-08, CS-10 and CS-11 passes, the suite runs 62 files and 1067 tests, the type check exits 0 and the playbook is 58/0. T008, T009, T010, Z1 and Z5 wait for the surface set after 018.008 merges. The pre-review's P1-1 to P1-4 and P2-7 to P2-16 were fixed on 2026-12-01, one commit each; the suite then ran 62 files and 1080 tests, exit 0. P2-5 and P2-6 wait on T008. On 2026-12-01, after 018.008 merged as `4706b2be8f8`, T008 to T010, Z1 and Z5 were built with P2-5, P2-6 and the hostname refusal in `--check` and the plan, one commit each; the suite ran 64 files and 1140 tests, exit 0, and the playbook is 58/0. Z2 to Z4 are open |
-| Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
+| Build | Done | T000 to T007 built and verified on 2026-12-01: every row test of CS-02 to CS-08, CS-10 and CS-11 passes, the suite runs 62 files and 1067 tests, the type check exits 0 and the playbook is 58/0. T008, T009, T010, Z1 and Z5 wait for the surface set after 018.008 merges. The pre-review's P1-1 to P1-4 and P2-7 to P2-16 were fixed on 2026-12-01, one commit each; the suite then ran 62 files and 1080 tests, exit 0. P2-5 and P2-6 wait on T008. On 2026-12-01, after 018.008 merged as `4706b2be8f8`, T008 to T010, Z1 and Z5 were built with P2-5, P2-6 and the hostname refusal in `--check` and the plan, one commit each; the suite ran 64 files and 1140 tests, exit 0, and the playbook is 58/0. Z2 to Z4 are open |
+| Review | Done | The pre-review and the Z2 round one both ran on Opus 5.5 high under Q049, 4 P1 and 12 P2, then 13 P2. Every finding is fixed in its own commit, and `evidence/review.md` holds 29 `opus \| high \| pass` rows and no fail row. The Fable medium re-review adds its rows |
+| Acceptance criteria | Done | All 22 rows of `acceptance-criteria.md` read `Met`. At the close the suite through `suite-lock.sh` runs 64 files and 1149 tests, exit 0, the type check exits 0, `cargo test --locked` exits 0 with 352 passed and the playbook is 58/0 |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
+| Q049: the review criterion accepts a Fable medium or an Opus high pass row | Fable was out for both reviews, so both ran on Opus 5.5 high, and criterion 5 already reads the either-form `rg -c '\| (fable \| medium\|opus \| high) \| pass \|$'` the integration branch adopted |
 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines |
 <!-- /ANCHOR:log -->

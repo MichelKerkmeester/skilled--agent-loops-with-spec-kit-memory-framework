@@ -38,19 +38,19 @@ One command per channel takes an operator from nothing to a linked chat with a k
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
-- [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
-- [ ] `Base: <sha>` is written in `implementation-summary.md`
+- [x] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
+- [x] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
+- [x] `Base: <sha>` is written in `implementation-summary.md`
 
 ### Definition of Done
-- [ ] Every one of the eleven rows has a named test and the row tests pass
-- [ ] The runtime tests and the type check pass
-- [ ] All four write shapes are refused `child-write-refused` inside a bot run
-- [ ] The manual testing playbook validator passes with 58 scenarios and no violation
-- [ ] One Fable medium review records a pass and no open failure
-- [ ] Strict validation passes and no acceptance row reads `Unmet`
-- [ ] The Slack manifest holds the four pinned strings and neither setup module binds `0.0.0.0`
-- [ ] Every acceptance row reads `Met`, or `Waived` against a decision record
+- [x] Every one of the eleven rows has a named test and the row tests pass
+- [x] The runtime tests and the type check pass
+- [x] All four write shapes are refused `child-write-refused` inside a bot run
+- [x] The manual testing playbook validator passes with 58 scenarios and no violation
+- [x] One Fable medium review, or an Opus high review under Q049, records a pass and no open failure
+- [x] Strict validation passes and no acceptance row reads `Unmet`
+- [x] The Slack manifest holds the four pinned strings and neither setup module binds `0.0.0.0`
+- [x] Every acceptance row reads `Met`, or `Waived` against a decision record
 <!-- /ANCHOR:quality-gates -->
 
 ---

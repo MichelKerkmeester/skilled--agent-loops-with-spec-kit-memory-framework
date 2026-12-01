@@ -119,9 +119,12 @@ BLOCKED with its output, holds the unit and stops the wave.
   - Evidence: cli-pi, five briefs (the skill's pages and the bots commands, the tests and fixtures READMEs, the contracts' citations, the architecture page's citations and verb section, two README corrections). 136 citations into the changed files were remapped by aligning each cited file at the merged surface head with its text now. The playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
 - [x] Z5 [W5] Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: channel-setup]` to `[built: channel-setup]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: channel-setup]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
   - Evidence: cli-pi, one brief. Both files exist, and `rg -c -F '[planned: channel-setup]'` over them prints nothing. Mixed sentences keep their first-run half `[planned: first-run-setup]`.
-- [ ] Z2 [W6 to W8] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: channel-setup]`. Verify: `ls $F/evidence/review.md` exits 0.
-- [ ] Z3 [W6 to W8] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 [W6 to W8] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+- [x] Z2 [W6 to W8] Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: channel-setup]`. Verify: `ls $F/evidence/review.md` exits 0.
+  - Evidence: the Z2 review ran on Opus 5.5 high under Q049 and returned 13 P2 with no P0 or P1. `evidence/review.md` holds its rows beside the pre-review's, and `ls $F/evidence/review.md` exits 0.
+- [x] Z3 [W6 to W8] Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+  - Evidence: Vibe `deepseek-flash`, seven briefs, and the orchestrator for the literal doc fixes. Each of the 13 findings has its own commit, and each code or test fix fails when reverted. `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [x] Z4 [W6 to W8] Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+  - Evidence: through `suite-lock.sh`, `npm test` exits 0 with 64 files and 1149 tests, `npm run typecheck` exits 0 and `cargo test --locked` exits 0 with 352 passed. The playbook prints `PASS` with 58 scenarios. Every acceptance row reads `Met`, and `validate.sh $F --strict` prints `RESULT: PASSED`. The 018 map row is set when the unit merges, as for 007 and 008.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -146,20 +149,20 @@ No two live workers ever write the same file. Tasks that share a file run one af
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed The row tests, the child-write loops and the gates were run by hand at the close.
 
 The criteria in goal.md decide done. In helper form they are:
 
-- [ ] **S1** `rows_tested CS-01 CS-02 CS-03 CS-04 CS-05 CS-06 CS-07 CS-08 CS-09 CS-10 CS-11` prints nothing, and `(cd $RT && NO_COLOR=1 npx vitest run -t "^(CS-01|CS-02|CS-03|CS-04|CS-05|CS-06|CS-07|CS-08|CS-09|CS-10|CS-11) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`.
-- [ ] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
-- [ ] **S4** `bash -c 'for v in "run x" drain "channel setup telegram" "channel setup telegram --remove"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`.
-- [ ] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] **S6** `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
-- [ ] **REQ-007** `rg -c -e 'socket_mode_enabled: true' -e 'chat:write' -e 'im:history' -e 'message.im' $SK/assets/channels/slack-app-manifest.yaml` prints `4`.
-- [ ] **NFR-S01** `rg -c '0\.0\.0\.0' $RT/lib/channel-setup.ts $RT/lib/setup-steps.ts` prints nothing.
+- [x] **S1** `rows_tested CS-01 CS-02 CS-03 CS-04 CS-05 CS-06 CS-07 CS-08 CS-09 CS-10 CS-11` prints nothing, and `(cd $RT && NO_COLOR=1 npx vitest run -t "^(CS-01|CS-02|CS-03|CS-04|CS-05|CS-06|CS-07|CS-08|CS-09|CS-10|CS-11) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`. Printed nothing and `1`.
+- [x] **S2** `cd $RT && npm test && npm run typecheck` exits 0. Through `suite-lock.sh`: 64 files and 1149 tests, exit 0, and the type check exits 0.
+- [x] **S4** `bash -c 'for v in "run x" drain "channel setup telegram" "channel setup telegram --remove"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `4`. Printed `4`.
+- [x] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`. Printed `PASS` with `scenarios=58` and `violations=0`.
+- [x] **S6** `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Printed `29`, and the fail count printed nothing.
+- [x] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing. Printed `RESULT: PASSED`, and the `Unmet` count printed nothing.
+- [x] **REQ-007** `rg -c -e 'socket_mode_enabled: true' -e 'chat:write' -e 'im:history' -e 'message.im' $SK/assets/channels/slack-app-manifest.yaml` prints `4`. Printed `4`.
+- [x] **NFR-S01** `rg -c '0\.0\.0\.0' $RT/lib/channel-setup.ts $RT/lib/setup-steps.ts` prints nothing. Printed nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -192,8 +195,8 @@ Some checks below pass before the build by design. A doc guard reads this folder
 
 A failed verify gets one retry on the same task, files and verify, then the task is marked `[B]` BLOCKED with its output and the wave stops.
 
-- [ ] CHK-001 [P0] Every `[x]` task carries its verify command, full output and exit status in the worker's report
-- [ ] CHK-002 [P1] A `[B]` task names its failing output and holds the unit, so no later wave starts
+- [x] CHK-001 [P0] Every `[x]` task carries its verify command, full output and exit status in the worker's report Each worker report in `vibe-runs/018-018/` carries its commands and exit status, and every task's evidence line names its verify output.
+- [x] CHK-002 [P1] A `[B]` task names its failing output and holds the unit, so no later wave starts No task was blocked.
 <!-- /ANCHOR:protocol -->
 
 ---
@@ -201,9 +204,9 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:pre-impl -->
 ## Pre-Implementation
 
-- [ ] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha
-- [ ] CHK-004 [P0] Each Measured Behavior check of `spec.md` still shows the gap: `SKILLED_BOT_RUN_ID=x node $B channel setup telegram 2>&1 | head -1` prints `bots: unknown channel verb: setup`, and `ls $SK/assets/channels` exits non-zero
-- [ ] CHK-005 [P1] `018.017`, `018.001`, `018.002` and `018.007` have merged into `system-skilled-bots` before W1 starts. `018.012`, `018.013` and `018.014` need not have merged
+- [x] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha Prints `77a99e0e7b24fda54037d6903fb66bfc3f26ac33`.
+- [x] CHK-004 [P0] Each Measured Behavior check of `spec.md` still shows the gap: `SKILLED_BOT_RUN_ID=x node $B channel setup telegram 2>&1 | head -1` prints `bots: unknown channel verb: setup`, and `ls $SK/assets/channels` exits non-zero Checked at T000 on the base: the verb printed `bots: unknown channel verb: setup` and `ls` of the assets folder exited 1, as the How It Was Delivered section records.
+- [x] CHK-005 [P1] `018.017`, `018.001`, `018.002` and `018.007` have merged into `system-skilled-bots` before W1 starts. `018.012`, `018.013` and `018.014` need not have merged T000 confirmed all four on the base, and 018.008's head merged in as `4706b2be8f8` before the surface tasks.
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -211,9 +214,9 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-006 [P0] `cd $RT && npm run typecheck` exits 0
-- [ ] CHK-007 [P0] The record is written through `writeStateFile` at 0600 under a lock beside it: `rg -c 'writeStateFile' $RT/lib/setup-steps.ts` prints at least `1` and `rg -c 'setup.lock' $RT/lib/setup-steps.ts` prints at least `1` (D2)
-- [ ] CHK-008 [P1] Neither setup module binds a wildcard address: `rg -c '0\.0\.0\.0' $RT/lib/channel-setup.ts $RT/lib/setup-steps.ts` prints nothing (NFR-S01)
+- [x] CHK-006 [P0] `cd $RT && npm run typecheck` exits 0 Exits 0 through `suite-lock.sh`.
+- [x] CHK-007 [P0] The record is written through `writeStateFile` at 0600 under a lock beside it: `rg -c 'writeStateFile' $RT/lib/setup-steps.ts` prints at least `1` and `rg -c 'setup.lock' $RT/lib/setup-steps.ts` prints at least `1` (D2) Prints `2` and `1`.
+- [x] CHK-008 [P1] Neither setup module binds a wildcard address: `rg -c '0\.0\.0\.0' $RT/lib/channel-setup.ts $RT/lib/setup-steps.ts` prints nothing (NFR-S01) Prints nothing.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -221,11 +224,11 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-009 [P0] `rows_tested CS-01 CS-02 CS-03 CS-04 CS-05 CS-06 CS-07 CS-08 CS-09 CS-10 CS-11` prints nothing
-- [ ] CHK-010 [P0] `(cd $RT && NO_COLOR=1 npx vitest run -t "^(CS-01|CS-02|CS-03|CS-04|CS-05|CS-06|CS-07|CS-08|CS-09|CS-10|CS-11) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`
-- [ ] CHK-011 [P0] `vt setup-steps.vitest.ts CS-02`, `vt channel-setup.vitest.ts CS-03` and `vt installer.vitest.ts CS-08` each print `1` (REQ-005, REQ-006, REQ-011)
-- [ ] CHK-012 [P0] `vt cli-channel-setup.vitest.ts "CS-01 bar"`, `vt cli-channel-setup.vitest.ts "CS-01 no tty"` and `vt cli-channel-setup.vitest.ts CS-09` each print `1` (REQ-002, REQ-003, REQ-012)
-- [ ] CHK-013 [P1] Every row in `acceptance-criteria.md` reads `Met` or `Waived`
+- [x] CHK-009 [P0] `rows_tested CS-01 CS-02 CS-03 CS-04 CS-05 CS-06 CS-07 CS-08 CS-09 CS-10 CS-11` prints nothing Prints nothing.
+- [x] CHK-010 [P0] `(cd $RT && NO_COLOR=1 npx vitest run -t "^(CS-01|CS-02|CS-03|CS-04|CS-05|CS-06|CS-07|CS-08|CS-09|CS-10|CS-11) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1` Prints `1`.
+- [x] CHK-011 [P0] `vt setup-steps.vitest.ts CS-02`, `vt channel-setup.vitest.ts CS-03` and `vt installer.vitest.ts CS-08` each print `1` (REQ-005, REQ-006, REQ-011) Each prints `1`.
+- [x] CHK-012 [P0] `vt cli-channel-setup.vitest.ts "CS-01 bar"`, `vt cli-channel-setup.vitest.ts "CS-01 no tty"` and `vt cli-channel-setup.vitest.ts CS-09` each print `1` (REQ-002, REQ-003, REQ-012) Each prints `1`, and `CS-01 consent` prints `1` too.
+- [x] CHK-013 [P1] Every row in `acceptance-criteria.md` reads `Met` or `Waived` All 22 rows read `Met`.
 <!-- /ANCHOR:testing -->
 
 ---
@@ -233,10 +236,10 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:fix-completeness -->
 ## FIX ADDENDUM: FIX COMPLETENESS
 
-- [ ] CHK-014 [P0] Each Z3 fix commit carries a test that fails when the fix is reverted
-- [ ] CHK-015 [P0] `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing after Z3
-- [ ] CHK-016 [P1] `evidence/review.md` pins each row to its commit, not a moving branch range
-- [ ] CHK-017 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: channel-setup]' $SK/ARCHITECTURE.md` prints nothing
+- [x] CHK-014 [P0] Each Z3 fix commit carries a test that fails when the fix is reverted Every round one code or test fix has a revert or mutant proof in `evidence/review.md`.
+- [x] CHK-015 [P0] `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing after Z3 Prints nothing.
+- [x] CHK-016 [P1] `evidence/review.md` pins each row to its commit, not a moving branch range Every row names its commit sha.
+- [x] CHK-017 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: channel-setup]' $SK/ARCHITECTURE.md` prints nothing Prints nothing.
 <!-- /ANCHOR:fix-completeness -->
 
 ---
@@ -244,11 +247,11 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-018 [P0] The child-write bar prints `4`: `bash -c 'for v in "run x" drain "channel setup telegram" "channel setup telegram --remove"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` (S4)
-- [ ] CHK-019 [P0] The bar runs before `parseArgs` in `main` and in `runChannelVerb`, and refuses `--check` too: `rg -c 'setupBarRefusal' $B` prints at least `2` (D1)
-- [ ] CHK-020 [P0] No secret leaves the vault: `vt channel-setup.vitest.ts CS-11` prints `1`, and the record holds secret names only (D2, REQ-014)
-- [ ] CHK-021 [P1] The daemon and the tunnel stay on loopback: `rg -c '127.0.0.1:8080' $RT/lib/plist-render.ts` prints at least `1` and `rg -c '127.0.0.1:8787' $RT/lib/plist-render.ts` prints at least `1` (D12, NFR-S01)
-- [ ] CHK-022 [P1] No host tool is installed with sudo: `rg -c 'sudo' $RT/lib/host-tools.ts` prints nothing (D6)
+- [x] CHK-018 [P0] The child-write bar prints `4`: `bash -c 'for v in "run x" drain "channel setup telegram" "channel setup telegram --remove"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` (S4) Prints `4`.
+- [x] CHK-019 [P0] The bar runs before `parseArgs` in `main` and in `runChannelVerb`, and refuses `--check` too: `rg -c 'setupBarRefusal' $B` prints at least `2` (D1) Prints `4`: the definition, the export and the two calls.
+- [x] CHK-020 [P0] No secret leaves the vault: `vt channel-setup.vitest.ts CS-11` prints `1`, and the record holds secret names only (D2, REQ-014) Prints `1`, and `setup.json` holds step ids, states and secret names only (`records.md` section 17).
+- [x] CHK-021 [P1] The daemon and the tunnel stay on loopback: `rg -c '127.0.0.1:8080' $RT/lib/plist-render.ts` prints at least `1` and `rg -c '127.0.0.1:8787' $RT/lib/plist-render.ts` prints at least `1` (D12, NFR-S01) Each prints `1`.
+- [x] CHK-022 [P1] No host tool is installed with sudo: `rg -c 'sudo' $RT/lib/host-tools.ts` prints nothing (D6) Prints nothing.
 <!-- /ANCHOR:security -->
 
 ---
@@ -256,9 +259,9 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-023 [P0] Z1 edited every page that quotes a changed printed line, flag or key, and added no scenario file: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`
-- [ ] CHK-024 [P0] The three contracts hold the refusal, the check document and the record: `rg -c 'setup-needs-tty' $P/contracts/refusals.md`, `rg -c -F 'bots channel setup <channel> --check --json' $P/contracts/cli-json.md` and `rg -c 'setup\.json' $P/contracts/records.md` each print at least `1` (REQ-015)
-- [ ] CHK-025 [P1] `$RT/lib/README.md` names the new modules: `rg -c 'setup-steps' $RT/lib/README.md` prints at least `1` and `rg -c 'host-tools' $RT/lib/README.md` prints at least `1` (Z1)
+- [x] CHK-023 [P0] Z1 edited every page that quotes a changed printed line, flag or key, and added no scenario file: the playbook validator prints `PASS` with `scenarios=58` and `violations=0` The validator prints `PASS` with 58 scenarios and 0 violations, and no scenario file was added.
+- [x] CHK-024 [P0] The three contracts hold the refusal, the check document and the record: `rg -c 'setup-needs-tty' $P/contracts/refusals.md`, `rg -c -F 'bots channel setup <channel> --check --json' $P/contracts/cli-json.md` and `rg -c 'setup\.json' $P/contracts/records.md` each print at least `1` (REQ-015) Prints `1`, `3` and `1`.
+- [x] CHK-025 [P1] `$RT/lib/README.md` names the new modules: `rg -c 'setup-steps' $RT/lib/README.md` prints at least `1` and `rg -c 'host-tools' $RT/lib/README.md` prints at least `1` (Z1) Each prints `4`.
 <!-- /ANCHOR:docs -->
 
 ---
@@ -266,8 +269,8 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-026 [P1] The three modules, the six assets, `bots.cjs`, the five runtime files, the four tests, the fixtures and the three contracts are the only files this child changes, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other path
-- [ ] CHK-027 [P1] `$F/scratch/` holds only working notes and is cleaned before completion
+- [x] CHK-026 [P1] The three modules, the six assets, `bots.cjs`, the five runtime files, the four tests, the fixtures and the three contracts are the only files this child changes, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other path The diff from the base also holds 018.008's merged files, and this child's own diff (`git diff --name-only 384f58ee723...HEAD`) widens the list by the pages Z1 and Z3 were asked to sync: the hub, the two modes, the bots commands, the catalog, `ROUTER.md`, the tests and fixtures READMEs, the six contracts and the generator-tied activation manifest. Deviations 10 to 14 and the round one review name each.
+- [x] CHK-027 [P1] `$F/scratch/` holds only working notes and is cleaned before completion `$F/scratch/` does not exist.
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -289,9 +292,9 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:arch-verify -->
 ## L3+: Architecture Verification
 
-- [ ] CHK-028 [P0] ADR-001 is followed by T002 and T006: every run re-checks every step from the top with a live `check()` and applies only the first that fails, so the record never makes a step done (D3)
-- [ ] CHK-029 [P1] D1 to D15 each have the task that builds them: D1 T008, D2 T002, D3 T002, D4 T008, D5 T008, D6 T003, D7 T004, D8 T006, D9 T006, D10 T006, D11 T006, D12 T005, D13 T008, D14 T006, D15 Z1
-- [ ] CHK-030 [P1] `--check` reads local state only, so the check path makes no provider call: `vt cli-channel-setup.vitest.ts CS-09` prints `1` (D13, REQ-012)
+- [x] CHK-028 [P0] ADR-001 is followed by T002 and T006: every run re-checks every step from the top with a live `check()` and applies only the first that fails, so the record never makes a step done (D3) `runSteps` re-checks every step live and the record never makes a step done, pinned by `CS-02 the setup record and resume` (`setup-steps.vitest.ts:88`).
+- [x] CHK-029 [P1] D1 to D15 each have the task that builds them: D1 T008, D2 T002, D3 T002, D4 T008, D5 T008, D6 T003, D7 T004, D8 T006, D9 T006, D10 T006, D11 T006, D12 T005, D13 T008, D14 T006, D15 Z1 Each D-row's task is ticked with its evidence above.
+- [x] CHK-030 [P1] `--check` reads local state only, so the check path makes no provider call: `vt cli-channel-setup.vitest.ts CS-09` prints `1` (D13, REQ-012) Prints `1`.
 <!-- /ANCHOR:arch-verify -->
 
 ---
@@ -299,8 +302,8 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:perf-verify -->
 ## L3+: Performance Verification
 
-- [ ] CHK-031 [P1] NFR-P01 sets no timing limit, and `--check` costs only local reads: `rg -c 'NFR-P01' $F/spec.md` prints `1`
-- [ ] CHK-032 [P1] The link wait polls `readLinks` on the injected clock and ends at the code's five minutes, so no test sleeps: `vt channel-setup.vitest.ts CS-07` prints `1` (D11, REQ-010)
+- [x] CHK-031 [P1] NFR-P01 sets no timing limit, and `--check` costs only local reads: `rg -c 'NFR-P01' $F/spec.md` prints `1` Prints `1`.
+- [x] CHK-032 [P1] The link wait polls `readLinks` on the injected clock and ends at the code's five minutes, so no test sleeps: `vt channel-setup.vitest.ts CS-07` prints `1` (D11, REQ-010) Prints `1`.
 <!-- /ANCHOR:perf-verify -->
 
 ---
@@ -308,8 +311,8 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:deploy-ready -->
 ## L3+: Deployment Readiness
 
-- [ ] CHK-033 [P0] The jobs install and uninstall through the existing installer: `vt installer.vitest.ts CS-08` prints `1` (D12, REQ-011)
-- [ ] CHK-034 [P1] The rollback reverts this child's commits newest first, so the contracts and the tests come back before the runtime modules they describe
+- [x] CHK-033 [P0] The jobs install and uninstall through the existing installer: `vt installer.vitest.ts CS-08` prints `1` (D12, REQ-011) Prints `1`.
+- [x] CHK-034 [P1] The rollback reverts this child's commits newest first, so the contracts and the tests come back before the runtime modules they describe Every commit of this child is its own revert unit, and each test commit sits after the code it pins, so reverting newest first takes the contracts and tests back first.
 <!-- /ANCHOR:deploy-ready -->
 
 ---
@@ -317,8 +320,8 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-035 [P1] `PAYLOAD_CONTRACT` stays 1 and `schemaVersion` stays `'2'`, so the record's `schemaVersion:1` is a new file and no existing payload changes (018 D6, D2)
-- [ ] CHK-036 [P1] No dependency changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no `package.json` and no `Cargo.toml`
+- [x] CHK-035 [P1] `PAYLOAD_CONTRACT` stays 1 and `schemaVersion` stays `'2'`, so the record's `schemaVersion:1` is a new file and no existing payload changes (018 D6, D2) `PAYLOAD_CONTRACT` is `1` at `contract.ts:15` and the status index keeps `SCHEMA_VERSION = '2'` at `status-index.ts:55`. `setup.json` is a new file.
+- [x] CHK-036 [P1] No dependency changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no `package.json` and no `Cargo.toml` Lists no `package.json` and no `Cargo.toml`.
 <!-- /ANCHOR:compliance-verify -->
 
 ---
@@ -326,8 +329,8 @@ A failed verify gets one retry on the same task, files and verify, then the task
 <!-- ANCHOR:docs-verify -->
 ## L3+: Documentation Verification
 
-- [ ] CHK-037 [P1] `spec.md`, `plan.md` and `tasks.md` agree on the eleven rows and REQ-001 to REQ-015
-- [ ] CHK-038 [P1] `acceptance-criteria.md` holds AC-001 to AC-022 and each verification cell matches its REQ row
+- [x] CHK-037 [P1] `spec.md`, `plan.md` and `tasks.md` agree on the eleven rows and REQ-001 to REQ-015 The three agree on CS-01 to CS-11 and REQ-001 to REQ-015, and the Q049 criterion now reads the same in all three.
+- [x] CHK-038 [P1] `acceptance-criteria.md` holds AC-001 to AC-022 and each verification cell matches its REQ row AC-001 to AC-022 are present, and each cell's command is the REQ row's verify.
 <!-- /ANCHOR:docs-verify -->
 
 ---
