@@ -105,6 +105,7 @@ The build recorded these deviations at the surface stop, each with its evidence.
 | 7 | The workers changed lines 1 to 416 of `event-intake.ts` only in place and appended the poll leg after them | The contract pages cite those lines by number, and the surface set is not this unit's yet. `git diff -U0 c794be3a0e7 -- <event-intake.ts>` shows three one-line hunks and one append at line 417 |
 | 8 | No task builds the concrete ClickUp fetcher or the job that runs the poll on the cron cadence | The poll leg takes the fetch as a seam and the cadence is a parsed start. The wiring needs `installer.ts` and `bots.cjs`, which T004 and the surface turn hold |
 | 9 | Real ClickUp poll fetcher and its cron wiring, operator decision (2026-12-01) | The operator answered item 8 with "Build fetcher in 014 now". T008 builds the fetcher module and its tests at once, and T009 wires the cron start into the intake job with T004 and the surface turn. The coordinator records it as Q053 in the parent decision record at the merge |
+| 10 | The orchestrator wrote the T009 brief points into `tasks.md` by hand | They were written before the coordinator's Vibe-first rule of 2026-12-01 and are seven lines. Every later doc write in this unit goes to a worker |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -132,9 +133,11 @@ The build recorded these deviations at the surface stop, each with its evidence.
 | Shared key row (AC-002) | `rg -c -i '^\| \*\*Shared key\*\* \|' $F/decision-record.md` prints `1` |
 | Merged cron floor (AC-005) | `vt routine.vitest.ts IO-37` prints `1` |
 | Poll and webhook share one key (AC-003) | `vt event-intake.vitest.ts WF-17` prints `1` |
-| Runtime gate at the surface stop | `suite-lock.sh <runtime> npm test` prints 67 files and 1245 tests passed with exit 0, against the base's 66 and 1215. `npm run typecheck` exits 0 |
-| ClickUp poll fetcher (T008) | `vt event-poll-clickup.vitest.ts WF-17` prints `1`, with 11 tests and every answer served by a fake fetch. The provider facts P5 to P9 in ADR-002 are unconfirmed |
+| Runtime gate at the surface stop | `suite-lock.sh <runtime> npm test` prints 67 files and 1246 tests passed with exit 0, against the base's 66 and 1215. `suite-lock.sh <runtime> npm run typecheck` exits 0 |
+| ClickUp poll fetcher (T008) | `vt event-poll-clickup.vitest.ts WF-17` prints `1`, with 12 tests and every answer served by a fake fetch. A docs check of ClickUp's public developer pages, with no API call, confirmed P1, P7 and P8, confirmed P2, P5 and P6 for path and shape, and found P3, P4, `Retry-After` and `last_page` on the team endpoint undocumented. ADR-001 and ADR-002 carry each source |
 | Fetcher mutants | Eight of eight caught: the cursor written on a failed pass, no retry on a 429, `Retry-After` ignored, the page limit dropped, the token in a URL, a first pass replaying history, the team id unchecked and a missing time in status skipped |
+| ClickUp docs follow-ups | The bulk time-in-status request sends `Content-Type: application/json` (`e81d75646ab`), and a 429 waits until `X-RateLimit-Reset` when it lies ahead, capped at 60 seconds, before `Retry-After` and the 1, 2 and 4 second backoff (`1749c3fc751`) |
+| Follow-up mutants | Three of three caught: the Content-Type header dropped from the bulk request, `X-RateLimit-Reset` ignored and the 60 second cap removed |
 | Mutants at the surface stop | Eight of eight caught: the webhook marker claim, the poll key, the cron opt-in, the token hand-off, the event-start trigger, the cron beside event lift, the merged floor and the entry de-duplication |
 <!-- /ANCHOR:verification -->
 
