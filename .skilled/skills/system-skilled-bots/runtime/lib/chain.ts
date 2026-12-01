@@ -1,0 +1,265 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Declared Chain
+// ───────────────────────────────────────────────────────────────────
+//
+// A workflow file names the steps of a chain, each step listing the steps it
+// needs. The drain follows that chain only when the file's sha256 equals the
+// one an operator approved, so a file edited after approval stops the chain
+// there instead of running steps nobody approved. A chain run starts when the
+// first step of a workflow completes, and its id is that run's id. A step is
+// ready when every step it needs has completed in the same chain run. One
+// chain run starts at most CHAIN_STEP_CAP steps and a step starts at most once
+// per chain run, so a cycle or a repeated completion cannot run a step twice.
+// This module starts and queues nothing: the drain is the only actor, and a
+// bot run never reaches the queue.
+
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { digestOf } from './approval.js';
+import { BOT_ID_PATTERN } from './definition.js';
+import { identityStatePaths, isSafeSegment, writeStateFile } from './state-root.js';
+import { listWorkflowFiles, readWorkflow, WORKFLOW_FILE_SUFFIX } from './workflow.js';
+
+import type { Workflow, WorkflowStep } from './workflow.js';
+
+// ───────────────────────────────────────────────────────────────────
+// 1. TYPES & CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
+/** The most steps one chain run starts, the first step included. */
+export const CHAIN_STEP_CAP = 8;
+
+/** The request source of every step the drain queues for a chain. */
+export const CHAIN_SOURCE = 'chain';
+
+/** The workflow, chain run and step one chain request belongs to. */
+export interface ChainLink {
+  workflowId: string;
+  chainRunId: string;
+  stepId: string;
+}
+
+/** What one chain run has started and what it has finished. */
+export interface ChainProgress {
+  schemaVersion: 1;
+  workflowId: string;
+  chainRunId: string;
+  /** The step ids this chain run has started or queued, the first step included. */
+  started: string[];
+  /** The step ids whose run completed. */
+  completed: string[];
+}
+
+/** Why a chain plans no step: no approval for the file, or a file edited after one. */
+export type ChainRefusal = 'chain-unapproved' | 'chain-hash-drift';
+
+/**
+ * What one chain run may start next. `ready` holds the steps to queue now, in
+ * file order. `capped` holds ready steps refused because the chain run reached
+ * CHAIN_STEP_CAP, so the drain can report them rather than drop them silently.
+ */
+export type ChainPlan =
+  | { ok: true; ready: WorkflowStep[]; capped: WorkflowStep[] }
+  | { ok: false; reason: ChainRefusal };
+
+/** What a plan rests on: the workflow, the digest an operator approved and the progress so far. */
+export interface ChainPlanInput {
+  workflow: Workflow;
+  fileDigest: string | null;
+  approvedDigest: string | null;
+  progress: Pick<ChainProgress, 'started' | 'completed'>;
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((entry: unknown) => typeof entry === 'string');
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 2. FILES & KEYS
+// ───────────────────────────────────────────────────────────────────
+
+/**
+ * The file one workflow lives in, beside the bot folders of a checkout.
+ *
+ * @param checkoutRoot - The checkout the workflow belongs to.
+ * @param workflowId - The workflow id.
+ * @returns The path, whether or not the file is there.
+ */
+export function workflowFilePath(checkoutRoot: string, workflowId: string): string {
+  return join(checkoutRoot, 'bots', `${workflowId}${WORKFLOW_FILE_SUFFIX}`);
+}
+
+/**
+ * The digest of a workflow file, the value an approval is compared against.
+ *
+ * @param path - The workflow file.
+ * @returns `sha256:` and the hex hash of its bytes, or null when the read throws
+ * so a missing or unreadable file plans nothing.
+ */
+export function workflowFileDigest(path: string): string | null {
+  try {
+    return digestOf(readFileSync(path));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The idempotency key of one step of one chain run, so the queue's seen marker
+ * refuses that step a second time.
+ *
+ * @param workflowId - The workflow the step belongs to.
+ * @param chainRunId - The chain run the step belongs to.
+ * @param stepId - The step.
+ * @returns The key.
+ */
+export function chainKey(workflowId: string, chainRunId: string, stepId: string): string {
+  return `chain:${workflowId}:${chainRunId}:${stepId}`;
+}
+
+/**
+ * Split a chain key back into the link it was made from.
+ *
+ * @param key - A key a chain request carries.
+ * @returns The link, or null when the key was not made by `chainKey`.
+ */
+export function parseChainKey(key: string): ChainLink | null {
+  const parts = key.split(':');
+  if (parts.length !== 4) return null;
+  const [prefix, workflowId, chainRunId, stepId] = parts;
+  if (prefix !== 'chain') return null;
+  if (!BOT_ID_PATTERN.test(workflowId) || !BOT_ID_PATTERN.test(stepId)) return null;
+  if (!isSafeSegment(chainRunId)) return null;
+  return { workflowId, chainRunId, stepId };
+}
+
+/**
+ * The first step of a workflow when nothing blocks it, which is the step whose
+ * completion starts a chain run. A first step that waits for another starts
+ * nothing, because its own chain run could never begin.
+ *
+ * @param workflow - The parsed workflow.
+ * @returns The first step, or null when the workflow has none or it needs another step.
+ */
+export function chainStartStep(workflow: Workflow): WorkflowStep | null {
+  if (workflow.steps.length === 0) return null;
+  const first = workflow.steps[0];
+  return first.needs.length === 0 ? first : null;
+}
+
+/**
+ * Every workflow of a checkout whose first step names one bot, in list order,
+ * which is every chain a completion of that bot may start. A workflow that
+ * does not read or parse is skipped, so one bad file stops no other chain.
+ *
+ * @param checkoutRoot - The checkout to read.
+ * @param botId - The bot whose completion is being followed.
+ * @returns The workflows, in the order the lister names their files.
+ */
+export function workflowsStartedBy(checkoutRoot: string, botId: string): Workflow[] {
+  const botsDir = join(checkoutRoot, 'bots');
+  const started: Workflow[] = [];
+  for (const name of listWorkflowFiles(botsDir)) {
+    const parsed = readWorkflow(join(botsDir, name));
+    if (!parsed.ok) continue;
+    if (chainStartStep(parsed.value)?.bot === botId) started.push(parsed.value);
+  }
+  return started;
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 3. PROGRESS
+// ───────────────────────────────────────────────────────────────────
+
+/**
+ * The progress file of one chain run. Throws `chain-run-id-invalid` on an
+ * unsafe id, the rule every other state path applies. Creates nothing.
+ *
+ * @param stateRoot - The resolved user-level state root.
+ * @param identity - An `owner/name` identity.
+ * @param chainRunId - The chain run, which is the id of the run that started it.
+ * @returns The path, whether or not the file is there.
+ */
+export function chainRunFile(stateRoot: string, identity: string, chainRunId: string): string {
+  if (!isSafeSegment(chainRunId)) throw new Error('chain-run-id-invalid');
+  return join(identityStatePaths(stateRoot, identity).base, 'chains', `${chainRunId}.json`);
+}
+
+/**
+ * Read the progress of one chain run. A file that is missing, damaged or about
+ * another chain run reads as null, which plans nothing rather than starting a
+ * step twice.
+ *
+ * @param stateRoot - The resolved user-level state root.
+ * @param identity - An `owner/name` identity.
+ * @param chainRunId - The chain run to read.
+ * @returns The progress, or null when there is none to trust.
+ */
+export function readChainProgress(stateRoot: string, identity: string, chainRunId: string): ChainProgress | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(chainRunFile(stateRoot, identity, chainRunId), 'utf8'));
+  } catch {
+    return null;
+  }
+  if (!isPlainObject(parsed)) return null;
+  if (parsed.schemaVersion !== 1) return null;
+  if (typeof parsed.workflowId !== 'string') return null;
+  if (parsed.chainRunId !== chainRunId) return null;
+  if (!isStringArray(parsed.started) || !isStringArray(parsed.completed)) return null;
+  return {
+    schemaVersion: 1,
+    workflowId: parsed.workflowId,
+    chainRunId,
+    started: parsed.started,
+    completed: parsed.completed,
+  };
+}
+
+/**
+ * Write the progress of one chain run by temp file and rename, owner-only.
+ *
+ * @param stateRoot - The resolved user-level state root.
+ * @param identity - An `owner/name` identity.
+ * @param progress - The whole progress of the chain run, not a patch.
+ */
+export function writeChainProgress(stateRoot: string, identity: string, progress: ChainProgress): void {
+  writeStateFile(chainRunFile(stateRoot, identity, progress.chainRunId), progress);
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. PLAN
+// ───────────────────────────────────────────────────────────────────
+
+/**
+ * Plan the steps one chain run may start now. Nothing is planned without an
+ * approved digest and a file that still hashes to it, so an unapproved or
+ * edited workflow stops the chain. A step is a candidate when it is not
+ * started and every step it needs has completed, and a step with no needs is
+ * therefore a candidate whenever it is not started, which is how a second root
+ * step joins a chain run. The first CHAIN_STEP_CAP started steps leave the
+ * rest of the candidates capped.
+ *
+ * @param input - The workflow, the two digests and the progress of the chain run.
+ * @returns The steps to queue, the capped steps, or a named refusal.
+ */
+export function planChain(input: ChainPlanInput): ChainPlan {
+  if (input.approvedDigest === null) return { ok: false, reason: 'chain-unapproved' };
+  if (input.fileDigest === null || input.fileDigest !== input.approvedDigest) {
+    return { ok: false, reason: 'chain-hash-drift' };
+  }
+
+  const started = new Set(input.progress.started);
+  const completed = new Set(input.progress.completed);
+  const candidates = input.workflow.steps.filter(
+    (step) => !started.has(step.id) && step.needs.every((name) => completed.has(name)),
+  );
+
+  const room = Math.max(0, CHAIN_STEP_CAP - input.progress.started.length);
+  return { ok: true, ready: candidates.slice(0, room), capped: candidates.slice(room) };
+}

@@ -69,7 +69,18 @@ The drain follows a chain the operator approved, under a stored hash, a step cap
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. Z4 fills this section after the build.
+Base: 384f58ee72311c20d31817b734388c1efbc9a53f
+
+The unit opened on 2026-12-01 in its own worktree, cut from `system-skilled-bots` at the base above, which already holds 017, 015, 001 to 008. The Measured Behavior checks still showed the gap there: `ls $RT/lib/chain.ts` failed and `rg -c 'workflow approve' $B` printed nothing. `CHILD_REFUSED_VERBS` sits at line 235 now, not 211, with the same ten verbs. Z4 fills the rest of this section after the build.
+
+### Parked Tasks
+
+| Task | Waits for |
+|------|-----------|
+| T002, the approval store in `installer.ts` and `state-root.ts` | 018.010 merged |
+| T006, the approve verb in `bots.cjs` | The surface set |
+| T007, the contracts and `lib/README.md` | The surface set |
+| Z1 and Z5 | The surface set |
 
 ### Deviations
 

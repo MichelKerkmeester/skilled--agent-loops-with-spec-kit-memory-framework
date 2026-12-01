@@ -43,6 +43,7 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/chain.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
       ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
       ".skilled/bin/bots.cjs",
@@ -90,6 +91,12 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "chain.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/chain.ts",
         "source": "derived"
       },
       {
@@ -193,17 +200,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "An operator has no declared chain for the drain to follow",
     "created_at": "2026-11-29T18:41:05Z",
-    "last_save_at": "2026-11-30T19:02:57.061Z",
+    "last_save_at": "2026-12-01T01:51:52.483Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,13 +215,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8ceecac2d4785af22120618e62d44a83188f07f663090772cc7863cb5e124411",
+    "source_fingerprint": "sha256:2898c4bff309ee0eaad1d990be66304552b48b0e5783cc27b484a85774d15daf",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "9266c3cb45b03f8f9ec278d1902d6d70fccf3fdebc43cbbbd264beca3c0eda4b",
       "plan.md": "7455393c79d64ab639fdc3f2f01d6123e40ea709dbe8dd0442c354f2a5d82f63",
       "tasks.md": "377f5f41daa65e82f8b68a93672b825cb663e3e8742c6df40aff17804414098f",
-      "implementation-summary.md": "55f5c9a38e6791f2a0d7ac30b9e767ea098059b6002232153e09b86684da394a"
+      "implementation-summary.md": "e670d4d9ac4d044e7719f76fccc510aba7d95284201ec1f2b0340babda50884e"
     },
     "last_active_at": null
   }
