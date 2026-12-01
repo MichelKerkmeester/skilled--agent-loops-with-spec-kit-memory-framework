@@ -78,18 +78,39 @@ function wordPattern(entry: string): RegExp {
 
 /**
  * Build the pattern that also finds an inflected form of one entry, so `paying`,
- * `deletes` and `removing` read as the kind their stem names. An entry ending in
- * `e` drops it only before `ing`, and every other form keeps a full ending, so the
- * stem alone, such as `wip` or `eras`, never matches.
+ * `deletes`, `removing`, `transferring`, `notified` and `deletion` read as the
+ * kind their stem names. An entry ending in `e` drops it only before an ending,
+ * and every form keeps a full ending, so the stem alone, such as `wip` or
+ * `eras`, never matches.
  */
 function inflectedPattern(entry: string): RegExp {
   const body = entry.split(' ').map(escapeMetacharacters).join('[ -]');
-  const forms = body.endsWith('e') ? `${body.slice(0, -1)}(?:e(?:s|d)?|ing)` : `${body}(?:s|es|ed|ing)?`;
-  return new RegExp(`(?<![a-z])${forms}(?![a-z])`);
+  const endsInE = body.endsWith('e');
+  const stem = endsInE ? body.slice(0, -1) : body;
+  const forms = [endsInE ? `${stem}(?:e(?:s|d)?|ing)` : `${body}(?:s|es|ed|ing)?`];
+  // A final consonant may double before a past or a participle, as in `transferred` and `transferring`.
+  if (!endsInE && /[bcdfghjklmnpqrstvz]$/.test(body)) forms.push(`${body}${body.slice(-1)}(?:ed|ing)`);
+  // A final `y` turns to `i` before `es` or `ed`, as in `notifies` and `replied`.
+  if (body.endsWith('y')) forms.push(`${body.slice(0, -1)}(?:ies|ied)`);
+  // A noun built on the stem names the same action, as in `deletion`, `removal` and `erasure`.
+  forms.push(`${stem}(?:ion|al|ure|ation)`);
+  return new RegExp(`(?<![a-z])(?:${forms.join('|')})(?![a-z])`);
 }
 
+/**
+ * Forms no ending rule reaches: irregular pasts and a noun whose stem changes.
+ * They count only toward the kinds a question mentions, never toward its class.
+ */
+const MENTION_ONLY_FORMS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number], readonly string[]>>> = {
+  pay: ['paid', 'bought'],
+  send: ['sent'],
+  post: ['publication'],
+};
+
 const MENTION_PATTERNS = new Map<(typeof ACTION_KINDS)[number], readonly RegExp[]>(
-  ACTION_KINDS.map((kind) => [kind, ACTION_WORDS[kind].map(inflectedPattern)] as const),
+  ACTION_KINDS.map(
+    (kind) => [kind, [...ACTION_WORDS[kind].map(inflectedPattern), ...(MENTION_ONLY_FORMS[kind] ?? []).map(wordPattern)]] as const,
+  ),
 );
 
 const ACTION_PATTERNS = new Map<(typeof ACTION_KINDS)[number], readonly RegExp[]>(

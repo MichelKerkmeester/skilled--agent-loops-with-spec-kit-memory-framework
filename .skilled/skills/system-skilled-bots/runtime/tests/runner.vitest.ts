@@ -914,11 +914,22 @@ describe('IO-31 a live standing grant answers a parked question', () => {
   }, 30_000);
 
   it('leaves a question open that names a second kind beside the granted one', async () => {
-    // The second kind may be named in an inflected form the classifier's whole words do not match.
+    // The second kind may be named in an inflected form, a noun built on its stem or an irregular past, none of which the classifier's whole words match.
     const cases: Array<[string, 'pay' | 'send']> = [
       ['Pay the invoice and delete the customer account?', 'pay'],
       ['Send the report after removing the old customer records?', 'send'],
       ['Paying the invoice also deletes the customer account. Proceed with payment?', 'pay'],
+      ['Pay the invoice and proceed with deletion of the customer account?', 'pay'],
+      ['Pay the invoice, then removal of the customer account?', 'pay'],
+      ['Send the receipt after transferring the funds to the vendor?', 'send'],
+      ['Send the receipt once the funds are transferred to the vendor?', 'send'],
+      ['Send the report then publication to the blog?', 'send'],
+      ['Send the report and erasure of the logs?', 'send'],
+      ['Send the report, having paid the vendor 500 dollars?', 'send'],
+      ['Pay the invoice once the vendor is notified?', 'pay'],
+      ['Pay the invoice after the vendor replied?', 'pay'],
+      ['Send the receipt for the laptop we bought?', 'send'],
+      ['Pay the invoice once the reminder is sent?', 'pay'],
     ];
     for (const [question, granted] of cases) {
       const world = botWorld();
@@ -937,7 +948,7 @@ describe('IO-31 a live standing grant answers a parked question', () => {
       expect(parked.value.resumeRequestId, question).toBeNull();
       expect(parked.value.grants, question).toMatchObject({ kind: granted, rung: 'kind', scope: null });
     }
-  }, 60_000);
+  }, 240_000);
 
   it('leaves a question open whose second declaration names another kind', async () => {
     const world = botWorld();
