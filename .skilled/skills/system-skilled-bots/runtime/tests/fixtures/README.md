@@ -25,6 +25,7 @@ fixtures/
 ├── bots/                      # One folder per runner scenario, each with a BOT.md
 ├── channels/                  # Recorded platform replies for the chat transport tests
 ├── channel-setup/             # Recorded provider replies for the channel setup probe
+├── event-intake/              # Webhook bodies and an event bot for the intake tests
 ├── stub-executor/             # claude, codex, opencode and vibe stand-ins
 ├── naming-stub/               # Stand-ins for sk-git's worktree numbering script
 ├── drain-race-driver.cjs

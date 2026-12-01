@@ -13,7 +13,9 @@
 // only through renderEventFields, which renders the fields an allow-list
 // names and drops every other one. An event start's filter is read here too,
 // by eventMatchesStart, so every producer that takes an event uses one rule
-// for which event a start takes.
+// for which event a start takes. The seen marker names the request, its source
+// and when it was enqueued, so a prune can tell a source that signs a timestamp
+// from one that does not.
 
 import { createHash } from 'node:crypto';
 import { isAbsolute } from 'node:path';
@@ -140,7 +142,63 @@ export function requestIdFor(workflowId: string, idempotencyKey: string): string
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 3. BUILD & VALIDATE
+// 3. SEEN MARKER
+// ───────────────────────────────────────────────────────────────────
+
+/** The shape of a request id, the one `requestIdFor` writes. */
+const REQUEST_ID_PATTERN = /^rq-[0-9a-f]{32}$/;
+
+/** A seen marker: the request an event became, that request's source and when it was enqueued. */
+export interface SeenMarker {
+  requestId: string;
+  /** The request's source, or null for a marker in the older one-line form. */
+  source: string | null;
+  /** The request's enqueuedAt, or null for a marker in the older one-line form. */
+  seenAt: string | null;
+}
+
+/**
+ * The text of the seen marker one request writes: one JSON object with
+ * `requestId`, `source` and `seenAt`, then a newline.
+ *
+ * @param request - The request the event became.
+ * @returns The marker text, newline included.
+ */
+export function seenMarkerText(request: Pick<QueuedRequest, 'id' | 'source' | 'enqueuedAt'>): string {
+  return `${JSON.stringify({ requestId: request.id, source: request.source, seenAt: request.enqueuedAt })}\n`;
+}
+
+/**
+ * Read a seen marker's text. A marker in the older form, one request id line,
+ * reads with `source` and `seenAt` null, so a prune never removes it. Returns
+ * null when the text is neither form.
+ *
+ * @param text - The marker text as the file holds it.
+ * @returns The marker, or null when the text is neither form.
+ */
+export function parseSeenMarker(text: string): SeenMarker | null {
+  const trimmed = text.trim();
+  if (REQUEST_ID_PATTERN.test(trimmed)) return { requestId: trimmed, source: null, seenAt: null };
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(trimmed);
+  } catch {
+    return null;
+  }
+  if (!isPlainObject(parsed)) return null;
+  if (Object.keys(parsed).length !== 3) return null;
+  for (const key of ['requestId', 'source', 'seenAt']) {
+    if (!Object.prototype.hasOwnProperty.call(parsed, key)) return null;
+  }
+  const { requestId, source, seenAt } = parsed;
+  if (typeof requestId !== 'string' || !REQUEST_ID_PATTERN.test(requestId)) return null;
+  if (typeof source !== 'string' || !SOURCE_PATTERN.test(source)) return null;
+  if (typeof seenAt !== 'string' || Number.isNaN(Date.parse(seenAt))) return null;
+  return { requestId, source, seenAt };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. BUILD & VALIDATE
 // ───────────────────────────────────────────────────────────────────
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -237,7 +295,7 @@ export function validateRequest(raw: unknown): Result<QueuedRequest> {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. EVENT FIELDS
+// 5. EVENT FIELDS
 // ───────────────────────────────────────────────────────────────────
 
 /** An event's fields as a provider sent them, by name. */
@@ -273,7 +331,7 @@ export function renderEventFields(fields: EventFields, allowList: readonly strin
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 5. EVENT START
+// 6. EVENT START
 // ───────────────────────────────────────────────────────────────────
 
 /** A dotted path into an event: one to eight segments of letters, digits, underscores or hyphens. */

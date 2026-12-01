@@ -18,6 +18,8 @@
       "event intake tasks",
       "event intake acceptance criteria",
       "event intake goal",
+      "event intake decision record",
+      "intake adapter table",
       "event intake implementation summary"
     ],
     "key_topics": [
@@ -31,32 +33,32 @@
       "acceptance",
       "criteria",
       "goal",
-      "implementation",
-      "summary"
+      "decision",
+      "record"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
       ".skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      "lib/README.md",
+      "evidence/review.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts",
-      "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md"
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts"
     ],
     "entities": [
       {
@@ -90,9 +92,21 @@
         "source": "derived"
       },
       {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "event-intake.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts",
         "source": "derived"
       },
       {
@@ -126,6 +140,24 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "event-adapters.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts",
+        "source": "derived"
+      },
+      {
+        "name": "event-intake.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts",
+        "source": "derived"
+      },
+      {
         "name": "request-queue.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
@@ -141,42 +173,6 @@
         "name": "plist-render.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
-        "source": "derived"
-      },
-      {
-        "name": "installer.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
-        "source": "derived"
-      },
-      {
-        "name": "label.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
-        "source": "derived"
-      },
-      {
-        "name": "state-root.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-        "source": "derived"
-      },
-      {
-        "name": "repo-config.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts",
-        "source": "derived"
-      },
-      {
-        "name": "cli-json.md",
-        "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
-        "source": "derived"
-      },
-      {
-        "name": "refusals.md",
-        "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
         "source": "derived"
       },
       {
@@ -202,11 +198,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "An operator has no way to turn a ClickUp, GitHub or Linear event into a bot run",
     "created_at": "2026-11-29T18:41:04Z",
-    "last_save_at": "2026-11-30T19:02:53.631Z",
+    "last_save_at": "2026-12-01T10:47:46.195Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,15 +217,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f8138641fcf11ad9f8628ee53437ee164e71a71d3bbdaa7295cf1631544f0f83",
+    "source_fingerprint": "sha256:a74802f2d3ba7557d4b7871b66e7280bab5636628e6e72a61c6e1d034186e509",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a7f7e290e14e4a3b7b1cd4f99f42267d882bf05736ef1b82da7c324f0195d344",
-      "plan.md": "875a57cf6a3ac51494a34d01e7d98a748a34c1063ffa5b3f946e8f29018dd01a",
-      "tasks.md": "7649ecadf9b16f89ed6641003e6ecbfc47067503eed6b00f517ba08a70429a78",
-      "implementation-summary.md": "1bc6ad703f60a308b18c8c264d95dc67cf47532370bbadbadcf6d192064fa330"
+      "spec.md": "0244a010edb5e879c805000c48744a3832fc11f0be7c1014e4216f51c51ab217",
+      "plan.md": "fe1bcdcd820d277c966c6acce8a0c31c02b77eab8743f771720275d62210f3ab",
+      "tasks.md": "7de023a96c1c02b5fc314f9f1b49983747b79d0c5820d0d91dfe4266751f937f",
+      "decision-record.md": "7f49e838cfeb8f06518b1784fd67fb8cf884056faf6964752fb722c735b64902",
+      "implementation-summary.md": "dfbd5e463950d9b802e340616abe09f650472f125d84d09dd45045c95345b8c7"
     },
     "last_active_at": null
   }

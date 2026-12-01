@@ -28,7 +28,7 @@ last_updated_by: "018-plan-writer"
 | **Testing** | vitest in `.skilled/skills/system-skilled-bots/runtime/tests` |
 
 ### Overview
-The front half of an event-driven run: an operator-side loopback listener that verifies, dedupes, filters and enqueues. The listener binds 127.0.0.1 only, and one adapter row per provider checks the signature over raw bytes and a signed timestamp where the provider sends one. The seen marker is the replay defence where the provider signs no timestamp, and the intake is never a bot, so `intake` joins `CHILD_REFUSED_VERBS` and a duplicate, a filtered event or a paused bot is answered 2xx.
+The front half of an event-driven run: an operator-side loopback listener that verifies, dedupes, filters and enqueues. The listener binds 127.0.0.1 only, and one adapter row per provider checks the signature over raw bytes and a signed timestamp where the provider sends one. The seen marker is ClickUp's replay defence, because its event name and id come from the signed body. GitHub's seen marker stops an honest redelivery and nothing more, and Linear's signed timestamp bounds its replay window (D4). The intake is never a bot, so `intake` joins `CHILD_REFUSED_VERBS` and a duplicate, a filtered event or a paused bot is answered 2xx.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -81,7 +81,7 @@ Loopback listener with adapter table
 - **`specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md`**: `intake-timestamp-stale` (REQ-002).
 
 ### Data Flow
-An event arrives on the loopback listener in `event-intake.ts`, which binds 127.0.0.1 only (D1) and answers `GET /healthz` with 200 (D8). `event-adapters.ts` supplies the provider row, so the signature is checked over raw bytes and a signed timestamp is checked against its tolerance, 60 seconds for Linear (D3, D4). `request-record.ts` builds the domain-event key, `<webhook_id>:<history_item_id>` for ClickUp, and the seen marker is the replay defence where the provider signs no timestamp (D5, D4). A duplicate, a filtered event or a paused bot is answered 2xx and starts nothing (D6), prompt text goes through `renderEventFields` and the untrusted label (D7) and a prune removes only markers of sources that sign a timestamp, older than `retention.seenMarkerDays` (D9).
+An event arrives on the loopback listener in `event-intake.ts`, which binds 127.0.0.1 only (D1) and answers `GET /healthz` with 200 (D8). `event-adapters.ts` supplies the provider row, so the signature is checked over raw bytes and a signed timestamp is checked against its tolerance, 60 seconds for Linear (D3, D4). `request-record.ts` builds the domain-event key, `<webhook_id>:<history_item_id>` for ClickUp, and the seen marker is ClickUp's replay defence, since GitHub's and Linear's delivery id and event name are unsigned headers (D5, D4). A duplicate, a filtered event or a paused bot is answered 2xx and starts nothing (D6), prompt text goes through `renderEventFields` and the untrusted label (D7) and a prune removes only markers of sources that sign a timestamp, older than `retention.seenMarkerDays` (D9).
 <!-- /ANCHOR:architecture -->
 
 ---

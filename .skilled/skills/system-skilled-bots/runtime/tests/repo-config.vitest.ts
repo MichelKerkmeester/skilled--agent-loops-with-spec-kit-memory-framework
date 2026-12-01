@@ -42,6 +42,7 @@ describe('readRepoConfig', () => {
           runFoldersPerBot: 200,
           skippedSlotsPerSummary: 100,
           closedNeedsYouPerIdentity: 200,
+          seenMarkerDays: null,
         },
         fatigueThreshold: 10,
       },
@@ -62,6 +63,7 @@ describe('readRepoConfig', () => {
         runFoldersPerBot: 20,
         skippedSlotsPerSummary: 10,
         closedNeedsYouPerIdentity: 5,
+        seenMarkerDays: 30,
       },
       fatigueThreshold: 4,
     };
@@ -176,5 +178,28 @@ describe('IO-21 fatigueThreshold key', () => {
     expect(reason({ fatigueThreshold: -1 })).toBe('fatigueThreshold-invalid');
     expect(reason({ fatigueThreshold: 2.5 })).toBe('fatigueThreshold-invalid');
     expect(reason({ fatigueThreshold: '3' })).toBe('fatigueThreshold-invalid');
+  });
+});
+
+describe('WF-18 retention.seenMarkerDays key', () => {
+  it('defaults to null, which keeps every seen marker', () => {
+    const result = readRepoConfig(tempDir());
+    expect(result.ok && result.value.retention.seenMarkerDays).toBeNull();
+  });
+
+  it('reads a positive whole number of days and keeps the other retention defaults', () => {
+    const root = tempDir();
+    writeConfig(root, { retention: { seenMarkerDays: 30 } });
+    const result = readRepoConfig(root);
+    expect(result.ok && result.value.retention.seenMarkerDays).toBe(30);
+    expect(result.ok && result.value.retention.indexRowsPerIdentity).toBe(1000);
+  });
+
+  it('refuses a value that is not a positive whole number', () => {
+    expect(reason({ retention: { seenMarkerDays: 0 } })).toBe('retention.seenMarkerDays-invalid');
+    expect(reason({ retention: { seenMarkerDays: -1 } })).toBe('retention.seenMarkerDays-invalid');
+    expect(reason({ retention: { seenMarkerDays: 1.5 } })).toBe('retention.seenMarkerDays-invalid');
+    expect(reason({ retention: { seenMarkerDays: '30' } })).toBe('retention.seenMarkerDays-invalid');
+    expect(reason({ retention: { seenMarkerDays: null } })).toBe('retention.seenMarkerDays-invalid');
   });
 });

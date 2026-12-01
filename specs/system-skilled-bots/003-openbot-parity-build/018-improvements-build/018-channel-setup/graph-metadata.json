@@ -207,7 +207,7 @@
     ],
     "causal_summary": "An operator has no one command that takes a channel from nothing to a linked chat, so the verb, the setup record and the resume are missing",
     "created_at": "2026-11-29T19:53:05Z",
-    "last_save_at": "2026-12-01T06:53:25.898Z",
+    "last_save_at": "2026-12-01T10:49:44.922Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,7 +219,7 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:6b10ca0cac1b28487af5e7e015de13e806e69acfa43fa73cd8a9f328a1a53b9e",
+    "source_fingerprint": "sha256:78bc4295e785a020e6b2f9264da980774d256271592c1c88c4a974ac79b7182a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "9585709fd54ec86d7fe07a3326fb61d3b2445def837aa0c29908e1f8ca4ebe08",
