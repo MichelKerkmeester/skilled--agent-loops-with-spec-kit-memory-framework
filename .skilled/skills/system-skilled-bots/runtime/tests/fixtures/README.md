@@ -12,7 +12,7 @@ trigger_phrases:
 
 ## 1. OVERVIEW
 
-This folder holds the inputs and stand-ins the runtime suites share. Loose `.md` files are single BOT.md definitions for the parser tests. The `bots/` folder is a ready-made bots folder the runner tests copy into temp checkouts. The stubs replace every binary a run would otherwise reach: the executors, `osascript` and sk-git's worktree numbering script. The `channels/` folder holds recorded chat platform replies for the transport tests.
+This folder holds the inputs and stand-ins the runtime suites share. Loose `.md` files are single BOT.md definitions for the parser tests. The `bots/` folder is a ready-made bots folder the runner tests copy into temp checkouts. The stubs replace every binary a run would otherwise reach: the executors, `osascript` and sk-git's worktree numbering script. The `channels/` folder holds recorded chat platform replies for the transport tests. The `channel-setup/` folder holds the recorded provider replies the channel setup probe tests replay.
 
 Nothing here is a production entry point. Each consumer suite owns the assertion that gives a fixture meaning, and every fixture runs inside a temp world, never against this checkout.
 
