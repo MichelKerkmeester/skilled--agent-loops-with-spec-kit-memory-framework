@@ -6,15 +6,21 @@
 // reads and the bar that keeps it out of a bot run.
 
 import { spawnSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { INTAKE_PROVIDERS } from '../lib/event-adapters.js';
 import { DEFAULT_INTAKE_PORT } from '../lib/event-intake.js';
+import { installSchedule } from '../lib/installer.js';
 import { setSecret } from '../lib/secrets.js';
+import { installFile } from '../lib/state-root.js';
 import { CHANNEL_BOTS_CLI, runBots, temporaryStateRoot } from './channel-support.js';
-import { cleanupTemp } from './support.js';
+import { cleanupTemp, tempDir, tempSkilledTree } from './support.js';
+
+import type { InstallerSeams } from '../lib/installer.js';
 
 /**
  * The intake verb body, loaded once from the CLI.
@@ -53,6 +59,22 @@ async function listeningPort(read: () => string): Promise<number> {
     if (Date.now() > deadline) throw new Error(`no listening line in: ${read()}`);
     await new Promise((resolve) => setTimeout(resolve, 50));
   }
+}
+
+/**
+ * Give a checkout the runner and the installed runtime an install preflight
+ * looks for.
+ *
+ * The preflight resolves the runner from the checkout and refuses when the
+ * runtime beside it holds no dependencies, so both are written before any
+ * install runs.
+ */
+function addRunnerTree(checkoutRoot: string): void {
+  mkdirSync(join(checkoutRoot, '.skilled', 'bin'), { recursive: true });
+  writeFileSync(join(checkoutRoot, '.skilled', 'bin', 'bots.cjs'), '// runner stand-in\n');
+  const tsx = join(checkoutRoot, '.skilled', 'skills', 'system-skilled-bots', 'runtime', 'node_modules', 'tsx');
+  mkdirSync(tsx, { recursive: true });
+  writeFileSync(join(tsx, 'package.json'), '{}');
 }
 
 describe('WF-09 bots intake listen', () => {
@@ -121,6 +143,46 @@ describe('WF-09 bots intake listen', () => {
       expect(run.stderr).toContain('bots: intake-port-invalid: --port is taken only by schedule install intake:<provider>');
     }
   });
+
+  it("hands --port to the installer and exits 4 when another repository's intake job holds it", () => {
+    const world = temporaryStateRoot();
+    addRunnerTree(world.checkoutRoot);
+    const skilledTree = tempSkilledTree(true);
+
+    // Two other repositories hold a port: one the typed 47904, one the default 47800, so a CLI that
+    // dropped --port is refused as well.
+    const github = installFile(world.stateRoot, 'other/repo', 'intake.github');
+    mkdirSync(dirname(github), { recursive: true });
+    writeFileSync(github, JSON.stringify({ schemaVersion: 1, agent: 'intake', botId: 'intake:github', identity: 'other/repo', port: 47904 }));
+    const linear = installFile(world.stateRoot, 'third/repo', 'intake.linear');
+    mkdirSync(dirname(linear), { recursive: true });
+    writeFileSync(linear, JSON.stringify({ schemaVersion: 1, agent: 'intake', botId: 'intake:linear', identity: 'third/repo' }));
+
+    // The guard: the in-process installer, on fake seams, must refuse both a typed 47904 and no port
+    // on this world before the CLI is spawned, so the CLI can never reach a scheduler.
+    const seams: Partial<InstallerSeams> = {
+      agentsDir: tempDir('bots-agents-'),
+      accountHome: tempDir('bots-account-'),
+      domain: 'gui/501',
+      launchctl: () => {
+        throw new Error('the guard reached a scheduler');
+      },
+      plutil: () => {
+        throw new Error('the guard reached plutil');
+      },
+      checker: () => ({ exitCode: 0, lines: ['PASS: stub: checker stubbed'] }),
+    };
+    const input = { checkoutRoot: world.checkoutRoot, skilledTree, botId: 'intake:clickup', env: world.env, seams };
+    const typed = installSchedule({ ...input, port: 47904 });
+    expect(typed).toMatchObject({ ok: false, reason: 'intake-port-taken' });
+    const bare = installSchedule(input);
+    expect(bare).toMatchObject({ ok: false, reason: 'intake-port-taken' });
+
+    const run = runBots(world, ['schedule', 'install', 'intake:clickup', '--port', '47904', '--skilled-tree', skilledTree]);
+    expect(run.status).toBe(4);
+    expect(run.stderr).toContain('bots: intake-port-taken');
+    expect(run.stderr).toContain('other/repo intake:github');
+  }, 120_000);
 
   it('listens on loopback under the default secret name and stops when aborted', async () => {
     const world = temporaryStateRoot();

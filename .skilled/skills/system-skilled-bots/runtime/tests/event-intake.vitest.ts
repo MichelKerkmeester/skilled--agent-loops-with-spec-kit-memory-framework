@@ -674,6 +674,17 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
     expect(taken.detail).toContain(`${IDENTITY} intake:clickup`);
     expect(readInstallRecord(w.stateRoot, IDENTITY, 'intake:linear')).toBeNull();
 
+    // A record with no port holds the default, so a default install clashes with it.
+    const ownFile = installFile(w.stateRoot, IDENTITY, 'intake.clickup');
+    const stripped = JSON.parse(readFileSync(ownFile, 'utf8')) as Record<string, unknown>;
+    delete stripped.port;
+    writeFileSync(ownFile, JSON.stringify(stripped));
+    const fallback = installSchedule(w.input('intake:linear'));
+    expect(fallback.ok).toBe(false);
+    if (fallback.ok) throw new Error('a default install took the port a record with no port holds');
+    expect(fallback.reason).toBe('intake-port-taken');
+    expect(fallback.detail).toContain(`port 47800 is held by ${IDENTITY} intake:clickup`);
+
     // Two repositories under one state root share the machine's ports, so another identity's record counts too.
     const file = installFile(w.stateRoot, 'other/repo', 'intake.github');
     mkdirSync(dirname(file), { recursive: true });
@@ -697,7 +708,7 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
 
   it('refuses an out-of-range port and a port on a job that is not an intake, writing nothing', () => {
     const w = intakeInstallWorld();
-    for (const port of [80, 65536, 1.5]) {
+    for (const port of [80, 65536, 47900.5]) {
       const result = installSchedule({ ...w.input('intake:clickup'), port });
       expect(result.ok).toBe(false);
       if (result.ok) throw new Error(`an intake job took the port ${port}`);
@@ -709,6 +720,24 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
     expect(misplaced.ok).toBe(false);
     if (misplaced.ok) throw new Error('a drain job took a port');
     expect(misplaced.reason).toBe('intake-port-invalid');
+  });
+
+  it('refuses a plain reinstall over a recorded port out of range and leaves the job file alone', () => {
+    const w = intakeInstallWorld();
+    const first = installSchedule({ ...w.input('intake:clickup'), port: 47906 });
+    if (!first.ok) throw new Error(`${first.reason}: ${first.detail ?? ''}`);
+    const plistPath = first.value.plistPaths[0] as string;
+    const before = readFileSync(plistPath, 'utf8');
+    // A recorded port is data a hand edit can break, so it is checked like a typed one.
+    const ownFile = installFile(w.stateRoot, IDENTITY, 'intake.clickup');
+    const tampered = JSON.parse(readFileSync(ownFile, 'utf8')) as Record<string, unknown>;
+    tampered.port = 80;
+    writeFileSync(ownFile, JSON.stringify(tampered));
+    const again = installSchedule(w.input('intake:clickup'));
+    expect(again.ok).toBe(false);
+    if (again.ok) throw new Error('a plain reinstall took a recorded port out of range');
+    expect(again.reason).toBe('intake-port-invalid');
+    expect(readFileSync(plistPath, 'utf8')).toBe(before);
   });
 
   it('parses the intake label back to its provider and refuses a provider the intake does not serve', () => {
