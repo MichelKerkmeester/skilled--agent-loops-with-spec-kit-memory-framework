@@ -10,7 +10,7 @@
 
 import { chmodSync, mkdirSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -100,6 +100,7 @@ interface Bootstrap {
   bootstrapReport(options: ReportOptions): Report;
   consentLines(report: Report): string[];
   satisfiesRange(range: string, version: string): boolean | null;
+  findOnPath(name: string, env: NodeJS.ProcessEnv): string | null;
 }
 
 /** The CLI's own answer rule, so a case proves the yes a setup run waits for is the shipped one. */
@@ -109,7 +110,7 @@ interface Cli {
 
 const BOOTSTRAP = join(import.meta.dirname, '..', '..', 'scripts', 'setup-bootstrap.cjs');
 
-const { stageOne, bootstrapReport, consentLines, satisfiesRange } = createRequire(import.meta.url)(BOOTSTRAP) as Bootstrap;
+const { stageOne, bootstrapReport, consentLines, satisfiesRange, findOnPath } = createRequire(import.meta.url)(BOOTSTRAP) as Bootstrap;
 const { confirmChange } = createRequire(import.meta.url)(BOTS_CLI) as Cli;
 
 /** The Node range the fixture manifest states, the same one the runtime ships. */
@@ -307,6 +308,89 @@ describe('FS-02 missing deps reports both npm ci commands', () => {
     expect(printed).toContain(`npm ci --prefix ${bots}`);
     expect(s.err.join('')).toContain(NEEDS_TTY_LINE);
   });
+
+  it('setup mode refuses a node outside the engines range before any npm call', async () => {
+    const tree = fixtureTree();
+    const bin = binWithNpm();
+    const s = streams();
+    const run = vi.fn(() => ({ status: 0 }));
+    const confirm = vi.fn(() => true);
+    const result = await stageOne({
+      mode: 'setup',
+      json: false,
+      tty: true,
+      skilledTree: tree,
+      checkoutRoot: tree,
+      env: { PATH: bin },
+      io: { ...s.io, confirm },
+      seams: { nodeVersion: '1.0.0', resolve: missing, run },
+    });
+    expect(result).toEqual({ proceed: false, exit: 1 });
+    expect(s.err.join('')).toContain('bots: setup-step-failed: node');
+    // A version outside the range fails before the install, so no prompt and no npm run may happen.
+    expect(run).not.toHaveBeenCalled();
+    expect(confirm).not.toHaveBeenCalled();
+  });
+
+  it('remove mode with missing deps fails the deps step and runs nothing', async () => {
+    const tree = fixtureTree();
+    const bin = binWithNpm();
+    const s = streams();
+    const run = vi.fn(() => ({ status: 0 }));
+    const result = await stageOne({
+      mode: 'remove',
+      json: false,
+      tty: true,
+      skilledTree: tree,
+      checkoutRoot: tree,
+      env: { PATH: bin },
+      io: { ...s.io, confirm: () => true },
+      seams: { nodeVersion: GOOD_NODE, resolve: missing, run },
+    });
+    expect(result).toEqual({ proceed: false, exit: 1 });
+    expect(s.err.join('')).toContain('bots: setup-step-failed: deps');
+    // Remove reverses what setup did, so a tree without deps has nothing to undo and must not install.
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it('ready needs tsx in both runtime roots', () => {
+    const tree = fixtureTree();
+    const bin = binWithNpm();
+    const deepLoop = join(tree, '.skilled', 'skills', 'system-deep-loop', 'runtime');
+    const bots = join(tree, '.skilled', 'skills', 'system-skilled-bots', 'runtime');
+    const onlyBots = bootstrapReport({
+      skilledTree: tree,
+      checkoutRoot: tree,
+      env: { PATH: bin },
+      nodeVersion: GOOD_NODE,
+      resolve: (_request, options) => {
+        if (options.paths[0].endsWith(bots)) return '/x';
+        return missing();
+      },
+    });
+    expect(onlyBots.ready).toBe(false);
+    expect(onlyBots.roots[0].tsx).toBe(false);
+    expect(onlyBots.roots[1].tsx).toBe(true);
+    // The mirror case, because the bots runtime imports deep-loop modules and one root alone is not enough.
+    const onlyDeepLoop = bootstrapReport({
+      skilledTree: tree,
+      checkoutRoot: tree,
+      env: { PATH: bin },
+      nodeVersion: GOOD_NODE,
+      resolve: (_request, options) => {
+        if (options.paths[0].endsWith(deepLoop)) return '/x';
+        return missing();
+      },
+    });
+    expect(onlyDeepLoop.ready).toBe(false);
+  });
+
+  it('relative PATH folders are skipped', () => {
+    const bin = binWithNpm();
+    // A relative folder could name a file inside the checkout, so the lookup refuses it.
+    expect(findOnPath('npm', { PATH: relative(process.cwd(), bin) })).toBeNull();
+    expect(findOnPath('npm', { PATH: bin })).toBe(join(bin, 'npm'));
+  });
 });
 
 // ───────────────────────────────────────────────────────────────────
@@ -448,5 +532,29 @@ describe('FS-02 consent runs both npm ci calls only after yes', () => {
     expect(result).toEqual({ proceed: false, exit: 1 });
     expect(calls).toHaveLength(1);
     expect(s.err.join('')).toContain('bots: setup-step-failed: deps');
+  });
+
+  it('a run whose npm ci leaves tsx missing fails after the recheck', async () => {
+    const tree = fixtureTree();
+    const bin = binWithNpm();
+    const s = streams();
+    const run = vi.fn(() => ({ status: 0 }));
+    const result = await stageOne({
+      mode: 'setup',
+      json: false,
+      tty: true,
+      skilledTree: tree,
+      checkoutRoot: tree,
+      env: { PATH: bin },
+      io: {
+        ...s.io,
+        confirm: (commands) => confirmChange(commands, { stdout: SINK, stderr: SINK, readLine: () => 'yes' }),
+      },
+      seams: { nodeVersion: GOOD_NODE, resolve: missing, run },
+    });
+    expect(result).toEqual({ proceed: false, exit: 1 });
+    expect(s.err.join('')).toContain('tsx still does not resolve after npm ci');
+    // Both installs ran, so the failure names the recheck rather than a command that never ran.
+    expect(run).toHaveBeenCalledTimes(2);
   });
 });
