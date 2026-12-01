@@ -18,7 +18,7 @@ use ratatui::Terminal;
 use crate::cli::Program;
 use crate::data::{ChatWorker, ThreadGuard, Worker};
 use crate::event::EventSource;
-use crate::state::{Effect, Msg, State};
+use crate::state::{Effect, Msg, Source, State, StatusLine};
 use crate::Options;
 
 // ───────────────────────────────────────────────────────────────────
@@ -124,14 +124,21 @@ impl<'t, B: Backend> App<'t, B> {
                     let _ = self.terminal.clear();
                 }
                 // The modes are off across the stop, so the terminal is cleared and the tab read
-                // again once the shell hands it back.
+                // again once the shell hands it back. A screen with no shell to stop to says so
+                // and keeps drawing, because nothing would continue a screen that stopped itself.
                 Effect::Suspend => {
-                    crate::terminal::suspend();
-                    let _ = self.terminal.clear();
-                    for effect in crate::state::refresh(&mut self.state) {
-                        if let Some(worker) = &self.worker {
-                            worker.submit(&effect);
+                    if crate::terminal::suspend() {
+                        let _ = self.terminal.clear();
+                        for effect in crate::state::refresh(&mut self.state) {
+                            if let Some(worker) = &self.worker {
+                                worker.submit(&effect);
+                            }
                         }
+                    } else {
+                        self.state.last_error = Some(StatusLine {
+                            source: Source::Shell,
+                            text: "Ctrl+Z: no shell to suspend to".to_string(),
+                        });
                     }
                 }
                 Effect::Fetch { .. }

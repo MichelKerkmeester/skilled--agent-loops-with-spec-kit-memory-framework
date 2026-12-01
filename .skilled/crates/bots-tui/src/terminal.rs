@@ -205,32 +205,33 @@ impl Drop for Guard {
     }
 }
 
-/// Stops the screen so the shell takes the terminal, and turns the modes on again on return.
+/// Stops the whole process group so the shell that started the screen takes the terminal back,
+/// and turns the modes on again on return. Reports whether it stopped anything.
 ///
-/// The kernel drops `SIGTSTP` for a process group with no parent in the session, which is the case
-/// when the screen leads its own session, so such a group is stopped with `SIGSTOP` and every other
-/// group with `SIGTSTP`. A screen that installed no guard holds no mode to turn off, so it stops
-/// nothing and a test without a terminal stays up.
-pub fn suspend() {
+/// The signal goes to the group rather than to this process, so a parent that started the screen,
+/// such as the node launcher, stops with it and the shell gets the terminal back. The write
+/// children lead their own groups, so they keep running. A screen whose group leads its own
+/// session has no shell holding job control over it and the kernel would drop the stop, so such
+/// a screen stops nothing and leaves every mode on. A screen that installed no guard holds no
+/// mode to turn off, so it stops nothing either and a test without a terminal stays up.
+pub fn suspend() -> bool {
     let active = match ACTIVE.lock() {
         Ok(active) => active,
         Err(poisoned) => poisoned.into_inner(),
     };
     let Some((modes, _)) = active.as_ref() else {
-        return;
+        return false;
     };
-    leave_all(modes.as_ref());
     // SAFETY: both calls take no pointer and read this process's own session and group ids only.
-    let leads_session = unsafe { libc::getsid(0) == libc::getpgrp() };
-    let signal = if leads_session {
-        libc::SIGSTOP
-    } else {
-        libc::SIGTSTP
-    };
-    // SAFETY: `raise` sends this signal to this process, which installs no handler for a stop
-    // signal, so the default action stops it until the shell continues it.
+    let orphaned = unsafe { libc::getsid(0) == libc::getpgrp() };
+    if orphaned {
+        return false;
+    }
+    leave_all(modes.as_ref());
+    // SAFETY: a group id of 0 names this process's own group, which installs no handler for a
+    // stop signal, so the default action stops every member until the shell continues it.
     unsafe {
-        libc::raise(signal);
+        libc::kill(0, libc::SIGTSTP);
     }
     // The shell may have changed the modes while the screen was stopped, so every mode is set
     // again in the order the guard installs them, and one failure cannot skip the rest.
@@ -243,6 +244,7 @@ pub fn suspend() {
     ] {
         let _ = modes.set(mode, true);
     }
+    true
 }
 
 /// Records the signal number and returns. It writes nothing to the terminal, because a handler

@@ -454,32 +454,6 @@ fn answer_cursor_requests(
     })
 }
 
-/// Waits until the child is stopped by a signal, and returns the status it was stopped with.
-///
-/// Every wait here asks without blocking, so the child is left for the spawned guard to reap.
-fn wait_stopped(pid: libc::pid_t, limit: Duration) -> libc::c_int {
-    let started = Instant::now();
-    loop {
-        let mut status = 0;
-        // SAFETY: `status` is a live integer and `pid` is the child this test spawned, so the call
-        // writes only into `status`.
-        let waited = unsafe { libc::waitpid(pid, &mut status, libc::WUNTRACED | libc::WNOHANG) };
-        assert!(
-            waited >= 0,
-            "waiting for the screen failed: {}",
-            std::io::Error::last_os_error()
-        );
-        if waited == pid && libc::WIFSTOPPED(status) {
-            return status;
-        }
-        assert!(
-            started.elapsed() < limit,
-            "the screen was never stopped within {limit:?}"
-        );
-        std::thread::sleep(POLL);
-    }
-}
-
 /// The open items the fixture's inbox payload lists, which is the count the title names.
 fn fixture_open_items() -> usize {
     let text = std::fs::read_to_string(INBOX).expect("the fixture inbox payload is readable");
@@ -544,6 +518,147 @@ fn start_screen(dir: &Path) -> Screen {
         output,
         reader,
     }
+}
+
+/// Starts an interactive shell on a pseudo-terminal over the same fixture the screen reads.
+///
+/// The shell holds job control over the terminal, so a screen it starts as a job is a child the
+/// shell can stop and continue, which is the only way a `Ctrl+Z` press reaches a shell. The temp
+/// folder, the shim, the pseudo-terminal and the reader thread are set up here, so a test only
+/// types a command line and reads the bytes.
+fn start_shell(dir: &Path) -> Screen {
+    let tree = dir.join("tree");
+    let repo = dir.join("repo");
+    std::fs::create_dir_all(&repo).expect("the repo folder is created");
+    let log = dir.join("argv.log");
+    write_shim(&tree.join(".skilled/bin/bots.cjs"), &log);
+
+    let (master, slave) = open_pty();
+    set_size(slave);
+
+    let mut command = Command::new("bash");
+    command.arg("--norc");
+    command.arg("--noprofile");
+    command.arg("-i");
+    // The environment is cleared and then filled with the few values the shell needs, so a job it
+    // starts finds the tools on disk, writes its history under the temp folder and draws on the
+    // pseudo-terminal rather than on whatever the machine's own settings name.
+    command.env_clear();
+    command.env("PATH", std::env::var("PATH").unwrap_or_default());
+    command.env("HOME", dir);
+    command.env("TERM", "xterm-256color");
+    command.env("PS1", "$ ");
+    command.stdin(slave_stdio(slave));
+    command.stdout(slave_stdio(slave));
+    command.stderr(slave_stdio(slave));
+    // SAFETY: the closure runs in the child between `fork` and `exec`, and it only makes the
+    // two async-signal-safe calls that give the child the slave as its controlling terminal.
+    unsafe {
+        command.pre_exec(|| {
+            if libc::setsid() < 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            if libc::ioctl(0, libc::TIOCSCTTY as _, 0) < 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            Ok(())
+        });
+    }
+    let child = command.spawn().expect("the shell starts");
+    let running = Running { child };
+    // SAFETY: `slave` is the parent's own copy and the child holds its own duplicates, so
+    // closing it here only lets the master read end when the child exits.
+    unsafe {
+        libc::close(slave);
+    }
+
+    let output = Arc::new(Mutex::new(Vec::new()));
+    let reader = start_reader(master, Arc::clone(&output));
+    // SAFETY: `master` is the descriptor `open_pty` returned and the writer is its only owner.
+    let keys = unsafe { File::from_raw_fd(master) };
+    Screen {
+        running,
+        keys,
+        output,
+        reader,
+    }
+}
+
+/// Types `line` at a fresh shell's prompt and presses Ctrl+Z, then proves the job it starts stops,
+/// leaves the alternate screen and is named stopped by the shell.
+///
+/// A `fg` after that must draw the frame whole again, and the presses that follow must leave the
+/// screen with the shell's prompt written once more.
+fn suspend_the_job_and_continue_it(dir: &Path, line: &str) {
+    let mut session = start_shell(dir);
+    let stop = Arc::new(AtomicBool::new(false));
+    let answering = answer_cursor_requests(
+        &session.output,
+        &session.keys,
+        &stop,
+        Duration::from_secs(120),
+    );
+
+    // The prompt is the shell's own first write, so waiting for it proves the shell reads a
+    // command line before the typed line reaches it.
+    wait_bytes(&session.output, 0, b"$ ", Duration::from_secs(15));
+    press(&mut session.keys, line.as_bytes());
+
+    // The banner's count comes from the inbox read, so waiting for it proves the first frame
+    // landed.
+    wait_screen(&session.output, "pending approval", Duration::from_secs(15));
+
+    let pressed = written(&session.output);
+    press(&mut session.keys, &[0x1a]);
+    let left = wait_bytes(
+        &session.output,
+        pressed,
+        b"\x1b[?1049l",
+        Duration::from_secs(5),
+    );
+    assert!(
+        find(&left, b"\x1b[?1049l").is_some(),
+        "the stopped screen never left the alternate screen"
+    );
+    // The shell names the job it stopped, so the word proves the press reached the job control a
+    // shell holds and not only the screen's own process.
+    wait_bytes(&session.output, pressed, b"Stopped", Duration::from_secs(5));
+
+    let continued = written(&session.output);
+    press(&mut session.keys, b"fg\n");
+    let redrawn = wait_frame_after(
+        &session.output,
+        continued,
+        "pending approval",
+        Duration::from_secs(10),
+    );
+    assert!(
+        find(&redrawn, b"\x1b[?1049h").is_some(),
+        "the continued screen never took the alternate screen again. Wrote:\n{}",
+        String::from_utf8_lossy(&redrawn)
+    );
+
+    // The first press draws the exit hint, and the second one leaves.
+    let exiting = written(&session.output);
+    press(&mut session.keys, b"\x04");
+    std::thread::sleep(Duration::from_millis(200));
+    press(&mut session.keys, b"\x04");
+    // The shell draws its prompt once the job ends, so a prompt after the presses proves the
+    // terminal came back to the shell rather than leaving it with a screen that is gone.
+    wait_bytes(&session.output, exiting, b"$ ", Duration::from_secs(10));
+    press(&mut session.keys, b"exit\n");
+
+    let started = Instant::now();
+    while !session.reader.is_finished() {
+        assert!(
+            started.elapsed() < Duration::from_secs(10),
+            "the shell did not exit after the exit line"
+        );
+        std::thread::sleep(POLL);
+    }
+    let _ = session.reader.join();
+    stop.store(true, Ordering::SeqCst);
+    let _ = answering.join();
 }
 
 /// Proves the built binary answers one inbox item when it runs on a real terminal.
@@ -710,11 +825,66 @@ fn ui_16_the_title_names_the_waiting_count_and_exit_restores_it() {
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
-/// Proves Ctrl+Z stops the screen, leaves the alternate screen and draws the tab whole again on a
-/// continue.
+/// Proves Ctrl+Z hands the terminal back: a screen running as a job of an interactive shell stops
+/// through the shell's own job control, leaves the alternate screen and draws the tab whole again
+/// on a continue.
 #[test]
 fn ui_32_ctrl_z_stops_the_screen_and_a_continue_redraws_it() {
     let dir = std::env::temp_dir().join(format!("bots-tui-pty-suspend-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let repo = dir.join("repo");
+    let tree = dir.join("tree");
+    let line = format!(
+        "'{}' --repo '{}' --skilled-tree '{}'\n",
+        env!("CARGO_BIN_EXE_bots-ui"),
+        repo.display(),
+        tree.display(),
+    );
+    suspend_the_job_and_continue_it(&dir, &line);
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Proves Ctrl+Z stops the screen's whole process group, so a launcher parent that shares the
+/// group stops with it and the shell gets the terminal back.
+///
+/// A parent in the screen's group stands in for the node launcher. The typed line runs the screen
+/// under `sh -c` and its trailing `:` keeps `sh` from replacing itself with the screen, so `sh`
+/// stays that parent in the same group.
+#[test]
+fn ui_32_ctrl_z_stops_a_launcher_parent_with_the_screen() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-launcher-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let repo = dir.join("repo");
+    let tree = dir.join("tree");
+    let screen = format!(
+        "'{}' --repo '{}' --skilled-tree '{}'",
+        env!("CARGO_BIN_EXE_bots-ui"),
+        repo.display(),
+        tree.display(),
+    );
+    // The outer quotes are single, so every quote the screen's own line holds is closed, escaped
+    // and opened again, and `sh` reads back the same command line.
+    let quoted = screen.replace('\'', r"'\''");
+    let line = format!("sh -c '{quoted}; :'\n");
+    suspend_the_job_and_continue_it(&dir, &line);
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Proves a screen that leads its own session keeps running after Ctrl+Z, because no shell holds
+/// job control over it and a stop nothing could continue would freeze the screen.
+#[test]
+fn ui_32_an_orphaned_screen_keeps_running_after_ctrl_z() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-orphan-{}", std::process::id()));
     if dir.exists() {
         std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
     }
@@ -727,46 +897,28 @@ fn ui_32_ctrl_z_stops_the_screen_and_a_continue_redraws_it() {
         &session.output,
         &session.keys,
         &stop,
-        Duration::from_secs(30),
+        Duration::from_secs(60),
     );
 
     // The banner's count comes from the inbox read, so waiting for it proves the first frame
     // landed.
     wait_screen(&session.output, "pending approval", Duration::from_secs(15));
-
-    let pressed = written(&session.output);
     press(&mut session.keys, &[0x1a]);
-    let stopped = wait_stopped(pid, Duration::from_secs(5));
-    assert!(
-        libc::WIFSTOPPED(stopped),
-        "Ctrl+Z left the screen running, status {stopped}"
-    );
-    let left = wait_bytes(
+    // The status row carries the screen's own word that it found no shell to stop to, so waiting
+    // for it proves the press was handled before the process is inspected.
+    wait_screen(
         &session.output,
-        pressed,
-        b"\x1b[?1049l",
-        Duration::from_secs(5),
-    );
-    assert!(
-        find(&left, b"\x1b[?1049l").is_some(),
-        "the stopped screen never left the alternate screen"
-    );
-
-    let continued = written(&session.output);
-    // SAFETY: `pid` is the child this test spawned and `SIGCONT` only resumes it.
-    unsafe {
-        libc::kill(pid, libc::SIGCONT);
-    }
-    let redrawn = wait_frame_after(
-        &session.output,
-        continued,
-        "pending approval",
+        "no shell to suspend to",
         Duration::from_secs(10),
     );
-    assert!(
-        find(&redrawn, b"\x1b[?1049h").is_some(),
-        "the continued screen never took the alternate screen again. Wrote:\n{}",
-        String::from_utf8_lossy(&redrawn)
+
+    let mut status = 0;
+    // SAFETY: `status` is a live integer and `pid` is the child this test spawned, so the call
+    // writes only into `status` and reaps nothing while the child runs.
+    let waited = unsafe { libc::waitpid(pid, &mut status, libc::WNOHANG | libc::WUNTRACED) };
+    assert_eq!(
+        waited, 0,
+        "the screen stopped or exited although no shell could continue it, status {status}"
     );
 
     // The first press draws the exit hint, and the second one leaves.
