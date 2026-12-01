@@ -78,8 +78,8 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Partly met | 018.017, 018.006 and 018.008 are merged on the base `384f58ee723`. 018.010 has not merged, which parks T002. T006, T007, Z1 and Z5 wait for the surface set |
-| Build | In progress | The open tasks T000, T001, T003, T004 and T005 run in the unit worktree on cli-pi. The unit stops at `HANDOFF SURFACE` once they are verified and committed |
+| Depends on | Met | 018.017, 018.006 and 018.008 are merged on the base `384f58ee723`. 018.010 merged as `c794be3a0e7` and was merged into the worktree as `6b7f12c371a`, which freed T002 and gave this unit the surface set |
+| Build | Done, review pending | T000 to T007, Z1 and Z5 are verified and committed, the last at `823fbbe4cee`. The Opus high pre-review's ten findings are fixed. `npm test` through `suite-lock.sh` exit 0 with 67 files and 1240 tests, typecheck exit 0, S4 prints `5`, V-005 prints `2`, playbook 58/0. Z2 (Fable medium), Z3 and Z4 remain |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
 ### Deviations and findings

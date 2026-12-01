@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 11: nothing is built yet."
+description: "Phase 11 state: the declared chain, its approval store and the approve verb are built. Review and close-out remain."
 trigger_phrases:
   - "declared chain implementation summary"
 importance_tier: "normal"
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+The drain follows a declared workflow chain once an operator approves the workflow file. `bots workflow approve <workflow-id>` stores the file's sha256 under the state root. After a completed run the drain queues each step whose needs are all complete, with source `chain`, while the file still hashes to the approved digest. One chain run starts at most 8 steps and each step once, and the drain sets the run record's `workflow` group on each run it queued. A bot run cannot approve, queue or drain: every form of the approve verb is refused before the parser, and `bots enqueue --source chain` is a usage error. The review (Z2, Z3) and the close-out (Z4) remain.
 
 ### Phase 11: declared-chain
 
@@ -56,12 +56,15 @@ The drain follows a chain the operator approved, under a stored hash, a step cap
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/runtime/lib/chain.ts`, `.skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts` | Planned | The chain reader and planner, with the row tests |
-| `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts`, `installer.ts`, `state-root.ts`, `run-record.ts` | Planned | The drain hook, the approval store and the `workflow` group |
-| `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` and its fixture | Planned | The chain fixture |
-| `.skilled/bin/bots.cjs` | Planned | The approve verb |
-| `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `refusals.md` | Planned | The `workflow` group and the refusal |
-| `.skilled/skills/system-skilled-bots/runtime/lib/README.md` | Planned | The new `chain.ts` |
+| `.skilled/skills/system-skilled-bots/runtime/lib/chain.ts`, `.skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts`, `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/chain-race-driver.cjs` | Created | The chain reader, progress file, lock and planner, with the row tests and the two-drain race driver |
+| `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts`, `run-record.ts` | Modified | The drain hook, its approval default and the `workflow` group rewrite |
+| `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts`, `state-root.ts` | Modified | `approveWorkflow`, and the approval file's path and reader |
+| `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs`, `runtime/tests/bot-check.vitest.ts`, `runtime/tests/run-record.vitest.ts` | Modified | The `workflow-chain` checker lines and the record rewrite tests |
+| `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts` | Modified | The approve verb, its bar, the `--source chain` usage error, the `workflow-chain` lines in `workflow check`, and the `WF-10 approve` tests |
+| `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `refusals.md`, `cli-json.md` | Modified | The `workflow` group, the chain request, progress and approval files, the new refusals and the approve verb's JSON line |
+| `.skilled/skills/system-skilled-bots/runtime/lib/README.md` | Modified | The new `chain.ts` and the approval store |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `assets/architecture-map.html` | Modified | Every `declared-chain` connection moved to built |
+| `.skilled/skills/system-skilled-bots/feature-catalog/requests/queue-drain.md`, `feature-catalog/feature-catalog.md`, `feature-catalog/definition/definition-checker.md`, `skilled-bot-creation/references/bot-definition.md` | Modified | Z1: the drain, checker and workflow file pages describe the chain |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -71,16 +74,21 @@ The drain follows a chain the operator approved, under a stored hash, a step cap
 
 Base: 384f58ee72311c20d31817b734388c1efbc9a53f
 
+Own-change base: c794be3a0e7482113102506b3b3e514a98461ed2
+
 The unit opened on 2026-12-01 in its own worktree, cut from `system-skilled-bots` at the base above, which already holds 017, 015, 001 to 008. The Measured Behavior checks still showed the gap there: `ls $RT/lib/chain.ts` failed and `rg -c 'workflow approve' $B` printed nothing. `CHILD_REFUSED_VERBS` sits at line 235 now, not 211, with the same ten verbs. Z4 fills the rest of this section after the build.
 
 ### Parked Tasks
 
-| Task | Waits for |
-|------|-----------|
-| T002, the approval store in `installer.ts` and `state-root.ts` | 018.010 merged |
-| T006, the approve verb in `bots.cjs` | The surface set |
-| T007, the contracts and `lib/README.md` | The surface set |
-| Z1 and Z5 | The surface set |
+Each parked task was freed when 018.010 merged as `c794be3a0e7` and that head was merged into this worktree as `6b7f12c371a`. All of them are done.
+
+| Task | Freed by | Commit |
+|------|----------|--------|
+| T002, the approval store in `state-root.ts`, `installer.ts` and the drain's default | 018.010 merged | `b2d29223352`, `c19b19ea4ec`, `9a5f87542be` |
+| T006, the approve verb in `bots.cjs` | The surface set | `e642ca1d98d` |
+| T007, the contracts and `lib/README.md` | The surface set | `e642ca1d98d`, `698d7f30cbd` |
+| Z1, the surface sync and its citations | The surface set | `e0b16c72ce3`, `2685c8bdc23`, `823fbbe4cee` |
+| Z5, the architecture page and map | The surface set | `e642ca1d98d` |
 
 ### Deviations
 
@@ -97,6 +105,11 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 7 | The drain reads the approved digest through a new `DrainInput.approvedWorkflowDigest` seam. Absent, no workflow counts as approved, so no chain runs until T002 lands | T002, which writes the approval store, waits for 018.010. T002 must also make the store the seam's default in `request-drain.ts`, so `tasks.md` now names that file in T002 and checks that the `() => null` default is gone |
 | 8 | CHK-010 searches for `source: CHAIN_SOURCE` in `request-drain.ts` instead of the literal `'chain'` | The drain names the source through `CHAIN_SOURCE`, which `chain.ts` defines as `'chain'`, so the literal search printed nothing on correct code |
 | 9 | The two-drain race case runs a new follower driver, `tests/fixtures/chain-race-driver.cjs`, which is not in the Files to Change | The pre-review asked for a race case modelled on `race.vitest.ts`. Its driver runs a whole drain pass with no approval seam, so a separate driver calls `followChain` alone, and the shared driver stays untouched |
+| 10 | CHK-033 to CHK-038 and the Z2 review read the diff from `Own-change base:`, the 010 head `c794be3a0e7`, instead of `Base:` | The 010 merge sits after `Base`, so `git diff Base..HEAD` also showed 010's own changes: `plist-render.ts` gained 214 lines and `repo-config.ts` 3, none of them from this unit. `git diff c794be3a0e7..HEAD` holds this unit's changes and nothing else, and it leaves both files and `package.json` untouched |
+| 11 | T002 ran as three briefs: the path and reader in `state-root.ts`, `approveWorkflow` in `installer.ts`, then the drain's default and its test | One change per brief. The reader sits in `state-root.ts` because `installer.ts` already imports `request-drain.ts`, so the drain reading through the installer would close an import cycle |
+| 12 | `bots enqueue --source chain` is a usage error, exit 2, and the approve tests live in `workflow.vitest.ts` | Known limitation 6 left the enqueue refusal to T006, and the brief took it so only the drain writes a chain request. The approve tests went beside the `workflow check` tests because a parallel worker was editing `chain.vitest.ts` at the time. `vt workflow.vitest.ts "WF-10 approve"` prints `1` |
+| 13 | Z1 re-anchored the citations by a line diff and also fixed three citations it did not shift | Each `path:line` citation into `bots.cjs`, `request-drain.ts`, `run-record.ts`, `installer.ts`, `state-root.ts` and `bot-check.cjs` in `ARCHITECTURE.md` and the contracts was mapped from the 010 head through the unchanged blocks of a line diff. 223 of 278 moved, none fell inside a changed block, and a second pass moved none. Three already named a blank line at the 010 head and now name their code. The playbook, the feature catalog and the crate README hold no line citation into these files |
+| 14 | Z1 also edited `skilled-bot-creation/references/bot-definition.md` and the feature catalog's checker page, which the task names only by folder | Both said `needs` drives nothing or omitted the `workflow-chain` lines, which this unit made untrue |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -127,11 +140,15 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Runtime suite through `suite-lock.sh` | Before the pre-review: `npm test` exit 0, 62 files and 1090 tests, against the base's 61 files and 1080 tests. After its ten fixes: exit 0, 62 files and 1100 tests. `tests/chain.vitest.ts` holds 17 tests, `run-record.vitest.ts` gained 2 and `bot-check.vitest.ts` gained 1 |
 | Type check | `npm run typecheck` exit 0 |
 | Playbook validator | `PASS package=system-skilled-bots ... scenarios=58 ... violations=0` |
-| Child-write bar on the verbs that exist today | `run x`, `drain` and `enqueue x --source t --key k` under `SKILLED_BOT_RUN_ID=x` printed `3` lines starting `bots: child-write-refused`. `workflow approve` waits for T006 |
+| Child-write bar, S4 and V-005 | The S4 loop over `run x`, `drain`, `workflow approve x`, `workflow approve` and `enqueue x --source t --key k` under `SKILLED_BOT_RUN_ID=x` printed `5`, and the V-005 loop printed `2`. Removing the bar's call in `main` failed `refuses every form inside a bot run before the parser`, and restoring it passed |
 | Checker line on the chain fixture | `bot-check.cjs scripts/fixtures/workflow-clean`, under temp `XDG_STATE_HOME` and `SKILLED_BOTS_STATE_ROOT`, exit 0, printing `PASS: workflow-chain: bots/review-chain.workflow.yaml: the drain follows 2 step(s) from sort under the step cap of 8, once an operator approves the file's sha256` |
 | Host safety | No test or check wrote a `chains` folder under the real state root: `ls -d ~/.local/state/system-skilled-bots/*/chains` matched nothing |
 | Pre-review fixes | The Opus high pre-review returned 3 P1 and 7 P2 findings. Each landed in its own commit with a test that fails when its fix is reverted or its guarded line is mutated: the library half of each code fix was reversed with `git apply -R` and the reviewer's surviving mutants M9, M12 to M16, M19, M20 and M23 were re-applied, and each failed its new test |
-| Goal criteria and acceptance rows | Not marked yet. They wait for T002, T006, T007, Z1 to Z5 and the review |
+| Surface set, after the 010 merge | Baseline on the merged head `6b7f12c371a` through `suite-lock.sh`: `npm test` exit 0, 67 files and 1235 tests. At `823fbbe4cee`: exit 0, 67 files and 1240 tests, the five new ones being the store-backed drift case and the four `WF-10 approve` cases. `npm run typecheck` exit 0. The crate was not touched, so no cargo gate ran |
+| Row tests at the surface hand-off | `vt` printed `1` for `chain.vitest.ts` rows `follows`, `drift`, `bounds`, `bar` and `record` and for `workflow.vitest.ts` row `approve`, and the filtered `-t "^(WF-10) "` run printed `1`. The old `?? (() => null)` default is gone, and putting it back failed the store-backed drift case |
+| Surfaces | Playbook validator `PASS ... scenarios=58 ... violations=0`. `rg -c -F '[planned: declared-chain]'` over `ARCHITECTURE.md` and the map printed nothing |
+| Host safety at the surface hand-off | No file under `~/Library/LaunchAgents` or the real state root is newer than this phase's first brief, and no `chains` or `approvals/workflows` folder exists under the real state root |
+| Goal criteria and acceptance rows | Not marked yet. They wait for the review (Z2, Z3) and Z4 |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -141,10 +158,10 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 1. **The line estimate.** The Level 3 rating rests on an inferred estimate of about 800 lines with tests, not a measurement. The phase diff line count at Z4 confirms or corrects it.
 2. **The W28 bound of 3 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
-3. **No chain runs outside a test until T002 lands.** The drain's `approvedWorkflowDigest` seam has no default store yet, so every workflow reads as unapproved. T002 writes the store and makes it the seam's default, and the scheduled drain in `installer.ts` and the `bots drain` verb then read it.
+3. **An approval binds one identity and state root.** The approve verb resolves both through `jobEnv` with the drain's id, the environment the drain job runs with, so the approval lands where the drain reads it. A drain job later reinstalled with another pinned state root reads no approval until the operator approves again. This is read from `jobEnv`, not pinned by a test.
 4. **A chain step that parks on a question ends its chain run.** Only a `completed` outcome moves a chain on, and the resumed run is a request with source `answer`, which carries no chain link.
 5. **Drains that follow one chain run take turns.** Every read and rewrite of a chain run's progress happens under its lock, `<progress file>.lock`. The lock is created exclusively and holds the holder's pid, and a lock whose holder is gone is taken over. Without it, the pre-review's replay lost a completed mark: a join step was never queued and the step cap was overrun. A drain that waits more than 10 seconds for a live holder gives up on that one completion. That completion is then never counted, so a step that needs it is never queued and its chain run stops there, but no step runs twice. The two-drain race case in `WF-10 bounds` pins the lock.
-6. **For T006.** `bots workflow check` keeps only lines matching `WORKFLOW_LINE` in `bots.cjs`, which does not match the new `workflow-chain` id yet. T006 also weighs refusing `bots enqueue --source chain`, so only the drain writes a chain request.
+6. **Pages outside the Z1 list still describe only script chains.** `USER-GUIDE.md` Recipe 5 chains two bots from the operator's own script and says nothing holds them together in the runtime, which stays true for that recipe, but the guide has no declared-chain recipe. `ARCHITECTURE.md` keeps its `Planned records.` heading over a table that now holds the built approved-hash row beside three other built rows.
 <!-- /ANCHOR:limitations -->
 
 ---
