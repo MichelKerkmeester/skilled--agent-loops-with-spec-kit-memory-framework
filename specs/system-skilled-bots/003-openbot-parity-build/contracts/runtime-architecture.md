@@ -80,8 +80,8 @@ Today's group membership is the README's file table. [SOURCE: .skilled/skills/sy
 
 No new edge closes a cycle. The edges that come closest, checked by hand:
 
-- `answer` imports `skill-proposal`, which imports `dispatch`. `answer` already imports `dispatch` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:40], and neither `skill-proposal` nor `dispatch` imports `answer`.
-- A transport imports `answer`, which imports `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:46], which imports `delivery`. `delivery` imports `channel-queue` and never a transport, so the loop through a transport does not close.
+- `answer` imports `skill-proposal`, which imports `dispatch`. `answer` already imports `dispatch` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:47], and neither `skill-proposal` nor `dispatch` imports `answer`.
+- A transport imports `answer`, which imports `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:54], which imports `delivery`. `delivery` imports `channel-queue` and never a transport, so the loop through a transport does not close.
 - `answer` imports `channel-link`, which imports only `channel`, `state-root` and `actor`.
 - `conversation` imports `dispatch` for the literal check and `definition` for the bot-exists test. Neither imports `conversation`, and `request-drain` imports `conversation` beside `runner`, which already reaches `dispatch`.
 - `definition` imports `routine`, and `routine` imports `definition` for types only, which the compiler erases.
@@ -91,7 +91,7 @@ No new edge closes a cycle. The edges that come closest, checked by hand:
 
 ## 2. THE STATE ROOT TREE
 
-Folder modes are 0700, the mode the state root gives every folder it makes. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:46] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:148-163] A file written through `writeStateAtomic` gets no explicit mode, so it carries the process umask inside its 0700 folder. [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/atomic-state.ts:413-415] [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/atomic-state.ts:623-630] The tree marks that as `umask`. A node with no phase in the owner column exists today.
+Folder modes are 0700, the mode the state root gives every folder it makes. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:48-49] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:175-192] A file written through `writeStateAtomic` gets no explicit mode, so it carries the process umask inside its 0700 folder. [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/atomic-state.ts:413-415] [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/atomic-state.ts:623-630] The tree marks that as `umask`. A node with no phase in the owner column exists today.
 
 ### 2.1 The user state root
 
@@ -147,14 +147,14 @@ Folder modes are 0700, the mode the state root gives every folder it makes. [SOU
 
 | Node | Source |
 |------|--------|
-| `index/`, `status.sqlite` | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:135-140] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:270-271] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:50] |
-| `registered-roots` | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:158] |
-| Identity folders | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:117-131] |
+| `index/`, `status.sqlite` | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:137-142] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:272-273] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:50] |
+| `registered-roots` | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:160] |
+| Identity folders | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:134-154] |
 | Request and marker files 0600 | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:53] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:163-166] |
 | Switch files and the `completed` kind | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/switches.ts:25] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/switches.ts:42] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"] |
-| Items and records | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:323] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:500] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:176-183] |
+| Items and records | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:332] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:503] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:178-185] |
 | Delivery claims 0600 | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:255] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:292] |
-| Approvals, installs, slots, drain backoff, agent logs, generation | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:320-426] |
+| Approvals, installs, slots, drain backoff, agent logs, generation | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:322-573] |
 | `routines/` | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"] |
 | `memory/` both places, 0700 and 0600 | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-001 and REQ-002] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-012] |
 | `secrets/` | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, section "6. RISKS & DEPENDENCIES"] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/tasks.md, CHK-031] |
@@ -177,7 +177,7 @@ Evidence a child may read without harm lives in the Skilled tree, under its giti
     utcp.json                                   umask         007
 ```
 
-[SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:36] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:412-418] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:414-418] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1584] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Data Flow"]
+[SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:38] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:582-588] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:415-419] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1587] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Data Flow"]
 
 A worktree run also gets `<worktree>/.utcp_config.json`, the filtered config the project pin reads, restored after the child exits. That file is in the run's tree, not in either root. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Key Components"]
 
