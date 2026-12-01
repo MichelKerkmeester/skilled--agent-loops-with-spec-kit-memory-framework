@@ -8,7 +8,7 @@ trigger_phrases:
   - "skill section guidance"
 importance_tier: normal
 contextType: general
-version: 1.2.11.0
+version: 1.2.12.0
 ---
 
 # SKILL.md File Templates - Creation Guide
@@ -316,6 +316,18 @@ See [workflow-details.md](./references/workflow-details.md) for complete step-by
 2. **ESCALATE IF [blocking issue]**
    - [What's blocked]
    - [Resolution path]
+
+<!-- OPTIONAL SUBSECTION: OPERATOR DECISIONS. Add it when the skill presents a choice and waits
+     for the operator, such as how finished work lands. AGENTS.md treats every choice listed here
+     as a mandatory wait that binds per change. Leave it out when the skill has no such choice. -->
+
+### OPERATOR DECISIONS
+
+**Present the options and wait. Each answer covers only the change it was given for:**
+
+1. **[Decision name]** - [The options, in the order presented]
+   - [When the skill presents it]
+   - [Where the full step lives, if a reference holds it]
 
 ---
 
