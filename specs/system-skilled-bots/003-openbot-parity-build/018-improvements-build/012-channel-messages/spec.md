@@ -34,7 +34,7 @@ An operator cannot see the WhatsApp customer service window per linked chat, an 
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | `../spec.md` |
