@@ -237,7 +237,10 @@ fn keys_typing_lines() {
         one,
         "type message · Enter send · ↑↓ history · Bksp delete · Esc leave"
     );
-    assert_eq!(two, "←→ Home End move · Ctrl+C leave · Ctrl+D exit");
+    assert_eq!(
+        two,
+        "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit"
+    );
     assert_labels_drawn(&state, &one, &two);
 }
 
@@ -255,7 +258,10 @@ fn keys_sending_lines() {
     let one = footer::key_line(&state, FooterLine::One, 80);
     let two = footer::key_line(&state, FooterLine::Two, 80);
     assert_eq!(one, "type message · ↑↓ history · Bksp delete · Esc leave");
-    assert_eq!(two, "←→ Home End move · Ctrl+C leave · Ctrl+D exit");
+    assert_eq!(
+        two,
+        "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit"
+    );
     assert_labels_drawn(&state, &one, &two);
 }
 
@@ -521,16 +527,16 @@ fn ui_06_a_long_draft_leaves_three_transcript_rows() {
     );
 }
 
-/// A paste joins its lines into the draft with one space each and never sends.
+/// A paste lands at the caret with its line feeds kept, and never sends.
 #[test]
-fn paste_joins_lines_into_the_draft() {
+fn paste_lands_at_the_caret_with_its_line_feeds() {
     let mut state = chat_state(80, 24);
     state.chat_view.mode = ChatMode::Typing;
     state.chat_view.draft = "a".to_string();
     state.chat_view.caret = 1;
     let effects = update(&mut state, Msg::Paste("b\nc\r\nd".to_string()));
     assert!(effects.is_empty(), "{effects:?}");
-    assert_eq!(state.chat_view.draft, "ab c  d");
+    assert_eq!(state.chat_view.draft, "ab\nc\nd");
 }
 
 /// A chat state in typing mode with this line typed at the composer, so the caret ends past it.
@@ -541,6 +547,36 @@ fn typing_state(text: &str) -> State {
         update(&mut state, Msg::Key(Key::Char(c)));
     }
     state
+}
+
+/// Ctrl+J types one line feed at the caret, so the silent key sends one message with one line feed.
+#[test]
+fn ui_19_ctrl_j_between_two_words_sends_one_message_with_one_line_feed() {
+    let mut state = typing_state("hello");
+    update(&mut state, Msg::Key(Key::Ctrl('j')));
+    for c in "world".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    assert_eq!(state.chat_view.draft, "hello\nworld");
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        effects,
+        vec![Effect::ChatSend {
+            bot: hello(),
+            text: "hello\nworld".to_string(),
+        }]
+    );
+}
+
+/// A paste keeps its line feeds, reading a carriage return and line feed pair or a lone carriage
+/// return as one line feed.
+#[test]
+fn ui_19_a_paste_keeps_its_line_feeds() {
+    let mut state = chat_state(80, 24);
+    state.chat_view.mode = ChatMode::Typing;
+    let effects = update(&mut state, Msg::Paste("a\r\nb\rc\nd".to_string()));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.chat_view.draft, "a\nb\nc\nd");
 }
 
 /// The cell the terminal cursor sits on after drawing the whole shell at 80x24.

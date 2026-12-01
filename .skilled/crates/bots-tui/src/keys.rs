@@ -779,6 +779,14 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('j')),
+        when: &[When::Typing],
+        action: Action::TypeChar('\n'),
+        label: "Ctrl+J new line",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::Left),
         when: &[When::Typing],
         action: Action::CaretLeft,
@@ -2086,8 +2094,8 @@ mod tests {
 
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
-    fn chat_rows_hold_twenty_five_rows() {
-        assert_eq!(CHAT_ROWS.len(), 25);
+    fn chat_rows_hold_twenty_six_rows() {
+        assert_eq!(CHAT_ROWS.len(), 26);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -2100,7 +2108,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            19
+            20
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS

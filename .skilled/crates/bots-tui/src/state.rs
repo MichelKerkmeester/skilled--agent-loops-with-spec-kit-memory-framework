@@ -3318,8 +3318,9 @@ pub fn on_conversations_listed(
     Vec::new()
 }
 
-/// Inserts a pasted text into the chat draft at the caret while typing, each line break as one
-/// space. A paste never sends.
+/// Inserts a pasted text into the chat draft at the caret while typing, keeping its line feeds. A
+/// carriage return and line feed pair or a lone carriage return each reads as one line feed. A
+/// paste never sends.
 fn chat_on_paste(state: &mut State, text: &str) {
     if state.active_tab != Tab::Chat || state.overlay.is_some() || state.palette.is_some() {
         return;
@@ -3327,15 +3328,14 @@ fn chat_on_paste(state: &mut State, text: &str) {
     if state.chat_view.mode != ChatMode::Typing {
         return;
     }
-    // The paste lands where the caret is, and each line break becomes one space.
+    // A terminal sends a pasted line break as a carriage return and line feed pair or as a lone
+    // carriage return, so the pair is read first and both forms land as one feed. A paste that
+    // lands where the caret is keeps every other character as it came.
+    let pasted = text.replace("\r\n", "\n").replace('\r', "\n");
     let mut at = draft_byte(&state.chat_view.draft, state.chat_view.caret);
-    for c in text.chars() {
-        let kept = match c {
-            '\r' | '\n' => ' ',
-            other => other,
-        };
-        state.chat_view.draft.insert(at, kept);
-        at += kept.len_utf8();
+    for c in pasted.chars() {
+        state.chat_view.draft.insert(at, c);
+        at += c.len_utf8();
         state.chat_view.caret += 1;
     }
     state.chat_view.history_index = None;
@@ -5615,14 +5615,14 @@ mod on_chat_action {
         }));
     }
 
-    /// A paste adds text to the draft while typing, each line break as one space, and never sends.
+    /// A paste adds text to the draft while typing, each line break as one line feed, and never sends.
     #[test]
     fn paste_appends_while_typing_and_never_sends() {
         let mut state = state_on_chat();
         update(&mut state, Msg::Key(Key::Enter));
         let effects = update(&mut state, Msg::Paste("a\nb\rc".to_string()));
         assert!(effects.is_empty());
-        assert_eq!(state.chat_view.draft, "a b c");
+        assert_eq!(state.chat_view.draft, "a\nb\nc");
         assert_eq!(state.chat_view.sending, None);
 
         let mut state = state_on_chat();

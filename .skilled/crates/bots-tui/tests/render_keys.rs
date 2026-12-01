@@ -416,13 +416,13 @@ fn chat_footer_draws_the_four_lines() {
             ChatMode::Typing,
             None,
             "type message · Enter send · ↑↓ history · Bksp delete · Esc leave",
-            "←→ Home End move · Ctrl+C leave · Ctrl+D exit",
+            "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
             Some("hi"),
             "type message · ↑↓ history · Bksp delete · Esc leave",
-            "←→ Home End move · Ctrl+C leave · Ctrl+D exit",
+            "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
         ),
         (
             ChatMode::Picking,

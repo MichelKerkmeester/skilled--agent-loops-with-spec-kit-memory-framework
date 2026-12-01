@@ -306,6 +306,41 @@ fn wait_screen(output: &Arc<Mutex<Vec<u8>>>, text: &str, limit: Duration) -> Vec
     }
 }
 
+/// Waits until some row of the drawn screen holds the composer prompt with `first` and the row
+/// under it holds `second`, and returns the screen it found.
+///
+/// The pair is what a draft holding two lines draws, so a line feed that reached the screen as a
+/// send leaves neither row and the panic prints every row of the last screen.
+fn wait_draft_rows(
+    output: &Arc<Mutex<Vec<u8>>>,
+    first: &str,
+    second: &str,
+    limit: Duration,
+) -> Vec<String> {
+    let prompt = format!("> {first}");
+    let started = Instant::now();
+    loop {
+        let rows = {
+            let bytes = output
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner());
+            screen(&bytes)
+        };
+        let drawn = rows
+            .windows(2)
+            .any(|pair| pair[0].trim() == prompt.as_str() && pair[1].trim() == second);
+        if drawn {
+            return rows;
+        }
+        assert!(
+            started.elapsed() < limit,
+            "the composer never drew {first:?} over {second:?} within {limit:?}. Last screen:\n{}",
+            rows.join("\n")
+        );
+        std::thread::sleep(POLL);
+    }
+}
+
 /// The offset of the first `needle` in `bytes`, absent when it never appears.
 fn find(bytes: &[u8], needle: &[u8]) -> Option<usize> {
     bytes
@@ -749,6 +784,69 @@ fn ui_32_ctrl_z_stops_the_screen_and_a_continue_redraws_it() {
     let _ = session.reader.join();
     stop.store(true, Ordering::SeqCst);
     let _ = answering.join();
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Proves `Ctrl+J` reaches the screen as its own key: in raw mode the terminal sends byte 0x0A and
+/// the key map reads that byte as `Ctrl+J`, so the key types a second draft row instead of sending
+/// the first one.
+#[test]
+fn ui_19_ctrl_j_reaches_the_screen_as_its_own_key() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-ctrl-j-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let log = dir.join("argv.log");
+
+    let mut session = start_screen(&dir);
+
+    // The banner's count comes from the inbox read, so waiting for it proves the first frame
+    // landed and the status read named the bots the Chat tab picks from.
+    wait_screen(&session.output, "pending approval", Duration::from_secs(15));
+    // A terminal sends Alt+4 as Esc then the digit, and the fixture lists more than one bot, so
+    // the Chat tab opens the picker on its first row, archive. Two Downs reach hello, the bot whose
+    // transcript the fixture prints, and Enter keeps it.
+    press(&mut session.keys, b"\x1b4");
+    wait_screen(&session.output, "choose a bot", Duration::from_secs(10));
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter sends", Duration::from_secs(10));
+
+    // The three bytes are the one key, a line feed and the next character. A line feed read as
+    // Enter would send "a" and clear the draft, so the two rows would never be drawn.
+    press(&mut session.keys, b"a");
+    press(&mut session.keys, b"\n");
+    press(&mut session.keys, b"b");
+    wait_draft_rows(&session.output, "a", "b", Duration::from_secs(10));
+
+    let logged = std::fs::read_to_string(&log).unwrap_or_default();
+    let sent: Vec<&str> = logged
+        .lines()
+        .filter(|line| line.contains("chat --message"))
+        .collect();
+    assert!(
+        sent.is_empty(),
+        "Ctrl+J sent a message instead of typing a line feed: {sent:?}"
+    );
+
+    // The first press draws the exit hint, and the second one leaves.
+    press(&mut session.keys, b"\x04");
+    std::thread::sleep(Duration::from_millis(200));
+    press(&mut session.keys, b"\x04");
+    let started = Instant::now();
+    while !session.reader.is_finished() {
+        assert!(
+            started.elapsed() < Duration::from_secs(10),
+            "the screen did not exit after Ctrl+D"
+        );
+        std::thread::sleep(POLL);
+    }
+    let _ = session.reader.join();
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
