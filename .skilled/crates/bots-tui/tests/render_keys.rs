@@ -1545,3 +1545,123 @@ fn ui_09_the_short_form_fits_a_narrow_row() {
         Some("Ctrl+D again drops draft".to_string())
     );
 }
+
+/// `j` and `k` step the Routines selection down and up as the arrows do, and line one names all four keys.
+#[test]
+fn ui_26_j_on_routines_moves_down_and_k_moves_up() {
+    let mut state = State {
+        active_tab: Tab::Routines,
+        ..shell(80, 24)
+    };
+    let routines: Vec<Routine> = ["digest", "nightly", "weekly"]
+        .iter()
+        .map(|bot| Routine {
+            bot_id: BotId(bot.to_string()),
+            ..Routine::default()
+        })
+        .collect();
+    on_fetched(
+        &mut state,
+        Surface::Routines,
+        0,
+        Ok(Read {
+            payload: Payload::Routines(routines),
+            warning: None,
+        }),
+    );
+    assert_eq!(
+        state.routines_view.selected,
+        Some(BotId("digest".to_string())),
+        "the landing read did not select the first routine"
+    );
+
+    let effects = press(&mut state, Key::Char('j'));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(
+        state.routines_view.selected,
+        Some(BotId("nightly".to_string())),
+        "j did not move the selection down one row"
+    );
+
+    press(&mut state, Key::Char('k'));
+    assert_eq!(
+        state.routines_view.selected,
+        Some(BotId("digest".to_string())),
+        "k did not move the selection up one row"
+    );
+
+    let drawn = draw(&state, 80, 24);
+    assert!(
+        drawn[22].contains("↑↓ jk select"),
+        "the footer line one does not name the four list keys: {:?}",
+        drawn[22]
+    );
+}
+
+/// `j` typed in an open command menu is filter text, so the menu narrows and the list behind it stays put.
+#[test]
+fn ui_26_j_in_an_open_menu_is_text() {
+    let mut state = shell(80, 24);
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![
+            ActivityRow {
+                bot_id: "digest".to_string(),
+                state: RunState::Done,
+                run_id: Some("r1".to_string()),
+                ..ActivityRow::default()
+            },
+            ActivityRow {
+                bot_id: "nightly".to_string(),
+                state: RunState::Done,
+                run_id: Some("r2".to_string()),
+                ..ActivityRow::default()
+            },
+        ],
+    };
+    on_fetched(
+        &mut state,
+        Surface::Activity,
+        0,
+        Ok(Read {
+            payload: Payload::Activity(vec![group]),
+            warning: None,
+        }),
+    );
+    let before = state.activity_view.selected.clone();
+    assert!(
+        before.is_some(),
+        "the landing read selected no activity row to hold"
+    );
+
+    press(&mut state, Key::Ctrl('p'));
+    let effects = press(&mut state, Key::Char('j'));
+    assert!(effects.is_empty(), "{effects:?}");
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(palette.filter, "j", "j is not filter text in the menu");
+    assert_eq!(
+        state.activity_view.selected, before,
+        "j moved the activity selection behind the menu"
+    );
+}
+
+/// `j` typed in a chat draft is text, so it lands in the draft and the pane stays in typing mode.
+#[test]
+fn ui_26_j_in_a_chat_draft_is_text() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "hi ".to_string();
+
+    let effects = press(&mut state, Key::Char('j'));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(
+        state.chat_view.draft, "hi j",
+        "j did not append to the chat draft"
+    );
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+}

@@ -377,7 +377,7 @@ pub const LIST_ROWS: &[Row] = &[
         key: KeyMatch::Exact(Key::Up),
         when: &[],
         action: Action::MoveUp,
-        label: "↑↓ select",
+        label: "↑↓ jk select",
         line: FooterLine::One,
     },
     Row {
@@ -385,7 +385,23 @@ pub const LIST_ROWS: &[Row] = &[
         key: KeyMatch::Exact(Key::Down),
         when: &[],
         action: Action::MoveDown,
-        label: "↑↓ select",
+        label: "↑↓ jk select",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::List,
+        key: KeyMatch::Exact(Key::Char('k')),
+        when: &[],
+        action: Action::MoveUp,
+        label: "↑↓ jk select",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::List,
+        key: KeyMatch::Exact(Key::Char('j')),
+        when: &[],
+        action: Action::MoveDown,
+        label: "↑↓ jk select",
         line: FooterLine::One,
     },
     Row {
@@ -1693,7 +1709,7 @@ mod tests {
             [
                 "Alt+1..4 tabs",
                 "[ ] cycle",
-                "↑↓ select",
+                "↑↓ jk select",
                 "PgUp/PgDn page",
                 "Enter open"
             ]
@@ -1702,13 +1718,23 @@ mod tests {
         state.active_tab = Tab::Activity;
         assert_eq!(
             crate::view::footer::labels(&state, FooterLine::One),
-            ["Alt+1..4 tabs", "[ ] cycle", "↑↓ select", "PgUp/PgDn page"]
+            [
+                "Alt+1..4 tabs",
+                "[ ] cycle",
+                "↑↓ jk select",
+                "PgUp/PgDn page"
+            ]
         );
 
         state.active_tab = Tab::Routines;
         assert_eq!(
             crate::view::footer::labels(&state, FooterLine::One),
-            ["Alt+1..4 tabs", "[ ] cycle", "↑↓ select", "PgUp/PgDn page"]
+            [
+                "Alt+1..4 tabs",
+                "[ ] cycle",
+                "↑↓ jk select",
+                "PgUp/PgDn page"
+            ]
         );
 
         state.active_tab = Tab::Chat;
