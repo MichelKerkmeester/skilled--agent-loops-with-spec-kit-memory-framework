@@ -208,7 +208,7 @@
     ],
     "causal_summary": "An operator has no way to turn a ClickUp, GitHub or Linear event into a bot run",
     "created_at": "2026-11-29T18:41:04Z",
-    "last_save_at": "2026-12-01T09:20:13.790Z",
+    "last_save_at": "2026-12-01T09:57:06.853Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,7 +220,7 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5158a4005c56f69e0ddb23dd969dfcad99a0e987710d09125ed76c5aa7e53256",
+    "source_fingerprint": "sha256:166c899451a0ce088aecad80ad9982612fed820e3ab0bf43ea93b4459661af84",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "0244a010edb5e879c805000c48744a3832fc11f0be7c1014e4216f51c51ab217",
