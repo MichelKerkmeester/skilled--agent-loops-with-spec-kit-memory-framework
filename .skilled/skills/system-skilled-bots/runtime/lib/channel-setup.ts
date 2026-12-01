@@ -467,21 +467,35 @@ function tunnelKind(options: ChannelSetupOptions): TunnelKind {
  * tunnel is the only kind that keeps it. Creating that name is the operator's
  * work, so a run with no --hostname prints what to do and stops instead of
  * guessing a host. An own tunnel belongs to the operator, so setup installs no
- * job and the handshake is the only thing it checks.
+ * job, and its public host is the operator's own too, so a run without one
+ * stops and asks for it instead of checking a handshake it cannot name.
  */
 function tunnelStep(options: ChannelSetupOptions): SetupStep {
   const id = 'tunnel:whatsapp';
   const kind = tunnelKind(options);
+  // The public host a tunnel answers on, as null when the run named none, so a
+  // tunnel kind that cannot infer it stops at the same line whatever the reason.
+  const hostname = typeof options.hostname === 'string' && options.hostname !== '' ? options.hostname : null;
   const planned = (): string[] => [`bots schedule install ${id}`, `bots enable ${id}`];
   return {
     id: `job:${id}`,
     commands: planned,
     check: async () => {
-      if (kind === 'own') return { state: 'skipped', detail: `own tunnel at ${options.hostname ?? 'no hostname'}` };
+      if (kind === 'own') {
+        return hostname === null
+          ? { state: 'missing', detail: null }
+          : { state: 'skipped', detail: `own tunnel at ${hostname}` };
+      }
       return options.jobs.installed(id) ? { state: 'done', detail: null } : { state: 'missing', detail: null };
     },
     apply: async () => {
-      if (kind === 'named' && (options.hostname ?? null) === null) {
+      if (kind === 'own' && hostname === null) {
+        options.io.out(
+          'bots: an own tunnel needs --hostname <host>, the public host that forwards to http://127.0.0.1:8787; run this again with --hostname <host>',
+        );
+        return { state: 'manual', detail: 'own tunnel needs --hostname' };
+      }
+      if (kind === 'named' && hostname === null) {
         options.io.out(
           `bots: a named tunnel needs --hostname <host>: run cloudflared tunnel login, cloudflared tunnel create ${TUNNEL_NAME} and cloudflared tunnel route dns ${TUNNEL_NAME} <host>, then run this again with --hostname <host>`,
         );

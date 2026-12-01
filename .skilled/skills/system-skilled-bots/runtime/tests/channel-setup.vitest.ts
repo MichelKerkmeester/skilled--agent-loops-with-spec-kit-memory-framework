@@ -606,6 +606,21 @@ describe('CS-07 the handshake and the callback URL', () => {
     if (!setup.ok) return;
     expect(setup.value.scopes[channelScope('whatsapp')]?.steps.handshake?.by).toBe('setup');
   });
+
+  it('stops an own tunnel with no hostname and asks for one', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'own' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true];
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'job:tunnel:whatsapp' });
+    expect(world.out).toContain(
+      'bots: an own tunnel needs --hostname <host>, the public host that forwards to http://127.0.0.1:8787; run this again with --hostname <host>',
+    );
+    expect(world.fetchUrls.filter((url) => url.startsWith('http://127.0.0.1:8787'))).toEqual([]);
+  });
 });
 
 describe('CS-11 no secret outside the vault', () => {
