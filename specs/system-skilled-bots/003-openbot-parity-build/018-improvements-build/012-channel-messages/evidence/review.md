@@ -1,0 +1,11 @@
+# Review Record
+
+The pre-review ran on Opus 5.5 high under operator decision Q049, because Fable was out when it was sent. It read `git diff 384f58ee723...7d23fdb2333`, the open tasks T000 to T004, and returned VERDICT revise with 1 P1 and 4 P2. The review is `.skilled/skills/.state/openbot-build/prereview-018-012.md` in the primary checkout. Each row below is one finding, the commit that fixed it, the test that pins the fix and what happened when the orchestrator reverted the fix in place. The verdict cell reads `fixed` until a review reads the fix commit, which then writes its own verdict.
+
+| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |
+|--------|---------|-----------------|---------------------|-------|--------|---------|
+| 59f3143bd30 | pre-1 P1: a rewrite cut the prompt and the answer line together and sent only the last cut, so a near-cap prompt became a fragment of the line | `IO-27 a rewrite keeps the prompt and the whole answer line` in `channel-transports.vitest.ts`, three cases | Yes. Restoring the old last-cut text in both transports fails the near-cap Slack and Telegram cases, 2 of 3 | opus | high | fixed |
+| b43c4917736 | pre-2 P2: the answer line embedded a free-text answer unbounded and unflattened | `IO-27 the answer line stays one bounded line` in `channel-transports.vitest.ts`, two cases | Yes. Using the raw answer again fails both cases | opus | high | fixed |
+| a198bd14353 | pre-3 P2: the `edit-target-missing` guard was unpinned, and mutant U1 survived | `IO-27 an edit with no message id reaches no platform` in `channel-transports.vitest.ts`, one case per transport | Yes. Disabling the Slack guard fails the Slack case, and disabling the Telegram guard fails the Telegram case | opus | high | fixed |
+| cae3e78acf6 | pre-4 P2: the chat filter in `threadOf` was unpinned, and mutant U2 survived | `IO-38 a run thread stays in its own chat` in `channel-transports.vitest.ts` | Yes. Deleting the filter line fails the case | opus | high | fixed |
+| 7a090220d05 | pre-5 P2: the limitations did not say that the outcome leg of the Slack thread never threads, and limit 3 misdescribed the rewrite | None, docs | Not applicable, docs. Limit 3 now matches the transports, and limit 4 names the resumed-run outcome and asks Z2 to rule on a follow-up row | opus | high | fixed |

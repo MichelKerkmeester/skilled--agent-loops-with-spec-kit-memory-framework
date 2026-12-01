@@ -98,6 +98,10 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | T003 | cli-pi, five briefs | `channel-slack.ts`, `channel-transports.vitest.ts`, `channel-conformance.vitest.ts` | `vt ... IO-38` prints `1`. `vt ... IO-27` prints `1` (3 tests). Removing the `thread_ts` line fails IO-38, and removing the edit queued on a chat answer fails `IO-27 slack` |
 | T004 | cli-pi, six briefs | `channel-telegram.ts`, `channel-approval.ts`, `channel.ts`, `channel-queue.ts`, `channel.vitest.ts`, `channel-support.ts`, `channel-conformance.vitest.ts`, `channel-transports.vitest.ts` | `vt ... "IO-27 telegram"` prints `1`. Conformance 50 of 50 with `telegram edit R3 R4 R5` and `slack edit R3 R4 R5` |
 
+### Pre-review fixes
+
+The Opus 5.5 high pre-review under Q049 returned VERDICT revise with 1 P1 and 4 P2. Each finding has its own commit, and `evidence/review.md` holds each one's revert proof. The answer line now travels apart from the prompt text as `editSuffix` on the queue entry and the send intent, so each transport rebuilds the prompt's last message before it adds the line (`59f3143bd30`). The line flattens and bounds the answer (`b43c4917736`). Two test commits pin the missing-target guard (`a198bd14353`) and the same-chat thread filter (`cae3e78acf6`), and the limitations were corrected (`7a090220d05`). Briefs ran on cli-pi until the operator brought Vibe back, then on Vibe `deepseek-flash`.
+
 One brief stopped on a defect in the brief itself: flipping the Telegram row made the fake in `refuses an undeclared operation` declare edit. The worker reported it rather than guess, and a corrected brief added `edit: false` to that fake's overrides. The orchestrator changed one test comment by hand to drop a semicolon.
 
 <!-- /ANCHOR:how-delivered -->
@@ -122,7 +126,7 @@ One brief stopped on a defect in the brief itself: flipping the Telegram row mad
 | Check | Result |
 |-------|--------|
 | `cd .skilled/skills/system-skilled-bots/runtime && npm run typecheck` | Exit 0 |
-| `bash .skilled/skills/.state/openbot-build/suite-lock.sh <runtime> npm test` | Exit 0. 61 files and 1091 tests passed, against the base's 61 files and 1080 tests. The 11 new tests are 3 IO-28, 1 IO-38, 3 IO-27 and 4 IO-38 conformance cases |
+| `bash .skilled/skills/.state/openbot-build/suite-lock.sh <runtime> npm test` | Exit 0. 61 files and 1099 tests passed, against the base's 61 files and 1080 tests. The 19 new tests are 3 IO-28, 2 IO-38, 10 IO-27 and 4 IO-38 conformance cases, 8 of them from the pre-review fixes |
 | `rows_tested IO-28 IO-27 IO-38` and the filtered run of the three rows | Every row has a `describe('<row> ` test, and each filtered run passes |
 | `SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs` with `run x` and `drain` | 2 lines read `bots: child-write-refused` |
 | `validate-playbook-package.cjs --package system-skilled-bots` | `PASS` with `scenarios=58` and `violations=0` |
