@@ -137,6 +137,8 @@ describe('the words alone', () => {
     expect(matchedKinds('Send the report after removing the old customer records?')).toEqual(['send']);
     expect(mentionedKinds('Send the report after removing the old customer records?')).toEqual(['delete', 'send']);
     expect(mentionedKinds('Paying the invoice also deletes the customer account.')).toEqual(['pay', 'delete']);
+    expect(mentionedKinds('Send the WIP report to the team?')).toEqual(['send']);
+    expect(mentionedKinds('Send the newsletter about the two eras of the product?')).toEqual(['send']);
     expect(mentionedKinds('Which branch?')).toEqual([]);
   });
 });

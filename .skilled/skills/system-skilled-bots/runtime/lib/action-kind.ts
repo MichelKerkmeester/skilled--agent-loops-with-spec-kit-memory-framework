@@ -78,12 +78,14 @@ function wordPattern(entry: string): RegExp {
 
 /**
  * Build the pattern that also finds an inflected form of one entry, so `paying`,
- * `deletes` and `removing` read as the kind their stem names. A final `e` may
- * drop before the ending.
+ * `deletes` and `removing` read as the kind their stem names. An entry ending in
+ * `e` drops it only before `ing`, and every other form keeps a full ending, so the
+ * stem alone, such as `wip` or `eras`, never matches.
  */
 function inflectedPattern(entry: string): RegExp {
   const body = entry.split(' ').map(escapeMetacharacters).join('[ -]');
-  return new RegExp(`(?<![a-z])${body.replace(/e$/, 'e?')}(?:s|es|d|ed|ing)?(?![a-z])`);
+  const forms = body.endsWith('e') ? `${body.slice(0, -1)}(?:e(?:s|d)?|ing)` : `${body}(?:s|es|ed|ing)?`;
+  return new RegExp(`(?<![a-z])${forms}(?![a-z])`);
 }
 
 const MENTION_PATTERNS = new Map<(typeof ACTION_KINDS)[number], readonly RegExp[]>(
