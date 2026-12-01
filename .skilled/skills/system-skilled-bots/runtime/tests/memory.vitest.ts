@@ -30,7 +30,7 @@ import {
 import { needsYouExpiry, writeNeedsYouItem } from '../lib/needs-you.js';
 import { newRunId } from '../lib/runner.js';
 import { identityStatePaths, sharedMemoryFile } from '../lib/state-root.js';
-import { botWorld, IDENTITY } from './runner-support.js';
+import { botWorld, IDENTITY, runCli } from './runner-support.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir } from './support.js';
 
 import type { MemoryEntry, MemoryEntryInput } from '../lib/memory.js';
@@ -460,4 +460,18 @@ describe('IO-22 a memory entry names the run that proposed it', () => {
     expect(read.entries).toHaveLength(1);
     expect(read.entries[0].runId).toBe(runId);
   });
+
+  it('bots remember --list --json carries the run id an entry has', () => {
+    const world = botWorld();
+    const path = sharedMemoryFile(world.stateRoot);
+    expect(appendMemoryEntry(path, entry('the sales sheet is Q3', { runId: 'r9' })).ok).toBe(true);
+    expect(appendMemoryEntry(path, entry('a fact written by hand')).ok).toBe(true);
+
+    const listed = runCli(world, ['remember', '--list', '--json']);
+    expect(listed.status).toBe(0);
+    const document = JSON.parse(listed.stdout) as { entries: MemoryEntry[] };
+    expect(document.entries).toHaveLength(2);
+    expect(document.entries[0].runId).toBe('r9');
+    expect('runId' in document.entries[1]).toBe(false);
+  }, 120_000);
 });

@@ -1082,7 +1082,7 @@ async function rememberVerb(rt, parsed, checkoutRoot, resolveEnv) {
     if (list) {
       const read = rt.memory.readMemoryFile(path);
       if (options.json === true) {
-        const entries = read.entries.map(({ index, id, type, date, actor, source, text }) => ({ index, id, type, date, actor, source, text }));
+        const entries = read.entries.map(({ index, id, type, date, actor, source, text, runId }) => ({ index, id, type, date, actor, source, text, ...(runId !== undefined ? { runId } : {}) }));
         const document = {
           version: 1,
           botId: bot ?? null,
