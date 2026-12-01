@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.40.0
+version: 1.0.41.0
 ---
 
 # Architecture: system-skilled-bots
@@ -347,6 +347,8 @@ A run folder is the one piece of bot state inside the Skilled tree: `.skilled/sk
 | `records/<run id>.json` | `run-record.ts`, called by `runner.ts` | `runtime/lib/run-record.ts:500` |
 | `installs/` | `installer.ts` | `runtime/lib/state-root.ts:359` |
 | `approvals/<bot>.json` | `approval.ts` | `runtime/lib/approval.ts:96` |
+| `approvals/workflows/<workflow id>.json`, the sha256 an operator approved for one workflow file | `installer.ts` writes it through `approveWorkflow` and `state-root.ts` names and reads it | `runtime/lib/state-root.ts:333`, `runtime/lib/state-root.ts:344` |
+| `chains/<workflow id>/<chain run id>.json` with its `.lock`, the steps one chain run started and completed | `chain.ts`, called by `request-drain.ts` | `runtime/lib/chain.ts:213`, `runtime/lib/chain.ts:332` |
 | `slots/<bot>.<n>.json` | `slot-accounting.ts` | `runtime/lib/slot-accounting.ts:211` |
 | `routines/<bot>.json` | `routine-state.ts` | `runtime/lib/routine-state.ts:85` |
 | `memory/<bot>.md` and `memory/shared.md` | `memory.ts` | `runtime/lib/memory.ts:76`, `runtime/lib/state-root.ts:164` |
@@ -366,9 +368,9 @@ A run folder is the one piece of bot state inside the Skilled tree: `.skilled/sk
 | Run folders in the Skilled tree | `runner.ts` | `runtime/lib/state-root.ts:562` |
 | `<identity key>/setup.json` with its lock file, one scope per channel. It holds secret names and never a value | `setup-steps.ts` | `runtime/lib/state-root.ts:230`, `runtime/lib/state-root.ts:240`, `runtime/lib/setup-steps.ts:192` |
 
-**Planned records.**
+**Further records.**
 
-| Planned record | Owner | Tag |
+| Record | Owner | Tag |
 |---|---|---|
 | One more scope in `setup.json` for the first run | `first-run-setup.ts` | `[planned: first-run-setup]` |
 | A grant store under the state root | `state-root.ts` names the path and `approval-ladder.ts` reads it | `[planned: grants-and-skills]` |
