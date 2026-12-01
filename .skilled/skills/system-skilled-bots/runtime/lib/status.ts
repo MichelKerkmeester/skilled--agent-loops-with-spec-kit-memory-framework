@@ -567,7 +567,12 @@ export function statusReport(input: StatusInput): Result<StatusReport> {
         listeners.push({ identity, channel, state: health.state, since: health.state === 'up' ? health.since : null });
       }
     }
-    for (const group of quarantineByReason(queuePaths(input.stateRoot, identity))) quarantined.push({ identity, ...group });
+    // One unreadable quarantine folder must not hide every other identity's report, the way an unreadable channel config already reads as a note.
+    try {
+      for (const group of quarantineByReason(queuePaths(input.stateRoot, identity))) quarantined.push({ identity, ...group });
+    } catch (error: unknown) {
+      notes.push(`quarantine for ${identity} did not read: ${error instanceof Error ? error.message : String(error)}`);
+    }
   }
 
   return {
