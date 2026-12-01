@@ -330,6 +330,25 @@ describe('WF-08 workflow invariants', () => {
     expect(result.lines).toContain('INFO: workflow-chain: bots/review-chain.workflow.yaml: the drain follows 8 of its 9 steps from sort and refuses the rest, because the step cap is 8');
   });
 
+  it('says the drain starts no chain from a workflow whose first step needs another step', () => {
+    const repo = copyFixture('workflow-clean');
+    const path = join(repo, 'bots', 'review-chain.workflow.yaml');
+    const fixture = readFileSync(path, 'utf8');
+    const steps = [
+      'steps:',
+      '  - id: check',
+      '    bot: review',
+      '    precheck: "test -f notes/ready.md"',
+      '    needs: [sort]',
+      '  - id: sort',
+      '    bot: triage',
+    ];
+    writeFileSync(path, `${fixture.slice(0, fixture.indexOf('steps:'))}${steps.join('\n')}\n`);
+    const result = run(repo);
+    expect(result.status).toBe(0);
+    expect(result.lines).toContain('INFO: workflow-chain: bots/review-chain.workflow.yaml: the drain starts no chain from it, because its first step check needs another step');
+  });
+
   it('fails a step naming a missing bot with a FAIL line and exit 1', () => {
     const result = run(copyFixture('workflow-step-bot-unknown'));
     expect(result.status).toBe(1);

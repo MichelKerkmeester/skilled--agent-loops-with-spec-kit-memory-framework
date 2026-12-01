@@ -126,6 +126,17 @@ const PAIR = [
   '    needs: [one]',
 ].join('\n');
 
+/** Two steps in reverse order, so the first step of the file needs the second. */
+const LATE = [
+  'what: tidy the notes out of order',
+  'steps:',
+  '  - id: two',
+  '    bot: manual-ok',
+  '    needs: [one]',
+  '  - id: one',
+  '    bot: manual-ok',
+].join('\n');
+
 /** Three steps, the third needing both of the others. */
 const JOIN = [
   'what: tidy the notes three ways',
@@ -504,6 +515,29 @@ describe('WF-10 bounds', () => {
     expect(followChain(context, chat.value, 'run-chat')).toEqual([]);
     expect(chainRequests(world)).toEqual([]);
     expect(readChainProgress(world.stateRoot, IDENTITY, 'pair', 'run-chat')).toBeNull();
+  });
+
+  it('starts no chain when the first step needs another step', async () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'late', LATE);
+    queueStepOne(world, 'evt-1');
+
+    const drained = await drain(world, { runBot: completed, approvedWorkflowDigest: approvedOnly('late', path) });
+    if (!drained.ok) throw new Error(drained.reason);
+
+    expect(drained.value.lines[0]?.outcome).toBe('ran');
+    expect(chainRequests(world)).toEqual([]);
+  });
+
+  it('starts no chain from a resume request', () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'pair', PAIR);
+    const context: ChainContext = { checkoutRoot: world.checkoutRoot, stateRoot: world.stateRoot, identity: IDENTITY, approvedDigest: approvedOnly('pair', path) };
+    const resume = buildRequest({ kind: 'resume', workflowId: 'manual-ok', source: 'answer', eventId: 'item-1', target: { identity: IDENTITY, path: world.checkoutRoot } });
+    if (!resume.ok) throw new Error(resume.reason);
+
+    expect(followChain(context, resume.value, newRunId())).toEqual([]);
+    expect(chainRequests(world)).toEqual([]);
   });
 
   it('stops a chain whose progress file is torn or names another chain run or workflow', async () => {
