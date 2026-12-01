@@ -154,7 +154,7 @@ Folder modes are 0700, the mode the state root gives every folder it makes. [SOU
 | Switch files and the `completed` kind | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/switches.ts:25] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/switches.ts:42] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"] |
 | Items and records | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:323] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:500] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:176-183] |
 | Delivery claims 0600 | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:255] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:292] |
-| Approvals, installs, slots, drain backoff, agent logs, generation | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:199-276] |
+| Approvals, installs, slots, drain backoff, agent logs, generation | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:320-426] |
 | `routines/` | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"] |
 | `memory/` both places, 0700 and 0600 | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-001 and REQ-002] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-012] |
 | `secrets/` | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, section "6. RISKS & DEPENDENCIES"] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/tasks.md, CHK-031] |
