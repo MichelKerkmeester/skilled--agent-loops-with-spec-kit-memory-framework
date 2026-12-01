@@ -698,7 +698,7 @@ describe('IO-27 the rewrite path skips what it cannot rewrite', () => {
 });
 
 describe('IO-27 a rewrite pass lists the queue once', () => {
-  it('lists once for three answered prompts and not at all once their rewrites are queued', async () => {
+  it('lists once a pass for three answered prompts and queues no second rewrite', async () => {
     const made = world();
     const conversations = ['81234571', '81234572', '81234573'];
     const asked: NeedsYouItem[] = [];
@@ -722,9 +722,48 @@ describe('IO-27 a rewrite pass lists the queue once', () => {
     expect(queueAnsweredPromptEdits({ stateRoot: made.stateRoot, identity: IDENTITY })).toEqual({ ok: true, value: 3 });
     expect(listing).toHaveBeenCalledTimes(1);
 
-    // Once each rewrite is queued, a later pass finds every edit entry on disk and reads no queue at all.
+    // A later pass still lists the queue once, because a chat delivered after the first sweep may need its rewrite, and each edit key stops a second queue.
     listing.mockClear();
     expect(queueAnsweredPromptEdits({ stateRoot: made.stateRoot, identity: IDENTITY })).toEqual({ ok: true, value: 0 });
-    expect(listing).toHaveBeenCalledTimes(0);
+    expect(listing).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('IO-27 a rewrite reaches every chat that holds the prompt', () => {
+  it('queues the rewrite of a chat delivered a pass after the first chat was rewritten', async () => {
+    const made = world();
+    const asked = item(made, null);
+    const slackKey = 'send-io27-two-slack';
+    const telegramKey = 'send-io27-two-telegram';
+    const slackQueued = enqueueChannel({ stateRoot: made.stateRoot, identity: IDENTITY, key: slackKey, channel: 'slack', conversationId: 'C1', text: 'Which channel?', itemId: asked.id });
+    if (!slackQueued.ok) throw new Error(slackQueued.reason);
+    const telegramQueued = enqueueChannel({ stateRoot: made.stateRoot, identity: IDENTITY, key: telegramKey, channel: 'telegram', conversationId: '81234567', text: 'Which channel?', itemId: asked.id });
+    if (!telegramQueued.ok) throw new Error(telegramQueued.reason);
+    const beforeSend = (e: { itemId: string | null; channel: ChannelName; conversationId: string }) => {
+      const w = writePromptEntry({ stateRoot: made.stateRoot, identity: IDENTITY, itemId: e.itemId as string, channel: e.channel, conversation: e.conversationId });
+      return w.ok ? { ok: true as const, value: { choices: w.value.choices } } : w;
+    };
+
+    // Slack delivers first, so the index names the Slack chat and keeps it.
+    await drainQueue({ stateRoot: made.stateRoot, identity: IDENTITY, transports: { slack: fakeTransport({ name: 'slack' }) }, hooks: { beforeSend } });
+    expect(readQueueEntry(made.stateRoot, IDENTITY, slackKey)).toMatchObject({ ok: true, value: { state: 'delivered' } });
+    expect(readQueueEntry(made.stateRoot, IDENTITY, telegramKey)).toMatchObject({ ok: true, value: { state: 'queued' } });
+
+    const answered = writeNeedsYouItem(made.stateRoot, { ...asked, answer: { text: 'YES', answeredAt: new Date().toISOString(), by: 'ada', surface: 'terminal' } });
+    if (!answered.ok) throw new Error(answered.reason);
+    expect(queueAnsweredPromptEdits({ stateRoot: made.stateRoot, identity: IDENTITY })).toEqual({ ok: true, value: 1 });
+    expect(readQueueEntry(made.stateRoot, IDENTITY, promptEditKey('slack', 'C1', asked.id))).toMatchObject({ ok: true });
+
+    // Telegram delivers a pass later while the index still names Slack, whose rewrite is already on disk.
+    await drainQueue({ stateRoot: made.stateRoot, identity: IDENTITY, transports: { telegram: fakeTransport() }, hooks: { beforeSend } });
+    expect(readQueueEntry(made.stateRoot, IDENTITY, telegramKey)).toMatchObject({ ok: true, value: { state: 'delivered' } });
+    expect(readApprovalIndex(made.stateRoot, IDENTITY, new Date())).toMatchObject({ ok: true, value: { index: { prompts: { [asked.id]: { channel: 'slack', conversation: 'C1' } } } } });
+
+    // The Telegram chat holds the prompt too, so the next sweep must still queue its own rewrite.
+    expect(queueAnsweredPromptEdits({ stateRoot: made.stateRoot, identity: IDENTITY })).toEqual({ ok: true, value: 1 });
+    expect(readQueueEntry(made.stateRoot, IDENTITY, promptEditKey('telegram', '81234567', asked.id))).toMatchObject({ ok: true });
+
+    // Both edit keys exist now, so a later sweep queues nothing.
+    expect(queueAnsweredPromptEdits({ stateRoot: made.stateRoot, identity: IDENTITY })).toEqual({ ok: true, value: 0 });
   });
 });

@@ -9,10 +9,10 @@
 // writer of the file, and every read-modify-write holds
 // channels/approvals.lock, so two answer paths can never interleave.
 
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { enqueueChannel, listQueueEntries, promptEditKey, promptForm, queueEntryFile } from './channel-queue.js';
+import { enqueueChannel, listQueueEntries, promptEditKey, promptForm } from './channel-queue.js';
 import { BUTTON_LABEL_MAX, CAPABILITY_MATRIX, CHANNEL_NAMES, REPLIES, answeredPromptLine, channelLockFile, drawnButtonLabels, withStateLock } from './channel.js';
 import { readNeedsYouItem } from './needs-you.js';
 import { channelFolder, ensureChannelState, isSafeSegment, writeStateFile } from './state-root.js';
@@ -452,7 +452,7 @@ export function queueAnsweredPromptEdits(input: { stateRoot: string; identity: s
   const read = readApprovalIndex(input.stateRoot, input.identity, now);
   if (!read.ok) return { ok: false, reason: read.reason, detail: read.detail };
   const prompts = read.value.index.prompts;
-  // The queue is listed at most once a pass, and only when a prompt still needs its rewrite.
+  // The queue is listed at most once a pass, and only when the index holds an answered prompt.
   let listed: readonly QueueEntry[] | null = null;
   const list = (): readonly QueueEntry[] => {
     if (listed === null) listed = listQueueEntries(input.stateRoot, input.identity);
@@ -460,9 +460,7 @@ export function queueAnsweredPromptEdits(input: { stateRoot: string; identity: s
   };
   let created = 0;
   for (const itemId of Object.keys(prompts).sort()) {
-    const held = prompts[itemId];
-    // A rewrite already queued for the chat the index names needs no item read and no listing.
-    if (existsSync(queueEntryFile(input.stateRoot, input.identity, promptEditKey(held.channel, held.conversation, itemId)))) continue;
+    // The index names only the first chat a prompt reached, so every chat is checked each pass and the edit key stops a second queue.
     const queued = queuePromptEdit({ stateRoot: input.stateRoot, identity: input.identity, itemId, now, list });
     if (queued.ok) created += queued.value;
   }
