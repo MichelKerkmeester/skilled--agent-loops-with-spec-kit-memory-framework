@@ -97,7 +97,7 @@ node specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/00
 
 The first command appends one JSON line per run and metric to `scratch/after.jsonl`. The second writes `scratch/after.md` in the harness table format. T-close then fills After median and Verdict from `scratch/after.md`.
 
-Verdict is `better` when the after median beats 001's baseline median in the metric's direction, where lower is better for time, RSS, CPU and wake-ups. Otherwise it reads `not better`.
+Verdict is `better` when the after median beats 002's re-measure median in the metric's direction, where lower is better for time, RSS, CPU and wake-ups, by more than the larger max-minus-min spread of the two sets, with both taken at a 1-minute load within 2.0 of each other. Otherwise it reads `not better`. The Baseline median column stays in the table as the record of where 001 started. T004 writes each row's medians, margin and loads under `### Verdicts` in `implementation-summary.md`.
 <!-- /ANCHOR:architecture -->
 
 ---

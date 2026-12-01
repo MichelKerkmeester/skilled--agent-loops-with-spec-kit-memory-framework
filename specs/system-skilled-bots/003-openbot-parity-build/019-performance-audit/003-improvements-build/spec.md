@@ -97,7 +97,7 @@ No baseline exists yet, so no row can be approved or built today.
 
 ### Approved rows
 
-T001 fills this table from the `Approved rows:` line of `../002-synthesis/research/research.md`. It holds no row until the operator approves rows. Verdict reads `better` when the after median beats 001's baseline median in the metric's direction, where lower is better for time, RSS, CPU and wake-ups.
+T001 fills this table from the `Approved rows:` line of `../002-synthesis/research/research.md`. It holds no row until the operator approves rows. Verdict reads `better` when the after median beats the Re-measure median in the metric's direction, where lower is better for time, RSS, CPU and wake-ups, by more than the larger max-minus-min spread of the two sets, with both taken at a 1-minute load within 2.0 of each other. The Baseline median stays as the record of where 001 started.
 
 | ID | Opportunity | Harness case | Baseline median | Re-measure median | After median | Unit | Verdict |
 |----|-------------|--------------|-----------------|-------------------|--------------|------|---------|

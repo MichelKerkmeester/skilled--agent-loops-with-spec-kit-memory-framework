@@ -47,7 +47,7 @@ Frozen choices. Changing one is an amendment.
 | D1 | Measurements never touch the host: no real `launchctl`, `brew`, network or keychain call, and no write to the real state root or `~/Library/LaunchAgents`. Long-lived jobs run in-process or as child processes against temp state roots. |
 | D2 | Every number in a finding comes with the command that produced it, the head sha, the machine load at the time (`uptime`) and the repeat count. A single run is never a finding. Report a median of at least 3 runs. |
 | D3 | Research is read-only on the product. It writes only under its own child folder, except the measurement harness, which lives in the child's `scratch/` or `research/`, never in the runtime or the crate. |
-| D4 | 003 builds only rows that 002 ranks and the operator approves through AskUserQuestion, and each row's improvement is shown against 001's baseline with the same harness. |
+| D4 | 003 builds only rows that 002 ranks and the operator approves through AskUserQuestion, and each row's improvement is shown against 001's baseline and 002's re-measure on the same harness, past the noise margin. |
 | D5 | 001 waits for no 018 unit. 002 opens after 001, and its re-measure waits for 018.012, 018.013, 018.014, 018.019 and the 018.009 follow-up. 003 opens after 002. |
 | D6 | No row lets a bot start, queue, schedule or answer another bot, and none reopens the build goal's D1 to D6. |
 
@@ -115,4 +115,5 @@ and findings belong here.
 | Goal over the 4,000 cap | The literal decisions, binding rows and criteria measure 4639 durable characters, 639 over. The cut order in `budget-and-handoff.md` section 3 shortens decision prose then criterion wording, and both are frozen inputs here, so the cut is the coordinator's amendment |
 | Budget cuts | The first fill measured 4,639 characters against the 4,000 limit. By the cut order, criterion 3 now runs from the research folder, the objective and D5 are shorter, and two decisions that child goals already hold left the parent: the executor split (001 D4) and the suite-lock rule (001 D7, 002 D3, 003 D4). The four decided rows D1 to D4 and every criterion stay. The slice measured 3,976 after the cuts |
 | Criterion 5 dropped | It ran the runtime and crate suites. 003's AC-005 runs the same suites through the suite lock, and criterion 4 fails while that row is `Unmet`. A review fix by the coordinator on 2026-12-01 |
+| D4's verdict basis | The coordinator's amendment after review, not the operator's: a row reads `better` only against 002's re-measure past the noise margin, with 001's baseline kept beside it |
 <!-- /ANCHOR:log -->

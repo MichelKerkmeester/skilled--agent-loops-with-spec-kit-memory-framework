@@ -43,7 +43,7 @@ Frozen choices. Changing one is an amendment.
 |----|----------|
 | D1 | It opens only after 002 closes with `Final verdict: PASS` and an `Approved rows:` line, and after 018.012, 018.013, 018.014, 018.019 and the 018.009 follow-up have merged, so it shares no file with a unit in flight. This timing is the coordinator's reading of Q054. |
 | D2 | It builds only the rows on 002's `Approved rows:` line. `Approved rows: none` closes it through `ADR-001` with its row-bound acceptance rows `Waived`. |
-| D3 | Each row's gain is shown against 001's baseline with the same harness case, at least 3 runs, and its Verdict reads `better` only when the after median beats the baseline median in the metric's direction. |
+| D3 | Each row's gain is shown against 001's baseline and 002's re-measure with the same harness case, at least 3 runs, and its Verdict reads `better` only when the after median beats the re-measure median in the metric's direction by more than the larger max-minus-min spread of the two sets, at 1-minute loads within 2.0 of each other. |
 | D4 | No test or measurement calls the real `launchctl`, `brew`, network or keychain. Every full suite, soak and release build runs through `suite-lock.sh`. |
 | D5 | Vibe `deepseek-flash` workers build it, at most 4 at once, one change per brief, never two on one file. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
 | D6 | One Fable 5.2 medium review reads the phase diff before merge, or Opus 5.5 high when Fable is out (Q049). A changed connection updates the architecture map in the same commit. |
@@ -86,4 +86,5 @@ and findings belong here.
 |------|------|
 | Criteria merge acceptance rows | Criterion 1 carries AC-002 and AC-004, 2 is AC-003, 3 is AC-005, 4 is AC-006, 5 is AC-007, 6 is AC-008 and 7 is AC-009. AC-001, the open gates, rides in D1, because the goal sits at its seven-criterion cap |
 | No row known at plan time | Criterion 1 counts against 002's approval line, so it holds for any approved set. With `Approved rows: none` the rows close `Waived` per D2 |
+| D3's verdict basis | The coordinator's amendment after review, not the operator's: a row reads `better` only against 002's re-measure past the noise margin, with 001's baseline kept beside it |
 <!-- /ANCHOR:log -->
