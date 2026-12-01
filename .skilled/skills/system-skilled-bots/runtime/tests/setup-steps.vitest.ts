@@ -25,7 +25,7 @@ import {
 import { identityStatePaths, setupFile, setupLockFile } from '../lib/state-root.js';
 import { cleanupTemp, tempDir } from './support.js';
 
-import type { SetupRecord, SetupStep, StepApply, StepCheck } from '../lib/setup-steps.js';
+import type { CheckRow, SetupRecord, SetupStep, StepApply, StepCheck, StepState } from '../lib/setup-steps.js';
 
 afterEach(cleanupTemp);
 
@@ -78,6 +78,11 @@ function firstSteps(calls: string[]): SetupStep[] {
     ),
     fakeStep('config', [{ state: 'done', detail: null }], { state: 'done', detail: null }, calls),
   ];
+}
+
+/** A --check row in the state a case needs, so the report's own rules are read without a step. */
+function checkRow(id: string, state: StepState): CheckRow {
+  return { id, state, by: null, detail: null, commands: [] };
 }
 
 describe('CS-02 the setup record and resume', () => {
@@ -270,6 +275,19 @@ describe('CS-02 the setup record and resume', () => {
     expect(rows[1]).toMatchObject({ id: 'config', state: 'done', by: 'found', commands: [] });
     expect(checkDocument(SCOPE, rows, 'bots channel setup telegram').next).toBe('bots channel setup telegram');
     expect(checkExit(rows)).toBe(1);
+  });
+
+  it('exits 0 and names no next step once every row is done or skipped', () => {
+    const settled: CheckRow[] = [checkRow('secret:telegram', 'done'), checkRow('config', 'skipped')];
+
+    expect(checkExit(settled)).toBe(0);
+    expect(checkDocument(SCOPE, settled, 'x').next).toBeNull();
+
+    // One unsettled row is enough to fail the report and to name the next command.
+    const pending: CheckRow[] = [checkRow('secret:telegram', 'done'), checkRow('config', 'missing')];
+
+    expect(checkExit(pending)).toBe(1);
+    expect(checkDocument(SCOPE, pending, 'x').next).toBe('x');
   });
 
   it('refuses a malformed record and runs no step', async () => {
