@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/009-playbook-run-and-remediation",
+  "spec_folder": "system-skilled-advisor/z_archive/009-playbook-run-and-remediation",
+  "parent_id": null,
+  "children_ids": [
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/001-preconditions-and-build",
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/002-mcp-native-scenarios",
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/003-cli-hooks-and-plugin",
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/004-shell-python-daemon",
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/005-finding-remediation",
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/006-p1-routing-tuning"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "skill advisor playbook run",
+      "skill-advisor manual testing playbook",
+      "028 skill advisor playbook"
+    ],
+    "key_topics": [
+      "skill",
+      "advisor",
+      "playbook",
+      "run",
+      "skill-advisor",
+      "manual",
+      "testing",
+      "system-skill-advisor",
+      "ships",
+      "46-scenario",
+      "manualtestingplaybook",
+      "spanning"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Advisor Manual Testing Playbook Run",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The `system-skill-advisor` skill ships a 46-scenario manual testing playbook (`manualtestingplaybook/`) spanning native MCP tools, CLI runtime hooks, compatibility shims, auto-update daemon state, auto-indexing, lifecycle routing, scorer fusion and Python compatibility",
+    "created_at": "2026-05-26T20:09:07.489Z",
+    "last_save_at": "2026-11-29T20:03:53.418Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:8691e33fc1b9b3d9b4e9ddb30f062c258858fc1c119dde8c591e1f45c1a07765",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c1b92bdbd74ce90a5529b02c5fdb5f56bf7c71e20cd37383af7ad1be67509ad5"
+    },
+    "last_active_child_id": "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/006-p1-routing-tuning",
+    "last_active_at": null
+  }
+}

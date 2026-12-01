@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/004-skill-graph/002-skill-graph-daemon-native-advisor-tools",
+  "spec_folder": "system-skilled-advisor/z_archive/004-skill-graph/002-skill-graph-daemon-native-advisor-tools",
+  "parent_id": "system-skilled-advisor/z_archive/004-skill-graph",
+  "children_ids": [],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "026/009/002 skill graph daemon",
+      "advisor unification",
+      "native advisor",
+      "026/009/002 plan",
+      "advisor daemon plan",
+      "026/009/002 tasks",
+      "advisor daemon tasks",
+      "027 decisions",
+      "advisor daemon adr",
+      "026/008/008 implementation summary",
+      "advisor daemon shipped",
+      "skill"
+    ],
+    "key_topics": [
+      "skill",
+      "graph",
+      "daemon",
+      "advisor",
+      "unification",
+      "native",
+      "plan",
+      "tasks",
+      "decisions",
+      "adr",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completed Phase",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Graph Daemon",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Advisor Unification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Phase",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Single",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Complete Phase",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Preserve Python",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decision Record",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Unified Advisor Architecture",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Accepted",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Context The",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The legacy skill-advisor stack depended on manually refreshed graph files, hand-maintained trigger phrases, fixed Python scoring, and split ownership between Python scripts and the system-spec-kit MCP server",
+    "created_at": "2026-04-21T08:25:00.990Z",
+    "last_save_at": "2026-11-29T20:03:41.199Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:fa451f01987135e003d06a619d52d45411cc9147ce1b2f121c4610d4edbb3952",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "502c5ac1fd963e22ed5aca21e0a2eb9726164ede8b5a1e6b0cab6759c9817530",
+      "plan.md": "739d210e7dfbbf7692cf68abe30145939bca31f99b986d1a9daa1a28f93c30a8",
+      "tasks.md": "0319e4db4f984255c193e42cfa66c4cff06e352da6632db67f04ac5e2357a1a5",
+      "decision-record.md": "13d3f5485514e03126626c929a13e02710631147aedd4cbb9cc745f3f84923c5",
+      "implementation-summary.md": "be33d52e27e908f2ad8d0fa7d2a11df8522c7914cdad7af56e9bc23eba298463",
+      "research/research.md": "b2fb79f3230087b9a69ac59b39a4ec6785893af5c5dbb29d5c374b06bf6267e9"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

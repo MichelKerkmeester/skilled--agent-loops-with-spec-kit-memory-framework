@@ -8,7 +8,7 @@ trigger_phrases:
   - "specialist agent structure"
 importance_tier: normal
 contextType: general
-version: 1.0.9.0
+version: 1.0.10.0
 ---
 
 # Agent Template - Specialist Agent Structure
@@ -89,7 +89,7 @@ permission:
   patch: deny
   external_directory: deny
 mcpServers:
-  - system_skill_advisor
+  - code_mode
 ---
 ```
 
@@ -116,7 +116,7 @@ The `name` value and emitted filename stem must both match `^[a-z0-9]+(?:-[a-z0-
 | `mode` | string | Yes | `subagent`, `agent`, `primary`, or `all` as supported by runtime |
 | `temperature` | float | Yes | Usually `0.1`, with higher values only when variation is useful |
 | `permission` | object | Yes | Runtime capability boundary |
-| `mcpServers` | list | No | Explicit MCP servers available to the agent, for example `[system_skill_advisor, code_mode]` |
+| `mcpServers` | list | No | Explicit MCP servers available to the agent, for example `[code_mode]` |
 
 ### Mode Reference
 

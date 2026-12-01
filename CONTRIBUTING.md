@@ -29,8 +29,8 @@ cd skilled-agent-harness_spec-driven-loops
 npm --prefix .skilled/skills/system-spec-kit install
 npm --prefix .skilled/skills/system-spec-kit run build
 
-npm --prefix .skilled/skills/system-skill-advisor/runtime install
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime install
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 ```
 
 The Spec Kit comes first, because the session hooks load its build and the advisor build uses its compiler. Open the clone in your runtime and run `/doctor:setup`. It checks the install without changing anything and names one repair command for each failing check. Run `/doctor:mcp install` only when your change touches Code Mode. The [install guide](INSTALL-SKILLED.md) has the full setup.
@@ -54,7 +54,7 @@ Each skill with a runtime keeps its test scripts in its own `package.json`. Run 
 npm --prefix .skilled/skills/system-spec-kit test
 
 # Skill Advisor suite
-npm --prefix .skilled/skills/system-skill-advisor/runtime test
+npm --prefix .skilled/skills/system-skilled-advisor/runtime test
 
 # Spec folder lookup, with no server
 node .skilled/skills/system-spec-kit/runtime/cli/retrieval/lookup-trigger-index.mjs --json -- "spec folder question"

@@ -1,7 +1,7 @@
 ---
 title: "DR-001: Design Restraint Ladder (pre-write rung selection)"
 description: "Verify sk-code walks the Design Restraint Ladder and selects the laziest viable rung before writing new code, after surface and intent routing, without overriding surface precedence or the Iron Law."
-version: 1.5.5.0
+version: 1.5.6.0
 ---
 
 # DR-001: Design Restraint Ladder (pre-write rung selection)
@@ -61,7 +61,7 @@ Prompt: `Add a helper to .skilled/skills/system-spec-kit/runtime/lib/util/unique
 
 1. **Advisor probe**:
    ```
-   bash: python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "Add a helper to .skilled/skills/system-spec-kit/runtime/lib/util/unique.ts that removes duplicate strings from an array. Before writing, walk the Design Restraint Ladder and pick the laziest viable rung." --threshold 0.8 > /tmp/skc-DR001-advisor.txt
+   bash: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "Add a helper to .skilled/skills/system-spec-kit/runtime/lib/util/unique.ts that removes duplicate strings from an array. Before writing, walk the Design Restraint Ladder and pick the laziest viable rung." --threshold 0.8 > /tmp/skc-DR001-advisor.txt
    ```
 2. **Verify**: the top-1 candidate is `sk-code` with `passes_threshold` true at `--threshold 0.8`.
 3. **Invoke sk-code** with the exact prompt.

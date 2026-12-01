@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/006-skill-advisor-routing-engine/005-advisor-setup-command",
+  "spec_folder": "system-skilled-advisor/z_archive/006-skill-advisor-routing-engine/005-advisor-setup-command",
+  "parent_id": "system-skilled-advisor/z_archive/006-skill-advisor-routing-engine",
+  "children_ids": [],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "skill advisor setup command",
+      "/doctor:skill-advisor",
+      "skill advisor set-up",
+      "skill advisor setup",
+      "005-advisor-setup-command",
+      "skill advisor setup command plan",
+      "/doctor:skill-advisor plan",
+      "skill advisor setup command tasks",
+      "005-advisor-setup-command tasks",
+      "skill advisor setup command implementation",
+      "/doctor:skill-advisor implementation",
+      "005-advisor-setup-command implementation summary"
+    ],
+    "key_topics": [
+      "skill",
+      "advisor",
+      "setup",
+      "command",
+      "doctor",
+      "skill-advisor",
+      "set-up",
+      "005-advisor-setup-command",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "important",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".opencode/commands/doctor/skill-advisor.md",
+      "review/review-report.md",
+      "review/resource-map.md",
+      ".opencode/README.md",
+      "review/runner.sh"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "skill-advisor.md",
+        "kind": "doc",
+        "path": ".opencode/commands/doctor/skill-advisor.md",
+        "source": "derived"
+      },
+      {
+        "name": "review-report.md",
+        "kind": "doc",
+        "path": "review/review-report.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".opencode/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "runner.sh",
+        "kind": "script",
+        "path": "review/runner.sh",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Advisor Setup Command",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Advisor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Deliver",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Deliver",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Slash Command",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Workflow Orchestration",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The skill advisor scoring system (explicit lane TOKENBOOSTS, PHRASEBOOSTS, lexical CATEGORYHINTS, graph-metadata.json derived triggers/keywords) is manually maintained with no guided setup workflow",
+    "created_at": "2026-04-25T14:30:00Z",
+    "last_save_at": "2026-11-29T20:03:49.838Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:28813078848517cd264c60c407424e6680f375564a8b2d1b77f7f92f7db97db9",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "d2ff1ab77f484d4b5c61a7d6d66492a38caf8afdbff981b30a4e650ecab81c14",
+      "plan.md": "a2e6a03110997750673df69350aa424475eaea54bba251769a70c16a1fbabfde",
+      "tasks.md": "da190a4c56b2be1e994f37bd28baa73bee0334fbeb50bd4009d0e1505899393b",
+      "implementation-summary.md": "bba809b2cfa813762e4dcb70c1f86c1b0ffeea9cfd5654d70eecae85df9c8dd8"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

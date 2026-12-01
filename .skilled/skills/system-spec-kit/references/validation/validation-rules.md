@@ -9,7 +9,7 @@ trigger_phrases:
   - "continuity freshness fix"
 importance_tier: important
 contextType: implementation
-version: 2.7.16.0
+version: 2.7.21.0
 ---
 
 # Validation Rules Reference - Complete Rule Reference
@@ -69,6 +69,7 @@ CLI taxonomy: `0` = success, `1` = user error, `2` = validation error, and `3` =
 | `FRONTMATTER_VALUES` | WARNING  | packet docs   | `contextType` or `importance_tier` outside sk-create-frontmatter's `frontmatter-values.json`; aliases are legal |
 | `SOURCE_TAGS`        | WARNING  | research/ + review/ | `[SOURCE: path:line]` tags that name a gone file, a moved file or a line past the end, in packets created after the cutoff |
 | `MEASURED_BEHAVIOR` | WARNING  | spec.md stamped v2.4+ | `measured-behavior` anchor present with the changed command's verbatim output, or an `N/A:` line with a reason |
+| `DECISION_CARRIED_BY` | WARNING | decision-record.md | Each operator decision's Carried by cell names a task id, a requirement id, a doc path, a merged pull request or a commit that exists; the unlinked marker warns |
 
 > **Partial reference:** The table above covers the most commonly-encountered rules. The authoritative, complete rule set and their canonical severities live in [`runtime/cli/lib/validator-registry.json`](../../runtime/cli/lib/validator-registry.json).
 
@@ -152,6 +153,33 @@ CLI taxonomy: `0` = success, `1` = user error, `2` = validation error, and `3` =
 | `warn`, empty | The block holds neither a command output nor a reasoned `N/A:` |
 
 **How to fix:** paste the command the feature changes with its output into the anchor, or write an `N/A:` line carrying the reason there is nothing to measure.
+
+### DECISION_CARRIED_BY
+
+`DECISION_CARRIED_BY` checks that every recorded operator decision points at the task or doc that carries it. It is registered at WARNING severity, so it never fails a run, `--strict` included, and a helper that cannot run warns too.
+
+**Rule ID:** `DECISION_CARRIED_BY`
+
+**Scope:** the Q rows of the `operator-decisions` table in `decision-record.md`. A packet with no decision record, no `operator-decisions` anchor, no Q rows or no `Carried by` column passes as not applicable. The rule finds the Carried by column by its header, reads an escaped pipe (`\|`) as part of its cell and skips fenced lines.
+
+**What resolves:** a task id `T###` resolves when `tasks.md` has a task line for it. `REQ-###` and `SC-###` resolve in `spec.md`, `AC-###` in `acceptance-criteria.md` and `ADR-###` in `decision-record.md` or `plan.md`, as a table row or bold list item and, for an ADR, also as a heading or anchor. Ids joined by a hyphen or a slash, such as `T001-T003` or `T001/T002`, count as separate ids, and a range checks only its two ends. A word that ends in a doc or code extension is a path, unless it is a URL: a word holding `://` is never a path. A word that holds a `/` but has no extension is a path only when its first segment exists under the packet folder, a phase child or the repository root, so prose such as `read/write`, `N/A` or `origin/main` is not read as a lost file. A path resolves when the file exists under the packet folder, a direct phase child or the repository root, once a trailing `:line`, `::anchor` or `#anchor` is cut. A path that is not found there still resolves when exactly one tracked file has it as its name or as the end of its path, so `render.ts` or `cli/render.ts` names the one tracked `render.ts`. `PR #N` and `#N` resolve when a local merge commit reads `Merge pull request #N`. A word of 7 to 40 lowercase hex characters with a digit in it counts as a commit only when the repository has that commit, and otherwise stays prose. A bare `NNN-slug` word that names an existing child or sibling folder resolves as that folder. In a phase parent, an id the parent's docs lack also resolves in a direct phase child. A row passes only when every referent in its cell resolves.
+
+**Limit:** in a phase parent, any child's `tasks.md` can satisfy a task id. Every scaffolded child starts at `T001`, so a parent row citing a low task id passes whenever one child has that task, even when the decision belongs to a different child. Cite the child folder or its doc path, such as `001-child/tasks.md`, when the row needs to name one child.
+
+| Result | Meaning |
+|---|---|
+| `pass` | Every row names at least one referent and each one exists. Whether the task or doc carries the decision is not checked |
+| `warn`, unlinked | The cell is `Not linked to a requirement yet.`, the value the session-stop hook writes |
+| `warn`, no-referent | The cell names no task id, requirement id, path, pull request or commit |
+| `warn`, unresolved | A referent does not exist; the detail names the first one that failed |
+
+**How to fix:** write the task id, requirement id, doc path, `PR #N` or commit hash that carries the decision into its Carried by cell. The unlinked marker is the honest state until one does. A record with more than 10 open rows shows the first 10 and one line naming how many more, and the worklist below lists them all.
+
+**Other tables in the anchor:** a table header inside the `operator-decisions` anchor that has an `ID` cell and no `Carried by` cell starts another table, such as an answer log. Its Q rows are not decisions, and the rule does not read them, nor any Q row below it. The decision-record writer adds each new decision right after the last row of the `Carried by` table, so decisions stay above any answer log.
+
+**Across packets:** `node .skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs [<folder>]` runs this check on every decision record that holds the `operator-decisions` anchor under a folder, `specs` by default, skipping any `scratch/` folder, and lists each open decision with its packet, unlinked first. Inside a git work tree it reads only tracked records and untracked ones git does not ignore, so an ignored copy of a packet does not repeat its rows. It is read-only.
+
+The rule's helper, `runtime/cli/rules/check-decision-carried-by-helper.mjs`, prints one tab-separated `ROW` line per decision and a final `CHECKED` count, so other tools can read the same verdicts.
 
 ### AC_COVERAGE
 

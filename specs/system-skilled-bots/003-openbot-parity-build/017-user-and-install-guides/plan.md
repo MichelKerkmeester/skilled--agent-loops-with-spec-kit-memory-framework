@@ -74,7 +74,7 @@ W1 confirms the two upstream phases merged and captures the merged surface, the 
 
 #### 3.1 `INSTALL-GUIDE.md`
 
-Frontmatter: `title`, `description`, `version: 1.0.0.0`. Model: `.skilled/skills/system-skill-advisor/INSTALL-GUIDE.md`. H2 sections are numbered, uppercase and separated by `---`.
+Frontmatter: `title`, `description`, `version: 1.0.0.0`. Model: `.skilled/skills/system-skilled-advisor/INSTALL-GUIDE.md`. H2 sections are numbered, uppercase and separated by `---`.
 
 | # | H2 | Purpose and content | Read first | Examples (`bash` blocks) |
 |---|----|--------------------|------------|--------------------------|

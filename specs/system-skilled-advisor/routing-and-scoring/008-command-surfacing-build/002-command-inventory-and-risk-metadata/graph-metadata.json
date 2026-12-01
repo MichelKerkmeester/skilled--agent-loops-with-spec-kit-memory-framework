@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/002-command-inventory-and-risk-metadata",
+  "spec_folder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/002-command-inventory-and-risk-metadata",
+  "parent_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "command inventory and risk metadata",
+      "phase 2 command inventory and risk metadata",
+      "command risk class",
+      "derived command policy",
+      "command inventory and risk metadata plan",
+      "command inventory and risk metadata tasks",
+      "command inventory and risk metadata acceptance criteria",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "command inventory and risk metadata implementation summary"
+    ],
+    "key_topics": [
+      "command",
+      "inventory",
+      "risk",
+      "metadata",
+      "phase",
+      "class",
+      "derived",
+      "policy",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/sk-doc/command-metadata.json",
+      ".skilled/skills/system-spec-kit/command-metadata.json",
+      ".skilled/skills/sk-prompt/command-metadata.json",
+      ".skilled/commands/doctor/_routes.yaml",
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/lib/skill-root-metadata-contract.cjs",
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/tests/skill-root-metadata-contract.test.cjs",
+      ".skilled/skills/sk-design/command-metadata.json",
+      ".skilled/skills/system-deep-loop/command-metadata.json",
+      ".skilled/commands/doctor/scripts/route-validate.py",
+      ".skilled/commands/doctor/scripts/doctor-helper-match.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "command-metadata.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/command-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "_routes.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/_routes.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "skill-root-metadata-contract.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-skill/scripts/lib/skill-root-metadata-contract.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "skill-root-metadata-contract.test.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-skill/scripts/tests/skill-root-metadata-contract.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "route-validate.py",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/route-validate.py",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-helper-match.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/doctor-helper-match.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Declare",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The deriver builds its inventory from `command-metadata.json` files, an allow-list and the doctor manifest, and it never reads `.skilled/commands/`",
+    "created_at": "2026-11-12T12:27:34Z",
+    "last_save_at": "2026-11-29T20:03:26.116Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:ea78afe918894d43aeae9dfd342fa2d9c7145389102559a3a54aafc6e5fea483",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e19d910bfb6c02112e740c86e1b68835c08be2ba9badad61fd444f208c26a1dd",
+      "plan.md": "99e3fc947de1262a5c99e2adbacc732572e509d59e2e920ab25906990c40b7db",
+      "tasks.md": "1f7db29cfa04765ac945347a6d14b32df67a31bf93178fc65a8e1d4d90049e6c",
+      "implementation-summary.md": "8b93dbba9c1898dbb7097bff5c32e201d1bbdf0a5aef3bdff31f42ae4d1b192d"
+    },
+    "last_active_at": null
+  }
+}

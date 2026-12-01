@@ -11,30 +11,30 @@ on:
   pull_request:
     branches: [main, 'skilled/**']
     paths:
-      - '.opencode/skills/system-skill-advisor/runtime/**'
-      - '.skilled/skills/system-skill-advisor/runtime/**'
-      - '.opencode/skills/system-skill-advisor/hooks/**'
-      - '.skilled/skills/system-skill-advisor/hooks/**'
-      - '.opencode/bin/system-skill-advisor-launcher.cjs'
-      - '.skilled/bin/system-skill-advisor-launcher.cjs'
+      - '.opencode/skills/system-skilled-advisor/runtime/**'
+      - '.skilled/skills/system-skilled-advisor/runtime/**'
+      - '.opencode/skills/system-skilled-advisor/hooks/**'
+      - '.skilled/skills/system-skilled-advisor/hooks/**'
+      - '.opencode/bin/system-skilled-advisor-launcher.cjs'
+      - '.skilled/bin/system-skilled-advisor-launcher.cjs'
       - '.opencode/bin/lib/launcher-*.cjs'
       - '.skilled/bin/lib/launcher-*.cjs'
-      - '.opencode/plugins/system-skill-advisor.js'
+      - '.opencode/plugins/system-skilled-advisor.js'
       - '.opencode/skills/system-spec-kit/runtime/tests/_support/**'
       - '.skilled/skills/system-spec-kit/runtime/tests/_support/**'
       - '.github/workflows/skill-advisor-stress.yml'
   push:
     branches: [main, 'skilled/**']
     paths:
-      - '.opencode/skills/system-skill-advisor/runtime/**'
-      - '.skilled/skills/system-skill-advisor/runtime/**'
-      - '.opencode/skills/system-skill-advisor/hooks/**'
-      - '.skilled/skills/system-skill-advisor/hooks/**'
-      - '.opencode/bin/system-skill-advisor-launcher.cjs'
-      - '.skilled/bin/system-skill-advisor-launcher.cjs'
+      - '.opencode/skills/system-skilled-advisor/runtime/**'
+      - '.skilled/skills/system-skilled-advisor/runtime/**'
+      - '.opencode/skills/system-skilled-advisor/hooks/**'
+      - '.skilled/skills/system-skilled-advisor/hooks/**'
+      - '.opencode/bin/system-skilled-advisor-launcher.cjs'
+      - '.skilled/bin/system-skilled-advisor-launcher.cjs'
       - '.opencode/bin/lib/launcher-*.cjs'
       - '.skilled/bin/lib/launcher-*.cjs'
-      - '.opencode/plugins/system-skill-advisor.js'
+      - '.opencode/plugins/system-skilled-advisor.js'
       - '.opencode/skills/system-spec-kit/runtime/tests/_support/**'
       - '.skilled/skills/system-spec-kit/runtime/tests/_support/**'
       - '.github/workflows/skill-advisor-stress.yml'
@@ -86,11 +86,11 @@ jobs:
           npm --prefix .opencode/skills/system-spec-kit ci
           ( cd .opencode/skills/system-spec-kit/shared && ../node_modules/.bin/tsc --build )
           npm --prefix .opencode/skills/sk-doc ci
-          npm --prefix .opencode/skills/system-skill-advisor/runtime ci
-          npm --prefix .opencode/skills/system-skill-advisor/runtime run build
+          npm --prefix .opencode/skills/system-skilled-advisor/runtime ci
+          npm --prefix .opencode/skills/system-skilled-advisor/runtime run build
 
       - name: Run the stress suite
-        working-directory: .opencode/skills/system-skill-advisor/runtime
+        working-directory: .opencode/skills/system-skilled-advisor/runtime
         run: npm run test:stress -- --config vitest.stress.config.ts
 
       # Several default-suite tests read the runtime's skill-graph database, which a
@@ -102,5 +102,5 @@ jobs:
           node .opencode/bin/skill-advisor.cjs skill_graph_scan --trusted --format text
 
       - name: Run the default suite
-        working-directory: .opencode/skills/system-skill-advisor/runtime
+        working-directory: .opencode/skills/system-skilled-advisor/runtime
         run: npm test

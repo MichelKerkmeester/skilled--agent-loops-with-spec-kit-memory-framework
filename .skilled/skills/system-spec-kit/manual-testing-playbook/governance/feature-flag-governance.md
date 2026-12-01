@@ -2,7 +2,7 @@
 title: "063 -- Feature flag governance"
 description: "This scenario validates Feature flag governance for `063`. It focuses on Confirm governance policy conformance and the compiled-routing tri-state contract."
 audited_post_018: true
-version: 2.0.1.0
+version: 2.0.2.0
 id: governance-feature-flag-governance
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -39,7 +39,7 @@ Validate Feature flag governance against the documented validation surface and r
 
 ### Commands
 
-1. Enumerate the `SPECKIT_*` and `SYSTEM_SKILL_ADVISOR_*` tokens declared across the surviving flag read sites, not from one module. The memory engine's `search-flags.ts`, which used to be the single enumeration source for this scenario, was deleted with that engine.
+1. Enumerate the `SPECKIT_*` and `SYSTEM_SKILLED_ADVISOR_*` tokens declared across the surviving flag read sites, not from one module. The memory engine's `search-flags.ts`, which used to be the single enumeration source for this scenario, was deleted with that engine.
 2. Diff that token set against the `ENV-REFERENCE.md` feature-flags table and against `.env.example`.
 3. Verify each table row carries default state, env var, gated automation, and added-in version.
 4. Record any flag present in code but missing from either document, and any row documenting a flag no code reads.

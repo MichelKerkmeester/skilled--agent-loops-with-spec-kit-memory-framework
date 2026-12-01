@@ -54,10 +54,10 @@
       ".skilled/commands/README.txt",
       ".skilled/skills/README.txt",
       ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
-      ".skilled/skills/system-skill-advisor/runtime/lib/command-attach.ts"
+      ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/fixtures/canary-cases.v1.json",
+      ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
+      ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+      ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json"
     ],
     "entities": [
       {
@@ -145,27 +145,27 @@
         "source": "derived"
       },
       {
-        "name": "command-prompts.jsonl",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl",
-        "source": "derived"
-      },
-      {
-        "name": "command-bridges.generated.json",
+        "name": "canary-cases.v1.json",
         "kind": "config",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
+        "path": ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/fixtures/canary-cases.v1.json",
         "source": "derived"
       },
       {
-        "name": "skill_advisor.py",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
+        "name": "durable-directory-manifest.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
         "source": "derived"
       },
       {
-        "name": "command-attach.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/lib/command-attach.ts",
+        "name": "trigger-index.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+        "source": "derived"
+      },
+      {
+        "name": "corpus-manifest.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json",
         "source": "derived"
       },
       {
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "The hub's authoring mode is named `author`, so an operator who wants to create a bot does not reach for the name the hub offers",
     "created_at": "2026-11-29T18:41:10Z",
-    "last_save_at": "2026-12-01T12:45:40.533Z",
+    "last_save_at": "2026-12-01T17:04:12.446Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,12 +219,12 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:697146ca8fc853f5cadb092124ed68a5fc615c76708036cf4940f9a4b7a4eea0",
+    "source_fingerprint": "sha256:dd5840d67962305379559fe12b776e11b478341e8bd1ee66e251c0d19dcfc865",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2c6efb59e82b2ac6c0127265b594b48f6b3dce5d3c8123c1f014da8172528f5e",
-      "plan.md": "d36a380d0562936c1630da5e5edd718243a9da1815a09e939d8a2b6db1ac157f",
-      "tasks.md": "1e3c42879ea3108810adafafe6358cc496f404f97ae931f618087b173897e2a3",
+      "spec.md": "2b0ebddea9ae1d7b89efe683c27c6842328ae5d0f8a0d9efd21b70b43f1f471f",
+      "plan.md": "379bb9e59c9708f2053273677e04b2024626c0871cae54e22fd9bcebef22c83f",
+      "tasks.md": "a3f43f249a955868a6b0a5fccb474f40efa10eb7f2fd5077558f17685825db3e",
       "decision-record.md": "778febdf38676ed0078916ec280fb9d56861ab39fe0112b182fad5dc40f5f41c",
       "implementation-summary.md": "5f4504b9fb152d20b7e113052663f88fc3818ea87f99a1047572147a4152f107"
     },

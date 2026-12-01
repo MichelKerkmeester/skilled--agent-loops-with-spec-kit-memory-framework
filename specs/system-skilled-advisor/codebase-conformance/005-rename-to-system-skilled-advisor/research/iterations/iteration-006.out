@@ -1,0 +1,16 @@
+## Iteration 6 Recorded
+
+This pass recorded five findings and a cutover checklist. The root-level inventory includes 45 old-name occurrences in `.gitignore`, 18 in the launcher and 18 in the stress workflow. It classifies stale runtime paths as loud failures, and stale CI filters, ignore rules and process selectors as silent misses.
+
+The recommended rebuild order is leaf metadata, runtime `dist`, the backed-up advisor graph and compiled graph JSON, then the trigger index and its three sidecars. The rollback restores the old root and direct aliases, restores the SQLite backup, and restores or rebuilds generated outputs. Keep `skill-advisor.cjs`, `/doctor:skill-advisor`, `skill-advisor-hook.md` and the Bash permission rule unchanged. Actual linked-project overlay manifests and compatibility for service, socket and external plugin identifiers remain unresolved.
+
+Artifacts:
+
+- [Iteration narrative](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/iterations/iteration-006.md)
+- [Iteration delta](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/deltas/iter-006.jsonl)
+- [Progressive synthesis](/Users/michelkerkme/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/research.md)
+- The append gateway returned exit 0 with receipt sequence 16. The projection contains six iteration records, including exactly one for iteration 6. The temporary gateway input was removed.
+
+**Iteration status:** complete. **Packet validation:** `validate.sh --strict` returned exit 2 with `RESULT: FAILED`. It reports six placeholders in `implementation-summary.md`, a graph metadata fingerprint mismatch and drift in `description` and `causal_summary`. All 178 source citations resolve. I left the suggested repairs untouched because they are outside this agent’s write scope. No builds or tests were run.
+
+The scoped research artifacts are uncommitted and untracked on branch `main`. Nothing is needed from you for this iteration; the dispatcher can continue with the remaining redirect and linked-project evidence.

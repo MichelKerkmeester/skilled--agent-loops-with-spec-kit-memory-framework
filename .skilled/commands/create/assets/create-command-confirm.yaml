@@ -479,8 +479,8 @@ workflow:
     - Grep generated files for copied source workflow names
     - IF validation fails: Fix issues and re-run
     - Repeat until passing
-    - Regenerate command bridges after writing the command files with `node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs`
-    - Run `node .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check`; fail this step on a non-zero exit
+    - Regenerate command bridges after writing the command files with `node .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs`
+    - Run `node .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check`; fail this step on a non-zero exit
     - Tell the operator the advisor daemon picks up the new command on its next start
     quality_gates:
       command_bridges: "derive-command-bridges.cjs --check must exit 0"

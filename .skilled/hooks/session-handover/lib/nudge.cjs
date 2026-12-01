@@ -235,6 +235,10 @@ function handoffText({
     '   Also include a `Scheduled:` line for each cron or wakeup with its schedule and prompt, '
       + 'or `Scheduled: none`; and an `Added directories:` line for each directory added after '
       + 'launch, or `Added directories: none`.',
+    // A note line such as "land by PR" reads to the receiver as a standing instruction, so an
+    // answer the operator gave for one change must not leave the note as a method for the rest.
+    '   Record an open operator decision as open. Record an operator answer only as a quote '
+      + 'that names the change it answered, never as a method or preference for the remaining work.',
   ];
 
   let step = 2;
@@ -362,7 +366,8 @@ function seedText({
   lines.push(
     `${continueStep}. Continue the work under "Remaining work". Do not run prepare for this note; `
       + 'its handoff is already done. If Remaining work names only handoff steps, '
-      + 'treat it as empty.',
+      + 'treat it as empty. An operator answer the note records covers only the change it '
+      + 'names: ask again before any other choice it would decide.',
     `${continueStep + 1}. When the remaining work is done, run `
       + `\`${completeCommand}\` to close the note.`
       + (afterCompaction ? '' : HOP_RESTORE_INSTRUCTION),

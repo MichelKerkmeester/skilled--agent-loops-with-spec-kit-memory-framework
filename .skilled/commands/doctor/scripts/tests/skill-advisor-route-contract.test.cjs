@@ -31,7 +31,7 @@ const ASSETS_DIR = path.join(COMMANDS_DIR, 'assets');
 const ROUTES_PATH = path.join(COMMANDS_DIR, '_routes.yaml');
 const ROUTER_MD_PATH = path.join(COMMANDS_DIR, 'skill-advisor.md');
 const ADVISOR_RUNTIME = path.join(
-  REPO_ROOT, '.skilled', 'skills', 'system-skill-advisor', 'runtime',
+  REPO_ROOT, '.skilled', 'skills', 'system-skilled-advisor', 'runtime',
 );
 const SKILL_GRAPH_TOOLS_PATH = path.join(ADVISOR_RUNTIME, 'tools', 'skill-graph-tools.ts');
 const ADVISOR_SCHEMAS_PATH = path.join(ADVISOR_RUNTIME, 'schemas', 'advisor-tool-schemas.ts');

@@ -1,0 +1,23 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/routing-and-scoring/001-semantic-lane-enablement/003-weight-and-fusion-research",
+  "description": "The lane weight is 0.05 because that is what the registry has always said",
+  "keywords": [
+    "lane",
+    "weight",
+    "because",
+    "registry",
+    "always",
+    "said"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.426Z",
+  "specId": "003",
+  "folderSlug": "weight-and-fusion-research",
+  "parentChain": [
+    "system-skilled-advisor",
+    "routing-and-scoring",
+    "001-semantic-lane-enablement"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

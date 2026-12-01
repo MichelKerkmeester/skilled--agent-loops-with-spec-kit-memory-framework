@@ -68,6 +68,11 @@ const LEGACY_ALIASES = {
   // switch that predates the split still has to silence both halves.
   "dispatch-guard": ["SYSTEM_DISPATCH_DISABLED", "MK_DISPATCH_DISABLED"],
   "skill-advisor": [
+    // The skill was renamed, and daemons started from older checkouts keep
+    // exporting the pre-rename spellings, so both generations stay honored.
+    "SYSTEM_SKILLED_ADVISOR_DISABLED",
+    "SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED",
+    "SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED",
     "SYSTEM_SKILL_ADVISOR_HOOK_DISABLED",
     "SYSTEM_SKILL_ADVISOR_PLUGIN_DISABLED",
     "MK_SKILL_ADVISOR_DISABLED",

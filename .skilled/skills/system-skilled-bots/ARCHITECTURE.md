@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.42.0
+version: 1.0.43.0
 ---
 
 # Architecture: system-skilled-bots
@@ -394,7 +394,7 @@ The skill is a parent hub: one advisor identity over four modes. `mode-registry.
 | skilled-bot-status | `skilled-bot-status/` | `/bots:status` | Only the four read verbs: status, inbox, activity and routines | `mode-registry.json:83`, `mode-registry.json:90` |
 
 - **Routing.** A prompt reaches the hub through the skill advisor, which finds it by the metadata in `graph-metadata.json` and `description.json`. Every mode has the routing class `metadata` (`mode-registry.json:38`). Inside the hub, `ROUTER.md` and `hub-router.json` pick the mode. The compiled route is the first choice (`ROUTER.md:101`). A tie resolves in the order status, create, schedule, run, and there is no default mode (`hub-router.json:7`, `hub-router.json:5`).
-- **Commands.** Each mode has one slash command in `.skilled/commands/bots/` with an `auto` and a `confirm` workflow file beside it. The advisor keeps one bridge row per command (`.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json:13`).
+- **Commands.** Each mode has one slash command in `.skilled/commands/bots/` with an `auto` and a `confirm` workflow file beside it. The advisor keeps one bridge row per command (`.skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/command-bridges.generated.json:13`).
 - **Verbs without a mode.** `bots inbox` belongs to status and `bots answer` belongs to run (`SKILL.md:31`). No mode runs the vault. A secret is the operator's own terminal step (`ROUTER.md:112`).
 - **Dependencies.** The hub depends on `system-deep-loop` for the dispatch runtime and names `system-skilled-doctor` as its sibling (`graph-metadata.json:10`, `graph-metadata.json:18`).
 

@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/010-skill-advisor-embedder-stack/004-skill-graph-db-writer-cross-wire",
+  "spec_folder": "system-skilled-advisor/z_archive/010-skill-advisor-embedder-stack/004-skill-graph-db-writer-cross-wire",
+  "parent_id": "system-skilled-advisor/z_archive/010-skill-advisor-embedder-stack",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "010/004 writer cross-wire",
+      "skill-graph-db refresh refactor",
+      "EmbedderAdapter writer wiring",
+      "010/002 unblock",
+      "010/004 plan",
+      "writer cross-wire phases",
+      "010/004 tasks",
+      "010/004 summary",
+      "writer cross-wire implementation"
+    ],
+    "key_topics": [
+      "writer",
+      "cross-wire",
+      "skill-graph-db",
+      "refresh",
+      "refactor",
+      "embedderadapter",
+      "wiring",
+      "unblock",
+      "plan",
+      "phases",
+      "tasks",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Writer Cross",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "How It Was Delivered",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Refactor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "INSERT OR REPLACE",
+        "kind": "key_phrase",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "OLD",
+        "kind": "key_phrase",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "PASS",
+        "kind": "key_phrase",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "adapter",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "model_id",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "setActiveEmbedder",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "matching",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "what",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Deep",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Opus Agent",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Known Limitations",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Refactor `refreshSkillEmbeddings()` to use the new EmbedderAdapter layer when an active pointer is set",
+    "created_at": "2026-05-17T22:02:52.268Z",
+    "last_save_at": "2026-11-29T20:03:56.072Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:234a58da9d03b5d838de8a0ef3f0d84a365c8e873ab317914aedd92805a532d2",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "98ff10531409ef2259960a3d0f193e47179682eed269ae208a0ac689ebfbc5fa",
+      "plan.md": "32a7d51a3b53574ef637bf88ab8a9001643b774ae8a4141229d4420787e891e6",
+      "tasks.md": "71778acb22b25fa45f3cc1f831e24e7c27d09d66e49e862fe0ebbc3445633731",
+      "implementation-summary.md": "6f17248f456227f74c2c79a12edda89c28ed2b81461002deaf189e054caa9659"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -8,7 +8,7 @@ trigger_phrases:
   - "resume ladder"
   - "spec-kit runtime subsystems"
 importance_tier: "important"
-version: 1.0.8.0
+version: 1.0.9.1
 ---
 
 # Architecture: system-spec-kit
@@ -158,7 +158,7 @@ disagrees with it is the thing to fix.
 | `runtime/data/trigger-index.json` | `runtime/cli/retrieval/generate-trigger-index.mjs` (writer), `lookup-trigger-index.mjs` (reader) | The committed Gate 1 retrieval index over author-declared trigger phrases |
 | `runtime/database/` | `shared/config.ts`, for telemetry | The engine's `access-telemetry.json`; no index, no database of ours |
 | `SPEC_KIT_DB_DIR`, `SPECKIT_DB_DIR` | `shared/config.ts` | The telemetry store directory override; nothing in this skill opens a database |
-| `.skilled/skills/system-skill-advisor/runtime/database/` | The skill advisor | Its routing graph and doctor state, served by the advisor's resident daemon over its own socket protocol |
+| `.skilled/skills/system-skilled-advisor/runtime/database/` | The skill advisor | Its routing graph and doctor state, served by the advisor's resident daemon over its own socket protocol |
 | `.skilled/skills/system-deep-loop/runtime/database/` | The deep-loop runtime | The coverage graph for research and review loops, and a legacy council graph file nothing reads |
 | `runtime/cli/dist/continuity/generate-context.js`, `/speckit:save`, `/speckit:search` | The scripts workspace | The continuity writer and the retrieval commands; "memory" here is the command family's literal name, not a store |
 | `shared/ipc/`, `@modelcontextprotocol/sdk` in `shared/` | The skill advisor daemon through `shared/ipc` | The IPC seam the advisor's daemon is built on. The SDK stays here for the bridge's liveness probe, which parses JSON-RPC frames; the advisor itself no longer depends on it |
@@ -181,7 +181,7 @@ Spec-kit ships a runtime hook surface that wires into each AI client's session l
 
 Spec-kit's quality gates run at three layers.
 
-**Spec folder validation.** `runtime/cli/spec/validate.sh` hands the folder to the compiled engine orchestrator, which dispatches the 42 rules registered in `runtime/cli/lib/validator-registry.json` (23 authored-template, 13 operational-runtime and 6 structural) across required files, anchor structure, frontmatter shape, template source markers, continuity freshness and phase-parent detection. Strict mode decides which rules run, and a folder passes when no rule reports an error, so a warning never fails it.
+**Spec folder validation.** `runtime/cli/spec/validate.sh` hands the folder to the compiled engine orchestrator, which dispatches the 43 rules registered in `runtime/cli/lib/validator-registry.json` (24 authored-template, 13 operational-runtime and 6 structural) across required files, anchor structure, frontmatter shape, template source markers, continuity freshness and phase-parent detection. Strict mode decides which rules run, and a folder passes when no rule reports an error, so a warning never fails it.
 
 **Save gate.** Every `/speckit:save` runs through 3 layers: intake validation (input schema + duplicate detection), content router (places content in the right canonical doc), and post-save quality review (DQI scoring + structural lint).
 

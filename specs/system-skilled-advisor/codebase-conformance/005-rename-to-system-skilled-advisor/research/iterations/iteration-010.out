@@ -1,0 +1,15 @@
+## Iteration 10 Complete
+
+**Focus:** Runtime symlinks and re-pin availability.
+
+**Findings:** The tracked Git index contains 11 symlink targets that must be retargeted; two were missing from the earlier inventory. Four shared skills-directory aliases follow the renamed folder without link changes. The full path list is in [iteration-010.md](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/iterations/iteration-010.md).
+
+**newInfoRatio:** 0.50. **Questions answered:** None of the five broad strategy questions were fully answered. The exact re-pin set remains unknown because the checked Barter pin and `HEAD` do not contain the rename.
+
+**Files updated:** [iteration-010.md](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/iterations/iteration-010.md), [iter-010.jsonl](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/deltas/iter-010.jsonl), and [research.md](/Users/michelkerkme/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/research.md). The gateway refreshed the state log.
+
+**Verification:** The gateway returned exit 0 with receipt sequence 25. Its first input attempt failed before appending; I confirmed the count remained nine, then retried successfully. The final projection contains ten iteration records and exactly one for iteration 10. Narrative headings, citations, delta JSON, finding sources and ledger identity were checked. No tests were run; the packet is Level 1, so the strict closure gate was skipped.
+
+**Status:** Complete for this iteration. Runtime behavior after the rename and the exact re-pin path set remain unverified. Changes are uncommitted on `main`; the reducer-owned strategy, registry and dashboard were not edited.
+
+Nothing is blocked on you. The re-pin path set can be derived once a post-rename commit exists.

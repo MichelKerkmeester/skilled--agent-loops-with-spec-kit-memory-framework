@@ -8,7 +8,7 @@ import { delimiter, join } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 
 import { inspectDispatch } from '../lib/dispatch-audit.mjs';
-import promptAdvisor from '../../../skills/system-skill-advisor/hooks/pi/prompt-advisor';
+import promptAdvisor from '../../../skills/system-skilled-advisor/hooks/pi/prompt-advisor';
 import dispatchPreflightLint, {
   captureRawPiUserInput,
   resetRawPiUserInputCapture,

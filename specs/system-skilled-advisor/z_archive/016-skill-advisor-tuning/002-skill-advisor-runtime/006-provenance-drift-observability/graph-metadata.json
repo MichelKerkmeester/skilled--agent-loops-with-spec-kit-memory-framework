@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/006-provenance-drift-observability",
+  "spec_folder": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/006-provenance-drift-observability",
+  "parent_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "advisor provenance drift observability",
+      "SA author self boost guard",
+      "SA attested baseline drift sweep",
+      "SA skip never fabricate",
+      "advisor calibration drift contamination",
+      "advisor provenance drift plan",
+      "SA self boost guard sequencing",
+      "SA attested baseline drift shadow plan",
+      "SA skip never fabricate enum plan",
+      "advisor provenance drift tasks",
+      "SA self boost guard tasks",
+      "SA attested baseline drift tasks"
+    ],
+    "key_topics": [
+      "advisor",
+      "provenance",
+      "drift",
+      "observability",
+      "author",
+      "self",
+      "boost",
+      "guard",
+      "attested",
+      "baseline",
+      "sweep",
+      "skip"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Advisor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Provenance Self",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Boost Guard",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Attested Baseline Drift",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The iter-8 mining of aionforge `cross-family-guard.md` + `drift.md` opened two orthogonal families the fusion-math roadmap never touches - provenance-contamination and temporal-drift - plus a skip-reason taxonomy refinement [CONFIRMED: iter-008 focus, \"both docs occupy families the roadmap never touches\"]",
+    "created_at": "2026-06-19T06:06:27.155Z",
+    "last_save_at": "2026-11-29T20:04:00.212Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:4d39dd8f4fb395074cb82e4841f2fa3d12568598cb183113e1b847ec62d67e37",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "902005a0f2031ecc03a7714e4ba45202f832db17bc9c75077722e287723bd874",
+      "plan.md": "922bba04279c74b9620e040f978f5eae1c3f77f6282d225af13e0b1c9425d968",
+      "tasks.md": "7f68fa3da1f777d83f470632edab2ed2754978dbff26ae996cd666a27c47a565",
+      "implementation-summary.md": "5cf6fc1c1da446378d32e94aa7ea95bbdb8d632dd421f017a86639afc099df02"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

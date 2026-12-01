@@ -1,0 +1,23 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor",
+  "description": "Rename system-skill-advisor to system-skilled-advisor: research inventory",
+  "keywords": [
+    "rename",
+    "system-skill-advisor",
+    "system-skilled-advisor",
+    "research",
+    "inventory"
+  ],
+  "lastUpdated": "2026-11-29T10:15:39.075Z",
+  "specId": "005",
+  "folderSlug": "rename-to-system-skilled-advisor",
+  "parentChain": [
+    "system-skilled-advisor",
+    "codebase-conformance"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "29-11-26_11-15__deep-research-on-the-full-rename-of-system-skill.md"
+  ]
+}

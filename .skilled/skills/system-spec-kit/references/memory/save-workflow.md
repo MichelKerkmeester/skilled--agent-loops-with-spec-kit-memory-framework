@@ -8,7 +8,7 @@ trigger_phrases:
   - "save method selection"
 importance_tier: normal
 contextType: implementation
-version: 1.6.12.0
+version: 1.6.13.0
 ---
 
 # Memory Save Workflow - Context Preservation Methods
@@ -283,7 +283,7 @@ Malformed-value rule: the writer omits an un-mintable object and names the reaso
 | ------------ | ------ | -------- | ----------- |
 | `sourceKey`  | string | Yes      | The key the sweep printed; letters, digits and `:._-` only |
 | `decided`    | string | Yes      | One sentence that states the decision |
-| `carriedBy`  | string | Yes      | The requirement, task or path that carries it |
+| `carriedBy`  | string | Yes      | What carries it, in a form the `DECISION_CARRIED_BY` rule resolves: a task id from `tasks.md`, a `REQ`, `SC`, `AC` or `ADR` id, a doc path, a phase folder, `PR #N` for a merged pull request or a commit hash. Prose that names none of these warns as no referent |
 | `question`   | string | Yes      | The exact question text |
 | `answer`     | string | Yes      | The exact answer text |
 | `why`        | string | No       | The reason the session stated; written as `Not stated.` when absent. A chat entry's `why` ends with `Evidence: <questionType>, option <optionMatch>, overlap <contentOverlap>, imperative <imperativeOpening>, shift <topicShift>.`, after `Not stated.` when no reason was given |

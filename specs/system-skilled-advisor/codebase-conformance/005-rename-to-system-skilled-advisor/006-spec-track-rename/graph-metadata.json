@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/006-spec-track-rename",
+  "spec_folder": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/006-spec-track-rename",
+  "parent_id": "system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "spec track rename",
+      "phase 6 spec track rename",
+      "rename the system-skill-advisor spec track",
+      "specs/system-skilled-advisor track move",
+      "spec track rename plan",
+      "spec track rename tasks",
+      "spec track rename acceptance criteria",
+      "spec track rename implementation summary"
+    ],
+    "key_topics": [
+      "spec",
+      "track",
+      "rename",
+      "phase",
+      "system-skill-advisor",
+      "specs",
+      "system-skilled-advisor",
+      "move",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      "scratch/rewrite-track-locators.mjs",
+      ".skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json",
+      ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+      ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
+      "scratch/rg/check.sh",
+      "specs/descriptions.json",
+      "scratch/evidence.txt",
+      "scratch/rg/after-counts.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "rewrite-track-locators.mjs",
+        "kind": "file",
+        "path": "scratch/rewrite-track-locators.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "baseline-readme-verdicts.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json",
+        "source": "derived"
+      },
+      {
+        "name": "trigger-index.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+        "source": "derived"
+      },
+      {
+        "name": "cite-drift-redirects.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
+        "source": "derived"
+      },
+      {
+        "name": "check.sh",
+        "kind": "script",
+        "path": "scratch/rg/check.sh",
+        "source": "derived"
+      },
+      {
+        "name": "descriptions.json",
+        "kind": "config",
+        "path": "specs/descriptions.json",
+        "source": "derived"
+      },
+      {
+        "name": "evidence.txt",
+        "kind": "file",
+        "path": "scratch/evidence.txt",
+        "source": "derived"
+      },
+      {
+        "name": "after-counts.txt",
+        "kind": "file",
+        "path": "scratch/rg/after-counts.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview One",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Move",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The skill folder is `system-skilled-advisor`, but its 14,843 tracked spec files still sit under `specs/system-skill-advisor/`",
+    "created_at": "2026-11-29T19:48:46Z",
+    "last_save_at": "2026-11-29T20:25:21.436Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:58d99af59aa16f5a19081a063dac386a0e0736426e141e408aaf66bb5777ed57",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "bae814e7bf7d4003de31462ba937f4c5912e90b48976e4b64499bf4b8ea62f7f",
+      "plan.md": "e92dd67d169570f20f9ff2998222a24c363cde745f43a1fe885305324a37be0b",
+      "tasks.md": "68963ca84db84b9b8752c74b74873b76407216bc88ffda95496f08f88d7e5966",
+      "implementation-summary.md": "f6e826b98ec809d7e162faefb5829ce926ab2d638dc5a4f6e021813f9dd4aace"
+    },
+    "last_active_at": null
+  }
+}

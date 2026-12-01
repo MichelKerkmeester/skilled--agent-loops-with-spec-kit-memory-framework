@@ -186,5 +186,5 @@ Expected result: every listed Vitest file passes, and each `node --test` spec-ga
 - [`lib/workspace/README.md`](./lib/workspace/README.md)
 - [`../handlers/README.md`](../handlers/README.md)
 - [`../core/README.md`](../core/README.md)
-- [`skill-advisor-hook.md`](../../../system-skill-advisor/hooks/skill-advisor-hook.md)
+- [`skill-advisor-hook.md`](../../../system-skilled-advisor/hooks/skill-advisor-hook.md)
 - [`../../references/config/hook-system.md`](../../references/config/hook-system.md)

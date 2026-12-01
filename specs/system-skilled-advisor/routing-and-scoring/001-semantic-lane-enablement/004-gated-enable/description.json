@@ -1,0 +1,25 @@
+{
+  "level": "3",
+  "specFolder": "system-skilled-advisor/routing-and-scoring/001-semantic-lane-enablement/004-gated-enable",
+  "description": "Raising a lane weight changes every routing decision the advisor makes",
+  "keywords": [
+    "raising",
+    "lane",
+    "weight",
+    "changes",
+    "every",
+    "routing",
+    "decision",
+    "advisor"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.427Z",
+  "specId": "004",
+  "folderSlug": "gated-enable",
+  "parentChain": [
+    "system-skilled-advisor",
+    "routing-and-scoring",
+    "001-semantic-lane-enablement"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

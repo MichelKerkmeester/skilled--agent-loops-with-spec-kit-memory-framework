@@ -2,7 +2,7 @@
 title: "CHT-008 -- The form comes from the lookup, and the diagram boundary holds"
 description: "This scenario validates routing and form selection for `CHT-008`. It confirms a chart request reaches this packet and resolves to a named catalog row, while a structural-visual request still reaches the neighbouring diagram packet."
 stage: routing
-version: 0.23.1.0
+version: 0.23.2.0
 ---
 
 # CHT-008 -- The form comes from the lookup, and the diagram boundary holds
@@ -47,7 +47,7 @@ Operators run the exact prompt and command sequence for `CHT-008` and confirm th
 
 ### Commands
 
-1. `bash: python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "make a waterfall chart of the budget movement" --threshold 0.8 > stage-one.txt 2>&1`
+1. `bash: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "make a waterfall chart of the budget movement" --threshold 0.8 > stage-one.txt 2>&1`
 2. `agent: Resolve stage two for "make a waterfall chart of the budget movement" from .skilled/skills/sk-design/hub-router.json and mode-registry.json, naming the mode, the matched alias and the resources, and save it as stage-two.txt`
 3. `agent: Resolve stage two for "create a diagram of the checkout flow" the same way and save it as neighbour.txt`
 4. `agent: Read references/catalog.md and name the row that answers a step by step movement from gross to net`

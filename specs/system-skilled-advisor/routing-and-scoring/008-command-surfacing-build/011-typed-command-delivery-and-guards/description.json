@@ -1,0 +1,30 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/011-typed-command-delivery-and-guards",
+  "description": "A user who types a tracked slash command has already chosen the workflow, yet 7 of the 44 typed corpus rows reach the model with no command in the",
+  "keywords": [
+    "user",
+    "types",
+    "tracked",
+    "slash",
+    "command",
+    "already",
+    "chosen",
+    "workflow",
+    "typed",
+    "corpus",
+    "rows",
+    "reach",
+    "model"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.222Z",
+  "specId": "011",
+  "folderSlug": "typed-command-delivery-and-guards",
+  "parentChain": [
+    "system-skilled-advisor",
+    "routing-and-scoring",
+    "008-command-surfacing-build"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

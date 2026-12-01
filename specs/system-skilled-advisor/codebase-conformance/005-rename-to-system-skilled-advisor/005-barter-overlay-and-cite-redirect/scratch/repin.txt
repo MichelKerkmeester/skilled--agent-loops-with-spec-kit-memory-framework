@@ -1,0 +1,48 @@
+# Barter re-pin attempt 2026-11-29, upstream /Users/michelkerkmeester/MEGA/Development/Skilled, --to 4e9db2e0a1b
+# The vendored tree root is barter/ai-speckit/skilled (its .skilled-overlays.json names ../overlays); --root barter/ai-speckit finds no manifest.
+
+## stage 1: manifest rebased to the new root, overlay sources moved
+staged a copy of the tree in /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.aDEwO1CGaR (1 .env file(s) left out)
+staged tree root: /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.aDEwO1CGaR/skilled
+blocked advisor-gate2-golden-prompts: refused upstream removed .skilled/skills/system-skilled-advisor/runtime/scripts/fixtures/gate2-golden-prompts.jsonl; rebase the overlay
+blocked advisor-command-routing-baseline-barter-row: refused upstream removed .skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy/command-routing-baseline.json; rebase the overlay
+blocked advisor-divergence-ledger-markdown-notes: refused upstream removed .skilled/skills/system-skilled-advisor/runtime/tests/parity/fixtures/local-native-approved-divergences.json; rebase the overlay
+blocked adopted-skilled-skills-system-skilled-advisor-runtime-scripts-routing-accuracy-command-prompts-jsonl: refused upstream removed .skilled/skills/system-skilled-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl; rebase the overlay
+refuse: status shows 4 refused overlay(s); fix them before a re-pin
+  the apply after the copy would stop on them, with the copy already written
+  Next: from /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.aDEwO1CGaR/skilled: node .skilled/commands/doctor/scripts/overlay-engine.cjs status, fix each blocked line above, then rerun the re-pin
+RESULT: FAILED
+
+## stage 2: the four advisor entries held out of the manifest
+staged a copy of the tree in /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.8On7QhEZHX (1 .env file(s) left out)
+staged tree root: /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.8On7QhEZHX/skilled
+refuse: unowned .skilled/skills/system-skill-advisor/runtime/lib/command-attach.ts differs from the old pin (different bytes)
+refuse: unowned .skilled/skills/system-skill-advisor/runtime/lib/scorer/projection.ts differs from the old pin (different bytes)
+refuse: unowned .skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json differs from the old pin (different bytes)
+refuse: unowned .skilled/skills/system-skill-advisor/runtime/scripts/fixtures/gate2-golden-prompts.jsonl differs from the old pin (different bytes)
+refuse: unowned .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl differs from the old pin (different bytes)
+refuse: unowned .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-routing-baseline.json differs from the old pin (different bytes)
+refuse: unowned .skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json differs from the old pin (different bytes)
+refuse: unowned .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py differs from the old pin (different bytes)
+refuse: unowned .skilled/skills/system-skill-advisor/runtime/tests/parity/fixtures/local-native-approved-divergences.json differs from the old pin (different bytes)
+  move each edit into an overlay, list the path in repin.exclude, or restore it from b53cc3ffe3f0fcd9f6e4731192174d28530b02ed
+  Next: bring each path above under an overlay (from /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.8On7QhEZHX/skilled: node .skilled/commands/doctor/scripts/overlay-engine.cjs apply --adopt <path>), or add it to repin.exclude in /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.8On7QhEZHX/overlays/overlay-manifest.json, then rerun the re-pin
+RESULT: FAILED
+
+## outcome
+Both stages refused before any write to the live tree. The engine has no path for an overlay whose destination upstream moved:
+a rebased entry is refused because the new path is absent at the old pin, and an old-path entry would be refused because upstream removed it.
+Holding the entries out turns the old-path overlay and generated outputs into unowned edits the copy would revert.
+Upstream also changed three of the four overlaid files in the rename (gate2-golden-prompts, command-routing-baseline, command-prompts; the divergence ledger is byte-identical), so those overlays need a content rebase too.
+The Barter overlays were restored to their HEAD bytes (23 old-root lines, nothing staged); Barter keeps working at pin b53cc3ffe3f.
+
+Unblocked, 2026-11-29. The overlay engine gained repin --move <old>/=<new>/ (system-skilled-doctor packet 017, local commit da5a1da7fa9).
+Staged repin onto 4e9db2e0a1b with --move .skilled/skills/system-skill-advisor/=.skilled/skills/system-skilled-advisor/:
+  move: 18 manifest path(s), 6 state key(s); copy 1955 paths, delete 713 paths; checked=174 ok=174 miss=0; RESULT: STAGED
+Live repin:
+run-id: 20261129T205807Z-06866f
+  RESULT: PASSED; apply --relayout moved the four advisor overlay sources; record-base --pin 4e9db2e0a1b... recorded 80 units
+Status after the AGENTS.md root overlay rebase: in-sync=687 checked=174 ok=174 miss=0, RESULT: PASSED
+grep -c system-skill-advisor overlays/overlay-manifest.json: 1, the entry id adopted-skilled-skills-system-skill-advisor-runtime-...;
+  the move rewrites paths, not ids, and its path fields name the new root. grep -c 'system-skill-advisor/' prints 0.
+Barter commits (local, not pushed): 1461bae92a3 overlays, 6fcd1c60fec skilled tree. Full record: packet 017 scratch/barter-repin.txt.

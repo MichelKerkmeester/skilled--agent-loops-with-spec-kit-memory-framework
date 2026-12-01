@@ -77,7 +77,7 @@ function allowedFor(hub, phrase, winner) {
 
 // An operator can link private skills into the skills root under this prefix, and
 // the advisor scores one whenever its link resolves inside a trusted root
-// (system-skill-advisor/runtime/lib/private-skill-target.cjs). The tracked tree
+// (system-skilled-advisor/runtime/lib/private-skill-target.cjs). The tracked tree
 // ignores every such entry, so CI never has one. This check gates the shipped
 // fleet: a verdict that flips with what one machine happens to link cannot be
 // fixed in the tracked tree, and the allowlist could not name the winner without

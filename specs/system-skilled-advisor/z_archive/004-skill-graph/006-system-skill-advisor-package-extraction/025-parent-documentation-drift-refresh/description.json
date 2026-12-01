@@ -1,0 +1,32 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/z_archive/004-skill-graph/006-system-skill-advisor-package-extraction/025-parent-documentation-drift-refresh",
+  "description": "The parent handover still opened with the original seven-child framing even though graph metadata already listed children 001-021",
+  "keywords": [
+    "parent",
+    "handover",
+    "still",
+    "opened",
+    "original",
+    "seven-child",
+    "framing",
+    "even",
+    "though",
+    "graph",
+    "metadata",
+    "already",
+    "listed",
+    "children"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.758Z",
+  "specId": "025",
+  "folderSlug": "parent-documentation-drift-refresh",
+  "parentChain": [
+    "system-skilled-advisor",
+    "z_archive",
+    "004-skill-graph",
+    "006-system-skill-advisor-package-extraction"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

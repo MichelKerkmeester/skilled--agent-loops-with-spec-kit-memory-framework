@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/031-alignment-findings-remediation",
+  "spec_folder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/031-alignment-findings-remediation",
+  "parent_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "alignment findings remediation",
+      "phase 31 alignment findings remediation",
+      "vibe command reference allowlist",
+      "vibe mirror checks in ci",
+      "mention is not a request release note",
+      "alignment findings remediation plan",
+      "alignment findings remediation tasks",
+      "alignment findings remediation acceptance criteria",
+      "alignment findings remediation implementation summary"
+    ],
+    "key_topics": [
+      "alignment",
+      "findings",
+      "remediation",
+      "phase",
+      "vibe",
+      "command",
+      "reference",
+      "allowlist",
+      "mirror",
+      "checks",
+      "mention",
+      "request"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".skilled/commands/scripts/validate-command-references.cjs",
+      ".github/workflows/command-tree-parity.yml",
+      ".github/workflows/spec-kit-check.yml",
+      ".github/workflows/README.md",
+      "scratch/matrix-before.txt",
+      "scratch/matrix-after.txt",
+      "scratch/after.txt",
+      "scratch/probe-decisions.txt",
+      "scratch/boundaries.txt",
+      "scratch/review/report.txt",
+      "scratch/handback.md",
+      "scratch/recheck.txt",
+      ".skilled/skills/system-skilled-doctor/graph-metadata.json",
+      "scratch/battery-origin.txt",
+      "scratch/floor-before.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "validate-command-references.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/scripts/validate-command-references.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "command-tree-parity.yml",
+        "kind": "config",
+        "path": ".github/workflows/command-tree-parity.yml",
+        "source": "derived"
+      },
+      {
+        "name": "spec-kit-check.yml",
+        "kind": "config",
+        "path": ".github/workflows/spec-kit-check.yml",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".github/workflows/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "matrix-before.txt",
+        "kind": "file",
+        "path": "scratch/matrix-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "matrix-after.txt",
+        "kind": "file",
+        "path": "scratch/matrix-after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "after.txt",
+        "kind": "file",
+        "path": "scratch/after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "probe-decisions.txt",
+        "kind": "file",
+        "path": "scratch/probe-decisions.txt",
+        "source": "derived"
+      },
+      {
+        "name": "boundaries.txt",
+        "kind": "file",
+        "path": "scratch/boundaries.txt",
+        "source": "derived"
+      },
+      {
+        "name": "report.txt",
+        "kind": "file",
+        "path": "scratch/review/report.txt",
+        "source": "derived"
+      },
+      {
+        "name": "handback.md",
+        "kind": "doc",
+        "path": "scratch/handback.md",
+        "source": "derived"
+      },
+      {
+        "name": "recheck.txt",
+        "kind": "file",
+        "path": "scratch/recheck.txt",
+        "source": "derived"
+      },
+      {
+        "name": "graph-metadata.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-doctor/graph-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "battery-origin.txt",
+        "kind": "file",
+        "path": "scratch/battery-origin.txt",
+        "source": "derived"
+      },
+      {
+        "name": "floor-before.txt",
+        "kind": "file",
+        "path": "scratch/floor-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The branch ships the Vibe runtime rows, but the command-reference validator rejects the `.vibe/agents/` row this branch added and no CI job checks a Vibe mirror, so a Vibe drift can merge with every check green",
+    "created_at": "2026-11-15T14:27:31Z",
+    "last_save_at": "2026-11-29T20:03:34.350Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:37bdf5c51757cb7cd215ab6f2ec7d4c9f74f713e1def03ffb027b0bb6db18c7d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "d6f037322b8c678d6ff45d46eeb9599fea796aae08298b6e9e5c38511a008d9d",
+      "plan.md": "b27c4fb4d4f9a3a8d8c562cfa05d7a0e1f2ec1b4f05c30009a72cf9eb39c03f5",
+      "tasks.md": "d72cadc8b7255c8344d05a2d676d083bd14342056ea58d961e470d3456a87e30",
+      "implementation-summary.md": "4ee641b8e0cf8ddce3ba8c48b7f9e7c8b4eae44f72d0162deb0a9f300e85d562"
+    },
+    "last_active_at": null
+  }
+}

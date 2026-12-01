@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/004-skill-graph/006-system-skill-advisor-package-extraction/001-extraction-design-and-adr",
+  "spec_folder": "system-skilled-advisor/z_archive/004-skill-graph/006-system-skill-advisor-package-extraction/001-extraction-design-and-adr",
+  "parent_id": "system-skilled-advisor/z_archive/004-skill-graph/006-system-skill-advisor-package-extraction",
+  "children_ids": [],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "skill advisor extraction design",
+      "advisor extraction ADR",
+      "skill advisor topology design",
+      "system-skill-advisor architectural shape",
+      "advisor extraction design plan",
+      "advisor extraction design tasks",
+      "standalone advisor mcp adr",
+      "system skill advisor extraction decision",
+      "advisor legacy tool bridge",
+      "advisor extraction design summary"
+    ],
+    "key_topics": [
+      "skill",
+      "advisor",
+      "extraction",
+      "design",
+      "adr",
+      "topology",
+      "system-skill-advisor",
+      "architectural",
+      "shape",
+      "plan",
+      "tasks",
+      "standalone"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/extraction-survey.md",
+      "research/standalone-mcp-discussion.md",
+      ".codex/config.toml",
+      ".claude/mcp.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "extraction-survey.md",
+        "kind": "doc",
+        "path": "research/extraction-survey.md",
+        "source": "derived"
+      },
+      {
+        "name": "standalone-mcp-discussion.md",
+        "kind": "doc",
+        "path": "research/standalone-mcp-discussion.md",
+        "source": "derived"
+      },
+      {
+        "name": "config.toml",
+        "kind": "file",
+        "path": ".codex/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "mcp.json",
+        "kind": "config",
+        "path": ".claude/mcp.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Standalone Advisor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "With Legacy Tool Bridge",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Lock",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Needs Done",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Kit Level",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Depends On",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Safety No",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "All Phase",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "TASK NOTATION",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "PHASE 1: SETUP",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The skill advisor today is a substantial subsystem buried 5 levels deep inside `system-spec-kit`",
+    "created_at": "2026-05-14T02:00:00Z",
+    "last_save_at": "2026-11-29T20:03:42.152Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": "2026-05-14T02:00:00Z",
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:a3c0fd0db5c01a03549801501f7f94bacffa8dcd6fc925f875a503a875466dd1",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "cfb04e4d072388247fb507e648107408278a74f0090b895cdaed9524abad7fcd",
+      "plan.md": "ff6c3e08b6ab81271d9c691628780ce058646370fdbfdd4d9e558f24d62f7edb",
+      "tasks.md": "0cd808a9ff957972aa7d0224295e44ebd994b3f808b8e9ebc44a75ef9bb55a39",
+      "decision-record.md": "3d89784d3270be116af31fdf6b1b606a76ddf16c6cc08c4943f964fe467b9e05",
+      "implementation-summary.md": "4dc47a4611f18e6361b89a031e2dc3fc571ccca8b577f8d3918b3618b6ff7073"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

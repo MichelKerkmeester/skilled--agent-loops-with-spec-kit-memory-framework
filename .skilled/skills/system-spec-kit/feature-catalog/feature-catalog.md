@@ -8,7 +8,7 @@ trigger_phrases:
   - "what does spec kit do"
   - "spec kit capability inventory"
 last_updated: "2026-11-15"
-version: 2.1.45.0
+version: 2.1.50.0
 ---
 
 # Spec Kit: Feature Catalog
@@ -375,6 +375,38 @@ See [`tooling-and-scripts/measured-behavior-block.md`](tooling-and-scripts/measu
 
 ---
 
+### Decision carried by rule
+
+#### Description
+
+Warns when an operator decision's Carried by cell is unlinked, names nothing it can check, or names a task, requirement or doc that does not exist, and never fails a strict run.
+
+#### Current Reality
+
+`DECISION_CARRIED_BY` reads the `operator-decisions` table of `decision-record.md` and resolves each Carried by cell: a task id in `tasks.md`, a requirement id in its home doc, a doc path under the packet, a direct phase child or the repository root or naming exactly one tracked file, `PR #N` for a local merge commit, or a commit hash the repository has. In a phase parent, an id the parent docs lack also resolves in a direct phase child. An unlinked, empty or missing referent warns with one line per row, up to 10. It is a warning, so strict JSON still reports `passed: true`.
+
+#### Source Files
+
+See [`tooling-and-scripts/decision-carried-by-rule.md`](tooling-and-scripts/decision-carried-by-rule.md) for full implementation and test file listings.
+
+---
+
+### Decision worklist
+
+#### Description
+
+Lists every operator decision across a specs tree whose Carried by cell is unlinked, names something missing or names nothing checkable, unlinked first, and writes nothing.
+
+#### Current Reality
+
+`decision-worklist.mjs` lists the tracked and not-ignored decision records under a folder, `specs` by default, runs the `DECISION_CARRIED_BY` helper check in-process on each record that holds the `operator-decisions` anchor and prints one tab-separated `ROW` line per open decision with its packet. Per-verdict `COUNT` lines, a `CHECKED` line and a `NOTE` naming `match-decision-table.js --scan-orphans` follow. It exits 0 with or without rows.
+
+#### Source Files
+
+See [`tooling-and-scripts/decision-worklist.md`](tooling-and-scripts/decision-worklist.md) for full implementation and test file listings.
+
+---
+
 ### Orphan MCP sweeper and LaunchAgent template
 
 #### Description
@@ -555,7 +587,7 @@ See [`tooling-and-scripts/sk-git-worktree-convention.md`](tooling-and-scripts/sk
 
 #### Description
 
-Dual-stack CLI front door over the `system-skill-advisor` daemon, with manifest-backed commands, warm-only fallback and trusted mutation gating.
+Dual-stack CLI front door over the `system-skilled-advisor` daemon, with manifest-backed commands, warm-only fallback and trusted mutation gating.
 
 #### Current Reality
 
@@ -1193,7 +1225,7 @@ Lifecycle-scoped advisor policy delivery with transcript high-water tracking, tr
 
 #### Current Reality
 
-The contract is owned by `system-skill-advisor`, which survives the memory decommission and still powers Gate 2.
+The contract is owned by `system-skilled-advisor`, which survives the memory decommission and still powers Gate 2.
 
 #### Source Files
 

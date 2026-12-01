@@ -1,0 +1,23 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/runtime-lifecycle/001-codex-node-runtime-alignment",
+  "description": "Codex launches `mkskilladvisor` with Node 22, whose module ABI is 127",
+  "keywords": [
+    "codex",
+    "launches",
+    "mkskilladvisor",
+    "node",
+    "whose",
+    "module",
+    "abi"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.433Z",
+  "specId": "001",
+  "folderSlug": "codex-node-runtime-alignment",
+  "parentChain": [
+    "system-skilled-advisor",
+    "runtime-lifecycle"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

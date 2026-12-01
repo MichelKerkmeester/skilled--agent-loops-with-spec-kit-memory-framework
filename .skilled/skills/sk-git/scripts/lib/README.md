@@ -6,7 +6,7 @@ trigger_phrases:
   - "git rule checks"
   - "git advisory context"
   - "git advisory noise audit"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # lib: Git Preflight Advisory Cores
@@ -15,7 +15,7 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-`scripts/lib/` holds the repository-aware parts of the sk-git preflight advisory. The rule registry parses only directly visible git commands, the context collector answers repository-state questions lazily, and the shared dispatch evaluator maps sk-git's `hard-rules.json` rules onto the 17 checks. Runtime adapters import these modules rather than copying their logic.
+`scripts/lib/` holds the repository-aware parts of the sk-git preflight advisory. The rule registry parses only directly visible git commands, the context collector answers repository-state questions lazily, and the shared dispatch evaluator maps sk-git's `hard-rules.json` rules onto the 17 state checks. An 18th check, `command-pattern`, takes its pattern from the rule itself, so any skill or mode packet can declare a decision point in its own `hard-rules.json` without code. `readAdvisoryRules` collects those pattern rules along with sk-git's. Runtime adapters import these modules rather than copying their logic.
 
 The governing principle is **discriminator, not verb**. A command name alone is too noisy: `reset` is ordinary when it only unstages, while `reset --hard` becomes advisory-worthy only when the working tree contains changes. Every check therefore looks for positive command or repository state that distinguishes the surprising outcome. Uncertainty fails open and stays silent.
 
@@ -31,13 +31,13 @@ The governing principle is **discriminator, not verb**. A command name alone is 
                               ▼
 ┌────────────────────────────────────────────────────────────────────┐
 │ GIT_SHAPE fast gate                                                │
-│ Non-git commands stop before repository inspection                 │
+│ Commands other than git and gh stop before repository inspection   │
 └────────────────────────────────────────────────────────────────────┘
                               │
                               ▼
 ┌───────────────────────────────┐     ┌──────────────────────────────┐
 │ dispatch-rule-checks.mjs      │────▶│ git-rule-checks.mjs          │
-│ readHardRules · evaluate      │     │ parser · 17 GIT_CHECKS       │
+│ readHardRules · evaluate      │     │ parser · 18 GIT_CHECKS       │
 └───────────────────────────────┘     └──────────────┬───────────────┘
                                                     │ accessor demand
                                                     ▼
@@ -56,7 +56,7 @@ The governing principle is **discriminator, not verb**. A command name alone is 
 
 | File | Responsibility |
 |---|---|
-| `git-rule-checks.mjs` | Exports `GIT_SHAPE`, `parseGitCommand`, `GIT_CHECKS`, and `GIT_CHECK_IDS`. Parses direct git invocations and provides all 17 repository-aware checks. |
+| `git-rule-checks.mjs` | Exports `GIT_SHAPE`, `parseGitCommand`, `GIT_CHECKS`, `GIT_CHECK_IDS` and `readAdvisoryRules`. Parses direct git invocations and provides the 17 repository-aware checks plus `command-pattern`, which fires when a command matches the rule's `match` regex. `readAdvisoryRules(skillsRoot)` returns sk-git's rules plus the `command-pattern` rules any other skill or mode packet declares. |
 | `git-context.mjs` | Exports `createGitContext`. Runs bounded git subprocesses only when a check asks for an accessor and memoizes each answer for one advisory event. |
 | `git-rule-checks.test.mjs` | Exercises the parser, fail-open evaluator contract, and all checks against real temporary repositories. |
 | `message-contract.mjs` | Exports `loadContract`, `validateCommit`, `validatePrBody`, `validateBranch`, `templateDriftErrors` and the range and working-tree contexts. Reads a repository's "Enforced rules" blocks; a repository without them is not checked, and a broken block throws `ContractError` so gates block instead of passing. |
@@ -91,7 +91,7 @@ The governing principle is **discriminator, not verb**. A command name alone is 
 
 ## 5. LAZY CONTEXT AND NOISE CONTROL
 
-`createGitContext` exposes cached accessors rather than collecting a status snapshot up front. Non-git commands stop at `GIT_SHAPE`; git commands run only the subprocesses needed by the rules that apply to their subcommand. Every subprocess has a timeout and returns a safe empty or null result on failure.
+`createGitContext` exposes cached accessors rather than collecting a status snapshot up front. Commands other than `git` and `gh` stop at `GIT_SHAPE`; git commands run only the subprocesses needed by the rules that apply to their subcommand. Every subprocess has a timeout and returns a safe empty or null result on failure.
 
 `advisory-noise-audit.mjs` measures two populations:
 

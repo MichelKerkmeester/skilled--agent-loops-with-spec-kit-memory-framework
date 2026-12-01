@@ -1,0 +1,17 @@
+# /doctor:runtime-mirrors check-only run, 2026-11-29, worktree branch
+row: runtime_mirrors exit=0 | [runtime-mirror-sync] PASS: 271 mirrors across 10 trees are in sync.
+row: codex_agents exit=0 | [codex-agent-sync] PASS: 11 agents are in sync.
+row: codex_prompts exit=0 | [codex-prompt-sync] PASS: 51 prompts are in sync.
+row: agent_roster exit=0 | STATUS=OK agent-roster-mirror: every runtime covers the canonical roster
+row: agent_body_parity exit=0 | agent-mirror-sync: 11 agent(s) checked — all comparable mirrors in sync — OK
+row: command_catalog exit=0 | STATUS=OK command-catalog-mirror: every catalog and hub metadata covers the command tree
+row: codex_hooks_installer exit=0 | install-codex-hooks: OK /Users/michelkerkmeester/.codex/hooks.json
+row: codex_hook_approval exit=1 | repair: open /hooks in a Codex session at /Users/michelkerkmeester/worktrees/public/592-rename-system-skilled-advisor and approve each entry
+row: pi_agents exit=0 | [pi-agent-sync] PASS: 11 agents are in sync.
+row: pi_prompts exit=0 | [pi-prompt-sync] PASS: 51 prompts are in sync.
+row: dsh_skills exit=0 | [dsh-skill-sync] PASS: 61 skill links are in sync.
+row: dsh_prompts exit=0 | [dsh-prompt-sync] PASS: 51 prompt stubs are in sync.
+row: dsh_agents exit=0 | [dsh-agent-sync] PASS: 11 agent patches are in sync.
+row: vibe_skills exit=0 | [vibe-skill-sync] PASS: 61 skill links are in sync.
+row: vibe_prompts exit=0 | [vibe-prompt-sync] PASS: 51 prompt stubs are in sync.
+row: vibe_agents exit=0 | [vibe-agent-sync] PASS: 11 agent profiles are in sync.

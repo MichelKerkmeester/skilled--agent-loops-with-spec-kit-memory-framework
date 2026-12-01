@@ -7,7 +7,7 @@ trigger_phrases:
   - "script execution configuration"
 importance_tier: normal
 contextType: general
-version: 2.7.4.0
+version: 2.7.6.0
 ---
 
 # Environment Variables Reference
@@ -47,7 +47,9 @@ Point a directory override at a writable location outside read-only repo paths (
 
 Spec-folder retrieval is lexical and process-local: the generated trigger index under `data/`, read by `runtime/cli/retrieval/lookup-trigger-index.mjs`, plus the ripgrep recipes in [`../retrieval/retrieval-conventions.md`](../retrieval/retrieval-conventions.md). No variable in this document reaches it, and there is no socket, warm-start or dist-freshness contract to tune.
 
-The one daemon an operator still meets is the skill advisor. Its CLI family (`SYSTEM_SKILL_ADVISOR_CLI_*`, `SYSTEM_SKILL_ADVISOR_TRUST_DEFAULT`) and its scorer overrides are documented in `runtime/ENV-REFERENCE.md`.
+The one daemon an operator still meets is the skill advisor. Its CLI family (`SYSTEM_SKILLED_ADVISOR_CLI_*`, `SYSTEM_SKILLED_ADVISOR_TRUST_DEFAULT`) and its scorer overrides are documented in `runtime/ENV-REFERENCE.md`.
+
+The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted. The kill switch SYSTEM_SKILL_ADVISOR_DISABLED stays the canonical name, and SYSTEM_SKILLED_ADVISOR_DISABLED, SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED and SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED work as aliases.
 
 ---
 

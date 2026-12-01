@@ -87,7 +87,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 |-----------|-------------|-------|-------------|
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Create/Modify | 017, then 001 to 015, 018 and 019, with 016 checking it | The architecture map, kept current by each child that changes a connection |
 | `.skilled/commands/bots/` and `.skilled/skills/system-skilled-bots/skilled-bot-creation/` | Move/Modify | 015, 005 | The author mode, command and packet renamed to `create`, then the recipe input, then the packet and mode id to `skilled-bot-creation` |
-| `.skilled/skills/system-skilled-bots/` hub routing files and `.skilled/skills/system-skill-advisor/runtime/` corpus, bridges and baseline | Modify | 015, 005 | The renamed mode and the workflow, loop, recipe and trigger aliases |
+| `.skilled/skills/system-skilled-bots/` hub routing files and `.skilled/skills/system-skilled-advisor/runtime/` corpus, bridges and baseline | Modify | 015, 005 | The renamed mode and the workflow, loop, recipe and trigger aliases |
 | `.skilled/bin/bots.cjs` | Modify | 002, 004, 006 to 013, 018, 019 | New verbs and lines, one owner at a time |
 | `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts`, `channel-setup.ts`, `host-tools.ts` and `first-run-setup.ts` | Create | 018, 019 | The setup engine, the channel steps, the host tools and the first-run steps |
 | `.skilled/skills/system-skilled-bots/assets/channels/` and `scripts/setup-bootstrap.cjs` | Create | 018, 019 | The shipped app configs and step sheets, and the dependency-free first stage |

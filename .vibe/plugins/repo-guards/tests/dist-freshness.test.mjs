@@ -21,9 +21,9 @@ const HOOK = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist-freshness
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
 const WATCHED_SOURCE = join(
   REPO_ROOT,
-  '.skilled/skills/system-skill-advisor/runtime/lib/advisor-runtime-values.ts',
+  '.skilled/skills/system-skilled-advisor/runtime/lib/advisor-runtime-values.ts',
 );
-const WARNING = 'STALE DIST WARNING: @spec-kit/system-skill-advisor -- run: cd .skilled/skills/system-skill-advisor/runtime && npm run build';
+const WARNING = 'STALE DIST WARNING: @spec-kit/system-skilled-advisor -- run: cd .skilled/skills/system-skilled-advisor/runtime && npm run build';
 
 function editPayload(overrides = {}) {
   return {

@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/005-skill-advisor-scoring-engine/001-advisor-hook-brief-improvements",
+  "spec_folder": "system-skilled-advisor/z_archive/005-skill-advisor-scoring-engine/001-advisor-hook-brief-improvements",
+  "parent_id": "system-skilled-advisor/z_archive/005-skill-advisor-scoring-engine",
+  "children_ids": [],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "skill-advisor hook improvements",
+      "skill-advisor system research",
+      "026/009/014",
+      "014 skill-advisor",
+      "014-f-001",
+      "014-f-007",
+      "sa-t1",
+      "tasks",
+      "bucket b",
+      "014 skill-advisor hook improvements complete",
+      "026/009/014 implementation",
+      "skill-advisor hook improvements resource map"
+    ],
+    "key_topics": [
+      "skill-advisor",
+      "hook",
+      "improvements",
+      "system",
+      "research",
+      "014-f-001",
+      "014-f-007",
+      "sa-t1",
+      "tasks",
+      "bucket",
+      "complete",
+      "implementation"
+    ],
+    "importance_tier": "important",
+    "status": "planned",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "resource-map.md",
+      "hooks/claude/hook-state.ts",
+      "lib/context/shared-payload.ts",
+      "hooks/codex/user-prompt-submit.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "resource-map.md",
+        "kind": "doc",
+        "path": "resource-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "hook-state.ts",
+        "kind": "code",
+        "path": "hooks/claude/hook-state.ts",
+        "source": "derived"
+      },
+      {
+        "name": "shared-payload.ts",
+        "kind": "code",
+        "path": "lib/context/shared-payload.ts",
+        "source": "derived"
+      },
+      {
+        "name": "user-prompt-submit.ts",
+        "kind": "code",
+        "path": "hooks/codex/user-prompt-submit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Advisor Hook Improvements",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Implement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Normalizing Codex",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Execute Phase",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview This",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Shared",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Start Phase",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Add Codex",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Run Codex",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The skill-advisor system has already passed through sibling sub-phases `001`, `008`, and `009`, plus targeted parity closure in `007/006-integrity-parity-closure/`",
+    "created_at": "2026-04-24T01:10:00Z",
+    "last_save_at": "2026-11-29T20:03:48.572Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "resource-map.md"
+    ],
+    "source_fingerprint": "sha256:1f1435dbc4e1e486fdc2389542e725d08b7e17fe98faf11afa7924c2bad1e91f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "335f478afb695ca58c37e8d65e0d9b7908a02d2e64c716eae5cdb83f5f538edb",
+      "plan.md": "b29aff6d530518bc5637cbe3ef06f81199dc08faa13d7f9cd41d74c41ac58a77",
+      "tasks.md": "99626c805a1b3758e556bbf9968865a616cb92778a05ab32b68311e1b6abdb79",
+      "implementation-summary.md": "059875e91b13169c053e0cc8e9f619dcaa14e10423627886ccf7a4bbec221cda",
+      "resource-map.md": "1edf72788399d874f73ce2f18b0ef18cae5a43753d792353ddf9cc73630bb823"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

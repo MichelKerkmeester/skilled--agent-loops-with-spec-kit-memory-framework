@@ -8,7 +8,7 @@ trigger_phrases:
   - "snake_case exemption boundary"
 importance_tier: important
 contextType: general
-version: 2.1.2.0
+version: 2.1.3.0
 ---
 
 # Filesystem Naming Convention - Kebab-Case Canon
@@ -51,7 +51,7 @@ Each class below keeps its existing name. A rename here would break an interpret
 | Python import-package directories | `my_package/` | A `_`→`-` on a package dir breaks `import` and `from` statements (see §4) |
 | Vendored / third-party trees | `node_modules/`, vendored SDK folders | Owned upstream, not by this repo |
 | Generated / lockfile output | `package-lock.json`, `dist/`, `*.tsbuildinfo`, the `research_archive/` folder a deep-research restart creates | Rewritten by tools; not authored names |
-| Tool-mandated filenames | `SKILL.md`, `README.md`, `.utcp_config.json`, `action.yml`, `conftest.py` | The name is a contract a tool matches on exactly |
+| Tool-mandated filenames | `SKILL.md`, `README.md`, `.utcp_config.json`, `action.yml`, `conftest.py`, GitHub's `PULL_REQUEST_TEMPLATE.md` and `ISSUE_TEMPLATE/` | The name is a contract a tool matches on exactly |
 | Test-runner magic | `__snapshots__/`, `__mocks__/`, `test_*.py`, `*_test.py` | Discovery frameworks match these patterns literally |
 | Frozen surfaces | `z_archive/`, changelogs, completed spec-folder history | Append-only; they record prior names as history (see §5) |
 

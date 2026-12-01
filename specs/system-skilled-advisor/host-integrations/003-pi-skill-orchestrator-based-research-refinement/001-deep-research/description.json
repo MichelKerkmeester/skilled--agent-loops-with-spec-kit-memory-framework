@@ -1,0 +1,27 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement/001-deep-research",
+  "description": "The skill advisor and the pi-skill-orchestrator extension solve skill selection with opposite designs",
+  "keywords": [
+    "skill",
+    "advisor",
+    "pi-skill-orchestrator",
+    "extension",
+    "solve",
+    "selection",
+    "opposite",
+    "designs"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.298Z",
+  "specId": "001",
+  "folderSlug": "deep-research",
+  "parentChain": [
+    "system-skilled-advisor",
+    "host-integrations",
+    "003-pi-skill-orchestrator-based-research-refinement"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "26-09-26_15-02__deep-research-closed-two-lineages-mimo-10-swe-2.md"
+  ]
+}

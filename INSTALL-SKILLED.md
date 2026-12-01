@@ -47,8 +47,8 @@ npm --prefix .skilled/skills/system-spec-kit run build
 Then build the Skill Advisor. The last command checks its CLI, and it answers with no daemon running.
 
 ```bash
-npm --prefix .skilled/skills/system-skill-advisor/runtime install
-npm --prefix .skilled/skills/system-skill-advisor/runtime run build
+npm --prefix .skilled/skills/system-skilled-advisor/runtime install
+npm --prefix .skilled/skills/system-skilled-advisor/runtime run build
 node .skilled/bin/skill-advisor.cjs list-tools --format json
 ```
 
@@ -336,6 +336,6 @@ If you already keep overlays with a script of your own, the engine reads the sam
 - [Doctor README](.skilled/skills/system-skilled-doctor/README.md): every doctor command in this guide.
 - [Overlay guide](.skilled/skills/system-skilled-doctor/references/overlays.md): sync states, refusals, re-pins and adoption in full.
 - [Overlay guard README](.skilled/hooks/overlay-guard/README.md): the hook that protects overlay-owned files.
-- [Skill Advisor install guide](.skilled/skills/system-skill-advisor/INSTALL-GUIDE.md): the advisor build and its tuning.
+- [Skill Advisor install guide](.skilled/skills/system-skilled-advisor/INSTALL-GUIDE.md): the advisor build and its tuning.
 - [Code Mode install guide](.skilled/skills/mcp-code-mode/INSTALL-GUIDE.md): the manual Code Mode setup.
 - [Root README](README.md): what Skilled is and what each part does.

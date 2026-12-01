@@ -35,7 +35,7 @@ rebuild_invariant: |
 upstream_assets:
   contract: "local command design contract"
   advisor_cli: ".skilled/bin/skill-advisor.cjs"
-  sqlite_graph: ".skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite"
+  sqlite_graph: ".skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite"
   disk_truth: ".skilled/skills/*/graph-metadata.json"
 
 # ─────────────────────────────────────────────────────────────────
@@ -59,11 +59,11 @@ field_handling:
 # ─────────────────────────────────────────────────────────────────
 mutation_boundaries:
   allowed_targets:
-    - ".skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite"
-    - ".skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite.pre-doctor-skill-advisor-rebuild.*.bak"
+    - ".skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite"
+    - ".skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite.pre-doctor-skill-advisor-rebuild.*.bak"
   forbidden_targets:
     - ".skilled/skills/*/graph-metadata.json"
-    - ".skilled/skills/system-skill-advisor/runtime/lib/**"
+    - ".skilled/skills/system-skilled-advisor/runtime/lib/**"
     - ".skilled/skills/*/SKILL.md"
   invariant: "Only the advisor CLI writes skill-graph.sqlite; the workflow itself writes only the backup copy and restores it on failure."
 

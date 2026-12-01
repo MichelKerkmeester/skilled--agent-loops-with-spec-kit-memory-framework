@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/007-skill-advisor-production-hardening/004-devin-advisor-hook-integration",
+  "spec_folder": "system-skilled-advisor/z_archive/007-skill-advisor-production-hardening/004-devin-advisor-hook-integration",
+  "parent_id": "system-skilled-advisor/z_archive/007-skill-advisor-production-hardening",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-devin",
+      "skill-advisor",
+      "advisor hook",
+      "userpromptsubmit",
+      "plugin rename",
+      "mk-skill-advisor",
+      "post-extraction audit",
+      "004-devin-advisor-hook-integration",
+      "phase b",
+      "advisor plan",
+      "tasks",
+      "ADR"
+    ],
+    "key_topics": [
+      "cli-devin",
+      "skill-advisor",
+      "advisor",
+      "hook",
+      "userpromptsubmit",
+      "plugin",
+      "rename",
+      "mk-skill-advisor",
+      "post-extraction",
+      "audit",
+      "004-devin-advisor-hook-integration",
+      "phase"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "handover.md",
+      "resource-map.md",
+      ".devin/hooks.v1.json",
+      ".devin/config.json",
+      "research/iterations/iteration-01.md",
+      "research/findings.json",
+      ".opencode/plugins/README.md",
+      "research/iterations/iteration-02.md",
+      "research/iterations/iteration-03.md",
+      "hooks/devin/user-prompt-submit.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "handover.md",
+        "kind": "doc",
+        "path": "handover.md",
+        "source": "derived"
+      },
+      {
+        "name": "resource-map.md",
+        "kind": "doc",
+        "path": "resource-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.v1.json",
+        "kind": "config",
+        "path": ".devin/hooks.v1.json",
+        "source": "derived"
+      },
+      {
+        "name": "config.json",
+        "kind": "config",
+        "path": ".devin/config.json",
+        "source": "derived"
+      },
+      {
+        "name": "iteration-01.md",
+        "kind": "doc",
+        "path": "research/iterations/iteration-01.md",
+        "source": "derived"
+      },
+      {
+        "name": "findings.json",
+        "kind": "config",
+        "path": "research/findings.json",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".opencode/plugins/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "iteration-02.md",
+        "kind": "doc",
+        "path": "research/iterations/iteration-02.md",
+        "source": "derived"
+      },
+      {
+        "name": "iteration-03.md",
+        "kind": "doc",
+        "path": "research/iterations/iteration-03.md",
+        "source": "derived"
+      },
+      {
+        "name": "user-prompt-submit.ts",
+        "kind": "code",
+        "path": "hooks/devin/user-prompt-submit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Devin Skill Advisor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Plugin Rename",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "Extraction Audit",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Devin Skill Advisor Hook",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`system-skill-advisor` already supports Claude, Gemini, Codex, and OpenCode prompt-time guidance, but Devin CLI has no explicit advisor hook registration",
+    "created_at": "2026-05-15T13:05:18.133Z",
+    "last_save_at": "2026-11-29T20:03:50.461Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "handover.md",
+      "resource-map.md"
+    ],
+    "source_fingerprint": "sha256:2625d9cf35014cf5a5aaa59c773651d66efe20a56a80e19b647f7daefd6ef2dd",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ed0f8c27ce432d8b9ced3f04815ca5e1f6fdb9d30e3be8e059ce711dddf67c6f",
+      "plan.md": "fd0626f2e05e069bee2d4db9f85fde262976e8c7ae3ac27bcfaeb59fc5544d4d",
+      "tasks.md": "6c54ad67ac88a5f2b0aba8e35bc9dfcc659b8cf72d80a93ba66cefc89909950e",
+      "decision-record.md": "1023778845f1799b4adab1a1f6dd85561ef857f875d069cc6f9133b49ee794ec",
+      "implementation-summary.md": "dd3fbbe79718c55758dc5ab823ec5197a61f3f585317922681ceda1089581de2",
+      "research/research.md": "7c6fbefb90f8ec10427efa10f6b299da552c5b0aa9a994cd941d9bead78b1952",
+      "handover.md": "2eabf3169aba82037bfd0956327f6d0519042d816f1f882f6490ed6450b89b2e",
+      "resource-map.md": "8a641b16f49b4d369c2df1f7674c7971894d5e8765c70837a38841192bd9f58a"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

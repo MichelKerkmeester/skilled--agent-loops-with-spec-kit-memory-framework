@@ -1,7 +1,7 @@
 ---
 title: "DOC-348 -- Doctor skill-advisor rebuild"
 description: "Manual scenario validating that /doctor:skill-advisor rebuild backs up the skill graph, rebuilds it through the advisor CLI, and restores the backup when the rebuild fails."
-version: 1.7.0.0
+version: 1.7.1.0
 id: doctor-commands-doctor-skill-advisor-rebuild
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -41,7 +41,7 @@ The advisor doesn't see my new skill. Rebuild its graph.
 ### Commands
 
 1. `cd .worktrees/.doctor-test-environment`, run `git fetch origin` and `git merge --ff-only origin/main`, and confirm `git status --porcelain` prints nothing.
-2. If the environment has no dependencies yet, run `bash .skilled/skills/sk-git/scripts/worktree-naming.sh provision .worktrees/.doctor-test-environment`. Then record `shasum -a 256 .skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite`.
+2. If the environment has no dependencies yet, run `bash .skilled/skills/sk-git/scripts/worktree-naming.sh provision .worktrees/.doctor-test-environment`. Then record `shasum -a 256 .skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite`.
 3. Run `/doctor:skill-advisor rebuild --dry-run`. Confirm the plan shows and the checksum is unchanged.
 4. Run `/doctor:skill-advisor rebuild` and approve. Confirm a `.bak` file exists and `node .skilled/bin/skill-advisor.cjs skill_graph_validate --format json` reports no error.
 5. Record the checksum again, then make one skill's `graph-metadata.json` invalid JSON.

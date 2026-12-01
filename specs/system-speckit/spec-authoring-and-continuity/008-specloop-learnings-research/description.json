@@ -1,0 +1,22 @@
+{
+  "level": "1",
+  "specFolder": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research",
+  "description": "Research what system-spec-kit can learn from specloop",
+  "keywords": [
+    "research",
+    "system-spec-kit",
+    "learn",
+    "specloop"
+  ],
+  "lastUpdated": "2026-11-30T07:15:42.992Z",
+  "specId": "008",
+  "folderSlug": "specloop-learnings-research",
+  "parentChain": [
+    "system-speckit",
+    "spec-authoring-and-continuity"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "30-11-26_08-15__deep-research-on-what-system-spec-kit-can-learn.md"
+  ]
+}

@@ -13,12 +13,9 @@
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
-import {
-  evaluate,
-  readHardRules,
-} from '../hooks/cli-dispatch/lib/dispatch-rule-checks.mjs';
+import { evaluate } from '../hooks/cli-dispatch/lib/dispatch-rule-checks.mjs';
 import { createGitContext } from '../skills/sk-git/scripts/lib/git-context.mjs';
-import { GIT_CHECKS, GIT_SHAPE } from '../skills/sk-git/scripts/lib/git-rule-checks.mjs';
+import { GIT_CHECKS, GIT_SHAPE, readAdvisoryRules } from '../skills/sk-git/scripts/lib/git-rule-checks.mjs';
 import { findRepoRoot, findSourceRoot } from '../skills/system-spec-kit/runtime/hooks/lib/workspace/repo-root.mjs';
 import { definePlugin } from './lib/v2-bridge.js';
 
@@ -56,9 +53,10 @@ function resolveSuppression(env) {
 function formatAdvisory(command, violations) {
   const shown = violations.slice(0, MAX_ADVISORIES);
   const omitted = violations.length - shown.length;
-  const subcommand = (command.match(/git\s+(?:-C\s+\S+\s+)?([a-z-]+)/) || [])[1] || 'git';
+  const invoked = command.match(/(?:^|[;&|\s])(git|gh)\s+(?:-C\s+\S+\s+)?([a-z-]+)/);
+  const operation = invoked ? `${invoked[1]} ${invoked[2]}` : 'git';
   const lines = [
-    `⚠ sk-git advisory — this \`git ${subcommand}\` may not do what it appears to:`,
+    `⚠ sk-git advisory — this \`${operation}\` may not do what it appears to:`,
     ...shown.map((violation) => `  • [${violation.id}] ${violation.message}`),
   ];
   if (omitted > 0) lines.push(`  • …and ${omitted} more; the rule set may need narrowing.`);
@@ -89,7 +87,7 @@ async function MkGitPreflightAdvisoryPlugin(ctx) {
   // The rules live under whichever source root the checkout carries. A checkout with
   // neither declares no rules, and the advisory stays silent there.
   const sourceRoot = findSourceRoot(projectDir);
-  const skillMdPath = sourceRoot ? join(sourceRoot, 'skills', 'sk-git', 'SKILL.md') : null;
+  const skillsRoot = sourceRoot ? join(sourceRoot, 'skills') : null;
   const pendingEvents = [];
 
   return {
@@ -105,10 +103,10 @@ async function MkGitPreflightAdvisoryPlugin(ctx) {
         if (!command || !GIT_SHAPE.test(command)) return;
 
         const suppression = resolveSuppression(process.env);
-        if (suppression.isOff || !skillMdPath) return;
+        if (suppression.isOff || !skillsRoot) return;
 
-        const rules = readHardRules(skillMdPath)
-          .filter((rule) => GIT_CHECKS[rule.check] && !suppression.isSilenced(rule.id));
+        const rules = readAdvisoryRules(skillsRoot)
+          .filter((rule) => !suppression.isSilenced(rule.id));
         if (rules.length === 0) return;
 
         const gitContext = createGitContext(projectDir);

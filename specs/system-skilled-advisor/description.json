@@ -1,0 +1,18 @@
+{
+  "level": "track",
+  "specFolder": "system-skilled-advisor",
+  "description": "This track owns the skill-advisor subsystem's specs",
+  "keywords": [
+    "track",
+    "owns",
+    "skill-advisor",
+    "subsystem",
+    "specs"
+  ],
+  "lastUpdated": "2026-07-27T17:01:18.863Z",
+  "specId": "system-skilled-advisor",
+  "folderSlug": "system-skilled-advisor",
+  "parentChain": [],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

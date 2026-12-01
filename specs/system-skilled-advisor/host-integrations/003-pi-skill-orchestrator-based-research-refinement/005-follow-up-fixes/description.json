@@ -1,0 +1,21 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement/005-follow-up-fixes",
+  "description": "Four defects remain from phases 1 to 4",
+  "keywords": [
+    "four",
+    "defects",
+    "remain",
+    "phases"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.303Z",
+  "specId": "005",
+  "folderSlug": "follow-up-fixes",
+  "parentChain": [
+    "system-skilled-advisor",
+    "host-integrations",
+    "003-pi-skill-orchestrator-based-research-refinement"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

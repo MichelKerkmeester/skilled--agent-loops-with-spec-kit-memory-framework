@@ -940,6 +940,22 @@ if [[ ! -f "$relaunch_cli" ]]; then
 fi
 
 start_directory=$(pwd -P)
+# The top of the checkout the loop started in, spelled with its links resolved. A shell can
+# wander into another repository vendored inside that checkout, and its hand-over still
+# belongs to the checkout the loop started in.
+start_top=$(git -C "$start_directory" rev-parse --show-toplevel 2>/dev/null) || start_top=''
+if [[ -n "$start_top" ]]; then
+  start_top=$(cd -P -- "$start_top" 2>/dev/null && pwd) || start_top=''
+fi
+# The nearest folder at or above the start folder that holds a Skilled tree: the start folder
+# itself, else the top of its checkout. A recorded cwd strictly below it belongs to the project
+# the loop started in, even when that cwd holds a vendored tree of its own.
+start_tree=''
+if [[ -e "$start_directory/.skilled/hooks" ]]; then
+  start_tree="$start_directory"
+elif [[ -n "$start_top" && -e "$start_top/.skilled/hooks" ]]; then
+  start_tree="$start_top"
+fi
 runtime=claude
 runtime_command=claude
 if [[ $# -gt 0 ]]; then
@@ -1381,7 +1397,41 @@ while true; do
         print_manual_command "$handoff_path" "$spec_folder" || true
         exit 1
       fi
-      if ! cd -- "$relaunch_cwd"; then
+      # A session's shell can wander into a subfolder, and the record keeps the folder it
+      # ended in. The receiver starts at the top of that folder's git checkout so its hooks
+      # and relative paths resolve from the repository root. A folder outside git is kept.
+      # A folder inside the checkout the loop started in starts at that checkout's top.
+      relaunch_root=''
+      relaunch_physical=$(cd -P -- "$relaunch_cwd" 2>/dev/null && pwd) || relaunch_physical=''
+      below_start_tree=0
+      if [[ -n "$start_tree" && -n "$relaunch_physical" && "$relaunch_physical" != "$start_tree" ]]; then
+        case "$relaunch_physical/" in
+          "$start_tree/"*) below_start_tree=1 ;;
+        esac
+      fi
+      # A folder that holds its own tree is a Skilled project of its own, so the receiver
+      # starts there, the same order the hook guard uses. A tree vendored below the folder
+      # the loop started in does not count, since the session wandered there from its project.
+      if ((below_start_tree == 0)) && [[ -e "$relaunch_cwd/.skilled/hooks" ]]; then
+        relaunch_root="$relaunch_cwd"
+      fi
+      # A cwd below the start tree belongs to that tree, which for a loop started in a
+      # vendored tree is the tree itself rather than the outer checkout's top level.
+      if [[ -z "$relaunch_root" ]] && ((below_start_tree == 1)); then
+        relaunch_root="$start_tree"
+      fi
+      if [[ -z "$relaunch_root" && -n "$start_top" && -n "$relaunch_physical" ]] && ! has_line_break "$start_top"; then
+        case "$relaunch_physical/" in
+          "$start_top/"*) relaunch_root="$start_top" ;;
+        esac
+      fi
+      if [[ -z "$relaunch_root" ]]; then
+        relaunch_root=$(git -C "$relaunch_cwd" rev-parse --show-toplevel 2>/dev/null) || relaunch_root=''
+      fi
+      if [[ -z "$relaunch_root" ]] || has_line_break "$relaunch_root"; then
+        relaunch_root="$relaunch_cwd"
+      fi
+      if ! cd -- "$relaunch_root"; then
         consume_record
         if consumed_withdrawn; then
           decline_withdrawn "$handoff_path"

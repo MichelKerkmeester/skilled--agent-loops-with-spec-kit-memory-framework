@@ -1,0 +1,38 @@
+# Evidence for 006-spec-track-rename, captured 2026-11-29 in worktree 599
+## move commit 676df2ee7d3
+$ git show -M --shortstat --format= 676df2ee7d3
+ 14871 files changed, 9320 insertions(+), 9822 deletions(-)
+$ git show -M --name-status --format= 676df2ee7d3 | cut -c1 | sort | uniq -c
+  16 A
+  16 D
+   1 M
+14838 R
+$ git ls-files specs/system-skilled-advisor | wc -l
+   14854
+## re-derive
+$ node .skilled/skills/system-spec-kit/runtime/cli/spec/repair-derived.cjs --roots specs/system-skilled-advisor (after --apply)
+inspected=315 repairable=0 failed=0
+## trigger index
+$ node .skilled/skills/system-spec-kit/runtime/cli/retrieval/generate-trigger-index.mjs --check --quiet
+exit=0
+## tests
+$ python3 .skilled/skills/sk-doc/scripts/tests/test_readme_verdict_parity.py
+PARITY baseline_files=1253 post_files=1253 diff_entries=0
+PARITY PASS: verdict diff is empty
+exit=0
+$ vitest run runtime/cli/tests/anchor-repair-sample.vitest.ts
+      Tests  1 passed (1)
+exit=0
+$ vitest run tests/unit/synthesis-closeout-refinements.vitest.ts
+      Tests  4 passed (4)
+exit=0
+## validate
+$ bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-advisor/codebase-conformance/005-rename-to-system-skilled-advisor --strict --recursive --quiet
+RESULT: PASSED (errors=0 warnings=1)
+RESULT: PASSED (errors=0 warnings=0)
+RESULT: PASSED (errors=0 warnings=0)
+RESULT: PASSED (errors=0 warnings=0)
+RESULT: PASSED (errors=0 warnings=0)
+RESULT: PASSED (errors=0 warnings=0)
+RESULT: PASSED (errors=0 warnings=0)
+exit=0

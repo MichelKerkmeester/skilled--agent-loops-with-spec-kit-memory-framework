@@ -5,7 +5,7 @@ trigger_phrases:
   - "skill advisor runtime state"
   - "advisor generation metadata"
   - "skill graph daemon lease"
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # Skill Advisor Runtime State
@@ -16,15 +16,15 @@ version: 1.0.1.0
 
 ## 1. OVERVIEW
 
-The [`system-skill-advisor.js`](../../../../.opencode/plugins/system-skill-advisor.js) OpenCode plugin requests a Skill Advisor brief for a user prompt before the model runs. It sends the prompt and routing thresholds to the advisor bridge, injects the returned brief into system context and falls back to a fixed safety directive when the advisor cannot return a brief. This prompt-time routing supports Gate 2, where the advisor recommends a matching skill before that skill handles the task.
+The [`system-skilled-advisor.js`](../../../../.opencode/plugins/system-skilled-advisor.js) OpenCode plugin requests a Skill Advisor brief for a user prompt before the model runs. It sends the prompt and routing thresholds to the advisor bridge, injects the returned brief into system context and falls back to a fixed safety directive when the advisor cannot return a brief. This prompt-time routing supports Gate 2, where the advisor recommends a matching skill before that skill handles the task.
 
-The plugin keeps its prompt cache in memory. Its cache key includes the session, prompt, thresholds, workspace and a source signature computed from advisor implementation files, skill metadata and graph artifacts. That signature invalidates cached recommendations when the routing inputs change. The plugin does not read or write `.state/advisor` directly. The related [`system-skill-advisor`](../../system-skill-advisor/SKILL.md) server and daemon own the state documented here, while the plugin reaches that logic by spawning the advisor CLI at `.skilled/bin/skill-advisor.cjs`.
+The plugin keeps its prompt cache in memory. Its cache key includes the session, prompt, thresholds, workspace and a source signature computed from advisor implementation files, skill metadata and graph artifacts. That signature invalidates cached recommendations when the routing inputs change. The plugin does not read or write `.state/advisor` directly. The related [`system-skilled-advisor`](../../system-skilled-advisor/SKILL.md) server and daemon own the state documented here, while the plugin reaches that logic by spawning the advisor CLI at `.skilled/bin/skill-advisor.cjs`.
 
 The bridge probes advisor status before it builds a native brief. Status combines the generation metadata in this folder with the skill graph database and source files to report freshness and trust. A usable graph can still serve recommendations when daemon evidence is unavailable if its trust state remains `live` or `stale`. In that case the bridge marks the native route as degraded rather than treating the graph as unusable.
 
-The `skill-graph-daemon-lease.sqlite` file here holds two tables. Its `skill_graph_daemon_lease` table is a legacy fallback location, because the active daemon lease now lives under [`system-skill-advisor/runtime/database/`](../../system-skill-advisor/runtime/database/). The advisor watcher uses this same file as the default store for its `quarantined_skill` table.
+The `skill-graph-daemon-lease.sqlite` file here holds two tables. Its `skill_graph_daemon_lease` table is a legacy fallback location, because the active daemon lease now lives under [`system-skilled-advisor/runtime/database/`](../../system-skilled-advisor/runtime/database/). The advisor watcher uses this same file as the default store for its `quarantined_skill` table.
 
-This folder is the workspace default. A daemon started with `SYSTEM_SKILL_ADVISOR_DB_DIR` set keeps its generation file and its quarantine store in that directory instead, so a sandboxed daemon's state writes stay out of this folder.
+This folder is the workspace default. A daemon started with `SYSTEM_SKILLED_ADVISOR_DB_DIR` set keeps its generation file and its quarantine store in that directory instead, so a sandboxed daemon's state writes stay out of this folder.
 
 The raw runtime data in this folder is git-ignored. Only this `README.md` is tracked, so external users can see the folder and understand its purpose without receiving machine-specific state.
 
@@ -53,7 +53,9 @@ The raw runtime data in this folder is git-ignored. Only this `README.md` is tra
 | `skill-graph-generation.json.<pid>.<timestamp>.tmp` | Temporary file used during an atomic generation metadata write. A successful write renames it to `skill-graph-generation.json`. |
 | `skill-graph-generation.json.lock` | Transient publication lock containing the process ID, acquisition time and a random ownership token. |
 
-The layout above holds when `SYSTEM_SKILL_ADVISOR_DB_DIR` is unset. When it is set, `skill-graph-generation.json` and its `.tmp` and `.lock` companions live in that directory, and the quarantine table lives in `skill-graph-quarantine.sqlite` there. Freshness pairs the generation counter with the database it describes. A sandboxed daemon that published into this folder would mark the live advisor `unavailable` when it shut down.
+The layout above holds when `SYSTEM_SKILLED_ADVISOR_DB_DIR` is unset. When it is set, `skill-graph-generation.json` and its `.tmp` and `.lock` companions live in that directory, and the quarantine table lives in `skill-graph-quarantine.sqlite` there. Freshness pairs the generation counter with the database it describes. A sandboxed daemon that published into this folder would mark the live advisor `unavailable` when it shut down.
+
+The pre-rename forms (SYSTEM_SKILL_ADVISOR_* variables, /tmp/system-skill-advisor and system-skill-advisor.json) are still accepted. The kill switch SYSTEM_SKILL_ADVISOR_DISABLED stays the canonical name, and SYSTEM_SKILLED_ADVISOR_DISABLED, SYSTEM_SKILLED_ADVISOR_HOOK_DISABLED and SYSTEM_SKILLED_ADVISOR_PLUGIN_DISABLED work as aliases.
 
 Example generation metadata:
 
@@ -118,7 +120,7 @@ Freshness and caller trust are separate outputs. Freshness comes from this gener
 
 The daemon lease uses SQLite WAL mode. A lease owner updates `heartbeat_at` while it remains active and deletes its row when it releases the lease. Another process can reclaim a lease after its heartbeat becomes stale.
 
-New lease acquisitions default to `system-skill-advisor/runtime/database/skill-graph-daemon-lease.sqlite`. A caller can override that database path. Lease status also checks the `.state/advisor` database when no override is present, but only as a legacy fallback after the active path does not show a held lease. The active database uses its containing directory as `workspace_key`. The legacy lookup uses the workspace root.
+New lease acquisitions default to `system-skilled-advisor/runtime/database/skill-graph-daemon-lease.sqlite`. A caller can override that database path. Lease status also checks the `.state/advisor` database when no override is present, but only as a legacy fallback after the active path does not show a held lease. The active database uses its containing directory as `workspace_key`. The legacy lookup uses the workspace root.
 
 The lease prevents two watcher daemons from owning the same workspace database. The default heartbeat interval is 5 seconds and the default stale threshold is 30 seconds. On stale takeover, daemon startup publishes `unavailable` before watcher creation and `live` after the watcher starts. During shutdown, the daemon suppresses watcher generation writes, drains pending work, closes the watcher, publishes a terminal `unavailable` generation and releases the lease.
 
@@ -130,7 +132,7 @@ Before reindexing, the watcher checks that an existing `SKILL.md` starts with fr
 
 The `.state/advisor` SQLite file remains the default active quarantine store even though its lease table is only a legacy fallback. This split is intentional in the current code and explains why the database can still change on an active installation that keeps its daemon lease under `runtime/database/`.
 
-With `SYSTEM_SKILL_ADVISOR_DB_DIR` set, the watcher uses `skill-graph-quarantine.sqlite` in that directory instead. The separate file name keeps quarantine writes off the lease heartbeat's lock, because the lease database shares that directory. An explicit store path passed to the watcher still wins over both locations.
+With `SYSTEM_SKILLED_ADVISOR_DB_DIR` set, the watcher uses `skill-graph-quarantine.sqlite` in that directory instead. The separate file name keeps quarantine writes off the lease heartbeat's lock, because the lease database shares that directory. An explicit store path passed to the watcher still wins over both locations.
 
 ### 3.4 OPERATOR BOUNDARY
 
@@ -143,7 +145,7 @@ Do not edit, archive or copy these files between machines. Stop the related daem
 ```text
 user prompt
   |
-  +-- system-skill-advisor.js OpenCode system transform
+  +-- system-skilled-advisor.js OpenCode system transform
         |
         +-- in-memory cache keyed by prompt and advisor source signature
         |
@@ -189,12 +191,12 @@ This state supports routing but does not replace the recommended skill. For exam
 
 | Resource | Purpose |
 |---|---|
-| [`system-skill-advisor.js`](../../../../.opencode/plugins/system-skill-advisor.js) | OpenCode plugin that requests Skill Advisor briefs and tracks advisor source signatures. |
-| [`system-skill-advisor/SKILL.md`](../../system-skill-advisor/SKILL.md) | Gate 2 routing contract and daemon-backed advisor CLI overview. |
+| [`system-skilled-advisor.js`](../../../../.opencode/plugins/system-skilled-advisor.js) | OpenCode plugin that requests Skill Advisor briefs and tracks advisor source signatures. |
+| [`system-skilled-advisor/SKILL.md`](../../system-skilled-advisor/SKILL.md) | Gate 2 routing contract and daemon-backed advisor CLI overview. |
 | [`skill-advisor.cjs`](../../../bin/skill-advisor.cjs) | The CLI front door the OpenCode plugin spawns for advisor status and recommendations. |
-| [`generation.ts`](../../system-skill-advisor/runtime/lib/freshness/generation.ts) | Reads, validates and atomically publishes generation metadata. |
-| [`generation-metadata.ts`](../../system-skill-advisor/runtime/schemas/generation-metadata.ts) | Defines the generation metadata schema. |
-| [`lease.ts`](../../system-skill-advisor/runtime/lib/daemon/lease.ts) | Defines the daemon lease database, heartbeat and release behavior, including the legacy `.state/advisor` fallback path. |
-| [`watcher.ts`](../../system-skill-advisor/runtime/lib/daemon/watcher.ts) | Defines the `quarantined_skill` table and its default location in this folder. |
-| [`watcher-orchestrator.ts`](../../system-skill-advisor/runtime/lib/daemon/watcher-orchestrator.ts) | Validates changed skills, controls quarantine recovery, reindexes and publishes watcher generations. |
-| [`lifecycle.ts`](../../system-skill-advisor/runtime/lib/daemon/lifecycle.ts) | Coordinates lease ownership, watcher startup, stale takeover and terminal shutdown state. |
+| [`generation.ts`](../../system-skilled-advisor/runtime/lib/freshness/generation.ts) | Reads, validates and atomically publishes generation metadata. |
+| [`generation-metadata.ts`](../../system-skilled-advisor/runtime/schemas/generation-metadata.ts) | Defines the generation metadata schema. |
+| [`lease.ts`](../../system-skilled-advisor/runtime/lib/daemon/lease.ts) | Defines the daemon lease database, heartbeat and release behavior, including the legacy `.state/advisor` fallback path. |
+| [`watcher.ts`](../../system-skilled-advisor/runtime/lib/daemon/watcher.ts) | Defines the `quarantined_skill` table and its default location in this folder. |
+| [`watcher-orchestrator.ts`](../../system-skilled-advisor/runtime/lib/daemon/watcher-orchestrator.ts) | Validates changed skills, controls quarantine recovery, reindexes and publishes watcher generations. |
+| [`lifecycle.ts`](../../system-skilled-advisor/runtime/lib/daemon/lifecycle.ts) | Coordinates lease ownership, watcher startup, stale takeover and terminal shutdown state. |

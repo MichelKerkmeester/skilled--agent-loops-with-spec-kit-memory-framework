@@ -1,0 +1,27 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/codebase-conformance/001-advisor-audit-and-state-containment/001-state-directory-containment",
+  "description": "The advisor's state writers resolved their root from the current working directory instead of the repository root",
+  "keywords": [
+    "advisor",
+    "state",
+    "writers",
+    "resolved",
+    "root",
+    "current",
+    "working",
+    "directory",
+    "instead",
+    "repository"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.218Z",
+  "specId": "001",
+  "folderSlug": "state-directory-containment",
+  "parentChain": [
+    "system-skilled-advisor",
+    "codebase-conformance",
+    "001-advisor-audit-and-state-containment"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}
