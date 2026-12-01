@@ -29,7 +29,7 @@ contextType: "implementation"
 | **Phase** | 3 of 3 |
 | **Predecessor** | `002-synthesis`, which must close with its approved rows |
 | **Successor** | None |
-| **Handoff Criteria** | Every row in `acceptance-criteria.md` is Met, or Waived against `ADR-001` when the operator approved no row, every approved row reads `better` in the Approved rows table, the runtime and crate gates pass, one review records a pass and `validate.sh --strict` prints `RESULT: PASSED` for this folder. |
+| **Handoff Criteria** | Every row in `acceptance-criteria.md` is Met, or Waived against `ADR-001` when the operator approved no row, every approved row reads `better`, or `waived` against an ADR that names it, in the Approved rows table, the runtime and crate gates pass, one review records a pass and `validate.sh --strict` prints `RESULT: PASSED` for this folder. |
 <!-- /ANCHOR:metadata -->
 
 ---
