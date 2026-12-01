@@ -200,6 +200,42 @@ export function sha256(text: string): string {
 }
 
 /**
+ * The absolute path of a file setup itself writes, else a refusal.
+ *
+ * Setup writes and deletes only its own two kinds of file, so a link or a
+ * recorded path can never carry a write or a delete out of the checkout. A
+ * step that is not there yet is fine, because setup creates the folders it
+ * needs.
+ *
+ * @param checkoutRoot - The repository checkout that holds the bots/ folder.
+ * @param rel - The checkout-relative path a step writes or a record names.
+ * @returns The absolute path, else a refusal naming the path that is a link.
+ */
+export function checkoutFile(checkoutRoot: string, rel: string): Result<string> {
+  const bot = /^bots\/([^/]+)\/BOT\.md$/.exec(rel);
+  const botId = bot === null ? null : bot[1];
+  if (rel !== CONFIG_FILE && (botId === null || !recipes.BOT_ID_PATTERN.test(botId))) {
+    return { ok: false, reason: 'path-outside', detail: rel };
+  }
+
+  const steps = [join(checkoutRoot, 'bots')];
+  if (botId !== null) steps.push(join(checkoutRoot, 'bots', botId));
+  steps.push(join(checkoutRoot, rel));
+
+  for (const step of steps) {
+    let link = false;
+    try {
+      link = lstatSync(step).isSymbolicLink();
+    } catch (error: unknown) {
+      if ((error as NodeJS.ErrnoException | null)?.code === 'ENOENT') continue;
+      throw error;
+    }
+    if (link) return { ok: false, reason: 'path-outside', detail: step };
+  }
+  return { ok: true, value: join(checkoutRoot, rel) };
+}
+
+/**
  * Read the config as the raw object it is, so a proposal can keep a key this
  * module does not model instead of dropping it.
  *
@@ -519,8 +555,10 @@ function configStep(options: FirstRunOptions): SetupStep {
       if (!(await options.io.confirm([`write ${CONFIG_FILE}`]))) return { state: 'waiting', detail: 'setup-waiting' };
 
       const text = `${JSON.stringify(next, null, 2)}\n`;
-      mkdirSync(join(options.checkoutRoot, 'bots'), { recursive: true });
-      writeFileSync(join(options.checkoutRoot, 'bots', 'config.json'), text);
+      const target = checkoutFile(options.checkoutRoot, CONFIG_FILE);
+      if (!target.ok) return { state: 'failed', detail: `config-path-outside: ${target.detail ?? target.reason}` };
+      mkdirSync(dirname(target.value), { recursive: true });
+      writeFileSync(target.value, text);
       return {
         state: 'done',
         detail: `added ${added.join(', ')}`,
@@ -727,8 +765,10 @@ function commitTriggerStep(options: FirstRunOptions): SetupStep {
       if (!parsed.ok) return { state: 'failed', detail: refusalText(parsed) };
 
       const text = `${JSON.stringify(next, null, 2)}\n`;
-      mkdirSync(join(options.checkoutRoot, 'bots'), { recursive: true });
-      writeFileSync(join(options.checkoutRoot, 'bots', 'config.json'), text);
+      const target = checkoutFile(options.checkoutRoot, CONFIG_FILE);
+      if (!target.ok) return { state: 'failed', detail: `config-path-outside: ${target.detail ?? target.reason}` };
+      mkdirSync(dirname(target.value), { recursive: true });
+      writeFileSync(target.value, text);
       options.io.out('bots: run /doctor:git setup to install the post-commit hook that queues these bots');
       return {
         state: 'done',
@@ -1001,6 +1041,11 @@ function keptLine(path: string): string {
   return `bots: kept ${path}: it changed since setup wrote it`;
 }
 
+/** The line a path that is not setup's own file leaves, so a removal never follows a link out of the checkout. */
+function keptOutsideLine(path: string): string {
+  return `bots: kept ${path}: it is not a file setup writes inside this checkout`;
+}
+
 /** The text a file reads as, or null when it is gone, so a removal skips what is already gone. */
 function readTextOrNull(path: string): string | null {
   try {
@@ -1024,8 +1069,8 @@ function trimmedText(text: string, keys: string[]): string {
  * A file two steps wrote is compared against the text the later undo leaves,
  * so the earlier step's digest still matches and one yes covers both.
  */
-function simulatedText(simulated: Map<string, string | null>, checkoutRoot: string, path: string): string | null {
-  if (!simulated.has(path)) simulated.set(path, readTextOrNull(join(checkoutRoot, path)));
+function simulatedText(simulated: Map<string, string | null>, path: string): string | null {
+  if (!simulated.has(path)) simulated.set(path, readTextOrNull(path));
   return simulated.get(path) ?? null;
 }
 
@@ -1048,7 +1093,12 @@ function removalPlan(options: FirstRunOptions, scope: ScopeRecord): { actions: R
     if (entry === undefined || entry.by !== 'setup') continue;
 
     for (const file of entry.files ?? []) {
-      const text = simulatedText(simulated, options.checkoutRoot, file.path);
+      const target = checkoutFile(options.checkoutRoot, file.path);
+      if (!target.ok) {
+        options.io.out(keptOutsideLine(file.path));
+        continue;
+      }
+      const text = simulatedText(simulated, target.value);
       if (text === null) continue;
       if (sha256(text) !== file.sha256) {
         options.io.out(keptLine(file.path));
@@ -1056,7 +1106,7 @@ function removalPlan(options: FirstRunOptions, scope: ScopeRecord): { actions: R
       }
       if (file.keys === undefined) {
         actions.push({ step: id, kind: 'delete', path: file.path, expect: file.sha256, command: `delete ${file.path}` });
-        simulated.set(file.path, null);
+        simulated.set(target.value, null);
       } else {
         actions.push({
           step: id,
@@ -1066,7 +1116,7 @@ function removalPlan(options: FirstRunOptions, scope: ScopeRecord): { actions: R
           expect: file.sha256,
           command: `remove ${file.keys.join(', ')} from ${file.path}`,
         });
-        simulated.set(file.path, trimmedText(text, file.keys));
+        simulated.set(target.value, trimmedText(text, file.keys));
       }
     }
 
@@ -1125,26 +1175,34 @@ export async function removeFirstRun(options: FirstRunOptions): Promise<RunOutco
       const uninstalled = options.jobs.uninstall(action.id);
       if (!uninstalled.ok) return { kind: 'failed', step: 'remove', detail: refusalText(uninstalled) };
     } else if (action.kind === 'delete') {
-      const target = join(options.checkoutRoot, action.path);
-      const text = readTextOrNull(target);
-      if (text === null || sha256(text) !== action.expect) {
-        options.io.out(keptLine(action.path));
+      const target = checkoutFile(options.checkoutRoot, action.path);
+      if (!target.ok) {
+        options.io.out(keptOutsideLine(action.path));
       } else {
-        rmSync(target);
-        // Only an empty folder goes, so a folder that still holds a bot or a config stays.
-        for (const folder of [dirname(target), join(options.checkoutRoot, 'bots')]) {
-          try {
-            rmdirSync(folder);
-          } catch {
-            // A folder that still holds a file is left as it is.
+        const text = readTextOrNull(target.value);
+        if (text === null || sha256(text) !== action.expect) {
+          options.io.out(keptLine(action.path));
+        } else {
+          rmSync(target.value);
+          // Only an empty folder goes, so a folder that still holds a bot or a config stays.
+          for (const folder of [dirname(target.value), join(options.checkoutRoot, 'bots')]) {
+            try {
+              rmdirSync(folder);
+            } catch {
+              // A folder that still holds a file is left as it is.
+            }
           }
         }
       }
     } else {
-      const target = join(options.checkoutRoot, action.path);
-      const text = readTextOrNull(target);
-      if (text === null || sha256(text) !== action.expect) options.io.out(keptLine(action.path));
-      else writeFileSync(target, trimmedText(text, action.keys));
+      const target = checkoutFile(options.checkoutRoot, action.path);
+      if (!target.ok) {
+        options.io.out(keptOutsideLine(action.path));
+      } else {
+        const text = readTextOrNull(target.value);
+        if (text === null || sha256(text) !== action.expect) options.io.out(keptLine(action.path));
+        else writeFileSync(target.value, trimmedText(text, action.keys));
+      }
     }
 
     // The entry goes once its last action ran, so a rerun after a failure resumes with what is left.

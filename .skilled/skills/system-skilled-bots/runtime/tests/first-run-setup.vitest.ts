@@ -9,9 +9,9 @@
 // a case proves the yes setup waits for is the shipped one.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -19,6 +19,7 @@ import {
   CHANNEL_NO,
   CONFIG_FILE,
   checkFirstRun,
+  checkoutFile,
   configTreeFor,
   firstRunIdentity,
   firstRunSettled,
@@ -1172,5 +1173,141 @@ describe('FS-10 remove reverses only what setup did', () => {
     expect(after.ok).toBe(true);
     if (!after.ok) return;
     expect(after.value.scopes[FIRST_RUN_SCOPE]?.steps.config?.files).toEqual(files);
+  });
+});
+
+describe('FS-10 containment keeps every write and delete inside the checkout', () => {
+  it('a bots link refuses the config write', async () => {
+    const checkout = tempRepo();
+    const outside = tempDir('bots-outside-');
+    symlinkSync(outside, join(checkout, 'bots'));
+
+    const run = world({ checkoutRoot: checkout, answers: ['yes'] });
+    const outcome = await setupFirstRun(run.options);
+
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'config' });
+    expect(outcome.kind === 'failed' ? outcome.detail : null).toMatch(/^config-path-outside/);
+    expect(existsSync(join(outside, 'config.json'))).toBe(false);
+  });
+
+  it('a bots link refuses the commit-trigger write', async () => {
+    const checkout = readyRepo('{kind: git-hook}');
+    const outside = tempDir('bots-outside-');
+    cpSync(join(checkout, 'bots'), outside, { recursive: true });
+    rmSync(join(checkout, 'bots'), { recursive: true });
+    symlinkSync(outside, join(checkout, 'bots'));
+
+    const run = world({ checkoutRoot: checkout, answers: ['yes', 'yes'] });
+    const outcome = await setupFirstRun(run.options);
+
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'commit-trigger' });
+    expect(outcome.kind === 'failed' ? outcome.detail : null).toMatch(/^config-path-outside/);
+    const config = JSON.parse(readFileSync(join(outside, 'config.json'), 'utf8')) as Record<string, unknown>;
+    expect(Object.keys(config)).not.toContain('gitHookTrigger');
+  });
+
+  it('a bot folder swapped for a link keeps the outside file', async () => {
+    const { checkout, w } = await fullSetup();
+    const outside = tempDir('bots-outside-');
+    cpSync(join(checkout, 'bots', 'nightly-report', 'BOT.md'), join(outside, 'BOT.md'));
+    rmSync(join(checkout, 'bots', 'nightly-report'), { recursive: true });
+    symlinkSync(outside, join(checkout, 'bots', 'nightly-report'));
+
+    const remove = world({ checkoutRoot: checkout, stateRoot: w.options.stateRoot, answers: ['yes'] });
+    await removeFirstRun(remove.options);
+
+    expect(existsSync(join(outside, 'BOT.md'))).toBe(true);
+    expect(remove.confirms.flat()).not.toContain('delete bots/nightly-report/BOT.md');
+    expect(remove.lines).toContain(
+      'bots: kept bots/nightly-report/BOT.md: it is not a file setup writes inside this checkout',
+    );
+  });
+
+  it('a link swapped in after the plan was shown still keeps the outside file', async () => {
+    const { checkout, w } = await fullSetup();
+    const outside = tempDir('bots-outside-');
+    cpSync(join(checkout, 'bots', 'nightly-report', 'BOT.md'), join(outside, 'BOT.md'));
+
+    const remove = world({ checkoutRoot: checkout, stateRoot: w.options.stateRoot, answers: ['yes'] });
+    const confirm = remove.options.io.confirm;
+    remove.options.io = {
+      ...remove.options.io,
+      confirm: async (commands) => {
+        rmSync(join(checkout, 'bots', 'nightly-report'), { recursive: true });
+        symlinkSync(outside, join(checkout, 'bots', 'nightly-report'));
+        return confirm(commands);
+      },
+    };
+
+    await removeFirstRun(remove.options);
+
+    expect(existsSync(join(outside, 'BOT.md'))).toBe(true);
+  });
+
+  it('a bots link swapped in after the plan keeps the outside config untrimmed', async () => {
+    const checkout = tempRepo();
+    writeConfig(checkout, { defaultIsolation: 'shared' });
+    const setup = world({ checkoutRoot: checkout, answers: ['yes', 'yes', 'yes'] });
+    await setupFirstRun(setup.options);
+
+    const outside = tempDir('bots-outside-');
+    const remove = world({ checkoutRoot: checkout, stateRoot: setup.options.stateRoot, answers: ['yes'] });
+    const confirm = remove.options.io.confirm;
+    remove.options.io = {
+      ...remove.options.io,
+      confirm: async (commands) => {
+        cpSync(join(checkout, 'bots'), outside, { recursive: true });
+        rmSync(join(checkout, 'bots'), { recursive: true });
+        symlinkSync(outside, join(checkout, 'bots'));
+        return confirm(commands);
+      },
+    };
+
+    await removeFirstRun(remove.options);
+
+    const config = JSON.parse(readFileSync(join(outside, 'config.json'), 'utf8')) as Record<string, unknown>;
+    expect(config.identity).toBe(proposedIdentity(checkout));
+  });
+
+  it('a recorded path outside the checkout is never deleted', async () => {
+    const checkout = join(tempDir('bots-parent-'), 'repo');
+    mkdirSync(checkout);
+    execFileSync('git', ['-C', checkout, 'init', '-q']);
+
+    const setup = world({ checkoutRoot: checkout, answers: ['yes', 'yes', 'yes'] });
+    await setupFirstRun(setup.options);
+
+    const victim = join(dirname(checkout), 'victim.txt');
+    writeFileSync(victim, 'keep me\n');
+    updateSetupScope(setup.options.stateRoot, setup.options.identity, FIRST_RUN_SCOPE, (s) => ({
+      ...s!,
+      steps: {
+        ...s!.steps,
+        state: { ...s!.steps.state, files: [{ path: '../victim.txt', sha256: sha256('keep me\n') }] },
+      },
+    }));
+
+    const remove = world({ checkoutRoot: checkout, stateRoot: setup.options.stateRoot, answers: ['yes'] });
+    await removeFirstRun(remove.options);
+
+    expect(existsSync(victim)).toBe(true);
+    expect(remove.confirms.flat()).not.toContain('delete ../victim.txt');
+    expect(remove.lines).toContain('bots: kept ../victim.txt: it is not a file setup writes inside this checkout');
+  });
+
+  it("checkoutFile accepts only setup's own two kinds of file", () => {
+    const checkout = tempRepo();
+
+    expect(checkoutFile(checkout, 'bots/config.json')).toEqual({
+      ok: true,
+      value: join(checkout, 'bots', 'config.json'),
+    });
+    expect(checkoutFile(checkout, 'bots/nightly-report/BOT.md')).toEqual({
+      ok: true,
+      value: join(checkout, 'bots', 'nightly-report', 'BOT.md'),
+    });
+    for (const rel of ['../victim.txt', 'bots/../../x/BOT.md', 'bots/Bad Id/BOT.md', 'bots/config.json.bak']) {
+      expect(checkoutFile(checkout, rel)).toMatchObject({ ok: false, reason: 'path-outside' });
+    }
   });
 });
