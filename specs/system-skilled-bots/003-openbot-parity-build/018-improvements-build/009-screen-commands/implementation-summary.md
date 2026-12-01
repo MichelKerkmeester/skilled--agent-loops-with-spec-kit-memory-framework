@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Phase 9 state: the crate wave is built, the surface tasks wait for the surface set."
+description: "Phase 9 state: the crate wave and the surface tasks are built, the Z2 review is next."
 trigger_phrases:
   - "screen commands implementation summary"
 importance_tier: "normal"
@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands"
     last_updated_at: "2026-12-01T03:00:00Z"
     last_updated_by: "018-009-unit-orchestrator"
-    recent_action: "Built and verified the crate wave T003 to T006 and T008"
-    next_safe_action: "Run the bots.cjs brief of T002, T007, Z1 and Z5 once the surface set reaches this unit"
+    recent_action: "Built and verified the surface tasks T002, T007, Z1 and Z5 and the status service job fix"
+    next_safe_action: "Fix the findings of the Z2 review, then run Z4"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-009-screen-commands"
       parent_session_id: null
-    completion_pct: 60
+    completion_pct: 85
     open_questions: []
     answered_questions: []
 ---
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The crate wave is built: the eleven parity rows, the command menu with the five operator verbs, the row filter, refresh and drill-in, the first-run page and the conversation list with its picker. The surface tasks wait for the surface set. The 018 plan unit wrote this folder's docs on 2026-11-29.
+The crate wave is built: the eleven parity rows, the command menu with the five operator verbs, the row filter, refresh and drill-in, the first-run page and the conversation list with its picker. The surface tasks are built too: `bots chat --list`, the README key table, the payload contract row, the surface sync and the architecture map. The 018 plan unit wrote this folder's docs on 2026-11-29.
 
 ### Phase 9: screen-commands
 
@@ -127,6 +127,24 @@ The Opus high pre-review (Q049) returned revise with 3 P1 and 6 P2 findings. Eac
 
 The first four fixes ran on cli-pi. After Vibe got budget back, the rest ran on Vibe `deepseek-flash`. Two follow-up briefs added a test the first brief left out: the launcher parent case and the payload with no conversations key.
 
+### Surface wave
+
+018.018 merged as `37c5629df9a` and the surface set reached this unit at `1b7e97b8870`. Every brief ran on Vibe `deepseek-flash`, at most four at once, with no retry and no quota refusal:
+
+| Task | Commit | Proof |
+|------|--------|-------|
+| T002, the `bots.cjs` brief | `4a3eae068ee` | Four `IO-33 chat --list` tests: two conversations newest first, an empty list that creates nothing, an unknown bot refused with exit 4 and the read open inside a bot run with its misuse exiting 2. Dropping the bot-run exemption or reversing the order fails a test |
+| T007, the README and the contract | `0823ebfda41` | The README check prints `38` |
+| Z5, the architecture map | `9e4aea5312c` | No `[planned: screen-commands]` tag is left and the map parses |
+| Z1, the surface sync | `2f1e1b8cb10` | The playbook validator prints `PASS` with `scenarios=58` and `violations=0`, and every footer line the pages quote is in a design frame or is a narrow-width cut of one |
+| Status service jobs, sent by the coordinator | `bf6d48a731a` | The installer's `isBotId` is exported and status uses it at both sites. Two tests pin that an installed `daemon:signal` and `tunnel:whatsapp` job draw no bot row and leave the retire count unchanged, and both fail with the old rule |
+
+AUTO-DECISIONS of the surface wave: the text form of `chat --list` prints one `<conversationId>  <lastMessageAt>` line per conversation, to the second as the transcript prints times, and nothing for an empty list. `--list` refuses `--message`, `--transcript` and `--conversation` with exit 2. The service job fix exports the installer's existing rule rather than adding a second predicate, so a later job kind changes only the installer.
+
+Orchestrator corrections, made by hand while verifying: the README's menu filter row named only the command name, the `data.rs` row and the `pty_smoke` row were out of date. The architecture page and map carried a serial comma and two stale sentences. Each is in the commit of its task.
+
+Open notes from the workers, left for the review: section 3 of the payload contract is titled for the verbs the screen does not read, and 3.7 is one it reads. `lastMessageAt` is the newest message in file order, which equals the newest time while the file stays append-only. Two doc comments in `state.rs` still call the menu the command palette.
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
@@ -165,7 +183,9 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | `npm test` through `suite-lock.sh` and `npm run typecheck` | 61 files and 1083 tests pass after the merge of `384f58ee723`, typecheck exits 0. The baseline on `c5b604803a4` was 60 files and 1035 tests, and the new tests came in with that merge |
 | Both design mockup pairs, crate copy against packet copy | `diff` prints nothing for either pair |
 | Revert proof per commit | Each crate commit was checked by undoing its core line in place and running its row filter, which failed, then restoring the file |
-| Remaining goal criteria and acceptance rows | Not run yet. T002's `bots.cjs` brief, T007, Z1, Z5 and the Z2 review wait for the surface set |
+| Surface tasks on `2f1e1b8cb10` | `vt cli-chat.vitest.ts IO-33` prints `1`, V-012 prints nothing, the README check prints `38`, the playbook validator prints `PASS` with `scenarios=58` and `violations=0` and the planned tag count prints nothing |
+| Full suites after the surface tasks, through `suite-lock.sh` | `npm test` exit 0 with 64 files and 1163 tests, typecheck exit 0, `cargo test` exit 0 with 10 suites ok, fmt and clippy exit 0 |
+| Remaining goal criteria and acceptance rows | Not run yet. The Z2 review and Z4 come next |
 <!-- /ANCHOR:verification -->
 
 ---
