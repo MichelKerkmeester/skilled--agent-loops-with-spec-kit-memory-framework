@@ -49,7 +49,7 @@ The Z2 review read `git diff 384f58ee723...7d95ecd8180` and returned VERDICT rev
 
 ## Round two
 
-The re-review of the round one fixes ran on Fable 5.2 medium. It read `git diff 7d95ecd8180..9b51aff5bf3` and returned VERDICT revise with 3 P2 and no P0 or P1. Twelve of the thirteen round one fixes held under revert. The citation move checked out at 259 citations with 0 hits, and its logging shims recorded 0 host calls. The review is `.skilled/skills/.state/openbot-build/review-018-018-r2.md`. Commit `aab14523a98` then moved eight citations the round two fixes had shifted and named the tunnel job's detail in the check contract. It is upkeep, not a finding.
+The re-review of the round one fixes ran on Fable 5.2 medium. It read `git diff 7d95ecd8180..9b51aff5bf3` and returned VERDICT revise with 3 P2 and no P0 or P1. Twelve of the thirteen round one fixes held under revert. The citation move checked out at 259 citations with 0 hits, and its logging shims recorded 0 host calls. The review is `.skilled/skills/.state/openbot-build/review-018-018-r2.md`. Commit `aab14523a98` then moved nine citations the round two fixes had shifted and named the tunnel job's detail in the check contract. It is upkeep, not a finding.
 
 | Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |
 |---|---|---|---|---|---|---|
