@@ -11,14 +11,16 @@
 // chain run starts at most CHAIN_STEP_CAP steps and a step starts at most once
 // per chain run, so a cycle or a repeated completion cannot run a step twice.
 // This module starts and queues nothing: the drain is the only actor, and a
-// bot run never reaches the queue.
+// bot run never reaches the queue. Every read and rewrite of one chain run's
+// progress happens under that chain run's lock, so two drains never lose each
+// other's completed step.
 
-import { lstatSync, readFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { closeSync, lstatSync, mkdirSync, openSync, readFileSync, rmSync, writeSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 
 import { digestOf } from './approval.js';
 import { BOT_ID_PATTERN } from './definition.js';
-import { identityStatePaths, isSafeSegment, writeStateFile } from './state-root.js';
+import { identityStatePaths, isSafeSegment, STATE_DIR_MODE, STATE_FILE_MODE, writeStateFile } from './state-root.js';
 import { listWorkflowFiles, parseWorkflow, workflowIdOf, WORKFLOW_FILE_SUFFIX } from './workflow.js';
 
 import type { Result } from './repo-config.js';
@@ -287,4 +289,73 @@ export function planChain(input: ChainPlanInput): ChainPlan {
 
   const room = Math.max(0, CHAIN_STEP_CAP - input.progress.started.length);
   return { ok: true, ready: candidates.slice(0, room), capped: candidates.slice(room) };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. LOCK
+// ───────────────────────────────────────────────────────────────────
+
+/** How long a drain waits for another drain's hold on one chain run before it gives up on that completion. */
+export const CHAIN_LOCK_WAIT_MS = 10_000;
+
+/** How long a waiting drain sleeps between tries. */
+const CHAIN_LOCK_POLL_MS = 50;
+
+/** True when the lock names a pid that no process holds. A lock that cannot be read or names no pid is left alone. */
+function lockHolderGone(lock: string): boolean {
+  let pid: number;
+  try {
+    pid = Number.parseInt(readFileSync(lock, 'utf8').trim(), 10);
+  } catch {
+    return false;
+  }
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return false;
+  } catch (error: unknown) {
+    return (error as NodeJS.ErrnoException | null)?.code === 'ESRCH';
+  }
+}
+
+/**
+ * Run `fn` while holding the lock of one chain run, so two drains never read
+ * and rewrite its progress at once. The lock is the progress file's path plus
+ * `.lock`, created exclusively, owner-only, holding the holder's pid. A lock
+ * whose holder is gone is taken over. When a live drain holds it past
+ * CHAIN_LOCK_WAIT_MS, `fn` never runs and `fallback` comes back, so that one
+ * completion moves the chain on no further. The lock is always removed after
+ * `fn`, whether it returns or throws.
+ *
+ * @returns What `fn` returned, or `fallback` after the wait ran out.
+ */
+export function withChainLock<T>(stateRoot: string, identity: string, workflowId: string, chainRunId: string, fallback: T, fn: () => T): T {
+  const lock = `${chainRunFile(stateRoot, identity, workflowId, chainRunId)}.lock`;
+  mkdirSync(dirname(lock), { recursive: true, mode: STATE_DIR_MODE });
+  const deadline = Date.now() + CHAIN_LOCK_WAIT_MS;
+  const pause = new Int32Array(new SharedArrayBuffer(4));
+  for (;;) {
+    try {
+      const fd = openSync(lock, 'wx', STATE_FILE_MODE);
+      try {
+        writeSync(fd, String(process.pid));
+      } finally {
+        closeSync(fd);
+      }
+      break;
+    } catch (error: unknown) {
+      if ((error as NodeJS.ErrnoException | null)?.code !== 'EEXIST') throw error;
+    }
+    if (lockHolderGone(lock)) {
+      rmSync(lock, { force: true });
+      continue;
+    }
+    if (Date.now() >= deadline) return fallback;
+    Atomics.wait(pause, 0, 0, CHAIN_LOCK_POLL_MS);
+  }
+  try {
+    return fn();
+  } finally {
+    rmSync(lock, { force: true });
+  }
 }

@@ -31,7 +31,7 @@
 // environment from the installer's `jobEnv` as `resolveEnv`, so it drains the
 // inbox the job watches.
 
-import { CHAIN_SOURCE, chainKey, chainStartStep, parseChainKey, planChain, readChainProgress, readWorkflowWithDigest, workflowFilePath, workflowsStartedBy, writeChainProgress } from './chain.js';
+import { CHAIN_SOURCE, chainKey, chainStartStep, parseChainKey, planChain, readChainProgress, readWorkflowWithDigest, withChainLock, workflowFilePath, workflowsStartedBy, writeChainProgress } from './chain.js';
 import {
   atRetryBound,
   claimRequest,
@@ -291,7 +291,8 @@ function queueReadySteps(context: ChainContext, read: WorkflowRead, progress: Ch
 /**
  * Follow the chain a completed run belongs to. A chain request marks its step complete in its chain run and queues
  * the steps now ready. A plain queued run of a workflow's first step starts a chain run named by its own run id. A
- * chat message and a resume start no chain, and a chain request never starts another one.
+ * chat message and a resume start no chain, and a chain request never starts another one. Each chain run's progress
+ * is read and rewritten under its lock, so two drains following one chain run take turns.
  *
  * @returns The ids of the requests queued. A fault returns an empty list and never throws.
  */
@@ -301,12 +302,14 @@ export function followChain(context: ChainContext, request: QueuedRequest, runId
       const chained = chainLinkOf(context.checkoutRoot, request);
       if (chained === null) return [];
       const { link, read } = chained;
-      const progress = readChainProgress(context.stateRoot, context.identity, link.workflowId, link.chainRunId);
-      if (progress === null || progress.workflowId !== link.workflowId) return [];
-      // Only a step this chain run started can complete in it.
-      if (!progress.started.includes(link.stepId)) return [];
-      if (!progress.completed.includes(link.stepId)) progress.completed.push(link.stepId);
-      return queueReadySteps(context, read, progress);
+      return withChainLock(context.stateRoot, context.identity, link.workflowId, link.chainRunId, [] as string[], () => {
+        const progress = readChainProgress(context.stateRoot, context.identity, link.workflowId, link.chainRunId);
+        if (progress === null || progress.workflowId !== link.workflowId) return [];
+        // Only a step this chain run started can complete in it.
+        if (!progress.started.includes(link.stepId)) return [];
+        if (!progress.completed.includes(link.stepId)) progress.completed.push(link.stepId);
+        return queueReadySteps(context, read, progress);
+      });
     }
     if (request.kind !== 'run' || request.source === CHAT_SOURCE) return [];
     const queued: string[] = [];
@@ -314,7 +317,7 @@ export function followChain(context: ChainContext, request: QueuedRequest, runId
       const start = chainStartStep(read.workflow);
       if (start === null) continue;
       const progress: ChainProgress = { schemaVersion: 1, workflowId: read.workflow.id, chainRunId: runId, started: [start.id], completed: [start.id] };
-      queued.push(...queueReadySteps(context, read, progress));
+      queued.push(...withChainLock(context.stateRoot, context.identity, read.workflow.id, runId, [] as string[], () => queueReadySteps(context, read, progress)));
     }
     return queued;
   } catch {

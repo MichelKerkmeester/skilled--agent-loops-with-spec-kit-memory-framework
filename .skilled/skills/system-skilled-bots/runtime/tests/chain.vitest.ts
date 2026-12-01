@@ -5,8 +5,9 @@
 // The drain follows an approved workflow chain step by step, under its hash, its step cap and no re-entry, and a bot run still cannot reach the queue.
 //
 
-import { readFileSync, symlinkSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { spawn } from 'node:child_process';
+import { existsSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -17,8 +18,8 @@ import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { buildRequest } from '../lib/request-record.js';
 import { newRunId } from '../lib/runner.js';
 import { drain, entries, queueOf, records } from './queue-support.js';
-import { botWorld, commitAll, IDENTITY, runCli } from './runner-support.js';
-import { cleanupTemp } from './support.js';
+import { botWorld, commitAll, IDENTITY, runCli, waitFor } from './runner-support.js';
+import { cleanupTemp, tempDir } from './support.js';
 
 import type { ChainContext, DrainInput } from '../lib/request-drain.js';
 import type { QueuedRequest } from '../lib/request-record.js';
@@ -74,6 +75,38 @@ function chainRequests(world: BotWorld): QueuedRequest[] {
     .filter((name) => name.endsWith('.json'))
     .map((name) => JSON.parse(readFileSync(join(inbox, name), 'utf8')) as QueuedRequest)
     .filter((request) => request.source === 'chain');
+}
+
+/** The runtime folder the chain follower driver loads from. */
+const RUNTIME = resolve(import.meta.dirname, '..');
+
+/** The one chain follower a round starts twice. */
+const RACE_DRIVER = resolve(import.meta.dirname, 'fixtures', 'chain-race-driver.cjs');
+
+/** How many rounds two followers race in, each on a fresh world. */
+const RACE_ROUNDS = 8;
+
+/**
+ * Start one chain follower for one step of one chain run, without waiting for it.
+ *
+ * @returns The child's exit code, its stdout and its stderr once it closed.
+ */
+function startFollower(world: BotWorld, digest: string, runId: string, stepId: string, readyFile: string, startFile: string): Promise<{ code: number | null; stdout: string; stderr: string }> {
+  const args = [RACE_DRIVER, RUNTIME, world.checkoutRoot, world.stateRoot, IDENTITY, 'race', runId, stepId, digest, readyFile, startFile];
+  const child = spawn(process.execPath, args, {
+    cwd: world.checkoutRoot,
+    env: world.env,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  let stdout = '';
+  let stderr = '';
+  child.stdout.on('data', (chunk: Buffer) => {
+    stdout += chunk.toString();
+  });
+  child.stderr.on('data', (chunk: Buffer) => {
+    stderr += chunk.toString();
+  });
+  return new Promise((done) => child.on('close', (code) => done({ code, stdout, stderr })));
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -139,6 +172,20 @@ const FAN = [
 
 /** Three steps in a line, each needing the one before. */
 const LINE = (what: string) => ['what: ' + what, 'steps:', '  - id: one', '    bot: manual-ok', '  - id: two', '    bot: manual-ok', '    needs: [one]', '  - id: three', '    bot: manual-ok', '    needs: [two]'].join('\n');
+
+/** Two branches that each fan out twice and a last step that needs both, eight steps in all. */
+const RACE = [
+  'what: tidy the notes on two branches',
+  'steps:',
+  '  - id: one', '    bot: manual-ok',
+  '  - id: a', '    bot: manual-ok', '    needs: [one]',
+  '  - id: b', '    bot: manual-ok', '    needs: [one]',
+  '  - id: a1', '    bot: manual-ok', '    needs: [a]',
+  '  - id: a2', '    bot: manual-ok', '    needs: [a]',
+  '  - id: b1', '    bot: manual-ok', '    needs: [b]',
+  '  - id: b2', '    bot: manual-ok', '    needs: [b]',
+  '  - id: z', '    bot: manual-ok', '    needs: [a, b]',
+].join('\n');
 
 // ───────────────────────────────────────────────────────────────────
 // 3. FOLLOW
@@ -340,6 +387,37 @@ describe('WF-10 bounds', () => {
     expect(chainRequests(world)).toHaveLength(1);
     expect(readChainProgress(world.stateRoot, IDENTITY, 'lin', runId)?.completed).toEqual(['one']);
   });
+
+  it('lets two drains complete two steps of one chain run without losing either', async () => {
+    for (let round = 1; round <= RACE_ROUNDS; round += 1) {
+      const world = botWorld();
+      const path = writeWorkflow(world, 'race', RACE);
+      const digest = digestOf(readFileSync(path));
+      queueStepOne(world, `evt-${round}`);
+      const drained = await drain(world, { runBot: completed, approvedWorkflowDigest: approvedOnly('race', path) });
+      if (!drained.ok) throw new Error(drained.reason);
+      const runId = drained.value.lines[0]?.runId as string;
+
+      const folder = tempDir('chain-race-');
+      const aReady = join(folder, 'a.ready');
+      const bReady = join(folder, 'b.ready');
+      const start = join(folder, 'start');
+      const a = startFollower(world, digest, runId, 'a', aReady, start);
+      const b = startFollower(world, digest, runId, 'b', bReady, start);
+      await waitFor(() => existsSync(aReady) && existsSync(bReady));
+      writeFileSync(start, '');
+      const [left, right] = await Promise.all([a, b]);
+      expect(left.code, left.stderr).toBe(0);
+      expect(right.code, right.stderr).toBe(0);
+
+      const steps = new Set(chainRequests(world).map((request) => request.idempotencyKey.split(':')[3]).concat('one'));
+      expect(steps.has('z')).toBe(true);
+      expect(steps.size).toBeLessThanOrEqual(8);
+      const progress = readChainProgress(world.stateRoot, IDENTITY, 'race', runId);
+      expect(progress?.completed).toContain('a');
+      expect(progress?.completed).toContain('b');
+    }
+  }, 120_000);
 });
 
 // ───────────────────────────────────────────────────────────────────
