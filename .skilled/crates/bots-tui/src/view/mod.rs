@@ -18,7 +18,7 @@ pub mod tabs;
 use ratatui::layout::{Alignment, Rect};
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Clear, Padding, Paragraph, Wrap};
+use ratatui::widgets::{Block, Clear, Padding, Paragraph};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
@@ -62,6 +62,17 @@ pub struct Bands {
     pub footer: Rect,
 }
 
+/// How much of the confirm line the frame can show whole.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum ConfirmFit {
+    /// The panel draws the line under its entries.
+    Panel,
+    /// The line takes the body and the two rows under it.
+    Compact,
+    /// No room shows the line whole, so the next key must not send.
+    Hidden,
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
@@ -100,11 +111,31 @@ pub fn bands(area: Rect) -> Bands {
     }
 }
 
+/// The body rectangle a frame of the state's size draws into.
+///
+/// It goes through `bands`, so the state and the frame never disagree about where the body sits.
+fn body_rect(state: &State) -> Rect {
+    bands(Rect::new(0, 0, state.size.cols, state.size.rows)).body
+}
+
 /// The panel's rectangle: the body's whole height, centred across it and never wider than the body allows.
 pub fn palette_rect(body: Rect) -> Rect {
     let width = body.width.saturating_sub(2).min(100);
     let x = body.x.saturating_add(body.width.saturating_sub(width) / 2);
     Rect::new(x, body.y, width, body.height)
+}
+
+/// The panel's inner rectangle: the border and its one-column padding taken off.
+fn palette_inner(rect: Rect) -> Rect {
+    Block::bordered()
+        .padding(Padding::horizontal(1))
+        .inner(rect)
+}
+
+/// The entry rows the panel draws: the first one and the one past the last.
+fn palette_window(selected: usize, scroll: usize, visible: usize, len: usize) -> (usize, usize) {
+    let start = window_start(selected, scroll, visible);
+    (start, start.saturating_add(visible).min(len))
 }
 
 /// The first entry the panel draws, moved only as far as keeps the selection in view.
@@ -119,6 +150,61 @@ pub fn window_start(selected: usize, scroll: usize, visible: usize) -> usize {
     } else {
         scroll
     }
+}
+
+/// The confirm line's text, with the panel's label when the panel draws it.
+fn confirm_text(verb: Verb, bot: &BotId, labelled: bool) -> String {
+    let line = format!(
+        "Send bots {} -- {}? Nothing is sent before Enter or y.",
+        verb.word(),
+        crate::theme::printable(&bot.0)
+    );
+    if labelled {
+        format!("confirm  {line}")
+    } else {
+        line
+    }
+}
+
+/// The view the compact confirm line draws into: the body and the two rows under it.
+fn confirm_view(body: Rect) -> Rect {
+    Rect::new(body.x, body.y, body.width, body.height.saturating_add(2))
+}
+
+/// How the frame can show the confirm line whole, or `None` when no confirm is set.
+///
+/// The panel spends two rows on the filter line and the blank row under it, one row per entry it
+/// draws, one blank row and then the confirm's own rows. A line that does not fit there falls back
+/// to the compact view, and a line that does not fit that either is hidden.
+fn confirm_fit(state: &State, body: Rect) -> Option<ConfirmFit> {
+    let palette = state.palette.as_ref()?;
+    let (verb, bot) = palette.confirm.clone()?;
+    let inner = palette_inner(palette_rect(body));
+    let entries = crate::state::palette_listed(state);
+    let visible = usize::from(inner.height).saturating_sub(2);
+    let (start, end) = palette_window(palette.selected, palette.scroll, visible, entries.len());
+    let shown = end.saturating_sub(start);
+    let full = confirm_text(verb, &bot, true);
+    let rows = crate::state::wrap(&full, usize::from(inner.width)).len();
+    if usize::from(inner.height) >= 2 + shown + 1 + rows {
+        return Some(ConfirmFit::Panel);
+    }
+    let view = confirm_view(body);
+    let compact = confirm_text(verb, &bot, false);
+    if crate::state::wrap(&compact, usize::from(view.width)).len() <= usize::from(view.height) {
+        return Some(ConfirmFit::Compact);
+    }
+    Some(ConfirmFit::Hidden)
+}
+
+/// Whether the frame shows the confirm line whole, so the next key may send the verb it names.
+///
+/// A line the operator cannot read whole must not send, so the key handler asks this first.
+pub fn palette_confirm_shown(state: &State) -> bool {
+    matches!(
+        confirm_fit(state, body_rect(state)),
+        Some(ConfirmFit::Panel | ConfirmFit::Compact)
+    )
 }
 
 /// Draws the shell bands, and the overlay or the palette when one is open.
@@ -302,14 +388,13 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
         .title_top(Line::from(position).right_aligned())
         .padding(Padding::horizontal(1))
         .style(text);
-    let inner = block.inner(rect);
+    let inner = palette_inner(rect);
     let visible = (inner.height as usize).saturating_sub(2);
-    let start = window_start(palette.selected, palette.scroll, visible);
-    let end = start.saturating_add(visible).min(entries.len());
-    // A panel too short to hold the confirm line under its entries gives the line the whole view, so
-    // the command it names is read in full before the next key sends it.
+    let (start, end) = palette_window(palette.selected, palette.scroll, visible, entries.len());
+    // A confirm line the panel cannot hold whole takes the whole view instead, so the command it
+    // names is read in full before the next key sends it.
     if let Some(confirm) = &palette.confirm {
-        if usize::from(inner.height) < end.saturating_sub(start) + 4 {
+        if !matches!(confirm_fit(state, body), Some(ConfirmFit::Panel)) {
             draw_confirm_line(frame, body, confirm, text);
             return;
         }
@@ -356,14 +441,9 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
     // A command that acts on a bot says so before it runs, so the panel names what the next key sends.
     if let Some((verb, bot)) = &palette.confirm {
         lines.push(Line::from(""));
-        lines.push(Line::styled(
-            format!(
-                "confirm  Send bots {} -- {}? Nothing is sent before Enter or y.",
-                verb.word(),
-                crate::theme::printable(&bot.0)
-            ),
-            text,
-        ));
+        for row in crate::state::wrap(&confirm_text(*verb, bot, true), usize::from(inner.width)) {
+            lines.push(Line::styled(row, text));
+        }
     }
     frame.render_widget(Paragraph::new(lines), inner);
 }
@@ -373,18 +453,15 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
 /// The view is the body and the two rows under it, because a panel's own inner rows are gone at the
 /// smallest sizes and the line must still be read whole before the next key sends it.
 fn draw_confirm_line(frame: &mut Frame, body: Rect, confirm: &(Verb, BotId), style: Style) {
-    let view = Rect::new(body.x, body.y, body.width, body.height.saturating_add(2));
+    let view = confirm_view(body);
     frame.render_widget(Clear, view);
     let (verb, bot) = confirm;
-    let line = format!(
-        "Send bots {} -- {}? Nothing is sent before Enter or y.",
-        verb.word(),
-        crate::theme::printable(&bot.0)
-    );
-    frame.render_widget(
-        Paragraph::new(line).style(style).wrap(Wrap { trim: true }),
-        view,
-    );
+    let rows: Vec<Line> =
+        crate::state::wrap(&confirm_text(*verb, bot, false), usize::from(view.width))
+            .into_iter()
+            .map(|row| Line::styled(row, style))
+            .collect();
+    frame.render_widget(Paragraph::new(rows), view);
 }
 
 /// Draws the help panel over the body, its border naming the tab and the rows it hides.

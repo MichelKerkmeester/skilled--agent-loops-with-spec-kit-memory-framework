@@ -113,6 +113,18 @@ fn routines_state() -> State {
     state
 }
 
+/// A routines state whose one landed routine carries a bot id too long for a narrow confirm line.
+fn long_id_routines_state() -> State {
+    let mut state = routines_state();
+    let bot = BotId("a".repeat(60));
+    state.routines.rows = vec![Routine {
+        bot_id: bot.clone(),
+        ..Routine::default()
+    }];
+    state.routines_view.selected = Some(bot);
+    state
+}
+
 /// Adds the status bot row the `bot` command reads, so the Chat tab can open on the same bot.
 fn with_bot_row(mut state: State) -> State {
     state.status.rows.rows.push(StatusRow {
@@ -1175,6 +1187,62 @@ fn io_12_no_bot_lists_no_verb() {
             .iter()
             .any(|entry| matches!(entry.command, Command::Verb(_))),
         "the Activity menu lists a verb with no bot named: {listed:?}"
+    );
+}
+
+/// A confirm line the frame cannot show whole sends nothing, so a clipped line never acts on the bot.
+#[test]
+fn io_12_a_confirm_line_that_does_not_fit_sends_nothing() {
+    let mut state = long_id_routines_state();
+    state.size = Size { cols: 24, rows: 8 };
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+    press(&mut state, Key::Enter);
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(palette.confirm, Some((Verb::Pause, BotId("a".repeat(60)))));
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(
+        !effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::Verb { .. })),
+        "a clipped confirm line sent a verb: {effects:?}"
+    );
+    let effects = press(&mut state, Key::Char('y'));
+    assert!(
+        !effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::Verb { .. })),
+        "a clipped confirm line sent a verb: {effects:?}"
+    );
+}
+
+/// A long confirm line wraps inside the full panel, so the whole bot id is read before Enter sends.
+#[test]
+fn io_12_a_long_confirm_line_wraps_in_the_full_panel() {
+    let mut state = long_id_routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+    press(&mut state, Key::Enter);
+
+    let drawn = draw(&state, 80, 24);
+    assert!(
+        drawn.join("").contains(&"a".repeat(60)),
+        "the panel clips the bot id:\n{}",
+        drawn.join("\n")
+    );
+
+    let effects = press(&mut state, Key::Enter);
+    assert_eq!(
+        effects,
+        vec![Effect::Verb {
+            verb: Verb::Pause,
+            bot: BotId("a".repeat(60)),
+        }]
     );
 }
 

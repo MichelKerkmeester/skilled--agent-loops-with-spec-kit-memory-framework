@@ -2126,6 +2126,10 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
             else {
                 return Vec::new();
             };
+            // A line the operator cannot read whole must not send.
+            if !crate::view::palette_confirm_shown(state) {
+                return Vec::new();
+            }
             state.palette = None;
             send_verb(state, verb, bot)
         }
