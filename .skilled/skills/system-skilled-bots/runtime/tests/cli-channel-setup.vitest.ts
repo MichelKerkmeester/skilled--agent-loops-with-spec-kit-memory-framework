@@ -4,12 +4,13 @@
 //
 // The channel setup verb at its three boundaries: the bar a bot run meets,
 // the plan a run with no tty prints and the typed yes a host change waits for.
-// Every case calls the verb body in this process with a tty of false and a
-// fetch that throws, because a spawned CLI cannot be handed either and a real
-// setup run would install a formula and a launchd job on this machine.
+// Every case calls the verb body in this process with a fetch that throws,
+// because a spawned CLI cannot be handed one and a real setup run would
+// install a formula and a launchd job on this machine. One case runs with a
+// tty and answers the typed yes with a no, so it stops at the first step.
 
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { chmodSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, relative } from 'node:path';
 
@@ -19,7 +20,7 @@ import { channelSteps } from '../lib/channel-setup.js';
 import { STEP_STATES } from '../lib/setup-steps.js';
 import { setupFile } from '../lib/state-root.js';
 import { CHANNEL_BOTS_CLI, temporaryStateRoot } from './channel-support.js';
-import { cleanupTemp } from './support.js';
+import { cleanupTemp, tempDir } from './support.js';
 
 import type { Mock } from 'vitest';
 import type { ChannelSetupOptions } from '../lib/channel-setup.js';
@@ -39,8 +40,10 @@ interface VerbIo {
   env: NodeJS.ProcessEnv;
   stdout: Renderer;
   stderr: Renderer;
-  /** False for every case here, so no run reaches a prompt or a host change. */
+  /** False for every case but the one that answers the typed yes with a no. */
   tty: boolean;
+  /** Answers the typed yes from a string, so the one tty case needs no keyboard. */
+  readLine?: () => string;
   fetch: typeof globalThis.fetch;
 }
 
@@ -104,10 +107,14 @@ interface VerbRun {
 
 /** What a run is told beyond the world it runs in. */
 interface RunOptions {
-  /** Added to the world's own environment, for the bot child markers. */
+  /** Added to the world's own environment, for the bot child markers and the fake brew. */
   env?: NodeJS.ProcessEnv;
   /** Puts the repo option before the verb, the shape a hand-typed command has. */
   repoFirst?: boolean;
+  /** True only for the case that answers the typed yes, which stops at the first step. */
+  tty?: boolean;
+  /** The answer the typed yes reads, so no case waits on a keyboard. */
+  readLine?: () => string;
 }
 
 /**
@@ -126,7 +133,9 @@ function noNetwork(): Mock<() => Promise<Response>> {
  * Run one channel argv in this process against a world's state root.
  *
  * The verb prints only to the two strings this collects, so a case reads what
- * an operator would see without spawning a process and without a terminal.
+ * an operator would see without spawning a process. The tty and the reader
+ * that answers the typed yes are the caller's, so the one case that reaches a
+ * prompt hands both in and every other case runs with no terminal.
  */
 async function channelRun(world: TemporaryStateRoot, argv: readonly string[], options: RunOptions = {}): Promise<VerbRun> {
   let stdout = '';
@@ -146,7 +155,8 @@ async function channelRun(world: TemporaryStateRoot, argv: readonly string[], op
         stderr += text;
       },
     },
-    tty: false,
+    tty: options.tty === true,
+    readLine: options.readLine,
     fetch,
   });
   return { code, stdout, stderr, fetch };
@@ -415,4 +425,29 @@ describe('CS-01 consent accepts only a typed yes', () => {
       expect(ask(answer).passed).toBe(false);
     }
   });
+
+  it('asks the operator through the CLI and runs nothing on a no', async () => {
+    const world = temporaryStateRoot();
+    // The only brew this run can reach is the fake one below, and the only thing it can do is touch
+    // the marker, so a run that answered its own yes leaves a trace instead of installing anything.
+    const bin = tempDir('bots-bin-');
+    const marker = join(tempDir('bots-marker-'), 'brew-ran');
+    const brew = join(bin, 'brew');
+    writeFileSync(brew, `#!/bin/sh\ntouch ${marker}\nexit 0\n`);
+    chmodSync(brew, 0o755);
+
+    const run = await channelRun(world, ['channel', 'setup', 'signal'], {
+      env: { PATH: `${bin}:/usr/bin:/bin` },
+      tty: true,
+      readLine: () => 'no',
+    });
+
+    // The tool step comes first for signal, so a no there stops the run before any other step.
+    expect(run.code).toBe(5);
+    expect(run.stderr).toContain('bots: setup-waiting: tool:signal-cli: setup-waiting');
+    expect(lines(run.stdout)).toContain('  brew install signal-cli');
+    expect(run.stderr).toContain('Type yes to run them: ');
+    expect(existsSync(marker)).toBe(false);
+    expect(run.fetch).not.toHaveBeenCalled();
+  }, 120_000);
 });
