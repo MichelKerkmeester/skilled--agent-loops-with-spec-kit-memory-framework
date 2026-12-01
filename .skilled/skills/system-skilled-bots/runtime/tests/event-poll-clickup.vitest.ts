@@ -94,6 +94,7 @@ interface Answer {
   status: number;
   body?: string;
   retryAfter?: string;
+  rateLimitReset?: string;
 }
 
 /** One request the fetcher made, as the fake saw it. */
@@ -114,7 +115,12 @@ function fakeFetch(answers: Answer[], calls: Call[]): PollFetch {
     return {
       status: answer.status,
       headers: {
-        get: (name: string) => (name.toLowerCase() === 'retry-after' ? (answer.retryAfter ?? null) : null),
+        get: (name: string) => {
+          const lower = name.toLowerCase();
+          if (lower === 'retry-after') return answer.retryAfter ?? null;
+          if (lower === 'x-ratelimit-reset') return answer.rateLimitReset ?? null;
+          return null;
+        },
       },
       text: async () => answer.body ?? '',
     };
@@ -282,6 +288,37 @@ describe('WF-17 ClickUp poll fetcher reads the provider and fails closed', () =>
     expect(calls).toHaveLength(4);
     expect(storedCursor(w)).toBe(T);
     expect(inbox(w)).toEqual([]);
+  });
+
+  it('waits until X-RateLimit-Reset when it lies ahead, capped at a minute', async () => {
+    const rows: Array<[reset: string, retryAfter: string | undefined, expected: number]> = [
+      [String(T / 1000 + 5), undefined, 5000],
+      [String(T + 7000), undefined, 7000],
+      [String(T / 1000 + 3600), undefined, 60000],
+      [String(T / 1000 - 5), '2', 2000],
+    ];
+
+    for (const [reset, retryAfter, expected] of rows) {
+      const w = world();
+      seed(w);
+      const waits: number[] = [];
+      const answers: Answer[] = [
+        { status: 429, rateLimitReset: reset, retryAfter },
+        listPage([['1vj37mc', T + 60_000]], true),
+        bulk({ '1vj37mc': ['code review', T + 30_000] }),
+      ];
+
+      const result = await pollClickUp(
+        options(w, fakeFetch(answers, []), {
+          sleep: async (ms) => {
+            waits.push(ms);
+          },
+        }),
+      );
+
+      expect(result.ok).toBe(true);
+      expect(waits).toEqual([expected]);
+    }
   });
 
   it('fails closed on a server error without a retry', async () => {

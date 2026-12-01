@@ -167,6 +167,18 @@ function msField(value: unknown): number | null {
   return null;
 }
 
+/** The wait a 429 asks for when ClickUp's reset header lies ahead, capped at the largest honoured wait. */
+function rateLimitResetWait(header: string | null, now: Date): number | null {
+  if (header === null || !/^\d{1,16}$/.test(header)) return null;
+  const value = Number(header);
+  // ClickUp documents the header as a Unix timestamp without its unit, so a value of 13 or more
+  // digits is read as milliseconds and a shorter one as seconds.
+  const resetMs = value >= 1_000_000_000_000 ? value : value * 1000;
+  const wait = resetMs - now.getTime();
+  if (wait <= 0) return null;
+  return Math.min(Math.ceil(wait), POLL_RETRY_AFTER_MAX_SECONDS * 1000);
+}
+
 /**
  * Read one JSON body, retrying a 429 within the retry limit.
  *
@@ -177,6 +189,7 @@ function msField(value: unknown): number | null {
  * @param token - The API token, which travels only in the Authorization header.
  * @param fetch - The caller's fetch.
  * @param sleep - The wait between a 429 and its retry.
+ * @param now - The clock a rate-limit reset is measured from.
  * @param extraHeaders - The headers this request adds beyond the two every request sends, defaulting to none.
  * @returns The parsed body.
  * @throws PollFailure for a status outside 200 to 299, a body that does not parse or a 429 past the retry limit.
@@ -186,6 +199,7 @@ async function getJson(
   token: string,
   fetch: PollFetch,
   sleep: (ms: number) => Promise<void>,
+  now: () => Date,
   extraHeaders: Record<string, string> = {},
 ): Promise<unknown> {
   for (let attempt = 0; ; attempt += 1) {
@@ -199,7 +213,9 @@ async function getJson(
       if (attempt >= POLL_RETRY_LIMIT) throw new PollFailure('rate-limit');
       const header = response.headers.get('Retry-After');
       const seconds = header !== null && /^\d+$/.test(header) ? Number(header) : null;
-      const wait = seconds !== null && seconds <= POLL_RETRY_AFTER_MAX_SECONDS ? seconds * 1000 : 1000 * 2 ** attempt;
+      const wait =
+        rateLimitResetWait(response.headers.get('X-RateLimit-Reset'), now()) ??
+        (seconds !== null && seconds <= POLL_RETRY_AFTER_MAX_SECONDS ? seconds * 1000 : 1000 * 2 ** attempt);
       await sleep(wait);
       continue;
     }
@@ -227,7 +243,7 @@ async function getJson(
  * ClickUp documents `last_page` only on the List endpoint, so on the team
  * endpoint a page of fewer than 100 tasks is what ends the list.
  *
- * @param input - The token, the team, the cursor, the caller's fetch and its sleep.
+ * @param input - The token, the team, the cursor, the caller's fetch, its sleep and its clock.
  * @returns The entries in the order the task list gave them, and the cursor the pass reached.
  * @throws PollFailure for a status, a body, a page limit or a time-in-status shape it does not take.
  */
@@ -237,6 +253,7 @@ export async function fetchStatusEntries(input: {
   since: number;
   fetch: PollFetch;
   sleep: (ms: number) => Promise<void>;
+  now: () => Date;
 }): Promise<{ entries: StatusEntry[]; cursor: number }> {
   const collected: { id: string; updated: number }[] = [];
   let done = false;
@@ -245,7 +262,7 @@ export async function fetchStatusEntries(input: {
     const url =
       `${CLICKUP_API_BASE}/team/${encodeURIComponent(input.teamId)}/task` +
       `?page=${page}&order_by=updated&reverse=true&subtasks=true&include_closed=true&date_updated_gt=${input.since}`;
-    const body = await getJson(url, input.token, input.fetch, input.sleep);
+    const body = await getJson(url, input.token, input.fetch, input.sleep, input.now);
     if (!isPlainObject(body) || !Array.isArray(body.tasks)) throw new PollFailure('body');
 
     for (const task of body.tasks) {
@@ -281,7 +298,9 @@ export async function fetchStatusEntries(input: {
       `${CLICKUP_API_BASE}/task/bulk_time_in_status/task_ids?` +
       chunk.map((id) => `task_ids=${encodeURIComponent(id)}`).join('&');
     // The time-in-status endpoints list this header as required, and the task list does not.
-    const body = await getJson(url, input.token, input.fetch, input.sleep, { 'Content-Type': 'application/json' });
+    const body = await getJson(url, input.token, input.fetch, input.sleep, input.now, {
+      'Content-Type': 'application/json',
+    });
     if (!isPlainObject(body)) throw new PollFailure('time-in-status');
 
     for (const id of chunk) {
@@ -345,6 +364,7 @@ export async function pollClickUp(options: ClickUpPollOptions): Promise<Result<C
       since: previous,
       fetch: options.fetch,
       sleep,
+      now,
     });
     next = got.cursor;
     return got.entries;
