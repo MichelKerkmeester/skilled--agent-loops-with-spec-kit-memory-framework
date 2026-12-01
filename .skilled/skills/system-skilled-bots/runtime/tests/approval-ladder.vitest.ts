@@ -31,7 +31,7 @@ import {
 } from '../lib/needs-you.js';
 import { enqueueRequest } from '../lib/request-queue.js';
 import { validateRunRecord } from '../lib/run-record.js';
-import { grantFile, grantsFolder, listLiveGrants, readLiveGrant, revokeStandingGrant, writeStandingGrant } from '../lib/state-root.js';
+import { grantFile, grantsFolder, identityStatePaths, listLiveGrants, readLiveGrant, revokeStandingGrant, writeStandingGrant } from '../lib/state-root.js';
 import { botWorld, IDENTITY as WORLD_IDENTITY, runCli } from './runner-support.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir } from './support.js';
 
@@ -376,6 +376,74 @@ describe('IO-31 a grant answers a parked question for the operator', () => {
 
     const waiting = itemAwaitingResume(root, IDENTITY, 'hello', new Date(T0.getTime() + 120_000));
     expect(waiting?.id).toBe(item.id);
+  });
+});
+
+/** A parked item for the bot hello and a live send grant for it, both under a fresh state root. */
+function parkedWithGrant(): { root: string; item: NeedsYouItem; grant: NonNullable<ReturnType<typeof readLiveGrant>> } {
+  const root = tempDir();
+  const valid = validateNeedsYouItem({
+    ...ITEM,
+    identity: IDENTITY,
+    botId: 'hello',
+    answer: null,
+    resumeRequestId: null,
+    createdAt: T0.toISOString(),
+    expiresAt: new Date(T0.getTime() + 7 * 86_400_000).toISOString(),
+  });
+  if (!valid.ok) throw new Error(`item did not validate: ${valid.reason} ${valid.detail ?? ''}`);
+  const stored = writeNeedsYouItem(root, valid.value);
+  if (!stored.ok) throw new Error(`item was not written: ${stored.reason}`);
+  const written = writeStandingGrant(root, IDENTITY, { botId: 'hello', kind: 'send', grantedBy: 'ada', hours: 1, now: T0 });
+  if (!written.ok) throw new Error(written.reason);
+  const grant = readLiveGrant(root, IDENTITY, 'hello', 'send', new Date(T0.getTime() + 60_000));
+  if (grant === null) throw new Error('expected a live grant');
+  return { root, item: valid.value, grant };
+}
+
+describe('IO-31 a grant answer never strands or overwrites an item', () => {
+  it('puts the open item back when the resume is refused', () => {
+    const { root, item, grant } = parkedWithGrant();
+    const refused = answerByGrant({
+      stateRoot: root,
+      item,
+      grant,
+      checkoutRoot: root,
+      enqueue: () => ({ ok: false, reason: 'queue-unwritable', detail: 'injected' }),
+      now: new Date(T0.getTime() + 60_000),
+    });
+    expect(refused).toEqual({ ok: false, reason: 'queue-unwritable', detail: 'injected' });
+    const read = readNeedsYouItem(root, IDENTITY, item.id);
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.answer).toBeNull();
+    expect(read.value.grants).toMatchObject({ scope: null, grantedBy: null, grantedAt: null });
+    expect(itemAwaitingResume(root, IDENTITY, 'hello', new Date(T0.getTime() + 120_000))).toBeNull();
+  });
+
+  it('waits for the item lock an answer holds and leaves the item to that answer', () => {
+    const { root, item, grant } = parkedWithGrant();
+    // The lock an operator's answer takes, held by this live process, so it is never reclaimed as stale.
+    writeFileSync(join(identityStatePaths(root, IDENTITY).needsYou, `${item.id}.lock`), JSON.stringify({ pid: process.pid, nonce: 'held-by-a-live-answer', createdAt: new Date().toISOString() }));
+
+    const refused = answerByGrant({ stateRoot: root, item, grant, checkoutRoot: root, enqueue: enqueueRequest, now: new Date(T0.getTime() + 60_000) });
+    expect(refused).toMatchObject({ ok: false, reason: 'item-busy' });
+    const read = readNeedsYouItem(root, IDENTITY, item.id);
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.answer).toBeNull();
+  }, 30_000);
+
+  it('keeps the answer an operator gave first', () => {
+    const { root, item, grant } = parkedWithGrant();
+    const operator = { text: 'hold it', answeredAt: new Date(T0.getTime() + 30_000).toISOString(), by: 'bo', scope: 'once' as const };
+    const grants = item.grants === undefined || item.grants === null ? null : { ...item.grants, scope: 'once' as const, grantedBy: 'bo', grantedAt: operator.answeredAt };
+    const answered = writeNeedsYouItem(root, { ...item, answer: operator, grants });
+    if (!answered.ok) throw new Error(`${answered.reason} ${answered.detail ?? ''}`);
+
+    const refused = answerByGrant({ stateRoot: root, item, grant, checkoutRoot: root, enqueue: enqueueRequest, now: new Date(T0.getTime() + 60_000) });
+    expect(refused).toMatchObject({ ok: false, reason: 'item-answered-differently' });
+    const read = readNeedsYouItem(root, IDENTITY, item.id);
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.answer).toMatchObject({ text: 'hold it', by: 'bo' });
   });
 });
 

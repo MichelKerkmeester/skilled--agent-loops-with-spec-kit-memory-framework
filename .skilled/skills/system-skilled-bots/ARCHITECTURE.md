@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.48.0
+version: 1.0.49.0
 ---
 
 # Architecture: system-skilled-bots
@@ -343,7 +343,7 @@ A run folder is the one piece of bot state inside the Skilled tree: `.skilled/sk
 | `requests/` and its six folders | `request-queue.ts` | `runtime/lib/state-root.ts:55`, `runtime/lib/request-queue.ts:156` |
 | `leases/<key>` | `runner.ts`, through the deep-loop loop lock | `runtime/lib/runner.ts:377` |
 | `switches/` | `switches.ts` | `runtime/lib/switches.ts:59` |
-| `needs-you/<id>.json` | `needs-you.ts` writes the item. `answer.ts` writes the answer under the item lock | `runtime/lib/needs-you.ts:327`, `runtime/lib/answer.ts:399` |
+| `needs-you/<id>.json` | `needs-you.ts` writes the item and owns the item lock, `<id>.lock` beside it. `answer.ts` writes the answer under that lock, and a standing grant's answer takes the same lock | `runtime/lib/needs-you.ts:327`, `runtime/lib/answer.ts:399`, `runtime/lib/needs-you.ts:616`, `runtime/lib/needs-you.ts:752` |
 | `records/<run id>.json` | `run-record.ts`, called by `runner.ts` | `runtime/lib/run-record.ts:500` |
 | `installs/` | `installer.ts` | `runtime/lib/state-root.ts:359` |
 | `approvals/<bot>.json` | `approval.ts` | `runtime/lib/approval.ts:96` |
