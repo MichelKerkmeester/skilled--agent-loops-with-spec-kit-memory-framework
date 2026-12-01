@@ -55,7 +55,8 @@ const USAGE = [
   '  schedule install <id> [--full-access]',
   '                 install a cron bot\'s schedule, held disabled until bots enable;',
   '                 the id drain installs this repository\'s queue-drain job',
-  '                 and the id listen:<channel> a kept-alive listener for that channel',
+  '                 the id listen:<channel> a kept-alive listener for that channel',
+  '                 and the id intake:<provider> a kept-alive webhook listener',
   '                 --full-access lets a definition\'s danger-full-access sandbox run',
   '                 and needs a tty',
   '  schedule uninstall <id>',
@@ -115,6 +116,10 @@ const USAGE = [
   '                 take a channel from nothing to a linked chat: store its secrets, start its jobs',
   '                 and link this terminal\'s operator, asking a typed yes before any install;',
   '                 --check reports each step and changes nothing, --remove undoes what setup did',
+  '  intake listen <provider> [--port <n>] [--secret <name>]',
+  '                 run one webhook listener on 127.0.0.1 until stopped, for clickup, github',
+  '                 or linear; --port defaults to 47800 and --secret names the vault secret',
+  '                 that signs each event, <provider>-webhook by default',
   '  secret set <name> [--store keychain|file]',
   '                 store one secret in the vault, read from a prompt with echo off,',
   '                 or one piped line, and never from an argument; --store picks',
@@ -170,6 +175,12 @@ const CHANNEL_NAMES = ['telegram', 'slack', 'signal', 'whatsapp'];
 // The channels bots channel listen can run, mirroring the keys of LISTEN_TRANSPORTS below. The
 // list is repeated here because these refusals run before the runtime loads.
 const LISTEN_CHANNELS = ['telegram', 'slack', 'signal', 'whatsapp', 'terminal'];
+// The providers bots intake listen can serve, mirroring INTAKE_PROVIDERS in the runtime's event
+// adapters module. The list is repeated here because these refusals run before the runtime loads.
+const INTAKE_PROVIDERS = ['clickup', 'github', 'linear'];
+// The port the intake binds when the operator names none, mirroring DEFAULT_INTAKE_PORT in the
+// runtime's event intake module. The number is repeated here for the same reason.
+const DEFAULT_INTAKE_PORT = 47800;
 // The line each empty read prints under its empty line, so an empty list says what would fill it.
 // The routines and inbox lines copy the screen's own empty-pane copy.
 const EMPTY_TEACHING = Object.freeze({
@@ -206,6 +217,7 @@ const VERB_SPECS = {
   chat: { ids: 1, options: ['message', 'transcript', 'list', 'conversation', 'json'] },
   remember: { ids: 1, options: REMEMBER_OPTIONS },
   channel: { ids: 0, options: ['role', 'secret', 'as', 'json', 'check', 'remove', 'tunnel', 'hostname'] },
+  intake: { ids: 2, options: ['port', 'secret'] },
   secret: { ids: 0, options: ['store'] },
   skill: { ids: 2, options: ['name'] },
   schedule: { ids: 2, options: ['full-access'] },
@@ -218,7 +230,7 @@ const VERB_SPECS = {
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume']);
-const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'bot', 'type', 'forget', 'role', 'secret', 'store', 'name', 'message', 'conversation', 'tunnel', 'hostname', ...FLAG_OPTIONS]);
+const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'store', 'name', 'message', 'conversation', 'tunnel', 'hostname', ...FLAG_OPTIONS]);
 // The marker a bot schedule's job file sets, the renderer's SCHEDULED_FIRE_ENV. A schedule index
 // moves the schedule's slot accounting, so only the installed job may pass one.
 const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
@@ -237,7 +249,7 @@ const ANSWER_SCOPES = new Set(['once', 'deny']);
 // Every verb whose every form writes, which a bot child may not run. A verb with a read form gets
 // its own check beside the remember and secret ones, and a new verb joins this list unless it is a
 // pure read.
-const CHILD_REFUSED_VERBS = new Set(['answer', 'enable', 'skill', 'run', 'disable', 'pause', 'resume', 'enqueue', 'drain', 'schedule']);
+const CHILD_REFUSED_VERBS = new Set(['answer', 'enable', 'skill', 'run', 'disable', 'pause', 'resume', 'enqueue', 'drain', 'schedule', 'intake']);
 // Free text a person types: a prompt such as "- fix the lint warnings" may start with a dash, and
 // a chat message is free text too. A value that is itself one of this CLI's flags still means the
 // value was left out.
@@ -543,6 +555,19 @@ function parseArgs(argv) {
     if (ids.length === 1 || ids[1].trim() === '') return { error: 'answer needs the answer text' };
     if (ids.length > 2) return { error: `unexpected argument: ${ids[2]}` };
     return { verb, id: ids[0], args: [ids[1]], options };
+  }
+  if (verb === 'intake') {
+    if (ids[0] !== 'listen') return { error: 'intake needs listen' };
+    if (!ids[1]) return { error: `intake listen needs a provider: ${INTAKE_PROVIDERS.join(', ')}` };
+    if (!INTAKE_PROVIDERS.includes(ids[1])) return { error: `intake listen takes ${INTAKE_PROVIDERS.join(', ')}` };
+    if (ids.length > 2) return { error: `unexpected argument: ${ids[2]}` };
+    if (options.port !== undefined && (!/^[1-9]\d{0,4}$/.test(options.port) || Number(options.port) > 65535)) {
+      return { error: '--port takes a port from 1 to 65535' };
+    }
+    if (options.secret !== undefined && (!SECRET_NAME_PATTERN.test(options.secret) || options.secret.length > SECRET_NAME_MAX)) {
+      return { error: '--secret takes a secret name' };
+    }
+    return { verb, id: undefined, args: ['listen', ids[1]], options };
   }
   if (verb === 'channel') return parseChannel(verb, ids, options);
   if (verb === 'secret') return parseSecret(verb, ids, options);
@@ -1660,6 +1685,25 @@ async function listenVerb(rt, ctx, io) {
  */
 function setupBarRefusal(argv, env) {
   if (!isBotChild(env)) return null;
+  const words = barWords(argv);
+  if (words[0] !== 'channel' || words[1] !== 'setup') return null;
+  return 'bots: child-write-refused: setup runs no write inside a bot run';
+}
+
+/**
+ * The words of an argv read leniently, the way the setup bar reads them, so a bar holds whatever
+ * the parser would make of the same argv.
+ *
+ * An option is skipped without asking whether it takes a value, and a known option that does take
+ * one skips its value too, so the value is never read as one of the words. An unknown option is
+ * skipped alone, because guessing that it takes a value could hide the words after it. A `--` ends
+ * the options the way the parser ends them, so every token after it is read as a word and a value
+ * still pending is not skipped.
+ *
+ * @param {string[]} argv - The arguments after the script name
+ * @returns {string[]} The positional words, in order
+ */
+function barWords(argv) {
   const words = [];
   let skipValue = false;
   let optionsDone = false;
@@ -1680,8 +1724,23 @@ function setupBarRefusal(argv, env) {
     }
     words.push(token);
   }
-  if (words[0] !== 'channel' || words[1] !== 'setup') return null;
-  return 'bots: child-write-refused: setup runs no write inside a bot run';
+  return words;
+}
+
+/**
+ * The refusal a bot child gets for bots intake listen, whatever form it takes.
+ *
+ * Every form is refused before its own argument checks, because a bot child that started a
+ * listener could queue runs for every event bot.
+ *
+ * @param {string[]} argv - The arguments after the script name
+ * @param {Object} env - The environment to read the bot child markers from
+ * @returns {string|null} The refusal line, or null when this is not an intake request
+ */
+function intakeBarRefusal(argv, env) {
+  if (!isBotChild(env)) return null;
+  if (barWords(argv)[0] !== 'intake') return null;
+  return 'bots: child-write-refused: intake runs no write inside a bot run';
 }
 
 /**
@@ -1920,6 +1979,66 @@ async function runChannelVerb(argv, transports, io = {}) {
     stderr.write(`bots: ${error instanceof Error ? error.message : String(error)}\n`);
     return 1;
   }
+}
+
+/**
+ * The body of bots intake listen. It binds one provider's webhook listener on the loopback address
+ * and writes only to the streams it is given, so a test drives it in process with no terminal.
+ *
+ * @param {string[]} argv - The arguments after the script name, the intake verb first
+ * @param {Object} [io] - Optional env, stderr, signal and port to use in place of the process ones
+ * @param {Object} [io.env] - The environment identity and the state root resolve under
+ * @param {Object} [io.stderr] - The stream the listener's lines go to
+ * @param {AbortSignal} [io.signal] - Stops the listener in place of SIGINT and SIGTERM
+ * @param {number} [io.port] - A port only tests pass, 0 lets the system pick
+ * @returns {Promise<number>} The exit code
+ */
+async function runIntakeVerb(argv, io = {}) {
+  const env = io.env ?? process.env;
+  const stderr = io.stderr ?? process.stderr;
+  // A bot child must never start a listener, so the bar answers before the parser does.
+  const bar = intakeBarRefusal(argv, env);
+  if (bar !== null) { stderr.write(`${bar}\n`); return 2; }
+  const parsed = parseArgs(argv);
+  const problem = parsed.error ?? (parsed.verb === 'intake' ? null : 'runIntakeVerb takes the intake verb');
+  if (problem) { stderr.write(`bots: ${problem}\n`); stderr.write(`${USAGE}\n`); return 2; }
+  const provider = parsed.args[1];
+  const rt = await loadRuntime();
+  const checkoutRoot = checkoutRootFrom(parsed.options.repo);
+  // Identity and the state root resolve under the intake job's own environment, so the requests it
+  // queues are the ones the drain job reads.
+  const resolveEnv = rt.installer.jobEnv({ checkoutRoot, botId: `intake:${provider}`, env });
+  const intake = await runtimeModule('event-intake');
+  const started = await intake.startIntake({
+    provider,
+    checkoutRoot,
+    port: io.port ?? (parsed.options.port === undefined ? DEFAULT_INTAKE_PORT : Number(parsed.options.port)),
+    secretName: parsed.options.secret ?? intake.defaultSecretName(provider),
+    env: resolveEnv,
+    // The keychain program is looked up in the shell's environment, as the secret verbs look it up.
+    secretStore: { env },
+    log: (line) => stderr.write(`${line}\n`),
+  });
+  if (!started.ok) { stderr.write(`${describeRefusal(started)}\n`); return rt.runner.EXIT_CODES.refused; }
+  stderr.write(`bots: intake ${provider} listening on ${started.value.host}:${started.value.port}\n`);
+  // The listener runs until the operator stops it: a test passes a signal, and the real CLI waits
+  // on the two signals a terminal sends. Whichever listeners were added come off once it stops.
+  const removers = [];
+  await new Promise((resolve) => {
+    const stop = () => resolve();
+    if (io.signal !== undefined) {
+      io.signal.addEventListener('abort', stop, { once: true });
+      removers.push(() => io.signal.removeEventListener('abort', stop));
+      if (io.signal.aborted) stop();
+      return;
+    }
+    process.once('SIGINT', stop);
+    process.once('SIGTERM', stop);
+    removers.push(() => process.removeListener('SIGINT', stop), () => process.removeListener('SIGTERM', stop));
+  });
+  for (const remove of removers) remove();
+  await started.value.close();
+  return 0;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2573,6 +2692,12 @@ async function main(argv) {
     process.stderr.write(`${setupBar}\n`);
     return 2;
   }
+  // The intake bar runs here too, so no form of it is measured against usage first.
+  const intakeBar = intakeBarRefusal(argv, process.env);
+  if (intakeBar !== null) {
+    process.stderr.write(`${intakeBar}\n`);
+    return 2;
+  }
   const parsed = parseArgs(argv);
   if (parsed.help) {
     process.stdout.write(`${USAGE}\n`);
@@ -2585,6 +2710,7 @@ async function main(argv) {
   // The workflow check spawns the checker and only reads, so it stays open inside a bot run.
   if (parsed.verb === 'workflow') return workflowVerb(parsed);
   if (parsed.verb === 'channel') return runChannelVerb(argv, CHANNEL_TRANSPORTS);
+  if (parsed.verb === 'intake') return runIntakeVerb(argv);
   if (parsed.verb === 'remember') {
     const problem = checkRemember(parsed);
     if (problem) return usageExit(problem);
@@ -2857,4 +2983,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, runChannelVerb, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange };
+module.exports = { parseArgs, USAGE, runChannelVerb, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal };

@@ -1,0 +1,155 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: CLI Intake Verb Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// bots intake listen: the loopback webhook listener, the vault secret it
+// reads and the bar that keeps it out of a bot run.
+
+import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+
+import { afterEach, describe, expect, it } from 'vitest';
+
+import { setSecret } from '../lib/secrets.js';
+import { CHANNEL_BOTS_CLI, runBots, temporaryStateRoot } from './channel-support.js';
+import { cleanupTemp } from './support.js';
+
+/**
+ * The intake verb body, loaded once from the CLI.
+ *
+ * A spawned CLI cannot be handed a signal or a port, so the listener cases
+ * call this in process with a stream that collects what the verb printed.
+ */
+const { runIntakeVerb } = createRequire(import.meta.url)(CHANNEL_BOTS_CLI) as {
+  runIntakeVerb: (
+    argv: string[],
+    io: {
+      env: NodeJS.ProcessEnv;
+      stderr: { write(text: string): void };
+      signal: AbortSignal;
+      port: number;
+    },
+  ) => Promise<number>;
+};
+
+afterEach(cleanupTemp);
+
+/** The port the listener printed, waiting up to twenty seconds for the line. */
+async function listeningPort(read: () => string): Promise<number> {
+  const deadline = Date.now() + 20_000;
+  for (;;) {
+    const match = /bots: intake clickup listening on 127\.0\.0\.1:(\d+)/.exec(read());
+    if (match !== null) return Number(match[1]);
+    if (Date.now() > deadline) throw new Error(`no listening line in: ${read()}`);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
+
+describe('WF-09 bots intake listen', () => {
+  it('refuses every form inside a bot run before its own argument checks', () => {
+    const world = temporaryStateRoot();
+    const forms = [
+      ['intake', 'listen', 'clickup'],
+      ['intake', 'listen'],
+      ['intake', 'listen', '--bogus'],
+    ];
+    for (const args of forms) {
+      const run = spawnSync(process.execPath, [CHANNEL_BOTS_CLI, ...args], {
+        cwd: world.checkoutRoot,
+        env: { ...world.env, SKILLED_BOT_RUN_ID: 'x' },
+        encoding: 'utf8',
+        timeout: 60_000,
+      });
+      expect(run.status).toBe(2);
+      expect(run.stderr.split('\n')[0]).toBe('bots: child-write-refused: intake runs no write inside a bot run');
+    }
+  });
+
+  it('refuses a wrong action, a missing or unknown provider and a bad port as usage', () => {
+    const world = temporaryStateRoot();
+    const cases: Array<[string[], string]> = [
+      [['intake', 'serve', 'clickup'], 'bots: intake needs listen'],
+      [['intake', 'listen'], 'bots: intake listen needs a provider: clickup, github, linear'],
+      [['intake', 'listen', 'gitlab'], 'bots: intake listen takes clickup, github, linear'],
+      [['intake', 'listen', 'clickup', '--port', '0'], 'bots: --port takes a port from 1 to 65535'],
+    ];
+    for (const [args, line] of cases) {
+      const run = runBots(world, args);
+      expect(run.status).toBe(2);
+      expect(run.stderr).toContain(line);
+    }
+  });
+
+  it('listens on loopback under the default secret name and stops when aborted', async () => {
+    const world = temporaryStateRoot();
+    const VALUE = 'planted-cli-secret-5e2a';
+    const stored = setSecret({ stateRoot: world.stateRoot, identity: world.identity, name: 'clickup-webhook', value: VALUE, store: 'file', setBy: null });
+    expect(stored.ok).toBe(true);
+
+    let stderr = '';
+    const controller = new AbortController();
+    const run = runIntakeVerb(['intake', 'listen', 'clickup', '--repo', world.checkoutRoot], {
+      env: world.env,
+      stderr: {
+        write: (text: string) => {
+          stderr += text;
+        },
+      },
+      signal: controller.signal,
+      port: 0,
+    });
+
+    const port = await listeningPort(() => stderr);
+    const health = await fetch(`http://127.0.0.1:${port}/healthz`);
+    expect(health.status).toBe(200);
+    expect(await health.json()).toEqual({ ok: true });
+
+    controller.abort();
+    expect(await run).toBe(0);
+    expect(stderr).not.toContain(VALUE);
+  }, 120_000);
+
+  it('reads the secret --secret names', async () => {
+    const world = temporaryStateRoot();
+    const stored = setSecret({ stateRoot: world.stateRoot, identity: world.identity, name: 'review-hook', value: 'planted-cli-secret-7b31', store: 'file', setBy: null });
+    expect(stored.ok).toBe(true);
+
+    let stderr = '';
+    const controller = new AbortController();
+    const run = runIntakeVerb(['intake', 'listen', 'clickup', '--repo', world.checkoutRoot, '--secret', 'review-hook'], {
+      env: world.env,
+      stderr: {
+        write: (text: string) => {
+          stderr += text;
+        },
+      },
+      signal: controller.signal,
+      port: 0,
+    });
+
+    await listeningPort(() => stderr);
+    controller.abort();
+    expect(await run).toBe(0);
+  }, 120_000);
+
+  it('refuses a secret the vault does not hold and binds nothing', async () => {
+    const world = temporaryStateRoot();
+
+    let stderr = '';
+    const controller = new AbortController();
+    const run = runIntakeVerb(['intake', 'listen', 'clickup', '--repo', world.checkoutRoot], {
+      env: world.env,
+      stderr: {
+        write: (text: string) => {
+          stderr += text;
+        },
+      },
+      signal: controller.signal,
+      port: 0,
+    });
+
+    expect(await run).toBe(4);
+    expect(stderr).toContain('bots: secret-unknown');
+    expect(stderr).not.toContain('listening on');
+  }, 120_000);
+});
