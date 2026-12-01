@@ -8,33 +8,31 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename"
-    last_updated_at: "2026-12-01T06:36:46Z"
+    last_updated_at: "2026-12-01T11:46:38Z"
     last_updated_by: "generate-context"
-    recent_action: "Merged 018.004, 007, 008; opened 010-013 and 018; recorded Q50 and Q51"
-    next_safe_action: "Run the 018.018 Fable r3 result, merge 018.018, pass the surface set to 009"
+    recent_action: "Merged 018.018, 009 and 010; opened 019 and 014; 011 in Z3"
+    next_safe_action: "Check worktrees 625 and 631, then resume 011 Z3 and the 014 fetcher"
     packet_purpose: "Purpose: Rename the hub's author mode to `create` cleanly, so `/bots:create`, the `bots-create/` packet and every reference carry the new name with no alias left, and close WF-06 `Waived` because no fifth hub mode is built."
     blockers:
-      - "9 Unmet acceptance files remain in 018 units"
+      - "6 Unmet acceptance files remain in open 018 units"
     key_files:
-      - "specs/system-skilled-bots/003-openbot-parity-build/spec.md"
       - "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/spec.md"
       - "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md"
     session_dedup:
-      fingerprint: "sha256:36f8b307b576e2a62af9a402fa4280a54816bc60eb95e91bb8999e0350aa703e"
+      fingerprint: "sha256:9a8977a8e94af5ebf6070d336800e49468311e5d7d3d532df78cf8b3d30ffe34"
       session_id: "scaffold-015-create-mode-rename"
       parent_session_id: null
     session_ref:
       runtime: "claude"
       sessionId: "1ed3ca5d-6d97-42c8-b3c2-e789672b340c"
       workspace: "/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration"
-      savedAt: "2026-12-01T06:36:46Z"
+      savedAt: "2026-12-01T11:46:38Z"
       locatorKind: "transcript_path"
       version: 1
-    completion_pct: 80
+    completion_pct: 85
     open_questions: []
     answered_questions:
-      - "Q50"
-      - "Q51"
+      - "Q52"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
 # Implementation Summary
