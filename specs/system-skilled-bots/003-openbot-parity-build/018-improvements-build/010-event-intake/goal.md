@@ -18,7 +18,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "018-plan-goal-010"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -60,13 +60,13 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `for r in WF-09 WF-18; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(WF-09|WF-18) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`.
-- [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
-- [ ] `bash -c 'for v in "run x" drain "intake listen clickup" "intake listen" "intake listen --bogus"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`.
-- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/evidence/review.md` prints nothing.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/acceptance-criteria.md` prints nothing.
-- [ ] `rg -c "127\.0\.0\.1" .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts` prints at least `1`, and `rg -c "0\.0\.0\.0" .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts` prints nothing.
+- [x] `for r in WF-09 WF-18; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(WF-09|WF-18) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`.
+- [x] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
+- [x] `bash -c 'for v in "run x" drain "intake listen clickup" "intake listen" "intake listen --bogus"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`.
+- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/evidence/review.md` prints nothing.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake/acceptance-criteria.md` prints nothing.
+- [x] `rg -c "127\.0\.0\.1" .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts` prints at least `1`, and `rg -c "0\.0\.0\.0" .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -83,9 +83,9 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Done for the open | 018.017, 018.001, 018.006, 018.007 and 018.008 have merged, and the worktree base is `384f58ee723`. 018.018 and the surface set still park the briefs `implementation-summary.md` lists |
-| Build | In progress | T000 to T005 and T007 are built, and after the 018.018 merge so are the `installer.ts`, `plist-render.ts` and `label.ts` briefs of T006. The WF-09 and WF-18 rows pass their `vt` checks. The `bots.cjs` brief of T006, T008, Z1 and Z5 wait for the surface set |
-| Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
+| Depends on | Done | 018.017, 018.001, 018.006, 018.007 and 018.008 had merged at the base `384f58ee723`. 018.018 merged as `b60c56cd2d2` and 009 as `1d91fd48f0e`, which freed every parked brief |
+| Build | Done | T000 to T008 and Z1 to Z5 are built. The round one review passed with 11 P2, each fixed in its own commit and recorded in `evidence/review.md` |
+| Acceptance criteria | Met | All 15 rows read `Met` with the evidence observed at the close on `a951160350e`, and each completion criterion above was run and passed |
 
 ### Deviations and findings
 

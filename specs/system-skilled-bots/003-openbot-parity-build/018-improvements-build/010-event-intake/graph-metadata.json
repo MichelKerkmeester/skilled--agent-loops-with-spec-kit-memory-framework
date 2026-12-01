@@ -37,7 +37,7 @@
       "record"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -53,12 +53,12 @@
       ".skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
       "lib/README.md",
+      "evidence/review.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts",
       ".skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts"
     ],
     "entities": [
       {
@@ -140,6 +140,12 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
         "name": "event-adapters.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts",
@@ -167,12 +173,6 @@
         "name": "plist-render.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
-        "source": "derived"
-      },
-      {
-        "name": "installer.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
         "source": "derived"
       },
       {
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "An operator has no way to turn a ClickUp, GitHub or Linear event into a bot run",
     "created_at": "2026-11-29T18:41:04Z",
-    "last_save_at": "2026-12-01T08:48:40.363Z",
+    "last_save_at": "2026-12-01T09:20:13.790Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,14 +220,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:bbc9fa0ee47445790b048bbafec6fce497861354dfb3e89a712f5a5c9ba8e41c",
+    "source_fingerprint": "sha256:5158a4005c56f69e0ddb23dd969dfcad99a0e987710d09125ed76c5aa7e53256",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "70df997c3288c274a26ee768e715c09ecf4de58d2000fdb77450face8dd85934",
+      "spec.md": "0244a010edb5e879c805000c48744a3832fc11f0be7c1014e4216f51c51ab217",
       "plan.md": "fe1bcdcd820d277c966c6acce8a0c31c02b77eab8743f771720275d62210f3ab",
-      "tasks.md": "8f1b33acb9b3bf5656ee17b98c074e121c9df037c7204b6ec4c3bef6744d2164",
+      "tasks.md": "defd0271b930de78862c75d610ee3017f33459e53c02d85c265c839d988f7591",
       "decision-record.md": "7f49e838cfeb8f06518b1784fd67fb8cf884056faf6964752fb722c735b64902",
-      "implementation-summary.md": "09f66af2c2b5174c5b64c9cf0435af90f640d37222cd3e5b8d990287742c88ec"
+      "implementation-summary.md": "b4c49c55ca39eefbf231796b915a5f03e8ea5a26074e782644d0db4d27cd3133"
     },
     "last_active_at": null
   }

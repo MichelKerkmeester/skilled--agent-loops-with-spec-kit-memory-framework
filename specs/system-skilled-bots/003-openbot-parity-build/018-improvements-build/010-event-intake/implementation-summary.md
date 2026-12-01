@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Build of phase 10 up to the review: every task is built and Z2 to Z4 remain."
+description: "Phase 10 is built, reviewed and closed: every task, both reviews and every acceptance row."
 trigger_phrases:
   - "event intake implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake"
-    last_updated_at: "2026-11-29T18:41:05Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017 and Depends on have merged"
+    last_updated_at: "2026-12-01T12:00:00Z"
+    last_updated_by: "018-010-orchestrator"
+    recent_action: "Closed the phase at Z4 after the round one fixes"
+    next_safe_action: "The coordinator merges the child into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-010-event-intake"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 010-event-intake |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-01 |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Every task is built: T000 to T008, Z1 and Z5. The briefs parked at open ran once 018.018 merged and once 009 handed this unit the surface set. Z2, Z3 and Z4 remain. The 018 plan unit wrote this folder's docs on 2026-11-29.
+Every task is built: T000 to T008 and Z1 to Z5. The briefs parked at open ran once 018.018 merged and once 009 handed this unit the surface set. The round one review passed with 11 P2, each fixed in its own commit, and every acceptance row reads `Met`. The 018 plan unit wrote this folder's docs on 2026-11-29.
 
 ### Phase 10: event-intake
 
@@ -166,6 +166,24 @@ An Opus high pre-review, standing in for Fable under Q049, returned revise with 
 
 P1-4 parts 1 and 3 followed the operator's ruling Q050, "Amend D4, gate GitHub": D4 now names the replay defence per provider, and `github` may not join `EVENT_SOURCES` until its key includes a digest of the signed body. The coordinator checked the provider facts G1 to L4 against the live docs, and ADR-001 marks each row confirmed or unconfirmed. The ClickUp key already holds `webhook_id`: dropping it from the key fails `WF-09 clickup`.
 
+### Round one fixes
+
+The Fable medium review at `62a776aac54` returned pass with 11 P2 and no P0 or P1, and the coordinator asked for all eleven fixed before the merge. Each fix is its own commit, recorded with its proof in `evidence/review.md`.
+
+| Finding | Commit | Proof |
+|---------|--------|-------|
+| r1-1 five queue sources | `2680f476352` | Docs |
+| r1-2 six job kinds and the intake job-only id | `cc3127f4dc5` | Docs |
+| r1-3 22 verbs and the two pre-parse bars | `c8074710270` | Docs. Lines 104 and 710 said 21 verbs too and are fixed in the same commit |
+| r1-4 six recipes | `8b9035deaa4` | Docs |
+| r1-5 the six install record agents | `8d100fcc4ed` | Docs |
+| r1-6 the three `lib/README.md` citations | `17458c1f3f4` | Docs |
+| r1-7 the inherited blank-line and brace citations | `69454133f9e` | Docs. Seven re-pointed, and `refusals.md:295` already names its block |
+| r1-8 a Linear body stamped ten minutes ahead | `f8cd382359f` | Mutant M06 fails the new case |
+| r1-9 the whole job argument vector and its parse | `a951160350e` | Mutant M18 fails the job case, and a parser refusing `--skilled-tree` fails the parse case |
+| r1-10 the CLI's port and providers pinned to the runtime | `ef7d39eb8bc` | Mutant M27 fails the new case, and so does dropping the exports |
+| r1-11 one installed intake job per machine | `1a249dded93` | Docs. A port stored per install is the operator's decision |
+
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -193,12 +211,16 @@ P1-4 parts 1 and 3 followed the operator's ruling Q050, "Amend D4, gate GitHub":
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run as a set. The surface tasks, the review and Z4 are still to come |
+| Goal criteria and acceptance rows | All 15 rows read `Met` with the evidence observed at the close, and every goal criterion is ticked |
 | `suite-lock.sh <runtime> npm test`, at the surface stop | Exit 0, 62 files and 1107 tests passed after the pre-review fixes, against the base's 61 files and 1080 tests |
 | `npm run typecheck`, at the surface stop | Exit 0 |
 | `suite-lock.sh <runtime> npm test`, at the review stop | Exit 0, 66 files and 1203 tests passed |
 | `npm run typecheck`, at the review stop | Exit 0 |
 | Cargo | Not run. This unit changes no file in the crate |
+| `suite-lock.sh <runtime> npm test`, at the close on `a951160350e` | Exit 0, 66 files and 1206 tests passed |
+| `suite-lock.sh <runtime> npm run typecheck`, at the close | Exit 0 |
+| Playbook validator, at the close | Exit 0, `PASS`, `scenarios=58`, `violations=0` |
+| Citation checker over every doc this unit touched and every contract page | Nothing moved and nothing broken against `62a776aac54` and against `7df3d5a1474`, and no single-line citation into a changed file lands on a blank line or a brace |
 | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` | `PASS`, `scenarios=58`, `violations=0` |
 <!-- /ANCHOR:verification -->
 
