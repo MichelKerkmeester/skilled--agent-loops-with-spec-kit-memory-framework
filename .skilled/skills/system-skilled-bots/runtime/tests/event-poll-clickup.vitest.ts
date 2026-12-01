@@ -1,0 +1,367 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: ClickUp Poll Fetcher Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Every answer here is a recorded shape served by a fake fetch, so no test
+// reaches the network and no real token is ever needed. The token is a
+// planted string kept in a temp file vault.
+
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+
+import { afterEach, describe, expect, it } from 'vitest';
+
+import { DEFAULT_POLL_TOKEN_NAME } from '../lib/event-intake.js';
+import { CLICKUP_API_BASE, pollClickUp, pollCursorFile } from '../lib/event-poll-clickup.js';
+import { queuePaths } from '../lib/request-queue.js';
+import { setSecret } from '../lib/secrets.js';
+import { botWorld, IDENTITY, writeBot } from './runner-support.js';
+import { cleanupTemp } from './support.js';
+
+import type { PollFetch, PollResponse } from '../lib/event-poll-clickup.js';
+import type { BotWorld } from './runner-support.js';
+
+afterEach(cleanupTemp);
+
+/** The clock every pass reads, so a cursor is a known number. */
+const NOW = new Date('2026-12-01T12:00:00.000Z');
+
+/** That clock reading as UNIX milliseconds. */
+const T = NOW.getTime();
+
+/** The ClickUp team the fake provider serves. */
+const TEAM = '9001';
+
+/** The planted token the vault holds, which no output may carry. */
+const TOKEN = 'planted-clickup-token-4d7e';
+
+/** The bot that opts into the poll with a cron start beside its event start. */
+const RECONCILE_BOT = [
+  '---',
+  'id: reconcile-bot',
+  'routine:',
+  '  what: review a task that reached code review',
+  '  starts:',
+  '    - {kind: event, source: clickup, events: [taskStatusUpdated], field: {path: history_items.0.after.status, equals: "code review"}}',
+  '    - {kind: cron, expression: "*/30 * * * *"}',
+  '  does: act',
+  'runtime: {kind: cli-codex}',
+  'budget: {maxIterations: 2, timeoutSeconds: 60}',
+  'isolation: shared',
+  'delivery: local-only',
+  'version: 1.0.0.0',
+  '---',
+  'Review the task the event names and write nothing outside reviews/.',
+].join('\n');
+
+/** A temp world holding the one bot that opts into the poll and a vault token. */
+function world(): BotWorld {
+  const w = botWorld();
+  writeBot(w, 'reconcile-bot', RECONCILE_BOT);
+  const stored = setSecret({
+    stateRoot: w.stateRoot,
+    identity: IDENTITY,
+    name: DEFAULT_POLL_TOKEN_NAME,
+    value: TOKEN,
+    store: 'file',
+    setBy: null,
+  });
+  if (!stored.ok) throw new Error(`${stored.reason}: ${stored.detail ?? ''}`);
+  return w;
+}
+
+/** Write the cursor a previous pass left, so the next pass reads it. */
+function seed(w: BotWorld, cursor: number = T): void {
+  const path = pollCursorFile(w.stateRoot, IDENTITY, TEAM);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, `${JSON.stringify({ cursor })}\n`);
+}
+
+/** The cursor the file holds, which a failed pass must leave where it was. */
+function storedCursor(w: BotWorld): number {
+  const parsed = JSON.parse(readFileSync(pollCursorFile(w.stateRoot, IDENTITY, TEAM), 'utf8')) as { cursor: number };
+  return parsed.cursor;
+}
+
+/** The requests waiting in a world's inbox, or none when the intake never made the folder. */
+function inbox(w: BotWorld): string[] {
+  const folder = queuePaths(w.stateRoot, IDENTITY).inbox;
+  return existsSync(folder) ? readdirSync(folder) : [];
+}
+
+/** One recorded provider answer. */
+interface Answer {
+  status: number;
+  body?: string;
+  retryAfter?: string;
+}
+
+/** One request the fetcher made, as the fake saw it. */
+interface Call {
+  url: string;
+  headers: Record<string, string>;
+  signal: AbortSignal;
+}
+
+/** A fetch that serves the answers in order, records each call and refuses to invent one. */
+function fakeFetch(answers: Answer[], calls: Call[]): PollFetch {
+  let next = 0;
+  return async (url, init): Promise<PollResponse> => {
+    calls.push({ url, headers: init.headers, signal: init.signal });
+    const answer = answers[next];
+    next += 1;
+    if (answer === undefined) throw new Error('no answer left');
+    return {
+      status: answer.status,
+      headers: {
+        get: (name: string) => (name.toLowerCase() === 'retry-after' ? (answer.retryAfter ?? null) : null),
+      },
+      text: async () => answer.body ?? '',
+    };
+  };
+}
+
+/** One page of the task list, as ClickUp returns it. */
+function listPage(tasks: Array<[string, number]>, lastPage?: boolean): Answer {
+  return {
+    status: 200,
+    body: JSON.stringify({
+      tasks: tasks.map(([id, updated]) => ({ id, name: `task ${id}`, status: { status: 'code review' }, date_updated: String(updated) })),
+      ...(lastPage === undefined ? {} : { last_page: lastPage }),
+    }),
+  };
+}
+
+/** One time-in-status answer, keyed by the task ids the request named. */
+function bulk(entries: Record<string, [string, number]>): Answer {
+  const body: Record<string, unknown> = {};
+  for (const [id, [status, since]] of Object.entries(entries)) {
+    body[id] = {
+      current_status: { status, color: '#7c4dff', total_time: { by_minute: 5, since: String(since) } },
+      status_history: [],
+    };
+  }
+  return { status: 200, body: JSON.stringify(body) };
+}
+
+/** The options one pass runs with, against a world's own checkout and environment. */
+function options(
+  w: BotWorld,
+  fetch: PollFetch,
+  extra: Partial<Parameters<typeof pollClickUp>[0]> = {},
+): Parameters<typeof pollClickUp>[0] {
+  return { checkoutRoot: w.checkoutRoot, teamId: TEAM, env: w.env, now: () => NOW, fetch, ...extra };
+}
+
+describe('WF-17 ClickUp poll fetcher reads the provider and fails closed', () => {
+  it('a first pass records the time and sends no request', async () => {
+    const w = world();
+    const calls: Call[] = [];
+
+    const result = await pollClickUp(options(w, fakeFetch([], calls)));
+
+    expect(result).toEqual({ ok: true, value: { results: [], cursor: T } });
+    expect(calls).toHaveLength(0);
+    expect(storedCursor(w)).toBe(T);
+    expect(inbox(w)).toEqual([]);
+  });
+
+  it('a pass enqueues the entry and advances the cursor', async () => {
+    const w = world();
+    seed(w);
+    const calls: Call[] = [];
+    const fetch = fakeFetch(
+      [listPage([['1vj37mc', T + 60_000]], true), bulk({ '1vj37mc': ['code review', T + 30_000] })],
+      calls,
+    );
+
+    const result = await pollClickUp(options(w, fetch));
+
+    expect(result).toEqual({
+      ok: true,
+      value: {
+        results: [
+          { botId: 'reconcile-bot', eventId: `status:1vj37mc:${T + 30_000}`, outcome: 'enqueued', requestId: expect.any(String) },
+        ],
+        cursor: T + 60_000,
+      },
+    });
+    expect(calls[0].url).toBe(
+      `${CLICKUP_API_BASE}/team/9001/task?page=0&order_by=updated&reverse=true&subtasks=true&include_closed=true&date_updated_gt=${T}`,
+    );
+    expect(calls[1].url).toBe(`${CLICKUP_API_BASE}/task/bulk_time_in_status/task_ids?task_ids=1vj37mc`);
+    for (const call of calls) {
+      expect(call.headers.Authorization).toBe(TOKEN);
+      expect(call.signal).toBeInstanceOf(AbortSignal);
+    }
+    expect(storedCursor(w)).toBe(T + 60_000);
+    expect(inbox(w)).toHaveLength(1);
+  });
+
+  it('reads every page until the last one', async () => {
+    const w = world();
+    seed(w);
+    const calls: Call[] = [];
+    const fetch = fakeFetch(
+      [
+        listPage([['a1', T + 1000], ['a2', T + 3000]], false),
+        listPage([['a3', T + 2000]], true),
+        bulk({ a1: ['code review', T + 500], a2: ['to do', T + 600], a3: ['code review', T + 700] }),
+      ],
+      calls,
+    );
+
+    const result = await pollClickUp(options(w, fetch));
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error(result.reason);
+    expect(calls).toHaveLength(3);
+    expect(calls[1].url).toContain('page=1&');
+    expect(calls[2].url).toMatch(/task_ids=a1&task_ids=a2&task_ids=a3$/);
+    expect(result.value.cursor).toBe(T + 3000);
+    expect(result.value.results).toHaveLength(2);
+    expect(inbox(w)).toHaveLength(2);
+  });
+
+  it('fails closed past the page limit and keeps the cursor', async () => {
+    const w = world();
+    seed(w);
+    const calls: Call[] = [];
+    const answers = [
+      listPage([['b1', T + 10]], false),
+      listPage([['b1', T + 10]], false),
+      listPage([['b1', T + 10]], false),
+      listPage([['b1', T + 10]], false),
+      listPage([['b1', T + 10]], false),
+    ];
+
+    const result = await pollClickUp(options(w, fakeFetch(answers, calls)));
+
+    expect(result).toEqual({ ok: false, reason: 'intake-poll-failed' });
+    expect(calls).toHaveLength(5);
+    expect(storedCursor(w)).toBe(T);
+    expect(inbox(w)).toEqual([]);
+  });
+
+  it('backs off on a 429 by its Retry-After and then succeeds', async () => {
+    const w = world();
+    seed(w);
+    const waits: number[] = [];
+    const sleep = async (ms: number): Promise<void> => {
+      waits.push(ms);
+    };
+    const calls: Call[] = [];
+    const fetch = fakeFetch(
+      [{ status: 429, retryAfter: '2' }, listPage([['1vj37mc', T + 60_000]], true), bulk({ '1vj37mc': ['code review', T + 30_000] })],
+      calls,
+    );
+
+    const result = await pollClickUp(options(w, fetch, { sleep }));
+
+    expect(result.ok).toBe(true);
+    expect(waits).toEqual([2000]);
+    expect(inbox(w)).toHaveLength(1);
+  });
+
+  it('fails closed after three retries of a 429', async () => {
+    const w = world();
+    seed(w);
+    const waits: number[] = [];
+    const sleep = async (ms: number): Promise<void> => {
+      waits.push(ms);
+    };
+    const calls: Call[] = [];
+    const fetch = fakeFetch([{ status: 429 }, { status: 429 }, { status: 429 }, { status: 429 }], calls);
+
+    const result = await pollClickUp(options(w, fetch, { sleep }));
+
+    expect(result).toEqual({ ok: false, reason: 'intake-poll-failed' });
+    expect(waits).toEqual([1000, 2000, 4000]);
+    expect(calls).toHaveLength(4);
+    expect(storedCursor(w)).toBe(T);
+    expect(inbox(w)).toEqual([]);
+  });
+
+  it('fails closed on a server error without a retry', async () => {
+    const w = world();
+    seed(w);
+    const calls: Call[] = [];
+
+    const result = await pollClickUp(options(w, fakeFetch([{ status: 503, body: 'upstream down' }], calls)));
+
+    expect(result).toEqual({ ok: false, reason: 'intake-poll-failed' });
+    expect(calls).toHaveLength(1);
+    expect(storedCursor(w)).toBe(T);
+    expect(inbox(w)).toEqual([]);
+  });
+
+  it('fails closed on a body it cannot read', async () => {
+    const bodies: Answer[][] = [
+      [{ status: 200, body: 'not json' }],
+      [{ status: 200, body: '{"tasks":"x"}' }],
+      [listPage([['1vj37mc', T + 60_000]], true), { status: 200, body: '{}' }],
+    ];
+
+    for (const answers of bodies) {
+      const w = world();
+      seed(w);
+      const calls: Call[] = [];
+
+      const result = await pollClickUp(options(w, fakeFetch(answers, calls)));
+
+      expect(result).toEqual({ ok: false, reason: 'intake-poll-failed' });
+      expect(storedCursor(w)).toBe(T);
+      expect(inbox(w)).toEqual([]);
+    }
+  });
+
+  it('fails closed when a request throws', async () => {
+    const w = world();
+    seed(w);
+    const fetch: PollFetch = async () => {
+      throw new Error('aborted');
+    };
+
+    const result = await pollClickUp(options(w, fetch));
+
+    expect(result).toEqual({ ok: false, reason: 'intake-poll-failed' });
+    expect(storedCursor(w)).toBe(T);
+  });
+
+  it('refuses a team id that is not digits before any request', async () => {
+    const w = world();
+    const calls: Call[] = [];
+
+    const result = await pollClickUp({ ...options(w, fakeFetch([], calls)), teamId: '../9001' });
+
+    expect(result).toEqual({ ok: false, reason: 'intake-poll-team-invalid' });
+    expect(calls).toHaveLength(0);
+  });
+
+  it('keeps the token out of every output', async () => {
+    const w = world();
+    seed(w);
+
+    const failedCalls: Call[] = [];
+    const failed = await pollClickUp(
+      options(w, fakeFetch([{ status: 401, body: `{"err":"${TOKEN} rejected"}` }], failedCalls)),
+    );
+    expect(failed.ok).toBe(false);
+
+    const calls: Call[] = [];
+    const passed = await pollClickUp(
+      options(
+        w,
+        fakeFetch([listPage([['1vj37mc', T + 60_000]], true), bulk({ '1vj37mc': ['code review', T + 30_000] })], calls),
+      ),
+    );
+    expect(passed.ok).toBe(true);
+
+    for (const result of [failed, passed]) expect(JSON.stringify(result)).not.toContain(TOKEN);
+    for (const call of [...failedCalls, ...calls]) expect(call.url).not.toContain(TOKEN);
+    expect(readFileSync(pollCursorFile(w.stateRoot, IDENTITY, TEAM), 'utf8')).not.toContain(TOKEN);
+    for (const name of inbox(w)) {
+      expect(readFileSync(join(queuePaths(w.stateRoot, IDENTITY).inbox, name), 'utf8')).not.toContain(TOKEN);
+    }
+  });
+});
