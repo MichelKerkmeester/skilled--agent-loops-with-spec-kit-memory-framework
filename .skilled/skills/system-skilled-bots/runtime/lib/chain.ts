@@ -13,14 +13,15 @@
 // This module starts and queues nothing: the drain is the only actor, and a
 // bot run never reaches the queue.
 
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { lstatSync, readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
 
 import { digestOf } from './approval.js';
 import { BOT_ID_PATTERN } from './definition.js';
 import { identityStatePaths, isSafeSegment, writeStateFile } from './state-root.js';
-import { listWorkflowFiles, readWorkflow, WORKFLOW_FILE_SUFFIX } from './workflow.js';
+import { listWorkflowFiles, parseWorkflow, workflowIdOf, WORKFLOW_FILE_SUFFIX } from './workflow.js';
 
+import type { Result } from './repo-config.js';
 import type { Workflow, WorkflowStep } from './workflow.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -71,6 +72,12 @@ export interface ChainPlanInput {
   progress: Pick<ChainProgress, 'started' | 'completed'>;
 }
 
+/** One workflow file read once, with the digest of the bytes it was parsed from. */
+export interface WorkflowRead {
+  workflow: Workflow;
+  digest: string;
+}
+
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -95,18 +102,30 @@ export function workflowFilePath(checkoutRoot: string, workflowId: string): stri
 }
 
 /**
- * The digest of a workflow file, the value an approval is compared against.
+ * Read one workflow file once and return the parsed workflow beside the
+ * digest of those same bytes, so a plan never rests on bytes nobody hashed.
+ * A link or a file that is not a regular file is refused, as the workflow
+ * reader refuses it, because a link could point anywhere.
  *
  * @param path - The workflow file.
- * @returns `sha256:` and the hex hash of its bytes, or null when the read throws
- * so a missing or unreadable file plans nothing.
+ * @returns The workflow and its digest, or the workflow reader's refusal.
  */
-export function workflowFileDigest(path: string): string | null {
+export function readWorkflowWithDigest(path: string): Result<WorkflowRead> {
+  let bytes: Buffer;
   try {
-    return digestOf(readFileSync(path));
-  } catch {
-    return null;
+    const stat = lstatSync(path);
+    if (stat.isSymbolicLink()) return { ok: false, reason: 'file-invalid', detail: 'symlink' };
+    if (!stat.isFile()) return { ok: false, reason: 'file-invalid', detail: 'not a regular file' };
+    bytes = readFileSync(path);
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    return { ok: false, reason: 'file-invalid', detail: code ?? 'unreadable' };
   }
+  const id = workflowIdOf(basename(path));
+  if (id === null) return { ok: false, reason: 'file-invalid', detail: `expected a name ending in ${WORKFLOW_FILE_SUFFIX}` };
+  const parsed = parseWorkflow(bytes.toString('utf8'), id);
+  if (!parsed.ok) return parsed;
+  return { ok: true, value: { workflow: parsed.value, digest: digestOf(bytes) } };
 }
 
 /**
@@ -159,15 +178,15 @@ export function chainStartStep(workflow: Workflow): WorkflowStep | null {
  *
  * @param checkoutRoot - The checkout to read.
  * @param botId - The bot whose completion is being followed.
- * @returns The workflows, in the order the lister names their files.
+ * @returns Each workflow with the digest of the bytes it was parsed from, in the order the lister names their files.
  */
-export function workflowsStartedBy(checkoutRoot: string, botId: string): Workflow[] {
+export function workflowsStartedBy(checkoutRoot: string, botId: string): WorkflowRead[] {
   const botsDir = join(checkoutRoot, 'bots');
-  const started: Workflow[] = [];
+  const started: WorkflowRead[] = [];
   for (const name of listWorkflowFiles(botsDir)) {
-    const parsed = readWorkflow(join(botsDir, name));
-    if (!parsed.ok) continue;
-    if (chainStartStep(parsed.value)?.bot === botId) started.push(parsed.value);
+    const read = readWorkflowWithDigest(join(botsDir, name));
+    if (!read.ok) continue;
+    if (chainStartStep(read.value.workflow)?.bot === botId) started.push(read.value);
   }
   return started;
 }

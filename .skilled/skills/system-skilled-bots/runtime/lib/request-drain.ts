@@ -31,7 +31,7 @@
 // environment from the installer's `jobEnv` as `resolveEnv`, so it drains the
 // inbox the job watches.
 
-import { CHAIN_SOURCE, chainKey, chainStartStep, parseChainKey, planChain, readChainProgress, workflowFileDigest, workflowFilePath, workflowsStartedBy, writeChainProgress } from './chain.js';
+import { CHAIN_SOURCE, chainKey, chainStartStep, parseChainKey, planChain, readChainProgress, readWorkflowWithDigest, workflowFilePath, workflowsStartedBy, writeChainProgress } from './chain.js';
 import {
   atRetryBound,
   claimRequest,
@@ -54,14 +54,12 @@ import { readNeedsYouItem } from './needs-you.js';
 import { buildRequest } from './request-record.js';
 import { RESULT_EVENT_UNRECORDED, setRunWorkflow } from './run-record.js';
 import { resolveBotContext, runBot as defaultRunBot } from './runner.js';
-import { readWorkflow } from './workflow.js';
 
-import type { ChainProgress } from './chain.js';
+import type { ChainProgress, WorkflowRead } from './chain.js';
 import type { ConversationMessage } from './conversation.js';
 import type { Result } from './repo-config.js';
 import type { QueuedRequest } from './request-record.js';
 import type { RunBotInput, RunOutcome } from './runner.js';
-import type { Workflow } from './workflow.js';
 
 // ───────────────────────────────────────────────────────────────────
 // 1. TYPES & CONSTANTS
@@ -244,21 +242,21 @@ export interface ChainContext {
 
 /**
  * Queue the steps of one chain run that are ready, and record each as started. Nothing is queued and no progress
- * is written when the workflow was never approved or its file changed since.
+ * is written when the workflow was never approved or its file changed since. The digest a plan compares against the
+ * approval is the one of the same read the workflow was parsed from, so no file is read twice.
  *
  * @returns The ids of the requests this call queued.
  */
-function queueReadySteps(context: ChainContext, workflow: Workflow, progress: ChainProgress): string[] {
-  const fileDigest = workflowFileDigest(workflowFilePath(context.checkoutRoot, workflow.id));
-  const plan = planChain({ workflow, fileDigest, approvedDigest: context.approvedDigest(workflow.id), progress });
+function queueReadySteps(context: ChainContext, read: WorkflowRead, progress: ChainProgress): string[] {
+  const plan = planChain({ workflow: read.workflow, fileDigest: read.digest, approvedDigest: context.approvedDigest(read.workflow.id), progress });
   if (!plan.ok) return [];
   const queued: string[] = [];
   for (const step of plan.ready) {
     const built = buildRequest({
       workflowId: step.bot,
       source: CHAIN_SOURCE,
-      key: chainKey(workflow.id, progress.chainRunId, step.id),
-      origin: `workflow:${workflow.id}`,
+      key: chainKey(read.workflow.id, progress.chainRunId, step.id),
+      origin: `workflow:${read.workflow.id}`,
       target: { identity: context.identity, path: context.checkoutRoot },
     });
     if (!built.ok) continue;
@@ -286,18 +284,18 @@ export function followChain(context: ChainContext, request: QueuedRequest, runId
       if (link === null) return [];
       const progress = readChainProgress(context.stateRoot, context.identity, link.workflowId, link.chainRunId);
       if (progress === null || progress.workflowId !== link.workflowId) return [];
-      const workflow = readWorkflow(workflowFilePath(context.checkoutRoot, link.workflowId));
-      if (!workflow.ok) return [];
+      const read = readWorkflowWithDigest(workflowFilePath(context.checkoutRoot, link.workflowId));
+      if (!read.ok) return [];
       if (!progress.completed.includes(link.stepId)) progress.completed.push(link.stepId);
-      return queueReadySteps(context, workflow.value, progress);
+      return queueReadySteps(context, read.value, progress);
     }
     if (request.kind !== 'run' || request.source === CHAT_SOURCE) return [];
     const queued: string[] = [];
-    for (const workflow of workflowsStartedBy(context.checkoutRoot, request.workflowId)) {
-      const start = chainStartStep(workflow);
+    for (const read of workflowsStartedBy(context.checkoutRoot, request.workflowId)) {
+      const start = chainStartStep(read.workflow);
       if (start === null) continue;
-      const progress: ChainProgress = { schemaVersion: 1, workflowId: workflow.id, chainRunId: runId, started: [start.id], completed: [start.id] };
-      queued.push(...queueReadySteps(context, workflow, progress));
+      const progress: ChainProgress = { schemaVersion: 1, workflowId: read.workflow.id, chainRunId: runId, started: [start.id], completed: [start.id] };
+      queued.push(...queueReadySteps(context, read, progress));
     }
     return queued;
   } catch {

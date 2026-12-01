@@ -5,13 +5,13 @@
 // The drain follows an approved workflow chain step by step, under its hash, its step cap and no re-entry, and a bot run still cannot reach the queue.
 //
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { digestOf } from '../lib/approval.js';
-import { CHAIN_STEP_CAP, chainKey, planChain, readChainProgress } from '../lib/chain.js';
+import { CHAIN_STEP_CAP, chainKey, planChain, readChainProgress, readWorkflowWithDigest } from '../lib/chain.js';
 import { followChain } from '../lib/request-drain.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { buildRequest } from '../lib/request-record.js';
@@ -236,6 +236,19 @@ describe('WF-10 drift', () => {
     if (!drained.ok) throw new Error(drained.reason);
 
     expect(chainRequests(world)).toEqual([]);
+  });
+
+  it('hashes the bytes it parsed and refuses a linked workflow file', () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'pair', PAIR);
+    const read = readWorkflowWithDigest(path);
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.digest).toBe(digestOf(readFileSync(path)));
+    expect(read.value.workflow.steps.map((step) => step.id)).toEqual(['one', 'two']);
+
+    const linked = join(world.checkoutRoot, 'bots', 'linked.workflow.yaml');
+    symlinkSync(path, linked);
+    expect(readWorkflowWithDigest(linked)).toEqual({ ok: false, reason: 'file-invalid', detail: 'symlink' });
   });
 });
 
