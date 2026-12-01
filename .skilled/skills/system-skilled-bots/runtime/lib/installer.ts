@@ -883,13 +883,13 @@ function intakePortHolder(stateRoot: string, identity: string, botId: string, po
     }
     for (const file of files) {
       if (!file.startsWith('intake.') || !file.endsWith('.json')) continue;
-      let record: InstallRecord;
+      let record: InstallRecord | null;
       try {
-        record = JSON.parse(readFileSync(join(installs, file), 'utf8')) as InstallRecord;
+        record = JSON.parse(readFileSync(join(installs, file), 'utf8')) as InstallRecord | null;
       } catch {
         continue;
       }
-      if (record.agent !== 'intake' || typeof record.botId !== 'string' || typeof record.identity !== 'string') continue;
+      if (record === null || typeof record !== 'object' || record.agent !== 'intake' || typeof record.botId !== 'string' || typeof record.identity !== 'string') continue;
       if (identityKey(record.identity) === identityKey(identity) && record.botId === botId) continue;
       const held = typeof record.port === 'number' ? record.port : DEFAULT_INTAKE_PORT;
       if (held === port) return `${record.identity} ${record.botId}`;

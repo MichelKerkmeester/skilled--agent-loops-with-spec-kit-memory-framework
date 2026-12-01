@@ -684,6 +684,12 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
     expect(other.reason).toBe('intake-port-taken');
     expect(other.detail).toContain('other/repo intake:github');
 
+    // A record that does not read as an object is skipped, never thrown on.
+    const blank = installFile(w.stateRoot, 'other/repo', 'intake.linear');
+    writeFileSync(blank, 'null');
+    const past = installSchedule({ ...w.input('intake:linear'), port: 47905 });
+    if (!past.ok) throw new Error(`${past.reason}: ${past.detail ?? ''}`);
+
     // A job never clashes with itself, so a reinstall on its own port is fine.
     const again = installSchedule({ ...w.input('intake:clickup'), port: 47903 });
     if (!again.ok) throw new Error(`${again.reason}: ${again.detail ?? ''}`);
