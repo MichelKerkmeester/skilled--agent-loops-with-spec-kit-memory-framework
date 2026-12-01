@@ -82,8 +82,8 @@ const USAGE = [
   '  skill propose <run-id> [--name <skill-name>]',
   '                 write a draft SKILL.md and a proposal.json from one finished run',
   '                 into the state root and raise one review item to answer with',
-  '                 confirm or reject; --name defaults to the run\'s bot id, and you',
-  '                 move a confirmed draft into .skilled/skills/<name>/ yourself',
+  '                 confirm or reject; --name defaults to the run\'s bot id, and a',
+  '                 confirm installs the draft as .skilled/skills/<name>/SKILL.md',
   '  chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]',
   '                 talk to a bot: each message is one run, and its reply is the next',
   '                 line of the conversation file. With neither option it opens a loop',
@@ -827,6 +827,9 @@ function answerVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
   // A review item settles in place and queues no resume, so it reports the kind that settled it.
   if (status === 'reviewed') {
     process.stdout.write(`bots: item ${itemId} answered; ${result.value.kind ?? 'decision'} review recorded\n`);
+    // A confirmed skill proposal lands as a skill, so the line names the file the loader now reads.
+    const skill = result.value.installedSkill;
+    if (skill !== undefined) process.stdout.write(`bots: skill ${skill.name} ${skill.status} at ${skill.path}\n`);
     return 0;
   }
   const sent = status === 'duplicate' ? 'duplicate: already queued' : 'enqueued';

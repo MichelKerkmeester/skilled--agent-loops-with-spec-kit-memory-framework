@@ -1001,6 +1001,29 @@ describe('IO-29 a confirmed skill proposal lands as a skill', () => {
     expect(readFileSync(target).equals(draft)).toBe(true);
   }, 60_000);
 
+  it('names the installed skill on bots answer, and the same confirm again names it unchanged', () => {
+    const world = botWorld();
+    const { runId } = skillProposal(world);
+    const target = join(world.skilledTree, '.skilled', 'skills', 'report', 'SKILL.md');
+
+    const answered = runCli(world, ['answer', runId, 'confirm']);
+    expect(answered.status).toBe(0);
+    expect(answered.stdout).toBe(`bots: item ${runId} answered; skill-proposal review recorded\nbots: skill report installed at ${target}\n`);
+    const again = runCli(world, ['answer', runId, 'confirm']);
+    expect(again.status).toBe(0);
+    expect(again.stdout).toBe(`bots: item ${runId} answered; skill-proposal review recorded\nbots: skill report unchanged at ${target}\n`);
+
+    const rejected = skillProposal(world, 'notes');
+    const refused = runCli(world, ['answer', rejected.runId, 'reject']);
+    expect(refused.status).toBe(0);
+    expect(refused.stdout).toBe(`bots: item ${rejected.runId} answered; skill-proposal review recorded\n`);
+
+    // The usage says what a confirm now does, so nobody moves the draft by hand.
+    const usage = runCli(world, ['--help']).stdout;
+    expect(usage).toContain('confirm installs the draft as .skilled/skills/<name>/SKILL.md');
+    expect(usage).not.toContain('yourself');
+  }, 60_000);
+
   it('installs nothing on reject', () => {
     const world = botWorld();
     const { runId, actor } = skillProposal(world);
