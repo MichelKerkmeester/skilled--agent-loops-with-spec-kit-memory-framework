@@ -27,7 +27,7 @@ import { BOT_UNKNOWN_REPLY as SLACK_BOT_UNKNOWN_REPLY, createSlackTransport } fr
 import { BOT_UNKNOWN_REPLY as TELEGRAM_BOT_UNKNOWN_REPLY, createTelegramTransport, TELEGRAM_CONFLICT_RETRY_MS } from '../lib/channel-telegram.js';
 import { BOT_UNKNOWN_REPLY as TERMINAL_BOT_UNKNOWN_REPLY, createTerminalTransport } from '../lib/channel-terminal.js';
 import { BOT_UNKNOWN_REPLY as WHATSAPP_BOT_UNKNOWN_REPLY, createWhatsAppTransport } from '../lib/channel-whatsapp.js';
-import { acquireListenLease, listenLeaseFile, readSeenRecord, redactToken, releaseListenLease, REPLIES, RUN_RECEIPT_REPLY } from '../lib/channel.js';
+import { acquireListenLease, listenLeaseFile, readLastInbound, readSeenRecord, recordLastInbound, redactToken, releaseListenLease, REPLIES, RUN_RECEIPT_REPLY } from '../lib/channel.js';
 import { appendMessage, conversationFile, CONVERSATION_LABEL, humanMessage, readConversation, TRANSCRIPT_MAX_MESSAGES } from '../lib/conversation.js';
 import { listNeedsYouItems, readNeedsYouItem } from '../lib/needs-you.js';
 import { queuePaths } from '../lib/request-queue.js';
@@ -2708,6 +2708,9 @@ describe('transport whatsapp', () => {
 
     // ─── the Graph send ───
 
+    // The fixture's messages are older than the window, so the chat writes again before the send.
+    recordLastInbound(world.stateRoot, IDENTITY, 'whatsapp', WHATSAPP_SENDER, new Date());
+
     const long = await transport.send({
       kind: 'text',
       idempotencyKey: 'wa-long',
@@ -2929,5 +2932,81 @@ describe('transport whatsapp', () => {
     expect(missingCode).toBe(4);
     expect(missingErr.text()).toContain('secret-unknown');
     expect(missingErr.text()).not.toContain('listening on');
+  }, 120_000);
+});
+
+describe('IO-28 the WhatsApp window refuses a send outside 24 hours', () => {
+  it('records the last inbound instant of a chat from the webhook', async () => {
+    const world = botWorld();
+    storeWhatsAppSecrets(world.stateRoot, IDENTITY);
+
+    const transport = whatsappTransport(world, recordedFetch({}));
+    const { base, done } = await listening(transport);
+
+    const body = rawFixture('whatsapp-webhook-text.json');
+    expect((await post(base, body, signed(body))).status).toBe(200);
+
+    expect(readLastInbound(world.stateRoot, IDENTITY, 'whatsapp', WHATSAPP_SENDER)).toBe(
+      new Date(1764104705 * 1000).toISOString(),
+    );
+
+    await transport.stop();
+    await done;
+  }, 120_000);
+
+  it('fails a send 25 hours after the last inbound with no fetch call', async () => {
+    const world = botWorld();
+    storeWhatsAppSecrets(world.stateRoot, IDENTITY);
+
+    const now = new Date('2026-11-28T12:00:00.000Z');
+    recordLastInbound(world.stateRoot, IDENTITY, 'whatsapp', WHATSAPP_SENDER, new Date(now.getTime() - 25 * 60 * 60 * 1000));
+
+    const enqueued = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      key: 'send-io28closed',
+      channel: 'whatsapp',
+      conversationId: WHATSAPP_SENDER,
+      text: 'Is the window open?',
+      now,
+    });
+    expect(enqueued.ok).toBe(true);
+
+    const wire = recordedFetch({ messages: { body: fixture('whatsapp-send-message.json') } });
+    const transport = whatsappTransport(world, wire, { now: () => now });
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { whatsapp: transport }, now });
+
+    const entry = entryOf(world, 'send-io28closed');
+    expect(entry.state).toBe('failed');
+    expect(entry.error?.kind).toBe('whatsapp-window-closed');
+    expect(entry.error?.retryable).toBe(false);
+    expect(entry.error?.sentBeforeError).toBe(false);
+    expect(wire.calls).toHaveLength(0);
+  }, 120_000);
+
+  it('sends inside the window', async () => {
+    const world = botWorld();
+    storeWhatsAppSecrets(world.stateRoot, IDENTITY);
+
+    const now = new Date('2026-11-28T12:00:00.000Z');
+    recordLastInbound(world.stateRoot, IDENTITY, 'whatsapp', WHATSAPP_SENDER, new Date(now.getTime() - 60 * 60 * 1000));
+
+    const enqueued = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      key: 'send-io28open',
+      channel: 'whatsapp',
+      conversationId: WHATSAPP_SENDER,
+      text: 'Is the window open?',
+      now,
+    });
+    expect(enqueued.ok).toBe(true);
+
+    const wire = recordedFetch({ messages: { body: fixture('whatsapp-send-message.json') } });
+    const transport = whatsappTransport(world, wire, { now: () => now });
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { whatsapp: transport }, now });
+
+    expect(entryOf(world, 'send-io28open').state).toBe('delivered');
+    expect(wire.calls).toHaveLength(1);
   }, 120_000);
 });

@@ -85,7 +85,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 ## Phase 2: Implementation
 
 - [x] T001 [W1] `channel.ts` and `channel-queue.ts` shared shapes for all three rows (IO-28, IO-27, IO-38), in `$RT/lib/channel.ts` and `$RT/lib/channel-queue.ts`. Verify: `cd $RT && npm run typecheck` exits 0.
-- [ ] T002 [W2] [P] `channel-whatsapp.ts` (IO-28), in `$RT/lib/channel-whatsapp.ts`. Verify: REQ-001 `vt channel-transports.vitest.ts IO-28` prints `1`.
+- [x] T002 [W2] [P] `channel-whatsapp.ts` (IO-28), in `$RT/lib/channel-whatsapp.ts`. Verify: REQ-001 `vt channel-transports.vitest.ts IO-28` prints `1`.
 - [ ] T003 [W2] [P] `channel-slack.ts`, two briefs (IO-27, IO-38), in `$RT/lib/channel-slack.ts`. Verify: REQ-003 `vt channel-transports.vitest.ts IO-27` prints `1` and REQ-004 `vt channel-transports.vitest.ts IO-38` prints `1`.
 - [ ] T004 [W2] [P] `channel-telegram.ts` and `channel-approval.ts` (IO-27), in `$RT/lib/channel-telegram.ts` and `$RT/lib/channel-approval.ts`. Verify: REQ-005 `vt channel-transports.vitest.ts "IO-27 telegram"` prints `1`.
 - [ ] T005 [W3] [P] `bots.cjs` and the `cli-channel` test (IO-28), in `$B` and `$RT/tests/cli-channel.vitest.ts`. Verify: REQ-002 `vt cli-channel.vitest.ts IO-28` prints `1`.

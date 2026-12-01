@@ -205,7 +205,7 @@
     ],
     "causal_summary": "An operator cannot see the WhatsApp customer service window per linked chat, so a send outside it fails without a named refusal",
     "created_at": "2026-11-29T18:41:06Z",
-    "last_save_at": "2026-12-01T01:56:56.426Z",
+    "last_save_at": "2026-12-01T02:00:32.212Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,12 +216,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3f9797ac6006940ae834e0e13c9fa10ca487f4c343f85408e6acf276042b4c83",
+    "source_fingerprint": "sha256:d320b9b491b03b770688cf2e7f4b759825fdf2ce5967347cc58b0186c147ad8b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "05425f60a904fc467e34b747b57af639687f0fb1e2f98ac0d3045b533e12cd8c",
       "plan.md": "a2ead6a185ab4b625467297cb9d422aa7860a325739eb247d504bdab22fe1875",
-      "tasks.md": "e87d4cc9feaffb0d8ecf2e4eaa280634affdfbbd3d62074045449a144d4b33d6",
+      "tasks.md": "d4ccd6d24639c6f7aad27fd1703d900d1bf1d56449ab5fb59bfa17f32d9c77e5",
       "implementation-summary.md": "350fc82cd69d5e9ce7f649ee325cd89dc6239d94d28d4da547c47913e43c7b6f"
     },
     "last_active_at": null
