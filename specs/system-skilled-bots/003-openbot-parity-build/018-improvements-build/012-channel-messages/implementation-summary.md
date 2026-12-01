@@ -69,6 +69,10 @@ WhatsApp knows its window, an answered prompt says so in place, and one Slack th
 
 Not delivered yet. Z4 fills this section after the build.
 
+Base: 384f58ee72311c20d31817b734388c1efbc9a53f
+
+At open on that base, 018.017, 018.007 and 018.008 had merged, and both Measured Behavior checks still showed the gap: `rg -c -e thread_ts -e "chat\.update" $RT/lib` found nothing with exit 1, and `rg -c 'edit: false' $RT/lib/channel.ts` printed `5`. T000 to T004 run at open. T005, T006, Z1 and Z5 are parked until the surface set reaches this unit, which takes the merges of 018.018, 018.009, 018.010 and 018.011 ahead of it in the surface order, or a pass the parallel rules allow.
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
