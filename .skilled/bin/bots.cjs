@@ -1204,11 +1204,13 @@ const CHANNEL_TRANSPORTS = Object.freeze({});
 
 // The transports bots channel listen can run, keyed by channel name: the runtime module and the
 // factory it exports. Each later transport adds one row. A row marked announces prints its own ready
-// line once it has bound its port, so listen prints none for it.
+// line once it has bound its port, so listen prints none for it. A row marked private prints its ready
+// line without the probed name, because that name is the account's phone number and the job writes
+// this line to its log.
 const LISTEN_TRANSPORTS = Object.freeze({
   telegram: Object.freeze({ module: 'channel-telegram', create: 'createTelegramTransport' }),
   slack: Object.freeze({ module: 'channel-slack', create: 'createSlackTransport' }),
-  signal: Object.freeze({ module: 'channel-signal', create: 'createSignalTransport' }),
+  signal: Object.freeze({ module: 'channel-signal', create: 'createSignalTransport', private: true }),
   whatsapp: Object.freeze({ module: 'channel-whatsapp', create: 'createWhatsAppTransport', announces: true }),
   terminal: Object.freeze({ module: 'channel-terminal', create: 'createTerminalTransport' }),
 });
@@ -1542,7 +1544,7 @@ async function listenVerb(rt, ctx, io) {
     if (name !== 'terminal') {
       const probe = await transport.probe();
       if (probe.ok) {
-        if (row.announces !== true) io.stderr.write(`bots: ${name} ready as ${probe.name}\n`);
+        if (row.announces !== true) io.stderr.write(row.private === true ? `bots: ${name} ready\n` : `bots: ${name} ready as ${probe.name}\n`);
       } else if (probe.kind === 'secret') {
         const detail = probe.detail === undefined ? '' : `: ${probe.detail}`;
         io.stderr.write(`bots: ${probe.reason}${detail}\n`);
