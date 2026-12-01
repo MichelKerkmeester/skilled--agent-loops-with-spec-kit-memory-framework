@@ -991,4 +991,31 @@ describe('CS-10 remove reverses what setup did', () => {
     expect(removal[0].some((command) => command.includes('brew'))).toBe(false);
     expect(found.runs.filter((argv) => argv.some((arg) => arg.includes('uninstall')))).toEqual([]);
   });
+
+  it('runs brew uninstall signal-cli after its own yes', async () => {
+    const world = setupWorld('signal');
+    writeFakeTool(world, 'brew');
+    // A real install leaves the tool on PATH, so the fake run puts one there for the step that follows.
+    world.options.host.run = (argv) => {
+      world.runs.push(argv);
+      writeFakeTool(world, 'signal-cli');
+      return { status: 0, stdout: '', stderr: '' };
+    };
+    world.answers.confirm = [true];
+    world.answers.secrets = [];
+
+    expect(await setupChannel(world.options)).toMatchObject({ kind: 'waiting', step: 'secret:signal' });
+
+    world.answers.secrets = ['+15550000000'];
+    world.answers.confirm = [true, true, true];
+    world.replies = { '/api/v1/check': { status: 200, body: {} } };
+    pairOnFirstPoll(world, '+15551110000');
+
+    expect(await setupChannel(world.options)).toEqual({ kind: 'done' });
+
+    world.answers.confirm = [true, true];
+
+    expect(await removeChannel(world.options)).toEqual({ kind: 'done' });
+    expect(world.runs.at(-1)).toEqual([join(world.binDir, 'brew'), 'uninstall', 'signal-cli']);
+  });
 });
