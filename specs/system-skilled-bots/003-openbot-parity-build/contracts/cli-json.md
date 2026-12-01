@@ -33,6 +33,7 @@ D2 in `decisions.md` records this rule as taken for the verbs outside the screen
 | `bots inbox --json [--all]` | `items` | `{"version": 1, "items": []}` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "Sample"] | screen contract section 6 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "6. `bots inbox --json`"] | 001 |
 | `bots routines --json` | `routines` | `{"version": 1, "routines": []}` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "Sample"] | screen contract section 7 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, section "7. `bots routines --json`"] | 002 |
 | `bots chat <id> --transcript --json` | `messages` | `{"version": 1, "conversationId": "<id>", "messages": []}` | section 3.1 below | 010 |
+| `bots chat <id> --list --json` | `conversations` | `{"version": 1, "botId": "<id>", "conversations": []}` | section 3.7 below | 018.009 |
 | `bots remember --list [--bot <id>] --json` | `entries` | `{"version": 1, "botId": null, "path": "<path>", "entries": [], "entryCount": 0, "byteCount": 0, "skippedLines": 0}` | section 3.2 below | 005 |
 | `bots channel list --json` | `channels` | `{"version": 1, "channels": [], "notApprover": []}` | section 3.3 below | 011 |
 | `bots workflow check --json` | `findings` | `{"version": 1, "findings": []}` | section 3.4 below | 018.006 |
@@ -156,6 +157,27 @@ Every step of one channel in step order, each one read live from this machine an
 
 The exit is 0 when every step is `done` or `skipped` and 1 otherwise, and the document is printed on stdout at both. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:401-403] The text form drops the document and prints one line per step, `<id> <state>`, followed by `: <detail>` on a step that has one. [SOURCE: .skilled/bin/bots.cjs:1810-1814]
 
+### 3.7 `bots chat <id> --list --json`
+
+Every conversation that holds at least one message of the bot, newest first by the time of its newest message and ties by name. A conversation belongs to the identity rather than to one bot, so the list is the files that hold one of the bot's messages. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/conversation.ts, listConversations] [SOURCE: .skilled/bin/bots.cjs, listVerb]
+
+| Key | Type | Null | Format |
+|-----|------|------|--------|
+| `version` | integer | no | `1` |
+| `botId` | string | no | the bot the verb listed |
+| `conversations` | array | no | newest first, ties by name. Each entry is `{conversationId, lastMessageAt}` |
+
+One entry of `conversations`:
+
+| Key | Type | Null | Format |
+|-----|------|------|--------|
+| `conversationId` | string | no | the conversation's name, the value `--conversation` takes |
+| `lastMessageAt` | string | no | ISO 8601 UTC with milliseconds, the time of the conversation's newest message |
+
+A bot with no conversation prints the empty shape and creates nothing. The read stays open inside a bot run, and the screen reads it for its conversation picker. [SOURCE: .skilled/crates/bots-tui/src/cli.rs, chat_list_argv]
+
+Golden: none. The shape is pinned by `tests/cli-chat.vitest.ts` and the crate fixture `tests/fixtures/payloads/chat-list.json`.
+
 ## 4. FOUR VOCABULARIES UNDER ONE KEY NAME
 
 `state` means four different things across the payloads. A reader resolves it by the payload and never by the value alone.
@@ -189,7 +211,7 @@ Samples, one per line as the CLI writes them:
 {"version":1,"reason":"config-invalid","class":null,"detail":"not valid JSON"}
 ```
 
-The verbs that write it are `status`, `activity`, `routines`, `inbox`, `channel list`, `remember --list`, `chat --transcript` and `channel setup --check`, each under `--json`. `status` and `activity` also write it when their index does not read, with exit 1. Every other refusal exits 4.
+The verbs that write it are `status`, `activity`, `routines`, `inbox`, `channel list`, `remember --list`, `chat --transcript`, `chat --list` and `channel setup --check`, each under `--json`. `status` and `activity` also write it when their index does not read, with exit 1. Every other refusal exits 4.
 
 `workflow check` writes it under `--json` when the checker cannot finish, with the checker's own id as `reason`, `class` `null`, the checker's message as `detail` and exit 2.
 

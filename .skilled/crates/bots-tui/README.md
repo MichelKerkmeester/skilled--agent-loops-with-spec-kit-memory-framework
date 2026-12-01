@@ -123,33 +123,47 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 |---|---|---|
 | Main screen and inbox | `Alt+1` to `Alt+4` | Pick the Activity, Inbox, Routines or Chat tab |
 | Main screen and inbox | `[` and `]` | Cycle tabs, the fallback where Alt does not reach the terminal, such as macOS Terminal |
-| Main screen and inbox | `Ctrl+P` or `?` | Open the command palette |
-| Main screen and inbox | `Ctrl+C` | Exit |
-| Main screen and inbox | `Ctrl+D` | Exit |
+| Main screen and inbox | `Ctrl+P` or `/` | Open the command menu |
+| Main screen and inbox | `?` | Open the key help panel |
+| Main screen and inbox | `r` | Read the visible tab again at once |
+| Main screen and inbox | `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint |
+| Main screen and inbox | `Ctrl+L` | Repaint the whole screen |
+| Main screen and inbox | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
 | Chat tab | `Up` and `Down` | Scroll the transcript one line |
 | Chat tab | `PgUp` and `PgDn` | Scroll the transcript one window |
 | Chat tab | `Enter` | Start typing a message to the chosen bot |
 | Chat tab | `b` | Open the bot picker |
 | Chat, typing | Any printable character | Add it to the message |
 | Chat, typing | `Enter` | Send the message, unless a send is already out |
-| Chat, typing | `Up` and `Down` | Recall an earlier sent line, or go back to the draft |
-| Chat, typing | `Backspace` | Delete the last character |
+| Chat, typing | `Left` and `Right` | Move the caret one character |
+| Chat, typing | `Home` and `End` | Move the caret to the start or the end of its line |
+| Chat, typing | `Up` and `Down` | Move the caret between draft rows, and recall a sent line from the first or the last row |
+| Chat, typing | `Ctrl+J` | Add a line feed |
+| Chat, typing | `Ctrl+U` | Clear the draft and keep it as the newest history line |
+| Chat, typing | `Backspace` | Delete the character before the caret |
 | Chat, typing | `Esc` or `Ctrl+C` | Leave typing and keep the draft |
 | Chat, typing | `Ctrl+D` | Exit |
-| Chat, bot picker | `Up` and `Down` | Select the bot above or below |
-| Chat, bot picker | `Enter` | Choose the bot and read its conversation |
+| Chat, bot picker | `Up` and `Down` | Select the bot above or below, and the conversations listed under the chosen bot |
+| Chat, bot picker | `Enter` | Choose the bot and read its conversation, or read the conversation under the cursor by name |
 | Chat, bot picker | `Esc` or `Ctrl+C` | Close the picker and keep the bot chosen before |
 | Chat, bot picker | `Ctrl+D` | Exit |
 | A list | `Up` and `Down` | Select the row above or below |
+| A list | `j` and `k` | Select the row below or above |
 | A list | `PgUp` and `PgDn` | Page up or down |
-| A list | `Enter` | Open the selected item, on the inbox tab |
-| Command palette | `Up` and `Down` | Select the entry above or below |
-| Command palette | Any printable character | Filter the list |
-| Command palette | `Backspace` | Delete the last filter character |
-| Command palette | `Enter` | Run the selected entry |
-| Command palette | `Esc` | Close the palette |
-| Command palette | `Ctrl+C` | Close the palette |
-| Command palette | `Ctrl+D` | Exit |
+| A list | `Enter` | Open the selected item on the inbox tab, the bot's open prompt from a needs-you Activity row and a routine's last run on Activity from Routines |
+| Command menu | `Up` and `Down` | Select the entry above or below |
+| Command menu | Any printable character | Filter the commands, those whose name or a detail word starts with the text first |
+| Command menu | `Backspace` | Delete the last filter character |
+| Command menu | `Enter` | Run a read command at once, and draw a confirm line for `run`, `pause`, `resume`, `enable` and `disable` |
+| Command menu | `Enter` or `y`, on the confirm line | Send the confirmed verb, only while its line is shown whole |
+| Command menu | `Esc`, on the confirm line | Go back to the list, sending nothing |
+| Command menu | `Esc` | Close the menu |
+| Command menu | `Ctrl+C` | Close the menu |
+| Command menu | `Ctrl+D` | Exit |
+| Help panel | `Up` and `Down` | Scroll one row |
+| Help panel | `PgUp` and `PgDn` | Page by the panel's own height |
+| Help panel | `?` or `Esc` | Close the panel |
+| Help panel | `Ctrl+C` | Close the panel |
 | Answer overlay | `Up` and `Down` | Move the cursor one row |
 | Answer overlay | `y` | Approve once |
 | Answer overlay | `n` | Deny |
@@ -159,13 +173,15 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Answer overlay | `PgUp` and `PgDn` | Page the view by its own height |
 | Answer overlay | Any printable character, while typing | Add it to the typed answer |
 | Answer overlay | `Enter`, while typing | Send the typed answer |
-| Answer overlay | `Backspace`, while typing | Delete the last character |
+| Answer overlay | `Left` and `Right`, while typing | Move the caret in the typed answer |
+| Answer overlay | `Home` and `End`, while typing | Move the caret to the start or the end of its line |
+| Answer overlay | `Backspace`, while typing | Delete the character before the caret |
 | Answer overlay | `Esc` | Close the overlay |
 | Answer overlay | `Ctrl+C` | Close the overlay |
 | Answer overlay | `Ctrl+D` | Exit |
 | Too-small screen | `Ctrl+D` | Exit |
 
-`[`, `]`, `?` and the tab keys are text while you type, so press `Esc` first to change tabs. A paste is added to the message with each line break as a space and never sends it.
+`[`, `]`, `?`, `/`, `j`, `k`, `r` and the tab keys are text while you type, so press `Esc` first to change tabs. A paste into the message keeps its line feeds and never sends it, while a paste into a typed answer joins its lines with spaces.
 
 ---
 
@@ -174,9 +190,14 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Call | Argv | When | Deadline |
 |---|---|---|---|
 | Read | `bots chat --transcript --json --repo <checkout> -- <bot>` | On opening the tab, on choosing a bot, every 5 seconds while the tab is open and after each send | 10 seconds |
+| List | `bots chat --list --json --repo <checkout> -- <bot>` | On opening the bot picker | 10 seconds |
 | Send | `bots chat --message - --repo <checkout> -- <bot>`, with the line on stdin | `Enter` while typing | None, the bot run's own bound ends it |
 
+With a named conversation chosen, the read and the send add `--conversation <name>`.
+
 The send runs on a chat worker thread of its own, in its own process group with stdout closed, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the transcript again. A send that exits 2 or 4 appended nothing, so the line goes back into the draft and its first stderr line shows in the status row. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
+
+The command menu's five verbs call `bots <verb> --repo <checkout> -- <bot>`. The four flag verbs, `pause`, `resume`, `enable` and `disable`, run on the read worker under a 30-second bound. `run` takes a thread of its own and waits with no deadline, because a bot run lasts as long as its own bound.
 
 ---
 
@@ -199,7 +220,7 @@ The send runs on a chat worker thread of its own, in its own process group with 
 
 | Code | When |
 |---|---|
-| `0` | `Ctrl+C` with no overlay open, `Ctrl+D` or a closed input |
+| `0` | A second `Ctrl+C` or `Ctrl+D`, or a closed input |
 | `1` | A lost thread or a terminal error |
 | `2` | A usage error: an unknown option, or a missing value for `--repo` or `--skilled-tree` |
 | `101` | A panic |
@@ -219,11 +240,11 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/state.rs` | The screen state and the key dispatch |
 | `src/keys.rs` | The key table, its seven contexts and the label each row draws |
 | `src/theme.rs` | The System and Mono palettes and the glyph table |
-| `src/model.rs` | The four payload shapes and the chat transcript |
-| `src/cli.rs` | Runs the bots verbs as child processes, the two chat calls included |
+| `src/model.rs` | The four payload shapes, the chat transcript and the conversation list |
+| `src/cli.rs` | Runs the bots verbs as child processes, the chat calls and the verb writes included |
 | `src/data.rs` | The worker thread that runs every read and the one write, and the chat worker that runs each send |
 | `src/event.rs` | The terminal events and the clock |
-| `src/terminal.rs` | The terminal guard and the signal handling |
+| `src/terminal.rs` | The terminal guard, the signal handling and the suspend |
 | `src/view/` | The frame: banner, header, tabs, panes, footer and overlay |
 
 ---
