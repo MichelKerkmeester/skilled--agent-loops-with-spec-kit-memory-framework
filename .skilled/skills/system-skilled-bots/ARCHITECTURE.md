@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.45.0
+version: 1.0.46.0
 ---
 
 # Architecture: system-skilled-bots
@@ -635,7 +635,7 @@ A channel is a chat network a conversation can travel over. `channel.ts` defines
 - **Listeners.** `bots channel listen <channel>` takes the listen lease, probes the transport, starts it and drains the send queue on a 60-second tick. One listener per channel can hold the lease (`.skilled/bin/bots.cjs:1630`, `.skilled/bin/bots.cjs:1693`, `.skilled/bin/bots.cjs:1677`).
 - **Links.** `bots channel link` prints a one-time code. A chat that sends the code back is linked to an actor, and a limited number of wrong codes locks the chat out (`runtime/lib/channel-link.ts:398`, `runtime/lib/channel-link.ts:605`, `runtime/lib/channel-link.ts:552`).
 - **The roster.** `operators.json` names one owner and its members. `bots channel roster` is the only way to write it (`runtime/lib/channel-link.ts:139`, `runtime/lib/channel-link.ts:54`).
-- **Prompts in a chat.** A parked question sent to a chat is indexed, so a short reply can be matched to the item it answers (`runtime/lib/channel-approval.ts:308`, `runtime/lib/channel-approval.ts:629`).
+- **Prompts in a chat.** A parked question sent to a chat is indexed, so a short reply can be matched to the item it answers (`runtime/lib/channel-approval.ts:308`, `runtime/lib/channel-approval.ts:627`).
 - **The send queue.** Every outbound message is a file with a state: queued, sending, delivered, failed or unknown. A message whose send may have landed is never sent again (`runtime/lib/channel-queue.ts:347`, `runtime/lib/channel-queue.ts:48`).
 
 **The network edge.** Only one side of the system faces the public internet, and it does so through a tunnel `[built: channel-setup]`:
