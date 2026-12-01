@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Phase 11 state: the declared chain, its approval store and the approve verb are built. Review and close-out remain."
+description: "Phase 11 is built, reviewed and closed: every task, both review rounds and every acceptance row."
 trigger_phrases:
   - "declared chain implementation summary"
 importance_tier: "normal"
@@ -10,15 +10,15 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain"
     last_updated_at: "2026-11-29T18:41:06Z"
     last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017 and Depends on have merged"
+    recent_action: "Closed the phase at Z4 after the round one fixes"
+    next_safe_action: "The narrow Opus high re-review, then the coordinator merges the child"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-011-declared-chain"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 011-declared-chain |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-01 |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The drain follows a declared workflow chain once an operator approves the workflow file. `bots workflow approve <workflow-id>` stores the file's sha256 under the state root. After a completed run the drain queues each step whose needs are all complete, with source `chain`, while the file still hashes to the approved digest. One chain run starts at most 8 steps and each step once, and the drain sets the run record's `workflow` group on each run it queued. A bot run cannot approve, queue or drain: every form of the approve verb is refused before the parser, and `bots enqueue --source chain` is a usage error. The review (Z2, Z3) and the close-out (Z4) remain.
+The drain follows a declared workflow chain once an operator approves the workflow file. `bots workflow approve <workflow-id>` stores the file's sha256 under the state root. After a completed run the drain queues each step whose needs are all complete, with source `chain`, while the file still hashes to the approved digest. One chain run starts at most 8 steps and each step once, and the drain sets the run record's `workflow` group on each run it queued. A bot run cannot approve, queue or drain: every form of the approve verb is refused before the parser, and `bots enqueue --source chain` is a usage error. Both review rounds are closed and every acceptance row reads Met.
 
 ### Phase 11: declared-chain
 
@@ -77,6 +77,12 @@ Base: 384f58ee72311c20d31817b734388c1efbc9a53f
 Own-change base: c794be3a0e7482113102506b3b3e514a98461ed2
 
 The unit opened on 2026-12-01 in its own worktree, cut from `system-skilled-bots` at the base above, which already holds 017, 015, 001 to 008. The Measured Behavior checks still showed the gap there: `ls $RT/lib/chain.ts` failed and `rg -c 'workflow approve' $B` printed nothing. `CHILD_REFUSED_VERBS` sits at line 235 now, not 211, with the same ten verbs. Z4 fills the rest of this section after the build.
+
+### Review Rounds
+
+The pre-review ran on Opus 5.5 high. It read the open build at `b93357eca3f` and returned revise with 3 P1 and 7 P2. Each finding landed in its own commit, and each code or test fix carries a test that fails when the fix is reverted or the reviewer's mutant is applied.
+
+Round one ran on Fable 5.2 medium. It read `d2169582655` and returned revise with 1 P1 and 5 P2 and no P0. It killed 24 of 41 mutants. Every trust, bound and concurrency rule it probed held, and all ten pre-review fixes still held. Each finding was fixed in its own commit: r1-1 `b6b6e12ace2`, r1-2 `31e05a708e1`, r1-3 `33d3f877fe0`, r1-4 `2a54aa4b419`, r1-5 `ec93ec4586c` and r1-6 `36dcddf27fa`. `2228128f01b` re-anchored the citations those moved, and each code or test fix was proved by applying the reviewer's mutants. The full record is `evidence/review.md`.
 
 ### Parked Tasks
 
@@ -110,6 +116,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 12 | `bots enqueue --source chain` is a usage error, exit 2, and the approve tests live in `workflow.vitest.ts` | Known limitation 6 left the enqueue refusal to T006, and the brief took it so only the drain writes a chain request. The approve tests went beside the `workflow check` tests because a parallel worker was editing `chain.vitest.ts` at the time. `vt workflow.vitest.ts "WF-10 approve"` prints `1` |
 | 13 | Z1 re-anchored the citations by a line diff and also fixed three citations it did not shift | Each `path:line` citation into `bots.cjs`, `request-drain.ts`, `run-record.ts`, `installer.ts`, `state-root.ts` and `bot-check.cjs` in `ARCHITECTURE.md` and the contracts was mapped from the 010 head through the unchanged blocks of a line diff. 223 of 278 moved, none fell inside a changed block, and a second pass moved none. Three already named a blank line at the 010 head and now name their code. The playbook, the feature catalog and the crate README hold no line citation into these files |
 | 14 | Z1 also edited `skilled-bot-creation/references/bot-definition.md` and the feature catalog's checker page, which the task names only by folder | Both said `needs` drives nothing or omitted the `workflow-chain` lines, which this unit made untrue |
+| 15 | The fix rows in `evidence/review.md` carry the model and effort of the round that raised each finding, as 010's record does, and the orchestrator ran each revert proof | Round one re-read the ten pre-review fixes and found all held, and the r1 fixes are proved by the reviewer's own mutants. The narrow Opus high re-review reads the r1 fixes next |
+| 16 | Before the operator's Vibe-first rule of 2026-12-01 reached this unit, the orchestrator wrote some doc edits by hand: the r1-1 sentence and Known Limitation 7, the r1-6 records rows, the Known Limitation 5 extension, two citation fixes and `evidence/review.md` | The rule arrived during Z4. Every later doc write, this summary's close-out included, went to a Vibe worker |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -148,7 +156,9 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Row tests at the surface hand-off | `vt` printed `1` for `chain.vitest.ts` rows `follows`, `drift`, `bounds`, `bar` and `record` and for `workflow.vitest.ts` row `approve`, and the filtered `-t "^(WF-10) "` run printed `1`. The old `?? (() => null)` default is gone, and putting it back failed the store-backed drift case |
 | Surfaces | Playbook validator `PASS ... scenarios=58 ... violations=0`. `rg -c -F '[planned: declared-chain]'` over `ARCHITECTURE.md` and the map printed nothing |
 | Host safety at the surface hand-off | No file under `~/Library/LaunchAgents` or the real state root is newer than this phase's first brief, and no `chains` or `approvals/workflows` folder exists under the real state root |
-| Goal criteria and acceptance rows | Not marked yet. They wait for the review (Z2, Z3) and Z4 |
+| Round one fixes | Each fix was proved by applying the reviewer's mutants: S1, S2, S3, S5, I1, I5, B2, B8, B9, B12, C9, K3 and D9 each failed its new case, the old lock rule failed the takeover case, and C11 made the give-up case never return within 90 seconds |
+| Close-out gates | At `2228128f01b`: `npm test` through `suite-lock.sh` exit 0 with 67 files and 1247 tests (1240 before round one), `npm run typecheck` exit 0, every row's `vt` prints 1, V-S1 prints 1 with no `no test for` line, V-005 prints 2, V-S4 prints 5, the playbook validator prints PASS with scenarios=58 and violations=0, and `evidence/review.md` holds 6 `fable \| medium \| pass` rows and no `fail` row. The crate was not touched, so no cargo gate ran |
+| Goal criteria and acceptance rows | All 13 acceptance rows read Met with the evidence observed at the close, and every goal criterion holds |
 <!-- /ANCHOR:verification -->
 
 ---

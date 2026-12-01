@@ -100,9 +100,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 - [x] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
 - [x] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: declared-chain]` to `[built: declared-chain]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: declared-chain]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
-- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Own-change base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: declared-chain]`. Verify: `ls $F/evidence/review.md` exits 0.
-- [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+- [x] Z2 Fable 5.2 medium, one pass. Read `git diff <Own-change base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: declared-chain]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [x] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [x] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -129,8 +129,8 @@ The criteria in goal.md decide done. In helper form they are:
 - [x] **S2** `cd $RT && npm test && npm run typecheck` exits 0.
 - [x] **S4** `bash -c 'for v in "run x" drain "workflow approve x" "workflow approve" "enqueue x --source t --key k"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`.
 - [x] **S5** `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [x] **S6** `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [x] **S7** `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 - [x] **SC-007** `ls $RT/lib/chain.ts` exits 0, `rg -c 'enqueue' $RT/lib/chain.ts` prints nothing, and `rg -c 'enqueue' $RT/lib/request-drain.ts` prints at least `1`, so only the drain holds the enqueue call.
 <!-- /ANCHOR:completion -->
 
@@ -164,8 +164,8 @@ Some checks below pass before the build by design. A doc guard reads this folder
 
 A blocked task gets one retry on the same task, files and verify, then marks `[B]` with its output and holds the wave.
 
-- [ ] CHK-001 [P0] A failed verify gets one retry on the same task, files and verify, then marks `[B]` with its output and holds the wave: `rg -c '^- \[B\]' $F/tasks.md` prints nothing when the phase closes
-- [ ] CHK-002 [P1] No task is marked `[x]` before its verify passed: `rg -c '^- \[x\] T[0-9]{3}' $F/tasks.md` prints nothing until the first verify passes
+- [x] CHK-001 [P0] A failed verify gets one retry on the same task, files and verify, then marks `[B]` with its output and holds the wave: `rg -c '^- \[B\]' $F/tasks.md` prints nothing when the phase closes
+- [x] CHK-002 [P1] No task is marked `[x]` before its verify passed: `rg -c '^- \[x\] T[0-9]{3}' $F/tasks.md` prints nothing until the first verify passes
 <!-- /ANCHOR:protocol -->
 
 ---
@@ -197,7 +197,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 
 - [x] CHK-011 [P0] Every row of this phase has a named test: `rows_tested WF-10` prints nothing
 - [x] CHK-012 [P0] S1: `(cd $RT && NO_COLOR=1 npx vitest run -t "^(WF-10) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed')` prints `1`
-- [ ] CHK-013 [P0] Every acceptance row reads `Met` or `Waived`: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing
+- [x] CHK-013 [P0] Every acceptance row reads `Met` or `Waived`: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing
 - [x] CHK-014 [P1] REQ-003: `vt chain.vitest.ts "WF-10 bounds"` prints `1`
 <!-- /ANCHOR:testing -->
 
@@ -206,11 +206,11 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 <!-- ANCHOR:fix-completeness -->
 ## FIX ADDENDUM: FIX COMPLETENESS
 
-- [ ] CHK-015 [P0] `$F/evidence/review.md` holds Z2's row header: `rg -c '^\| Commit \| Finding \| Regression test \| Fails when reverted \| Model \| Effort \| Verdict \|$' $F/evidence/review.md` prints `1`
+- [x] CHK-015 [P0] `$F/evidence/review.md` holds Z2's row header: `rg -c '^\| Commit \| Finding \| Regression test \| Fails when reverted \| Model \| Effort \| Verdict \|$' $F/evidence/review.md` prints `1`
 - [x] CHK-042 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: declared-chain]' $SK/ARCHITECTURE.md` prints nothing
-- [ ] CHK-016 [P0] Every fix commit carries a test that fails when the fix is reverted: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing
-- [ ] CHK-017 [P1] Fable medium re-read each fix commit and added its row: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`
-- [ ] CHK-018 [P1] Evidence is pinned to a commit, not a moving branch range: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1`
+- [x] CHK-016 [P0] Every fix commit carries a test that fails when the fix is reverted: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing
+- [x] CHK-017 [P1] Fable medium re-read each fix commit and added its row: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`
+- [x] CHK-018 [P1] Evidence is pinned to a commit, not a moving branch range: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1`
 <!-- /ANCHOR:fix-completeness -->
 
 ---
@@ -284,7 +284,7 @@ A blocked task gets one retry on the same task, files and verify, then marks `[B
 
 - [x] CHK-034 [P0] No new launchd job or schedule is added: `BASE=$(sed -n 's/^Own-change base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Own-change base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/lib/plist-render.ts` prints nothing
 - [x] CHK-035 [P1] No new config key is added, because the approved hash lives under the state root: `BASE=$(sed -n 's/^Own-change base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Own-change base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $RT/lib/repo-config.ts` prints nothing
-- [ ] CHK-036 [P2] The rollback is one revert of the phase commit: `BASE=$(sed -n 's/^Own-change base: //p' $F/implementation-summary.md); test -n "$BASE" && git log --oneline "$BASE"..HEAD` lists the commits it covers
+- [x] CHK-036 [P2] The rollback is one revert of the phase commit: `BASE=$(sed -n 's/^Own-change base: //p' $F/implementation-summary.md); test -n "$BASE" && git log --oneline "$BASE"..HEAD` lists the commits it covers
 <!-- /ANCHOR:deploy-ready -->
 
 ---

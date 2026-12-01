@@ -55,13 +55,13 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `for r in WF-10; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(WF-10) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`.
-- [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
-- [ ] `bash -c 'for v in "run x" drain "workflow approve x" "workflow approve" "enqueue x --source t --key k"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`.
-- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/evidence/review.md` prints nothing.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/acceptance-criteria.md` prints nothing.
-- [ ] `ls .skilled/skills/system-skilled-bots/runtime/lib/chain.ts` exits 0, `rg -c 'enqueue' .skilled/skills/system-skilled-bots/runtime/lib/chain.ts` prints nothing, and `rg -c 'enqueue' .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` prints at least `1`, so only the drain holds the enqueue call.
+- [x] `for r in WF-10; do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || echo "no test for $r"; done` prints nothing, and `cd .skilled/skills/system-skilled-bots/runtime && NO_COLOR=1 npx vitest run -t "^(WF-10) " 2>&1 | rg -c 'Tests +[1-9][0-9]* passed'` prints `1`.
+- [x] `cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck` exits 0.
+- [x] `bash -c 'for v in "run x" drain "workflow approve x" "workflow approve" "enqueue x --source t --key k"; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `5`.
+- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/evidence/review.md` prints nothing.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain/acceptance-criteria.md` prints nothing.
+- [x] `ls .skilled/skills/system-skilled-bots/runtime/lib/chain.ts` exits 0, `rg -c 'enqueue' .skilled/skills/system-skilled-bots/runtime/lib/chain.ts` prints nothing, and `rg -c 'enqueue' .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` prints at least `1`, so only the drain holds the enqueue call.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -79,8 +79,8 @@ and findings belong here.
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain` prints `RESULT: PASSED (5/5 checks)` |
 | Depends on | Met | 018.017, 018.006 and 018.008 are merged on the base `384f58ee723`. 018.010 merged as `c794be3a0e7` and was merged into the worktree as `6b7f12c371a`, which freed T002 and gave this unit the surface set |
-| Build | Done, review pending | T000 to T007, Z1 and Z5 are verified and committed, the last at `823fbbe4cee`. The Opus high pre-review's ten findings are fixed. `npm test` through `suite-lock.sh` exit 0 with 67 files and 1240 tests, typecheck exit 0, S4 prints `5`, V-005 prints `2`, playbook 58/0. Z2 (Fable medium), Z3 and Z4 remain |
-| Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
+| Build | Done | T000 to T007 and Z1 to Z5 are built. The Opus high pre-review's ten findings and round one's six (Fable medium, revise, 1 P1 and 5 P2) are each fixed in their own commit with a revert proof. At `2228128f01b`, `npm test` through `suite-lock.sh` exits 0 with 67 files and 1247 tests, typecheck exits 0, V-S4 prints `5`, V-005 prints `2` and the playbook passes 58/0. The narrow Opus high re-review is next |
+| Acceptance criteria | Met | All 13 rows read `Met` with the evidence observed at the close on `2228128f01b` |
 
 ### Deviations and findings
 

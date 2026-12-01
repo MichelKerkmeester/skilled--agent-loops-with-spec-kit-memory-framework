@@ -35,7 +35,7 @@
       "implementation"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -56,7 +56,7 @@
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
       ".skilled/skills/system-skilled-bots/feature-catalog/requests/queue-drain.md",
       "feature-catalog/feature-catalog.md",
-      "lib/README.md"
+      "evidence/review.md"
     ],
     "entities": [
       {
@@ -174,6 +174,12 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -196,17 +202,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Parent Packet",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "An operator has no declared chain for the drain to follow",
     "created_at": "2026-11-29T18:41:05Z",
-    "last_save_at": "2026-12-01T12:08:25.068Z",
+    "last_save_at": "2026-12-01T12:26:58.289Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2889214f6e3eafdec0b2f60e05bb0959b983e34aa73da0cc177ade90cb4c55cb",
+    "source_fingerprint": "sha256:de8f3cb373fd1a515db59f144a5c2a445a9597d99e578068509acbf5e1c4ebcf",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9266c3cb45b03f8f9ec278d1902d6d70fccf3fdebc43cbbbd264beca3c0eda4b",
+      "spec.md": "bb7ff1b307425c62c51ea51f200e2aa154e1682d2fcb08ea52416538b75e744a",
       "plan.md": "7455393c79d64ab639fdc3f2f01d6123e40ea709dbe8dd0442c354f2a5d82f63",
-      "tasks.md": "70bd5bffbb6071a75e1bca090a52b75744aac1d86fb0e1d78e51de71567f1419",
-      "implementation-summary.md": "c6c0eb426467e850855a052ef1de7fab1b5cfc031871d94da6fb1965707779c0"
+      "tasks.md": "df1b7c0f38835c41a457e51a1b7de699708b3b903706c7f0721c4a27ae68d1e3",
+      "implementation-summary.md": "4149423d83dbd800453ec292e5e43ce3ef7eaf8ac36440b80ad3338901bcdc82"
     },
     "last_active_at": null
   }
