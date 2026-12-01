@@ -2159,4 +2159,63 @@ describe('CS-08 the listener, daemon and tunnel jobs install as kept-alive jobs'
     expect(rerun).toMatchObject({ kind: 'waiting', step: 'link' });
     expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')?.hold).toBeNull();
   });
+
+  it('uninstalls the tunnel job whose enable failed and enables it on the rerun', async () => {
+    const world = installWorld();
+    const label = buildTunnelLabel(IDENTITY, 'whatsapp');
+    if (!label.ok) throw new Error(label.reason);
+    const jobPath = join(world.agentsDir, `${label.value}.plist`);
+    const installer = installerJobs({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      env: world.env,
+      seams: world.seams,
+    });
+    // The first tunnel enable refuses and every later one is the installer's own, so the rerun proves the job was installed again.
+    const calls: string[] = [];
+    let enables = 0;
+    const jobs: SetupJobs = {
+      installed: (id) => {
+        calls.push(`installed:${id}`);
+        return installer.installed(id);
+      },
+      install: (id, extra) => {
+        calls.push(`install:${id}`);
+        return installer.install(id, extra);
+      },
+      enable: (id) => {
+        calls.push(`enable:${id}`);
+        if (id === 'tunnel:whatsapp') {
+          enables += 1;
+          if (enables === 1) return { ok: false, reason: 'install-step-failed', detail: 'forced' };
+        }
+        return installer.enable(id);
+      },
+      uninstall: (id) => {
+        calls.push(`uninstall:${id}`);
+        return installer.uninstall(id);
+      },
+    };
+
+    const first = setupOptions(world, 'whatsapp', [], [true, true, true], { tunnel: 'quick', jobs });
+    plantTool(first, 'cloudflared');
+    const failed = await setupChannel(first);
+
+    expect(failed).toMatchObject({ kind: 'failed', step: 'job:tunnel:whatsapp' });
+    expect(calls).toContain('uninstall:tunnel:whatsapp');
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'tunnel:whatsapp')).toBeNull();
+    expect(existsSync(jobPath)).toBe(false);
+
+    const before = calls.length;
+    const rerunOptions = setupOptions(world, 'whatsapp', [], [true], { tunnel: 'quick', jobs });
+    plantTool(rerunOptions, 'cloudflared');
+    const rerun = await setupChannel(rerunOptions);
+
+    expect(rerun).toMatchObject({ kind: 'failed', step: 'handshake' });
+    expect(calls.slice(before)).toContain('install:tunnel:whatsapp');
+    expect(calls.slice(before)).toContain('enable:tunnel:whatsapp');
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'tunnel:whatsapp')?.hold).toBeNull();
+  });
 });
