@@ -1,7 +1,7 @@
 ---
 title: "BOT-045 -- Every bound key is drawn in the frame that binds it"
-description: "This scenario proves that the footer names `Alt+1..4`, `[` `]`, `Ctrl+P` and `Ctrl+D`, that the inbox footer names `Enter open`, that both overlays name `↑↓`, `Enter`, `1-9`, `t`, `n` and `Esc` and the decision overlay adds `y`, with `n deny` drawn before any approve key, and that the tab bar holds the four tabs."
-version: 1.0.4.0
+description: "This scenario proves that the footer names `Alt+1..4`, `[` `]`, `/` and `Ctrl+D`, that the inbox footer names `Enter open`, that both overlays name `↑↓`, `Enter`, `1-9`, `t`, `n` and `Esc` and the decision overlay adds `y`, with `n deny` drawn before any approve key, and that the tab bar holds the four tabs."
+version: 1.0.5.0
 ---
 
 # BOT-045 -- Every bound key is drawn in the frame that binds it
@@ -54,8 +54,8 @@ cargo test --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml" --te
 # 2. Turn 2: run the panes test, which asserts the four tabs.
 cargo test --manifest-path "$REPO_ROOT/.skilled/crates/bots-tui/Cargo.toml" --test panes; echo "exit=$?"
 # 3. Turn 3: compare the footer labels against the fixed list.
-printf '%s\n' 'Alt+1..4' '[ ] cycle' 'Ctrl+P' 'Ctrl+D' | sort > "$W/footer.txt"
-rg -o 'Alt\+1\.\.4|\[ \] cycle|Ctrl\+[PD]' "$REPO_ROOT/.skilled/crates/bots-tui/src" | cut -d: -f2- | sort -u > "$W/footer-seen.txt"
+printf '%s\n' 'Alt+1..4' '[ ] cycle' '/ commands' 'Ctrl+D' | sort > "$W/footer.txt"
+rg -o 'Alt\+1\.\.4|\[ \] cycle|/ commands|Ctrl\+D' "$REPO_ROOT/.skilled/crates/bots-tui/src" | cut -d: -f2- | sort -u > "$W/footer-seen.txt"
 diff "$W/footer.txt" "$W/footer-seen.txt"; echo "exit=$?"
 # 4. Turn 4: compare the inbox footer and the two overlays against the fixed list, then read the order the overlay draws its keys in.
 printf '%s\n' 'Enter open' '↑↓ move' 'Enter pick' 't type' 'n deny' 'y approve once' '1-9 pick' 'Esc close' | sort > "$W/overlay.txt"
@@ -78,7 +78,7 @@ rm -rf "$W"
 
 ### Turn 3 -- the footer names the four navigation labels
 
-- Expected: `diff` prints nothing and `exit=0`, so the source holds exactly `Alt+1..4`, `[ ] cycle`, `Ctrl+P` and `Ctrl+D` and no other label in that shape.
+- Expected: `diff` prints nothing and `exit=0`, so the source holds exactly `Alt+1..4`, `[ ] cycle`, `/ commands` and `Ctrl+D` and no other label in that shape.
 
 ### Turn 4 -- the inbox footer and both overlays name their keys
 

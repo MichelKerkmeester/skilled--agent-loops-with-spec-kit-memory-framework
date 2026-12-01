@@ -14,6 +14,10 @@ mod chat;
 #[path = "panes/clip.rs"]
 mod clip;
 mod common;
+#[path = "panes/filter.rs"]
+mod filter;
+#[path = "panes/first_run.rs"]
+mod first_run;
 #[path = "panes/inbox.rs"]
 mod inbox;
 #[path = "panes/markers.rs"]
@@ -98,6 +102,7 @@ fn ascii_cases() -> Vec<(&'static str, State)> {
         item,
         phase: Phase::Idle,
         buffer: String::new(),
+        caret: 0,
         rerun: None,
     });
     cases.push(("approval prompt", prompt));

@@ -10,13 +10,13 @@ use ratatui::Terminal;
 
 use bots_tui::keys::{self, Action, Cond, Context, FooterLine, Key, KeyMatch, Row, When};
 use bots_tui::model::{
-    parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, ListenerRow, RunState,
-    StatusPayload, StatusRow,
+    parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, LastRun, ListenerRow, Routine,
+    RunState, StatusPayload, StatusRow,
 };
 use bots_tui::state::{
-    on_fetched, update, BotId, ChatMode, ChatSending, Effect, FailKind, ItemId, Msg, Overlay,
-    Palette, Payload, Phase, Read, ReadError, Remote, Size, Source, State, StatusLine, Surface,
-    Tab,
+    on_fetched, update, BotId, ChatMode, ChatSending, Command, Effect, FailKind, Help, ItemId, Msg,
+    Overlay, Palette, Payload, Phase, Read, ReadError, Remote, Size, Source, State, StatusLine,
+    Surface, Tab, Verb,
 };
 use bots_tui::theme::Theme;
 use bots_tui::view;
@@ -98,6 +98,67 @@ fn press(state: &mut State, key: Key) -> Vec<Effect> {
     update(state, Msg::Key(key))
 }
 
+/// A state on the routines tab with one landed routine selected, so the menu names the `digest` bot.
+fn routines_state() -> State {
+    let mut state = State {
+        active_tab: Tab::Routines,
+        ..shell(80, 24)
+    };
+    state.routines.rows = vec![Routine {
+        bot_id: BotId("digest".to_string()),
+        ..Routine::default()
+    }];
+    state.routines.last_ok_at = Some(state.now);
+    state.routines_view.selected = Some(BotId("digest".to_string()));
+    state
+}
+
+/// A routines state whose one landed routine carries a bot id too long for a narrow confirm line.
+fn long_id_routines_state() -> State {
+    let mut state = routines_state();
+    let bot = BotId("a".repeat(60));
+    state.routines.rows = vec![Routine {
+        bot_id: bot.clone(),
+        ..Routine::default()
+    }];
+    state.routines_view.selected = Some(bot);
+    state
+}
+
+/// Adds the status bot row the `bot` command reads, so the Chat tab can open on the same bot.
+fn with_bot_row(mut state: State) -> State {
+    state.status.rows.rows.push(StatusRow {
+        kind: "bot".to_string(),
+        bot_id: "digest".to_string(),
+        ..StatusRow::default()
+    });
+    state
+}
+
+/// A state on the inbox tab with one open item landed and selected, so the menu lists the open command.
+fn inbox_with_item() -> State {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
+    on_fetched(
+        &mut state,
+        Surface::Inbox,
+        0,
+        Ok(Read {
+            payload: Payload::Inbox(vec![InboxItem {
+                id: ItemId("i1".to_string()),
+                bot_id: "digest".to_string(),
+                question: "Ship the release?".to_string(),
+                state: ItemState::Open,
+                ..InboxItem::default()
+            }]),
+            warning: None,
+        }),
+    );
+    state
+}
+
 /// The shell bands at 80x24, the rows the panes do not own.
 const SHELL_80X24: [(usize, &str); 7] = [
     (0, "bots · 4 bots · index 12s ago"),
@@ -112,7 +173,10 @@ const SHELL_80X24: [(usize, &str); 7] = [
         22,
         "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
     ),
-    (23, "Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit"),
+    (
+        23,
+        "/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit",
+    ),
 ];
 
 /// The shell bands at 120x40, the same rows at the taller size.
@@ -123,13 +187,17 @@ const SHELL_120X40: [(usize, &str); 7] = [
     (36, ""),
     (37, ""),
     (38, "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type"),
-    (39, "Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit"),
+    (39, "/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit"),
 ];
 
 /// Every row of the key table draws its label in the context it binds.
 #[test]
 fn every_bound_label_is_drawn() {
     for row in keys::rows() {
+        // The help panel lists a row that no footer line draws, so this frame cannot show it.
+        if row.line == FooterLine::Help {
+            continue;
+        }
         let mut state = shell(80, 24);
         let (cols, rows) = match row.context {
             Context::Main => {
@@ -156,6 +224,12 @@ fn every_bound_label_is_drawn() {
             Context::Palette => {
                 state.active_tab = Tab::Activity;
                 state.palette = Some(Palette::default());
+                if row.when.contains(&When::Confirming) {
+                    state.palette = Some(Palette {
+                        confirm: Some((Verb::Pause, BotId("hello".to_string()))),
+                        ..Palette::default()
+                    });
+                }
                 (80, 24)
             }
             Context::TooSmall => {
@@ -170,6 +244,11 @@ fn every_bound_label_is_drawn() {
                 } else {
                     ChatMode::Typing
                 };
+                (80, 24)
+            }
+            Context::Help => {
+                state.active_tab = Tab::Activity;
+                state.help = Some(Help::default());
                 (80, 24)
             }
             Context::Overlay => {
@@ -188,6 +267,7 @@ fn every_bound_label_is_drawn() {
                         Phase::Idle
                     },
                     buffer: String::new(),
+                    caret: 0,
                     rerun: None,
                 });
                 (80, 24)
@@ -231,7 +311,7 @@ fn shell_snapshot_120x40() {
 
 /// The footer names the tab keys and the two quit keys on every tab that binds them.
 #[test]
-fn footer_names_alt_1_4_brackets_ctrl_p_ctrl_d() {
+fn footer_names_alt_1_4_brackets_help_ctrl_d() {
     for tab in [Tab::Activity, Tab::Inbox, Tab::Chat] {
         let state = State {
             active_tab: tab,
@@ -242,7 +322,7 @@ fn footer_names_alt_1_4_brackets_ctrl_p_ctrl_d() {
         for label in [
             "Alt+1..4 tabs",
             "[ ] cycle",
-            "Ctrl+P/? commands",
+            "? help",
             "Ctrl+C exit",
             "Ctrl+D exit",
         ] {
@@ -254,6 +334,86 @@ fn footer_names_alt_1_4_brackets_ctrl_p_ctrl_d() {
     }
 }
 
+/// The question mark opens the help panel on the Chat tab, Enter runs nothing there, and a second question mark closes it.
+#[test]
+fn ui_02_question_mark_on_chat_opens_help_and_a_second_closes_it() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+
+    assert!(press(&mut state, Key::Char('?')).is_empty());
+    assert!(
+        state.help.is_some(),
+        "the question mark opened no help panel"
+    );
+    assert!(
+        state.palette.is_none(),
+        "the question mark opened the command menu"
+    );
+    let drawn = draw(&state, 80, 24).join("\n");
+    for text in ["Keys \u{b7} Chat tab", "Enter type", "b bot"] {
+        assert!(
+            drawn.contains(text),
+            "the panel does not draw {text:?}:\n{drawn}"
+        );
+    }
+
+    assert!(press(&mut state, Key::Enter).is_empty());
+    assert!(state.help.is_some(), "Enter closed the panel");
+
+    assert!(press(&mut state, Key::Char('?')).is_empty());
+    assert!(
+        state.help.is_none(),
+        "a second question mark left the panel open"
+    );
+}
+
+/// The panel lists the command menu's keys on Activity, Esc closes it, and Ctrl+P still opens the menu.
+#[test]
+fn ui_02_help_lists_the_menu_and_esc_closes() {
+    let mut state = shell(80, 24);
+    assert!(press(&mut state, Key::Char('?')).is_empty());
+    let drawn = draw(&state, 80, 24).join("\n");
+    for text in ["Command menu", "Enter select"] {
+        assert!(
+            drawn.contains(text),
+            "the panel does not draw {text:?}:\n{drawn}"
+        );
+    }
+
+    assert!(press(&mut state, Key::Esc).is_empty());
+    assert!(state.help.is_none(), "Esc left the panel open");
+
+    press(&mut state, Key::Ctrl('p'));
+    assert!(state.palette.is_some(), "Ctrl+P opened no command menu");
+}
+
+/// A panel taller than the body hides rows and says how many, and the arrows move it one row at a time.
+#[test]
+fn ui_02_help_scrolls_when_it_does_not_fit() {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 12)
+    };
+    assert!(press(&mut state, Key::Char('?')).is_empty());
+    assert_eq!(state.help.as_ref().map(|help| help.scroll), Some(0));
+
+    let drawn = draw(&state, 80, 12);
+    let bottom = drawn
+        .iter()
+        .find(|row| row.contains('\u{2514}'))
+        .expect("the panel draws a bottom border");
+    assert!(
+        bottom.contains('\u{2193}'),
+        "the bottom border hides no row: {bottom:?}"
+    );
+
+    assert!(press(&mut state, Key::Down).is_empty());
+    assert_eq!(state.help.as_ref().map(|help| help.scroll), Some(1));
+}
+
 /// The chat tab draws its own two footer lines in each of its four modes, inside the footer width.
 #[test]
 fn chat_footer_draws_the_four_lines() {
@@ -262,19 +422,19 @@ fn chat_footer_draws_the_four_lines() {
             ChatMode::Main,
             None,
             "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
-            "Ctrl+P/? commands · b bot · Ctrl+C exit · Ctrl+D exit",
+            "/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
             None,
-            "type message · Enter send · ↑↓ history · Bksp delete · Esc leave",
-            "Ctrl+C leave · Ctrl+D exit",
+            "type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear",
+            "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
             Some("hi"),
-            "type message · ↑↓ history · Bksp delete · Esc leave",
-            "Ctrl+C leave · Ctrl+D exit",
+            "type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear",
+            "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
         ),
         (
             ChatMode::Picking,
@@ -302,7 +462,7 @@ fn chat_footer_draws_the_four_lines() {
         // The labels are single width, so the character count is the display width.
         for line in [one, two] {
             assert!(
-                line.chars().count() <= 67,
+                line.chars().count() <= 79,
                 "{mode:?} draws {line:?} wider than the footer"
             );
         }
@@ -323,7 +483,7 @@ fn ui_24_ctrl_d_exit_survives_a_narrow_footer() {
     assert!(narrow.contains("Ctrl+D exit"), "at 30 columns: {narrow:?}");
     assert_eq!(
         bots_tui::view::footer::key_line(&state, FooterLine::Two, 40),
-        "Ctrl+P/? commands \u{b7} b bot \u{b7} Ctrl+D exit"
+        "? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
     );
 
     let drawn = draw(&state, 30, 24);
@@ -591,55 +751,51 @@ fn ui_29_the_status_row_names_the_working_count_and_the_read_age() {
     assert_eq!(drawn[21], "");
 }
 
-/// The palette lists one row per bound label, and every entry scrolls into the panel.
+/// The menu lists each command once with its own line, and every entry is drawn in the panel.
 #[test]
 fn palette_lists_every_binding() {
-    // The inbox is the one tab where every entry runs, so the whole table is listed there.
-    let mut state = State {
-        active_tab: Tab::Inbox,
-        ..shell(80, 24)
-    };
+    // Routines names a listed bot, so the menu holds every command that can run there.
+    let mut state = with_bot_row(routines_state());
     press(&mut state, Key::Ctrl('p'));
-    let entries = keys::palette_entries();
-    let mut labels: Vec<&str> = Vec::new();
-    for entry in &entries {
+    let entries = bots_tui::state::palette_listed(&state);
+    let names: Vec<&str> = entries.iter().map(|entry| entry.command.name()).collect();
+    assert_eq!(
+        names,
+        ["run", "pause", "resume", "enable", "disable", "bot", "filter"]
+    );
+    for (index, name) in names.iter().enumerate() {
         assert!(
-            !labels.contains(&entry.label),
-            "two rows share the label {:?}",
-            entry.label
+            !names[..index].contains(name),
+            "two commands share the name {name:?}"
         );
-        labels.push(entry.label);
     }
-    assert_eq!(keys::palette_filtered("").len(), entries.len());
     for entry in &entries {
         let drawn = draw(&state, 80, 24);
         let panel = drawn[3..=19].join("\n");
         assert!(
-            panel.contains(entry.label),
-            "the palette does not draw {:?}:\n{panel}",
-            entry.label
+            panel.contains(entry.detail.as_str()),
+            "the menu does not draw {:?}:\n{panel}",
+            entry.detail
         );
         press(&mut state, Key::Down);
     }
 }
 
-/// Typing narrows the palette to the labels that match, and the footer names the palette keys.
+/// Typing narrows the menu to the commands that match, and the footer names the menu keys.
 #[test]
 fn palette_filters_as_the_operator_types() {
-    let mut state = shell(80, 24);
+    let mut state = routines_state();
     press(&mut state, Key::Ctrl('p'));
-    press(&mut state, Key::Char('e'));
-    press(&mut state, Key::Char('x'));
+    press(&mut state, Key::Char('p'));
+    press(&mut state, Key::Char('a'));
     let palette = state.palette.as_ref().expect("the palette is open");
-    assert_eq!(palette.filter, "ex");
-    assert_eq!(state.active_tab, Tab::Activity);
+    assert_eq!(palette.filter, "pa");
+    assert_eq!(state.active_tab, Tab::Routines);
 
     let drawn = draw(&state, 80, 24);
     let panel = drawn[3..=19].join("\n");
-    assert!(panel.contains("Ctrl+C exit"), "{panel}");
-    assert!(panel.contains("Ctrl+D exit"), "{panel}");
-    assert!(!panel.contains("[ ] cycle"), "{panel}");
-    assert!(!panel.contains("Alt+1..4 tabs"), "{panel}");
+    assert!(panel.contains("bots pause -- digest"), "{panel}");
+    assert!(!panel.contains("bots run -- digest"), "{panel}");
     assert_eq!(
         drawn[22],
         "↑↓ select · type to filter · Bksp delete · Enter select · Esc close"
@@ -648,34 +804,36 @@ fn palette_filters_as_the_operator_types() {
 
     press(&mut state, Key::Char(']'));
     let palette = state.palette.as_ref().expect("the palette is open");
-    assert_eq!(state.active_tab, Tab::Activity);
-    assert_eq!(palette.filter, "ex]");
+    assert_eq!(state.active_tab, Tab::Routines);
+    assert_eq!(palette.filter, "pa]");
 }
 
-/// Enter runs the first row bound where the palette opened, and a row bound elsewhere runs nothing.
+/// Enter runs the command the menu selected, and a menu that lists nothing runs nothing.
 #[test]
 fn palette_enter_runs_the_selected_action() {
-    let mut state = State {
-        active_tab: Tab::Inbox,
-        ..shell(80, 24)
-    };
-    press(&mut state, Key::Ctrl('p'));
-    for c in ['t', 'a', 'b', 's'] {
-        press(&mut state, Key::Char(c));
-    }
-    press(&mut state, Key::Enter);
-    assert!(state.palette.is_none());
-    assert_eq!(state.active_tab, Tab::Activity);
-
+    // A menu the filter empties leaves the palette open on Enter.
     let mut state = shell(80, 24);
     press(&mut state, Key::Ctrl('p'));
-    press(&mut state, Key::Char('e'));
-    press(&mut state, Key::Char('x'));
-    press(&mut state, Key::Down);
+    for c in ['z', 'z', 'z'] {
+        press(&mut state, Key::Char(c));
+    }
     let effects = press(&mut state, Key::Enter);
-    assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
+    assert!(effects.is_empty(), "{effects:?}");
+    assert!(state.palette.is_some(), "an empty menu closed on Enter");
+    assert_eq!(state.active_tab, Tab::Activity);
 
-    // A row bound in another context, so the palette finds nothing to run here.
+    // The inbox lists its open command once an item is selected, and Enter raises that prompt.
+    let mut inbox = inbox_with_item();
+    press(&mut inbox, Key::Ctrl('p'));
+    for c in ['o', 'p', 'e', 'n'] {
+        press(&mut inbox, Key::Char(c));
+    }
+    let effects = press(&mut inbox, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    assert!(inbox.palette.is_none());
+    assert!(inbox.overlay.is_some(), "the menu opened no prompt");
+
+    // A row bound in another context, so the keys lookup finds nothing to run here.
     const ELSEWHERE: &[Row] = &[Row {
         context: Context::List,
         key: KeyMatch::Exact(Key::Down),
@@ -695,22 +853,19 @@ fn palette_enter_runs_the_selected_action() {
     );
 }
 
-/// Esc closes the palette and leaves the context it opened from live.
+/// Esc closes the menu and leaves the context it opened from live, whether or not it lists a command.
 #[test]
 fn palette_esc_closes() {
-    let mut state = State {
-        active_tab: Tab::Inbox,
-        ..shell(80, 24)
-    };
+    let mut state = routines_state();
     press(&mut state, Key::Ctrl('p'));
     let effects = press(&mut state, Key::Esc);
     assert!(effects.is_empty());
     assert!(state.palette.is_none());
-    assert_eq!(state.active_tab, Tab::Inbox);
+    assert_eq!(state.active_tab, Tab::Routines);
     press(&mut state, Key::Alt('1'));
     assert_eq!(state.active_tab, Tab::Activity);
 
-    press(&mut state, Key::Char('?'));
+    press(&mut state, Key::Ctrl('p'));
     assert!(state.palette.is_some());
     let effects = press(&mut state, Key::Ctrl('c'));
     assert!(state.palette.is_none());
@@ -719,31 +874,31 @@ fn palette_esc_closes() {
         .any(|effect| matches!(effect, Effect::Quit { .. })));
 }
 
-/// The palette lists only the entries that run where it was opened, and names a filter that matches nothing.
+/// The menu lists only the commands that run where it was opened, and names a filter that matches nothing.
 #[test]
 fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
+    // Activity names no bot and holds no item, so its menu lists the filter command alone.
     let mut state = shell(80, 24);
     press(&mut state, Key::Ctrl('p'));
     let listed = bots_tui::state::palette_listed(&state);
-    assert!(
-        !listed.iter().any(|row| row.label == "Enter open"),
-        "the Activity palette lists a row that does not run there"
+    assert_eq!(
+        listed.iter().map(|entry| entry.command).collect::<Vec<_>>(),
+        vec![Command::Filter],
+        "the Activity menu lists commands that do not run there: {listed:?}"
     );
     let drawn = draw(&state, 80, 24).join("\n");
     assert!(
-        !drawn.contains("Enter open"),
-        "the Activity palette draws a row that does not run there:\n{drawn}"
+        !drawn.contains("open the selected item's prompt"),
+        "the Activity menu draws the inbox's command:\n{drawn}"
     );
 
-    let mut inbox = State {
-        active_tab: Tab::Inbox,
-        ..shell(80, 24)
-    };
+    // The inbox lists the open command once an item is selected there.
+    let mut inbox = inbox_with_item();
     press(&mut inbox, Key::Ctrl('p'));
     let listed = bots_tui::state::palette_listed(&inbox);
     assert!(
-        listed.iter().any(|row| row.label == "Enter open"),
-        "the Inbox palette drops a row that runs there"
+        listed.iter().any(|entry| entry.command == Command::Open),
+        "the Inbox menu drops the command that runs there: {listed:?}"
     );
 
     for c in ['z', 'z', 'z'] {
@@ -752,37 +907,23 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
     let drawn = draw(&state, 80, 24).join("\n");
     assert!(
         drawn.contains("Nothing matches zzz."),
-        "the palette does not name a filter that matches nothing:\n{drawn}"
+        "the menu does not name a filter that matches nothing:\n{drawn}"
     );
 }
 
-/// The palette fills the body, and its top border carries the armed position out of the matches.
+/// The menu panel fills the body, and its top border carries the armed position out of the matches.
 #[test]
 fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
-    // The tab whose palette lists the most entries, so the drawn window has to hold them all.
-    let mut widest: Option<(Tab, usize)> = None;
-    for tab in [Tab::Activity, Tab::Inbox, Tab::Routines, Tab::Chat] {
-        let mut state = State {
-            active_tab: tab,
-            ..shell(80, 24)
-        };
-        press(&mut state, Key::Ctrl('p'));
-        let count = bots_tui::state::palette_listed(&state).len();
-        if widest.is_none_or(|(_, most)| count > most) {
-            widest = Some((tab, count));
-        }
-    }
-    let (tab, matches) = widest.expect("a tab lists the palette");
-    assert_eq!(matches, 8, "the {tab:?} palette lists {matches} entries");
-
-    let mut state = State {
-        active_tab: tab,
-        ..shell(80, 24)
-    };
+    // The routines menu holds the five verbs, the chat command and the filter command, so the drawn
+    // window must hold seven rows.
+    let mut state = with_bot_row(routines_state());
     press(&mut state, Key::Ctrl('p'));
-    let listed: Vec<&str> = bots_tui::state::palette_listed(&state)
-        .iter()
-        .map(|row| row.label)
+    let matches = bots_tui::state::palette_listed(&state).len();
+    assert_eq!(matches, 7, "the Routines menu lists {matches} commands");
+
+    let details: Vec<String> = bots_tui::state::palette_listed(&state)
+        .into_iter()
+        .map(|entry| entry.detail)
         .collect();
     let drawn = draw(&state, 80, 24);
     let top = drawn
@@ -793,6 +934,7 @@ fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
         .iter()
         .position(|row| row.contains('\u{2514}'))
         .expect("the panel draws a bottom border");
+    assert_eq!((top, bottom), (3, 19), "the panel does not fill the body");
     let position = format!(" 1 of {matches} ");
     assert!(
         drawn[top].contains(position.as_str()),
@@ -801,11 +943,11 @@ fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
     );
     let entries = drawn[top + 1..bottom]
         .iter()
-        .filter(|row| listed.iter().any(|label| row.contains(label)))
+        .filter(|row| details.iter().any(|detail| row.contains(detail.as_str())))
         .count();
     assert!(
         entries > 4,
-        "the panel draws {entries} entry rows, not more than 4:\n{}",
+        "the panel draws {entries} command rows, not more than 4:\n{}",
         drawn[top..=bottom].join("\n")
     );
 
@@ -821,6 +963,286 @@ fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
         drawn[top].contains(" 0 matches "),
         "the top border does not name the empty match: {}",
         drawn[top]
+    );
+}
+
+/// A slash opens the command menu on Routines, and the confirm line holds the verb until a second Enter
+/// sends it, so one stray Enter never acts on the bot.
+#[test]
+fn ui_07_slash_on_routines_pauses_only_after_a_second_enter() {
+    let mut state = routines_state();
+    press(&mut state, Key::Char('/'));
+    assert!(state.palette.is_some(), "the slash opened no command menu");
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(
+        palette.confirm,
+        Some((Verb::Pause, BotId("digest".to_string())))
+    );
+
+    let frame = draw(&state, 80, 24).join("\n");
+    for text in [
+        "/pause",
+        "confirm  Send bots pause -- digest? Nothing is sent before Enter or y.",
+        "Enter confirm · Esc back",
+    ] {
+        assert!(
+            frame.contains(text),
+            "the frame holds no {text:?}:\n{frame}"
+        );
+    }
+
+    let effects = press(&mut state, Key::Enter);
+    assert_eq!(
+        effects,
+        vec![Effect::Verb {
+            verb: Verb::Pause,
+            bot: BotId("digest".to_string()),
+        }]
+    );
+}
+
+/// A slash typed while the menu is open is filter text, so it opens no second menu and no panel.
+#[test]
+fn ui_07_slash_is_text_inside_the_menu() {
+    let mut state = routines_state();
+    press(&mut state, Key::Char('/'));
+
+    let effects = press(&mut state, Key::Char('/'));
+    assert!(effects.is_empty(), "{effects:?}");
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(palette.filter, "/");
+    assert!(state.help.is_none(), "the slash opened the help panel");
+    assert_eq!(state.active_tab, Tab::Routines);
+
+    let drawn = draw(&state, 80, 24);
+    assert!(
+        drawn.iter().any(|row| row.contains("│ //")),
+        "the filter line holds no second slash:\n{}",
+        drawn.join("\n")
+    );
+}
+
+/// A panel too short for the confirm line under its entries gives the line the whole view, so the
+/// command the next Enter sends is read whole at the floor size.
+#[test]
+fn ui_07_a_short_panel_gives_the_confirm_line_the_whole_view() {
+    let mut state = routines_state();
+    state.size = Size { cols: 24, rows: 8 };
+    press(&mut state, Key::Char('/'));
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+    press(&mut state, Key::Enter);
+
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(
+        palette.confirm,
+        Some((Verb::Pause, BotId("digest".to_string())))
+    );
+
+    let frame = draw(&state, 24, 8).join("\n");
+    for text in ["Send bots pause --", "Enter or y"] {
+        assert!(
+            frame.contains(text),
+            "the short panel drops {text:?}:\n{frame}"
+        );
+    }
+}
+
+/// A verb command waits on the confirm line, and Enter there sends exactly one verb.
+#[test]
+fn io_12_pause_on_a_routine_waits_for_confirm_then_sends_pause() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(
+        palette.confirm,
+        Some((Verb::Pause, BotId("digest".to_string())))
+    );
+
+    let drawn = draw(&state, 80, 24).join("\n");
+    assert!(
+        drawn.contains("confirm  Send bots pause -- digest? Nothing is sent before Enter or y."),
+        "{drawn}"
+    );
+
+    let effects = press(&mut state, Key::Enter);
+    assert_eq!(
+        effects,
+        vec![Effect::Verb {
+            verb: Verb::Pause,
+            bot: BotId("digest".to_string()),
+        }]
+    );
+    assert!(state.palette.is_none());
+}
+
+/// The confirm line takes y as well as Enter, and both send the one verb and close the menu.
+#[test]
+fn io_12_confirm_y_sends_like_a_second_enter() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+    press(&mut state, Key::Enter);
+
+    let effects = press(&mut state, Key::Char('y'));
+    assert_eq!(
+        effects,
+        vec![Effect::Verb {
+            verb: Verb::Pause,
+            bot: BotId("digest".to_string()),
+        }]
+    );
+    assert!(state.palette.is_none());
+}
+
+/// Esc on the confirm line goes back to the list and sends nothing.
+#[test]
+fn io_12_esc_on_the_confirm_line_goes_back_and_sends_nothing() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+    press(&mut state, Key::Enter);
+
+    let effects = press(&mut state, Key::Esc);
+    assert!(effects.is_empty(), "{effects:?}");
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(palette.confirm, None);
+
+    let effects = press(&mut state, Key::Ctrl('c'));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert!(state.palette.is_none());
+}
+
+/// The read commands act at once: bot opens the Chat tab on the named bot and open raises the prompt.
+#[test]
+fn io_12_read_commands_act_at_once() {
+    let mut state = with_bot_row(routines_state());
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['b', 'o', 't'] {
+        press(&mut state, Key::Char(c));
+    }
+    // The five verb rows rank first because their details open with `bots`, so the bot row is reached by moving down to it.
+    let moves = bots_tui::state::palette_listed(&state)
+        .iter()
+        .position(|entry| entry.command == Command::Bot)
+        .expect("the menu lists the bot command");
+    for _ in 0..moves {
+        press(&mut state, Key::Down);
+    }
+    let effects = press(&mut state, Key::Enter);
+    assert!(state.palette.is_none());
+    assert_eq!(state.active_tab, Tab::Chat);
+    assert_eq!(state.chat_view.bot, Some(BotId("digest".to_string())));
+    assert!(
+        effects.iter().any(|effect| matches!(
+            effect,
+            Effect::Fetch {
+                surface: Surface::Chat,
+                ..
+            }
+        )),
+        "{effects:?}"
+    );
+    assert!(
+        !effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::Verb { .. })),
+        "{effects:?}"
+    );
+
+    let mut inbox = inbox_with_item();
+    press(&mut inbox, Key::Ctrl('p'));
+    for c in ['o', 'p', 'e', 'n'] {
+        press(&mut inbox, Key::Char(c));
+    }
+    press(&mut inbox, Key::Enter);
+    assert!(inbox.palette.is_none());
+    assert!(inbox.overlay.is_some(), "the open command raised no prompt");
+}
+
+/// With no bot named the menu lists no verb, so no operator key can act on nothing.
+#[test]
+fn io_12_no_bot_lists_no_verb() {
+    let mut state = shell(80, 24);
+    press(&mut state, Key::Ctrl('p'));
+    let listed = bots_tui::state::palette_listed(&state);
+    assert!(
+        !listed
+            .iter()
+            .any(|entry| matches!(entry.command, Command::Verb(_))),
+        "the Activity menu lists a verb with no bot named: {listed:?}"
+    );
+}
+
+/// A confirm line the frame cannot show whole sends nothing, so a clipped line never acts on the bot.
+#[test]
+fn io_12_a_confirm_line_that_does_not_fit_sends_nothing() {
+    let mut state = long_id_routines_state();
+    state.size = Size { cols: 24, rows: 8 };
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+    press(&mut state, Key::Enter);
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(palette.confirm, Some((Verb::Pause, BotId("a".repeat(60)))));
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(
+        !effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::Verb { .. })),
+        "a clipped confirm line sent a verb: {effects:?}"
+    );
+    let effects = press(&mut state, Key::Char('y'));
+    assert!(
+        !effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::Verb { .. })),
+        "a clipped confirm line sent a verb: {effects:?}"
+    );
+}
+
+/// A long confirm line wraps inside the full panel, so the whole bot id is read before Enter sends.
+#[test]
+fn io_12_a_long_confirm_line_wraps_in_the_full_panel() {
+    let mut state = long_id_routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['p', 'a', 'u', 's', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+    press(&mut state, Key::Enter);
+
+    let drawn = draw(&state, 80, 24);
+    assert!(
+        drawn.join("").contains(&"a".repeat(60)),
+        "the panel clips the bot id:\n{}",
+        drawn.join("\n")
+    );
+
+    let effects = press(&mut state, Key::Enter);
+    assert_eq!(
+        effects,
+        vec![Effect::Verb {
+            verb: Verb::Pause,
+            bot: BotId("a".repeat(60)),
+        }]
     );
 }
 
@@ -862,4 +1284,649 @@ fn ui_23_the_palette_blanks_the_body_beside_it() {
             "row {y} draws a pane cell right of the palette"
         );
     }
+}
+
+/// Refreshing reads the visible tab now instead of waiting for the next poll.
+#[test]
+fn io_25_refresh_reads_the_visible_tab_now() {
+    let mut state = shell(80, 24);
+    state.next_poll_at = state.now + 60_000;
+    let effects = press(&mut state, Key::Char('r'));
+    assert!(
+        effects.iter().any(|effect| matches!(
+            effect,
+            Effect::Fetch {
+                surface: Surface::Activity,
+                ..
+            }
+        )),
+        "{effects:?}"
+    );
+
+    let mut inbox = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
+    inbox.next_poll_at = inbox.now + 60_000;
+    let effects = press(&mut inbox, Key::Char('r'));
+    assert!(
+        effects.iter().any(|effect| matches!(
+            effect,
+            Effect::Fetch {
+                surface: Surface::Inbox,
+                ..
+            }
+        )),
+        "{effects:?}"
+    );
+}
+
+/// Enter on a needs-you activity row opens that bot's inbox item.
+#[test]
+fn io_25_drill_on_a_needs_you_row_opens_its_inbox_item() {
+    let mut state = shell(80, 24);
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::NeedsYou,
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    };
+    state.activity_view.selected = Some(bots_tui::state::activity_key(&group, &group.rows[0]));
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state.inbox.rows = vec![InboxItem {
+        id: ItemId("i1".to_string()),
+        bot_id: "digest".to_string(),
+        state: ItemState::Open,
+        ..InboxItem::default()
+    }];
+    state.inbox.last_ok_at = Some(state.now);
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.active_tab, Tab::Inbox);
+    assert_eq!(state.inbox_view.selected, Some(ItemId("i1".to_string())));
+    let overlay = state.overlay.as_ref().expect("the drill opened no prompt");
+    assert_eq!(overlay.item_id, ItemId("i1".to_string()));
+}
+
+/// Enter on a needs-you row under an inbox filter opens that row's own item and clears the filter.
+#[test]
+fn io_25_drill_under_an_inbox_filter_opens_its_own_item() {
+    let mut state = shell(80, 24);
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::NeedsYou,
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    };
+    state.activity_view.selected = Some(bots_tui::state::activity_key(&group, &group.rows[0]));
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state.inbox.rows = vec![
+        InboxItem {
+            id: ItemId("other".to_string()),
+            bot_id: "pb-deploy".to_string(),
+            state: ItemState::Open,
+            ..InboxItem::default()
+        },
+        InboxItem {
+            id: ItemId("i1".to_string()),
+            bot_id: "digest".to_string(),
+            state: ItemState::Open,
+            ..InboxItem::default()
+        },
+    ];
+    state.inbox.last_ok_at = Some(state.now);
+    state.filters.inbox = "pb-".to_string();
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.active_tab, Tab::Inbox);
+    let overlay = state.overlay.as_ref().expect("the drill opened no prompt");
+    assert_eq!(overlay.item_id, ItemId("i1".to_string()));
+    assert_eq!(state.inbox_view.selected, Some(ItemId("i1".to_string())));
+    assert!(state.filters.inbox.is_empty(), "the drill kept the filter");
+}
+
+/// Enter on a needs-you row with two open items on its bot opens the oldest, since the inbox
+/// lists newest first.
+#[test]
+fn io_25_drill_with_two_open_items_opens_the_oldest() {
+    let mut state = shell(80, 24);
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::NeedsYou,
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    };
+    state.activity_view.selected = Some(bots_tui::state::activity_key(&group, &group.rows[0]));
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state.inbox.rows = vec![
+        InboxItem {
+            id: ItemId("newest".to_string()),
+            bot_id: "digest".to_string(),
+            state: ItemState::Open,
+            at: "2026-11-25T12:00:00Z".to_string(),
+            ..InboxItem::default()
+        },
+        InboxItem {
+            id: ItemId("oldest".to_string()),
+            bot_id: "digest".to_string(),
+            state: ItemState::Open,
+            at: "2026-11-25T08:00:00Z".to_string(),
+            ..InboxItem::default()
+        },
+    ];
+    state.inbox.last_ok_at = Some(state.now);
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.active_tab, Tab::Inbox);
+    assert_eq!(
+        state.inbox_view.selected,
+        Some(ItemId("oldest".to_string()))
+    );
+    let overlay = state.overlay.as_ref().expect("the drill opened no prompt");
+    assert_eq!(overlay.item_id, ItemId("oldest".to_string()));
+}
+
+/// Enter on a routine moves to Activity and selects the row of the routine's last run.
+#[test]
+fn io_25_drill_on_a_routine_selects_its_last_run() {
+    let mut state = routines_state();
+    state.routines.rows[0].last_run = Some(LastRun {
+        run_id: "r1".to_string(),
+        ..LastRun::default()
+    });
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::Done,
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    };
+    let key = bots_tui::state::activity_key(&group, &group.rows[0]);
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+
+    press(&mut state, Key::Enter);
+    assert_eq!(state.active_tab, Tab::Activity);
+    assert_eq!(state.activity_view.selected, Some(key));
+}
+
+/// Enter on a routine under an activity filter selects the run's row and clears the filter.
+#[test]
+fn io_25_drill_from_a_routine_clears_the_activity_filter() {
+    let mut state = routines_state();
+    state.routines.rows[0].last_run = Some(LastRun {
+        run_id: "r1".to_string(),
+        ..LastRun::default()
+    });
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::Done,
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    };
+    let key = bots_tui::state::activity_key(&group, &group.rows[0]);
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state.filters.activity = "zzz".to_string();
+
+    press(&mut state, Key::Enter);
+    assert_eq!(state.active_tab, Tab::Activity);
+    assert_eq!(state.activity_view.selected, Some(key));
+    assert!(
+        state.filters.activity.is_empty(),
+        "the drill kept the filter"
+    );
+}
+
+/// Enter on a done activity row drills nowhere.
+#[test]
+fn io_25_drill_on_a_done_row_does_nothing() {
+    let mut state = shell(80, 24);
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "digest".to_string(),
+            state: RunState::Done,
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    };
+    state.activity_view.selected = Some(bots_tui::state::activity_key(&group, &group.rows[0]));
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state.inbox.rows = vec![InboxItem {
+        id: ItemId("i1".to_string()),
+        bot_id: "digest".to_string(),
+        state: ItemState::Open,
+        ..InboxItem::default()
+    }];
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.active_tab, Tab::Activity);
+    assert!(state.overlay.is_none(), "a done row opened a prompt");
+}
+
+/// A filter that lands only inside words lists the near matches, arms no row and sends nothing on Enter.
+#[test]
+fn ui_17_an_inside_word_match_arms_no_row_and_enter_sends_nothing() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['a', 'b', 'l', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+
+    let named: Vec<&str> = bots_tui::state::palette_listed(&state)
+        .iter()
+        .map(|entry| entry.command.name())
+        .collect();
+    assert_eq!(
+        named,
+        ["enable", "disable"],
+        "the inside-word match drops a verb"
+    );
+    assert!(
+        !bots_tui::state::palette_armed(&state),
+        "a match inside a word armed a row"
+    );
+
+    let drawn = draw(&state, 80, 24);
+    let top = drawn
+        .iter()
+        .position(|row| row.contains('\u{250c}'))
+        .expect("the panel draws a top border");
+    assert!(
+        drawn[top].contains(" 2 matches "),
+        "the top border does not name the match count: {}",
+        drawn[top]
+    );
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(
+        palette.confirm, None,
+        "Enter armed a row on a match inside a word"
+    );
+}
+
+/// An arrow on a list where no row is armed arms the first row without moving, so Enter then runs that row.
+#[test]
+fn ui_17_an_arrow_arms_the_first_row() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['a', 'b', 'l', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+
+    press(&mut state, Key::Down);
+    assert!(
+        bots_tui::state::palette_armed(&state),
+        "the arrow armed no row"
+    );
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(palette.selected, 0, "the arrow moved the selection");
+
+    press(&mut state, Key::Enter);
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(
+        palette.confirm,
+        Some((Verb::Enable, BotId("digest".to_string())))
+    );
+}
+
+/// A capital letter matches case-blind, and the one word-start match ranks above the matches inside a word.
+#[test]
+fn ui_17_word_start_matches_rank_first() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    press(&mut state, Key::Char('E'));
+
+    let named: Vec<&str> = bots_tui::state::palette_listed(&state)
+        .iter()
+        .map(|entry| entry.command.name())
+        .collect();
+    assert_eq!(named.first().copied(), Some("enable"), "{named:?}");
+    assert!(
+        bots_tui::state::palette_armed(&state),
+        "a word-start match armed no row"
+    );
+    assert_eq!(
+        named,
+        ["enable", "run", "pause", "resume", "disable", "filter"],
+        "the matches inside a word do not follow the word-start match in table order"
+    );
+}
+
+/// An empty filter arms the top row, and the border carries the position of the row Enter runs.
+#[test]
+fn ui_17_an_empty_filter_arms_the_top_row() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    assert!(
+        bots_tui::state::palette_armed(&state),
+        "the empty filter armed no row"
+    );
+
+    let drawn = draw(&state, 80, 24);
+    let top = drawn
+        .iter()
+        .position(|row| row.contains('\u{250c}'))
+        .expect("the panel draws a top border");
+    assert!(
+        drawn[top].contains(" 1 of "),
+        "the top border does not carry the position: {}",
+        drawn[top]
+    );
+}
+
+/// One Ctrl+D over an unsent draft draws the long hint, and a second Ctrl+D quits with code 0.
+#[test]
+fn ui_09_one_ctrl_d_over_a_draft_draws_the_hint_and_a_second_quits() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "is the release ready".to_string();
+
+    let effects = press(&mut state, Key::Ctrl('d'));
+    assert!(effects.is_empty(), "{effects:?}");
+    let drawn = draw(&state, 80, 24).join("\n");
+    assert!(
+        drawn.contains("Second Ctrl+D quits and drops the unsent draft to hello"),
+        "the frame holds no exit hint:\n{drawn}"
+    );
+
+    let effects = press(&mut state, Key::Ctrl('d'));
+    assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
+}
+
+/// Ctrl+C on Activity draws the short hint, and Ctrl+D after it quits with code 0.
+#[test]
+fn ui_09_ctrl_c_on_activity_draws_the_short_hint() {
+    let mut state = shell(80, 24);
+    let effects = press(&mut state, Key::Ctrl('c'));
+    assert!(effects.is_empty(), "{effects:?}");
+    let drawn = draw(&state, 80, 24).join("\n");
+    assert!(
+        drawn.contains("Second Ctrl+C quits"),
+        "the frame holds no exit hint:\n{drawn}"
+    );
+
+    let effects = press(&mut state, Key::Ctrl('d'));
+    assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
+}
+
+/// The hint clears on the second tick after the press and on any other key, so a stale hint never quits.
+#[test]
+fn ui_09_the_hint_clears_on_the_second_tick_and_on_another_key() {
+    let mut state = shell(80, 24);
+    press(&mut state, Key::Ctrl('d'));
+    assert!(state.exit_hint.is_some(), "the exit key drew no hint");
+
+    let now = state.now;
+    update(&mut state, Msg::Tick { now: now + 1_000 });
+    assert!(state.exit_hint.is_some(), "one tick cleared the hint");
+    update(&mut state, Msg::Tick { now: now + 2_000 });
+    assert!(state.exit_hint.is_none(), "the second tick kept the hint");
+
+    let effects = press(&mut state, Key::Ctrl('d'));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert!(state.exit_hint.is_some(), "the exit key drew no hint");
+
+    press(&mut state, Key::Alt('2'));
+    assert!(state.exit_hint.is_none(), "another key kept the hint");
+    assert_eq!(state.active_tab, Tab::Inbox);
+}
+
+/// The too-small screen keeps its single Ctrl+D, so a screen with no room for the hint still leaves.
+#[test]
+fn ui_09_too_small_keeps_one_ctrl_d() {
+    let mut state = shell(30, 7);
+    let effects = press(&mut state, Key::Ctrl('d'));
+    assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
+    assert!(
+        state.exit_hint.is_none(),
+        "the too-small screen drew a hint"
+    );
+}
+
+/// A row too narrow for the long hint takes the short form, which still names the key and the draft.
+#[test]
+fn ui_09_the_short_form_fits_a_narrow_row() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "is the release ready".to_string();
+    press(&mut state, Key::Ctrl('d'));
+
+    assert_eq!(
+        bots_tui::state::exit_hint_text(&state, 24),
+        Some("Ctrl+D again drops draft".to_string())
+    );
+}
+
+/// `j` and `k` step the Routines selection down and up as the arrows do, and line one names all four keys.
+#[test]
+fn ui_26_j_on_routines_moves_down_and_k_moves_up() {
+    let mut state = State {
+        active_tab: Tab::Routines,
+        ..shell(80, 24)
+    };
+    let routines: Vec<Routine> = ["digest", "nightly", "weekly"]
+        .iter()
+        .map(|bot| Routine {
+            bot_id: BotId(bot.to_string()),
+            ..Routine::default()
+        })
+        .collect();
+    on_fetched(
+        &mut state,
+        Surface::Routines,
+        0,
+        Ok(Read {
+            payload: Payload::Routines(routines),
+            warning: None,
+        }),
+    );
+    assert_eq!(
+        state.routines_view.selected,
+        Some(BotId("digest".to_string())),
+        "the landing read did not select the first routine"
+    );
+
+    let effects = press(&mut state, Key::Char('j'));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(
+        state.routines_view.selected,
+        Some(BotId("nightly".to_string())),
+        "j did not move the selection down one row"
+    );
+
+    press(&mut state, Key::Char('k'));
+    assert_eq!(
+        state.routines_view.selected,
+        Some(BotId("digest".to_string())),
+        "k did not move the selection up one row"
+    );
+
+    let drawn = draw(&state, 80, 24);
+    assert!(
+        drawn[22].contains("↑↓ jk select"),
+        "the footer line one does not name the four list keys: {:?}",
+        drawn[22]
+    );
+}
+
+/// `j` typed in an open command menu is filter text, so the menu narrows and the list behind it stays put.
+#[test]
+fn ui_26_j_in_an_open_menu_is_text() {
+    let mut state = shell(80, 24);
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![
+            ActivityRow {
+                bot_id: "digest".to_string(),
+                state: RunState::Done,
+                run_id: Some("r1".to_string()),
+                ..ActivityRow::default()
+            },
+            ActivityRow {
+                bot_id: "nightly".to_string(),
+                state: RunState::Done,
+                run_id: Some("r2".to_string()),
+                ..ActivityRow::default()
+            },
+        ],
+    };
+    on_fetched(
+        &mut state,
+        Surface::Activity,
+        0,
+        Ok(Read {
+            payload: Payload::Activity(vec![group]),
+            warning: None,
+        }),
+    );
+    let before = state.activity_view.selected.clone();
+    assert!(
+        before.is_some(),
+        "the landing read selected no activity row to hold"
+    );
+
+    press(&mut state, Key::Ctrl('p'));
+    let effects = press(&mut state, Key::Char('j'));
+    assert!(effects.is_empty(), "{effects:?}");
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(palette.filter, "j", "j is not filter text in the menu");
+    assert_eq!(
+        state.activity_view.selected, before,
+        "j moved the activity selection behind the menu"
+    );
+}
+
+/// `j` typed in a chat draft is text, so it lands in the draft and the pane stays in typing mode.
+#[test]
+fn ui_26_j_in_a_chat_draft_is_text() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "hi ".to_string();
+    state.chat_view.caret = state.chat_view.draft.chars().count();
+
+    let effects = press(&mut state, Key::Char('j'));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(
+        state.chat_view.draft, "hi j",
+        "j did not append to the chat draft"
+    );
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+}
+
+/// Asserts one Ctrl+L asks for exactly one redraw and leaves every field of the state as it was.
+fn ctrl_l_redraws_and_holds(state: &mut State) {
+    let before = state.clone();
+    let effects = press(state, Key::Ctrl('l'));
+    assert_eq!(
+        effects,
+        vec![Effect::Redraw],
+        "Ctrl+L did not ask for exactly one redraw"
+    );
+    assert_eq!(*state, before, "Ctrl+L moved the state");
+}
+
+/// Ctrl+L in a chat draft, in the open command menu and behind the help panel redraws and moves nothing.
+#[test]
+fn ui_27_ctrl_l_in_a_draft_changes_no_state() {
+    let mut chat = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    chat.chat_view.bot = Some(BotId("hello".to_string()));
+    chat.chat_view.mode = ChatMode::Typing;
+    chat.chat_view.draft = "abc".to_string();
+    ctrl_l_redraws_and_holds(&mut chat);
+
+    let mut menu = shell(80, 24);
+    press(&mut menu, Key::Ctrl('p'));
+    assert!(menu.palette.is_some(), "the command menu did not open");
+    ctrl_l_redraws_and_holds(&mut menu);
+
+    let mut help = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
+    press(&mut help, Key::Char('?'));
+    assert!(help.help.is_some(), "the help panel did not open");
+    ctrl_l_redraws_and_holds(&mut help);
+}
+
+/// The too-small screen binds no Ctrl+L, so the key asks for no redraw there.
+#[test]
+fn ui_27_too_small_binds_no_ctrl_l() {
+    let mut state = shell(30, 7);
+    assert!(state.too_small(), "the 30x7 state is not the too-small one");
+    let effects = press(&mut state, Key::Ctrl('l'));
+    assert!(effects.is_empty(), "{effects:?}");
+}
+
+/// Ctrl+Z in a chat draft asks for exactly one suspend and moves nothing, and the too-small
+/// screen binds no Ctrl+Z.
+#[test]
+fn ui_32_ctrl_z_changes_no_state() {
+    let mut chat = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    chat.chat_view.bot = Some(BotId("hello".to_string()));
+    chat.chat_view.mode = ChatMode::Typing;
+    chat.chat_view.draft = "abc".to_string();
+    let before = chat.clone();
+    let effects = press(&mut chat, Key::Ctrl('z'));
+    assert_eq!(
+        effects,
+        vec![Effect::Suspend],
+        "Ctrl+Z did not ask for exactly one suspend"
+    );
+    assert_eq!(chat, before, "Ctrl+Z moved the state");
+
+    let mut small = shell(30, 7);
+    assert!(small.too_small(), "the 30x7 state is not the too-small one");
+    let effects = press(&mut small, Key::Ctrl('z'));
+    assert!(effects.is_empty(), "{effects:?}");
 }

@@ -12,13 +12,13 @@ use std::io::Write;
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::time::{Duration, Instant};
 
-use ratatui::backend::Backend;
+use ratatui::backend::{Backend, ClearType};
 use ratatui::Terminal;
 
 use crate::cli::Program;
 use crate::data::{ChatWorker, ThreadGuard, Worker};
 use crate::event::EventSource;
-use crate::state::{Effect, Msg, State};
+use crate::state::{Effect, Msg, Source, State, StatusLine};
 use crate::Options;
 
 // ───────────────────────────────────────────────────────────────────
@@ -106,6 +106,16 @@ impl<'t, B: Backend> App<'t, B> {
         self.title = Some(open);
     }
 
+    /// Paints every cell of the next frame again without asking the terminal anything.
+    ///
+    /// The clear asks for no cursor position and leaves both buffers blank, so a terminal that
+    /// never answers a cursor request still gets every cell back rather than the cells that
+    /// changed.
+    fn repaint(&mut self) {
+        let _ = self.terminal.backend_mut().clear_region(ClearType::All);
+        self.terminal.swap_buffers();
+    }
+
     /// Reduces one message, hands off its effects and reports a quit.
     pub fn handle(&mut self, msg: Msg) -> Option<i32> {
         let before = self.state.open_count;
@@ -119,12 +129,40 @@ impl<'t, B: Backend> App<'t, B> {
                     self.shutdown();
                     return Some(code);
                 }
-                Effect::Fetch { .. } | Effect::Answer { .. } => {
+                // The repaint leaves both buffers blank, so the next draw paints every cell.
+                Effect::Redraw => self.repaint(),
+                // The modes are off across the stop, so the screen is repainted and the tab read
+                // again once the shell hands it back. A screen with no shell to stop to says so
+                // and keeps drawing, because nothing would continue a screen that stopped itself.
+                Effect::Suspend => {
+                    if crate::terminal::suspend() {
+                        self.repaint();
+                        // Leaving the modes popped the title the screen pushed, so write it again.
+                        if let Some(open) = self.title {
+                            self.write_title(open);
+                        }
+                        for effect in crate::state::refresh(&mut self.state) {
+                            if let Some(worker) = &self.worker {
+                                worker.submit(&effect);
+                            }
+                        }
+                    } else {
+                        self.state.last_error = Some(StatusLine {
+                            source: Source::Shell,
+                            text: "Ctrl+Z: no shell to suspend to".to_string(),
+                        });
+                    }
+                }
+                Effect::Fetch { .. }
+                | Effect::FetchConversation { .. }
+                | Effect::Answer { .. }
+                | Effect::Verb { .. }
+                | Effect::ListConversations { .. } => {
                     if let Some(worker) = &self.worker {
                         worker.submit(&effect);
                     }
                 }
-                Effect::ChatSend { .. } => {
+                Effect::ChatSend { .. } | Effect::ChatSendTo { .. } => {
                     if let Some(chat) = &self.chat {
                         chat.submit(&effect);
                     }
@@ -202,15 +240,18 @@ impl<'t, B: Backend> App<'t, B> {
         }
     }
 
-    /// Whether no read is out, no answer is waiting for its reply and no chat send is out.
+    /// Whether no read is out, no answer is waiting for its reply, no verb is waiting for its
+    /// reply and no chat send or conversation list read is out.
     fn idle(&self) -> bool {
         !self.state.status.in_flight
             && !self.state.activity.in_flight
             && !self.state.inbox.in_flight
             && !self.state.routines.in_flight
             && !self.state.chat.in_flight
+            && !self.state.chat_view.listing
             && self.state.chat_view.sending.is_none()
             && self.state.pending_answers.is_empty()
+            && self.state.pending_verbs.is_empty()
     }
 
     /// Draws one frame and reports a terminal that refused it.
@@ -442,6 +483,8 @@ mod tests {
         // Long enough for the send to be out and the fixture to be sleeping on it.
         std::thread::sleep(Duration::from_millis(300));
 
+        // The first press draws the exit hint, and the second one leaves at once.
+        assert_eq!(app.handle(Msg::Key(Key::Ctrl('d'))), None);
         let started = Instant::now();
         assert_eq!(app.handle(Msg::Key(Key::Ctrl('d'))), Some(0));
         let elapsed = started.elapsed();

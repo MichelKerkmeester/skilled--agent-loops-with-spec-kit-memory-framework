@@ -10,9 +10,10 @@
 
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
-use crate::keys::{self, Action, Cond, Context, Key};
+use crate::keys::{self, Action, Cond, Context, ExitKey, FooterLine, Key};
 use crate::model::{
-    ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, StatusPayload, Transcript,
+    ActivityGroup, ActivityRow, ConversationSummary, InboxItem, ItemState, Role, Routine, RunState,
+    StatusPayload, Transcript,
 };
 use crate::view::overlay::ListLayout;
 
@@ -150,6 +151,8 @@ pub struct Overlay {
     pub phase: Phase,
     /// The typed line, kept through a refusal so a retry does not retype it.
     pub buffer: String,
+    /// The caret, a character index into the typed line from 0 to its length.
+    pub caret: usize,
     /// The command that re-runs the write, kept when the failure left the outcome unknown.
     pub rerun: Option<String>,
 }
@@ -178,7 +181,7 @@ pub enum Phase {
     Gone,
 }
 
-/// The command palette's filter, selection and scroll.
+/// The command menu's filter, selection and scroll.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Palette {
     /// The typed filter, matched against each entry's label.
@@ -186,6 +189,17 @@ pub struct Palette {
     /// The index into the filtered entries.
     pub selected: usize,
     /// The first visible entry.
+    pub scroll: usize,
+    /// The verb and bot the confirm line names, absent while the list holds the keys.
+    pub confirm: Option<(Verb, BotId)>,
+    /// An arrow armed the first row while no entry matched at a word start.
+    pub armed_by_move: bool,
+}
+
+/// The help panel's scroll, the first text row it draws.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Help {
+    /// The first text row the panel draws.
     pub scroll: usize,
 }
 
@@ -208,10 +222,14 @@ pub struct ChatSending {
 pub struct ChatView {
     /// The chosen bot, which is also the conversation id.
     pub bot: Option<BotId>,
+    /// The named conversation of the chosen bot, absent for the bot's own conversation.
+    pub conversation: Option<String>,
     /// Where the pane is.
     pub mode: ChatMode,
     /// The line being written, kept across Esc and tab switches.
     pub draft: String,
+    /// The caret, a character index into the draft from 0 to its length.
+    pub caret: usize,
     /// The draft kept aside while a sent line is recalled, put back after the newest.
     pub saved_draft: String,
     /// The lines sent from this pane in this session, newest last.
@@ -226,6 +244,14 @@ pub struct ChatView {
     pub sending: Option<ChatSending>,
     /// The highlighted bot, by id, absent when no bot is listed.
     pub picker_selected: Option<BotId>,
+    /// The highlighted conversation row, absent while a bot row is highlighted.
+    pub picker_conversation: Option<String>,
+    /// The conversations of the bot named in `conversations_for`, newest first, from its last good list read.
+    pub conversations: Vec<ConversationSummary>,
+    /// The bot the conversation list belongs to, absent before the first good list read.
+    pub conversations_for: Option<BotId>,
+    /// A conversation list read is out.
+    pub listing: bool,
 }
 
 impl ChatView {
@@ -247,6 +273,36 @@ pub enum ChatMode {
     Typing,
     /// The bot picker is open.
     Picking,
+}
+
+/// One row of the bot picker: a bot's own conversation, or one named conversation of the bot whose
+/// row it follows.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum PickerRow {
+    /// A bot's own conversation, the row the picker chooses the bot on.
+    Bot(BotId),
+    /// One named conversation of the bot whose row sits above it.
+    Conversation(BotId, String),
+}
+
+/// The row filter of each list tab, empty when that list shows every row.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct RowFilters {
+    /// The Activity tab's row filter.
+    pub activity: String,
+    /// The Inbox tab's row filter.
+    pub inbox: String,
+    /// The Routines tab's row filter.
+    pub routines: String,
+}
+
+/// The exit hint: the key that drew it and the ticks seen since the press.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ExitHint {
+    /// The key that drew the hint.
+    pub key: ExitKey,
+    /// The ticks seen since the press.
+    pub ticks: u8,
 }
 
 /// Everything the reducer reads and the view draws.
@@ -282,12 +338,20 @@ pub struct State {
     pub overlay: Option<Overlay>,
     /// The prompt's cursor, reset each time a prompt opens or closes.
     pub overlay_view: OverlayView,
-    /// The command palette, when open.
+    /// The command menu, when open.
     pub palette: Option<Palette>,
+    /// The help panel, absent while it is closed.
+    pub help: Option<Help>,
+    /// The row filter of each list tab.
+    pub filters: RowFilters,
     /// What the status row draws, the newest failure or warning.
     pub last_error: Option<StatusLine>,
+    /// The exit hint, drawn while a second exit key would quit.
+    pub exit_hint: Option<ExitHint>,
     /// Items with an answer out and no reply back yet.
     pub pending_answers: Vec<ItemId>,
+    /// The operator verbs sent and not answered yet, oldest first.
+    pub pending_verbs: Vec<(Verb, BotId)>,
     /// Outcome words drawn on answered rows until a later inbox read.
     pub answered: Vec<AnsweredRow>,
     /// The checkout passed as `--repo`, which names this screen's own identity.
@@ -316,6 +380,8 @@ pub enum Source {
     Read(Surface),
     /// The one write.
     Answer,
+    /// An operator verb the command menu sent.
+    Verb,
     /// The chat pane's send.
     ChatSend,
     /// The loop's own message.
@@ -390,6 +456,15 @@ pub enum Msg {
         /// The reply or the composed failure.
         outcome: Result<AnswerOk, AnswerError>,
     },
+    /// An operator verb's reply.
+    VerbSent {
+        /// The verb that was sent.
+        verb: Verb,
+        /// The bot it acted on.
+        bot: BotId,
+        /// The reply or the composed failure.
+        outcome: Result<AnswerOk, AnswerError>,
+    },
     /// The chat send's reply.
     ChatSent {
         /// The bot the send was addressed to.
@@ -398,6 +473,13 @@ pub enum Msg {
         text: String,
         /// The exit the send ended with, or the reason nothing was appended.
         outcome: Result<ChatOk, ChatError>,
+    },
+    /// The conversation list read's reply.
+    ConversationsListed {
+        /// The bot the list belongs to.
+        bot: BotId,
+        /// The payload or the composed failure.
+        outcome: Result<Read, ReadError>,
     },
     /// The input or worker thread died.
     ThreadLost {
@@ -428,6 +510,8 @@ pub enum Payload {
     Routines(Vec<Routine>),
     /// The `chat --transcript --json` payload.
     Chat(Transcript),
+    /// The `chat --list --json` payload: one bot's conversations, newest first.
+    Conversations(Vec<ConversationSummary>),
 }
 
 /// A write that exited 0.
@@ -504,6 +588,15 @@ pub enum Effect {
         /// The generation the read is issued at.
         generation: u64,
     },
+    /// One read of a named conversation of the chosen bot.
+    FetchConversation {
+        /// The bot the conversation belongs to.
+        bot: BotId,
+        /// The named conversation to read.
+        conversation: String,
+        /// The generation the read is issued at.
+        generation: u64,
+    },
     /// The one write.
     Answer {
         /// The answered item.
@@ -513,6 +606,13 @@ pub enum Effect {
         /// The scope the answer carries.
         scope: Scope,
     },
+    /// One operator verb on one bot, run on the write worker.
+    Verb {
+        /// The verb to send.
+        verb: Verb,
+        /// The bot it acts on.
+        bot: BotId,
+    },
     /// One chat send, run on the chat worker.
     ChatSend {
         /// The bot the send is addressed to.
@@ -520,11 +620,29 @@ pub enum Effect {
         /// The trimmed draft.
         text: String,
     },
+    /// One chat send to a named conversation, run on the chat worker.
+    ChatSendTo {
+        /// The bot the conversation belongs to.
+        bot: BotId,
+        /// The named conversation the send goes to.
+        conversation: String,
+        /// The trimmed draft.
+        text: String,
+    },
+    /// One read of the chosen bot's conversation list, run on the read worker.
+    ListConversations {
+        /// The bot the list belongs to.
+        bot: BotId,
+    },
     /// Leave the loop with this exit code.
     Quit {
         /// The exit code.
         code: i32,
     },
+    /// Clear the terminal so the next frame is drawn whole.
+    Redraw,
+    /// Suspend to the shell, then draw whole and read again on return.
+    Suspend,
 }
 
 /// The two scopes the screen writes.
@@ -534,6 +652,43 @@ pub enum Scope {
     Once,
     /// `--scope deny`.
     Deny,
+}
+
+/// The five operator verbs the command menu sends through the write worker, each on one bot.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Verb {
+    /// Run the bot now.
+    Run,
+    /// Hold the bot's runs after the lease.
+    Pause,
+    /// Lift a pause.
+    Resume,
+    /// Lift a disable.
+    Enable,
+    /// Stop every run of the bot.
+    Disable,
+}
+
+/// One command the menu lists.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Command {
+    /// An operator verb on the bot the opening tab names, sent after a confirm line.
+    Verb(Verb),
+    /// Open the selected inbox item's prompt.
+    Open,
+    /// Choose the named bot and show it on the Chat tab.
+    Bot,
+    /// Keep the opening list's rows whose bot id contains the argument.
+    Filter,
+}
+
+/// One entry the menu draws: its command and the line beside the command's name.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MenuEntry {
+    /// The command Enter runs.
+    pub command: Command,
+    /// What the command does, written out.
+    pub detail: String,
 }
 
 /// How many rows a payload holds, so a pane state can tell empty from full.
@@ -559,6 +714,14 @@ pub enum ChatLine {
     StaleNote,
     /// An empty line.
     Blank,
+}
+
+/// One row of the caret walk: the characters the wrap keeps for it, with their indexes.
+struct DraftRow {
+    /// The index of the row's first kept character, or where its line begins when it keeps none.
+    start: usize,
+    /// Every kept character with its index in the draft.
+    kept: Vec<(usize, char)>,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -643,6 +806,31 @@ impl Tab {
     }
 }
 
+impl Verb {
+    /// The bots CLI verb word.
+    pub fn word(self) -> &'static str {
+        match self {
+            Verb::Run => "run",
+            Verb::Pause => "pause",
+            Verb::Resume => "resume",
+            Verb::Enable => "enable",
+            Verb::Disable => "disable",
+        }
+    }
+}
+
+impl Command {
+    /// The name the menu draws and the filter matches.
+    pub fn name(self) -> &'static str {
+        match self {
+            Command::Verb(verb) => verb.word(),
+            Command::Open => "open",
+            Command::Bot => "bot",
+            Command::Filter => "filter",
+        }
+    }
+}
+
 impl State {
     /// Whether the screen names a checkout and no status read has landed yet, so no other read can
     /// be filtered to its own rows.
@@ -698,11 +886,7 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             let mut effects = Vec::new();
             // The first status read names the bots, so the chat pane can choose one and read it.
             if surface == Surface::Status && chat_first_choice(state) {
-                effects.extend(issue_fetch(
-                    &mut state.chat,
-                    Surface::Chat,
-                    state.chat_view.bot.clone(),
-                ));
+                effects.extend(issue_chat_fetch(state));
             }
             // A status read that ends the pending state is the first one that can filter the other
             // reads, so the panes' own reads are issued now instead of at the next poll.
@@ -716,9 +900,7 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
                         effects.extend(issue_fetch(&mut state.routines, Surface::Routines, None));
                     }
                     Tab::Chat => {
-                        if let Some(bot) = state.chat_view.bot.clone() {
-                            effects.extend(issue_fetch(&mut state.chat, Surface::Chat, Some(bot)));
-                        }
+                        effects.extend(issue_chat_fetch(state));
                     }
                     Tab::Inbox => {}
                 }
@@ -734,18 +916,33 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             on_answered(state, id, text, scope, outcome);
             Vec::new()
         }
+        Msg::VerbSent { verb, bot, outcome } => on_verb_sent(state, verb, bot, outcome),
         Msg::ChatSent { bot, text, outcome } => on_chat_sent(state, bot, text, outcome),
+        Msg::ConversationsListed { bot, outcome } => on_conversations_listed(state, bot, outcome),
         Msg::ThreadLost { .. } => vec![Effect::Quit { code: 1 }],
     }
 }
 
 /// Sets the clock and refreshes when the poll is due.
 pub fn on_tick(state: &mut State, now: EpochMs) -> Vec<Effect> {
+    tick_exit_hint(state);
     state.now = now;
     if now >= state.next_poll_at {
         refresh(state)
     } else {
         Vec::new()
+    }
+}
+
+/// Ages the exit hint by one tick and clears it on the second, so a press the operator walked away
+/// from stops offering to quit.
+fn tick_exit_hint(state: &mut State) {
+    let Some(hint) = state.exit_hint.as_mut() else {
+        return;
+    };
+    hint.ticks = hint.ticks.saturating_add(1);
+    if hint.ticks >= 2 {
+        state.exit_hint = None;
     }
 }
 
@@ -775,10 +972,8 @@ pub fn refresh(state: &mut State) -> Vec<Effect> {
                 }
             }
             Tab::Chat => {
-                if let Some(bot) = state.chat_view.bot.clone() {
-                    if let Some(effect) = issue_fetch(&mut state.chat, Surface::Chat, Some(bot)) {
-                        effects.push(effect);
-                    }
+                if let Some(effect) = issue_chat_fetch(state) {
+                    effects.push(effect);
                 }
             }
             Tab::Inbox => {}
@@ -956,11 +1151,79 @@ pub fn on_answered(
     overlay_on_answered(state, &id, &outcome);
 }
 
+/// Sends one operator verb on one bot and marks it pending, so its reply can be matched to it.
+pub fn send_verb(state: &mut State, verb: Verb, bot: BotId) -> Vec<Effect> {
+    state.pending_verbs.push((verb, bot.clone()));
+    vec![Effect::Verb { verb, bot }]
+}
+
+/// Takes one operator verb's reply: a refusal takes the status row and a landed verb reads again.
+pub fn on_verb_sent(
+    state: &mut State,
+    verb: Verb,
+    bot: BotId,
+    outcome: Result<AnswerOk, AnswerError>,
+) -> Vec<Effect> {
+    // One reply takes one pending entry, so two verbs on the same bot keep their own places.
+    if let Some(index) = state
+        .pending_verbs
+        .iter()
+        .position(|pending| pending.0 == verb && pending.1 == bot)
+    {
+        state.pending_verbs.remove(index);
+    }
+    match outcome {
+        Err(error) => {
+            state.last_error = Some(StatusLine {
+                source: Source::Verb,
+                text: error.line,
+            });
+            Vec::new()
+        }
+        Ok(ok) => {
+            if matches!(&state.last_error, Some(line) if line.source == Source::Verb) {
+                state.last_error = None;
+            }
+            if let Some(warning) = ok.warning {
+                state.last_error = Some(StatusLine {
+                    source: Source::Verb,
+                    text: warning,
+                });
+            }
+            refresh(state)
+        }
+    }
+}
+
 /// Turns one key press into the action it binds and applies it.
+///
+/// Any key but an exit key clears the hint first, because only a second exit press may quit.
 pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
-    match keys::resolve(&context_stack(state), &key, &cond(state)) {
+    let action = keys::resolve(&context_stack(state), &key, &cond(state));
+    if !matches!(action, Some(Action::Exit(_))) {
+        state.exit_hint = None;
+    }
+    match action {
         Some(action) => apply(state, action),
         None => Vec::new(),
+    }
+}
+
+/// The exit hint at a row width, naming an unsent chat draft.
+pub fn exit_hint_text(state: &State, width: usize) -> Option<String> {
+    let hint = state.exit_hint.as_ref()?;
+    let key = hint.key.name();
+    let draft = state.chat_view.draft.trim();
+    match &state.chat_view.bot {
+        Some(bot) if !draft.is_empty() => {
+            let long = format!("Second {key} quits and drops the unsent draft to {}", bot.0);
+            if UnicodeWidthStr::width(long.as_str()) <= width {
+                Some(long)
+            } else {
+                Some(format!("{key} again drops draft"))
+            }
+        }
+        _ => Some(format!("Second {key} quits")),
     }
 }
 
@@ -969,13 +1232,8 @@ pub fn context_stack(state: &State) -> Vec<Context> {
     stack_with(state, state.palette.is_some())
 }
 
-/// The context stack the palette was opened from, which is the stack with the palette closed.
-fn opening_stack(state: &State) -> Vec<Context> {
-    stack_with(state, false)
-}
-
-/// The context stack, counting the palette as open or closed.
-fn stack_with(state: &State, palette_open: bool) -> Vec<Context> {
+/// The context stack, counting the palette and the help panel as open or closed.
+fn stack_of(state: &State, palette_open: bool, help_open: bool) -> Vec<Context> {
     if state.too_small() {
         return vec![Context::TooSmall];
     }
@@ -984,6 +1242,9 @@ fn stack_with(state: &State, palette_open: bool) -> Vec<Context> {
     }
     if palette_open {
         return vec![Context::Palette];
+    }
+    if help_open {
+        return vec![Context::Help];
     }
     match state.active_tab {
         Tab::Inbox => vec![Context::Inbox, Context::List],
@@ -995,14 +1256,19 @@ fn stack_with(state: &State, palette_open: bool) -> Vec<Context> {
     }
 }
 
+/// The context stack, counting the palette as open or closed.
+fn stack_with(state: &State, palette_open: bool) -> Vec<Context> {
+    stack_of(state, palette_open, state.help.is_some())
+}
+
+/// The context stack the help panel lists, the one it was opened from, with its own context left out.
+fn help_stack(state: &State) -> Vec<Context> {
+    stack_of(state, false, false)
+}
+
 /// The facts a row's conditions read.
 pub fn cond(state: &State) -> Cond {
     cond_with(state, state.palette.is_some())
-}
-
-/// The facts the palette was opened under, which are the facts with the palette closed.
-fn opening_cond(state: &State) -> Cond {
-    cond_with(state, false)
 }
 
 /// The facts a row's conditions read, counting the palette as open or closed.
@@ -1020,21 +1286,124 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
             || (chat && state.chat_view.sending.is_some()),
         chat_tab: state.active_tab == Tab::Chat,
         picking: chat && state.chat_view.mode == ChatMode::Picking,
+        confirming: palette_open
+            && state
+                .palette
+                .as_ref()
+                .is_some_and(|palette| palette.confirm.is_some()),
     }
 }
 
-/// The palette's entries that run where it was opened, so the panel lists only what the opening context binds.
-pub fn palette_listed(state: &State) -> Vec<&'static keys::Row> {
-    let filter = state
-        .palette
-        .as_ref()
-        .map_or("", |palette| palette.filter.as_str());
-    let stack = opening_stack(state);
-    let facts = opening_cond(state);
-    keys::palette_filtered(filter)
+/// The bot the opening tab names: its selected row on Activity, Inbox and Routines and the chosen bot on Chat.
+pub fn menu_bot(state: &State) -> Option<BotId> {
+    let bot = match state.active_tab {
+        Tab::Activity => state.activity.rows.iter().find_map(|group| {
+            group
+                .rows
+                .iter()
+                .find(|row| {
+                    state.activity_view.selected.as_ref() == Some(&activity_key(group, row))
+                })
+                .map(|row| BotId(row.bot_id.clone()))
+        }),
+        Tab::Inbox => state
+            .inbox
+            .rows
+            .iter()
+            .find(|item| state.inbox_view.selected.as_ref() == Some(&item.id))
+            .map(|item| BotId(item.bot_id.clone())),
+        Tab::Routines => state
+            .routines
+            .rows
+            .iter()
+            .find(|routine| state.routines_view.selected.as_ref() == Some(&routine.bot_id))
+            .map(|routine| routine.bot_id.clone()),
+        Tab::Chat => state.chat_view.bot.clone(),
+    };
+    // An empty id names no bot, so no command can act on it.
+    bot.filter(|bot| !bot.0.is_empty())
+}
+
+/// The commands the menu lists where it was opened: the word-start matches in table order, then the matches
+/// inside a word in table order.
+pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
+    let bot = menu_bot(state);
+    let mut entries: Vec<MenuEntry> = Vec::new();
+    if let Some(bot) = &bot {
+        for verb in [
+            Verb::Run,
+            Verb::Pause,
+            Verb::Resume,
+            Verb::Enable,
+            Verb::Disable,
+        ] {
+            entries.push(MenuEntry {
+                command: Command::Verb(verb),
+                detail: format!("bots {} -- {}", verb.word(), bot.0),
+            });
+        }
+    }
+    if state.active_tab == Tab::Inbox
+        && state
+            .inbox
+            .rows
+            .iter()
+            .any(|item| state.inbox_view.selected.as_ref() == Some(&item.id))
+    {
+        entries.push(MenuEntry {
+            command: Command::Open,
+            detail: "open the selected item's prompt".to_string(),
+        });
+    }
+    if let Some(bot) = &bot {
+        if chat_bots(state).contains(bot) {
+            entries.push(MenuEntry {
+                command: Command::Bot,
+                detail: format!("go to {} on the Chat tab", bot.0),
+            });
+        }
+    }
+    // A list tab narrows its own rows, so the command is offered wherever a list draws.
+    if matches!(state.active_tab, Tab::Activity | Tab::Inbox | Tab::Routines) {
+        entries.push(MenuEntry {
+            command: Command::Filter,
+            detail: "rows whose bot id contains <text>".to_string(),
+        });
+    }
+    let needle = palette_needle(state);
+    // A word-start match names the command the operator is typing, so those rows rank above a near match.
+    let (at_start, elsewhere): (Vec<MenuEntry>, Vec<MenuEntry>) = entries
         .into_iter()
-        .filter(|row| keys::palette_action(row.label, &stack, &facts).is_some())
+        .partition(|entry| entry_at_word_start(entry, &needle));
+    at_start
+        .into_iter()
+        .chain(
+            elsewhere
+                .into_iter()
+                .filter(|entry| entry_inside_word(entry, &needle)),
+        )
         .collect()
+}
+
+/// Whether a row of the open menu is armed, so Enter runs it.
+///
+/// A filtered list arms no row while every match lands inside a word, so Enter sends nothing until an arrow
+/// arms one.
+pub fn palette_armed(state: &State) -> bool {
+    let Some(palette) = state.palette.as_ref() else {
+        return false;
+    };
+    if palette.armed_by_move {
+        return true;
+    }
+    let needle = palette_needle(state);
+    // An empty filter names nothing to narrow, so the top row is the one Enter runs.
+    if needle.is_empty() {
+        return true;
+    }
+    palette_listed(state)
+        .iter()
+        .any(|entry| entry_at_word_start(entry, &needle))
 }
 
 /// The entry rows the palette panel draws at the state's size: the body less the two borders, the filter line and the blank row under it.
@@ -1042,22 +1411,201 @@ pub fn palette_visible(state: &State) -> usize {
     state.body_rows().saturating_sub(4)
 }
 
+/// The palette's filter up to its first space, lowercased, which is the command name the operator is typing.
+fn palette_needle(state: &State) -> String {
+    state
+        .palette
+        .as_ref()
+        .map_or("", |palette| palette.filter.as_str())
+        .split(' ')
+        .next()
+        .unwrap_or("")
+        .to_lowercase()
+}
+
+/// Whether the entry's name opens with the needle, or one word of its detail does.
+fn entry_at_word_start(entry: &MenuEntry, needle: &str) -> bool {
+    entry.command.name().to_lowercase().starts_with(needle)
+        || entry
+            .detail
+            .split_whitespace()
+            .any(|word| word.to_lowercase().starts_with(needle))
+}
+
+/// Whether the entry holds the needle inside its name or its detail, the near match that ranks after every
+/// word-start match.
+fn entry_inside_word(entry: &MenuEntry, needle: &str) -> bool {
+    entry.command.name().to_lowercase().contains(needle)
+        || entry.detail.to_lowercase().contains(needle)
+}
+
+/// Arms the first row of the open menu when an arrow is pressed with no row armed, so the move lands on a row
+/// Enter runs.
+fn arm_first_row(state: &mut State) {
+    if palette_listed(state).is_empty() {
+        return;
+    }
+    if let Some(palette) = state.palette.as_mut() {
+        palette.armed_by_move = true;
+        palette.selected = 0;
+    }
+}
+
+/// The labels one help group lists: the rows a stack and a set of facts bind, one footer line at a time, each label once.
+fn help_labels(stack: &[Context], facts: &[Cond]) -> Vec<&'static str> {
+    let mut labels: Vec<&'static str> = Vec::new();
+    for line in [FooterLine::One, FooterLine::Two, FooterLine::Help] {
+        for cond in facts {
+            for row in keys::rows() {
+                if row.line != line || !stack.contains(&row.context) || !keys::row_holds(row, cond)
+                {
+                    continue;
+                }
+                if labels.contains(&row.label) {
+                    continue;
+                }
+                labels.push(row.label);
+            }
+        }
+    }
+    labels
+}
+
+/// The groups the help panel lists, the context it was opened from first and then the modes that context draws beside it.
+pub fn help_groups(state: &State) -> Vec<(String, Vec<&'static str>)> {
+    let stack = help_stack(state);
+    let facts = cond_with(state, false);
+    let mut groups: Vec<(String, Vec<&'static str>)> =
+        vec![(String::new(), help_labels(&stack, &[facts]))];
+    // The ways out of the screen are named once, in the first group, so the groups below leave them out.
+    let exits = ["Ctrl+D exit", "Ctrl+L redraw", "Ctrl+Z suspend"];
+    // A mode group is drawn only where its keys bind, so the panel names no key the tab cannot reach.
+    if state.active_tab == Tab::Chat {
+        let typing = Cond {
+            chat_tab: true,
+            typing: true,
+            ..Cond::default()
+        };
+        let picking = Cond {
+            chat_tab: true,
+            picking: true,
+            ..Cond::default()
+        };
+        for (heading, facts) in [("Typing a message", typing), ("Choosing a bot", picking)] {
+            let labels = help_labels(&[Context::Chat], &[facts])
+                .into_iter()
+                .filter(|label| !exits.contains(label))
+                .collect();
+            groups.push((heading.to_string(), labels));
+        }
+    }
+    if state.active_tab == Tab::Inbox {
+        let list = Cond::default();
+        let options = Cond {
+            has_options: true,
+            ..Cond::default()
+        };
+        let typing = Cond {
+            typing: true,
+            ..Cond::default()
+        };
+        let labels = help_labels(&[Context::Overlay], &[list, options, typing])
+            .into_iter()
+            .filter(|label| !exits.contains(label))
+            .collect();
+        groups.push(("Answering a prompt".to_string(), labels));
+    }
+    let closed = Cond::default();
+    let confirming = Cond {
+        confirming: true,
+        ..Cond::default()
+    };
+    let labels = help_labels(&[Context::Palette], &[closed, confirming])
+        .into_iter()
+        .filter(|label| !exits.contains(label))
+        .collect();
+    groups.push(("Command menu".to_string(), labels));
+    groups
+}
+
+/// The help panel's title, the tab whose keys it lists.
+pub fn help_title(state: &State) -> String {
+    let tab = match state.active_tab {
+        Tab::Activity => "Activity",
+        Tab::Inbox => "Inbox",
+        Tab::Routines => "Routines",
+        Tab::Chat => "Chat",
+    };
+    format!("Keys \u{b7} {tab} tab")
+}
+
+/// The help panel's text rows at its inner width, a heading row before the labels each group lists.
+pub fn help_lines(state: &State) -> Vec<String> {
+    // The panel is the command menu's rectangle, less its two borders and its one padding column on each side.
+    let width = usize::from(state.size.cols)
+        .saturating_sub(2)
+        .min(100)
+        .saturating_sub(4);
+    // One cell holds a label at 24 columns, so a narrow panel still keeps one label per row.
+    let cells = (width.saturating_sub(2) / 24).max(1);
+    let mut rows: Vec<String> = Vec::new();
+    for (heading, labels) in help_groups(state) {
+        if !heading.is_empty() {
+            rows.push(heading);
+        }
+        for chunk in labels.chunks(cells) {
+            let mut row = String::from("  ");
+            for label in chunk {
+                row.push_str(label);
+                row.push_str(&" ".repeat(24usize.saturating_sub(UnicodeWidthStr::width(*label))));
+            }
+            rows.push(row.trim_end().to_string());
+        }
+    }
+    rows
+}
+
+/// The text rows the help panel draws at the state's size, the body less its two borders.
+pub fn help_visible(state: &State) -> usize {
+    state.body_rows().saturating_sub(2)
+}
+
 /// Routes one action to the arm that owns it.
 pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
     let chat = state.active_tab == Tab::Chat && state.overlay.is_none() && state.palette.is_none();
     match action {
         Action::Quit => vec![Effect::Quit { code: 0 }],
+        // The loop clears the terminal on this effect, so no field of the state moves.
+        Action::Redraw => vec![Effect::Redraw],
+        // The loop stops the process and reads again on return, so no field of the state moves.
+        Action::Suspend => vec![Effect::Suspend],
+        Action::Exit(key) => match state.exit_hint {
+            // A second exit press while the hint is drawn is the one that leaves the screen.
+            Some(_) => vec![Effect::Quit { code: 0 }],
+            None => {
+                state.exit_hint = Some(ExitHint { key, ticks: 0 });
+                Vec::new()
+            }
+        },
         Action::SelectTab(_)
         | Action::PrevTab
         | Action::NextTab
         | Action::OpenPalette
+        | Action::OpenHelp
+        | Action::HelpUp
+        | Action::HelpDown
+        | Action::HelpPageUp
+        | Action::HelpPageDown
         | Action::PaletteUp
         | Action::PaletteDown
         | Action::PaletteType(_)
         | Action::PaletteDelete
-        | Action::PaletteRun => on_shell_action(state, action),
+        | Action::PaletteRun
+        | Action::PaletteConfirm
+        | Action::PaletteBack => on_shell_action(state, action),
         Action::Close => {
-            if state.palette.is_some() {
+            // The panel draws over the palette, so the panel is the one a key closes first.
+            if state.help.is_some() || state.palette.is_some() {
                 on_shell_action(state, action)
             } else if state.overlay.is_some() {
                 on_overlay_action(state, action)
@@ -1083,14 +1631,28 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
                 on_overlay_action(state, action)
             }
         }
+        // The prompt's typed line and the chat draft each hold a caret, so the open panel takes
+        // the key first and the chat pane takes it on every tab without one.
+        Action::CaretLeft | Action::CaretRight | Action::CaretHome | Action::CaretEnd => {
+            if state.overlay.is_some() {
+                on_overlay_action(state, action)
+            } else if chat {
+                on_chat_action(state, action)
+            } else {
+                Vec::new()
+            }
+        }
         Action::OpenItem
         | Action::Deny
         | Action::ApproveOnce
         | Action::Pick(_)
         | Action::PickRow => on_overlay_action(state, action),
-        Action::ChatPick | Action::ChatChoose | Action::ChatHistoryUp | Action::ChatHistoryDown => {
-            on_chat_action(state, action)
-        }
+        Action::Refresh | Action::Drill => on_drill_action(state, action),
+        Action::ChatPick
+        | Action::ChatChoose
+        | Action::ChatHistoryUp
+        | Action::ChatHistoryDown
+        | Action::ChatClear => on_chat_action(state, action),
     }
 }
 
@@ -1183,6 +1745,26 @@ fn issue_fetch<T>(remote: &mut Remote<T>, surface: Surface, bot: Option<BotId>) 
     })
 }
 
+/// Issues the chat read of the chosen conversation: the named one when the picker chose one, the
+/// bot's own otherwise.
+fn issue_chat_fetch(state: &mut State) -> Option<Effect> {
+    let bot = state.chat_view.bot.clone()?;
+    let conversation = match state.chat_view.conversation.clone() {
+        Some(conversation) => conversation,
+        None => return issue_fetch(&mut state.chat, Surface::Chat, Some(bot)),
+    };
+    if state.chat.in_flight {
+        return None;
+    }
+    state.chat.generation += 1;
+    state.chat.in_flight = true;
+    Some(Effect::FetchConversation {
+        bot,
+        conversation,
+        generation: state.chat.generation,
+    })
+}
+
 /// Keeps the answered marks a read issued after the answer can clear, and the rows they mark.
 fn keep_answered_rows(state: &mut State, generation: u64, previous: Vec<InboxItem>) {
     state
@@ -1269,6 +1851,43 @@ pub fn chat_bots(state: &State) -> Vec<BotId> {
     bots
 }
 
+/// The picker's rows: every listed bot in order, each followed by the named conversations of the
+/// bot whose list the last good read carried.
+///
+/// The conversations sit under the bot they belong to, so Enter on a bot row still chooses that
+/// bot while Enter on a conversation row chooses one of its named conversations.
+pub fn picker_rows(state: &State) -> Vec<PickerRow> {
+    let conversations_for = state.chat_view.conversations_for.as_ref();
+    let mut rows: Vec<PickerRow> = Vec::new();
+    for bot in chat_bots(state) {
+        rows.push(PickerRow::Bot(bot.clone()));
+        if conversations_for != Some(&bot) {
+            continue;
+        }
+        for summary in &state.chat_view.conversations {
+            // The bot's own conversation is the row above, so only the named ones are listed here.
+            if summary.conversation_id == bot.0 {
+                continue;
+            }
+            rows.push(PickerRow::Conversation(
+                bot.clone(),
+                summary.conversation_id.clone(),
+            ));
+        }
+    }
+    rows
+}
+
+/// The picker's highlighted row: the named conversation when one is highlighted over its bot,
+/// else the bot's own row, absent when no bot is listed.
+pub fn picker_highlighted_row(state: &State) -> Option<PickerRow> {
+    let selected = state.chat_view.picker_selected.clone()?;
+    match &state.chat_view.picker_conversation {
+        Some(conversation) => Some(PickerRow::Conversation(selected, conversation.clone())),
+        None => Some(PickerRow::Bot(selected)),
+    }
+}
+
 /// Picks the pane's first bot when none is chosen: one listed bot is chosen, more open the picker.
 fn chat_first_choice(state: &mut State) -> bool {
     if state.active_tab != Tab::Chat
@@ -1292,10 +1911,28 @@ fn chat_first_choice(state: &mut State) -> bool {
     }
 }
 
-/// The highlighted bot's row in the picker's list, absent when the list no longer holds it.
-fn picker_position(state: &State, bots: &[BotId]) -> Option<usize> {
-    let selected = state.chat_view.picker_selected.as_ref()?;
-    bots.iter().position(|bot| bot == selected)
+/// The highlighted row's place in the picker's list, absent when the list no longer holds it.
+fn picker_position(state: &State, rows: &[PickerRow]) -> Option<usize> {
+    let highlighted = picker_highlighted_row(state)?;
+    rows.iter().position(|row| row == &highlighted)
+}
+
+/// Puts the picker's highlight on one row of its list, and on no row when the list holds none.
+fn picker_select(state: &mut State, row: Option<&PickerRow>) {
+    match row {
+        Some(PickerRow::Bot(bot)) => {
+            state.chat_view.picker_selected = Some(bot.clone());
+            state.chat_view.picker_conversation = None;
+        }
+        Some(PickerRow::Conversation(bot, conversation)) => {
+            state.chat_view.picker_selected = Some(bot.clone());
+            state.chat_view.picker_conversation = Some(conversation.clone());
+        }
+        None => {
+            state.chat_view.picker_selected = None;
+            state.chat_view.picker_conversation = None;
+        }
+    }
 }
 
 /// Keeps the picker's highlight on a listed bot, falling to the first listed one when it is gone.
@@ -1311,10 +1948,25 @@ fn reconcile_picker(state: &mut State) {
         .is_some_and(|selected| bots.contains(selected));
     if !listed {
         state.chat_view.picker_selected = bots.first().cloned();
+        // The old name belonged to the bot that left the list, so the highlight drops it with it.
+        state.chat_view.picker_conversation = None;
     }
 }
 
-/// The shell's own actions: the tabs, the palette and the quit a palette entry can run.
+/// Moves the help panel's first row by one row or one page, kept between the first row and the last page.
+fn scroll_help(state: &mut State, up: bool, by: usize) {
+    // The text is read before the panel is borrowed, so the last page starts where a whole page still fits.
+    let last = help_lines(state).len().saturating_sub(help_visible(state));
+    if let Some(help) = state.help.as_mut() {
+        help.scroll = if up {
+            help.scroll.saturating_sub(by)
+        } else {
+            help.scroll.saturating_add(by).min(last)
+        };
+    }
+}
+
+/// The shell's own actions: the tabs, the palette, the help panel and the quit a palette entry can run.
 pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
     match action {
         Action::SelectTab(tab) => {
@@ -1336,7 +1988,32 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
             state.palette = Some(Palette::default());
             Vec::new()
         }
+        Action::OpenHelp => {
+            state.help = Some(Help::default());
+            Vec::new()
+        }
+        Action::HelpUp => {
+            scroll_help(state, true, 1);
+            Vec::new()
+        }
+        Action::HelpDown => {
+            scroll_help(state, false, 1);
+            Vec::new()
+        }
+        Action::HelpPageUp => {
+            scroll_help(state, true, help_visible(state));
+            Vec::new()
+        }
+        Action::HelpPageDown => {
+            scroll_help(state, false, help_visible(state));
+            Vec::new()
+        }
         Action::PaletteUp => {
+            // A row no match armed is armed by the first move, so the arrow never walks a list Enter ignores.
+            if !palette_armed(state) {
+                arm_first_row(state);
+                return Vec::new();
+            }
             if let Some(palette) = state.palette.as_mut() {
                 palette.selected = palette.selected.saturating_sub(1);
                 if palette.selected < palette.scroll {
@@ -1346,6 +2023,11 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
             Vec::new()
         }
         Action::PaletteDown => {
+            // A row no match armed is armed by the first move, so the arrow never walks a list Enter ignores.
+            if !palette_armed(state) {
+                arm_first_row(state);
+                return Vec::new();
+            }
             let count = palette_listed(state).len();
             let visible = palette_visible(state);
             if let Some(palette) = state.palette.as_mut() {
@@ -1363,6 +2045,8 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
                 palette.filter.push(c);
                 palette.selected = 0;
                 palette.scroll = 0;
+                // The typed filter decides again which row Enter runs, so a move that armed the old list no longer holds.
+                palette.armed_by_move = false;
             }
             Vec::new()
         }
@@ -1371,27 +2055,93 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
                 palette.filter.pop();
                 palette.selected = 0;
                 palette.scroll = 0;
+                // The shortened filter decides again which row Enter runs, so a move that armed the old list no longer holds.
+                palette.armed_by_move = false;
             }
             Vec::new()
         }
         Action::PaletteRun => {
-            let entries = palette_listed(state);
-            let Some(palette) = state.palette.take() else {
+            // A filtered list that armed no row runs nothing on Enter, so a near match never sends a command.
+            if !palette_armed(state) {
                 return Vec::new();
-            };
-            let Some(row) = entries.get(palette.selected) else {
-                return Vec::new();
-            };
-            // The stack is read after the palette closes, so Enter runs the row bound where the palette was opened.
-            let stack = context_stack(state);
-            let facts = cond(state);
-            match keys::palette_action(row.label, &stack, &facts) {
-                Some(next) => apply(state, next),
-                None => Vec::new(),
             }
+            let entries = palette_listed(state);
+            let Some(selected) = state.palette.as_ref().map(|palette| palette.selected) else {
+                return Vec::new();
+            };
+            let Some(entry) = entries.get(selected) else {
+                return Vec::new();
+            };
+            match entry.command {
+                // A verb waits on the confirm line, so one stray Enter never acts on a bot.
+                Command::Verb(verb) => {
+                    let confirm = menu_bot(state).map(|bot| (verb, bot));
+                    if let Some(palette) = state.palette.as_mut() {
+                        palette.confirm = confirm;
+                    }
+                    Vec::new()
+                }
+                Command::Open => {
+                    state.palette = None;
+                    apply(state, Action::OpenItem)
+                }
+                Command::Bot => {
+                    let Some(bot) = menu_bot(state) else {
+                        return Vec::new();
+                    };
+                    state.palette = None;
+                    // The bot is chosen before the tab changes, so the tab opens on it and not on the picker.
+                    let effects = choose_chat_bot(state, bot);
+                    state.active_tab = Tab::Chat;
+                    effects
+                }
+                Command::Filter => {
+                    // The argument is everything after the command word, so a bare `filter` clears the tab.
+                    let argument = state
+                        .palette
+                        .as_ref()
+                        .and_then(|palette| palette.filter.split_once(' '))
+                        .map_or("", |(_, rest)| rest.trim())
+                        .to_string();
+                    state.palette = None;
+                    match state.active_tab {
+                        Tab::Activity => state.filters.activity = argument,
+                        Tab::Inbox => state.filters.inbox = argument,
+                        Tab::Routines => state.filters.routines = argument,
+                        Tab::Chat => {}
+                    }
+                    if let Some(surface) = state.active_tab.surface() {
+                        reconcile_selection(state, surface);
+                    }
+                    clamp_scroll(state);
+                    Vec::new()
+                }
+            }
+        }
+        Action::PaletteConfirm => {
+            let Some((verb, bot)) = state
+                .palette
+                .as_ref()
+                .and_then(|palette| palette.confirm.clone())
+            else {
+                return Vec::new();
+            };
+            // A line the operator cannot read whole must not send.
+            if !crate::view::palette_confirm_shown(state) {
+                return Vec::new();
+            }
+            state.palette = None;
+            send_verb(state, verb, bot)
+        }
+        Action::PaletteBack => {
+            if let Some(palette) = state.palette.as_mut() {
+                palette.confirm = None;
+            }
+            Vec::new()
         }
         Action::Close => {
             state.palette = None;
+            state.help = None;
             Vec::new()
         }
         Action::Quit => vec![Effect::Quit { code: 0 }],
@@ -1475,6 +2225,118 @@ pub fn on_list_action(state: &mut State, action: Action) -> Vec<Effect> {
     Vec::new()
 }
 
+/// The two list keys of the main and inbox contexts: read again now and drill into a row.
+pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
+    match action {
+        Action::Refresh => {
+            // The poll due time moves back to now, so the next read runs at once rather than at the
+            // end of the wait the last refresh set.
+            state.next_poll_at = state.now;
+            refresh(state)
+        }
+        Action::Drill => match state.active_tab {
+            Tab::Activity => {
+                // The row the selection names carries the bot whose prompt the drill opens, so the
+                // row is read out before the inbox is touched.
+                let bot = state
+                    .activity
+                    .rows
+                    .iter()
+                    .flat_map(|group| group.rows.iter().map(move |row| (group, row)))
+                    .find(|(group, row)| {
+                        state.activity_view.selected.as_ref() == Some(&activity_key(group, row))
+                    })
+                    .filter(|(_, row)| row.state == RunState::NeedsYou)
+                    .map(|(_, row)| row.bot_id.clone());
+                let Some(bot) = bot else {
+                    return Vec::new();
+                };
+                // The oldest open item of that bot is the one the answer waits on, so it is the one
+                // the drill opens.
+                let item = state
+                    .inbox
+                    .rows
+                    .iter()
+                    .filter(|item| item.bot_id == bot && item.state == ItemState::Open)
+                    .min_by(|left, right| left.at.cmp(&right.at))
+                    .map(|item| item.id.clone());
+                let Some(item) = item else {
+                    return Vec::new();
+                };
+                // A row filter could hide the item the drill names. Clearing it first keeps the
+                // selection on that item instead of moving to another bot's item and opening its
+                // prompt.
+                state.filters.inbox.clear();
+                state.active_tab = Tab::Inbox;
+                state.inbox_view.selected = Some(item);
+                reconcile_selection(state, Surface::Inbox);
+                clamp_scroll(state);
+                on_overlay_action(state, Action::OpenItem)
+            }
+            Tab::Routines => {
+                // A routine with no last run names no row on the list, so there is nothing to show.
+                let run = state
+                    .routines
+                    .rows
+                    .iter()
+                    .find(|routine| state.routines_view.selected.as_ref() == Some(&routine.bot_id))
+                    .and_then(|routine| routine.last_run.as_ref())
+                    .map(|run| run.run_id.clone());
+                let Some(run) = run else {
+                    return Vec::new();
+                };
+                // A row filter could hide the run row the drill names, so it is cleared before the
+                // selection looks for that row.
+                state.filters.activity.clear();
+                state.active_tab = Tab::Activity;
+                // The first row carrying the run id is the row the run moved to, so the selection
+                // follows the run rather than the slot the routine fired from.
+                let key = state.activity.rows.iter().find_map(|group| {
+                    group
+                        .rows
+                        .iter()
+                        .find(|row| row.run_id.as_deref() == Some(run.as_str()))
+                        .map(|row| activity_key(group, row))
+                });
+                if let Some(key) = key {
+                    state.activity_view.selected = Some(key);
+                    reconcile_selection(state, Surface::Activity);
+                    clamp_scroll(state);
+                }
+                refresh(state)
+            }
+            Tab::Inbox | Tab::Chat => Vec::new(),
+        },
+        _ => Vec::new(),
+    }
+}
+
+/// Clears the transcript, as a change of bot or of conversation does, so the lines of the
+/// conversation left behind are not drawn under the newest one.
+fn clear_transcript(state: &mut State) {
+    // The generation is kept, so a reply for the conversation left behind is dropped.
+    state.chat.rows = Transcript::default();
+    state.chat.last_ok_at = None;
+    state.chat.error = None;
+    state.chat.in_flight = false;
+    state.chat_view.scroll_from_bottom = 0;
+}
+
+/// Chooses one bot for the Chat tab and reads its conversation, as the picker's Enter does.
+fn choose_chat_bot(state: &mut State, bot: BotId) -> Vec<Effect> {
+    if state.chat_view.bot.as_ref() != Some(&bot) {
+        state.chat_view.bot = Some(bot);
+        // A named conversation belongs to the bot it was chosen on, so another bot starts on its own.
+        state.chat_view.conversation = None;
+        clear_transcript(state);
+        if matches!(&state.last_error, Some(line) if line.source == Source::Read(Surface::Chat)) {
+            state.last_error = None;
+        }
+    }
+    state.chat_view.mode = ChatMode::Main;
+    issue_chat_fetch(state).into_iter().collect()
+}
+
 /// The chat pane's own actions: the transcript window, the draft and its history, the send and the bot picker.
 pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
     match state.chat_view.mode {
@@ -1513,30 +2375,74 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             Action::ChatPick => {
                 let bots = chat_bots(state);
                 state.chat_view.mode = ChatMode::Picking;
-                state.chat_view.picker_selected = state
+                let selected = state
                     .chat_view
                     .bot
                     .clone()
                     .filter(|bot| bots.contains(bot))
                     .or_else(|| bots.first().cloned());
-                Vec::new()
+                // A chosen conversation is highlighted over its bot, so the row Enter keeps is the
+                // row the operator sees. With no conversation the bot's own row is highlighted.
+                state.chat_view.picker_conversation =
+                    selected.as_ref().and(state.chat_view.conversation.clone());
+                state.chat_view.picker_selected = selected;
+                // The list is read each time the picker opens, so a new conversation is listed.
+                list_conversations(state)
             }
             _ => Vec::new(),
         },
         ChatMode::Typing => match action {
             Action::TypeChar(c) => {
-                state.chat_view.draft.push(c);
+                let at = draft_byte(&state.chat_view.draft, state.chat_view.caret);
+                state.chat_view.draft.insert(at, c);
+                state.chat_view.caret += 1;
                 state.chat_view.history_index = None;
                 state.chat_view.saved_draft.clear();
                 Vec::new()
             }
             Action::DeleteChar => {
-                state.chat_view.draft.pop();
+                // A caret at the start of the draft has nothing before it, so the key leaves the
+                // draft and the caret alone.
+                if state.chat_view.caret > 0 {
+                    let from = draft_byte(&state.chat_view.draft, state.chat_view.caret - 1);
+                    let to = draft_byte(&state.chat_view.draft, state.chat_view.caret);
+                    state.chat_view.draft.replace_range(from..to, "");
+                    state.chat_view.caret -= 1;
+                }
                 state.chat_view.history_index = None;
                 state.chat_view.saved_draft.clear();
                 Vec::new()
             }
+            Action::CaretLeft => {
+                state.chat_view.caret = state.chat_view.caret.saturating_sub(1);
+                Vec::new()
+            }
+            Action::CaretRight => {
+                let len = state.chat_view.draft.chars().count();
+                state.chat_view.caret = state.chat_view.caret.saturating_add(1).min(len);
+                Vec::new()
+            }
+            Action::CaretHome => {
+                let caret = state.chat_view.caret;
+                state.chat_view.caret = line_start(&state.chat_view.draft, caret);
+                Vec::new()
+            }
+            Action::CaretEnd => {
+                let caret = state.chat_view.caret;
+                state.chat_view.caret = line_end(&state.chat_view.draft, caret);
+                Vec::new()
+            }
             Action::ChatHistoryUp => {
+                let width = chat_draft_width(state);
+                let caret = state.chat_view.caret;
+                let (row, column) = draft_caret(&state.chat_view.draft, width, caret);
+                // A draft of more than one row takes the caret up a row and leaves the text as it
+                // is, so only the first row recalls a sent line.
+                if row > 0 {
+                    let above = draft_index_at(&state.chat_view.draft, width, row - 1, column);
+                    state.chat_view.caret = above;
+                    return Vec::new();
+                }
                 let len = state.chat_view.history.len();
                 if len == 0 {
                     return Vec::new();
@@ -1551,9 +2457,20 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 };
                 state.chat_view.history_index = Some(index);
                 state.chat_view.draft = state.chat_view.history[index].clone();
+                state.chat_view.caret = state.chat_view.draft.chars().count();
                 Vec::new()
             }
             Action::ChatHistoryDown => {
+                let width = chat_draft_width(state);
+                let caret = state.chat_view.caret;
+                let (row, column) = draft_caret(&state.chat_view.draft, width, caret);
+                // A draft of more than one row takes the caret down a row and leaves the text as it
+                // is, so only the last row steps to the next sent line.
+                if row + 1 < wrap_draft(&state.chat_view.draft, width).len() {
+                    let below = draft_index_at(&state.chat_view.draft, width, row + 1, column);
+                    state.chat_view.caret = below;
+                    return Vec::new();
+                }
                 let Some(index) = state.chat_view.history_index else {
                     return Vec::new();
                 };
@@ -1565,6 +2482,21 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                     state.chat_view.history_index = None;
                     state.chat_view.draft = std::mem::take(&mut state.chat_view.saved_draft);
                 }
+                state.chat_view.caret = state.chat_view.draft.chars().count();
+                Vec::new()
+            }
+            Action::ChatClear => {
+                // A non-blank draft is kept as the newest line, so Up brings it back.
+                if !state.chat_view.draft.trim().is_empty()
+                    && state.chat_view.history.last() != Some(&state.chat_view.draft)
+                {
+                    let draft = state.chat_view.draft.clone();
+                    state.chat_view.history.push(draft);
+                }
+                state.chat_view.draft.clear();
+                state.chat_view.caret = 0;
+                state.chat_view.history_index = None;
+                state.chat_view.saved_draft.clear();
                 Vec::new()
             }
             Action::SendText => {
@@ -1572,6 +2504,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 // and the line the history keeps are the one the reader can see.
                 let (cleaned, removed) = crate::theme::strip_hidden(&state.chat_view.draft);
                 state.chat_view.draft = cleaned;
+                state.chat_view.caret = state.chat_view.draft.chars().count();
                 if removed > 0 {
                     state.last_error = Some(StatusLine {
                         source: Source::ChatSend,
@@ -1592,13 +2525,21 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 state.chat_view.history_index = None;
                 state.chat_view.saved_draft.clear();
                 state.chat_view.draft.clear();
+                state.chat_view.caret = state.chat_view.draft.chars().count();
                 state.chat_view.sending = Some(ChatSending {
                     bot: bot.clone(),
                     text: text.clone(),
                     removed,
                     started_at: state.now,
                 });
-                vec![Effect::ChatSend { bot, text }]
+                match state.chat_view.conversation.clone() {
+                    Some(conversation) => vec![Effect::ChatSendTo {
+                        bot,
+                        conversation,
+                        text,
+                    }],
+                    None => vec![Effect::ChatSend { bot, text }],
+                }
             }
             Action::Close => {
                 // The draft is kept, so a half-written message survives a look at another tab.
@@ -1608,50 +2549,53 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             _ => Vec::new(),
         },
         ChatMode::Picking => {
-            let bots = chat_bots(state);
+            let rows = picker_rows(state);
             match action {
                 Action::MoveUp => {
-                    let previous = match picker_position(state, &bots) {
+                    let previous = match picker_position(state, &rows) {
                         Some(index) => index.saturating_sub(1),
                         None => 0,
                     };
-                    state.chat_view.picker_selected = bots.get(previous).cloned();
+                    picker_select(state, rows.get(previous));
                     Vec::new()
                 }
                 Action::MoveDown => {
-                    let next = match picker_position(state, &bots) {
-                        Some(index) => (index + 1).min(bots.len().saturating_sub(1)),
+                    let next = match picker_position(state, &rows) {
+                        Some(index) => (index + 1).min(rows.len().saturating_sub(1)),
                         None => 0,
                     };
-                    state.chat_view.picker_selected = bots.get(next).cloned();
+                    picker_select(state, rows.get(next));
                     Vec::new()
                 }
                 Action::ChatChoose => {
-                    let Some(bot) = state
-                        .chat_view
-                        .picker_selected
-                        .clone()
-                        .filter(|selected| bots.contains(selected))
-                    else {
+                    let highlighted =
+                        picker_position(state, &rows).and_then(|index| rows.get(index).cloned());
+                    let Some(highlighted) = highlighted else {
                         return Vec::new();
                     };
-                    if state.chat_view.bot.as_ref() != Some(&bot) {
-                        state.chat_view.bot = Some(bot);
-                        // The generation is kept, so a reply for the bot left behind is dropped.
-                        state.chat.rows = Transcript::default();
-                        state.chat.last_ok_at = None;
-                        state.chat.error = None;
-                        state.chat.in_flight = false;
-                        state.chat_view.scroll_from_bottom = 0;
-                        if matches!(&state.last_error, Some(line) if line.source == Source::Read(Surface::Chat))
-                        {
-                            state.last_error = None;
+                    match highlighted {
+                        PickerRow::Bot(bot) => {
+                            // A bot row always lands on the bot's own conversation, so a name kept
+                            // over that same bot is dropped with its transcript before the read.
+                            if state.chat_view.bot.as_ref() == Some(&bot)
+                                && state.chat_view.conversation.is_some()
+                            {
+                                state.chat_view.conversation = None;
+                                clear_transcript(state);
+                            }
+                            choose_chat_bot(state, bot)
+                        }
+                        PickerRow::Conversation(bot, conversation) => {
+                            // The bot's own read is replaced by the named conversation's read below.
+                            let own_read = choose_chat_bot(state, bot);
+                            if state.chat_view.conversation.as_ref() == Some(&conversation) {
+                                return own_read;
+                            }
+                            state.chat_view.conversation = Some(conversation);
+                            clear_transcript(state);
+                            issue_chat_fetch(state).into_iter().collect()
                         }
                     }
-                    state.chat_view.mode = ChatMode::Main;
-                    issue_fetch(&mut state.chat, Surface::Chat, state.chat_view.bot.clone())
-                        .into_iter()
-                        .collect()
                 }
                 Action::Close => {
                     // The bot chosen before is kept, so Esc leaves the picker without changing the conversation.
@@ -1662,6 +2606,39 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             }
         }
     }
+}
+
+/// The row filter of one tab, empty on Chat.
+pub fn tab_filter(state: &State, tab: Tab) -> &str {
+    match tab {
+        Tab::Activity => &state.filters.activity,
+        Tab::Inbox => &state.filters.inbox,
+        Tab::Routines => &state.filters.routines,
+        Tab::Chat => "",
+    }
+}
+
+/// A copy whose three list payloads hold only the rows whose bot id contains their tab's filter, so
+/// the panes and the list keys read one list.
+pub fn filtered_view(state: &State) -> State {
+    let filters = &state.filters;
+    let mut shown = state.clone();
+    // An empty filter is contained in every bot id, so it keeps every row.
+    shown.activity.rows.retain_mut(|group| {
+        group
+            .rows
+            .retain(|row| row.bot_id.contains(&filters.activity));
+        !group.rows.is_empty()
+    });
+    shown
+        .inbox
+        .rows
+        .retain(|item| item.bot_id.contains(&filters.inbox));
+    shown
+        .routines
+        .rows
+        .retain(|routine| routine.bot_id.0.contains(&filters.routines));
+    shown
 }
 
 /// Keeps the selection when it survives a read, else falls to the nearest row.
@@ -1803,8 +2780,9 @@ pub fn activity_key(group: &ActivityGroup, row: &ActivityRow) -> ActivityKey {
 
 /// The selection keys of the activity pane, in the order the pane draws its rows.
 fn activity_keys(state: &State) -> Vec<ActivityKey> {
+    let shown = filtered_view(state);
     let mut keys = Vec::new();
-    for group in state
+    for group in shown
         .activity
         .rows
         .iter()
@@ -1819,7 +2797,8 @@ fn activity_keys(state: &State) -> Vec<ActivityKey> {
 
 /// The selection keys of the inbox pane, in the order the pane draws its rows.
 fn inbox_keys(state: &State) -> Vec<ItemId> {
-    state
+    let shown = filtered_view(state);
+    shown
         .inbox
         .rows
         .iter()
@@ -1829,7 +2808,8 @@ fn inbox_keys(state: &State) -> Vec<ItemId> {
 
 /// The selection keys of the routines pane, in the order the pane draws its rows.
 fn routine_keys(state: &State) -> Vec<BotId> {
-    state
+    let shown = filtered_view(state);
+    shown
         .routines
         .rows
         .iter()
@@ -1839,9 +2819,10 @@ fn routine_keys(state: &State) -> Vec<BotId> {
 
 /// The first display line of one activity row, counting the heading line each kept group draws.
 fn activity_line(state: &State, index: usize) -> usize {
+    let shown = filtered_view(state);
     let mut line = 0;
     let mut seen = 0;
-    for group in state
+    for group in shown
         .activity
         .rows
         .iter()
@@ -1936,6 +2917,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                 item,
                 phase,
                 buffer: String::new(),
+                caret: 0,
                 rerun: None,
             });
             Vec::new()
@@ -2017,9 +2999,33 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                     // The buffer is kept, so a refused line comes back to be edited.
                     overlay.phase = Phase::Typing;
                 }
-                Action::TypeChar(c) if overlay.phase == Phase::Typing => overlay.buffer.push(c),
+                Action::TypeChar(c) if overlay.phase == Phase::Typing => {
+                    // The character lands at the caret, so typing into the middle of a line keeps
+                    // the tail that follows it.
+                    let at = draft_byte(&overlay.buffer, overlay.caret);
+                    overlay.buffer.insert(at, c);
+                    overlay.caret += 1;
+                }
                 Action::DeleteChar if overlay.phase == Phase::Typing => {
-                    overlay.buffer.pop();
+                    // A caret at the start of the line has nothing before it, so the key leaves the
+                    // line and the caret alone.
+                    if overlay.caret > 0 {
+                        let from = draft_byte(&overlay.buffer, overlay.caret - 1);
+                        let to = draft_byte(&overlay.buffer, overlay.caret);
+                        overlay.buffer.replace_range(from..to, "");
+                        overlay.caret -= 1;
+                    }
+                }
+                Action::CaretLeft if overlay.phase == Phase::Typing => {
+                    overlay.caret = overlay.caret.saturating_sub(1);
+                }
+                Action::CaretRight if overlay.phase == Phase::Typing => {
+                    let len = overlay.buffer.chars().count();
+                    overlay.caret = overlay.caret.saturating_add(1).min(len);
+                }
+                Action::CaretHome if overlay.phase == Phase::Typing => overlay.caret = 0,
+                Action::CaretEnd if overlay.phase == Phase::Typing => {
+                    overlay.caret = overlay.buffer.chars().count();
                 }
                 Action::SendText if overlay.phase == Phase::Typing => {
                     if !overlay.buffer.trim().is_empty() && !state.pending_answers.contains(&id) {
@@ -2216,7 +3222,7 @@ pub fn overlay_on_answered(
     state.overlay = Some(overlay);
 }
 
-/// Appends a pasted text to the typed line, and does nothing anywhere else.
+/// Inserts a pasted text at the typed line's caret, and does nothing anywhere else.
 fn overlay_on_paste(state: &mut State, text: &str) {
     let Some(overlay) = state.overlay.as_mut() else {
         return;
@@ -2224,12 +3230,17 @@ fn overlay_on_paste(state: &mut State, text: &str) {
     if overlay.phase != Phase::Typing {
         return;
     }
-    for c in text.chars() {
-        overlay.buffer.push(match c {
+    // The paste lands where the caret is, and each line break becomes one space.
+    let pasted: String = text
+        .chars()
+        .map(|c| match c {
             '\r' | '\n' => ' ',
             other => other,
-        });
-    }
+        })
+        .collect();
+    let at = draft_byte(&overlay.buffer, overlay.caret);
+    overlay.buffer.insert_str(at, &pasted);
+    overlay.caret += pasted.chars().count();
 }
 
 /// The status line a send draws when it removed hidden characters from the draft.
@@ -2288,9 +3299,7 @@ pub fn on_chat_sent(
                 }
             }
             if state.chat_view.bot.as_ref() == Some(&bot) {
-                issue_fetch(&mut state.chat, Surface::Chat, Some(bot))
-                    .into_iter()
-                    .collect()
+                issue_chat_fetch(state).into_iter().collect()
             } else {
                 Vec::new()
             }
@@ -2304,6 +3313,7 @@ pub fn on_chat_sent(
                 } else {
                     state.chat_view.draft = format!("{text} {}", state.chat_view.draft);
                 }
+                state.chat_view.caret = state.chat_view.draft.chars().count();
             }
             state.chat_view.history_index = None;
             state.last_error = Some(StatusLine {
@@ -2315,7 +3325,50 @@ pub fn on_chat_sent(
     }
 }
 
-/// Appends a pasted text to the chat draft while typing, each line break as one space, and never sends.
+/// Reads the chosen bot's conversation list, once at a time.
+pub fn list_conversations(state: &mut State) -> Vec<Effect> {
+    let Some(bot) = state.chat_view.bot.clone() else {
+        return Vec::new();
+    };
+    if state.chat_view.listing {
+        return Vec::new();
+    }
+    state.chat_view.listing = true;
+    vec![Effect::ListConversations { bot }]
+}
+
+/// Keeps a conversation list that still belongs to the chosen bot, and draws a failed read's line.
+pub fn on_conversations_listed(
+    state: &mut State,
+    bot: BotId,
+    outcome: Result<Read, ReadError>,
+) -> Vec<Effect> {
+    state.chat_view.listing = false;
+    match outcome {
+        Ok(Read {
+            payload: Payload::Conversations(list),
+            ..
+        }) => {
+            // A reply for the bot left behind would draw its conversations under another bot's name.
+            if state.chat_view.bot.as_ref() == Some(&bot) {
+                state.chat_view.conversations = list;
+                state.chat_view.conversations_for = Some(bot);
+            }
+        }
+        Ok(_) => {}
+        Err(error) => {
+            state.last_error = Some(StatusLine {
+                source: Source::Read(Surface::Chat),
+                text: error.line,
+            });
+        }
+    }
+    Vec::new()
+}
+
+/// Inserts a pasted text into the chat draft at the caret while typing, keeping its line feeds. A
+/// carriage return and line feed pair or a lone carriage return each reads as one line feed. A
+/// paste never sends.
 fn chat_on_paste(state: &mut State, text: &str) {
     if state.active_tab != Tab::Chat || state.overlay.is_some() || state.palette.is_some() {
         return;
@@ -2323,11 +3376,15 @@ fn chat_on_paste(state: &mut State, text: &str) {
     if state.chat_view.mode != ChatMode::Typing {
         return;
     }
-    for c in text.chars() {
-        state.chat_view.draft.push(match c {
-            '\r' | '\n' => ' ',
-            other => other,
-        });
+    // A terminal sends a pasted line break as a carriage return and line feed pair or as a lone
+    // carriage return, so the pair is read first and both forms land as one feed. A paste that
+    // lands where the caret is keeps every other character as it came.
+    let pasted = text.replace("\r\n", "\n").replace('\r', "\n");
+    let mut at = draft_byte(&state.chat_view.draft, state.chat_view.caret);
+    for c in pasted.chars() {
+        state.chat_view.draft.insert(at, c);
+        at += c.len_utf8();
+        state.chat_view.caret += 1;
     }
     state.chat_view.history_index = None;
 }
@@ -2422,6 +3479,134 @@ pub fn wrap_draft(text: &str, width: usize) -> Vec<String> {
             }
         }
         rows.push(row);
+    }
+    rows
+}
+
+/// The byte offset of the character at this index of the draft, or its length past the last one.
+fn draft_byte(draft: &str, index: usize) -> usize {
+    draft
+        .char_indices()
+        .nth(index)
+        .map_or(draft.len(), |(at, _)| at)
+}
+
+/// The index just after the nearest line feed before this caret, or 0 when its line is the first.
+fn line_start(draft: &str, caret: usize) -> usize {
+    let mut start = 0;
+    for (at, c) in draft.chars().take(caret).enumerate() {
+        if c == '\n' {
+            start = at + 1;
+        }
+    }
+    start
+}
+
+/// The index of the nearest line feed at or after this caret, or the draft's length when its line
+/// is the last.
+fn line_end(draft: &str, caret: usize) -> usize {
+    let mut end = draft.chars().count();
+    for (at, c) in draft.chars().enumerate().skip(caret) {
+        if c == '\n' {
+            end = at;
+            break;
+        }
+    }
+    end
+}
+
+/// The row and the column a caret index sits at in the wrapped draft, measured as `wrap_draft`
+/// breaks the text.
+///
+/// The caret's row is the last row that starts at or before it, and its column is the width of
+/// that row's kept characters below the caret, so the composer can draw the cell the caret holds.
+pub fn draft_caret(text: &str, width: usize, caret: usize) -> (usize, usize) {
+    let rows = draft_rows(text, width);
+    let row = rows.iter().rposition(|row| row.start <= caret).unwrap_or(0);
+    let column = rows[row]
+        .kept
+        .iter()
+        .filter(|(index, _)| *index < caret)
+        .map(|(_, c)| UnicodeWidthChar::width(*c).unwrap_or(0))
+        .sum();
+    (row, column)
+}
+
+/// The caret index on one row of the wrapped draft at a display column, or the row's end when the
+/// row is shorter.
+///
+/// The row is walked as `draft_caret` walks it, so the index is the first kept character whose own
+/// column is at or past the given one, and a column past the row's last character gives the index
+/// just after it. An empty row gives its start index.
+pub fn draft_index_at(text: &str, width: usize, row: usize, column: usize) -> usize {
+    let rows = draft_rows(text, width);
+    let Some(row) = rows.get(row) else {
+        return text.chars().count();
+    };
+    let mut used = 0usize;
+    for (index, c) in &row.kept {
+        if used >= column {
+            return *index;
+        }
+        used = used.saturating_add(UnicodeWidthChar::width(*c).unwrap_or(0));
+    }
+    row.kept.last().map_or(row.start, |(index, _)| index + 1)
+}
+
+/// The draft's rows with the index of every character kept, breaking exactly as `wrap_draft` does.
+fn draft_rows(text: &str, width: usize) -> Vec<DraftRow> {
+    let width = width.max(1);
+    let mut rows: Vec<DraftRow> = Vec::new();
+    let mut line = 0usize;
+    for piece in text.split('\n') {
+        // A trailing carriage return belongs to a stored line ending rather than to the draft, so
+        // it is dropped.
+        let piece = piece.strip_suffix('\r').unwrap_or(piece);
+        let mut row: Vec<(usize, char)> = Vec::new();
+        // An empty row names the index its line begins at, and its first kept character replaces it.
+        let mut start = line;
+        let mut used = 0usize;
+        let mut space: Option<usize> = None;
+        for (offset, c) in piece.chars().enumerate() {
+            let index = line + offset;
+            let step = UnicodeWidthChar::width(c).unwrap_or(0);
+            if used.saturating_add(step) > width && !row.is_empty() {
+                match space {
+                    Some(at) => {
+                        let rest = row.split_off(at + 1);
+                        row.truncate(at);
+                        rows.push(DraftRow {
+                            start,
+                            kept: std::mem::take(&mut row),
+                        });
+                        row = rest;
+                    }
+                    None => rows.push(DraftRow {
+                        start,
+                        kept: std::mem::take(&mut row),
+                    }),
+                }
+                // The row that the break leaves begins at its first kept character, or at the
+                // start of the line when it keeps none.
+                start = row.first().map_or(line, |(at, _)| *at);
+                let row_text: String = row.iter().map(|(_, ch)| *ch).collect();
+                used = UnicodeWidthStr::width(row_text.as_str());
+                space = row.iter().rposition(|(_, ch)| *ch == ' ');
+            }
+            if c == ' ' && row.is_empty() {
+                continue;
+            }
+            if row.is_empty() {
+                start = index;
+            }
+            row.push((index, c));
+            used = used.saturating_add(step);
+            if c == ' ' {
+                space = Some(row.len() - 1);
+            }
+        }
+        rows.push(DraftRow { start, kept: row });
+        line += piece.chars().count() + 1;
     }
     rows
 }
@@ -2677,6 +3862,7 @@ mod tests {
             item: item("x"),
             phase,
             buffer: String::new(),
+            caret: 0,
             rerun: None,
         }
     }
@@ -3356,7 +4542,7 @@ mod on_shell_action {
         }
     }
 
-    /// Ctrl+P and the question mark open the palette, Esc and Ctrl+C close it, and Ctrl+C quits once it is closed.
+    /// Ctrl+P opens the palette, Esc and Ctrl+C close it, and Ctrl+C quits once it is closed.
     #[test]
     fn palette_opens_and_closes() {
         let mut state = state_on(Tab::Activity);
@@ -3367,7 +4553,7 @@ mod on_shell_action {
         assert!(state.palette.is_none());
         assert!(effects.is_empty());
 
-        update(&mut state, Msg::Key(Key::Char('?')));
+        update(&mut state, Msg::Key(Key::Ctrl('p')));
         assert!(state.palette.is_some());
 
         let effects = update(&mut state, Msg::Key(Key::Ctrl('c')));
@@ -3376,6 +4562,8 @@ mod on_shell_action {
             .iter()
             .any(|effect| matches!(effect, Effect::Quit { .. })));
 
+        let effects = update(&mut state, Msg::Key(Key::Ctrl('c')));
+        assert!(effects.is_empty());
         let effects = update(&mut state, Msg::Key(Key::Ctrl('c')));
         assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
     }
@@ -3406,31 +4594,46 @@ mod on_shell_action {
         assert_eq!(state.active_tab, Tab::Chat);
     }
 
-    /// Enter runs the row bound where the palette was opened, not the row the same label names elsewhere.
+    /// Enter runs the command the menu holds where it was opened, and the same name elsewhere runs nothing.
     #[test]
     fn palette_run_takes_the_row_bound_where_it_opened() {
+        // The inbox lists its open command once an item is selected there, and Enter raises that prompt.
         let mut state = state_on(Tab::Inbox);
+        state.inbox.rows = vec![InboxItem {
+            id: ItemId("i1".to_string()),
+            ..InboxItem::default()
+        }];
+        state.inbox_view.selected = Some(ItemId("i1".to_string()));
         update(&mut state, Msg::Key(Key::Ctrl('p')));
-        for c in ['t', 'a', 'b', 's'] {
+        for c in ['o', 'p', 'e', 'n'] {
             update(&mut state, Msg::Key(Key::Char(c)));
         }
         update(&mut state, Msg::Key(Key::Enter));
         assert!(state.palette.is_none());
-        assert_eq!(state.active_tab, Tab::Activity);
+        assert!(state.overlay.is_some());
 
+        // Activity holds no item, so the same filter finds no command and Enter leaves the menu open.
         let mut state = state_on(Tab::Activity);
         update(&mut state, Msg::Key(Key::Ctrl('p')));
-        for c in ['e', 'x'] {
+        for c in ['o', 'p', 'e', 'n'] {
             update(&mut state, Msg::Key(Key::Char(c)));
         }
         let effects = update(&mut state, Msg::Key(Key::Enter));
-        assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
+        assert!(effects.is_empty());
+        assert!(state.palette.is_some());
+        assert!(state.overlay.is_none());
     }
 
-    /// The palette selection stops at the last entry and the scroll keeps it inside the drawn window.
+    /// The menu selection stops at the last command and the scroll keeps it inside the drawn window.
     #[test]
     fn palette_selection_stays_in_view() {
-        let mut state = state_on(Tab::Activity);
+        let mut state = state_on(Tab::Routines);
+        // A landed routine names the bot its five verbs act on, so the menu holds rows to walk.
+        state.routines.rows = vec![Routine {
+            bot_id: BotId("digest".to_string()),
+            ..Routine::default()
+        }];
+        state.routines_view.selected = Some(BotId("digest".to_string()));
         update(&mut state, Msg::Key(Key::Ctrl('p')));
         for _ in 0..10 {
             update(&mut state, Msg::Key(Key::Down));
@@ -3489,6 +4692,7 @@ mod on_overlay_action {
             item: item("i1", ItemState::Open, &[]),
             phase,
             buffer: String::new(),
+            caret: 0,
             rerun: None,
         });
         state
@@ -3660,7 +4864,7 @@ mod on_overlay_action {
                 Key::Ctrl('d'),
                 Some(Phase::Idle),
                 "",
-                vec![Effect::Quit { code: 0 }],
+                Vec::new(),
             ),
             // Idle, the choice shape.
             (
@@ -3887,6 +5091,7 @@ mod on_overlay_action {
                 item: item("i1", ItemState::Open, options),
                 phase: phase.clone(),
                 buffer: buffer.to_string(),
+                caret: buffer.chars().count(),
                 rerun: None,
             });
 
@@ -3896,6 +5101,12 @@ mod on_overlay_action {
             assert_eq!(buffer_of(&state), expected_buffer, "buffer after {label}");
             assert_eq!(effects, expected_effects, "effects after {label}");
         }
+
+        // The first exit press draws the hint, and the second one leaves the screen.
+        let mut state = state_with(Phase::Idle, vec![item("i1", ItemState::Open, &[])]);
+        update(&mut state, Msg::Key(Key::Ctrl('d')));
+        let effects = update(&mut state, Msg::Key(Key::Ctrl('d')));
+        assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
     }
 
     /// Closing the overlay leaves the answer in flight, and its reply still lands on the status row.
@@ -4139,7 +5350,9 @@ mod on_overlay_action {
     #[test]
     fn paste_appends_only_while_typing() {
         let mut state = state_with(Phase::Typing, vec![item("i1", ItemState::Open, &[])]);
-        state.overlay.as_mut().expect("the overlay is open").buffer = "a".to_string();
+        let open = state.overlay.as_mut().expect("the overlay is open");
+        open.buffer = "a".to_string();
+        open.caret = open.buffer.chars().count();
         let effects = update(&mut state, Msg::Paste("y\nz\r".to_string()));
         assert!(effects.is_empty());
         assert_eq!(buffer_of(&state), "ay z ");
@@ -4471,14 +5684,14 @@ mod on_chat_action {
         }));
     }
 
-    /// A paste adds text to the draft while typing, each line break as one space, and never sends.
+    /// A paste adds text to the draft while typing, each line break as one line feed, and never sends.
     #[test]
     fn paste_appends_while_typing_and_never_sends() {
         let mut state = state_on_chat();
         update(&mut state, Msg::Key(Key::Enter));
         let effects = update(&mut state, Msg::Paste("a\nb\rc".to_string()));
         assert!(effects.is_empty());
-        assert_eq!(state.chat_view.draft, "a b c");
+        assert_eq!(state.chat_view.draft, "a\nb\nc");
         assert_eq!(state.chat_view.sending, None);
 
         let mut state = state_on_chat();
@@ -4529,5 +5742,301 @@ mod on_chat_action {
             update(&mut state, Msg::Key(Key::Down));
         }
         assert_eq!(state.chat_view.scroll_from_bottom, 0);
+    }
+}
+
+#[cfg(test)]
+mod verb_tests {
+    use super::*;
+
+    /// Sending a verb hands the worker one write and remembers it until its reply lands.
+    #[test]
+    fn io_12_send_verb_queues_one_write_and_marks_it_pending() {
+        let mut state = State::default();
+        let effects = send_verb(&mut state, Verb::Pause, BotId("digest".to_string()));
+        assert_eq!(
+            effects,
+            vec![Effect::Verb {
+                verb: Verb::Pause,
+                bot: BotId("digest".to_string()),
+            }]
+        );
+        assert_eq!(
+            state.pending_verbs,
+            vec![(Verb::Pause, BotId("digest".to_string()))]
+        );
+    }
+
+    /// A landed verb clears its pending entry, drops an old verb line and reads the tabs again.
+    #[test]
+    fn io_12_landed_verb_clears_pending_and_reads_again() {
+        let mut state = State {
+            pending_verbs: vec![(Verb::Pause, BotId("digest".to_string()))],
+            last_error: Some(StatusLine {
+                source: Source::Verb,
+                text: "old".to_string(),
+            }),
+            ..State::default()
+        };
+
+        let effects = update(
+            &mut state,
+            Msg::VerbSent {
+                verb: Verb::Pause,
+                bot: BotId("digest".to_string()),
+                outcome: Ok(AnswerOk { warning: None }),
+            },
+        );
+
+        assert!(
+            effects
+                .iter()
+                .any(|effect| matches!(effect, Effect::Fetch { .. })),
+            "{effects:?}"
+        );
+        assert!(state.pending_verbs.is_empty());
+        assert_eq!(state.last_error, None);
+    }
+
+    /// A refused verb draws its own line on the status row and asks for no read.
+    #[test]
+    fn io_12_refused_verb_draws_its_line_and_reads_nothing() {
+        let mut state = State {
+            pending_verbs: vec![(Verb::Pause, BotId("digest".to_string()))],
+            ..State::default()
+        };
+
+        let effects = update(
+            &mut state,
+            Msg::VerbSent {
+                verb: Verb::Pause,
+                bot: BotId("digest".to_string()),
+                outcome: Err(AnswerError {
+                    kind: FailKind::Exit(4),
+                    refusal: None,
+                    rerun: None,
+                    line: "bots: bot-disabled".to_string(),
+                }),
+            },
+        );
+
+        assert!(effects.is_empty(), "{effects:?}");
+        assert!(state.pending_verbs.is_empty());
+        assert_eq!(
+            state.last_error,
+            Some(StatusLine {
+                source: Source::Verb,
+                text: "bots: bot-disabled".to_string(),
+            })
+        );
+    }
+}
+
+#[cfg(test)]
+mod conversation_tests {
+    use super::*;
+
+    /// A state with one bot chosen, so a conversation list read has a bot to name.
+    fn state_with_hello() -> State {
+        let mut state = State::default();
+        state.chat_view.bot = Some(BotId("hello".to_string()));
+        state
+    }
+
+    /// One conversation summary, with the name and the time the list carries.
+    fn summary(name: &str, at: &str) -> ConversationSummary {
+        ConversationSummary {
+            conversation_id: name.to_string(),
+            last_message_at: at.to_string(),
+        }
+    }
+
+    /// The read is issued for the chosen bot, and a second ask waits for the first reply.
+    #[test]
+    fn io_33_list_reads_the_chosen_bot_once_at_a_time() {
+        let mut state = state_with_hello();
+
+        assert_eq!(
+            list_conversations(&mut state),
+            vec![Effect::ListConversations {
+                bot: BotId("hello".to_string()),
+            }]
+        );
+        assert!(state.chat_view.listing);
+        assert!(list_conversations(&mut state).is_empty());
+    }
+
+    /// A list that landed for the chosen bot is kept, so a picker can draw it.
+    #[test]
+    fn io_33_a_landed_list_is_kept_for_its_bot() {
+        let mut state = state_with_hello();
+        list_conversations(&mut state);
+        let listed = vec![
+            summary("standup", "2026-11-25T21:10:00.000Z"),
+            summary("hello", "2026-11-25T21:04:00.000Z"),
+        ];
+
+        let effects = update(
+            &mut state,
+            Msg::ConversationsListed {
+                bot: BotId("hello".to_string()),
+                outcome: Ok(Read {
+                    payload: Payload::Conversations(listed.clone()),
+                    warning: None,
+                }),
+            },
+        );
+
+        assert!(effects.is_empty(), "{effects:?}");
+        assert!(!state.chat_view.listing);
+        assert_eq!(state.chat_view.conversations, listed);
+        assert_eq!(
+            state.chat_view.conversations_for,
+            Some(BotId("hello".to_string()))
+        );
+    }
+
+    /// A list that landed for another bot is dropped, so the chosen bot keeps its own conversations.
+    #[test]
+    fn io_33_a_list_for_another_bot_is_dropped() {
+        let mut state = state_with_hello();
+        list_conversations(&mut state);
+
+        update(
+            &mut state,
+            Msg::ConversationsListed {
+                bot: BotId("digest".to_string()),
+                outcome: Ok(Read {
+                    payload: Payload::Conversations(vec![summary(
+                        "digest",
+                        "2026-11-25T21:10:00.000Z",
+                    )]),
+                    warning: None,
+                }),
+            },
+        );
+
+        assert!(!state.chat_view.listing);
+        assert!(state.chat_view.conversations.is_empty());
+        assert_eq!(state.chat_view.conversations_for, None);
+    }
+
+    /// A refused list read draws its line and leaves the picker's rows as they were.
+    #[test]
+    fn io_33_a_refused_list_draws_its_line() {
+        let mut state = state_with_hello();
+        list_conversations(&mut state);
+        let rows = crate::state::picker_rows(&state);
+
+        let effects = on_conversations_listed(
+            &mut state,
+            BotId("hello".to_string()),
+            Err(ReadError {
+                kind: FailKind::Exit(2),
+                line: "bots: chat takes no --list".to_string(),
+            }),
+        );
+
+        assert!(effects.is_empty(), "{effects:?}");
+        assert_eq!(
+            state.last_error,
+            Some(StatusLine {
+                source: Source::Read(Surface::Chat),
+                text: "bots: chat takes no --list".to_string(),
+            })
+        );
+        assert!(!state.chat_view.listing);
+        assert_eq!(crate::state::picker_rows(&state), rows);
+    }
+}
+
+#[cfg(test)]
+mod named_conversation_tests {
+    use super::*;
+
+    /// A state on the chat tab with the hello bot chosen and one named conversation picked.
+    fn state_on_chat(conversation: Option<&str>) -> State {
+        let mut state = State {
+            size: Size { cols: 80, rows: 24 },
+            active_tab: Tab::Chat,
+            ..State::default()
+        };
+        state.chat_view.bot = Some(BotId("hello".to_string()));
+        state.chat_view.conversation = conversation.map(str::to_string);
+        state
+    }
+
+    /// The chat read one effect list carries, so a test names the read the pane issued.
+    fn chat_read(effects: &[Effect]) -> Vec<&Effect> {
+        effects
+            .iter()
+            .filter(|effect| {
+                matches!(
+                    effect,
+                    Effect::Fetch {
+                        surface: Surface::Chat,
+                        ..
+                    } | Effect::FetchConversation { .. }
+                )
+            })
+            .collect()
+    }
+
+    /// A chosen conversation is read and sent by its own name, never as the bot's own conversation.
+    #[test]
+    fn io_33_a_named_conversation_reads_and_sends_by_name() {
+        let mut state = state_on_chat(Some("standup"));
+        let effects = refresh(&mut state);
+        assert_eq!(
+            chat_read(&effects),
+            vec![&Effect::FetchConversation {
+                bot: BotId("hello".to_string()),
+                conversation: "standup".to_string(),
+                generation: 1,
+            }]
+        );
+
+        update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(state.chat_view.mode, ChatMode::Typing);
+        for c in "hi".chars() {
+            update(&mut state, Msg::Key(Key::Char(c)));
+        }
+        let effects = update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(
+            effects,
+            vec![Effect::ChatSendTo {
+                bot: BotId("hello".to_string()),
+                conversation: "standup".to_string(),
+                text: "hi".to_string(),
+            }]
+        );
+    }
+
+    /// With no name picked the chat pane reads and sends to the bot's own conversation as it did before.
+    #[test]
+    fn io_33_the_bots_own_conversation_reads_as_before() {
+        let mut state = state_on_chat(None);
+        let effects = refresh(&mut state);
+        assert_eq!(
+            chat_read(&effects),
+            vec![&Effect::Fetch {
+                surface: Surface::Chat,
+                bot: Some(BotId("hello".to_string())),
+                generation: 1,
+            }]
+        );
+
+        update(&mut state, Msg::Key(Key::Enter));
+        for c in "hi".chars() {
+            update(&mut state, Msg::Key(Key::Char(c)));
+        }
+        let effects = update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(
+            effects,
+            vec![Effect::ChatSend {
+                bot: BotId("hello".to_string()),
+                text: "hi".to_string(),
+            }]
+        );
     }
 }

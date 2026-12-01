@@ -10,7 +10,8 @@ mod support;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use ratatui::backend::TestBackend;
+use ratatui::backend::{Backend, TestBackend};
+use ratatui::buffer::Cell;
 use ratatui::Terminal;
 
 use bots_tui::app::App;
@@ -233,4 +234,64 @@ fn ui_16_the_title_reads_bots_before_any_read() {
             "a rise in the open count rewrites the title"
         );
     }
+}
+
+/// Builds the loop on the fixture, settles its first reads and draws frame one.
+fn draw_frame_one(terminal: &mut Terminal<TestBackend>, fx: &common::fixture::Fixture) {
+    let mut app = App::new(terminal, fx.program.clone(), Options::default());
+    assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+    assert_eq!(
+        app.handle(Msg::Tick {
+            now: support::now()
+        }),
+        None
+    );
+    assert!(app.settle(Duration::from_secs(10)), "the first reads land");
+    app.draw();
+}
+
+/// Proves Ctrl+L repaints a cell the terminal lost and that a plain draw leaves the stray symbol in place.
+#[test]
+fn ui_27_ctrl_l_repaints_a_cell_the_terminal_lost() {
+    let fx = common::fixture::fixture("ui-27-redraw", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+
+    draw_frame_one(&mut terminal, &fx);
+    let own = terminal.backend().buffer()[(0, 0)].symbol().to_string();
+    assert_ne!(own, " ", "the frame draws no symbol at the first cell");
+
+    // The stray symbol lands in the terminal alone, so ratatui's last buffer still holds the frame.
+    let mut stray = Cell::default();
+    stray.set_symbol("X");
+    terminal
+        .backend_mut()
+        .draw(std::iter::once((0u16, 0u16, &stray)))
+        .expect("the stray cell lands");
+    assert_eq!(terminal.backend().buffer()[(0, 0)].symbol(), "X");
+
+    draw_frame_one(&mut terminal, &fx);
+    assert_eq!(
+        terminal.backend().buffer()[(0, 0)].symbol(),
+        "X",
+        "a plain draw left the lost cell as it was"
+    );
+
+    {
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        assert_eq!(
+            app.handle(Msg::Tick {
+                now: support::now()
+            }),
+            None
+        );
+        assert!(app.settle(Duration::from_secs(10)), "the first reads land");
+        assert_eq!(app.handle(Msg::Key(Key::Ctrl('l'))), None);
+        app.draw();
+    }
+    assert_eq!(
+        terminal.backend().buffer()[(0, 0)].symbol(),
+        own,
+        "Ctrl+L did not repaint the cell the terminal lost"
+    );
 }

@@ -15,7 +15,7 @@ version: 1.0.0.0
 
 This folder holds the modules of the `panes` integration target. The target root is `../panes.rs`. An integration test file is a crate root, so the root names each module with a `#[path]` attribute and loads `common` beside them.
 
-Every module builds a `State` through the helpers in `support.rs`, draws the pane body or the whole frame on a `TestBackend` and compares the result against a frame the design fixes. A module that needs a payload reads it from `../fixtures/payloads/` through `include_str!`, so the test draws the bytes that file holds.
+Every module builds a `State` through the helpers in `support.rs` and draws the pane body or the whole frame on a `TestBackend`. A module that compares against a frame the design fixes goes through `assert_rows` or `assert_body`. The filter and first-run modules read the drawn text instead. A module that needs a payload reads it from `../fixtures/payloads/` through `include_str!`, so the test draws the bytes that file holds.
 
 ---
 
@@ -27,14 +27,16 @@ Every module builds a `State` through the helpers in `support.rs`, draws the pan
 | `budget.rs` | A payload of 2,000 rows costs only the lines the body shows, however far the selection pages. | `two_thousand_rows_visit_at_most_the_body_height`, `two_thousand_rows_draw_under_16ms` |
 | `chat.rs` | The chat body draws the transcript's first label and message and builds no more lines than its window holds. | `chat_body_draws_the_first_message` |
 | `clip.rs` | The display-width cut never splits a double-width cell, drops a combining mark with its base and marks the cut with an ellipsis or three dots under `--ascii`. | `clip_never_splits_a_wide_cell` |
+| `filter.rs` | The `filter <text>` command narrows a list tab's rows and a bare `filter` clears it. A filter that keeps no row names itself in the title and says nothing matches. A filtered routines list moves only over the rows it keeps. | `io_25_filter_on_activity_draws_only_matching_bot_ids`, `io_25_filter_alone_clears_it`, `io_25_filter_that_matches_nothing_says_so`, `io_25_filter_on_routines_moves_only_over_shown_rows` |
+| `first_run.rs` | The check page the three list panes draw while the repository holds no bot: what answered, what is missing and how to install the first bot, plus a repository with a bot, a status read that has not landed and the ascii flag. | `io_30_a_repository_with_no_bot_draws_the_check_page`, `io_30_a_repository_with_a_bot_never_draws_it`, `io_30_the_index_line_says_built_when_it_is`, `io_30_no_status_read_draws_no_check_page`, `io_30_the_check_page_is_ascii_under_the_flag` |
 | `inbox.rs` | An expired row, an answered row and an unknown state word each draw dimmed with no gutter mark and no answer key. | `inbox_rows_match_the_frame`, `expired_item_draws_dimmed_without_answer_key`, `answered_row_draws_its_outcome_word`, `unknown_state_draws_dimmed_without_answer_key` |
 | `markers.rs` | Every run state draws its own marker in the marker column, in both glyph sets, and an empty state word reads `missing`. | `panes_draw_the_ascii_markers`, `scheduled_recurring_and_unknown_carry_their_own_glyph` |
 | `reorder.rs` | A selection keyed by row id survives a poll that reorders the payload, and falls to the row nearest its old place when its item leaves. | `selection_survives_reorder` |
 | `routines.rs` | A routine draws its bot id, its sentence and its state line on three of its four lines, and the empty pane says what a routine is. | `routine_row_draws_bot_id_sentence_and_state`, `routines_empty_line_says_what_a_routine_is` |
 | `sanitize.rs` | A control character or a bidi override in a payload is replaced before it reaches a cell. | `control_characters_never_reach_the_buffer` |
-| `snapshot.rs` | Every whole frame the table names matches the design at 80x24 and 120x40, and every correction names a frame the table draws. | `frames!` expands each table row into `<name>_80x24` and `<name>_120x40`, and `corrections_name_only_real_frames` checks the corrections |
+| `snapshot.rs` | Every whole frame the table names matches the design at 80x24 and 120x40, the filtered command menu frame included, and every correction names a frame the table draws. | `frames!` expands each table row into `<name>_80x24` and `<name>_120x40`, and `corrections_name_only_real_frames` checks the corrections |
 | `states.rs` | Each data pane names the verb it waits on while loading, a failed read keeps the rows and marks the pane stale and every state frame matches. | `loading_draws_a_named_line`, `error_keeps_rows_and_sets_stale`, `every_state_frame_matches` |
-| `support.rs` | The shared helpers: the fixture readers, the state builders, the two draw calls and the frame comparison. | `NOW`, `now`, `activity_fixture`, `inbox_fixture`, `routines_fixture`, `status_fixture`, `chat_fixture`, `eight`, `surface_of`, `bump`, `base`, `land`, `fail`, `land_stale`, `PANE_FRAMES`, `frame_state`, `draw_body`, `draw_frame`, `Correction`, `CORRECTIONS`, `expected_frame`, `assert_rows`, `assert_body` |
+| `support.rs` | The shared helpers: the fixture readers, the state builders, the key press, the two draw calls and the frame comparison. | `NOW`, `now`, `activity_fixture`, `inbox_fixture`, `routines_fixture`, `status_fixture`, `chat_fixture`, `eight`, `surface_of`, `bump`, `base`, `land`, `fail`, `land_stale`, `PANE_FRAMES`, `press`, `frame_state`, `draw_body`, `draw_frame`, `Correction`, `CORRECTIONS`, `expected_frame`, `assert_rows`, `assert_body` |
 | `wide.rs` | The detail column draws beside the list at 120 columns with a rule on every body row, and never at 80 columns. | `detail_draws_as_a_right_column_at_120` |
 
 `support.rs` opens with `#![allow(dead_code)]` because a module uses only the helpers it needs, and the target compiles every module together.
@@ -55,7 +57,7 @@ Every module builds a `State` through the helpers in `support.rs`, draws the pan
 
 The frames come from `../../design/mockups.md`, loaded through `../common/frames.rs`. `load_frame` finds a frame by its `### <heading>` line and its `**<cols>x<rows>**` size line, checks the block holds exactly that many rows and that no line is wider than the column count and pads every line to the full width. `expected_frame` then applies the `CORRECTIONS` rows for that heading and size before the comparison.
 
-The headings this target compares are the `PANE_FRAMES` list in `support.rs`: the three shell frames, the four activity states, the four inbox states, the four routines states and the answered inbox row. `chat-mockups.md` is not read here, because `chat.rs` checks the drawn text rather than a whole frame.
+The headings this target compares are the rows of the `frames!` table in `snapshot.rs`: the three shell frames, the four activity states, the four inbox states, the four routines states, the answered inbox row and the filtered command menu. `support.rs` lists the sixteen pane frames in `PANE_FRAMES`. `chat-mockups.md` is not read here, because `chat.rs` checks the drawn text rather than a whole frame.
 
 ---
 

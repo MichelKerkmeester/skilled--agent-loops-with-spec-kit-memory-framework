@@ -8,16 +8,21 @@
 # A chat send appends to chat-appended.jsonl beside the log, and the transcript
 # reads it back, so a test sees what it sent on the next call.
 #
+# A chat list read prints chat-list.json, the two conversations of the hello bot,
+# newest first.
+#
 # Usage:
 #   bash bots [--fixture-log FILE] [--fixture-scenario NAME] VERB [ARGS...]
 #
 # Scenarios:
 #   ok                answer normally, the default
 #   slow              sleep two seconds then answer normally
+#   run-slow          run sleeps three seconds then prints "bots: run done"
 #   hold-answer       answer logs how its stdout and stderr are open, sleeps two seconds, then answers
 #   slow-hold-answer  reads sleep two seconds first, answer as in hold-answer
 #   fail-VERB         exit 1 with "bots: index locked" for that one verb
 #   refuse-REASON     exit 4 with "bots: REASON" when the verb is answer
+#   verb-refuse-REASON  exit 4 with "bots: REASON" when the verb is run, pause, resume, enable or disable
 #   empty             the four read verbs print empty payloads
 #   warn              inbox prints its payload plus a did-not-read warning
 #   chat-empty        chat --transcript prints the empty transcript
@@ -78,6 +83,9 @@ ok_answer() {
     routines)
       cat "$PAYLOADS/routines.json"
       ;;
+    run|pause|resume|enable|disable)
+      printf 'bots: %s done\n' "$VERB"
+      ;;
     answer)
       printf 'bots: answered\n'
       ;;
@@ -117,6 +125,11 @@ if [ "$SCENARIO" = "slow" ]; then
   SCENARIO="ok"
 fi
 
+# Only the run verb sleeps here, so every read and every other verb answers at once.
+if [ "$SCENARIO" = "run-slow" ] && [ "$VERB" = "run" ]; then
+  sleep 3
+fi
+
 if [ "$SCENARIO" = "fail-$VERB" ]; then
   printf 'bots: index locked\n' >&2
   exit 1
@@ -125,6 +138,15 @@ fi
 if [ "${SCENARIO#refuse-}" != "$SCENARIO" ] && [ "$VERB" = "answer" ]; then
   printf 'bots: %s\n' "${SCENARIO#refuse-}" >&2
   exit 4
+fi
+
+if [ "${SCENARIO#verb-refuse-}" != "$SCENARIO" ]; then
+  case "$VERB" in
+    run|pause|resume|enable|disable)
+      printf 'bots: %s\n' "${SCENARIO#verb-refuse-}" >&2
+      exit 4
+      ;;
+  esac
 fi
 
 if [ "$SCENARIO" = "empty" ]; then
@@ -159,10 +181,21 @@ fi
 if [ "$VERB" = "chat" ]; then
   CHAT_SHAPE=""
   CHAT_BOT=""
+  CHAT_CONV=""
+  CHAT_CONV_NEXT=0
   CHAT_AFTER_DASH=0
   for ARG in "$@"; do
+    # `--conversation` takes the argument after it, so that one is read here and never as a bot.
+    if [ "$CHAT_CONV_NEXT" = "1" ]; then
+      CHAT_CONV="$ARG"
+      CHAT_CONV_NEXT=0
+      continue
+    fi
     case "$ARG" in
-      --transcript|--message)
+      --conversation)
+        CHAT_CONV_NEXT=1
+        ;;
+      --transcript|--message|--list)
         CHAT_SHAPE="$ARG"
         ;;
       --)
@@ -180,9 +213,18 @@ if [ "$VERB" = "chat" ]; then
     CHAT_STATE="$(dirname "$LOG")/chat-appended.jsonl"
   fi
 
+  if [ "$CHAT_SHAPE" = "--list" ]; then
+    cat "$PAYLOADS/chat-list.json"
+    exit 0
+  fi
+
   if [ "$CHAT_SHAPE" = "--transcript" ]; then
     if [ "$SCENARIO" = "empty" ] || [ "$SCENARIO" = "chat-empty" ]; then
       cat "$PAYLOADS/chat-empty.json"
+      exit 0
+    fi
+    if [ -n "$CHAT_CONV" ] && [ "$CHAT_CONV" != "$CHAT_BOT" ]; then
+      sed "1,/conversationId/s/\"conversationId\": \"hello\"/\"conversationId\": \"$CHAT_CONV\"/" "$PAYLOADS/chat-transcript.json"
       exit 0
     fi
     if [ -n "$CHAT_STATE" ] && [ -s "$CHAT_STATE" ]; then

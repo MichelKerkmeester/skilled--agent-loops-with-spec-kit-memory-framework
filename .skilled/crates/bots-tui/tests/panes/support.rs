@@ -12,13 +12,14 @@ use ratatui::Terminal;
 use unicode_width::UnicodeWidthStr;
 
 use super::common::frames;
+use bots_tui::keys::Key;
 use bots_tui::model::{
     parse_utc, ActivityGroup, ActivityPayload, InboxItem, InboxPayload, Routine, RoutinesPayload,
     RunState, StatusPayload, Transcript,
 };
 use bots_tui::state::{
-    on_answered, on_fetched, AnswerOk, FailKind, Payload, Read, ReadError, Scope, Size, State,
-    Surface, Tab,
+    on_answered, on_fetched, update, AnswerOk, FailKind, Msg, Payload, Read, ReadError, Scope,
+    Size, State, Surface, Tab,
 };
 use bots_tui::theme::Theme;
 use bots_tui::view;
@@ -88,6 +89,7 @@ pub fn surface_of(payload: &Payload) -> Surface {
         Payload::Inbox(_) => Surface::Inbox,
         Payload::Routines(_) => Surface::Routines,
         Payload::Chat(_) => Surface::Chat,
+        Payload::Conversations(_) => Surface::Chat,
     }
 }
 
@@ -180,6 +182,11 @@ pub const PANE_FRAMES: [&str; 16] = [
     "Routines, error with no rows",
     "Inbox, answered row",
 ];
+
+/// Presses one key through the reducer, as the event loop does.
+pub fn press(state: &mut State, key: Key) {
+    update(state, Msg::Key(key));
+}
 
 /// The state one mockup frame is drawn from.
 pub fn frame_state(heading: &str, cols: u16, rows: u16) -> State {
@@ -278,6 +285,16 @@ pub fn frame_state(heading: &str, cols: u16, rows: u16) -> State {
                 Scope::Once,
                 Ok(AnswerOk { warning: None }),
             );
+            state
+        }
+        "Palette and help, filtered" => {
+            let mut state = base(cols, rows, Tab::Routines);
+            land(&mut state, Payload::Inbox(inbox_fixture()));
+            land(&mut state, Payload::Routines(routines_fixture()));
+            press(&mut state, Key::Ctrl('p'));
+            for c in "able".chars() {
+                press(&mut state, Key::Char(c));
+            }
             state
         }
         other => panic!("no frame state is built for {other}"),

@@ -211,13 +211,13 @@
         <ul>
           <li>A bot run that calls a write verb of the CLI is refused with exit 2. Figure 6 shows where.</li>
           <li>The terminal app reads four JSON payloads and a transcript, and writes only through <code>bots answer</code> and <code>bots chat</code>.</li>
+          <li>The terminal app's command menu lists <code>filter</code>, the read commands <code>open</code> and <code>bot</code> and the five verbs <code>run</code>, <code>pause</code>, <code>resume</code>, <code>enable</code> and <code>disable</code>. Each verb sends only after a confirm line <span class="tag">[built: screen-commands]</span>.</li>
           <li><code>bots channel setup &lt;channel&gt;</code> takes one channel from nothing to a linked chat. It is a sub of the <code>channel</code> verb, so the CLI still has 21 verbs <span class="tag">[built: channel-setup]</span>.</li>
         </ul>
       </section>
       <section class="planned">
         <h3>Planned</h3>
         <ul>
-          <li>The terminal app gains a command menu whose run, pause, resume, enable and disable commands call the same CLI verbs <span class="tag">[planned: screen-commands]</span>.</li>
           <li>One more verb enters the front door: <code>bots setup</code> <span class="tag">[planned: first-run-setup]</span>. Figure 7 shows it.</li>
         </ul>
       </section>
@@ -873,7 +873,7 @@
     <div class="diagram-container">
 <svg viewBox="0 4800 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-setup-title map-setup-desc">
 <title id="map-setup-title">Setup</title>
-<desc id="map-setup-desc">The channel setup half of this figure is built and the first-run half is planned. Doctor commands and the first-run page of the terminal app lead to bots setup. Stage one runs before the runtime loads, stage two runs the setup engine, which writes setup.json, reuses runtime modules and reaches outside tools only after consent.</desc>
+<desc id="map-setup-desc">The channel setup half of this figure is built and the first-run half is planned. Doctor commands lead to bots setup, and the first-run page of the terminal app names the commands that build the status index and write the first bot. Stage one runs before the runtime loads, stage two runs the setup engine, which writes setup.json, reuses runtime modules and reaches outside tools only after consent.</desc>
 <defs>
 <pattern id="map-setup-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
 <marker id="map-setup-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
@@ -920,11 +920,11 @@
 <text x="500.0" y="4902" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">bots setup</text>
 <text x="500.0" y="4918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[planned: first-run-setup]</text>
 <rect x="784" y="4864" width="176" height="64" rx="6" fill="#f5f5f5"/>
-<rect x="784" y="4864" width="176" height="64" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-<rect x="792" y="4872" width="72" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
-<text x="828.0" y="4881" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PLANNED PAGE</text>
+<rect x="784" y="4864" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="792" y="4872" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="812.0" y="4881" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PAGE</text>
 <text x="872.0" y="4902" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">First-run page</text>
-<text x="872.0" y="4918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[planned: screen-commands]</text>
+<text x="872.0" y="4918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: screen-commands]</text>
 <rect x="40" y="5008" width="176" height="64" rx="6" fill="#f5f5f5"/>
 <rect x="40" y="5008" width="176" height="64" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
 <rect x="48" y="5016" width="56" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
@@ -1172,7 +1172,7 @@
         <tr><td><span class="tag">[built: declared-workflows]</span></td><td>The workflow file, its check through the one definition checker and <code>bots workflow check</code>, and the event start a routine may declare</td><td>3</td></tr>
         <tr><td><span class="tag">[built: channel-health]</span></td><td>Kept-alive listener jobs and listener state in the reads</td><td>4, 5</td></tr>
         <tr><td><span class="tag">[built: record-provenance]</span></td><td>The bots runs list and where a run and an answer came from</td><td>3</td></tr>
-        <tr><td><span class="tag">[planned: screen-commands]</span></td><td>A command menu, a conversation picker and a first-run page in the terminal app</td><td>1, 7</td></tr>
+        <tr><td><span class="tag">[built: screen-commands]</span></td><td>A command menu, a conversation picker and a first-run page in the terminal app</td><td>1, 7</td></tr>
         <tr><td><span class="tag">[planned: event-intake]</span></td><td>A loopback listener that turns a signed provider event into one request</td><td>2, 4, 6</td></tr>
         <tr><td><span class="tag">[planned: declared-chain]</span></td><td>The chain planner the drain calls after a completed run</td><td>2, 6</td></tr>
         <tr><td><span class="tag">[planned: channel-messages]</span></td><td>Edited prompts, Slack threads and the WhatsApp reply window</td><td>5</td></tr>
