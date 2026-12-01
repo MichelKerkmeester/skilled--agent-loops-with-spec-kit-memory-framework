@@ -807,6 +807,18 @@ describe('IO-31 a live standing grant answers a parked question', () => {
     expect(read.value.record.answeredBy).toBe('ada');
   });
 
+  it('names the grant on the inbox line of a question it answered', async () => {
+    const world = botWorld();
+    writeBot(world, 'grant-send', grantBot('grant-send'));
+    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'grant-send', kind: 'send', grantedBy: 'ada', hours: 1 });
+    if (!granted.ok) throw new Error(granted.reason);
+    expect(runCli(world, ['run', 'grant-send']).status).toBe(EXIT_CODES.awaitingDecision);
+
+    const inbox = runCli(world, ['inbox', '--all']);
+    expect(inbox.status).toBe(0);
+    expect(inbox.stdout).toMatch(/^\tanswered \S+Z by ada scope once grant grant-send\.send$/m);
+  });
+
   it('sends no decision notice for a question the grant answered', async () => {
     const world = botWorld();
     writeBot(world, 'grant-notify', '---\nid: grant-notify\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: {targets: [desktop:team]}\n---\nEmail the weekly notes when they are ready.\nSTUB:decide=Email the weekly notes to the team?\n');

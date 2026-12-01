@@ -3061,7 +3061,8 @@ async function main(argv) {
         process.stdout.write(`${state}\t${item.id}\t${item.botId}\t${grantKind}\t${grantRung}\t${grantScope}\tcreated ${item.createdAt}\texpires ${item.expiresAt}\n`);
         process.stdout.write(`\t${item.question}\n`);
         for (const option of item.options ?? []) process.stdout.write(`\t- ${option}\n`);
-        if (state === 'answered') process.stdout.write(`\tanswered ${item.answer.answeredAt} by ${item.answer.by ?? '-'} scope ${item.answer.scope}\n`);
+        // An answer a standing grant gave names that grant, so the operator can tell it from one they typed.
+        if (state === 'answered') process.stdout.write(`\tanswered ${item.answer.answeredAt} by ${item.answer.by ?? '-'} scope ${item.answer.scope}${item.answer.grantId ? ` grant ${item.answer.grantId}` : ''}\n`);
       }
     }
     for (const id of unreadable) process.stderr.write(`bots: read failed: item ${id}\n`);
