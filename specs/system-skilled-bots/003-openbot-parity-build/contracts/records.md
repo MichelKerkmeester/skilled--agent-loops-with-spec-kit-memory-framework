@@ -258,6 +258,20 @@ routine:
   does: act
 ```
 
+### Event intake request and the seen marker
+
+One event becomes one request per bot it matches. The request's source is the provider and its idempotency key is `<provider>:<event id>`, which a run record carries as `request.eventKey`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:123] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:219] The event id is `<webhook_id>:<history_items.0.id>` for `clickup`, the `X-GitHub-Delivery` header for `github` and the `Linear-Delivery` header for `linear`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:88] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:112] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:127] Today only `clickup` is an event source a bot may start on, so a `github` or `linear` event is verified and then answered as filtered.
+
+The seen marker under `<identity>/requests/seen/` is named by `eventDigest(workflowId, idempotencyKey)` and holds one JSON object. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:135] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:163]
+
+| Key | Type | Null | Owner | Lands | Absent reads as |
+|-----|------|------|-------|-------|-----------------|
+| `requestId` | string, the request the event became | no | 018.010 | 018.010 | required [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:152] |
+| `source` | string, the request's source | yes, a marker in the old one-line form | 018.010 | 018.010 | `null` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:179] |
+| `seenAt` | string, ISO 8601 UTC, the request's `enqueuedAt` | yes, a marker in the old one-line form | 018.010 | 018.010 | `null` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:179] |
+
+A marker in the old one-line form, the request id alone, reads as that request id with `source` `null` and is never pruned. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:179] `retention.seenMarkerDays` in `bots/config.json` is an optional positive whole number that defaults to `null`, which keeps every marker. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:38] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98] When it is a number, the listener removes, once as it starts, the markers older than that many days of the sources that sign a timestamp, today `linear` only. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:318] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:165] `pruneSeenMarkers` refuses `seen-prune-age-invalid` for an age that is not a positive whole number. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:295]
+
 ---
 
 ## 6. ROUTINE STATE

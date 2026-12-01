@@ -70,7 +70,7 @@ Class is the failure class the run record carries, one of `author`, `operator`, 
 | `bots: --full-access needs a tty` | Verb refusal (`schedule install`), checked before the installer is called | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/design/refusals.md, section "1. THE ROWS"], R6 |
 | `bots: activity takes no id` | Verb refusal (`activity`), a positional after the verb | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/design/refusals.md, section "1. THE ROWS"], R7 |
 | `bots: activity takes no --<option>` | Verb refusal (`activity`), any option but `--json`, `--repo` and `--skilled-tree` | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/design/refusals.md, section "1. THE ROWS"], R8 |
-| `child-write-refused` | Verb refusal (`answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain`, `schedule install`, `schedule uninstall`, `chat` without `--transcript`, `status --unregister` and `--rebuild`, `remember` writes, `secret set` and `forget`, every channel write), a bot child's run marker is in the environment | - | 2 | No | Named here, see [answer-seam.md](answer-seam.md) step 1 |
+| `child-write-refused` | Verb refusal (`answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain`, `schedule install`, `schedule uninstall`, `chat` without `--transcript`, `status --unregister` and `--rebuild`, `remember` writes, `secret set` and `forget`, every channel write, `intake listen`), a bot child's run marker is in the environment | - | 2 | No | Named here, see [answer-seam.md](answer-seam.md) step 1 |
 
 The last two rows are the parser's existing messages for any verb, so they need only the verb's row in `VERB_SPECS` and no new code. The `activity` index failure keeps exit 1 because `bots status` already uses 1 for an index failure and the phase matches it on purpose. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, section "L2: EDGE CASES"]
 
@@ -156,7 +156,7 @@ The prompt budget and its overflow rule are in [prompt-sections.md](prompt-secti
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
 | `secret-no-input` | Verb refusal (`secret set`), in `bots.cjs` | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-001] |
-| `secret-empty` | Verb refusal (`secret set`) | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-010] |
+| `secret-empty` | Verb refusal (`secret set`, `intake listen`), the vault holds an empty value | - | 2 `secret set`, 4 `intake listen` | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-010] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:315] |
 | `secret-too-long` | Verb refusal (`secret set`), on the value read | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, section "8. EDGE CASES"] |
 | `secret-keychain-unavailable` | Verb refusal (`secret set`), the host has no keychain program and the store named the keychain | - | 2 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:170] [SOURCE: .skilled/bin/bots.cjs:194] |
 | `secret-write-dropped` | Verb refusal (`secret set`), the read-back found no value | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-011] |
@@ -325,6 +325,24 @@ None of these is a run refusal, so none joins `REFUSAL_CAUSES`.
 | `tunnel-name-invalid` | Render refusal, a named tunnel whose name is not `^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$`, which only a record can carry | - | 4 through `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:481] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:52] |
 | `daemon-channel-invalid` | Verb refusal (`schedule install`, `schedule uninstall`), the id `daemon:<channel>` names a channel no daemon job serves | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:165] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:162] |
 | `tunnel-channel-invalid` | Verb refusal (`schedule install`, `schedule uninstall`), the id `tunnel:<channel>` names a channel no tunnel job serves | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:179] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:163] |
+
+### 3.17 The event intake phase of the improvements build
+
+None of these is a run refusal, so none joins `REFUSAL_CAUSES`. A start refusal of `bots intake listen` exits 4 and a usage error exits 2, as section 2's layer rule gives.
+
+| Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
+|------|-------|-------|------|------------------|--------|
+| `intake-body-too-large` | HTTP answer of `bots intake listen`, status 413, a body over 1048576 bytes | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:222] |
+| `intake-signature-invalid` | HTTP answer of `bots intake listen`, status 401 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:223] |
+| `intake-timestamp-stale` | HTTP answer of `bots intake listen`, status 401, `linear`'s signed `webhookTimestamp` older than 60 seconds or missing | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:234] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:201] |
+| `intake-body-invalid` | HTTP answer of `bots intake listen`, status 400 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:229] |
+| `intake-event-invalid` | HTTP answer of `bots intake listen`, status 400, no readable event name or event id | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:237] |
+| `intake-not-found` | HTTP answer of `bots intake listen`, status 404 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:382] |
+| `intake-method-not-allowed` | HTTP answer of `bots intake listen`, status 405 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:350] |
+| `intake-enqueue-failed` | HTTP answer of `bots intake listen`, status 500 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:275] |
+| `intake-listen-failed` | Verb refusal (`intake listen`), the port cannot be bound | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:393] |
+| `intake-provider-invalid` | Verb refusal (`schedule install intake:<provider>`), an intake id whose provider the intake does not serve, so its label `com.skilled.bots.<slug>.intake-<provider>` is never built | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:195] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:110] |
+| `seen-prune-age-invalid` | A prune refusal the listener drops as it starts, an age that is not a positive whole number | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:295] |
 
 ---
 

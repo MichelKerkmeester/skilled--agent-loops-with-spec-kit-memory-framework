@@ -39,6 +39,7 @@ D2 in `decisions.md` records this rule as taken for the verbs outside the screen
 | `bots workflow check --json` | `findings` | `{"version": 1, "findings": []}` | section 3.4 below | 018.006 |
 | `bots runs --json` | `runs` | `{"version": 1, "runs": [], "skipped": []}` | section 3.5 below | 018.008 |
 | `bots channel setup <channel> --check --json` | `steps` | a settled channel carries one entry per step, each `done` or `skipped`, and `next` `null`: `{"version": 1, "scope": "channel:telegram", "steps": [{"id": "<step id>", "state": "done", "by": "setup", "detail": null}], "next": null}` | section 3.6 below | 018.018 |
+| `bots intake listen <provider> [--port <n>] [--secret <name>]` | none. The verb has no `--json` form: it answers the provider over HTTP, as section 3.8 below fixes, and it stops on SIGINT or SIGTERM with exit 0 | not applicable | section 3.8 below | 018.010 |
 
 The four screen verbs are fixed in the screen contract and this file copies nothing from it. A change to one of them is a change to that file first. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, the opening paragraph]
 
@@ -177,6 +178,22 @@ One entry of `conversations`:
 A bot with no conversation prints the empty shape and creates nothing. The read stays open inside a bot run, and the screen reads it for its conversation picker. [SOURCE: .skilled/crates/bots-tui/src/cli.rs, chat_list_argv]
 
 Golden: none. The shape is pinned by `tests/cli-chat.vitest.ts` and the crate fixture `tests/fixtures/payloads/chat-list.json`.
+
+### 3.8 The intake listener's 2xx answers and refusal body
+
+One answer per provider request, written to the provider over HTTP. The verb has no `--json` form, so no answer here is an exit code and the listener keeps running. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:219]
+
+| Key | Type | Null | Format |
+|-----|------|------|--------|
+| `ok` | boolean | no | `true` on a 2xx answer and `false` on a refusal |
+| `provider` | string | no | the provider the listener serves, `clickup`, `github` or `linear` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:23] |
+| `event` | string | no | the event name the request carried [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:224] |
+| `bots` | array | no | one entry per bot the event matched, `[]` when no bot matched [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:60] |
+| `bots[].botId` | string | no | the bot the event matched |
+| `bots[].outcome` | string: `enqueued`, `duplicate`, `paused`, `disabled` | no | what the intake did with the event for that bot [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:57] |
+| `bots[].requestId` | string | yes, a `paused` or `disabled` bot | the request the event became [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:60] |
+
+A filtered event, one no bot matches, answers 200 with an empty `bots` list. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:245] `GET /healthz` answers 200 `{"ok":true}` and reads no body. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:349] Every refusal answers `{"ok": false, "reason": "<reason>"}` with the status and the reason `refusals.md` section 3.17 lists. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:222]
 
 ## 4. FOUR VOCABULARIES UNDER ONE KEY NAME
 
