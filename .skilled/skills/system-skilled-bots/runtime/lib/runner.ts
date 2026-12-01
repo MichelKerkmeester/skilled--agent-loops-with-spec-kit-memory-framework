@@ -51,7 +51,7 @@ import { resolveActor } from './actor.js';
 import { decideApproval } from './approval-ladder.js';
 import { approveDefinition, checkApproval, digestOf } from './approval.js';
 import { resolveApps, restoreTreeUtcpConfig, UTCP_CONFIG_NAME, writeRunUtcpConfig } from './apps.js';
-import { parseDefinition } from './definition.js';
+import { definitionPath, parseDefinition } from './definition.js';
 import { deliverRecord, resolveDeliveryEntries } from './delivery.js';
 import {
   buildBotPrompt,
@@ -358,10 +358,9 @@ export function resolveBotContext(input: { checkoutRoot: string; skilledTree: st
   };
 }
 
-/** Where a bot's definition lives: one `BOT.md` per bot under `bots/<id>/`. */
-export function definitionPath(checkoutRoot: string, botId: string): string {
-  return join(checkoutRoot, 'bots', botId, 'BOT.md');
-}
+// The path is named beside the parser, so the queue can read a definition without importing the runner, and it
+// stays exported here for the callers that already read it from the runner.
+export { definitionPath };
 
 /**
  * The lease key: the workflow, the repository identity and the spec target.

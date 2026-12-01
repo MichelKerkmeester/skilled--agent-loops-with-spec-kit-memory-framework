@@ -6,7 +6,8 @@
 // filesystem.
 
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -236,5 +237,33 @@ describe('WF-18 seen marker prune', () => {
       ok: false,
       reason: 'seen-prune-age-invalid',
     });
+  });
+});
+
+describe('the runtime library imports form no cycle', () => {
+  it('reaches no module again from itself through value imports', () => {
+    // A type-only import is erased by the compiler, so only an import that loads a module can close a cycle.
+    const lib = join(dirname(fileURLToPath(import.meta.url)), '..', 'lib');
+    const edges = new Map<string, string[]>();
+    for (const file of readdirSync(lib).filter((name) => name.endsWith('.ts'))) {
+      const text = readFileSync(join(lib, file), 'utf8');
+      const loaded = [...text.matchAll(/^(?:import|export)\s+(?!type\b)[^;]*?from\s+'\.\/([\w-]+)\.js';/gms)].map((match) => match[1] as string);
+      edges.set(file.replace(/\.ts$/, ''), [...new Set(loaded)]);
+    }
+    expect(edges.get('request-queue')).toContain('definition');
+
+    const cycles: string[] = [];
+    const done = new Set<string>();
+    const walk = (module: string, path: string[]): void => {
+      if (path.includes(module)) {
+        cycles.push([...path.slice(path.indexOf(module)), module].join(' -> '));
+        return;
+      }
+      if (done.has(module)) return;
+      for (const next of edges.get(module) ?? []) walk(next, [...path, module]);
+      done.add(module);
+    };
+    for (const module of [...edges.keys()].sort()) walk(module, []);
+    expect(cycles).toEqual([]);
   });
 });
