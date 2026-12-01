@@ -112,7 +112,7 @@ export interface IntakeOptions {
 
 /** A listener that is up, with the address it bound and a way to stop it. */
 export interface IntakeServer {
-  /** The address the listener bound. */
+  /** The address the socket bound, read back from the server, so a caller can check the bind. */
   host: string;
   /** The port it bound, which is the one the system picked when 0 was asked for. */
   port: number;
@@ -374,9 +374,9 @@ export async function startIntake(options: IntakeOptions): Promise<Result<Intake
     });
 
     server.once('listening', () => {
-      const port = (server.address() as AddressInfo).port;
-      log(`intake: listening on ${INTAKE_HOST}:${port} for ${options.provider}`);
-      resolve({ ok: true, value: { host: INTAKE_HOST, port, close } });
+      const { address, port } = server.address() as AddressInfo;
+      log(`intake: listening on ${address}:${port} for ${options.provider}`);
+      resolve({ ok: true, value: { host: address, port, close } });
     });
 
     server.listen(options.port ?? DEFAULT_INTAKE_PORT, INTAKE_HOST);
