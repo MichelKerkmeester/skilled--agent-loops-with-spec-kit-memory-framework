@@ -10,7 +10,7 @@ trigger_phrases:
   - "whatsapp webhook channel"
 importance_tier: normal
 contextType: reference
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # Bot Runs: Messaging Channels
@@ -45,9 +45,11 @@ A message that starts a run is answered once with `Received, run started.` befor
 
 A link completed from a group carries one warning line after the link reply, that a prompt sent to a group cannot be answered there. Every transport passes whether a chat is a group, so the line is wired, but group messages are dropped before pairing, so today no reply carries it.
 
+A prompt answered on Slack or Telegram is rewritten in place, from the chat or from the host, so its last message ends with one line such as `Answered merge by ada from the terminal.` and its buttons go away. Signal and WhatsApp declare no edit, so their prompts stay as sent. On Slack a run's later messages, such as the receipt of an answer, post in the thread of the run's first message. The `Received, run started.` line and the outcome of a resumed run post as new messages.
+
 ### What `bots channel list` Shows
 
-`bots channel list` prints one row per configured channel, then a `listener <channel> up since <instant>` or `listener <channel> down` line for it. After the rows it prints one `held <channel> <conversation> <count>` line per chat holding a prompt, then one `notApprover <actor> <count>` line per actor a chat refused. `--json` carries `held`, `listener` and `listenerSince` on each row, and a top-level `notApprover` list of `actor`, `failures` and `lastAttemptAt`.
+`bots channel list` prints one row per configured channel, then a `listener <channel> up since <instant>` or `listener <channel> down` line for it. After the rows it prints one `held <channel> <conversation> <count>` line per chat holding a prompt, then one `window whatsapp <chatId> open until <instant>`, `window whatsapp <chatId> closed since <instant>` or `window whatsapp <chatId> unknown` line per linked WhatsApp chat, then one `notApprover <actor> <count>` line per actor a chat refused. `--json` carries `held`, `listener` and `listenerSince` on each row, a top-level `notApprover` list of `actor`, `failures` and `lastAttemptAt`, and a top-level `windows` list of `channel`, `chatId`, `state`, `until` and `since`.
 
 ---
 
@@ -181,7 +183,7 @@ $ bots channel listen signal
 | Permissions | `whatsapp_business_messaging` and `whatsapp_business_management` on the token |
 | Public URL | Required. The webhook listener binds `127.0.0.1:8787`, and the `tunnel:whatsapp` job runs the HTTPS tunnel that forwards the public URL to it. This is the one transport with that prerequisite |
 | Business account | A Meta business account with the number added. Without it no webhook is delivered |
-| The 24-hour window | Meta delivers a free-form message only within 24 hours of the person's last message. Outside it the API accepts the call and then reports the send as `failed` on a `statuses` entry, which the queue entry and the run record carry. A prompt sent outside the window therefore reads `failed` in `bots status` rather than `delivered`, and the person never saw it. Template messages would reach them and this phase does not send any, so the advice is to answer inside the window or to ask the operator to run `bots answer` on the host |
+| The 24-hour window | Meta delivers a free-form message only within 24 hours of the person's last message. The listener records each chat's last inbound instant, so a send to a chat that last wrote more than 24 hours ago ends `failed` with `whatsapp-window-closed` before any request reaches Meta. A chat with no recorded inbound, such as one that has not written since this record existed, is sent as before, and Meta then reports a send outside the window as `failed` on a `statuses` entry. Either way the prompt reads `failed` in `bots status` rather than `delivered`, and the person never saw it. `bots channel list` shows each linked chat's window. Template messages would reach them and this phase does not send any, so the advice is to answer inside the window or to ask the operator to run `bots answer` on the host |
 
 ```text
 $ printf '%s\n' "$WA_TOKEN"      | bots secret set whatsapp
@@ -213,6 +215,7 @@ Then set the webhook URL in the Meta app to the tunnel's public HTTPS URL with t
 | `bots: channel-listening` | stderr, exit 4 | Another `listen` holds `channels/listen-<channel>.lease`. Stop it first |
 | A notice reads `unknown` in `bots status` | the run's delivery entry | The send may have landed. It is never retried. Check the chat by hand |
 | A notice reads `failed` in `bots status` | the run's delivery entry | The provider accepted the send and then could not deliver it, as a WhatsApp send outside the 24-hour window does. The prompt's index entry is gone, so a reply cannot answer it. Answer on the host with `bots answer` |
+| `whatsapp-window-closed` on a WhatsApp entry, or `window whatsapp <chatId> closed since <instant>` in `bots channel list` | the queue entry's `error.kind`, or the window line | The chat has not written in 24 hours, so the send ended before any call and is never retried. Ask the person to send any message in the chat, then send again, or answer on the host with `bots answer` |
 | `queueDepth` grows in `bots channel list` | the channel row | The transport is down or rate limited. `bots channel drain` retries due entries and exits 1 when any due entry ended `failed` or `unknown` in that pass, else 0 |
 | `listener <channel> down` in `bots channel list` | the listener line | No listener holds that channel's lease. Run `bots channel listen <channel>` by hand, or install the kept-alive job with `bots schedule install listen:<channel>` and lift its first-install hold with `bots enable listen:<channel>` |
 | `held <channel> <conversation> <count>` above 0 in `bots channel list` | the held line | That chat holds a prompt that waits for an answer. Answer it from the chat or on the host with `bots answer` |
