@@ -13,10 +13,12 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { digestOf } from '../lib/approval.js';
 import { CHAIN_STEP_CAP, chainKey, chainRunFile, planChain, readChainProgress, readWorkflowWithDigest } from '../lib/chain.js';
+import { approveWorkflow } from '../lib/installer.js';
 import { followChain } from '../lib/request-drain.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { buildRequest } from '../lib/request-record.js';
 import { newRunId } from '../lib/runner.js';
+import { readWorkflowApproval } from '../lib/state-root.js';
 import { drain, entries, queueOf, records } from './queue-support.js';
 import { botWorld, commitAll, IDENTITY, runCli, waitFor } from './runner-support.js';
 import { cleanupTemp, tempDir } from './support.js';
@@ -283,6 +285,34 @@ describe('WF-10 drift', () => {
     if (!drained.ok) throw new Error(drained.reason);
 
     expect(chainRequests(world)).toEqual([]);
+  });
+
+  it('follows an approval the store holds and stops once the file drifts', async () => {
+    const approved = botWorld();
+    const path = writeWorkflow(approved, 'pair', PAIR);
+    const approval = approveWorkflow({ stateRoot: approved.stateRoot, identity: IDENTITY, checkoutRoot: approved.checkoutRoot, workflowId: 'pair' });
+    if (!approval.ok) throw new Error(approval.reason);
+    expect(approval.value.digest).toBe(digestOf(readFileSync(path)));
+    queueStepOne(approved, 'evt-1');
+
+    const drained = await drain(approved, { runBot: completed });
+    if (!drained.ok) throw new Error(drained.reason);
+    const runId = drained.value.lines[0]?.runId as string;
+
+    expect(chainRequests(approved).map((request) => request.idempotencyKey)).toEqual([chainKey('pair', runId, 'two')]);
+
+    const drifted = botWorld();
+    writeWorkflow(drifted, 'pair', PAIR);
+    const first = approveWorkflow({ stateRoot: drifted.stateRoot, identity: IDENTITY, checkoutRoot: drifted.checkoutRoot, workflowId: 'pair' });
+    if (!first.ok) throw new Error(first.reason);
+    writeWorkflow(drifted, 'pair', PAIR.replace('tidy the notes twice', 'tidy the notes three times'));
+    queueStepOne(drifted, 'evt-1');
+
+    const second = await drain(drifted, { runBot: completed });
+    if (!second.ok) throw new Error(second.reason);
+
+    expect(chainRequests(drifted)).toEqual([]);
+    expect(readWorkflowApproval(drifted.stateRoot, IDENTITY, 'pair')).toBe(first.value.digest);
   });
 
   it('hashes the bytes it parsed and refuses a linked workflow file', () => {

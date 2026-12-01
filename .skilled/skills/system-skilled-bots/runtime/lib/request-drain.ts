@@ -54,6 +54,7 @@ import { readNeedsYouItem } from './needs-you.js';
 import { buildRequest } from './request-record.js';
 import { RESULT_EVENT_UNRECORDED, setRunWorkflow } from './run-record.js';
 import { resolveBotContext, runBot as defaultRunBot } from './runner.js';
+import { readWorkflowApproval } from './state-root.js';
 
 import type { ChainLink, ChainProgress, WorkflowRead } from './chain.js';
 import type { ConversationMessage } from './conversation.js';
@@ -106,7 +107,8 @@ export interface DrainInput {
   requestIds?: readonly string[];
   /**
    * The digest an operator approved for one workflow file, `sha256:<hex>`, or null when none was approved. The drain
-   * follows a chain only while the file's digest equals it. Absent means no workflow is approved, so no chain is followed.
+   * follows a chain only while the file's digest equals it. Absent means the digest the operator approved through
+   * `bots workflow approve`, read from the state root the pass drains, so a test may pass its own.
    */
   approvedWorkflowDigest?: (workflowId: string) => string | null;
 }
@@ -346,7 +348,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     checkoutRoot: input.checkoutRoot,
     stateRoot,
     identity,
-    approvedDigest: input.approvedWorkflowDigest ?? (() => null),
+    approvedDigest: input.approvedWorkflowDigest ?? ((workflowId) => readWorkflowApproval(stateRoot, identity, workflowId)),
   };
 
   const claimedAtStart = listClaimed(folders);
