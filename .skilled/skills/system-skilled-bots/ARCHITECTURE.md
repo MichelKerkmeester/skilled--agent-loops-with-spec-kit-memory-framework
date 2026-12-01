@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.32.0
+version: 1.0.33.0
 ---
 
 # Architecture: system-skilled-bots
@@ -73,7 +73,7 @@ Two parts live outside the skill folder: the CLI at `.skilled/bin/bots.cjs` and 
 
 ### The CLI and its verbs
 
-The CLI has 21 verbs (`.skilled/bin/bots.cjs:207`). `main` runs the setup bar, parses the arguments, starts the screen or the channel group, runs the child refusals, loads the runtime and dispatches (`.skilled/bin/bots.cjs:2688`). `bots ui`, `bots workflow` and `bots channel` leave `main` before the refusals. The screen reads no bot state, and the channel group carries its own refusal (`.skilled/bin/bots.cjs:2709`, `.skilled/bin/bots.cjs:2712`). The setup bar is the one check that runs before the arguments are parsed. `setupBarRefusal` scans the words ahead of the parser and refuses every form of `bots channel setup` inside a bot run, the check form and a malformed form included. `main` calls it first, and `runChannelVerb` calls it again before its own parse (`.skilled/bin/bots.cjs:1686`, `.skilled/bin/bots.cjs:2690`, `.skilled/bin/bots.cjs:1946`).
+The CLI has 22 verbs (`.skilled/bin/bots.cjs:207`). `main` runs the setup bar, parses the arguments, starts the screen or the channel group, runs the child refusals, loads the runtime and dispatches (`.skilled/bin/bots.cjs:2688`). `bots ui`, `bots workflow` and `bots channel` leave `main` before the refusals. The screen reads no bot state, and the channel group carries its own refusal (`.skilled/bin/bots.cjs:2709`, `.skilled/bin/bots.cjs:2712`). The setup bar and the intake bar are the two checks that run before the arguments are parsed (`.skilled/bin/bots.cjs:2696`). `setupBarRefusal` scans the words ahead of the parser and refuses every form of `bots channel setup` inside a bot run, the check form and a malformed form included. `main` calls it first, and `runChannelVerb` calls it again before its own parse (`.skilled/bin/bots.cjs:1686`, `.skilled/bin/bots.cjs:2690`, `.skilled/bin/bots.cjs:1946`).
 
 | Verb | What it does | Inside a bot run | Handler |
 |---|---|---|---|
@@ -101,7 +101,7 @@ Three facts hold for every verb:
 - **The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:612`, `.skilled/bin/bots.cjs:618`). A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:608`).
 - **Six exit codes.** 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision (`.skilled/bin/bots.cjs:153`, `runtime/lib/runner.ts:134`).
 
-**Verb and form changes.** A row tagged built is in the code today. `bots runs` and `bots workflow check` are `VERB_SPECS` keys, and `bots channel setup` is a sub of the `channel` verb, so the CLI still has 21 verbs and gains no key (`.skilled/bin/bots.cjs:207`). A row tagged planned does not exist yet.
+**Verb and form changes.** A row tagged built is in the code today. `bots runs` and `bots workflow check` are `VERB_SPECS` keys, and `bots channel setup` is a sub of the `channel` verb, so with the `intake` key the CLI has 22 verbs (`.skilled/bin/bots.cjs:207`). A row tagged planned does not exist yet.
 
 | Form | What it adds | Inside a bot run | Tag |
 |---|---|---|---|
@@ -707,7 +707,7 @@ Half of setup is built. `bots channel setup` takes one channel from nothing to a
 
 The drawing follows `bots setup`. Its channel half is built and cited below, and the first-run half is planned.
 
-- **Verbs.** `bots channel setup <channel> [--check [--json]] [--remove]` sets up one channel, and it is a sub of the `channel` verb, so the CLI still has 21 verbs (`runtime/lib/channel-setup.ts:902`, `.skilled/bin/bots.cjs:1850`) `[built: channel-setup]`. `bots setup` sets up a repository and calls the channel setup as one of its steps `[planned: first-run-setup]`.
+- **Verbs.** `bots channel setup <channel> [--check [--json]] [--remove]` sets up one channel, and it is a sub of the `channel` verb, so it adds no verb of its own (`runtime/lib/channel-setup.ts:902`, `.skilled/bin/bots.cjs:1850`) `[built: channel-setup]`. `bots setup` sets up a repository and calls the channel setup as one of its steps `[planned: first-run-setup]`.
 - **Steps.** Each step can check itself, apply itself and undo itself. Every run checks every step again from the top and applies only the first that is not done, so a rerun resumes and a finished setup changes nothing (`runtime/lib/setup-steps.ts:306`) `[built: channel-setup]`.
 - **Consent.** One function in the CLI prints the exact commands, asks for a typed yes and accepts nothing else (`.skilled/bin/bots.cjs:1758`). The channel setup sits behind it: `brew` installs `signal-cli` and `cloudflared`, every launchd job is installed and enabled, and the first roster owner is written, each after one typed yes (`runtime/lib/channel-setup.ts:205`, `runtime/lib/channel-setup.ts:399`, `runtime/lib/channel-setup.ts:430`) `[built: channel-setup]`. The `npm` and `cargo` steps, `cargo` building the terminal app and `brew` installing `rust` belong to the first run, and they join the same function `[planned: first-run-setup]`.
 - **No tty.** Without a tty, only the check form runs. Any other form prints the pending commands, changes nothing and exits 4. This is why an AI session can check a setup and name the command, and cannot run it (`.skilled/bin/bots.cjs:1903`, `.skilled/bin/bots.cjs:1915`, `runtime/lib/setup-steps.ts:75`) `[built: channel-setup]`.
