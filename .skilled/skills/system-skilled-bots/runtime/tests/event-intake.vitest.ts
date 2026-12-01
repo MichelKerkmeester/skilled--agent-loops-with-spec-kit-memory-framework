@@ -113,6 +113,19 @@ describe('WF-09 clickup signed event enqueues once and dedupes', () => {
     expect(inbox(w)).toEqual([]);
   });
 
+  it('refuses a missing or empty signature and enqueues nothing', () => {
+    const w = eventWorld();
+    const body = fixture('clickup-task-status.json');
+    const signatures: Record<string, string>[] = [{}, { 'x-signature': '' }];
+
+    for (const headers of signatures) {
+      const answer = handleIntakeEvent(contextFor(w, 'clickup'), body, headers);
+      expect(answer.status).toBe(401);
+      expect(answer.body).toEqual({ ok: false, reason: 'intake-signature-invalid' });
+    }
+    expect(inbox(w)).toEqual([]);
+  });
+
   it('answers an event its filter does not take with 200 and enqueues nothing', () => {
     const w = eventWorld();
     const payload = JSON.parse(fixture('clickup-task-status.json').toString('utf8')) as {
