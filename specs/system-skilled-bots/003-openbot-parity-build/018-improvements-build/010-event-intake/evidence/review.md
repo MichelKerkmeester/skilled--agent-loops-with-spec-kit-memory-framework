@@ -41,3 +41,17 @@ The Z2 review read the build at `62a776aac54` and returned VERDICT pass with 11 
 | 1a249dded93 | r1-11: no page said one machine runs one installed intake job | None, docs. A port stored per install is the operator's decision, not this unit's | Not applicable, docs | fable | medium | pass |
 
 After the fixes the citation checker reports, for every doc this unit touched and every contract page, nothing moved and nothing broken against both `62a776aac54` and the `7df3d5a1474` base, and no single-line citation into a changed file lands on a blank line or a brace.
+
+## Per-install port
+
+The operator chose a port per install on 2026-12-01. These rows wait for the narrow Fable re-review, so their model, effort and verdict read `pending` until it records them.
+
+| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |
+|---|---|---|---|---|---|---|
+| efcab270c51 | Operator decision: the installed argv must parse with its port | `WF-09 bots intake listen` case `parses the argument vector the installed job runs, port included, as the intake verb` | Yes. Dropping `port` from the intake verb's options fails it | pending | pending | pending |
+| 18f7311b529 | Operator decision: the record and the job argv carry the port | `WF-09 intake job` case `records the port an install names and passes it to the listener` and the whole-vector pin | Yes. Reversing the installer and renderer hunks fails both | pending | pending | pending |
+| 1b66ecc2ee0 | Operator decision: a plain reinstall keeps the port | `WF-09 intake job` case `keeps the recorded port when a reinstall names none` | Yes. Dropping the recorded port from the fallback fails it | pending | pending | pending |
+| 3547e442e37 | Operator decision: the default port is 47800 | `WF-09 intake job` case `binds the default port on a first install and over a record that holds none` | Yes. A fallback of 47801 fails it and the whole-vector pin | pending | pending | pending |
+| c84aa251232 | Operator decision: a held port is refused `intake-port-taken` | `WF-09 intake job` case `refuses a port another installed intake job holds and writes nothing` | Yes. Turning the refusal off fails it, and dropping the self-skip fails three cases | pending | pending | pending |
+| 0cc2fc3ddcc | Operator decision: an out-of-range port and `--port` on another id are refused `intake-port-invalid` | `WF-09 bots intake listen` case `refuses a schedule port out of range or on an id that is not an intake` and `WF-09 intake job` case `refuses an out-of-range port and a port on a job that is not an intake, writing nothing` | Yes. Dropping either parser check fails the first, and dropping either installer check fails the second | pending | pending | pending |
+| c6b15144a8d | Operator decision: the docs name the per-install port rule. `b1aa236ddec` drops a serial comma from it | None, docs | Not applicable, docs | pending | pending | pending |

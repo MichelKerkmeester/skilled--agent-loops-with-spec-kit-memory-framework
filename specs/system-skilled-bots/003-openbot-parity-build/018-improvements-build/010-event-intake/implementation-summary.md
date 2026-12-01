@@ -116,6 +116,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 3 | The ADR-001 adapter table was written without reading the provider pages | The host-safety rule bars every network call. The table is marked inferred, and the coordinator checks its facts against the live docs before merge |
 | 4 | A GitHub or Linear event is verified, then answered as filtered | `EVENT_SOURCES` in `definition.ts` holds only `clickup`, and this phase does not own that file |
 | 5 | The listener logged the request path as the client sent it | The pre-review ruled it not exploitable on the Node in use, and the log now names only a fixed route word |
+| 6 | Per-install intake port, operator decision (2026-12-01) | The plan installed every intake job on port 47800, so one machine ran one installed intake job. The operator chose a port per install: `--port` from 1024 to 65535 on `schedule install intake:<provider>`, kept across a plain reinstall, 47800 by default and refused `intake-port-taken` when another installed intake job holds it. The commits are listed under Per-install intake port |
 
 ### Briefs freed by the 018.018 merge
 
@@ -184,6 +185,21 @@ The Fable medium review at `62a776aac54` returned pass with 11 P2 and no P0 or P
 | r1-10 the CLI's port and providers pinned to the runtime | `ef7d39eb8bc` | Mutant M27 fails the new case, and so does dropping the exports |
 | r1-11 one installed intake job per machine | `1a249dded93` | Docs. A port stored per install is the operator's decision |
 
+### Per-install intake port
+
+The operator answered "Port per install now" on 2026-12-01. Each behaviour is one commit with a test that fails when the change is reverted, and each proof below was run on the working tree, then restored.
+
+| Behaviour | Commit | Proof |
+|---|---|---|
+| The installed argv parses under `parseArgs` and reaches the intake verb with its port | `efcab270c51` | Dropping `port` from the intake verb's options fails `parses the argument vector the installed job runs, port included, as the intake verb` |
+| The install record and the job argv carry the port | `18f7311b529` | Reversing the installer and renderer hunks fails the whole-vector pin and `records the port an install names and passes it to the listener` |
+| A reinstall with no `--port` keeps the recorded port | `1b66ecc2ee0` | Dropping the recorded port from the fallback fails `keeps the recorded port when a reinstall names none` |
+| The default is 47800 | `3547e442e37` | A fallback of 47801 fails `binds the default port on a first install and over a record that holds none` and the whole-vector pin |
+| A port another installed intake job holds is refused `intake-port-taken`, exit 4 | `c84aa251232` | Turning the refusal off fails `refuses a port another installed intake job holds and writes nothing`, and dropping the self-skip fails three cases |
+| An out-of-range port and `--port` on any other id are refused `intake-port-invalid`, exit 2 at the parser | `0cc2fc3ddcc` | Dropping either parser check fails `refuses a schedule port out of range or on an id that is not an intake`, and dropping either installer check fails `refuses an out-of-range port and a port on a job that is not an intake, writing nothing` |
+| Citations the new lines moved | `ad6157d557c` | 196 citations re-pointed, one of them by hand. The checker reports nothing moved and nothing broken against `16cbf7ac8f0` |
+| The per-install port rule in the docs | `c6b15144a8d` and `b1aa236ddec` | Docs. The schedule lifecycle reference, the scheduling README, `ARCHITECTURE.md`, the launchd installer catalog page, `records.md` and `refusals.md` |
+
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -220,7 +236,10 @@ The Fable medium review at `62a776aac54` returned pass with 11 P2 and no P0 or P
 | `suite-lock.sh <runtime> npm test`, at the close on `a951160350e` | Exit 0, 66 files and 1206 tests passed |
 | `suite-lock.sh <runtime> npm run typecheck`, at the close | Exit 0 |
 | Playbook validator, at the close | Exit 0, `PASS`, `scenarios=58`, `violations=0` |
-| Citation checker over every doc this unit touched and every contract page | Nothing moved and nothing broken against `62a776aac54` and against `7df3d5a1474`, and no single-line citation into a changed file lands on a blank line or a brace |
+| `suite-lock.sh <runtime> npm test`, after the per-install port on `c6b15144a8d` | Exit 0, 66 files and 1212 tests passed, six more than the close |
+| `suite-lock.sh <runtime> npm run typecheck`, after the per-install port | Exit 0 |
+| Playbook validator, after the per-install port | Exit 0, `PASS`, `scenarios=58`, `violations=0` |
+| Citation checker over every doc this unit touched and every contract page | Nothing moved and nothing broken against `62a776aac54` and against `7df3d5a1474`, and after the per-install port against `16cbf7ac8f0`, and no single-line citation into a changed file lands on a blank line or a brace |
 | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` | `PASS`, `scenarios=58`, `violations=0` |
 <!-- /ANCHOR:verification -->
 
