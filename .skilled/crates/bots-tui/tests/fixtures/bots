@@ -18,6 +18,7 @@
 #   slow-hold-answer  reads sleep two seconds first, answer as in hold-answer
 #   fail-VERB         exit 1 with "bots: index locked" for that one verb
 #   refuse-REASON     exit 4 with "bots: REASON" when the verb is answer
+#   verb-refuse-REASON  exit 4 with "bots: REASON" when the verb is run, pause, resume, enable or disable
 #   empty             the four read verbs print empty payloads
 #   warn              inbox prints its payload plus a did-not-read warning
 #   chat-empty        chat --transcript prints the empty transcript
@@ -78,6 +79,9 @@ ok_answer() {
     routines)
       cat "$PAYLOADS/routines.json"
       ;;
+    run|pause|resume|enable|disable)
+      printf 'bots: %s done\n' "$VERB"
+      ;;
     answer)
       printf 'bots: answered\n'
       ;;
@@ -125,6 +129,15 @@ fi
 if [ "${SCENARIO#refuse-}" != "$SCENARIO" ] && [ "$VERB" = "answer" ]; then
   printf 'bots: %s\n' "${SCENARIO#refuse-}" >&2
   exit 4
+fi
+
+if [ "${SCENARIO#verb-refuse-}" != "$SCENARIO" ]; then
+  case "$VERB" in
+    run|pause|resume|enable|disable)
+      printf 'bots: %s\n' "${SCENARIO#verb-refuse-}" >&2
+      exit 4
+      ;;
+  esac
 fi
 
 if [ "$SCENARIO" = "empty" ]; then

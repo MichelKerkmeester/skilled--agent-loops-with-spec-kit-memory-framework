@@ -18,7 +18,7 @@ use std::time::{Duration, Instant};
 use crate::model::{ActivityPayload, InboxPayload, RoutinesPayload, StatusPayload, Transcript};
 use crate::state::{
     AnswerError, AnswerOk, BotId, ChatError, ChatOk, FailKind, ItemId, Payload, Read, ReadError,
-    Scope, Surface,
+    Scope, Surface, Verb,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -100,6 +100,17 @@ impl Program {
         argv.push("--".to_string());
         argv.push(id.0.clone());
         argv.push(text.to_string());
+        argv
+    }
+
+    /// The argv of one operator verb. The `--` ends the options, so a bot id is never read as a flag.
+    pub fn verb_argv(&self, verb: Verb, bot: &BotId) -> Vec<String> {
+        let mut argv = self.leading.clone();
+        argv.push(verb.word().to_string());
+        argv.push("--repo".to_string());
+        argv.push(self.repo.to_string_lossy().into_owned());
+        argv.push("--".to_string());
+        argv.push(bot.0.clone());
         argv
     }
 
@@ -375,7 +386,10 @@ pub fn chat_transcript(
     )
 }
 
-/// Runs one write and reports whether it landed.
+/// Runs one write and reports whether it landed, with every composed line naming `call`.
+///
+/// Both write calls share this path, so the deadline, the quit flag and the stderr line behave
+/// the same for an answer as for an operator verb.
 ///
 /// The child is left running when the deadline passes or the screen quits,
 /// because a kill could land between the item write and the print and turn a
@@ -387,15 +401,13 @@ pub fn chat_transcript(
 /// deadline or sees the quit flag set fails with a line that says it may have landed, and the
 /// error carries the command that re-runs it.
 #[allow(clippy::zombie_processes)]
-pub fn answer(
+fn write_call(
     program: &Program,
-    id: &ItemId,
-    text: &str,
-    scope: Scope,
+    argv: &[String],
+    call: &str,
     cancel: &AtomicBool,
 ) -> Result<AnswerOk, AnswerError> {
-    let argv = program.answer_argv(id, text, scope);
-    let mut child = command(program, &argv)
+    let mut child = command(program, argv)
         .stdout(Stdio::null())
         .stderr(Stdio::piped())
         .process_group(0)
@@ -404,7 +416,7 @@ pub fn answer(
             kind: FailKind::Spawn,
             refusal: None,
             rerun: None,
-            line: format!("bots-ui: answer did not start: {error}"),
+            line: format!("bots-ui: {call} did not start: {error}"),
         })?;
 
     let stderr_pipe = child.stderr.take();
@@ -425,9 +437,9 @@ pub fn answer(
         Stop::Timeout | Stop::Cancel => Err(AnswerError {
             kind: FailKind::Timeout,
             refusal: None,
-            rerun: Some(rerun_command(program, &argv)),
+            rerun: Some(rerun_command(program, argv)),
             line: format!(
-                "bots-ui: answer timed out after {}s, it may have landed",
+                "bots-ui: {call} timed out after {}s, it may have landed",
                 program.answer_timeout.as_secs()
             ),
         }),
@@ -447,12 +459,51 @@ pub fn answer(
                     rerun: None,
                     line: match first_line(&stderr) {
                         Some(line) => line,
-                        None => format!("bots-ui: answer exited {code}"),
+                        None => format!("bots-ui: {call} exited {code}"),
                     },
                 })
             }
         }
     }
+}
+
+/// Runs one write and reports whether it landed.
+///
+/// The child is left running when the deadline passes or the screen quits,
+/// because a kill could land between the item write and the print and turn a
+/// landed answer into a reported failure.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start or exits non-zero. A write that passes its
+/// deadline or sees the quit flag set fails with a line that says it may have landed, and the
+/// error carries the command that re-runs it.
+pub fn answer(
+    program: &Program,
+    id: &ItemId,
+    text: &str,
+    scope: Scope,
+    cancel: &AtomicBool,
+) -> Result<AnswerOk, AnswerError> {
+    let argv = program.answer_argv(id, text, scope);
+    write_call(program, &argv, "answer", cancel)
+}
+
+/// Runs one operator verb on one bot as a write, with the deadline, quit flag and stderr line an answer has.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start or exits non-zero. A write that passes its
+/// deadline or sees the quit flag set fails with a line that says it may have landed, and the
+/// error carries the command that re-runs it.
+pub fn send_verb(
+    program: &Program,
+    verb: Verb,
+    bot: &BotId,
+    cancel: &AtomicBool,
+) -> Result<AnswerOk, AnswerError> {
+    let argv = program.verb_argv(verb, bot);
+    write_call(program, &argv, verb.word(), cancel)
 }
 
 /// Runs one write on a thread of its own, so a closed overlay still completes it.
@@ -471,6 +522,26 @@ pub fn answer_detached(
     scope: Scope,
 ) -> std::io::Result<()> {
     let argv = program.answer_argv(id, text, scope);
+    command(program, &argv)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .process_group(0)
+        .spawn()?;
+    Ok(())
+}
+
+/// Runs one operator verb on a thread of its own, so a closed overlay still completes it.
+///
+/// The child is never waited for, because the write outlives the screen and a
+/// wait here would hold the quit path open.
+///
+/// # Errors
+///
+/// Returns an error when the child cannot be spawned.
+#[allow(clippy::zombie_processes)]
+pub fn send_verb_detached(program: &Program, verb: Verb, bot: &BotId) -> std::io::Result<()> {
+    let argv = program.verb_argv(verb, bot);
     command(program, &argv)
         .stdin(Stdio::null())
         .stdout(Stdio::null())

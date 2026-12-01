@@ -536,6 +536,21 @@ pub enum Scope {
     Deny,
 }
 
+/// The five operator verbs the command menu sends through the write worker, each on one bot.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Verb {
+    /// Run the bot now.
+    Run,
+    /// Hold the bot's runs after the lease.
+    Pause,
+    /// Lift a pause.
+    Resume,
+    /// Lift a disable.
+    Enable,
+    /// Stop every run of the bot.
+    Disable,
+}
+
 /// How many rows a payload holds, so a pane state can tell empty from full.
 pub trait RowCount {
     /// The number of rows the payload holds.
@@ -639,6 +654,19 @@ impl Tab {
             Tab::Inbox => Tab::Activity,
             Tab::Routines => Tab::Inbox,
             Tab::Chat => Tab::Routines,
+        }
+    }
+}
+
+impl Verb {
+    /// The bots CLI verb word.
+    pub fn word(self) -> &'static str {
+        match self {
+            Verb::Run => "run",
+            Verb::Pause => "pause",
+            Verb::Resume => "resume",
+            Verb::Enable => "enable",
+            Verb::Disable => "disable",
         }
     }
 }

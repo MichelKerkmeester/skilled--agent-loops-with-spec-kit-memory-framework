@@ -14,9 +14,9 @@ use ratatui::style::Color;
 use ratatui::Terminal;
 use unicode_width::UnicodeWidthStr;
 
-use bots_tui::cli::{answer, read};
+use bots_tui::cli::{answer, read, send_verb};
 use bots_tui::model::{StatusPayload, StatusRow};
-use bots_tui::state::{FailKind, Payload, Remote, Scope, Size, State, Surface};
+use bots_tui::state::{BotId, FailKind, Payload, Remote, Scope, Size, State, Surface, Verb};
 use bots_tui::view;
 use bots_tui::Options;
 use common::fixture::{fixture, Fixture};
@@ -162,6 +162,38 @@ fn empty_scenario_reads_no_rows() {
         Payload::Inbox(items) => assert_eq!(items.len(), 0),
         other => panic!("expected an inbox payload, got {other:?}"),
     }
+}
+
+/// The pause verb reaches the fake CLI as one write, with the bot after the `--`.
+#[test]
+fn io_12_verb_sends_pause_with_the_bot_after_the_double_dash() {
+    let fx = fixture("io_12_verb_pause", "ok");
+    let outcome = send_verb(
+        &fx.program,
+        Verb::Pause,
+        &BotId("digest".to_string()),
+        &AtomicBool::new(false),
+    );
+    assert!(outcome.is_ok(), "{outcome:?}");
+    assert_eq!(
+        fx.logged(),
+        vec![format!("pause --repo {} -- digest", fx.dir.display())]
+    );
+}
+
+/// A refused verb carries the first stderr line as the failure line.
+#[test]
+fn io_12_verb_refusal_carries_the_first_stderr_line() {
+    let fx = fixture("io_12_verb_refuse", "verb-refuse-bot-disabled");
+    let error = send_verb(
+        &fx.program,
+        Verb::Resume,
+        &BotId("digest".to_string()),
+        &AtomicBool::new(false),
+    )
+    .expect_err("the fixture refuses the verb");
+    assert_eq!(error.kind, FailKind::Exit(4));
+    assert_eq!(error.line, "bots: bot-disabled");
 }
 
 /// The argv every case parses, so the case reads as the command line it names.
