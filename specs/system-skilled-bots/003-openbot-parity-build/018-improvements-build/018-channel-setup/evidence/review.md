@@ -1,6 +1,6 @@
 # Review Record
 
-Both reviews of this child ran on Opus 5.5 high under operator decision Q049, because Fable was out when each was sent. Each finding is fixed in its own commit, and each code or test fix carries a test that fails when the fix is reverted or its mutant is applied. The orchestrator ran every proof below and restored the file each time. The Fable medium re-review of the round one fixes is still to come and adds its own rows.
+The pre-review and round one ran on Opus 5.5 high under operator decision Q049, because Fable was out when each was sent, and round two ran on Fable 5.2 medium. Each finding is fixed in its own commit, and each code or test fix carries a test that fails when the fix is reverted or its mutant is applied. The orchestrator ran every proof below and restored the file each time. The re-review of the round two fixes is still to come and adds its own rows.
 
 ## Pre-review
 
@@ -46,3 +46,15 @@ The Z2 review read `git diff 384f58ee723...7d95ecd8180` and returned VERDICT rev
 | 5977c0b5f2f | r1-11 P2: AC-020, S6 and SC-005 accepted only a Fable medium row | None, docs | Not applicable, docs. Each now takes the Q049 either-form check the goal uses | opus | high | pass |
 | 4c9fdb528d1 | r1-12 P2: the architecture page said a setup tool runs only as a launchd job | None, docs | Not applicable, docs. The clause now names `signal-cli link` on the terminal and cites `channel-setup.ts:321` | opus | high | pass |
 | f6fdad77bf4 | r1-13 P2: no deviation recorded that the verb takes `--as` | None, docs | Not applicable, docs. Deviation 14 in `implementation-summary.md` | opus | high | pass |
+
+## Round two
+
+The re-review of the round one fixes ran on Fable 5.2 medium. It read `git diff 7d95ecd8180..9b51aff5bf3` and returned VERDICT revise with 3 P2 and no P0 or P1. Twelve of the thirteen round one fixes held under revert. The citation move checked out at 259 citations with 0 hits, and its logging shims recorded 0 host calls. The review is `.skilled/skills/.state/openbot-build/review-018-018-r2.md`. Commit `aab14523a98` then moved eight citations the round two fixes had shifted and named the tunnel job's detail in the check contract. It is upkeep, not a finding.
+
+| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |
+|---|---|---|---|---|---|---|
+| 9b51aff5bf3 | Narrow re-review of the round one fixes, with 3 P2: the tunnel host held for one rerun only, a host read back from the record skipped the hostname check, and two new branches had no test | One test per finding below | Yes | fable | medium | revise |
+| e25d47b091c | r2-1 P2: the installed tunnel check wrote a null detail over the stored host, so the third run lost it and a host changed on a rerun was lost too | `CS-07 the handshake and the callback URL` cases `keeps the named host through two flagless reruns` and `uses a host changed on a rerun in the next flagless run` | Yes. Restoring `detail: null` in the installed branch fails both | fable | medium | pass |
+| c1a13dc8982 | r2-2 P2: a host read back from the record skipped `HOSTNAME_PATTERN` | `CS-11 no secret outside the vault` case `reads no host with a slash back from the record` | Yes. Dropping the pattern test from the fill fails it with a fetch to `https://evil.example/x/` | fable | medium | pass |
+| c69fa38ceb8 | r2-3a P2: the install-record fallback for the tunnel kind had no test | `CS-07 the tunnel plan names commands that work` case `reads a quick tunnel from its install record when the step detail names none` | Yes. `const resolved = kind;` fails it on the row detail. Its plan assertion passes either way, because an installed job plans the schedule verbs whatever the kind | fable | medium | pass |
+| dd336abf5e0 | r2-3b P2: the value reset at `--` in the setup bar had no test | `CS-01 bar refuses every form inside a bot run` case `reads the leading words leniently`, the `--role --` assertion | Yes. Deleting `skipValue = false;` at `--` fails it with `expected null` | fable | medium | pass |
