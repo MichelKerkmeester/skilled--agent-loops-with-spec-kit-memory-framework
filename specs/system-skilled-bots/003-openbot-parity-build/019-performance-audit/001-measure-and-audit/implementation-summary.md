@@ -69,6 +69,47 @@ A harness and a baseline of RAM and CPU over the runtime, the long-lived jobs, t
 
 Not delivered yet. The close fills this section.
 
+### Probes
+
+| Probe | Result | Command |
+|-------|--------|---------|
+| Head | `78030e1c043` | `git rev-parse --short=11 HEAD` |
+| Load | `18:32  up 5 days,  9:18, 3 users, load averages: 4.92 7.55 7.95` | `uptime` |
+| Machine | 18 cores and 68719476736 bytes (64 GiB) of memory on an Apple M5 Max | `sysctl -n hw.ncpu hw.memsize` and `sysctl -n machdep.cpu.brand_string` |
+| Node | `v26.13.0` | `node --version` |
+| Cargo | `cargo 1.92.0 (344c4567c 2025-10-21)` | `cargo --version` |
+| Fable dispatch | Replied `OK` with exit 0 on model `claude-fable-5-2` at effort `high`, Claude Code 2.1.333, run from the worktree root at 2026-12-01T17:33:05Z | `claude -p --model claude-fable-5-2 --effort high "Reply with OK" </dev/null 2>&1` |
+| Vibe preflight | `vibe` is on PATH, prints `vibe 3.1.2`, the keychain item answers with exit 0 and the `deepseek-flash` row reads `thinking = "max"`, so the Vibe lineage starts on its own route | `command -v vibe`, `vibe --version </dev/null`, `/usr/bin/security find-generic-password -s ai.mistral.vibe -a MISTRAL_API_KEY >/dev/null` and `rg -A1 '^alias = "deepseek-flash"$' .vibe/config.toml` |
+| Research folder | Absent, `ls` exit 1, so the run starts fresh | `ls specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/research` |
+| Release screen | Built in 7.13 s through the suite lock with exit 0, and the binary exists | `bash suite-lock.sh "$PWD" cargo build --release --frozen --manifest-path .skilled/crates/bots-tui/Cargo.toml` and `ls .skilled/crates/bots-tui/target/release/bots-ui` |
+
+### Harness
+
+The harness is three files in `scratch/harness/`: `cases.json` holds the fourteen minimum cases, `measure.mjs` runs one case at a time and renders the report, and `pty-open.py` gives the screen cases their pty. No case was added beyond the minimum set.
+
+| Decision | What the harness does | Why |
+|----------|-----------------------|-----|
+| Lock per run | Each run starts the holder `bash suite-lock.sh <cwd> sh -c 'echo locked; exec cat >/dev/null'`, waits for its `locked` line and ends the holder's stdin after the run | The plan's lock-holder design. A harness that dies closes the holder's stdin, `cat` ends and the lock's exit trap frees the lock |
+| Temp state | Each run gets a fresh root under `os.tmpdir()` with its own HOME, XDG_STATE_HOME, SKILLED_BOTS_STATE_ROOT and TMPDIR. The harness refuses a child whose three variables point anywhere else | Plan section 3 |
+| Child environment | Only named variables reach a child, and the working `node` comes first on PATH | The Homebrew `node` on this machine fails to load `libsimdjson`, and the stub executor broke when it ran first |
+| Own group | Every measured child starts with `detached: true`, so it leads its own session and process group. A kill targets that pid or `-pgid` only | Other units run `bots-ui` pty tests on this machine |
+| Leftover check | After a run the harness polls `pgrep -g <pgid>` for up to 2 s. Every pid still there is killed by its pid, written to `leftover` and fails the run | A killed screen's last node read can outlive the screen by milliseconds |
+| Tree usage | `max-rss` of a one-shot case is the largest single process in its tree and `cpu` sums the tree | macOS `wait4` usage counts every descendant the child reaped: `/usr/bin/time -l` over a node child that filled 300 MB reported 352485376 bytes |
+| Screen's own usage | The screen cases take the screen's own peak RSS and CPU from `ps` every half second and keep the tree values as extras | The screen starts one short-lived node read per refresh, whose 55 MB peak hid the screen's own 4 MB |
+| Screen start tab | The screen opens on Activity. Ready means its title reads `waiting - bots`, `ui-inbox-large` presses Alt+2 and waits for the first `perfq-` item and `ui-redraw` alternates down and up arrows on the Activity list | The screen writes each word with a cursor move before it, so only a single token is a reliable marker |
+| Queue setup | `queue-drain-10` runs `bots run manual-ok` once before it queues ten requests | A queued run uses only approved bytes. Without the manual run every request was quarantined `definition-unapproved` |
+| Secrets | The intake and Telegram secrets are stored with `--store file` | The keychain store would be a host call |
+| Soak length | `--soak-seconds` defaults to 300, and only the harness checks used 20 | The baseline uses the plan's 5 minutes |
+
+### Harness deviations
+
+| # | Deviation | Evidence |
+|---|-----------|----------|
+| 1 | `soak-listener-idle` runs the Telegram listener only, through the exported `runChannelVerb` with an injected fetch whose `getUpdates` holds each long poll for its timeout | Slack needs its socket-mode connection, Signal its daemon and WhatsApp its webhook port behind a tunnel, so 001 records them as a gap for 002 |
+| 2 | `chain-file` records the two-drain case's duration and no separate `afterEach(cleanupTemp)` duration | The Vitest JSON reporter carries no hook field, and Vitest's runner counts `afterEach` inside the case duration |
+| 3 | `idle-wakeups` reads `top -l 2 -s 5` and is mostly 0 | `top` printed 0 even for a node process with a 10 ms timer, so the column is weak evidence on this macOS |
+| 4 | The npm suite runs with SKILLED_BOTS_STATE_ROOT pinned to the run's temp root | Plan section 3 gives every child the three temp variables. The `failed` count shows whether that changed a test |
+
 ### Deviations
 
 The plan unit wrote these docs from the 019 plan and recorded these deviations from it, each with its evidence.

@@ -34,11 +34,11 @@ Every command runs from the repository root. Export the variables once: `P=specs
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T001 Record the head and the machine under `### Probes` in `$C/implementation-summary.md`, one row each named Head, Load, Machine, Node and Cargo, from `git rev-parse --short=11 HEAD`, `uptime`, `sysctl -n hw.ncpu hw.memsize`, `node --version` and `cargo --version`. Verify: `rg -c '^\| (Head|Load|Machine|Node|Cargo) \|' $C/implementation-summary.md` prints `5`.
-- [ ] T002 Probe the Fable dispatch (`plan.md` section 3, Executor facts). Verify: `claude -p --model claude-fable-5-2 --effort high "Reply with OK" </dev/null 2>&1` prints `OK`, and a `Fable dispatch` row under `### Probes` records the reply, the model and the effort. If the CLI answers `unrecognized_model` or does not return, stop: the run does not start.
-- [ ] T003 [P] Vibe preflight (`.vibe/config.toml`). Verify: `command -v vibe` exits 0, `vibe --version </dev/null` prints `vibe 3.1.2`, `/usr/bin/security find-generic-password -s ai.mistral.vibe -a MISTRAL_API_KEY >/dev/null` exits 0 and `rg -A1 '^alias = "deepseek-flash"$' .vibe/config.toml` prints `thinking = "max"`. If one fails, run the Vibe group on the fallback route from the start, as `plan.md` section 7 step two says, and record it under `### Lineage fallbacks`.
-- [ ] T004 [P] Confirm the run starts fresh (`$R`). Verify: `ls $R` exits 1.
-- [ ] T005 Build the release screen once through the suite lock (`.skilled/crates/bots-tui/target/release/bots-ui`). Verify: `bash $L "$PWD" cargo build --release --frozen --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0 and `ls .skilled/crates/bots-tui/target/release/bots-ui` exits 0.
+- [x] T001 Record the head and the machine under `### Probes` in `$C/implementation-summary.md`, one row each named Head, Load, Machine, Node and Cargo, from `git rev-parse --short=11 HEAD`, `uptime`, `sysctl -n hw.ncpu hw.memsize`, `node --version` and `cargo --version`. Verify: `rg -c '^\| (Head|Load|Machine|Node|Cargo) \|' $C/implementation-summary.md` prints `5`.
+- [x] T002 Probe the Fable dispatch (`plan.md` section 3, Executor facts). Verify: `claude -p --model claude-fable-5-2 --effort high "Reply with OK" </dev/null 2>&1` prints `OK`, and a `Fable dispatch` row under `### Probes` records the reply, the model and the effort. If the CLI answers `unrecognized_model` or does not return, stop: the run does not start.
+- [x] T003 [P] Vibe preflight (`.vibe/config.toml`). Verify: `command -v vibe` exits 0, `vibe --version </dev/null` prints `vibe 3.1.2`, `/usr/bin/security find-generic-password -s ai.mistral.vibe -a MISTRAL_API_KEY >/dev/null` exits 0 and `rg -A1 '^alias = "deepseek-flash"$' .vibe/config.toml` prints `thinking = "max"`. If one fails, run the Vibe group on the fallback route from the start, as `plan.md` section 7 step two says, and record it under `### Lineage fallbacks`.
+- [x] T004 [P] Confirm the run starts fresh (`$R`). Verify: `ls $R` exits 1.
+- [x] T005 Build the release screen once through the suite lock (`.skilled/crates/bots-tui/target/release/bots-ui`). Verify: `bash $L "$PWD" cargo build --release --frozen --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0 and `ls .skilled/crates/bots-tui/target/release/bots-ui` exits 0.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -46,8 +46,8 @@ Every command runs from the repository root. Export the variables once: `P=specs
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Measure
 
-- [ ] T006 Write the case table (`$H/cases.json`): a JSON array with one object per minimum case of `plan.md` section 3, The harness, each with `id`, `surface`, `metrics`, `kind` (`oneshot` or `soak`), `argv` and `lock` (true for every case, because the plan runs every case through the suite lock). Verify: `node -e "const ids=require('./$H/cases.json').map(x=>x.id);console.log(['cli-help','cli-status-json','cli-drain-empty','bot-run-stub','queue-drain-10','soak-intake-idle','soak-listener-idle','ui-idle','ui-inbox-large','ui-redraw','ui-dead-tty','npm-suite','cargo-suite','chain-file'].every(i=>ids.includes(i)))"` prints `true`.
-- [ ] T007 Write the harness (`$H/measure.mjs`) and its pty helper (`$H/pty-open.py`) as `plan.md` section 3 describes them. Verify: `node $H/measure.mjs --case cli-help --runs 2 --out "$(mktemp -d)"` exits non-zero and names the three-run floor, `node $H/measure.mjs --case cli-help --runs 3 --out "$(mktemp -d)"` exits 0, and `rg -c -e launchctl -e 'brew ' -e '/usr/bin/security' -e 'https?://' -e LaunchAgents $H` prints nothing.
+- [x] T006 Write the case table (`$H/cases.json`): a JSON array with one object per minimum case of `plan.md` section 3, The harness, each with `id`, `surface`, `metrics`, `kind` (`oneshot` or `soak`), `argv` and `lock` (true for every case, because the plan runs every case through the suite lock). Verify: `node -e "const ids=require('./$H/cases.json').map(x=>x.id);console.log(['cli-help','cli-status-json','cli-drain-empty','bot-run-stub','queue-drain-10','soak-intake-idle','soak-listener-idle','ui-idle','ui-inbox-large','ui-redraw','ui-dead-tty','npm-suite','cargo-suite','chain-file'].every(i=>ids.includes(i)))"` prints `true`.
+- [x] T007 Write the harness (`$H/measure.mjs`) and its pty helper (`$H/pty-open.py`) as `plan.md` section 3 describes them. Verify: `node $H/measure.mjs --case cli-help --runs 2 --out "$(mktemp -d)"` exits non-zero and names the three-run floor, `node $H/measure.mjs --case cli-help --runs 3 --out "$(mktemp -d)"` exits 0, and `rg -c -e launchctl -e 'brew ' -e '/usr/bin/security' -e 'https?://' -e LaunchAgents $H` prints nothing.
 - [ ] T008 Run the five `runtime` cases at three runs each through the suite lock (`$B/baseline.jsonl`). Verify: `rg -c '"surface":"runtime"' $B/baseline.jsonl` prints at least `15`.
 - [ ] T009 Run the two `jobs` cases at three runs each through the suite lock (`$B/baseline.jsonl`). Verify: `rg -c '"surface":"jobs"' $B/baseline.jsonl` prints at least `6`, and `rg -c '"leftover":\[[0-9]' $B/baseline.jsonl` prints nothing.
 - [ ] T010 Run the four `screen` cases at three runs each through the suite lock, `ui-dead-tty` among them, and write under `### Dead-tty residual` in `$C/implementation-summary.md` the pty mechanism, whether a SIGHUP arrived, whether the screen exited after the pty master closed and the CPU it held (`$B/baseline.jsonl`). Verify: `rg -c '"surface":"screen"' $B/baseline.jsonl` prints at least `12`, `rg -c '^### Dead-tty residual$' $C/implementation-summary.md` prints `1`, and `rg -c '"leftover":\[[0-9]' $B/baseline.jsonl` prints nothing.
@@ -122,8 +122,8 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 ## Pre-Implementation
 
 - [ ] CHK-001 [P0] T002 printed `OK` and T003 passed before the run
-- [ ] CHK-002 [P0] `rg -c -- '--spec-folder=[^ ]+ --stop-policy=max-iterations' $C/plan.md` prints `1` and `rg -c -- '--depth-mode=' $C/plan.md` prints nothing, so the run records depth mode `default`
-- [ ] CHK-003 [P1] T004's `ls $R` exited 1
+- [x] CHK-002 [P0] `rg -c -- '--spec-folder=[^ ]+ --stop-policy=max-iterations' $C/plan.md` prints `1` and `rg -c -- '--depth-mode=' $C/plan.md` prints nothing, so the run records depth mode `default`
+- [x] CHK-003 [P1] T004's `ls $R` exited 1
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -131,7 +131,7 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-010 [P0] The harness names no host call: T007's `rg` prints nothing
+- [x] CHK-010 [P0] The harness names no host call: T007's `rg` prints nothing
 - [ ] CHK-011 [P1] Every `[SOURCE: path:line]` tag resolves in T020's validation
 <!-- /ANCHOR:code-quality -->
 
