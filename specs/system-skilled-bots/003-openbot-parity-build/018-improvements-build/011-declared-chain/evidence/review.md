@@ -1,6 +1,6 @@
 # Review Record
 
-The pre-review ran on Opus 5.5 high and round one ran on Fable 5.2 medium. Each finding is fixed in its own commit, and each code or test fix carries a test that fails when the fix is reverted or the reviewer's mutant is applied. The orchestrator ran every proof below and restored the file each time. A fix row carries the model and effort of the round that raised its finding.
+The pre-review and round two ran on Opus 5.5 high and round one ran on Fable 5.2 medium. Each finding is fixed in its own commit, and each code or test fix carries a test that fails when the fix is reverted or the reviewer's mutant is applied. The orchestrator ran every proof below and restored the file each time. A fix row carries the model and effort of the round that raised its finding.
 
 ## Pre-review
 
@@ -35,3 +35,16 @@ The Z2 review read the build at `d2169582655` and returned VERDICT revise with 1
 | 36dcddf27fa | r1-6: the records heading still read planned, and the built records table named neither the approval file nor the chain progress file | None, docs. The map's records card gains the same two rows | Not applicable, docs | fable | medium | pass |
 
 After the fixes, `2228128f01b` moved the one citation the lock fix shifted and re-pointed an inherited range that began on a blank line. The citation checker then reports, for every path:line citation into the seven code files this unit changed, across the skill docs and the contracts, nothing moved against HEAD and no citation that starts on a blank line or a brace.
+
+## Round two
+
+The narrow re-review ran on Opus 5.5 high. It read `ae7c7f47319` and returned pass with 3 P2 and no P0 or P1. Every round one fix held, and it killed 17 of 19 mutants: L3 needs an interleaving hook no deterministic test has, and L5 is finding r2-3. The review is `.skilled/skills/.state/openbot-build/review-018-011-r2.md`. Each finding is fixed in its own commit, and the orchestrator ran each revert proof and restored the file after it.
+
+| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |
+|---|---|---|---|---|---|---|
+| ae7c7f47319 | Narrow re-review of the round one fixes, with 3 P2 | The round one tests, then one test per finding below | Yes | opus | high | pass |
+| b2c62432254 | r2-1: the chain lock takeover swallowed every rename error, so a lock folder the drain could not write in spun it forever past its wait | `WF-10 bounds` case `throws rather than spins when a dead holder's lock cannot be renamed`, run in a child under a 15 second `spawnSync` timeout | Yes. With the old catch restored the child is killed at the timeout and the case fails with `expected 'SIGTERM' to be null` | opus | high | pass |
+| a099f6718ac | r2-2: Known Limitation 6 still said the architecture page keeps its old records heading, which round one renamed | None, docs | Not applicable, docs. The summary no longer names the old heading | opus | high | pass |
+| 8e67a5e478b | r2-3: the give-up case aged no lock, so mutant L5, a live holder's lock taken once its mtime is older than the wait, left the suite green | `WF-10 bounds` case `gives up on a live holder after the wait`, its lock now one minute old | Yes. Mutant L5 fails it with `expected 'ran' to be 'fallback'` | opus | high | pass |
+
+The new constant and case moved the `chain.vitest.ts` lines that `acceptance-criteria.md` cites, so those ten citations were re-anchored. The lock fix moved no cited line in `chain.ts`.
