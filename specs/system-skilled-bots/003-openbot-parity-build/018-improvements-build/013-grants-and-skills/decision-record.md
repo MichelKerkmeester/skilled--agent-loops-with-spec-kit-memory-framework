@@ -1,0 +1,168 @@
+---
+title: "Decision Record: Phase 13: grants-and-skills"
+description: "The operator decision on how wide a standing grant is, with the cap and the names the orchestrator chose."
+trigger_phrases:
+  - "013-grants-and-skills operator decisions"
+importance_tier: "normal"
+contextType: "implementation"
+_memory:
+  continuity:
+    packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills"
+    last_updated_at: "2026-12-01T00:00:00Z"
+    last_updated_by: "018-013-worker"
+    recent_action: "Recorded ADR-001, the grant scope from Q040"
+    next_safe_action: "Build the grant store and verbs"
+    blockers: []
+    key_files: []
+    session_dedup:
+      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      session_id: "018-013-dr"
+      parent_session_id: null
+    completion_pct: 0
+    open_questions: []
+    answered_questions: []
+---
+
+# Decision Record: Phase 13: grants-and-skills
+
+<!-- SPECKIT_TEMPLATE_SOURCE: decision-record | v2.2 -->
+<!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
+
+---
+
+<!-- ANCHOR:adr-001 -->
+## ADR-001: A standing grant covers one bot and one action kind, and it always expires
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-11-29 |
+| **Deciders** | The operator chose the scope (Q040). The orchestrator chose the cap and the names |
+| **Scope** | One bot and one action kind, for any target. The operator's answer was "Bot + kind, with expiry" (Q040) |
+| **Cap** | Every grant carries an expiry of 1 to 24 hours, and there is no grant without one. The 24-hour cap is the orchestrator's default, not the operator's, so it is revisable in this record |
+| **Defaults** | `bots answer <item-id> <text> --scope always --expires <hours>` gives a grant. `bots grants list [--json]` lists live grants and `bots grants revoke <grant-id>` revokes one, and both are refused inside a bot run. The refusals are `grant-expiry-required` and `grant-expiry-over-cap`. The approval prompt offers the grant as row 2 of its numbered list, naming the kind, the bot and the expiry, and row 2 opens a confirm line with no letter key. These are the orchestrator's defaults, revisable in this record |
+
+---
+
+<!-- ANCHOR:adr-001-context -->
+### Context
+
+The 018 plan opened IO-31 on a recorded operator answer. The earlier approval-grants packet recorded at `006-approval-grants/spec.md:204` that "Bot plus kind is too wide, because one allow on one delete would open every delete that bot makes", and refused standing grants as `grant-scope-unsupported`.
+
+The operator answered the IO-31 question "how wide is a standing grant?" with "Bot + kind, with expiry" through AskUserQuestion on 2026-11-29, recorded as Q040 in the parent decision record. That answer overrides the 006 scope. This phase asks the operator nothing again.
+
+### Constraints
+
+- Every grant expires, and there is no grant without one.
+- The cap is 24 hours.
+- Both grant verbs and the grant answer are refused inside a bot run.
+<!-- /ANCHOR:adr-001-context -->
+
+---
+
+<!-- ANCHOR:adr-001-decision -->
+### Decision
+
+**We chose**: a grant for one bot and one action kind, for any target, that always expires within 24 hours.
+
+**How it works**: a grant store under the state root holds each grant. A rung of the approval ladder reads it, so a live grant stops that bot's next item of that kind from asking, and an expired or revoked grant lets it ask again.
+<!-- /ANCHOR:adr-001-decision -->
+
+---
+
+<!-- ANCHOR:adr-001-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Bot plus kind, with expiry (chosen)** | the operator's answer, one grant covers the repeat asks of one bot | it covers every target of that kind for the grant's life | 8/10 |
+| Bot plus kind plus target (the 006 scope) | narrowest | a new target asks again, so it saves little | 5/10 |
+| No standing grant (the 006 refusal) | no standing risk | every item asks every time | 3/10 |
+
+**Why this one**: the operator chose it, and the expiry and the 24-hour cap bound the risk 006 named.
+<!-- /ANCHOR:adr-001-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-001-consequences -->
+### Consequences
+
+**What improves**:
+- Repeat asks of one bot and one kind stop for the grant's life.
+
+**What it costs**:
+- A grant covers any target of its kind. Mitigation: the expiry, the cap, list and revoke.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A grant outlives the operator's intent | M | The 24-hour cap, and `bots grants revoke` |
+<!-- /ANCHOR:adr-001-consequences -->
+
+---
+
+<!-- ANCHOR:adr-001-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | IO-31 was open, and an operator who expects a standing allow is refused today |
+| 2 | **Beyond Local Maxima?** | PASS | Three scopes were weighed, the 006 scope and its refusal among them |
+| 3 | **Sufficient?** | PASS | One grant store, one ladder rung, the answer flag and two verbs |
+| 4 | **Fits Goal?** | PASS | The phase's D3 and D4 name the same bot and kind scope |
+| 5 | **Open Horizons?** | PASS | The cap is marked revisable, so a longer cap changes here and needs no new record |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-001-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-001-impl -->
+### Implementation
+
+**What changes**:
+- The grant store under the state root.
+- The ladder rung that reads it, the answer flag, the two grant verbs and the prompt's grant row.
+
+**How to roll back**: revert the commits that add them, newest first. The grant store is a new folder, so a revert leaves no reader of it.
+<!-- /ANCHOR:adr-001-impl -->
+<!-- /ANCHOR:adr-001 -->
+
+---
+
+<!-- ANCHOR:operator-decisions -->
+## Operator Decisions
+
+| ID | Decided | Why | Supersedes | Carried by |
+|----|---------|-----|------------|------------|
+| ADR-001 | One bot and one action kind for any target, and every grant expires (Q040) | The operator answered "Bot + kind, with expiry" through AskUserQuestion on 2026-11-29 | `006-approval-grants/spec.md:204` and its `grant-scope-unsupported` refusal | D2, D3, D4 and REQ-003 to REQ-009 |
+<!-- /ANCHOR:operator-decisions -->
+
+---
+
+<!-- ANCHOR:operator-answers-verbatim -->
+## Appendix: Verbatim Operator Answers
+
+Each appendix item uses the same id as its operator decision.
+
+### ADR-001
+<!-- source: the operator's AskUserQuestion answer of 2026-11-29, recorded by the parent decision-record.md as Q040 and copied here. The question paraphrases the exchange and the full option list was not passed to this record -->
+
+Question:
+```text
+IO-31: how wide is a standing grant?
+```
+
+Options:
+```text
+Not passed to this record
+```
+
+Answer:
+```text
+Bot + kind, with expiry
+```
+<!-- /ANCHOR:operator-answers-verbatim -->

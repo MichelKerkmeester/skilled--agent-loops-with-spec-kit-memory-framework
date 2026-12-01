@@ -71,6 +71,8 @@ Approvals that stick: an approved skill lands as a skill, and the operator can g
 
 Not delivered yet. Z4 fills this section after the build.
 
+Base: 384f58ee72311c20d31817b734388c1efbc9a53f
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
@@ -83,6 +85,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 4 | REQ-003's check joins S1 | A child goal holds three to seven criteria |
 | 5 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 6 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
+| 7 | The run's recorded steps (D1) are read from the run's observability stream, one numbered line per row as `<event> (<status>)`, and a run with no readable stream says it recorded no steps | No run record field holds steps. The stream named by `evidence.observabilityStream` is the one ordered list of what a run did, and the old stub pointed at the ledger, which holds only dispatch failure rows |
+| 8 | The draft is installed by the answer's settle step, after a budget check in its precheck step, so an over-budget confirm refuses `skill-too-large` with the item still open | REQ-002 says an over-budget draft "writes nothing". The precheck runs before the answer is written, and the install checks the budget again before its first write |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -106,7 +110,12 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| T000 setup on `384f58ee723` | `node .skilled/bin/bots.cjs answer x yes --scope always 2>&1 \| head -1` still prints `bots: grant-scope-unsupported: ...`, `sed -n 204p .../006-approval-grants/spec.md` still holds "Bot plus kind is too wide", and the key map's Approved row reads `Met` (`rg -c` prints `1`). 018.017, 018.001 and 018.008 read Complete in the 018 map |
+| T001 decision record | `rg -c -i '^\| \*\*Scope\*\* \|' decision-record.md` prints `1` |
+| T002 skill install | `vt skill-proposal.vitest.ts IO-29` prints `1`, `vt skill-proposal.vitest.ts "IO-29 budget"` prints `1`, `npx vitest run tests/skill-proposal.vitest.ts tests/skills.vitest.ts` passes 25 of 25 and `npm run typecheck` exits 0. Dropping the size check or the step seeding each fails one IO-29 test |
+| T003, the `answer.ts` brief | `vt answer.vitest.ts IO-29` prints `1`, and `npx vitest run tests/answer.vitest.ts tests/skill-proposal.vitest.ts tests/cli-run.vitest.ts` passes 95 of 95. Skipping the draft check before the answer is written fails the over-budget IO-29 test. The `bots.cjs` brief waits for the surface set |
+| Runtime gate after the open tasks | `suite-lock.sh $RT npm test` exits 0 with 61 files and 1088 tests passed, against the base's 61 and 1080. `npm run typecheck` exits 0 |
+| Goal criteria and acceptance rows | Not run yet. The build is partial: the surface set and the 018.009 and 018.011 merges hold the rest |
 <!-- /ANCHOR:verification -->
 
 ---

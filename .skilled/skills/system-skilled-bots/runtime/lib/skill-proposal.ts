@@ -3,11 +3,12 @@
 // ───────────────────────────────────────────────────────────────────
 //
 // A finished run can be turned into a draft skill with no model call. The
-// draft and what it was built from live in the identity's proposals folder
-// under the state root and never in a checkout, because unreviewed content
-// must not land in the repository. One needs-you item reviews it, and its
-// answer is pinned to the revision of the target the proposal read, so a
-// target that changed since refuses.
+// draft and its record live in the identity's proposals folder under the
+// state root until the operator approves it, and only an approved draft is
+// installed into its skill folder in the Skilled tree, where the loader
+// reads it. One needs-you item reviews the draft, and its answer is pinned
+// to the revision of the target the proposal read, so a target that changed
+// since refuses.
 
 import { createHash, randomBytes } from 'node:crypto';
 import { chmodSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -20,7 +21,7 @@ import { collectAllKnownSecrets, findSecretLiteral } from './dispatch.js';
 import { SKILL_PROPOSALS_BOT_ID } from './label.js';
 import { itemKind, needsYouExpiry, normalizeAnswer, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
 import { readRunRecord } from './run-record.js';
-import { SKILL_NAME_PATTERN } from './skills.js';
+import { checkSkillSize, loadSkills, SKILL_NAME_PATTERN } from './skills.js';
 import { identityStatePaths, isSafeSegment, STATE_DIR_MODE, STATE_FILE_MODE, writeGenerationStamp, writeStateFile } from './state-root.js';
 
 import type { NeedsYouItem } from './needs-you.js';
@@ -107,9 +108,11 @@ export function targetPathFor(name: string): string {
 // ───────────────────────────────────────────────────────────────────
 
 /**
- * The draft text, filled from one run record. The four frontmatter keys and
- * the five section headings are the skill validator's requirement, so the
- * template is fixed text and every slot is filled from the record.
+ * The draft text, filled from one run record and the steps its stream
+ * recorded. The four frontmatter keys and the five section headings are the
+ * skill validator's requirement, so the template is fixed text and every slot
+ * is filled from the record. An absent steps list reads as a run that recorded
+ * none, never as a missing section.
  */
 export function buildDraft(input: {
   name: string;
@@ -117,7 +120,17 @@ export function buildDraft(input: {
   botId: string;
   runFolder: string;
   exitReason: string;
+  steps?: readonly string[];
 }): string {
+  const steps = input.steps ?? [];
+  const howItWorks =
+    steps.length === 0
+      ? [`Read the run folder at ${input.runFolder}. The run recorded no steps.`]
+      : [
+          `Read the run folder at ${input.runFolder}. The run recorded these steps, in order:`,
+          '',
+          ...steps.map((step, index) => `${index + 1}. ${step}`),
+        ];
   const lines = [
     '---',
     `name: ${input.name}`,
@@ -140,8 +153,7 @@ export function buildDraft(input: {
     '',
     '## HOW IT WORKS',
     '',
-    `1. Read the run folder at ${input.runFolder}.`,
-    "2. Follow the steps the run's ledger records.",
+    ...howItWorks,
     '',
     '## RULES',
     '',
@@ -234,6 +246,44 @@ export function readProposal(stateRoot: string, identity: string, runId: string)
     return { ok: false, reason: 'proposal-invalid', detail: 'createdAt' };
   }
   return { ok: true, value: { schemaVersion: 1, targetPath, revisionRead, runId, botId, createdAt } };
+}
+
+/**
+ * The steps one run recorded, in the order its stream holds them. A blank
+ * line, a row that does not parse and an event that is not a name are each
+ * skipped, so a damaged stream loses one step rather than the whole list. A
+ * stream that cannot be read is a run that recorded nothing, never a refusal.
+ *
+ * @param streamPath - The run's observability stream, or null when the record names none.
+ * @returns One line per step, in file order, or an empty list for nothing to read.
+ */
+export function readRunSteps(streamPath: string | null): string[] {
+  if (streamPath === null) return [];
+  let text: string;
+  try {
+    text = readFileSync(streamPath, 'utf8');
+  } catch {
+    return [];
+  }
+  const steps: string[] = [];
+  for (const line of text.split('\n')) {
+    if (line.trim() === '') continue;
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (!isPlainObject(parsed)) continue;
+    const event = parsed.event;
+    if (typeof event !== 'string') continue;
+    const name = event.replace(/\s+/g, ' ').trim();
+    if (name === '') continue;
+    const status = parsed.status;
+    const outcome = typeof status === 'string' ? status.replace(/\s+/g, ' ').trim() : '';
+    steps.push(outcome === '' ? name : `${name} (${outcome})`);
+  }
+  return steps;
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -356,6 +406,7 @@ export function writeProposal(input: WriteProposalInput): Result<WriteProposalRe
     botId: record.identity.botId,
     runFolder: record.evidence.runFolder,
     exitReason: record.exit.reason,
+    steps: readRunSteps(record.evidence.observabilityStream),
   });
 
   const allKnown = collectAllKnownSecrets(input.env ?? process.env, input.checkoutRoot, input.stateRoot, input.identity);
@@ -498,4 +549,110 @@ export function settleProposalAnswer(input: {
     return { ok: false, reason: 'proposal-unwritten', detail: errorDetail(error) };
   }
   return { ok: true, value: 'recorded' };
+}
+
+/**
+ * Read one proposal and its draft bytes in one place, shared by the check that
+ * runs before an answer is written and the install that runs after it, so both
+ * refuse the same body the same way. It writes nothing.
+ *
+ * @returns The proposal with its name and its draft bytes, null for an item that is not a proposal, or the refusal.
+ */
+function readDraft(input: {
+  stateRoot: string;
+  identity: string;
+  item: NeedsYouItem;
+}): Result<{ proposal: ProposalRecord; name: string; bytes: Buffer } | null> {
+  if (itemKind(input.item) !== 'skill-proposal') return { ok: true, value: null };
+  // A damaged proposal reads as no proposal, the way the answer seam reads it.
+  const read = readProposal(input.stateRoot, input.identity, input.item.runId);
+  if (!read.ok) return { ok: true, value: null };
+  const proposal = read.value;
+  const name = proposal.targetPath.split('/')[2];
+  let bytes: Buffer;
+  try {
+    bytes = readFileSync(proposalFile(input.stateRoot, input.identity, input.item.runId, 'draft'));
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code === 'ENOENT') return { ok: false, reason: 'proposal-draft-missing', detail: name };
+    return { ok: false, reason: 'proposal-unreadable', detail: code ?? 'unknown error' };
+  }
+  const fits = checkSkillSize(name, bytes.length);
+  if (!fits.ok) return fits;
+  return { ok: true, value: { proposal, name, bytes } };
+}
+
+/**
+ * The half that runs before an approval is written. An over-budget draft
+ * refuses here, while the item stays open and the Skilled tree stays
+ * untouched, so an approval never lands bytes the loader would refuse.
+ *
+ * @returns `fits` for a draft the installer may write, `not-a-proposal` for any other item, or the refusal.
+ */
+export function checkProposalDraft(input: {
+  stateRoot: string;
+  identity: string;
+  item: NeedsYouItem;
+}): Result<'fits' | 'not-a-proposal'> {
+  const read = readDraft(input);
+  if (!read.ok) return read;
+  if (read.value === null) return { ok: true, value: 'not-a-proposal' };
+  return { ok: true, value: 'fits' };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 7. INSTALL
+// ───────────────────────────────────────────────────────────────────
+
+/** What one install did: the bytes now at the target, under the name the loader reads them by. */
+export interface InstalledSkill {
+  status: 'installed' | 'unchanged';
+  name: string;
+  path: string;
+  bytes: number;
+}
+
+/**
+ * On approval the reviewed draft is written to its skill folder in the Skilled
+ * tree and read back by the loader, a draft over budget is refused by name
+ * before anything is written, and installing twice writes once.
+ *
+ * @returns What landed and whether it was written, null for an item that is not a proposal, or the first refusal.
+ */
+export function installProposalDraft(input: {
+  stateRoot: string;
+  identity: string;
+  skilledTree: string;
+  item: NeedsYouItem;
+}): Result<InstalledSkill | null> {
+  const read = readDraft(input);
+  if (!read.ok) return read;
+  if (read.value === null) return { ok: true, value: null };
+  const { proposal, name, bytes } = read.value;
+  if (input.item.answer === null) return { ok: false, reason: 'item-unanswered', detail: input.item.id };
+
+  const target = join(input.skilledTree, proposal.targetPath);
+  let current: Buffer | null = null;
+  try {
+    current = readFileSync(target);
+  } catch {
+    current = null;
+  }
+  let status: InstalledSkill['status'] = 'unchanged';
+  if (current === null || !current.equals(bytes)) {
+    const temp = `${target}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`;
+    try {
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(temp, bytes);
+      renameSync(temp, target);
+    } catch (error: unknown) {
+      rmSync(temp, { force: true });
+      return { ok: false, reason: 'skill-unwritten', detail: errorDetail(error) };
+    }
+    status = 'installed';
+  }
+
+  const loaded = loadSkills({ skilledTree: input.skilledTree, names: [name], pins: null });
+  if (!loaded.ok) return loaded;
+  return { ok: true, value: { status, name, path: target, bytes: bytes.length } };
 }

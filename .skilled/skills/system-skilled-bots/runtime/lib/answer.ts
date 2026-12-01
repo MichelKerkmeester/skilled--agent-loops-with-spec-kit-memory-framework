@@ -14,7 +14,9 @@
 // no-resume option records the answer, writes the request id the resume would
 // have had and queues nothing. A review item asks about a fact or a proposed
 // skill rather than the bot's work, so its answer settles it in place and
-// queues no run.
+// queues no run. A confirmed skill proposal also installs its reviewed draft
+// into its skill folder, and a draft over the budget refuses before the answer
+// is written, so an over-budget draft leaves the item open and writes nothing.
 //
 // The answer carries the name of whoever gave it and a scope of once or deny,
 // and the parked run's record is stamped with that same name so a reader of
@@ -44,7 +46,7 @@ import { ANSWER_SOURCE, buildRequest, requestIdFor } from './request-record.js';
 import { enqueueRequest, listInbox, queueContext, queueFolders } from './request-queue.js';
 import { readRunRecord, writeRunRecord } from './run-record.js';
 import { writeGenerationStamp } from './runner.js';
-import { claimProposalAnswer, DEFAULT_SKILLED_TREE, settleProposalAnswer } from './skill-proposal.js';
+import { checkProposalDraft, claimProposalAnswer, DEFAULT_SKILLED_TREE, installProposalDraft, settleProposalAnswer } from './skill-proposal.js';
 import { identityStatePaths, isSafeSegment } from './state-root.js';
 
 import type { KnownSecrets } from './dispatch.js';
@@ -52,6 +54,7 @@ import type { MemoryEntryInput } from './memory.js';
 import type { AnswerOrigin, AnswerScope, NeedsYouGrant, NeedsYouItem } from './needs-you.js';
 import type { Result } from './repo-config.js';
 import type { EnqueueResult } from './request-queue.js';
+import type { InstalledSkill } from './skill-proposal.js';
 
 // ───────────────────────────────────────────────────────────────────
 // 1. TYPES
@@ -100,6 +103,8 @@ export interface AnswerResult {
   itemId: string;
   /** The review kind that settled the item, such as memory-proposal. Null when no review kind did. */
   kind: string | null;
+  /** The skill a confirmed proposal installed, absent for every other answer. */
+  installedSkill?: InstalledSkill;
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -129,7 +134,7 @@ interface ReviewKind {
   kind: string;
   claim(item: NeedsYouItem, text: string): Result<{ verdict: ReviewVerdict; scope: AnswerScope }>;
   precheck(context: ReviewContext, item: NeedsYouItem, verdict: ReviewVerdict, by: string | null, now: Date): Result<null>;
-  settle(context: ReviewContext, item: NeedsYouItem, verdict: ReviewVerdict, by: string | null, now: Date): Result<null>;
+  settle(context: ReviewContext, item: NeedsYouItem, verdict: ReviewVerdict, by: string | null, now: Date): Result<InstalledSkill | null>;
 }
 
 /**
@@ -197,7 +202,9 @@ const MEMORY_PROPOSAL_REVIEW: ReviewKind = {
  * A skill proposal: the answer records the decision beside the proposal and queues no run. The pin
  * is checked before the answer is written, so a target that changed since the proposal read it
  * refuses with the item still open. A proposal that does not read is no proposal, so the answer
- * still lands and settles nothing rather than refusing every answer on the item.
+ * still lands and settles nothing rather than refusing every answer on the item. A confirmed
+ * proposal installs its reviewed draft into its skill folder, and a draft over the budget refuses
+ * before the answer is written, so the item stays open and nothing is written.
  */
 const SKILL_PROPOSAL_REVIEW: ReviewKind = {
   kind: 'skill-proposal',
@@ -207,15 +214,23 @@ const SKILL_PROPOSAL_REVIEW: ReviewKind = {
     if (REVIEW_NO.has(t)) return { ok: true, value: { verdict: 'reject', scope: 'deny' } };
     return { ok: false, reason: 'review-answer-invalid', detail: text };
   },
-  precheck(context, item) {
+  precheck(context, item, verdict) {
     const claimed = claimProposalAnswer({ stateRoot: context.stateRoot, identity: context.identity, skilledTree: context.skilledTree, item });
     if (!claimed.ok) return claimed;
+    // A confirmed draft is size checked before the answer is written, so a refusal leaves the item open.
+    if (verdict === 'confirm') {
+      const checked = checkProposalDraft({ stateRoot: context.stateRoot, identity: context.identity, item });
+      if (!checked.ok) return checked;
+    }
     return { ok: true, value: null };
   },
   settle(context, item, verdict) {
     const settled = settleProposalAnswer({ stateRoot: context.stateRoot, identity: context.identity, item, decision: verdict });
     if (!settled.ok) return settled;
-    return { ok: true, value: null };
+    if (verdict === 'reject') return { ok: true, value: null };
+    const installed = installProposalDraft({ stateRoot: context.stateRoot, identity: context.identity, skilledTree: context.skilledTree, item });
+    if (!installed.ok) return installed;
+    return { ok: true, value: installed.value };
   },
 };
 
@@ -295,7 +310,8 @@ function answeredGrant(item: NeedsYouItem, scope: AnswerScope, by: string, at: s
  *   `item-unknown`, `item-busy`, `item-expired`,
  *   `item-answered-differently`, `answer-secret` (named by key, never by
  *   value), `review-answer-invalid`, `memory-full`, `memory-secret`,
- *   `proposal-stale` or a queue refusal.
+ *   `proposal-stale`, `proposal-draft-missing`, `skill-too-large`,
+ *   `skill-unwritten` or a queue refusal.
  */
 export function answerItem(input: AnswerInput): Result<AnswerResult> {
   const env = input.env ?? process.env;
@@ -416,7 +432,10 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
       changed = true;
     }
     if (changed) writeGenerationStamp(stateRoot, identity, now);
-    return { ok: true, value: { status: 'reviewed', requestId, itemId: item.id, kind: review.kind } };
+    return {
+      ok: true,
+      value: { status: 'reviewed', requestId, itemId: item.id, kind: review.kind, ...(settled.value !== null ? { installedSkill: settled.value } : {}) },
+    };
   }
 
   if (noResume) {

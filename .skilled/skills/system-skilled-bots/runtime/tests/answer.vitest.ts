@@ -21,6 +21,7 @@ import { requestIdFor } from '../lib/request-record.js';
 import { readRunRecord, writeRunRecord } from '../lib/run-record.js';
 import { generationStampFile, newRunId, runBot } from '../lib/runner.js';
 import { proposalFile, writeProposal } from '../lib/skill-proposal.js';
+import { loadSkills } from '../lib/skills.js';
 import { identityStatePaths, needsYouFile } from '../lib/state-root.js';
 import { botWorld, IDENTITY, runCli } from './runner-support.js';
 import { entries, queueOf, records, writeItem } from './queue-support.js';
@@ -971,5 +972,55 @@ describe('IO-03 failure notice answer', () => {
     });
     const open = readNeedsYouItem(world.stateRoot, IDENTITY, item.id);
     expect(open.ok && needsYouState(open.value)).toBe('open');
+  }, 60_000);
+});
+
+describe('IO-29 a confirmed skill proposal lands as a skill', () => {
+  it('installs the reviewed draft where the loader reads it', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    const target = join(world.skilledTree, '.skilled', 'skills', 'report', 'SKILL.md');
+    const draft = readFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'));
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(answered).toMatchObject({
+      ok: true,
+      value: { status: 'reviewed', kind: 'skill-proposal', installedSkill: { status: 'installed', name: 'report', path: target } },
+    });
+    expect(readFileSync(target).equals(draft)).toBe(true);
+
+    const loaded = loadSkills({ skilledTree: world.skilledTree, names: ['report'], pins: null });
+    expect(loaded.ok).toBe(true);
+
+    const again = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    if (!again.ok) throw new Error(again.reason);
+    expect(again.value.installedSkill?.status).toBe('unchanged');
+    expect(readFileSync(target).equals(draft)).toBe(true);
+  }, 60_000);
+
+  it('installs nothing on reject', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'reject', env: world.env, surface: 'terminal', actor });
+    if (!answered.ok) throw new Error(answered.reason);
+    expect(answered.value.status).toBe('reviewed');
+    expect(answered.value.installedSkill).toBeUndefined();
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+  }, 60_000);
+
+  it('refuses an over-budget draft by name and leaves the item open', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    writeFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'), 'x'.repeat(16_385));
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toEqual({ ok: false, reason: 'skill-too-large', detail: 'report is 16385 bytes, over 16384' });
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toBeNull();
+    expect(existsSync(proposalFile(world.stateRoot, IDENTITY, runId, 'answer'))).toBe(false);
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
   }, 60_000);
 });

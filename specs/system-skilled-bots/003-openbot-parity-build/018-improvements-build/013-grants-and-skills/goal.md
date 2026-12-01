@@ -76,8 +76,8 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills` prints `RESULT: PASSED (5/5 checks)` |
-| Depends on | Pending | 018.017, 018.001, 018.008, 018.009 and 018.012 have not merged. 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is"). 017 merged as `e96dc2fa237`. |
-| Build | Pending | Nothing is built at `d90d0bcfd1f`. The row checks fail today. The regression gates pass today and must still pass |
+| Depends on | Partial | 018.017, 018.001 and 018.008 have merged and are in the base `384f58ee723`. 018.009 and 018.011 gate the crate task and `state-root.ts` by file order, and the surface set gates `bots.cjs` and the contracts. 016.004 merged as `7abc37ddf0d`, and its key map reads Approved by an AUTO-DECISION the operator confirmed on 2026-11-30 ("Confirm as is"). 017 merged as `e96dc2fa237`. |
+| Build | Partial | T000 to T002 and the `answer.ts` brief of T003 run at open, from base `384f58ee723`. T004, T006, the `bots.cjs` briefs of T003 and T005, T007, Z1 and Z5 wait on their holds. The regression gates must still pass |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
 ### Deviations and findings

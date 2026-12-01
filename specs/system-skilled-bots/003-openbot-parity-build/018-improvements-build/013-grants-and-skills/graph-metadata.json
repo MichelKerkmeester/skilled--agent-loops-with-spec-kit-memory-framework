@@ -18,6 +18,7 @@
       "grants and skills tasks",
       "grants and skills acceptance criteria",
       "grants and skills goal",
+      "013-grants-and-skills operator decisions",
       "grants and skills implementation summary"
     ],
     "key_topics": [
@@ -31,8 +32,8 @@
       "acceptance",
       "criteria",
       "goal",
-      "implementation",
-      "summary"
+      "013-grants-and-skills",
+      "operator"
     ],
     "importance_tier": "normal",
     "status": "draft",
@@ -42,21 +43,21 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts",
       ".skilled/bin/bots.cjs",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/skills.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-      ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/crates/bots-tui/src/model.rs",
-      ".skilled/crates/bots-tui/src/cli.rs"
+      ".skilled/crates/bots-tui/src/state.rs"
     ],
     "entities": [
       {
@@ -87,6 +88,12 @@
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md",
         "source": "derived"
       },
       {
@@ -168,18 +175,6 @@
         "source": "derived"
       },
       {
-        "name": "model.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/model.rs",
-        "source": "derived"
-      },
-      {
-        "name": "cli.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/cli.rs",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -202,11 +197,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "An approved skill proposal does not land as a skill",
     "created_at": "2026-11-29T18:41:07Z",
-    "last_save_at": "2026-11-30T19:03:03.956Z",
+    "last_save_at": "2026-12-01T02:04:22.034Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,15 +216,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:18bf87c123646a0ffb5155fcc6759ab09737547dda6004c86e1ea21d165cfa0f",
+    "source_fingerprint": "sha256:ec547c9072182090eff4196b34bd49a89eca7e88fd121f30dae65f56313c2890",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "44ec2fe5df112e82eba796d8bfe0e560275913c2d13379236fb929de060a7622",
       "plan.md": "57d7fa9239ca0e17abd9f8450df9e296a0000eb8665c1f6fc607d58eb8bbb96c",
-      "tasks.md": "7cf8a760c7bf840dd6ccf3345f598c9dfee9b06c5d1cfde7e3127d879c6dc115",
-      "implementation-summary.md": "01bd639a4c53e9792e3847693725bc9219ff04a6d15ab104626b89e721497fef"
+      "tasks.md": "becce84c551395076c8cdfd6a892b0997df31db0e2fef74ce494b9bcbf58076d",
+      "decision-record.md": "cd00e8fe7646092fa405be8a5db844751b79bc5aea45af368323b6a65f33e7a8",
+      "implementation-summary.md": "febbf75ab6ad86176ea7adab5b3b3ccef4b65870fae6e989dbd5d61c639720fd"
     },
     "last_active_at": null
   }
