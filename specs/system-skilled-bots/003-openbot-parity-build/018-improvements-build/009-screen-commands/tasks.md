@@ -108,6 +108,17 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 ---
 
+## Post-merge follow-up: the terminal hang-up
+
+The operator approved this follow-up after the merge. When the terminal went away the screen spun on a core and ignored SIGTERM, because the input thread stayed inside crossterm's read and the main loop never woke to read the signal flag.
+
+- [x] T-FU1 The main loop waits at most 250 ms for a message and on a quiet wait takes a pending termination signal itself, handled as a received terminate message, so the screen restores the terminal and quits. A closed channel still returns 1 (`$CR/src/app.rs`). Verify: `cargo test --locked --manifest-path $CR/Cargo.toml --lib app::` passes.
+- [x] T-FU2 Pty cases start the screen with one holder thread as the only owner of the master. The hang-up case keeps stderr off the terminal, waits 1 s after the first frame so the start-up reads land, hangs the terminal up and requires exit code 129 within 3 s. The SIGTERM case sends a SIGTERM with the terminal open and requires code 143. A screen still running at the deadline is killed by its pid before the case fails (`$CR/tests/pty_smoke.rs`). Verify: `ct hangup_` prints at least `1` (REQ-023). Observed after the round one fixes: with T-FU1 undone the hang-up case fails at the 3 s deadline in 6 of 6 runs and `pgrep -lx bots-ui` prints nothing after each, and with T-FU1 it passes in 6 of 6. The case as first committed hung up before the start-up reads landed and accepted any exit code, so it could pass without T-FU1.
+- [x] T-FU3 REQ-023 in `spec.md`, AC-028 in `acceptance-criteria.md`, this section and the follow-up paragraph and known limitation in `implementation-summary.md`. No citation into `app.rs` named a shifted line. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+- [x] T-FU4 The Opus high review of the follow-up returned revise with 1 P1 and 2 P2, each fixed in its own commit: the hang-up case above, a guard in `$CR/src/lib.rs` that drops ratatui's terminal only when showing the cursor succeeds and forgets it otherwise, so a hang-up with stderr on the dead terminal exits 129 and not 101 (`hangup_with_stderr_on_the_terminal_still_quits_with_the_hangup_code`), and the crate-level `TEST_LOCK` in `$CR/src/terminal.rs` that the two `app.rs` tests running the main loop now take. Verify: the rows in `evidence/review.md` and `ct hangup_` prints at least `1`.
+
+---
+
 ## Waves
 
 | Wave | Workers | Tasks | Verify |
@@ -313,7 +324,7 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 ## L3+: Documentation Verification
 
 - [x] CHK-042 [P1] `spec.md`, `plan.md` and `tasks.md` agree on the six waves and the four rows. `plan.md` names W1 to W6, and the wave table here covers W1 to W3 and W4 to W6 in one row. All three name the four rows IO-12, IO-25, IO-30 and IO-33. `spec.md` names no wave by number, so it cannot disagree.
-- [x] CHK-043 [P1] `acceptance-criteria.md` and `tasks.md` name the same twenty-two REQ checks. `acceptance-criteria.md` names REQ-001 to REQ-022, and this file covers the same 22 through single ids and the ranges REQ-008 to REQ-017 and REQ-019 to REQ-022.
+- [x] CHK-043 [P1] `acceptance-criteria.md` and `tasks.md` name the same twenty-three REQ checks. `acceptance-criteria.md` names REQ-001 to REQ-023, and this file covers the same 23 through single ids and the ranges REQ-008 to REQ-017 and REQ-019 to REQ-022, with REQ-023 in the post-merge follow-up.
 - [x] CHK-044 [P2] `implementation-summary.md` keeps the `Base:` line T000 wrote. The `Base:` line is at `implementation-summary.md:76`.
 <!-- /ANCHOR:docs-verify -->
 
@@ -328,5 +339,5 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 
 - [x] CHK-045 [P0] Z2's review records a Fable medium pass and no open failure (S6). `evidence/review.md` holds 10 `| fable | medium | pass |` rows and no `| fail |` row. The Fable medium re-review of the round one fixes is next.
 - [x] CHK-047 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: screen-commands]' $SK/ARCHITECTURE.md` prints nothing Prints nothing.
-- [x] CHK-046 [P1] Every acceptance row reads `Met` or `Waived` before the merge. All 27 rows read `Met`.
+- [x] CHK-046 [P1] Every acceptance row reads `Met` or `Waived` before the merge. All 28 rows read `Met`, AC-028 from the post-merge follow-up included.
 <!-- /ANCHOR:sign-off -->
