@@ -30,6 +30,7 @@ import {
   writeNeedsYouItem,
 } from '../lib/needs-you.js';
 import { enqueueRequest } from '../lib/request-queue.js';
+import { validateRunRecord } from '../lib/run-record.js';
 import { grantFile, grantsFolder, listLiveGrants, readLiveGrant, revokeStandingGrant, writeStandingGrant } from '../lib/state-root.js';
 import { botWorld, IDENTITY as WORLD_IDENTITY, runCli } from './runner-support.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir } from './support.js';
@@ -365,12 +366,12 @@ describe('IO-31 a grant answers a parked question for the operator', () => {
       now: new Date(T0.getTime() + 60_000),
     });
     if (!answered.ok) throw new Error(`the grant did not answer the item: ${answered.reason} ${answered.detail ?? ''}`);
-    expect(answered.value.answer).toMatchObject({ text: 'approve', by: 'ada', scope: 'once' });
+    expect(answered.value.answer).toMatchObject({ text: 'approve', by: 'ada', scope: 'once', grantId: 'hello.send' });
     expect(typeof answered.value.resumeRequestId).toBe('string');
 
     const read = readNeedsYouItem(root, IDENTITY, item.id);
     if (!read.ok) throw new Error(`the answered item did not read: ${read.reason} ${read.detail ?? ''}`);
-    expect(read.value.answer).toMatchObject({ text: 'approve', by: 'ada', scope: 'once' });
+    expect(read.value.answer).toMatchObject({ text: 'approve', by: 'ada', scope: 'once', grantId: 'hello.send' });
     expect(read.value.resumeRequestId).toBe(answered.value.resumeRequestId);
 
     const waiting = itemAwaitingResume(root, IDENTITY, 'hello', new Date(T0.getTime() + 120_000));
@@ -432,5 +433,36 @@ describe('IO-31 revoke a listed grant ends it and the bot asks again', () => {
     expect(revokeStandingGrant(root, IDENTITY, 'hello.post')).toEqual({ ok: true, value: 'hello.post' });
     expect(existsSync(grantFile(root, IDENTITY, 'hello.post'))).toBe(false);
     expect(listLiveGrants(tempDir(), IDENTITY)).toEqual({ ok: true, value: [] });
+  });
+});
+
+describe('IO-31 the grant id is stored only as a safe name and never as null', () => {
+  it('refuses an answer or a request grant whose grant id is not a safe name', () => {
+    const answered = { ...ITEM, answer: { text: 'approve', answeredAt: ANSWERED_AT, by: 'ada', scope: 'once' as const }, grants: { ...ITEM.grants, scope: 'once', grantedBy: 'ada', grantedAt: ANSWERED_AT } };
+    expect(validateNeedsYouItem({ ...answered, answer: { ...answered.answer, grantId: 'hello.send' } }).ok).toBe(true);
+    for (const grantId of [null, '', '../hello.send', 3]) {
+      expect(validateNeedsYouItem({ ...answered, answer: { ...answered.answer, grantId } }), String(grantId)).toEqual({ ok: false, reason: 'item-field-invalid', detail: 'answer.grantId' });
+    }
+
+    const join006 = JSON.parse(readFileSync(join(DESIGN, 'run-record.request-grant.json'), 'utf8')) as Record<string, unknown>;
+    const record = {
+      schemaVersion: 1,
+      identity: { repository: IDENTITY, repositoryPath: '/work/acme/tool', botId: 'hello', runId: '20261125T211204Z-7c1e9a41', definitionDigest: 'sha256:abc123' },
+      request: join006,
+      dispatch: { source: 'manual', scheduledAt: null, dispatchedAt: '2026-11-25T21:12:08Z', latenessSeconds: null, latenessClass: null, skippedSlots: null },
+      budget: { declared: { maxIterations: 6, maxDurationMinutes: 120, timeoutSeconds: 900 }, measured: { iterations: 1, elapsedMinutes: 1, costUsd: null, costSource: null } },
+      posture: { isolation: 'shared', sandbox: 'workspace-write', executorKind: 'cli-codex', model: null, apps: [] },
+      exit: { reason: 'completed', class: null, needsYouItemId: null },
+      evidence: { runFolder: '/tmp/r', ledgerDir: null, receiptDir: null, observabilityStream: null, worktreePath: null, branch: null },
+      delivery: [],
+    };
+    const withGrant = (grant: Record<string, unknown>) => ({ ...record, request: { ...join006, grant } });
+    const base = { itemId: 'm1', kind: 'send', scope: 'once', by: 'ada' };
+    expect(validateRunRecord(withGrant(base)).ok).toBe(true);
+    expect(validateRunRecord(withGrant({ ...base, grantId: 'hello.send' })).ok).toBe(true);
+    for (const grantId of [null, '', '../hello.send']) {
+      expect(validateRunRecord(withGrant({ ...base, grantId })), String(grantId)).toEqual({ ok: false, reason: 'record-field-invalid', detail: 'request.grant' });
+    }
+    expect(validateRunRecord(withGrant({ ...base, extra: 'x' }))).toEqual({ ok: false, reason: 'record-field-invalid', detail: 'request.grant' });
   });
 });

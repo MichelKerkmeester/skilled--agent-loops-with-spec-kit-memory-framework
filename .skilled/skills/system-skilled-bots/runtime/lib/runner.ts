@@ -1230,8 +1230,10 @@ async function runSeeded(
     seed.answeredBy = resumeItem.answer?.by ?? null;
     // A grant can be read back from the run after its item is gone.
     const granted = resumeItem.grants ?? null;
+    // A standing grant that answered the item is named too, so the run shows no person decided it.
+    const grantId = resumeItem.answer?.grantId;
     seed.grant = granted !== null && granted.scope !== null && granted.grantedBy !== null
-      ? { itemId: resumeItem.id, kind: granted.kind, scope: granted.scope, by: granted.grantedBy }
+      ? { itemId: resumeItem.id, kind: granted.kind, scope: granted.scope, by: granted.grantedBy, ...(grantId !== undefined ? { grantId } : {}) }
       : null;
   }
   const hold = holdForBot(context.stateRoot, context.identity, input.botId);

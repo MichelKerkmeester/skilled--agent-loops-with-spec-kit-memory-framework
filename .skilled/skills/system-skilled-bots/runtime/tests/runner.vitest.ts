@@ -757,6 +757,22 @@ describe('needs-you decisions', () => {
     // A run that resumed no granted item carries no grant key at all.
     expect(record(world, parked).request).not.toHaveProperty('grant');
   }, 30_000);
+
+  it('IO-31 names the standing grant that answered on the item and on the resumed record', async () => {
+    const world = botWorld();
+    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'manual-ok', kind: 'send', grantedBy: 'ada', hours: 1 });
+    if (!granted.ok) throw new Error(granted.reason);
+    const parked = await runBot(world.input('manual-ok', { buildCommand: speak('[NEEDS-DECISION] Email the weekly notes to the team?\n') }));
+    if (parked.kind !== 'awaiting-decision') throw new Error(`expected a parked run, got ${parked.kind}`);
+    const itemId = parked.itemId;
+    const item = readNeedsYouItem(world.stateRoot, IDENTITY, itemId);
+    if (!item.ok) throw new Error(item.reason);
+    expect(item.value.answer).toMatchObject({ text: 'approve', by: 'ada', scope: 'once', grantId: 'manual-ok.send' });
+
+    const resumed = await runBot(world.input('manual-ok', { request: { kind: 'resume', requestId: 'rq-resume', itemId }, buildCommand: speak('done\n') }));
+    expect(resumed.kind).toBe('completed');
+    expect(record(world, resumed).request.grant).toEqual({ itemId, kind: 'send', scope: 'once', by: 'ada', grantId: 'manual-ok.send' });
+  }, 30_000);
 });
 
 /** A bot that asks one question, with the options it offers, so a grant is tested against a question with none. */

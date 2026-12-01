@@ -74,6 +74,8 @@ export interface NeedsYouAnswer {
   scope?: AnswerScope;
   /** Where the answer came from. Absent on an answer stored before answers named their surface, or given by a caller that named no channel. */
   surface?: AnswerOrigin;
+  /** The standing grant that answered for the operator. Absent, never null, on an answer a person gave. */
+  grantId?: string;
 }
 
 /**
@@ -247,6 +249,9 @@ export function validateNeedsYouItem(raw: unknown): Result<NeedsYouItem> {
     if (answer.surface !== undefined && !isAnswerOrigin(answer.surface)) {
       return { ok: false, reason: 'item-field-invalid', detail: 'answer.surface' };
     }
+    if (answer.grantId !== undefined && !(typeof answer.grantId === 'string' && isSafeSegment(answer.grantId))) {
+      return { ok: false, reason: 'item-field-invalid', detail: 'answer.grantId' };
+    }
   }
   if (raw.resumeRequestId !== null && !nonEmptyString(raw.resumeRequestId)) {
     return { ok: false, reason: 'item-field-invalid', detail: 'resumeRequestId' };
@@ -334,7 +339,7 @@ export function writeNeedsYouItem(stateRoot: string, item: NeedsYouItem): Result
 }
 
 /** A stored answer with its optional fields filled in. The surface stays absent when none was stored. */
-export type NormalizedAnswer = Required<Omit<NeedsYouAnswer, 'surface'>> & Pick<NeedsYouAnswer, 'surface'>;
+export type NormalizedAnswer = Required<Omit<NeedsYouAnswer, 'surface' | 'grantId'>> & Pick<NeedsYouAnswer, 'surface' | 'grantId'>;
 
 /**
  * Fill in an answer's optional fields. A read never rewrites the file on disk,
@@ -350,6 +355,7 @@ export function normalizeAnswer(answer: NeedsYouAnswer): NormalizedAnswer {
     by: answer.by ?? null,
     scope: answer.scope ?? 'once',
     ...(typeof answer.surface === 'string' ? { surface: answer.surface } : {}),
+    ...(typeof answer.grantId === 'string' ? { grantId: answer.grantId } : {}),
   };
 }
 
@@ -585,9 +591,10 @@ export function checkStandingGrant(stateRoot: string, identity: string, botId: s
 
 /**
  * Settle a question a live standing grant answers. The item is written
- * answered `approve` by the operator who gave the grant, with scope once, and
- * its resume is queued the way an operator's answer queues it, so the bot never
- * waits on a question the operator already approved.
+ * answered `approve` by the operator who gave the grant, with scope once and
+ * the grant's id, and its resume is queued the way an operator's answer queues
+ * it, so the bot never waits on a question the operator already approved and a
+ * reader can tell the grant answered it.
  *
  * @returns The answered item naming its resume request, or the write, request
  *   or queue refusal. A refusal after the answer is written leaves the item
@@ -604,7 +611,7 @@ export function answerByGrant(input: {
   const now = input.now ?? new Date();
   const answeredAt = now.toISOString();
   const { item, grant } = input;
-  const answered: NeedsYouItem = { ...item, answer: { text: 'approve', answeredAt, by: grant.grantedBy, scope: 'once' }, grants: item.grants === undefined || item.grants === null ? null : { ...item.grants, scope: 'once', grantedBy: grant.grantedBy, grantedAt: answeredAt } };
+  const answered: NeedsYouItem = { ...item, answer: { text: 'approve', answeredAt, by: grant.grantedBy, scope: 'once', grantId: grant.grantId }, grants: item.grants === undefined || item.grants === null ? null : { ...item.grants, scope: 'once', grantedBy: grant.grantedBy, grantedAt: answeredAt } };
   const written = writeNeedsYouItem(input.stateRoot, answered);
   if (!written.ok) return written;
   const request = buildRequest({ kind: 'resume', workflowId: item.botId, source: ANSWER_SOURCE, eventId: item.id, origin: `standing grant ${grant.grantId} for needs-you item ${item.id}`, conversationId: item.conversationId ?? null, target: { identity: item.identity, path: input.checkoutRoot }, now });
