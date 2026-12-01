@@ -89,6 +89,8 @@ export interface RunSummary {
   worktreePath?: string | null;
   /** The branch the run worked on. Null on a detached HEAD or a failed read, and absent on an older summary. */
   branch?: string | null;
+  /** The run's measured elapsed minutes. Null when none was measured, and absent on a summary written before the field. */
+  durationMinutes?: number | null;
 }
 
 /** One run row as the index stores it. */
@@ -309,6 +311,7 @@ export function summarizeRecord(record: RunRecord, skippedSlotsPerSummary: numbe
     actor: record.actor ?? null,
     worktreePath: record.evidence.worktreePath ?? null,
     branch: record.evidence.branch ?? null,
+    durationMinutes: record.budget.measured.elapsedMinutes,
   };
 }
 
@@ -382,6 +385,21 @@ export function retireIdentity(index: Pick<StatusIndex, 'db'>, identity: string,
   index.db
     .prepare('INSERT OR REPLACE INTO retired (identity_key, identity, retired_at) VALUES (?, ?, ?)')
     .run(identityKey(identity), identity, retiredAt);
+}
+
+/**
+ * How many status rows one identity shows: one per bot that ran or is installed and one per
+ * unanswered item, or 0 for an identity already retired. The caller passes the installed
+ * non-drain bot ids, because install state is not in the index. It writes nothing.
+ *
+ * @returns The number of rows, or 0 when a retirement already hides them.
+ */
+export function identityRowCount(index: Pick<StatusIndex, 'db'>, identity: string, installedBotIds: readonly string[] = []): number {
+  const key = identityKey(identity);
+  if (index.db.prepare('SELECT 1 FROM retired WHERE identity_key = ?').get(key) !== undefined) return 0;
+  const ran = (index.db.prepare('SELECT DISTINCT bot_id FROM runs WHERE identity_key = ?').all(key) as Array<{ bot_id: string }>).map((row) => row.bot_id);
+  const items = index.db.prepare('SELECT COUNT(*) AS n FROM items WHERE identity_key = ? AND answered_at IS NULL').get(key) as { n: number };
+  return new Set([...ran, ...installedBotIds]).size + items.n;
 }
 
 /** Read the whole index in a stable order. */

@@ -213,6 +213,8 @@ export type RunRequest =
       delivery?: string | null;
       /** The conversation a chat message belongs to, so a run that parks names it on its item. */
       conversationId?: string | null;
+      /** The idempotency key of the queued request, written on the record so a run names the event that started it. */
+      eventKey?: string | null;
     }
   | {
       kind: 'resume';
@@ -302,6 +304,8 @@ export interface RecordSeed {
   grant?: RequestGrant | null;
   /** Absent in a lease side file written before queued runs carried a slot. */
   firedSlot?: string | null;
+  /** The queued request's event key. Absent in a lease side file written before runs carried it. */
+  eventKey?: string | null;
   source: string;
   dispatchedAt: string;
   declared: BotDefinition['budget'];
@@ -437,6 +441,7 @@ function buildRecord(
       resultEventId: extra.resultEventId,
       firedSlot: seed.firedSlot ?? null,
       resumedItemId: seed.resumedItemId,
+      eventKey: seed.eventKey ?? null,
       ...(seed.grant ? { grant: seed.grant } : {}),
     },
     dispatch: {
@@ -466,6 +471,8 @@ function buildRecord(
     answeredBy: seed.answeredBy ?? null,
     until: extra.until ?? null,
     postRunCauses: extra.postRunCauses ?? [],
+    // No workflow starts a run yet, so every record writes it as null.
+    workflow: null,
   };
 }
 
@@ -1104,6 +1111,7 @@ export async function runBot(input: RunBotInput): Promise<RunOutcome> {
     requestId: request.kind === 'queued' || request.kind === 'resume' ? request.requestId : null,
     resumedItemId: request.kind === 'resume' ? request.itemId : null,
     firedSlot: request.kind === 'queued' ? request.firedSlot : null,
+    eventKey: request.kind === 'queued' ? request.eventKey ?? null : null,
     source: request.kind === 'queued' ? request.source : request.kind === 'scheduled' ? SCHEDULE_SOURCE : request.kind,
     dispatchedAt: new Date().toISOString(),
     declared: definition?.budget ?? { maxIterations: 0, maxDurationMinutes: 0, timeoutSeconds: 0 },

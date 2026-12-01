@@ -128,6 +128,9 @@ const USAGE = [
   '  routines [--json]',
   '                 every bot with a routine block: its start, what it does, its',
   '                 outcome, the switch it reads as and its failure streak',
+  '  runs [--json]',
+  '                 every run record newest first: when it was dispatched, the',
+  '                 repository, bot, run, exit, duration and cost, read-only',
   '  workflow check [--json]',
   '                 check the workflow files under bots/ with the definition checker,',
   '                 read-only, and print only their lines; --json prints one document',
@@ -168,6 +171,7 @@ const EMPTY_TEACHING = Object.freeze({
   routines: 'A routine is the four-part block in a BOT.md: what it does, when it starts, whether it acts or tells, and when it is done.',
   inbox: 'A bot that needs an answer appears here.',
   status: 'A bot appears here once it has run or its schedule is installed.',
+  runs: 'A run appears here once a bot has run.',
   channels: 'A channel appears here once a chat is linked with bots channel link <channel>.',
 });
 const ROSTER_ROLES = ['owner', 'member'];
@@ -203,6 +207,7 @@ const VERB_SPECS = {
   status: { ids: 0, options: STATUS_OPTIONS },
   activity: { ids: 0, options: ['json'] },
   routines: { ids: 0, options: ['json'] },
+  runs: { ids: 0, options: ['json'] },
   workflow: { ids: 1, options: ['json'] },
   ui: { ids: 0, options: ['ascii', 'bell'] },
 };
@@ -1077,7 +1082,7 @@ async function rememberVerb(rt, parsed, checkoutRoot, resolveEnv) {
     if (list) {
       const read = rt.memory.readMemoryFile(path);
       if (options.json === true) {
-        const entries = read.entries.map(({ index, id, type, date, actor, source, text }) => ({ index, id, type, date, actor, source, text }));
+        const entries = read.entries.map(({ index, id, type, date, actor, source, text, runId }) => ({ index, id, type, date, actor, source, text, ...(runId !== undefined ? { runId } : {}) }));
         const document = {
           version: 1,
           botId: bot ?? null,
@@ -1932,8 +1937,12 @@ async function statusVerb(rt, parsed, checkoutRoot, resolveEnv) {
   if (options.unregister !== undefined) {
     const result = status.unregisterIdentity({ ...input, identity: options.unregister });
     if (!result.ok) return result.reason === 'identity-invalid' ? usageExit(`--unregister takes owner/name: ${options.unregister}`) : indexFailure(result);
-    const { identity, createdFile } = result.value;
-    process.stdout.write(`bots: ${identity} unregistered: its rows are hidden from status; nothing was deleted\n`);
+    const { identity, createdFile, hidden } = result.value;
+    process.stdout.write(
+      hidden === null
+        ? `bots: ${identity} unregistered: its rows are hidden from status; no status index exists yet, so none were counted; nothing was deleted\n`
+        : `bots: ${identity} unregistered: ${hidden} row(s) hidden from status; nothing was deleted\n`,
+    );
     if (createdFile) process.stdout.write('bots: no registered-roots file existed, so this wrote the first one\n');
     return 0;
   }
@@ -1998,6 +2007,48 @@ async function activityVerb(rt, parsed, checkoutRoot, resolveEnv) {
     return 0;
   }
   for (const line of lines) process.stdout.write(`${line}\n`);
+  return 0;
+}
+
+// The run history read is a pure read over the run records, so a bot run may
+// call it and no marker refuses it here.
+async function runsVerb(rt, parsed, checkoutRoot, resolveEnv) {
+  const { options } = parsed;
+  let runHistory;
+  let repoConfig;
+  let stateRootModule;
+  let contract;
+  try {
+    [runHistory, repoConfig, stateRootModule, contract] = await Promise.all([
+      runtimeModule('run-history'),
+      runtimeModule('repo-config'),
+      runtimeModule('state-root'),
+      runtimeModule('contract'),
+    ]);
+  } catch (error) {
+    process.stderr.write(`bots: the run history modules did not load: ${error instanceof Error ? error.message : String(error)}\n`);
+    return rt.runner.EXIT_CODES.runFailure;
+  }
+  const config = repoConfig.readRepoConfig(checkoutRoot);
+  if (!config.ok) {
+    writeRefusal(process.stderr, rt, config, options.json === true);
+    return rt.runner.EXIT_CODES.refused;
+  }
+  // The state root the installed jobs use, resolved under the job's environment like every other verb.
+  const stateRoot = stateRootModule.userStateRoot(config.value, resolveEnv);
+  const history = runHistory.listRunHistory(stateRoot);
+  // A record that did not read is named rather than dropped, so a short list never reads as the whole history.
+  for (const file of history.skipped) process.stderr.write(`bots: ${file} did not read and was left out\n`);
+  if (options.json === true) {
+    process.stdout.write(`${JSON.stringify({ version: contract.PAYLOAD_CONTRACT, runs: history.entries, skipped: history.skipped }, null, 2)}\n`);
+    return 0;
+  }
+  if (history.entries.length === 0) {
+    process.stdout.write('bots: no runs recorded\n');
+    process.stdout.write(`${EMPTY_TEACHING.runs}\n`);
+    return 0;
+  }
+  for (const entry of history.entries) process.stdout.write(`${runHistory.formatRunLine(entry)}\n`);
   return 0;
 }
 
@@ -2313,6 +2364,7 @@ async function main(argv) {
   if (parsed.verb === 'status') return statusVerb(rt, parsed, checkoutRoot, resolveEnv);
   if (parsed.verb === 'activity') return activityVerb(rt, parsed, checkoutRoot, resolveEnv);
   if (parsed.verb === 'routines') return routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv);
+  if (parsed.verb === 'runs') return runsVerb(rt, parsed, checkoutRoot, resolveEnv);
   if (parsed.verb === 'chat') return chatVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv);
 
   if (parsed.verb === 'run') {

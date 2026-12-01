@@ -1,7 +1,7 @@
 ---
 title: "BOT-048 -- Remember appends one line, lists it and forgets it by id"
 description: "This scenario proves that `bots remember` appends one five-field line to the shared file and prints its 1-based index, that `--bot` appends to that bot's file, that `--list` prints every entry with its counts and `--json` prints the seven-key object, that `--forget <entry-id>` removes the one entry with that 8-hex id while the later indices shift down, and that an id naming no entry is refused `memory-entry-unknown` with exit 2."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-048 -- Remember appends one line, lists it and forgets it by id
@@ -144,7 +144,7 @@ Both append lines with their exits, both list outputs, the JSON object with its 
 4. The JSON is a bare array: the writer prints the entries rather than the object. Read the `--json` branch and the seven keys.
 5. The forget removes the wrong entry or takes a number: the verb still reads a position. Read the forget branch and confirm it matches the first entry whose id the SHA-256 of its line gives.
 6. `--forget 1` or `--forget 0000beef` exits 0: the id check is missing. Read the argument check for `^[0-9a-f]{8}$` and then the lookup.
-7. A pipe in the text breaks the line: the reader splits on every delimiter. Read the split and confirm it takes the first four.
+7. A pipe in the text breaks the line: the reader splits on every delimiter. Read the split and confirm it takes the first four fields and reads the last part as a run field only when it is `run:<id>`.
 
 ---
 
@@ -162,7 +162,7 @@ Both append lines with their exits, both list outputs, the JSON object with its 
 | File | Role |
 |---|---|
 | `.skilled/bin/bots.cjs` | Owns the remember verb and its six flags |
-| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/memory.ts` | Owns the five-field form, the list and the forget |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/memory.ts` | Owns the five-field form and the optional run field, the list and the forget |
 | `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts` | Names the memory folder under the identity |
 
 The shared append is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:148]. The bot append is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:149]. The list and its JSON object are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:151]. The forget by id is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-005].
