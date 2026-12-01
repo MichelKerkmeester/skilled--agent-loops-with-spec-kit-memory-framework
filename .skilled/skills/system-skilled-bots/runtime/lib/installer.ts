@@ -52,13 +52,14 @@ import { writeStateAtomic, writeTextAtomic } from '../../../system-deep-loop/run
 import { EXECUTOR_ADAPTER_CAPABILITIES } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
 import { PINNED_OPERATOR_ENV, resolveActor } from './actor.js';
 import { approveDefinition, digestOf } from './approval.js';
+import { WHATSAPP_LISTEN_PORT } from './channel-whatsapp.js';
 import { translateCron } from './cron-translator.js';
 import { parseDefinition } from './definition.js';
 import { DEFAULT_INTAKE_PORT } from './event-intake.js';
 import { findOnPath, HOST_TOOLS } from './host-tools.js';
 import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
 import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
-import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderIntakePlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, stateHomeFromPlist, TUNNEL_NAME_PATTERN } from './plist-render.js';
+import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderIntakePlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, SIGNAL_DAEMON_ADDRESS, stateHomeFromPlist, TUNNEL_NAME_PATTERN } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
 import { drainQueue } from './request-drain.js';
@@ -115,6 +116,15 @@ export const INTAKE_PORT_MIN = 1024;
 
 /** The highest port an installed intake job may bind. */
 export const INTAKE_PORT_MAX = 65535;
+
+/**
+ * The ports the hub's own service jobs bind, each with the job that holds it.
+ * An intake job on one of them would leave whichever starts second restarting every minute.
+ */
+const RESERVED_INTAKE_PORTS: ReadonlyMap<number, string> = new Map([
+  [Number(SIGNAL_DAEMON_ADDRESS.slice(SIGNAL_DAEMON_ADDRESS.lastIndexOf(':') + 1)), 'the Signal daemon'],
+  [WHATSAPP_LISTEN_PORT, 'the WhatsApp listener'],
+]);
 
 /** The channel a `listen:<channel>` id names, or null for any other id. The listener label refuses a channel no listener job runs. */
 export function listenChannel(botId: string): string | null {
@@ -1160,6 +1170,8 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     port = input.port ?? recorded?.port ?? DEFAULT_INTAKE_PORT;
     // A recorded port is data, so it is checked like a typed one.
     if (!Number.isInteger(port) || port < INTAKE_PORT_MIN || port > INTAKE_PORT_MAX) return { ok: false, reason: 'intake-port-invalid', detail: `expected a whole number from ${INTAKE_PORT_MIN} to ${INTAKE_PORT_MAX}, got ${port}; nothing changed` };
+    const reserved = RESERVED_INTAKE_PORTS.get(port);
+    if (reserved !== undefined) return { ok: false, reason: 'intake-port-taken', detail: `port ${port} is held by ${reserved}; pick another with --port; nothing changed` };
     // Two intake jobs on one port would leave the second restarting every minute, so the clash is refused before anything is written.
     const holder = intakePortHolder(pre.stateRoot, pre.identity, input.botId, port);
     if (holder !== null) return { ok: false, reason: 'intake-port-taken', detail: `port ${port} is held by ${holder}; pick another with --port; nothing changed` };

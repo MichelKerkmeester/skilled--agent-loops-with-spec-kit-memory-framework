@@ -706,6 +706,20 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
     if (!again.ok) throw new Error(`${again.reason}: ${again.detail ?? ''}`);
   });
 
+  it('refuses the ports the Signal daemon and the WhatsApp listener bind, writing nothing', () => {
+    const w = intakeInstallWorld();
+    const reserved: Array<[number, string]> = [[8080, 'the Signal daemon'], [8787, 'the WhatsApp listener']];
+    for (const [port, holder] of reserved) {
+      const result = installSchedule({ ...w.input('intake:clickup'), port });
+      expect(result.ok).toBe(false);
+      if (result.ok) throw new Error(`an intake job took the port ${holder} binds`);
+      expect(result.reason).toBe('intake-port-taken');
+      expect(result.detail).toContain(`port ${port} is held by ${holder}`);
+      expect(readInstallRecord(w.stateRoot, IDENTITY, 'intake:clickup')).toBeNull();
+    }
+    expect(w.scheduler.calls).toEqual([]);
+  });
+
   it('refuses an out-of-range port and a port on a job that is not an intake, writing nothing', () => {
     const w = intakeInstallWorld();
     for (const port of [80, 65536, 47900.5]) {
