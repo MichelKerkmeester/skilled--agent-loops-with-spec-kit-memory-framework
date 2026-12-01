@@ -36,7 +36,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** Give skilled bots the human surface and the small records OpenBot has and this runtime lacks, proven by an operator scenario corpus, aligned with its docs, closed by one deep review that leaves no open P0 or P1, researched for improvements, documented in install and user guides, then improved by building the 57 ranked research rows and a guided setup.
+**Objective:** Give skilled bots the human surface and the small records OpenBot has and this runtime lacks, proven by an operator scenario corpus, aligned with its docs, closed by one deep review that leaves no open P0 or P1, researched for improvements, documented in install and user guides, improved by building the 57 ranked research rows and a guided setup, then audited for RAM and CPU with its approved fixes built.
 
 ### Decisions
 
@@ -45,10 +45,10 @@ Frozen choices. Changing one is an amendment.
 | ID | Decision |
 |----|----------|
 | D1 | Only `spec.md` is authored at the parent level; plan, tasks, checklist and decisions live in the phase folders. |
-| D2 | A phase starts only after each phase in its `spec.md` BUILD ORCHESTRATION Waits for cell has passed `validate.sh --strict` and merged. A file two phases write has one owner at a time, in that section's order. |
-| D3 | One owner per shared record fixes its shape, and every other phase reads it. |
+| D2 | A phase starts only once each phase in its BUILD ORCHESTRATION Waits for cell has passed `validate.sh --strict` and merged. A file two phases write has one owner at a time, in that section's order. |
+| D3 | One owner per shared record fixes its shape. Other phases read it. |
 | D4 | The state root stays owner-only: no shared-host 0770 mode, and 011 lands only the minimal `owner`/`members` roster. |
-| D5 | Every MIT or Apache-2.0 lift keeps its notice, and `THIRD_PARTY_NOTICES.md` names each lifted file's source path. |
+| D5 | Every MIT or Apache-2.0 lift keeps its notice, and `THIRD_PARTY_NOTICES.md` names each lift's source path. |
 | D6 | The desktop app, the research skip list and a browser computer per bot stay out of scope. |
 
 <!-- /ANCHOR:directive -->
@@ -81,6 +81,7 @@ phase and binds as if written here.
 | 016 | `016-improvement-research/goal.md` |
 | 017 | `017-user-and-install-guides/goal.md` |
 | 018 | `018-improvements-build/goal.md` |
+| 019 | `019-performance-audit/goal.md` |
 
 **Precedence.** Decisions above outrank child detail. Child detail outranks any
 summary of it. Name a conflict rather than resolving it silently.
@@ -95,7 +96,7 @@ string, not these files.
 ## 3. COMPLETION CRITERIA
 
 - [ ] `for d in "" /018-improvements-build; do bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build$d --recursive --strict; done` prints `RESULT: PASSED` for the parent, every child and every child of 018.
-- [ ] `cd specs/system-skilled-bots/003-openbot-parity-build && ls -d [0-9][0-9][0-9]-*/ | rg -c . && rg -c '^\| [0-9]+ \| `[0-9]{3}-' spec.md && rg -c '^\| [0-9]{3} \| `cli-' spec.md && ls -d 018-*/[0-9][0-9][0-9]-*/ | rg -c .` prints 18 three times, then 19.
+- [ ] `cd specs/system-skilled-bots/003-openbot-parity-build && ls -d [0-9][0-9][0-9]-*/ | rg -c . && rg -c '^\| [0-9]+ \| `[0-9]{3}-' spec.md && rg -c '^\| [0-9]{3} \| `cli-' spec.md && ls -d 018-*/[0-9][0-9][0-9]-*/ | rg -c .` prints 19 three times, then 19.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test` exits 0.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] `rg -l '\| Unmet \|' -g acceptance-criteria.md specs/system-skilled-bots/003-openbot-parity-build | rg -c --include-zero .` prints `0`.
@@ -130,6 +131,7 @@ and findings belong here.
 | 018 parallel build, session 1ed3ca5d | 7 of 19 merged | 003 abbbca6e780, 005 84336640200, 006 34b46ecb852 pushed; Q46-Q49 recorded; Unmet files 12; 004 Z3 brief queued in unit-018-004-z3.md |
 | 018 build 004, 007, 008 merged; 010-013, 018 open | in progress | ea2b1897df2, Unmet 9 |
 | 018 build 018, 009, 010 merged; 011, 012, 013, 014, 019 open | in progress | c794be3a0e7, Unmet 6 |
+| Performance audit phase added, operator decision Q054 of 2026-12-01 | Done | `019-performance-audit` joins the binding table as a phase parent with three children, criterion 2 now prints 19 three times and then 19, and the objective names the RAM and CPU audit and its approved fixes. `goal.cjs packet` prints `packet_durable_chars=3998` and `packet_budget=ok`. The operator resends the session goal from the new chat slice |
 
 **Binding-row count.** It counts the numbered phase folders of the parent.
 
@@ -148,4 +150,6 @@ find specs/system-skilled-bots/003-openbot-parity-build -mindepth 1 -maxdepth 1 
 | Budget cuts for the phase add | The slice stood at 3991 of 4000 characters. To fit the new binding row, the objective clause and criterion 7, each binding Phase cell now holds the three-digit number its target already carries, criterion 3 drops its trailing gloss, criterion 6 reads `findingsBySeverity` once and D1 to D4 lose filler words with every choice kept. No criterion was removed. Phase-add asks that unrelated rows stay as they are, and the label cut is the one exception, made because no other cut in the budget order freed enough characters |
 | Three criteria replaced, none left unchecked | 015's `0 0` registry check stays in the goals of 015, 016 and 017. 016's iteration and verdict checks stay in 016's goal. 017's thirteen rows are read by criterion 5. The cut order allows removing parent text that restates a child's goal, and these three did |
 | Criterion 2 ends in `19`, and the objective names a guided setup | Q040 added `017-architecture-map` and Q041 the two setup children to 018. 016's fourth child (Q042) is not a top-level phase, so the first three counts stay `18` |
+| Budget cuts for the 019 add | The new binding row and objective clause took the slice to 4,026 characters. By the cut order, D2 drops the word `spec.md` before BUILD ORCHESTRATION, D3 splits into two short sentences and D5 reads "each lift's source path", and the objective drops one "then". No choice changed and no criterion was removed |
+| Criterion 1 does not list 019 | A recursive run stops at direct children, as the 016 row above records. 019's own goal criterion 1 runs its recursive strict validation, and criterion 5 here fails while any 019 acceptance file holds an `Unmet` row |
 <!-- /ANCHOR:log -->

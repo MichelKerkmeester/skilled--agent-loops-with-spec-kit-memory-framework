@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/019-performance-audit",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/019-performance-audit",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build",
+  "children_ids": [
+    "system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit",
+    "system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis",
+    "system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "performance audit",
+      "phase 19 performance audit",
+      "ram and cpu audit",
+      "skilled bots performance",
+      "performance audit goal",
+      "packet goal",
+      "durable directive",
+      "goal binding"
+    ],
+    "key_topics": [
+      "performance",
+      "audit",
+      "phase",
+      "ram",
+      "cpu",
+      "skilled",
+      "bots",
+      "goal",
+      "packet",
+      "durable",
+      "directive",
+      "binding"
+    ],
+    "importance_tier": "important",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "001-measure-and-audit/goal.md",
+      "002-synthesis/goal.md",
+      "003-improvements-build/goal.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement No",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose One",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. DURABLE DIRECTIVE",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "2. BINDING",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "3. COMPLETION CRITERIA",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "No phase has measured how much memory and CPU skilled bots spends",
+    "created_at": "2026-12-01T13:38:55Z",
+    "last_save_at": "2026-12-01T14:20:58.748Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:05cbcda72eb2cb57e52f15019828a63e80c16f90d266c016a17e98112e2488e8",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "25c6ed6019eeecf878af9c1197d37faafe13289770683b7e43f1439f1ac3a41e"
+    },
+    "last_active_at": null
+  }
+}
