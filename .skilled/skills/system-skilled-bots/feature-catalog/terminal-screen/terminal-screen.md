@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # Terminal screen
@@ -58,7 +58,7 @@ A read has a 10-second deadline and is killed at it. An answer has a 30-second d
 
 The screen draws in a terminal of at least 24 columns and 8 rows. Below either bound the frame draws one line, `Too small · Ctrl+D exit`, and nothing else, and the too-small context binds `Ctrl+D` alone. `Ctrl+C` is unbound there.
 
-At 120 columns or wider the list draws beside a 47-column detail column and a `│` rule. Below 120 columns the list takes the whole width. The overlay and the palette are capped at the body's height, so neither draws past it.
+At 120 columns or wider the list draws beside a 47-column detail column and a `│` rule. Below 120 columns the list takes the whole width. The overlay and the palette are capped at the body's height, so neither draws past it. A panel too short to hold the confirm line under its entries gives the line the whole view, the body and the two rows under it, so the command the next key sends is read whole.
 
 A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the binary cannot parse exits 2 and a signal exits 128 plus its number.
 
@@ -79,7 +79,7 @@ A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the bi
 | `.skilled/crates/bots-tui/src/keys.rs` | Shared | The key table, its seven contexts and the label each row draws |
 | `.skilled/crates/bots-tui/src/theme.rs` | Shared | The System and Mono palettes and the glyph table |
 | `.skilled/crates/bots-tui/src/model.rs` | Shared | The four payload shapes and the chat transcript |
-| `.skilled/crates/bots-tui/src/cli.rs` | Shared | Runs the bots verbs as child processes, the two chat calls included |
+| `.skilled/crates/bots-tui/src/cli.rs` | Shared | Runs the bots verbs as child processes, the three chat calls included |
 | `.skilled/crates/bots-tui/src/data.rs` | Shared | The read worker and the chat worker with the job queues they drain |
 | `.skilled/crates/bots-tui/src/event.rs` | Shared | The terminal events and the clock |
 | `.skilled/crates/bots-tui/src/terminal.rs` | Shared | The terminal guard and the signal handling |

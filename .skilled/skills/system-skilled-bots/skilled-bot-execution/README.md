@@ -1,7 +1,7 @@
 ---
 title: "skilled-bot-execution"
 description: "Run mode of system-skilled-bots: run, queue, drain or answer a bot, chat, link a channel and write memory or a skill proposal."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # skilled-bot-execution
@@ -36,7 +36,7 @@ bots drain --repo <path>
 bots answer <item-id> <text> --repo <path>
 bots remember <fact> [--bot <id>] [--type <type>] --repo <path>
 bots skill propose <run-id> [--name <skill-name>] --repo <path>
-bots chat <id> [--message <text> | --transcript [--json]] [--conversation <name>] --repo <path>
+bots chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>] --repo <path>
 bots channel <action> --repo <path>
 ```
 

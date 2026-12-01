@@ -76,11 +76,48 @@ pub fn status_text(overlay: &Overlay) -> String {
     field("status", &value)
 }
 
-/// The typed line as the panel draws it, with its tail kept when the line is wider than the panel.
-pub fn answer_value(buffer: &str, width: usize) -> String {
+/// The typed line as the panel draws it, with the caret's display column inside that value.
+///
+/// The value starts with the panel's `> ` mark, so a drawn column counts from the value's first
+/// column rather than from the line's. A line wider than the panel keeps the caret in view: the
+/// text before the caret keeps its tail and the text after it keeps its head, so an edit in the
+/// middle of a long answer stays visible.
+pub fn answer_value(buffer: &str, caret: usize, width: usize) -> (String, usize) {
     let text = theme::printable(buffer);
     let budget = width.saturating_sub(LABEL_WIDTH + 2);
-    format!("> {}", tail_within(&text, budget))
+    let total = text.chars().count();
+    let caret = caret.min(total);
+    if UnicodeWidthStr::width(text.as_str()) <= budget {
+        let before: String = text.chars().take(caret).collect();
+        let column = 2 + UnicodeWidthStr::width(before.as_str());
+        return (format!("> {text}"), column);
+    }
+    if caret == total {
+        let tail = tail_within(&text, budget);
+        let column = 2 + UnicodeWidthStr::width(tail.as_str());
+        return (format!("> {tail}"), column);
+    }
+    let before: String = text.chars().take(caret).collect();
+    let tail = tail_within(&before, budget.saturating_sub(1));
+    let kept = UnicodeWidthStr::width(tail.as_str());
+    let after: String = text.chars().skip(caret).collect();
+    let rest = head_within(&after, budget.saturating_sub(kept));
+    (format!("> {tail}{rest}"), 2 + kept)
+}
+
+/// The head of a line that fits a display width, so the text after the caret stops at the edge.
+fn head_within(text: &str, width: usize) -> String {
+    let mut kept = String::new();
+    let mut used: usize = 0;
+    for c in text.chars() {
+        let step = UnicodeWidthChar::width(c).unwrap_or(0);
+        if used.saturating_add(step) > width {
+            break;
+        }
+        kept.push(c);
+        used += step;
+    }
+    kept
 }
 
 /// The tail of a line that fits a display width, so the end of a long line stays in view.
@@ -196,7 +233,8 @@ fn content_rows(
     // The typed line is the last content line, so the cursor and the typing scroll both land on it.
     if overlay.phase == Phase::Typing || !overlay.buffer.is_empty() {
         lines.push(String::new());
-        lines.push(field("answer", &answer_value(&overlay.buffer, width)));
+        let (value, _) = answer_value(&overlay.buffer, overlay.caret, width);
+        lines.push(field("answer", &value));
     }
     (lines, rows)
 }
@@ -310,22 +348,18 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
         Rect::new(inner.x, inner.y.saturating_add(rows), inner.width, 1),
     );
     if overlay.phase == Phase::Typing {
-        // The cursor sits on the cell after the typed line, so the operator sees where typing lands.
+        // The cursor sits on the caret's cell, so the operator sees where typing lands.
         let index = layout.lines.len().saturating_sub(1);
         if index >= top && index < top.saturating_add(room) {
-            if let Some(line) = layout.lines.get(index) {
-                let drawn = panes::clip(line, width, theme.ascii);
-                let used =
-                    u16::try_from(UnicodeWidthStr::width(drawn.as_str())).unwrap_or(u16::MAX);
-                let x = inner.x.saturating_add(used);
-                let y = inner
-                    .y
-                    .saturating_add(u16::try_from(index - top).unwrap_or(u16::MAX));
-                if x < inner.x.saturating_add(inner.width)
-                    && y < inner.y.saturating_add(inner.height)
-                {
-                    frame.set_cursor_position((x, y));
-                }
+            let (_, column) = answer_value(&overlay.buffer, overlay.caret, width);
+            let x = inner
+                .x
+                .saturating_add(u16::try_from(LABEL_WIDTH + column).unwrap_or(u16::MAX));
+            let y = inner
+                .y
+                .saturating_add(u16::try_from(index - top).unwrap_or(u16::MAX));
+            if x < inner.x.saturating_add(inner.width) && y < inner.y.saturating_add(inner.height) {
+                frame.set_cursor_position((x, y));
             }
         }
     }
@@ -391,6 +425,7 @@ mod tests {
                 item,
                 phase,
                 buffer: buffer.to_string(),
+                caret: buffer.chars().count(),
                 rerun: None,
             }),
             ..State::default()
@@ -537,6 +572,8 @@ mod tests {
                 let line = match row.line {
                     FooterLine::One => &drawn[22],
                     FooterLine::Two => &drawn[23],
+                    // A help row is listed in the help panel alone, so no footer line draws it.
+                    FooterLine::Help => continue,
                 };
                 assert!(
                     line.contains(row.label),
@@ -736,6 +773,18 @@ mod tests {
             "{}",
             drawn[12]
         );
+    }
+
+    /// A caret inside a line wider than the panel keeps its own column inside the drawn value.
+    #[test]
+    fn answer_value_keeps_the_caret_in_view() {
+        let text = "0123456789".repeat(20);
+        let (value, column) = answer_value(&text, 10, 60);
+        assert!(
+            column < UnicodeWidthStr::width(value.as_str()),
+            "the column {column} is outside {value:?}"
+        );
+        assert!(value.contains("0123456789"), "{value:?}");
     }
 
     /// A body shorter than the panel keeps the head line and the status line.

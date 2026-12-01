@@ -270,6 +270,29 @@ pub struct Transcript {
     pub messages: Vec<Message>,
 }
 
+/// One bot's conversations, as `chat --list --json` prints them.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct ConversationList {
+    /// The payload contract major.
+    #[serde(default = "contract_one")]
+    pub version: u32,
+    /// The bot the conversations belong to.
+    pub bot_id: String,
+    /// The conversations, newest first.
+    pub conversations: Vec<ConversationSummary>,
+}
+
+/// One conversation of a bot: its name and the time of its newest message.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct ConversationSummary {
+    /// The conversation's name, which is the id `chat` reads it by.
+    pub conversation_id: String,
+    /// When the conversation's newest message was appended, ISO 8601 UTC.
+    pub last_message_at: String,
+}
+
 /// One message of a conversation.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 #[serde(default, rename_all = "camelCase")]

@@ -21,8 +21,9 @@ use crate::model::{
 };
 use crate::state::{
     activity_key, chat_bots, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
-    chat_unanswered, chat_window, chat_window_rows, elapsed_label, wrap_draft, ActivityKey, BotId,
-    ChatLine, ChatMode, EpochMs, Outcome, PaneState, State, Tab,
+    chat_draft_width, chat_unanswered, chat_window, chat_window_rows, draft_caret, elapsed_label,
+    picker_highlighted_row, picker_rows, wrap_draft, ActivityKey, BotId, ChatLine, ChatMode,
+    EpochMs, Outcome, PaneState, PickerRow, State, Tab,
 };
 use crate::theme::{marker, printable, state_color, Theme};
 use crate::view::{banner, header, window_start};
@@ -101,6 +102,9 @@ const INBOX_EMPTY_LINES: [&str; 2] = [
     "  A bot that needs an answer appears here.",
 ];
 
+/// The title the three list panes draw while the repository holds no bot.
+const FIRST_RUN_TITLE: &str = "First run \u{b7} no bot in this repository yet";
+
 /// The line a pane draws under a failed read, so the reader knows why the list is empty.
 const ERROR_NOTE: &str = "  No rows yet. The last read failed.";
 
@@ -133,9 +137,11 @@ struct Body {
 struct Composer {
     /// The rule above the composer, titled with the bot id, drawn only in a tall body.
     top: Option<Line<'static>>,
-    /// The composer's own rows, the last of which carries the caret.
+    /// The composer's own rows.
     lines: Vec<Line<'static>>,
-    /// The column the caret sits at on the last row, one cell after the last draft character.
+    /// The row of the composer's own rows the caret sits on, 0 at the first.
+    caret_row: usize,
+    /// The column the caret sits at on its row, one cell per display cell before it.
     caret: usize,
     /// The rule below the composer, drawn only in a tall body.
     bottom: Option<Line<'static>>,
@@ -314,7 +320,7 @@ fn geometry(area: Rect) -> Geometry {
 /// Draws one pane body and returns the number of list lines it built.
 ///
 /// The composer keeps the body's last row at every height, so the rows above it give way to it.
-/// A caret names the cell the terminal cursor sits on, which is the end of the composer's last row.
+/// A caret names the cell the terminal cursor sits on, inside the composer's own rows.
 fn paint(
     frame: &mut Frame,
     area: Rect,
@@ -382,6 +388,7 @@ fn paint(
         let Composer {
             top,
             lines,
+            caret_row,
             caret: column,
             bottom,
         } = composer;
@@ -404,12 +411,13 @@ fn paint(
             );
         }
         // A caret with no cell of its own stays hidden, so it never lands on another pane's row.
-        if caret && composer_row < area.y.saturating_add(area.height) {
+        let caret_row = first.saturating_add(u16::try_from(caret_row).unwrap_or(u16::MAX));
+        if caret && caret_row < area.y.saturating_add(area.height) {
             let x = area
                 .x
                 .saturating_add(u16::try_from(column).unwrap_or(u16::MAX));
             if x < area.x.saturating_add(g.list.width) {
-                frame.set_cursor_position((x, composer_row));
+                frame.set_cursor_position((x, caret_row));
             }
         }
     }
@@ -460,12 +468,51 @@ fn stale_title(state: &State, pane: &Pane, last_ok_at: Option<EpochMs>) -> Strin
     }
 }
 
+/// A pane title with the tab's filter appended, so a narrowed list says why it is short.
+fn filtered_title(title: &str, filter: &str) -> String {
+    if filter.is_empty() {
+        title.to_string()
+    } else {
+        format!("{title} \u{b7} filter {}", printable(filter))
+    }
+}
+
+/// The body a pane draws when its tab's filter hides every row of a payload that landed.
+fn filter_miss_body(theme: &Theme, area: Rect, title: &str, filter: &str) -> Body {
+    let g = geometry(area);
+    let line = format!("  Nothing matches {}.", printable(filter));
+    // The detail column is the one an empty list draws, so the widened body keeps its shape.
+    let detail = vec![
+        Line::from(clip("Detail", DETAIL_WIDTH, theme.ascii)),
+        Line::from(""),
+        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, theme.ascii)),
+    ];
+    Body {
+        title: Line::from(clip(title, g.width, theme.ascii)),
+        lines: vec![Line::from(clip(&line, g.width, theme.ascii))],
+        detail,
+    }
+}
+
+/// Whether the screen draws the first-run page: a status read has landed and it names no bot.
+pub fn first_run(state: &State) -> bool {
+    state.status.last_ok_at.is_some() && !state.status.rows.rows.iter().any(|row| row.kind == "bot")
+}
+
 /// Draws the active tab's pane into the body and returns the list lines it built.
 pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) -> usize {
+    // The three list panes draw the filtered lists, so a row the filter hides never draws beside a
+    // selection that walked past it.
+    let shown = crate::state::filtered_view(state);
+    // A repository with no bot has no list to draw, so the three list panes show what is missing.
+    let check = first_run(state);
     let (body, composer) = match state.active_tab {
-        Tab::Activity => (activity_pane(state, theme, area), None),
-        Tab::Inbox => (inbox_pane(state, theme, area), None),
-        Tab::Routines => (routines_pane(state, theme, area), None),
+        Tab::Activity if check => (first_run_body(state, theme, area), None),
+        Tab::Activity => (activity_pane(&shown, theme, area), None),
+        Tab::Inbox if check => (first_run_body(state, theme, area), None),
+        Tab::Inbox => (inbox_pane(&shown, theme, area), None),
+        Tab::Routines if check => (first_run_body(state, theme, area), None),
+        Tab::Routines => (routines_pane(&shown, theme, area), None),
         Tab::Chat => chat_pane(state, theme, area),
     };
     // The caret marks where typing lands, so an open overlay or palette keeps it hidden.
@@ -491,29 +538,31 @@ fn activity_pane(state: &State, theme: &Theme, area: Rect) -> Body {
     let pane = ACTIVITY;
     let kept = kept_groups(state);
     let rows: usize = kept.iter().map(|group| group.rows.len()).sum();
-    let title = format!(
-        "{} \u{b7} {} \u{b7} {}",
-        pane.name,
-        count(kept.len(), "group", "groups"),
-        count(rows, "row", "rows")
+    let filter = crate::state::tab_filter(state, Tab::Activity);
+    let title = filtered_title(
+        &format!(
+            "{} \u{b7} {} \u{b7} {}",
+            pane.name,
+            count(kept.len(), "group", "groups"),
+            count(rows, "row", "rows")
+        ),
+        filter,
     );
+    let stale = filtered_title(
+        &stale_title(state, &pane, state.activity.last_ok_at),
+        filter,
+    );
+    // A filter that keeps no row says so, so a narrowed list never reads as an empty payload.
+    let miss = !filter.is_empty() && rows == 0;
     match state.activity.pane_state() {
         PaneState::Loading => loading_body(theme, area, &pane),
         PaneState::Error => error_body(theme, area, &pane, state.activity.error.as_deref()),
+        PaneState::Empty if miss => filter_miss_body(theme, area, &title, filter),
         PaneState::Empty => activity_empty_body(theme, area, pane.name),
         PaneState::Rows => activity_body(state, theme, area, &title, &kept),
-        PaneState::Stale if rows == 0 => activity_empty_body(
-            theme,
-            area,
-            &stale_title(state, &pane, state.activity.last_ok_at),
-        ),
-        PaneState::Stale => activity_body(
-            state,
-            theme,
-            area,
-            &stale_title(state, &pane, state.activity.last_ok_at),
-            &kept,
-        ),
+        PaneState::Stale if miss => filter_miss_body(theme, area, &stale, filter),
+        PaneState::Stale if rows == 0 => activity_empty_body(theme, area, &stale),
+        PaneState::Stale => activity_body(state, theme, area, &stale, &kept),
     }
 }
 
@@ -531,6 +580,41 @@ fn activity_empty_body(theme: &Theme, area: Rect, title: &str) -> Body {
     ];
     Body {
         title: Line::from(clip(title, g.width, theme.ascii)),
+        lines,
+        detail,
+    }
+}
+
+/// The body the three list panes draw while no bot is installed, naming what answered and what
+/// is still missing.
+fn first_run_body(state: &State, theme: &Theme, area: Rect) -> Body {
+    let g = geometry(area);
+    let ok = theme.marker(&RunState::Done);
+    let miss = theme.marker(&RunState::Failed);
+    // A missing index is the one gap the reader can close before the first bot exists.
+    let index = match state.status.rows.built_at {
+        Some(_) => format!("  {ok} status index   built"),
+        None => format!("  {miss} status index   not built yet: bots status --rebuild builds it"),
+    };
+    let text = [
+        String::new(),
+        format!("  {ok} bots CLI       answered the status read"),
+        index,
+        format!("  {miss} bot            none installed: /bots:create writes the first one"),
+        String::new(),
+        "  The tabs fill in once a bot is installed.".to_string(),
+    ];
+    let lines = text
+        .iter()
+        .map(|line| Line::from(clip(line, g.width, theme.ascii)))
+        .collect();
+    let detail = vec![
+        Line::from(clip("Detail", DETAIL_WIDTH, theme.ascii)),
+        Line::from(""),
+        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, theme.ascii)),
+    ];
+    Body {
+        title: Line::from(clip(FIRST_RUN_TITLE, g.width, theme.ascii)),
         lines,
         detail,
     }
@@ -776,23 +860,23 @@ fn inbox_pane(state: &State, theme: &Theme, area: Rect) -> Body {
         .iter()
         .filter(|item| item.state == ItemState::Expired)
         .count();
-    let title = format!("{} \u{b7} {open} open \u{b7} {expired} expired", pane.name);
+    let filter = crate::state::tab_filter(state, Tab::Inbox);
+    let title = filtered_title(
+        &format!("{} \u{b7} {open} open \u{b7} {expired} expired", pane.name),
+        filter,
+    );
+    let stale = filtered_title(&stale_title(state, &pane, state.inbox.last_ok_at), filter);
+    // A filter that keeps no item says so, so a narrowed list never reads as an empty payload.
+    let miss = !filter.is_empty() && items.is_empty();
     match state.inbox.pane_state() {
         PaneState::Loading => loading_body(theme, area, &pane),
         PaneState::Error => error_body(theme, area, &pane, state.inbox.error.as_deref()),
+        PaneState::Empty if miss => filter_miss_body(theme, area, &title, filter),
         PaneState::Empty => inbox_empty_body(theme, area, pane.name),
         PaneState::Rows => inbox_body(state, theme, area, &title),
-        PaneState::Stale if items.is_empty() => inbox_empty_body(
-            theme,
-            area,
-            &stale_title(state, &pane, state.inbox.last_ok_at),
-        ),
-        PaneState::Stale => inbox_body(
-            state,
-            theme,
-            area,
-            &stale_title(state, &pane, state.inbox.last_ok_at),
-        ),
+        PaneState::Stale if miss => filter_miss_body(theme, area, &stale, filter),
+        PaneState::Stale if items.is_empty() => inbox_empty_body(theme, area, &stale),
+        PaneState::Stale => inbox_body(state, theme, area, &stale),
     }
 }
 
@@ -1067,27 +1151,30 @@ fn routines_detail(routine: &Routine, width: usize, ascii: bool) -> Vec<Line<'st
 fn routines_pane(state: &State, theme: &Theme, area: Rect) -> Body {
     let pane = ROUTINES;
     let routines = &state.routines.rows;
-    let title = format!(
-        "{} \u{b7} {}",
-        pane.name,
-        count(routines.len(), "routine", "routines")
+    let filter = crate::state::tab_filter(state, Tab::Routines);
+    let title = filtered_title(
+        &format!(
+            "{} \u{b7} {}",
+            pane.name,
+            count(routines.len(), "routine", "routines")
+        ),
+        filter,
     );
+    let stale = filtered_title(
+        &stale_title(state, &pane, state.routines.last_ok_at),
+        filter,
+    );
+    // A filter that keeps no routine says so, so a narrowed list never reads as an empty payload.
+    let miss = !filter.is_empty() && routines.is_empty();
     match state.routines.pane_state() {
         PaneState::Loading => loading_body(theme, area, &pane),
         PaneState::Error => error_body(theme, area, &pane, state.routines.error.as_deref()),
+        PaneState::Empty if miss => filter_miss_body(theme, area, &title, filter),
         PaneState::Empty => routines_empty_body(theme, area, pane.name),
         PaneState::Rows => routines_body(state, theme, area, &title),
-        PaneState::Stale if routines.is_empty() => routines_empty_body(
-            theme,
-            area,
-            &stale_title(state, &pane, state.routines.last_ok_at),
-        ),
-        PaneState::Stale => routines_body(
-            state,
-            theme,
-            area,
-            &stale_title(state, &pane, state.routines.last_ok_at),
-        ),
+        PaneState::Stale if miss => filter_miss_body(theme, area, &stale, filter),
+        PaneState::Stale if routines.is_empty() => routines_empty_body(theme, area, &stale),
+        PaneState::Stale => routines_body(state, theme, area, &stale),
     }
 }
 
@@ -1246,26 +1333,56 @@ fn chat_picker_row(theme: &Theme, bot: &BotId, marked: bool, width: usize) -> Li
     Line::from(clip(&format!("  {name}"), width, theme.ascii))
 }
 
-/// The row a body of one row gives the picker: the highlighted bot's own row, so the bot Enter
-/// picks is the bot on screen.
-fn chat_picker_row_title(state: &State, theme: &Theme, width: usize) -> Line<'static> {
-    let bots = chat_bots(state);
-    let Some(first) = bots.first() else {
-        return Line::from(clip(CHAT_NO_BOTS, width, theme.ascii));
-    };
-    let selected = state
-        .chat_view
-        .picker_selected
-        .as_ref()
-        .filter(|selected| bots.contains(*selected))
-        .unwrap_or(first);
-    chat_picker_row(theme, selected, true, width)
+/// One conversation row of the picker: the name indented under its bot, with the focus mark and
+/// the reverse video a marked bot row uses when the row is the highlighted one.
+fn chat_picker_conversation_row(
+    theme: &Theme,
+    conversation: &str,
+    marked: bool,
+    width: usize,
+) -> Line<'static> {
+    let name = printable(conversation);
+    if marked {
+        // The same mark and reverse video as a bot row, so a row reads the same whichever kind it is.
+        return clip_spans(
+            vec![Span::styled(
+                format!("  {} {name}", theme.focus_mark()),
+                Style::default().add_modifier(Modifier::REVERSED),
+            )],
+            width,
+            theme.ascii,
+        );
+    }
+    Line::from(clip(&format!("    {name}"), width, theme.ascii))
 }
 
-/// The picker's bot lines and the note under them, with the selected row marked.
+/// One row of the picker, drawn as its kind and marked when it is the highlighted row.
+fn chat_picker_line(theme: &Theme, row: &PickerRow, marked: bool, width: usize) -> Line<'static> {
+    match row {
+        PickerRow::Bot(bot) => chat_picker_row(theme, bot, marked, width),
+        PickerRow::Conversation(_, conversation) => {
+            chat_picker_conversation_row(theme, conversation, marked, width)
+        }
+    }
+}
+
+/// The row a body of one row gives the picker: the highlighted row, so the conversation Enter picks
+/// is the conversation on screen.
+fn chat_picker_row_title(state: &State, theme: &Theme, width: usize) -> Line<'static> {
+    let rows = picker_rows(state);
+    let Some(first) = rows.first() else {
+        return Line::from(clip(CHAT_NO_BOTS, width, theme.ascii));
+    };
+    let row = picker_highlighted_row(state)
+        .filter(|highlighted| rows.contains(highlighted))
+        .unwrap_or_else(|| first.clone());
+    chat_picker_line(theme, &row, true, width)
+}
+
+/// The picker's rows and the note under them, with the highlighted row marked.
 ///
-/// Only the window that holds the highlighted bot is built, so a list longer than the body keeps
-/// the selection on screen and costs the same as a short one.
+/// Only the window that holds the highlighted row is built, so a list longer than the body keeps
+/// the highlight on screen and costs the same as a short one.
 fn chat_picker_lines(
     state: &State,
     theme: &Theme,
@@ -1273,28 +1390,24 @@ fn chat_picker_lines(
     list_rows: usize,
 ) -> Vec<Line<'static>> {
     let ascii = theme.ascii;
-    let bots = chat_bots(state);
-    if bots.is_empty() {
+    let rows = picker_rows(state);
+    if rows.is_empty() {
         return vec![Line::from(clip(CHAT_NO_BOTS, width, ascii))];
     }
-    // The blank row and the note take two rows, so a body that short draws bot rows alone.
+    // The blank row and the note take two rows, so a body that short draws the rows alone.
     let (visible, note) = if list_rows >= 3 {
         (list_rows - 2, true)
     } else {
         (list_rows, false)
     };
-    let selected = state
-        .chat_view
-        .picker_selected
-        .as_ref()
-        .and_then(|selected| bots.iter().position(|bot| bot == selected))
+    let selected = picker_highlighted_row(state)
+        .and_then(|highlighted| rows.iter().position(|row| row == &highlighted))
         .unwrap_or(0);
     let start = window_start(selected, 0, visible);
-    let end = start.saturating_add(visible).min(bots.len());
+    let end = start.saturating_add(visible).min(rows.len());
     let mut lines: Vec<Line<'static>> = Vec::new();
-    for bot in bots.iter().take(end).skip(start) {
-        let marked = state.chat_view.picker_selected.as_ref() == Some(bot);
-        lines.push(chat_picker_row(theme, bot, marked, width));
+    for (position, row) in rows.iter().enumerate().take(end).skip(start) {
+        lines.push(chat_picker_line(theme, row, position == selected, width));
     }
     if note {
         lines.push(Line::from(""));
@@ -1448,12 +1561,12 @@ fn chat_hint(state: &State, theme: &Theme) -> Option<Span<'static>> {
     ))
 }
 
-/// The composer's rows and the column its caret sits at on the last of them.
+/// The composer's rows and the row and column its caret sits at.
 ///
-/// A framed composer draws the draft's last rows, each row after the first starting with two
-/// spaces so the prompt's own two columns stay clear. A bare composer draws one row. An empty
-/// draft in typing mode draws the hint after the prompt, and the caret stays on the hint's first
-/// cell.
+/// A framed composer draws the draft's rows around the caret, each row after the first starting
+/// with two spaces so the prompt's own two columns stay clear. A bare composer draws one row, the
+/// caret's, with the count of rows it does not draw. An empty draft in typing mode draws the hint
+/// after the prompt, and the caret stays on the hint's first cell.
 fn chat_composer(
     state: &State,
     theme: &Theme,
@@ -1462,7 +1575,7 @@ fn chat_composer(
     framed: bool,
     rows: &[String],
     drawn: usize,
-) -> (Vec<Line<'static>>, usize) {
+) -> (Vec<Line<'static>>, (usize, usize)) {
     let ascii = theme.ascii;
     let prefix = if framed {
         "> ".to_string()
@@ -1472,24 +1585,30 @@ fn chat_composer(
     if state.chat_view.mode != ChatMode::Typing {
         let line = Line::from(clip(&format!("{prefix}(Enter to type)"), width, ascii));
         let caret = line.width();
-        return (vec![line], caret);
+        return (vec![line], (0, caret));
     }
     let hint = chat_hint(state, theme);
     if !framed {
         return chat_bare_composer(state, theme, &prefix, width, hint);
     }
-    let start = rows.len().saturating_sub(drawn);
+    let start = draft_start(state, rows, drawn);
     let mut lines: Vec<Line<'static>> = rows
         .iter()
         .enumerate()
         .skip(start)
+        .take(drawn)
         .map(|(index, row)| {
             let lead = if index == 0 { "> " } else { "  " };
             Line::from(clip(&format!("{lead}{}", printable(row)), width, ascii))
         })
         .collect();
+    let (caret_row, column) = draft_caret(
+        &state.chat_view.draft,
+        chat_draft_width(state),
+        state.chat_view.caret,
+    );
     // The caret is read before the hint joins the row, so it stays on the hint's first cell.
-    let caret = lines.last().map_or(0, Line::width);
+    let caret = (caret_row.saturating_sub(start), 2 + column);
     if let Some(hint) = hint {
         if let Some(first) = lines.first_mut() {
             let mut spans = std::mem::take(&mut first.spans);
@@ -1500,8 +1619,21 @@ fn chat_composer(
     (lines, caret)
 }
 
-/// The bare composer row and its caret: the prompt, the draft's last row and the count of rows
-/// it does not draw.
+/// The first draft row the framed composer draws, so the caret's row is the last one the window
+/// shows and the rows around it are left for the two rules' counts.
+fn draft_start(state: &State, rows: &[String], drawn: usize) -> usize {
+    let (caret_row, _) = draft_caret(
+        &state.chat_view.draft,
+        chat_draft_width(state),
+        state.chat_view.caret,
+    );
+    (caret_row + 1)
+        .saturating_sub(drawn)
+        .min(rows.len().saturating_sub(drawn))
+}
+
+/// The bare composer row and its caret: the prompt, the draft row the caret sits on and the count
+/// of rows it does not draw.
 ///
 /// The count keeps the row's last four columns, so a draft that wraps is measured inside what is
 /// left and a draft that fits draws as it always has.
@@ -1511,25 +1643,30 @@ fn chat_bare_composer(
     prefix: &str,
     width: usize,
     hint: Option<Span<'static>>,
-) -> (Vec<Line<'static>>, usize) {
+) -> (Vec<Line<'static>>, (usize, usize)) {
     let ascii = theme.ascii;
     let lead = UnicodeWidthStr::width(prefix);
     let room = width.saturating_sub(lead);
     if wrap_draft(&state.chat_view.draft, room).len() <= 1 {
         let body = tail(&printable(&state.chat_view.draft), room);
-        let caret = lead + UnicodeWidthStr::width(body.as_str());
+        let (_, column) = draft_caret(&state.chat_view.draft, room, state.chat_view.caret);
+        let caret = lead + column;
         let text = format!("{prefix}{body}");
         let line = match hint {
             Some(hint) => clip_spans(vec![Span::raw(text), hint], width, ascii),
             None => Line::from(clip(&text, width, ascii)),
         };
-        return (vec![line], caret);
+        return (vec![line], (0, caret));
     }
-    let kept = wrap_draft(&state.chat_view.draft, room.saturating_sub(4).max(1));
+    let room = room.saturating_sub(4).max(1);
+    let kept = wrap_draft(&state.chat_view.draft, room);
     let hidden = kept.len().saturating_sub(1);
-    let last = kept.last().map_or(String::new(), |row| printable(row));
-    let caret = lead + UnicodeWidthStr::width(last.as_str());
-    let mut text = format!("{prefix}{last}");
+    let (caret_row, column) = draft_caret(&state.chat_view.draft, room, state.chat_view.caret);
+    let drawn = kept
+        .get(caret_row)
+        .map_or(String::new(), |row| printable(row));
+    let caret = lead + column;
+    let mut text = format!("{prefix}{drawn}");
     let field = format!("+{hidden}");
     let field_width = UnicodeWidthStr::width(field.as_str());
     let used = UnicodeWidthStr::width(text.as_str());
@@ -1541,15 +1678,17 @@ fn chat_bare_composer(
         text.push_str(&" ".repeat(4 - field_width));
     }
     text.push_str(&field);
-    (vec![Line::from(clip(&text, width, ascii))], caret)
+    (vec![Line::from(clip(&text, width, ascii))], (0, caret))
 }
 
 /// One full-width rule, titled with the bot id on the composer's top rule and ending with the
-/// count of draft rows the composer does not draw.
+/// count of draft rows the composer does not draw, above it on the top rule and below it on the
+/// bottom one.
 fn chat_rule(
     theme: &Theme,
     title: Option<&str>,
     hidden: Option<usize>,
+    down: bool,
     width: usize,
     color: Color,
 ) -> Line<'static> {
@@ -1562,7 +1701,12 @@ fn chat_rule(
         text.push_str(title);
         text.push(' ');
     }
-    let arrow = if theme.ascii { "^" } else { "\u{2191}" };
+    let (up_glyph, down_glyph) = if theme.ascii {
+        ("^", "v")
+    } else {
+        ("\u{2191}", "\u{2193}")
+    };
+    let arrow = if down { down_glyph } else { up_glyph };
     let tail = match hidden {
         Some(n) => format!(" {arrow}{n} {glyph}"),
         None => String::new(),
@@ -1592,28 +1736,39 @@ fn chat_composer_block(
     };
     let rows = chat_draft_rows(state);
     let drawn = chat_draft_drawn_rows(state);
-    let (lines, caret) = chat_composer(state, theme, bot, width, framed, &rows, drawn);
+    let (lines, (caret_row, caret)) = chat_composer(state, theme, bot, width, framed, &rows, drawn);
     if !framed {
         return Composer {
             top: None,
             lines,
+            caret_row,
             caret,
             bottom: None,
         };
     }
     let name = printable(&bot.0);
-    let hidden = rows.len().saturating_sub(drawn);
+    let start = draft_start(state, &rows, drawn);
+    let below = rows.len().saturating_sub(start).saturating_sub(drawn);
     Composer {
         top: Some(chat_rule(
             theme,
             Some(&name),
-            Some(hidden).filter(|n| *n > 0),
+            Some(start).filter(|n| *n > 0),
+            false,
             width,
             color,
         )),
         lines,
+        caret_row,
         caret,
-        bottom: Some(chat_rule(theme, None, None, width, color)),
+        bottom: Some(chat_rule(
+            theme,
+            None,
+            Some(below).filter(|n| *n > 0),
+            true,
+            width,
+            color,
+        )),
     }
 }
 

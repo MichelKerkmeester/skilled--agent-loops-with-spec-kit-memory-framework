@@ -20,7 +20,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { listenLeaseFile, writeChannelConfig } from '../lib/channel.js';
 import { identityKey } from '../lib/identity.js';
 import { detectSkilledTree } from '../lib/installer.js';
-import { buildListenLabel } from '../lib/label.js';
+import { buildDaemonLabel, buildListenLabel, buildTunnelLabel } from '../lib/label.js';
 import { parseLaunchctlPrint, printLabel } from '../lib/launchctl-print.js';
 import { enqueueFromCheckout, queuePaths } from '../lib/request-queue.js';
 import { writeRunRecord } from '../lib/run-record.js';
@@ -848,6 +848,73 @@ describe('IO-13 status shows each listener and no bot row for it', () => {
     ]);
     expect(formatStatus(value)).toContain(`listener acme/tool telegram up since ${startedAt}`);
     expect(formatStatus(value)).toContain('listener acme/tool slack down');
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Service jobs
+// ───────────────────────────────────────────────────────────────────
+
+describe('service jobs are not bots', () => {
+  // A service job is recorded like a bot job, so status must read the installer's own rule for which ids are bots.
+  function writeServiceRecord(world: StatusWorld, checkout: string, agent: 'daemon' | 'tunnel', botId: string, label: string, key: string): void {
+    const tree = detectSkilledTree(checkout);
+    if (!tree.ok) throw new Error(tree.reason);
+    const record: InstallRecord = {
+      schemaVersion: 1,
+      agent,
+      botId,
+      identity: 'acme/tool',
+      labels: [label],
+      plistPaths: [],
+      checkoutRoot: realpathSync(checkout),
+      interpreter: process.execPath,
+      plistRunnerPath: tree.value.repoRunnerRealPath,
+      repoRunnerPath: tree.value.repoRunnerPath,
+      repoRunnerRealPath: tree.value.repoRunnerRealPath,
+      treeRoot: tree.value.treeRoot,
+      skilledTree: world.skilledTree,
+      skilledKind: tree.value.kind,
+      pinCommit: tree.value.pinCommit,
+      ...(agent === 'tunnel' ? { tunnel: { kind: 'quick' as const } } : {}),
+      schedule: null,
+      hold: 'first-install',
+      installedAt: '2026-11-20T09:00:00.000Z',
+      enabledAt: null,
+    };
+    writeStateAtomic(installFile(world.stateRoot, 'acme/tool', key), record);
+  }
+
+  it('draws no bot row for an installed daemon or tunnel job', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const daemon = buildDaemonLabel('acme/tool', 'signal');
+    if (!daemon.ok) throw new Error(daemon.reason);
+    writeServiceRecord(world, checkout, 'daemon', 'daemon:signal', daemon.value, 'daemon.signal');
+    const tunnel = buildTunnelLabel('acme/tool', 'whatsapp');
+    if (!tunnel.ok) throw new Error(tunnel.reason);
+    writeServiceRecord(world, checkout, 'tunnel', 'tunnel:whatsapp', tunnel.value, 'tunnel.whatsapp');
+    rebuild(world);
+    expect(bots(report(world)).map((row) => row.botId)).toEqual(['tick']);
+  });
+
+  it('does not count a daemon or tunnel job among a retirement\'s hidden rows', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'h1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const daemon = buildDaemonLabel('acme/tool', 'signal');
+    if (!daemon.ok) throw new Error(daemon.reason);
+    writeServiceRecord(world, checkout, 'daemon', 'daemon:signal', daemon.value, 'daemon.signal');
+    const tunnel = buildTunnelLabel('acme/tool', 'whatsapp');
+    if (!tunnel.ok) throw new Error(tunnel.reason);
+    writeServiceRecord(world, checkout, 'tunnel', 'tunnel:whatsapp', tunnel.value, 'tunnel.whatsapp');
+    rebuild(world);
+
+    const result = unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams });
+    if (!result.ok) throw new Error(`${result.reason} ${result.detail ?? ''}`);
+    expect(result.value.hidden).toBe(2);
   });
 });
 

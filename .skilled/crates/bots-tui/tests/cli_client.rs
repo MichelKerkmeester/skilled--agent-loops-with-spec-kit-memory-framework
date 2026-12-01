@@ -8,15 +8,18 @@ mod common;
 
 use std::ffi::OsStr;
 use std::sync::atomic::AtomicBool;
+use std::time::{Duration, Instant};
 
 use ratatui::backend::TestBackend;
 use ratatui::style::Color;
 use ratatui::Terminal;
 use unicode_width::UnicodeWidthStr;
 
-use bots_tui::cli::{answer, read};
+use bots_tui::cli::{
+    answer, chat_list, chat_send_in, chat_transcript_in, read, send_verb, send_verb_unbounded,
+};
 use bots_tui::model::{StatusPayload, StatusRow};
-use bots_tui::state::{FailKind, Payload, Remote, Scope, Size, State, Surface};
+use bots_tui::state::{BotId, FailKind, Payload, Remote, Scope, Size, State, Surface, Verb};
 use bots_tui::view;
 use bots_tui::Options;
 use common::fixture::{fixture, Fixture};
@@ -164,6 +167,69 @@ fn empty_scenario_reads_no_rows() {
     }
 }
 
+/// The pause verb reaches the fake CLI as one write, with the bot after the `--`.
+#[test]
+fn io_12_verb_sends_pause_with_the_bot_after_the_double_dash() {
+    let fx = fixture("io_12_verb_pause", "ok");
+    let outcome = send_verb(
+        &fx.program,
+        Verb::Pause,
+        &BotId("digest".to_string()),
+        &AtomicBool::new(false),
+    );
+    assert!(outcome.is_ok(), "{outcome:?}");
+    assert_eq!(
+        fx.logged(),
+        vec![format!("pause --repo {} -- digest", fx.dir.display())]
+    );
+}
+
+/// A refused verb carries the first stderr line as the failure line.
+#[test]
+fn io_12_verb_refusal_carries_the_first_stderr_line() {
+    let fx = fixture("io_12_verb_refuse", "verb-refuse-bot-disabled");
+    let error = send_verb(
+        &fx.program,
+        Verb::Resume,
+        &BotId("digest".to_string()),
+        &AtomicBool::new(false),
+    )
+    .expect_err("the fixture refuses the verb");
+    assert_eq!(error.kind, FailKind::Exit(4));
+    assert_eq!(error.line, "bots: bot-disabled");
+}
+
+/// A run waits past the write deadline, because a bot run lasts as long as its own bound.
+#[test]
+fn io_12_run_outlives_the_write_deadline() {
+    let mut fx = fixture("io_12_run_outlives_the_write_deadline", "run-slow");
+    fx.program.answer_timeout = Duration::from_secs(1);
+    let started = Instant::now();
+    let outcome = send_verb_unbounded(
+        &fx.program,
+        Verb::Run,
+        &BotId("digest".to_string()),
+        &AtomicBool::new(false),
+    );
+    let elapsed = started.elapsed();
+    assert!(outcome.is_ok(), "{outcome:?}");
+    assert!(elapsed >= Duration::from_secs(2), "{elapsed:?}");
+}
+
+/// A pause returns at once, so it stays under the write deadline the worker holds other verbs to.
+#[test]
+fn io_12_pause_keeps_the_write_deadline() {
+    let mut fx = fixture("io_12_pause_keeps_the_write_deadline", "run-slow");
+    fx.program.answer_timeout = Duration::from_secs(1);
+    let outcome = send_verb(
+        &fx.program,
+        Verb::Pause,
+        &BotId("digest".to_string()),
+        &AtomicBool::new(false),
+    );
+    assert!(outcome.is_ok(), "{outcome:?}");
+}
+
 /// The argv every case parses, so the case reads as the command line it names.
 fn argv(extra: &[&str]) -> Vec<String> {
     let mut items = vec!["--repo", "/r", "--skilled-tree", "/s"];
@@ -251,4 +317,90 @@ fn frame_loader_reads_frame_1() {
 
     let tall = load_frame("Shell, Activity tab, rows", "120x40");
     assert_eq!(tall.len(), 40);
+}
+
+/// The conversation list read names one bot and keeps its two conversations in the order printed.
+#[test]
+fn io_33_chat_list_reads_the_conversations_of_one_bot() {
+    let fx = fixture("io_33_chat_list", "ok");
+    let outcome = chat_list(
+        &fx.program,
+        &BotId("hello".to_string()),
+        &AtomicBool::new(false),
+    )
+    .expect("the fixture answers a conversation list");
+    assert_eq!(
+        fx.logged(),
+        vec![format!(
+            "chat --list --json --repo {} -- hello",
+            fx.dir.display()
+        )]
+    );
+    match outcome.payload {
+        Payload::Conversations(list) => {
+            assert_eq!(list.len(), 2);
+            assert_eq!(list[0].conversation_id, "standup");
+        }
+        other => panic!("expected a conversation list payload, got {other:?}"),
+    }
+}
+
+/// A list printed for another bot is an error, so one bot's conversations never land under another.
+#[test]
+fn io_33_chat_list_for_another_bot_is_an_error() {
+    let fx = fixture("io_33_chat_list_other_bot", "ok");
+    let error = chat_list(
+        &fx.program,
+        &BotId("digest".to_string()),
+        &AtomicBool::new(false),
+    )
+    .expect_err("the fixture prints the hello bot");
+    assert!(
+        error.line.contains("printed bot hello, not digest"),
+        "{error:?}"
+    );
+}
+
+/// A named read names its conversation on the argv and keeps the transcript that conversation printed.
+#[test]
+fn io_33_a_named_transcript_passes_the_conversation() {
+    let fx = fixture("io_33_named_transcript", "ok");
+    let outcome = chat_transcript_in(
+        &fx.program,
+        &BotId("hello".to_string()),
+        "standup",
+        &AtomicBool::new(false),
+    )
+    .expect("the fixture answers a named read");
+    assert_eq!(
+        fx.logged(),
+        vec![format!(
+            "chat --transcript --json --conversation standup --repo {} -- hello",
+            fx.dir.display()
+        )]
+    );
+    match outcome.payload {
+        Payload::Chat(transcript) => assert_eq!(transcript.conversation_id, "standup"),
+        other => panic!("expected a chat payload, got {other:?}"),
+    }
+}
+
+/// A named send names its conversation on the argv, so the reply lands in the conversation it was written for.
+#[test]
+fn io_33_a_named_send_passes_the_conversation() {
+    let fx = fixture("io_33_named_send", "ok");
+    let outcome = chat_send_in(
+        &fx.program,
+        &BotId("hello".to_string()),
+        Some("standup"),
+        "hi",
+    );
+    assert!(outcome.is_ok(), "{outcome:?}");
+    let lines = fx.logged();
+    assert!(
+        lines
+            .iter()
+            .any(|line| line.starts_with("chat --message - --conversation standup --repo ")),
+        "{lines:?}"
+    );
 }
