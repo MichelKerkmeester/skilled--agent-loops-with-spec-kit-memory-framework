@@ -502,6 +502,32 @@ function recordedTunnel(options: ChannelSetupOptions): ChannelSetupOptions {
 }
 
 /**
+ * The commands a plan shows for the tunnel job.
+ *
+ * The job is installed by this step's own yes, so a plan that named the
+ * schedule verb would print a command that refuses with no install record, and
+ * an own tunnel installs no job at all. A run that already holds the record
+ * names the two schedule verbs, which then work on their own.
+ */
+function tunnelPlan(options: ChannelSetupOptions, id: string, kind: TunnelKind, hostname: string | null): string[] {
+  if (kind === 'own') return [];
+  if (readInstallRecord(options.stateRoot, options.identity, id) !== null) return tunnelConfirm(id);
+  if (kind === 'quick') return ['bots channel setup whatsapp --tunnel quick'];
+  return [`bots channel setup whatsapp --tunnel named --hostname ${hostname ?? '<host>'}`];
+}
+
+/**
+ * The two commands the tunnel step's yes runs.
+ *
+ * The yes is what the installer turns into the job and its load, so the
+ * confirm names the two verbs that describe it, and once it has run the record
+ * exists and those same lines work on their own.
+ */
+function tunnelConfirm(id: string): string[] {
+  return [`bots schedule install ${id}`, `bots enable ${id}`];
+}
+
+/**
  * The tunnel job the WhatsApp listener answers through.
  *
  * A quick tunnel is one install and a new hostname on every start, so a
@@ -518,10 +544,9 @@ function tunnelStep(options: ChannelSetupOptions): SetupStep {
   // The public host a tunnel answers on, as null when the run named none, so a
   // tunnel kind that cannot infer it stops at the same line whatever the reason.
   const hostname = typeof options.hostname === 'string' && options.hostname !== '' ? options.hostname : null;
-  const planned = (): string[] => [`bots schedule install ${id}`, `bots enable ${id}`];
   return {
     id: `job:${id}`,
-    commands: planned,
+    commands: () => tunnelPlan(options, id, kind, hostname),
     check: async () => {
       if (kind === 'own') {
         return hostname === null
@@ -550,7 +575,7 @@ function tunnelStep(options: ChannelSetupOptions): SetupStep {
           'bots: warning: a quick tunnel gets a new hostname on every start, so the Meta callback URL breaks after a restart; a named tunnel keeps it',
         );
       }
-      if (!(await options.io.confirm(planned()))) return { state: 'waiting', detail: 'setup-waiting' };
+      if (!(await options.io.confirm(tunnelConfirm(id)))) return { state: 'waiting', detail: 'setup-waiting' };
       const tunnel: TunnelSpec = kind === 'quick' ? { kind: 'quick' } : { kind: 'named', name: TUNNEL_NAME };
       const installed = options.jobs.install(id, { toolPath, tunnel });
       if (!installed.ok) return { state: 'failed', detail: refusalText(installed) };

@@ -8,8 +8,8 @@
 // straight off disk, because the setup text an operator pastes comes from
 // these files and nothing else.
 
-import { chmodSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse as parseYaml } from 'yaml';
@@ -17,9 +17,10 @@ import { parse as parseYaml } from 'yaml';
 import { LINK_CODE_TTL_MS, pairChat, readLinks } from '../lib/channel-link.js';
 import { acquireListenLease, readChannelConfig } from '../lib/channel.js';
 import { channelScope, checkChannel, planChannel, removeChannel, setupChannel } from '../lib/channel-setup.js';
+import { buildTunnelLabel } from '../lib/label.js';
 import { readSecretsIndex, resolveSecret, setSecret } from '../lib/secrets.js';
 import { outcomeExit, readSetupRecord, SETUP_EXIT } from '../lib/setup-steps.js';
-import { identityStatePaths, setupFile } from '../lib/state-root.js';
+import { identityStatePaths, installFile, setupFile } from '../lib/state-root.js';
 import { filesUnder } from './runner-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
@@ -831,6 +832,82 @@ describe('CS-07 the handshake and the callback URL', () => {
     expect(second).toMatchObject({ kind: 'waiting', step: 'link' });
     expect(world.fetchUrls).toEqual(['http://127.0.0.1:8787/', 'https://bots.example.com/']);
     expect(world.out).toContain('bots: whatsapp callback URL: https://bots.example.com/');
+  });
+});
+
+describe('CS-07 the tunnel plan names commands that work', () => {
+  /**
+   * An executable file named `name` in the world's PATH folder, so the tool
+   * lookup finds it there while no test ever runs it.
+   */
+  function writeFakeTool(world: SetupWorld, name: string): void {
+    const path = join(world.binDir, name);
+    writeFileSync(path, '#!/bin/sh\nexit 1\n');
+    chmodSync(path, 0o755);
+  }
+
+  it('plans the setup run that installs a quick tunnel, not a schedule verb that refuses', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'quick' });
+    writeFakeTool(world, 'cloudflared');
+
+    const plan = await planChannel(world.options);
+
+    expect(plan.ok).toBe(true);
+    if (!plan.ok) return;
+    expect(plan.value).toContain('bots channel setup whatsapp --tunnel quick');
+    expect(plan.value.filter((line) => line.startsWith('bots schedule install tunnel:whatsapp'))).toEqual([]);
+  });
+
+  it('plans the named tunnel rerun with the host it answers on', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+
+    const plan = await planChannel(world.options);
+
+    expect(plan.ok).toBe(true);
+    if (!plan.ok) return;
+    expect(plan.value).toContain('bots channel setup whatsapp --tunnel named --hostname bots.example.com');
+
+    // A run that named no host still gets a command the operator can paste, with the placeholder left to fill.
+    const pending = await planChannel({ ...world.options, hostname: undefined });
+    expect(pending.ok).toBe(true);
+    if (!pending.ok) return;
+    expect(pending.value).toContain('bots channel setup whatsapp --tunnel named --hostname <host>');
+  });
+
+  it('plans no tunnel command for an own tunnel', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'own', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+
+    const settled = await planChannel(world.options);
+
+    expect(settled.ok).toBe(true);
+    if (!settled.ok) return;
+    expect(settled.value.filter((line) => line.includes('tunnel:whatsapp') || line.includes('--tunnel'))).toEqual([]);
+
+    // An own tunnel with no host stops at the step, so the plan gathers its commands and still names none.
+    const pending = await planChannel({ ...world.options, hostname: undefined });
+    expect(pending.ok).toBe(true);
+    if (!pending.ok) return;
+    expect(pending.value.filter((line) => line.includes('tunnel:whatsapp') || line.includes('--tunnel'))).toEqual([]);
+  });
+
+  it('plans the two schedule verbs once the install record exists', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+    const label = buildTunnelLabel(world.options.identity, 'whatsapp');
+    if (!label.ok) throw new Error(label.reason);
+    const record = installFile(world.stateRoot, world.options.identity, 'tunnel.whatsapp');
+    mkdirSync(dirname(record), { recursive: true });
+    // A record that landed held disabled is the state where the job is not installed yet and the record already exists.
+    writeFileSync(record, JSON.stringify({ schemaVersion: 1, labels: [label.value], hold: 'first-install' }));
+
+    const plan = await planChannel(world.options);
+
+    expect(plan.ok).toBe(true);
+    if (!plan.ok) return;
+    expect(plan.value).toContain('bots schedule install tunnel:whatsapp');
+    expect(plan.value).toContain('bots enable tunnel:whatsapp');
   });
 });
 
