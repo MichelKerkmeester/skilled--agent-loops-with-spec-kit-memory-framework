@@ -3823,3 +3823,69 @@ describe('IO-38 a run thread names its own run and its first message', () => {
     expect(second.payload.thread_ts).toBe('1764104760.000100');
   }, 120_000);
 });
+
+describe('IO-27 a drained rewrite keeps the form its prompt went out in', () => {
+  /** Park a run with the given options, drain a 3,800-character Slack prompt of its item, answer it on the host and sweep the rewrite from beforePass. */
+  async function drainedRewrite(id: string, stub: string, posts: string[]): Promise<{ updates: Array<{ payload: Record<string, unknown> }>; posted: number }> {
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+    const { itemId } = await parked(world, id, null, stub);
+    const queued = enqueueChannel({ stateRoot: world.stateRoot, identity: IDENTITY, key: `send-${id}`, channel: 'slack', conversationId: SLACK_CHAT, text: 'p'.repeat(3800), itemId });
+    if (!queued.ok) throw new Error(queued.reason);
+
+    const wire = recordedFetch({
+      'chat.postMessage': posts.map((ts) => ({ body: { ok: true, channel: SLACK_CHAT, ts } })),
+      'chat.update': { body: { ok: true, channel: SLACK_CHAT, ts: posts[posts.length - 1] } },
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport }, hooks: hooks(world) });
+    const posted = wire.calls.filter((call) => call.method === 'chat.postMessage').length;
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, itemId, text: 'email', env: world.env, resolveEnv: world.env, actor: 'ada', surface: 'terminal' });
+    if (!answered.ok) throw new Error(answered.reason);
+
+    // The pass runs before the wall clock, so the rewrite the sweep queues with the pass instant is due in that pass.
+    const passNow = new Date(Date.now() - 60_000);
+    const later = {
+      ...hooks(world),
+      beforePass: (now: Date) => {
+        queueAnsweredPromptEdits({ stateRoot: world.stateRoot, identity: IDENTITY, now });
+      },
+    };
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport }, hooks: later, now: passNow });
+    return { updates: wire.calls.filter((call) => call.method === 'chat.update'), posted };
+  }
+
+  it('rebuilds a buttons prompt to its last section piece with a block', async () => {
+    const line = answeredPromptLine({ answer: 'email', actor: 'ada', surface: 'terminal' });
+    const { updates, posted } = await drainedRewrite('ask-io27-buttons', 'STUB:decide=Which channel?\nSTUB:option=email\nSTUB:option=chat\n', ['1764104760.000100', '1764104760.000200']);
+
+    // The buttons rode the last 3,000-character section piece, so the prompt went out as two messages and the second is rewritten.
+    expect(posted).toBe(2);
+    expect(updates).toHaveLength(1);
+    const edited = updates[0];
+    if (edited === undefined) throw new Error('the rewrite never reached the wire');
+    expect(edited.payload.ts).toBe('1764104760.000200');
+    const expected = `${'p'.repeat(800)}\n\n${line}`;
+    expect(edited.payload.text).toBe(expected);
+    const blocks = edited.payload.blocks as Array<{ type: string; text: { text: string } }>;
+    expect(blocks).toHaveLength(1);
+    expect(blocks[0]?.type).toBe('section');
+    expect(blocks[0]?.text.text).toBe(expected);
+  }, 120_000);
+
+  it('rebuilds a text-form prompt whole with no block', async () => {
+    const line = answeredPromptLine({ answer: 'email', actor: 'ada', surface: 'terminal' });
+    const long = 'x'.repeat(80);
+    const { updates, posted } = await drainedRewrite('ask-io27-text', `STUB:decide=Which channel?\nSTUB:option=email\nSTUB:option=${long}\n`, ['1764104760.000300']);
+
+    // A drawn label over 75 characters sends the prompt as text, one message up to the 3,900-character cap, so the rewrite keeps all of it.
+    expect(posted).toBe(1);
+    expect(updates).toHaveLength(1);
+    const edited = updates[0];
+    if (edited === undefined) throw new Error('the rewrite never reached the wire');
+    expect(edited.payload.ts).toBe('1764104760.000300');
+    expect(edited.payload.text).toBe(`${'p'.repeat(3800)}\n\n${line}`);
+    expect('blocks' in edited.payload).toBe(false);
+  }, 120_000);
+});

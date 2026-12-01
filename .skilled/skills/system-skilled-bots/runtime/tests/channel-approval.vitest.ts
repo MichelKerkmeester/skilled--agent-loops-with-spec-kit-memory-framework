@@ -610,7 +610,17 @@ describe('IO-27 a rewrite records the form its prompt went out in', () => {
     const queued = enqueueChannel({ stateRoot: made.stateRoot, identity: IDENTITY, key, channel: 'slack', conversationId: 'C1', text: 'Which channel?', itemId: asked.id });
     if (!queued.ok) throw new Error(queued.reason);
     const fake = fakeTransport({ name: 'slack' });
-    await drainQueue({ stateRoot: made.stateRoot, identity: IDENTITY, transports: { slack: fake } });
+    await drainQueue({
+      stateRoot: made.stateRoot,
+      identity: IDENTITY,
+      transports: { slack: fake },
+      hooks: {
+        beforeSend: (e) => {
+          const w = writePromptEntry({ stateRoot: made.stateRoot, identity: IDENTITY, itemId: e.itemId as string, channel: e.channel, conversation: e.conversationId });
+          return w.ok ? { ok: true, value: { choices: w.value.choices } } : w;
+        },
+      },
+    });
     expect(readQueueEntry(made.stateRoot, IDENTITY, key)).toMatchObject({ ok: true, value: { state: 'delivered' } });
 
     const answered = writeNeedsYouItem(made.stateRoot, { ...asked, answer: { text: 'YES', answeredAt: new Date().toISOString(), by: 'ada', surface: 'terminal' } });
@@ -621,6 +631,8 @@ describe('IO-27 a rewrite records the form its prompt went out in', () => {
     if (!edit.ok) throw new Error(edit.reason);
     // Every drawn label fits the cap, so the prompt went out as buttons and the rewrite says so.
     expect(edit.value.editForm).toBe('buttons');
+    // The rewrite must name the form the drain really sent, so the recorded form matches the send kind.
+    expect(fake.calls.filter((call) => call.op === 'send')[0]?.intent?.kind).toBe(edit.value.editForm);
   });
 
   it('an option label over the cap records text', async () => {
@@ -630,7 +642,17 @@ describe('IO-27 a rewrite records the form its prompt went out in', () => {
     const queued = enqueueChannel({ stateRoot: made.stateRoot, identity: IDENTITY, key, channel: 'slack', conversationId: 'C1', text: 'Which channel?', itemId: asked.id });
     if (!queued.ok) throw new Error(queued.reason);
     const fake = fakeTransport({ name: 'slack' });
-    await drainQueue({ stateRoot: made.stateRoot, identity: IDENTITY, transports: { slack: fake } });
+    await drainQueue({
+      stateRoot: made.stateRoot,
+      identity: IDENTITY,
+      transports: { slack: fake },
+      hooks: {
+        beforeSend: (e) => {
+          const w = writePromptEntry({ stateRoot: made.stateRoot, identity: IDENTITY, itemId: e.itemId as string, channel: e.channel, conversation: e.conversationId });
+          return w.ok ? { ok: true, value: { choices: w.value.choices } } : w;
+        },
+      },
+    });
     expect(readQueueEntry(made.stateRoot, IDENTITY, key)).toMatchObject({ ok: true, value: { state: 'delivered' } });
 
     const answered = writeNeedsYouItem(made.stateRoot, { ...asked, answer: { text: 'YES', answeredAt: new Date().toISOString(), by: 'ada', surface: 'terminal' } });
@@ -641,6 +663,8 @@ describe('IO-27 a rewrite records the form its prompt went out in', () => {
     if (!edit.ok) throw new Error(edit.reason);
     // A drawn label past the cap sends the prompt as text, so the rewrite must not claim buttons.
     expect(edit.value.editForm).toBe('text');
+    // The rewrite must name the form the drain really sent, so the recorded form matches the send kind.
+    expect(fake.calls.filter((call) => call.op === 'send')[0]?.intent?.kind).toBe(edit.value.editForm);
   });
 });
 
