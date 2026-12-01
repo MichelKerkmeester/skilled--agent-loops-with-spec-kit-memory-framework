@@ -350,6 +350,8 @@ fn quit_does_not_wait_for_a_chat_send() {
     // Long enough for the send to be out and the fixture to be sleeping on it.
     std::thread::sleep(Duration::from_millis(300));
 
+    // The first press draws the exit hint, and the second one leaves at once.
+    assert_eq!(app.handle(Msg::Key(Key::Ctrl('d'))), None);
     let started = Instant::now();
     assert_eq!(app.handle(Msg::Key(Key::Ctrl('d'))), Some(0));
     let elapsed = started.elapsed();

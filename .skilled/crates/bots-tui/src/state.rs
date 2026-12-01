@@ -10,7 +10,7 @@
 
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
-use crate::keys::{self, Action, Cond, Context, FooterLine, Key};
+use crate::keys::{self, Action, Cond, Context, ExitKey, FooterLine, Key};
 use crate::model::{
     ActivityGroup, ActivityRow, ConversationSummary, InboxItem, ItemState, Role, Routine, RunState,
     StatusPayload, Transcript,
@@ -292,6 +292,15 @@ pub struct RowFilters {
     pub routines: String,
 }
 
+/// The exit hint: the key that drew it and the ticks seen since the press.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ExitHint {
+    /// The key that drew the hint.
+    pub key: ExitKey,
+    /// The ticks seen since the press.
+    pub ticks: u8,
+}
+
 /// Everything the reducer reads and the view draws.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct State {
@@ -333,6 +342,8 @@ pub struct State {
     pub filters: RowFilters,
     /// What the status row draws, the newest failure or warning.
     pub last_error: Option<StatusLine>,
+    /// The exit hint, drawn while a second exit key would quit.
+    pub exit_hint: Option<ExitHint>,
     /// Items with an answer out and no reply back yet.
     pub pending_answers: Vec<ItemId>,
     /// The operator verbs sent and not answered yet, oldest first.
@@ -898,11 +909,24 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
 
 /// Sets the clock and refreshes when the poll is due.
 pub fn on_tick(state: &mut State, now: EpochMs) -> Vec<Effect> {
+    tick_exit_hint(state);
     state.now = now;
     if now >= state.next_poll_at {
         refresh(state)
     } else {
         Vec::new()
+    }
+}
+
+/// Ages the exit hint by one tick and clears it on the second, so a press the operator walked away
+/// from stops offering to quit.
+fn tick_exit_hint(state: &mut State) {
+    let Some(hint) = state.exit_hint.as_mut() else {
+        return;
+    };
+    hint.ticks = hint.ticks.saturating_add(1);
+    if hint.ticks >= 2 {
+        state.exit_hint = None;
     }
 }
 
@@ -1156,10 +1180,34 @@ pub fn on_verb_sent(
 }
 
 /// Turns one key press into the action it binds and applies it.
+///
+/// Any key but an exit key clears the hint first, because only a second exit press may quit.
 pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
-    match keys::resolve(&context_stack(state), &key, &cond(state)) {
+    let action = keys::resolve(&context_stack(state), &key, &cond(state));
+    if !matches!(action, Some(Action::Exit(_))) {
+        state.exit_hint = None;
+    }
+    match action {
         Some(action) => apply(state, action),
         None => Vec::new(),
+    }
+}
+
+/// The exit hint at a row width, naming an unsent chat draft.
+pub fn exit_hint_text(state: &State, width: usize) -> Option<String> {
+    let hint = state.exit_hint.as_ref()?;
+    let key = hint.key.name();
+    let draft = state.chat_view.draft.trim();
+    match &state.chat_view.bot {
+        Some(bot) if !draft.is_empty() => {
+            let long = format!("Second {key} quits and drops the unsent draft to {}", bot.0);
+            if UnicodeWidthStr::width(long.as_str()) <= width {
+                Some(long)
+            } else {
+                Some(format!("{key} again drops draft"))
+            }
+        }
+        _ => Some(format!("Second {key} quits")),
     }
 }
 
@@ -1511,6 +1559,14 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
     let chat = state.active_tab == Tab::Chat && state.overlay.is_none() && state.palette.is_none();
     match action {
         Action::Quit => vec![Effect::Quit { code: 0 }],
+        Action::Exit(key) => match state.exit_hint {
+            // A second exit press while the hint is drawn is the one that leaves the screen.
+            Some(_) => vec![Effect::Quit { code: 0 }],
+            None => {
+                state.exit_hint = Some(ExitHint { key, ticks: 0 });
+                Vec::new()
+            }
+        },
         Action::SelectTab(_)
         | Action::PrevTab
         | Action::NextTab
@@ -4230,6 +4286,8 @@ mod on_shell_action {
             .any(|effect| matches!(effect, Effect::Quit { .. })));
 
         let effects = update(&mut state, Msg::Key(Key::Ctrl('c')));
+        assert!(effects.is_empty());
+        let effects = update(&mut state, Msg::Key(Key::Ctrl('c')));
         assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
     }
 
@@ -4528,7 +4586,7 @@ mod on_overlay_action {
                 Key::Ctrl('d'),
                 Some(Phase::Idle),
                 "",
-                vec![Effect::Quit { code: 0 }],
+                Vec::new(),
             ),
             // Idle, the choice shape.
             (
@@ -4764,6 +4822,12 @@ mod on_overlay_action {
             assert_eq!(buffer_of(&state), expected_buffer, "buffer after {label}");
             assert_eq!(effects, expected_effects, "effects after {label}");
         }
+
+        // The first exit press draws the hint, and the second one leaves the screen.
+        let mut state = state_with(Phase::Idle, vec![item("i1", ItemState::Open, &[])]);
+        update(&mut state, Msg::Key(Key::Ctrl('d')));
+        let effects = update(&mut state, Msg::Key(Key::Ctrl('d')));
+        assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
     }
 
     /// Closing the overlay leaves the answer in flight, and its reply still lands on the status row.

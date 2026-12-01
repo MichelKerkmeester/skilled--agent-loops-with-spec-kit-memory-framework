@@ -135,11 +135,16 @@ fn rerun_of(state: &State) -> Option<&str> {
     state.overlay.as_ref()?.rerun.as_deref()
 }
 
-/// The status row's text at a row width, with the re-run command only when the whole line fits.
+/// The status row's text at a row width: the exit hint first, then the failure line with the
+/// re-run command only when the whole line fits.
 ///
 /// A clipped command is worse than none, so the row draws the failure line alone when the two
 /// together are wider than the row.
 pub fn status_row(state: &State, width: usize) -> String {
+    // The hint asks for the press that leaves, so it outranks every other line the row can hold.
+    if let Some(hint) = crate::state::exit_hint_text(state, width) {
+        return hint;
+    }
     let line = status_text(state);
     let Some(rerun) = rerun_of(state) else {
         return line;
@@ -154,8 +159,12 @@ pub fn status_row(state: &State, width: usize) -> String {
 
 /// The status row's colour, the error colour for a failure and the text colour otherwise.
 ///
-/// A send's removal notice is not a failure, so it draws in the text colour.
+/// A send's removal notice is not a failure, so it draws in the text colour, and neither is the
+/// exit hint.
 fn status_color(state: &State, theme: &Theme) -> Color {
+    if state.exit_hint.is_some() {
+        return theme.colors().text;
+    }
     match &state.last_error {
         Some(line) if crate::state::is_notice(line) => theme.colors().text,
         Some(_) => theme.colors().error,
@@ -189,7 +198,7 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     }
 }
 
-/// Draws the status row, the newest failure or the working count with its read age.
+/// Draws the status row: the exit hint, the newest failure or the working count with its read age.
 pub fn draw_status(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     let text = status_row(state, usize::from(area.width));
     frame.render_widget(

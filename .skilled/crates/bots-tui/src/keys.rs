@@ -100,7 +100,7 @@ pub const SHELL_ROWS: &[Row] = &[
         context: Context::Main,
         key: KeyMatch::Exact(Key::Ctrl('c')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlC),
         label: "Ctrl+C exit",
         line: FooterLine::Two,
     },
@@ -108,7 +108,7 @@ pub const SHELL_ROWS: &[Row] = &[
         context: Context::Main,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
         line: FooterLine::Two,
     },
@@ -196,7 +196,7 @@ pub const SHELL_ROWS: &[Row] = &[
         context: Context::Inbox,
         key: KeyMatch::Exact(Key::Ctrl('c')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlC),
         label: "Ctrl+C exit",
         line: FooterLine::Two,
     },
@@ -204,7 +204,7 @@ pub const SHELL_ROWS: &[Row] = &[
         context: Context::Inbox,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
         line: FooterLine::Two,
     },
@@ -292,7 +292,7 @@ pub const SHELL_ROWS: &[Row] = &[
         context: Context::Palette,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
         line: FooterLine::Two,
     },
@@ -356,7 +356,7 @@ pub const SHELL_ROWS: &[Row] = &[
         context: Context::Help,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
         line: FooterLine::Two,
     },
@@ -545,7 +545,7 @@ pub const OVERLAY_ROWS: &[Row] = &[
         context: Context::Overlay,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
         line: FooterLine::Two,
     },
@@ -701,7 +701,7 @@ pub const CHAT_ROWS: &[Row] = &[
         context: Context::Chat,
         key: KeyMatch::Exact(Key::Ctrl('d')),
         when: &[],
-        action: Action::Quit,
+        action: Action::Exit(ExitKey::CtrlD),
         label: "Ctrl+D exit",
         line: FooterLine::Two,
     },
@@ -828,6 +828,25 @@ pub struct Row {
     pub line: FooterLine,
 }
 
+/// The two keys that leave the screen, the ones the exit hint names.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ExitKey {
+    /// Ctrl+C, the exit key of the main and inbox contexts.
+    CtrlC,
+    /// Ctrl+D, the exit key of every context but the too-small screen.
+    CtrlD,
+}
+
+impl ExitKey {
+    /// The key's name as the hint writes it.
+    pub fn name(self) -> &'static str {
+        match self {
+            ExitKey::CtrlC => "Ctrl+C",
+            ExitKey::CtrlD => "Ctrl+D",
+        }
+    }
+}
+
 /// What a key row does.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Action {
@@ -903,6 +922,8 @@ pub enum Action {
     ChatHistoryUp,
     /// Put the next sent line, or the kept draft, in the chat draft.
     ChatHistoryDown,
+    /// Press an exit key: the first press draws the hint, a second one quits.
+    Exit(ExitKey),
     /// Leave the screen.
     Quit,
 }
@@ -1005,7 +1026,7 @@ pub fn label_priority(row: &Row) -> u8 {
         "Ctrl+D exit" => 1,
         "? help" => 2,
         _ => match row.action {
-            Action::PaletteBack | Action::Close | Action::Quit => 3,
+            Action::PaletteBack | Action::Close | Action::Quit | Action::Exit(_) => 3,
             _ => 4,
         },
     }
@@ -1480,33 +1501,39 @@ mod tests {
         }
     }
 
-    /// Ctrl+D quits from every context the shell binds, the too-small screen included.
+    /// Ctrl+D asks to leave from every context the shell binds, and only the too-small screen leaves on one press.
     #[test]
     fn ctrl_d_quits() {
         let cond = Cond::default();
-        let stacks: [&[Context]; 5] = [
+        let stacks: [&[Context]; 4] = [
             &[Context::Main],
             &[Context::Main, Context::List],
             &[Context::Inbox, Context::List],
             &[Context::Palette],
-            &[Context::TooSmall],
         ];
         for stack in stacks {
-            assert_eq!(resolve(stack, &Key::Ctrl('d'), &cond), Some(Action::Quit));
+            assert_eq!(
+                resolve(stack, &Key::Ctrl('d'), &cond),
+                Some(Action::Exit(ExitKey::CtrlD))
+            );
         }
+        assert_eq!(
+            resolve(&[Context::TooSmall], &Key::Ctrl('d'), &cond),
+            Some(Action::Quit)
+        );
     }
 
-    /// Ctrl+C quits outside the palette, closes the palette, and is unbound on the too-small screen.
+    /// Ctrl+C asks to leave outside the palette, closes the palette, and is unbound on the too-small screen.
     #[test]
     fn ctrl_c_quits_and_emits_no_answer() {
         let cond = Cond::default();
         assert_eq!(
             resolve(&[Context::Main, Context::List], &Key::Ctrl('c'), &cond),
-            Some(Action::Quit)
+            Some(Action::Exit(ExitKey::CtrlC))
         );
         assert_eq!(
             resolve(&[Context::Inbox, Context::List], &Key::Ctrl('c'), &cond),
-            Some(Action::Quit)
+            Some(Action::Exit(ExitKey::CtrlC))
         );
         assert_eq!(
             resolve(&[Context::Palette], &Key::Ctrl('c'), &cond),
@@ -1519,6 +1546,8 @@ mod tests {
             size: crate::state::Size { cols: 80, rows: 24 },
             ..crate::state::State::default()
         };
+        let effects = crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('c')));
+        assert!(effects.is_empty());
         let effects = crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('c')));
         assert_eq!(effects, vec![crate::state::Effect::Quit { code: 0 }]);
         assert!(!effects
@@ -1793,7 +1822,7 @@ mod tests {
         );
         assert_eq!(
             resolve(&stack, &Key::Ctrl('d'), &shortcut),
-            Some(Action::Quit)
+            Some(Action::Exit(ExitKey::CtrlD))
         );
 
         let options = Cond {

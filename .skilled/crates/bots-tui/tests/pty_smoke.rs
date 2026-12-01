@@ -449,6 +449,8 @@ fn answers_one_item_in_a_pseudo_terminal() {
         )
     );
 
+    // The first press draws the exit hint, and the second one leaves.
+    press(&mut keys, b"\x04");
     press(&mut keys, b"\x04");
     let started = Instant::now();
     let status = loop {
@@ -490,6 +492,8 @@ fn ui_16_the_title_names_the_waiting_count_and_exit_restores_it() {
     // The banner counts the same rows the title does, so waiting for it proves the inbox read
     // landed and the title was written before the quit.
     wait_screen(&session.output, "pending approval", Duration::from_secs(15));
+    // The first press draws the exit hint, and the second one leaves.
+    press(&mut session.keys, b"\x04");
     press(&mut session.keys, b"\x04");
     let started = Instant::now();
     let status = loop {

@@ -1454,3 +1454,94 @@ fn ui_17_an_empty_filter_arms_the_top_row() {
         drawn[top]
     );
 }
+
+/// One Ctrl+D over an unsent draft draws the long hint, and a second Ctrl+D quits with code 0.
+#[test]
+fn ui_09_one_ctrl_d_over_a_draft_draws_the_hint_and_a_second_quits() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "is the release ready".to_string();
+
+    let effects = press(&mut state, Key::Ctrl('d'));
+    assert!(effects.is_empty(), "{effects:?}");
+    let drawn = draw(&state, 80, 24).join("\n");
+    assert!(
+        drawn.contains("Second Ctrl+D quits and drops the unsent draft to hello"),
+        "the frame holds no exit hint:\n{drawn}"
+    );
+
+    let effects = press(&mut state, Key::Ctrl('d'));
+    assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
+}
+
+/// Ctrl+C on Activity draws the short hint, and Ctrl+D after it quits with code 0.
+#[test]
+fn ui_09_ctrl_c_on_activity_draws_the_short_hint() {
+    let mut state = shell(80, 24);
+    let effects = press(&mut state, Key::Ctrl('c'));
+    assert!(effects.is_empty(), "{effects:?}");
+    let drawn = draw(&state, 80, 24).join("\n");
+    assert!(
+        drawn.contains("Second Ctrl+C quits"),
+        "the frame holds no exit hint:\n{drawn}"
+    );
+
+    let effects = press(&mut state, Key::Ctrl('d'));
+    assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
+}
+
+/// The hint clears on the second tick after the press and on any other key, so a stale hint never quits.
+#[test]
+fn ui_09_the_hint_clears_on_the_second_tick_and_on_another_key() {
+    let mut state = shell(80, 24);
+    press(&mut state, Key::Ctrl('d'));
+    assert!(state.exit_hint.is_some(), "the exit key drew no hint");
+
+    let now = state.now;
+    update(&mut state, Msg::Tick { now: now + 1_000 });
+    assert!(state.exit_hint.is_some(), "one tick cleared the hint");
+    update(&mut state, Msg::Tick { now: now + 2_000 });
+    assert!(state.exit_hint.is_none(), "the second tick kept the hint");
+
+    let effects = press(&mut state, Key::Ctrl('d'));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert!(state.exit_hint.is_some(), "the exit key drew no hint");
+
+    press(&mut state, Key::Alt('2'));
+    assert!(state.exit_hint.is_none(), "another key kept the hint");
+    assert_eq!(state.active_tab, Tab::Inbox);
+}
+
+/// The too-small screen keeps its single Ctrl+D, so a screen with no room for the hint still leaves.
+#[test]
+fn ui_09_too_small_keeps_one_ctrl_d() {
+    let mut state = shell(30, 7);
+    let effects = press(&mut state, Key::Ctrl('d'));
+    assert_eq!(effects, vec![Effect::Quit { code: 0 }]);
+    assert!(
+        state.exit_hint.is_none(),
+        "the too-small screen drew a hint"
+    );
+}
+
+/// A row too narrow for the long hint takes the short form, which still names the key and the draft.
+#[test]
+fn ui_09_the_short_form_fits_a_narrow_row() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "is the release ready".to_string();
+    press(&mut state, Key::Ctrl('d'));
+
+    assert_eq!(
+        bots_tui::state::exit_hint_text(&state, 24),
+        Some("Ctrl+D again drops draft".to_string())
+    );
+}
