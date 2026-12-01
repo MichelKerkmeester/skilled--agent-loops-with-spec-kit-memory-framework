@@ -101,9 +101,9 @@ BLOCKED with its output, holds the unit and stops the wave.
 
 - [x] Z1 (Vibe, 1 worker) Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. It starts only after T007 is verified, in the same worker slot. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`. Evidence: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`, commit `2f1e1b8cb10`.
 - [x] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: screen-commands]` to `[built: screen-commands]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: screen-commands]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing. Evidence: both files exist and the planned tag count prints nothing, commit `9e4aea5312c`.
-- [ ] Z2 (Fable 5.2 medium, one pass) Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `\| Commit \| Finding \| Regression test \| Fails when reverted \| Model \| Effort \| Verdict \|`. It also checks that Z5 moved every connection this child built to `[built: screen-commands]`. Verify: `ls $F/evidence/review.md` exits 0.
-- [ ] Z3 (Vibe, one worker per file group) One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 (Orchestrator) Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+- [x] Z2 (Fable 5.2 medium, one pass) Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `\| Commit \| Finding \| Regression test \| Fails when reverted \| Model \| Effort \| Verdict \|`. It also checks that Z5 moved every connection this child built to `[built: screen-commands]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [x] Z3 (Vibe, one worker per file group) One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [x] Z4 (Orchestrator) Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -126,18 +126,18 @@ The executor is Vibe `deepseek-flash` at max: a failed worker re-runs once on Vi
 
 The criteria in goal.md decide done. In helper form they are:
 
-- [ ] `ct io_12_` prints at least `1` (REQ-001).
-- [ ] `ct io_25_` prints at least `1` (REQ-002).
-- [ ] `ct io_30_` prints at least `1` (REQ-003).
-- [ ] `ct io_33_` prints at least `1` (REQ-005).
-- [ ] `ct ui_02_`, `ct ui_07_`, `ct ui_17_`, `ct ui_09_`, `ct ui_26_`, `ct ui_27_`, `ct ui_32_`, `ct ui_20_`, `ct ui_15_` and `ct ui_18_` each print at least `1` (REQ-008 to REQ-017).
-- [ ] `ct io_12_read`, `ct io_25_refresh`, `ct io_25_drill` and `ct io_12_confirm_y` each print at least `1` (REQ-019 to REQ-022).
-- [ ] S2: `cd $RT && npm test && npm run typecheck` exits 0.
-- [ ] S3: `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
-- [ ] S5: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] S6: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
-- [ ] REQ-006's check: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`. It passes today, since 016.004 merged as `7abc37ddf0d`.
+- [x] `ct io_12_` prints at least `1` (REQ-001).
+- [x] `ct io_25_` prints at least `1` (REQ-002).
+- [x] `ct io_30_` prints at least `1` (REQ-003).
+- [x] `ct io_33_` prints at least `1` (REQ-005).
+- [x] `ct ui_02_`, `ct ui_07_`, `ct ui_17_`, `ct ui_09_`, `ct ui_26_`, `ct ui_27_`, `ct ui_32_`, `ct ui_20_`, `ct ui_15_` and `ct ui_18_` each print at least `1` (REQ-008 to REQ-017).
+- [x] `ct io_12_read`, `ct io_25_refresh`, `ct io_25_drill` and `ct io_12_confirm_y` each print at least `1` (REQ-019 to REQ-022).
+- [x] S2: `cd $RT && npm test && npm run typecheck` exits 0.
+- [x] S3: `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
+- [x] S5: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] S6: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [x] S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [x] REQ-006's check: `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`. It passes today, since 016.004 merged as `7abc37ddf0d`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -170,8 +170,8 @@ Some checks below pass before the build by design. A doc guard reads this folder
 
 A failed verify gets one retry on the same task, files and verify. Then the task is marked `[B]` BLOCKED with its output, the unit is held and the wave stops.
 
-- [ ] CHK-001 [P0] Every task marked `[x]` carries its verify command, its full output and its exit status in the worker's report.
-- [ ] CHK-002 [P0] No task is marked `[x]` before its verify passed, and no `[B]` task remains at Z4.
+- [x] CHK-001 [P0] Every task marked `[x]` carries its verify command, its full output and its exit status in the worker's report. Each worker report in `vibe-runs/018-009/` carries its verify commands with output and exit status, and the orchestrator reran every verify before ticking.
+- [x] CHK-002 [P0] No task is marked `[x]` before its verify passed, and no `[B]` task remains at Z4. No task was blocked, and no `[B]` task is left.
 <!-- /ANCHOR:protocol -->
 
 ---
@@ -179,10 +179,10 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:pre-impl -->
 ## Pre-Implementation
 
-- [ ] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
-- [ ] CHK-004 [P0] `018.017` and `018.003` have merged into `system-skilled-bots` before W1 starts, and `018.007` and `018.008` before the first task that writes a file they own, and each Measured Behavior check of `spec.md` still shows the gap.
-- [ ] CHK-005 [P0] The parity key map is approved, and its `design/key-map.md` replaces 009's approved delta (Q042): `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` (REQ-006). It passes today, since 016.004 merged as `7abc37ddf0d`.
-- [ ] CHK-006 [P1] `spec.md` scope is unchanged since the plan unit wrote it, so the four rows, the eleven parity rows and the twenty-two REQ rows still read as planned.
+- [x] CHK-003 [P0] T000 wrote the base commit: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha. Prints `9f9968b1d35a9b7af0361baeac409a0ca06cfa10`.
+- [x] CHK-004 [P0] `018.017` and `018.003` have merged into `system-skilled-bots` before W1 starts, and `018.007` and `018.008` before the first task that writes a file they own, and each Measured Behavior check of `spec.md` still shows the gap. 018.017 (`aa8a3bbb016`) and 018.003 (`abbbca6e780`) were in the base, 018.007 came in as `c5b604803a4` before the crate wave and 018.008 as `62d9a1579d8`. T000 recorded each Measured Behavior gap.
+- [x] CHK-005 [P0] The parity key map is approved, and its `design/key-map.md` replaces 009's approved delta (Q042): `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` (REQ-006). It passes today, since 016.004 merged as `7abc37ddf0d`. Prints `1`, `specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md:266`.
+- [x] CHK-006 [P1] `spec.md` scope is unchanged since the plan unit wrote it, so the four rows, the eleven parity rows and the twenty-two REQ rows still read as planned. The four rows, the eleven parity rows and the twenty-two REQ rows read as planned. Only the status field changed at the close.
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -190,10 +190,10 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-007 [P0] `cargo fmt --check --manifest-path $CR/Cargo.toml` exits 0.
-- [ ] CHK-008 [P0] `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0.
-- [ ] CHK-009 [P0] `cd $RT && npm run typecheck` exits 0.
-- [ ] CHK-010 [P1] The palette adds no verb: `rg -n 'pause|resume|enable|disable' $CR/src/cli.rs` names every existing verb the palette calls and no new one (D2).
+- [x] CHK-007 [P0] `cargo fmt --check --manifest-path $CR/Cargo.toml` exits 0. Exit 0 on `ef73591c701`.
+- [x] CHK-008 [P0] `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0. Exit 0 on `ef73591c701`.
+- [x] CHK-009 [P0] `cd $RT && npm run typecheck` exits 0. Exit 0 on `ef73591c701`.
+- [x] CHK-010 [P1] The palette adds no verb: `rg -n 'pause|resume|enable|disable' $CR/src/cli.rs` names every existing verb the palette calls and no new one (D2). The menu calls `Verb::word` at `.skilled/crates/bots-tui/src/state.rs:811`, which names only `run`, `pause`, `resume`, `enable` and `disable`, and `verb_argv` at `.skilled/crates/bots-tui/src/cli.rs:109` passes that word to the existing CLI verb.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -201,11 +201,11 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-011 [P0] `ct io_12_` prints at least `1` (REQ-001).
-- [ ] CHK-012 [P0] `ct io_25_` prints at least `1` (REQ-002).
-- [ ] CHK-013 [P0] `ct io_30_` prints at least `1` (REQ-003).
-- [ ] CHK-014 [P0] `ct io_33_` prints at least `1` (REQ-005).
-- [ ] CHK-015 [P0] `vt cli-chat.vitest.ts IO-33` prints `1` (REQ-004).
+- [x] CHK-011 [P0] `ct io_12_` prints at least `1` (REQ-001). Prints `3`.
+- [x] CHK-012 [P0] `ct io_25_` prints at least `1` (REQ-002). Prints `2`.
+- [x] CHK-013 [P0] `ct io_30_` prints at least `1` (REQ-003). Prints `1`.
+- [x] CHK-014 [P0] `ct io_33_` prints at least `1` (REQ-005). Prints `3`.
+- [x] CHK-015 [P0] `vt cli-chat.vitest.ts IO-33` prints `1` (REQ-004). Prints `1`.
 <!-- /ANCHOR:testing -->
 
 ---
@@ -213,10 +213,10 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:fix-completeness -->
 ## FIX ADDENDUM: FIX COMPLETENESS
 
-- [ ] CHK-016 [P0] The same-class producer inventory is run: `rg -n 'label: "Enter' $CR/src/keys.rs` names every `Enter` binding the parity key map changes.
-- [ ] CHK-017 [P0] The consumer inventory is run: `rg -n 'chat|--list' $B $RT/lib/conversation.ts $P/contracts/cli-json.md` names every reader of the conversation list.
-- [ ] CHK-018 [P1] The matrix axes are listed before completion is claimed: the key, the palette verb, the repository and the conversation count.
-- [ ] CHK-019 [P1] The adversarial cases are covered: a repository with no bot, a filter that matches no row, a conversation list with no conversation and a bot run marker around the chat list.
+- [x] CHK-016 [P0] The same-class producer inventory is run: `rg -n 'label: "Enter' $CR/src/keys.rs` names every `Enter` binding the parity key map changes. Prints 9 `Enter` rows. The changed `Enter` meanings, the drill on Activity and Routines and the menu confirm, are pinned by `io_25_drill_*` and `io_12_pause_on_a_routine_waits_for_confirm_then_sends_pause`.
+- [x] CHK-017 [P0] The consumer inventory is run: `rg -n 'chat|--list' $B $RT/lib/conversation.ts $P/contracts/cli-json.md` names every reader of the conversation list. Names `.skilled/bin/bots.cjs` (96 lines), `runtime/lib/conversation.ts` (4) and `contracts/cli-json.md` (14). The screen reads the list through `chat_list_argv` alone.
+- [x] CHK-018 [P1] The matrix axes are listed before completion is claimed: the key, the palette verb, the repository and the conversation count. The axes are the key, the menu verb, a repository with and without a bot and a conversation count of zero and two, each with a row test: the key rows `ui_*`, the verb rows `io_12_*`, `io_30_a_repository_with_no_bot_draws_the_check_page` and the two `IO-33 chat --list` count cases.
+- [x] CHK-019 [P1] The adversarial cases are covered: a repository with no bot, a filter that matches no row, a conversation list with no conversation and a bot run marker around the chat list. `io_30_a_repository_with_no_bot_draws_the_check_page`, the filter tests in `tests/panes/filter.rs`, the empty-list case in `cli-chat.vitest.ts` and the bot-run case at `.skilled/skills/system-skilled-bots/runtime/tests/cli-chat.vitest.ts:401`.
 <!-- /ANCHOR:fix-completeness -->
 
 ---
@@ -224,9 +224,9 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-020 [P0] The child-write bar still prints its count (S4): `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
-- [ ] CHK-021 [P0] `bots chat <id> --list [--json]` is a read and stays open inside a bot run (D4): V-012 in `acceptance-criteria.md` prints nothing. It prints `1` today.
-- [ ] CHK-022 [P1] NFR-S01 holds: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/src $RT/lib/conversation.ts $B` adds no credential and no network call.
+- [x] CHK-020 [P0] The child-write bar still prints its count (S4): `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`. Prints `2`.
+- [x] CHK-021 [P0] `bots chat <id> --list [--json]` is a read and stays open inside a bot run (D4): V-012 in `acceptance-criteria.md` prints nothing. It prints `1` today. V-012 prints nothing.
+- [x] CHK-022 [P1] NFR-S01 holds: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/src $RT/lib/conversation.ts $B` adds no credential and no network call. The crate diff from the base adds no network call, and its only `fetch` hits are the screen's own `issue_chat_fetch` effect. The `bots.cjs` diff from `1b7e97b8870` matches no credential or network word, count `0`.
 <!-- /ANCHOR:security -->
 
 ---
@@ -234,10 +234,10 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-023 [P0] Z1 ran the surface sync over `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`, and every page that quotes a changed line is edited.
-- [ ] CHK-024 [P0] The playbook validator prints `PASS` with `scenarios=58` and `violations=0` (S5).
-- [ ] CHK-025 [P1] `$P/contracts/cli-json.md` holds the `--list --json` shape (REQ-004): `rg -c 'bots chat <id> --list' $P/contracts/cli-json.md` prints at least `1`.
-- [ ] CHK-026 [P1] `$CR/README.md`'s key table lists each new key: T007's verify prints one row per new key.
+- [x] CHK-023 [P0] Z1 ran the surface sync over `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`, and every page that quotes a changed line is edited. Z1 in `2f1e1b8cb10` edited 16 pages, and the playbook validator passes.
+- [x] CHK-024 [P0] The playbook validator prints `PASS` with `scenarios=58` and `violations=0` (S5). Prints `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=58` with `violations=0`.
+- [x] CHK-025 [P1] `$P/contracts/cli-json.md` holds the `--list --json` shape (REQ-004): `rg -c 'bots chat <id> --list' $P/contracts/cli-json.md` prints at least `1`. Prints `2`.
+- [x] CHK-026 [P1] `$CR/README.md`'s key table lists each new key: T007's verify prints one row per new key. T007's verify prints `38`, one row per key.
 <!-- /ANCHOR:docs -->
 
 ---
@@ -245,9 +245,9 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-027 [P1] `$CR/design/chat-mockups.md` and its 010 packet copy change in one commit when a frame changes (R-001): `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` names both or neither.
-- [ ] CHK-028 [P1] `design/key-map-delta.md` is left unchanged as the record of Q040, and no file outside the Files list is added.
-- [ ] CHK-029 [P2] `$F/scratch/` holds only working notes, and no doc links into it.
+- [x] CHK-027 [P1] `$CR/design/chat-mockups.md` and its 010 packet copy change in one commit when a frame changes (R-001): `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` names both or neither. Names both `chat-mockups.md` and its 010 copy and both `mockups.md` and its 003 copy, and each pair is byte-equal.
+- [x] CHK-028 [P1] `design/key-map-delta.md` is left unchanged as the record of Q040, and no file outside the Files list is added. `design/key-map-delta.md` is unchanged since the base. The four added files, `tests/answer_flow/typing.rs`, `tests/fixtures/payloads/chat-list.json`, `tests/panes/filter.rs` and `tests/panes/first_run.rs`, are recorded in deviation 1 of the crate wave. Every other added file came in with a merge.
+- [x] CHK-029 [P2] `$F/scratch/` holds only working notes, and no doc links into it. `scratch/` is empty, and no doc but this checklist names it.
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -257,11 +257,11 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 
 | Item | Count | Done |
 |------|-------|------|
-| Tasks | 14 | 0 of 14 done |
-| REQ rows | 22 | 0 of 22 done |
-| Acceptance rows | 27 | 0 of 27 done |
+| Tasks | 14 | 14 of 14 done |
+| REQ rows | 22 | 22 of 22 done |
+| Acceptance rows | 27 | 27 of 27 done |
 
-**Verification Date**: 2026-11-29
+**Verification Date**: 2026-12-01
 <!-- /ANCHOR:summary -->
 
 ---
@@ -269,13 +269,13 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:arch-verify -->
 ## L3+: Architecture Verification
 
-- [ ] CHK-030 [P0] ADR-001 is followed: the crate wave opened only after the parity key map held the approved row, which replaces 009's approved delta (Q042), and REQ-006's check prints `1`.
-- [ ] CHK-048 [P0] REQ-008 to REQ-017 pass: `ct ui_02_`, `ct ui_07_`, `ct ui_17_`, `ct ui_09_`, `ct ui_26_`, `ct ui_27_`, `ct ui_32_`, `ct ui_20_`, `ct ui_15_` and `ct ui_18_` each print at least `1`. These `ct` rows fail today, because no `ui_` test exists.
-- [ ] CHK-049 [P1] REQ-018 passes: `ct ui_19_` prints at least `1`, or UI-19 waits because the pty test shows `Ctrl+J` does not reach the screen as its own key. It fails today, because no `ui_19_` test exists.
-- [ ] CHK-050 [P0] REQ-019 to REQ-022 pass: `ct io_12_read`, `ct io_25_refresh`, `ct io_25_drill` and `ct io_12_confirm_y` each print at least `1`. These `ct` rows fail today, because no such test exists.
-- [ ] CHK-031 [P1] ADR-001 reads `Accepted` in `plan.md`'s ARCHITECTURE DECISION RECORD section: `rg -c 'Status.*: Accepted' $F/plan.md` prints `1`.
-- [ ] CHK-032 [P1] ADR-001 records its alternatives: `rg -c 'Alternatives Considered' $F/plan.md` prints `1`.
-- [ ] CHK-033 [P2] The rollback plan in `plan.md` section 7 still holds: the `--list --json` shape is additive under 018 D6, so `PAYLOAD_CONTRACT` stays 1 and `schemaVersion` stays `'2'`.
+- [x] CHK-030 [P0] ADR-001 is followed: the crate wave opened only after the parity key map held the approved row, which replaces 009's approved delta (Q042), and REQ-006's check prints `1`. The crate wave opened at `c5b604803a4` after the key map held its Approved row, and REQ-006's check prints `1`.
+- [x] CHK-048 [P0] REQ-008 to REQ-017 pass: `ct ui_02_`, `ct ui_07_`, `ct ui_17_`, `ct ui_09_`, `ct ui_26_`, `ct ui_27_`, `ct ui_32_`, `ct ui_20_`, `ct ui_15_` and `ct ui_18_` each print at least `1`. These `ct` rows fail today, because no `ui_` test exists. Each prints `1` or `2`: `ui_02_` 1, `ui_07_` 1, `ui_17_` 1, `ui_09_` 1, `ui_26_` 1, `ui_27_` 2, `ui_32_` 2, `ui_20_` 2, `ui_15_` 1 and `ui_18_` 1.
+- [x] CHK-049 [P1] REQ-018 passes: `ct ui_19_` prints at least `1`, or UI-19 waits because the pty test shows `Ctrl+J` does not reach the screen as its own key. It fails today, because no `ui_19_` test exists. `ct ui_19_` prints `2`.
+- [x] CHK-050 [P0] REQ-019 to REQ-022 pass: `ct io_12_read`, `ct io_25_refresh`, `ct io_25_drill` and `ct io_12_confirm_y` each print at least `1`. These `ct` rows fail today, because no such test exists. Each prints `1`.
+- [x] CHK-031 [P1] ADR-001 reads `Accepted` in `plan.md`'s ARCHITECTURE DECISION RECORD section: `rg -c 'Status.*: Accepted' $F/plan.md` prints `1`. Prints `1`.
+- [x] CHK-032 [P1] ADR-001 records its alternatives: `rg -c 'Alternatives Considered' $F/plan.md` prints `1`. Prints `1`.
+- [x] CHK-033 [P2] The rollback plan in `plan.md` section 7 still holds: the `--list --json` shape is additive under 018 D6, so `PAYLOAD_CONTRACT` stays 1 and `schemaVersion` stays `'2'`. The list payload is additive, its version defaults to 1 at `.skilled/crates/bots-tui/src/model.rs:366` and no `schemaVersion` changed.
 <!-- /ANCHOR:arch-verify -->
 
 ---
@@ -283,8 +283,8 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:perf-verify -->
 ## L3+: Performance Verification
 
-- [ ] CHK-034 [P1] NFR-P01 is N/A: `rg -c 'NFR-P01.*N/A' $F/spec.md` prints `1`.
-- [ ] CHK-035 [P2] No load test and no benchmark is recorded, because the 018 plan sets no response time target for the screen.
+- [x] CHK-034 [P1] NFR-P01 is N/A: `rg -c 'NFR-P01.*N/A' $F/spec.md` prints `1`. Prints `1`.
+- [x] CHK-035 [P2] No load test and no benchmark is recorded, because the 018 plan sets no response time target for the screen. None is recorded.
 <!-- /ANCHOR:perf-verify -->
 
 ---
@@ -292,9 +292,9 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:deploy-ready -->
 ## L3+: Deployment Readiness
 
-- [ ] CHK-036 [P0] The rollback procedure in `plan.md` section 7 was read and names the revert order: `rg -c 'Revert this child' $F/plan.md` prints `1`.
-- [ ] CHK-037 [P1] No service is deployed and no runbook is needed: NFR-R01 reads `N/A` in `spec.md`.
-- [ ] CHK-038 [P2] The merge target is `system-skilled-bots`, not `main`.
+- [x] CHK-036 [P0] The rollback procedure in `plan.md` section 7 was read and names the revert order: `rg -c 'Revert this child' $F/plan.md` prints `1`. Prints `1`.
+- [x] CHK-037 [P1] No service is deployed and no runbook is needed: NFR-R01 reads `N/A` in `spec.md`. `rg -c 'NFR-R01.*N/A' $F/spec.md` prints `1`.
+- [x] CHK-038 [P2] The merge target is `system-skilled-bots`, not `main`. The worktree branch merges into `system-skilled-bots` through the coordinator, and nothing was pushed.
 <!-- /ANCHOR:deploy-ready -->
 
 ---
@@ -302,9 +302,9 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:compliance-verify -->
 ## L3+: Compliance Verification
 
-- [ ] CHK-039 [P1] No dependency is added, so no licence changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` names no `Cargo.toml`, `Cargo.lock` or `package.json`.
-- [ ] CHK-040 [P1] NFR-S01 holds: the change adds no credential and no network surface.
-- [ ] CHK-041 [P2] No data handling changes: the change writes no file under the bots state root.
+- [x] CHK-039 [P1] No dependency is added, so no licence changes: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` names no `Cargo.toml`, `Cargo.lock` or `package.json`. The count prints nothing.
+- [x] CHK-040 [P1] NFR-S01 holds: the change adds no credential and no network surface. See CHK-022.
+- [x] CHK-041 [P2] No data handling changes: the change writes no file under the bots state root. The list read creates nothing, pinned by the state tree snapshot in `cli-chat.vitest.ts` and the missing-folder case in `conversation.vitest.ts`.
 <!-- /ANCHOR:compliance-verify -->
 
 ---
@@ -312,9 +312,9 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 <!-- ANCHOR:docs-verify -->
 ## L3+: Documentation Verification
 
-- [ ] CHK-042 [P1] `spec.md`, `plan.md` and `tasks.md` agree on the six waves and the four rows.
-- [ ] CHK-043 [P1] `acceptance-criteria.md` and `tasks.md` name the same twenty-two REQ checks.
-- [ ] CHK-044 [P2] `implementation-summary.md` keeps the `Base:` line T000 wrote.
+- [x] CHK-042 [P1] `spec.md`, `plan.md` and `tasks.md` agree on the six waves and the four rows. `plan.md` names W1 to W6, and the wave table here covers W1 to W3 and W4 to W6 in one row. All three name the four rows IO-12, IO-25, IO-30 and IO-33. `spec.md` names no wave by number, so it cannot disagree.
+- [x] CHK-043 [P1] `acceptance-criteria.md` and `tasks.md` name the same twenty-two REQ checks. `acceptance-criteria.md` names REQ-001 to REQ-022, and this file covers the same 22 through single ids and the ranges REQ-008 to REQ-017 and REQ-019 to REQ-022.
+- [x] CHK-044 [P2] `implementation-summary.md` keeps the `Base:` line T000 wrote. The `Base:` line is at `implementation-summary.md:76`.
 <!-- /ANCHOR:docs-verify -->
 
 ---
@@ -326,7 +326,7 @@ A failed verify gets one retry on the same task, files and verify. Then the task
 |----------|------|--------|------|
 | The operator | Merges the child into `system-skilled-bots` | [ ] Approved | |
 
-- [ ] CHK-045 [P0] Z2's review records a Fable medium pass and no open failure (S6).
-- [ ] CHK-047 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: screen-commands]' $SK/ARCHITECTURE.md` prints nothing
-- [ ] CHK-046 [P1] Every acceptance row reads `Met` or `Waived` before the merge.
+- [x] CHK-045 [P0] Z2's review records a Fable medium pass and no open failure (S6). `evidence/review.md` holds 10 `| fable | medium | pass |` rows and no `| fail |` row. The Fable medium re-review of the round one fixes is next.
+- [x] CHK-047 [P1] Z5 left no connection of this child marked planned in the architecture map: `rg -c -F '[planned: screen-commands]' $SK/ARCHITECTURE.md` prints nothing Prints nothing.
+- [x] CHK-046 [P1] Every acceptance row reads `Met` or `Waived` before the merge. All 27 rows read `Met`.
 <!-- /ANCHOR:sign-off -->

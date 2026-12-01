@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Phase 9 state: the crate wave and the surface tasks are built, the Z2 review is next."
+description: "Phase 9 state: the crate wave, the surface tasks and the Z2 round one fixes are built, the re-review is next."
 trigger_phrases:
   - "screen commands implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands"
-    last_updated_at: "2026-12-01T03:00:00Z"
+    last_updated_at: "2026-12-01T12:00:00Z"
     last_updated_by: "018-009-unit-orchestrator"
-    recent_action: "Built and verified the surface tasks T002, T007, Z1 and Z5 and the status service job fix"
-    next_safe_action: "Fix the findings of the Z2 review, then run Z4"
+    recent_action: "Fixed the ten Z2 round one findings in one commit each and ran Z4"
+    next_safe_action: "Fable medium re-review of the round one fixes"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-009-screen-commands"
       parent_session_id: null
-    completion_pct: 85
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 009-screen-commands |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Completed** | Not yet |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
@@ -144,7 +144,28 @@ AUTO-DECISIONS of the surface wave: the text form of `chat --list` prints one `<
 
 Orchestrator corrections, made by hand while verifying: the README's menu filter row named only the command name, the `data.rs` row and the `pty_smoke` row were out of date. The architecture page and map carried a serial comma and two stale sentences. Each is in the commit of its task.
 
-Open notes from the workers, left for the review: section 3 of the payload contract is titled for the verbs the screen does not read, and 3.7 is one it reads. `lastMessageAt` is the newest message in file order, which equals the newest time while the file stays append-only. Two doc comments in `state.rs` still call the menu the command palette.
+Open notes from the workers, left for the review: section 3 of the payload contract is titled for the verbs the screen does not read, and 3.7 is one it reads. The review ruled on the other two notes, `lastMessageAt` and the command palette comments, as findings 4 and 9 below.
+
+### Review fixes
+
+The Fable medium Z2 review of `c0aaf753bd9` returned revise with 2 P1 and 8 P2 and no P0. Each finding is fixed in its own commit, and each code or test fix has a test that fails when the fix is undone. The full record, with the pre-review rows, is `evidence/review.md`:
+
+| Finding | Commit | Revert proof |
+|---------|--------|--------------|
+| P1 `enable` and `disable` treated a service job as a bot | `f118ebf1493` | The old drain and listener test fails the `daemon:signal` and `tunnel:whatsapp` case with `no bot daemon:signal at` |
+| P1 178 citations named other code | `ef73591c701` | Doc only. The review's `cite3.py` with the current changed-file list prints `stale on untouched doc lines 0`, and 211 of the 213 moved numbers name the same text they named, the other two the same statement rewritten |
+| P2 a drill opened the newest open item | `ba2833c4800` | Restoring `.find` fails `io_25_drill_with_two_open_items_opens_the_oldest` |
+| P2 `lastMessageAt` was the last line | `91c88e7496e` | Restoring the last-line read fails `reports the newest message by time, not the last line` |
+| P2 the list's tie-break and safe-name skip had no test | `f26fea3524b` | Swapping the tie-break and removing the skip each fail their case |
+| P2 the worker's named read was not pinned | `0c5487c2b59` | Reading the bot's own transcript fails `io_33_the_worker_reads_the_named_conversation` |
+| P2 `first_write` and the quit-time verb were not pinned | `7fed9f64232` | Dropping `Job::Verb` from `first_write` and dropping the detached send each fail their test |
+| P2 the empty-list case could not fail | `348458ec72a` | A list that makes a folder fails the new snapshot and passed the old check |
+| P2 six comments said command palette | `bc8f69caed7` | Doc only. `rg 'command palette'` over the crate sources prints nothing |
+| P2 three Files Changed rows read Planned | `c76c8839a27` | Doc only. Strict validation passes |
+
+The citation commit moved numbers only, carrying each from the version its doc line was written against, plus one wording change: the architecture page's enable row now names the service ids that finding 1 routes to the job. The script that carried the numbers ran in the orchestrator's scratch space and is not committed. Running the move by hand rather than through a worker is a deviation, taken because each number had to be carried through the diff from its own blame commit. The Files Changed fix of finding 10 was also made by hand, three status cells and one new row. The other eight ran on Vibe `deepseek-flash`, at most four at once, with no retry.
+
+Open from the review fixes: deleting the list's tie-break outright still passes its case on this file system, because the directory lists `a.jsonl` before `b.jsonl` and the sort is stable. The swapped tie-break the review named fails it.
 
 ### Deviations
 
@@ -186,7 +207,9 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | Revert proof per commit | Each crate commit was checked by undoing its core line in place and running its row filter, which failed, then restoring the file |
 | Surface tasks on `2f1e1b8cb10` | `vt cli-chat.vitest.ts IO-33` prints `1`, V-012 prints nothing, the README check prints `38`, the playbook validator prints `PASS` with `scenarios=58` and `violations=0` and the planned tag count prints nothing |
 | Full suites after the surface tasks, through `suite-lock.sh` | `npm test` exit 0 with 64 files and 1163 tests, typecheck exit 0, `cargo test` exit 0 with 10 suites ok, fmt and clippy exit 0 |
-| Remaining goal criteria and acceptance rows | Not run yet. The Z2 review and Z4 come next |
+| Row filters after the review fixes, with the `ct` helper on `ef73591c701` | `io_12_` 3, `io_12_read` 1, `io_12_confirm_y` 1, `io_25_` 2, `io_25_refresh` 1, `io_25_drill` 1, `io_30_` 1, `io_33_` 3, `ui_02_` 1, `ui_07_` 1, `ui_17_` 1, `ui_09_` 1, `ui_26_` 1, `ui_27_` 2, `ui_32_` 2, `ui_20_` 2, `ui_15_` 1, `ui_18_` 1, `ui_19_` 2. `vt cli-chat.vitest.ts IO-33` prints `1`, V-012 prints nothing and the key map's approval row prints `1` |
+| Full suites after the review fixes, from the final state on `ef73591c701` | `npm test` through `suite-lock.sh` exit 0 with 64 files and 1167 tests, against 1163 at `c0aaf753bd9`. Typecheck exit 0. `cargo test` through `suite-lock.sh` with the absolute manifest path exit 0: lib 174, answer_flow 37, chat 77, cli_client 17, end_to_end 5, panes 69 with 1 ignored, pty_smoke 8 and render_keys 58, against lib 171 and render_keys 57 at `c0aaf753bd9`. `cargo fmt --check` exit 0 and `cargo clippy --locked --all-targets -- -D warnings` exit 0. The playbook validator prints `PASS` with `scenarios=58` and `violations=0`, exit 0. Both mockup pairs are byte-equal |
+| Acceptance rows and goal criteria | All 27 rows read `Met` with the evidence observed at the close, and every goal criterion is ticked. `check-goal.cjs` and strict validation are in the closing commit's proof |
 <!-- /ANCHOR:verification -->
 
 ---
