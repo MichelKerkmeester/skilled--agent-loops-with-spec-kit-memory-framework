@@ -74,7 +74,7 @@ node specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/00
 node specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs --report --out specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/scratch --name remeasure
 ```
 
-The first writes one JSON line per run and metric to `scratch/remeasure.jsonl`. The second writes `scratch/remeasure.md` in the same table format as 001's baseline, one row per case and metric. `npm-suite`, `cargo-suite`, every soak case and any rebuild of the release screen run through the suite lock, `bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh <dir> <command...>`, as D7 requires. A case that fails a run is re-run, never reported from fewer than three good runs.
+The first writes one JSON line per run and metric to `scratch/remeasure.jsonl`. The second writes `scratch/remeasure.md` in the same table format as 001's baseline, one row per case and metric. Every case and any rebuild of the release screen, `cargo build --release --frozen --manifest-path .skilled/crates/bots-tui/Cargo.toml`, run through the suite lock, `bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh <dir> <command...>`, as D7 requires. A case that fails a run is re-run, never reported from fewer than three good runs.
 
 ### Synthesis brief
 
@@ -107,7 +107,7 @@ The dispatch starts with no prior context and is told to do this.
 
 ### Approval
 
-After `Final verdict: PASS`, the top orchestrator asks the operator through AskUserQuestion which `PF-` rows 003 builds. The question is a multi-select over the ranked rows. The question, its options and the answer are recorded verbatim as the next free Q id in `../../decision-record.md`, in the shape of Q050 to Q054: one row in the operator decisions table and one `### Qnnn` appendix holding the question, the options and the answer. The top orchestrator then appends `## Operator approval` to `research/research.md` with exactly two lines, `Approved rows: PF-01, PF-03` (the ids the operator approved as a comma separated list, or `Approved rows: none`) and `Decision: Q055` (the real Q id).
+After `Final verdict: PASS`, the top orchestrator asks the operator through AskUserQuestion which `PF-` rows 003 builds. The approval is one multi-select per four ranked rows, at most four questions, with rows past sixteen offered as one 'all remaining' option. The question, its options and the answer are recorded verbatim as the next free Q id in `../../decision-record.md`, in the shape of Q050 to Q054: one row in the operator decisions table and one `### Qnnn` appendix holding the question, the options and the answer. The top orchestrator then appends `## Operator approval` to `research/research.md` with exactly two lines, `Approved rows: PF-01, PF-03` (the ids the operator approved as a comma separated list, or `Approved rows: none`) and `Decision: Q0NN` (the real Q id).
 
 ### Record formats
 

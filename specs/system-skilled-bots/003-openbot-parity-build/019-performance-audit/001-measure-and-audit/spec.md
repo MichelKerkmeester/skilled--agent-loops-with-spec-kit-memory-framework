@@ -201,7 +201,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:edge-cases -->
 ## L2: EDGE CASES
 
-- Empty input: a case with fewer than three good runs is left out of the baseline and named in the implementation summary.
+- Empty input: a case with fewer than three good runs is recorded with its failure in the implementation summary, and its AC-004 entry is waived against an ADR in this folder.
 - Maximum input: each lineage stops at its own iteration count whatever the convergence vote says, because the stop policy is `max-iterations`.
 - Failure path: the fallback of `plan.md` section 7: a dropped Vibe lineage re-runs on Vibe first, then on `cli-pi`, and a dropped Fable lineage re-runs unchanged.
 <!-- /ANCHOR:edge-cases -->
