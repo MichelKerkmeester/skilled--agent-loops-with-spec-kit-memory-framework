@@ -495,6 +495,8 @@ describe('WF-10 bounds', () => {
     const lock = `${chainRunFile(world.stateRoot, IDENTITY, 'pair', 'run-1')}.lock`;
     mkdirSync(dirname(lock), { recursive: true });
     writeFileSync(lock, String(process.pid));
+    const past = new Date(Date.now() - 60_000);
+    utimesSync(lock, past, past);
 
     const started = Date.now();
     const outcome = withChainLock(world.stateRoot, IDENTITY, 'pair', 'run-1', 'fallback', () => 'ran', 200);
