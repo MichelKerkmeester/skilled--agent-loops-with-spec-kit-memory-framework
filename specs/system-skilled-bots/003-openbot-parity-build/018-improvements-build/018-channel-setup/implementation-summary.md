@@ -68,7 +68,13 @@ One command per channel takes an operator from nothing to a linked chat with a k
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. Z4 fills this section after the build.
+The open tasks T000 to T007 are built and verified. T008, T009, T010, Z1, Z5 and the tail wait for the surface set. Z4 completes this section after the build.
+
+Base: 77a99e0e7b24fda54037d6903fb66bfc3f26ac33
+
+T000 confirmed on that base that 018.017 (`6213ab5252a`), 018.001 (`9cf3ad843fa`), 018.002 (`ba90ffa9651`) and 018.007 (`5d33b3e2441`) have merged into `system-skilled-bots`. Each Measured Behavior check still shows the gap: `bots channel setup telegram` prints `bots: unknown channel verb: setup`, `--remove` prints `bots: unknown option: --remove`, the child-write loop prints `2`, `ls .skilled/skills/system-skilled-bots/assets/channels` exits 1 and `rg -c 'setup-needs-tty'` over `contracts/refusals.md` finds nothing.
+
+Parked at open, per the hold table of the parent spec: T008, T009, T010, Z1 and Z5 wait for the surface set, which passes from 018.007 (merged) to 018.008 and then to this unit. They run once 018.008 has merged and this worktree holds that `system-skilled-bots` head.
 
 ### Deviations
 
@@ -80,6 +86,11 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 2 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines |
 | 3 | Acceptance checks that need a shell pipe sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe |
 | 4 | Measured behavior was captured at `d90d0bcfd1f`, after 017 merged | The plan's failing output was run at `ba5e43cfd1b`. Each line reads the same at both |
+| 5 | Every worker ran on cli-pi (`llmgateway/deepseek-v4.1-flash-1017`, thinking max), not Vibe | Vibe answers `402` and cli-devin's daily quota is spent, so the unit brief sends every worker to cli-pi |
+| 6 | T005's CS-08 consent and warning tests landed after T006, as a fifth brief on `installer.vitest.ts` | They drive `setupChannel` through `installerJobs`, so they could not run before `channel-setup.ts` existed |
+| 7 | The probe and the WhatsApp handshake steps check listener health, a local lease read, rather than calling the provider | D13 bars any provider call from `--check`, and a running listener has passed its probe. A setup run still probes whenever the listener is down |
+| 8 | With `--hostname`, the handshake tests the loopback listener first, then the public host | D10 asks for the handshake on loopback and through the tunnel. The first miss names its URL |
+| 9 | The probe names of Signal and WhatsApp are never printed | Both probes return a stored value (the number, the phone number id) as the name, and CS-11 bars any value outside the vault |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -114,7 +125,11 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| Open-task row tests, run from `.skilled/skills/system-skilled-bots/runtime` | `NO_COLOR=1 npx vitest run tests/<file> -t "^<row> "` passes for `setup-steps.vitest.ts CS-02`, `channel-setup.vitest.ts` `CS-02 resume`, CS-03, CS-04, CS-05, CS-06, CS-07, CS-10 and CS-11, and `installer.vitest.ts CS-08` |
+| Runtime suite and type check | `npm test` through `suite-lock.sh`: 62 files and 1067 tests passed, against the base's 60 and 1032. `npm run typecheck` exits 0 |
+| Playbook validator | `validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
+| Child-write loop | Prints `2`, as on the base. The bar for the setup verb is T008, which waits for the surface set |
+| Rows still open | CS-01 and CS-09, with their `cli-channel-setup.vitest.ts` tests, and REQ-015's contracts wait for the surface set |
 <!-- /ANCHOR:verification -->
 
 ---
