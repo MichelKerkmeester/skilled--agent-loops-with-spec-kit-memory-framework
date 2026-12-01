@@ -1136,4 +1136,35 @@ describe('IO-29 a confirmed skill proposal lands as a skill', () => {
     expect(again).toEqual({ ok: false, reason: 'proposal-stale', detail: 'report' });
     expect(readFileSync(target).equals(edited)).toBe(true);
   }, 60_000);
+
+  it('refuses a draft that gained a hidden character after the proposal', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    writeFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'), '---\nname: report\n---\n\ndone \u202E reversed\n');
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toEqual({ ok: false, reason: 'proposal-hidden-character', detail: 'U+202E at line 5' });
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toBeNull();
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+  }, 60_000);
+
+  it('refuses a draft that gained a secret after the proposal', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    const token = ['ghp', '_', 'A'.repeat(36)].join('');
+    writeFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'), `---\nname: report\n---\n\nkey ${token}\n`);
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toMatchObject({ ok: false, reason: 'proposal-secret' });
+    if (refused.ok) throw new Error('expected a refusal');
+    expect(refused.detail ?? '').not.toContain(token);
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toBeNull();
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+  }, 60_000);
 });

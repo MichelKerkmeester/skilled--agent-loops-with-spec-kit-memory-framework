@@ -24,6 +24,7 @@ import { readRunRecord } from './run-record.js';
 import { checkSkillSize, loadSkills, SKILL_NAME_PATTERN } from './skills.js';
 import { identityStatePaths, isSafeSegment, STATE_DIR_MODE, STATE_FILE_MODE, writeGenerationStamp, writeStateFile } from './state-root.js';
 
+import type { KnownSecrets } from './dispatch.js';
 import type { NeedsYouItem } from './needs-you.js';
 import type { Result } from './repo-config.js';
 
@@ -167,12 +168,14 @@ export function buildDraft(input: {
 }
 
 /**
- * The characters a terminal does not show: the bidi overrides and isolates,
- * the zero-width spaces and joiners, the word joiner and the byte order mark.
+ * The characters a terminal does not show: the C0 controls other than tab,
+ * line feed and carriage return, and DEL, because a terminal acts on them
+ * rather than showing them, the bidi overrides and isolates, the zero-width
+ * spaces and joiners, the word joiner and the byte order mark.
  * Variation selectors are absent on purpose, because ordinary emoji in a skill
  * file carry them.
  */
-const HIDDEN_CHARACTER = /[\u202A-\u202E\u2066-\u2069\u200B-\u200D\u2060\uFEFF]/;
+const HIDDEN_CHARACTER = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069\u200B-\u200D\u2060\uFEFF]/;
 
 /**
  * The first character a terminal would not show, with its code point and its
@@ -609,6 +612,7 @@ function skillFolderCheck(
 function readDraft(input: {
   stateRoot: string;
   identity: string;
+  known: KnownSecrets;
   skilledTree: string;
   item: NeedsYouItem;
 }): Result<{ proposal: ProposalRecord; name: string; bytes: Buffer; folder: string; target: string; folderExists: boolean } | null> {
@@ -630,6 +634,12 @@ function readDraft(input: {
   if (!fits.ok) return fits;
   // A proposal that read an existing body would replace that skill, and its question never says so, so it refuses.
   if (proposal.revisionRead !== null) return { ok: false, reason: 'skill-exists', detail: name };
+  // The draft file can change after the proposal was checked, so the bytes about to land are checked again.
+  const text = bytes.toString('utf8');
+  const hidden = findHiddenCharacter(text);
+  if (hidden !== null) return { ok: false, reason: 'proposal-hidden-character', detail: `${hidden.codePoint} at line ${hidden.line}` };
+  const secret = findSecretLiteral(text, input.known);
+  if (secret !== null) return { ok: false, reason: 'proposal-secret', detail: secret.name };
   const place = skillFolderCheck(input.skilledTree, name);
   if (!place.ok) return place;
   const { folder, target, folderExists } = place.value;
@@ -647,6 +657,7 @@ function readDraft(input: {
 export function checkProposalDraft(input: {
   stateRoot: string;
   identity: string;
+  known: KnownSecrets;
   skilledTree: string;
   item: NeedsYouItem;
 }): Result<'fits' | 'not-a-proposal'> {
@@ -681,6 +692,7 @@ export interface InstalledSkill {
 export function installProposalDraft(input: {
   stateRoot: string;
   identity: string;
+  known: KnownSecrets;
   skilledTree: string;
   item: NeedsYouItem;
 }): Result<InstalledSkill | null> {

@@ -434,7 +434,7 @@ describe('IO-29 an approved proposal lands as a skill', () => {
       answer: { text: 'confirm', answeredAt: '2026-11-26T09:00:00.000Z', by: 'ada', scope: 'once' },
     };
     const target = join(world.skilledTree, '.skilled', 'skills', 'report', 'SKILL.md');
-    const installed = installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, skilledTree: world.skilledTree, item });
+    const installed = installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item });
     if (!installed.ok) throw new Error(installed.reason);
     expect(installed.value).toEqual({ status: 'installed', name: 'report', path: target, bytes: draft.length });
     expect(readFileSync(target).equals(draft)).toBe(true);
@@ -445,7 +445,7 @@ describe('IO-29 an approved proposal lands as a skill', () => {
     expect(loaded.value[0].bytes).toBe(draft.length);
     expect(loaded.value[0].bytes).toBeLessThanOrEqual(SKILL_MAX_BYTES);
 
-    const again = installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, skilledTree: world.skilledTree, item });
+    const again = installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item });
     if (!again.ok) throw new Error(again.reason);
     expect(again.value?.status).toBe('unchanged');
     expect(readFileSync(target).equals(draft)).toBe(true);
@@ -466,7 +466,7 @@ describe('IO-29 an approved proposal lands as a skill', () => {
     if (!written.ok) throw new Error(written.reason);
     const item = itemOf(world);
 
-    expect(installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, skilledTree: world.skilledTree, item })).toEqual({
+    expect(installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item })).toEqual({
       ok: false,
       reason: 'item-unanswered',
       detail: RUN_ID,
@@ -478,10 +478,21 @@ describe('IO-29 an approved proposal lands as a skill', () => {
       kind: 'decision',
       answer: { text: 'confirm', answeredAt: '2026-11-26T09:00:00.000Z', by: 'ada', scope: 'once' },
     };
-    expect(installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, skilledTree: world.skilledTree, item: answered })).toEqual({
+    expect(installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item: answered })).toEqual({
       ok: true,
       value: null,
     });
+  });
+
+  it('refuses a control character in a recorded step', () => {
+    const world = setup();
+    writeFileSync(join(world.runFolder, 'events.jsonl'), '{"event":"started\\u001b[31m","status":"running"}');
+
+    const refused = writeProposal(proposalInput(world, { name: 'report' }));
+    expect(refused).toMatchObject({ ok: false, reason: 'proposal-hidden-character' });
+    if (refused.ok) throw new Error('expected a refusal');
+    expect(refused.detail).toMatch(/^U\+001B at line \d+$/);
+    expect(existsSync(proposalFile(world.stateRoot, IDENTITY, RUN_ID, 'draft'))).toBe(false);
   });
 });
 
@@ -498,13 +509,13 @@ describe('IO-29 budget refuses an over-budget draft by name', () => {
     expect(bytes).toBeGreaterThan(16384);
     const refusal = { ok: false, reason: 'skill-too-large', detail: `report is ${bytes} bytes, over 16384` };
     const item = itemOf(world);
-    expect(checkProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, skilledTree: world.skilledTree, item })).toEqual(refusal);
+    expect(checkProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item })).toEqual(refusal);
 
     const answered: NeedsYouItem = {
       ...item,
       answer: { text: 'confirm', answeredAt: '2026-11-26T09:00:00.000Z', by: 'ada', scope: 'once' },
     };
-    expect(installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, skilledTree: world.skilledTree, item: answered })).toEqual(refusal);
+    expect(installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item: answered })).toEqual(refusal);
     expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
   });
 
@@ -521,6 +532,6 @@ describe('IO-29 budget refuses an over-budget draft by name', () => {
     const written = writeProposal(proposalInput(world, { name: 'report' }));
     if (!written.ok) throw new Error(written.reason);
 
-    expect(checkProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, skilledTree: world.skilledTree, item: itemOf(world) })).toEqual({ ok: true, value: 'fits' });
+    expect(checkProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item: itemOf(world) })).toEqual({ ok: true, value: 'fits' });
   });
 });
