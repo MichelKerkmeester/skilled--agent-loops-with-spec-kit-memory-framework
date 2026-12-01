@@ -2421,6 +2421,16 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 Vec::new()
             }
             Action::ChatHistoryUp => {
+                let width = chat_draft_width(state);
+                let caret = state.chat_view.caret;
+                let (row, column) = draft_caret(&state.chat_view.draft, width, caret);
+                // A draft of more than one row takes the caret up a row and leaves the text as it
+                // is, so only the first row recalls a sent line.
+                if row > 0 {
+                    let above = draft_index_at(&state.chat_view.draft, width, row - 1, column);
+                    state.chat_view.caret = above;
+                    return Vec::new();
+                }
                 let len = state.chat_view.history.len();
                 if len == 0 {
                     return Vec::new();
@@ -2439,6 +2449,16 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 Vec::new()
             }
             Action::ChatHistoryDown => {
+                let width = chat_draft_width(state);
+                let caret = state.chat_view.caret;
+                let (row, column) = draft_caret(&state.chat_view.draft, width, caret);
+                // A draft of more than one row takes the caret down a row and leaves the text as it
+                // is, so only the last row steps to the next sent line.
+                if row + 1 < wrap_draft(&state.chat_view.draft, width).len() {
+                    let below = draft_index_at(&state.chat_view.draft, width, row + 1, column);
+                    state.chat_view.caret = below;
+                    return Vec::new();
+                }
                 let Some(index) = state.chat_view.history_index else {
                     return Vec::new();
                 };
@@ -3498,6 +3518,27 @@ pub fn draft_caret(text: &str, width: usize, caret: usize) -> (usize, usize) {
         .map(|(_, c)| UnicodeWidthChar::width(*c).unwrap_or(0))
         .sum();
     (row, column)
+}
+
+/// The caret index on one row of the wrapped draft at a display column, or the row's end when the
+/// row is shorter.
+///
+/// The row is walked as `draft_caret` walks it, so the index is the first kept character whose own
+/// column is at or past the given one, and a column past the row's last character gives the index
+/// just after it. An empty row gives its start index.
+pub fn draft_index_at(text: &str, width: usize, row: usize, column: usize) -> usize {
+    let rows = draft_rows(text, width);
+    let Some(row) = rows.get(row) else {
+        return text.chars().count();
+    };
+    let mut used = 0usize;
+    for (index, c) in &row.kept {
+        if used >= column {
+            return *index;
+        }
+        used = used.saturating_add(UnicodeWidthChar::width(*c).unwrap_or(0));
+    }
+    row.kept.last().map_or(row.start, |(index, _)| index + 1)
 }
 
 /// The draft's rows with the index of every character kept, breaking exactly as `wrap_draft` does.

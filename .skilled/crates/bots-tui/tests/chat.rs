@@ -529,3 +529,57 @@ fn io_33_picking_the_bot_row_returns_to_its_own_conversation() {
         "{effects:?}"
     );
 }
+
+/// Up on the second row of a two row draft keeps the text and puts the caret at the same column of
+/// the row above, and Down puts the caret back at the draft's end.
+#[test]
+fn ui_18_up_in_a_two_row_draft_moves_the_caret_and_keeps_the_text() {
+    let mut state = support::base(80, 24);
+    land_chat(&mut state, "chat-transcript.json");
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "ab\ncd".to_string();
+    state.chat_view.caret = state.chat_view.draft.chars().count();
+    assert_eq!(state.chat_view.caret, 5);
+
+    let effects = update(&mut state, Msg::Key(Key::Up));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.chat_view.draft, "ab\ncd");
+    assert_eq!(state.chat_view.caret, 2);
+
+    let effects = update(&mut state, Msg::Key(Key::Down));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.chat_view.draft, "ab\ncd");
+    assert_eq!(state.chat_view.caret, 5);
+}
+
+/// Up on the first row of a two row draft recalls the previous sent line, as it does on a draft of
+/// one row.
+#[test]
+fn ui_18_up_on_the_first_row_recalls_history() {
+    let mut state = support::base(80, 24);
+    land_chat(&mut state, "chat-transcript.json");
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.history = vec!["old".to_string()];
+    state.chat_view.history_index = None;
+    state.chat_view.draft = "ab\ncd".to_string();
+    state.chat_view.caret = 1;
+
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(state.chat_view.draft, "old");
+}
+
+/// A caret column past the end of the row above lands on that row's end rather than on the same
+/// column of the row below.
+#[test]
+fn ui_18_a_short_row_takes_the_caret_to_its_end() {
+    let mut state = support::base(80, 24);
+    land_chat(&mut state, "chat-transcript.json");
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "a\nlong".to_string();
+    state.chat_view.caret = state.chat_view.draft.chars().count();
+    assert_eq!(state.chat_view.caret, 6);
+
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(state.chat_view.draft, "a\nlong");
+    assert_eq!(state.chat_view.caret, 1);
+}
