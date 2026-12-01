@@ -78,8 +78,8 @@ Parked at open, by the hold table of the parent `spec.md`:
 
 | Parked brief | What frees it |
 |--------------|---------------|
-| The `state-root.ts` brief of T005 | 018.018 merged |
-| The `installer.ts`, `plist-render.ts` and `label.ts` briefs of T006 | 018.018 merged |
+| The `state-root.ts` brief of T005 | 018.018 merged. Freed and closed, see below |
+| The `installer.ts`, `plist-render.ts` and `label.ts` briefs of T006 | 018.018 merged. Freed and built, see below |
 | The `bots.cjs` brief of T006 | The surface set |
 | T008, Z1 and Z5 | The surface set |
 
@@ -100,7 +100,7 @@ Four mutations each fail the intake tests and pass again once restored: dropping
 
 Findings the surface turn and the review should read:
 
-- `requests/seen/` already exists in `state-root.ts`, so the parked `state-root.ts` brief of T005 may need no change. Read it again once 018.018 merges.
+- The `state-root.ts` brief of T005 needed no change. After 018.018 merged, `REQUEST_FOLDERS` in `state-root.ts` still holds `seen`, so every seen marker already lives at `<state root>/<identity>/requests/seen/`, and 018.018 left that folder alone.
 - `EVENT_SOURCES` in `definition.ts` holds only `clickup`, and this phase does not own that file. A GitHub or Linear event is therefore verified and then answered as filtered.
 - The REQ-008 test covers the listener's log lines and answers today. The plist and argv leg joins it with the `installer.ts` and `plist-render.ts` briefs of T006.
 - `assets/recipes/README.md` still says the gallery holds five recipes, and `SHIPPED` in `runtime/tests/recipe-gate.vitest.ts` still lists five, under the title 'ships the five recipes'. Both are handed to Z1, because 018.019 also writes the gallery and the test file is outside this unit's file list.
@@ -116,6 +116,21 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 3 | The ADR-001 adapter table was written without reading the provider pages | The host-safety rule bars every network call. The table is marked inferred, and the coordinator checks its facts against the live docs before merge |
 | 4 | A GitHub or Linear event is verified, then answered as filtered | `EVENT_SOURCES` in `definition.ts` holds only `clickup`, and this phase does not own that file |
 | 5 | The listener logged the request path as the client sent it | The pre-review ruled it not exploitable on the Node in use, and the log now names only a fixed route word |
+
+### Briefs freed by the 018.018 merge
+
+The coordinator merged 018.018 (`37c5629df9a`) into the worktree as `b60c56cd2d2`. The freed briefs ran on Vibe `deepseek-flash`, at most two at a time, and none failed.
+
+| Brief | Commit | Proof |
+|-------|--------|-------|
+| T005, `state-root.ts` | None, the brief needed no change | `REQUEST_FOLDERS` holds `seen`, and the WF-18 tests pass |
+| T006, `label.ts`, `plist-render.ts` and `installer.ts` | `de12bd25647` | The job installs as `intake:<provider>` beside 018.018's `listen:`, `daemon:` and `tunnel:` kinds, with the label kind `intake` and the listener's throttle. Reverting `installer.ts` or `label.ts` fails both new `WF-09 intake job` cases |
+| The recipe's install command names `intake:clickup` | The commit after `de12bd25647` | The recipe gate passes all six recipes |
+
+The new test installs the job through the installer seams with a fake scheduler and a temp agents folder, with a planted secret in the vault. The value appears in no plist, install record or scheduler call. Choices the next briefs must keep:
+
+- The job runs `intake listen <provider> --repo <checkout> --skilled-tree <tree>` and passes no `--secret` or `--port`, so the parked `bots.cjs` verb must accept `--repo` and `--skilled-tree` and default the secret name to `<provider>-webhook` and the port to 47800.
+- `status.ts` counts every installed id that is not `drain` or `listen:<channel>` as a bot, so an `intake:<provider>` row would read as a bot there. 018.018's `daemon:` and `tunnel:` ids share that gap. `status.ts` is a surface file outside this unit's list, so this is handed to the surface turn.
 
 ### Pre-review fixes
 

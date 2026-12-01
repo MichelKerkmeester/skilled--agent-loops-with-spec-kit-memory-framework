@@ -84,7 +84,7 @@ and findings belong here.
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake` prints `RESULT: PASSED (5/5 checks)` |
 | Depends on | Done for the open | 018.017, 018.001, 018.006, 018.007 and 018.008 have merged, and the worktree base is `384f58ee723`. 018.018 and the surface set still park the briefs `implementation-summary.md` lists |
-| Build | In progress | T000 to T004, T007 and the open briefs of T005 are built. The WF-09 and WF-18 rows pass their `vt` checks. T005's `state-root.ts` brief, T006, T008, Z1 and Z5 are parked |
+| Build | In progress | T000 to T005 and T007 are built, and after the 018.018 merge so are the `installer.ts`, `plist-render.ts` and `label.ts` briefs of T006. The WF-09 and WF-18 rows pass their `vt` checks. The `bots.cjs` brief of T006, T008, Z1 and Z5 wait for the surface set |
 | Acceptance criteria | Pending | Every row of `acceptance-criteria.md` reads `Unmet` |
 
 ### Deviations and findings
