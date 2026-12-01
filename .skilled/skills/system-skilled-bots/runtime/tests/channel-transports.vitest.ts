@@ -3217,3 +3217,61 @@ describe('IO-27 telegram rewrites an answered prompt in place', () => {
     expect(wire.calls.filter((call) => call.method === 'editMessageText')).toHaveLength(1);
   }, 120_000);
 });
+
+describe('IO-27 an edit with no message id reaches no platform', () => {
+  it('slack refuses it before any call', async () => {
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+
+    const wire = recordedFetch({
+      'chat.postMessage': { body: fixture('slack-post-message.json') },
+      'chat.update': { body: { ok: true, channel: 'D07ADA0001', ts: '1764104760.000100' } },
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+    // An absent id and an empty one are both "no target", and an unguarded edit of either would post a new message.
+    for (const editMessageId of [null, '']) {
+      const result = await transport.send({
+        kind: 'edit',
+        idempotencyKey: 'edit-io27-missing',
+        conversationId: 'D07ADA0001',
+        text: 'Which channel?',
+        itemId: null,
+        choices: null,
+        editMessageId,
+      });
+      expect(errorOf(result).kind).toBe('edit-target-missing');
+      expect(errorOf(result).sentBeforeError).toBe(false);
+    }
+
+    expect(wire.calls).toHaveLength(0);
+  }, 120_000);
+
+  it('telegram refuses it before any call', async () => {
+    const world = botWorld();
+    storeSecret(world.stateRoot, IDENTITY, 'telegram', 'test-telegram-token-io27-2');
+
+    const wire = recordedFetch({
+      sendMessage: { body: fixture('telegram-send-message.json') },
+      editMessageText: { body: { ok: true, result: { message_id: 601 } } },
+    });
+    const transport = telegramTransport(world, IDENTITY, wire);
+
+    // An absent id and an empty one are both "no target", and an unguarded edit of either would post a new message.
+    for (const editMessageId of [null, '']) {
+      const result = await transport.send({
+        kind: 'edit',
+        idempotencyKey: 'edit-io27-missing',
+        conversationId: '81234567',
+        text: 'Which channel?',
+        itemId: null,
+        choices: null,
+        editMessageId,
+      });
+      expect(errorOf(result).kind).toBe('edit-target-missing');
+      expect(errorOf(result).sentBeforeError).toBe(false);
+    }
+
+    expect(wire.calls).toHaveLength(0);
+  }, 120_000);
+});
