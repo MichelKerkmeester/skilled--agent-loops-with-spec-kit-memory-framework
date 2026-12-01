@@ -110,6 +110,11 @@ const USAGE = [
   '                 have landed, and never resends a message that may have landed',
   '  channel listen <channel>',
   '                 run one transport until stopped: telegram, slack, signal, whatsapp or terminal',
+  '  channel setup <channel> [--check [--json]] [--remove] [--secret <name>] [--as <name>]',
+  '                 [--tunnel quick|named|own] [--hostname <host>]',
+  '                 take a channel from nothing to a linked chat: store its secrets, start its jobs',
+  '                 and link this terminal\'s operator, asking a typed yes before any install;',
+  '                 --check reports each step and changes nothing, --remove undoes what setup did',
   '  secret set <name> [--store keychain|file]',
   '                 store one secret in the vault, read from a prompt with echo off,',
   '                 or one piped line, and never from an argument; --store picks',
@@ -150,7 +155,7 @@ const USAGE = [
 
 const COMMON_OPTIONS = ['repo', 'skilled-tree'];
 // Options that are switches and take no value.
-const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'list', 'transcript']);
+const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'list', 'transcript', 'check', 'remove']);
 const SCHEDULE_ACTIONS = ['install', 'uninstall', 'preview'];
 const SKILL_ACTIONS = ['propose'];
 // The name grammar a skill folder must match, mirroring SKILL_NAME_PATTERN in the runtime's skills
@@ -200,7 +205,7 @@ const VERB_SPECS = {
   answer: { ids: 2, options: ['as', 'scope'] },
   chat: { ids: 1, options: ['message', 'transcript', 'conversation', 'json'] },
   remember: { ids: 1, options: REMEMBER_OPTIONS },
-  channel: { ids: 0, options: ['role', 'secret', 'as', 'json'] },
+  channel: { ids: 0, options: ['role', 'secret', 'as', 'json', 'check', 'remove', 'tunnel', 'hostname'] },
   secret: { ids: 0, options: ['store'] },
   skill: { ids: 2, options: ['name'] },
   schedule: { ids: 2, options: ['full-access'] },
@@ -213,7 +218,7 @@ const VERB_SPECS = {
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume']);
-const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'bot', 'type', 'forget', 'role', 'secret', 'store', 'name', 'message', 'conversation', ...FLAG_OPTIONS]);
+const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'bot', 'type', 'forget', 'role', 'secret', 'store', 'name', 'message', 'conversation', 'tunnel', 'hostname', ...FLAG_OPTIONS]);
 // The marker a bot schedule's job file sets, the renderer's SCHEDULED_FIRE_ENV. A schedule index
 // moves the schedule's slot accounting, so only the installed job may pass one.
 const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
@@ -358,8 +363,12 @@ function readStdinText() {
 // the id count every other verb uses.
 function parseChannel(verb, ids, options) {
   const [sub, ...rest] = ids;
-  if (!sub) return { error: 'channel needs link, unlink, roster, list, send, drain or listen' };
-  if (options.json !== undefined && sub !== 'list') return { error: `channel ${sub} takes no --json` };
+  if (!sub) return { error: 'channel needs link, unlink, roster, list, send, drain, listen or setup' };
+  // setup reads --json itself, so the refusal every other sub gets must not take it first.
+  if (options.json !== undefined && sub !== 'list' && sub !== 'setup') return { error: `channel ${sub} takes no --json` };
+  // These options describe setup's own steps, so no other sub reads them as its own.
+  const setupOnly = ['check', 'remove', 'tunnel', 'hostname'].find((name) => options[name] !== undefined);
+  if (setupOnly !== undefined && sub !== 'setup') return { error: `channel ${sub} takes no --${setupOnly}` };
   if (sub === 'link' || sub === 'unlink') {
     if (rest.length === 0) return { error: `channel ${sub} needs a channel: ${CHANNEL_NAMES.join(', ')}` };
     if (rest.length > 1) return { error: `unexpected argument: ${rest[1]}` };
@@ -415,6 +424,23 @@ function parseChannel(verb, ids, options) {
     const given = ['role', 'secret', 'as'].find((name) => options[name] !== undefined);
     if (given) return { error: `channel listen takes no --${given}` };
     return { verb, id: undefined, args: ['listen', rest[0]], options };
+  }
+  if (sub === 'setup') {
+    if (rest.length === 0) return { error: `channel setup needs a channel: ${CHANNEL_NAMES.join(', ')}` };
+    if (!CHANNEL_NAMES.includes(rest[0])) return { error: `channel setup takes ${CHANNEL_NAMES.join(', ')}` };
+    if (rest.length > 1) return { error: `unexpected argument: ${rest[1]}` };
+    if (options.role !== undefined) return { error: 'channel setup takes no --role' };
+    if (options.check === true && options.remove === true) return { error: 'channel setup takes --check or --remove, not both' };
+    if (options.json === true && options.check !== true) return { error: 'channel setup takes --json only with --check' };
+    if (options.remove === true) {
+      const given = ['secret', 'tunnel', 'hostname'].find((name) => options[name] !== undefined);
+      if (given !== undefined) return { error: `channel setup --remove takes no --${given}` };
+    }
+    if (options.tunnel !== undefined && !['quick', 'named', 'own'].includes(options.tunnel)) return { error: '--tunnel takes quick, named or own' };
+    // A tunnel and its hostname describe WhatsApp's own connection, so only that channel takes them.
+    const own = ['tunnel', 'hostname'].find((name) => options[name] !== undefined);
+    if (own !== undefined && rest[0] !== 'whatsapp') return { error: `channel setup ${rest[0]} takes no --${own}` };
+    return { verb, id: undefined, args: ['setup', rest[0]], options };
   }
   return { error: `unknown channel verb: ${sub}` };
 }
@@ -1178,11 +1204,13 @@ const CHANNEL_TRANSPORTS = Object.freeze({});
 
 // The transports bots channel listen can run, keyed by channel name: the runtime module and the
 // factory it exports. Each later transport adds one row. A row marked announces prints its own ready
-// line once it has bound its port, so listen prints none for it.
+// line once it has bound its port, so listen prints none for it. A row marked private prints its ready
+// line without the probed name, because that name is the account's phone number and the job writes
+// this line to its log.
 const LISTEN_TRANSPORTS = Object.freeze({
   telegram: Object.freeze({ module: 'channel-telegram', create: 'createTelegramTransport' }),
   slack: Object.freeze({ module: 'channel-slack', create: 'createSlackTransport' }),
-  signal: Object.freeze({ module: 'channel-signal', create: 'createSignalTransport' }),
+  signal: Object.freeze({ module: 'channel-signal', create: 'createSignalTransport', private: true }),
   whatsapp: Object.freeze({ module: 'channel-whatsapp', create: 'createWhatsAppTransport', announces: true }),
   terminal: Object.freeze({ module: 'channel-terminal', create: 'createTerminalTransport' }),
 });
@@ -1196,6 +1224,9 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
     return rt.runner.EXIT_CODES.refused;
   }
   const { identity, stateRoot } = context.value;
+  // Setup builds its own module table, terminal and host, so it dispatches here, before the other
+  // channel verbs load the modules only they read.
+  if (parsed.args[0] === 'setup') return setupVerb(parsed, { rt, checkoutRoot, stateRoot, identity }, io);
   const [channel, link, queue, approval] = await Promise.all([runtimeModule('channel'), runtimeModule('channel-link'), runtimeModule('channel-queue'), runtimeModule('channel-approval')]);
   const [sub, first, second] = parsed.args;
   const refused = rt.runner.EXIT_CODES.refused;
@@ -1513,7 +1544,7 @@ async function listenVerb(rt, ctx, io) {
     if (name !== 'terminal') {
       const probe = await transport.probe();
       if (probe.ok) {
-        if (row.announces !== true) io.stderr.write(`bots: ${name} ready as ${probe.name}\n`);
+        if (row.announces !== true) io.stderr.write(row.private === true ? `bots: ${name} ready\n` : `bots: ${name} ready as ${probe.name}\n`);
       } else if (probe.kind === 'secret') {
         const detail = probe.detail === undefined ? '' : `: ${probe.detail}`;
         io.stderr.write(`bots: ${probe.reason}${detail}\n`);
@@ -1589,6 +1620,233 @@ async function listenVerb(rt, ctx, io) {
 }
 
 /**
+ * The refusal a bot child gets for bots channel setup, whatever form it takes.
+ *
+ * Every form is refused, --check included, because the check reads the state a bot run must not
+ * shape its answer on. The words are read leniently, an option skipped without asking whether it
+ * takes a value, so the bar holds whatever the parser would make of the same argv. A known option
+ * that does take a value skips its value too, so the value is never read as one of the words. An
+ * unknown option is skipped alone, because guessing that it takes a value could hide the words
+ * after it. A `--` ends the options the way the parser ends them, so every token after it is read
+ * as a word and a value still pending is not skipped.
+ *
+ * @param {string[]} argv - The arguments after the script name
+ * @param {Object} env - The environment to read the bot child markers from
+ * @returns {string|null} The refusal line, or null when this is not a setup request
+ */
+function setupBarRefusal(argv, env) {
+  if (!isBotChild(env)) return null;
+  const words = [];
+  let skipValue = false;
+  let optionsDone = false;
+  for (const token of argv) {
+    if (!optionsDone && token === '--') {
+      optionsDone = true;
+      skipValue = false;
+      continue;
+    }
+    if (skipValue) {
+      skipValue = false;
+      continue;
+    }
+    if (!optionsDone && token.startsWith('-')) {
+      const name = token.slice(2);
+      skipValue = token.startsWith('--') && KNOWN_OPTIONS.has(name) && !FLAG_OPTIONS.has(name);
+      continue;
+    }
+    words.push(token);
+  }
+  if (words[0] !== 'channel' || words[1] !== 'setup') return null;
+  return 'bots: child-write-refused: setup runs no write inside a bot run';
+}
+
+/**
+ * Ask one typed yes before any command that changes this host and read the answer from the terminal.
+ *
+ * Every brew install, every launchd job and the first roster owner reaches this machine only
+ * through this one confirm, so only a typed `yes` lets a host change run. The commands are printed
+ * first, so the question is about the exact commands a yes would run, and there is no --yes flag
+ * that could answer it in advance.
+ *
+ * @param {string[]} commands - The exact commands a yes would run
+ * @param {Object} io - The streams to print on and the reader that answers
+ * @returns {boolean} True only when the answer is exactly `yes`
+ */
+function confirmChange(commands, io) {
+  for (const command of commands) io.stdout.write(`  ${command}\n`);
+  io.stderr.write('Type yes to run them: ');
+  const answer = io.readLine().replace(/\r+$/, '').trim();
+  return answer === 'yes';
+}
+
+// One typed line, read a byte at a time so the read stops at the answer instead of swallowing the
+// bytes of whatever the operator types next. Echo stays on, because this line is an answer the
+// operator should see and never a stored value.
+function readTerminalLine() {
+  const fs = require('node:fs');
+  const bytes = [];
+  const one = Buffer.alloc(1);
+  for (;;) {
+    const read = fs.readSync(0, one, 0, 1, null);
+    if (read === 0 || one[0] === 0x0a) break;
+    bytes.push(one[0]);
+  }
+  return Buffer.from(bytes).toString('utf8');
+}
+
+/**
+ * The terminal a channel setup step prints to and asks through.
+ *
+ * A caller that hands its own reader answers the yes from a string, so a test drives setup with no
+ * keyboard, and the real CLI reads the terminal. A prompt that refuses writes its reason and
+ * answers null, so the step waits for the operator instead of failing the run.
+ *
+ * @param {Object} io - The env, streams, reader and secret prompt of this run
+ * @returns {Object} The SetupIo the runtime's setup verbs take
+ */
+function setupTerminal(io) {
+  return {
+    out: (line) => io.stdout.write(`${line}\n`),
+    confirm: (commands) =>
+      confirmChange(commands, {
+        stdout: io.stdout,
+        stderr: io.stderr,
+        readLine: io.readLine ?? readTerminalLine,
+      }),
+    promptSecret: async (name) => {
+      const read = readSecretFromPrompt(name);
+      if (read.refusal !== undefined) {
+        io.stderr.write(`${read.refusal}\n`);
+        return null;
+      }
+      return read.value;
+    },
+    runInteractive: (argv) => spawnSync(argv[0], argv.slice(1), { stdio: 'inherit', env: io.env }).status,
+  };
+}
+
+/**
+ * The host a channel setup step probes and runs commands on.
+ *
+ * Each seam a step touches is built here, so the real CLI reads this machine's clock, package
+ * manager and network, and a test hands fakes in through io instead of touching any of them.
+ *
+ * @param {Object} io - The env, sleep and fetch of this run, plus the seams a test fakes
+ * @returns {Object} The SetupHost the runtime's setup verbs take
+ */
+function setupHostFor(io) {
+  return {
+    env: io.env,
+    run: (argv) => {
+      const run = spawnSync(argv[0], argv.slice(1), { encoding: 'utf8', env: io.env });
+      return { status: run.status, stdout: run.stdout, stderr: run.stderr };
+    },
+    now: () => new Date(),
+    sleep: io.sleep ?? ((ms) =>
+      new Promise((resolve) => {
+        setTimeout(resolve, ms);
+      })),
+    randomHex: (bytes) => require('node:crypto').randomBytes(bytes).toString('hex'),
+    fetch: io.fetch ?? globalThis.fetch,
+  };
+}
+
+/**
+ * Take one channel from nothing to a linked chat.
+ *
+ * A --check run reads only local state, so it answers with no tty, no network and no provider call.
+ * Without a tty and without --check nobody can answer the yes a host change needs, so the run
+ * prints every command that would run and stops. Nothing is written on that path, the setup record
+ * included.
+ *
+ * @param {Object} parsed - The parsed verb, with the channel second in args
+ * @param {Object} context - The runtime, the checkout, the state root and the identity
+ * @param {Object} io - The env, streams and seams this run uses
+ * @returns {Promise<number>} The exit code
+ */
+async function setupVerb(parsed, context, io) {
+  const { rt, checkoutRoot, stateRoot, identity } = context;
+  const channel = parsed.args[1];
+  const [setup, steps] = await Promise.all([runtimeModule('channel-setup'), runtimeModule('setup-steps')]);
+  // --as names the operator the first roster owner is attributed to. A name this machine cannot
+  // take is a usage mistake the run stops on. With no --as a refused actor is null, so the roster
+  // step fails with the line that names what is missing instead of writing an owner nobody answers to.
+  const resolved = rt.actor.resolveActor({
+    as: parsed.options.as === undefined ? null : parsed.options.as.trim(),
+    env: io.env,
+    scheduled: false,
+  });
+  if (!resolved.ok && parsed.options.as !== undefined) {
+    io.stderr.write(`${describeRefusal(resolved)}\n`);
+    return 2;
+  }
+  const options = {
+    stateRoot,
+    identity,
+    checkoutRoot,
+    channel,
+    actor: resolved.ok ? resolved.value : null,
+    secret: parsed.options.secret ?? null,
+    hostname: parsed.options.hostname ?? null,
+    io: setupTerminal(io),
+    host: setupHostFor(io),
+    jobs: setup.installerJobs({ checkoutRoot, skilledTree: io.skilledTree, stateRoot, identity, env: io.env }),
+  };
+  if (parsed.options.tunnel !== undefined) options.tunnel = parsed.options.tunnel;
+  const refused = rt.runner.EXIT_CODES.refused;
+
+  // A check reads only this machine's own state, so it asks nothing, starts nothing and makes no
+  // provider call. It is also the one form a script can run, so it needs no tty.
+  if (parsed.options.check === true) {
+    const checked = await setup.checkChannel(options);
+    if (!checked.ok) {
+      writeRefusal(io.stderr, rt, checked, parsed.options.json === true);
+      return refused;
+    }
+    if (parsed.options.json === true) {
+      io.stdout.write(`${JSON.stringify(checked.value.document)}\n`);
+      return checked.value.exit;
+    }
+    for (const row of checked.value.rows) {
+      const detail = row.detail === null ? '' : `: ${row.detail}`;
+      io.stdout.write(`${row.id} ${row.state}${detail}\n`);
+    }
+    return checked.value.exit;
+  }
+
+  // Without a tty nobody can answer the yes a brew install or a launchd job needs, so the run shows
+  // the commands that would need one and stops before the first write. Nothing reaches the state
+  // root on this path, so a piped or scheduled run can never half set a channel up.
+  const tty = typeof io.tty === 'boolean' ? io.tty : process.stdin.isTTY === true;
+  if (!tty) {
+    if (parsed.options.remove === true) {
+      io.stderr.write('bots: setup-needs-tty: nothing changed\n');
+      return steps.SETUP_EXIT.needsTty;
+    }
+    const plan = await setup.planChannel(options);
+    if (!plan.ok) {
+      writeRefusal(io.stderr, rt, plan, parsed.options.json === true);
+      return refused;
+    }
+    for (const command of plan.value) io.stdout.write(`  ${command}\n`);
+    io.stderr.write('bots: setup-needs-tty: nothing changed\n');
+    return steps.SETUP_EXIT.needsTty;
+  }
+
+  const removing = parsed.options.remove === true;
+  const outcome = removing ? await setup.removeChannel(options) : await setup.setupChannel(options);
+  const detail = outcome.kind !== 'done' && outcome.detail !== null ? `: ${outcome.detail}` : '';
+  if (outcome.kind === 'done') {
+    io.stdout.write(`bots: ${channel} ${removing ? 'removed' : 'setup done'}\n`);
+  } else if (outcome.kind === 'failed') {
+    io.stderr.write(`bots: setup-step-failed: ${outcome.step}${detail}\n`);
+  } else {
+    io.stderr.write(`bots: setup-waiting: ${outcome.step}${detail}\n`);
+  }
+  return steps.outcomeExit(outcome);
+}
+
+/**
  * The body of every channel verb. It takes the transport table and writes only to the streams it is
  * given, so this file passes the real table and a test passes a fake one without spawning the CLI.
  *
@@ -1601,6 +1859,9 @@ async function runChannelVerb(argv, transports, io = {}) {
   const env = io.env ?? process.env;
   const stdout = io.stdout ?? process.stdout;
   const stderr = io.stderr ?? process.stderr;
+  // A parsed setup must never run inside a bot run, so the bar answers before the parser does.
+  const setupBar = setupBarRefusal(argv, env);
+  if (setupBar !== null) { stderr.write(`${setupBar}\n`); return 2; }
   const parsed = parseArgs(argv);
   if (parsed.help) { stdout.write(`${USAGE}\n`); return 0; }
   const problem = parsed.error ?? (parsed.verb === 'channel' ? null : 'runChannelVerb takes the channel verb');
@@ -1623,6 +1884,8 @@ async function runChannelVerb(argv, transports, io = {}) {
       fetch: io.fetch,
       socket: io.socket,
       stdin: io.stdin,
+      tty: io.tty,
+      readLine: io.readLine,
       sleep: io.sleep,
       tickMs: io.tickMs,
       signal: io.signal,
@@ -2280,6 +2543,12 @@ function describeOutcome(id, outcome) {
 }
 
 async function main(argv) {
+  // The setup bar runs before the parser, so no form of it is measured against usage first.
+  const setupBar = setupBarRefusal(argv, process.env);
+  if (setupBar !== null) {
+    process.stderr.write(`${setupBar}\n`);
+    return 2;
+  }
   const parsed = parseArgs(argv);
   if (parsed.help) {
     process.stdout.write(`${USAGE}\n`);
@@ -2564,4 +2833,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, runChannelVerb, CHANNEL_TRANSPORTS };
+module.exports = { parseArgs, USAGE, runChannelVerb, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange };

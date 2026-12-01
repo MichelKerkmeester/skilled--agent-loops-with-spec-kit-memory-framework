@@ -2535,7 +2535,8 @@ describe('transport signal', () => {
     controller.abort();
     const finished = await goodRun;
     expect(finished.code).toBe(0);
-    expect(finished.err.text().split('\n')[0]).toBe('bots: signal ready as +15550100');
+    expect(finished.err.text().split('\n')[0]).toBe('bots: signal ready');
+    expect(finished.err.text()).not.toContain('+15550100');
     const checkAt = goodDaemon.paths.indexOf('/api/v1/check');
     const eventsAt = goodDaemon.paths.findIndex((path) => path.startsWith('/api/v1/events'));
     expect(checkAt).toBeLessThan(eventsAt);

@@ -60,6 +60,7 @@
       "goal.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
       ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
       ".skilled/commands/doctor/bots.md",
       ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
       ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
@@ -74,8 +75,7 @@
       "006-declared-workflows/goal.md",
       "007-channel-health/goal.md",
       "008-record-provenance/goal.md",
-      "009-screen-commands/goal.md",
-      "010-event-intake/goal.md"
+      "009-screen-commands/goal.md"
     ],
     "entities": [
       {
@@ -100,6 +100,12 @@
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "setup-steps.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
         "source": "derived"
       },
       {
@@ -207,17 +213,17 @@
     ],
     "causal_summary": "The 016 research ranked 57 improvement rows across the CLI, the screen, routines, channels, records, approvals, recipes and event-driven workflows, and none of them is built",
     "created_at": "2026-11-29T18:40:07Z",
-    "last_save_at": "2026-12-01T06:36:46.096Z",
+    "last_save_at": "2026-12-01T06:54:54.350Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:0b9d0a7923d56224c0e34f52a7bd02cfac2d7a3ae41bee517e1769f085f5643e",
+    "source_fingerprint": "sha256:c9a5cc0b81f3d0e8acc9741317dcdb0c6b3afc84904f8217938ded4627fd2e5b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4b6e8188c0588b30d9ffbc1a54ffdfc9d696a33bc532e7d218e625a2b9d66eac"
+      "spec.md": "ac7bff204c0324319e53885046eeda541b486cc3d9e7a9b598f8717398408826"
     },
     "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename",
     "last_active_at": "2026-12-01T06:36:46.096Z"
