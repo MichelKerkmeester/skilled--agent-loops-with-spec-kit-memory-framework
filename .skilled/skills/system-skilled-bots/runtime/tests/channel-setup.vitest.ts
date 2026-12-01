@@ -16,7 +16,7 @@ import { parse as parseYaml } from 'yaml';
 
 import { LINK_CODE_TTL_MS, pairChat, readLinks } from '../lib/channel-link.js';
 import { acquireListenLease, readChannelConfig } from '../lib/channel.js';
-import { channelScope, removeChannel, setupChannel } from '../lib/channel-setup.js';
+import { channelScope, checkChannel, planChannel, removeChannel, setupChannel } from '../lib/channel-setup.js';
 import { readSecretsIndex, resolveSecret, setSecret } from '../lib/secrets.js';
 import { outcomeExit, readSetupRecord, SETUP_EXIT } from '../lib/setup-steps.js';
 import { identityStatePaths, setupFile } from '../lib/state-root.js';
@@ -882,6 +882,14 @@ describe('CS-11 no secret outside the vault', () => {
     expect(outcome).toMatchObject({ kind: 'failed', step: 'hostname' });
     expect(world.prompts).toEqual([]);
     expect(world.confirms).toEqual([]);
+    expect(existsSync(setupFile(world.stateRoot, world.options.identity))).toBe(false);
+  });
+
+  it('refuses a malformed hostname in --check and in the plan', async () => {
+    const world = setupWorld('whatsapp', { hostname: 'bad host' });
+
+    expect(await checkChannel(world.options)).toMatchObject({ ok: false, reason: 'hostname-invalid' });
+    expect(await planChannel(world.options)).toMatchObject({ ok: false, reason: 'hostname-invalid' });
     expect(existsSync(setupFile(world.stateRoot, world.options.identity))).toBe(false);
   });
 });

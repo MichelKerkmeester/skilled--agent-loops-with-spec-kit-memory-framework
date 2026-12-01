@@ -924,6 +924,28 @@ function slackCreateLink(): string | null {
 }
 
 /**
+ * The refusal a malformed `--hostname` earns, or null when the value is usable.
+ *
+ * A host with a space or a scheme reaches a fetch as an unparseable URL, and
+ * that error quotes the whole address the verify token travels in. Setup and
+ * the two read-only verbs read this first, so a typo costs one line instead of
+ * a step that ran or a plan that claims one could.
+ *
+ * @param options - The run whose `--hostname` this reads.
+ * @returns The refusal, or null when no host name was given or the one given is usable.
+ */
+function hostnameRefusal(
+  options: ChannelSetupOptions,
+): { ok: false; reason: 'hostname-invalid'; detail: string } | null {
+  if (typeof options.hostname !== 'string' || HOSTNAME_PATTERN.test(options.hostname)) return null;
+  return {
+    ok: false,
+    reason: 'hostname-invalid',
+    detail: '--hostname takes a host name such as bots.example.com, nothing changed',
+  };
+}
+
+/**
  * Take one channel from nothing to a linked chat.
  *
  * A `--hostname` this run cannot fetch against is refused first, so a typo
@@ -937,9 +959,10 @@ function slackCreateLink(): string | null {
  * @returns Done once every step settled, else the step that stopped the run.
  */
 export async function setupChannel(options: ChannelSetupOptions): Promise<RunOutcome> {
-  if (typeof options.hostname === 'string' && !HOSTNAME_PATTERN.test(options.hostname)) {
-    options.io.out('bots: hostname-invalid: --hostname takes a host name such as bots.example.com, nothing changed');
-    return { kind: 'failed', step: 'hostname', detail: 'hostname-invalid' };
+  const refused = hostnameRefusal(options);
+  if (refused !== null) {
+    options.io.out(`bots: ${refused.reason}: ${refused.detail}`);
+    return { kind: 'failed', step: 'hostname', detail: refused.reason };
   }
 
   const steps = channelSteps(options);
@@ -971,14 +994,18 @@ export async function setupChannel(options: ChannelSetupOptions): Promise<RunOut
  *
  * A local read is the whole check, so the report answers the same way with no
  * network and no terminal. `next` names the verb that resumes the work, and
- * the exit is 0 only when nothing is left to do.
+ * the exit is 0 only when nothing is left to do. A `--hostname` a setup run
+ * would refuse is refused here too, so the report never describes a run setup
+ * would not start.
  *
  * @param options - The channel, the identity and the state the steps read.
- * @returns The rows, the `--json` document and the exit, or the refusal that stopped the record read.
+ * @returns The rows, the `--json` document and the exit, or the refusal that stopped the run.
  */
 export async function checkChannel(
   options: ChannelSetupOptions,
 ): Promise<Result<{ rows: CheckRow[]; document: CheckDocument; exit: number }>> {
+  const refused = hostnameRefusal(options);
+  if (refused !== null) return refused;
   const steps = channelSteps(options);
   const scope = channelScope(options.channel);
   const checked = await checkSteps({
@@ -1003,10 +1030,15 @@ export async function checkChannel(
  * Every command the pending steps would run, in step order and without a
  * repeat, so a caller can show one plan before it asks for a yes.
  *
+ * A `--hostname` a setup run would refuse is refused here too, so the plan
+ * never lists a command the yes behind it would not run.
+ *
  * @param options - The channel, the identity and the state the steps read.
- * @returns The commands, or the refusal that stopped the record read.
+ * @returns The commands, or the refusal that stopped the run.
  */
 export async function planChannel(options: ChannelSetupOptions): Promise<Result<string[]>> {
+  const refused = hostnameRefusal(options);
+  if (refused !== null) return refused;
   const steps = channelSteps(options);
   const scope = channelScope(options.channel);
   const checked = await checkSteps({
