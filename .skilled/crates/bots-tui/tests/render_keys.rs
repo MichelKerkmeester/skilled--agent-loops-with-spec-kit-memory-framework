@@ -415,13 +415,13 @@ fn chat_footer_draws_the_four_lines() {
         (
             ChatMode::Typing,
             None,
-            "type message · Enter send · ↑↓ history · Bksp delete · Esc leave",
+            "type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear",
             "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
             Some("hi"),
-            "type message · ↑↓ history · Bksp delete · Esc leave",
+            "type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear",
             "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
         ),
         (
@@ -450,7 +450,7 @@ fn chat_footer_draws_the_four_lines() {
         // The labels are single width, so the character count is the display width.
         for line in [one, two] {
             assert!(
-                line.chars().count() <= 67,
+                line.chars().count() <= 79,
                 "{mode:?} draws {line:?} wider than the footer"
             );
         }

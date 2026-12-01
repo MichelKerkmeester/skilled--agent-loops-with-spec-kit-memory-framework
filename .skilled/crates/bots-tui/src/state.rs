@@ -1648,9 +1648,11 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::Pick(_)
         | Action::PickRow => on_overlay_action(state, action),
         Action::Refresh | Action::Drill => on_drill_action(state, action),
-        Action::ChatPick | Action::ChatChoose | Action::ChatHistoryUp | Action::ChatHistoryDown => {
-            on_chat_action(state, action)
-        }
+        Action::ChatPick
+        | Action::ChatChoose
+        | Action::ChatHistoryUp
+        | Action::ChatHistoryDown
+        | Action::ChatClear => on_chat_action(state, action),
     }
 }
 
@@ -2449,6 +2451,20 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                     state.chat_view.draft = std::mem::take(&mut state.chat_view.saved_draft);
                 }
                 state.chat_view.caret = state.chat_view.draft.chars().count();
+                Vec::new()
+            }
+            Action::ChatClear => {
+                // A non-blank draft is kept as the newest line, so Up brings it back.
+                if !state.chat_view.draft.trim().is_empty()
+                    && state.chat_view.history.last() != Some(&state.chat_view.draft)
+                {
+                    let draft = state.chat_view.draft.clone();
+                    state.chat_view.history.push(draft);
+                }
+                state.chat_view.draft.clear();
+                state.chat_view.caret = 0;
+                state.chat_view.history_index = None;
+                state.chat_view.saved_draft.clear();
                 Vec::new()
             }
             Action::SendText => {

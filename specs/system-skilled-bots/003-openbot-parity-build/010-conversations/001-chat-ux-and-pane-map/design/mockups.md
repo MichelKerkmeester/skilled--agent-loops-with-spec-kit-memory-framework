@@ -344,7 +344,7 @@ Chat · hello · 4 messages
 ────────────────────────────────────────────────────────────────────────────────
 ! 2 pending approvals · Alt+2 → inbox
 
-type message · Enter send · ↑↓ history · Bksp delete · Esc leave
+type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 ```
 
@@ -389,7 +389,7 @@ Chat · hello · 4 messages                                               │Det
 ────────────────────────────────────────────────────────────────────────│
 ! 2 pending approvals · Alt+2 → inbox
 
-type message · Enter send · ↑↓ history · Bksp delete · Esc leave
+type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 ```
 
@@ -420,7 +420,7 @@ Chat · hello · 5 messages · sending… 3s
 ────────────────────────────────────────────────────────────────────────────────
 ! 2 pending approvals · Alt+2 → inbox
 
-type message · ↑↓ history · Bksp delete · Esc leave
+type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 ```
 
@@ -465,7 +465,7 @@ Chat · hello · 5 messages · sending… 3s                                 │
 ────────────────────────────────────────────────────────────────────────│
 ! 2 pending approvals · Alt+2 → inbox
 
-type message · ↑↓ history · Bksp delete · Esc leave
+type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 ```
 

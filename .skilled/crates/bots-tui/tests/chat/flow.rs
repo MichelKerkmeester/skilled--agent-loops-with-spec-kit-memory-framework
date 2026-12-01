@@ -235,7 +235,7 @@ fn keys_typing_lines() {
     let two = footer::key_line(&state, FooterLine::Two, 80);
     assert_eq!(
         one,
-        "type message · Enter send · ↑↓ history · Bksp delete · Esc leave"
+        "type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear"
     );
     assert_eq!(
         two,
@@ -257,7 +257,10 @@ fn keys_sending_lines() {
     });
     let one = footer::key_line(&state, FooterLine::One, 80);
     let two = footer::key_line(&state, FooterLine::Two, 80);
-    assert_eq!(one, "type message · ↑↓ history · Bksp delete · Esc leave");
+    assert_eq!(
+        one,
+        "type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear"
+    );
     assert_eq!(
         two,
         "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit"
@@ -1040,6 +1043,38 @@ fn ui_14_a_fresh_start_fills_the_history_from_the_transcript() {
         state.chat_view.history,
         vec!["first line".to_string(), "second line".to_string()]
     );
+}
+
+/// Ctrl+U empties the draft, and Up brings the cleared `abc` back to the composer.
+#[test]
+fn ui_15_ctrl_u_clears_abc_and_up_brings_it_back() {
+    let mut state = typing_state("abc");
+    let effects = update(&mut state, Msg::Key(Key::Ctrl('u')));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.chat_view.draft, "");
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(state.chat_view.draft, "abc");
+}
+
+/// An empty draft has nothing worth keeping, so Ctrl+U leaves the history as it was.
+#[test]
+fn ui_15_an_empty_draft_is_left_and_stores_nothing() {
+    let mut state = chat_state(80, 24);
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.history = vec!["one".to_string()];
+    let effects = update(&mut state, Msg::Key(Key::Ctrl('u')));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.chat_view.history, vec!["one".to_string()]);
+}
+
+/// A draft that is already the newest history line is not stored a second time.
+#[test]
+fn ui_15_a_draft_equal_to_the_newest_line_is_not_stored_twice() {
+    let mut state = typing_state("abc");
+    state.chat_view.history = vec!["abc".to_string()];
+    update(&mut state, Msg::Key(Key::Ctrl('u')));
+    assert_eq!(state.chat_view.history, vec!["abc".to_string()]);
+    assert_eq!(state.chat_view.draft, "");
 }
 
 /// A window scrolled up counts the messages below it on its last row, under a blank row, and the

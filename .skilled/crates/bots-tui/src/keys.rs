@@ -779,6 +779,14 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('u')),
+        when: &[When::Typing],
+        action: Action::ChatClear,
+        label: "Ctrl+U clear",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::Ctrl('j')),
         when: &[When::Typing],
         action: Action::TypeChar('\n'),
@@ -1126,6 +1134,8 @@ pub enum Action {
     ChatHistoryUp,
     /// Put the next sent line, or the kept draft, in the chat draft.
     ChatHistoryDown,
+    /// Empty the chat draft, keeping a non-blank one as the newest history line.
+    ChatClear,
     /// Press an exit key: the first press draws the hint, a second one quits.
     Exit(ExitKey),
     /// Leave the screen.
@@ -2094,8 +2104,8 @@ mod tests {
 
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
-    fn chat_rows_hold_twenty_six_rows() {
-        assert_eq!(CHAT_ROWS.len(), 26);
+    fn chat_rows_hold_twenty_seven_rows() {
+        assert_eq!(CHAT_ROWS.len(), 27);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -2108,7 +2118,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            20
+            21
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS
