@@ -10,14 +10,16 @@
 // parse, so no unrelated agent is ever mistaken for a bot.
 // A channel listener's kept-alive job has a label kind of its own, so the
 // sweep that removes a bot whose definition is gone never takes it for one.
-// The Signal daemon and the WhatsApp tunnel jobs have label kinds of their own
-// for the same reason.
+// The Signal daemon, the WhatsApp tunnel and the event intake jobs have label
+// kinds of their own for the same reason.
 
 import { CONFIGURED_CHANNELS } from './channel.js';
 import { BOT_ID_PATTERN } from './definition.js';
+import { INTAKE_PROVIDERS } from './event-adapters.js';
 import { IDENTITY_PATTERN } from './repo-config.js';
 
 import type { ConfiguredChannel } from './channel.js';
+import type { IntakeProvider } from './event-adapters.js';
 import type { Result } from './repo-config.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -39,6 +41,9 @@ export const DAEMON_PART_PREFIX = 'daemon-';
 /** The prefix of the WhatsApp tunnel job's label part, followed by the channel name. */
 export const TUNNEL_PART_PREFIX = 'tunnel-';
 
+/** The prefix of the event intake job's label part, followed by the provider name. */
+export const INTAKE_PART_PREFIX = 'intake-';
+
 /** The channels whose listener talks to a host daemon that needs a kept-alive job of its own. */
 export const DAEMON_CHANNELS = ['signal'] as const;
 
@@ -54,13 +59,14 @@ export const SKILL_PROPOSALS_BOT_ID = 'skill-proposals';
 /** Bot ids a definition may not take, because a label part or a review queue already means something else. */
 export const RESERVED_BOT_IDS: readonly string[] = [DRAIN_SUFFIX, MEMORY_PROPOSALS_BOT_ID, SKILL_PROPOSALS_BOT_ID];
 
-/** The parts a launchd label parses back to: a bot schedule, a repository's queue-drain agent, one channel's kept-alive listener, the Signal daemon job or the WhatsApp tunnel job. */
+/** The parts a launchd label parses back to: a bot schedule, a repository's queue-drain agent, one channel's kept-alive listener, the Signal daemon job, the WhatsApp tunnel job or the event intake job. */
 export type ParsedLabel =
   | { kind: 'bot'; identity: string; botId: string; scheduleIndex: number }
   | { kind: 'drain'; identity: string }
   | { kind: 'listen'; identity: string; channel: ConfiguredChannel }
   | { kind: 'daemon'; identity: string; channel: (typeof DAEMON_CHANNELS)[number] }
-  | { kind: 'tunnel'; identity: string; channel: (typeof TUNNEL_CHANNELS)[number] };
+  | { kind: 'tunnel'; identity: string; channel: (typeof TUNNEL_CHANNELS)[number] }
+  | { kind: 'intake'; identity: string; provider: IntakeProvider };
 
 const SLUG_SAFE = /[a-z0-9-]/;
 const SLUG_PATTERN = /^(?:[a-z0-9-]|_[0-9a-f]{2})+$/;
@@ -181,6 +187,20 @@ export function buildTunnelLabel(identity: string, channel: string): Result<stri
   return { ok: true, value: `${LABEL_PREFIX}${slug.value}.${TUNNEL_PART_PREFIX}${channel}` };
 }
 
+/**
+ * Build the label of one provider's event intake kept-alive job.
+ *
+ * @returns The label, or `identity-invalid` or `intake-provider-invalid` for a provider the intake does not serve.
+ */
+export function buildIntakeLabel(identity: string, provider: string): Result<string> {
+  const slug = checkIdentity(identity);
+  if (!slug.ok) return slug;
+  if (!(INTAKE_PROVIDERS as readonly string[]).includes(provider)) {
+    return { ok: false, reason: 'intake-provider-invalid', detail: `expected ${INTAKE_PROVIDERS.join(', ')}` };
+  }
+  return { ok: true, value: `${LABEL_PREFIX}${slug.value}.${INTAKE_PART_PREFIX}${provider}` };
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 4. PARSE
 // ───────────────────────────────────────────────────────────────────
@@ -188,7 +208,7 @@ export function buildTunnelLabel(identity: string, channel: string): Result<stri
 /**
  * Parse a launchd label back to its parts.
  *
- * @returns The bot, drain, listener, daemon or tunnel parts, or `label-not-hub` for a label
+ * @returns The bot, drain, listener, daemon, tunnel or intake parts, or `label-not-hub` for a label
  *   outside the prefix and `label-invalid` for a hub-prefixed label that does not parse.
  */
 export function parseLabel(label: string): Result<ParsedLabel> {
@@ -217,6 +237,12 @@ export function parseLabel(label: string): Result<ParsedLabel> {
     return { ok: true, value: { kind: 'tunnel', identity, channel: channel as (typeof TUNNEL_CHANNELS)[number] } };
   }
 
+  if (parts.length === 2 && (parts[1] ?? '').startsWith(INTAKE_PART_PREFIX)) {
+    const provider = (parts[1] ?? '').slice(INTAKE_PART_PREFIX.length);
+    if (!(INTAKE_PROVIDERS as readonly string[]).includes(provider)) return { ok: false, reason: 'label-invalid', detail: 'intake provider' };
+    return { ok: true, value: { kind: 'intake', identity, provider: provider as IntakeProvider } };
+  }
+
   if (parts.length === 3) {
     const [, botId = '', index = ''] = parts;
     if (!BOT_ID_PATTERN.test(botId) || RESERVED_BOT_IDS.includes(botId)) {
@@ -225,5 +251,5 @@ export function parseLabel(label: string): Result<ParsedLabel> {
     if (!INDEX_PATTERN.test(index)) return { ok: false, reason: 'label-invalid', detail: 'schedule index' };
     return { ok: true, value: { kind: 'bot', identity, botId, scheduleIndex: Number(index) } };
   }
-  return { ok: false, reason: 'label-invalid', detail: 'expected identity.bot-id.index or one of identity.drain, identity.listen-channel, identity.daemon-channel and identity.tunnel-channel' };
+  return { ok: false, reason: 'label-invalid', detail: 'expected identity.bot-id.index or one of identity.drain, identity.listen-channel, identity.daemon-channel, identity.tunnel-channel and identity.intake-provider' };
 }

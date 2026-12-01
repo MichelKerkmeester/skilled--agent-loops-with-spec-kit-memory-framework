@@ -641,6 +641,22 @@ describe('IO-13 channel list shows each listener', () => {
   }, 120_000);
 });
 
+describe('WF-09 enable and disable of an intake id take the job path', () => {
+  it('routes enable and disable of intake:clickup to its job, and names the install when none is installed', () => {
+    const world = temporaryStateRoot();
+
+    const enabled = runBots(world, ['enable', 'intake:clickup']);
+    expect(enabled.status).toBe(4);
+    expect(enabled.stderr).toContain('bots: no intake:clickup job is installed; run bots schedule install intake:clickup');
+    expect(enabled.stderr).not.toContain('no bot intake:clickup');
+
+    const disabled = runBots(world, ['disable', 'intake:clickup']);
+    expect(disabled.status).toBe(4);
+    expect(disabled.stderr).toContain('bots: no intake:clickup job is installed; run bots schedule install intake:clickup');
+    expect(disabled.stderr).not.toContain('no bot intake:clickup');
+  }, 120_000);
+});
+
 describe('IO-10 channel list counts the prompts a chat holds', () => {
   it('prints a held line and a held count for a chat with one open prompt', async () => {
     const world = temporaryStateRoot();

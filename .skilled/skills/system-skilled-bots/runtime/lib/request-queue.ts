@@ -13,7 +13,9 @@
 // All folders are siblings under one directory, so every rename stays on
 // one filesystem. A seen-key marker, created exclusively, makes a re-sent
 // event a duplicate instead of a second run; a crash after the marker and
-// before the rename loses the event rather than running it twice.
+// before the rename loses the event rather than running it twice. A prune
+// removes the old markers only of sources that sign a timestamp, so a
+// replayed event from a source that signs none still meets its marker.
 //
 // The `env` these functions take is read only to resolve identity and the
 // state root. A library caller passes the job's environment from the
@@ -27,7 +29,7 @@ import { join } from 'node:path';
 import { readDefinition } from './definition.js';
 import { identityGuard } from './identity.js';
 import { readRepoConfig } from './repo-config.js';
-import { buildRequest, COMMIT_SOURCE, eventDigest, validateRequest } from './request-record.js';
+import { buildRequest, COMMIT_SOURCE, eventDigest, parseSeenMarker, seenMarkerText, validateRequest } from './request-record.js';
 import { definitionPath } from './runner.js';
 import { ensureIdentityState, identityStatePaths, isSafeSegment, userStateRoot } from './state-root.js';
 
@@ -158,7 +160,7 @@ export function enqueueRequest(stateRoot: string, request: QueuedRequest): Resul
   const temp = join(folders.tmp, `${request.id}.${process.pid}-${randomBytes(6).toString('hex')}.json`);
   writeFileSync(temp, `${JSON.stringify(request, null, 2)}\n`, { flag: 'wx', mode: FILE_MODE });
   try {
-    writeFileSync(join(folders.seen, eventDigest(request.workflowId, request.idempotencyKey)), `${request.id}\n`, {
+    writeFileSync(join(folders.seen, eventDigest(request.workflowId, request.idempotencyKey)), seenMarkerText(request), {
       flag: 'wx',
       mode: FILE_MODE,
     });
@@ -266,7 +268,68 @@ export function enqueueCommit(
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. CLAIM, FINISH, RETRY & QUARANTINE
+// 4. SEEN MARKER PRUNE
+// ───────────────────────────────────────────────────────────────────
+
+/** What one prune of the seen markers removed and kept. */
+export interface SeenPruneReport {
+  /** The marker file names removed, sorted. */
+  removed: string[];
+  /** How many markers stayed. */
+  kept: number;
+}
+
+/** One day, in milliseconds. */
+const DAY_MS = 86_400_000;
+
+/**
+ * Remove the seen markers of sources that sign a timestamp once they are older
+ * than the retention age. A source that signs no timestamp keeps every marker,
+ * because its marker is its only replay defence. A marker that does not read,
+ * or reads in the older one-line form, is kept.
+ *
+ * @param folders - One identity's queue folders.
+ * @param options - The sources that sign a timestamp, the retention age in whole days and the clock.
+ * @returns What was removed and kept, or `seen-prune-age-invalid` for an age that is not a positive whole number.
+ */
+export function pruneSeenMarkers(
+  folders: QueueFolders,
+  options: { sources: readonly string[]; maxAgeDays: number; now?: Date },
+): Result<SeenPruneReport> {
+  if (!Number.isInteger(options.maxAgeDays) || options.maxAgeDays <= 0) {
+    return { ok: false, reason: 'seen-prune-age-invalid' };
+  }
+  const now = options.now ?? new Date();
+  const cutoff = now.getTime() - options.maxAgeDays * DAY_MS;
+  const removed: string[] = [];
+  let kept = 0;
+  for (const name of listFolder(folders.seen)) {
+    let text: string;
+    try {
+      text = readFileSync(join(folders.seen, name), 'utf8');
+    } catch {
+      kept += 1;
+      continue;
+    }
+    const marker = parseSeenMarker(text);
+    const prunable =
+      marker !== null &&
+      marker.source !== null &&
+      options.sources.includes(marker.source) &&
+      marker.seenAt !== null &&
+      Date.parse(marker.seenAt) < cutoff;
+    if (!prunable) {
+      kept += 1;
+      continue;
+    }
+    rmSync(join(folders.seen, name), { force: true });
+    removed.push(name);
+  }
+  return { ok: true, value: { removed, kept } };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. CLAIM, FINISH, RETRY & QUARANTINE
 // ───────────────────────────────────────────────────────────────────
 
 function listFolder(folder: string): string[] {

@@ -39,7 +39,9 @@
 // the preflight checks only what every job needs, and its install record
 // sits under a key no bot id can take. The Signal daemon and the WhatsApp
 // tunnel go through the same transaction, and each pins the absolute path
-// of the tool it runs.
+// of the tool it runs. One provider's event intake, installed as
+// `intake:<provider>`, goes through the same transaction as a listener, and
+// its job names the provider and never its signing secret.
 
 import { spawnSync } from 'node:child_process';
 import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -50,12 +52,14 @@ import { writeStateAtomic, writeTextAtomic } from '../../../system-deep-loop/run
 import { EXECUTOR_ADAPTER_CAPABILITIES } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
 import { PINNED_OPERATOR_ENV, resolveActor } from './actor.js';
 import { approveDefinition, digestOf } from './approval.js';
+import { WHATSAPP_LISTEN_PORT } from './channel-whatsapp.js';
 import { translateCron } from './cron-translator.js';
 import { parseDefinition } from './definition.js';
+import { DEFAULT_INTAKE_PORT } from './event-intake.js';
 import { findOnPath, HOST_TOOLS } from './host-tools.js';
 import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
-import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
-import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, stateHomeFromPlist, TUNNEL_NAME_PATTERN } from './plist-render.js';
+import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
+import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderIntakePlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, SIGNAL_DAEMON_ADDRESS, stateHomeFromPlist, TUNNEL_NAME_PATTERN } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
 import { drainQueue } from './request-drain.js';
@@ -104,9 +108,32 @@ export const DAEMON_ID_PREFIX = 'daemon:';
 /** The prefix of the id an install, enable or uninstall uses for the WhatsApp tunnel's kept-alive job, as in `tunnel:whatsapp`. */
 export const TUNNEL_ID_PREFIX = 'tunnel:';
 
+/** The prefix of the id an install, enable or uninstall uses for one provider's event intake job, as in `intake:clickup`. */
+export const INTAKE_ID_PREFIX = 'intake:';
+
+/** The lowest port an installed intake job may bind, since a lower one needs a privilege the job does not hold. */
+export const INTAKE_PORT_MIN = 1024;
+
+/** The highest port an installed intake job may bind. */
+export const INTAKE_PORT_MAX = 65535;
+
+/**
+ * The ports the hub's own service jobs bind, each with the job that holds it.
+ * An intake job on one of them would leave whichever starts second restarting every minute.
+ */
+const RESERVED_INTAKE_PORTS: ReadonlyMap<number, string> = new Map([
+  [Number(SIGNAL_DAEMON_ADDRESS.slice(SIGNAL_DAEMON_ADDRESS.lastIndexOf(':') + 1)), 'the Signal daemon'],
+  [WHATSAPP_LISTEN_PORT, 'the WhatsApp listener'],
+]);
+
 /** The channel a `listen:<channel>` id names, or null for any other id. The listener label refuses a channel no listener job runs. */
 export function listenChannel(botId: string): string | null {
   return botId.startsWith(LISTEN_ID_PREFIX) ? botId.slice(LISTEN_ID_PREFIX.length) : null;
+}
+
+/** The provider an `intake:<provider>` id names, or null for any other id. The intake label refuses a provider the intake does not serve. */
+export function intakeProvider(botId: string): string | null {
+  return botId.startsWith(INTAKE_ID_PREFIX) ? botId.slice(INTAKE_ID_PREFIX.length) : null;
 }
 
 /**
@@ -124,40 +151,45 @@ export function serviceJob(botId: string): { kind: 'daemon' | 'tunnel'; channel:
 export type { TunnelSpec } from './plist-render.js';
 
 /**
- * Whether an id names a bot, rather than the drain job, a listener job or a
- * service job. This is the one rule for which installed ids are bots, so a
- * new job kind is added here and nowhere else.
+ * Whether an id names a bot, rather than the drain job, a listener job, a
+ * service job or an event intake job. This is the one rule for which installed
+ * ids are bots, so a new job kind is added here and nowhere else.
  */
 export function isBotId(botId: string): boolean {
-  return botId !== DRAIN_ID && listenChannel(botId) === null && serviceJob(botId) === null;
+  return botId !== DRAIN_ID && listenChannel(botId) === null && serviceJob(botId) === null && intakeProvider(botId) === null;
 }
 
 /**
- * The install record key of an id. A listener or service id's colon becomes
- * a dot, which no bot id may hold, so the key is a safe file name that never
- * names a bot.
+ * The install record key of an id. A listener, service or intake id's colon
+ * becomes a dot, which no bot id may hold, so the key is a safe file name that
+ * never names a bot.
  */
 function recordKey(botId: string): string {
   const channel = listenChannel(botId);
   if (channel !== null) return `listen.${channel}`;
+  const provider = intakeProvider(botId);
+  if (provider !== null) return `intake.${provider}`;
   const service = serviceJob(botId);
   return service === null ? botId : `${service.kind}.${service.channel}`;
 }
 
-/** The id a parsed hub label stands for: a bot id, `drain`, `listen:<channel>`, `daemon:<channel>` or `tunnel:<channel>`. */
+/** The id a parsed hub label stands for: a bot id, `drain`, `listen:<channel>`, `daemon:<channel>`, `tunnel:<channel>` or `intake:<provider>`. */
 function idOfLabel(parsed: ParsedLabel): string {
   if (parsed.kind === 'drain') return DRAIN_ID;
   if (parsed.kind === 'listen') return `${LISTEN_ID_PREFIX}${parsed.channel}`;
   if (parsed.kind === 'daemon') return `${DAEMON_ID_PREFIX}${parsed.channel}`;
   if (parsed.kind === 'tunnel') return `${TUNNEL_ID_PREFIX}${parsed.channel}`;
+  if (parsed.kind === 'intake') return `${INTAKE_ID_PREFIX}${parsed.provider}`;
   return parsed.botId;
 }
 
-/** The label an id is installed under for one identity: a bot's first schedule, the drain job, a listener job or a service job. */
+/** The label an id is installed under for one identity: a bot's first schedule, the drain job, a listener job, a service job or an event intake job. */
 function labelFor(identity: string, botId: string): Result<string> {
   if (botId === DRAIN_ID) return buildDrainLabel(identity);
   const channel = listenChannel(botId);
   if (channel !== null) return buildListenLabel(identity, channel);
+  const provider = intakeProvider(botId);
+  if (provider !== null) return buildIntakeLabel(identity, provider);
   const service = serviceJob(botId);
   if (service?.kind === 'daemon') return buildDaemonLabel(identity, service.channel);
   if (service?.kind === 'tunnel') return buildTunnelLabel(identity, service.channel);
@@ -269,10 +301,10 @@ export interface SkilledTreeInfo {
   pinCommit: string | null;
 }
 
-/** One install record per bot, one for the drain job, one per channel listener job and one per service job. */
+/** One install record per bot, one for the drain job, one per channel listener job, one per service job and one per event intake job. */
 export interface InstallRecord {
   schemaVersion: 1;
-  agent: 'bot' | 'drain' | 'listen' | 'daemon' | 'tunnel';
+  agent: 'bot' | 'drain' | 'listen' | 'daemon' | 'tunnel' | 'intake';
   botId: string;
   identity: string;
   labels: string[];
@@ -303,6 +335,11 @@ export interface InstallRecord {
   executors?: ExecutorPin[];
   /** The tunnel a WhatsApp tunnel job runs. Absent on every other record. */
   tunnel?: TunnelSpec;
+  /**
+   * The port an intake job's listener binds. Absent on every other record, and
+   * an intake record written before the field reads as DEFAULT_INTAKE_PORT.
+   */
+  port?: number;
   schedule: { expression: string; scheduleIndex: number } | null;
   hold: Hold | null;
   installedAt: string;
@@ -333,7 +370,7 @@ export interface InstallInput {
   checkoutRoot: string;
   /** The Skilled tree the job's runs use; never a linked worktree. */
   skilledTree: string;
-  /** A bot id, `drain` for the repository's queue-drain job, `listen:<channel>` for one channel listener's kept-alive job, `daemon:<channel>` for the Signal daemon's job or `tunnel:<channel>` for the WhatsApp tunnel's job. */
+  /** A bot id, `drain` for the repository's queue-drain job, `listen:<channel>` for one channel listener's kept-alive job, `daemon:<channel>` for the Signal daemon's job, `tunnel:<channel>` for the WhatsApp tunnel's job or `intake:<provider>` for one provider's event intake job. */
   botId: string;
   env?: NodeJS.ProcessEnv;
   /** The interpreter written into the job; defaults to this process's own. */
@@ -342,6 +379,8 @@ export interface InstallInput {
   toolPath?: string;
   /** Which tunnel a tunnel job runs. Required for tunnel:whatsapp. */
   tunnel?: TunnelSpec;
+  /** The port an intake job's listener binds, from bots schedule install intake:<provider> --port. */
+  port?: number;
   /** The operator's full-access grant, from bots schedule install --full-access. The command line refuses it without a tty. */
   fullAccess?: boolean;
   seams?: Partial<InstallerSeams>;
@@ -372,7 +411,7 @@ export interface InstallCheck {
 }
 
 interface Preflight {
-  agent: 'bot' | 'drain' | 'listen' | 'daemon' | 'tunnel';
+  agent: 'bot' | 'drain' | 'listen' | 'daemon' | 'tunnel' | 'intake';
   identity: string;
   stateRoot: string;
   /**
@@ -572,7 +611,7 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
   const env = input.env ?? process.env;
   const checkoutRoot = resolve(input.checkoutRoot);
   const service = serviceJob(input.botId);
-  const agent: Preflight['agent'] = input.botId === DRAIN_ID ? 'drain' : listenChannel(input.botId) !== null ? 'listen' : service !== null ? service.kind : 'bot';
+  const agent: Preflight['agent'] = input.botId === DRAIN_ID ? 'drain' : listenChannel(input.botId) !== null ? 'listen' : intakeProvider(input.botId) !== null ? 'intake' : service !== null ? service.kind : 'bot';
 
   const config = readRepoConfig(checkoutRoot);
   if (!config.ok) return config;
@@ -701,6 +740,11 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
     if (!label.ok) return label;
     return { ok: true, value: { ...base, definition: null, definitionDigest: null, skillDigests: null, translation: null, label: label.value } };
   }
+  if (agent === 'intake') {
+    const label = buildIntakeLabel(identity.value.identity, intakeProvider(input.botId) ?? '');
+    if (!label.ok) return label;
+    return { ok: true, value: { ...base, definition: null, definitionDigest: null, skillDigests: null, translation: null, label: label.value } };
+  }
   // A service job has no definition either, so the label is all that is left to vet here.
   if (agent === 'daemon' || agent === 'tunnel') {
     const channel = service?.channel ?? '';
@@ -823,6 +867,45 @@ export function readInstallRecord(stateRoot: string, identity: string, botId: st
   } catch {
     return null;
   }
+}
+
+/**
+ * The id of another installed intake job in this state root that binds the
+ * port, as `<identity> <id>`, or null when no other job holds it.
+ *
+ * Every identity is read, because two repositories under one state root share
+ * the machine's ports. A record that does not read is skipped.
+ */
+function intakePortHolder(stateRoot: string, identity: string, botId: string, port: number): string | null {
+  let identities: string[];
+  try {
+    identities = readdirSync(stateRoot, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+  } catch {
+    return null;
+  }
+  for (const name of identities) {
+    const installs = join(stateRoot, name, 'installs');
+    let files: string[];
+    try {
+      files = readdirSync(installs);
+    } catch {
+      continue;
+    }
+    for (const file of files) {
+      if (!file.startsWith('intake.') || !file.endsWith('.json')) continue;
+      let record: InstallRecord | null;
+      try {
+        record = JSON.parse(readFileSync(join(installs, file), 'utf8')) as InstallRecord | null;
+      } catch {
+        continue;
+      }
+      if (record === null || typeof record !== 'object' || record.agent !== 'intake' || typeof record.botId !== 'string' || typeof record.identity !== 'string') continue;
+      if (identityKey(record.identity) === identityKey(identity) && record.botId === botId) continue;
+      const held = typeof record.port === 'number' ? record.port : DEFAULT_INTAKE_PORT;
+      if (held === port) return `${record.identity} ${record.botId}`;
+    }
+  }
+  return null;
 }
 
 /** The checkout a job file runs against: its `--repo` argument. */
@@ -1079,6 +1162,20 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     const valid = spec !== undefined && (spec.kind === 'quick' || (spec.kind === 'named' && typeof spec.name === 'string' && TUNNEL_NAME_PATTERN.test(spec.name)));
     if (!valid) return { ok: false, reason: 'tunnel-kind-invalid', detail: 'expected a quick tunnel or a named tunnel with a valid name: run bots channel setup whatsapp first; nothing changed' };
   }
+  if (input.port !== undefined && pre.agent !== 'intake') return { ok: false, reason: 'intake-port-invalid', detail: 'only an intake:<provider> id takes a port; nothing changed' };
+  // An intake job binds the port its install names, else the one its record holds, else the default, so a plain reinstall keeps it.
+  let port: number | undefined;
+  if (pre.agent === 'intake') {
+    const recorded = readInstallRecord(pre.stateRoot, pre.identity, input.botId);
+    port = input.port ?? recorded?.port ?? DEFAULT_INTAKE_PORT;
+    // A recorded port is data, so it is checked like a typed one.
+    if (!Number.isInteger(port) || port < INTAKE_PORT_MIN || port > INTAKE_PORT_MAX) return { ok: false, reason: 'intake-port-invalid', detail: `expected a whole number from ${INTAKE_PORT_MIN} to ${INTAKE_PORT_MAX}, got ${port}; nothing changed` };
+    const reserved = RESERVED_INTAKE_PORTS.get(port);
+    if (reserved !== undefined) return { ok: false, reason: 'intake-port-taken', detail: `port ${port} is held by ${reserved}; pick another with --port; nothing changed` };
+    // Two intake jobs on one port would leave the second restarting every minute, so the clash is refused before anything is written.
+    const holder = intakePortHolder(pre.stateRoot, pre.identity, input.botId, port);
+    if (holder !== null) return { ok: false, reason: 'intake-port-taken', detail: `port ${port} is held by ${holder}; pick another with --port; nothing changed` };
+  }
   // A bot whose trigger is not cron has no job file to write, so an install with the full-access
   // grant records the grant and stops: nothing is rendered, linted, moved or handed to the scheduler.
   if (pre.agent === 'bot' && pre.translation === null) {
@@ -1164,6 +1261,21 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
       interpreter: pre.interpreter,
       runnerPath,
       channel: listenChannel(input.botId) ?? '',
+      checkoutRoot: pre.checkoutRoot,
+      skilledTree: pre.skilledTree,
+      logPath,
+      throttleSeconds: LISTEN_THROTTLE_SECONDS,
+      stateHome: pre.stateHome,
+      pinned,
+    });
+  } else if (pre.agent === 'intake') {
+    // The intake reuses the listener's throttle, since it is the same kept-alive job.
+    rendered = renderIntakePlist({
+      label: pre.label,
+      interpreter: pre.interpreter,
+      runnerPath,
+      provider: intakeProvider(input.botId) ?? '',
+      port: port as number,
       checkoutRoot: pre.checkoutRoot,
       skilledTree: pre.skilledTree,
       logPath,
@@ -1329,6 +1441,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     executor: serviceExecutor ?? (pre.definition !== null ? pinExecutor(pre.definition.runtime.kind, input.env ?? process.env) : null),
     ...(pre.agent === 'drain' ? { executors: pinAllExecutors(input.env ?? process.env) } : {}),
     ...(pre.agent === 'tunnel' ? { tunnel: tunnel as TunnelSpec } : {}),
+    ...(pre.agent === 'intake' ? { port } : {}),
     schedule: pre.definition !== null && pre.definition.trigger.kind === 'cron' ? { expression: pre.definition.trigger.expression, scheduleIndex: 0 } : null,
     hold,
     installedAt: now.toISOString(),

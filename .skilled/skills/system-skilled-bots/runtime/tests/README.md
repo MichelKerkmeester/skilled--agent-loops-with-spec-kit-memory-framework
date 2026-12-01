@@ -91,6 +91,7 @@ tests/
 | `queued-run.vitest.ts` | A drained request's prompt reaches the run, and the runner writes its record once. |
 | `resume.vitest.ts` | Resume requests keyed by the needs-you item, drained like any request, and scheduled or queued runs held while an answered item waits for its resume. |
 | `answer.vitest.ts` | `bots answer` records the answer before one resume request, refuses any answer but `dismiss` on a failure notice, and items can expire. The surface stored on the answer. |
+| `event-intake.vitest.ts` | The three adapter rows, the listener's size, signature and timestamp checks, one request per matched bot, the seen marker prune at start and the `intake:<provider>` job install. |
 
 ### Installer, Status and Checker
 
@@ -114,6 +115,7 @@ tests/
 | `channel-queue.vitest.ts` | An uncertain send recorded as unknown, the backoff ladder, a prompt holding a secret withheld, the button and text forms and the reply target. |
 | `channel-transports.vitest.ts` | The Telegram, Slack, terminal, Signal and WhatsApp transports against their wire tables, the credential probe before the first poll, the shared send rules and the golden set. The receipt line a started run gets and the Signal typing notice. |
 | `cli-channel.vitest.ts` | `bots channel link`, `unlink`, `roster`, `list`, `send` and `drain` with their exit codes. In `list`, the listener line, the held counts and the `notApprover` document, plus enable and disable of a listener id. |
+| `cli-intake.vitest.ts` | `bots intake listen` refused `child-write-refused` in every form inside a bot run before its own argument checks, the usage refusals, a listener on loopback under the default secret name and a secret the vault does not hold. |
 | `cli-json-error.vitest.ts` | A refusal under `--json` is one object on stderr with the prose reason, its class from `REFUSAL_CAUSES` and the same exit code. |
 
 ### Channel Setup
