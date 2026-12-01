@@ -785,6 +785,10 @@ describe('IO-31 a live standing grant answers a parked question', () => {
     const resumeRequestId = parked.value.resumeRequestId;
     expect(typeof resumeRequestId).toBe('string');
     expect(existsSync(join(identityStatePaths(world.stateRoot, IDENTITY).requests.inbox, `${String(resumeRequestId)}.json`))).toBe(true);
+    // The item id is the run id, so the record of the run that parked it names the operator who gave the grant.
+    const read = readRunRecord(world.stateRoot, IDENTITY, itemId);
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.record.answeredBy).toBe('ada');
   });
 
   it('sends no decision notice for a question the grant answered', async () => {

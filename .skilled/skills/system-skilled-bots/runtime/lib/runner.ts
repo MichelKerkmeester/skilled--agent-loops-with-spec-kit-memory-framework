@@ -1695,6 +1695,8 @@ async function runSeeded(
               // The grant answered for the operator, so no notice asks them to decide, on a chat or anywhere else.
               seed.delivery = null;
               seed.replyTarget = null;
+              // The record names who answered, as it does after an operator's answer: the operator who gave the grant.
+              seed.answeredBy = checked.grant.grantedBy;
             }
             observe(seed, 'standing-grant', granted.ok ? 'applied' : 'refused', granted.ok ? { grantId: checked.grant.grantId } : { grantId: checked.grant.grantId, reason: granted.reason });
           }
