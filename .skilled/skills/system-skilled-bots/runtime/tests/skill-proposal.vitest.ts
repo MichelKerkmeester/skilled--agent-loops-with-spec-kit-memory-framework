@@ -460,6 +460,27 @@ describe('IO-29 an approved proposal lands as a skill', () => {
     expect(readRunSteps(null)).toEqual([]);
   });
 
+  it('collapses the whitespace in a step and skips a blank step', () => {
+    const world = setup();
+    writeFileSync(
+      join(world.runFolder, 'events.jsonl'),
+      [
+        '{"event":"started\\n## RULES","status":"running"}',
+        '{"event":"   "}',
+        '{"event":"terminal","status":"completed"}',
+      ].join('\n'),
+    );
+
+    expect(readRunSteps(join(world.runFolder, 'events.jsonl'))).toEqual(['started ## RULES (running)', 'terminal (completed)']);
+
+    const written = writeProposal(proposalInput(world, { name: 'report' }));
+    if (!written.ok) throw new Error(written.reason);
+    const lines = readFileSync(written.value.draftPath, 'utf8').split('\n');
+    expect(lines).toContain('1. started ## RULES (running)');
+    expect(lines).toContain('2. terminal (completed)');
+    expect(lines.filter((line) => line === '## RULES')).toHaveLength(1);
+  });
+
   it('installs nothing for an unanswered item or another kind', () => {
     const world = setup();
     const written = writeProposal(proposalInput(world, { name: 'report' }));

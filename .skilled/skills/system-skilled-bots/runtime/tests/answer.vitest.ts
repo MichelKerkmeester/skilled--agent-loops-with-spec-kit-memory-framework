@@ -1024,6 +1024,23 @@ describe('IO-29 a confirmed skill proposal lands as a skill', () => {
     expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
   }, 60_000);
 
+  it('lets the operator reject an over-budget draft', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    writeFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'), 'x'.repeat(16_385));
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'reject', env: world.env, surface: 'terminal', actor });
+    expect(answered).toMatchObject({ ok: true, value: { status: 'reviewed', kind: 'skill-proposal' } });
+    if (!answered.ok) throw new Error(answered.reason);
+    expect(answered.value.installedSkill).toBeUndefined();
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    if (stored.value.answer === null) throw new Error('expected a stored answer');
+    expect(stored.value.answer.text).toBe('reject');
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+  }, 60_000);
+
   it('refuses a failed install and installs when the same confirm is sent again', () => {
     const world = botWorld();
     const { runId, actor } = skillProposal(world);
