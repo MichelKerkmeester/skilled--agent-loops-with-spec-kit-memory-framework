@@ -642,6 +642,19 @@ fn suspend_the_job_and_continue_it(dir: &Path, line: &str, answer: bool) {
         String::from_utf8_lossy(&redrawn)
     );
 
+    // The title stack was popped on the way out, so the count is written again on the way back.
+    let titled = wait_bytes(
+        &session.output,
+        continued,
+        b"\x1b]2;",
+        Duration::from_secs(5),
+    );
+    assert!(
+        find(&titled, b"\x1b]2;").is_some(),
+        "the continued screen never wrote its title again, so the count was lost. Wrote:\n{}",
+        String::from_utf8_lossy(&titled)
+    );
+
     // The first press draws the exit hint, and the second one leaves.
     let exiting = written(&session.output);
     press(&mut session.keys, b"\x04");

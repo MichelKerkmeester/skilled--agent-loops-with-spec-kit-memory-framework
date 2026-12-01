@@ -137,6 +137,10 @@ impl<'t, B: Backend> App<'t, B> {
                 Effect::Suspend => {
                     if crate::terminal::suspend() {
                         self.repaint();
+                        // Leaving the modes popped the title the screen pushed, so write it again.
+                        if let Some(open) = self.title {
+                            self.write_title(open);
+                        }
                         for effect in crate::state::refresh(&mut self.state) {
                             if let Some(worker) = &self.worker {
                                 worker.submit(&effect);
