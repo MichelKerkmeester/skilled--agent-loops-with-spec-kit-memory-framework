@@ -80,6 +80,10 @@ Parked at open, per the hold table of the parent spec: T008, T009, T010, Z1 and 
 
 T008 also carries two pre-review findings that touch `bots.cjs`, which 018.008 holds until it merges: P2-5, the schedule verb must pass the tool path and tunnel spec for `daemon:signal` and `tunnel:whatsapp`, and P2-6, the `listen:signal` job must stop logging the account number as its ready name.
 
+T010 carries the new refusals and record values the build added: `setup-record-malformed`, `setup-busy`, `tool-path-invalid`, `tunnel-kind-invalid`, `tunnel-name-invalid`, `daemon-channel-invalid` and `tunnel-channel-invalid` belong in `refusals.md`, and the agent values `daemon` and `tunnel`, the `tunnel` field and the `executor.kind` values `signal-cli` and `cloudflared` belong in `records.md`. Z1 carries `tests/fixtures/README.md`, which does not yet name the `channel-setup/` folder.
+
+The Opus pre-review of `026490ff7ca` asked for revisions: 4 P1 and 12 P2 findings. P1-1 to P1-4 and P2-7 to P2-16 are fixed, one commit each, and each new test fails with its fix reverted or its mutant applied. After them the suite runs 62 files and 1080 tests, exit 0, and the type check exits 0. P2-5 and P2-6 wait on T008 as above.
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
@@ -92,7 +96,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 4 | Measured behavior was captured at `d90d0bcfd1f`, after 017 merged | The plan's failing output was run at `ba5e43cfd1b`. Each line reads the same at both |
 | 5 | Every worker ran on cli-pi (`llmgateway/deepseek-v4.1-flash-1017`, thinking max), not Vibe | Vibe answers `402` and cli-devin's daily quota is spent, so the unit brief sends every worker to cli-pi |
 | 6 | T005's CS-08 consent and warning tests landed after T006, as a fifth brief on `installer.vitest.ts` | They drive `setupChannel` through `installerJobs`, so they could not run before `channel-setup.ts` existed |
-| 7 | The probe and the WhatsApp handshake steps check listener health, a local lease read, rather than calling the provider | D13 bars any provider call from `--check`, and a running listener has passed its probe. A setup run still probes whenever the listener is down |
+| 7 | The probe step checks listener health, a local lease read, rather than calling the provider, and the WhatsApp handshake check also needs a handshake entry setup itself recorded | D13 bars any provider call from `--check`, and a running listener has passed its probe. launchd starts the listener before the first run reaches the handshake, so health alone would skip it; the pre-review found that and the record now vetoes a done |
 | 8 | With `--hostname`, the handshake tests the loopback listener first, then the public host | D10 asks for the handshake on loopback and through the tunnel. The first miss names its URL |
 | 9 | The probe names of Signal and WhatsApp are never printed | Both probes return a stored value (the number, the phone number id) as the name, and CS-11 bars any value outside the vault |
 
