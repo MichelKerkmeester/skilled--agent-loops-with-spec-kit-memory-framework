@@ -151,6 +151,8 @@ describe('the words alone', () => {
     expect(mentionedKinds('Delete the payload and the present draft?')).toEqual(['delete']);
     expect(matchedKinds('Drop the users table?')).toEqual([]);
     expect(mentionedKinds('Drop the users table?')).toEqual(['delete']);
+    expect(mentionedKinds('Pay the invoice once the vendor replies?')).toEqual(['pay', 'send']);
+    expect(mentionedKinds('Pay the invoice after the invitation goes out?')).toEqual(['pay', 'send']);
     expect(mentionedKinds('Which branch?')).toEqual([]);
   });
 });
