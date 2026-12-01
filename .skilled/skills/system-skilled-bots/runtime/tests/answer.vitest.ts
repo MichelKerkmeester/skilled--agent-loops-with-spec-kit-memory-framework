@@ -9,6 +9,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { userInfo } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { Readable } from 'node:stream';
 import { pathToFileURL } from 'node:url';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -17,8 +18,9 @@ import { classifyAction, clipAction } from '../lib/action-kind.js';
 import { answerItem } from '../lib/answer.js';
 import { decideApproval } from '../lib/approval-ladder.js';
 import { rosterAdd } from '../lib/channel-link.js';
+import { createTerminalTransport } from '../lib/channel-terminal.js';
 import { appendMemoryEntry, botMemoryFile, forgetMemoryEntry, MEMORY_LIMITS, readMemoryFile } from '../lib/memory.js';
-import { checkStandingGrant, itemAwaitingResume, needsYouExpiry, needsYouState, readNeedsYouItem, validateNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
+import { checkStandingGrant, itemAwaitingResume, listNeedsYouItems, needsYouExpiry, needsYouState, readNeedsYouItem, validateNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { requestIdFor } from '../lib/request-record.js';
 import { fatigueQuestion } from '../lib/routine-state.js';
 import { readRunRecord, writeRunRecord } from '../lib/run-record.js';
@@ -30,6 +32,7 @@ import { botWorld, IDENTITY, runCli } from './runner-support.js';
 import { entries, queueOf, records, writeItem } from './queue-support.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir, writeConfig } from './support.js';
 
+import type { TerminalPrompt } from '../lib/channel-terminal.js';
 import type { AnswerOrigin, AnswerScope, NeedsYouItem } from '../lib/needs-you.js';
 import type { RunRecord } from '../lib/run-record.js';
 import type { BotWorld } from './runner-support.js';
@@ -1023,6 +1026,52 @@ describe('IO-29 a confirmed skill proposal lands as a skill', () => {
     expect(usage).toContain('confirm installs the draft as .skilled/skills/<name>/SKILL.md');
     expect(usage).not.toContain('yourself');
   }, 60_000);
+
+  it('installs a chat confirm into the tree the proposal read', async () => {
+    const world = botWorld();
+    const osUser = userInfo().username;
+    const added = rosterAdd(world.stateRoot, IDENTITY, osUser, 'owner');
+    if (!added.ok) throw new Error(added.reason);
+    // The checkout this suite runs from already holds sk-code, so a confirm that reached it would be refused, never written.
+    const { runId } = skillProposal(world, 'sk-code');
+    const listOpen = (): TerminalPrompt[] =>
+      listNeedsYouItems(world.stateRoot, IDENTITY)
+        .items.filter((listing) => listing.state === 'open')
+        .map((listing) => ({ itemId: listing.item.id, botId: listing.item.botId, options: listing.item.options, expiresAt: listing.item.expiresAt, text: listing.item.question }));
+    let printed = '';
+    const terminal = createTerminalTransport({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      env: world.env,
+      resolveEnv: world.env,
+      osUser,
+      input: Readable.from([]),
+      output: { write: (text: string) => { printed += text; return true; } },
+      listOpen,
+      knownSecrets: () => ({ ok: false, reason: 'unused' }),
+      drainRequest: async () => null,
+    });
+    terminal.refresh();
+    await terminal.handleLine('1');
+
+    expect(printed).not.toContain('skill-exists');
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'sk-code', 'SKILL.md'))).toBe(true);
+    expect(readNeedsYouItem(world.stateRoot, IDENTITY, runId)).toMatchObject({ ok: true, value: { answer: { text: 'confirm' } } });
+  }, 60_000);
+
+  it('passes the resolved tree to the answer call of every chat transport', () => {
+    // Each transport answers a proposal itself, so each forwards the tree bots channel listen resolved.
+    for (const name of ['terminal', 'telegram', 'slack', 'signal', 'whatsapp']) {
+      const source = readFileSync(resolve(import.meta.dirname, '..', 'lib', `channel-${name}.ts`), 'utf8');
+      const call = source.slice(source.indexOf('answerItem({'));
+      expect(call.slice(0, call.indexOf('});')), name).toContain('skilledTree: options.skilledTree,');
+    }
+    const cli = readFileSync(resolve(import.meta.dirname, '..', '..', '..', '..', 'bin', 'bots.cjs'), 'utf8');
+    const listen = cli.slice(cli.indexOf('async function listenVerb('), cli.indexOf('const transport = mod[row.create](context);'));
+    expect(listen.split('skilledTree: io.skilledTree,').length - 1).toBe(3);
+  });
 
   it('installs nothing on reject', () => {
     const world = botWorld();

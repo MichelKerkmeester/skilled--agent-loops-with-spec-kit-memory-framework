@@ -1658,6 +1658,8 @@ async function listenVerb(rt, ctx, io) {
         stateRoot,
         identity,
         checkoutRoot,
+        // A confirm installs a skill proposal into the tree bots skill propose read, the one this verb resolved.
+        skilledTree: io.skilledTree,
         env: io.env,
         resolveEnv,
         osUser: osUser() ?? undefined,
@@ -1688,6 +1690,7 @@ async function listenVerb(rt, ctx, io) {
         stateRoot,
         identity,
         checkoutRoot,
+        skilledTree: io.skilledTree,
         secretName,
         env: io.env,
         resolveEnv,
