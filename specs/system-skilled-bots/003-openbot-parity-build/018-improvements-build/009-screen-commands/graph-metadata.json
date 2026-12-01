@@ -51,12 +51,12 @@
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/design/key-map-delta.md",
       "design/key-map-delta.md",
       ".skilled/crates/bots-tui/src/state.rs",
       ".skilled/crates/bots-tui/src/cli.rs",
-      ".skilled/crates/bots-tui/src/data.rs",
-      ".skilled/crates/bots-tui/src/view/panes.rs"
+      ".skilled/crates/bots-tui/src/data.rs"
     ],
     "entities": [
       {
@@ -144,6 +144,12 @@
         "source": "derived"
       },
       {
+        "name": "status.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
+        "source": "derived"
+      },
+      {
         "name": "key-map-delta.md",
         "kind": "doc",
         "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/design/key-map-delta.md",
@@ -165,12 +171,6 @@
         "name": "data.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/data.rs",
-        "source": "derived"
-      },
-      {
-        "name": "panes.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
         "source": "derived"
       },
       {
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An operator watching the screen can read state but cannot act on it, because the palette is not a command surface with run now, pause, resume, enable, disable, open item and go to bot",
     "created_at": "2026-11-29T18:41:04Z",
-    "last_save_at": "2026-12-01T07:29:39.455Z",
+    "last_save_at": "2026-12-01T07:48:43.793Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:561c65fa3835a6fc9c65d2f1b14bea71d5e5fdb3ed5d9d3512c8bb092ba93e7d",
+    "source_fingerprint": "sha256:7307757ac894b69abea2b24d4e4ea7f08b66254d243a0eb671ad49cf323f572e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "a28074556f7783bf9c74dbcaa09516d5e792b2a56e3b33fc085495c7668902a4",
       "plan.md": "656627ca55ccaad28474a2e6019688faf27d13df7d69b9072a41bbd143d2120f",
       "tasks.md": "342a4c264af83f138072ab890097f1c6a95d6faaeb636a45480c01e0cb8379e9",
-      "implementation-summary.md": "2a8898aee1a5923d859b8d1ad33a87c4c79482e06aee5fecdbe901ee4cdf3c38"
+      "implementation-summary.md": "306d800f983e0ca2e9fa9fc5514f103a003f003dbd29dce1009f552c3bc8a1f5"
     },
     "last_active_at": null
   }
