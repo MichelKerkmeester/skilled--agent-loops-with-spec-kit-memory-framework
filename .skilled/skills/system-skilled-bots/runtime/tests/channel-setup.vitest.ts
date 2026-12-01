@@ -135,6 +135,9 @@ function setupWorld(
     channel,
     actor: 'alice',
     secretStore: 'file',
+    // The store resolves a keychain program from this PATH, and this folder holds none,
+    // so no case reaches the host keychain even from a machine that has one.
+    secretOptions: { env: { PATH: binDir } },
     io: {
       out: (line) => {
         world.out.push(line);

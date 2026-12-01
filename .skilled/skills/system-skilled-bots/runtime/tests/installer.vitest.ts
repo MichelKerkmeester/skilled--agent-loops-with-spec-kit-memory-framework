@@ -1939,6 +1939,9 @@ describe('CS-08 the listener, daemon and tunnel jobs install as kept-alive jobs'
       channel,
       actor: 'alice',
       secretStore: 'file',
+      // The store resolves a keychain program from this PATH, and this folder holds none,
+      // so no case reaches the host keychain even from a machine that has one.
+      secretOptions: { env: { PATH: bin } },
       io: {
         out: (line) => {
           events.push(`out:${line}`);
