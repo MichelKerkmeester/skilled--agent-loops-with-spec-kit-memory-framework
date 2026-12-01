@@ -51,13 +51,13 @@
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
       ".skilled/skills/system-skilled-bots/runtime/tests/setup-steps.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel-setup.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
       "tests/fixtures/README.md",
       "lib/README.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts",
-      ".skilled/skills/system-skilled-bots/assets/channels/telegram.md",
-      ".skilled/skills/system-skilled-bots/runtime/lib/label.ts"
+      ".skilled/skills/system-skilled-bots/assets/channels/telegram.md"
     ],
     "entities": [
       {
@@ -139,6 +139,12 @@
         "source": "derived"
       },
       {
+        "name": "cli-channel-setup.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel-setup.vitest.ts",
+        "source": "derived"
+      },
+      {
         "name": "refusals.md",
         "kind": "doc",
         "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
@@ -160,12 +166,6 @@
         "name": "telegram.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/assets/channels/telegram.md",
-        "source": "derived"
-      },
-      {
-        "name": "label.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
         "source": "derived"
       },
       {
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "An operator has no one command that takes a channel from nothing to a linked chat, so the verb, the setup record and the resume are missing",
     "created_at": "2026-11-29T19:53:05Z",
-    "last_save_at": "2026-12-01T01:24:28.075Z",
+    "last_save_at": "2026-12-01T02:36:06.794Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +219,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:861e46d752516edf6bbed369a8fda7147ca6d3445cced60e4fc1f77c9f97d6ba",
+    "source_fingerprint": "sha256:64ac1218ccf97b3ba3623a0dd4237aac1547fc049622fc2a41096be2524526cc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "2313a212e618838c8ee9baabb7ef577883cedb60dc71e21f5811a9a828ae3c13",
       "plan.md": "47d77da6f16f73aee635937cd4e6f55ec9fb486db381fdc9b06fa1bd0135175e",
-      "tasks.md": "b42cd2d1adb609e340864b7a9e7f353077ecf7aa6a87a09e525d8b94c10bab09",
+      "tasks.md": "10044d6a9079ec24ae75c6a6e9c34ceb1770b731458d025c2a9fbd36889df922",
       "decision-record.md": "f93ca2102512a86357393c385bc876bf45e9c9dc0914250c1676f49fd0101e80",
-      "implementation-summary.md": "2bff8450edb44a6984b11faf2acfa3c9de4bd8333e368f098e132d7c5e73cb12"
+      "implementation-summary.md": "0716546231f6bac0a9eb43dfb91d85f8517be8fd0e47250f135e7f86643bca57"
     },
     "last_active_at": null
   }
