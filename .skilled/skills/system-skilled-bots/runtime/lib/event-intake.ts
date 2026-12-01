@@ -299,6 +299,8 @@ export async function startIntake(options: IntakeOptions): Promise<Result<Intake
   const secretName = options.secretName ?? defaultSecretName(options.provider);
   const secret = resolveSecret(stateRoot, identity, secretName, options.secretStore ?? { env });
   if (!secret.ok) return secret;
+  // A value file emptied outside the vault's own set reads back empty, and an empty HMAC key would let anyone sign an event.
+  if (secret.value.trim() === '') return { ok: false, reason: 'secret-empty', detail: `${secretName} holds no value` };
 
   // A marker of a source that signs a timestamp is replayable only while its time is fresh, so the old ones may go as it starts.
   const days = queue.value.config.retention.seenMarkerDays;

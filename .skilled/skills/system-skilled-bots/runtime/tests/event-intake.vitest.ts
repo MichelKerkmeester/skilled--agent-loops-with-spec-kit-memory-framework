@@ -7,7 +7,7 @@
 // is ever needed.
 
 import { createHmac } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -17,6 +17,7 @@ import { defaultSecretName, handleIntakeEvent, INTAKE_HOST, startIntake } from '
 import { enqueueRequest, queueFolders, queuePaths } from '../lib/request-queue.js';
 import { buildRequest, eventDigest } from '../lib/request-record.js';
 import { setSecret } from '../lib/secrets.js';
+import { identityStatePaths } from '../lib/state-root.js';
 import { setSwitch } from '../lib/switches.js';
 import { botWorld, IDENTITY, writeBot } from './runner-support.js';
 import { cleanupTemp, writeConfig } from './support.js';
@@ -352,6 +353,26 @@ describe('WF-09 secret value stays out of every line', () => {
     expect(started.ok).toBe(false);
     if (started.ok) throw new Error('intake started with no stored secret');
     expect(started.reason).toBe('secret-unknown');
+  });
+
+  it('refuses to start when the stored secret is empty', async () => {
+    const w = eventWorld();
+    const stored = setSecret({
+      stateRoot: w.stateRoot,
+      identity: IDENTITY,
+      name: defaultSecretName('clickup'),
+      value: 'to-be-emptied',
+      store: 'file',
+      setBy: null,
+    });
+    expect(stored.ok).toBe(true);
+    writeFileSync(join(identityStatePaths(w.stateRoot, IDENTITY).secrets, 'clickup-webhook.value'), '');
+
+    const started = await startIntake({ provider: 'clickup', checkoutRoot: w.checkoutRoot, port: 0, env: w.env });
+    if (started.ok) await started.value.close();
+    expect(started.ok).toBe(false);
+    if (started.ok) throw new Error('intake started with an empty stored secret');
+    expect(started.reason).toBe('secret-empty');
   });
 });
 
