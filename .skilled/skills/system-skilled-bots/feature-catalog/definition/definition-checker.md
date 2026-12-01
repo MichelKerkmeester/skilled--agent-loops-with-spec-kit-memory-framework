@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot-check.cjs"
   - "check bot definitions"
   - "/doctor:bots"
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # Definition checker (bot-check.cjs)
@@ -25,6 +25,8 @@ Run `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-ro
 
 The checker loads the runtime's definition parser, config reader, identity resolver, executor bounds, posture check, cron translator, routine floor, label grammar, worktree shared-path resolver, delivery channel list, apps resolver, skills loader and workflow file reader. Hard invariants include a missing id or trigger, an invalid trigger kind, a duplicate or reserved id, an empty body, an unknown executor kind, the `native` kind, a sandbox the executor kind cannot honor, a `maxIterations` that is not a positive integer, a timeout out of bounds, an unknown identity, undeclared or invalid isolation, unresolved worktree shared paths, an unknown delivery channel and an `apps` name the checkout's `.utcp_config.json` does not hold, reported as `apps-unknown-server`. A routine block is held to its own rules, so a trigger key beside a routine, a `tell` with a delivery key, an empty `starts` list, more than one start, a cron start that is not first, an `until_check` with no `until` and an `until` that carries a shell metacharacter each fail under a `definition.routine-*` id. A cron trigger that fires more often than every 15 minutes fails as `routine-floor-15-minutes`, with or without a routine block. A `skills` list fails as `skills-unknown`, `skills-unreadable`, `skills-too-large` or `skills-over-budget` when a named body is missing, unreadable, over 16,384 bytes or takes the list over 20,480 bytes. A checkout with no `.utcp_config.json` prints an `INFO` line for that id instead of failing, because a checkout defect is not a definition defect. A `.utcp_config.json` that does not parse fails `apps-unknown-server`, because the runner refuses every run of a bot that declares `apps` until the config reads. A parse or config refusal reports as `definition.<reason>` or `config.<reason>`, and a cron refusal reports under the translator's own id, so every refusal the runtime can return gets a name. A folder name that differs from the bot id fails as `folder-id-mismatch`, because the runner and the installer refuse that definition. Workflow files print under `workflow`, `workflow-steps` and the seven `workflow.*` hard ids, and `bots workflow check` prints only those lines.
 
+For each workflow file that parses, the checker also prints one `workflow-chain` line. A file the drain can follow prints `PASS: workflow-chain: <file>: the drain follows <n> step(s) from <first step> under the step cap of 8, once an operator approves the file's sha256`. An `INFO: workflow-chain:` line replaces it in two cases: the first step needs another step, or the workflow holds more than 8 steps. `bots workflow check` prints these lines too.
+
 The checker only reads. `/doctor:bots` runs it and reports each failed invariant, and the create mode, which grants no Bash, hands the check to that command instead of running it.
 
 ---
@@ -41,6 +43,7 @@ The checker only reads. `/doctor:bots` runs it and reports each failed invariant
 | `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Shared | The routine parser and the 15-minute floor the checker applies |
 | `.skilled/skills/system-skilled-bots/runtime/lib/skills.ts` | Shared | The skills loader and the per-skill and list byte caps |
 | `.skilled/skills/system-skilled-bots/runtime/lib/workflow.ts` | Shared | The workflow file reader and the cross-file step check the checker runs |
+| `.skilled/skills/system-skilled-bots/runtime/lib/chain.ts` | Shared | The chain planner the checker asks how many steps the drain follows |
 
 ### Validation And Tests
 

@@ -18,7 +18,12 @@
 // back, so a broken setup never burns the queue. A request that carries a
 // conversation id gets its one bot message appended here when its run is done
 // or quarantined. A chat request is never retried, because a second dispatch
-// would answer twice.
+// would answer twice. A run the drain dispatched that completes may continue a
+// declared workflow chain. The drain queues each step whose needs are all
+// complete, with source `chain`, only while the workflow file's sha256 equals
+// the one an operator approved, at most CHAIN_STEP_CAP steps per chain run and
+// each step at most once. A fault while following a chain never changes the
+// request's route or stops the pass.
 //
 // The queue's identity and state root are resolved under `resolveEnv` when it
 // is given, and passed on to every run, while the runs execute under `env`. A
@@ -26,9 +31,11 @@
 // environment from the installer's `jobEnv` as `resolveEnv`, so it drains the
 // inbox the job watches.
 
+import { CHAIN_SOURCE, chainKey, chainStartStep, parseChainKey, planChain, readChainProgress, readWorkflowWithDigest, withChainLock, workflowFilePath, workflowsStartedBy, writeChainProgress } from './chain.js';
 import {
   atRetryBound,
   claimRequest,
+  enqueueRequest,
   finishRequest,
   listClaimed,
   listInbox,
@@ -44,9 +51,12 @@ import {
 import { appendMessage, botMessage, CHAT_SOURCE, conversationFile, failedText, needsYouText, replyText } from './conversation.js';
 import { identityKey } from './identity.js';
 import { readNeedsYouItem } from './needs-you.js';
-import { RESULT_EVENT_UNRECORDED } from './run-record.js';
+import { buildRequest } from './request-record.js';
+import { RESULT_EVENT_UNRECORDED, setRunWorkflow } from './run-record.js';
 import { resolveBotContext, runBot as defaultRunBot } from './runner.js';
+import { readWorkflowApproval } from './state-root.js';
 
+import type { ChainLink, ChainProgress, WorkflowRead } from './chain.js';
 import type { ConversationMessage } from './conversation.js';
 import type { Result } from './repo-config.js';
 import type { QueuedRequest } from './request-record.js';
@@ -95,6 +105,12 @@ export interface DrainInput {
   runBot?: (input: RunBotInput) => Promise<RunOutcome>;
   /** When given, the pass handles only these request ids and leaves every other entry in the watched folder untouched. A chat message drains exactly the one request it queued. */
   requestIds?: readonly string[];
+  /**
+   * The digest an operator approved for one workflow file, `sha256:<hex>`, or null when none was approved. The drain
+   * follows a chain only while the file's digest equals it. Absent means the digest the operator approved through
+   * `bots workflow approve`, read from the state root the pass drains, so a test may pass its own.
+   */
+  approvedWorkflowDigest?: (workflowId: string) => string | null;
 }
 
 /** The quarantine reason of a request the runner refused because an open question holds its bot. */
@@ -215,7 +231,104 @@ function appendReply(stateRoot: string, identity: string, request: QueuedRequest
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 3. DRAIN
+// 3. CHAIN
+// ───────────────────────────────────────────────────────────────────
+
+/** What following a chain needs from the pass. */
+export interface ChainContext {
+  checkoutRoot: string;
+  stateRoot: string;
+  identity: string;
+  approvedDigest: (workflowId: string) => string | null;
+}
+
+/**
+ * The chain link of a request, only when its key parses and the step it names runs the request's own bot. A request
+ * whose bot is not its step's bot is no part of that chain, so it neither moves the chain on nor names the step in its
+ * record.
+ *
+ * @returns The link and the workflow read once with its digest, or null.
+ */
+function chainLinkOf(checkoutRoot: string, request: QueuedRequest): { link: ChainLink; read: WorkflowRead } | null {
+  if (request.source !== CHAIN_SOURCE) return null;
+  const link = parseChainKey(request.idempotencyKey);
+  if (link === null) return null;
+  const read = readWorkflowWithDigest(workflowFilePath(checkoutRoot, link.workflowId));
+  if (!read.ok) return null;
+  const step = read.value.workflow.steps.find((entry) => entry.id === link.stepId);
+  if (step === undefined || step.bot !== request.workflowId) return null;
+  return { link, read: read.value };
+}
+
+/**
+ * Queue the steps of one chain run that are ready, and record each as started. Nothing is queued and no progress
+ * is written when the workflow was never approved or its file changed since. The digest a plan compares against the
+ * approval is the one of the same read the workflow was parsed from, so no file is read twice.
+ *
+ * @returns The ids of the requests this call queued.
+ */
+function queueReadySteps(context: ChainContext, read: WorkflowRead, progress: ChainProgress): string[] {
+  const plan = planChain({ workflow: read.workflow, fileDigest: read.digest, approvedDigest: context.approvedDigest(read.workflow.id), progress });
+  if (!plan.ok) return [];
+  const queued: string[] = [];
+  for (const step of plan.ready) {
+    const built = buildRequest({
+      workflowId: step.bot,
+      source: CHAIN_SOURCE,
+      key: chainKey(read.workflow.id, progress.chainRunId, step.id),
+      origin: `workflow:${read.workflow.id}`,
+      target: { identity: context.identity, path: context.checkoutRoot },
+    });
+    if (!built.ok) continue;
+    const sent = enqueueRequest(context.stateRoot, built.value);
+    if (!sent.ok) continue;
+    // A duplicate is a step this chain run queued before, so it counts as started and is never queued twice.
+    progress.started.push(step.id);
+    if (sent.value.status === 'enqueued') queued.push(sent.value.requestId);
+  }
+  writeChainProgress(context.stateRoot, context.identity, progress);
+  return queued;
+}
+
+/**
+ * Follow the chain a completed run belongs to. A chain request marks its step complete in its chain run and queues
+ * the steps now ready. A plain queued run of a workflow's first step starts a chain run named by its own run id. A
+ * chat message and a resume start no chain, and a chain request never starts another one. Each chain run's progress
+ * is read and rewritten under its lock, so two drains following one chain run take turns.
+ *
+ * @returns The ids of the requests queued. A fault returns an empty list and never throws.
+ */
+export function followChain(context: ChainContext, request: QueuedRequest, runId: string): string[] {
+  try {
+    if (request.source === CHAIN_SOURCE) {
+      const chained = chainLinkOf(context.checkoutRoot, request);
+      if (chained === null) return [];
+      const { link, read } = chained;
+      return withChainLock(context.stateRoot, context.identity, link.workflowId, link.chainRunId, [] as string[], () => {
+        const progress = readChainProgress(context.stateRoot, context.identity, link.workflowId, link.chainRunId);
+        if (progress === null || progress.workflowId !== link.workflowId) return [];
+        // Only a step this chain run started can complete in it.
+        if (!progress.started.includes(link.stepId)) return [];
+        if (!progress.completed.includes(link.stepId)) progress.completed.push(link.stepId);
+        return queueReadySteps(context, read, progress);
+      });
+    }
+    if (request.kind !== 'run' || request.source === CHAT_SOURCE) return [];
+    const queued: string[] = [];
+    for (const read of workflowsStartedBy(context.checkoutRoot, request.workflowId)) {
+      const start = chainStartStep(read.workflow);
+      if (start === null) continue;
+      const progress: ChainProgress = { schemaVersion: 1, workflowId: read.workflow.id, chainRunId: runId, started: [start.id], completed: [start.id] };
+      queued.push(...withChainLock(context.stateRoot, context.identity, read.workflow.id, runId, [] as string[], () => queueReadySteps(context, read, progress)));
+    }
+    return queued;
+  } catch {
+    return [];
+  }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. DRAIN
 // ───────────────────────────────────────────────────────────────────
 
 /**
@@ -231,6 +344,12 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
   if (!context.ok) return context;
   const { stateRoot, identity } = context.value;
   const folders = queueFolders(stateRoot, identity);
+  const chainContext: ChainContext = {
+    checkoutRoot: input.checkoutRoot,
+    stateRoot,
+    identity,
+    approvedDigest: input.approvedWorkflowDigest ?? ((workflowId) => readWorkflowApproval(stateRoot, identity, workflowId)),
+  };
 
   const claimedAtStart = listClaimed(folders);
   const lines: DrainLine[] = [];
@@ -278,7 +397,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         botId: request.workflowId,
         env,
         ...(input.resolveEnv !== undefined ? { resolveEnv: input.resolveEnv } : {}),
-        // The runner writes the request join in the run's one record, so the drain never rewrites it.
+        // The runner writes the request join in the run's one record. The drain only sets the workflow group of a run it queued for a chain.
         request: request.kind === 'resume'
           ? { kind: 'resume', requestId: request.id, itemId: request.idempotencyKey, conversationId: request.conversationId ?? null }
           : { kind: 'queued', requestId: request.id, source: request.source, firedSlot: request.firedSlot, prompt: request.prompt, delivery: request.delivery, conversationId: request.conversationId ?? null, eventKey: request.idempotencyKey },
@@ -289,6 +408,15 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
       outcome = null;
     }
     const runId = outcome?.runId ?? null;
+    // A run the drain queued for a chain names its workflow and step in its record, whatever its outcome.
+    const chained = chainLinkOf(input.checkoutRoot, request);
+    if (chained !== null && runId !== null) {
+      try {
+        setRunWorkflow(stateRoot, identity, runId, { workflowId: chained.link.workflowId, step: chained.link.stepId });
+      } catch {
+        // A record that cannot be rewritten keeps the group the runner wrote, and the request's route stands.
+      }
+    }
 
     let route: Route = outcome === null ? { kind: 'retry' } : routeOutcome(outcome);
     // A chat message is answered once. A second dispatch would answer a conversation the person has already moved on in, so a chat request that would retry is quarantined under its own cause.
@@ -315,6 +443,8 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         const moved = finishRequest(folders, name);
         if (!moved.ok) return moved;
         lines.push({ requestId: request.id, outcome: 'ran', reason: null, runId, run: outcome, reply: appendReply(stateRoot, identity, request, outcome, route) });
+        // Only a completed run moves a chain on. A parked run waits for its answer and starts nothing.
+        if (outcome?.kind === 'completed') followChain(chainContext, request, outcome.runId);
         break;
       }
       case 'retry': {
