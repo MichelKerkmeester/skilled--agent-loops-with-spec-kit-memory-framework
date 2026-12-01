@@ -103,6 +103,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 11 | `--remove` without a tty prints only the refusal line, not a removal plan | The removal plan is private to `channel-setup.ts`, and D5 names the plan for the setup form only. Nothing is written either way |
 | 12 | The CLI tests drive the verb in process with no tty, never through a spawned CLI | A spawned setup that misread its tty would reach `launchctl`, which sits in `/bin`. The in-process form proves the same exits and the same byte-identical state root |
 | 13 | `--check` and the no-tty plan also refuse a malformed `--hostname` | The pre-review noted only a run refused it, and the coordinator asked for the same refusal in both views |
+| 14 | `channel setup` takes `--as <name>` | The first roster owner needs an operator name, and `--as` is the channel verb's existing way to give one. With no `--as` the resolved actor is used, and the roster step fails when none resolves |
 
 <!-- /ANCHOR:how-delivered -->
 

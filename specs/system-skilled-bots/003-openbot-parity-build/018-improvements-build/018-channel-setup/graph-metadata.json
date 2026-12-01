@@ -207,7 +207,7 @@
     ],
     "causal_summary": "An operator has no one command that takes a channel from nothing to a linked chat, so the verb, the setup record and the resume are missing",
     "created_at": "2026-11-29T19:53:05Z",
-    "last_save_at": "2026-12-01T05:27:28.232Z",
+    "last_save_at": "2026-12-01T05:27:45.453Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +219,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5048554704ee0f9aad3f1a903843c5e7da99ec3c05a88f12f6dc5c1c088fd50a",
+    "source_fingerprint": "sha256:cdb5d11cac1c9eb1a7dd40d30522d516047114be7bbc56fede39ff778a218258",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "09d7b023fff83e048099eede95377d2b66dd610a1198fa71f46f9502b48bdb8e",
       "plan.md": "a8cb6bd346899427c7aa9a146763204cba975a87621a933f19adfea714443bbf",
       "tasks.md": "0b18498def790b3fc545210f0faf7d62596fd364d46d4e797c271bf686ced4ce",
       "decision-record.md": "f93ca2102512a86357393c385bc876bf45e9c9dc0914250c1676f49fd0101e80",
-      "implementation-summary.md": "0716546231f6bac0a9eb43dfb91d85f8517be8fd0e47250f135e7f86643bca57"
+      "implementation-summary.md": "d1ef6ba59bafa6c56ca760f087237aaac017a9087e1280624fad25388071a66b"
     },
     "last_active_at": null
   }
