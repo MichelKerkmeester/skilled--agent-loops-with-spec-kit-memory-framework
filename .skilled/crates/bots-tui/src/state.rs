@@ -12,8 +12,8 @@ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 use crate::keys::{self, Action, Cond, Context, Key};
 use crate::model::{
-    ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, RunState, StatusPayload,
-    Transcript,
+    ActivityGroup, ActivityRow, ConversationSummary, InboxItem, ItemState, Role, Routine, RunState,
+    StatusPayload, Transcript,
 };
 use crate::view::overlay::ListLayout;
 
@@ -229,6 +229,12 @@ pub struct ChatView {
     pub sending: Option<ChatSending>,
     /// The highlighted bot, by id, absent when no bot is listed.
     pub picker_selected: Option<BotId>,
+    /// The conversations of the bot named in `conversations_for`, newest first, from its last good list read.
+    pub conversations: Vec<ConversationSummary>,
+    /// The bot the conversation list belongs to, absent before the first good list read.
+    pub conversations_for: Option<BotId>,
+    /// A conversation list read is out.
+    pub listing: bool,
 }
 
 impl ChatView {
@@ -428,6 +434,13 @@ pub enum Msg {
         /// The exit the send ended with, or the reason nothing was appended.
         outcome: Result<ChatOk, ChatError>,
     },
+    /// The conversation list read's reply.
+    ConversationsListed {
+        /// The bot the list belongs to.
+        bot: BotId,
+        /// The payload or the composed failure.
+        outcome: Result<Read, ReadError>,
+    },
     /// The input or worker thread died.
     ThreadLost {
         /// The thread's name.
@@ -457,6 +470,8 @@ pub enum Payload {
     Routines(Vec<Routine>),
     /// The `chat --transcript --json` payload.
     Chat(Transcript),
+    /// The `chat --list --json` payload: one bot's conversations, newest first.
+    Conversations(Vec<ConversationSummary>),
 }
 
 /// A write that exited 0.
@@ -555,6 +570,11 @@ pub enum Effect {
         bot: BotId,
         /// The trimmed draft.
         text: String,
+    },
+    /// One read of the chosen bot's conversation list, run on the read worker.
+    ListConversations {
+        /// The bot the list belongs to.
+        bot: BotId,
     },
     /// Leave the loop with this exit code.
     Quit {
@@ -834,6 +854,7 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
         }
         Msg::VerbSent { verb, bot, outcome } => on_verb_sent(state, verb, bot, outcome),
         Msg::ChatSent { bot, text, outcome } => on_chat_sent(state, bot, text, outcome),
+        Msg::ConversationsListed { bot, outcome } => on_conversations_listed(state, bot, outcome),
         Msg::ThreadLost { .. } => vec![Effect::Quit { code: 1 }],
     }
 }
@@ -2701,6 +2722,47 @@ pub fn on_chat_sent(
             Vec::new()
         }
     }
+}
+
+/// Reads the chosen bot's conversation list, once at a time.
+pub fn list_conversations(state: &mut State) -> Vec<Effect> {
+    let Some(bot) = state.chat_view.bot.clone() else {
+        return Vec::new();
+    };
+    if state.chat_view.listing {
+        return Vec::new();
+    }
+    state.chat_view.listing = true;
+    vec![Effect::ListConversations { bot }]
+}
+
+/// Keeps a conversation list that still belongs to the chosen bot, and draws a failed read's line.
+pub fn on_conversations_listed(
+    state: &mut State,
+    bot: BotId,
+    outcome: Result<Read, ReadError>,
+) -> Vec<Effect> {
+    state.chat_view.listing = false;
+    match outcome {
+        Ok(Read {
+            payload: Payload::Conversations(list),
+            ..
+        }) => {
+            // A reply for the bot left behind would draw its conversations under another bot's name.
+            if state.chat_view.bot.as_ref() == Some(&bot) {
+                state.chat_view.conversations = list;
+                state.chat_view.conversations_for = Some(bot);
+            }
+        }
+        Ok(_) => {}
+        Err(error) => {
+            state.last_error = Some(StatusLine {
+                source: Source::Read(Surface::Chat),
+                text: error.line,
+            });
+        }
+    }
+    Vec::new()
 }
 
 /// Appends a pasted text to the chat draft while typing, each line break as one space, and never sends.
@@ -5019,5 +5081,95 @@ mod verb_tests {
                 text: "bots: bot-disabled".to_string(),
             })
         );
+    }
+}
+
+#[cfg(test)]
+mod conversation_tests {
+    use super::*;
+
+    /// A state with one bot chosen, so a conversation list read has a bot to name.
+    fn state_with_hello() -> State {
+        let mut state = State::default();
+        state.chat_view.bot = Some(BotId("hello".to_string()));
+        state
+    }
+
+    /// One conversation summary, with the name and the time the list carries.
+    fn summary(name: &str, at: &str) -> ConversationSummary {
+        ConversationSummary {
+            conversation_id: name.to_string(),
+            last_message_at: at.to_string(),
+        }
+    }
+
+    /// The read is issued for the chosen bot, and a second ask waits for the first reply.
+    #[test]
+    fn io_33_list_reads_the_chosen_bot_once_at_a_time() {
+        let mut state = state_with_hello();
+
+        assert_eq!(
+            list_conversations(&mut state),
+            vec![Effect::ListConversations {
+                bot: BotId("hello".to_string()),
+            }]
+        );
+        assert!(state.chat_view.listing);
+        assert!(list_conversations(&mut state).is_empty());
+    }
+
+    /// A list that landed for the chosen bot is kept, so a picker can draw it.
+    #[test]
+    fn io_33_a_landed_list_is_kept_for_its_bot() {
+        let mut state = state_with_hello();
+        list_conversations(&mut state);
+        let listed = vec![
+            summary("standup", "2026-11-25T21:10:00.000Z"),
+            summary("hello", "2026-11-25T21:04:00.000Z"),
+        ];
+
+        let effects = update(
+            &mut state,
+            Msg::ConversationsListed {
+                bot: BotId("hello".to_string()),
+                outcome: Ok(Read {
+                    payload: Payload::Conversations(listed.clone()),
+                    warning: None,
+                }),
+            },
+        );
+
+        assert!(effects.is_empty(), "{effects:?}");
+        assert!(!state.chat_view.listing);
+        assert_eq!(state.chat_view.conversations, listed);
+        assert_eq!(
+            state.chat_view.conversations_for,
+            Some(BotId("hello".to_string()))
+        );
+    }
+
+    /// A list that landed for another bot is dropped, so the chosen bot keeps its own conversations.
+    #[test]
+    fn io_33_a_list_for_another_bot_is_dropped() {
+        let mut state = state_with_hello();
+        list_conversations(&mut state);
+
+        update(
+            &mut state,
+            Msg::ConversationsListed {
+                bot: BotId("digest".to_string()),
+                outcome: Ok(Read {
+                    payload: Payload::Conversations(vec![summary(
+                        "digest",
+                        "2026-11-25T21:10:00.000Z",
+                    )]),
+                    warning: None,
+                }),
+            },
+        );
+
+        assert!(!state.chat_view.listing);
+        assert!(state.chat_view.conversations.is_empty());
+        assert_eq!(state.chat_view.conversations_for, None);
     }
 }

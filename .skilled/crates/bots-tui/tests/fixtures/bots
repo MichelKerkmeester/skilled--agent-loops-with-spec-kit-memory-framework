@@ -8,6 +8,9 @@
 # A chat send appends to chat-appended.jsonl beside the log, and the transcript
 # reads it back, so a test sees what it sent on the next call.
 #
+# A chat list read prints chat-list.json, the two conversations of the hello bot,
+# newest first.
+#
 # Usage:
 #   bash bots [--fixture-log FILE] [--fixture-scenario NAME] VERB [ARGS...]
 #
@@ -175,7 +178,7 @@ if [ "$VERB" = "chat" ]; then
   CHAT_AFTER_DASH=0
   for ARG in "$@"; do
     case "$ARG" in
-      --transcript|--message)
+      --transcript|--message|--list)
         CHAT_SHAPE="$ARG"
         ;;
       --)
@@ -191,6 +194,11 @@ if [ "$VERB" = "chat" ]; then
   CHAT_STATE=""
   if [ -n "$LOG" ]; then
     CHAT_STATE="$(dirname "$LOG")/chat-appended.jsonl"
+  fi
+
+  if [ "$CHAT_SHAPE" = "--list" ]; then
+    cat "$PAYLOADS/chat-list.json"
+    exit 0
   fi
 
   if [ "$CHAT_SHAPE" = "--transcript" ]; then

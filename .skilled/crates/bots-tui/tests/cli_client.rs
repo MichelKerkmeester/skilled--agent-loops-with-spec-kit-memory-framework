@@ -14,7 +14,7 @@ use ratatui::style::Color;
 use ratatui::Terminal;
 use unicode_width::UnicodeWidthStr;
 
-use bots_tui::cli::{answer, read, send_verb};
+use bots_tui::cli::{answer, chat_list, read, send_verb};
 use bots_tui::model::{StatusPayload, StatusRow};
 use bots_tui::state::{BotId, FailKind, Payload, Remote, Scope, Size, State, Surface, Verb};
 use bots_tui::view;
@@ -283,4 +283,46 @@ fn frame_loader_reads_frame_1() {
 
     let tall = load_frame("Shell, Activity tab, rows", "120x40");
     assert_eq!(tall.len(), 40);
+}
+
+/// The conversation list read names one bot and keeps its two conversations in the order printed.
+#[test]
+fn io_33_chat_list_reads_the_conversations_of_one_bot() {
+    let fx = fixture("io_33_chat_list", "ok");
+    let outcome = chat_list(
+        &fx.program,
+        &BotId("hello".to_string()),
+        &AtomicBool::new(false),
+    )
+    .expect("the fixture answers a conversation list");
+    assert_eq!(
+        fx.logged(),
+        vec![format!(
+            "chat --list --json --repo {} -- hello",
+            fx.dir.display()
+        )]
+    );
+    match outcome.payload {
+        Payload::Conversations(list) => {
+            assert_eq!(list.len(), 2);
+            assert_eq!(list[0].conversation_id, "standup");
+        }
+        other => panic!("expected a conversation list payload, got {other:?}"),
+    }
+}
+
+/// A list printed for another bot is an error, so one bot's conversations never land under another.
+#[test]
+fn io_33_chat_list_for_another_bot_is_an_error() {
+    let fx = fixture("io_33_chat_list_other_bot", "ok");
+    let error = chat_list(
+        &fx.program,
+        &BotId("digest".to_string()),
+        &AtomicBool::new(false),
+    )
+    .expect_err("the fixture prints the hello bot");
+    assert!(
+        error.line.contains("printed bot hello, not digest"),
+        "{error:?}"
+    );
 }

@@ -15,7 +15,9 @@ use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
-use crate::model::{ActivityPayload, InboxPayload, RoutinesPayload, StatusPayload, Transcript};
+use crate::model::{
+    ActivityPayload, ConversationList, InboxPayload, RoutinesPayload, StatusPayload, Transcript,
+};
 use crate::state::{
     AnswerError, AnswerOk, BotId, ChatError, ChatOk, FailKind, ItemId, Payload, Read, ReadError,
     Scope, Surface, Verb,
@@ -119,6 +121,19 @@ impl Program {
         let mut argv = self.leading.clone();
         argv.push("chat".to_string());
         argv.push("--transcript".to_string());
+        argv.push("--json".to_string());
+        argv.push("--repo".to_string());
+        argv.push(self.repo.to_string_lossy().into_owned());
+        argv.push("--".to_string());
+        argv.push(bot.0.clone());
+        argv
+    }
+
+    /// The argv of the chat conversation list read. The `--` ends the options, so a bot id is never read as a flag.
+    pub fn chat_list_argv(&self, bot: &BotId) -> Vec<String> {
+        let mut argv = self.leading.clone();
+        argv.push("chat".to_string());
+        argv.push("--list".to_string());
         argv.push("--json".to_string());
         argv.push("--repo".to_string());
         argv.push(self.repo.to_string_lossy().into_owned());
@@ -383,6 +398,24 @@ pub fn chat_transcript(
         "chat",
         cancel,
         |stdout| parse_transcript(bot, stdout),
+    )
+}
+
+/// Reads one bot's conversation list on the read worker, under the read deadline.
+///
+/// # Errors
+///
+/// Returns an error when the child does not start. A read that passes its deadline or sees
+/// the quit flag set fails, and so does a child that exits non-zero or prints a list
+/// that does not parse or names another bot.
+pub fn chat_list(program: &Program, bot: &BotId, cancel: &AtomicBool) -> Result<Read, ReadError> {
+    read_call(
+        program,
+        program.chat_list_argv(bot),
+        "chat --list --json",
+        "chat",
+        cancel,
+        |stdout| parse_conversations(bot, stdout),
     )
 }
 
@@ -714,6 +747,25 @@ pub fn parse_transcript(bot: &BotId, stdout: &str) -> Result<Payload, String> {
         ));
     }
     Ok(Payload::Chat(payload))
+}
+
+/// Parses the conversation list payload and checks it is the chosen bot's list in a version this build reads.
+///
+/// # Errors
+///
+/// Returns an error when the stdout does not parse as a conversation list or speaks a contract
+/// version newer than this build reads. A list that names another bot is an error too.
+pub fn parse_conversations(bot: &BotId, stdout: &str) -> Result<Payload, String> {
+    let payload: ConversationList =
+        serde_json::from_str(stdout).map_err(|error| no_payload("chat --list", &error))?;
+    check_version("chat --list", payload.version)?;
+    if payload.bot_id != bot.0 {
+        return Err(format!(
+            "bots-ui: chat --list --json printed bot {}, not {}",
+            payload.bot_id, bot.0
+        ));
+    }
+    Ok(Payload::Conversations(payload.conversations))
 }
 
 /// The line a read composes when its stdout does not parse.

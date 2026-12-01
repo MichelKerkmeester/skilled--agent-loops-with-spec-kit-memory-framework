@@ -49,6 +49,11 @@ pub enum Job {
         /// The bot the verb acts on.
         bot: BotId,
     },
+    /// One read of a bot's conversation list.
+    Conversations {
+        /// The bot the list belongs to.
+        bot: BotId,
+    },
 }
 
 /// The thread that runs every call, so the loop never blocks on one.
@@ -131,6 +136,7 @@ impl Worker {
                 bot: bot.clone(),
             },
             Effect::ChatSend { .. } => return,
+            Effect::ListConversations { bot } => Job::Conversations { bot: bot.clone() },
             Effect::Quit { .. } => return,
         };
         if let Some(jobs) = &self.jobs {
@@ -234,6 +240,10 @@ fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &AtomicBool, job:
             let outcome = cli::send_verb(program, verb, &bot, shutting_down);
             let _ = tx.send(Msg::VerbSent { verb, bot, outcome });
         }
+        Job::Conversations { bot } => {
+            let outcome = cli::chat_list(program, &bot, shutting_down);
+            let _ = tx.send(Msg::ConversationsListed { bot, outcome });
+        }
     }
 }
 
@@ -252,7 +262,7 @@ fn abandon(program: &Program, queue: VecDeque<Job>) {
             Job::Verb { verb, bot } => {
                 let _ = cli::send_verb_detached(program, verb, &bot);
             }
-            Job::Fetch { .. } => {}
+            Job::Fetch { .. } | Job::Conversations { .. } => {}
         }
     }
 }

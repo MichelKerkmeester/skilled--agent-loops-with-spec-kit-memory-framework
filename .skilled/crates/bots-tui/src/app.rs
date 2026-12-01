@@ -119,7 +119,10 @@ impl<'t, B: Backend> App<'t, B> {
                     self.shutdown();
                     return Some(code);
                 }
-                Effect::Fetch { .. } | Effect::Answer { .. } | Effect::Verb { .. } => {
+                Effect::Fetch { .. }
+                | Effect::Answer { .. }
+                | Effect::Verb { .. }
+                | Effect::ListConversations { .. } => {
                     if let Some(worker) = &self.worker {
                         worker.submit(&effect);
                     }
@@ -203,13 +206,14 @@ impl<'t, B: Backend> App<'t, B> {
     }
 
     /// Whether no read is out, no answer is waiting for its reply, no verb is waiting for its
-    /// reply and no chat send is out.
+    /// reply and no chat send or conversation list read is out.
     fn idle(&self) -> bool {
         !self.state.status.in_flight
             && !self.state.activity.in_flight
             && !self.state.inbox.in_flight
             && !self.state.routines.in_flight
             && !self.state.chat.in_flight
+            && !self.state.chat_view.listing
             && self.state.chat_view.sending.is_none()
             && self.state.pending_answers.is_empty()
             && self.state.pending_verbs.is_empty()

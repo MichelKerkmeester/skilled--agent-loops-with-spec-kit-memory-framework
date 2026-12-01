@@ -88,6 +88,7 @@ pub fn surface_of(payload: &Payload) -> Surface {
         Payload::Inbox(_) => Surface::Inbox,
         Payload::Routines(_) => Surface::Routines,
         Payload::Chat(_) => Surface::Chat,
+        Payload::Conversations(_) => Surface::Chat,
     }
 }
 
