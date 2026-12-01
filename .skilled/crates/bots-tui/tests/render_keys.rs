@@ -1124,6 +1124,14 @@ fn io_12_read_commands_act_at_once() {
     for c in ['b', 'o', 't'] {
         press(&mut state, Key::Char(c));
     }
+    // The five verb rows rank first because their details open with `bots`, so the bot row is reached by moving down to it.
+    let moves = bots_tui::state::palette_listed(&state)
+        .iter()
+        .position(|entry| entry.command == Command::Bot)
+        .expect("the menu lists the bot command");
+    for _ in 0..moves {
+        press(&mut state, Key::Down);
+    }
     let effects = press(&mut state, Key::Enter);
     assert!(state.palette.is_none());
     assert_eq!(state.active_tab, Tab::Chat);
@@ -1332,4 +1340,117 @@ fn io_25_drill_on_a_done_row_does_nothing() {
     assert!(effects.is_empty(), "{effects:?}");
     assert_eq!(state.active_tab, Tab::Activity);
     assert!(state.overlay.is_none(), "a done row opened a prompt");
+}
+
+/// A filter that lands only inside words lists the near matches, arms no row and sends nothing on Enter.
+#[test]
+fn ui_17_an_inside_word_match_arms_no_row_and_enter_sends_nothing() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['a', 'b', 'l', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+
+    let named: Vec<&str> = bots_tui::state::palette_listed(&state)
+        .iter()
+        .map(|entry| entry.command.name())
+        .collect();
+    assert_eq!(
+        named,
+        ["enable", "disable"],
+        "the inside-word match drops a verb"
+    );
+    assert!(
+        !bots_tui::state::palette_armed(&state),
+        "a match inside a word armed a row"
+    );
+
+    let drawn = draw(&state, 80, 24);
+    let top = drawn
+        .iter()
+        .position(|row| row.contains('\u{250c}'))
+        .expect("the panel draws a top border");
+    assert!(
+        drawn[top].contains(" 2 matches "),
+        "the top border does not name the match count: {}",
+        drawn[top]
+    );
+
+    let effects = press(&mut state, Key::Enter);
+    assert!(effects.is_empty(), "{effects:?}");
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(
+        palette.confirm, None,
+        "Enter armed a row on a match inside a word"
+    );
+}
+
+/// An arrow on a list where no row is armed arms the first row without moving, so Enter then runs that row.
+#[test]
+fn ui_17_an_arrow_arms_the_first_row() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    for c in ['a', 'b', 'l', 'e'] {
+        press(&mut state, Key::Char(c));
+    }
+
+    press(&mut state, Key::Down);
+    assert!(
+        bots_tui::state::palette_armed(&state),
+        "the arrow armed no row"
+    );
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(palette.selected, 0, "the arrow moved the selection");
+
+    press(&mut state, Key::Enter);
+    let palette = state.palette.as_ref().expect("the menu stays open");
+    assert_eq!(
+        palette.confirm,
+        Some((Verb::Enable, BotId("digest".to_string())))
+    );
+}
+
+/// A capital letter matches case-blind, and the one word-start match ranks above the matches inside a word.
+#[test]
+fn ui_17_word_start_matches_rank_first() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    press(&mut state, Key::Char('E'));
+
+    let named: Vec<&str> = bots_tui::state::palette_listed(&state)
+        .iter()
+        .map(|entry| entry.command.name())
+        .collect();
+    assert_eq!(named.first().copied(), Some("enable"), "{named:?}");
+    assert!(
+        bots_tui::state::palette_armed(&state),
+        "a word-start match armed no row"
+    );
+    assert_eq!(
+        named,
+        ["enable", "run", "pause", "resume", "disable", "filter"],
+        "the matches inside a word do not follow the word-start match in table order"
+    );
+}
+
+/// An empty filter arms the top row, and the border carries the position of the row Enter runs.
+#[test]
+fn ui_17_an_empty_filter_arms_the_top_row() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    assert!(
+        bots_tui::state::palette_armed(&state),
+        "the empty filter armed no row"
+    );
+
+    let drawn = draw(&state, 80, 24);
+    let top = drawn
+        .iter()
+        .position(|row| row.contains('\u{250c}'))
+        .expect("the panel draws a top border");
+    assert!(
+        drawn[top].contains(" 1 of "),
+        "the top border does not carry the position: {}",
+        drawn[top]
+    );
 }

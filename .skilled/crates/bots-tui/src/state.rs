@@ -190,6 +190,8 @@ pub struct Palette {
     pub scroll: usize,
     /// The verb and bot the confirm line names, absent while the list holds the keys.
     pub confirm: Option<(Verb, BotId)>,
+    /// An arrow armed the first row while no entry matched at a word start.
+    pub armed_by_move: bool,
 }
 
 /// The help panel's scroll, the first text row it draws.
@@ -1258,7 +1260,8 @@ pub fn menu_bot(state: &State) -> Option<BotId> {
     bot.filter(|bot| !bot.0.is_empty())
 }
 
-/// The commands the menu lists where it was opened, kept when their name holds the filter's first word.
+/// The commands the menu lists where it was opened: the word-start matches in table order, then the matches
+/// inside a word in table order.
 pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
     let bot = menu_bot(state);
     let mut entries: Vec<MenuEntry> = Vec::new();
@@ -1303,21 +1306,85 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
             detail: "rows whose bot id contains <text>".to_string(),
         });
     }
-    let filter = state
-        .palette
-        .as_ref()
-        .map_or("", |palette| palette.filter.as_str());
-    // The first word of the filter is the command name being typed, so a detail word cannot match it.
-    let needle = filter.split(' ').next().unwrap_or("").to_lowercase();
-    entries
+    let needle = palette_needle(state);
+    // A word-start match names the command the operator is typing, so those rows rank above a near match.
+    let (at_start, elsewhere): (Vec<MenuEntry>, Vec<MenuEntry>) = entries
         .into_iter()
-        .filter(|entry| entry.command.name().to_lowercase().contains(&needle))
+        .partition(|entry| entry_at_word_start(entry, &needle));
+    at_start
+        .into_iter()
+        .chain(
+            elsewhere
+                .into_iter()
+                .filter(|entry| entry_inside_word(entry, &needle)),
+        )
         .collect()
+}
+
+/// Whether a row of the open menu is armed, so Enter runs it.
+///
+/// A filtered list arms no row while every match lands inside a word, so Enter sends nothing until an arrow
+/// arms one.
+pub fn palette_armed(state: &State) -> bool {
+    let Some(palette) = state.palette.as_ref() else {
+        return false;
+    };
+    if palette.armed_by_move {
+        return true;
+    }
+    let needle = palette_needle(state);
+    // An empty filter names nothing to narrow, so the top row is the one Enter runs.
+    if needle.is_empty() {
+        return true;
+    }
+    palette_listed(state)
+        .iter()
+        .any(|entry| entry_at_word_start(entry, &needle))
 }
 
 /// The entry rows the palette panel draws at the state's size: the body less the two borders, the filter line and the blank row under it.
 pub fn palette_visible(state: &State) -> usize {
     state.body_rows().saturating_sub(4)
+}
+
+/// The palette's filter up to its first space, lowercased, which is the command name the operator is typing.
+fn palette_needle(state: &State) -> String {
+    state
+        .palette
+        .as_ref()
+        .map_or("", |palette| palette.filter.as_str())
+        .split(' ')
+        .next()
+        .unwrap_or("")
+        .to_lowercase()
+}
+
+/// Whether the entry's name opens with the needle, or one word of its detail does.
+fn entry_at_word_start(entry: &MenuEntry, needle: &str) -> bool {
+    entry.command.name().to_lowercase().starts_with(needle)
+        || entry
+            .detail
+            .split_whitespace()
+            .any(|word| word.to_lowercase().starts_with(needle))
+}
+
+/// Whether the entry holds the needle inside its name or its detail, the near match that ranks after every
+/// word-start match.
+fn entry_inside_word(entry: &MenuEntry, needle: &str) -> bool {
+    entry.command.name().to_lowercase().contains(needle)
+        || entry.detail.to_lowercase().contains(needle)
+}
+
+/// Arms the first row of the open menu when an arrow is pressed with no row armed, so the move lands on a row
+/// Enter runs.
+fn arm_first_row(state: &mut State) {
+    if palette_listed(state).is_empty() {
+        return;
+    }
+    if let Some(palette) = state.palette.as_mut() {
+        palette.armed_by_move = true;
+        palette.selected = 0;
+    }
 }
 
 /// The labels one help group lists: the rows a stack and a set of facts bind, one footer line at a time, each label once.
@@ -1853,6 +1920,11 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
             Vec::new()
         }
         Action::PaletteUp => {
+            // A row no match armed is armed by the first move, so the arrow never walks a list Enter ignores.
+            if !palette_armed(state) {
+                arm_first_row(state);
+                return Vec::new();
+            }
             if let Some(palette) = state.palette.as_mut() {
                 palette.selected = palette.selected.saturating_sub(1);
                 if palette.selected < palette.scroll {
@@ -1862,6 +1934,11 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
             Vec::new()
         }
         Action::PaletteDown => {
+            // A row no match armed is armed by the first move, so the arrow never walks a list Enter ignores.
+            if !palette_armed(state) {
+                arm_first_row(state);
+                return Vec::new();
+            }
             let count = palette_listed(state).len();
             let visible = palette_visible(state);
             if let Some(palette) = state.palette.as_mut() {
@@ -1879,6 +1956,8 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
                 palette.filter.push(c);
                 palette.selected = 0;
                 palette.scroll = 0;
+                // The typed filter decides again which row Enter runs, so a move that armed the old list no longer holds.
+                palette.armed_by_move = false;
             }
             Vec::new()
         }
@@ -1887,10 +1966,16 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
                 palette.filter.pop();
                 palette.selected = 0;
                 palette.scroll = 0;
+                // The shortened filter decides again which row Enter runs, so a move that armed the old list no longer holds.
+                palette.armed_by_move = false;
             }
             Vec::new()
         }
         Action::PaletteRun => {
+            // A filtered list that armed no row runs nothing on Enter, so a near match never sends a command.
+            if !palette_armed(state) {
+                return Vec::new();
+            }
             let entries = palette_listed(state);
             let Some(selected) = state.palette.as_ref().map(|palette| palette.selected) else {
                 return Vec::new();

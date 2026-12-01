@@ -289,10 +289,13 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
     let colors = theme.colors();
     let text = Style::default().fg(colors.text);
     let entries = crate::state::palette_listed(state);
+    let armed = crate::state::palette_armed(state);
     // The border carries the position, so the panel says where the selection sits without a scrollbar.
+    // A list where no row is armed names the match count instead, because the position would name a row Enter ignores.
     let position = match entries.len() {
         0 => " 0 matches ".to_string(),
-        matches => format!(" {} of {} ", palette.selected.min(matches - 1) + 1, matches),
+        matches if !armed => format!(" {matches} matches "),
+        matches => format!(" {} of {} ", palette.selected + 1, matches),
     };
     let block = Block::bordered()
         .title(" Commands ")
@@ -328,7 +331,7 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
         ));
     }
     for (i, entry) in entries.iter().enumerate().take(end).skip(start) {
-        if i == palette.selected {
+        if armed && i == palette.selected {
             // The mark sits beside the reverse video, so the selection still reads without it.
             lines.push(Line::styled(
                 format!(
