@@ -95,6 +95,16 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 2 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 3 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
 
+The build recorded these deviations at the surface stop, each with its evidence.
+
+| # | Deviation | Evidence |
+|---|-----------|----------|
+| 4 | The orchestrator ran T000 itself rather than through a worker | It is a merge check, one gap check and one `Base:` line |
+| 5 | T003 lifts the one-start rule for one cron start beside one event start now, and the lift for cron beside cron waits for T005 | Lifting it now turns the parked checker fixture `routine-starts-multiple-cron/` into a pass, and `bot-check.vitest.ts` maps that fixture to `definition.routine-starts-multiple-cron`. Both files are T005's, parked by the hold table |
+| 6 | `slot-lister.ts` and `slot-accounting.ts` are unchanged so far | `listSlots` already lists the slots of every entry of one translation once, and `schedulePeriodSeconds` measures the merged translation `translateCronStarts` returns. `recordScheduledFire` still reads the trigger's one expression, so a fire at a second start's slot reads late until the runner passes every expression, which lands with T004 |
+| 7 | The workers changed lines 1 to 416 of `event-intake.ts` only in place and appended the poll leg after them | The contract pages cite those lines by number, and the surface set is not this unit's yet. `git diff -U0 c794be3a0e7 -- <event-intake.ts>` shows three one-line hunks and one append at line 417 |
+| 8 | No task builds the concrete ClickUp fetcher or the job that runs the poll on the cron cadence | The poll leg takes the fetch as a seam and the cadence is a parsed start. The wiring needs `installer.ts` and `bots.cjs`, which T004 and the surface turn hold |
+
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -117,7 +127,12 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| Goal criteria and acceptance rows | Not run as a whole yet. Z4 runs them after the parked tasks land. |
+| Shared key row (AC-002) | `rg -c -i '^\| \*\*Shared key\*\* \|' $F/decision-record.md` prints `1` |
+| Merged cron floor (AC-005) | `vt routine.vitest.ts IO-37` prints `1` |
+| Poll and webhook share one key (AC-003) | `vt event-intake.vitest.ts WF-17` prints `1` |
+| Runtime gate at the surface stop | `suite-lock.sh <runtime> npm test` prints 66 files and 1234 tests passed with exit 0, against the base's 66 and 1215. `npm run typecheck` exits 0 |
+| Mutants at the surface stop | Eight of eight caught: the webhook marker claim, the poll key, the cron opt-in, the token hand-off, the event-start trigger, the cron beside event lift, the merged floor and the entry de-duplication |
 <!-- /ANCHOR:verification -->
 
 ---

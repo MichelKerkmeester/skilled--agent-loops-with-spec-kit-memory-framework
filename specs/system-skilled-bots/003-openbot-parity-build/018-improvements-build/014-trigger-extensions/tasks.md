@@ -76,7 +76,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit this child waits for by behaviour, `018.017` and `018.010`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [x] T000 Confirm every unit this child waits for by behaviour, `018.017` and `018.010`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -84,12 +84,12 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] The shared-key decision: which ClickUp field identifies one entry into a status, and whether the poll can rebuild 010's key (`$F/decision-record.md`). Verify: `rg -c -i '^\| \*\*Shared key\*\* \|' $F/decision-record.md` prints `1` (REQ-002).
+- [x] T001 [W1] [P] The shared-key decision: which ClickUp field identifies one entry into a status, and whether the poll can rebuild 010's key (`$F/decision-record.md`). Verify: `rg -c -i '^\| \*\*Shared key\*\* \|' $F/decision-record.md` prints `1` (REQ-002).
 - [ ] T002 [W1] [P] `definition.ts`, `state-root.ts`, `runner.ts` cursor and tests (`$RT/lib/definition.ts`, `$RT/lib/state-root.ts`, `$RT/lib/runner.ts`, `$RT/tests/runner.vitest.ts`). Verify: `vt runner.vitest.ts WF-15` prints `1` (REQ-001).
-- [ ] T003 [W2] [P] `routine.ts`, `cron-translator.ts`, `slot-lister.ts`, `slot-accounting.ts` (`$RT/lib/routine.ts`, `$RT/lib/cron-translator.ts`, `$RT/lib/slot-lister.ts`, `$RT/lib/slot-accounting.ts`, `$RT/tests/routine.vitest.ts`, `$RT/tests/cron-translator.vitest.ts`). Verify: `vt routine.vitest.ts IO-37` prints `1` (REQ-005).
+- [x] T003 [W2] [P] `routine.ts`, `cron-translator.ts`, `slot-lister.ts`, `slot-accounting.ts` (`$RT/lib/routine.ts`, `$RT/lib/cron-translator.ts`, `$RT/lib/slot-lister.ts`, `$RT/lib/slot-accounting.ts`, `$RT/tests/routine.vitest.ts`, `$RT/tests/cron-translator.vitest.ts`). Verify: `vt routine.vitest.ts IO-37` prints `1` (REQ-005).
 - [ ] T004 [W2] [P] `installer.ts` (`$RT/lib/installer.ts`, `$RT/tests/installer.vitest.ts`). Verify: `vt installer.vitest.ts IO-37` prints `1` (REQ-004).
 - [ ] T005 [W2] [P] `bot-check.cjs`, fixtures and template (`$SK/scripts/bot-check.cjs` and its fixtures, `$SK/assets/bot-template.txt`, `$RT/tests/bot-check.vitest.ts`). Verify: `vt bot-check.vitest.ts IO-37` prints `1` (REQ-004).
-- [ ] T006 [W3] [P] The reconcile leg in `event-intake.ts` (`$RT/lib/event-intake.ts`). Verify: `vt event-intake.vitest.ts WF-17` prints `1` (REQ-003).
+- [x] T006 [W3] [P] The reconcile leg in `event-intake.ts` (`$RT/lib/event-intake.ts`). Verify: `vt event-intake.vitest.ts WF-17` prints `1` (REQ-003).
 - [ ] T007 [W3] [P] The reconcile leg's tests and contracts (`$RT/tests/event-intake.vitest.ts`, `$P/contracts/records.md`). Verify: `vt event-intake.vitest.ts WF-17` prints `1`, and `rg -c -i 'cursor' $P/contracts/records.md` prints at least `1`.
 <!-- /ANCHOR:phase-2 -->
 
