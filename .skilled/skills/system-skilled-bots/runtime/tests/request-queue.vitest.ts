@@ -10,11 +10,12 @@ import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { buildRequest } from '../lib/request-record.js';
+import { buildRequest, eventDigest } from '../lib/request-record.js';
 import {
   claimRequest,
   enqueueRequest,
   finishRequest,
+  pruneSeenMarkers,
   queueFolders,
   quarantineByReason,
   quarantineRequest,
@@ -153,5 +154,87 @@ describe('WF-11 quarantined requests are grouped by reason', () => {
     const folders = queuePaths(stateRoot, IDENTITY);
     expect(quarantineByReason(folders)).toEqual([]);
     expect(existsSync(folders.quarantine)).toBe(false);
+  });
+});
+
+describe('WF-18 seen marker prune', () => {
+  const NOW = new Date('2026-12-01T00:00:00.000Z');
+
+  /** A clock reading a whole number of days before NOW. */
+  function at(daysAgo: number): Date {
+    return new Date(NOW.getTime() - daysAgo * 86_400_000);
+  }
+
+  /** One request from a named source, so its source and its clock are known. */
+  function sourced(source: string, eventId: string, now: Date) {
+    const built = buildRequest({ workflowId: 'review', source, eventId, prompt: 'p', target: { identity: IDENTITY, path: '/tmp/x' }, now });
+    if (!built.ok) throw new Error(built.reason);
+    return built.value;
+  }
+
+  it('keeps an old ClickUp marker as a duplicate and removes an old Linear marker', () => {
+    const stateRoot = tempDir();
+    const clickup = sourced('clickup', 'wh-1:hist-1', at(40));
+    const linear = sourced('linear', 'dlv-1', at(40));
+    expect(enqueueRequest(stateRoot, clickup)).toMatchObject({ ok: true, value: { status: 'enqueued' } });
+    expect(enqueueRequest(stateRoot, linear)).toMatchObject({ ok: true, value: { status: 'enqueued' } });
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const linearMarker = eventDigest('review', linear.idempotencyKey);
+
+    expect(pruneSeenMarkers(folders, { sources: ['linear'], maxAgeDays: 30, now: NOW })).toEqual({
+      ok: true,
+      value: { removed: [linearMarker], kept: 1 },
+    });
+    expect(enqueueRequest(stateRoot, clickup)).toMatchObject({ ok: true, value: { status: 'duplicate' } });
+    expect(existsSync(join(folders.seen, linearMarker))).toBe(false);
+  });
+
+  it('keeps a Linear marker younger than the retention age', () => {
+    const stateRoot = tempDir();
+    enqueueRequest(stateRoot, sourced('linear', 'dlv-young', at(10)));
+    const folders = queueFolders(stateRoot, IDENTITY);
+    expect(pruneSeenMarkers(folders, { sources: ['linear'], maxAgeDays: 30, now: NOW })).toEqual({
+      ok: true,
+      value: { removed: [], kept: 1 },
+    });
+  });
+
+  it('keeps a marker in the older one-line form', () => {
+    const stateRoot = tempDir();
+    const sent = request('evt-1');
+    enqueueRequest(stateRoot, sent);
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const marker = join(folders.seen, eventDigest('review', sent.idempotencyKey));
+    writeFileSync(marker, `${sent.id}\n`);
+
+    expect(pruneSeenMarkers(folders, { sources: ['webhook'], maxAgeDays: 1, now: NOW })).toEqual({
+      ok: true,
+      value: { removed: [], kept: 1 },
+    });
+    expect(existsSync(marker)).toBe(true);
+  });
+
+  it('writes the marker as one JSON object naming the request, its source and when it was seen', () => {
+    const stateRoot = tempDir();
+    const sent = sourced('linear', 'dlv-2', at(1));
+    enqueueRequest(stateRoot, sent);
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const text = readFileSync(join(folders.seen, eventDigest('review', sent.idempotencyKey)), 'utf8');
+
+    expect(JSON.parse(text)).toEqual({ requestId: sent.id, source: 'linear', seenAt: sent.enqueuedAt });
+  });
+
+  it('refuses a retention age that is not a positive whole number', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+
+    expect(pruneSeenMarkers(folders, { sources: ['linear'], maxAgeDays: 0, now: NOW })).toEqual({
+      ok: false,
+      reason: 'seen-prune-age-invalid',
+    });
+    expect(pruneSeenMarkers(folders, { sources: ['linear'], maxAgeDays: 1.5, now: NOW })).toEqual({
+      ok: false,
+      reason: 'seen-prune-age-invalid',
+    });
   });
 });

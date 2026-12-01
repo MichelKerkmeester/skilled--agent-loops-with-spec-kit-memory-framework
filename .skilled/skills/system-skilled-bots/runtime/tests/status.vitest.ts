@@ -20,7 +20,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { listenLeaseFile, writeChannelConfig } from '../lib/channel.js';
 import { identityKey } from '../lib/identity.js';
 import { detectSkilledTree } from '../lib/installer.js';
-import { buildDaemonLabel, buildListenLabel, buildTunnelLabel } from '../lib/label.js';
+import { buildDaemonLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel } from '../lib/label.js';
 import { parseLaunchctlPrint, printLabel } from '../lib/launchctl-print.js';
 import { enqueueFromCheckout, queuePaths } from '../lib/request-queue.js';
 import { writeRunRecord } from '../lib/run-record.js';
@@ -848,6 +848,47 @@ describe('IO-13 status shows each listener and no bot row for it', () => {
     ]);
     expect(formatStatus(value)).toContain(`listener acme/tool telegram up since ${startedAt}`);
     expect(formatStatus(value)).toContain('listener acme/tool slack down');
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Intake jobs
+// ───────────────────────────────────────────────────────────────────
+
+describe('WF-09 status draws no bot row for an installed intake job', () => {
+  it('draws no bot row for an installed intake:clickup job', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const tree = detectSkilledTree(checkout);
+    if (!tree.ok) throw new Error(tree.reason);
+    const label = buildIntakeLabel('acme/tool', 'clickup');
+    if (!label.ok) throw new Error(label.reason);
+    // An intake job is recorded like a bot job, so status must not draw a bot row for it.
+    const record: InstallRecord = {
+      schemaVersion: 1,
+      agent: 'intake',
+      botId: 'intake:clickup',
+      identity: 'acme/tool',
+      labels: [label.value],
+      plistPaths: [],
+      checkoutRoot: realpathSync(checkout),
+      interpreter: process.execPath,
+      plistRunnerPath: tree.value.repoRunnerRealPath,
+      repoRunnerPath: tree.value.repoRunnerPath,
+      repoRunnerRealPath: tree.value.repoRunnerRealPath,
+      treeRoot: tree.value.treeRoot,
+      skilledTree: world.skilledTree,
+      skilledKind: tree.value.kind,
+      pinCommit: tree.value.pinCommit,
+      schedule: null,
+      hold: 'first-install',
+      installedAt: '2026-11-20T09:00:00.000Z',
+      enabledAt: null,
+    };
+    writeStateAtomic(installFile(world.stateRoot, 'acme/tool', 'intake.clickup'), record);
+    rebuild(world);
+    expect(bots(report(world)).map((row) => row.botId)).toEqual(['tick']);
   });
 });
 
