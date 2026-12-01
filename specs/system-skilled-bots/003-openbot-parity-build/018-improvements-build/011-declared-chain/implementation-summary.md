@@ -96,6 +96,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 6 | Each chain run of each workflow keeps one progress file, `<identity>/chains/<workflow id>/<chain run id>.json`, whose path `chain.ts` names and which refuses an unsafe workflow or chain run id. The pre-review found that a path named by the chain run alone let two workflows one run starts overwrite each other | A step with two `needs` entries must know whether the other one completed in the same chain run, and the request record's key set is fixed. The approved hash still goes under `state-root.ts` in T002 |
 | 7 | The drain reads the approved digest through a new `DrainInput.approvedWorkflowDigest` seam. Absent, no workflow counts as approved, so no chain runs until T002 lands | T002, which writes the approval store, waits for 018.010. T002 must also make the store the seam's default in `request-drain.ts`, so `tasks.md` now names that file in T002 and checks that the `() => null` default is gone |
 | 8 | CHK-010 searches for `source: CHAIN_SOURCE` in `request-drain.ts` instead of the literal `'chain'` | The drain names the source through `CHAIN_SOURCE`, which `chain.ts` defines as `'chain'`, so the literal search printed nothing on correct code |
+| 9 | The two-drain race case runs a new follower driver, `tests/fixtures/chain-race-driver.cjs`, which is not in the Files to Change | The pre-review asked for a race case modelled on `race.vitest.ts`. Its driver runs a whole drain pass with no approval seam, so a separate driver calls `followChain` alone, and the shared driver stays untouched |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -123,12 +124,13 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 |-------|--------|
 | Row tests, before `HANDOFF SURFACE` | `vt chain.vitest.ts "WF-10 <row>"` printed `1` for each of `follows`, `drift`, `bounds`, `bar` and `record`. `rows_tested WF-10` printed nothing, and the filtered `-t "^(WF-10) "` run printed `1` |
 | Chain module holds no enqueue call | `rg -c 'enqueue' $RT/lib/chain.ts` printed nothing (exit 1), and `rg -c 'enqueue' $RT/lib/request-drain.ts` printed `3` |
-| Runtime suite through `suite-lock.sh` | `npm test` exit 0: 62 files and 1090 tests passed, against the base's 61 files and 1080 tests. The new file `tests/chain.vitest.ts` holds the 10 added tests |
+| Runtime suite through `suite-lock.sh` | Before the pre-review: `npm test` exit 0, 62 files and 1090 tests, against the base's 61 files and 1080 tests. After its ten fixes: exit 0, 62 files and 1100 tests. `tests/chain.vitest.ts` holds 17 tests, `run-record.vitest.ts` gained 2 and `bot-check.vitest.ts` gained 1 |
 | Type check | `npm run typecheck` exit 0 |
 | Playbook validator | `PASS package=system-skilled-bots ... scenarios=58 ... violations=0` |
 | Child-write bar on the verbs that exist today | `run x`, `drain` and `enqueue x --source t --key k` under `SKILLED_BOT_RUN_ID=x` printed `3` lines starting `bots: child-write-refused`. `workflow approve` waits for T006 |
 | Checker line on the chain fixture | `bot-check.cjs scripts/fixtures/workflow-clean`, under temp `XDG_STATE_HOME` and `SKILLED_BOTS_STATE_ROOT`, exit 0, printing `PASS: workflow-chain: bots/review-chain.workflow.yaml: the drain follows 2 step(s) from sort under the step cap of 8, once an operator approves the file's sha256` |
 | Host safety | No test or check wrote a `chains` folder under the real state root: `ls -d ~/.local/state/system-skilled-bots/*/chains` matched nothing |
+| Pre-review fixes | The Opus high pre-review returned 3 P1 and 7 P2 findings. Each landed in its own commit with a test that fails when its fix is reverted or its guarded line is mutated: the library half of each code fix was reversed with `git apply -R` and the reviewer's surviving mutants M9, M12 to M16, M19, M20 and M23 were re-applied, and each failed its new test |
 | Goal criteria and acceptance rows | Not marked yet. They wait for T002, T006, T007, Z1 to Z5 and the review |
 <!-- /ANCHOR:verification -->
 
