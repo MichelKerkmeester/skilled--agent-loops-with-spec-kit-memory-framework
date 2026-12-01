@@ -68,7 +68,7 @@ Trailing blanks are trimmed in this document. Each frame is exactly 24, 40 or 7 
 | 22 | Decision overlay, gone | Decision overlay, footer | The item closed under the overlay, every key but `Esc` and `Ctrl+C` disabled |
 | 23 | Decision overlay, grant present | Decision overlay, footer | The grant kind and rung drawn because the item carries them |
 | 24 | Choice overlay, numbered options | Choice overlay, footer | `1` to `9` pick, `n` denies, no `y` |
-| 25 | Palette and help, filtered | Palette | The filter line, the matched commands, the palette keys |
+| 25 | Palette and help, filtered | Palette | The filter line, the commands it matches, the menu keys |
 | 26 | Too-small screen, below 24 columns or 8 rows | Too-small screen | The one message drawn below 24 columns or 8 rows |
 | 27 | Inbox, answered row | Header, tab bar, inbox, banner, footer | The answered row's outcome word in place of its state word and no `!` mark, kept until the next successful inbox read. The row is not counted as open, so the pane title and the banner count one open item |
 
@@ -1910,13 +1910,13 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 
 ```text
 bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
 ────────────────────────────────────────────────────────────────────────────────
- ┌ Commands ────────────────────────────────────────────────────────── 1 of 2 ┐
- │ > ex                                                                       │
+ ┌ Commands ─────────────────────────────────────────────────────── 2 matches ┐
+ │ /able                                                                      │
  │                                                                            │
- │ › Ctrl+C exit                                                              │
- │   Ctrl+D exit                                                              │
+ │   enable   bots enable -- digest                                           │
+ │   disable  bots disable -- digest                                          │
  │                                                                            │
  │                                                                            │
  │                                                                            │
@@ -1939,13 +1939,13 @@ Ctrl+C close · Ctrl+D exit
 
 ```text
 bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-          ┌ Commands ──────────────────────────────────────────────────────────────────────────────── 1 of 2 ┐
-          │ > ex                                                                                             │
+          ┌ Commands ───────────────────────────────────────────────────────────────────────────── 2 matches ┐
+          │ /able                                                                                            │
           │                                                                                                  │
-          │ › Ctrl+C exit                                                                                    │
-          │   Ctrl+D exit                                                                                    │
+          │   enable   bots enable -- digest                                                                 │
+          │   disable  bots disable -- digest                                                                │
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
