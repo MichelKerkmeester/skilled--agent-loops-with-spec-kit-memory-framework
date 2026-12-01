@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.42.0
+version: 1.0.43.0
 ---
 
 # Architecture: system-skilled-bots
@@ -297,7 +297,7 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 - `skill-proposal.ts` writes a confirmed draft into its skill folder, where `skills.ts` loads it `[planned: grants-and-skills]`.
 - `event-intake.ts` verifies a signature with the row `event-adapters.ts` supplies, builds the event key through `request-record.ts` and queues through `request-queue.ts` `[built: event-intake]`.
 - `routine.ts`, `cron-translator.ts`, `slot-accounting.ts` and `installer.ts` merge several cron starts of one bot into one job. `definition.ts` gains a cursor flag `[planned: trigger-extensions]`.
-- `channel-queue.ts` ends a WhatsApp send outside the 24-hour window before any network call, and `channel.ts` marks Slack and Telegram as able to edit a sent prompt `[planned: channel-messages]`.
+- `channel-whatsapp.ts` ends a WhatsApp send outside the 24-hour window before any network call, reading the chat's last inbound through `channel.ts`. `channel.ts` marks Slack and Telegram as able to edit a sent prompt, `channel-approval.ts` queues the rewrite of an answered prompt and the CLI's drain hooks queue it for an answer given on the host. `channel-queue.ts` posts a Slack run's later messages under its first one `[built: channel-messages]`.
 
 ### The state root and its records
 
@@ -379,7 +379,7 @@ A run folder is the one piece of bot state inside the Skilled tree: `.skilled/sk
 | New fields on the run record for the workflow and the event key, and the surface an answer came from | `run-record.ts`, `answer.ts` | `[built: record-provenance]` |
 | The last run and its outcome in `routines/<bot>.json` | `routine-state.ts` | `[built: routine-clock]` |
 | A stored cursor per polling bot | `state-root.ts` names the path | `[planned: trigger-extensions]` |
-| The last inbound instant of each WhatsApp chat | `channel-whatsapp.ts` | `[planned: channel-messages]` |
+| The last inbound instant of each WhatsApp chat, under `channels/inbound/whatsapp/` | `channel-whatsapp.ts` records it through `channel.ts`, and `bots channel list` reads it | `[built: channel-messages]` |
 | A prune of old markers in `requests/seen/`, for the sources that sign a timestamp, once as the listener starts and only when `retention.seenMarkerDays` is set | `request-queue.ts` | `[built: event-intake]` |
 
 ### The hub, its modes, its commands and the advisor routing
@@ -652,7 +652,7 @@ A channel is a chat network a conversation can travel over. `channel.ts` defines
 
 The tunnel and the daemon jobs are `[built: channel-setup]`, and the tunnel forwards a public hostname to the loopback listener the WhatsApp transport binds (`runtime/lib/plist-render.ts:48`, `runtime/lib/plist-render.ts:260`). Neither setup module binds a public address. The event listener binds `127.0.0.1` as well and answers `GET /healthz` `[built: event-intake]`.
 
-A chat may start a run only when `mayStartFromChat` allows the actor, and an unlink drops the channel's pending link code (`runtime/lib/channel-link.ts:121`, `runtime/lib/channel-link.ts:469`) `[built: trust-gates]`. `bots channel list` reports whether each listener is up, the prompts a chat holds and the actors a chat refused (`.skilled/bin/bots.cjs:1339`, `.skilled/bin/bots.cjs:1348`) `[built: channel-health]`. Other planned channel changes: an answered prompt is edited in place on Slack and Telegram, and Slack replies stay in one thread per run `[planned: channel-messages]`.
+A chat may start a run only when `mayStartFromChat` allows the actor, and an unlink drops the channel's pending link code (`runtime/lib/channel-link.ts:121`, `runtime/lib/channel-link.ts:469`) `[built: trust-gates]`. `bots channel list` reports whether each listener is up, the prompts a chat holds and the actors a chat refused (`.skilled/bin/bots.cjs:1339`, `.skilled/bin/bots.cjs:1348`) `[built: channel-health]`. An answered prompt is edited in place on Slack and Telegram, a Slack run's later messages stay in its thread, and `bots channel list` shows the WhatsApp window of each linked chat `[built: channel-messages]`.
 
 ### The terminal app and its CLI boundary
 
