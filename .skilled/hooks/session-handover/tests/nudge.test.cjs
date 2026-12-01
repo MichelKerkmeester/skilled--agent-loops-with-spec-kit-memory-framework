@@ -68,11 +68,26 @@ const CONTINUITY_WRITER = `node '${path.resolve(
 const SEED_REMAINING_WORK_STEP = [
   '7. Continue the work under "Remaining work". Do not run prepare for this note;',
   'its handoff is already done. If Remaining work names only handoff steps,',
-  'treat it as empty.',
+  'treat it as empty. An operator answer the note records covers only the change it',
+  'names: ask again before any other choice it would decide.',
 ].join(' ');
 
 // Inside the wrapper the nudge asks for prepare, so these cases name a loop.
 const LOOP_ID = 'handoff-text-loop';
+
+test('handoff text keeps an operator answer to the change it answered', () => {
+  const text = handoffText({
+    notePath: NOTE_PATH,
+    sessionId: SESSION_ID,
+    specFolder: SPEC_FOLDER,
+    runtime: 'pi',
+    cliPath: CLI_PATH,
+    loopId: LOOP_ID,
+  });
+  assert.ok(text.includes('Record an open operator decision as open.'), text);
+  assert.ok(text.includes('Record an operator answer only as a quote that names the change it answered, '
+    + 'never as a method or preference for the remaining work.'), text);
+});
 
 test('handoff text includes the note, frontmatter, all four sections and prepare command', () => {
   const text = handoffText({

@@ -154,6 +154,7 @@ Done records finished work.
 Remaining work lists the claimable tail.
 The next session can read this session's turns through the History Lookup its claim prints, so a detail kept out of the note is not lost. Never write that the next session cannot recover a detail or must ask the operator for one. Say where in this session it appears instead.
 In-flight state preserves the active work the next session must not lose, including open files, half-applied edits, running processes and pending decisions.
+Record an open operator decision as open. Record an operator answer only as a quote that names the change it answered, never as a method or preference for the remaining work. A line such as "land by PR" reads to the next session as a standing instruction, so it would decide a choice the operator never made for that work.
 Under In-flight state, include an `Active command:` line with the command, mode and arguments; use `Active command: none` when no command runs. For Codex, also include an `Active goal:` line with the goal or packet path, or `Active goal: none` when no goal is active.
 Also include a `Running workers:` line: each worker as `pid <pid> log <path> collect <step>`, workers separated by ` | `, or `Running workers: none` when none runs. `prepare` refuses a note that has no `Running workers:` line.
 Also include a `Scheduled:` line for each cron or wakeup with its schedule and prompt, or `Scheduled: none`; and an `Added directories:` line for each directory added after launch, or `Added directories: none`.
@@ -225,7 +226,7 @@ A session seeded with `[session-handover] claim and continue handoff <path>` is 
 5. Runs `/speckit:resume <spec_folder>` when the field contains a repo-relative packet path. When it is `none`, Gate 3 was answered D) Skip and the receiver does not ask it again. When it is empty, Gate 3 was never answered and the receiver asks it as usual.
 6. When the bound packet has a `goal.md`, read it before Remaining work; its durable directive binds the session goal.
 7. When the note's `Active command:` line names a command, run it again with the same mode and arguments. The command's own state detection picks the step. Skip this when the line says `none`.
-8. Continues the Remaining work.
+8. Continues the Remaining work. An operator answer the note records covers only the change it names, so it asks again before any other choice that answer would decide.
 9. Runs `node .skilled/hooks/session-handover/bin/session-handover.cjs complete <path>` when the handoff is fully absorbed.
 
 The note's status moves only `open -> claimed -> done`. When this session prepares a successor hop, `prepare` marks as `done` every other note this session claimed and every other open note this session wrote, sets `completed_at` and adds `superseded_by` with the new note's basename. It leaves done notes, notes of another session and the new note unchanged.
