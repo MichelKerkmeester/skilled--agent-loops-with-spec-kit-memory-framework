@@ -420,6 +420,31 @@ describe('IO-31 a grant answer never strands or overwrites an item', () => {
     expect(itemAwaitingResume(root, IDENTITY, 'hello', new Date(T0.getTime() + 120_000))).toBeNull();
   });
 
+  it('puts the open item back when the resume request is refused, before anything is queued', () => {
+    const { root, item, grant } = parkedWithGrant();
+    const before = readNeedsYouItem(root, IDENTITY, item.id);
+    if (!before.ok) throw new Error(before.reason);
+    let enqueued = 0;
+    // A relative checkout path is refused when the resume request is built, after the answer is written.
+    const refused = answerByGrant({
+      stateRoot: root,
+      item,
+      grant,
+      checkoutRoot: 'relative/path',
+      enqueue: (stateRoot, request) => {
+        enqueued += 1;
+        return enqueueRequest(stateRoot, request);
+      },
+      now: new Date(T0.getTime() + 60_000),
+    });
+    expect(refused).toEqual({ ok: false, reason: 'request-field-invalid', detail: 'target.path' });
+    expect(enqueued).toBe(0);
+    const read = readNeedsYouItem(root, IDENTITY, item.id);
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value).toEqual(before.value);
+    expect(existsSync(join(identityStatePaths(root, IDENTITY).needsYou, `${item.id}.lock`))).toBe(false);
+  });
+
   it('waits for the item lock an answer holds and leaves the item to that answer', () => {
     const { root, item, grant } = parkedWithGrant();
     // The lock an operator's answer takes, held by this live process, so it is never reclaimed as stale.
