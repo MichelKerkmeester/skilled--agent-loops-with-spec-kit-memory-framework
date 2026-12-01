@@ -98,6 +98,8 @@ BLOCKED with its output, holds the unit and stops the wave.
 | T006, the crate grant row | 018.009 merged |
 | The `bots.cjs` briefs of T003 and T005, T007, Z1 and Z5 | The surface set |
 | The pre-review's P2-6: pass `skilledTree: options.skilledTree` in the answer calls of `channel-terminal.ts`, `channel-whatsapp.ts`, `channel-signal.ts`, `channel-slack.ts` and `channel-telegram.ts`, so a chat confirm installs into the tree the proposal read | 018.012 merged, then this unit's surface turn |
+| Round b pre-review finding 5, parked to T007: an optional `answer.grantId` that `answerByGrant` writes and the resume copies into `request.grant`, with its `records.md` row | The surface set, then T007 |
+| Round b pre-review finding 6, its `answer.ts` half, parked to T005: refuse `--scope always` on an item the question gate did not raise (`kind` set, or a fatigue question) | The surface set, then T005 |
 <!-- /ANCHOR:phase-2 -->
 
 ---
