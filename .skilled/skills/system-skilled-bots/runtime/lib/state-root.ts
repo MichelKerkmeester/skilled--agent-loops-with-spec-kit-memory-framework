@@ -430,9 +430,9 @@ export function writeStandingGrant(
  * Read the live grant one bot holds for one action kind.
  *
  * @returns The grant, or null when there is none or it has ended, and when the
- *   file is unreadable, damaged, about another bot or kind, or does not end
- *   within `GRANT_MAX_HOURS` of when it was given, so a doubtful grant grants
- *   nothing and the bot asks.
+ *   file is unreadable, damaged, about another bot or kind, or was given after
+ *   now, or does not end within `GRANT_MAX_HOURS` of when it was given, so a
+ *   doubtful grant grants nothing and the bot asks.
  */
 export function readLiveGrant(stateRoot: string, identity: string, botId: string, kind: ActionKind, now: Date = new Date()): StandingGrant | null {
   if (!isSafeSegment(botId)) return null;
@@ -454,7 +454,8 @@ export function readLiveGrant(stateRoot: string, identity: string, botId: string
   const granted = Date.parse(grantedAt);
   const expires = Date.parse(expiresAt);
   if (!Number.isFinite(granted) || !Number.isFinite(expires)) return null;
-  if (expires <= granted) return null;
+  // A grant given after now was dated by a clock that ran ahead, so it could outlive its 24 hours.
+  if (expires <= granted || granted > now.getTime()) return null;
   if (expires - granted > GRANT_MAX_HOURS * 3_600_000) return null;
   if (now.getTime() >= expires) return null;
   return record as unknown as StandingGrant;

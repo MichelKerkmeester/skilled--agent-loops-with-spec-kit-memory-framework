@@ -276,6 +276,8 @@ describe('IO-31 no grant exists without an expiry of 1 to 24 hours', () => {
     const at = new Date(T0.getTime() + 10 * 60_000);
     const twoHours = new Date(T0.getTime() + 2 * 3_600_000).toISOString();
     const pastCap = new Date(T0.getTime() + 25 * 3_600_000).toISOString();
+    const monthOn = new Date(T0.getTime() + 30 * 86_400_000).toISOString();
+    const monthOnPlusHour = new Date(T0.getTime() + 30 * 86_400_000 + 3_600_000).toISOString();
     const base = {
       schemaVersion: 1,
       grantId: 'hello.send',
@@ -288,6 +290,10 @@ describe('IO-31 no grant exists without an expiry of 1 to 24 hours', () => {
       { name: 'an expiry past the cap', text: JSON.stringify({ ...base, expiresAt: pastCap }) },
       { name: 'no expiry', text: JSON.stringify(base) },
       { name: 'an expiry at the grant', text: JSON.stringify({ ...base, expiresAt: base.grantedAt }) },
+      {
+        name: 'a grant given after now',
+        text: JSON.stringify({ ...base, grantedAt: monthOn, expiresAt: monthOnPlusHour }),
+      },
       { name: 'another bot', text: JSON.stringify({ ...base, botId: 'digest', expiresAt: twoHours }) },
       { name: 'not JSON', text: '{not json' },
     ];
