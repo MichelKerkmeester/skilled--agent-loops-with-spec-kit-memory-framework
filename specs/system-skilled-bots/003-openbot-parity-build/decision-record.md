@@ -87,6 +87,7 @@ _memory:
 | Q053 | 018.014 builds the real ClickUp poll fetcher now and wires the poll to its cron start in its T004 and surface turn, tested only against fixtures. The ClickUp token is a vault name, never in argv or a plist. WF-17 then works end to end on the ClickUp API facts P1 to P4, which stay unconfirmed because the build may not call the network. | 018.014 built the poll reconcile leg with an injected fetch, and no task in its plan built the real fetcher or the job that runs the poll on its cron schedule, so in production nothing would poll. The operator chose "Build fetcher in 014 now" over shipping the leg and carrying the fetcher, and over a separate fetcher unit that would change the build's phase count. | None | 018.014 T004 and its surface turn |
 | Q054 | Phase 019, `019-performance-audit`, joins the packet as a phase parent with three children. 001 measures a baseline over four surfaces with its own harness, then runs one two-lineage `/deep:research:auto` fan-out: Vibe `deepseek-flash` at max for 12 iterations beside Fable 5.2 (`claude-fable-5-2`) at `high` for 1 through `cli-claude-code`. 002 re-measures on the head 003 builds from and ranks the findings by value and cost, each with evidence and a plan seed. 003 builds the ranked rows the operator approves. The four surfaces are the Node runtime and CLI, the long-lived jobs, the `bots-ui` screen and the test suites. The audit and the research start now on the integration head. Two choices are the coordinator's and revisable: the 12 Vibe iterations, three per surface, and 003 opening only after every 018 code unit (012, 013, 014, 019 and the 009 follow-up) has merged. | Seven orphaned `bots-ui` processes from a review's pty tests held about 90% CPU each for 5.5 hours and pushed the load to about 15, which made the npm suite's two-drain chain case take 49 s against 28 s and its cleanup hook time out. The full npm suite takes about 180 s wall and 2300 s summed test time. No phase had measured RAM or CPU. | None | 019 `spec.md` and `goal.md` and its three children, the parent `spec.md` map, orchestration and Waits for rows, and the parent `goal.md` binding row, objective and count criterion |
 | Q055 | The `bots-ui` hang-up spin is fixed now as a post-merge amendment to 018.009, REQ-023 and AC-028, built in WT 632. The main loop in `app.rs` waits with `recv_timeout` and then checks the signal flag, so closing the terminal window or tab, or dropping an SSH session, ends the process instead of leaving it spinning. | A probe confirmed a P1 bug in the merged screen: the process kept one core at 100% after its terminal went away and ignored kill, because the main loop waited with no timeout while crossterm's read loop spun on the dead terminal. The one-function fix exited in about 0.25 s in every case the probe tried, and no open unit's scope covered the file. The operator chose "009 follow-up now (Recommended)" over folding it into 013's crate turn or recording it only. | None | 018.009 REQ-023 and AC-028, built in WT 632 |
+| Q056 | The chain two-drain test in 011's `chain.vitest.ts` is fixed now as a post-merge follow-up to 018.011 and keeps its 8 rounds. Its cleanup runs after each round, the case timeout rises to 180 s and its followers are killed when the case is aborted. | The test failed 3 of the locked npm runs of 2026-12-01. A probe found a test defect, not a product bug: one synchronous cleanup hook deleted about 2,700 temp files and took over 10 s when other processes flushed to disk. Deleting after each round passed 5 of 5 under load, but the case then took up to 108 s of its 120 s budget under heavy load, and its followers kept spinning after an abort. The operator chose "011 follow-up, keep 8 rounds (Recommended)" over cutting to 4 rounds or leaving it to 019's build. | None | 018.011's post-merge follow-up. 019.001 re-measures the case |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1170,6 +1171,24 @@ Options:
 Answer:
 ```text
 009 follow-up now (Recommended)
+```
+
+### Q056
+<!-- source: AskUserQuestion answer of 2026-12-01 on the chain two-drain test. 018.011 carries it as a post-merge follow-up -->
+
+Question:
+```text
+The chain two-drain test (011's chain.vitest.ts) failed 3 of today's locked npm runs. A probe found a test defect, not a product bug. It runs 8 rounds and deletes about 2,700 temp files in one synchronous cleanup hook, which takes over 10 s when other processes flush to disk. Deleting after each round fixes that (5 of 5 under load), but the case then takes up to 108 s of its 120 s budget under heavy load. Its followers also keep spinning when the case is aborted. How should it be fixed?
+```
+
+Options:
+```text
+011 follow-up, keep 8 rounds (Recommended) | 011 follow-up, cut to 4 rounds | Leave it to 019's build
+```
+
+Answer:
+```text
+011 follow-up, keep 8 rounds (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

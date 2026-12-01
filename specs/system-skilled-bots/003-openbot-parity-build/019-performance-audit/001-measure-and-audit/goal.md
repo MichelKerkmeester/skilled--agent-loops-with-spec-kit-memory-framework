@@ -47,7 +47,7 @@ Frozen choices. Changing one is an amendment.
 | D4 | Exactly 13 iterations in two lineages: 12 on `vibe`, `cli-mistral-vibe` with `deepseek-flash` at its fixed max, and 1 on `fable`, `cli-claude-code` with `claude-fable-5-2` at `high` and `--sandbox-mode=danger-full-access`. The 12 is the coordinator's revisable default (Q054). |
 | D5 | The run is the one `/deep:research:auto` command in `plan.md` section 3, with `--stop-policy=max-iterations` and one `--executor` group per lineage and no `--depth-mode`, so its config records `default`. It starts only after the baseline exists, and T002 probes the Fable id first. |
 | D6 | A dropped Vibe lineage re-runs first on Vibe `deepseek-flash`, then on `llmgateway/deepseek-v4.1-flash-1017` through `cli-pi` at `max` for the same 12 iterations, as `plan.md` section 7 says. |
-| D7 | Every full suite, soak and release build runs through `suite-lock.sh`. The two-drain chain case and its `afterEach(cleanupTemp)` hook are measured, and the research says why the cleanup waits under load. |
+| D7 | Every full suite, soak and release build runs through `suite-lock.sh`. The two-drain chain case and its `afterEach(cleanupTemp)` hook are re-measured, and the record says whether the head holds the 018.011 follow-up of Q056. |
 | D8 | The sources are the baseline, the code and web search through the Fable lineage. Product claims cite file:line, web claims their URL and numbers their baseline case id. |
 | D9 | No row lets a bot start, queue, schedule or answer another bot, and none reopens the build goal's D1 to D6: no desktop app, no research skip list and no browser computer per bot. |
 
@@ -89,5 +89,6 @@ and findings belong here.
 | Criteria merge acceptance rows | Criterion 1 carries AC-003 and AC-004, 2 is AC-002, 3 is AC-005, 4 is AC-006, 5 carries AC-007 and AC-008, 6 carries AC-010 and AC-011 and 7 is AC-012. AC-001, the probes, rides in D5 and AC-009, the sources, in D8, because the goal sits at its seven-criterion cap |
 | Count source | On a fan-out the root keeps no iteration state log, so criterion 4 reads the merged `findings-registry.json`, which sums each lineage's own count, and the Fable lineage's registry |
 | Chain cleanup seed fact | The coordinator added on 2026-12-01 that the two-drain chain case timed out twice in full locked runs with its cleanup hook at the 10 s limit, so D7 names it |
+| Chain case fix | Q056 of 2026-12-01: a probe found a test defect, and a post-merge follow-up to 018.011 moves the cleanup into each round, sets a 180 s case timeout and kills the followers on abort. D7 now re-measures the case rather than asking the research for its cause. The coordinator's update |
 | Default depth mode | D5 passes no `--depth-mode`, so both lineages see the whole topic and the config records `default`. A review fix by the coordinator on 2026-12-01 |
 <!-- /ANCHOR:log -->
