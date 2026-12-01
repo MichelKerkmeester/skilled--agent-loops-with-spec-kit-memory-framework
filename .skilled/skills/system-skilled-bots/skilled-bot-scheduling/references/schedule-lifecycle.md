@@ -7,7 +7,7 @@ trigger_phrases:
   - "bot schedule lifecycle"
 importance_tier: normal
 contextType: reference
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # Bot Schedules: Install, Enable, Pause and Uninstall
@@ -53,7 +53,7 @@ Installing writes a launchd agent into the user's `~/Library/LaunchAgents` and l
 
 A channel listener's job is labelled `com.skilled.bots.<identity key>.listen-<channel>` and its install record sits at `installs/listen.<channel>.json`, so a bot's uninstall sweep never takes it for a bot's job. It runs `bots channel listen <channel>`, starts at login and restarts after any exit, with at least 60 seconds between starts. `bots status` prints each configured channel's listener line, and the terminal screen draws `listener down: <channels>` when one is down.
 
-An event intake job follows the same rule. Its label ends `.intake-<provider>`, its install record sits at `installs/intake.<provider>.json`, and it runs `bots intake listen <provider>` on 127.0.0.1, port 47800 by default, with the signing secret read from the vault under `<provider>-webhook` by default. The job file holds no secret value, and `bots status` draws no bot row for it.
+An event intake job follows the same rule. Its label ends `.intake-<provider>`, its install record sits at `installs/intake.<provider>.json`, and it runs `bots intake listen <provider>` on 127.0.0.1, port 47800 by default, with the signing secret read from the vault under `<provider>-webhook` by default. The job file holds no secret value, and `bots status` draws no bot row for it. Every installed intake job binds port 47800, so one machine runs one installed intake job at a time. A second one fails with `intake-listen-failed`.
 
 The Signal daemon job and the WhatsApp tunnel job follow the same rule. Their labels end `.daemon-signal` and `.tunnel-whatsapp`, their records sit at `installs/daemon.signal.json` and `installs/tunnel.whatsapp.json`, and each record names the agent `daemon` or `tunnel` and pins its host tool's absolute path, because launchd starts a job with a bare PATH.
 
