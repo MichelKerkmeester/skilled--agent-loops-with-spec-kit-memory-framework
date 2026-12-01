@@ -195,7 +195,7 @@ File: `<identity>/installs/<key>.json`, where the key is a bot id, `drain` for t
 
 `skill-changed` compares each `posture.skills[].digest` the loader computes against `skillDigests[name]`. The job's environment carries the same operator as `SKILLED_BOTS_OPERATOR`, and the activity read takes a schedule row's `actor` from `operator`. Sample: `{ "operator": "ada", "fullAccess": false, "skillDigests": { "sk-doc": "3b1f0c4e9a2d7b6e5f8c1a0d9e4b7c2f6a3d8e1b0c5f9a2e7d4b6c1f8a3e0d5b" } }`.
 
-A daemon or tunnel job runs one host tool, so its record pins that tool as `signal-cli` or `cloudflared` and a bare `bots schedule install` of either id takes the tool on the installing shell's PATH. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1050-1059] A tunnel reinstall with no `--tunnel` keeps the kind its record holds. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1073]
+A daemon or tunnel job runs one host tool, so its record pins that tool as `signal-cli` or `cloudflared` and a bare `bots schedule install` of either id takes the tool on the installing shell's PATH. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1050-1059] A plain tunnel reinstall keeps the kind its record holds. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1073]
 
 ---
 
