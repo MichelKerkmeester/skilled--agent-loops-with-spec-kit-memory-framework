@@ -1622,7 +1622,10 @@ async function listenVerb(rt, ctx, io) {
  *
  * Every form is refused, --check included, because the check reads the state a bot run must not
  * shape its answer on. The words are read leniently, an option skipped without asking whether it
- * takes a value, so the bar holds whatever the parser would make of the same argv.
+ * takes a value, so the bar holds whatever the parser would make of the same argv. A known option
+ * that does take a value skips its value too, so the value is never read as one of the words. An
+ * unknown option is skipped alone, because guessing that it takes a value could hide the words
+ * after it.
  *
  * @param {string[]} argv - The arguments after the script name
  * @param {Object} env - The environment to read the bot child markers from
@@ -1631,9 +1634,19 @@ async function listenVerb(rt, ctx, io) {
 function setupBarRefusal(argv, env) {
   if (!isBotChild(env)) return null;
   const words = [];
+  let skipValue = false;
   for (const token of argv) {
     if (token === '--') break;
-    if (!token.startsWith('-')) words.push(token);
+    if (skipValue) {
+      skipValue = false;
+      continue;
+    }
+    if (token.startsWith('-')) {
+      const name = token.slice(2);
+      skipValue = token.startsWith('--') && KNOWN_OPTIONS.has(name) && !FLAG_OPTIONS.has(name);
+      continue;
+    }
+    words.push(token);
   }
   if (words[0] !== 'channel' || words[1] !== 'setup') return null;
   return 'bots: child-write-refused: setup runs no write inside a bot run';

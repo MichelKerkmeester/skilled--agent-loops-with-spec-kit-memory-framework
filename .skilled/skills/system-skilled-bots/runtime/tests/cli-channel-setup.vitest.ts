@@ -72,9 +72,6 @@ const { setupBarRefusal, confirmChange, runChannelVerb, CHANNEL_TRANSPORTS } = c
 /** The line the setup bar writes for every form inside a bot run. */
 const SETUP_BAR_LINE = 'bots: child-write-refused: setup runs no write inside a bot run';
 
-/** The line the channel group writes for a write it refuses inside a bot run. */
-const CHANNEL_BAR_LINE = 'bots: child-write-refused: channel runs no write inside a bot run';
-
 /** The line every setup run without a tty ends with. */
 const NEEDS_TTY_LINE = 'bots: setup-needs-tty: nothing changed';
 
@@ -257,16 +254,17 @@ describe('CS-01 bar: a bot run cannot set a channel up', () => {
     // The bar names no bot child and no setup request for these two.
     expect(setupBarRefusal(['channel', 'setup', 'telegram'], {})).toBeNull();
     expect(setupBarRefusal(['channel', 'list'], child)).toBeNull();
-    // The value of an option ahead of the verb is read as a word, so the bar misses this shape
-    // and the channel group refuses the write instead. Nothing runs either way.
-    expect(setupBarRefusal(['--repo', 'x', 'channel', '--json', 'setup'], child)).toBeNull();
+    // The value of a known option is skipped with it, so the verb is still the leading word pair.
+    expect(setupBarRefusal(['--repo', 'x', 'channel', '--json', 'setup'], child)).toBe(SETUP_BAR_LINE);
+    // An unknown option is skipped alone, so the words after it are still read.
+    expect(setupBarRefusal(['channel', '--bogus', 'setup', 'telegram'], child)).toBe(SETUP_BAR_LINE);
 
     const world = temporaryStateRoot();
     const before = snapshot(world.root);
     for (const argv of [['channel', 'setup', 'telegram'], ['channel', 'setup', 'telegram', '--check']]) {
       const run = await channelRun(world, argv, { env: child, repoFirst: true });
       expect(run.code).toBe(2);
-      expect(run.stderr).toBe(`${CHANNEL_BAR_LINE}\n`);
+      expect(run.stderr).toBe(`${SETUP_BAR_LINE}\n`);
       expect(run.fetch).not.toHaveBeenCalled();
     }
     expect(snapshot(world.root)).toEqual(before);
