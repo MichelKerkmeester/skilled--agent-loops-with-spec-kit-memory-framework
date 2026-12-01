@@ -226,6 +226,8 @@ pub struct ChatView {
     pub mode: ChatMode,
     /// The line being written, kept across Esc and tab switches.
     pub draft: String,
+    /// The caret, a character index into the draft from 0 to its length.
+    pub caret: usize,
     /// The draft kept aside while a sent line is recalled, put back after the newest.
     pub saved_draft: String,
     /// The lines sent from this pane in this session, newest last.
@@ -710,6 +712,14 @@ pub enum ChatLine {
     StaleNote,
     /// An empty line.
     Blank,
+}
+
+/// One row of the caret walk: the characters the wrap keeps for it, with their indexes.
+struct DraftRow {
+    /// The index of the row's first kept character, or where its line begins when it keeps none.
+    start: usize,
+    /// Every kept character with its index in the draft.
+    kept: Vec<(usize, char)>,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -1619,6 +1629,15 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
                 on_overlay_action(state, action)
             }
         }
+        // The typed line's caret is the chat pane's own, so one of these keys pressed elsewhere
+        // moves nothing.
+        Action::CaretLeft | Action::CaretRight | Action::CaretHome | Action::CaretEnd => {
+            if chat {
+                on_chat_action(state, action)
+            } else {
+                Vec::new()
+            }
+        }
         Action::OpenItem
         | Action::Deny
         | Action::ApproveOnce
@@ -2356,15 +2375,43 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
         },
         ChatMode::Typing => match action {
             Action::TypeChar(c) => {
-                state.chat_view.draft.push(c);
+                let at = draft_byte(&state.chat_view.draft, state.chat_view.caret);
+                state.chat_view.draft.insert(at, c);
+                state.chat_view.caret += 1;
                 state.chat_view.history_index = None;
                 state.chat_view.saved_draft.clear();
                 Vec::new()
             }
             Action::DeleteChar => {
-                state.chat_view.draft.pop();
+                // A caret at the start of the draft has nothing before it, so the key leaves the
+                // draft and the caret alone.
+                if state.chat_view.caret > 0 {
+                    let from = draft_byte(&state.chat_view.draft, state.chat_view.caret - 1);
+                    let to = draft_byte(&state.chat_view.draft, state.chat_view.caret);
+                    state.chat_view.draft.replace_range(from..to, "");
+                    state.chat_view.caret -= 1;
+                }
                 state.chat_view.history_index = None;
                 state.chat_view.saved_draft.clear();
+                Vec::new()
+            }
+            Action::CaretLeft => {
+                state.chat_view.caret = state.chat_view.caret.saturating_sub(1);
+                Vec::new()
+            }
+            Action::CaretRight => {
+                let len = state.chat_view.draft.chars().count();
+                state.chat_view.caret = state.chat_view.caret.saturating_add(1).min(len);
+                Vec::new()
+            }
+            Action::CaretHome => {
+                let caret = state.chat_view.caret;
+                state.chat_view.caret = line_start(&state.chat_view.draft, caret);
+                Vec::new()
+            }
+            Action::CaretEnd => {
+                let caret = state.chat_view.caret;
+                state.chat_view.caret = line_end(&state.chat_view.draft, caret);
                 Vec::new()
             }
             Action::ChatHistoryUp => {
@@ -2382,6 +2429,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 };
                 state.chat_view.history_index = Some(index);
                 state.chat_view.draft = state.chat_view.history[index].clone();
+                state.chat_view.caret = state.chat_view.draft.chars().count();
                 Vec::new()
             }
             Action::ChatHistoryDown => {
@@ -2396,6 +2444,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                     state.chat_view.history_index = None;
                     state.chat_view.draft = std::mem::take(&mut state.chat_view.saved_draft);
                 }
+                state.chat_view.caret = state.chat_view.draft.chars().count();
                 Vec::new()
             }
             Action::SendText => {
@@ -2403,6 +2452,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 // and the line the history keeps are the one the reader can see.
                 let (cleaned, removed) = crate::theme::strip_hidden(&state.chat_view.draft);
                 state.chat_view.draft = cleaned;
+                state.chat_view.caret = state.chat_view.draft.chars().count();
                 if removed > 0 {
                     state.last_error = Some(StatusLine {
                         source: Source::ChatSend,
@@ -2423,6 +2473,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 state.chat_view.history_index = None;
                 state.chat_view.saved_draft.clear();
                 state.chat_view.draft.clear();
+                state.chat_view.caret = state.chat_view.draft.chars().count();
                 state.chat_view.sending = Some(ChatSending {
                     bot: bot.clone(),
                     text: text.clone(),
@@ -3180,6 +3231,7 @@ pub fn on_chat_sent(
                 } else {
                     state.chat_view.draft = format!("{text} {}", state.chat_view.draft);
                 }
+                state.chat_view.caret = state.chat_view.draft.chars().count();
             }
             state.chat_view.history_index = None;
             state.last_error = Some(StatusLine {
@@ -3232,7 +3284,8 @@ pub fn on_conversations_listed(
     Vec::new()
 }
 
-/// Appends a pasted text to the chat draft while typing, each line break as one space, and never sends.
+/// Inserts a pasted text into the chat draft at the caret while typing, each line break as one
+/// space. A paste never sends.
 fn chat_on_paste(state: &mut State, text: &str) {
     if state.active_tab != Tab::Chat || state.overlay.is_some() || state.palette.is_some() {
         return;
@@ -3240,11 +3293,16 @@ fn chat_on_paste(state: &mut State, text: &str) {
     if state.chat_view.mode != ChatMode::Typing {
         return;
     }
+    // The paste lands where the caret is, and each line break becomes one space.
+    let mut at = draft_byte(&state.chat_view.draft, state.chat_view.caret);
     for c in text.chars() {
-        state.chat_view.draft.push(match c {
+        let kept = match c {
             '\r' | '\n' => ' ',
             other => other,
-        });
+        };
+        state.chat_view.draft.insert(at, kept);
+        at += kept.len_utf8();
+        state.chat_view.caret += 1;
     }
     state.chat_view.history_index = None;
 }
@@ -3339,6 +3397,113 @@ pub fn wrap_draft(text: &str, width: usize) -> Vec<String> {
             }
         }
         rows.push(row);
+    }
+    rows
+}
+
+/// The byte offset of the character at this index of the draft, or its length past the last one.
+fn draft_byte(draft: &str, index: usize) -> usize {
+    draft
+        .char_indices()
+        .nth(index)
+        .map_or(draft.len(), |(at, _)| at)
+}
+
+/// The index just after the nearest line feed before this caret, or 0 when its line is the first.
+fn line_start(draft: &str, caret: usize) -> usize {
+    let mut start = 0;
+    for (at, c) in draft.chars().take(caret).enumerate() {
+        if c == '\n' {
+            start = at + 1;
+        }
+    }
+    start
+}
+
+/// The index of the nearest line feed at or after this caret, or the draft's length when its line
+/// is the last.
+fn line_end(draft: &str, caret: usize) -> usize {
+    let mut end = draft.chars().count();
+    for (at, c) in draft.chars().enumerate().skip(caret) {
+        if c == '\n' {
+            end = at;
+            break;
+        }
+    }
+    end
+}
+
+/// The row and the column a caret index sits at in the wrapped draft, measured as `wrap_draft`
+/// breaks the text.
+///
+/// The caret's row is the last row that starts at or before it, and its column is the width of
+/// that row's kept characters below the caret, so the composer can draw the cell the caret holds.
+pub fn draft_caret(text: &str, width: usize, caret: usize) -> (usize, usize) {
+    let rows = draft_rows(text, width);
+    let row = rows.iter().rposition(|row| row.start <= caret).unwrap_or(0);
+    let column = rows[row]
+        .kept
+        .iter()
+        .filter(|(index, _)| *index < caret)
+        .map(|(_, c)| UnicodeWidthChar::width(*c).unwrap_or(0))
+        .sum();
+    (row, column)
+}
+
+/// The draft's rows with the index of every character kept, breaking exactly as `wrap_draft` does.
+fn draft_rows(text: &str, width: usize) -> Vec<DraftRow> {
+    let width = width.max(1);
+    let mut rows: Vec<DraftRow> = Vec::new();
+    let mut line = 0usize;
+    for piece in text.split('\n') {
+        // A trailing carriage return belongs to a stored line ending rather than to the draft, so
+        // it is dropped.
+        let piece = piece.strip_suffix('\r').unwrap_or(piece);
+        let mut row: Vec<(usize, char)> = Vec::new();
+        // An empty row names the index its line begins at, and its first kept character replaces it.
+        let mut start = line;
+        let mut used = 0usize;
+        let mut space: Option<usize> = None;
+        for (offset, c) in piece.chars().enumerate() {
+            let index = line + offset;
+            let step = UnicodeWidthChar::width(c).unwrap_or(0);
+            if used.saturating_add(step) > width && !row.is_empty() {
+                match space {
+                    Some(at) => {
+                        let rest = row.split_off(at + 1);
+                        row.truncate(at);
+                        rows.push(DraftRow {
+                            start,
+                            kept: std::mem::take(&mut row),
+                        });
+                        row = rest;
+                    }
+                    None => rows.push(DraftRow {
+                        start,
+                        kept: std::mem::take(&mut row),
+                    }),
+                }
+                // The row that the break leaves begins at its first kept character, or at the
+                // start of the line when it keeps none.
+                start = row.first().map_or(line, |(at, _)| *at);
+                let row_text: String = row.iter().map(|(_, ch)| *ch).collect();
+                used = UnicodeWidthStr::width(row_text.as_str());
+                space = row.iter().rposition(|(_, ch)| *ch == ' ');
+            }
+            if c == ' ' && row.is_empty() {
+                continue;
+            }
+            if row.is_empty() {
+                start = index;
+            }
+            row.push((index, c));
+            used = used.saturating_add(step);
+            if c == ' ' {
+                space = Some(row.len() - 1);
+            }
+        }
+        rows.push(DraftRow { start, kept: row });
+        line += piece.chars().count() + 1;
     }
     rows
 }

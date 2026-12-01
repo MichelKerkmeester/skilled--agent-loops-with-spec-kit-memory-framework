@@ -21,9 +21,9 @@ use crate::model::{
 };
 use crate::state::{
     activity_key, chat_bots, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
-    chat_unanswered, chat_window, chat_window_rows, elapsed_label, picker_highlighted_row,
-    picker_rows, wrap_draft, ActivityKey, BotId, ChatLine, ChatMode, EpochMs, Outcome, PaneState,
-    PickerRow, State, Tab,
+    chat_draft_width, chat_unanswered, chat_window, chat_window_rows, draft_caret, elapsed_label,
+    picker_highlighted_row, picker_rows, wrap_draft, ActivityKey, BotId, ChatLine, ChatMode,
+    EpochMs, Outcome, PaneState, PickerRow, State, Tab,
 };
 use crate::theme::{marker, printable, state_color, Theme};
 use crate::view::{banner, header, window_start};
@@ -137,9 +137,11 @@ struct Body {
 struct Composer {
     /// The rule above the composer, titled with the bot id, drawn only in a tall body.
     top: Option<Line<'static>>,
-    /// The composer's own rows, the last of which carries the caret.
+    /// The composer's own rows.
     lines: Vec<Line<'static>>,
-    /// The column the caret sits at on the last row, one cell after the last draft character.
+    /// The row of the composer's own rows the caret sits on, 0 at the first.
+    caret_row: usize,
+    /// The column the caret sits at on its row, one cell per display cell before it.
     caret: usize,
     /// The rule below the composer, drawn only in a tall body.
     bottom: Option<Line<'static>>,
@@ -318,7 +320,7 @@ fn geometry(area: Rect) -> Geometry {
 /// Draws one pane body and returns the number of list lines it built.
 ///
 /// The composer keeps the body's last row at every height, so the rows above it give way to it.
-/// A caret names the cell the terminal cursor sits on, which is the end of the composer's last row.
+/// A caret names the cell the terminal cursor sits on, inside the composer's own rows.
 fn paint(
     frame: &mut Frame,
     area: Rect,
@@ -386,6 +388,7 @@ fn paint(
         let Composer {
             top,
             lines,
+            caret_row,
             caret: column,
             bottom,
         } = composer;
@@ -408,12 +411,13 @@ fn paint(
             );
         }
         // A caret with no cell of its own stays hidden, so it never lands on another pane's row.
-        if caret && composer_row < area.y.saturating_add(area.height) {
+        let caret_row = first.saturating_add(u16::try_from(caret_row).unwrap_or(u16::MAX));
+        if caret && caret_row < area.y.saturating_add(area.height) {
             let x = area
                 .x
                 .saturating_add(u16::try_from(column).unwrap_or(u16::MAX));
             if x < area.x.saturating_add(g.list.width) {
-                frame.set_cursor_position((x, composer_row));
+                frame.set_cursor_position((x, caret_row));
             }
         }
     }
@@ -1557,12 +1561,12 @@ fn chat_hint(state: &State, theme: &Theme) -> Option<Span<'static>> {
     ))
 }
 
-/// The composer's rows and the column its caret sits at on the last of them.
+/// The composer's rows and the row and column its caret sits at.
 ///
-/// A framed composer draws the draft's last rows, each row after the first starting with two
-/// spaces so the prompt's own two columns stay clear. A bare composer draws one row. An empty
-/// draft in typing mode draws the hint after the prompt, and the caret stays on the hint's first
-/// cell.
+/// A framed composer draws the draft's rows around the caret, each row after the first starting
+/// with two spaces so the prompt's own two columns stay clear. A bare composer draws one row, the
+/// caret's, with the count of rows it does not draw. An empty draft in typing mode draws the hint
+/// after the prompt, and the caret stays on the hint's first cell.
 fn chat_composer(
     state: &State,
     theme: &Theme,
@@ -1571,7 +1575,7 @@ fn chat_composer(
     framed: bool,
     rows: &[String],
     drawn: usize,
-) -> (Vec<Line<'static>>, usize) {
+) -> (Vec<Line<'static>>, (usize, usize)) {
     let ascii = theme.ascii;
     let prefix = if framed {
         "> ".to_string()
@@ -1581,24 +1585,30 @@ fn chat_composer(
     if state.chat_view.mode != ChatMode::Typing {
         let line = Line::from(clip(&format!("{prefix}(Enter to type)"), width, ascii));
         let caret = line.width();
-        return (vec![line], caret);
+        return (vec![line], (0, caret));
     }
     let hint = chat_hint(state, theme);
     if !framed {
         return chat_bare_composer(state, theme, &prefix, width, hint);
     }
-    let start = rows.len().saturating_sub(drawn);
+    let start = draft_start(state, rows, drawn);
     let mut lines: Vec<Line<'static>> = rows
         .iter()
         .enumerate()
         .skip(start)
+        .take(drawn)
         .map(|(index, row)| {
             let lead = if index == 0 { "> " } else { "  " };
             Line::from(clip(&format!("{lead}{}", printable(row)), width, ascii))
         })
         .collect();
+    let (caret_row, column) = draft_caret(
+        &state.chat_view.draft,
+        chat_draft_width(state),
+        state.chat_view.caret,
+    );
     // The caret is read before the hint joins the row, so it stays on the hint's first cell.
-    let caret = lines.last().map_or(0, Line::width);
+    let caret = (caret_row.saturating_sub(start), 2 + column);
     if let Some(hint) = hint {
         if let Some(first) = lines.first_mut() {
             let mut spans = std::mem::take(&mut first.spans);
@@ -1609,8 +1619,21 @@ fn chat_composer(
     (lines, caret)
 }
 
-/// The bare composer row and its caret: the prompt, the draft's last row and the count of rows
-/// it does not draw.
+/// The first draft row the framed composer draws, so the caret's row is the last one the window
+/// shows and the rows around it are left for the two rules' counts.
+fn draft_start(state: &State, rows: &[String], drawn: usize) -> usize {
+    let (caret_row, _) = draft_caret(
+        &state.chat_view.draft,
+        chat_draft_width(state),
+        state.chat_view.caret,
+    );
+    (caret_row + 1)
+        .saturating_sub(drawn)
+        .min(rows.len().saturating_sub(drawn))
+}
+
+/// The bare composer row and its caret: the prompt, the draft row the caret sits on and the count
+/// of rows it does not draw.
 ///
 /// The count keeps the row's last four columns, so a draft that wraps is measured inside what is
 /// left and a draft that fits draws as it always has.
@@ -1620,25 +1643,30 @@ fn chat_bare_composer(
     prefix: &str,
     width: usize,
     hint: Option<Span<'static>>,
-) -> (Vec<Line<'static>>, usize) {
+) -> (Vec<Line<'static>>, (usize, usize)) {
     let ascii = theme.ascii;
     let lead = UnicodeWidthStr::width(prefix);
     let room = width.saturating_sub(lead);
     if wrap_draft(&state.chat_view.draft, room).len() <= 1 {
         let body = tail(&printable(&state.chat_view.draft), room);
-        let caret = lead + UnicodeWidthStr::width(body.as_str());
+        let (_, column) = draft_caret(&state.chat_view.draft, room, state.chat_view.caret);
+        let caret = lead + column;
         let text = format!("{prefix}{body}");
         let line = match hint {
             Some(hint) => clip_spans(vec![Span::raw(text), hint], width, ascii),
             None => Line::from(clip(&text, width, ascii)),
         };
-        return (vec![line], caret);
+        return (vec![line], (0, caret));
     }
-    let kept = wrap_draft(&state.chat_view.draft, room.saturating_sub(4).max(1));
+    let room = room.saturating_sub(4).max(1);
+    let kept = wrap_draft(&state.chat_view.draft, room);
     let hidden = kept.len().saturating_sub(1);
-    let last = kept.last().map_or(String::new(), |row| printable(row));
-    let caret = lead + UnicodeWidthStr::width(last.as_str());
-    let mut text = format!("{prefix}{last}");
+    let (caret_row, column) = draft_caret(&state.chat_view.draft, room, state.chat_view.caret);
+    let drawn = kept
+        .get(caret_row)
+        .map_or(String::new(), |row| printable(row));
+    let caret = lead + column;
+    let mut text = format!("{prefix}{drawn}");
     let field = format!("+{hidden}");
     let field_width = UnicodeWidthStr::width(field.as_str());
     let used = UnicodeWidthStr::width(text.as_str());
@@ -1650,15 +1678,17 @@ fn chat_bare_composer(
         text.push_str(&" ".repeat(4 - field_width));
     }
     text.push_str(&field);
-    (vec![Line::from(clip(&text, width, ascii))], caret)
+    (vec![Line::from(clip(&text, width, ascii))], (0, caret))
 }
 
 /// One full-width rule, titled with the bot id on the composer's top rule and ending with the
-/// count of draft rows the composer does not draw.
+/// count of draft rows the composer does not draw, above it on the top rule and below it on the
+/// bottom one.
 fn chat_rule(
     theme: &Theme,
     title: Option<&str>,
     hidden: Option<usize>,
+    down: bool,
     width: usize,
     color: Color,
 ) -> Line<'static> {
@@ -1671,7 +1701,12 @@ fn chat_rule(
         text.push_str(title);
         text.push(' ');
     }
-    let arrow = if theme.ascii { "^" } else { "\u{2191}" };
+    let (up_glyph, down_glyph) = if theme.ascii {
+        ("^", "v")
+    } else {
+        ("\u{2191}", "\u{2193}")
+    };
+    let arrow = if down { down_glyph } else { up_glyph };
     let tail = match hidden {
         Some(n) => format!(" {arrow}{n} {glyph}"),
         None => String::new(),
@@ -1701,28 +1736,39 @@ fn chat_composer_block(
     };
     let rows = chat_draft_rows(state);
     let drawn = chat_draft_drawn_rows(state);
-    let (lines, caret) = chat_composer(state, theme, bot, width, framed, &rows, drawn);
+    let (lines, (caret_row, caret)) = chat_composer(state, theme, bot, width, framed, &rows, drawn);
     if !framed {
         return Composer {
             top: None,
             lines,
+            caret_row,
             caret,
             bottom: None,
         };
     }
     let name = printable(&bot.0);
-    let hidden = rows.len().saturating_sub(drawn);
+    let start = draft_start(state, &rows, drawn);
+    let below = rows.len().saturating_sub(start).saturating_sub(drawn);
     Composer {
         top: Some(chat_rule(
             theme,
             Some(&name),
-            Some(hidden).filter(|n| *n > 0),
+            Some(start).filter(|n| *n > 0),
+            false,
             width,
             color,
         )),
         lines,
+        caret_row,
         caret,
-        bottom: Some(chat_rule(theme, None, None, width, color)),
+        bottom: Some(chat_rule(
+            theme,
+            None,
+            Some(below).filter(|n| *n > 0),
+            true,
+            width,
+            color,
+        )),
     }
 }
 

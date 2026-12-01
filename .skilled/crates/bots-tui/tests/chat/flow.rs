@@ -18,8 +18,8 @@ use bots_tui::cli::{chat_send, chat_transcript};
 use bots_tui::keys::{self, FooterLine, Key};
 use bots_tui::model::{Message, Role, Transcript};
 use bots_tui::state::{
-    cond, context_stack, elapsed_label, update, ChatMode, ChatOk, ChatSending, Effect, Msg,
-    Payload, Size, Source, State, StatusLine, Surface, Tab,
+    cond, context_stack, draft_caret, elapsed_label, update, ChatMode, ChatOk, ChatSending, Effect,
+    Msg, Payload, Size, Source, State, StatusLine, Surface, Tab,
 };
 use bots_tui::view::footer;
 use bots_tui::Options;
@@ -237,7 +237,7 @@ fn keys_typing_lines() {
         one,
         "type message · Enter send · ↑↓ history · Bksp delete · Esc leave"
     );
-    assert_eq!(two, "Ctrl+C leave · Ctrl+D exit");
+    assert_eq!(two, "←→ Home End move · Ctrl+C leave · Ctrl+D exit");
     assert_labels_drawn(&state, &one, &two);
 }
 
@@ -255,7 +255,7 @@ fn keys_sending_lines() {
     let one = footer::key_line(&state, FooterLine::One, 80);
     let two = footer::key_line(&state, FooterLine::Two, 80);
     assert_eq!(one, "type message · ↑↓ history · Bksp delete · Esc leave");
-    assert_eq!(two, "Ctrl+C leave · Ctrl+D exit");
+    assert_eq!(two, "←→ Home End move · Ctrl+C leave · Ctrl+D exit");
     assert_labels_drawn(&state, &one, &two);
 }
 
@@ -431,6 +431,7 @@ fn ui_06_a_200_character_draft_draws_its_first_and_last_word_in_at_most_5_rows()
     let mut state = chat_state(80, 24);
     state.chat_view.mode = ChatMode::Typing;
     state.chat_view.draft = draft_of(200, "alphaword", "omegaword");
+    state.chat_view.caret = state.chat_view.draft.chars().count();
 
     let frame = draw_frame(&state, 80, 24);
     assert!(
@@ -457,6 +458,7 @@ fn ui_06_a_long_draft_draws_5_rows_and_counts_the_rest() {
     let mut state = chat_state(80, 24);
     state.chat_view.mode = ChatMode::Typing;
     state.chat_view.draft = draft_of(700, "alphaword", "omegaword");
+    state.chat_view.caret = state.chat_view.draft.chars().count();
 
     let frame = draw_frame(&state, 80, 24);
     let top = top_rule_row(&frame);
@@ -476,6 +478,7 @@ fn ui_06_a_long_draft_draws_5_rows_and_counts_the_rest() {
     let mut state = chat_state(24, 8);
     state.chat_view.mode = ChatMode::Typing;
     state.chat_view.draft = draft_of(700, "alphaword", "omegaword");
+    state.chat_view.caret = state.chat_view.draft.chars().count();
     let frame = draw_frame(&state, 24, 8);
     let row = frame
         .iter()
@@ -501,6 +504,7 @@ fn ui_06_a_long_draft_leaves_three_transcript_rows() {
     land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
     state.chat_view.mode = ChatMode::Typing;
     state.chat_view.draft = draft_of(700, "alphaword", "omegaword");
+    state.chat_view.caret = state.chat_view.draft.chars().count();
     assert_eq!(state.body_rows(), 8, "80x15 leaves a body of eight rows");
 
     let frame = draw_frame(&state, 80, 15);
@@ -523,9 +527,86 @@ fn paste_joins_lines_into_the_draft() {
     let mut state = chat_state(80, 24);
     state.chat_view.mode = ChatMode::Typing;
     state.chat_view.draft = "a".to_string();
+    state.chat_view.caret = 1;
     let effects = update(&mut state, Msg::Paste("b\nc\r\nd".to_string()));
     assert!(effects.is_empty(), "{effects:?}");
     assert_eq!(state.chat_view.draft, "ab c  d");
+}
+
+/// A chat state in typing mode with this line typed at the composer, so the caret ends past it.
+fn typing_state(text: &str) -> State {
+    let mut state = chat_state(80, 24);
+    state.chat_view.mode = ChatMode::Typing;
+    for c in text.chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    state
+}
+
+/// The cell the terminal cursor sits on after drawing the whole shell at 80x24.
+fn cursor_cell(state: &State) -> (u16, u16) {
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| bots_tui::view::draw(frame, state, &Options::default()))
+        .expect("the frame draws");
+    let cursor = terminal.backend().cursor_position();
+    (cursor.x, cursor.y)
+}
+
+/// A character typed between two others lands where the caret is, so the caret follows the text.
+#[test]
+fn ui_20_typing_ac_then_left_then_b_gives_abc() {
+    let mut state = typing_state("ac");
+    update(&mut state, Msg::Key(Key::Left));
+    update(&mut state, Msg::Key(Key::Char('b')));
+    assert_eq!(state.chat_view.draft, "abc");
+    assert_eq!(state.chat_view.caret, 2);
+}
+
+/// Home takes the caret to the start of its line, Right steps it one character and Backspace
+/// removes the character before it. End returns it to the end of the line.
+#[test]
+fn ui_20_home_end_and_backspace_act_at_the_caret() {
+    let mut state = typing_state("hello");
+    update(&mut state, Msg::Key(Key::Home));
+    assert_eq!(state.chat_view.caret, 0, "Home does not reach the start");
+    update(&mut state, Msg::Key(Key::Right));
+    update(&mut state, Msg::Key(Key::Backspace));
+    assert_eq!(state.chat_view.draft, "ello");
+    assert_eq!(state.chat_view.caret, 0);
+    update(&mut state, Msg::Key(Key::End));
+    assert_eq!(state.chat_view.caret, 4);
+}
+
+/// A caret at the start of an empty draft has nowhere to go, so neither arrow moves it.
+#[test]
+fn ui_20_left_and_right_stop_at_the_ends() {
+    let mut state = typing_state("");
+    update(&mut state, Msg::Key(Key::Left));
+    update(&mut state, Msg::Key(Key::Right));
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(state.chat_view.caret, 0);
+}
+
+/// The terminal cursor sits on the caret's cell, one column further right for a caret one
+/// character further in.
+#[test]
+fn ui_20_the_cursor_sits_on_the_caret_cell() {
+    let mut state = typing_state("abc");
+    state.chat_view.caret = 0;
+    let (start, _) = cursor_cell(&state);
+    state.chat_view.caret = 1;
+    let (one, _) = cursor_cell(&state);
+    assert_eq!(one, start + 1, "the cursor is not on the caret's cell");
+}
+
+/// The caret walk breaks the draft exactly as the composer's wrap does, so a caret lands on the
+/// row and the column the draft draws it at.
+#[test]
+fn ui_20_draft_caret_maps_a_wrapped_draft() {
+    assert_eq!(draft_caret("aaa bbbbb", 6, 9), (1, 5));
+    assert_eq!(draft_caret("aaa bbbbb", 6, 3), (0, 3));
+    assert_eq!(draft_caret("ab\ncd", 10, 2), (0, 2));
 }
 
 /// Enter removes the hidden characters from the draft before the send, and the status row names

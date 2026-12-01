@@ -415,13 +415,13 @@ fn chat_footer_draws_the_four_lines() {
             ChatMode::Typing,
             None,
             "type message · Enter send · ↑↓ history · Bksp delete · Esc leave",
-            "Ctrl+C leave · Ctrl+D exit",
+            "←→ Home End move · Ctrl+C leave · Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
             Some("hi"),
             "type message · ↑↓ history · Bksp delete · Esc leave",
-            "Ctrl+C leave · Ctrl+D exit",
+            "←→ Home End move · Ctrl+C leave · Ctrl+D exit",
         ),
         (
             ChatMode::Picking,
@@ -1656,6 +1656,7 @@ fn ui_26_j_in_a_chat_draft_is_text() {
     state.chat_view.bot = Some(BotId("hello".to_string()));
     state.chat_view.mode = ChatMode::Typing;
     state.chat_view.draft = "hi ".to_string();
+    state.chat_view.caret = state.chat_view.draft.chars().count();
 
     let effects = press(&mut state, Key::Char('j'));
     assert!(effects.is_empty(), "{effects:?}");

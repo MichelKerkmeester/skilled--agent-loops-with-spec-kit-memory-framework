@@ -747,6 +747,38 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Left),
+        when: &[When::Typing],
+        action: Action::CaretLeft,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Right),
+        when: &[When::Typing],
+        action: Action::CaretRight,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Home),
+        when: &[When::Typing],
+        action: Action::CaretHome,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::End),
+        when: &[When::Typing],
+        action: Action::CaretEnd,
+        label: "←→ Home End move",
+        line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::Ctrl('c')),
         when: &[When::Typing],
         action: Action::Close,
@@ -866,6 +898,14 @@ pub enum Key {
     Up,
     /// The Down arrow.
     Down,
+    /// The Left arrow.
+    Left,
+    /// The Right arrow.
+    Right,
+    /// The Home key.
+    Home,
+    /// The End key.
+    End,
     /// The Page Up key.
     PageUp,
     /// The Page Down key.
@@ -1028,6 +1068,14 @@ pub enum Action {
     TypeChar(char),
     /// Delete the last character of the typed line.
     DeleteChar,
+    /// Move the typing caret one character left.
+    CaretLeft,
+    /// Move the typing caret one character right.
+    CaretRight,
+    /// Move the typing caret to the start of its line.
+    CaretHome,
+    /// Move the typing caret to the end of its line.
+    CaretEnd,
     /// Send the typed line.
     SendText,
     /// Open the chat pane's bot picker.
@@ -2002,8 +2050,8 @@ mod tests {
 
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
-    fn chat_rows_hold_twenty_one_rows() {
-        assert_eq!(CHAT_ROWS.len(), 21);
+    fn chat_rows_hold_twenty_five_rows() {
+        assert_eq!(CHAT_ROWS.len(), 25);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -2016,7 +2064,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            15
+            19
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS

@@ -221,6 +221,7 @@ fn io_06_f110_typing_places_the_cursor_after_the_draft() {
     land_chat(&mut state, "chat-transcript.json");
     state.chat_view.mode = ChatMode::Typing;
     state.chat_view.draft = "zq7".to_string();
+    state.chat_view.caret = state.chat_view.draft.chars().count();
 
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     terminal
@@ -284,6 +285,7 @@ fn ui_01_the_cursor_sits_after_the_draft_only_while_typing() {
     land_chat(&mut state, "chat-transcript.json");
     state.chat_view.mode = ChatMode::Typing;
     state.chat_view.draft = "hi".to_string();
+    state.chat_view.caret = state.chat_view.draft.chars().count();
 
     let (rows, cursor, visible) = draw_cursor(&state);
     let (row, at) = rows
