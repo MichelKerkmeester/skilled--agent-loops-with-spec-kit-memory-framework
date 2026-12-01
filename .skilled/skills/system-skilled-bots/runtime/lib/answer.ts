@@ -311,7 +311,7 @@ function answeredGrant(item: NeedsYouItem, scope: AnswerScope, by: string, at: s
  *   `item-answered-differently`, `answer-secret` (named by key, never by
  *   value), `review-answer-invalid`, `memory-full`, `memory-secret`,
  *   `proposal-stale`, `proposal-draft-missing`, `skill-target-unsafe`,
- *   `skill-too-large`, `skill-unwritten` or a queue refusal.
+ *   `skill-exists`, `skill-too-large`, `skill-unwritten` or a queue refusal.
  */
 export function answerItem(input: AnswerInput): Result<AnswerResult> {
   const env = input.env ?? process.env;

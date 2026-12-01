@@ -1097,4 +1097,26 @@ describe('IO-29 a confirmed skill proposal lands as a skill', () => {
     if (!stored.ok) throw new Error(stored.reason);
     expect(stored.value.answer).toBeNull();
   }, 60_000);
+
+  it('refuses to replace an existing skill and leaves the item open for a reject', () => {
+    const world = botWorld();
+    const hub = join(world.skilledTree, '.skilled', 'skills', 'sk-code', 'SKILL.md');
+    mkdirSync(dirname(hub), { recursive: true });
+    writeFileSync(hub, '---\nname: sk-code\ndescription: "The hub."\n---\n\n# sk-code\n');
+    const before = readFileSync(hub);
+    const { runId, actor } = skillProposal(world, 'sk-code');
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toEqual({ ok: false, reason: 'skill-exists', detail: 'sk-code' });
+    expect(readFileSync(hub).equals(before)).toBe(true);
+    const open = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!open.ok) throw new Error(open.reason);
+    expect(open.value.answer).toBeNull();
+
+    const rejected = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'reject', env: world.env, surface: 'terminal', actor });
+    expect(rejected).toMatchObject({ ok: true, value: { status: 'reviewed', kind: 'skill-proposal' } });
+    if (!rejected.ok) throw new Error(rejected.reason);
+    expect(rejected.value.installedSkill).toBeUndefined();
+    expect(readFileSync(hub).equals(before)).toBe(true);
+  }, 60_000);
 });

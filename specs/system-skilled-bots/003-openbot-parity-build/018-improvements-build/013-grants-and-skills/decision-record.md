@@ -139,6 +139,7 @@ The operator answered the IO-31 question "how wide is a standing grant?" with "B
 | ID | Decided | Why | Supersedes | Carried by |
 |----|---------|-----|------------|------------|
 | ADR-001 | One bot and one action kind for any target, and every grant expires (Q040) | The operator answered "Bot + kind, with expiry" through AskUserQuestion on 2026-11-29 | `006-approval-grants/spec.md:204` and its `grant-scope-unsupported` refusal | D2, D3, D4 and REQ-003 to REQ-009 |
+| Q051 | A confirm on a skill proposal whose name already holds a skill refuses `skill-exists` before anything is written. The item stays open, so a reject still settles it. Replacing a skill is not built | The 2026-12-01 pre-review found that a confirm on `Propose skill sk-code?` replaced the hub's SKILL.md with no copy kept, while the question never said replace. The operator ruled "Refuse existing names." The parent record adds Q051 when this unit merges | The install branch that overwrote an existing SKILL.md, an amendment to D1 | D1, REQ-001 and the `skill-exists` refusal in `answer.ts` |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -164,5 +165,22 @@ Not passed to this record
 Answer:
 ```text
 Bot + kind, with expiry
+```
+### Q051
+<!-- source: the operator's ruling of 2026-12-01 on the pre-review's second finding, passed in the coordinator's message to this unit's orchestrator. The question paraphrases the finding and the options were not passed to this record -->
+
+Question:
+```text
+A confirm on a skill proposal whose name already holds a skill replaces that skill. What should such a confirm do?
+```
+
+Options:
+```text
+Not passed to this record
+```
+
+Answer:
+```text
+Refuse existing names.
 ```
 <!-- /ANCHOR:operator-answers-verbatim -->

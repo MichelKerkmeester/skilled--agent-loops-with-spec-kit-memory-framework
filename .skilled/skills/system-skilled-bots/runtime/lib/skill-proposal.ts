@@ -628,6 +628,8 @@ function readDraft(input: {
   }
   const fits = checkSkillSize(name, bytes.length);
   if (!fits.ok) return fits;
+  // A proposal that read an existing body would replace that skill, and its question never says so, so it refuses.
+  if (proposal.revisionRead !== null) return { ok: false, reason: 'skill-exists', detail: name };
   const place = skillFolderCheck(input.skilledTree, name);
   if (!place.ok) return place;
   const { folder, target, folderExists } = place.value;
@@ -636,7 +638,8 @@ function readDraft(input: {
 
 /**
  * The half that runs before an approval is written. An over-budget draft
- * refuses here, while the item stays open and the Skilled tree stays
+ * refuses here, and a proposal whose target already existed refuses
+ * `skill-exists`, while the item stays open and the Skilled tree stays
  * untouched, so an approval never lands bytes the loader would refuse.
  *
  * @returns `fits` for a draft the installer may write, `not-a-proposal` for any other item, or the refusal.
@@ -668,7 +671,8 @@ export interface InstalledSkill {
 /**
  * On approval the reviewed draft is written to its skill folder in the Skilled
  * tree and read back by the loader, a draft over budget is refused by name
- * before anything is written, and installing twice writes once.
+ * before anything is written, a proposal whose target already existed refuses
+ * `skill-exists`, and installing twice writes once.
  *
  * @returns What landed and whether it was written, null for an item that is not a proposal, or the first refusal.
  */
