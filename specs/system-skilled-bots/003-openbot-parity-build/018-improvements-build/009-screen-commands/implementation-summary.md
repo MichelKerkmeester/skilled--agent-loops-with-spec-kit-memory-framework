@@ -56,10 +56,10 @@ The screen runs operator verbs from its command menu, filters and drills into it
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/crates/bots-tui/src/keys.rs`, `state.rs`, `cli.rs`, `data.rs`, `view/panes.rs`, `view/footer.rs`, `view/mod.rs` | Planned | The new keys, the list state, the palette verbs and the check page |
-| `.skilled/crates/bots-tui/tests/render_keys.rs`, `panes.rs`, `chat.rs` | Planned | One named test per row |
+| `.skilled/crates/bots-tui/src/keys.rs`, `state.rs`, `cli.rs`, `data.rs`, `model.rs`, `event.rs`, `app.rs`, `terminal.rs`, `view/panes.rs`, `view/footer.rs`, `view/mod.rs`, `view/overlay.rs` | Modified | The new keys, the list state, the palette verbs, the conversation list payload types, the caret keys, the suspend and the check page |
+| `.skilled/crates/bots-tui/tests/render_keys.rs`, `panes.rs`, `panes/filter.rs`, `panes/first_run.rs`, `panes/support.rs`, `chat.rs`, `chat/flow.rs`, `answer_flow.rs`, `answer_flow/typing.rs`, `answer_flow/no_write.rs`, `cli_client.rs`, `end_to_end.rs`, `pty_smoke.rs`, `fixtures/bots` and `fixtures/payloads/chat-list.json` | Modified | One named test per row, and the fake CLI answers for the verbs and the conversation reads |
 | `.skilled/crates/bots-tui/README.md` | Planned | The key table |
-| `.skilled/crates/bots-tui/design/chat-mockups.md` and its 010 packet copy | Planned | The frame change, in one commit |
+| `.skilled/crates/bots-tui/design/chat-mockups.md` and its 010 packet copy, `.skilled/crates/bots-tui/design/mockups.md` and its 003 packet copy | Modified | The footer label changes, each pair in one commit |
 | `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts` and the `cli-chat` and `conversation` tests | Planned | The `chat --list` read |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md` | Planned | The `chat --list` output |
 | `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands/design/key-map-delta.md` | Unchanged | The record of the earlier approval of Q040. `016.004`'s `design/key-map.md` replaces it (Q042) |
@@ -97,7 +97,7 @@ AUTO-DECISIONS made while briefing the wave, each where the specs left a choice 
 
 | # | Deviation | Evidence |
 |---|-----------|----------|
-| 1 | Workers changed test files and `view/footer.rs` test expectations outside their named lists where a footer string or a count moved | Each such edit only follows a changed label or row count, and the whole crate suite passed through the lock after each commit |
+| 1 | Workers changed test files and `view/footer.rs` test expectations outside their named lists where a footer string or a count moved | Each such edit only follows a changed label or row count, and the whole crate suite passed through the lock after each commit. `src/model.rs` gained the conversation list payload types, which the IO-33 read needs |
 | 2 | `pi-worker.sh` reported `outcome=failed` on runs that finished | Its `429` and `402` check matches test binary hashes in cargo output, such as `panes-f0429eac747875a7`. Each run was read and verified by hand. The launcher belongs to the top orchestrator and was not edited |
 | 3 | The IO-30 lines were aligned by removing one space after `bots CLI` | The briefed strings started that value one column right of the other two |
 | 4 | UI-17 ranks the five verbs ahead of `bot` when the filter is `bot` | Each verb's detail starts with the word `bots`, and the approved interaction spec ranks a label word match first in table order |
