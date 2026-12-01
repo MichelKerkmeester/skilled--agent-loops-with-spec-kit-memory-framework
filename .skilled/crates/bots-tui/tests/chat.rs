@@ -14,10 +14,10 @@ mod snapshot;
 mod support;
 
 use bots_tui::keys::Key;
-use bots_tui::model::{StatusPayload, StatusRow};
+use bots_tui::model::{ConversationSummary, StatusPayload, StatusRow};
 use bots_tui::state::{
-    update, BotId, ChatError, ChatMode, ChatSending, Effect, FailKind, Msg, Palette, Payload, Size,
-    Source, State, StatusLine, Surface, Tab,
+    update, BotId, ChatError, ChatMode, ChatSending, Effect, FailKind, Msg, Palette, Payload, Read,
+    Size, Source, State, StatusLine, Surface, Tab,
 };
 use bots_tui::theme::Theme;
 use bots_tui::view;
@@ -364,4 +364,166 @@ fn ui_22_an_empty_draft_draws_the_hint_until_a_character_is_typed() {
     for row in &rows {
         assert!(!row.contains("Enter sends"), "{row}");
     }
+}
+
+/// A chat tab state at 80x24 whose status lists the bots digest and hello, with no bot chosen.
+fn two_bot_state() -> State {
+    let mut state = State {
+        size: Size { cols: 80, rows: 24 },
+        now: now(),
+        active_tab: Tab::Chat,
+        ..State::default()
+    };
+    land(
+        &mut state,
+        Surface::Status,
+        Payload::Status(status_listing(&["digest", "hello"])),
+    );
+    state
+}
+
+/// One conversation of the last list read, with its name and the time it was last written to.
+fn conversation(name: &str, at: &str) -> ConversationSummary {
+    ConversationSummary {
+        conversation_id: name.to_string(),
+        last_message_at: at.to_string(),
+    }
+}
+
+/// Lands one bot's conversation list as that bot's newest good read, as the worker's reply does.
+fn land_conversations(state: &mut State, bot: &BotId, conversations: Vec<ConversationSummary>) {
+    update(
+        state,
+        Msg::ConversationsListed {
+            bot: bot.clone(),
+            outcome: Ok(Read {
+                payload: Payload::Conversations(conversations),
+                warning: None,
+            }),
+        },
+    );
+}
+
+/// Opening the picker reads the chosen bot's conversations and draws them under its row, and Enter
+/// on one of them chooses that conversation.
+#[test]
+fn io_33_the_picker_lists_and_picks_a_conversation() {
+    let mut state = two_bot_state();
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+
+    let effects = update(&mut state, Msg::Key(Key::Char('b')));
+    assert_eq!(
+        effects,
+        vec![Effect::ListConversations {
+            bot: BotId("hello".to_string()),
+        }]
+    );
+    land_conversations(
+        &mut state,
+        &BotId("hello".to_string()),
+        vec![
+            conversation("standup", "2026-11-25T21:10:00.000Z"),
+            conversation("hello", "2026-11-25T21:04:00.000Z"),
+        ],
+    );
+
+    let rows = draw_frame(&state, 80, 24);
+    let hello_row = rows
+        .iter()
+        .position(|row| row.contains("\u{203a} hello"))
+        .expect("the chosen bot's row is drawn");
+    assert_eq!(
+        rows[hello_row + 1].trim_end(),
+        "    standup",
+        "the conversation is not drawn under its bot: {rows:#?}"
+    );
+
+    update(&mut state, Msg::Key(Key::Down));
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(state.chat_view.conversation.as_deref(), Some("standup"));
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+    assert!(
+        effects.iter().any(|effect| matches!(
+            effect,
+            Effect::FetchConversation { bot, conversation, .. }
+                if *bot == BotId("hello".to_string()) && conversation.as_str() == "standup"
+        )),
+        "{effects:?}"
+    );
+}
+
+/// An empty conversation list draws the bot rows alone, and Enter still chooses the bot row it
+/// lands on rather than a conversation.
+#[test]
+fn io_33_an_empty_list_draws_only_the_bots() {
+    let mut state = two_bot_state();
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+
+    update(&mut state, Msg::Key(Key::Char('b')));
+    land_conversations(&mut state, &BotId("hello".to_string()), Vec::new());
+
+    let rows = draw_frame(&state, 80, 24);
+    let hello_row = rows
+        .iter()
+        .position(|row| row.contains("\u{203a} hello"))
+        .expect("the chosen bot's row is drawn");
+    assert!(
+        rows.iter().any(|row| row.trim_end() == "  digest"),
+        "the other bot's row is not drawn: {rows:#?}"
+    );
+    assert!(
+        rows[hello_row + 1].trim().is_empty(),
+        "a row is drawn under the bot: {rows:#?}"
+    );
+
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(state.chat_view.conversation, None);
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+}
+
+/// Enter on a bot row returns the pane to that bot's own conversation, so a name kept over the same
+/// bot's row is dropped and that bot's own read is issued in place of the named one.
+#[test]
+fn io_33_picking_the_bot_row_returns_to_its_own_conversation() {
+    let mut state = two_bot_state();
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state.chat_view.conversation = Some("standup".to_string());
+    land_conversations(
+        &mut state,
+        &BotId("hello".to_string()),
+        vec![conversation("standup", "2026-11-25T21:10:00.000Z")],
+    );
+
+    update(&mut state, Msg::Key(Key::Char('b')));
+    assert_eq!(
+        state.chat_view.picker_conversation.as_deref(),
+        Some("standup"),
+        "the picker does not open on the chosen conversation"
+    );
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(
+        state.chat_view.picker_selected,
+        Some(BotId("hello".to_string())),
+        "the highlight is not on the hello row"
+    );
+    assert!(
+        state.chat_view.picker_conversation.is_none(),
+        "the highlight still names the conversation above the bot row"
+    );
+
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(state.chat_view.bot, Some(BotId("hello".to_string())));
+    assert_eq!(state.chat_view.conversation, None);
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+    assert!(
+        effects.iter().any(|effect| matches!(
+            effect,
+            Effect::Fetch {
+                surface: Surface::Chat,
+                bot: Some(bot),
+                ..
+            } if *bot == BotId("hello".to_string())
+        )),
+        "{effects:?}"
+    );
 }

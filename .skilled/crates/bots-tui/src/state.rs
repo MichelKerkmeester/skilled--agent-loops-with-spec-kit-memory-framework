@@ -231,6 +231,8 @@ pub struct ChatView {
     pub sending: Option<ChatSending>,
     /// The highlighted bot, by id, absent when no bot is listed.
     pub picker_selected: Option<BotId>,
+    /// The highlighted conversation row, absent while a bot row is highlighted.
+    pub picker_conversation: Option<String>,
     /// The conversations of the bot named in `conversations_for`, newest first, from its last good list read.
     pub conversations: Vec<ConversationSummary>,
     /// The bot the conversation list belongs to, absent before the first good list read.
@@ -258,6 +260,16 @@ pub enum ChatMode {
     Typing,
     /// The bot picker is open.
     Picking,
+}
+
+/// One row of the bot picker: a bot's own conversation, or one named conversation of the bot whose
+/// row it follows.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum PickerRow {
+    /// A bot's own conversation, the row the picker chooses the bot on.
+    Bot(BotId),
+    /// One named conversation of the bot whose row sits above it.
+    Conversation(BotId, String),
 }
 
 /// The row filter of each list tab, empty when that list shows every row.
@@ -1536,6 +1548,43 @@ pub fn chat_bots(state: &State) -> Vec<BotId> {
     bots
 }
 
+/// The picker's rows: every listed bot in order, each followed by the named conversations of the
+/// bot whose list the last good read carried.
+///
+/// The conversations sit under the bot they belong to, so Enter on a bot row still chooses that
+/// bot while Enter on a conversation row chooses one of its named conversations.
+pub fn picker_rows(state: &State) -> Vec<PickerRow> {
+    let conversations_for = state.chat_view.conversations_for.as_ref();
+    let mut rows: Vec<PickerRow> = Vec::new();
+    for bot in chat_bots(state) {
+        rows.push(PickerRow::Bot(bot.clone()));
+        if conversations_for != Some(&bot) {
+            continue;
+        }
+        for summary in &state.chat_view.conversations {
+            // The bot's own conversation is the row above, so only the named ones are listed here.
+            if summary.conversation_id == bot.0 {
+                continue;
+            }
+            rows.push(PickerRow::Conversation(
+                bot.clone(),
+                summary.conversation_id.clone(),
+            ));
+        }
+    }
+    rows
+}
+
+/// The picker's highlighted row: the named conversation when one is highlighted over its bot,
+/// else the bot's own row, absent when no bot is listed.
+pub fn picker_highlighted_row(state: &State) -> Option<PickerRow> {
+    let selected = state.chat_view.picker_selected.clone()?;
+    match &state.chat_view.picker_conversation {
+        Some(conversation) => Some(PickerRow::Conversation(selected, conversation.clone())),
+        None => Some(PickerRow::Bot(selected)),
+    }
+}
+
 /// Picks the pane's first bot when none is chosen: one listed bot is chosen, more open the picker.
 fn chat_first_choice(state: &mut State) -> bool {
     if state.active_tab != Tab::Chat
@@ -1559,10 +1608,28 @@ fn chat_first_choice(state: &mut State) -> bool {
     }
 }
 
-/// The highlighted bot's row in the picker's list, absent when the list no longer holds it.
-fn picker_position(state: &State, bots: &[BotId]) -> Option<usize> {
-    let selected = state.chat_view.picker_selected.as_ref()?;
-    bots.iter().position(|bot| bot == selected)
+/// The highlighted row's place in the picker's list, absent when the list no longer holds it.
+fn picker_position(state: &State, rows: &[PickerRow]) -> Option<usize> {
+    let highlighted = picker_highlighted_row(state)?;
+    rows.iter().position(|row| row == &highlighted)
+}
+
+/// Puts the picker's highlight on one row of its list, and on no row when the list holds none.
+fn picker_select(state: &mut State, row: Option<&PickerRow>) {
+    match row {
+        Some(PickerRow::Bot(bot)) => {
+            state.chat_view.picker_selected = Some(bot.clone());
+            state.chat_view.picker_conversation = None;
+        }
+        Some(PickerRow::Conversation(bot, conversation)) => {
+            state.chat_view.picker_selected = Some(bot.clone());
+            state.chat_view.picker_conversation = Some(conversation.clone());
+        }
+        None => {
+            state.chat_view.picker_selected = None;
+            state.chat_view.picker_conversation = None;
+        }
+    }
 }
 
 /// Keeps the picker's highlight on a listed bot, falling to the first listed one when it is gone.
@@ -1578,6 +1645,8 @@ fn reconcile_picker(state: &mut State) {
         .is_some_and(|selected| bots.contains(selected));
     if !listed {
         state.chat_view.picker_selected = bots.first().cloned();
+        // The old name belonged to the bot that left the list, so the highlight drops it with it.
+        state.chat_view.picker_conversation = None;
     }
 }
 
@@ -1875,18 +1944,24 @@ pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
     }
 }
 
+/// Clears the transcript, as a change of bot or of conversation does, so the lines of the
+/// conversation left behind are not drawn under the newest one.
+fn clear_transcript(state: &mut State) {
+    // The generation is kept, so a reply for the conversation left behind is dropped.
+    state.chat.rows = Transcript::default();
+    state.chat.last_ok_at = None;
+    state.chat.error = None;
+    state.chat.in_flight = false;
+    state.chat_view.scroll_from_bottom = 0;
+}
+
 /// Chooses one bot for the Chat tab and reads its conversation, as the picker's Enter does.
 fn choose_chat_bot(state: &mut State, bot: BotId) -> Vec<Effect> {
     if state.chat_view.bot.as_ref() != Some(&bot) {
         state.chat_view.bot = Some(bot);
         // A named conversation belongs to the bot it was chosen on, so another bot starts on its own.
         state.chat_view.conversation = None;
-        // The generation is kept, so a reply for the bot left behind is dropped.
-        state.chat.rows = Transcript::default();
-        state.chat.last_ok_at = None;
-        state.chat.error = None;
-        state.chat.in_flight = false;
-        state.chat_view.scroll_from_bottom = 0;
+        clear_transcript(state);
         if matches!(&state.last_error, Some(line) if line.source == Source::Read(Surface::Chat)) {
             state.last_error = None;
         }
@@ -1933,13 +2008,19 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             Action::ChatPick => {
                 let bots = chat_bots(state);
                 state.chat_view.mode = ChatMode::Picking;
-                state.chat_view.picker_selected = state
+                let selected = state
                     .chat_view
                     .bot
                     .clone()
                     .filter(|bot| bots.contains(bot))
                     .or_else(|| bots.first().cloned());
-                Vec::new()
+                // A chosen conversation is highlighted over its bot, so the row Enter keeps is the
+                // row the operator sees. With no conversation the bot's own row is highlighted.
+                state.chat_view.picker_conversation =
+                    selected.as_ref().and(state.chat_view.conversation.clone());
+                state.chat_view.picker_selected = selected;
+                // The list is read each time the picker opens, so a new conversation is listed.
+                list_conversations(state)
             }
             _ => Vec::new(),
         },
@@ -2035,34 +2116,53 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             _ => Vec::new(),
         },
         ChatMode::Picking => {
-            let bots = chat_bots(state);
+            let rows = picker_rows(state);
             match action {
                 Action::MoveUp => {
-                    let previous = match picker_position(state, &bots) {
+                    let previous = match picker_position(state, &rows) {
                         Some(index) => index.saturating_sub(1),
                         None => 0,
                     };
-                    state.chat_view.picker_selected = bots.get(previous).cloned();
+                    picker_select(state, rows.get(previous));
                     Vec::new()
                 }
                 Action::MoveDown => {
-                    let next = match picker_position(state, &bots) {
-                        Some(index) => (index + 1).min(bots.len().saturating_sub(1)),
+                    let next = match picker_position(state, &rows) {
+                        Some(index) => (index + 1).min(rows.len().saturating_sub(1)),
                         None => 0,
                     };
-                    state.chat_view.picker_selected = bots.get(next).cloned();
+                    picker_select(state, rows.get(next));
                     Vec::new()
                 }
                 Action::ChatChoose => {
-                    let Some(bot) = state
-                        .chat_view
-                        .picker_selected
-                        .clone()
-                        .filter(|selected| bots.contains(selected))
-                    else {
+                    let highlighted =
+                        picker_position(state, &rows).and_then(|index| rows.get(index).cloned());
+                    let Some(highlighted) = highlighted else {
                         return Vec::new();
                     };
-                    choose_chat_bot(state, bot)
+                    match highlighted {
+                        PickerRow::Bot(bot) => {
+                            // A bot row always lands on the bot's own conversation, so a name kept
+                            // over that same bot is dropped with its transcript before the read.
+                            if state.chat_view.bot.as_ref() == Some(&bot)
+                                && state.chat_view.conversation.is_some()
+                            {
+                                state.chat_view.conversation = None;
+                                clear_transcript(state);
+                            }
+                            choose_chat_bot(state, bot)
+                        }
+                        PickerRow::Conversation(bot, conversation) => {
+                            // The bot's own read is replaced by the named conversation's read below.
+                            let own_read = choose_chat_bot(state, bot);
+                            if state.chat_view.conversation.as_ref() == Some(&conversation) {
+                                return own_read;
+                            }
+                            state.chat_view.conversation = Some(conversation);
+                            clear_transcript(state);
+                            issue_chat_fetch(state).into_iter().collect()
+                        }
+                    }
                 }
                 Action::Close => {
                     // The bot chosen before is kept, so Esc leaves the picker without changing the conversation.
