@@ -140,6 +140,35 @@ describe('WF-09 clickup signed event enqueues once and dedupes', () => {
     expect(answer.body.bots).toEqual([]);
     expect(inbox(w)).toEqual([]);
   });
+
+  it('answers a signed event no bot takes with 200 even when it carries no event id', () => {
+    const w = eventWorld();
+    const body = Buffer.from(JSON.stringify({
+      event: 'taskDeleted',
+      task_id: '1vj37mc',
+      webhook_id: '7fa3ec74-69a8-4530-a251-8a13730bd204',
+    }));
+
+    const answer = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+    expect(answer.status).toBe(200);
+    expect(answer.body.event).toBe('taskDeleted');
+    expect(answer.body.bots).toEqual([]);
+    expect(inbox(w)).toEqual([]);
+  });
+
+  it('refuses a taken event that carries no event id', () => {
+    const w = eventWorld();
+    const payload = JSON.parse(fixture('clickup-task-status.json').toString('utf8')) as {
+      webhook_id?: string;
+    };
+    delete payload.webhook_id;
+    const body = Buffer.from(JSON.stringify(payload));
+
+    const answer = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+    expect(answer.status).toBe(400);
+    expect(answer.body).toEqual({ ok: false, reason: 'intake-event-invalid' });
+    expect(inbox(w)).toEqual([]);
+  });
 });
 
 describe('WF-09 linear signed timestamp is checked', () => {

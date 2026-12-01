@@ -212,8 +212,45 @@ export function checkTimestamp(adapter: EventAdapter, payload: Record<string, un
 }
 
 /**
+ * Read one request's event name and check it against the shape the queue
+ * can carry. The name is read on its own so a request can be filtered
+ * against the bots before its id is required.
+ *
+ * @param adapter - The row of the provider the request came from.
+ * @param headers - The request headers by lower-case name.
+ * @param payload - The parsed request body.
+ * @returns The event name, or a refusal when it is not a string of that shape.
+ */
+export function readEventName(adapter: EventAdapter, headers: IntakeHeaders, payload: Record<string, unknown>): Result<string> {
+  const { eventType } = adapter.readEvent(headers, payload);
+  if (typeof eventType !== 'string' || !EVENT_NAME_PATTERN.test(eventType)) {
+    return { ok: false, reason: 'intake-event-invalid', detail: 'event name' };
+  }
+  return { ok: true, value: eventType };
+}
+
+/**
+ * Read one request's event id and check it against the shape the queue can
+ * carry. The id is read on its own, so an event no bot takes is answered
+ * without ever needing one.
+ *
+ * @param adapter - The row of the provider the request came from.
+ * @param headers - The request headers by lower-case name.
+ * @param payload - The parsed request body.
+ * @returns The event id, or a refusal when it is not a string of that shape.
+ */
+export function readEventId(adapter: EventAdapter, headers: IntakeHeaders, payload: Record<string, unknown>): Result<string> {
+  const { eventId } = adapter.readEvent(headers, payload);
+  if (typeof eventId !== 'string' || !EVENT_ID_PATTERN.test(eventId)) {
+    return { ok: false, reason: 'intake-event-invalid', detail: 'event id' };
+  }
+  return { ok: true, value: eventId };
+}
+
+/**
  * Read one request's event name and event id, and check both against the
- * shape the queue can carry.
+ * shape the queue can carry. The name is checked first, so a request that
+ * names no readable event is refused before its id is looked at.
  *
  * @param adapter - The row of the provider the request came from.
  * @param headers - The request headers by lower-case name.
@@ -221,12 +258,9 @@ export function checkTimestamp(adapter: EventAdapter, payload: Record<string, un
  * @returns The event, or a refusal naming which of the two did not pass.
  */
 export function readIntakeEvent(adapter: EventAdapter, headers: IntakeHeaders, payload: Record<string, unknown>): Result<IntakeEvent> {
-  const { eventType, eventId } = adapter.readEvent(headers, payload);
-  if (typeof eventType !== 'string' || !EVENT_NAME_PATTERN.test(eventType)) {
-    return { ok: false, reason: 'intake-event-invalid', detail: 'event name' };
-  }
-  if (typeof eventId !== 'string' || !EVENT_ID_PATTERN.test(eventId)) {
-    return { ok: false, reason: 'intake-event-invalid', detail: 'event id' };
-  }
-  return { ok: true, value: { eventType, eventId } };
+  const name = readEventName(adapter, headers, payload);
+  if (!name.ok) return name;
+  const id = readEventId(adapter, headers, payload);
+  if (!id.ok) return id;
+  return { ok: true, value: { eventType: name.value, eventId: id.value } };
 }

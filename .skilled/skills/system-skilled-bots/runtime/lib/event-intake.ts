@@ -17,7 +17,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { readDefinition } from './definition.js';
-import { adapterFor, checkTimestamp, readIntakeEvent, timestampSignedSources, verifySignature } from './event-adapters.js';
+import { adapterFor, checkTimestamp, readEventId, readEventName, timestampSignedSources, verifySignature } from './event-adapters.js';
 import { enqueueRequest, pruneSeenMarkers, queueContext, queueFolders } from './request-queue.js';
 import { buildRequest, eventMatchesStart, renderEventFields } from './request-record.js';
 import { definitionPath } from './runner.js';
@@ -204,10 +204,12 @@ function summary(answer: IntakeAnswer): string {
  *
  * The order is the whole point. The size bound runs before any byte is
  * parsed, the signature runs over the raw bytes before the body is read as
- * text, and the signed timestamp runs before the event is read. A
- * duplicate, a filtered event and a bot that is paused or disabled all
- * answer 200, so a provider never retries them, while a bad signature and
- * a stale timestamp answer 401 so it may.
+ * text, and the signed timestamp runs before the event is read. The event
+ * name is read before the bots are filtered, and the event id is required
+ * only once a bot takes the event, so an event no bot takes is answered 200
+ * even with no id. A duplicate, a filtered event and a bot that is paused
+ * or disabled all answer 200, so a provider never retries them, while a bad
+ * signature and a stale timestamp answer 401 so it may.
  *
  * @param context - The provider's facts, the queue and the signing secret.
  * @param rawBody - The request body exactly as it arrived, so the signature covers those bytes.
@@ -231,16 +233,26 @@ export function handleIntakeEvent(context: IntakeContext, rawBody: Buffer, heade
   const clock = checkTimestamp(adapter, payload, context.now());
   if (!clock.ok) return refusal(401, clock.reason);
 
-  const event = readIntakeEvent(adapter, headers, payload);
-  if (!event.ok) return refusal(400, 'intake-event-invalid');
-  const { eventType, eventId } = event.value;
+  const name = readEventName(adapter, headers, payload);
+  if (!name.ok) return refusal(400, 'intake-event-invalid');
+  const eventType = name.value;
+
+  const matched = eventBots(context.checkoutRoot, adapter.provider)
+    .filter((bot) => eventMatchesStart(bot.trigger, eventType, payload));
+
+  // An event no bot takes is answered before its id is required, so a provider that sends none for an event nothing wants never gets a refusal it would retry.
+  if (matched.length === 0) {
+    return { status: 200, body: { ok: true, provider: adapter.provider, event: eventType, bots: [] } };
+  }
+
+  const id = readEventId(adapter, headers, payload);
+  if (!id.ok) return refusal(400, 'intake-event-invalid');
+  const eventId = id.value;
 
   const prompt = renderEventFields({ ...payload, event: eventType }, adapter.promptFields);
   const results: IntakeBotResult[] = [];
 
-  for (const bot of eventBots(context.checkoutRoot, adapter.provider)) {
-    if (!eventMatchesStart(bot.trigger, eventType, payload)) continue;
-
+  for (const bot of matched) {
     if (readSwitch(context.stateRoot, context.identity, bot.botId, 'disabled') !== null) {
       results.push({ botId: bot.botId, outcome: 'disabled', requestId: null });
       continue;
