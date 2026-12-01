@@ -1,6 +1,6 @@
 ---
-description: Preview, install or remove a cron bot's schedule or a bot channel's listener job, or enable, disable, pause or resume a bot. :auto/:confirm.
-argument-hint: "<preview|install|uninstall|enable|disable|pause|resume> <bot-id|listen:<channel>> [--repo <path>] [--full-access] [:auto|:confirm]"
+description: Preview, install or remove a cron bot's schedule or a bot channel's listener, daemon or tunnel job, or enable, disable, pause or resume a bot. :auto/:confirm.
+argument-hint: "<preview|install|uninstall|enable|disable|pause|resume> <bot-id|listen:<channel>|daemon:signal|tunnel:whatsapp> [--repo <path>] [--full-access] [:auto|:confirm]"
 allowed-tools: Read, Bash, Grep, Glob
 ---
 
@@ -12,7 +12,7 @@ This command is a thin router. It separates execution routing from user-facing p
 
 `/bots:schedule` needs an action and a bot id. When `$ARGUMENTS` does not carry them, stop and ask for them. Never infer a bot id from context or conversation history. The action is preview, install, uninstall, enable, disable, pause or resume.
 
-The id `listen:<channel>` names one bot channel's kept-alive listener job, on install, uninstall, enable and disable. The channel is telegram, slack, signal or whatsapp, and any other name is refused `listen-channel-invalid`.
+The id `listen:<channel>` names one bot channel's kept-alive listener job, on install, uninstall, enable and disable. The channel is telegram, slack, signal or whatsapp, and any other name is refused `listen-channel-invalid`. The id `daemon:signal` names the Signal daemon job and `tunnel:whatsapp` names the WhatsApp tunnel job, and both take the same four verbs. A plain install of either pins the host tool found on PATH, so an install with no tool, or a tunnel with no recorded kind, is refused `tool-path-invalid` or `tunnel-kind-invalid` and names `bots channel setup <channel>`.
 
 Two optional flags pass through to the workflow. `--repo <path>` names the consumer checkout. `--full-access` applies to `schedule install` only: it keeps a definition's danger-full-access sandbox instead of capping it to workspace-write, and it needs a tty.
 

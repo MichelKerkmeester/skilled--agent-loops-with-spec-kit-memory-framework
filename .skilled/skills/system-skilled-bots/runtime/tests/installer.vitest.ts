@@ -15,7 +15,8 @@ import { dirname, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { osActor, PINNED_OPERATOR_ENV } from '../lib/actor.js';
-import { buildBotLabel, buildDrainLabel, buildListenLabel } from '../lib/label.js';
+import { installerJobs, setupChannel } from '../lib/channel-setup.js';
+import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildListenLabel, buildTunnelLabel, parseLabel } from '../lib/label.js';
 import {
   accountHome,
   checkInstalls,
@@ -41,6 +42,7 @@ import {
   resolveSkilledTree,
   scheduledDrain,
   scheduledRunEnv,
+  SERVICE_THROTTLE_SECONDS,
   uninstallSchedule,
 } from '../lib/installer.js';
 import { PINNED_IDENTITY_ENV } from '../lib/identity.js';
@@ -58,7 +60,9 @@ import { cleanupTemp, isolatedEnv, tempDir, tempRepo, tempSkilledTree, writeConf
 
 import type { SpawnSyncReturns } from 'node:child_process';
 
-import type { CommandResult, InstallerSeams, InstallInput } from '../lib/installer.js';
+import type { ChannelSetupOptions, SetupJobs } from '../lib/channel-setup.js';
+import type { ConfiguredChannel } from '../lib/channel.js';
+import type { CommandResult, InstallerSeams, InstallInput, TunnelSpec } from '../lib/installer.js';
 import type { DrainInput } from '../lib/request-drain.js';
 
 afterEach(cleanupTemp);
@@ -1770,5 +1774,448 @@ describe('IO-13 a channel listener installs as a kept-alive job', () => {
     const refused = installSchedule(world.input('listen:terminal'));
     expect(refused).toMatchObject({ ok: false, reason: 'listen-channel-invalid' });
     expect(readdirSync(world.agentsDir)).toEqual([]);
+  });
+});
+
+describe('CS-08 the listener, daemon and tunnel jobs install as kept-alive jobs', () => {
+  /** A file in a temp folder with the executable bit set. No test ever runs it. */
+  function fakeTool(name: string): string {
+    const path = join(tempDir('bots-tool-'), name);
+    writeFileSync(path, '#!/bin/sh\nexit 0\n');
+    chmodSync(path, 0o755);
+    return path;
+  }
+
+  it('installs listen:telegram and daemon:signal held, the daemon on 127.0.0.1:8080 with no account argument', () => {
+    const world = installWorld();
+    const tool = fakeTool('signal-cli');
+    const label = buildDaemonLabel(IDENTITY, 'signal');
+    if (!label.ok) throw new Error(label.reason);
+
+    mustInstall(world, 'listen:telegram');
+    const daemon = mustInstall(world, 'daemon:signal', { toolPath: tool });
+    expect(daemon.hold).toBe('first-install');
+    expect(daemon.labels).toEqual([label.value]);
+
+    const parsed = parseLabel(label.value);
+    if (!parsed.ok) throw new Error(parsed.reason);
+    expect(parsed.value).toMatchObject({ kind: 'daemon', channel: 'signal' });
+
+    const jobPath = daemon.plistPaths[0] as string;
+    const job = plistJson(jobPath);
+    expect(job.ProgramArguments).toEqual([tool, 'daemon', '--http', '127.0.0.1:8080']);
+    expect(job.ProgramArguments as string[]).not.toContain('-a');
+    expect(job.KeepAlive).toBe(true);
+    expect(job.RunAtLoad).toBe(true);
+    expect(job.ThrottleInterval).toBe(SERVICE_THROTTLE_SECONDS);
+    expect(SERVICE_THROTTLE_SECONDS).toBe(60);
+    expect(readFileSync(jobPath, 'utf8')).not.toContain('0.0.0.0');
+
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'daemon:signal')).toMatchObject({
+      agent: 'daemon',
+      botId: 'daemon:signal',
+      executor: { kind: 'signal-cli', path: tool },
+    });
+    expect(existsSync(join(identityStatePaths(world.stateRoot, IDENTITY).installs, 'daemon.signal.json'))).toBe(true);
+    expect(world.scheduler.verbs()).toEqual(expect.arrayContaining(['disable', 'bootstrap']));
+  });
+
+  it('runs a quick tunnel to http://127.0.0.1:8787 and a named tunnel by name, never with a token', () => {
+    const quickWorld = installWorld();
+    const quickTool = fakeTool('cloudflared');
+    const quick = mustInstall(quickWorld, 'tunnel:whatsapp', { toolPath: quickTool, tunnel: { kind: 'quick' } });
+    const quickPath = quick.plistPaths[0] as string;
+    expect(plistJson(quickPath).ProgramArguments).toEqual([quickTool, 'tunnel', '--url', 'http://127.0.0.1:8787']);
+    expect(readFileSync(quickPath, 'utf8')).not.toContain('--token');
+    expect(readInstallRecord(quickWorld.stateRoot, IDENTITY, 'tunnel:whatsapp')).toMatchObject({
+      agent: 'tunnel',
+      executor: { kind: 'cloudflared', path: quickTool },
+      tunnel: { kind: 'quick' },
+    });
+
+    const namedWorld = installWorld();
+    const namedTool = fakeTool('cloudflared');
+    const namedSpec: TunnelSpec = { kind: 'named', name: 'skilled-bots' };
+    const named = mustInstall(namedWorld, 'tunnel:whatsapp', { toolPath: namedTool, tunnel: namedSpec });
+    const namedPath = named.plistPaths[0] as string;
+    expect(plistJson(namedPath).ProgramArguments).toEqual([namedTool, 'tunnel', 'run', 'skilled-bots']);
+    expect(readFileSync(namedPath, 'utf8')).not.toContain('--token');
+    expect(readInstallRecord(namedWorld.stateRoot, IDENTITY, 'tunnel:whatsapp')).toMatchObject({
+      agent: 'tunnel',
+      botId: 'tunnel:whatsapp',
+      tunnel: namedSpec,
+    });
+
+    const label = buildTunnelLabel(IDENTITY, 'whatsapp');
+    if (!label.ok) throw new Error(label.reason);
+    expect(quick.labels).toEqual([label.value]);
+  });
+
+  it('refuses a service job with no tool path or no valid tunnel and writes no job file', () => {
+    const world = installWorld();
+    const tool = fakeTool('cloudflared');
+    // A PATH holding no host tool, so the refusal is the missing tool and not this machine's PATH.
+    const bare = { env: { ...world.env, PATH: tempDir('bots-bin-') } };
+
+    expect(installSchedule(world.input('daemon:signal', bare))).toMatchObject({ ok: false, reason: 'tool-path-invalid' });
+    expect(installSchedule(world.input('daemon:signal', { toolPath: 'signal-cli' }))).toMatchObject({ ok: false, reason: 'tool-path-invalid' });
+    expect(installSchedule(world.input('tunnel:whatsapp', { toolPath: tool }))).toMatchObject({ ok: false, reason: 'tunnel-kind-invalid' });
+    expect(installSchedule(world.input('tunnel:whatsapp', { toolPath: tool, tunnel: { kind: 'named', name: 'bad name' } }))).toMatchObject({ ok: false, reason: 'tunnel-kind-invalid' });
+
+    const written = existsSync(world.agentsDir) ? readdirSync(world.agentsDir) : [];
+    expect(written.filter((name) => name.includes('daemon-') || name.includes('tunnel-'))).toEqual([]);
+  });
+
+  it('installs the Signal daemon with the signal-cli found on PATH when no tool path is given', () => {
+    const world = installWorld();
+    const tool = fakeTool('signal-cli');
+
+    const installed = installSchedule(world.input('daemon:signal', { env: { ...world.env, PATH: dirname(tool) } }));
+
+    if (!installed.ok) throw new Error(`${installed.reason}: ${installed.detail ?? ''}`);
+    expect(installed.value.record.executor?.path).toBe(tool);
+  });
+
+  it('reinstalls the tunnel with the kind its last install recorded', () => {
+    const world = installWorld();
+    const tool = fakeTool('cloudflared');
+    const env = { ...world.env, PATH: dirname(tool) };
+    mustInstall(world, 'tunnel:whatsapp', { env, tunnel: { kind: 'quick' } });
+
+    const again = installSchedule(world.input('tunnel:whatsapp', { env }));
+
+    if (!again.ok) throw new Error(`${again.reason}: ${again.detail ?? ''}`);
+    expect(again.value.record.tunnel).toEqual({ kind: 'quick' });
+  });
+
+  it('refuses a tunnel with no recorded kind and names setup', () => {
+    const world = installWorld();
+    const tool = fakeTool('cloudflared');
+
+    const refused = installSchedule(world.input('tunnel:whatsapp', { env: { ...world.env, PATH: dirname(tool) } }));
+
+    if (refused.ok) throw new Error('expected the install to refuse');
+    expect(refused.reason).toBe('tunnel-kind-invalid');
+    expect(refused.detail).toContain('bots channel setup whatsapp');
+  });
+
+  it('keeps the service jobs when a bot is uninstalled and removes each by its own id', () => {
+    const world = installWorld();
+    const signalTool = fakeTool('signal-cli');
+    const tunnelTool = fakeTool('cloudflared');
+    const daemon = mustInstall(world, 'daemon:signal', { toolPath: signalTool });
+    const tunnel = mustInstall(world, 'tunnel:whatsapp', { toolPath: tunnelTool, tunnel: { kind: 'quick' } });
+    mustInstall(world);
+
+    const bot = uninstallSchedule(world.input());
+    if (!bot.ok) throw new Error(`${bot.reason}: ${bot.detail ?? ''}`);
+    expect(existsSync(daemon.plistPaths[0] as string)).toBe(true);
+    expect(existsSync(tunnel.plistPaths[0] as string)).toBe(true);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'daemon:signal')).not.toBeNull();
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'tunnel:whatsapp')).not.toBeNull();
+
+    const removedDaemon = uninstallSchedule(world.input('daemon:signal'));
+    if (!removedDaemon.ok) throw new Error(`${removedDaemon.reason}: ${removedDaemon.detail ?? ''}`);
+    expect(removedDaemon.value.removed).toEqual(daemon.labels);
+    expect(existsSync(daemon.plistPaths[0] as string)).toBe(false);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'daemon:signal')).toBeNull();
+
+    const removedTunnel = uninstallSchedule(world.input('tunnel:whatsapp'));
+    if (!removedTunnel.ok) throw new Error(`${removedTunnel.reason}: ${removedTunnel.detail ?? ''}`);
+    expect(removedTunnel.value.removed).toEqual(tunnel.labels);
+    expect(existsSync(tunnel.plistPaths[0] as string)).toBe(false);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'tunnel:whatsapp')).toBeNull();
+  });
+
+  it('reads executor-missing once the pinned tool is gone', () => {
+    const world = installWorld();
+    const tool = fakeTool('signal-cli');
+    mustInstall(world, 'daemon:signal', { toolPath: tool });
+    rmSync(tool);
+
+    const row = checkInstalls({ stateRoot: world.stateRoot, identity: IDENTITY, agentsDir: world.agentsDir }).find((entry) => entry.botId === 'daemon:signal');
+    expect(row).toMatchObject({ botId: 'daemon:signal', status: 'needs-reinstall' });
+    expect(row?.reasons).toContain('executor-missing');
+  });
+
+  /**
+   * A setup run over fakes only.
+   *
+   * The terminal is scripted, the clock is fake and the network answers a fixed
+   * set of provider replies, so a run reaches no prompt, no sleep and no
+   * provider. The jobs come from the real installer into this world's temp
+   * agents folder and its fake scheduler, so a case proves the job a yes
+   * installs without loading anything on the host.
+   */
+  function setupOptions(
+    world: InstallWorld,
+    channel: ConfiguredChannel,
+    events: string[],
+    answers: boolean[],
+    extra: Partial<ChannelSetupOptions> = {},
+  ): ChannelSetupOptions {
+    const bin = tempDir('bots-bin-');
+    const clock = { now: Date.parse('2026-12-01T00:00:00.000Z') };
+    const reply = (body: unknown): Response =>
+      new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
+    const fetchImpl = (async (input: string | URL | Request): Promise<Response> => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (url.includes('/getMe')) return reply({ ok: true, result: { username: 'acme_bot' } });
+      if (url.includes('/deleteWebhook')) return reply({ ok: true, result: true });
+      if (url.includes('/api/v1/check')) return reply({});
+      // The WhatsApp handshake is the one call with no recorded reply, so the run stops there, after the jobs.
+      throw new TypeError('fetch failed');
+    }) as typeof globalThis.fetch;
+
+    return {
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      checkoutRoot: world.checkoutRoot,
+      channel,
+      actor: 'alice',
+      secretStore: 'file',
+      // The store resolves a keychain program from this PATH, and this folder holds none,
+      // so no case reaches the host keychain even from a machine that has one.
+      secretOptions: { env: { PATH: bin } },
+      io: {
+        out: (line) => {
+          events.push(`out:${line}`);
+        },
+        confirm: async (commands) => {
+          events.push(`confirm:${commands.join(' && ')}`);
+          return answers.shift() ?? false;
+        },
+        promptSecret: async (name) => `planted-${name}`,
+        runInteractive: () => 0,
+      },
+      host: {
+        env: { PATH: bin },
+        run: () => ({ status: 0, stdout: '', stderr: '' }),
+        now: () => new Date(clock.now),
+        sleep: async (ms) => {
+          clock.now += ms;
+        },
+        randomHex: (bytes) => 'ab'.repeat(bytes),
+        fetch: fetchImpl,
+      },
+      jobs: installerJobs({
+        checkoutRoot: world.checkoutRoot,
+        skilledTree: world.skilledTree,
+        stateRoot: world.stateRoot,
+        identity: IDENTITY,
+        env: world.env,
+        seams: world.seams,
+      }),
+      ...extra,
+    };
+  }
+
+  /** An executable stub named `name` in the setup host's own PATH folder, so a tool step finds it and no test ever runs it. */
+  function plantTool(options: ChannelSetupOptions, name: string): string {
+    const bin = options.host.env.PATH;
+    if (bin === undefined) throw new Error('the setup host has no PATH');
+    const path = join(bin, name);
+    writeFileSync(path, '#!/bin/sh\nexit 0\n');
+    chmodSync(path, 0o755);
+    return path;
+  }
+
+  it('installs listen:telegram through the installer after a yes', async () => {
+    const world = installWorld();
+    const label = buildListenLabel(IDENTITY, 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+
+    const outcome = await setupChannel(setupOptions(world, 'telegram', [], [true, true]));
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'link' });
+    expect(existsSync(join(world.agentsDir, `${label.value}.plist`))).toBe(true);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')).not.toBeNull();
+    expect(world.scheduler.verbs()).toEqual(expect.arrayContaining(['bootstrap', 'enable']));
+  });
+
+  it('installs daemon:signal after a yes, with the pinned signal-cli on 127.0.0.1:8080', async () => {
+    const world = installWorld();
+    const label = buildDaemonLabel(IDENTITY, 'signal');
+    if (!label.ok) throw new Error(label.reason);
+    const options = setupOptions(world, 'signal', [], [true, true, true]);
+    const tool = plantTool(options, 'signal-cli');
+
+    const outcome = await setupChannel(options);
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'link' });
+    const jobPath = join(world.agentsDir, `${label.value}.plist`);
+    expect(existsSync(jobPath)).toBe(true);
+    expect(plistJson(jobPath).ProgramArguments).toEqual([tool, 'daemon', '--http', '127.0.0.1:8080']);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:signal')).not.toBeNull();
+  });
+
+  it('prints the quick tunnel warning before the tunnel job is installed', async () => {
+    const world = installWorld();
+    const label = buildTunnelLabel(IDENTITY, 'whatsapp');
+    if (!label.ok) throw new Error(label.reason);
+    const events: string[] = [];
+    const options = setupOptions(world, 'whatsapp', events, [true, true, true], { tunnel: 'quick' });
+    const tool = plantTool(options, 'cloudflared');
+
+    const outcome = await setupChannel(options);
+
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'handshake' });
+    const warning = events.indexOf(
+      'out:bots: warning: a quick tunnel gets a new hostname on every start, so the Meta callback URL breaks after a restart; a named tunnel keeps it',
+    );
+    const confirmed = events.findIndex((event) => event.startsWith('confirm:') && event.includes('tunnel:whatsapp'));
+    expect(warning).toBeGreaterThanOrEqual(0);
+    expect(confirmed).toBeGreaterThan(warning);
+
+    const jobPath = join(world.agentsDir, `${label.value}.plist`);
+    expect(existsSync(jobPath)).toBe(true);
+    expect(plistJson(jobPath).ProgramArguments).toEqual([tool, 'tunnel', '--url', 'http://127.0.0.1:8787']);
+  });
+
+  it('prints the own tunnel warning and installs no tunnel job', async () => {
+    const world = installWorld();
+    const events: string[] = [];
+    const options = setupOptions(world, 'whatsapp', events, [true, true], { tunnel: 'own', hostname: 'bots.example.com' });
+    plantTool(options, 'cloudflared');
+
+    const outcome = await setupChannel(options);
+
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'handshake' });
+    const warning = events.indexOf(
+      'out:bots: warning: an own tunnel is yours to keep running; setup installs no tunnel job and checks only the handshake',
+    );
+    const confirmed = events.findIndex((event) => event.startsWith('confirm:') && event.includes('listen:whatsapp'));
+    expect(warning).toBeGreaterThanOrEqual(0);
+    expect(confirmed).toBeGreaterThan(warning);
+
+    const written = existsSync(world.agentsDir) ? readdirSync(world.agentsDir) : [];
+    expect(written.filter((name) => name.includes('tunnel-'))).toEqual([]);
+  });
+
+  it('installs no job on any answer but yes', async () => {
+    const world = installWorld();
+
+    const outcome = await setupChannel(setupOptions(world, 'telegram', [], [true, false]));
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'job:listen:telegram' });
+    const written = existsSync(world.agentsDir) ? readdirSync(world.agentsDir) : [];
+    expect(written.filter((name) => name.endsWith('.plist'))).toEqual([]);
+    expect(world.scheduler.verbs()).not.toContain('bootstrap');
+  });
+
+  it('reads a held job as not installed', () => {
+    const world = installWorld();
+    const held = installSchedule(world.input('listen:telegram'));
+    if (!held.ok) throw new Error(`${held.reason}: ${held.detail ?? ''}`);
+    expect(held.value.hold).toBe('first-install');
+
+    const jobs = installerJobs({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      env: world.env,
+      seams: world.seams,
+    });
+    expect(jobs.installed('listen:telegram')).toBe(false);
+
+    const enabled = enableSchedule(world.input('listen:telegram'));
+    if (!enabled.ok) throw new Error(`${enabled.reason}: ${enabled.detail ?? ''}`);
+    expect(jobs.installed('listen:telegram')).toBe(true);
+  });
+
+  it('uninstalls a job whose enable failed and enables it on the rerun', async () => {
+    const world = installWorld();
+    const label = buildListenLabel(IDENTITY, 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+    const jobPath = join(world.agentsDir, `${label.value}.plist`);
+    const installer = installerJobs({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      env: world.env,
+      seams: world.seams,
+    });
+    // The first enable refuses and every later one is the installer's own, so the rerun proves the job was installed again.
+    let enables = 0;
+    const jobs: SetupJobs = {
+      ...installer,
+      enable: (id) => {
+        enables += 1;
+        if (enables === 1) return { ok: false, reason: 'install-step-failed', detail: 'forced' };
+        return installer.enable(id);
+      },
+    };
+
+    const failed = await setupChannel(setupOptions(world, 'telegram', [], [true, true], { jobs }));
+
+    expect(failed).toMatchObject({ kind: 'failed', step: 'job:listen:telegram' });
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')).toBeNull();
+    expect(existsSync(jobPath)).toBe(false);
+
+    const rerun = await setupChannel(setupOptions(world, 'telegram', [], [true], { jobs }));
+
+    expect(rerun).toMatchObject({ kind: 'waiting', step: 'link' });
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')?.hold).toBeNull();
+  });
+
+  it('uninstalls the tunnel job whose enable failed and enables it on the rerun', async () => {
+    const world = installWorld();
+    const label = buildTunnelLabel(IDENTITY, 'whatsapp');
+    if (!label.ok) throw new Error(label.reason);
+    const jobPath = join(world.agentsDir, `${label.value}.plist`);
+    const installer = installerJobs({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      env: world.env,
+      seams: world.seams,
+    });
+    // The first tunnel enable refuses and every later one is the installer's own, so the rerun proves the job was installed again.
+    const calls: string[] = [];
+    let enables = 0;
+    const jobs: SetupJobs = {
+      installed: (id) => {
+        calls.push(`installed:${id}`);
+        return installer.installed(id);
+      },
+      install: (id, extra) => {
+        calls.push(`install:${id}`);
+        return installer.install(id, extra);
+      },
+      enable: (id) => {
+        calls.push(`enable:${id}`);
+        if (id === 'tunnel:whatsapp') {
+          enables += 1;
+          if (enables === 1) return { ok: false, reason: 'install-step-failed', detail: 'forced' };
+        }
+        return installer.enable(id);
+      },
+      uninstall: (id) => {
+        calls.push(`uninstall:${id}`);
+        return installer.uninstall(id);
+      },
+    };
+
+    const first = setupOptions(world, 'whatsapp', [], [true, true, true], { tunnel: 'quick', jobs });
+    plantTool(first, 'cloudflared');
+    const failed = await setupChannel(first);
+
+    expect(failed).toMatchObject({ kind: 'failed', step: 'job:tunnel:whatsapp' });
+    expect(calls).toContain('uninstall:tunnel:whatsapp');
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'tunnel:whatsapp')).toBeNull();
+    expect(existsSync(jobPath)).toBe(false);
+
+    const before = calls.length;
+    const rerunOptions = setupOptions(world, 'whatsapp', [], [true], { tunnel: 'quick', jobs });
+    plantTool(rerunOptions, 'cloudflared');
+    const rerun = await setupChannel(rerunOptions);
+
+    expect(rerun).toMatchObject({ kind: 'failed', step: 'handshake' });
+    expect(calls.slice(before)).toContain('install:tunnel:whatsapp');
+    expect(calls.slice(before)).toContain('enable:tunnel:whatsapp');
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'tunnel:whatsapp')?.hold).toBeNull();
   });
 });

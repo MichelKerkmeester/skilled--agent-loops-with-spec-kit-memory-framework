@@ -1,7 +1,7 @@
 ---
 title: "skilled-bot-scheduling"
 description: "Schedule mode of system-skilled-bots: install or remove a cron bot's launchd schedule, and enable, disable, pause or resume a bot."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # skilled-bot-scheduling
@@ -16,7 +16,7 @@ The schedule mode decides when a bot may fire. A cron bot runs from a launchd ag
 
 | Aspect | What it gives you |
 |---|---|
-| **Use it for** | A request to put a cron bot on its schedule, to install the queue-drain job or to keep one bot channel's listener alive. A request to preview the next fire times of a cron bot's schedule. A request to enable, disable, pause or resume a bot. A request to remove a bot's schedule |
+| **Use it for** | A request to put a cron bot on its schedule, to install the queue-drain job, to keep one bot channel's listener alive or to keep the Signal daemon or the WhatsApp tunnel alive. A request to preview the next fire times of a cron bot's schedule. A request to enable, disable, pause or resume a bot. A request to remove a bot's schedule |
 | **Command** | `/bots:schedule` |
 | **Tools** | Read, Bash, Grep, Glob. Bash runs only the `bots.cjs` schedule verbs |
 | **Hands off** | Running a bot, which the run mode owns. Reading whether a schedule is installed, which the status mode owns |
@@ -39,7 +39,7 @@ bots resume <id> --repo <path>
 bots schedule uninstall <id> --repo <path>
 ```
 
-`bots schedule preview` prints the phrase, the cron, the local zone and the next five fire times of a cron start and writes nothing. It refuses `schedule-not-cron` at exit 4 for a start that is not cron, and for the id `drain`. `bots schedule install` installs a cron bot's schedule held disabled. The id `drain` installs the repository's queue-drain job. The id `listen:<channel>` installs a kept-alive listener job that runs `bots channel listen <channel>`, held disabled on its first install the same way, and `bots enable`, `bots disable` and `bots schedule uninstall` take the same id. Any other channel name is refused `listen-channel-invalid`. `--full-access` is the only way a definition's `danger-full-access` sandbox is honored, because without it the installer caps that sandbox to `workspace-write`. The flag needs a tty, and `bots schedule uninstall` and `bots schedule preview` refuse it. `bots enable` lifts a disable and rechecks an installed schedule. `bots disable` stops every run of a bot until it is enabled. `bots pause` and `bots resume` hold and release a bot's runs after the lease. `bots schedule uninstall` removes a schedule and sweeps this repository's orphaned ones.
+`bots schedule preview` prints the phrase, the cron, the local zone and the next five fire times of a cron start and writes nothing. It refuses `schedule-not-cron` at exit 4 for a start that is not cron, and for the id `drain`. `bots schedule install` installs a cron bot's schedule held disabled. The id `drain` installs the repository's queue-drain job. The id `listen:<channel>` installs a kept-alive listener job that runs `bots channel listen <channel>`, held disabled on its first install the same way, and `bots enable`, `bots disable` and `bots schedule uninstall` take the same id. Any other channel name is refused `listen-channel-invalid`. The id `daemon:signal` installs the Signal daemon job, which runs `signal-cli daemon --http 127.0.0.1:8080` with no account flag, and the id `tunnel:whatsapp` installs the WhatsApp tunnel job, the named `skilled-bots` tunnel by default and a quick tunnel on request, and both take the enable, disable and uninstall verbs too. A plain install of either pins the host tool found on PATH, and an install with no tool, or a tunnel with no recorded kind, is refused `tool-path-invalid` or `tunnel-kind-invalid` and names `bots channel setup <channel>`. `--full-access` is the only way a definition's `danger-full-access` sandbox is honored, because without it the installer caps that sandbox to `workspace-write`. The flag needs a tty, and `bots schedule uninstall` and `bots schedule preview` refuse it. `bots enable` lifts a disable and rechecks an installed schedule. `bots disable` stops every run of a bot until it is enabled. `bots pause` and `bots resume` hold and release a bot's runs after the lease. `bots schedule uninstall` removes a schedule and sweeps this repository's orphaned ones.
 
 ---
 

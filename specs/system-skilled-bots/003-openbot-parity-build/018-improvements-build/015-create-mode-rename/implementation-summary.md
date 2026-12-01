@@ -8,35 +8,33 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename"
-    last_updated_at: "2026-11-30T21:43:03Z"
+    last_updated_at: "2026-12-01T06:36:46Z"
     last_updated_by: "generate-context"
-    recent_action: "Merged 018.006 as 34b46ecb852 and pushed"
-    next_safe_action: "Run the 018.004 Z3 brief in unit-018-004-z3.md"
+    recent_action: "Merged 018.004, 007, 008; opened 010-013 and 018; recorded Q50 and Q51"
+    next_safe_action: "Run the 018.018 Fable r3 result, merge 018.018, pass the surface set to 009"
     packet_purpose: "Purpose: Rename the hub's author mode to `create` cleanly, so `/bots:create`, the `bots-create/` packet and every reference carry the new name with no alias left, and close WF-06 `Waived` because no fifth hub mode is built."
-    blockers: []
+    blockers:
+      - "9 Unmet acceptance files remain in 018 units"
     key_files:
       - "specs/system-skilled-bots/003-openbot-parity-build/spec.md"
       - "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/spec.md"
-      - "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/goal.md"
       - "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md"
     session_dedup:
-      fingerprint: "sha256:2f9d063f457398c9c9086e36c1ac138d500a8ba09947fc8ce604024420557acf"
+      fingerprint: "sha256:36f8b307b576e2a62af9a402fa4280a54816bc60eb95e91bb8999e0350aa703e"
       session_id: "scaffold-015-create-mode-rename"
       parent_session_id: null
     session_ref:
       runtime: "claude"
       sessionId: "1ed3ca5d-6d97-42c8-b3c2-e789672b340c"
       workspace: "/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration"
-      savedAt: "2026-11-30T21:43:03Z"
+      savedAt: "2026-12-01T06:36:46Z"
       locatorKind: "transcript_path"
       version: 1
-    completion_pct: 90
+    completion_pct: 80
     open_questions: []
     answered_questions:
-      - "Q46"
-      - "Q47"
-      - "Q48"
-      - "Q49"
+      - "Q50"
+      - "Q51"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
 # Implementation Summary

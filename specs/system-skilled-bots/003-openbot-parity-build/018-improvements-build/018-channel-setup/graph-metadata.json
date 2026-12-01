@@ -18,6 +18,7 @@
       "channel setup tasks",
       "channel setup acceptance criteria",
       "channel setup goal",
+      "channel setup decision record",
       "channel setup implementation summary"
     ],
     "key_topics": [
@@ -32,29 +33,31 @@
       "acceptance",
       "criteria",
       "goal",
-      "implementation"
+      "decision"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
-      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+      ".skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml",
       ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
-      "lib/README.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
-      ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+      ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-      ".skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts",
-      "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
+      ".skilled/skills/system-skilled-bots/runtime/tests/setup-steps.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel-setup.vitest.ts",
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
+      "evidence/review.md",
+      "tests/fixtures/README.md",
+      "lib/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts"
     ],
     "entities": [
       {
@@ -88,15 +91,27 @@
         "source": "derived"
       },
       {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
         "source": "derived"
       },
       {
-        "name": "bots.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
+        "name": "setup-steps.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+        "source": "derived"
+      },
+      {
+        "name": "slack-app-manifest.yaml",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-bots/assets/channels/slack-app-manifest.yaml",
         "source": "derived"
       },
       {
@@ -106,9 +121,27 @@
         "source": "derived"
       },
       {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
         "name": "README.md",
         "kind": "doc",
-        "path": "lib/README.md",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "setup-steps.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/setup-steps.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "cli-channel-setup.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel-setup.vitest.ts",
         "source": "derived"
       },
       {
@@ -118,45 +151,21 @@
         "source": "derived"
       },
       {
-        "name": "label.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
-        "source": "derived"
-      },
-      {
-        "name": "plist-render.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
-        "source": "derived"
-      },
-      {
-        "name": "state-root.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-        "source": "derived"
-      },
-      {
-        "name": "installer.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts",
-        "source": "derived"
-      },
-      {
-        "name": "cli-json.md",
+        "name": "review.md",
         "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
+        "path": "evidence/review.md",
         "source": "derived"
       },
       {
-        "name": "records.md",
-        "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+        "name": "channel-setup.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
         "source": "derived"
       },
       {
-        "name": "ARCHITECTURE.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "name": "host-tools.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts",
         "source": "derived"
       },
       {
@@ -194,17 +203,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "An operator has no one command that takes a channel from nothing to a linked chat, so the verb, the setup record and the resume are missing",
     "created_at": "2026-11-29T19:53:05Z",
-    "last_save_at": "2026-11-30T19:03:16.605Z",
+    "last_save_at": "2026-12-01T06:53:25.898Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,15 +216,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:452a82dc44b0192f9688cf2d4dad89bf75d6ff6546ae4d78105aa9525a8c9705",
+    "source_fingerprint": "sha256:6b10ca0cac1b28487af5e7e015de13e806e69acfa43fa73cd8a9f328a1a53b9e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2313a212e618838c8ee9baabb7ef577883cedb60dc71e21f5811a9a828ae3c13",
-      "plan.md": "47d77da6f16f73aee635937cd4e6f55ec9fb486db381fdc9b06fa1bd0135175e",
-      "tasks.md": "a209000d4c60ba0e9c68c44b4360578c35376d97ebae24018dffaa3a61c142e3",
-      "implementation-summary.md": "d7030d49f4892bf82708bc1e7dee48706444438920dcc736e6002084bc614b8a"
+      "spec.md": "9585709fd54ec86d7fe07a3326fb61d3b2445def837aa0c29908e1f8ca4ebe08",
+      "plan.md": "346e56845f1cd6c67270d859b9364b41b633a69c87c383a0ce02f8bb7a9bbf59",
+      "tasks.md": "04770b824010705cd4c9a1c2767ce462853341735613b42721fea1bc00a7b872",
+      "decision-record.md": "0b9185e00cf6ffebcdd4eb7106d816283862c4f91e97d9f701720eec692deb3d",
+      "implementation-summary.md": "9743c7732dc36368c582eee8767e58cca0176b805658fa2adb1670d2800c9fbc"
     },
     "last_active_at": null
   }
