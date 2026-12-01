@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.44.0
+version: 1.0.45.0
 ---
 
 # Architecture: system-skilled-bots
@@ -230,7 +230,7 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 |---|---|---|---|---|
 | `channel.ts` | The adapter contract of every transport, the channel config, the locks, the seen records and the listen lease | `state-root` | `channel-approval`, `channel-link`, `channel-queue`, `channel-signal`, `channel-slack`, `channel-telegram`, `channel-terminal`, `channel-whatsapp`, `label`, `status` | `runtime/lib/channel.ts:16` |
 | `channel-link.ts` | The link records and the roster of who may answer from a chat | `actor`, `channel`, `state-root` | `answer`, `channel-signal`, `channel-slack`, `channel-telegram`, `channel-whatsapp` | `runtime/lib/channel-link.ts:16-20` |
-| `channel-approval.ts` | The file-backed index of every prompt a chat holds | `channel`, `channel-queue`, `needs-you`, `state-root` | `channel-signal`, `channel-slack`, `channel-telegram`, `channel-terminal`, `channel-whatsapp` | `runtime/lib/channel-approval.ts:15-21` |
+| `channel-approval.ts` | The file-backed index of every prompt a chat holds | `channel`, `channel-queue`, `needs-you`, `state-root` | `channel-signal`, `channel-slack`, `channel-telegram`, `channel-terminal`, `channel-whatsapp` | `runtime/lib/channel-approval.ts:15-22` |
 | `channel-queue.ts` | The durable outbound send queue and its drain | `channel`, `run-record`, `state-root` | `channel-approval`, `channel-signal`, `channel-slack`, `channel-telegram`, `channel-whatsapp`, `delivery` | `runtime/lib/channel-queue.ts:18-22` |
 | `channel-terminal.ts` | The terminal transport: a stdin line answers a prompt or sends a chat message | `answer`, `channel`, `channel-approval`, `conversation`, `request-queue` | no sibling | `runtime/lib/channel-terminal.ts:21-37` |
 | `channel-telegram.ts` | The Telegram transport: long polling, no public URL | `answer`, `channel`, `channel-approval`, `channel-link`, `channel-queue`, `conversation`, `request-queue`, `secrets` | no sibling | `runtime/lib/channel-telegram.ts:27-48` |
@@ -286,7 +286,7 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 
 **Calls the routine clock added.** `routine-state.ts`, `slot-accounting.ts` and `status.ts` supply the next fire, the last run and the missed slots of a routine `[built: routine-clock]`.
 
-**Calls the channel health phase added.** `status.ts` reads each configured channel's listener health from the listen lease `channel.ts` writes, so a lease whose process is gone reads as down and one taken since boot reads as up (`runtime/lib/channel.ts:760`, `runtime/lib/status.ts:567`) `[built: channel-health]`.
+**Calls the channel health phase added.** `status.ts` reads each configured channel's listener health from the listen lease `channel.ts` writes, so a lease whose process is gone reads as down and one taken since boot reads as up (`runtime/lib/channel.ts:762`, `runtime/lib/status.ts:567`) `[built: channel-health]`.
 
 **Calls between modules.**
 
@@ -357,10 +357,10 @@ A run folder is the one piece of bot state inside the Skilled tree: `.skilled/sk
 | `conversations/<id>.jsonl` | `conversation.ts` | `runtime/lib/conversation.ts:101` |
 | `receipts/<run id>/` | `runner.ts`, for the dispatch receipts | `runtime/lib/state-root.ts:306` |
 | `deliveries/` | `delivery.ts` | `runtime/lib/state-root.ts:316` |
-| `channels/config.json`, `channels/seen/`, `channels/inbound/whatsapp/`, `channels/listen-<channel>.lease` | `channel.ts` | `runtime/lib/channel.ts:687` |
+| `channels/config.json`, `channels/seen/`, `channels/inbound/whatsapp/`, `channels/listen-<channel>.lease` | `channel.ts` | `runtime/lib/channel.ts:689` |
 | `channels/links.json` and `operators.json` | `channel-link.ts` | `runtime/lib/channel-link.ts:398`, `runtime/lib/channel-link.ts:139` |
-| `channels/approvals.json` | `channel-approval.ts` | `runtime/lib/channel-approval.ts:307` |
-| `channels/queue/` and `channels/sent/` | `channel-queue.ts` | `runtime/lib/channel-queue.ts:341` |
+| `channels/approvals.json` | `channel-approval.ts` | `runtime/lib/channel-approval.ts:308` |
+| `channels/queue/` and `channels/sent/` | `channel-queue.ts` | `runtime/lib/channel-queue.ts:347` |
 | `drain-backoff.json` and `agent-logs/` | `installer.ts` | `runtime/lib/state-root.ts:378`, `runtime/lib/state-root.ts:387` |
 | `index/status.sqlite` | `status-index.ts` | `runtime/lib/status-index.ts:683` |
 | `registered-roots` | `state-root.ts`, called by `installer.ts` | `runtime/lib/state-root.ts:483` |
@@ -529,7 +529,7 @@ Five paths carry almost everything the system does. Each one starts outside a bo
 
 **Inbound path (`bots channel listen`):** a transport reads a message, resolves its link, then either answers a held prompt or queues one run (`runtime/lib/channel-telegram.ts:468`, `runtime/lib/channel-telegram.ts:519`, `runtime/lib/channel-telegram.ts:582`). A linked actor the roster no longer names gets reply `M24`, or `M17` when the host has no roster, and starts nothing (`runtime/lib/channel-telegram.ts:569`). The event id is the channel name and the message id, so a redelivered message is a duplicate (`runtime/lib/channel-telegram.ts:588`).
 
-**Outbound path:** `delivery.ts` and the transports put each message into the send queue, and a drain sends every due entry once. An entry that may have landed is never resent (`runtime/lib/channel-queue.ts:341`, `runtime/lib/channel-queue.ts:659`).
+**Outbound path:** `delivery.ts` and the transports put each message into the send queue, and a drain sends every due entry once. An entry that may have landed is never resent (`runtime/lib/channel-queue.ts:347`, `runtime/lib/channel-queue.ts:666`).
 
 ### A scheduled fire
 
@@ -622,7 +622,7 @@ Planned: a confirmed skill draft lands in its skill folder without the manual mo
 
 A conversation is an append-only file that belongs to the identity, so several bots can share one thread (`runtime/lib/conversation.ts:101`). Each human message is one run, and the drain appends exactly one bot message when that run is done or quarantined (`.skilled/bin/bots.cjs:1069`, `runtime/lib/request-drain.ts:229`). The prompt carries at most the last 40 messages (`runtime/lib/conversation.ts:35`).
 
-A channel is a chat network a conversation can travel over. `channel.ts` defines the contract every transport fills and holds the channel config, the locks, the seen records and the listen lease (`runtime/lib/channel.ts:121`, `runtime/lib/channel.ts:687`).
+A channel is a chat network a conversation can travel over. `channel.ts` defines the contract every transport fills and holds the channel config, the locks, the seen records and the listen lease (`runtime/lib/channel.ts:123`, `runtime/lib/channel.ts:689`).
 
 | Transport | How it connects | Network side | Evidence |
 |---|---|---|---|
@@ -635,8 +635,8 @@ A channel is a chat network a conversation can travel over. `channel.ts` defines
 - **Listeners.** `bots channel listen <channel>` takes the listen lease, probes the transport, starts it and drains the send queue on a 60-second tick. One listener per channel can hold the lease (`.skilled/bin/bots.cjs:1630`, `.skilled/bin/bots.cjs:1693`, `.skilled/bin/bots.cjs:1677`).
 - **Links.** `bots channel link` prints a one-time code. A chat that sends the code back is linked to an actor, and a limited number of wrong codes locks the chat out (`runtime/lib/channel-link.ts:398`, `runtime/lib/channel-link.ts:605`, `runtime/lib/channel-link.ts:552`).
 - **The roster.** `operators.json` names one owner and its members. `bots channel roster` is the only way to write it (`runtime/lib/channel-link.ts:139`, `runtime/lib/channel-link.ts:54`).
-- **Prompts in a chat.** A parked question sent to a chat is indexed, so a short reply can be matched to the item it answers (`runtime/lib/channel-approval.ts:307`, `runtime/lib/channel-approval.ts:615`).
-- **The send queue.** Every outbound message is a file with a state: queued, sending, delivered, failed or unknown. A message whose send may have landed is never sent again (`runtime/lib/channel-queue.ts:341`, `runtime/lib/channel-queue.ts:48`).
+- **Prompts in a chat.** A parked question sent to a chat is indexed, so a short reply can be matched to the item it answers (`runtime/lib/channel-approval.ts:308`, `runtime/lib/channel-approval.ts:629`).
+- **The send queue.** Every outbound message is a file with a state: queued, sending, delivered, failed or unknown. A message whose send may have landed is never sent again (`runtime/lib/channel-queue.ts:347`, `runtime/lib/channel-queue.ts:48`).
 
 **The network edge.** Only one side of the system faces the public internet, and it does so through a tunnel `[built: channel-setup]`:
 
