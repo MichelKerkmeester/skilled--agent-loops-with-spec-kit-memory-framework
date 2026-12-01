@@ -3440,3 +3440,90 @@ describe('IO-27 the answer line stays one bounded line', () => {
     expect(line).toBe(`Answered ${'x'.repeat(119)}… by ada from the terminal.`);
   }, 120_000);
 });
+
+describe('IO-28 the WhatsApp window holds its edges', () => {
+  it('closes the window at exactly 24 hours and keeps it open 1 ms before', async () => {
+    // The provider closes the window on the instant, so a send exactly 24 hours after the last inbound is refused.
+    const now = new Date('2026-11-28T12:00:00.000Z');
+
+    const closed = botWorld();
+    storeWhatsAppSecrets(closed.stateRoot, IDENTITY);
+    recordLastInbound(closed.stateRoot, IDENTITY, 'whatsapp', WHATSAPP_SENDER, new Date(now.getTime() - 24 * 60 * 60 * 1000));
+
+    const refused = enqueueChannel({
+      stateRoot: closed.stateRoot,
+      identity: IDENTITY,
+      key: 'send-io28edge',
+      channel: 'whatsapp',
+      conversationId: WHATSAPP_SENDER,
+      text: 'Is the window open?',
+      now,
+    });
+    expect(refused.ok).toBe(true);
+
+    const closedWire = recordedFetch({ messages: { body: fixture('whatsapp-send-message.json') } });
+    const closedTransport = whatsappTransport(closed, closedWire, { now: () => now });
+    await drainQueue({ stateRoot: closed.stateRoot, identity: IDENTITY, transports: { whatsapp: closedTransport }, now });
+
+    const entry = entryOf(closed, 'send-io28edge');
+    expect(entry.state).toBe('failed');
+    expect(entry.error?.kind).toBe('whatsapp-window-closed');
+    expect(closedWire.calls).toHaveLength(0);
+
+    // One millisecond inside the window is still a free text send, so the edge is the instant and not the hour.
+    const inside = botWorld();
+    storeWhatsAppSecrets(inside.stateRoot, IDENTITY);
+    recordLastInbound(inside.stateRoot, IDENTITY, 'whatsapp', WHATSAPP_SENDER, new Date(now.getTime() - 24 * 60 * 60 * 1000 + 1));
+
+    const allowed = enqueueChannel({
+      stateRoot: inside.stateRoot,
+      identity: IDENTITY,
+      key: 'send-io28inside',
+      channel: 'whatsapp',
+      conversationId: WHATSAPP_SENDER,
+      text: 'Is the window open?',
+      now,
+    });
+    expect(allowed.ok).toBe(true);
+
+    const openWire = recordedFetch({ messages: { body: fixture('whatsapp-send-message.json') } });
+    const openTransport = whatsappTransport(inside, openWire, { now: () => now });
+    await drainQueue({ stateRoot: inside.stateRoot, identity: IDENTITY, transports: { whatsapp: openTransport }, now });
+
+    expect(entryOf(inside, 'send-io28inside').state).toBe('delivered');
+    expect(openWire.calls).toHaveLength(1);
+  }, 120_000);
+
+  it('keeps the later instant when an older inbound arrives', async () => {
+    // A redelivered or older message must never move the instant back and shorten the window a send reads.
+    const world = botWorld();
+    recordLastInbound(world.stateRoot, IDENTITY, 'whatsapp', WHATSAPP_SENDER, new Date('2026-11-28T12:00:00.000Z'));
+    recordLastInbound(world.stateRoot, IDENTITY, 'whatsapp', WHATSAPP_SENDER, new Date('2026-11-28T11:00:00.000Z'));
+
+    expect(readLastInbound(world.stateRoot, IDENTITY, 'whatsapp', WHATSAPP_SENDER)).toBe('2026-11-28T12:00:00.000Z');
+  }, 120_000);
+
+  it('records a message stamped in the future as the injected now', async () => {
+    // A provider stamp ahead of the host clock must not push the window past the instant the host reads.
+    const world = botWorld();
+    storeWhatsAppSecrets(world.stateRoot, IDENTITY);
+
+    const now = new Date('2026-11-28T12:00:00.000Z');
+    const body = JSON.parse(rawFixture('whatsapp-webhook-text.json')) as {
+      entry: Array<{ changes: Array<{ value: { messages: Array<{ timestamp: string }> } }> }>;
+    };
+    const messages = body.entry[0]?.changes[0]?.value.messages;
+    if (messages === undefined) throw new Error('the fixture holds no messages');
+    for (const message of messages) message.timestamp = '4102444800';
+    const text = JSON.stringify(body);
+
+    const transport = whatsappTransport(world, recordedFetch({}), { now: () => now });
+    const { base, done } = await listening(transport);
+
+    expect((await post(base, text, signed(text))).status).toBe(200);
+    expect(readLastInbound(world.stateRoot, IDENTITY, 'whatsapp', WHATSAPP_SENDER)).toBe(now.toISOString());
+
+    await transport.stop();
+    await done;
+  }, 120_000);
+});
