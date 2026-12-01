@@ -3369,3 +3369,55 @@ describe('IO-27 a rewrite keeps the prompt and the whole answer line', () => {
     expect(sent.payload.message_id).toBe(601);
   }, 120_000);
 });
+
+describe('IO-38 a run thread stays in its own chat', () => {
+  it('posts a message of the run in another chat with no thread_ts', async () => {
+    const world = botWorld();
+    storeSlackTokens(world.stateRoot, IDENTITY);
+
+    const first = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      key: 'send-io38-first',
+      channel: 'slack',
+      conversationId: 'D07ADA0001',
+      text: 'First message of the run.',
+      runId: 'run-io38-chat',
+      now: new Date('2026-11-28T12:00:00.000Z'),
+    });
+    expect(first.ok).toBe(true);
+
+    const wire = recordedFetch({
+      'chat.postMessage': [
+        { body: { ok: true, channel: 'D07ADA0001', ts: '1764104760.000100' } },
+        { body: { ok: true, channel: 'D07BOB0001', ts: '1764104800.000200' } },
+      ],
+    });
+    const transport = slackOver(world, IDENTITY, wire, fakeSockets().factory, []);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport } });
+    expect(entryOf(world, 'send-io38-first').state).toBe('delivered');
+
+    const other = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      key: 'reply-io38-other',
+      channel: 'slack',
+      conversationId: 'D07BOB0001',
+      text: 'A reply in another chat.',
+      threadRunId: 'run-io38-chat',
+      now: new Date('2026-11-28T12:00:01.000Z'),
+    });
+    expect(other.ok).toBe(true);
+
+    await drainQueue({ stateRoot: world.stateRoot, identity: IDENTITY, transports: { slack: transport } });
+
+    // The run's first message sits in another chat, so it starts no thread here and the reply is posted on its own.
+    const posts = wire.calls.filter((call) => call.method === 'chat.postMessage');
+    expect(posts).toHaveLength(2);
+    const reply = posts[1];
+    if (reply === undefined) throw new Error('the reply send never reached the wire');
+    expect(reply.payload.channel).toBe('D07BOB0001');
+    expect('thread_ts' in reply.payload).toBe(false);
+  }, 120_000);
+});
