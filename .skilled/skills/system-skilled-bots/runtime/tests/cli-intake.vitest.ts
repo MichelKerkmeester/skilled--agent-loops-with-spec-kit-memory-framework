@@ -62,11 +62,11 @@ describe('WF-09 bots intake listen', () => {
     expect(CLI_INTAKE_PROVIDERS).toEqual([...INTAKE_PROVIDERS]);
   });
 
-  it('parses the argument vector the installed job runs as the intake verb', () => {
+  it('parses the argument vector the installed job runs, port included, as the intake verb', () => {
     // The installed job's plist runs this vector, so the CLI must read it as the intake verb with both paths.
-    const parsed = parseArgs(['intake', 'listen', 'clickup', '--repo', '/tmp/checkout', '--skilled-tree', '/tmp/tree']);
+    const parsed = parseArgs(['intake', 'listen', 'clickup', '--port', '47901', '--repo', '/tmp/checkout', '--skilled-tree', '/tmp/tree']);
     expect(parsed.error).toBeUndefined();
-    expect(parsed).toMatchObject({ verb: 'intake', args: ['listen', 'clickup'], options: { repo: '/tmp/checkout', 'skilled-tree': '/tmp/tree' } });
+    expect(parsed).toMatchObject({ verb: 'intake', args: ['listen', 'clickup'], options: { port: '47901', repo: '/tmp/checkout', 'skilled-tree': '/tmp/tree' } });
   });
 
   it('refuses every form inside a bot run before its own argument checks', () => {
