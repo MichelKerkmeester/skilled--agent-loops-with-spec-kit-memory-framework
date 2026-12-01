@@ -242,7 +242,7 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/theme.rs` | The System and Mono palettes and the glyph table |
 | `src/model.rs` | The four payload shapes, the chat transcript and the conversation list |
 | `src/cli.rs` | Runs the bots verbs as child processes, the chat calls and the verb writes included |
-| `src/data.rs` | The worker thread that runs every read and the one write, and the chat worker that runs each send |
+| `src/data.rs` | The worker thread that runs every read, the answer and the four flag verbs, the thread each menu `run` takes and the chat worker that runs each send |
 | `src/event.rs` | The terminal events and the clock |
 | `src/terminal.rs` | The terminal guard, the signal handling and the suspend |
 | `src/view/` | The frame: banner, header, tabs, panes, footer and overlay |

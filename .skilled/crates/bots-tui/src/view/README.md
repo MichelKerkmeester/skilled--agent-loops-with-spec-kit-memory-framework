@@ -1,6 +1,6 @@
 ---
 title: "bots-tui src/view: the frame drawing modules"
-description: "The frame drawing modules of the bots-ui binary: the band split, the header, tab bar, panes, banner, status row, footer and the two panels."
+description: "The frame drawing modules of the bots-ui binary: the band split, the header, tab bar, panes, banner, status row, footer and the panels."
 trigger_phrases:
   - "bots-tui view frame drawing"
   - "terminal frame bands and panes"
@@ -29,13 +29,13 @@ The folder is flat. Each module owns one region of the screen. A region module c
 row 0            header    the title on the left, the failed, stale or listener flag on the right
 row 1            tabs      the tab labels, the active one bracketed
 row 2            rule      one horizontal rule across the width
-rows 3 .. h-5    body      the active tab's pane, then the overlay, then the palette
+rows 3 .. h-5    body      the active tab's pane, then the overlay, then the command menu, then the help panel
 row h-4          banner    the count of items waiting on an answer
 row h-3          status    the first stderr line of the newest failure
 rows h-2, h-1    footer    the key lines
 ```
 
-`draw` paints in a different order than the regions stack, so a panel covers what sits under it. It clears the area, draws the header, the tabs, the rule, the status row and the footer, then the pane, then the banner, then the overlay, then the palette. The pane draws before the palette and the overlay draws after the pane, so an open panel always wins the body.
+`draw` paints in a different order than the regions stack, so a panel covers what sits under it. It clears the area, draws the header, the tabs, the rule, the status row and the footer, then the pane, then the banner, then the overlay, then the command menu, then the help panel. The pane draws before the command menu and the overlay draws after the pane, so an open panel always wins the body. The help panel draws last, so the keys it lists never sit under another panel.
 
 Below `MIN_COLS` of 24 or `MIN_ROWS` of 8 the shell draws `TOO_SMALL` on a single row and nothing else. A state that has seen no resize draws nothing at all, because the frame before the loop knows its size stays empty.
 
@@ -45,10 +45,10 @@ Below `MIN_COLS` of 24 or `MIN_ROWS` of 8 the shell draws `TOO_SMALL` on a singl
 
 | File | What it draws | Key functions and types |
 |---|---|---|
-| `mod.rs` | The band split, the rule, the command palette and the draw order | `draw`, `bands`, `draw_palette`, `palette_rect`, `window_start`, `Bands`, `MIN_COLS`, `MIN_ROWS`, `TOO_SMALL` |
+| `mod.rs` | The band split, the rule, the command menu, the help panel and the draw order | `draw`, `bands`, `draw_palette`, `draw_help`, `palette_rect`, `palette_confirm_shown`, `window_start`, `Bands`, `MIN_COLS`, `MIN_ROWS`, `TOO_SMALL` |
 | `header.rs` | The title row: the bot count, the age of the index and the failed, stale or listener warning on the right | `draw`, `title`, `flag`, `listener_flag`, `age_label`, `stale_label`, `bot_count` |
 | `tabs.rs` | The tab bar: the labels in bar order, the active one bracketed and reversed | `draw`, `segments`, `tab_line`, `TABS` |
-| `panes.rs` | The body: the Activity, Inbox, Routines and Chat pane bodies, their detail column and the clip helpers | `draw`, `clip` |
+| `panes.rs` | The body: the Activity, Inbox, Routines and Chat pane bodies, the first-run check page, their detail column and the clip helpers | `draw`, `first_run`, `clip` |
 | `banner.rs` | The row above the status row: the count of items waiting on an answer | `draw`, `text`, `open_count`, `inbox_key` |
 | `footer.rs` | The status row and the key lines, built from the key table | `draw`, `draw_status`, `labels`, `key_line`, `status_text`, `SEPARATOR` |
 | `overlay.rs` | The Approval panel: the item, its options, its grant, the typed line and the phase | `draw`, `content`, `layout`, `view_size`, `field`, `overlay_rect`, `status_text`, `answer_value`, `ListLayout`, `LABEL_WIDTH` |
