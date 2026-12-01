@@ -48,3 +48,12 @@ The narrow re-review ran on Opus 5.5 high. It read `ae7c7f47319` and returned pa
 | 8e67a5e478b | r2-3: the give-up case aged no lock, so mutant L5, a live holder's lock taken once its mtime is older than the wait, left the suite green | `WF-10 bounds` case `gives up on a live holder after the wait`, its lock now one minute old | Yes. Mutant L5 fails it with `expected 'ran' to be 'fallback'` | opus | high | pass |
 
 The new constant and case moved the `chain.vitest.ts` lines that `acceptance-criteria.md` cites, so those ten citations were re-anchored. The lock fix moved no cited line in `chain.ts`.
+
+## Post-merge follow-up
+
+The race case follow-up was reviewed on Opus 5.5 high at `0dce2910c75` and passed with one P2 and no P0 or P1. Both lock mutants fail the race case in its first round, and the kill hook, the 180 s budget, the re-anchored citations and the comment hygiene held. The fix is in its own commit, and the orchestrator ran its revert proof and restored the file after it.
+
+| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |
+|---|---|---|---|---|---|---|
+| 0dce2910c75 | Review of the race case follow-up, with 1 P2 | The race case under load, without load and aborted, then the orphan proof below | Yes | opus | high | pass |
+| 47836223195 | fu1-1 P2: the follower driver read its parent pid only after its load and ready write, so a follower whose test process died during the load read pid 1 as its parent and spun until its 60 s deadline | None in the suite. An orphan proof spawns the driver from a parent that exits at once, before the ready write, and times the driver from its ready write to its exit | Yes. With the old driver the follower still ran with parent pid 1 at 3 s and at 8 s and was killed by its pid. With the fix it quit 5 to 6 ms after its ready write in 3 of 3 runs, with `the test process that started this follower is gone` | opus | high | pass |
