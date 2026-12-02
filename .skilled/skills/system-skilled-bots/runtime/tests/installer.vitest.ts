@@ -2124,6 +2124,27 @@ describe('CS-08 the listener, daemon and tunnel jobs install as kept-alive jobs'
     expect(jobs.installed('listen:telegram')).toBe(true);
   });
 
+  it('reads a held job as present', () => {
+    const world = installWorld();
+    const jobs = installerJobs({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      env: world.env,
+      seams: world.seams,
+    });
+    expect(jobs.present?.('listen:telegram')).toBe(false);
+
+    const held = installSchedule(world.input('listen:telegram'));
+    if (!held.ok) throw new Error(`${held.reason}: ${held.detail ?? ''}`);
+    expect(held.value.hold).toBe('first-install');
+
+    expect(jobs.installed('listen:telegram')).toBe(false);
+    expect(jobs.present?.('listen:telegram')).toBe(true);
+    expect(jobs.present?.('listen:slack')).toBe(false);
+  });
+
   it('uninstalls a job whose enable failed and enables it on the rerun', async () => {
     const world = installWorld();
     const label = buildListenLabel(IDENTITY, 'telegram');

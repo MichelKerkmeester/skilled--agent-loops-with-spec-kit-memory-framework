@@ -724,15 +724,20 @@ function checkerStep(options: FirstRunOptions): SetupStep {
  *
  * A first install is held disabled, so one yes names both commands and the job
  * is loaded in the same run. Setup never runs a bot and never installs a bot's
- * own schedule, so this is the only job the table touches.
+ * own schedule, so this is the only job the table touches. A drain job already
+ * installed, enabled or not, reads as found, so --remove leaves it.
  */
 function drainStep(options: FirstRunOptions): SetupStep {
   const planned = (): string[] => [`bots schedule install ${DRAIN_ID}`, `bots enable ${DRAIN_ID}`];
   return {
     id: `job:${DRAIN_ID}`,
     commands: planned,
-    check: async () =>
-      options.jobs.installed(DRAIN_ID) ? { state: 'done', detail: null } : { state: 'missing', detail: null },
+    check: async () => {
+      if (options.jobs.installed(DRAIN_ID)) return { state: 'done', detail: null };
+      // A job the operator installed and never enabled is theirs, so setup reads it as found and never takes it over.
+      if (options.jobs.present?.(DRAIN_ID) === true) return { state: 'done', detail: 'installed, not enabled' };
+      return { state: 'missing', detail: null };
+    },
     apply: async () => {
       if (!(await options.io.confirm(planned()))) return { state: 'waiting', detail: 'setup-waiting' };
       const installed = options.jobs.install(DRAIN_ID, {});

@@ -643,6 +643,32 @@ describe('FS-05 the drain job is installed and enabled after one yes', () => {
     expect(run.jobCalls).toEqual(['install drain', 'enable drain', 'uninstall drain']);
     expect(outcome).toMatchObject({ kind: 'failed', step: 'job:drain' });
   });
+
+  it('an installed drain job that was never enabled is found, and remove leaves it', async () => {
+    const checkout = readyRepo('{kind: manual}');
+    const run = world({ checkoutRoot: checkout, answers: ['yes', 'yes'], replies: ['no', 'no', 'no', 'no'] });
+    run.options.jobs = { ...run.options.jobs, present: (id) => id === 'drain' };
+
+    await setupFirstRun(run.options);
+
+    expect(run.jobCalls).toEqual([]);
+    expect(run.confirms).not.toContainEqual(['bots schedule install drain', 'bots enable drain']);
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['job:drain']).toMatchObject({
+      state: 'done',
+      by: 'found',
+      undo: null,
+    });
+
+    const remove = world({ checkoutRoot: checkout, stateRoot: run.options.stateRoot, answers: ['yes'] });
+    remove.options.jobs = { ...remove.options.jobs, present: (id) => id === 'drain' };
+    await removeFirstRun(remove.options);
+
+    expect(remove.jobCalls).not.toContain('uninstall drain');
+  });
 });
 
 describe('FS-06 the commit trigger is offered only for a git-hook bot', () => {

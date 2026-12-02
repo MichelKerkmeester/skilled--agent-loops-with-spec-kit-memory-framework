@@ -112,6 +112,11 @@ export interface SetupJobs {
    * not count as installed and the step that owns it runs again.
    */
   installed(id: string): boolean;
+  /**
+   * Whether the installer holds a record with labels for the job, held disabled or not. A seam
+   * that leaves it out reads every job as absent here, so only `installed` decides.
+   */
+  present?(id: string): boolean;
   /** Writes the job and its record, or refuses with the installer's own reason. */
   install(id: string, extra: { toolPath?: string; tunnel?: TunnelSpec }): Result<unknown>;
   /** Loads an installed job, so a boot and a login start it. */
@@ -1281,6 +1286,10 @@ export function installerJobs(input: {
     installed: (id) => {
       const record = readInstallRecord(input.stateRoot, input.identity, id);
       return record !== null && record.labels.length > 0 && record.hold === null;
+    },
+    present: (id) => {
+      const record = readInstallRecord(input.stateRoot, input.identity, id);
+      return record !== null && record.labels.length > 0;
     },
     install: (id, extra) =>
       installSchedule({
