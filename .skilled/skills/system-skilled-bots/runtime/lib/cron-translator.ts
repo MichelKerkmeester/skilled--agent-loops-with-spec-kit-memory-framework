@@ -420,3 +420,35 @@ export function translateCronStarts(expressions: readonly string[]): Result<Tran
   }
   return { ok: true, value: { kind: 'calendar', entries } };
 }
+
+/**
+ * Preview the next slots of the merged schedule of every cron start, so a bot
+ * with several starts previews the slots its one job fires at. A pure read, it
+ * writes nothing and loads no job.
+ *
+ * The expression reads the starts joined by ` and `.
+ *
+ * @param expressions - The bot's cron starts, in the order the bot declares them.
+ * @param after - Exclusive start, the current time by default.
+ * @param count - How many fire times to list.
+ * @returns The joined expression, the local zone and the next slots, or the
+ * first refusal met from the translator or the slot lister.
+ */
+export function previewCronStarts(
+  expressions: readonly string[],
+  after: Date = new Date(),
+  count: number = PREVIEW_SLOT_COUNT,
+): Result<SchedulePreview> {
+  const translation = translateCronStarts(expressions);
+  if (!translation.ok) return translation;
+  const listed = nextSlots(translation.value, after, count);
+  if (!listed.ok) return listed;
+  return {
+    ok: true,
+    value: {
+      expression: expressions.map((expression) => expression.trim()).join(' and '),
+      zone: localZone(),
+      slots: listed.value,
+    },
+  };
+}

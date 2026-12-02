@@ -437,3 +437,26 @@ describe('WF-08 workflow invariants', () => {
     expect(SEEN_FOLDER_ADVISORY_LIMIT).toBe(5000);
   }, 60_000);
 });
+
+describe('IO-37 the checker accepts several cron starts', () => {
+  it('passes two cron starts and names both in the schedule line', () => {
+    const repo = copyFixture('routine-clean');
+    const digest = join(repo, 'bots', 'digest', 'BOT.md');
+    const one = '    - {kind: cron, expression: "15 */6 * * *"}';
+    writeFileSync(digest, readFileSync(digest, 'utf8').replace(one, `${one}\n    - {kind: cron, expression: "0 9 * * *"}`));
+    const result = run(repo);
+    expect(result.status).toBe(0);
+    expect(result.lines.filter((line) => line.startsWith('FAIL:'))).toEqual([]);
+    expect(result.lines.some((line) => line.startsWith('PASS: schedule: ') && line.includes('"15 */6 * * *" and "0 9 * * *"'))).toBe(true);
+  });
+
+  it('fails two starts whose merged slots come closer than 15 minutes', () => {
+    const repo = copyFixture('routine-clean');
+    const digest = join(repo, 'bots', 'digest', 'BOT.md');
+    const one = '    - {kind: cron, expression: "15 */6 * * *"}';
+    writeFileSync(digest, readFileSync(digest, 'utf8').replace(one, `${one}\n    - {kind: cron, expression: "20 */6 * * *"}`));
+    const result = run(repo);
+    expect(result.status).toBe(1);
+    expect(result.lines.some((line) => line.startsWith('FAIL: routine-floor-15-minutes: '))).toBe(true);
+  });
+});

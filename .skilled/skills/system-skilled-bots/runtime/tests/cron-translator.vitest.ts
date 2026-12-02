@@ -15,6 +15,7 @@ import {
   formatSlot,
   parseCron,
   previewCron,
+  previewCronStarts,
   translateCron,
   translateCronStarts,
 } from '../lib/cron-translator.js';
@@ -259,5 +260,21 @@ describe('IO-37 several cron starts merge into one schedule', () => {
 
   it('refuses an empty list', () => {
     expect(translateCronStarts([])).toMatchObject({ ok: false, reason: 'cron-empty' });
+  });
+
+  it('previews the merged slots of two starts in time order', () => {
+    const after = new Date(2026, 11, 1, 8, 0);
+    const preview = previewCronStarts(['0 9 * * *', '30 7 * * *'], after, 4);
+    if (!preview.ok) throw new Error(`two starts refused: ${preview.reason}`);
+    expect(preview.value.expression).toBe('0 9 * * * and 30 7 * * *');
+    expect(preview.value.slots.map(formatSlot)).toEqual([
+      '2026-12-01 Tue 09:00',
+      '2026-12-02 Wed 07:30',
+      '2026-12-02 Wed 09:00',
+      '2026-12-03 Thu 07:30',
+    ]);
+
+    expect(previewCronStarts(['0 9 * * *'], after, 1)).toEqual(previewCron('0 9 * * *', after, 1));
+    expect(previewCronStarts(['0 9 * * *', '@reboot'])).toMatchObject({ ok: false, reason: 'cron-reboot' });
   });
 });

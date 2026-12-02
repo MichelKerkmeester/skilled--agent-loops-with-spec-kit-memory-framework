@@ -12,8 +12,10 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
-import { pollIntake, STATUS_TASK_ID_PATTERN } from './event-intake.js';
+import { translateCronStarts } from './cron-translator.js';
+import { pollIntake, pollStartExpressions, STATUS_TASK_ID_PATTERN } from './event-intake.js';
 import { queueContext } from './request-queue.js';
+import { nextSlots } from './slot-lister.js';
 import { identityStatePaths, STATE_DIR_MODE } from './state-root.js';
 
 import type { ReconcileResult, StatusEntry } from './event-intake.js';
@@ -130,7 +132,7 @@ export function pollCursorFile(stateRoot: string, identity: string, teamId: stri
  * The cursor a previous pass wrote.
  *
  * @param path - The cursor file path.
- * @returns The cursor when the file holds a safe integer of zero or more, else null for a missing or unreadable file.
+ * @returns The cursor when the file holds a safe integer of zero or more, else null for a missing or unreadable file. A file of another schema version reads as null too.
  */
 function readPollCursor(path: string): number | null {
   let parsed: unknown;
@@ -140,6 +142,7 @@ function readPollCursor(path: string): number | null {
     return null;
   }
   if (!isPlainObject(parsed)) return null;
+  if (parsed.schemaVersion !== 1) return null;
   const cursor = parsed.cursor;
   return typeof cursor === 'number' && Number.isSafeInteger(cursor) && cursor >= 0 ? cursor : null;
 }
@@ -152,7 +155,7 @@ function readPollCursor(path: string): number | null {
  */
 function writePollCursor(path: string, cursor: number): void {
   mkdirSync(dirname(path), { recursive: true, mode: STATE_DIR_MODE });
-  writeStateAtomic(path, { cursor });
+  writeStateAtomic(path, { schemaVersion: 1, cursor });
 }
 
 /**
@@ -383,4 +386,134 @@ export async function pollClickUp(options: ClickUpPollOptions): Promise<Result<C
 
   if (previous === null || next !== previous) writePollCursor(path, next);
   return { ok: true, value: { results: result.value, cursor: next } };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. THE POLL SCHEDULE
+// ───────────────────────────────────────────────────────────────────
+
+/** The longest wait one timer holds. A longer wait would overflow the timer and fire at once, so it is taken in steps. */
+export const POLL_TIMER_MAX_MS = 86_400_000;
+
+/** How long the schedule waits before it reads the bots again when none of them holds a poll start. */
+export const POLL_IDLE_RECHECK_MS = 900_000;
+
+/** What a caller gives to start the schedule. */
+export interface PollScheduleOptions {
+  /** The checkout whose bots the poll starts are read from. */
+  checkoutRoot: string;
+  /** The ClickUp team every pass reads. */
+  teamId: string;
+  /** The vault name of the API token, defaulting to the intake's own. */
+  tokenName?: string;
+  /** The environment identity and the state root are read from, defaulting to the process's own. */
+  env?: NodeJS.ProcessEnv;
+  /** Where the token store reads from, defaulting to that environment. */
+  secretStore?: SecretStoreOptions;
+  /** The clock, defaulting to the system one. */
+  now?: () => Date;
+  /** The fetch every request of a pass goes through. */
+  fetch: PollFetch;
+  /** The wait between a 429 and its retry, defaulting to a timer. */
+  sleep?: (ms: number) => Promise<void>;
+  /** Starts a timer, defaulting to setTimeout, so a test fires the slots by hand. */
+  setTimer?: (run: () => void, ms: number) => unknown;
+  /** Clears a timer setTimer returned, defaulting to clearTimeout. */
+  clearTimer?: (handle: unknown) => void;
+  /** Where each pass writes its one line, which names counts and a refusal reason and never the token. */
+  log: (line: string) => void;
+}
+
+/** A running schedule, which one call stops. */
+export interface PollSchedule {
+  /** Stops the schedule: no timer stays armed and no new pass starts. */
+  stop(): void;
+}
+
+/**
+ * Start the schedule that runs one poll pass on each slot of the poll starts.
+ *
+ * The slots are the merged cron starts of every bot that holds a cron start
+ * beside a ClickUp event start, so a bot with several starts polls once per
+ * merged slot. A pass that fails logs its reason and the schedule arms the
+ * following slot, so one bad pass never ends the schedule.
+ *
+ * @param options - The checkout, the team, the caller's fetch, its timers and its log.
+ * @returns The running schedule, which one call stops.
+ */
+export function startPollSchedule(options: PollScheduleOptions): PollSchedule {
+  const now = options.now ?? (() => new Date());
+  const setTimer = options.setTimer ?? ((run: () => void, ms: number) => setTimeout(run, ms));
+  const clearTimer = options.clearTimer ?? ((handle: unknown) => clearTimeout(handle as NodeJS.Timeout));
+  let stopped = false;
+  let handle: unknown = null;
+  let lastSlot: Date | null = null;
+
+  function arm(): void {
+    if (stopped) return;
+    const at = now();
+    const expressions = pollStartExpressions(options.checkoutRoot, 'clickup');
+    if (expressions.length === 0) {
+      handle = setTimer(arm, POLL_IDLE_RECHECK_MS);
+      return;
+    }
+    const translation = translateCronStarts(expressions);
+    if (!translation.ok) {
+      options.log(`bots: intake clickup poll refused ${translation.reason}`);
+      handle = setTimer(arm, POLL_IDLE_RECHECK_MS);
+      return;
+    }
+    // A timer can wake a moment early, so the next slot is read after the last slot polled as well as after now.
+    const after = lastSlot !== null && lastSlot.getTime() > at.getTime() ? lastSlot : at;
+    const next = nextSlots(translation.value, after, 1);
+    const slot = next.ok ? next.value[0] : undefined;
+    if (slot === undefined) {
+      handle = setTimer(arm, POLL_IDLE_RECHECK_MS);
+      return;
+    }
+    const wait = Math.max(0, slot.getTime() - at.getTime());
+    if (wait > POLL_TIMER_MAX_MS) {
+      handle = setTimer(arm, POLL_TIMER_MAX_MS);
+      return;
+    }
+    handle = setTimer(() => {
+      lastSlot = slot;
+      void pass();
+    }, wait);
+  }
+
+  async function pass(): Promise<void> {
+    if (stopped) return;
+    try {
+      const result = await pollClickUp({
+        checkoutRoot: options.checkoutRoot,
+        teamId: options.teamId,
+        tokenName: options.tokenName,
+        env: options.env,
+        secretStore: options.secretStore,
+        now,
+        fetch: options.fetch,
+        sleep: options.sleep,
+      });
+      if (result.ok) {
+        const queued = result.value.results.filter((row) => row.outcome === 'enqueued').length;
+        options.log(`bots: intake clickup poll found ${result.value.results.length} and queued ${queued}`);
+      } else {
+        // The reason alone is logged, since a detail could quote what the provider sent.
+        options.log(`bots: intake clickup poll refused ${result.reason}`);
+      }
+    } catch {
+      options.log('bots: intake clickup poll refused intake-poll-failed');
+    }
+    arm();
+  }
+
+  arm();
+  return {
+    stop: () => {
+      stopped = true;
+      if (handle !== null) clearTimer(handle);
+      handle = null;
+    },
+  };
 }

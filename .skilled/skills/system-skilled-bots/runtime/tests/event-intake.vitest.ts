@@ -14,7 +14,7 @@ import { dirname, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { adapterFor } from '../lib/event-adapters.js';
-import { DEFAULT_POLL_TOKEN_NAME, defaultSecretName, handleIntakeEvent, INTAKE_HOST, pollIntake, reconcileStatusEntries, startIntake, statusEntryEventId } from '../lib/event-intake.js';
+import { DEFAULT_POLL_TOKEN_NAME, defaultSecretName, handleIntakeEvent, INTAKE_HOST, pollIntake, pollStartExpressions, reconcileStatusEntries, startIntake, statusEntryEventId } from '../lib/event-intake.js';
 import { installSchedule, LISTEN_THROTTLE_SECONDS, readInstallRecord, uninstallSchedule } from '../lib/installer.js';
 import { buildIntakeLabel, parseLabel } from '../lib/label.js';
 import { defaultRepoConfig } from '../lib/repo-config.js';
@@ -943,5 +943,17 @@ describe('WF-17 poll reconcile shares one key with the webhook', () => {
     });
     expect(result).toEqual({ ok: false, reason: 'intake-poll-failed' });
     expect(inbox(w)).toEqual([]);
+  });
+
+  it('lists the cron start of each bot that polls, once', () => {
+    const w = reconcileWorld();
+    expect(pollStartExpressions(w.checkoutRoot, 'clickup')).toEqual(['*/30 * * * *']);
+
+    writeBot(w, 'second-poller', RECONCILE_BOT.replace('id: reconcile-bot', 'id: second-poller').replace('*/30 * * * *', '0 * * * *'));
+    writeBot(w, 'same-cadence', RECONCILE_BOT.replace('id: reconcile-bot', 'id: same-cadence'));
+    expect(pollStartExpressions(w.checkoutRoot, 'clickup')).toEqual(['*/30 * * * *', '0 * * * *']);
+
+    // The fixture bots declare no cron start, so a world of them alone polls nothing.
+    expect(pollStartExpressions(botWorld().checkoutRoot, 'clickup')).toEqual([]);
   });
 });

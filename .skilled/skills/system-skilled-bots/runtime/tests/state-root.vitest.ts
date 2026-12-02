@@ -8,19 +8,23 @@
 // test path out of the real checkout and the real home.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, statSync, symlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { defaultRepoConfig } from '../lib/repo-config.js';
 import {
+  CURSOR_VALUE_MAX,
+  cursorFile,
   deliveryClaimFolder,
   ensureIdentityState,
   identityStatePaths,
   installFile,
+  lastCursorLine,
   needsYouFile,
+  readBotCursor,
   receiptFolder,
   recordFile,
   resolveRunFolder,
@@ -28,6 +32,7 @@ import {
   runRoot,
   sharedStatePaths,
   userStateRoot,
+  writeBotCursor,
 } from '../lib/state-root.js';
 import { cleanupTemp, isolatedEnv, REAL_CHECKOUT, tempDir, tempRepo, tempSkilledTree } from './support.js';
 
@@ -193,5 +198,44 @@ describe('placement guards', () => {
       expect(path.startsWith(REAL_CHECKOUT)).toBe(false);
       expect(path.startsWith(join(homedir(), '.local', 'state'))).toBe(false);
     }
+  });
+});
+
+describe('WF-15 bot cursor file', () => {
+  it('reads the value of the last tagged line', () => {
+    expect(lastCursorLine('done\n[CURSOR] 2026-12-01T10:00:00Z\n')).toBe('2026-12-01T10:00:00Z');
+    expect(lastCursorLine('[CURSOR] a\nwork\n  [CURSOR]   b  \n')).toBe('b');
+    expect(lastCursorLine('no tag here')).toBeNull();
+    expect(lastCursorLine('[CURSOR] a\n[CURSOR]\n')).toBeNull();
+    expect(lastCursorLine(`[CURSOR] ${'x'.repeat(CURSOR_VALUE_MAX + 1)}`)).toBeNull();
+    expect(lastCursorLine('[CURSOR] a\u0007b')).toBeNull();
+    expect(lastCursorLine('[CURSOR]x')).toBeNull();
+  });
+
+  it('stores a cursor owner only and reads it back', () => {
+    const root = tempDir('cursor-');
+    expect(readBotCursor(root, IDENTITY, 'poller')).toBeNull();
+    writeBotCursor(root, IDENTITY, 'poller', 'page-7', 'run-1');
+    expect(JSON.parse(readFileSync(cursorFile(root, IDENTITY, 'poller'), 'utf8'))).toMatchObject({ schemaVersion: 1, cursor: 'page-7', runId: 'run-1' });
+    expect(readBotCursor(root, IDENTITY, 'poller')).toBe('page-7');
+    expect(mode(cursorFile(root, IDENTITY, 'poller'))).toBe(0o600);
+    writeBotCursor(root, IDENTITY, 'poller', 'page-8', 'run-2');
+    expect(readBotCursor(root, IDENTITY, 'poller')).toBe('page-8');
+  });
+
+  it('reads a damaged file as no cursor and refuses a bad value or id', () => {
+    const root = tempDir('cursor-');
+    const file = cursorFile(root, IDENTITY, 'poller');
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, '{not json');
+    expect(readBotCursor(root, IDENTITY, 'poller')).toBeNull();
+    writeFileSync(file, JSON.stringify({ cursor: '' }));
+    expect(readBotCursor(root, IDENTITY, 'poller')).toBeNull();
+    writeFileSync(file, JSON.stringify({ schemaVersion: 2, cursor: 'page-3' }));
+    expect(readBotCursor(root, IDENTITY, 'poller')).toBeNull();
+    writeFileSync(file, JSON.stringify({ cursor: 'page-3' }));
+    expect(readBotCursor(root, IDENTITY, 'poller')).toBeNull();
+    expect(() => writeBotCursor(root, IDENTITY, 'poller', '', 'run-3')).toThrow('cursor-invalid');
+    expect(() => cursorFile(root, IDENTITY, '../x')).toThrow('bot-id-invalid');
   });
 });

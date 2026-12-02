@@ -196,6 +196,7 @@ File: `<identity>/installs/<key>.json`, where the key is a bot id, `drain` for t
 | `operator` | string, the installing operator as `resolveActor` gives it with no `--as` | yes, when no actor resolves | 001 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/design/data-model.md, section "9. RECORD DELTAS THIS PHASE WRITES"] | 001 | `null`, so a scheduled row's `actor` is null |
 | `fullAccess` | boolean, `true` only for a bot installed with `--full-access` | no | 001 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-009] | 001 | `false`, so a declared `danger-full-access` is capped at `workspace-write` |
 | `port` | integer from 1024 to 65535, the port an intake job's listener binds and its job passes as `--port` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:345] | absent, never null, on every record but an intake job's | 018.010 | 018.010 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1173] | `47800` on an intake record written before the field |
+| `team` | string of 1 to 20 digits, the ClickUp team an `intake:clickup` job polls and its job passes as `--team` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:348] | absent, never null, on every record but an `intake:clickup` record whose install named a team | 018.014 | 018.014 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1195] | no team, so the intake polls nothing. An install of `intake:clickup` with no team while a bot holds a poll start refuses `intake-poll-team-invalid` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1201] |
 | `tunnel` | object `{kind, name}`, `kind` `quick` or `named` and `name` the tunnel's name, present only on `named` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:55] | absent, never null, on every record but a tunnel job's | 018.018 | 018.018 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1446] | no tunnel, so a reinstall of a tunnel record refuses `tunnel-kind-invalid` and names `bots channel setup whatsapp` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1166] |
 | `executor.kind` values `signal-cli` and `cloudflared` | string, the one host tool a daemon or tunnel job runs, with `executor.path` the absolute path pinned at install | no on a daemon or tunnel record, and the path is absolute by the install refusal | 018.018 | 018.018 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1243] | a record with no pin reads `executor-missing` in the check [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1802-1803] |
 
@@ -278,6 +279,12 @@ The seen marker under `<identity>/requests/seen/` is named by `eventDigest(workf
 
 A marker in the old one-line form, the request id alone, reads as that request id with `source` `null` and is never pruned. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:179] `retention.seenMarkerDays` in `bots/config.json` is an optional positive whole number that defaults to `null`, which keeps every marker. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:38] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98] When it is a number, the listener removes, once as it starts, the markers older than that many days of the sources that sign a timestamp, today `linear` only. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:318] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:165] `pruneSeenMarkers` refuses `seen-prune-age-invalid` for an age that is not a positive whole number. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:294]
 
+### The status-entry marker the poll leg shares
+
+A ClickUp status move gets a second seen marker beside the event intake's key, because a poll returns no webhook id and no history item id. Its shared key is `clickup:status:<task_id>:<entered_ms>`, built from the task id and the time the task entered the status in UNIX milliseconds, and its event id is `status:<task_id>:<entered_ms>`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:459] The webhook leg reads `task_id` and `history_items.0.date` of a `taskStatusUpdated` event whose `history_items.0.field` is `status`, creates the marker `eventDigest(<bot id>, <shared key>)` exclusively and only then enqueues under `clickup:<webhook_id>:<history_item_id>`. A marker that already exists answers `duplicate`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:502] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:510]
+
+The poll leg reads the task id and `current_status.total_time.since` and enqueues under the shared key, so one status move yields one request and one duplicate in either order. It reconciles only a bot that holds a cron start beside a ClickUp event start, its poll start. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:520] The marker holds the same JSON object as the table above. The choice is ADR-001 of `018-improvements-build/014-trigger-extensions/decision-record.md`.
+
 ### Chain request, chain progress and the workflow approval
 
 A chain request is a plain `run` request with source `chain`, idempotency key `chain:<workflowId>:<chain run id>:<step>`, origin `workflow:<workflowId>` and an empty prompt, and only the drain writes one. The chain run id is the id of the run of the workflow's first step that started the chain run. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts, queueReadySteps] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/chain.ts, chainKey]
@@ -329,6 +336,28 @@ Sample (`fixtures/routine-state.json`):
 ```json
 { "schemaVersion": 1, "untilMetAt": null, "fatiguedAt": null, "fatigueItemId": null, "enabledAt": "2026-11-25T09:00:00.000Z", "lastRunId": null, "lastRunAt": null, "lastRunOutcome": null }
 ```
+
+### Bot cursor file
+
+File: `<identity>/cursors/<botId>.json`, owner-only, written by temp file and rename. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:560] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:620] Only a bot whose BOT.md says `cursor: true` has one, and `cursor: true` is refused `cursor-needs-cron` on any trigger but cron. The runner writes it after a completed run only, from the value of the last `[CURSOR] <value>` line of the run's answer, and hands the stored value to the next run as `SKILLED_BOT_CURSOR`. A failed or parked run stores nothing, and the variable is absent until a completed run stored a value. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1393] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1775] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:577]
+
+| Key | Type | Null | Owner | Lands | Absent reads as |
+|-----|------|------|-------|-------|-----------------|
+| `schemaVersion` | integer `1` | no | 018.014 | 018.014 | `1` |
+| `cursor` | string of 1 to 1024 characters with no control character | no | 018.014 | 018.014 | no cursor, so the next run is handed no `SKILLED_BOT_CURSOR` |
+| `runId` | string, the run that printed it | no | 018.014 | 018.014 | required |
+| `storedAt` | string, ISO 8601 UTC | no | 018.014 | 018.014 | required |
+
+A missing file, a damaged file or a file of another schema version reads as no cursor. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:596]
+
+### ClickUp poll cursor file
+
+File: `<identity>/intake-poll/clickup-<team id>.json`, written by temp file and rename. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:127] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:156] Keys: `schemaVersion` integer `1` and `cursor`, a whole number of UNIX milliseconds, the largest `date_updated` the last successful pass read. The intake writes it only after a whole pass succeeded, and a first pass with no readable file only records the current time, so a first poll never replays the workspace's history. Owner and Lands 018.014.
+
+| Key | Type | Null | Owner | Lands | Absent reads as |
+|-----|------|------|-------|-------|-----------------|
+| `schemaVersion` | integer `1` | no | 018.014 | 018.014 | required |
+| `cursor` | whole number of UNIX milliseconds, the largest `date_updated` the last successful pass read | no | 018.014 | 018.014 | no stored cursor, so the pass polls nothing and records the current time |
 
 ---
 

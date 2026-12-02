@@ -393,6 +393,17 @@ None of these is a run refusal, so none joins `REFUSAL_CAUSES`. Each answer refu
 
 The confirm also refuses `skill-too-large`, `proposal-hidden-character` and `proposal-secret` before the answer is written, the names section 3.8 already gives the run and the propose step. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:326-328]
 
+### 3.21 The trigger extensions phase of the improvements build
+
+None of these is a run refusal, so none joins `REFUSAL_CAUSES`. Cron starts alone now merge into one job, so `routine-starts-multiple-cron` of section 3.2 names two or more cron starts beside another start. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine.ts:106-108]
+
+| Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
+|------|-------|-------|------|------------------|--------|
+| `cursor-invalid` | Definition parse, a `cursor` key that is not true or false | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:377] |
+| `cursor-needs-cron` | Definition parse, `cursor: true` on a bot whose trigger is not a cron start, a routine whose cron start sits beside an event start included | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:381] |
+| `intake-poll-team-invalid` | Verb refusal (`schedule install`, `intake listen`), a `--team` that is not 1 to 20 digits, `--team` on any id but `intake:clickup` or any provider but clickup, a team read from a record that is not digits or an `intake:clickup` install with no team while a bot holds a cron start beside its clickup event start. A poll pass refuses a bad team the same way before any request | - | 2 from the parser, 4 from the installer | No | [SOURCE: .skilled/bin/bots.cjs:566] [SOURCE: .skilled/bin/bots.cjs:609] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1190] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1201] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:343] |
+| `intake-poll-failed` | A poll pass of the intake job, a provider answer that is not a success, a 429 past three retries, a body that does not parse or has another shape or a failed request. It carries no detail, so no provider text or token reaches a log. The intake job logs `bots: intake clickup poll refused intake-poll-failed`, keeps its cursor and arms the next slot | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:640] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:506] |
+
 ---
 
 ## 4. THE REGISTRY AFTER THE PACKET

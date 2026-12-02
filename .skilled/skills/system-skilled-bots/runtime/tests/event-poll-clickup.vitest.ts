@@ -9,10 +9,16 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { DEFAULT_POLL_TOKEN_NAME } from '../lib/event-intake.js';
-import { CLICKUP_API_BASE, pollClickUp, pollCursorFile } from '../lib/event-poll-clickup.js';
+import {
+  CLICKUP_API_BASE,
+  POLL_IDLE_RECHECK_MS,
+  pollClickUp,
+  pollCursorFile,
+  startPollSchedule,
+} from '../lib/event-poll-clickup.js';
 import { queuePaths } from '../lib/request-queue.js';
 import { setSecret } from '../lib/secrets.js';
 import { botWorld, IDENTITY, writeBot } from './runner-support.js';
@@ -74,7 +80,7 @@ function world(): BotWorld {
 function seed(w: BotWorld, cursor: number = T): void {
   const path = pollCursorFile(w.stateRoot, IDENTITY, TEAM);
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, `${JSON.stringify({ cursor })}\n`);
+  writeFileSync(path, `${JSON.stringify({ schemaVersion: 1, cursor })}\n`);
 }
 
 /** The cursor the file holds, which a failed pass must leave where it was. */
@@ -170,6 +176,21 @@ describe('WF-17 ClickUp poll fetcher reads the provider and fails closed', () =>
     expect(calls).toHaveLength(0);
     expect(storedCursor(w)).toBe(T);
     expect(inbox(w)).toEqual([]);
+  });
+
+  it('reads a cursor file of another schema version as no cursor and replays nothing', async () => {
+    const w = world();
+    const path = pollCursorFile(w.stateRoot, IDENTITY, TEAM);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, `${JSON.stringify({ cursor: T - 60_000 })}\n`);
+    const calls: Call[] = [];
+
+    const result = await pollClickUp(options(w, fakeFetch([], calls)));
+
+    expect(result.ok).toBe(true);
+    expect(calls).toHaveLength(0);
+    expect(inbox(w)).toEqual([]);
+    expect(JSON.parse(readFileSync(path, 'utf8'))).toMatchObject({ schemaVersion: 1, cursor: T });
   });
 
   it('a pass enqueues the entry and advances the cursor', async () => {
@@ -402,5 +423,109 @@ describe('WF-17 ClickUp poll fetcher reads the provider and fails closed', () =>
     for (const name of inbox(w)) {
       expect(readFileSync(join(queuePaths(w.stateRoot, IDENTITY).inbox, name), 'utf8')).not.toContain(TOKEN);
     }
+  });
+});
+
+describe('WF-17 the intake polls on the slots of the poll start', () => {
+  /** One timer the schedule armed, which a test fires by hand. */
+  interface Timer {
+    run: () => void;
+    ms: number;
+  }
+
+  it('waits for the next slot, runs one pass and arms the following one', async () => {
+    const w = world();
+    seed(w);
+    const timers: Timer[] = [];
+    const lines: string[] = [];
+    const calls: Call[] = [];
+    let at = NOW;
+
+    const schedule = startPollSchedule({
+      checkoutRoot: w.checkoutRoot,
+      teamId: TEAM,
+      env: w.env,
+      now: () => at,
+      fetch: fakeFetch([listPage([['t1', T + 1_000]]), bulk({ t1: ['code review', T + 500] })], calls),
+      setTimer: (run, ms) => {
+        timers.push({ run, ms });
+        return timers.length;
+      },
+      clearTimer: () => {},
+      log: (line) => lines.push(line),
+    });
+
+    expect(timers).toHaveLength(1);
+    expect(timers[0]?.ms).toBe(1_800_000);
+
+    at = new Date(T + 1_800_000);
+    timers[0]?.run();
+    await vi.waitFor(() => expect(timers).toHaveLength(2));
+
+    expect(inbox(w)).toHaveLength(1);
+    expect(lines).toEqual(['bots: intake clickup poll found 1 and queued 1']);
+    expect(timers[1]?.ms).toBe(1_800_000);
+    expect(lines.join('\n')).not.toContain(TOKEN);
+    schedule.stop();
+  });
+
+  it('reads the bots again later when none polls, and arms nothing once stopped', () => {
+    const w = botWorld();
+    const timers: Timer[] = [];
+    const calls: Call[] = [];
+
+    const schedule = startPollSchedule({
+      checkoutRoot: w.checkoutRoot,
+      teamId: TEAM,
+      env: w.env,
+      now: () => NOW,
+      fetch: fakeFetch([], calls),
+      setTimer: (run, ms) => {
+        timers.push({ run, ms });
+        return timers.length;
+      },
+      clearTimer: () => {},
+      log: () => {},
+    });
+
+    expect(timers.map((timer) => timer.ms)).toEqual([POLL_IDLE_RECHECK_MS]);
+    schedule.stop();
+    timers[0]?.run();
+    expect(timers).toHaveLength(1);
+    expect(calls).toEqual([]);
+  });
+
+  it('logs a failed pass by its reason alone and keeps the schedule', async () => {
+    const w = world();
+    seed(w);
+    const timers: Timer[] = [];
+    const lines: string[] = [];
+    const calls: Call[] = [];
+    let at = NOW;
+
+    const schedule = startPollSchedule({
+      checkoutRoot: w.checkoutRoot,
+      teamId: TEAM,
+      env: w.env,
+      now: () => at,
+      fetch: fakeFetch([{ status: 500, body: TOKEN }], calls),
+      setTimer: (run, ms) => {
+        timers.push({ run, ms });
+        return timers.length;
+      },
+      clearTimer: () => {},
+      log: (line) => lines.push(line),
+    });
+
+    expect(timers).toHaveLength(1);
+    expect(timers[0]?.ms).toBe(1_800_000);
+
+    at = new Date(T + 1_800_000);
+    timers[0]?.run();
+    await vi.waitFor(() => expect(timers).toHaveLength(2));
+
+    expect(lines).toEqual(['bots: intake clickup poll refused intake-poll-failed']);
+    expect(inbox(w)).toEqual([]);
+    schedule.stop();
   });
 });

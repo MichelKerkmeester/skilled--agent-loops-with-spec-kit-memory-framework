@@ -131,6 +131,8 @@ export interface IntakePlistInput {
   provider: string;
   /** The port the listener binds, from the install record. */
   port: number;
+  /** The ClickUp team the intake polls, from the install record. Absent or null when the intake polls nothing. */
+  team?: string | null;
   checkoutRoot: string;
   skilledTree: string;
   logPath: string;
@@ -224,9 +226,10 @@ export function listenProgramArguments(input: Pick<ListenPlistInput, 'interprete
  * The argument vector of an event intake job. It names the provider and never
  * a secret: the listener reads its signing secret from the vault by name when
  * it starts. It names the port the install recorded, so each installed intake
- * binds its own.
+ * binds its own. The team pair comes last and only when the install names a
+ * team, so the token never reaches the vector.
  */
-export function intakeProgramArguments(input: Pick<IntakePlistInput, 'interpreter' | 'runnerPath' | 'provider' | 'port' | 'checkoutRoot' | 'skilledTree'>): string[] {
+export function intakeProgramArguments(input: Pick<IntakePlistInput, 'interpreter' | 'runnerPath' | 'provider' | 'port' | 'team' | 'checkoutRoot' | 'skilledTree'>): string[] {
   return [
     input.interpreter,
     input.runnerPath,
@@ -239,6 +242,7 @@ export function intakeProgramArguments(input: Pick<IntakePlistInput, 'interprete
     input.checkoutRoot,
     '--skilled-tree',
     input.skilledTree,
+    ...(typeof input.team === 'string' ? ['--team', input.team] : []),
   ];
 }
 
@@ -476,7 +480,8 @@ export function renderListenPlist(input: ListenPlistInput): Result<string> {
  * schedule, so the intake outlives a crash and a reboot. The job names the
  * provider and never a secret.
  *
- * @returns The property-list text, or `path-not-absolute` naming the field or `throttle-invalid`.
+ * @returns The property-list text, or `path-not-absolute` naming the field,
+ * `throttle-invalid` or `intake-poll-team-invalid`.
  */
 export function renderIntakePlist(input: IntakePlistInput): Result<string> {
   const checked = checkPaths(
@@ -494,6 +499,8 @@ export function renderIntakePlist(input: IntakePlistInput): Result<string> {
   );
   if (!checked.ok) return checked;
   if (!Number.isSafeInteger(input.throttleSeconds) || input.throttleSeconds < 1) return { ok: false, reason: 'throttle-invalid' };
+  // A team id lands in the job's argument vector, so only the digits a ClickUp team id is made of may reach it.
+  if (input.team !== undefined && input.team !== null && !/^[0-9]{1,20}$/.test(input.team)) return { ok: false, reason: 'intake-poll-team-invalid' };
   const top: Record<string, PlistValue> = {
     Label: input.label,
     ProgramArguments: intakeProgramArguments(input),

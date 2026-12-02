@@ -53,7 +53,7 @@ import { resolveBotContext } from '../lib/runner.js';
 import { readSwitch, setSwitch } from '../lib/switches.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { defaultRepoConfig } from '../lib/repo-config.js';
-import { checkRunFolder, identityStatePaths, PINNED_STATE_ROOT_ENV, runRoot, userStateRoot } from '../lib/state-root.js';
+import { checkRunFolder, identityStatePaths, installFile, PINNED_STATE_ROOT_ENV, runRoot, userStateRoot } from '../lib/state-root.js';
 import { entries, queueOf } from './queue-support.js';
 import { botWorld, BOTS_CLI, filesUnder } from './runner-support.js';
 import { cleanupTemp, isolatedEnv, tempDir, tempRepo, tempSkilledTree, writeConfig } from './support.js';
@@ -2217,5 +2217,98 @@ describe('CS-08 the listener, daemon and tunnel jobs install as kept-alive jobs'
     expect(calls.slice(before)).toContain('install:tunnel:whatsapp');
     expect(calls.slice(before)).toContain('enable:tunnel:whatsapp');
     expect(readInstallRecord(world.stateRoot, IDENTITY, 'tunnel:whatsapp')?.hold).toBeNull();
+  });
+});
+
+describe('IO-37 two cron starts install as one job', () => {
+  const TWICE = (second: string) => ['---', 'id: digest', 'routine:', '  what: the digest', '  starts:', '    - {kind: cron, expression: "0 9 * * *"}', `    - {kind: cron, expression: "${second}"}`, '  does: tell', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Write the digest.', ''].join('\n');
+
+  it('writes the calendar entries of both starts into the one job', () => {
+    const world = installWorld();
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), TWICE('30 17 * * *'));
+    const report = mustInstall(world);
+    expect(report.plistPaths).toHaveLength(1);
+    expect(plistJson(report.plistPaths[0] as string).StartCalendarInterval).toEqual([{ Hour: 9, Minute: 0 }, { Hour: 17, Minute: 30 }]);
+    expect(report.record.schedule).toEqual({ expression: '0 9 * * *', scheduleIndex: 0 });
+  });
+
+  it('refuses two starts whose merged slots come closer than 15 minutes and writes no job', () => {
+    const world = installWorld();
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), TWICE('5 9 * * *'));
+    const result = installSchedule(world.input());
+    expect(result).toMatchObject({ ok: false, reason: 'routine-floor-15-minutes' });
+    expect(existsSync(join(world.agentsDir, `${labelOf(IDENTITY, 'digest')}.plist`))).toBe(false);
+  });
+});
+
+describe('WF-17 the clickup intake records the team it polls', () => {
+  const POLLER = [
+    '---',
+    'id: poller',
+    'routine:',
+    '  what: review a task in code review',
+    '  starts:',
+    '    - {kind: event, source: clickup, events: [taskStatusUpdated]}',
+    '    - {kind: cron, expression: "*/30 * * * *"}',
+    '  does: act',
+    'runtime: {kind: cli-codex}',
+    'isolation: shared',
+    'delivery: local-only',
+    '---',
+    'Review the task.',
+    '',
+  ].join('\n');
+
+  const addPoller = (world: InstallWorld) => {
+    mkdirSync(join(world.checkoutRoot, 'bots', 'poller'), { recursive: true });
+    writeFileSync(join(world.checkoutRoot, 'bots', 'poller', 'BOT.md'), POLLER);
+  };
+
+  it('records the team, passes it as the last pair of the job vector and keeps it on a plain reinstall', () => {
+    const world = installWorld();
+    addPoller(world);
+
+    const first = installSchedule(world.input('intake:clickup', { team: '9001' }));
+    if (!first.ok) throw new Error(`${first.reason}: ${first.detail ?? ''}`);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'intake:clickup')?.team).toBe('9001');
+    const args = plistJson(first.value.plistPaths[0] as string).ProgramArguments as string[];
+    expect(args.slice(-2)).toEqual(['--team', '9001']);
+
+    const again = installSchedule(world.input('intake:clickup'));
+    if (!again.ok) throw new Error(`${again.reason}: ${again.detail ?? ''}`);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'intake:clickup')?.team).toBe('9001');
+    expect((plistJson(again.value.plistPaths[0] as string).ProgramArguments as string[]).slice(-2)).toEqual(['--team', '9001']);
+  });
+
+  it('refuses a clickup intake with no team while a bot polls, and a team anywhere else', () => {
+    const world = installWorld();
+    addPoller(world);
+
+    expect(installSchedule(world.input('intake:clickup'))).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
+    expect(installSchedule(world.input('intake:linear', { team: '9001' }))).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
+    expect(installSchedule(world.input('digest', { team: '9001' }))).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
+    expect(installSchedule(world.input('intake:clickup', { team: '12ab' }))).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'intake:clickup')).toBeNull();
+  });
+
+  it('installs a clickup intake with no team when no bot polls, and puts no team pair in the vector', () => {
+    const world = installWorld();
+
+    const report = installSchedule(world.input('intake:clickup'));
+    if (!report.ok) throw new Error(`${report.reason}: ${report.detail ?? ''}`);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'intake:clickup')?.team).toBeUndefined();
+    expect(plistJson(report.value.plistPaths[0] as string).ProgramArguments as string[]).not.toContain('--team');
+  });
+
+  it('refuses a recorded team that is not digits', () => {
+    const world = installWorld();
+    addPoller(world);
+
+    const first = installSchedule(world.input('intake:clickup', { team: '9001' }));
+    if (!first.ok) throw new Error(first.reason);
+    const path = installFile(world.stateRoot, IDENTITY, 'intake.clickup');
+    writeFileSync(path, JSON.stringify({ ...JSON.parse(readFileSync(path, 'utf8')), team: '9001 --repo /tmp' }));
+
+    expect(installSchedule(world.input('intake:clickup'))).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
   });
 });

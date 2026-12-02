@@ -54,9 +54,10 @@ import { PINNED_OPERATOR_ENV, resolveActor } from './actor.js';
 import { approveDefinition, digestOf } from './approval.js';
 import { readWorkflowWithDigest, workflowFilePath } from './chain.js';
 import { WHATSAPP_LISTEN_PORT } from './channel-whatsapp.js';
-import { translateCron } from './cron-translator.js';
+import { translateCron, translateCronStarts } from './cron-translator.js';
 import { BOT_ID_PATTERN, parseDefinition } from './definition.js';
-import { DEFAULT_INTAKE_PORT } from './event-intake.js';
+import { DEFAULT_INTAKE_PORT, pollStartExpressions } from './event-intake.js';
+import { CLICKUP_TEAM_ID_PATTERN } from './event-poll-clickup.js';
 import { findOnPath, HOST_TOOLS } from './host-tools.js';
 import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
 import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
@@ -64,7 +65,7 @@ import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, re
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
 import { drainQueue } from './request-drain.js';
-import { checkRoutineFloor } from './routine.js';
+import { checkStartsFloor, cronExpressions } from './routine.js';
 import { definitionPath } from './runner.js';
 import { loadSkills } from './skills.js';
 import { schedulePeriodSeconds } from './slot-accounting.js';
@@ -343,6 +344,8 @@ export interface InstallRecord {
    * an intake record written before the field reads as DEFAULT_INTAKE_PORT.
    */
   port?: number;
+  /** The ClickUp team an intake:clickup job polls. Absent on every other record and on an intake that polls nothing. */
+  team?: string;
   schedule: { expression: string; scheduleIndex: number } | null;
   hold: Hold | null;
   installedAt: string;
@@ -384,6 +387,8 @@ export interface InstallInput {
   tunnel?: TunnelSpec;
   /** The port an intake job's listener binds, from bots schedule install intake:<provider> --port. */
   port?: number;
+  /** The ClickUp team an intake:clickup job polls, from bots schedule install intake:clickup --team. */
+  team?: string;
   /** The operator's full-access grant, from bots schedule install --full-access. The command line refuses it without a tty. */
   fullAccess?: boolean;
   seams?: Partial<InstallerSeams>;
@@ -798,11 +803,13 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
   // can record. Its label and posture are still vetted, because the grant is what a run reads.
   let translation: Translation | null = null;
   if (trigger.kind === 'cron') {
-    const translated = translateCron(trigger.expression);
+    // Every cron start of a routine fires this one job, so its schedule is the merged slots of all of them.
+    const expressions = cronExpressions(definition.value.routine, trigger);
+    const translated = expressions.length > 1 ? translateCronStarts(expressions) : translateCron(trigger.expression);
     if (!translated.ok) return { ok: false, reason: 'schedule-untranslatable', detail: translated.reason };
     translation = translated.value;
     // Refused here, before any job file is written, whether or not the bot carries a routine block.
-    const floor = checkRoutineFloor(trigger.expression, schedulePeriodSeconds(translation, new Date()));
+    const floor = checkStartsFloor(expressions, schedulePeriodSeconds(translation, new Date()));
     if (!floor.ok) return { ok: false, reason: floor.reason, detail: `bots/${input.botId}/BOT.md: ${floor.detail ?? ''}` };
   }
   const label = buildBotLabel(identity.value.identity, input.botId, 0);
@@ -1129,9 +1136,9 @@ function holdingClone(seams: InstallerSeams, plistPath: string, checkoutRoot: st
  * A service job with no tool path takes the one on PATH, and a tunnel with no
  * spec keeps the kind its last install recorded.
  *
- * @returns The report, a preflight refusal, `label-kill-switch`,
- *   `label-held-by-clone`, or `install-step-failed` naming the step and the
- *   state it left.
+ * @returns The report, a preflight refusal, `intake-poll-team-invalid`,
+ *   `label-kill-switch`, `label-held-by-clone`, or `install-step-failed`
+ *   naming the step and the state it left.
  */
 export function installSchedule(input: InstallInput): Result<InstallReport> {
   const seams = seamsFor(input);
@@ -1178,6 +1185,21 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     // Two intake jobs on one port would leave the second restarting every minute, so the clash is refused before anything is written.
     const holder = intakePortHolder(pre.stateRoot, pre.identity, input.botId, port);
     if (holder !== null) return { ok: false, reason: 'intake-port-taken', detail: `port ${port} is held by ${holder}; pick another with --port; nothing changed` };
+  }
+  if (input.team !== undefined && input.botId !== `${INTAKE_ID_PREFIX}clickup`) {
+    return { ok: false, reason: 'intake-poll-team-invalid', detail: 'only intake:clickup takes a team; nothing changed' };
+  }
+  // A plain reinstall keeps the team the last install recorded, as it keeps the port.
+  let team: string | undefined;
+  if (input.botId === `${INTAKE_ID_PREFIX}clickup`) {
+    team = input.team ?? readInstallRecord(pre.stateRoot, pre.identity, input.botId)?.team;
+    // A recorded team is data, so it is checked like a typed one: only digits may reach the job's argument vector.
+    if (team !== undefined && (typeof team !== 'string' || !CLICKUP_TEAM_ID_PATTERN.test(team))) {
+      return { ok: false, reason: 'intake-poll-team-invalid', detail: 'expected a ClickUp team id of 1 to 20 digits; nothing changed' };
+    }
+    if (team === undefined && pollStartExpressions(pre.checkoutRoot, 'clickup').length > 0) {
+      return { ok: false, reason: 'intake-poll-team-invalid', detail: 'a bot holds a cron start beside its clickup event start, so the intake needs --team <id> to poll; nothing changed' };
+    }
   }
   // A bot whose trigger is not cron has no job file to write, so an install with the full-access
   // grant records the grant and stops: nothing is rendered, linted, moved or handed to the scheduler.
@@ -1279,6 +1301,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
       runnerPath,
       provider: intakeProvider(input.botId) ?? '',
       port: port as number,
+      team: team ?? null,
       checkoutRoot: pre.checkoutRoot,
       skilledTree: pre.skilledTree,
       logPath,
@@ -1445,6 +1468,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     ...(pre.agent === 'drain' ? { executors: pinAllExecutors(input.env ?? process.env) } : {}),
     ...(pre.agent === 'tunnel' ? { tunnel: tunnel as TunnelSpec } : {}),
     ...(pre.agent === 'intake' ? { port } : {}),
+    ...(pre.agent === 'intake' && team !== undefined ? { team } : {}),
     schedule: pre.definition !== null && pre.definition.trigger.kind === 'cron' ? { expression: pre.definition.trigger.expression, scheduleIndex: 0 } : null,
     hold,
     installedAt: now.toISOString(),

@@ -84,6 +84,7 @@ import { readRepoConfig } from './repo-config.js';
 import { enqueueRequest } from './request-queue.js';
 import { openResultLedger, resultEventKey, sendResultEvent } from './result-ledger.js';
 import { disabledCause, evaluateFatigue, failureStreak, raiseFailureNotice, readRoutineState, recordLastRun, recordUntilOutcome, streakWasTold } from './routine-state.js';
+import { cronExpressions } from './routine.js';
 import { AWAITING_DECISION, readRunRecord, RESULT_EVENT_UNRECORDED, writeRunRecord } from './run-record.js';
 import { createSecretMatcher } from './secret-matcher.js';
 import { resolveSecret, secretEnvKey } from './secrets.js';
@@ -95,12 +96,15 @@ import {
   identityStatePaths,
   installFile,
   isSafeSegment,
+  lastCursorLine,
+  readBotCursor,
   receiptFolder,
   recordFile,
   resolveRunFolder,
   sharedStatePaths,
   STATE_DIR_MODE,
   userStateRoot,
+  writeBotCursor,
   writeGenerationStamp,
 } from './state-root.js';
 import { readSwitch, setSwitch } from './switches.js';
@@ -228,6 +232,9 @@ export type RunRequest =
 
 /** The dispatch source a scheduled fire records. */
 export const SCHEDULE_SOURCE = 'schedule';
+
+/** The variable a bot with `cursor: true` reads the cursor its last completed run printed from. Absent when no completed run printed one. */
+export const CURSOR_ENV = 'SKILLED_BOT_CURSOR';
 
 /** The line that sets a queued request's own prompt apart from the bot body it follows. */
 export { REQUEST_PROMPT_HEADER } from './dispatch.js';
@@ -1198,6 +1205,8 @@ async function runSeeded(
       botId: input.botId,
       scheduleIndex: request.scheduleIndex,
       trigger: definition.trigger,
+      // Every cron start of the bot shares one job, so the fire is read against the slots of all of them.
+      expressions: cronExpressions(definition.routine, definition.trigger),
       firedAt: request.firedAt ?? new Date(),
       runId,
       summaryCap: context.config.retention.skippedSlotsPerSummary,
@@ -1375,6 +1384,13 @@ async function runSeeded(
       if (!resolved.ok) return refusalRecord(context.stateRoot, seed, resolved.reason as RefusalCause, resolved.detail ?? null, null, nonce);
       secretEnv[secretEnvKey(secretName)] = resolved.value;
       seed.posture = { ...seed.posture, secretsUsed: [secretName] };
+    }
+
+    // Only the bot that asked for a cursor is handed one, and only a value a completed run stored.
+    const cursorEnv: Record<string, string> = {};
+    if (definition.cursor) {
+      const stored = readBotCursor(context.stateRoot, context.identity, input.botId);
+      if (stored !== null) cursorEnv[CURSOR_ENV] = stored;
     }
 
     // A resumed run re-sends its parked prompt, which already holds the skill blocks its first
@@ -1584,7 +1600,7 @@ async function runSeeded(
         stateLogPath: join(evidence.ledgerDir as string, 'state.jsonl'),
         receiptDir: evidence.receiptDir as string,
         stdoutLogPath: join(runFolderPath, 'stdout.log'),
-        extraEnv: { UTCP_CONFIG_FILE: utcp.value.path, ...secretEnv },
+        extraEnv: { UTCP_CONFIG_FILE: utcp.value.path, ...secretEnv, ...cursorEnv },
         ...(input.buildCommand !== undefined ? { buildCommand: input.buildCommand } : {}),
         ...(input.guard !== undefined ? { guard: input.guard } : {}),
       });
@@ -1750,6 +1766,17 @@ async function runSeeded(
       exit = { reason: RESULT_EVENT_UNRECORDED, class: 'hub', needsYouItemId: exit.needsYouItemId, refusal: null };
       result = { kind: 'failed', reason: exit.reason, class: 'hub', runId, recordPath: null, recursionGuard: false };
       observe(seed, 'result-event-unrecorded', 'stopped', { detail: sent.reason, attempts: sent.attempts });
+    }
+    // Only a completed run moves the cursor, so a failed or parked run leaves the next run where the last completed one stopped.
+    if (definition.cursor && result.kind === 'completed' && answer !== null) {
+      const cursor = lastCursorLine(answer);
+      if (cursor !== null) {
+        try {
+          writeBotCursor(context.stateRoot, context.identity, input.botId, cursor, runId);
+        } catch (error: unknown) {
+          observe(seed, 'cursor-unwritten', 'stopped', { detail: error instanceof Error ? error.message : String(error) });
+        }
+      }
     }
     // Only a completed run may propose a fact. A run that parked a question or failed has not
     // finished its work, so a fact it names may be about work it did not do. A second line is ignored.

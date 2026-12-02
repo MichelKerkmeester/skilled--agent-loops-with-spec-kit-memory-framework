@@ -1511,8 +1511,8 @@ const DISPATCH_ENV_KEYS: Readonly<Partial<Record<ExecutorKind, readonly string[]
 };
 
 // The one namespace a caller may name keys in for a single dispatch: the bot runtime's per-run
-// UTCP config path and its per-bot secret keys. A key outside it is refused even when listed.
-const CALLER_DISPATCH_ENV_KEY = /^(?:UTCP_CONFIG_FILE|SKILLED_BOT_SECRET_[A-Z0-9_]+)$/;
+// UTCP config path, the cursor it hands a polling bot and its per-bot secret keys. A key outside it is refused even when listed.
+const CALLER_DISPATCH_ENV_KEY = /^(?:UTCP_CONFIG_FILE|SKILLED_BOT_CURSOR|SKILLED_BOT_SECRET_[A-Z0-9_]+)$/;
 
 // Check the caller-named keys at the one boundary that merges them, so no later caller can
 // slip PATH or a secret past the per-kind filter.

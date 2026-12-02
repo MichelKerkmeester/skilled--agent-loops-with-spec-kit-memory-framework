@@ -96,15 +96,18 @@ export function parseRoutine(raw: unknown, parseTrigger: TriggerParser): Result<
     starts.push(parsed.value);
   }
 
-  // One cron start may sit beside one event start: the cron is when the intake polls that event's provider, and the event stays the trigger.
+  // Cron starts merge into one schedule, and one cron start may sit beside one event start: that cron is when the intake polls the event's provider, and the event stays the trigger.
+  const cronCount = starts.filter((start) => start.kind === 'cron').length;
+  const allCron = cronCount === starts.length;
   const cronBesideEvent = starts.length === 2
-    && starts.filter((start) => start.kind === 'cron').length === 1
+    && cronCount === 1
     && starts.filter((start) => start.kind === 'event').length === 1;
 
-  if (starts.length > 1 && !cronBesideEvent) {
-    const detail = `routine.starts holds ${starts.length} entries; one start is supported`;
-    const cronCount = starts.filter((start) => start.kind === 'cron').length;
-    if (cronCount >= 2) return { ok: false, reason: 'routine-starts-multiple-cron', detail };
+  if (starts.length > 1 && !allCron && !cronBesideEvent) {
+    if (cronCount >= 2) {
+      return { ok: false, reason: 'routine-starts-multiple-cron', detail: `routine.starts holds ${starts.length} entries; several cron starts take no other start beside them` };
+    }
+    const detail = `routine.starts holds ${starts.length} entries; a routine takes one start, cron starts only or one cron start beside one event start`;
     if (cronCount === 1 && starts[0]?.kind !== 'cron') {
       return { ok: false, reason: 'routine-starts-cron-not-first', detail };
     }
@@ -172,6 +175,21 @@ export function parseRoutine(raw: unknown, parseTrigger: TriggerParser): Result<
  */
 export function renderTrigger(routine: Pick<Routine, 'starts'>): Trigger {
   return routine.starts.find((start) => start.kind === 'event') ?? (routine.starts[0] as Trigger);
+}
+
+/**
+ * The cron expressions a definition schedules, in start order. A routine
+ * gives every cron start it holds, a cron start beside an event start
+ * included, and a bot with no routine gives its cron trigger's one
+ * expression. Any other bot schedules nothing.
+ *
+ * @param routine - The routine block, or null for a bot that declares its trigger itself.
+ * @param trigger - The rendered trigger.
+ * @returns The expressions, empty when nothing is scheduled.
+ */
+export function cronExpressions(routine: Pick<Routine, 'starts'> | null, trigger: Trigger): string[] {
+  if (routine !== null) return routine.starts.flatMap((start) => (start.kind === 'cron' ? [start.expression] : []));
+  return trigger.kind === 'cron' ? [trigger.expression] : [];
 }
 
 /**

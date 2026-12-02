@@ -53,6 +53,7 @@ describe('worked shapes', () => {
       budget: DEFAULT_BUDGET,
       enabled: true,
       memory: true,
+      cursor: false,
       skills: [],
       delivery: { mode: 'targets', targets: [], onFailure: null },
       posture: { isolation: null, sandbox: null, secrets: null, apps: null },
@@ -323,5 +324,50 @@ describe('WF-07 event start', () => {
   it('lists event among the trigger kinds and clickup as the one source', () => {
     expect(TRIGGER_KINDS).toContain('event');
     expect(EVENT_SOURCES).toEqual(['clickup']);
+  });
+});
+
+describe('WF-15 cursor key', () => {
+  const bot = (trigger: string, ...lines: string[]) =>
+    ['---', 'id: b', trigger, 'runtime: {kind: cli-codex}', ...lines, '---', 'body', ''].join('\n');
+
+  it('reads true or false and is false when absent', () => {
+    const absent = parseDefinition(bot('trigger: {kind: cron, expression: "0 9 * * *"}'));
+    if (!absent.ok) throw new Error(absent.reason);
+    expect(absent.value.cursor).toBe(false);
+
+    const on = parseDefinition(bot('trigger: {kind: cron, expression: "0 9 * * *"}', 'cursor: true'));
+    if (!on.ok) throw new Error(on.reason);
+    expect(on.value.cursor).toBe(true);
+
+    const off = parseDefinition(bot('trigger: {kind: cron, expression: "0 9 * * *"}', 'cursor: false'));
+    if (!off.ok) throw new Error(off.reason);
+    expect(off.value.cursor).toBe(false);
+
+    expect(parseDefinition(bot('trigger: {kind: cron, expression: "0 9 * * *"}', 'cursor: maybe'))).toMatchObject({ ok: false, reason: 'cursor-invalid' });
+    expect(parseDefinition(bot('trigger: {kind: cron, expression: "0 9 * * *"}', 'cursor: 1'))).toMatchObject({ ok: false, reason: 'cursor-invalid' });
+  });
+
+  it('refuses a cursor on a bot whose trigger is not cron', () => {
+    expect(parseDefinition(bot('trigger: {kind: manual}', 'cursor: true'))).toMatchObject({ ok: false, reason: 'cursor-needs-cron' });
+    expect(parseDefinition(bot('trigger: {kind: manual}', 'cursor: false'))).toMatchObject({ ok: true });
+
+    // The event start is the trigger, so the cron start beside it does not earn a cursor.
+    const polled = parseDefinition([
+      '---',
+      'id: b',
+      'routine:',
+      '  what: the review',
+      '  starts:',
+      '    - {kind: cron, expression: "*/30 * * * *"}',
+      '    - {kind: event, source: clickup, events: [taskStatusUpdated]}',
+      '  does: tell',
+      'cursor: true',
+      'runtime: {kind: cli-codex}',
+      '---',
+      'body',
+      '',
+    ].join('\n'));
+    expect(polled).toMatchObject({ ok: false, reason: 'cursor-needs-cron' });
   });
 });

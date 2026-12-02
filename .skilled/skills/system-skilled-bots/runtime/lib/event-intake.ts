@@ -645,3 +645,24 @@ export async function pollIntake(options: PollOptions): Promise<Result<Reconcile
     entries,
   );
 }
+
+/**
+ * The cron expressions of every bot that holds a cron start beside an event
+ * start of this provider. Those starts are when the intake polls the
+ * provider, and they never run a bot by themselves.
+ *
+ * @param checkoutRoot - The checkout whose bots are read.
+ * @param provider - The provider the event starts name.
+ * @returns The expressions, each once, sorted, and empty when no bot polls.
+ */
+export function pollStartExpressions(checkoutRoot: string, provider: IntakeProvider): string[] {
+  const expressions = new Set<string>();
+  for (const bot of reconcilingBots(checkoutRoot, provider)) {
+    const definition = readDefinition(definitionPath(checkoutRoot, bot.botId));
+    if (!definition.ok) continue;
+    for (const start of definition.value.routine?.starts ?? []) {
+      if (start.kind === 'cron') expressions.add(start.expression);
+    }
+  }
+  return [...expressions].sort();
+}

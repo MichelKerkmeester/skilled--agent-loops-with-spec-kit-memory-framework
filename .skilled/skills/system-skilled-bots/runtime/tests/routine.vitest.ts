@@ -9,8 +9,10 @@ import { describe, expect, it } from 'vitest';
 import { translateCron, translateCronStarts } from '../lib/cron-translator.js';
 import { parseDefinition, parseTrigger } from '../lib/definition.js';
 import { buildRequest, eventMatchesStart, readEventPath } from '../lib/request-record.js';
-import { checkRoutineFloor, checkStartsFloor, describeStart, parseRoutine, renderTrigger, routineDelivery } from '../lib/routine.js';
+import { checkRoutineFloor, checkStartsFloor, cronExpressions, describeStart, parseRoutine, renderTrigger, routineDelivery } from '../lib/routine.js';
 import { schedulePeriodSeconds } from '../lib/slot-accounting.js';
+
+import type { Trigger } from '../lib/definition.js';
 
 const ROUTINE_LINES = [
   'routine:',
@@ -84,7 +86,7 @@ describe('routine block', () => {
       ['routine-trigger-conflict', parseDefinition(bot(['trigger: {kind: manual}', 'routine:', '  what: x', '  starts:', '    - {kind: manual}', '  does: act']))],
       ['routine-tell-with-targets', parseDefinition(bot(['routine:', '  what: x', '  starts:', '    - {kind: manual}', '  does: tell', 'delivery: local-only']))],
       ['routine-starts-empty', parseRoutine(block({ starts: [] }), parseTrigger)],
-      ['routine-starts-multiple-cron', parseRoutine(block({ starts: [{ kind: 'cron', expression: '0 9 * * *' }, { kind: 'cron', expression: '0 18 * * *' }] }), parseTrigger)],
+      ['routine-starts-multiple-cron', parseRoutine(block({ starts: [{ kind: 'cron', expression: '0 9 * * *' }, { kind: 'cron', expression: '0 18 * * *' }, { kind: 'manual' }] }), parseTrigger)],
       ['routine-starts-cron-not-first', parseRoutine(block({ starts: [{ kind: 'manual' }, { kind: 'cron', expression: '0 9 * * *' }] }), parseTrigger)],
       ['routine-starts-multiple', parseRoutine(block({ starts: [{ kind: 'cron', expression: '0 9 * * *' }, { kind: 'queue', name: 'inbox' }] }), parseTrigger)],
       ['routine-until-shell-metacharacters', parseRoutine(block({ until: 'the digest is sent; then stop' }), parseTrigger)],
@@ -145,7 +147,7 @@ describe('WF-07 event start', () => {
 
 describe('IO-37 several cron starts on one routine', () => {
   const CRON = { kind: 'cron', expression: '*/30 * * * *' };
-  const EVENT = { kind: 'event', source: 'clickup', events: ['taskStatusUpdated'], field: { path: 'history_items.0.after.status', equals: 'code review' } };
+  const EVENT: Trigger = { kind: 'event', source: 'clickup', events: ['taskStatusUpdated'], field: { path: 'history_items.0.after.status', equals: 'code review' } };
   const AROUND = new Date(2026, 5, 10, 12, 0);
 
   it('measures the floor over the merged slots of two cron starts', () => {
@@ -199,5 +201,41 @@ describe('IO-37 several cron starts on one routine', () => {
     expect(parseRoutine(block({ starts: [CRON, EVENT, EVENT] }), parseTrigger)).toMatchObject({ ok: false, reason: 'routine-starts-multiple' });
     expect(parseRoutine(block({ starts: [EVENT, EVENT] }), parseTrigger)).toMatchObject({ ok: false, reason: 'routine-starts-multiple' });
     expect(parseRoutine(block({ starts: [CRON, { kind: 'manual' }] }), parseTrigger)).toMatchObject({ ok: false, reason: 'routine-starts-multiple' });
+  });
+
+  it('accepts cron starts only and keeps the first as the trigger', () => {
+    const starts = [{ kind: 'cron', expression: '0 9 * * *' }, { kind: 'cron', expression: '0 18 * * *' }];
+    const parsed = parseRoutine(block({ starts }), parseTrigger);
+    if (!parsed.ok) throw new Error(parsed.reason);
+    expect(renderTrigger(parsed.value)).toEqual(starts[0]);
+    expect(cronExpressions(parsed.value, renderTrigger(parsed.value))).toEqual(['0 9 * * *', '0 18 * * *']);
+
+    const three = parseRoutine(block({ starts: [...starts, { kind: 'cron', expression: '0 12 * * *' }] }), parseTrigger);
+    expect(three.ok).toBe(true);
+
+    const definition = parseDefinition(bot([
+      'routine:',
+      '  what: the digest',
+      '  starts:',
+      '    - {kind: cron, expression: "0 9 * * *"}',
+      '    - {kind: cron, expression: "0 18 * * *"}',
+      '  does: tell',
+    ]));
+    if (!definition.ok) throw new Error(definition.reason);
+    expect(definition.value.trigger).toEqual({ kind: 'cron', expression: '0 9 * * *' });
+  });
+
+  it('lists the cron expressions a definition schedules', () => {
+    expect(cronExpressions(null, { kind: 'cron', expression: '0 9 * * *' })).toEqual(['0 9 * * *']);
+    expect(cronExpressions(null, { kind: 'manual' })).toEqual([]);
+
+    const parsed = parseRoutine(block({ starts: [CRON, EVENT] }), parseTrigger);
+    if (!parsed.ok) throw new Error(parsed.reason);
+    expect(cronExpressions(parsed.value, EVENT)).toEqual(['*/30 * * * *']);
+  });
+
+  it('refuses two cron starts beside another start by the cron name', () => {
+    expect(parseRoutine(block({ starts: [CRON, { kind: 'cron', expression: '0 18 * * *' }, EVENT] }), parseTrigger))
+      .toMatchObject({ ok: false, reason: 'routine-starts-multiple-cron' });
   });
 });

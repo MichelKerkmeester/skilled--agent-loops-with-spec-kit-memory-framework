@@ -12,10 +12,10 @@ import { translateCron } from '../lib/cron-translator.js';
 import { writeNeedsYouItem } from '../lib/needs-you.js';
 import { runBot } from '../lib/runner.js';
 import { validateRunRecord } from '../lib/run-record.js';
-import { accountFire, graceWindowSeconds, GRACE_MAX_SECONDS, GRACE_MIN_SECONDS, HELD_SLOT_REASON } from '../lib/slot-accounting.js';
+import { accountFire, graceWindowSeconds, recordScheduledFire, GRACE_MAX_SECONDS, GRACE_MIN_SECONDS, HELD_SLOT_REASON } from '../lib/slot-accounting.js';
 import { records, writeItem } from './queue-support.js';
 import { approveBots, botWorld, stubRunCount, writeBot } from './runner-support.js';
-import { cleanupTemp } from './support.js';
+import { cleanupTemp, tempDir } from './support.js';
 
 import type { Translation } from '../lib/cron-translator.js';
 import type { RunRecord } from '../lib/run-record.js';
@@ -192,5 +192,34 @@ describe('run record slot fields', () => {
     expect(validateRunRecord(withDispatch({ skippedSlots: { count: 1, slots: ['a'] } })).ok).toBe(true);
     expect(validateRunRecord(withDispatch({ skippedSlots: { count: -1, slots: [] } }))).toMatchObject({ ok: false, detail: 'dispatch.skippedSlots' });
     expect(validateRunRecord(withDispatch({ heldSlot: { at: 'a' } }))).toMatchObject({ ok: false, detail: 'dispatch.heldSlot' });
+  });
+});
+
+describe('IO-37 a fire is accounted against the merged slots', () => {
+  it('reads a fire at the second start on time and the first start alone as late', () => {
+    const root = tempDir('slots-');
+    const base = { identity: 'acme/tool', scheduleIndex: 0, trigger: { kind: 'cron' as const, expression: '0 9 * * *' }, summaryCap: 100 };
+    const firedAt = local(2026, 6, 10, 18, 0, 30);
+
+    const merged = recordScheduledFire({ ...base, stateRoot: root, botId: 'merged', expressions: ['0 9 * * *', '0 18 * * *'], firedAt, runId: 'run-merged' });
+    if (!merged.ok) throw new Error(merged.reason);
+    expect(merged.value).toMatchObject({ scheduledAt: local(2026, 6, 10, 18, 0).toISOString(), latenessSeconds: 30, latenessClass: 'on-time' });
+
+    const alone = recordScheduledFire({ ...base, stateRoot: tempDir('slots-'), botId: 'alone', firedAt, runId: 'run-alone' });
+    if (!alone.ok) throw new Error(alone.reason);
+    expect(alone.value.scheduledAt).toBe(local(2026, 6, 10, 9, 0).toISOString());
+    expect(alone.value.latenessClass).not.toBe('on-time');
+  });
+});
+
+describe('IO-37 a scheduled fire of several cron starts is read against all of them', () => {
+  it('reads a fire at the second start on time', async () => {
+    const world = botWorld();
+    writeBot(world, 'twice', ['---', 'id: twice', 'routine:', '  what: the digest', '  starts:', '    - {kind: cron, expression: "0 9 * * *"}', '    - {kind: cron, expression: "0 18 * * *"}', '  does: tell', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Write the digest.', ''].join('\n'));
+    approveBots(world);
+    const outcome = await runBot(world.input('twice', { request: { kind: 'scheduled', scheduleIndex: 0, firedAt: local(2026, 6, 10, 18, 0, 30) } }));
+    const record = recordOf(world, outcome.runId);
+    expect(record.dispatch.scheduledAt).toBe(local(2026, 6, 10, 18, 0).toISOString());
+    expect(record.dispatch.latenessClass).toBe('on-time');
   });
 });

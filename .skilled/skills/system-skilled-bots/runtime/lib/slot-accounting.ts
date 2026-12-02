@@ -20,7 +20,7 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
-import { translateCron } from './cron-translator.js';
+import { translateCronStarts } from './cron-translator.js';
 import { readRunRecord } from './run-record.js';
 import { listSlots } from './slot-lister.js';
 import { slotSnapshotFile, STATE_DIR_MODE } from './state-root.js';
@@ -90,6 +90,8 @@ export interface ScheduledFireInput {
   botId: string;
   scheduleIndex: number;
   trigger: Trigger;
+  /** Every cron expression the bot schedules, in start order. Absent reads as the trigger's one expression. */
+  expressions?: readonly string[];
   firedAt: Date;
   runId: string;
   summaryCap: number;
@@ -205,7 +207,8 @@ export function readSlotSnapshot(stateRoot: string, identity: string, botId: str
  *
  * The trigger is the definition as it reads at fire time. A trigger that is
  * no longer a cron, or whose cron no longer translates, cannot say what the
- * fire stood for, so it is refused and no snapshot is written.
+ * fire stood for, so it is refused and no snapshot is written. The fire is
+ * read against the merged slots of every expression the caller passes.
  *
  * @returns The account, or `schedule-not-cron`, `schedule-index-invalid` or a translator refusal.
  */
@@ -213,7 +216,8 @@ export function recordScheduledFire(input: ScheduledFireInput): Result<FireAccou
   if (input.trigger.kind !== 'cron') return { ok: false, reason: 'schedule-not-cron', detail: input.trigger.kind };
   // A definition holds one trigger, so a schedule index past 0 names a schedule that no longer exists.
   if (input.scheduleIndex !== 0) return { ok: false, reason: 'schedule-index-invalid', detail: String(input.scheduleIndex) };
-  const translation = translateCron(input.trigger.expression);
+  // A bot with several cron starts runs one job whose slots are the union of the starts, so the fire is read against all of them.
+  const translation = translateCronStarts(input.expressions ?? [input.trigger.expression]);
   if (!translation.ok) return translation;
 
   const snapshot = readSlotSnapshot(input.stateRoot, input.identity, input.botId, input.scheduleIndex);

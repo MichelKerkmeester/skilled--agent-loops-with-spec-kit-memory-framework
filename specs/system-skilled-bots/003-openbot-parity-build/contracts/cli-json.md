@@ -41,7 +41,7 @@ D2 in `decisions.md` records this rule as taken for the verbs outside the screen
 | `bots runs --json` | `runs` | `{"version": 1, "runs": [], "skipped": []}` | section 3.5 below | 018.008 |
 | `bots grants list --json` | `grants` | `{"version": 1, "grants": []}` | section 3.10 below | 018.013 |
 | `bots channel setup <channel> --check --json` | `steps` | a settled channel carries one entry per step, each `done` or `skipped`, and `next` `null`: `{"version": 1, "scope": "channel:telegram", "steps": [{"id": "<step id>", "state": "done", "by": "setup", "detail": null}], "next": null}` | section 3.6 below | 018.018 |
-| `bots intake listen <provider> [--port <n>] [--secret <name>]` | none. The verb has no `--json` form: it answers the provider over HTTP, as section 3.8 below fixes, and it stops on SIGINT or SIGTERM with exit 0 | not applicable | section 3.8 below | 018.010 |
+| `bots intake listen <provider> [--port <n>] [--secret <name>] [--team <id>]` | none. The verb has no `--json` form: it answers the provider over HTTP, as section 3.8 below fixes, and it stops on SIGINT or SIGTERM with exit 0. With `--team <id>`, for clickup only, it also polls that team on each bot's poll start and logs one line per pass | not applicable | section 3.8 below | 018.010 |
 
 The four screen verbs are fixed in the screen contract and this file copies nothing from it. A change to one of them is a change to that file first. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/contracts.md, the opening paragraph]
 
